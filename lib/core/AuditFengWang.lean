@@ -326,4 +326,87 @@ theorem eq_4_4_false {ω : ℝ → ℝ} {T₁ : ℝ} (hT₁ : T₁ ∈ Ioc 0 26)
   rw [abs_lt] at h0 h1
   exact not_eq_4_9 hT₁ hω ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
 
+/-! ## The paper's `ω` exists (so the refutation is not vacuous) -/
+
+/-- `t ↦ ϕ(1/2 + it)` is continuous. -/
+theorem continuous_phi_line : Continuous fun t : ℝ => phi ((1 / 2 : ℂ) + t * I) := by
+  have hline : Continuous fun t : ℝ => (1 / 2 : ℂ) + t * I :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  have hne : ∀ t : ℝ, (1 / 2 : ℂ) + t * I ≠ 0 := fun t h => by
+    have := congrArg Complex.re h; simp at this
+  refine (continuous_const.div hline hne).add ?_
+  unfold J
+  refine continuous_of_dominated (bound := fun x => 3 / 2 * Real.exp (-π * x)) (fun t => ?_)
+    (fun t => ?_) ((exp_neg_integrableOn_Ioi 1 Real.pi_pos).const_mul _) ?_
+  · exact (continuousOn_integrand _).aestronglyMeasurable measurableSet_Ioi
+  · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun x hx => ?_)
+    exact norm_integrand_le (le_of_lt hx) _ (by simp)
+  · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun x hx => ?_)
+    have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast (by linarith [mem_Ioi.1 hx] : x ≠ 0)
+    exact continuous_const.mul ((hline.div_const 2).sub continuous_const |>.const_cpow (Or.inl hx0))
+
+/-- `ϕ(1/2) < 0`: it is real and `ϕ(1/2) = −2 + J(1/2)` with `|J(1/2)| ≤ (3/2)e^{−π}/π`. -/
+theorem phi_half_neg :
+    (phi ((1 / 2 : ℂ) + (0 : ℝ) * I)).im = 0 ∧ (phi ((1 / 2 : ℂ) + (0 : ℝ) * I)).re < 0 := by
+  constructor
+  · rw [im_phi_line]; simp
+  · have hs : ((1 / 2 : ℂ) + (0 : ℝ) * I).re = 1 / 2 := by simp
+    have hJ : ‖J ((1 / 2 : ℂ) + (0 : ℝ) * I)‖ ≤ 3 / 2 * (Real.exp (-π) / π) := by
+      unfold J
+      refine (norm_integral_le_of_norm_le ((exp_neg_integrableOn_Ioi 1 Real.pi_pos).const_mul (3 / 2))
+        ((ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun x hx =>
+          norm_integrand_le (le_of_lt hx) _ hs))).trans_eq ?_
+      rw [integral_const_mul, integral_exp_Ioi_one (by linarith [Real.pi_pos]), neg_neg]
+    have hre := (Complex.abs_re_le_norm (J ((1 / 2 : ℂ) + (0 : ℝ) * I))).trans hJ
+    have he := exp_neg_pi_le_twentieth
+    have hq : Real.exp (-π) / π ≤ 1 / 60 := by
+      rw [div_le_iff₀ (by linarith [Real.pi_gt_three])]; nlinarith [Real.pi_gt_three]
+    have h1 : (-1 / ((1 / 2 : ℂ) + (0 : ℝ) * I)).re = -2 := by norm_num
+    rw [phi, Complex.add_re, h1]
+    have := le_abs_self (J ((1 / 2 : ℂ) + (0 : ℝ) * I)).re
+    linarith
+
+/-- The paper's `ω`: `ω(t) = arg ϕ(1/2 + it) − 2π`. -/
+def omega (t : ℝ) : ℝ := Complex.arg (phi ((1 / 2 : ℂ) + t * I)) - 2 * π
+
+/-- **`omega` is a continuous argument of `ϕ(1/2 + it)` on `[0, 26]`, with `ω(0) = −π`**, so it satisfies
+the paper's (4.7) and the hypotheses of `eq_4_4_false`. -/
+theorem isArgLift_omega : IsArgLift omega 26 ∧ omega 0 = -π := by
+  obtain ⟨him0, hre0⟩ := phi_half_neg
+  have harg0 : Complex.arg (phi ((1 / 2 : ℂ) + (0 : ℝ) * I)) = π := Complex.arg_eq_pi_iff.2 ⟨hre0, him0⟩
+  refine ⟨⟨?_, fun t _ => ?_⟩, by rw [omega, harg0]; ring⟩
+  · intro t ht
+    refine ContinuousWithinAt.sub ?_ continuousWithinAt_const
+    rcases eq_or_lt_of_le ht.1 with h0 | hpos
+    · subst h0
+      have hmaps : MapsTo (fun t : ℝ => phi ((1 / 2 : ℂ) + t * I)) (Icc 0 26) {z : ℂ | 0 ≤ z.im} := by
+        intro u hu
+        rcases eq_or_lt_of_le hu.1 with h | h
+        · subst h; exact le_of_eq him0.symm
+        · exact (im_phi_pos h hu.2).le
+      exact ContinuousWithinAt.comp (g := Complex.arg) (f := fun u : ℝ => phi ((1 / 2 : ℂ) + u * I))
+        (Complex.continuousWithinAt_arg_of_re_neg_of_im_zero hre0 him0)
+        continuous_phi_line.continuousWithinAt hmaps
+    · have hslit : phi ((1 / 2 : ℂ) + t * I) ∈ Complex.slitPlane :=
+        Complex.mem_slitPlane_iff.2 (Or.inr (im_phi_pos hpos ht.2).ne')
+      exact (ContinuousAt.comp (g := Complex.arg) (f := fun u : ℝ => phi ((1 / 2 : ℂ) + u * I))
+        (Complex.continuousAt_arg hslit) continuous_phi_line.continuousAt).continuousWithinAt
+  · conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I (phi ((1 / 2 : ℂ) + t * I))]
+    congr 1
+    rw [omega, Complex.ofReal_sub, sub_mul, Complex.exp_sub]
+    have : Complex.exp ((((2 * π : ℝ)) : ℂ) * I) = 1 := by
+      rw [show ((2 * π : ℝ) : ℂ) * I = 2 * π * I by push_cast; ring]; exact Complex.exp_two_pi_mul_I
+    rw [this, div_one]
+
+/-- **Unconditional, non-vacuous refutation of (4.4):** the paper's own `ω` (continuous argument of `ϕ`
+on the critical line with `ω(0) = −π`, consistent with (4.4) at `T = 0`) violates (4.4) at every
+`T₁ ∈ (0, 26]` where the paper's value is `π` — in particular on `(t₂, t₃)`, where (4.8) gives `π`. -/
+theorem omega_violates_4_4 {T₁ : ℝ} (hT₁ : T₁ ∈ Ioc 0 26) : ¬ (|omega T₁ - π| < π / 2) := by
+  obtain ⟨hω, h0⟩ := isArgLift_omega
+  have hω' : IsArgLift omega T₁ := ⟨hω.1.mono (Icc_subset_Icc le_rfl hT₁.2), fun t ht =>
+    hω.2 t ⟨ht.1, ht.2.trans hT₁.2⟩⟩
+  intro h
+  refine eq_4_4_false hT₁ hω' ⟨?_, h⟩
+  rw [h0]; simp [Real.pi_pos]
+
 end AuditFengWang
