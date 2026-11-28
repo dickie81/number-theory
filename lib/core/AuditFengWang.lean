@@ -89,6 +89,7 @@ theorem lift_trapped {ω : ℝ → ℝ} {T : ℝ} (hc : ContinuousOn ω (Icc 0 T
 /-- Riemann's `ψ(x) = Σ_{n≥1} e^{−πn²x}`, i.e. `(θ(x) − 1)/2` with Mathlib's `evenKernel 0 = θ`. -/
 def psi (x : ℝ) : ℝ := (evenKernel 0 x - 1) / 2
 
+/-- `ψ(x) = Σ_{n≥1} e^{−πn²x}` for `x > 0`. -/
 theorem hasSum_psi {x : ℝ} (hx : 0 < x) :
     HasSum (fun n : ℕ => Real.exp (-π * ((n : ℝ) + 1) ^ 2 * x)) (psi x) := by
   have h := WeilForm.evenKernel_sub_one_hasSum hx
