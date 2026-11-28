@@ -216,4 +216,71 @@ lemma abs_im_J_le (t : ℝ) :
     _ = _ := by
         rw [integral_const_mul, integral_exp_Ioi_one (by linarith [Real.pi_pos]), neg_neg]
 
+
+/-- Small-`t` bound: `|Im J(1/2 + it)| ≤ (3/4)|t| e^{−π}/(π − 1)` (from `|sin y| ≤ |y|`, `log x ≤ e^{x−1}`). -/
+lemma abs_im_J_le_small (t : ℝ) :
+    |∫ x in Ioi (1 : ℝ), psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2)))|
+      ≤ 3 / 4 * |t| * (Real.exp (-π) / (π - 1)) := by
+  set f := fun x : ℝ => psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2)))
+  have hpt : ∀ x ∈ Ioi (1 : ℝ), |f x| ≤ 3 / 4 * |t| * (Real.exp (-1) * Real.exp ((1 - π) * x)) := by
+    intro x hx
+    have hx1 : 1 ≤ x := le_of_lt hx
+    obtain ⟨h0, h1⟩ := psi_bounds hx1
+    have hlog : 0 ≤ Real.log x := Real.log_nonneg hx1
+    have he : Real.exp (Real.log x * (-3 / 4)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+    have hs : |Real.sin (Real.log x * (t / 2))| ≤ Real.log x * (|t| / 2) := by
+      refine (Real.abs_sin_le_abs).trans_eq ?_
+      rw [abs_mul, abs_of_nonneg hlog, abs_div, abs_two]
+    have hl : Real.log x ≤ Real.exp (x - 1) := by
+      have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < x)
+      have := Real.add_one_le_exp (x - 1)
+      linarith
+    have hexp : Real.exp (-π * x) * Real.exp (x - 1) = Real.exp (-1) * Real.exp ((1 - π) * x) := by
+      rw [← Real.exp_add, ← Real.exp_add]; ring_nf
+    simp only [f, abs_mul, abs_of_nonneg h0, abs_of_pos (Real.exp_pos _)]
+    have hst : 0 ≤ |t| := abs_nonneg t
+    calc psi x * (Real.exp (Real.log x * (-3 / 4)) * |Real.sin (Real.log x * (t / 2))|)
+        ≤ (3 / 2 * Real.exp (-π * x)) * (1 * (Real.exp (x - 1) * (|t| / 2))) := by
+          gcongr
+          exact hs.trans (mul_le_mul_of_nonneg_right hl (by positivity))
+      _ = 3 / 4 * |t| * (Real.exp (-π * x) * Real.exp (x - 1)) := by ring
+      _ = _ := by rw [hexp]
+  have hb : IntegrableOn (fun x : ℝ => 3 / 4 * |t| * (Real.exp (-1) * Real.exp ((1 - π) * x))) (Ioi 1) :=
+    ((integrableOn_exp_mul_Ioi (by linarith [Real.pi_gt_three]) 1).const_mul _).const_mul _
+  calc |∫ x in Ioi (1 : ℝ), f x| ≤ ∫ x in Ioi (1 : ℝ), |f x| := abs_integral_le_integral_abs
+    _ ≤ ∫ x in Ioi (1 : ℝ), 3 / 4 * |t| * (Real.exp (-1) * Real.exp ((1 - π) * x)) :=
+        setIntegral_mono_on (integrableOn_imf t).abs hb measurableSet_Ioi hpt
+    _ = _ := by
+        rw [integral_const_mul, integral_const_mul,
+          integral_exp_Ioi_one (by linarith [Real.pi_gt_three] : (1 - π) < 0)]
+        have : Real.exp (-1) * Real.exp (1 - π) = Real.exp (-π) := by
+          rw [← Real.exp_add]; ring_nf
+        rw [show -(1 - π) = π - 1 by ring, ← mul_div_assoc, this]
+
+/-- **`Im ϕ(1/2 + it) > 0` for `0 < t ≤ 26`.** So `ϕ(1/2 + it)` stays in the open upper half-plane. -/
+theorem im_phi_pos {t : ℝ} (ht0 : 0 < t) (ht : t ≤ 26) : 0 < (phi ((1 / 2 : ℂ) + t * I)).im := by
+  rw [im_phi_line]
+  set K := ∫ x in Ioi (1 : ℝ), psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2)))
+  have he := exp_neg_pi_le_twentieth
+  have hpi := Real.pi_gt_three
+  have hden : 0 < 1 / 4 + t ^ 2 := by positivity
+  rcases le_total t 1 with h1 | h1
+  · have hK : |K| ≤ 3 / 4 * |t| * (Real.exp (-π) / (π - 1)) := abs_im_J_le_small t
+    rw [abs_of_pos ht0] at hK
+    have hq : Real.exp (-π) / (π - 1) ≤ 1 / 40 := by
+      rw [div_le_iff₀ (by linarith)]; nlinarith
+    have hmain : 4 / 5 * t ≤ t / (1 / 4 + t ^ 2) := by
+      rw [le_div_iff₀ hden]; nlinarith
+    have hq' : 3 / 4 * t * (Real.exp (-π) / (π - 1)) ≤ 3 / 4 * t * (1 / 40) :=
+      mul_le_mul_of_nonneg_left hq (by positivity)
+    have := neg_abs_le K
+    linarith
+  · have hK : |K| ≤ 3 / 2 * (Real.exp (-π) / π) := abs_im_J_le t
+    have hq : Real.exp (-π) / π ≤ 1 / 60 := by
+      rw [div_le_iff₀ (by linarith)]; nlinarith
+    have hmain : 1 / 27 ≤ t / (1 / 4 + t ^ 2) := by
+      rw [le_div_iff₀ hden]; nlinarith
+    have := neg_abs_le K
+    linarith
+
 end AuditFengWang
