@@ -396,6 +396,7 @@ import ModKronecker
 import ModMasser
 import ModLaxPhillips
 import ModWavePackets
+import AuditFengWang
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -2214,6 +2215,19 @@ twin-form rates at `11/12`. -/
 #print axioms ModWavePackets.memLp_wavePacket
 #print axioms ModWavePackets.msKernel_eq
 #print axioms ModWavePackets.integral_wavePacket_mul_conj
+#print axioms AuditFengWang.lift_trapped
+#print axioms AuditFengWang.hasSum_psi
+#print axioms AuditFengWang.im_phi_line
+#print axioms AuditFengWang.im_phi_pos
+#print axioms AuditFengWang.omega_trapped
+#print axioms AuditFengWang.not_eq_4_9
+#print axioms AuditFengWang.eq_4_4_false
+#print axioms AuditFengWang.continuous_phi_line
+#print axioms AuditFengWang.phi_half_neg
+#print axioms AuditFengWang.isArgLift_omega
+#print axioms AuditFengWang.omega_violates_4_4
+#print axioms AuditFengWang.completedRiemannZeta_eq_phi
+#print axioms AuditFengWang.completedRiemannZeta_line
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

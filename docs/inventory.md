@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2722 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2735 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 318 | 1434 |
+| `lib/core` | 319 | 1447 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -40,6 +40,22 @@ note of `formalisations/` that names it, if one does.
 - `ArakelovRiemannRoch.tendsto_h0_atBot`: Vanishing in negative degree
 - `ArakelovRiemannRoch.tendsto_h0_sub_atTop`: `h⁰` is the degree in large degree
 - `ArakelovRiemannRoch.Z_eq_integral`: Lagarias and Rains's `Z(w, s)` is van der Geer and Schoof's integral over the Arakelov divisors of `ℚ`
+
+#### `AuditFengWang`: Audit of Feng–Wang, "All of zeros of Riemann's zeta-function are on σ = 1/2" (arXiv:1508.02932v8)
+
+- `AuditFengWang.lift_trapped`: If `sin ω > 0` on `(0, T]`, `ω` is continuous on `[0, T]` and `ω(0) ∈ (−3π/2, −π/2)`, then `ω(t) ∈ (−2π, −π)` for every `t ∈ (0, T]`.
+- `AuditFengWang.hasSum_psi`: `ψ(x) = Σ_{n≥1} e^{−πn²x}` for `x > 0`.
+- `AuditFengWang.im_phi_line`: `Im ϕ(1/2 + it) = t/(1/4 + t²) + ∫₁^∞ ψ(x) x^{−3/4} sin((t/2) log x) dx`.
+- `AuditFengWang.im_phi_pos`: `Im ϕ(1/2 + it) > 0` for `0 < t ≤ 26`
+- `AuditFengWang.omega_trapped`: The continuous argument `ω` is trapped in `(−2π, −π)`
+- `AuditFengWang.not_eq_4_9`: The paper's (4.9) is false
+- `AuditFengWang.eq_4_4_false`: (4.4) is false
+- `AuditFengWang.continuous_phi_line`: `t ↦ ϕ(1/2 + it)` is continuous.
+- `AuditFengWang.phi_half_neg`: `ϕ(1/2) < 0`
+- `AuditFengWang.isArgLift_omega`: `omega` is a continuous argument of `ϕ(1/2 + it)` on `[0, 26]`, with `ω(0) = −π`
+- `AuditFengWang.omega_violates_4_4`: Unconditional, non-vacuous refutation of (4.4)
+- `AuditFengWang.completedRiemannZeta_eq_phi`: Riemann's split (the paper's (4.2)/(3.5)), true
+- `AuditFengWang.completedRiemannZeta_line`: On the critical line `Λ(1/2 + it) = 2 Re ϕ(1/2 + it)`
 
 #### `BallBalance`: The balance identity at a constant weight, and the ball's Gram entries
 
