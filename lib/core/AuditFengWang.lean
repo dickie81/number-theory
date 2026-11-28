@@ -83,4 +83,137 @@ theorem lift_trapped {ω : ℝ → ℝ} {T : ℝ} (hc : ContinuousOn ω (Icc 0 T
     obtain ⟨c, hcm, hcv⟩ := intermediate_value_Icc ht₀t hcI ⟨hw₀.2.le, hle⟩
     exact hne c hcm _ (Or.inl rfl) hcv
 
+
+/-! ## Riemann's `ψ` and the paper's `ϕ` -/
+
+/-- Riemann's `ψ(x) = Σ_{n≥1} e^{−πn²x}`, i.e. `(θ(x) − 1)/2` with Mathlib's `evenKernel 0 = θ`. -/
+def psi (x : ℝ) : ℝ := (evenKernel 0 x - 1) / 2
+
+theorem hasSum_psi {x : ℝ} (hx : 0 < x) :
+    HasSum (fun n : ℕ => Real.exp (-π * ((n : ℝ) + 1) ^ 2 * x)) (psi x) := by
+  have h := WeilForm.evenKernel_sub_one_hasSum hx
+  have h1 := (hasSum_nat_add_iff' 1).2 h
+  simp only [Finset.range_one, Finset.sum_singleton, ite_true, sub_zero, Nat.add_eq_zero_iff,
+    one_ne_zero, and_false, ite_false, Nat.cast_add, Nat.cast_one] at h1
+  have h2 := h1.div_const 2
+  simp only [psi]
+  convert h2 using 1
+  funext n; ring
+
+theorem psi_bounds {x : ℝ} (hx : 1 ≤ x) : 0 ≤ psi x ∧ psi x ≤ 3 / 2 * Real.exp (-π * x) := by
+  obtain ⟨h0, h1⟩ := WeilForm.evenKernel_sub_one_le hx
+  exact ⟨by unfold psi; linarith, by unfold psi; linarith⟩
+
+/-- `∫₁^∞ ψ(x) x^{s/2−1} dx`. -/
+def J (s : ℂ) : ℂ := ∫ x in Ioi (1 : ℝ), (psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1)
+
+/-- The paper's `ϕ(s) = −1/s + ∫₁^∞ ψ(x) x^{s/2−1} dx` (Theorem 3, proof of (4.2)). -/
+def phi (s : ℂ) : ℂ := -1 / s + J s
+
+/-! ## `Im ϕ(1/2 + it) > 0` for `0 < t ≤ 26` -/
+
+lemma im_neg_one_div_line (t : ℝ) : (-1 / ((1 / 2 : ℂ) + t * I)).im = t / (1 / 4 + t ^ 2) := by
+  have hden : (1 / 4 + t ^ 2 : ℝ) ≠ 0 := by positivity
+  simp [Complex.div_im, Complex.normSq_apply]
+  field_simp
+  ring
+
+lemma integrand_eq {x : ℝ} (hx : 0 < x) (s : ℂ) :
+    (psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1) = (psi x : ℂ) * Complex.exp ((Real.log x : ℂ) * (s / 2 - 1)) := by
+  rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne'), Complex.ofReal_log hx.le]
+
+lemma im_integrand {x : ℝ} (hx : 0 < x) (t : ℝ) :
+    ((psi x : ℂ) * (x : ℂ) ^ (((1 / 2 : ℂ) + t * I) / 2 - 1)).im
+      = psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2))) := by
+  rw [integrand_eq hx, Complex.im_ofReal_mul, Complex.exp_im]
+  congr 3 <;> simp <;> first | ring1 | (ring_nf <;> simp) | simp
+
+lemma norm_integrand_le {x : ℝ} (hx : 1 ≤ x) (s : ℂ) (hs : s.re = 1 / 2) :
+    ‖(psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1)‖ ≤ 3 / 2 * Real.exp (-π * x) := by
+  have hx0 : 0 < x := by linarith
+  rw [integrand_eq hx0, norm_mul, Complex.norm_exp, Complex.norm_real, Real.norm_eq_abs]
+  obtain ⟨h0, h1⟩ := psi_bounds hx
+  have hre : ((Real.log x : ℂ) * (s / 2 - 1)).re = Real.log x * (-3 / 4) := by
+    simp [hs] <;> first | ring1 | (ring_nf <;> simp) | simp
+  have hlog : 0 ≤ Real.log x := Real.log_nonneg hx
+  have he : Real.exp (Real.log x * (-3 / 4)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+  rw [hre, abs_of_nonneg h0]
+  calc psi x * Real.exp (Real.log x * (-3 / 4)) ≤ psi x * 1 :=
+        mul_le_mul_of_nonneg_left he h0
+    _ ≤ _ := by linarith
+
+lemma continuousOn_integrand (s : ℂ) :
+    ContinuousOn (fun x : ℝ => (psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1)) (Ioi 1) := by
+  have hp : ContinuousOn psi (Ioi 1) := by
+    have := (continuousOn_evenKernel 0).mono (Ioi_subset_Ioi zero_le_one)
+    exact (this.sub continuousOn_const).div_const 2
+  refine (Complex.continuous_ofReal.comp_continuousOn hp).mul ?_
+  refine (Complex.continuous_ofReal.continuousOn).cpow_const fun x hx => ?_
+  exact Complex.ofReal_mem_slitPlane.2 (by linarith [mem_Ioi.1 hx])
+
+lemma integrableOn_integrand (s : ℂ) (hs : s.re = 1 / 2) :
+    IntegrableOn (fun x : ℝ => (psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1)) (Ioi 1) := by
+  have hb : IntegrableOn (fun x : ℝ => 3 / 2 * Real.exp (-π * x)) (Ioi 1) :=
+    (exp_neg_integrableOn_Ioi 1 Real.pi_pos).const_mul _
+  refine hb.mono' ((continuousOn_integrand s).aestronglyMeasurable measurableSet_Ioi) ?_
+  refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun x hx => ?_)
+  exact norm_integrand_le (le_of_lt hx) s hs
+
+theorem exp_neg_pi_le_twentieth : Real.exp (-π) ≤ 1 / 20 := by
+  have h3 : (20 : ℝ) ≤ Real.exp 3 := by
+    have := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 3) 11
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at this
+    norm_num at this; linarith
+  have : Real.exp 3 ≤ Real.exp π := Real.exp_le_exp.2 (by linarith [Real.pi_gt_three])
+  rw [Real.exp_neg, inv_eq_one_div]
+  exact one_div_le_one_div_of_le (by norm_num) (by linarith)
+
+lemma integral_exp_Ioi_one {a : ℝ} (ha : a < 0) :
+    ∫ x in Ioi (1 : ℝ), Real.exp (a * x) = Real.exp a / (-a) := by
+  rw [integral_exp_mul_Ioi ha, mul_one, neg_div, div_neg]
+
+/-- `Im ϕ(1/2 + it) = t/(1/4 + t²) + ∫₁^∞ ψ(x) x^{−3/4} sin((t/2) log x) dx`. -/
+theorem im_phi_line (t : ℝ) :
+    (phi ((1 / 2 : ℂ) + t * I)).im = t / (1 / 4 + t ^ 2)
+      + ∫ x in Ioi (1 : ℝ), psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2))) := by
+  have hs : ((1 / 2 : ℂ) + t * I).re = 1 / 2 := by simp
+  rw [phi, Complex.add_im, im_neg_one_div_line, J]
+  congr 1
+  rw [← show ∀ z : ℂ, RCLike.im z = z.im from fun _ => rfl,
+    ← integral_im (integrableOn_integrand _ hs)]
+  refine setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
+  exact im_integrand (by linarith [mem_Ioi.1 hx]) t
+
+lemma integrableOn_imf (t : ℝ) :
+    IntegrableOn (fun x : ℝ => psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2))))
+      (Ioi 1) := by
+  have hs : ((1 / 2 : ℂ) + t * I).re = 1 / 2 := by simp
+  refine IntegrableOn.congr_fun (integrableOn_integrand _ hs).im (fun x hx => ?_) measurableSet_Ioi
+  exact im_integrand (by linarith [mem_Ioi.1 hx]) t
+
+/-- Crude bound: `|Im J(1/2 + it)| ≤ (3/2) e^{−π}/π`. -/
+lemma abs_im_J_le (t : ℝ) :
+    |∫ x in Ioi (1 : ℝ), psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2)))|
+      ≤ 3 / 2 * (Real.exp (-π) / π) := by
+  set f := fun x : ℝ => psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2)))
+  have hpt : ∀ x ∈ Ioi (1 : ℝ), |f x| ≤ 3 / 2 * Real.exp (-π * x) := by
+    intro x hx
+    have hx1 : 1 ≤ x := le_of_lt hx
+    obtain ⟨h0, h1⟩ := psi_bounds hx1
+    have hlog : 0 ≤ Real.log x := Real.log_nonneg hx1
+    have he : Real.exp (Real.log x * (-3 / 4)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+    have hs := Real.abs_sin_le_one (Real.log x * (t / 2))
+    simp only [f, abs_mul, abs_of_nonneg h0, abs_of_pos (Real.exp_pos _)]
+    calc psi x * (Real.exp (Real.log x * (-3 / 4)) * |Real.sin (Real.log x * (t / 2))|)
+        ≤ psi x * (1 * 1) := by
+          gcongr
+      _ ≤ _ := by linarith
+  have hb : IntegrableOn (fun x : ℝ => 3 / 2 * Real.exp (-π * x)) (Ioi 1) :=
+    (exp_neg_integrableOn_Ioi 1 Real.pi_pos).const_mul _
+  calc |∫ x in Ioi (1 : ℝ), f x| ≤ ∫ x in Ioi (1 : ℝ), |f x| := abs_integral_le_integral_abs
+    _ ≤ ∫ x in Ioi (1 : ℝ), 3 / 2 * Real.exp (-π * x) := by
+        exact setIntegral_mono_on (integrableOn_imf t).abs hb measurableSet_Ioi hpt
+    _ = _ := by
+        rw [integral_const_mul, integral_exp_Ioi_one (by linarith [Real.pi_pos]), neg_neg]
+
 end AuditFengWang
