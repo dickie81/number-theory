@@ -2226,6 +2226,8 @@ twin-form rates at `11/12`. -/
 #print axioms AuditFengWang.phi_half_neg
 #print axioms AuditFengWang.isArgLift_omega
 #print axioms AuditFengWang.omega_violates_4_4
+#print axioms AuditFengWang.completedRiemannZeta_eq_phi
+#print axioms AuditFengWang.completedRiemannZeta_line
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

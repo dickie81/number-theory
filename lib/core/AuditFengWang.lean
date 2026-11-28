@@ -410,4 +410,113 @@ theorem omega_violates_4_4 {T₁ : ℝ} (hT₁ : T₁ ∈ Ioc 0 26) : ¬ (|omega
   refine eq_4_4_false hT₁ hω' ⟨?_, h⟩
   rw [h0]; simp [Real.pi_pos]
 
+/-! ## The true steps: Riemann's split `Λ(s) = ϕ(s) + ϕ(1 − s)` and `Λ = 2 Re ϕ` on the line -/
+
+/-- `θ − 1` on `(1, ∞)`, zero elsewhere. -/
+def tail (t : ℝ) : ℂ := (Ioi (1 : ℝ)).indicator (fun t => ((evenKernel 0 t - 1 : ℝ) : ℂ)) t
+
+lemma f_modif_eq {t : ℝ} (ht : 0 < t) :
+    (hurwitzEvenFEPair 0).f_modif t = tail t + (t : ℂ) ^ (-(1 / 2 : ℂ)) • tail t⁻¹ := by
+  rcases lt_trichotomy 1 t with h | rfl | h
+  · have h' : t⁻¹ ∉ Ioi (1 : ℝ) := notMem_Ioi.2 (inv_le_one_of_one_le₀ h.le)
+    simp only [WeakFEPair.f_modif, Pi.add_apply, tail, indicator_of_mem (mem_Ioi.2 h),
+      indicator_of_notMem (notMem_Ioo_of_ge h.le), indicator_of_notMem h', hurwitzEvenFEPair,
+      Function.comp_apply, ite_true]
+    simp
+  · simp [WeakFEPair.f_modif, tail]
+  · have h1 : t ∉ Ioi (1 : ℝ) := notMem_Ioi.2 h.le
+    have h2 : t⁻¹ ∈ Ioi (1 : ℝ) := mem_Ioi.2 ((one_lt_inv₀ ht).2 h)
+    simp only [WeakFEPair.f_modif, Pi.add_apply, tail, indicator_of_notMem h1,
+      indicator_of_mem (mem_Ioo.2 ⟨ht, h⟩), indicator_of_mem h2, hurwitzEvenFEPair,
+      Function.comp_apply, ite_true, zero_add]
+    have hfe := evenKernel_functional_equation 0 t
+    rw [← evenKernel_eq_cosKernel_of_zero, one_div t] at hfe
+    have hc : (t : ℂ) ^ (-(1 / 2 : ℂ)) = ((t ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) := by
+      rw [Complex.ofReal_cpow ht.le]; push_cast; ring_nf
+    have hr : t ^ (-(1 / 2 : ℝ)) = 1 / t ^ (1 / 2 : ℝ) := by rw [Real.rpow_neg ht.le, inv_eq_one_div]
+    rw [hc, hfe, ← hr]
+    simp only [smul_eq_mul, mul_one]
+    push_cast
+    ring
+
+/-- `mellin tail (s/2) = 2 J(s)`. -/
+lemma mellin_tail (s : ℂ) : mellin tail (s / 2) = 2 * J s := by
+  unfold mellin J
+  rw [← integral_const_mul]
+  have e : ∀ t ∈ Ioi (0 : ℝ), (t : ℂ) ^ (s / 2 - 1) • tail t
+      = (Ioi (1 : ℝ)).indicator (fun x => 2 * ((psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1))) t := by
+    intro t _
+    by_cases h : t ∈ Ioi (1 : ℝ)
+    · simp only [tail, indicator_of_mem h, smul_eq_mul, psi]
+      push_cast; ring
+    · simp [tail, indicator_of_notMem h]
+  rw [setIntegral_congr_fun measurableSet_Ioi e, setIntegral_indicator measurableSet_Ioi,
+    inter_eq_right.2 (Ioi_subset_Ioi zero_le_one)]
+
+lemma mellinConvergent_tail (s : ℂ) : MellinConvergent tail s := by
+  have hF : MellinConvergent (hurwitzEvenFEPair 0).f_modif s :=
+    ((hurwitzEvenFEPair 0).isStrongFEPair_toStrongFEPair.hasMellin s).1
+  unfold MellinConvergent at hF ⊢
+  have h2 : IntegrableOn ((Ioi (1 : ℝ)).indicator fun t => (t : ℂ) ^ (s - 1) • (hurwitzEvenFEPair 0).f_modif t)
+      (Ioi 0) := hF.indicator measurableSet_Ioi
+  refine h2.congr_fun (fun t ht => ?_) measurableSet_Ioi
+  by_cases h : t ∈ Ioi (1 : ℝ)
+  · have h' : t⁻¹ ∉ Ioi (1 : ℝ) := notMem_Ioi.2 (inv_le_one_of_one_le₀ (le_of_lt h))
+    rw [indicator_of_mem h, f_modif_eq (mem_Ioi.1 ht)]
+    simp [tail, h']
+  · rw [indicator_of_notMem h]; simp [tail, indicator_of_notMem h]
+
+/-- **Riemann's split (the paper's (4.2)/(3.5)), true:** `Λ(s) = ϕ(s) + ϕ(1 − s)` for Mathlib's completed
+zeta `Λ(s) = π^{−s/2}Γ(s/2)ζ(s)`. -/
+theorem completedRiemannZeta_eq_phi (s : ℂ) : completedRiemannZeta s = phi s + phi (1 - s) := by
+  have hG := mellinConvergent_tail (s / 2)
+  have hF : MellinConvergent (hurwitzEvenFEPair 0).f_modif (s / 2) :=
+    ((hurwitzEvenFEPair 0).isStrongFEPair_toStrongFEPair.hasMellin (s / 2)).1
+  set H : ℝ → ℂ := fun t => (t : ℂ) ^ (-(1 / 2 : ℂ)) • tail t⁻¹ with hH
+  have hHc : MellinConvergent H (s / 2) := by
+    refine (hF.sub hG).congr_fun (fun t (ht : 0 < t) => ?_) measurableSet_Ioi
+    simp only [Pi.sub_apply, hH, f_modif_eq ht, smul_add, add_sub_cancel_left]
+  have e : mellin (hurwitzEvenFEPair 0).f_modif (s / 2) = mellin (fun t => tail t + H t) (s / 2) :=
+    setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) => by rw [f_modif_eq ht]
+  have hadd : mellin (fun t => tail t + H t) (s / 2) = mellin tail (s / 2) + mellin H (s / 2) := by
+    unfold mellin
+    simp_rw [smul_add]
+    exact integral_add hG hHc
+  have hH2 : mellin H (s / 2) = 2 * J (1 - s) := by
+    rw [hH, mellin_cpow_smul, mellin_comp_inv, ← mellin_tail]
+    congr 1; ring
+  have h0 : completedRiemannZeta₀ s = J s + J (1 - s) := by
+    show (hurwitzEvenFEPair 0).Λ₀ (s / 2) / 2 = _
+    unfold WeakFEPair.Λ₀
+    rw [e, hadd, mellin_tail, hH2]
+    ring
+  rw [completedRiemannZeta_eq, h0, phi, phi]
+  ring
+
+/-- `J(s̄) = conj J(s)`. -/
+lemma J_conj (s : ℂ) : J (starRingEnd ℂ s) = starRingEnd ℂ (J s) := by
+  unfold J
+  rw [← integral_conj]
+  refine setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
+  have hx0 : 0 < x := by linarith [mem_Ioi.1 hx]
+  rw [integrand_eq hx0, integrand_eq hx0, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, map_mul,
+    Complex.conj_ofReal, map_sub, map_div₀, map_one, map_ofNat]
+
+/-- `ϕ(s̄) = conj ϕ(s)`. -/
+lemma phi_conj (s : ℂ) : phi (starRingEnd ℂ s) = starRingEnd ℂ (phi s) := by
+  rw [phi, phi, J_conj, map_add, map_div₀, map_neg, map_one]
+
+/-- **On the critical line `Λ(1/2 + it) = 2 Re ϕ(1/2 + it)`** (the paper's (4.3)/(3.6), true). So the
+principal-argument content of (4.4) — `ϕ` lies on the same side of the imaginary axis as the real number
+`Λ` — holds trivially and says nothing about zeros. -/
+theorem completedRiemannZeta_line (t : ℝ) :
+    completedRiemannZeta ((1 / 2 : ℂ) + t * I) = 2 * ((phi ((1 / 2 : ℂ) + t * I)).re : ℂ) := by
+  set s : ℂ := (1 / 2 : ℂ) + t * I
+  have hs : 1 - s = starRingEnd ℂ s := by
+    apply Complex.ext <;> norm_num [s]
+  have hphi : phi (1 - s) = starRingEnd ℂ (phi s) := by
+    rw [hs, phi_conj]
+  rw [completedRiemannZeta_eq_phi, hphi, Complex.add_conj]
+  push_cast; ring
+
 end AuditFengWang

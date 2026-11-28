@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2733 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2735 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 319 | 1445 |
+| `lib/core` | 319 | 1447 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -54,6 +54,8 @@ note of `formalisations/` that names it, if one does.
 - `AuditFengWang.phi_half_neg`: `ϕ(1/2) < 0`
 - `AuditFengWang.isArgLift_omega`: `omega` is a continuous argument of `ϕ(1/2 + it)` on `[0, 26]`, with `ω(0) = −π`
 - `AuditFengWang.omega_violates_4_4`: Unconditional, non-vacuous refutation of (4.4)
+- `AuditFengWang.completedRiemannZeta_eq_phi`: Riemann's split (the paper's (4.2)/(3.5)), true
+- `AuditFengWang.completedRiemannZeta_line`: On the critical line `Λ(1/2 + it) = 2 Re ϕ(1/2 + it)`
 
 #### `BallBalance`: The balance identity at a constant weight, and the ball's Gram entries
 
