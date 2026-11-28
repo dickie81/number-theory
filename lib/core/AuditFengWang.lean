@@ -126,7 +126,7 @@ lemma im_integrand {x : ℝ} (hx : 0 < x) (t : ℝ) :
     ((psi x : ℂ) * (x : ℂ) ^ (((1 / 2 : ℂ) + t * I) / 2 - 1)).im
       = psi x * (Real.exp (Real.log x * (-3 / 4)) * Real.sin (Real.log x * (t / 2))) := by
   rw [integrand_eq hx, Complex.im_ofReal_mul, Complex.exp_im]
-  congr 3 <;> simp <;> first | ring1 | (ring_nf <;> simp) | simp
+  congr 3 <;> simp; ring_nf; simp
 
 lemma norm_integrand_le {x : ℝ} (hx : 1 ≤ x) (s : ℂ) (hs : s.re = 1 / 2) :
     ‖(psi x : ℂ) * (x : ℂ) ^ (s / 2 - 1)‖ ≤ 3 / 2 * Real.exp (-π * x) := by
@@ -134,7 +134,7 @@ lemma norm_integrand_le {x : ℝ} (hx : 1 ≤ x) (s : ℂ) (hs : s.re = 1 / 2) :
   rw [integrand_eq hx0, norm_mul, Complex.norm_exp, Complex.norm_real, Real.norm_eq_abs]
   obtain ⟨h0, h1⟩ := psi_bounds hx
   have hre : ((Real.log x : ℂ) * (s / 2 - 1)).re = Real.log x * (-3 / 4) := by
-    simp [hs] <;> first | ring1 | (ring_nf <;> simp) | simp
+    simp [hs]; ring_nf; simp
   have hlog : 0 ≤ Real.log x := Real.log_nonneg hx
   have he : Real.exp (Real.log x * (-3 / 4)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
   rw [hre, abs_of_nonneg h0]
@@ -282,5 +282,48 @@ theorem im_phi_pos {t : ℝ} (ht0 : 0 < t) (ht : t ≤ 26) : 0 < (phi ((1 / 2 : 
       rw [le_div_iff₀ hden]; nlinarith
     have := neg_abs_le K
     linarith
+
+/-! ## The break: (4.4) is false -/
+
+/-- `ω` is a continuous argument of `t ↦ ϕ(1/2 + it)` on `[0, T]` (the paper's `ω(t) = arg ϕ(1/2 + it)`). -/
+def IsArgLift (ω : ℝ → ℝ) (T : ℝ) : Prop :=
+  ContinuousOn ω (Icc 0 T) ∧
+    ∀ t ∈ Icc 0 T, phi ((1 / 2 : ℂ) + t * I) = ‖phi ((1 / 2 : ℂ) + t * I)‖ * Complex.exp (ω t * I)
+
+lemma sin_pos_of_lift {ω : ℝ → ℝ} {T : ℝ} (hω : IsArgLift ω T) (hT : T ≤ 26) :
+    ∀ t ∈ Ioc 0 T, 0 < Real.sin (ω t) := by
+  intro t ht
+  have hpos := im_phi_pos ht.1 (ht.2.trans hT)
+  have he := congrArg Complex.im (hω.2 t ⟨ht.1.le, ht.2⟩)
+  rw [Complex.im_ofReal_mul, Complex.exp_im] at he
+  have hre : ((ω t : ℂ) * I).re = 0 := by simp
+  have him : ((ω t : ℂ) * I).im = ω t := by simp
+  rw [hre, him, Real.exp_zero, one_mul] at he
+  rw [he] at hpos
+  exact pos_of_mul_pos_right hpos (norm_nonneg _)
+
+/-- **The continuous argument `ω` is trapped in `(−2π, −π)`** on `(0, T]`, `T ≤ 26`, once
+`ω(0) ∈ (−3π/2, −π/2)` (the paper's (4.7)). -/
+theorem omega_trapped {ω : ℝ → ℝ} {T : ℝ} (hT : T ≤ 26) (hω : IsArgLift ω T)
+    (h47 : ω 0 ∈ Ioo (-(3 * π / 2)) (-(π / 2))) : ∀ t ∈ Ioc 0 T, ω t ∈ Ioo (-(2 * π)) (-π) :=
+  lift_trapped hω.1 (sin_pos_of_lift hω hT) h47
+
+/-- **The paper's (4.9) is false**: for every `T₁ ∈ (0, 26]` (in particular every `T₁ ∈ (t₂, t₃)`,
+`t₃ = 25.01…`), a continuous argument with `ω(0) ∈ (−3π/2, −π/2)` (their (4.7)) has
+`ω(T₁) ∉ (π/2, 3π/2)`. -/
+theorem not_eq_4_9 {ω : ℝ → ℝ} {T₁ : ℝ} (hT₁ : T₁ ∈ Ioc 0 26) (hω : IsArgLift ω T₁)
+    (h47 : ω 0 ∈ Ioo (-(3 * π / 2)) (-(π / 2))) : ¬ (π / 2 < ω T₁ ∧ ω T₁ < 3 * π / 2) := by
+  rintro ⟨h, -⟩
+  have := (omega_trapped hT₁.2 hω h47 T₁ ⟨hT₁.1, le_rfl⟩).2
+  linarith [Real.pi_pos]
+
+/-- **(4.4) is false.** The paper's inequality (4.4), `|ω(T) − (θ(T) + arg ζ(1/2 + iT))| < π/2`, evaluated
+with its own values `θ(0) + arg ζ(1/2) = −π` (4.6) and `θ(T₁) + arg ζ(1/2 + iT₁) = π` (4.8), cannot hold at
+both `T = 0` and `T = T₁`, for any continuous argument `ω` of `ϕ(1/2 + it)` and any `T₁ ∈ (0, 26]`. -/
+theorem eq_4_4_false {ω : ℝ → ℝ} {T₁ : ℝ} (hT₁ : T₁ ∈ Ioc 0 26) (hω : IsArgLift ω T₁) :
+    ¬ (|ω 0 - (-π)| < π / 2 ∧ |ω T₁ - π| < π / 2) := by
+  rintro ⟨h0, h1⟩
+  rw [abs_lt] at h0 h1
+  exact not_eq_4_9 hT₁ hω ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
 
 end AuditFengWang
