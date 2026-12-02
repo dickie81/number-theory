@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2722 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2746 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 318 | 1434 |
+| `lib/core` | 319 | 1458 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1499,6 +1499,33 @@ note of `formalisations/` that names it, if one does.
 - `PadicUnits.exists_binomial_approx`: Binomial approximation ([note](../formalisations/alpoge-rh.md))
 - `PadicUnits.exists_diagonal_congr`: Jordan splitting, matrix form ([note](../formalisations/alpoge-rh.md))
 - `PadicUnits.gram_window`: The Gram-window lemma ([note](../formalisations/alpoge-rh.md))
+
+#### `PaleyGap`: The Paley graph: its eigenvalues are Gauss sums, and its spectral gap is `|g| = √p`
+
+- `PaleyGap.mem_squares`: The nonzero squares ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.paley_adj`: The adjacency of the Paley graph ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.chi_corr`: The autocorrelation of `χ` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.two_smul_adjMatrix`: `2A = J − I + Q` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.jacobsthal_mul_self`: `Q² = pI − J` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gauss_sq`: `g² = p` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gauss_eq_sqrt`: `g = ±√p` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.isRegular`: The Paley graph is `(p − 1)/2`-regular ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.adj_apply`: The adjacency operator, pointwise ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.adj_charVec`: The characters are eigenvectors of `A` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_eq`: `L = (p − 1)/2 − A` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_const`: `L` kills the constants ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.norm_jac`: `‖Qf‖ = √p‖f‖` on mean-zero `f` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.re_inner_adj_le`: The spectral gap, upper side ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.neg_le_re_inner_adj`: The spectral gap, lower side ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.norm_adj_le`: The norm bound ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gap_pos`: The mass gap `Δ = (p − √p)/2` is positive ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.re_inner_lap_ge`: The mass gap ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_eq_zero_iff`: The kernel of `L` is the constants ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.connected`: The Paley graph is connected ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.eig_of_ne_zero`: The eigenvalues off `0` are `(−1 ± √p)/2` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.card_eig`: Each nontrivial eigenvalue has multiplicity `(p − 1)/2` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.inner_charVec`: The characters are orthogonal ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.spectrum_adjMatrix`: The spectrum of the Paley graph ([note](../formalisations/paley-spectral-gap.md))
 
 #### `ParityCert`: Weil positivity in both parity sectors, as far as the relaxation reaches
 
