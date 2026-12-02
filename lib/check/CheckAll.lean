@@ -396,6 +396,7 @@ import ModKronecker
 import ModMasser
 import ModLaxPhillips
 import ModWavePackets
+import PaleyGap
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1925,7 +1926,7 @@ densities of sums of two and four squares; Hasse's bound for the curves `y² = x
 Eisenstein integer, and for every elliptic curve over a finite field of odd characteristic, by Manin's proof, with the
 Riemann hypothesis for it in every degree from the lattice of Manin's twist; Bohr's torus; Landau's theorem for
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
-twin-form rates at `11/12`. -/
+twin-form rates at `11/12`; the Paley graph's eigenvalues `(−1 ± g)/2` and its spectral gap, from the Gauss sum `g`. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2263,6 +2264,30 @@ twin-form rates at `11/12`. -/
 #print axioms FermatCubicCount.card_proj_eq
 #print axioms FermatCubicCount.card_proj_eq_of_mod_three_ne_one
 #print axioms FermatCubicCount.abs_sub_le
+#print axioms PaleyGap.mem_squares
+#print axioms PaleyGap.paley_adj
+#print axioms PaleyGap.chi_corr
+#print axioms PaleyGap.two_smul_adjMatrix
+#print axioms PaleyGap.jacobsthal_mul_self
+#print axioms PaleyGap.adj_apply
+#print axioms PaleyGap.adj_charVec
+#print axioms PaleyGap.gauss_sq
+#print axioms PaleyGap.gauss_eq_sqrt
+#print axioms PaleyGap.eig_of_ne_zero
+#print axioms PaleyGap.card_eig
+#print axioms PaleyGap.inner_charVec
+#print axioms PaleyGap.spectrum_adjMatrix
+#print axioms PaleyGap.norm_jac
+#print axioms PaleyGap.re_inner_adj_le
+#print axioms PaleyGap.neg_le_re_inner_adj
+#print axioms PaleyGap.norm_adj_le
+#print axioms PaleyGap.isRegular
+#print axioms PaleyGap.lap_eq
+#print axioms PaleyGap.lap_const
+#print axioms PaleyGap.re_inner_lap_ge
+#print axioms PaleyGap.gap_pos
+#print axioms PaleyGap.lap_eq_zero_iff
+#print axioms PaleyGap.connected
 #print axioms FourSquareTeeth.r4_two_pow_mul
 #print axioms FourSquareTeeth.r4_pow_mul
 #print axioms FourSquareTeeth.lseries_r4
