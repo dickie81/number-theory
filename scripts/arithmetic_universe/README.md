@@ -319,3 +319,22 @@ L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cus
 - the twisted base change BC(g) ⊗ ψ_K of a non-CM rank-1 newform on Γ₀(d²) with inner twist by χ₋d.
 
 The number of photons equals half the dimension of g's orbit: 1 for 1849.2.a.g (dimension 2) and 2 for 4489.2.a.e (dimension 4). These counts, 1 and 2, agree with my recollection of the cuspidal cohomology dimensions in Finis–Grunewald–Tirao, which I have not re-checked.
+
+## Is light chaotic? Level statistics (`gap/levels.py`)
+
+**The question.** Take one symmetry class of photon modes: PGL-even, μ > 0. Do neighbouring eigenvalues repel each other?
+- **GOE (they repel).** This is the generic answer for a chaotic system with a real operator. The curl *d on real 1-forms is one, and the geodesic flow on every one of these universes is chaotic.
+- **Poisson (they do not).** For scalar fields on arithmetic surfaces and on arithmetic 3D tetrahedra, the spacings come out Poisson-like instead (Bogomolny–Georgeot–Giannoni–Schmit, "Arithmetical chaos", Phys. Rep. 291 (1997); Aurich–Marklof, Physica D 92 (1996); cited from memory, not re-checked). The proposed mechanism is the length spectrum. Lengths of closed geodesics are logarithms of algebraic integers, so they come with exponentially growing multiplicities, and these wash out the correlations that cause level repulsion.
+
+For light the trace formula weights each closed geodesic by its holonomy, so the relevant spectrum is of complex lengths. In a Bianchi group these are logarithms of algebraic integers in quadratic extensions of K, and they too have exponentially growing multiplicities. The arithmetic argument therefore carries over, but nobody (to my knowledge) has tested it for a vector field.
+
+**Pre-registered test, committed before the run.** ℚ(√−19), PGL-even, every photon level in 4.5 ≤ μ ≤ 15. The Weyl law predicts about 70 levels.
+- **Prediction: Poisson.** The mean gap ratio ⟨r̃⟩ = ⟨min(sₙ, sₙ₊₁)/max(sₙ, sₙ₊₁)⟩ needs no unfolding. It should lie within 2σ of the Poisson value 0.386 and at least 2.5σ from the GOE value 0.531. The σ values come from simulated spectra of the same size, about 0.037 for 70 levels.
+- **What counts as failure.** ⟨r̃⟩ within 2σ of GOE.
+- **Completeness check, not part of the prediction.** A smooth fit Aμ³ + Bμ + C to the counting function should give A within 15% of the Weyl coefficient vol/(6π²) = 0.02240. Missing levels would show up as a low A.
+- **Method.**
+  - Scan s₁, s₂, s₃ at step 0.01, in two segments: R = 13 for μ ≤ 9.55 and R = 17 for μ ≥ 9.45. Both use Ys = [0.27, 0.34].
+  - Resolve every dip on a grid of step 0.0025 and polish each zero by a V-fit.
+  - Re-check every level in a second setup.
+  - A pair closer than about 0.003 in μ could merge. That is about 3% of Poisson spacings at the top of the range. The s₂ column flags it.
+- **Self-test.** On synthetic 70-level spectra the script gives ⟨r̃⟩ = 0.399 for a Poisson one, 0.3σ from Poisson, and 0.525 for a GOE one, 0.2σ from GOE.

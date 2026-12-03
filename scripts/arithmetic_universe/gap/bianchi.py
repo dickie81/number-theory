@@ -125,19 +125,22 @@ class Setup:
         self.ymin = min(d[0].min() / self.kap.min() for d in self.data)
 
 
-def photon_V(S, mu):
+def photon_V(S, mu, bes=None):
     """Modes scaled by mu, (mu K, -X K', i X K): column scaling cancels in V / sc, and mu = 0 is allowed, where each mode
-    is d(-i y K_1(2 pi |k| y) e(<k, z>)) with a harmonic potential, so solutions at mu = 0 are harmonic cusp 1-forms."""
+    is d(-i y K_1(2 pi |k| y) e(<k, z>)) with a harmonic potential, so solutions at mu = 0 are harmonic cusp 1-forms.
+    bes: optional precomputed (Kp, dKp, KY, dKY) per height (levels.py batches the Bessel integrals over mu)."""
     rows, diag = [], []
-    for Y, (X, Eph, J, _) in zip(S.Ys, S.data):
-        Kp, dKp = Kq(mu, X.ravel()); Kp = Kp.reshape(X.shape); dKp = dKp.reshape(X.shape)
+    for i, (Y, (X, Eph, J, _)) in enumerate(zip(S.Ys, S.data)):
+        XY = S.kap * Y
+        if bes is None: Kp, dKp = Kq(mu, X.ravel()); KY, dKY = Kq(mu, XY)
+        else: Kp, dKp, KY, dKY = bes[i]
+        Kp = Kp.reshape(X.shape); dKp = dKp.reshape(X.shape)
         B = Eph * (mu * Kp); A = Eph * (-X * dKp); C = Eph * (1j * X * Kp)
         hor = B[:, :, None] * S.tk[None] + A[:, :, None] * S.kh[None]
         Phi = np.concatenate([hor, C[:, :, None]], 2)
         G = np.einsum("mji,mlj->mli", J, Phi)                                                    # pulled back to P
         Wt = (S.P * S.tk[:, 0]).T @ G[:, :, 0] + (S.P * S.tk[:, 1]).T @ G[:, :, 1]
         Wv = S.P.T @ G[:, :, 2]
-        XY = S.kap * Y; KY, dKY = Kq(mu, XY)
         rows += [np.diag(mu * KY) - Wt, np.diag(1j * XY * KY) - Wv]; diag += [np.abs(mu * KY), np.abs(XY * KY), np.abs(XY * dKY)]
     sc = np.max(diag, axis=0)
     return np.vstack(rows) / sc, sc
