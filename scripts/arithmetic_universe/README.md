@@ -356,3 +356,52 @@ For light the trace formula weights each closed geodesic by its holonomy, so the
   - Re-check every level in a second setup.
   - A pair closer than about 0.003 in μ could merge. That is about 3% of Poisson spacings at the top of the range. The s₂ column flags it.
 - **Self-test.** On synthetic 70-level spectra the script gives ⟨r̃⟩ = 0.399 for a Poisson one, 0.3σ from Poisson, and 0.525 for a GOE one, 0.2σ from GOE.
+
+## Two 217s
+
+### ℚ(√−217): eight cusps
+- **Shape.** The class group is C₂ × C₄. I computed h = 8 from reduced forms, and LMFDB agrees. So the universe has eight cusps.
+- **Size.** vol PSL(2, O)\H³ = 941.63, and the PGL volume is 470.82. That is 61 times ℚ(√−67).
+- **No photon solve.** `bianchi.py` expands at one cusp. Eight cusps at this volume put Hejhal's method far beyond a dense solver.
+- **The gap, guessed rather than predicted.**
+  - The two failed laws would give 0.65 (volume) and 0.64 (cusp).
+  - Weyl count 1 is reached at μ = 0.50, and at d = 67 the first mode arrived at Weyl count 0.86.
+  - So μ₁ ≲ 0.5 is a guess, not a registered prediction.
+- **Massless light exists.** 217 is not among the 14 gapped fields.
+  - LMFDB (`bmf_dims`) gives dimension 14 for the weight-2, level-one cusp forms for GL₂ over this field.
+  - Its form and curve tables list no rational newform and no elliptic curve with good reduction everywhere. These queries were made through the API before LMFDB started serving a captcha.
+  - So, as at d = 67, the massless photons come in Galois multiplets. Whether they are again all PGL-odd is open.
+- **The cusps ring with eight L-functions.** The 8 × 8 scalar scattering matrix splits by the class-group characters ψ, and each channel rings with the zeros of L(s, ψ). This is the standard theory of Eisenstein series for Bianchi groups (Elstrodt–Grunewald–Mennicke), cited from memory. The channels:
+  - ψ = 1: ζ_K = ζ · L(χ₋₈₆₈);
+  - the three other genus characters: L(χ₋₄)L(χ₂₁₇), L(χ₋₇)L(χ₁₂₄) and L(χ₋₃₁)L(χ₂₈);
+  - the four characters of order 4: two Hecke L-functions of K (ψ and ψ̄ share one), the L-functions of weight-1 dihedral forms of level 868.
+
+  The GRH this repo treats as proven covers ζ and Dirichlet L-functions. It makes 4 of the 8 channels isochronous, with decay 3/2. The other 4 need GRH for class-group characters. So ℚ(√−217) is the first universe here whose scalar ring-down goes beyond the proven GRH. For class number one, ζ_K alone covers the scalar field.
+
+### A 217-dimensional universe (`highdim/ii_n1.py`)
+**It exists canonically.** 217 ≡ 1 mod 8, so the even unimodular Lorentzian lattice II₂₁₇,₁ = E₈²⁷ ⊕ U exists, and the universe is PO(II₂₁₇,₁)\H²¹⁷.
+
+**Volume.** Prasad's formula, with every local factor trivial, gives
+
+  vol = ζ(m)/2^(m−1) · ∏_{i<m} |B₂ᵢ|/(4i), with m = (n + 1)/2 = 109.
+- It reproduces exactly the known 9-dimensional value ζ(5)/22,295,347,200 (the Coxeter simplex [3^{6,2,1}]).
+- For n = 17 it gives ζ(9)·691·3617/(2³⁹·3¹⁰·5⁴·7²·11·13·17).
+- For n = 217 it gives 10^10347.9. The volume shrinks up to dimension 17 and then grows superexponentially.
+
+**Cusps.** They correspond to the even unimodular lattices of rank 216. By the mass formula there are at least 10^10229.3 of them. The formula reproduces the exact rank-24 mass and the rank-32 mass of 4.03·10⁷.
+
+**Light is massive, by geometry.**
+- On H^n the coclosed 1-forms have continuous spectrum from ((n − 3)/2)², so the photon gap is 107; scalars start at 108. Maxwell is conformal only in 3 + 1.
+- In three dimensions the gap was arithmetic. Here geometry sets it, and arithmetic fills the spectrum above it: Weyl's law gives of order 10^10497 photon modes below ω = 108 (order of magnitude only).
+- Light below the gap can only be harmonic 1-forms, which is cohomology again. Millson (Ann. Math. 1976, from memory) shows that groups of this kind have congruence subgroups with b₁ > 0. So some finite cover carries massless light. Whether the universe itself does is open.
+
+**Pure ζ at the cusps.** In the trivial channel, Langlands' constant term gives
+
+  C(s) = Γ(s)/Γ(s + 108) · ζ(s)ζ(s − 107)/(ζ(s + 1)ζ(s + 108)).
+
+The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,₁ is split) and the real rank-one c-function at ∞.
+- **Check.** The Eisenstein functional equation forces C(s)C(−s) to be constant. It is, to 41 digits, at four scattered complex points.
+- **The zeros ring the cusp twice.** The discriminant is 1, so no Dirichlet L-function appears, only the Riemann zeta function, twice: resonances at s = ρ − 1 and at s = ρ − 108. Both are confirmed as simple poles at the first three zeros.
+- **RH ⇔ isochrony.** RH holds if and only if the ring-down has exactly two decay rates, 108.5 and 215.5. These are in the units of the 3 + 1 stitch, where the scalar rate was 3/2 = 1 + 1/2.
+- **A trivial zero cancels a pole.** The trivial zero ζ(−106) = 0 cancels ζ's pole at s = 1. So the only residual mode is the constant, and C(s) vanishes at s = 3, 5, …, 105.
+- **The other channels (my reading, not computed).** The scattering matrix is as large as the number of cusps. Its other channels should ring with the L-functions of level-one automorphic forms on O(216).
