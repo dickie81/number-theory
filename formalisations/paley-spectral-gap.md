@@ -97,5 +97,6 @@ No paper here uses these results; they are formalised for their own sake.
 ## What is not here
 
 Prime powers `q`; Gauss's sign `g = +√p`; the strongly regular parameters as such (they follow from
-`A² = (p − 1)/4·(J + I) − A`, which is not stated); and the comparison with the Ramanujan bound `2√(d − 1)`,
-`d = (p − 1)/2`, which `(√p + 1)/2` meets for every `p ≥ 5` but which is not formalised.
+`A² = (p − 1)/4·(J + I) − A`, which is not stated). The comparison with the Ramanujan bound `2√(d − 1)`,
+`d = (p − 1)/2`, which `(√p + 1)/2` meets for every `p ≥ 5`, is `PaleyRH.paley_isRamanujan`, and with it the Riemann
+hypothesis for the graph's Ihara zeta function: see [ihara-rh.md](ihara-rh.md).

@@ -397,6 +397,8 @@ import ModMasser
 import ModLaxPhillips
 import ModWavePackets
 import PaleyGap
+import IharaZeta
+import PaleyRH
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1926,7 +1928,9 @@ densities of sums of two and four squares; Hasse's bound for the curves `y² = x
 Eisenstein integer, and for every elliptic curve over a finite field of odd characteristic, by Manin's proof, with the
 Riemann hypothesis for it in every degree from the lattice of Manin's twist; Bohr's torus; Landau's theorem for
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
-twin-form rates at `11/12`; the Paley graph's eigenvalues `(−1 ± g)/2` and its spectral gap, from the Gauss sum `g`. -/
+twin-form rates at `11/12`; the Paley graph's eigenvalues `(−1 ± g)/2` and its spectral gap, from the Gauss sum `g`;
+the Ihara–Bass formula for the Ihara zeta function of a graph, whose Riemann hypothesis for a regular graph is the
+Ramanujan bound, and so holds for the Paley graph. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2288,6 +2292,19 @@ twin-form rates at `11/12`; the Paley graph's eigenvalues `(−1 ± g)/2` and it
 #print axioms PaleyGap.gap_pos
 #print axioms PaleyGap.lap_eq_zero_iff
 #print axioms PaleyGap.connected
+#print axioms IharaZeta.det_smul_sub_mul_comm
+#print axioms IharaZeta.ihara_bass_mul
+#print axioms IharaZeta.ihara_bass
+#print axioms IharaZeta.ihara_bass_regular
+#print axioms IharaZeta.roots_norm_eq_iff
+#print axioms IharaZeta.zetaInv_eq_zero_iff
+#print axioms IharaZeta.norm_eq_of_isRamanujan
+#print axioms IharaZeta.satisfiesRH_iff_isRamanujan
+#print axioms IharaZeta.isRamanujan_iff_roots
+#print axioms PaleyRH.sqrt_add_one_le
+#print axioms PaleyRH.paley_isRamanujan
+#print axioms PaleyRH.paley_satisfiesRH
+#print axioms PaleyRH.paley_zeros
 #print axioms FourSquareTeeth.r4_two_pow_mul
 #print axioms FourSquareTeeth.r4_pow_mul
 #print axioms FourSquareTeeth.lseries_r4

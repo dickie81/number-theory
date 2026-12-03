@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2746 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2759 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 319 | 1458 |
+| `lib/core` | 321 | 1471 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1049,6 +1049,18 @@ note of `formalisations/` that names it, if one does.
 - `HwSatPf.hwSat`: `HwSat` ([note](../formalisations/alpoge-rh.md))
 - `HwSatPf.first_local_cloud`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
 
+#### `IharaZeta`: The Ihara zeta function of a graph: the Ihara–Bass formula, and its Riemann hypothesis is Ramanujan's bound
+
+- `IharaZeta.det_smul_sub_mul_comm`: The homogeneous Sylvester (Weinstein–Aronszajn) identity ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.ihara_bass_mul`: The Ihara–Bass formula, for every graph ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.ihara_bass`: The Ihara–Bass formula ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.roots_norm_eq_iff`: The roots of `1 − λu + qu²` lie on the circle `|u| = q^(−1/2)` if and only if `λ² ≤ 4q` ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.ihara_bass_regular`: The Ihara–Bass formula for a `(q + 1)`-regular graph ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.zetaInv_eq_zero_iff`: The zeros of `det(1 − uT)` off `u = ±1` ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.norm_eq_of_isRamanujan`: The nontrivial zeros of a Ramanujan graph's zeta lie on the circle ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.satisfiesRH_iff_isRamanujan`: The Ihara zeta function of a `(q + 1)`-regular graph, `q ≥ 1`, satisfies the Riemann hypothesis if and only if the graph is Ramanujan ([note](../formalisations/ihara-rh.md))
+- `IharaZeta.isRamanujan_iff_roots`: Ramanujan, root by root ([note](../formalisations/ihara-rh.md))
+
 #### `InertModel`: The inert local model: lattice tuples, local Weyl lattices and Hecke operators
 
 - `InertModel.finite_edges`: Finiteness of the edges ([note](../formalisations/alpoge-rh.md))
@@ -1526,6 +1538,13 @@ note of `formalisations/` that names it, if one does.
 - `PaleyGap.card_eig`: Each nontrivial eigenvalue has multiplicity `(p − 1)/2` ([note](../formalisations/paley-spectral-gap.md))
 - `PaleyGap.inner_charVec`: The characters are orthogonal ([note](../formalisations/paley-spectral-gap.md))
 - `PaleyGap.spectrum_adjMatrix`: The spectrum of the Paley graph ([note](../formalisations/paley-spectral-gap.md))
+
+#### `PaleyRH`: The Paley graph is Ramanujan: its Ihara zeta function satisfies the Riemann hypothesis
+
+- `PaleyRH.sqrt_add_one_le`: The Ramanujan inequality for the Paley graph ([note](../formalisations/ihara-rh.md))
+- `PaleyRH.paley_isRamanujan`: The Paley graph is Ramanujan ([note](../formalisations/ihara-rh.md))
+- `PaleyRH.paley_satisfiesRH`: The Ihara zeta function of the Paley graph satisfies the Riemann hypothesis ([note](../formalisations/ihara-rh.md))
+- `PaleyRH.paley_zeros`: The zeros of the Paley graph's zeta function ([note](../formalisations/ihara-rh.md))
 
 #### `ParityCert`: Weil positivity in both parity sectors, as far as the relaxation reaches
 
