@@ -167,7 +167,7 @@ The same run counts zero modes at μ = 0. The ℚ(√−43) pattern (a twisted b
 
 **What survives.** Neither one-parameter law holds as the universe grows. The first mode sinks below both: in Weyl units it falls from about 2 (d ≤ 19) to 1.45 (d = 43) and then 0.86 (d = 67).
 
-One untested reading: in a small universe the bottom of the spectrum is sparse and rigid, so μ₁ sits near a fixed Weyl count. In a large one, μ₁ is the lowest of many levels and its position is a fluctuation. If so, the gap's scatter is set by the level statistics, which the pre-registered test below measures.
+One untested reading: in a small universe the bottom of the spectrum is sparse and rigid, so μ₁ sits near a fixed Weyl count. In a large one, μ₁ is the lowest of many levels and its position is a fluctuation. If so, the gap's scatter is set by the level statistics, which the pre-registered test below measures. They came out Poisson.
 
 ### The photon's L-function (`photon_L.py`)
 
@@ -356,6 +356,29 @@ For light the trace formula weights each closed geodesic by its holonomy, so the
   - Re-check every level in a second setup.
   - A pair closer than about 0.003 in μ could merge. That is about 3% of Poisson spacings at the top of the range. The s₂ column flags it.
 - **Self-test.** On synthetic 70-level spectra the script gives ⟨r̃⟩ = 0.399 for a Poisson one, 0.3σ from Poisson, and 0.525 for a GOE one, 0.2σ from GOE.
+
+### Outcome: Poisson, as predicted
+
+- **The levels.** There are 66 PGL-even photon levels in 4.62 ≤ μ ≤ 14.94, listed in `gap/levels19p.txt`. Every one was re-checked in the second setup, where s₁ ≤ 3.6·10⁻⁵ (most are below 10⁻⁶).
+- **Merged pairs.** The s₂ column flagged six clusters with s₂ < 0.01. I fixed the rule before computing any statistic: zoom-scan each flagged cluster at step 0.0002 (`levels.py zoom`) and count the zeros of s₁. Three clusters split:
+  - a partner at 11.05532, a gap of 0.0018;
+  - a partner at 13.27859, a gap of 0.00055;
+  - a third level at 11.92987, inside the pair 11.9232/11.9325.
+
+  The other three are clean pairs, with gaps 0.0052, 0.0055 and 0.0035. The new levels pass the second-setup check (s₁ ≈ 3·10⁻⁷). The pre-registration expected about 3% of spacings to merge, and three of 65 did.
+- **The pre-registered statistic.** ⟨r̃⟩ = 0.369. Simulated 66-level spectra give 0.386 ± 0.040 for Poisson and 0.531 ± 0.038 for GOE. The measured value is **−0.4σ from Poisson and −4.3σ from GOE**, so the prediction passes on both counts.
+- **Completeness.** The fitted A = 0.02225, against the Weyl value 0.02240, a difference of 0.7%. Without the three zoom levels A was 9% low (0.02037), and ⟨r̃⟩ was 0.387 (+0.0σ from Poisson, −3.8σ from GOE). The verdict does not depend on them.
+- **Not registered.** These are secondary checks:
+  - 20% of unfolded spacings fall below 0.25 (Poisson 22%, GOE 5%);
+  - the Brody parameter is q = 0.13;
+  - the log-likelihood ratio GOE:Poisson is −20.5;
+  - the KS p-values are 0.16 against Poisson and 0.055 against GOE.
+
+**What it means.**
+- **Photons do not repel.** The rays of light in this universe are chaotic, yet neighbouring photon frequencies behave as if uncorrelated, as for a scalar field. I know of no earlier test of this for a vector field.
+- **The mechanism is arithmetic.** The Hecke operators commute with curl, so arithmetic adds an infinite family of symmetries. Every level carries its own Hecke eigenvalues (the Hecke tests above check this for single modes), and levels with different eigenvalues do not interact. In the trace formula, the same fact appears as the multiplicities of the complex lengths.
+- **It is not a superposition of hidden classes.** Merging k independent GOE classes would give a ⟨r̃⟩ between the GOE and Poisson values. But PGL(2, O₋₁₉) has no further symmetry: the discriminant is prime, so there are no genus characters, and the mirror flips μ → −μ. And no photon is a lift from ℚ (strong multiplicity one), so the spectrum is not a mixture of lifts and non-lifts either.
+- **For the gap.** In a Poisson spectrum the lowest level scatters by about one Weyl unit. That fits the drift of the Weyl count at μ₁ (about 2, then 1.45, then 0.86) and the failure of both one-parameter gap laws. A sharp law for μ₁ was never on offer; only a distribution is.
 
 ## Two 217s
 

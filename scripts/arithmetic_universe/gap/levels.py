@@ -3,6 +3,7 @@
 # for a chaotic system with a real operator (*d on real 1-forms)?
 #   python3 levels.py scan  K lo hi step R Y1 Y2 out.npy     three smallest s.v. on a mu grid (Bessel integrals batched)
 #   python3 levels.py find  K scan.npy R Y1 Y2 out.txt       resolve every dip on a fine grid, polish each zero, list levels
+#   python3 levels.py zoom  K lo hi step R Y1 Y2             every zero in a window (a pair the s2 column flags as merged)
 #   python3 levels.py check K levels.txt R Y1 Y2             s.v. at the listed levels in a second setup
 #   python3 levels.py stats levels.txt [vol]                 gap ratios, unfolded spacings, Poisson vs GOE
 import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,6 +71,13 @@ if __name__ == "__main__":
                 flag += "   <- s2 small: a second level close by?" if v[1] < 0.02 else ""
                 fo.write(f"{mu:.7f} {v[0]:.2e} {v[1]:.2e}{flag}\n")
         print(open(out).read(), f"time {time.time() - t0:.0f}s")
+    elif cmd == "zoom":                                                       # a flagged cluster: every V-zero of s1 in a window
+        K = sys.argv[2]; lo, hi, st, R, Y1, Y2 = map(float, sys.argv[3:9]); S = Setup(K, R, [Y1, Y2])
+        m = np.arange(lo, hi + st / 2, st); sv = svals(S, m)
+        for j in local_minima(sv[:, 0]):
+            print(f"{vzero(m[j - 1:j + 2], sv[j - 1:j + 2, 0]):.7f} {sv[j, 0]:.2e} {sv[j, 1]:.2e}"
+                  f"{'   <- not a clean zero' if sv[j, 0] > 0.75 * st else ''}")
+        print(f"# min s3 in the window {sv[:, 2].min():.2e} (small: a further level)  time {time.time() - t0:.0f}s")
     elif cmd == "check":
         K, f = sys.argv[2], sys.argv[3]; R, Y1, Y2 = map(float, sys.argv[4:7]); S = Setup(K, R, [Y1, Y2])
         mu = np.array([float(l.split()[0]) for l in open(f) if l.strip() and not l.startswith("#")]); sv = svals(S, mu)
