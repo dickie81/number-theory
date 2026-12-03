@@ -110,8 +110,8 @@ Scalars have no handedness. A scalar eigenform is either mirror-symmetric (a lif
 - **The dz constant terms die.** The photon spectrum is then discrete in every Bianchi PGL universe.
 - **The gap becomes a cohomology question.** Light is gapped iff there are no L² harmonic 1-forms, that is, no cuspidal cohomology invariant under PGL.
 - **Fourteen universes are gapped.** The cuspidal cohomology of PSL(2, O_d) vanishes for exactly 14 fields, d ∈ {1, 2, 3, 5, 6, 7, 11, 15, 19, 23, 31, 39, 47, 71} (Krämer; Vogtmann). So all 14 of these PGL universes have gapped light.
-- **The zero modes outside the list.** For other d the PSL universe has harmonic photon zero modes. These are weight-2 level-one Bianchi forms: mostly lifts, rarely genuine (Rahm–Şengün, LMS J. Comput. Math. 16 (2013)), and tied to elliptic curves or abelian varieties with good reduction everywhere. An example is ℚ(√−259), whose unique level-one weight-2 newform is attached to such curves.
-- **Not checked here:** whether such zero modes survive in the PGL quotient.
+- **The zero modes outside the list.** For other d the PSL universe has harmonic photon zero modes. These are weight-2 level-one Bianchi forms: mostly lifts, rarely genuine (Rahm–Şengün, LMS J. Comput. Math. 16 (2013)), and tied to elliptic curves or abelian varieties with good reduction everywhere. An example is ℚ(√−259), whose level-one weight-2 newforms (a mirror pair) are attached to such curves.
+- **Whether they survive in the PGL quotient** depends on the form. For ℚ(√−259) they do; see [Massless light](#massless-light-the-ℚ259-universe-zero_modee259py) below.
 
 Photon gaps in the five Euclidean PGL universes (`bianchi.py scan Kp …`, where the suffix p adds the PGL rotation). Each value was refined in two setups that agree to all quoted digits. The first mode of each universe passes the Hecke tests in `hecke2.py`, as do the second modes for d = 7. Every mode tested is a Hecke eigenform and is not Galois-invariant.
 
@@ -154,3 +154,68 @@ Checks on Picard, with a(n) built from Hecke eigenvalues for n ≤ 200:
 - **Mirror antisymmetry.** T(σ₁, σ₂, σ₃) = −T(1, 2, 3) to 10⁻¹⁶.
 - **No extra vanishing.** All 110 parity-allowed couplings are nonzero, with |T| from 0.0033 to 1.0. This fits the archimedean triple-product root number for even triples, i¹² = +1.
 - **The strongest vertex** is the lowest triad (8.64, 9.20, 9.86), with T = 0.996 and V = 27.6.
+
+## Two further digs
+
+### Massless light: the ℚ(√−259) universe (`zero_mode/e259.py`)
+
+Outside the fourteen gapped fields light can have a zero mode: a harmonic 1-form (curl eigenvalue μ = 0), which is a weight-2 level-one Bianchi cusp form. For ℚ(√−259) these zero modes are elliptic curves.
+
+**LMFDB data** (looked up, not recomputed):
+- **Newforms.** Two level-one weight-2 newforms, 2.0.259.1-1.1-a and -b. Both have sign −1, are twists of base change, and are not CM.
+- **Curves.** Four elliptic curves with good reduction everywhere: 1.1-a1, a2, b1, b2. All have rank 1 and are ℚ-curves, with j = 4096 for a1 and b1 and j = 3376³ for a2 and b2.
+
+**What `e259.py` checks**, in exact arithmetic over O_K with a = (1 + √−259)/2. The curve a1 is y² + y = x³ + x² + (3 − a)x − 6, and b1 is its Galois conjugate.
+- **j-invariant.** j = 4096 for both curves.
+- **Good reduction everywhere.** The discriminant ideal is 𝔭₅¹², the twelfth power of one prime above 5. That prime is non-principal: no element has norm 5. Since j is a 5-adic unit, the model is non-minimal at 𝔭₅ by exactly one step, so the reduction is good at every prime.
+- **Frobenius traces** at all 39 split primes p < 400. These are the zero mode's Hecke eigenvalues.
+  - Every trace is within the Hasse bound.
+  - a_P(b1) = a_P̄(a1).
+  - a_P̄ = (−7/p)·a_P in every case (three primes have a_P = 0). Here (−7/p) is the genus character of ℚ(√−259) at P, since −259 = −7·37.
+
+**Reading 1: the root number −1 is the photon's.**
+- A level-one form has no ramified finite places, so its root number is purely archimedean.
+- The archimedean factor Γ(s + ½)² is the μ → 0 limit of the photon's Γ(s + ½ ± iμ/2), with root number i·i = −1.
+- So L(½) = 0. This is the same forced zero as the central Wilson line of every even photon.
+- By the parity conjecture the rank is odd, and LMFDB lists rank 1. The forced zero that kills a massive photon's central Wilson line is, for the massless one, a point of infinite order.
+
+**Reading 2: massless light can be non-chiral.**
+- Galois conjugation is the mirror, and for μ ≠ 0 it flips helicity. So no massive photon is Galois-invariant.
+- Here the mirror image of form a is form b, and the table shows b = a ⊗ χ_genus.
+- χ_genus is a class-group character, so it is trivial on the principal component GL₂(O_K)\H³, which is the PGL universe.
+- So a and b restrict there to the same harmonic 1-form, and that form is its own mirror image. It is a lift (a twist of the base change attached to the ℚ-curve), as the earlier rule predicts: spin-1 lifts occur only at μ = 0.
+
+**Reading 3: the zero mode survives in the PGL quotient.**
+- The LMFDB forms are level-one GL₂ forms with trivial central character.
+- Restricted to the principal component, such a form gives a GL₂(O_K)-invariant harmonic 1-form. It is nonzero, because its coefficient at the ideal (1) is 1.
+- So the PGL universe of ℚ(√−259) has massless light, with no gap.
+- This uses the standard adelic dictionary, not a computation here.
+
+### Wilson lines between cusps (`gap/wilson.py`)
+
+L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cusps a/c give the rest of the Wilson-line spectrum, W(a/c) = ∫ω along the vertical geodesic from a/c to ∞.
+- **Path dependence.** For μ ≠ 0 the form is not closed, so W belongs to the geodesic, not just its ends.
+- **Method.** The script moves the lower part of the geodesic to the cusp ∞ with γ = [[x, y], [c, −a]], where xa + yc = −1. The result must not depend on the height of that split, which is the automorphy test.
+
+**Two exact rules.**
+- **Reversal.** γ maps the geodesic over a/c onto the one over −a⁻¹/c, reversed. Units, translations and the PGL rotation leave W unchanged for an even form, so W(a⁻¹/c) = −W(a/c).
+- **Forced zeros.** When a² ≡ unit mod c, an element of PGL(2, ℤ[i]) swaps a/c and ∞, so W(a/c) = 0. This is the same mechanism as L(½) = 0.
+
+**From Wilson lines to L-values.**
+- Fourier analysis on G = (ℤ[i]/c)^*/units turns Wilson lines into twisted central values: Σ_a χ̄(a) W(a/c) is a nonzero multiple of L(½, f ⊗ χ), by Birch's lemma (Gauss sum and gamma factor).
+- Every character χ below is primitive.
+- Since W(a⁻¹) = −W(a), the sum vanishes for every real χ. So every quadratic twist inherits ε = −1.
+
+**Results** for μ = 9.20351 (the R = 20 solution), over 11 moduli c with N(c) ≤ 37: 40 cusp classes, of which 14 are forced zeros.
+
+| check | result |
+|---|---|
+| forced zeros | \|W\| ≤ 4·10⁻¹³. This is mainly the computed form's evenness c(ik) = c(k), so it is a consistency check rather than an independent one. |
+| unforced cusps | all 26 nonzero, \|W\| ≥ 0.64 |
+| split independence (automorphy) | drift ≤ 4·10⁻⁶ for N(c) ≤ 17, ≤ 2·10⁻⁴ for N(c) ≤ 29, ≤ 10⁻³ at N(c) = 37; R = 14 and R = 20 agree to 5 digits at small c |
+| quadratic characters (mod 3, 4+i, 5) | all three sums are exactly 0 |
+| characters of order 3, 4, 5, 7, 9 | all 26 sums nonzero (min 0.456), so L(½, f ⊗ χ) ≠ 0 for each |
+
+**Chirality.**
+- \|W\| is 1.311 on the cusps over 3 + 2i but 4.807 over its mirror 3 − 2i. The cubic twisted values differ by the same factor of 3.67.
+- Since L(½, f ⊗ χ^σ) = L(½, f^σ ⊗ χ), and f^σ is the opposite-helicity photon, left- and right-handed light see the same cubic character with different strengths.
