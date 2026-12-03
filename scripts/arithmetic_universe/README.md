@@ -259,6 +259,7 @@ L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cus
 | ℚ(i) | 0.91 | 0.93 |
 | ℚ(√−19) | 0.84 | 0.68 |
 | ℚ(√−43) | **9·10⁻⁷** (0.77) | 0.52 |
+| ℚ(√−67) | **1.3·10⁻⁶, 1.7·10⁻⁶** (0.68) | 0.42 |
 
 **ℚ(√−43) has exactly one massless mode in its PSL universe.**
 - **It is a true μ = 0 mode.** The smallest singular value grows linearly with μ: 0.11 at μ = 0.1 and 0.32 at 0.3.
@@ -292,3 +293,29 @@ L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cus
 **Caveats.**
 - "Exactly one" is numerical: the next singular value is 0.77. The dimension is not printed in the sources checked.
 - The LMFDB coefficients are external data.
+
+### ℚ(√−67): two massless photons, one abelian fourfold (`zero_mode/zero_cm.py`)
+
+`zero_cm.py` generalises `zero43.py`:
+- It counts the zero modes.
+- It splits the null space into Hecke eigenforms, by fitting the action of T_π at two split primes.
+- It applies the same twisted-base-change dictionary to each eigenform.
+- On d = 43 it reproduces the table above, and adds a_g(67) = +9 and a_g(79) = −6. These agree with the LMFDB values the lookup agent reported for 1849.2.a.g; they were not re-checked against the API record.
+
+**ℚ(√−67) results** (R = 16, Ys = [0.135, 0.175]):
+- **Two zero modes in the PSL universe, none in the PGL universe.** Both modes are odd under z → −z, as committed before the run.
+- **They are Hecke eigenforms.** T_π leaves the null space invariant (residual ≤ 2·10⁻⁷), and c(π)² − c(π²) = 1 holds at the low primes.
+- **They are Galois conjugates over ℚ(√5).** For example a_g(17) = ±2√5 and a_g(19) = −(5 ± 3√5)/2.
+- **The inert primes need a degree-4 field.** a_g(2)² = (9 ∓ √5)/2, so the predicted g has a four-dimensional coefficient field, with minimal polynomial of a_g(2) equal to x⁴ − 9x² + 19, and an inner twist by χ₋₆₇.
+
+**The test is Galois-invariant.** Predicted traces of g are 2·Tr a_p at split primes and 0 at inert primes, for 16 primes up to 73.
+- **Traces.** Among the 18 newform orbits at level 4489 = 67² (LMFDB `mf_newforms` API), exactly one matches all 16: **4489.2.a.e**. It has dimension 4, an inner twist, no CM and rank 1.
+- **Field polynomial.** LMFDB gives x⁴ − 9x² + 19 for that orbit, with generator a_2, which is the predicted polynomial.
+- **Individual coefficients.** In LMFDB's basis, a₁₇ = 18 − 4a₂² = ∓2√5 and a₁₉ = 3a₂² − 16 = (−5 ± 3√5)/2, each paired with the zero mode that has the matching a₂².
+- **The twist character.** The CM character ψ_K is LMFDB's only CM form at this level, 4489.2.a.b.
+
+**Pattern so far.** For d = 43 and d = 67 every massless photon of the PSL universe is:
+- PGL-odd, so the PGL universe is gapped;
+- the twisted base change BC(g) ⊗ ψ_K of a non-CM rank-1 newform on Γ₀(d²) with inner twist by χ₋d.
+
+The number of photons equals half the dimension of g's orbit: 1 for 1849.2.a.g (dimension 2) and 2 for 4489.2.a.e (dimension 4). These counts, 1 and 2, agree with my recollection of the cuspidal cohomology dimensions in Finis–Grunewald–Tirao, which I have not re-checked.
