@@ -123,6 +123,7 @@ Photon gaps in the five Euclidean PGL universes (`bianchi.py scan Kp …`, where
 | 7 | 0.44446 | 6.914231, 7.598549, 9.399057 | 5.28 |
 | 11 | 0.69130 | 5.929260, 6.531400; scan dips near 8.03, 8.26, 8.75, 9.49 (not refined) | 5.24 |
 | 19 (non-Euclidean; predicted in advance) | 1.32657 | 4.622393, 4.818718, 5.692659, 6.423106 | 5.08 |
+| 43 (predicted 3.19 in advance: **missed**) | 4.05650 | 2.767070, 3.115446, 3.580512, 3.768495, 4.104908 | 4.41 |
 
 So the gap is set mainly by the size of the universe: μ₁ ≈ 5.1 · vol^(−1/3), to within about ±6%. The scans start at μ = 0.3 and find nothing below these gaps. The absence of a μ = 0 mode is the cohomology theorem, not a numerical result.
 
@@ -133,6 +134,22 @@ So the gap is set mainly by the size of the universe: μ₁ ≈ 5.1 · vol^(−1
 - **Hecke test** (`hecke2.py 19p …`). The mode passes: c(p)² − c(p²) = 1 to 10⁻⁶ at seven primes, and multiplicativity holds. It is chiral like every massive photon, with c = +0.653 and −1.882 on the two primes above 5.
 
 **What the law says.** μ₁·vol^(1/3) = constant is the same statement as "the Weyl count vol·μ₁³/(6π²) is constant at the first mode". For curl eigenvalues of one sign that count is vol·μ³/(6π²). Its value at μ₁ is 2.01, 1.67, 2.62, 2.48, 2.43 and 2.22 for d = 1, 3, 2, 7, 11, 19. So light's first standing wave appears once the universe has Weyl room for about two.
+
+**A failed prediction.** ℚ(√−43) has class number 1, is not Euclidean, and its PGL universe is gapped (see the zero-mode census below).
+- **Prediction, made in advance.** μ₁ = 3.19, band 3.00–3.39.
+- **Measurement.** `scan 43p 0.3 4.2 0.025 13 0.17 0.22` gave μ₁ = 2.767070 in two setups (R = 13 and R = 14).
+- **The mode is genuine.** It passes the Hecke test to 10⁻⁶ and is chiral, so this is not a solver artefact.
+- **Result.** μ₁·vol^(1/3) = 4.41, 2.2σ below the law (Weyl count 1.45). The volume law, fitted on small universes, fails on one six times larger than any of them.
+
+**A candidate replacement, found after the miss.** For every one of these fields the smallest Kaluza–Klein momentum around the cusp is κ_min = 2π·min|k| = 4π/√|D|.
+- **The ratio μ₁/κ_min** is 1.453, 1.465, 1.456, 1.523, 1.565, 1.603 and 1.444 for d = 3, 1, 7, 2, 11, 19, 43. That is 1.50 ± 4%, with no outlier. In other words μ₁ ≈ 6π/√|D|: the gap is set by the cusp's cross-section, not the volume.
+- **It is a post-hoc fit** and counts for nothing until tested.
+
+**Pre-registered test, committed before the run.** ℚ(√−67), with vol PGL = 7.70892 and κ_min = 1.5352, separates the two laws by 12%:
+- volume law: μ₁ = 2.58;
+- cusp law: μ₁ = 2.30 ± 0.09.
+
+The same run counts zero modes at μ = 0. The ℚ(√−43) pattern (a twisted base change, odd under z → −z) suggests the PSL zero modes of ℚ(√−67) are all PGL-odd, which would leave the PGL universe gapped.
 
 ### The photon's L-function (`photon_L.py`)
 
