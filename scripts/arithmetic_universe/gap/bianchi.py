@@ -2,18 +2,26 @@
 # Lattice-generic and symmetry-free: the expansion runs over the whole dual lattice, and sample points are pulled back by
 # translations and the inversion S alone. These generate PSL(2, O_K) for Euclidean O_K (Cohn), so invariance under the
 # units (the cusp rotations) is a consequence, not an input; on Z[i] this cross-checks hejhal.py, which imposes it.
-#   python3 bianchi.py scan  K lo hi step R Y1 Y2     (K = i or w)   coarse scan of the smallest singular value
+# A suffix "p" on K (ip, wp, 2p, 7p, 11p) adds the extra cusp rotation z -> u z of PGL(2, O_K) (u = i, e^{i pi/3}, -1),
+# applied at the end of each pullback, so the system is invariant under PGL(2, O_K) instead of PSL(2, O_K).
+#   python3 bianchi.py scan  K lo hi step R Y1 Y2     (K = i, w, 2, 7, 11, +p)   coarse scan of the smallest singular value
 #   python3 bianchi.py refine K mu R Y1 Y2            golden-section refinement around mu
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, time
-from hejhal import act, jac, mat, Kq
+from hejhal import act, jac, mat, Kq as _Kq
 
-TAU = {"i": 1j, "w": complex(-0.5, np.sqrt(3) / 2)}
+TAU = {"i": 1j, "w": complex(-0.5, np.sqrt(3) / 2), "2": 1j * np.sqrt(2), "7": complex(0.5, np.sqrt(7) / 2),
+       "11": complex(0.5, np.sqrt(11) / 2)}
+ROT = {"i": 1j, "w": np.exp(1j * np.pi / 3), "2": -1, "7": -1, "11": -1}   # PGL(2, O_K) / PSL(2, O_K) cusp rotation
+
+
+def Kq(mu, X):
+    return _Kq(mu, X, nt=250)          # 250 trapezoid nodes match 1400 to rounding (cancellation, not nodes, limits it)
 
 
 class Lattice:
-    def __init__(self, tau):
-        self.tau = complex(tau); self.E = np.array([[1.0, 0.0], [tau.real, tau.imag]])  # rows e1, e2
+    def __init__(self, tau, rot=None):
+        self.rot = rot; self.tau = complex(tau); self.E = np.array([[1.0, 0.0], [tau.real, tau.imag]])  # rows e1, e2
         self.F = np.linalg.inv(self.E).T                                                    # rows f1, f2: f_i . e_j = d_ij
         g = (np.arange(60) + 0.5) / 60; self.cover = max(abs(complex(*(a * self.E[0] + b * self.E[1])) - self.nearest(complex(*(a * self.E[0] + b * self.E[1]))))
                                                     for a in g for b in g)                   # covering radius; floor height sqrt(1 - cover^2)
@@ -31,13 +39,17 @@ class Lattice:
             if abs(z) ** 2 + y ** 2 < 1 - 1e-13:
                 g = mat((0, -1, 1, 0), g); R = abs(z) ** 2 + y ** 2; z, y = -np.conj(z) / R, y / R
             else:
+                if self.rot is not None:                                    # bring arg z into [0, 2 pi / n) by z -> u^-j z
+                    n = round(2 * np.pi / abs(np.angle(self.rot))); j = int(np.floor((np.angle(z) % (2 * np.pi)) / (2 * np.pi / n)))
+                    r = np.sqrt(complex(self.rot))
+                    for _ in range(j): g = mat((np.conj(r), 0, 0, r), g); z = z * np.conj(self.rot)
                 return g
         raise RuntimeError("pullback did not terminate")
 
 
 class Setup:
     def __init__(self, K, R, Ys):
-        L = self.L = Lattice(TAU[K]); mmax = int(np.ceil(R * max(np.linalg.norm(L.E, axis=1)))) + 1
+        L = self.L = Lattice(TAU[K.rstrip("p")], ROT[K.rstrip("p")] if K.endswith("p") else None); mmax = int(np.ceil(R * max(np.linalg.norm(L.E, axis=1)))) + 1
         ms = [(a, b) for a in range(-mmax, mmax + 1) for b in range(-mmax, mmax + 1) if (a, b) != (0, 0)]
         ms = [m for m in ms if np.linalg.norm(m[0] * L.F[0] + m[1] * L.F[1]) <= R + 1e-9]
         self.ms = ms; self.kv = np.array([m[0] * L.F[0] + m[1] * L.F[1] for m in ms]); self.kn = np.linalg.norm(self.kv, axis=1)
@@ -101,7 +113,7 @@ def refine(S, c, h=0.012, it=24, field="photon"):
 
 
 if __name__ == "__main__":
-    cmd, K = sys.argv[1], sys.argv[2]; t0 = time.time(); field = "scalar" if cmd.startswith("s") else "photon"
+    cmd, K = sys.argv[1], sys.argv[2]; t0 = time.time(); field = "scalar" if cmd in ("sscan", "srefine") else "photon"
     if cmd in ("scan", "sscan"):
         lo, hi, st, R, Y1, Y2 = map(float, sys.argv[3:9]); S = Setup(K, R, [Y1, Y2])
         print(f"{field} K={K} R={R} Ys={S.Ys} modes={len(S.ms)} points/height={len(S.xs)} inverted={[int(d[3]) for d in S.data]} "

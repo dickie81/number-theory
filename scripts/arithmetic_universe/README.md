@@ -97,3 +97,60 @@ Scalars have no handedness. A scalar eigenform is either mirror-symmetric (a lif
 **Counting.** Below 12.5 on Picard there are 6 scalar forms (counting multiplicity) and 6 photon modes per helicity. Below 13 on ℤ[ω] there are 3 of each. This is consistent with both fields following the same Weyl law, one scalar per photon polarisation, with the same cusp correction. The photon spectrum, however, has no lifts, and at low energy lifts are most of the scalar spectrum.
 
 **Gaps.** The photon gap is 8.64120 on Picard and 10.09110 on ℤ[ω]; the scalar gap is 6.62212 on Picard and 7.07200 on ℤ[ω]. The smaller universe (volume 0.1692 against 0.3053) has the larger gaps. Scaling by vol^(−1/3) predicts a photon gap of 10.5 for ℤ[ω].
+
+## Three follow-up questions
+
+### Why are ℚ(i) and ℚ(√−3) special? Light across the Euclidean universes
+
+**The answer depends on the group.**
+- **In PSL(2, O_K):** ℚ(i) and ℚ(√−3) are the only fields with units beyond ±1, so only their cusps rotate.
+- **In PGL(2, O_K):** every cusp rotates by π. The element that acts by −1 on the cusp line and +1 on a complement lies in GL₂(O_K) for every K.
+
+**Consequences for PGL universes.**
+- **The dz constant terms die.** The photon spectrum is then discrete in every Bianchi PGL universe.
+- **The gap becomes a cohomology question.** Light is gapped iff there are no L² harmonic 1-forms, that is, no cuspidal cohomology invariant under PGL.
+- **Fourteen universes are gapped.** The cuspidal cohomology of PSL(2, O_d) vanishes for exactly 14 fields, d ∈ {1, 2, 3, 5, 6, 7, 11, 15, 19, 23, 31, 39, 47, 71} (Krämer; Vogtmann). So all 14 of these PGL universes have gapped light.
+- **The zero modes outside the list.** For other d the PSL universe has harmonic photon zero modes. These are weight-2 level-one Bianchi forms: mostly lifts, rarely genuine (Rahm–Şengün, LMS J. Comput. Math. 16 (2013)), and tied to elliptic curves or abelian varieties with good reduction everywhere. An example is ℚ(√−259), whose unique level-one weight-2 newform is attached to such curves.
+- **Not checked here:** whether such zero modes survive in the PGL quotient.
+
+Photon gaps in the five Euclidean PGL universes (`bianchi.py scan Kp …`, where the suffix p adds the PGL rotation). Each value was refined in two setups that agree to all quoted digits. The first mode of each universe passes the Hecke tests in `hecke2.py`, as do the second modes for d = 7. Every mode tested is a Hecke eigenform and is not Galois-invariant.
+
+| d | vol PGL(2, O_d)\H³ | photon μ (μ > 0) | μ₁ · vol^(1/3) |
+|---|---|---|---|
+| 1 | 0.15266 | 9.20351, 11.42472, 12.21505 (the even Picard modes) | 4.92 |
+| 3 | 0.08458 | 10.54002 | 4.63 |
+| 2 | 0.50192 | 6.764798, 7.458751, 8.851050, 9.393561, 9.442627 | 5.38 |
+| 7 | 0.44446 | 6.914231, 7.598549, 9.399057 | 5.28 |
+| 11 | 0.69130 | 5.929260, 6.531400; scan dips near 8.03, 8.26, 8.75, 9.49 (not refined) | 5.24 |
+
+So the gap is set mainly by the size of the universe: μ₁ ≈ 5.1 · vol^(−1/3), to within about ±6%. The scans start at μ = 0.3 and find nothing below these gaps. The absence of a μ = 0 mode is the cohomology theorem, not a numerical result.
+
+### The photon's L-function (`photon_L.py`)
+
+Take an even (PGL-invariant) eigenform and restrict it to the geodesic z = 0, which joins the cusps 0 and ∞. The inversion S acts on this geodesic by y → 1/y.
+- **Photon:** the vertical component of the 1-form flips sign, because dy → −dy/y². With Λ(s) = π^(−2s) Γ(s + ½ + iμ/2) Γ(s + ½ − iμ/2) L(s), this gives Λ(s) = −Λ(1 − s).
+- **Scalar:** there is no sign, so Λ(s) = π^(−2s) Γ(s + ir/2) Γ(s − ir/2) L(s) satisfies Λ(s) = +Λ(1 − s).
+
+In local-Langlands terms, a spin-1 mode has archimedean parameters (z/|z|)^(±1) and root number i·i = −1.
+
+**Every even photon mode therefore has L(½) = 0.** The centre value is ∫ω, the line integral (Wilson line) of the standing wave along the cusp-to-cusp geodesic. S reverses that geodesic, so the integral vanishes.
+
+Checks on Picard, with a(n) built from Hecke eigenvalues for n ≤ 200:
+- **Functional equations.** φ(1/x) = ε x φ(x) holds to 10⁻⁵ (photon) and 10⁻⁶ (scalar) at real and complex x. The wrong sign fails with relative error 2.
+- **Critical-line zeros** (sign changes of Λ, two contour rotations agreeing):
+  - photon μ = 9.20351: γ = 0 (forced; |L| grows linearly away from it), then 8.120, 9.484 and 11.079;
+  - scalar lift r = 8.55525: γ = 7.420 and 10.194, with L(½) = 2.756.
+
+### Interactions: three-gluon couplings (`couplings.py`)
+
+**What interactions break.** Hecke operators are correspondences, not isometries, so the cubic term of Yang–Mills breaks the Hecke structure.
+
+**What survives.**
+- **Isometry selection rules.** These remain exact.
+- **Arithmetic coupling strengths.** For curl eigenforms the vertex between modes 1, 2, 3 is (μ₁ + μ₂ + μ₃) T₁₂₃ times f^{abc}, with T₁₂₃ = ∫ω₁∧ω₂∧ω₃. By Ichino's formula, T² is proportional to L(½, π₁×π₂×π₃) / ∏L(1, Ad πᵢ), times local factors.
+
+**Results**, for the six Picard modes and their mirror images (220 triples):
+- **Parity selection rule.** T vanishes to 10⁻¹⁴ whenever the product of z → iz parities is −1.
+- **Mirror antisymmetry.** T(σ₁, σ₂, σ₃) = −T(1, 2, 3) to 10⁻¹⁶.
+- **No extra vanishing.** All 110 parity-allowed couplings are nonzero, with |T| from 0.0033 to 1.0. This fits the archimedean triple-product root number for even triples, i¹² = +1.
+- **The strongest vertex** is the lowest triad (8.64, 9.20, 9.86), with T = 0.996 and V = 27.6.

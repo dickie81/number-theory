@@ -9,7 +9,9 @@ from bianchi import Setup, FIELD
 
 K, field, mu = sys.argv[1], sys.argv[2], float(sys.argv[3])
 R1, Ya, Yb, R2, Yc, Yd = map(float, sys.argv[4:10])
-w = complex(-0.5, np.sqrt(3) / 2); sD = 2j if K == "i" else 1j * np.sqrt(3); u = 1j if K == "i" else -w  # unit generator
+w = complex(-0.5, np.sqrt(3) / 2); base = K.rstrip("p")
+sD = 1j * np.sqrt({"i": 4, "w": 3, "2": 8, "7": 7, "11": 11}[base]); u = {"i": 1j, "w": -w}.get(base, -1)    # unit generator
+th = {"2": 1j * np.sqrt(2), "7": complex(0.5, np.sqrt(7) / 2), "11": complex(0.5, np.sqrt(11) / 2)}.get(base)   # O_K = Z[th]
 
 
 def solve(S):
@@ -36,9 +38,12 @@ def E(alpha): return abs(C(alpha, 1) - C(alpha, 2))
 
 
 print("  PSL rotation  c(u^2)/c(1) =", np.round(C(u * u), 6), "   extra isometry c(u)/c(1) =", np.round(C(u), 6),
-      "   max |Im c| over |alpha|<=4:", f"{max(abs(C(complex(a, b) if K == 'i' else a + b * w).imag) for a in range(-4, 5) for b in range(-4, 5) if 0 < abs(complex(a, b) if K == 'i' else a + b * w) <= 4):.1e}")
-if K == "i": primes = [1 + 1j, 2 + 1j, 2 - 1j, 3, 3 + 2j, 3 - 2j]
-else: primes = [1 - w, 2, 3 + w, 3 + w * w, 4 + w, 4 + w * w, 5]
+      "   max |Im c| over |alpha|<=4:", f"{max(abs(C(a + b * (th if th is not None else (1j if base == 'i' else w))).imag) for a in range(-4, 5) for b in range(-4, 5) if 0 < abs(a + b * (th if th is not None else (1j if base == 'i' else w))) <= 4):.1e}")
+if base == "i": primes = [1 + 1j, 2 + 1j, 2 - 1j, 3, 3 + 2j, 3 - 2j]
+elif base == "w": primes = [1 - w, 2, 3 + w, 3 + w * w, 4 + w, 4 + w * w, 5]
+elif base == "2": primes = [th, 1 + th, 1 - th, 3 + th, 3 - th, 5]                          # N = 2, 3, 3, 11, 11, 25
+elif base == "7": primes = [th, np.conj(th), 3, 2 * th - 1, 1 + 2 * th, 3 - 2 * th]          # N = 2, 2, 9, 7, 11, 11
+else: primes = [2, th, np.conj(th), 1 + th, 2 - th, 2 * th - 1]                               # N = 4, 3, 3, 5, 5, 11
 print("  prime       N   c(p)        setup diff   c(p)^2 - c(p^2)")
 for p in primes:
     n = round(abs(p) ** 2); cp = C(p); h = cp ** 2 - C(p * p)
