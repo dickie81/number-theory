@@ -428,3 +428,41 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **RH ⇔ isochrony.** RH holds if and only if the ring-down has exactly two decay rates, 108.5 and 215.5. These are in the units of the 3 + 1 stitch, where the scalar rate was 3/2 = 1 + 1/2.
 - **A trivial zero cancels a pole.** The trivial zero ζ(−106) = 0 cancels ζ's pole at s = 1. So the only residual mode is the constant, and C(s) vanishes at s = 3, 5, …, 105.
 - **The other channels (my reading, not computed).** The scattering matrix is as large as the number of cusps. Its other channels should ring with the L-functions of level-one automorphic forms on O(216).
+
+## Which universe is this? (`identify/fingerprint.py`)
+
+**The question.** Suppose we lived in one of these universes. What would we have to measure to know which one? Nothing below picks out a universe. It shows how much a measurement would settle.
+
+**The ring-down lists the primes.** The falling front of the first section has coefficients a(n) with Σ a(n)n^{−w} = ζ_K(w−1)/ζ_K(w). Each ideal of norm n switches on a term at boost time τ = log n. At a prime p this gives a(p) = (1 + χ_D(p))(p − 1): two ideals if p splits in K, one if it ramifies, none if it is inert. So the signal reads off the Kronecker symbol χ_D(p) prime by prime, and χ_D determines K.
+
+**How many primes it takes.** The script takes every negative fundamental discriminant with |D| < X and finds the first prime P at which all the lists (χ_D(p))_{p ≤ P} differ.
+
+| \|D\| below | universes | told apart by the primes up to | boost time log P | GRH guarantee 3 log²(X²) |
+|---|---|---|---|---|
+| 10³ | 305 | 29 | 3.37 | 573 |
+| 10⁴ | 3,043 | 47 | 3.85 | 1,018 |
+| 10⁵ | 30,392 | 73 | 4.29 | 1,591 |
+| 10⁶ | 303,968 | 107 | 4.67 | 2,290 |
+
+- **The hardest pair** below 10⁶ is D = −218936 and −832484. They agree at every prime below 107. The hardest pair of each row was re-checked with an independent Jacobi-symbol routine.
+- **What GRH adds.** For D ≠ D′ the product χ_Dχ_D′ is a non-trivial real character. Under GRH for its L-function it differs from 1 at an unramified prime below 3 log²|DD′| (Bach, Math. Comp. 55 (1990), from memory). This repo treats GRH for Dirichlet L-functions as proven, so the last column is a guarantee. An arithmetic universe is identified within boost time log 3 + 2 log log|DD′|, which is doubly logarithmic in its volume. Without GRH the known bounds are a power of |DD′| (Burgess).
+
+**Coarser observables give finite lists.**
+- **Number of cusps.** It is the class number. `fingerprint.py cusps 8` counts reduced forms for |D| < 20000:
+
+  | cusps | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|
+  | universes | 9 | 18 | 16 | 54 | 25 | 51 | 31 | 131 |
+  | largest \|D\| | 163 | 427 | 907 | 1555 | 2683 | 3763 | 5923 | 6307 |
+
+  These agree with Watkins's lists (Math. Comp. 73 (2004), from memory), which are proved complete. ℚ(√−217) is one of 131 universes with eight cusps.
+- **Number of massless photons, one-cusp universes.** In the PSL universes the zero-mode counts are 0 for d = 1, 2, 3, 7, 11, 19, then 1, 2 and 6 for d = 43, 67 and 163. The first two are the census above, and 6 is LMFDB's SL₂ level-one dimension. All three equal Rohlfs's lower bound φ(d)/24 − 3/4, which counts lifts (Rohlfs 1985, from memory). If the bound is quoted correctly, none of these photons is genuine. "One cusp and exactly one massless photon" therefore describes a single universe, ℚ(√−43). All nine PGL universes are gapped.
+- **PGL-invariant massless light comes in mirror pairs.** LMFDB's level-one GL₂ dimensions are 0 for 317 fields and even for the other 183. These are the 500 fields fetched before the captcha, with |D| ≤ 2468; they are not a complete range. My explanation, not checked against the literature: a form equal to its own mirror image would be a base change from ℚ, and the level and character conditions force it to be a twist of a weight-2 form of level one, which does not exist. For odd class number this means the PGL universe never has exactly one massless photon. ℚ(√−223), with dimension 2, is the first genuine pair in the literature (Rahm–Şengün, from memory).
+
+**What the 7 December 2026 claims would add.** Alpöge's archive of that date gives statements only. Nothing in it is proved.
+- **ERH and Artin.** Class-group L-functions divide the Dedekind zeta function of the Hilbert class field. So ERH would make every scalar channel of every Bianchi universe ring at 3/2, including the four open channels of ℚ(√−217). Decay rates would then never distinguish universes. Frequencies and the prime list would.
+- **Effective Shafarevich and height bounds.** A massless photon corresponds to an abelian variety with good reduction everywhere: an elliptic curve at d = 259, a surface at d = 43, a fourfold at d = 67. Faltings proves each field has finitely many, with no bound. The claimed bounds would turn the photon census of any universe into a finite search. That is in principle only, because the constants are Ackermann-sized.
+- **Zilber–Pink.** The cusp cross-section of the universe of K is the CM elliptic curve ℂ/O_K, so the catalogue of universes is the set of CM points on the j-line. Theorems of Zilber–Pink type say that an algebraic condition which is not itself arithmetic is met by finitely many special points. The nine one-cusp universes (Heegner, Stark) are the prototype.
+- **abc over number fields.** It implies that χ_D has no Siegel zero (Granville–Stark, Invent. Math. 139 (2000), from memory), hence a lower bound of order √|D|/log|D| on the number of cusps. GRH gives this already.
+
+**What none of it does.** No theorem here says which universe is ours. That needs a measured number, and observation does not show space to be curved at all. Within the toy, the photon count is the sharpest selector found so far.
