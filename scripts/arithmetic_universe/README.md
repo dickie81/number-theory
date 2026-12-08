@@ -466,3 +466,25 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **abc over number fields.** It implies that χ_D has no Siegel zero (Granville–Stark, Invent. Math. 139 (2000), from memory), hence a lower bound of order √|D|/log|D| on the number of cusps. GRH gives this already.
 
 **What none of it does.** No theorem here says which universe is ours. That needs a measured number, and observation does not show space to be curved at all. Within the toy, the photon count is the sharpest selector found so far.
+
+### The integers themselves, and the field beneath them
+
+**The integers' own universe is 2 + 1 dimensional.** It is SL(2, ℤ)\H², the first row of the ring-down table: pure ζ, with its Lean counterpart `rh_iff_uniform_decay`.
+
+**In 3 + 1 the integers alone are not enough.**
+- An arithmetic lattice of SO(3, 1) defined over ℚ comes from a rational quadratic form f of signature (3, 1). Its determinant is negative, and the group is a form of SL₂ over K = ℚ(√det f), which is an imaginary quadratic field.
+- In general, for even rank n + 1 the discriminant is (−1)^((n+1)/2) · det f. It is negative, so the field is forced, exactly when n ≡ 3 mod 4: in 3, 7, 11, … spatial dimensions.
+- For n ≡ 1 mod 4 the discriminant can be a square (II₂₁₇,₁ above, pure ζ). For even n there is no discriminant field.
+- So 3 is the smallest spatial dimension in which an arithmetic universe must adjoin an imaginary square root to the integers. Every 3 + 1 universe rings with ζ and with one companion, L(s, χ_D). They are the 1 and the χ_D(p) in a(p) = (1 + χ_D(p))(p − 1). The zeros of ζ are common to all these universes, and the companion says which one it is.
+
+**Primes as knots.** This is an analogy, the dictionary of arithmetic topology (Mazur; Morishita, *Knots and Primes*; from memory). Spec ℤ has étale cohomological dimension 3 with a duality of Poincaré type (Artin–Verdier), it has no unramified cover (Minkowski), and each prime sits in it like a circle. In this dictionary:
+- A number field is a 3-manifold that covers the 3-sphere of the integers, branched along the knots of its ramified primes. ℚ(√D) is the double cover branched along the primes dividing D.
+- χ_D(p) is the parity of the linking number of the knot p with that branch locus. The fingerprint table above is then a table of linking numbers.
+- The class group is the first homology. So the number of cusps of the Bianchi universe is the order of H₁, and the nine one-cusp universes are the homology spheres. Each is branched along a single prime: 2 (twice), 3, 7, 11, 19, 43, 67, 163.
+
+**The field with one element.** It is a hypothetical base beneath ℤ, over which the integers would be a curve. Alpöge's post of 7 December 2026 lists "a plausible candidate notion of absolute shtuki" as the definition behind the new claims (quoted from news reports of the post). The statements archive contains no such definition: no shtuka and no absolute base appear in its 41 files. Why it would matter here:
+- **Shtukas are the function-field universes.** Over a function field, the spaces that play the role of these universes are moduli of shtukas (Drinfeld), and the Riemann hypothesis and the Langlands correspondence are proved through their cohomology.
+- **A Bianchi universe is not an algebraic variety.** H³ has odd dimension, so it is not a Hermitian symmetric space. That is why a photon zero mode has no known construction of its abelian variety. An absolute shtuka is, speculatively, what would give Γ\H³ such a structure (a hope Scholze has described; from memory).
+- **A flow with primes as orbits.** In Deninger's and Connes's pictures the universe of the integers is a space with a flow, whose closed orbits are the primes, of length log p, and whose resonances are the zeros. The Lax–Phillips universe has the resonances. It has the primes as switch-on times log n, not as closed orbits.
+
+**What this does for identification.** Nothing yet. It restates the question: a 3 + 1 universe is the space of the integers branched along some primes, and "which universe" is "which primes".
