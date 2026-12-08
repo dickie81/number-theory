@@ -579,6 +579,16 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 2. **A gas of primes.** The mode's L-function is ∏_𝔭 (1 − c(𝔭)N𝔭^(−s) + N𝔭^(−2s))^(−1). Hartnoll and Yang read it as "the partition function of a gas of non-interacting charged oscillators labeled by prime numbers", of energy log N𝔭, at inverse temperature s, with chemical potential set by θ_𝔭. The older statements are Julia's and Spector's (1990): ζ(s) is the partition function of a gas with one boson of energy log p per prime, and for the gas with one fermion per prime the Möbius function is (−1)^F, so that 1/ζ(s) is that gas's index. The ring-down of this file is such a product. Its series ζ_K(w − 1)/ζ_K(w) is the bosonic gas of the prime ideals at w − 1, times the fermionic index at w. That is the "p" and the "−1" in a(p) = (1 + χ_D(p))(p − 1).
 3. **A geometric object.** For a massless photon the list is the list of Frobenius traces of an abelian variety: an elliptic curve at d = 259, a surface at d = 43, a fourfold at d = 67 (all checked above).
 
+**Pre-registered test: a photon's charges are Sato–Tate distributed** (`gap/sato_tate.py`, committed before the run).
+- **The claim being tested.** If a photon mode is a species in the sense above, and is neither a lift nor of CM type, its charges c(𝔭) over the primes should be distributed like the trace of a random element of SU(2): the semicircle law on [−2, 2]. De Clerck, Hartnoll and Yang report this for scalar modes of the billiards. I know of no test for a vector field.
+- **Data.** The six Picard photon modes found above, μ = 8.64120, 9.20351, 9.85656, 11.42472, 11.77958, 12.21505. For each, c(π)/c(1) at every Gaussian prime π of norm at most 200 with −π/4 < arg π ≤ π/4, solved in two setups (R = 20 and R = 22). A prime is kept if the two setups agree to 10⁻³. The pooled sample should have about 270 values.
+- **Predictions.**
+  1. Every |c(π)| ≤ 2 (the Ramanujan bound).
+  2. The pooled second moment ⟨c²⟩ is within 2σ of 1, the semicircle value, and at least 3σ away from 4/3 (uniform) and from 2 (the arcsine law of a CM form). Here σ is the standard error of the sample.
+  3. A Kolmogorov–Smirnov test of |c| against the semicircle law gives p > 0.05.
+  4. Over the split primes, the correlation between c(π) and c(π̄) is within 2σ of zero: the two helicity partners carry independent charges.
+- **What counts as failure.** Any |c| > 2 beyond the setups' disagreement, or prediction 2 or 3 failing.
+
 **Bosons live at level one. A fermion needs a prime in the level.**
 - **Why.** The matrix −1 lies in SL(2, O_K) and acts by −1 on every field of half-integer helicity. So a level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
 - **What it takes.** A level 𝔣 and a character χ of (O_K/𝔣)^× with χ(u) = u⁻¹ on the units. The cusp channel then rings with the L-function of a weight-2 form with complex multiplication, of level |D|·N𝔣.
