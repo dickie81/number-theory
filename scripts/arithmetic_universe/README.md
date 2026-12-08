@@ -1,6 +1,6 @@
 # Arithmetic universes: numerical experiments
 
-These scripts are exploratory numerics. Nothing here is proved in Lean, and nothing in `lib/` depends on them. The one exception is the hypercharge theorem of the section "Anchoring the Standard Model", which has a Lean proof on the branch `hypercharge-fermat`.
+These scripts are exploratory numerics. Nothing here is proved in Lean, and nothing in `lib/` depends on them. The exceptions are two results of the section "Anchoring the Standard Model", which have Lean proofs on the branch `hypercharge-fermat`.
 
 They test one physical picture. A uniformly accelerated observer sees a Rindler wedge. Its optical metric is ℝ × H³, on which classical Yang–Mills is conformally invariant. Quotient H³ by a Bianchi group Γ = PSL(2, O_K) and you get an "arithmetic universe". There, a field's ring-down frequencies (its quasinormal modes) are zeros of L-functions. A field's stationary spectrum consists of automorphic forms.
 
@@ -637,7 +637,7 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 ## Anchoring the Standard Model
 
-One part of the Standard Model is fixed by number theory, by a theorem. The rest of this section is bookkeeping and published conjecture, and the last paragraph lists what is missing.
+One part of the Standard Model is fixed by number theory, by a theorem. The rest of this section is bookkeeping, part of it also proved, and published conjecture. The last paragraph lists what is missing.
 
 **Proved in Lean: the hypercharges** (`lib/core/HyperchargeFermat.lean` and `formalisations/hypercharge-fermat.md`, on the branch `hypercharge-fermat`).
 - **Setting.** One generation with N colours, every field left-handed: quark doublet, anti-up, anti-down, lepton doublet, anti-electron, with hypercharges q, u, d, l, e. The gauge theory is consistent only if 2q + u + d = 0, Nq + l = 0 and 2Nq³ + Nu³ + Nd³ + 2l³ + e³ = 0.
@@ -660,6 +660,7 @@ One part of the Standard Model is fixed by number theory, by a theorem. The rest
 - **Charges are additive.** Y(d) = 3·(isospin primes in d) − 2·(colour primes in d), and the electric charge is [p_↑ divides d] − ⅓·(colour primes in d). The antiparticle is N/d.
 - **Anomaly cancellation is inclusion–exclusion.** A gauge rotation acts by a completely multiplicative function χ, and Σ_d μ(d)χ(d) = ∏_p (1 − χ(p)), an Euler product over five primes. Each factor vanishes to first order at the identity, so every moment of degree below 5 vanishes. The anomalies are the moments of degree 1 and 3. The script confirms all mixed moments of degree ≤ 4 vanish, and the first that does not is Σ Y⁵ = 4320 = (5!/2)·3²·2³ over the 16 fields.
 - **Why five.** With r primes the left-handed half is chiral only if r is odd, since d → N/d flips μ only then. Every cubic anomaly cancels, for all additive charges, only if r > 3. The smallest r with both is 5 (the script's last table).
+- **Proved in Lean** (`lib/core/GenerationMoments.lean` and `formalisations/generation-moments.md`, on the branch `hypercharge-fermat`). For a squarefree n with more than k prime factors, Σ_{d | n} μ(d) f₁(d)⋯f_k(d) = 0 for additive f_i. On the 32 subsets of five labels, the sixteen with μ = +1 have exactly the Standard Model's hypercharges, the signed moments of degree below 5 vanish, the fifth is 8640, and with three labels the cubic moment is −6. That anomalies are these moments, and that chirality needs an odd number of labels, is not in the Lean.
 - **Status.** This repackages known facts: the 16 of Spin(10) is anomaly-free, and Spin(10) is the smallest such group with complex spinors. It is exact and elementary. It does not explain the split 5 = 2 + 3, which is the choice of gauge group.
 
 **Three generations: one published count** (`standard_model/n8.py`).
