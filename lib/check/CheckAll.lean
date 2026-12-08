@@ -396,6 +396,7 @@ import ModKronecker
 import ModMasser
 import ModLaxPhillips
 import ModWavePackets
+import HyperchargeFermat
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1925,7 +1926,8 @@ densities of sums of two and four squares; Hasse's bound for the curves `y² = x
 Eisenstein integer, and for every elliptic curve over a finite field of odd characteristic, by Manin's proof, with the
 Riemann hypothesis for it in every degree from the lattice of Manin's twist; Bohr's torus; Landau's theorem for
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
-twin-form rates at `11/12`. -/
+twin-form rates at `11/12`; the hypercharges of one generation of the Standard Model from the cancellation of its
+gauge anomalies, which is Fermat's Last Theorem for the exponent `3`. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2214,6 +2216,15 @@ twin-form rates at `11/12`. -/
 #print axioms ModWavePackets.memLp_wavePacket
 #print axioms ModWavePackets.msKernel_eq
 #print axioms ModWavePackets.integral_wavePacket_mul_conj
+#print axioms HyperchargeFermat.cubicAnomaly_eq
+#print axioms HyperchargeFermat.gaugeAnomalyFree_standard
+#print axioms HyperchargeFermat.classification_of_fermat
+#print axioms HyperchargeFermat.fermatLastTheoremWith_three_iff
+#print axioms HyperchargeFermat.classification
+#print axioms HyperchargeFermat.gravAnomaly_eq_zero
+#print axioms HyperchargeFermat.standardModel
+#print axioms HyperchargeFermat.exists_real_gravAnomaly_ne_zero
+#print axioms HyperchargeFermat.not_fermat_real
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2722 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2731 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 318 | 1434 |
+| `lib/core` | 319 | 1443 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1048,6 +1048,18 @@ note of `formalisations/` that names it, if one does.
 - `HwSatPf.hwSat_blocks`: Highest weight vectors are saturated ([note](../formalisations/alpoge-rh.md))
 - `HwSatPf.hwSat`: `HwSat` ([note](../formalisations/alpoge-rh.md))
 - `HwSatPf.first_local_cloud`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
+#### `HyperchargeFermat`: The Standard Model's hypercharges, from Fermat's Last Theorem for cubes
+
+- `HyperchargeFermat.cubicAnomaly_eq`: The cubic anomaly is Fermat's cubic ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.gaugeAnomalyFree_standard`: The Standard Model's charges cancel the three gauge anomalies ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.classification_of_fermat`: The classification, from Fermat's theorem over `K` ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.fermatLastTheoremWith_three_iff`: Hypercharge and Fermat's cubic ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.classification`: The hypercharges are the Standard Model's ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.gravAnomaly_eq_zero`: Gravity is free ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.standardModel`: Three colours ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.exists_real_gravAnomaly_ne_zero`: Rationality is needed ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.not_fermat_real`: Fermat's theorem fails over `ℝ` ([note](../formalisations/hypercharge-fermat.md))
 
 #### `InertModel`: The inert local model: lattice tuples, local Weyl lattices and Hecke operators
 
