@@ -589,6 +589,26 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
   4. Over the split primes, the correlation between c(π) and c(π̄) is within 2σ of zero: the two helicity partners carry independent charges.
 - **What counts as failure.** Any |c| > 2 beyond the setups' disagreement, or prediction 2 or 3 failing.
 
+**Outcome of the first run: three of the four predictions missed, narrowly.** The sample is 272 eigenvalues (`gap/sato_tate.py`; 44 to 46 of the 46 primes pass the two-setup filter for each mode).
+1. **Ramanujan: passed.** The largest |c| is 1.9875.
+2. **Second moment: missed.** ⟨c²⟩ = 0.870 ± 0.057, which is 2.3σ below 1. It is 8σ from the uniform value and 20σ from the arcsine value.
+3. **Kolmogorov–Smirnov: missed.** D = 0.086, p = 0.033 against the semicircle. The uniform and arcsine laws are rejected outright.
+4. **Pair correlation: missed.** Over 122 pairs the correlation of c(π) with c(π̄) is −0.229 ± 0.091, which is 2.5σ from zero.
+- **Not a truncation artefact.** ⟨c²⟩ is 0.86, 0.76, 0.92 and 0.93 in four bins of the norm up to 200, so the deficit is not at the large primes. By mode it runs from 0.76 to 0.94.
+- **An explanation I tried and rejected.** A bias of Chebyshev type would pull ⟨c²⟩ down by about π(√X)/(2π(X)), which is 0.07 to 0.09 at X = 200, and would make the pair correlation negative. I tested that formula on exact data: 60 elliptic curves over ℚ without complex multiplication, all primes up to 200, 800 and 3200 (`gap/bias_check.py`). At X = 200 it predicts −0.087 and the curves give +0.019 ± 0.020. So the bias is not there at this size, and I do not use it.
+- **What is left.** Either three related fluctuations of a little over 2σ in a sample of 272, or a real departure. More data decides.
+
+**Follow-up, registered before the run** (`gap/hecke_op.py`).
+- **A second method.** Apply the Hecke operator to the computed mode: (T_π ω)(P) = Σ g*ω(P) over the N(π) + 1 cosets, which equals |π|·c(π)·ω(P). Each point gP is pulled back into the fundamental domain, where a short Fourier sum suffices, so large primes cost no more per coset than small ones. On the two modes tried, the 34 eigenvalues at primes of norm up to 60 agree with the first run to 6·10⁻⁶.
+- **Data.** The same six modes, at all 689 Gaussian primes of norm at most 5000 with −π/4 < arg π ≤ π/4: about 4100 eigenvalues, fifteen times the first sample. Each is estimated six times (two base points, three components of the form) and kept if the six agree to 10⁻³.
+- **Predictions.**
+  1. Every |c(π)| ≤ 2.
+  2. ⟨c²⟩ within 2σ of 1, where σ will be about 0.016.
+  3. Kolmogorov–Smirnov of |c| against the semicircle: p > 0.05. Against the uniform law: p < 0.01, since the sample is now large enough to tell them apart.
+  4. The correlation of c(π) with c(π̄) over the split primes is within 2σ of zero, with σ about 0.022.
+  5. At the primes of norm at most 200 the new values agree with the first run's to 10⁻⁴.
+- **What counts as failure.** Prediction 2 or 3 failing again. With fifteen times the data that would mean the charges of these modes are not Sato–Tate distributed, or that the modes are not what I take them to be.
+
 **Bosons live at level one. A fermion needs a prime in the level.**
 - **Why.** The matrix −1 lies in SL(2, O_K) and acts by −1 on every field of half-integer helicity. So a level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
 - **What it takes.** A level 𝔣 and a character χ of (O_K/𝔣)^× with χ(u) = u⁻¹ on the units. The cusp channel then rings with the L-function of a weight-2 form with complex multiplication, of level |D|·N𝔣.

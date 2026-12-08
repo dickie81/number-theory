@@ -16,6 +16,7 @@
 #   python3 billiard.py refine K r R Y1 Y2             golden-section refinement, then classes
 #   python3 billiard.py walls K r R Y1 Y2              the form's size on the fixed sets of the reflections, measured directly
 #   python3 billiard.py cartan                         the Cartan matrices of the gravity billiards from their wall forms
+#   python3 billiard.py threshold                      the first Fourier mode of each billiard against its ground state
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, time, mpmath as mp
 from scipy.integrate import solve_ivp
@@ -107,8 +108,25 @@ def cartan():
               + ", ".join(f"({i + 1},{j + 1},{b})" for i, j, b in bonds))
 
 
+def threshold():
+    """Where a billiard's first Fourier mode stops being evanescent, against the measured ground state. A billiard state is
+    antisymmetric under the finite Weyl group W_0 of the cusp, so its Fourier modes are regular vectors, and the shortest
+    regular vector is the Weyl vector rho: |rho|^2 = h dim / 12 (Freudenthal-de Vries; h the dual Coxeter number, long roots of norm 2). With the
+    wall of inversion the unit sphere, the modes are k with |k|^2 = 2 |rho|^2, and the lowest point of the chamber is at
+    height y0 = sqrt(1 - d0^2), d0 the largest distance from the cusp's centre to a vertex of the alcove. The mode
+    y^{(n-1)/2} K_ir(2 pi |k| y) oscillates only where 2 pi |k| y < r, so x0 = 2 pi |k| y0 is a rough floor for r."""
+    rows = [("A1++  gravity 3 + 1", 2, 3, 0.25, 9.53370), ("C2++  EMAD 3 + 1", 3, 10, 0.5, 17.45132),
+            ("A2++  gravity 4 + 1", 3, 8, 1 / 3, 16.13724), ("G2++  Einstein-Maxwell 4 + 1", 4, 14, 1 / 3, 22.65486),
+            ("E10   supergravity 10 + 1", 30, 248, 0.5, None)]
+    print("billiard                        |rho|^2    |k|      y0      x0 = 2 pi |k| y0   ground state   ratio")
+    for name, h, dim, d0sq, r in rows:
+        rho2 = h * dim / 12; k = np.sqrt(2 * rho2); y0 = np.sqrt(1 - d0sq); x0 = 2 * np.pi * k * y0
+        print(f"{name:30s}  {rho2:7.3f}  {k:7.4f}  {y0:.4f}  {x0:10.3f}        " + (f"{r:10.5f}     {r / x0:.3f}" if r else "   not computed"))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "cartan": cartan(); sys.exit()
+    if sys.argv[1] == "threshold": threshold(); sys.exit()
     cmd, K = sys.argv[1], sys.argv[2]; t0 = time.time()
     if cmd == "classes":
         r, R, Y1, Y2 = map(float, sys.argv[3:7]); show(Setup(K, R, [Y1, Y2]), K, r)
