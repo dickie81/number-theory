@@ -600,7 +600,7 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 **Follow-up, registered before the run** (`gap/hecke_op.py`).
 - **A second method.** Apply the Hecke operator to the computed mode: (T_π ω)(P) = Σ g*ω(P) over the N(π) + 1 cosets, which equals |π|·c(π)·ω(P). Each point gP is pulled back into the fundamental domain, where a short Fourier sum suffices, so large primes cost no more per coset than small ones. On the two modes tried, the 34 eigenvalues at primes of norm up to 60 agree with the first run to 6·10⁻⁶.
-- **Data.** The same six modes, at all 689 Gaussian primes of norm at most 5000 with −π/4 < arg π ≤ π/4: about 4100 eigenvalues, fifteen times the first sample. Each is estimated six times (two base points, three components of the form) and kept if the six agree to 10⁻³.
+- **Data.** The same six modes, at all 669 Gaussian primes of norm at most 5000 with −π/4 < arg π ≤ π/4: about 4000 eigenvalues, fifteen times the first sample. Each is estimated six times (two base points, three components of the form) and kept if the six agree to 10⁻³.
 - **Predictions.**
   1. Every |c(π)| ≤ 2.
   2. ⟨c²⟩ within 2σ of 1, where σ will be about 0.016.
