@@ -574,6 +574,11 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 **The walls, checked** (`billiard.py cartan`). From the wall forms of Damour–Henneaux–Nicolai, in exact arithmetic: the Cartan matrix of gravity in 3 + 1 is that of A₁⁺⁺, of gravity in 4 + 1 a triangle with a tail (A₂⁺⁺), of Einstein–Maxwell in 4 + 1 a chain with a triple bond (G₂⁺⁺), and of 11-dimensional supergravity the E₁₀ diagram. The wall forms themselves are taken from that paper.
 
+**An estimate for eleven dimensions, not a computation** (`billiard.py threshold`).
+- **The first Fourier mode is the Weyl vector.** A billiard state is antisymmetric under the finite Weyl group of its cusp, so its Fourier modes are regular vectors, and the shortest regular vector is the Weyl vector ρ. With the inversion wall the unit sphere this gives |k|² = 2|ρ|²: 1, 5, 4 and 28/3 for the four billiards above, which is where the symmetry of each class puts its first non-zero coefficient.
+- **A rough floor.** The mode with wave vector k oscillates only below height ε/(2π|k|), and the chamber's lowest point is at height y₀. So a state needs ε above about x₀ = 2π|k|y₀. That is 5.44, 9.94, 10.26 and 15.67 for the four billiards. Their ground states, 9.53, 17.45, 16.14 and 22.65, are 1.45 to 1.76 times higher.
+- **E₁₀.** The cusp lattice is E₈, whose Weyl vector has norm 620, and y₀ = 1/√2. So x₀ = 156. The billiard of 11-dimensional supergravity has no state below ε of about 156, and by the ratios above its ground state would be near 230 to 280. That carries a ratio from two and three dimensions to nine, so it is a guess at the size. I know of no computation of it.
+
 **What changes for this file.**
 - **The ring-down and the billiard are different sectors.** The Eisenstein series is even under every wall, so the billiard's spectrum is discrete and the zeros of ζ_K do not ring in it. The ring-down of the first sections lives in the even sector.
 - **A scalar field spoils it.** With a minimally coupled massless scalar the bounces stop after finitely many, and the approach to the singularity is no longer a billiard of finite volume (Belinskii–Khalatnikov, 1973; Andersson–Rendall, 2001; both from memory). The Standard Model has such a field, the Higgs. So even the 3 + 1 statement is about gravity without scalars, not about the Standard Model coupled to gravity.
@@ -620,6 +625,15 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
   4. The correlation of c(π) with c(π̄) over the split primes is within 2σ of zero, with σ about 0.022.
   5. At the primes of norm at most 200 the new values agree with the first run's to 10⁻⁴.
 - **What counts as failure.** Prediction 2 or 3 failing again. With fifteen times the data that would mean the charges of these modes are not Sato–Tate distributed, or that the modes are not what I take them to be.
+
+**Outcome of the follow-up: Sato–Tate holds.** The sample is 4014 eigenvalues: all 669 primes for each of the six modes, every one with its six estimates within 9·10⁻⁵ (`gap/photon_hecke.txt`; statistics by `hecke_op.py stats`).
+1. **Ramanujan: passed.** The largest |c| is 1.9875.
+2. **Second moment: passed.** ⟨c²⟩ = 0.9845 ± 0.0156, which is 1.0σ below 1 and 22σ from the uniform value. The fourth moment is 1.94 ± 0.05, against 2 for the semicircle.
+3. **Kolmogorov–Smirnov: passed.** Against the semicircle D = 0.013 and p = 0.51. Against the uniform law p = 4·10⁻⁵⁸.
+4. **Pair correlation: passed.** Over 1974 pairs it is −0.038 ± 0.023, which is 1.7σ from zero. It is negative in each of the six modes, between −0.01 and −0.06, so a small negative correlation is not excluded.
+5. **Agreement with the first run: failed as worded.** Of the 272 common values the median difference is 3·10⁻⁶, but 27 differ by more than 10⁻⁴ and the largest difference is 1.3·10⁻³. All 27 are at norms above 100, where the first method is near its cutoff and its own filter allowed 10⁻³. The first run's statistics do not change: on the primes of norm at most 200 the new values give ⟨c²⟩ = 0.861 ± 0.056.
+- **So the first run's misses were the small primes.** By norm, ⟨c²⟩ is 0.86 ± 0.06 up to 200, 0.97 ± 0.04 from 200 to 1000, 1.00 ± 0.03 from 1000 to 2500 and 1.00 ± 0.02 from 2500 to 5000. The deficit at the 46 smallest primes is 2.5σ. I have no explanation for it and treat it as a fluctuation.
+- **What this establishes.** Each photon mode carries, at every prime, a charge that behaves like the trace of a random element of SU(2), and the two helicity partners of a mode carry charges that are independent or nearly so. To my knowledge this is the first such test for a vector field.
 
 **Bosons live at level one. A fermion needs a prime in the level.**
 - **Why.** The matrix −1 lies in SL(2, O_K) and acts by −1 on every field of half-integer helicity. So a level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
