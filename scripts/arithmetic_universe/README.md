@@ -1,6 +1,6 @@
 # Arithmetic universes: numerical experiments
 
-These scripts are exploratory numerics. Nothing here is proved in Lean, and nothing in `lib/` depends on them.
+These scripts are exploratory numerics. Nothing here is proved in Lean, and nothing in `lib/` depends on them. The one exception is the hypercharge theorem of the section "Anchoring the Standard Model", which has a Lean proof on the branch `hypercharge-fermat`.
 
 They test one physical picture. A uniformly accelerated observer sees a Rindler wedge. Its optical metric is ℝ × H³, on which classical Yang–Mills is conformally invariant. Quotient H³ by a Bianchi group Γ = PSL(2, O_K) and you get an "arithmetic universe". There, a field's ring-down frequencies (its quasinormal modes) are zeros of L-functions. A field's stationary spectrum consists of automorphic forms.
 
@@ -525,3 +525,101 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **The symmetry class.** A PSL(2, ℤ[ω])-invariant form has a parity ρ under the extra rotation z → e^{iπ/3}z and a parity s under the mirror z → z̄. The four wall reflections all act by ρ·s. So the billiard's states (odd under every wall) are the forms with ρ·s = −1.
 - **The states.** `classes` gives (ρ, s) = (−, +) for our Eisenstein scalar forms at r = 7.07200 and 11.00811, and (+, +) at 12.50010. So the ground state of the quantum billiard of pure 4 + 1 gravity should be **r = 7.07200**, that is −Δ = 1 + r² = 51.013, and the first excited state 11.00811.
 - **What would count against it.** A published lowest state for this billiard that differs from 7.072 beyond rounding. Then either the symmetry analysis or the solver is wrong.
+
+### Outcome: the pre-registered identification was wrong
+
+- **What I got wrong.** On the Fourier coefficients, c(ᾱ) = c(α) is the mirror z → −z̄. I had taken it for z → z̄. With the right dictionary every wall of the A₂⁺⁺ chamber acts by t, the parity under z → −z̄, and not by ρ·s.
+- **A Hecke eigenform is never a billiard state.** The index α = 1 is fixed by α → ᾱ, so a form with c(1) = 1 has t = +. The form at r = 7.07200 has (ρ, t) = (−, +).
+- **Direct test** (`billiard.py walls`, which evaluates a computed form on the walls). Relative to its size at generic points, the r = 7.07200 form is 2·10⁻⁷ on Im z = 0, but 2.0 on Re z = ½ and 0.8 on arg z = π/6. It does not vanish on the chamber's walls.
+- **The paper.** De Clerck, Hartnoll and Yang (arXiv:2507.08788, eqs. 56–60) impose ψ(z, y) = −ψ(−z̄, y), which is t = −. They state that an odd form cannot be a Hecke eigenform: it is the difference of a Hecke eigenform and its mirror image. They list no low eigenvalue, so the failure condition I registered (a published lowest state) could not occur. Their symmetry class settles it all the same.
+
+### The states of four billiards
+
+`billiard.py scan` lists every scalar form with its parities (ρ, t): on ℤ[i] up to r = 18.5 (18 levels, 23 forms) and on ℤ[ω] up to r = 26.2 (32 levels, 38 forms). The list is `gap/billiard_levels.txt`. The energies are −Δ = 1 + ε² in three dimensions and ¼ + ε² in two.
+
+| Theory near a singularity | Reflection group | Which of our forms | Ground state ε₁ | Higher states found |
+|---|---|---|---|---|
+| gravity, 3 + 1 | PGL(2, ℤ) on H² | odd Maass forms of SL(2, ℤ) | 9.53370 (Hartnoll–Yang; not computed here) | – |
+| gravity, 4 + 1 | A₂⁺⁺, rotations PSL(2, ℤ[ω]) | t = − | **16.13724** | 19.35097, 21.93318, 22.65486, 23.27489, 24.50334 |
+| Einstein–Maxwell, 4 + 1 (bosonic minimal supergravity) | G₂⁺⁺ = [3, 3, 6] | (ρ, t) = (+, −) on ℤ[ω] | **22.65486** | none up to 26.2 |
+| Einstein–Maxwell–axion–dilaton, 3 + 1 | C₂⁺⁺ = [3, 4, 4] | (ρ, t) = (+, −) on ℤ[i] | **17.45132** | 25.72392; the range 18.5–25.7 was not scanned |
+
+- **Every billiard state is half of a mirror pair.** Each level in the table is doubly degenerate in the PSL universe: a Hecke eigenform f and its mirror image. The billiard state is f minus its mirror image. The lifts from ℚ are their own mirror images, so no lift is a billiard state.
+- **So the ground state of 4 + 1 gravity's wavefunction is the first Eisenstein form that does not come from ℚ.** Below it lie six forms, all lifts: 7.07200, 11.00811, 12.50010, 13.29316, 14.86360 and 15.00971.
+- **Second setups.** The three computed ground states, 24.50334 and 25.72392 were refined again with a larger cutoff. Every digit agrees, and both singular values of each pair are at most 4·10⁻⁹.
+
+**Checks against published numbers.**
+- **Two eigenvalues from the paper.** It quotes a "Gaussian waveform at ε ≈ 25.7239" and an "Eisenstein waveform at ε ≈ 24.5033", each with an odd partner. Our solver finds mirror pairs at 25.72392 on ℤ[i], with ρ = +, and at 24.50334 on ℤ[ω], with ρ = −. I read these two numbers before running the solver there, so this is a check and not a prediction.
+- **The 3 + 1 ground state, lifted.** The first odd Maass form of SL(2, ℤ) has ε = 9.53369526 (from memory). Its base change to ℚ(√−3) should sit at twice that. The Eisenstein scan has a form with (ρ, t) = (+, +) at 19.06739.
+- **The Bessel routine.** The scans above r = 13 needed a new one, because the old trapezoid rule cancels to e^(−πr/2). The new one integrates the Bessel equation inwards and agrees with mpmath to 2·10⁻¹¹ up to r = 28. The old one is off by 10⁻⁷ at r = 13 and 2·10⁻³ at r = 20. With the new routine the smallest singular value at a level drops from 10⁻⁶ to 10⁻⁹.
+
+**What the literature does and does not say.** A literature pass read these sources; quotation marks are theirs.
+- **The groups.** Feingold–Kleinschmidt–Nicolai (J. Algebra 322 (2009)): "W⁺(A₂⁺⁺) ≅ PSL₂(E)", and the even Weyl groups of C₂⁺⁺ and G₂⁺⁺ are PSL₂ of the Gaussian and Eisenstein integers extended by 2. For 3 + 1 gravity "the Weyl group of AE₃ is PGL₂(ℤ)" (Damour–Henneaux–Julia–Nicolai, Phys. Lett. B 509 (2001)). Pure gravity gives a finite-volume billiard only up to 9 + 1 dimensions.
+- **The quantum states.** Kleinschmidt–Koehn–Nicolai (Phys. Rev. D 80 (2009)) and Perry (arXiv:2106.03715): the wavefunction is an odd Maass form, and it tends to zero at the singularity.
+- **Primes.** Hartnoll–Yang (JHEP 07 (2025) 281) and De Clerck–Hartnoll–Yang (JHEP 11 (2025) 160): in a basis of dilatations the wavefunction is an L-function on its critical line, and that L-function is the partition function of a gas of oscillators labelled by the primes of ℤ, ℤ[i] or ℤ[ω].
+- **Eleven dimensions.** The billiard of 11-dimensional supergravity is the Weyl chamber of E₁₀ in H⁹ (Damour–Henneaux, Phys. Rev. Lett. 86 (2001)). The Weyl group of E₁₀ is the reflection group of II₉,₁, so this is the 9-dimensional pure-ζ universe of the section "A 217-dimensional universe", of volume ζ(5)/22,295,347,200. That last identification is mine, from Vinberg's and Conway's description of II₉,₁ (from memory).
+- **A correction to my own summary.** The two rotating universes of this file are the tables of three theories, none of them the one we live in. General relativity in 3 + 1 dimensions gives PGL(2, ℤ)\H², the universe of the integers.
+
+**What changes for this file.**
+- **The ring-down and the billiard are different sectors.** The Eisenstein series is even under every wall, so the billiard's spectrum is discrete and the zeros of ζ_K do not ring in it. The ring-down of the first sections lives in the even sector.
+- **The universes are derived, in a limit.** A Bianchi orbifold was put in by hand at the start of this file. The billiard literature gets the same orbifolds from Einstein's equations near a singularity, as the space of shapes of the collapsing geometry. That is a statement about gravity near a singularity, conjectural in general, and not about space today.
+
+## What is a particle here?
+
+**The definition.** In physics a particle species is an irreducible representation of the symmetry group of spacetime (Wigner). An arithmetic universe has more symmetry than its isometries: for every prime there is a Hecke algebra, and the Hecke operators commute with the Laplacian and with curl. A species is then one irreducible piece under all of them. This is the standard adelic dictionary, an automorphic representation π = π_∞ ⊗ ⊗_𝔭 π_𝔭, in physical words.
+- **π_∞** is a representation of SL(2, ℂ), the Lorentz group. It carries the mass (r or μ) and the helicity.
+- **π_𝔭** is one number for each prime 𝔭, the Hecke eigenvalue c(𝔭) = 2 cos θ_𝔭.
+- **The list (c(𝔭)) determines the species** (strong multiplicity one). Every mode computed in this file passes the Hecke tests, so every one is a species in this sense.
+
+**Three readings of the list.**
+1. **Charges.** One conserved quantum number per prime. Levels with different charges do not repel, which is the Poisson statistics measured above.
+2. **A gas of primes.** The mode's L-function is ∏_𝔭 (1 − c(𝔭)N𝔭^(−s) + N𝔭^(−2s))^(−1). Hartnoll and Yang read it as "the partition function of a gas of non-interacting charged oscillators labeled by prime numbers", of energy log N𝔭, at inverse temperature s, with chemical potential set by θ_𝔭. The older statements are Julia's and Spector's (1990): ζ(s) is the partition function of a gas with one boson of energy log p per prime, and for the gas with one fermion per prime the Möbius function is (−1)^F, so that 1/ζ(s) is that gas's index. The ring-down of this file is such a product. Its series ζ_K(w − 1)/ζ_K(w) is the bosonic gas of the prime ideals at w − 1, times the fermionic index at w. That is the "p" and the "−1" in a(p) = (1 + χ_D(p))(p − 1).
+3. **A geometric object.** For a massless photon the list is the list of Frobenius traces of an abelian variety: an elliptic curve at d = 259, a surface at d = 43, a fourfold at d = 67 (all checked above).
+
+**Bosons live at level one. A fermion needs a prime in the level.**
+- **Why.** The matrix −1 lies in SL(2, O_K) and acts by −1 on every field of half-integer helicity. So a level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
+- **What it takes.** A level 𝔣 and a character χ of (O_K/𝔣)^× with χ(u) = u⁻¹ on the units. The cusp channel then rings with the L-function of a weight-2 form with complex multiplication, of level |D|·N𝔣.
+- **The two rotating universes.** The smallest mirror-symmetric choices are 𝔣 = (3) over ℤ[ω] and 𝔣 = (1 + i)³ over ℤ[i]: levels 27 and 32. These are the L-functions of two curves of Fermat's: x³ + y³ = z³, and y² = x³ − x, the curve of his descent (no right triangle with rational sides has square area, from which fourth powers follow).
+- **Checked** (`standard_model/hypercharge.py curve`, `lvalues`). For each curve the Hecke character gives a_p = p + 1 − #E(𝔽_p) at all 167 good primes below 1000. The central values are L(E, 1) = 0.588879583428 = Γ(⅓)³/(6π√3) and 0.655514388573 = Γ(¼)²/(8√(2π)). The first zeros are at 1 + it with t = 4.04304, 6.04894, 8.21765 (level 27) and t = 3.67478, 5.87146, 7.77199 (level 32).
+- **Not done.** The spin-½ signal itself was not simulated. The statement is the helicity rule applied at h = ½.
+
+**Handedness.**
+- **In these universes it comes in pairs.** The mirror is the Galois conjugation of K. A massive photon is chiral and its mirror image is another mode. A billiard state is a mode minus its mirror image.
+- **A universe with no mirror at all needs a cubic field.** An arithmetic hyperbolic 3-orbifold comes from a number field k with one complex place, and from a quaternion algebra over k. It is commensurable with its mirror image only if both are unchanged by complex conjugation (Neumann–Reid). For an imaginary quadratic k the field always is. The simplest case where it is not is the cubic field of discriminant −23, generated by a root of x³ − x + 1. That is the field of the Weeks manifold, the smallest arithmetic hyperbolic 3-manifold (Chinburg–Friedman–Jones–Reid), which is chiral (Hodgson–Weeks).
+- **It comes with an SU(2).** The algebra must be ramified at every real place of k, and there the group is the compact SU(2). So the group of such a universe is a lattice in SL(2, ℂ) × SU(2)^r, with r the number of real places. A cubic field has r = 1. The smallest arithmetic orbifold (Chinburg–Friedman; quartic field of discriminant −275) has r = 2 and is not chiral, since its field contains ℚ(√5).
+- **Analogy only.** In the Standard Model the force that violates parity is an SU(2). Here the smallest universe without a mirror has a hidden SU(2). Nothing links the two beyond that sentence, and this SU(2) is a global symmetry of the arithmetic, not a gauge field.
+
+## Anchoring the Standard Model
+
+One part of the Standard Model is fixed by number theory, by a theorem. The rest of this section is bookkeeping and published conjecture, and the last paragraph lists what is missing.
+
+**Proved in Lean: the hypercharges** (`lib/core/HyperchargeFermat.lean` and `formalisations/hypercharge-fermat.md`, on the branch `hypercharge-fermat`).
+- **Setting.** One generation with N colours, every field left-handed: quark doublet, anti-up, anti-down, lepton doublet, anti-electron, with hypercharges q, u, d, l, e. The gauge theory is consistent only if 2q + u + d = 0, Nq + l = 0 and 2Nq³ + Nu³ + Nd³ + 2l³ + e³ = 0.
+- **Theorem.** If the charges are rational, they are (u, d, l, e) = (−(N + 1)q, (N − 1)q, −Nq, 2Nq), or the same with u and d exchanged, or the trivial q = l = e = 0, d = −u. For N = 3 and q = 1/6 this is (−2/3, 1/3, −1/2, 1): the Standard Model. The gravitational condition 2Nq + Nu + Nd + 2l + e = 0 then holds without being assumed.
+- **Why.** On the two linear conditions the cubic one is x³ + y³ = e³, with x = (N + 1)q + u and y = (N − 1)q − u. The three families are x = 0, y = 0 and e = 0. That there is nothing else is Fermat's Last Theorem for cubes.
+- **It is exactly Fermat's theorem.** Over any ordered field, "gauge anomalies cancel ⇒ the gravitational one cancels" holds if and only if x³ + y³ = z³ has no solution in nonzero elements. Over ℝ it fails: the charges (6, −6 + 17√2, −6 − 17√2, −18, 42) cancel the gauge anomalies and not the gravitational one, because (18 + 17√2)³ + (18 − 17√2)³ = 42³. So the charges must be rational, which is what a compact U(1) gives.
+- **Credit.** The theorem for N = 3 is Lohitsiri and Tong's (SciPost Phys. 8 (2020)). Its statement on the gravitational anomaly was formalised before, in physlib. The Lean module here adds N colours, the list of solutions, the converse and the real counterexample. The kernel accepts it with the three standard axioms. I built the module alone; the repository's full check file was not rebuilt locally.
+- **Numerics** (`hypercharge.py search`). For N = 3 there are 211 integer solutions with |q|, |u| ≤ 60: 121 trivial, 30 standard, 60 exchanged, none other. The same holds for N = 1, …, 5.
+
+**The cubic is the Eisenstein universe's fermion channel.**
+- **The curve.** x³ + y³ = e³ is the elliptic curve of conductor 27 with complex multiplication by ℤ[ω]. Its three rational points are the three families of charges. "Nothing else" says the curve has rank 0.
+- **Its L-function** is the one in the previous section: the spin-½ cusp channel of the Eisenstein universe at level 3.
+- **A second proof of rank 0.** For curves with complex multiplication, L(E, 1) ≠ 0 implies finitely many rational points (Coates–Wiles, 1977; from memory). Here L(E, 1) = 0.58888.
+- **In this file's words.** The hypercharges are forced because the central value of that channel is not zero. Compare the photons: every even photon mode has a forced zero at the centre, and the massless photon of ℚ(√−259) is a curve of rank 1.
+- **Status.** Each link is a theorem or a check above. The sentence that joins them is my reading. It does not explain why nature has this gauge group or these fields.
+
+**One generation is the set of divisors of a five-prime number** (`standard_model/generation.py`).
+- **The dictionary.** The 32 states of one generation with antiparticles are the exterior algebra of ℂ⁵ = ℂ² ⊕ ℂ³, isospin and colour (the SU(5) picture; Baez–Huerta's five-bit code). A basis state is a set of the five labels, so a divisor d of N = p_↑p_↓p_r p_g p_b. I used 2310 = 2·3·5·7·11; which primes carry which label is arbitrary.
+- **Chirality is the Möbius function.** μ(d) = +1 on the 16 left-handed fields. Their hypercharges come out as the Standard Model's, {1: 6, −4: 3, 2: 3, −3: 2, 6: 1, 0: 1} in units of the quark doublet's.
+- **Charges are additive.** Y(d) = 3·(isospin primes in d) − 2·(colour primes in d), and the electric charge is [p_↑ divides d] − ⅓·(colour primes in d). The antiparticle is N/d.
+- **Anomaly cancellation is inclusion–exclusion.** A gauge rotation acts by a completely multiplicative function χ, and Σ_d μ(d)χ(d) = ∏_p (1 − χ(p)), an Euler product over five primes. Each factor vanishes to first order at the identity, so every moment of degree below 5 vanishes. The anomalies are the moments of degree 1 and 3. The script confirms all mixed moments of degree ≤ 4 vanish, and the first that does not is Σ Y⁵ = 4320 = (5!/2)·3²·2³ over the 16 fields.
+- **Status.** This repackages the known fact that the 16 of Spin(10) is anomaly-free. It is exact, elementary, and explains the number 5 = 2 + 3 not at all.
+
+**Three generations: one published count** (`standard_model/n8.py`).
+- **The count.** N = 8 supergravity has 56 spin-½ fermions. Remove 8 Goldstinos and 48 remain: the number of quarks and leptons in three generations, with right-handed neutrinos (Gell-Mann, 1983). Under SU(3) × U(1) the 48 match weight for weight, if SU(3) is the diagonal of colour and family, U(1) is electric charge, and every charge is shifted by ±1/6 (Meissner–Nicolai, Phys. Rev. D 91 (2015)). The script reproduces the match.
+- **The link to this file.** The shift is not an element of SU(8). Kleinschmidt and Nicolai (Phys. Lett. B 747 (2015)) find it in K(E₁₀). E₁₀ is the algebra whose billiard table is the 9-dimensional pure-ζ universe.
+- **Their caveats.** Only colour and electric charge are matched. The weak SU(2) is absent, and nothing is chiral. The vacuum has a huge negative cosmological constant. The authors write that it "may yet turn out to be a mirage".
+
+**Sixteen.** If a certain ℤ₄ built from B − L is gauged, the number of Weyl fermions must be a multiple of 16, which is one generation with a right-handed neutrino (García-Etxebarria–Montero, JHEP 08 (2019) 003). The group behind it is ℤ₁₆, the bordism group Ω₄^{Pin⁺}.
+
+**What is not anchored.** The gauge group SU(3) × SU(2) × U(1). The number of generations, beyond a count. The weak force and parity violation. Every mass, mixing angle and coupling constant. The cosmological constant. No number measured in a laboratory is derived in this file.
