@@ -1,0 +1,56 @@
+# One generation of the Standard Model as the divisors of a squarefree number with five prime factors.
+# The 32 states of one generation with antiparticles are the exterior algebra of C^5 = C^2 + C^3 (isospin + colour; the
+# SU(5) picture, as in Baez-Huerta, "The algebra of grand unified theories"). A basis state is a subset of five labels, and
+# so a divisor d of N = p_up p_down p_r p_g p_b. Then:
+#   chirality          = mu(d), the Moebius function   (mu = +1: left-handed);
+#   hypercharge Y(d)   = 3 [number of isospin primes in d] - 2 [number of colour primes in d]   (units: quark doublet = 1);
+#   electric charge    = [p_up divides d] - (1/3) [number of colour primes in d];
+#   antiparticle       = the complementary divisor N / d.
+# Every charge is additive in d, so exp(i t Y) is a completely multiplicative function chi_t(d), and the generation's
+# graded character is an Euler product over five primes:  sum_d mu(d) chi_t(d) = prod_p (1 - chi_t(p)).
+# Each factor is O(t), so every moment of degree below 5 vanishes. Anomalies in 3 + 1 dimensions are the moments of degree
+# 1 and 3.   python3 generation.py
+from fractions import Fraction as Fr
+from itertools import combinations, product
+from collections import Counter
+
+P = {"up": 2, "down": 3, "r": 5, "g": 7, "b": 11}; ISO, COL = ("up", "down"), ("r", "g", "b"); N = 2 * 3 * 5 * 7 * 11
+y = {**{k: 3 for k in ISO}, **{k: -2 for k in COL}}                       # hypercharge weights, quark doublet = 1
+q = {"up": Fr(1), "down": Fr(0), **{k: Fr(-1, 3) for k in COL}}           # electric charge weights
+NAME = {(0, 0): "anti-nu (L)", (1, 0): "anti-lepton doublet (R)", (0, 1): "d quark (R)", (2, 0): "anti-e (L)", (1, 1): "quark doublet (L)",
+        (0, 2): "anti-u (L)", (2, 1): "u quark (R)", (1, 2): "anti-quark doublet (R)", (0, 3): "e (R)", (2, 2): "anti-d (L)",
+        (1, 3): "lepton doublet (L)", (2, 3): "nu (R)"}
+
+states = [frozenset(c) for k in range(6) for c in combinations(P, k)]
+div = lambda s: __import__("math").prod(P[k] for k in s)
+mu = lambda s: (-1) ** len(s)
+Y = lambda s: sum(y[k] for k in s)
+Q = lambda s: sum(q[k] for k in s)
+
+print(f"N = {N}: {len(states)} divisors.  multiplet: (isospin primes, colour primes) -> states, mu, Y, electric charges")
+for (ni, nc), nm in sorted(NAME.items(), key=lambda t: (t[0][0] + t[0][1], -t[0][0])):
+    ss = [s for s in states if sum(k in ISO for k in s) == ni and sum(k in COL for k in s) == nc]
+    print(f"  {nm:26s} ({ni},{nc})  {len(ss):2d} states  mu = {mu(ss[0]):+d}  Y = {Y(ss[0]):+d}  Q = {sorted(set(str(Q(s)) for s in ss))}  d = {sorted(div(s) for s in ss)}")
+
+left = [s for s in states if mu(s) == 1]
+print("left-handed fields (mu = +1):", len(left), " hypercharge multiset:", dict(sorted(Counter(Y(s) for s in left).items())))
+print("   Standard Model, quark doublet = 1: {1: 6, -4: 3, 2: 3, -3: 2, 6: 1, 0: 1}  ->", Counter(Y(s) for s in left) == Counter({1: 6, -4: 3, 2: 3, -3: 2, 6: 1, 0: 1}))
+print("antiparticle = complementary divisor: Y(N/d) = -Y(d) and Q(N/d) = -Q(d):",
+      all(Y(frozenset(P) - s) == -Y(s) and Q(frozenset(P) - s) == -Q(s) for s in states))
+print("Moebius moments  sum_d mu(d) Y(d)^k,  k = 0..6:", [sum(mu(s) * Y(s) ** k for s in states) for k in range(7)])
+print("   so on the 16 left-handed fields:  sum Y = %d (gravitational),  sum Y^3 = %d (cubic),  sum Y^5 = %d = (5!/2) 3^2 2^3"
+      % tuple(sum(Y(s) ** k for s in left) for k in (1, 3, 5)))
+# every mixed moment of degree <= 4 of additive charges: weights a 5-vector per charge; test on a basis of weight vectors
+basis = [{k: int(k == j) for k in P} for j in P]; worst = 0
+for deg in range(1, 5):
+    for ws in product(basis, repeat=deg):
+        tot = 0
+        for s in states:
+            t = mu(s)
+            for w in ws: t *= sum(w[k] for k in s)
+            tot += t
+        worst = max(worst, abs(tot))
+print("largest mixed Moebius moment of degree 1..4 over all products of the five basis charges:", worst, " (all anomalies of the Cartan torus cancel)")
+print("first non-zero moment, degree 5: sum_d mu(d) n_up n_down n_r n_g n_b =", sum(mu(s) * all(k in s for k in P) for s in states))
+print("weak doublets among the left-handed fields (Witten's SU(2) anomaly needs an even number):",
+      sum(1 for s in left if sum(k in ISO for k in s) == 1) // 2)

@@ -515,3 +515,13 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **A flow with primes as orbits.** In Deninger's and Connes's pictures the universe of the integers is a space with a flow, whose closed orbits are the primes, of length log p, and whose resonances are the zeros. The Lax–Phillips universe has the resonances. It has the primes as switch-on times log n, not as closed orbits.
 
 **What this does for identification.** Nothing yet. It restates the question: a 3 + 1 universe is the space of the integers branched along some primes, and "which universe" is "which primes".
+
+## Gravity's own billiards (`gap/billiard.py`)
+
+**Why these universes are not only a toy.** Near a spacelike singularity, Einstein gravity is expected to reduce to a billiard in hyperbolic space, whose walls generate an arithmetic reflection group (Belinskii–Khalatnikov–Lifshitz; Damour–Henneaux–Nicolai, "Cosmological billiards"). For pure gravity in 3 + 1 dimensions the table is PGL(2, ℤ)\H², the universe of the integers. For pure gravity in 4 + 1 dimensions the group is the Weyl group of A₂⁺⁺, whose rotation subgroup is PSL(2, ℤ[ω]) (Feingold–Kleinschmidt–Nicolai): the Eisenstein universe of this file. In the quantum version the Wheeler–DeWitt wavefunction is a Maass form that vanishes on the walls. These statements are from memory at the time of writing; a literature check is running and its outcome is recorded below.
+
+**Pre-registered identification, committed before I read any published eigenvalue for the 4 + 1 billiard.**
+- **The chamber.** The A₂⁺⁺ chamber is {z in the equilateral triangle with vertices 0, e^{±iπ/6}/√3; |z|² + y² ≥ 1}. Its four walls are the lines arg z = ±π/6 and Re z = ½, and the unit sphere.
+- **The symmetry class.** A PSL(2, ℤ[ω])-invariant form has a parity ρ under the extra rotation z → e^{iπ/3}z and a parity s under the mirror z → z̄. The four wall reflections all act by ρ·s. So the billiard's states (odd under every wall) are the forms with ρ·s = −1.
+- **The states.** `classes` gives (ρ, s) = (−, +) for our Eisenstein scalar forms at r = 7.07200 and 11.00811, and (+, +) at 12.50010. So the ground state of the quantum billiard of pure 4 + 1 gravity should be **r = 7.07200**, that is −Δ = 1 + r² = 51.013, and the first excited state 11.00811.
+- **What would count against it.** A published lowest state for this billiard that differs from 7.072 beyond rounding. Then either the symmetry analysis or the solver is wrong.
