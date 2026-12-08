@@ -429,6 +429,33 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **A trivial zero cancels a pole.** The trivial zero ζ(−106) = 0 cancels ζ's pole at s = 1. So the only residual mode is the constant, and C(s) vanishes at s = 3, 5, …, 105.
 - **The other channels (my reading, not computed).** The scattering matrix is as large as the number of cusps. Its other channels should ring with the L-functions of level-one automorphic forms on O(216).
 
+### Is dimension 217 special? The ball tower inside these universes (`highdim/tower.py`)
+
+**Why ask.** 217 is one of the thresholds of the ball tower in `lib/core/BallTower.lean`. Its header lists "Part 0's thresholds 19 and 217" as not formalised, and Part 0 itself is not in the repository. That file's sphere areas, A(k) = |S^(k−1)| = 2/Γ_ℝ(k), are exactly the archimedean factors of these universes.
+
+**Three identities.** The first two are Prasad's volume formula and the mass formula rewritten. Each was checked to 58 digits against the Bernoulli-number form, for n = 9, 17, 25, 33, 41, 209, 217, 225.
+1. **Zeta values over sphere areas.** vol = ζ((n+1)/2) · ζ(2)ζ(4)⋯ζ(n−1) / (|S¹| |S²| ⋯ |S^(n−1)|). For n = 9 every power of π cancels and this is ζ(5)/22,295,347,200.
+2. **Volume per cusp.** vol = mass · z / |S^(n−1)|. Here mass = Σ 1/|O(Λ)| over the cusp lattices Λ, and z = ζ((n+1)/2)ζ(n−1)/ζ((n−1)/2), which is 1 up to O(2^(−n/2)).
+3. **Share of space in the cusps.** Put a horoball {|v·e| < √(−v·v/2)} at every primitive isotropic vector e. They are pairwise disjoint, and tangent when e·e′ = −1. In a cusp's half-space the horoball is y > √2. Their share of the volume is |S^(n−1)| / ((n−1) · 2^((n−1)/2) · z), which is about √2 times the volume of the n-ball of radius 1/√2. This derivation is mine.
+
+| n | log₁₀ vol | \|S^(n−1)\| | vol / mass | share of space in the cusps |
+|---|---|---|---|---|
+| 9 | −10.33 | 29.7 | 0.032 | 24% |
+| 17 | −17.98 | 2.40 | 0.42 | 5.9·10⁻⁴ |
+| 25 | −12.48 | 0.024 | 42 | 2.4·10⁻⁷ |
+| 33 | 11.82 | 6.1·10⁻⁵ | 1.6·10⁴ | 2.9·10⁻¹¹ |
+| 209 | 9418.4 | 1.8·10⁻¹¹³ | 5.6·10¹¹² | 4.2·10⁻¹⁴⁷ |
+| 217 | 10347.9 | 1.4·10⁻¹¹⁹ | 7.3·10¹¹⁸ | 2.0·10⁻¹⁵⁴ |
+| 225 | 11326.5 | 9.1·10⁻¹²⁶ | 1.1·10¹²⁵ | 7.8·10⁻¹⁶² |
+
+**What the tower's thresholds mean here.**
+- **19.** The unit sphere's area is above 1 up to S¹⁷ (1.479) and below 1 from S¹⁸ (0.886). So the product of sphere areas is largest at n = 18, and the universe is smallest at n = 17. The volume passes the mass of the cusps between the 17- and the 25-dimensional universe.
+- **217.** Nothing changes character there. The rows for 209, 217 and 225 lie on one smooth curve. The 217-dimensional universe is almost all bulk: 10¹¹⁹ units of volume per unit of cusp mass.
+- **One way to land on 217 exactly.** The sphere of radius 2√π has area below 1 first at n = 217. Whether that is Part 0's definition, I do not know.
+- **A coincidence that carries little weight.** The unit ball has volume 6.3·10⁻¹²² at n = 217 and 1.1·10⁻¹²² at n = 218. These bracket the cosmological constant in Planck units, 2.9·10⁻¹²² (from memory). But the volume falls by a factor 5.9 per dimension here, so every small number lies within a factor 2.4 of some ball volume. It would mean something only if 217 were fixed independently.
+
+**Verdict.** The arithmetic does not single out 217. Every n ≡ 1 mod 8 gives the same structure, and the members with a claim to be special are 9 (E₈, the lowest dimension), 17 (the smallest volume) and 25 (the Leech lattice among the cusps). What is particular to 217 is bookkeeping: II₂₁₇,₁ = E₈²⁷ ⊕ U, and the cusp lattices have rank 216 = 27 · 8 = 9 · 24, so both E₈²⁷ and nine copies of the Leech lattice are cusps.
+
 ## Which universe is this? (`identify/fingerprint.py`)
 
 **The question.** Suppose we lived in one of these universes. What would we have to measure to know which one? Nothing below picks out a universe. It shows how much a measurement would settle.
