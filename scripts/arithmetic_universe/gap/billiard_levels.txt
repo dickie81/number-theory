@@ -1,4 +1,5 @@
-# Scalar Maass forms of PSL(2, Z[i]) (r <= 18.5) and PSL(2, Z[w]) (r <= 26.2) found by gap/billiard.py, with their parities:
+# Scalar Maass forms of PSL(2, Z[i]) (every level with r <= 18.5, and the all-Dirichlet pairs up to 25.8) and of PSL(2, Z[w]) (r <= 26.2),
+# found by gap/billiard.py, with their parities:
 # rho under z -> u z (u = i, e^{i pi/3}) and t under z -> -conj z. A level with two classes is a mirror pair (doubly degenerate).
 # Billiard states: A2++ (gravity, 4 + 1): t = - on Z[w];  G2++ (Einstein-Maxwell, 4 + 1): (+,-) on Z[w];  C2++ (EMAD, 3 + 1): (+,-) on Z[i].
 # ring  r  -Laplacian=1+r^2  classes  billiards
@@ -8,6 +9,7 @@ Z[i]  10.18080  104.6487  (-,+)
 Z[i]  11.10857  124.4003  (+,+)
 Z[i]  12.11527  147.7798  (-,+) (-,-)
 Z[i]  12.86991  166.6346  (+,+)
+Z[i]  12.87937  166.8781  (-,+)
 Z[i]  14.07966  199.2368  (+,+)
 Z[i]  14.14833  201.1752  (-,+)
 Z[i]  14.95244  224.5755  (-,+) (-,-)
@@ -20,6 +22,10 @@ Z[i]  17.45132  305.5486  (+,+) (+,-)  C2++
 Z[i]  17.77664  317.0089  (+,+)
 Z[i]  17.86306  320.0889  (-,+) (-,-)
 Z[i]  18.24391  333.8403  (-,+)
+Z[i]  20.70799  429.8208  (+,+) (+,-)  C2++
+Z[i]  22.96230  528.2673  (+,+) (+,-)  C2++
+Z[i]  23.88978  571.7218  (+,+) (+,-)  C2++
+Z[i]  25.72392  662.7201  (+,+) (+,-)  C2++
 Z[w]  7.07200  51.0132  (-,+)
 Z[w]  11.00811  122.1785  (-,+)
 Z[w]  12.50010  157.2525  (+,+)

@@ -4,6 +4,7 @@
 # per prime is N(pi) evaluations of a short sum. This is independent of reading c(pi) off the Fourier coefficients
 # (sato_tate.py), which needs a cutoff R > |pi|.
 #   python3 hecke_op.py Nmax [mu ...]       eigenvalues at every Gaussian prime of norm <= Nmax, -pi/4 < arg <= pi/4
+#   python3 hecke_op.py stats FILE [FIRST]  the registered statistics of a saved run, and a comparison with sato_tate.npy
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, time
 from scipy.interpolate import CubicSpline
@@ -65,7 +66,37 @@ def eigenvalues(mode, primes, orbits):
     return c, spread
 
 
+def stats(path, first=None, tol=1e-3):
+    """The registered statistics of a saved run (rows: mu, Re pi, Im pi, c, spread)."""
+    from scipy import stats as st
+    d = np.load(path); ok = d[:, 4] < tol; mu, re, im, c = d[ok, 0], d[ok, 1], d[ok, 2], d[ok, 3]; n = len(c); nrm = np.round(re ** 2 + im ** 2)
+    print(f"{n} of {len(d)} eigenvalues pass the filter (six estimates within {tol:g}); median spread {np.median(d[:, 4]):.1e}, largest kept {d[ok, 4].max():.1e}")
+    print(f"1. Ramanujan: max |c| = {np.abs(c).max():.4f}  (bound 2);  the rejected ones have max |c| = {np.abs(d[~ok, 3]).max() if (~ok).any() else 0:.4f}")
+    m2 = np.mean(c ** 2); se = np.std(c ** 2, ddof=1) / np.sqrt(n)
+    print(f"2. <c^2> = {m2:.4f} +- {se:.4f}:  {(m2 - 1) / se:+.1f} sigma from 1 (semicircle),  {(m2 - 4 / 3) / se:+.1f} from 4/3 (uniform);"
+          f"   <c^4> = {np.mean(c ** 4):.3f} +- {np.std(c ** 4, ddof=1) / np.sqrt(n):.3f} (semicircle 2),  <c> = {np.mean(c):+.4f} +- {np.std(c, ddof=1) / np.sqrt(n):.4f}")
+    F = lambda x: np.clip(x * np.sqrt(np.clip(4 - x * x, 0, None)) / (2 * np.pi) + 2 / np.pi * np.arcsin(np.clip(x / 2, 0, 1)), 0, 1)
+    ks = st.kstest(np.abs(c), F); ku = st.kstest(np.abs(c), lambda x: np.clip(x / 2, 0, 1)); ka = st.kstest(np.abs(c), lambda x: 2 / np.pi * np.arcsin(np.clip(x / 2, 0, 1)))
+    print(f"3. Kolmogorov-Smirnov of |c|: semicircle D = {ks.statistic:.4f}, p = {ks.pvalue:.3f};   uniform D = {ku.statistic:.4f}, p = {ku.pvalue:.1e};   arcsine p = {ka.pvalue:.1e}")
+    dd = {(m, a, b): v for m, a, b, v in zip(mu, re, im, c)}; pairs = np.array([(v, dd[(m, a, -b)]) for (m, a, b), v in dd.items() if b > 0 and (m, a, -b) in dd])
+    r = np.corrcoef(pairs[:, 0], pairs[:, 1])[0, 1]
+    print(f"4. split primes: {len(pairs)} pairs; correlation of c(pi) with c(conj pi) = {r:+.4f} +- {1 / np.sqrt(len(pairs)):.4f}  ({r * np.sqrt(len(pairs)):+.1f} sigma)")
+    if first:
+        f = np.load(first); fd = {(round(m, 5), a, b): v for m, a, b, v in f}
+        df = [abs(v - fd[(round(m, 5), a, b)]) for m, a, b, v in zip(mu, re, im, c) if (round(m, 5), a, b) in fd]
+        print(f"5. against the first run (norm <= 200): {len(df)} common values, largest difference {max(df):.1e}")
+    print("by norm:   range        n    <c^2> +- se")
+    for lo, hi in ((1, 200), (200, 1000), (1000, 2500), (2500, 5000)):
+        q = (nrm > lo) & (nrm <= hi)
+        if q.sum() > 5: print(f"   ({lo:5d},{hi:5d}]  {q.sum():5d}   {np.mean(c[q] ** 2):.4f} +- {np.std(c[q] ** 2, ddof=1) / np.sqrt(q.sum()):.4f}")
+    print("by mode:   mu          n    <c^2> +- se      pair correlation")
+    for m in np.unique(mu):
+        q = mu == m; pm = np.array([(v, dd[(mm, a, -b)]) for (mm, a, b), v in dd.items() if mm == m and b > 0 and (mm, a, -b) in dd])
+        print(f"   {m:9.5f}  {q.sum():5d}   {np.mean(c[q] ** 2):.4f} +- {np.std(c[q] ** 2, ddof=1) / np.sqrt(q.sum()):.4f}   {np.corrcoef(pm[:, 0], pm[:, 1])[0, 1]:+.3f}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "stats": stats(*sys.argv[2:4]); sys.exit()
     Nmax = int(sys.argv[1]); modes = [float(x) for x in sys.argv[2:]] or MODES; t0 = time.time()
     S = Setup("i", 12, [0.40, 0.54]); primes = gauss_primes(Nmax); orbits = [orbit(S.L, primes, b) for b in BASE]
     print(f"{len(primes)} primes of norm <= {Nmax}; {len(orbits[0][0])} coset points per base point; lowest pulled-back height {min(o[1].min() for o in orbits):.4f}  ({time.time() - t0:.0f}s)", flush=True)

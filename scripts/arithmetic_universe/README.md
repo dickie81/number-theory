@@ -492,6 +492,12 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 - **Zilber–Pink.** The cusp cross-section of the universe of K is the CM elliptic curve ℂ/O_K, so the catalogue of universes is the set of CM points on the j-line. Theorems of Zilber–Pink type say that an algebraic condition which is not itself arithmetic is met by finitely many special points. The nine one-cusp universes (Heegner, Stark) are the prototype.
 - **abc over number fields.** It implies that χ_D has no Siegel zero (Granville–Stark, Invent. Math. 139 (2000), from memory), hence a lower bound of order √|D|/log|D| on the number of cusps. GRH gives this already.
 
+**The one arithmetic universe that has been held against the sky.**
+- **The Picard universe.** Aurich, Lustig, Steiner and Then took space to be the Picard orbifold PSL(2, ℤ[i])\H³, "stretched out into an infinitely long horn but with finite volume", and computed the microwave background from its Maass forms (Class. Quantum Grav. 21 (2004) 4901; Phys. Rev. Lett. 94 (2005) 021301). Then's tables, which the billiard section uses as a check, were computed for this.
+- **What they found.** With Ω_tot = 0.95, chosen and not fitted, the model has the small quadrupole of the first-year WMAP data. On their large-angle statistic S(60°), WMAP gives 1699 and the concordance model 40194 on average; 0.13% of concordance skies fall below WMAP, against 13.3% of Picard skies.
+- **What happened since.** Planck measures Ω_K = 0.0007 ± 0.0019 (Planck 2018 VI, with BAO). The 2004 model has Ω_K = 0.05, about 26σ away (the literature pass's arithmetic). Planck's topology searches tested flat spaces and two compact hyperbolic ones, not the Picard space. The pass found no test of the Picard topology against Planck data.
+- **Where that leaves it** (my arithmetic). At the 2σ edge of Planck's bound the sky we see is a ball of radius at most 0.21 curvature radii, of volume about 0.04. The Picard cell has volume 0.305. So the cell is larger than the visible universe unless we sit high in the horn: the horn is narrower than that ball above height 2.5 or so, and that part holds about 13% of the volume. The model is not excluded as a topology, but nothing now points to it.
+
 **What none of it does.** No theorem here says which universe is ours. That needs a measured number, and observation does not show space to be curved at all. Within the toy, the photon count is the sharpest selector found so far.
 
 ### The integers themselves, and the field beneath them
@@ -535,22 +541,28 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 ### The states of four billiards
 
-`billiard.py scan` lists every scalar form with its parities (ρ, t): on ℤ[i] up to r = 18.5 (18 levels, 23 forms) and on ℤ[ω] up to r = 26.2 (32 levels, 38 forms). The list is `gap/billiard_levels.txt`. The energies are −Δ = 1 + ε² in three dimensions and ¼ + ε² in two.
+`billiard.py scan` lists every scalar form with its parities (ρ, t): on ℤ[i] up to r = 18.5 (19 levels, 24 forms) and on ℤ[ω] up to r = 26.2 (32 levels, 38 forms). The list is `gap/billiard_levels.txt`. The energies are −Δ = 1 + ε² in three dimensions and ¼ + ε² in two.
 
 | Theory near a singularity | Reflection group | Which of our forms | Ground state ε₁ | Higher states found |
 |---|---|---|---|---|
 | gravity, 3 + 1 | PGL(2, ℤ) on H² | odd Maass forms of SL(2, ℤ) | 9.53370 (Hartnoll–Yang; not computed here) | – |
 | gravity, 4 + 1 | A₂⁺⁺, rotations PSL(2, ℤ[ω]) | t = − | **16.13724** | 19.35097, 21.93318, 22.65486, 23.27489, 24.50334 |
 | Einstein–Maxwell, 4 + 1 (bosonic minimal supergravity) | G₂⁺⁺ = [3, 3, 6] | (ρ, t) = (+, −) on ℤ[ω] | **22.65486** | none up to 26.2 |
-| Einstein–Maxwell–axion–dilaton, 3 + 1 | C₂⁺⁺ = [3, 4, 4] | (ρ, t) = (+, −) on ℤ[i] | **17.45132** | 25.72392; the range 18.5–25.7 was not scanned |
+| Einstein–Maxwell–axion–dilaton, 3 + 1 | C₂⁺⁺ = [3, 4, 4] | (ρ, t) = (+, −) on ℤ[i] | **17.45132** | 20.70799, 22.96230, 23.88978, 25.72392 |
 
 - **Every billiard state is half of a mirror pair.** Each level in the table is doubly degenerate in the PSL universe: a Hecke eigenform f and its mirror image. The billiard state is f minus its mirror image. The lifts from ℚ are their own mirror images, so no lift is a billiard state.
 - **So the ground state of 4 + 1 gravity's wavefunction is the first Eisenstein form that does not come from ℚ.** Below it lie six forms, all lifts: 7.07200, 11.00811, 12.50010, 13.29316, 14.86360 and 15.00971.
 - **Second setups.** The three computed ground states, 24.50334 and 25.72392 were refined again with a larger cutoff. Every digit agrees, and both singular values of each pair are at most 4·10⁻⁹.
 
-**Checks against published numbers.**
+**Checks against published tables.** A second literature pass found the tables after the scans were done.
+- **Picard: Then's Table 1** (arXiv:math-ph/0305048; the same table is in Aurich–Steiner–Then, gr-qc/0404020). His four classes D, G, C, H are (ρ, t) = (+, +), (+, −), (−, +), (−, −). Every one of our 19 levels up to 18.5 is in the table, equal to five decimals, in the right class. His class G, the forms odd on every wall (Grunewald–Huntebrinker's description), starts 17.45131992, 20.70798880, 22.96230105, 23.88978413, 25.72392169. So 17.45132 is the published lowest all-Dirichlet state, and the other four refine here to the same digits.
+- **One level the scan missed.** The table has 12.87936900, which the scan did not list. It lies 0.0095 from 12.86991, closer than the scan's step, and showed only as a dip of the second singular value. Refined on its own it is 12.87937, class (−, +). The scan's other dips of the second singular value each lie between two listed levels.
+- **Eisenstein: Grunewald and Huntebrinker's Table 3** (Experiment. Math. 5 (1996); finite elements, three to five digits). It lists 36 eigenvalues of −Δ up to 675 for PSL(2, ℤ[ω]). Our list has 36 forms up to 675, and they pair off with the table one for one, each 0.01% to 0.6% below the finite-element value. Their only entry of the all-odd type below 675 is 515; ours is 514.24, the Einstein–Maxwell ground state. Their type J, odd on three walls, first appears at 261.5; ours is 261.41, the 4 + 1 gravity ground state.
+- **Steil's theorem** (as quoted by Then): every eigenvalue of class G occurs in class D, and every one of class H in class C. That is the mirror-pair statement above.
+
+**Checks against the billiard paper's numbers.**
 - **Two eigenvalues from the paper.** It quotes a "Gaussian waveform at ε ≈ 25.7239" and an "Eisenstein waveform at ε ≈ 24.5033", each with an odd partner. Our solver finds mirror pairs at 25.72392 on ℤ[i], with ρ = +, and at 24.50334 on ℤ[ω], with ρ = −. I read these two numbers before running the solver there, so this is a check and not a prediction.
-- **The 3 + 1 ground state, lifted.** The first odd Maass form of SL(2, ℤ) has ε = 9.53369526 (from memory). Its base change to ℚ(√−3) should sit at twice that. The Eisenstein scan has a form with (ρ, t) = (+, +) at 19.06739.
+- **The 3 + 1 states, lifted.** The first two odd Maass forms of SL(2, ℤ) have ε = 9.53369526 and 12.17300832 (Then, arXiv:0712.4322). Their base changes to ℚ(√−3) should sit at twice those values. The Eisenstein scan has forms with (ρ, t) = (+, +) at 19.06739 and 24.34602. Then's Picard table has the same two numbers.
 - **The Bessel routine.** The scans above r = 13 needed a new one, because the old trapezoid rule cancels to e^(−πr/2). The new one integrates the Bessel equation inwards and agrees with mpmath to 2·10⁻¹¹ up to r = 28. The old one is off by 10⁻⁷ at r = 13 and 2·10⁻³ at r = 20. With the new routine the smallest singular value at a level drops from 10⁻⁶ to 10⁻⁹.
 
 **What the literature does and does not say.** A literature pass read these sources; quotation marks are theirs.
