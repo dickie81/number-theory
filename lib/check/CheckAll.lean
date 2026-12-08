@@ -397,6 +397,7 @@ import ModMasser
 import ModLaxPhillips
 import ModWavePackets
 import HyperchargeFermat
+import GenerationMoments
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1927,7 +1928,8 @@ Eisenstein integer, and for every elliptic curve over a finite field of odd char
 Riemann hypothesis for it in every degree from the lattice of Manin's twist; Bohr's torus; Landau's theorem for
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
 twin-form rates at `11/12`; the hypercharges of one generation of the Standard Model from the cancellation of its
-gauge anomalies, which is Fermat's Last Theorem for the exponent `3`. -/
+gauge anomalies, which is Fermat's Last Theorem for the exponent `3`, and the cancellation itself as the vanishing of
+the Möbius moments of additive functions. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2225,6 +2227,14 @@ gauge anomalies, which is Fermat's Last Theorem for the exponent `3`. -/
 #print axioms HyperchargeFermat.standardModel
 #print axioms HyperchargeFermat.exists_real_gravAnomaly_ne_zero
 #print axioms HyperchargeFermat.not_fermat_real
+#print axioms GenerationMoments.sum_powerset_neg_one_pow_card_mul_prod_sum
+#print axioms GenerationMoments.sum_divisors_moebius_mul_prod
+#print axioms GenerationMoments.generation_moment_eq_zero
+#print axioms GenerationMoments.generation_fifth_moment
+#print axioms GenerationMoments.generation_hypercharges
+#print axioms GenerationMoments.generation_anomalies
+#print axioms GenerationMoments.gaugeAnomalyFree_generation
+#print axioms GenerationMoments.three_labels_cubic_moment
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

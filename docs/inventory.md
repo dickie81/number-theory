@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2731 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2739 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 319 | 1443 |
+| `lib/core` | 320 | 1451 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -865,6 +865,17 @@ note of `formalisations/` that names it, if one does.
 - `Submodule.logIdx_smul`: Scaling ([note](../formalisations/alpoge-rh.md))
 - `Submodule.relIndex_inf_iInf_le`: Gluing local conditions ([note](../formalisations/alpoge-rh.md))
 - `NumberField.log_abs_norm_map_div`: Normalised norms do not depend on the field ([note](../formalisations/alpoge-rh.md))
+
+#### `GenerationMoments`: A generation of fermions as the divisors of a squarefree number: anomalies are Möbius moments
+
+- `GenerationMoments.sum_powerset_neg_one_pow_card_mul_prod_sum`: Signed moments of additive functions vanish in low degree ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.sum_divisors_moebius_mul_prod`: Möbius moments of additive functions vanish in low degree ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.generation_moment_eq_zero`: The signed moments of the hypercharge vanish below degree `5` ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.generation_fifth_moment`: The first moment that does not vanish is the fifth ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.generation_hypercharges`: The sixteen left-handed fields have the Standard Model's hypercharges ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.generation_anomalies`: The anomalies of one generation ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.gaugeAnomalyFree_generation`: The same charges cancel the three gauge anomalies ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.three_labels_cubic_moment`: Three labels are too few ([note](../formalisations/generation-moments.md))
 
 #### `GlRep`: Representations of `gl_n`: extremal projectors, the Casimir and complete reducibility
 
