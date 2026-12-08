@@ -15,6 +15,7 @@
 #   python3 billiard.py scan K lo hi step R Y1 Y2      s1, s2, s3 on a grid; dips refined and classified
 #   python3 billiard.py refine K r R Y1 Y2             golden-section refinement, then classes
 #   python3 billiard.py walls K r R Y1 Y2              the form's size on the fixed sets of the reflections, measured directly
+#   python3 billiard.py cartan                         the Cartan matrices of the gravity billiards from their wall forms
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, time, mpmath as mp
 from scipy.integrate import solve_ivp
@@ -84,7 +85,30 @@ def walls(S, K, r):
               f"arg z = pi/{6 if K == 'w' else 4}: {line(ts * np.exp(1j * ang)):.1e}")
 
 
+def cartan():
+    """The walls of the Kasner billiard (Damour-Henneaux-Nicolai) and their Cartan matrices, in exact arithmetic.
+    Scale factors a_i = e^{-beta^i}; the metric on beta-space is sum (d beta^i)^2 - (sum d beta^i)^2, so a wall form w
+    has (w, w') = sum w_i w'_i - (sum w_i)(sum w'_i) / (d - 1). Symmetry walls beta^{i+1} - beta^i; pure gravity adds the
+    curvature wall 2 beta^1 + beta^2 + ... + beta^{d-2}; a Maxwell field adds the electric wall beta^1; the 3-form of
+    11-dimensional supergravity adds beta^1 + beta^2 + beta^3."""
+    from fractions import Fraction as Fr
+    def gram(ws):
+        d = len(ws[0]); ip = lambda u, v: sum(Fr(a * b) for a, b in zip(u, v)) - Fr(sum(u) * sum(v), d - 1)
+        return [[2 * ip(u, v) / ip(u, u) for v in ws] for u in ws]
+    sym = lambda d: [tuple(-1 if j == i else 1 if j == i + 1 else 0 for j in range(d)) for i in range(d - 1)]
+    grav = lambda d: tuple(2 if j == 0 else 1 if j <= d - 3 else 0 for j in range(d))
+    cases = [("gravity, 3 + 1 (A1++, Weyl group PGL(2, Z))", sym(3) + [grav(3)]),
+             ("gravity, 4 + 1 (A2++: a triangle with a tail)", sym(4) + [grav(4)]),
+             ("Einstein-Maxwell, 4 + 1 (G2++: a triple bond)", sym(4) + [(1, 0, 0, 0)]),
+             ("supergravity, 10 + 1 (E10)", sym(10) + [(1, 1, 1) + (0,) * 7])]
+    for name, ws in cases:
+        A = gram(ws); n = len(ws); bonds = [(i, j, A[i][j] * A[j][i]) for i in range(n) for j in range(i + 1, n) if A[i][j] != 0]
+        print(f"{name}: {n} walls; diagonal {sorted(set(str(A[i][i]) for i in range(n)))}; bonds (i, j, a_ij a_ji): "
+              + ", ".join(f"({i + 1},{j + 1},{b})" for i, j, b in bonds))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "cartan": cartan(); sys.exit()
     cmd, K = sys.argv[1], sys.argv[2]; t0 = time.time()
     if cmd == "classes":
         r, R, Y1, Y2 = map(float, sys.argv[3:7]); show(Setup(K, R, [Y1, Y2]), K, r)

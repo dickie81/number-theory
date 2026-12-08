@@ -54,3 +54,13 @@ print("largest mixed Moebius moment of degree 1..4 over all products of the five
 print("first non-zero moment, degree 5: sum_d mu(d) n_up n_down n_r n_g n_b =", sum(mu(s) * all(k in s for k in P) for s in states))
 print("weak doublets among the left-handed fields (Witten's SU(2) anomaly needs an even number):",
       sum(1 for s in left if sum(k in ISO for k in s) == 1) // 2)
+
+# Why five primes. With r primes: the left-handed half is chiral (not equivalent to its antiparticles) exactly when r is
+# odd, because d -> N / d flips mu only then; and every cubic anomaly cancels for all additive charges exactly when r > 3.
+print("\nprimes r   states   chiral   lowest degree with a non-zero Moebius moment   free of cubic anomalies")
+for r in range(1, 8):
+    labels = range(r); subs = [frozenset(c) for k in range(r + 1) for c in combinations(labels, k)]
+    first = next(deg for deg in range(0, r + 1)
+                 if any(sum((-1) ** len(s) * __import__("math").prod(int(j in s) for j in js) for s in subs) for js in product(labels, repeat=deg)))
+    print(f"   {r}       {2 ** r:4d}      {'yes' if r % 2 else 'no '}         {first}                                          {'yes' if first > 3 else 'no'}"
+          + ("    <- the smallest chiral, anomaly-free case" if r == 5 else ""))
