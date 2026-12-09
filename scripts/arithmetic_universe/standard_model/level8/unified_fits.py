@@ -45,9 +45,21 @@
 #       cusp, so the two lighter neutrinos come out near eps^2 = 5e-4 of the heaviest at Im tau = 4.85, while
 #       dm21^2/dm31^2 = 0.03 needs about 0.17. Refitted with the PMNS angles and that ratio, 14 observables, at weights
 #       2, 4, 6 and both orderings: best chi^2 417 (16 parameters, normal ordering); inverted about 1e5.
-#       A seesaw would add more parameters than the neutrinos have observables.
+#   (i) With a type-I seesaw the neutrinos fit, in inverted ordering only. nu^c goes in {0,3,7} too, the only triplet
+#       for it that passes the anomaly tests, so the whole 16 sits in one triplet. The Dirac coupling 5bar 1 5_H has
+#       weight 2 or 4 and the 5_H's character; the Majorana coupling 1 1 has weight 2, 4 or 6 and either character.
+#       Eight options, both orderings, 40 starts each from the charged fit, and 200 more in normal ordering for the
+#       four with a trivial Majorana character:
+#       - Inverted, trivial Majorana character, all four options: chi^2 2.5 for the 14 observables, with 18 or 20
+#         parameters. So they fit, with more parameters than observables. The largest pulls are s23 (-0.6) and
+#         m_mu/m_tau (+1.4); tau moves along Im tau = 4.84. They give m_b/m_tau = 0.76, neutrino masses summing to
+#         0.100-0.122 eV and m_bb = 0.041-0.047 eV. delta_CP differs from one option to the next, so it is not fixed.
+#       - Majorana character chi^2: chi^2 3e3 or more in inverted ordering, 1.1e3 or more in normal.
+#       - Normal ordering: best chi^2 238 (Dirac weight 4, Majorana weight 2).
+#       Inverted ordering with that sum is disfavoured by DESI DR2 with the CMB, which give sum < 0.064 eV
+#       (95%, arXiv:2503.14744).
 # Run: python3 unified_fits.py            re-evaluates unified_fits_points.json (a few seconds)
-#      python3 unified_fits.py --search   the scans and refits of (c) and the fits of (h): several hours on
+#      python3 unified_fits.py --search   the scans and refits of (c) and the fits of (h) and (i): several hours on
 #                                         eleven cores (the su(5) scan with free weights is most of it)
 import itertools
 import json
@@ -217,6 +229,60 @@ def su5_nu_obs(p, g, ordering):
     return o
 
 
+def su5_ss_groups(s, e):
+    """su(5) with a type-I seesaw: nu^c in a triplet TN, Dirac coupling 5bar 1 5_H (T5 x TN, character hu) of form
+    weight KD, Majorana coupling (TN x TN, character hR) of form weight KR."""
+    return su5_groups(s) + [gen(s['T5'], e['TN'], e['KD'], s['hu']), sym(e['TN'], e['KR'], e['hR'])]
+
+
+def su5_ss_obs(p, g, ordering):
+    tau = p[0] + 1j * p[1]
+    k = 2 + 2 * (len(g[0]) - 1) + 2 * (len(g[1]) - 1) + 2 * len(g[2])
+    cd, k = coeffs(p, k, len(g[3]), False)
+    cr, k = coeffs(p, k, len(g[4]), False)
+    MD, MR = mat(cd, g[3], tau), mat(cr, g[4], tau)
+    W = MD @ np.linalg.solve(MR, MD.T)
+    return su5_nu_obs(np.concatenate([p[:2 + 2 * (len(g[0]) - 1) + 2 * (len(g[1]) - 1) + 2 * len(g[2])], [1.0, 0.0]]),
+                      g[:3] + [[_Fixed(W)]], ordering)
+
+
+def su5_ss_predict(s, e, p, ordering, dm2=None):
+    """Neutrino masses (eV, scaled to |dm^2_3l|), their sum, m_bb and delta_CP at a seesaw fit."""
+    g = su5_ss_groups(s, e)
+    tau = p[0] + 1j * p[1]
+    k = 2 + 2 * (len(g[0]) - 1)
+    ca, k = coeffs(p, k, len(g[1]), False)
+    cb, k = coeffs(p, k, len(g[2]), True)
+    cd, k = coeffs(p, k, len(g[3]), False)
+    cr, k = coeffs(p, k, len(g[4]), False)
+    Me = (mat(ca, g[1], tau) - 3 * mat(cb, g[2], tau)).T
+    MD, MR = mat(cd, g[3], tau), mat(cr, g[4], tau)
+    we, ve = np.linalg.eigh(Me @ Me.conj().T)
+    Un, sv = R.takagi(MD @ np.linalg.solve(MR, MD.T))
+    cols = [0, 1, 2] if ordering == 'NO' else [1, 2, 0]
+    m = sv[cols]
+    d3 = abs(m[2] ** 2 - (m[0] ** 2 if ordering == 'NO' else m[1] ** 2))
+    m = m * np.sqrt((dm2 or (R.DM31 if ordering == 'NO' else 2.49e-3)) / d3)
+    P = ve.conj().T @ Un[:, cols]
+    a = np.abs(P) ** 2
+    s13 = a[0, 2]
+    s12, s23 = a[0, 1] / (1 - s13), a[1, 2] / (1 - s13)
+    J = np.imag(P[0, 0] * P[1, 1] * np.conj(P[0, 1]) * np.conj(P[1, 0]))
+    nrm = np.sqrt(s12 * (1 - s12) * s23 * (1 - s23) * s13) * (1 - s13)
+    cosd = (a[1, 0] - s12 * (1 - s23) - (1 - s12) * s23 * s13) / (2 * np.sqrt(s12 * (1 - s12) * s23 * (1 - s23) * s13))
+    return m, float(m.sum()), float(abs(np.sum(P[0, :] ** 2 * m))), float(np.degrees(np.arctan2(J / nrm, cosd)) % 360)
+
+
+class _Fixed:
+    """A precomputed matrix that behaves like a Term."""
+
+    def __init__(self, M):
+        self.M = M
+
+    def matrix(self, tau):
+        return self.M
+
+
 def chi2_nu(o):
     return float(sum(((o[k] - v[0]) / v[1]) ** 2 for k, v in DATA_NU.items()))
 
@@ -241,6 +307,32 @@ def _fit_nu(args):
         if best is None or 2 * r.cost < best[0]:
             best = (2 * r.cost, list(r.x))
     return KW, ordering, n, best
+
+
+def _fit_ss(args):
+    s, p0, e, ordering, starts, seed = args
+    g = su5_ss_groups(s, e)
+    n = len(p0) + 2 * (len(g[3]) - 1) + 2 * (len(g[4]) - 1)
+    rng = np.random.default_rng(seed)
+    lo, hi = [-0.5, 0.8] + [-50.0] * (n - 2), [0.5, 6.0] + [50.0] * (n - 2)
+    best = None
+    for j in range(starts):
+        if j % 2 == 0:
+            q = np.concatenate([p0, rng.normal(0, 5, n - len(p0))])
+        else:
+            q = np.concatenate([[rng.uniform(-0.5, 0.5), rng.uniform(0.85, 5.0)], rng.normal(0, 5, n - 2)])
+        f = lambda q: R.safe([(su5_ss_obs(q, g, ordering)[k] - v[0]) / v[1] for k, v in DATA_NU.items()])  # noqa
+        try:
+            r = least_squares(f, np.clip(q, lo, hi), bounds=(lo, hi), max_nfev=800)
+        except (np.linalg.LinAlgError, ValueError):
+            continue
+        if best is None or 2 * r.cost < best[0]:
+            best = (2 * r.cost, list(r.x))
+    return e, ordering, n, best
+
+
+SEESAWS = [dict(TN='3-:037', KD=2, KR=KR, hR=hR) for KR, hR in ((2, '1+:0'), (4, '1+:0'), (4, '1+:4'), (6, '1+:4'))] + \
+          [dict(TN='3-:037', KD=4, KR=KR, hR=hR) for KR, hR in ((2, '1+:0'), (4, '1+:0'), (4, '1+:4'), (6, '1+:4'))]
 
 
 def resid(o):
@@ -384,6 +476,16 @@ if __name__ == '__main__':
             with Pool(6) as pool:
                 points['su5_nu'] = [dict(KW=KW, ordering=o, npar=n, chi2=c[0], p=c[1])
                                     for KW, o, n, c in pool.imap_unordered(_fit_nu, tasks)]
+                tasks = [(b['s'], np.array(b['p']), e, o, 40, 300 + 2 * i + (o == 'IO')) for i, e in enumerate(SEESAWS)
+                         for o in ('NO', 'IO')]
+                tasks += [(b['s'], np.array(b['p']), e, 'NO', 50, 700 + 10 * i + j)
+                          for i, e in enumerate(x for x in SEESAWS if x['hR'] == '1+:0') for j in range(4)]
+                best = {}
+                for e, o, n, c in pool.imap_unordered(_fit_ss, tasks):
+                    key = json.dumps([e, o], sort_keys=True)
+                    if key not in best or c[0] < best[key]['chi2']:
+                        best[key] = dict(e=e, ordering=o, npar=n, chi2=c[0], p=c[1])
+                points['su5_ss'] = list(best.values())
         json.dump(points, open(os.path.join(HERE, 'unified_fits_points.json'), 'w'), indent=1)
         sys.exit()
     if not os.path.exists(os.path.join(HERE, 'forms_eis.json')):
@@ -477,3 +579,25 @@ if __name__ == '__main__':
         print(f"   weight {e['KW']}, {e['ordering']}: chi^2 {c:.0f} with {e['npar']} real parameters; "
               + ", ".join(f"{k} {o[k]:.3g} ({(o[k] - v[0]) / v[1]:+.1f})" for k, v in DATA_NU.items()
                           if abs((o[k] - v[0]) / v[1]) > 3))
+    print("(i) with a type-I seesaw instead, nu^c in {0,3,7} too (the only triplet for nu^c that passes the anomaly "
+          "tests; the whole 16 in one triplet), Dirac coupling of the 5_H's character, Majorana coupling as listed:")
+    ss = sorted(B['su5_ss'], key=lambda e: (e['ordering'], e['chi2']))
+    for e in ss:
+        g = su5_ss_groups(b['s'], e['e'])
+        o = su5_ss_obs(np.array(e['p']), g, e['ordering'])
+        c = chi2_nu(o)
+        assert abs(c - e['chi2']) < 1e-6 * e['chi2']
+        line = (f"   {e['ordering']}, Dirac weight {e['e']['KD']}, Majorana weight {e['e']['KR']} character "
+                f"{e['e']['hR']}: chi^2 {c:.2f} with {e['npar']} real parameters, tau = {e['p'][0]:+.3f} {e['p'][1]:+.3f}i")
+        if c < 10:
+            m, S, mbb, d = su5_ss_predict(b['s'], e['e'], np.array(e['p']), e['ordering'])
+            line += (f"; largest pulls " + ", ".join(f"{k} {(o[k] - v[0]) / v[1]:+.1f}" for k, v in DATA_NU.items()
+                                                       if abs((o[k] - v[0]) / v[1]) > 0.5)
+                     + f"; m_b/m_tau {o['mb_mtau']:.2f}; masses {np.round(m, 4)} eV, sum {S:.3f} eV, m_bb {mbb:.3f} eV, "
+                       f"delta_CP {d:.0f} deg")
+        print(line)
+    io = [e for e in ss if e['ordering'] == 'IO' and e['e']['hR'] == '1+:0']
+    no = [e for e in ss if e['ordering'] == 'NO']
+    assert len(io) == 4 and max(e['chi2'] for e in io) < 3 and min(e['chi2'] for e in no) > 200
+    sums = [su5_ss_predict(b['s'], e['e'], np.array(e['p']), 'IO')[1] for e in io]
+    assert 0.099 < min(sums) and max(sums) < 0.13
