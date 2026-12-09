@@ -16,8 +16,10 @@
 #   SU(3): the counts over colour triplets and antitriplets, 2 a(Q) + a(u^c) + a(d^c) = 0 mod 4;
 #   SU(2): the counts over doublets, 3 a(Q) + a(L) = 0 mod 4;
 #   U(1):  sum of multiplicity x a x (6Y)^2 = 0 mod 4.
-# They leave, among the assignments with Yukawa couplings to a Higgs without twist, exactly those with Q and L in the
-# same triplet and u^c, d^c, e^c, nu^c in its dual.
+# They leave four of the 64 assignments with one nu^c per generation, all with Q and L in the same triplet. The Higgs,
+# a boson, carries the trivial character or chi^2 (the sign of S4), and each of the four has Yukawa couplings of full
+# rank to exactly one of them: with the trivial character, Q and L in one triplet and u^c, d^c, e^c, nu^c in its dual
+# (Pati-Salam's pattern); with chi^2, all six kinds in one triplet (SO(10)'s).
 #   python3 twist_anomaly.py
 import itertools
 import numpy as np
@@ -120,21 +122,50 @@ if __name__ == '__main__':
     doublet = dict(Q=3, uc=0, dc=0, L=1, ec=0, nc=0)      # isospin doublets per generation
     y6 = dict(Q=1, uc=-4, dc=2, L=-3, ec=6, nc=0)         # 6Y
     a = {k: tw[k]['a'] for k in trip}
+    # The Higgs is a boson, so its twisting character is trivial on -1: the trivial character or chi^2, the sign of S4
+    # (-1 on S). A Yukawa coupling psi psi^c H, or psi psi^c H~ (H~ carries the conjugate character, the same one here,
+    # since both are real), needs an invariant in rho_psi x rho_psic x h; its multiplicity is computed from characters.
+    ones = [k for k, t in enumerate(tw) if t['dim'] == 1]
+    sgn = np.asarray(tw[ones[0]]['ch']) ** 2
+    assert len(ones) == 2 and np.allclose(sgn, np.asarray(tw[ones[1]]['ch']) ** 2) and np.allclose(sgn.imag, 0)
+    assert min(sgn.real) < -0.5, "chi^2 is not trivial"
+    higgs = dict(trivial=np.ones_like(sgn), sign=sgn)
+
+    def invariants(k1, k2, h):
+        tot = sum(np.asarray(tw[k1]['ch'])[where[g]] * np.asarray(tw[k2]['ch'])[where[g]] * h[where[g]] for g in E)
+        return int(round((tot / len(E)).real))
+
+    yukawas = (('Q', 'uc'), ('Q', 'dc'), ('L', 'ec'), ('L', 'nc'))
     passing = []
     for choice in itertools.product(trip, repeat=6):
         A = {k: a[c] for k, c in zip(kinds, choice)}
+        C = dict(zip(kinds, choice))
         z16 = sum(mult6[k] * A[k] for k in kinds) % 16
         su3 = sum(colour[k] * A[k] for k in kinds) % 4
         su2 = sum(doublet[k] * A[k] for k in kinds) % 4
         hyp = sum(mult6[k] * A[k] * y6[k] ** 2 for k in kinds) % 4
-        yukawa = A['uc'] == -A['Q'] and A['dc'] == -A['Q'] and A['ec'] == -A['L'] and A['nc'] == -A['L']
-        if yukawa:
-            print(f"  Yukawa-compatible, a(Q) = {A['Q']:+d}, a(L) = {A['L']:+d}: Z16 {z16}, SU(3) {su3}, SU(2) {su2}, "
-                  f"U(1) {hyp} (mod 16, 4, 4, 4)")
+        compat = [name for name, h in higgs.items() if all(invariants(C[x], C[y], h) > 0 for x, y in yukawas)]
+        if compat:
+            print(f"  Yukawa-compatible with a Higgs of character {compat}, a = "
+                  + ", ".join(f"{k} {A[k]:+d}" for k in kinds)
+                  + f": Z16 {z16}, SU(3) {su3}, SU(2) {su2}, U(1) {hyp} (mod 16, 4, 4, 4)")
         if z16 == su3 == su2 == hyp == 0:
-            passing.append((A, yukawa))
+            passing.append((A, C, compat))
     print(f"  assignments with every count zero: {len(passing)} of 64; Q and L in the same triplet in all: "
-          f"{all(A['Q'] == A['L'] for A, _ in passing)}; Yukawa-compatible among them: "
-          f"{sum(1 for _, y in passing if y)}")
-    assert all(A['Q'] == A['L'] for A, _ in passing)
-    assert sum(1 for _, y in passing if y) == 2
+          f"{all(A['Q'] == A['L'] for A, _, _ in passing)}; Yukawa-compatible among them, by the Higgs's character: "
+          + ", ".join(f"{name} {sum(1 for _, _, c in passing if name in c)}" for name in higgs))
+    assert len(passing) == 4 and all(A['Q'] == A['L'] for A, _, _ in passing)
+    assert all(len(c) == 1 for _, _, c in passing), "each passing assignment couples to exactly one Higgs character"
+    for A, C, c in passing:
+        if c == ['trivial']:      # Pati-Salam: Q and L in one triplet, u^c, d^c, e^c, nu^c in its dual
+            assert C['Q'] == C['L'] and all(C[k] == dual_index(tw, C['Q'], where, E) for k in ('uc', 'dc', 'ec', 'nc'))
+        else:                     # SO(10): all six kinds in one triplet
+            assert c == ['sign'] and len(set(C.values())) == 1
+    print("  trivial character: Q and L in one triplet, u^c, d^c, e^c and nu^c in its dual (Pati-Salam's (4,2,1) and "
+          "(4b,1,2)); sign character: all six kinds in one triplet (one 16 of SO(10))")
+    # with the sign character, u^c and d^c share Q's triplet and e^c L's: the charged fermions count 12 a(Q) + 3 a(L)
+    for q, l in itertools.product(trip, repeat=2):
+        assert invariants(q, q, higgs['sign']) > 0 and invariants(q, dual_index(tw, q, where, E), higgs['sign']) == 0
+        without = 12 * tw[q]['a'] + 3 * tw[l]['a']
+        print(f"  sign character, Q, L in triplets with a = {tw[q]['a']}, {tw[l]['a']}: total {without} without nu^c, "
+              f"{without + tw[l]['a']} with nu^c in L's triplet")
