@@ -21,6 +21,11 @@ even dimension when `N` is prime (`even_twist_zmod_prime`, since `−1` is a sum
 for `4 ∣ N`, over a field with a square root of `−1`, the character through `ℤ/N → ℤ/4` is a twist of dimension one
 (`odd_twist_of_ringHom`), so not every twist is even (`not_onlyEvenTwists_zmod`). Since `(det ρ(S))² = −1` for a
 twist of odd dimension, every bilinear form invariant under `ρ(S)` is singular (`det_eq_zero_of_odd_twist`).
+On the subgroup `SL(2, ℤ)` of `SL(2, O)` for `ℚ(√−7)`, the map `ω ↦ 2` is reduction modulo `4`
+(`comp_map_toZModFour_intCast`), which maps `SL(2, ℤ)` onto `SL(2, ℤ/4)` (`map_intCast_zmod_four_surjective`, from
+integer lifts of the 48 elements, `liftsFour_spec`); so a representation of `SL(2, O)` through `SL(2, ℤ/4)` has the
+same image on `SL(2, ℤ)` (`range_restrict_intCast`), and the character of order four is `1` on `S` and on
+`T = [[1, 1], [0, 1]]` (`characterSeven_S_T`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -33,8 +38,10 @@ the modular forms of odd weight `k` for `Γ(N)` carry a representation of `SL(2,
 `(−1)^k = −1`, a twist in this sense, so for odd prime `N` they come in multiplets of even dimension. A multiplet of
 odd dimension, such as the weight-one triplet of `S₄′ = SL(2, ℤ/4)` in that literature, needs `4 ∣ N`, since `−1` is a
 sum of two squares modulo every `N` with `4 ∤ N`. A Majorana mass that respects a twist of odd dimension is singular,
-so a family of odd size has no such mass of full rank. These readings, and the step from prime `N` to every `N` with
-`4 ∤ N`, are not formalised here.
+so a family of odd size has no such mass of full rank. The modular group `SL(2, ℤ)` sits in `SL(2, O)` for
+`ℚ(√−7)`, and on it the twists through `SL(2, ℤ/4)` are those of `Γ′₄ = SL(2, ℤ)/Γ(4)`, with the same images; the
+twist of dimension one sends `S` and `T` to `i`, as does the multiplier of `η⁶` in weight `3`. These readings, the
+multiplier of `η⁶`, and the step from prime `N` to every `N` with `4 ∤ N` are not formalised here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
 `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`; that `−1` is a single commutator, the
@@ -327,5 +334,92 @@ theorem det_eq_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] 
   rw [det_mul, det_mul, det_transpose] at h3
   have h4 : (2 : K) * B.det = 0 := by linear_combination (-1 : K) * h3 + B.det * h2
   exact (mul_eq_zero.mp h4).resolve_left hK
+
+/-! ### The modular group inside
+
+`SL(2, ℤ)` sits in `SL(2, O)` for `O = ℤ[ω]`, and the composite `ℤ → O → ℤ/4` is reduction modulo `4`. So every
+representation of `SL(2, O)` that factors through `ω ↦ 2` restricts to `SL(2, ℤ)` through reduction modulo `4`
+(`comp_map_toZModFour_intCast`), and since reduction modulo `4` maps `SL(2, ℤ)` onto `SL(2, ℤ/4)`
+(`map_intCast_zmod_four_surjective`, from the integer lifts in `liftsFour`), the restriction has the same image
+(`range_restrict_intCast`). On `S` and `T` the character of order four takes the value `1` (`characterSeven_S_T`). -/
+
+/-- Integer matrices `(a, b, c, d)` of determinant `1`, one over each of the 48 elements of `SL(2, ℤ/4)`. -/
+def liftsFour : List (ℤ × ℤ × ℤ × ℤ) :=
+  [(0, 1, -1, 0), (0, 1, -1, 1), (0, 1, -1, -2), (0, 1, -1, -1), (0, -1, 1, 0), (0, -1, 1, 1), (0, -1, 1, -2),
+   (0, -1, 1, -1), (1, 0, 0, 1), (1, 0, 1, 1), (1, 0, -2, 1), (1, 0, -1, 1), (1, 1, 0, 1), (1, 1, 1, 2),
+   (1, 1, -2, -1), (1, 1, -1, 0), (1, -2, 0, 1), (1, -2, 1, -1), (-3, -2, 2, 1), (1, 2, -1, -1), (1, -1, 0, 1),
+   (1, -1, 1, 0), (1, -1, 2, -1), (1, -1, -1, 2), (2, 1, 1, 1), (-2, 1, 1, -1), (-2, 1, -1, 0), (-2, -3, -1, -2),
+   (-2, -1, 1, 0), (-2, -1, -3, -2), (2, -1, -1, 1), (-2, -1, -1, -1), (-1, 0, 0, -1), (-1, 0, 1, -1),
+   (-1, 0, -2, -1), (-1, 0, -1, -1), (-1, 1, 0, -1), (-1, 1, 1, -2), (-1, 1, -2, 1), (-1, 1, -1, 0), (-1, -2, 0, -1),
+   (-1, -2, 1, 1), (-1, -2, 2, 3), (-1, 2, -1, 1), (-1, -1, 0, -1), (-1, -1, 1, 0), (-1, -1, 2, 1), (-1, -1, -1, -2)]
+
+/-- **Integer lifts for `SL(2, ℤ/4)`.** Every matrix of determinant `1` over `ℤ/4` is the reduction of one in
+`liftsFour`. -/
+theorem liftsFour_spec : ∀ a b c d : ZMod 4, a * d - b * c = 1 →
+    ∃ t ∈ liftsFour, t.1 * t.2.2.2 - t.2.1 * t.2.2.1 = 1 ∧ ((t.1 : ℤ) : ZMod 4) = a ∧
+      ((t.2.1 : ℤ) : ZMod 4) = b ∧ ((t.2.2.1 : ℤ) : ZMod 4) = c ∧ ((t.2.2.2 : ℤ) : ZMod 4) = d := by
+  decide +kernel
+
+/-- **Reduction modulo `4` maps `SL(2, ℤ)` onto `SL(2, ℤ/4)`.** -/
+theorem map_intCast_zmod_four_surjective :
+    Function.Surjective (SpecialLinearGroup.map (Int.castRingHom (ZMod 4)) :
+      SpecialLinearGroup (Fin 2) ℤ →* SpecialLinearGroup (Fin 2) (ZMod 4)) := by
+  intro g
+  obtain ⟨⟨A, B, C, D⟩, -, hdet, ha, hb, hc, hd⟩ := liftsFour_spec _ _ _ _ (det_entries g)
+  dsimp only at hdet ha hb hc hd
+  refine ⟨⟨!![A, B; C, D], by rw [det_fin_two_of]; exact hdet⟩, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j
+  · exact ha
+  · exact hb
+  · exact hc
+  · exact hd
+
+/-- **The twists of the ninth field restrict to `SL(2, ℤ)` through reduction modulo `4`.** For a homomorphism `ρ`
+out of `SL(2, ℤ/4)`, the representation `ρ ∘ (ω ↦ 2)` of `SL(2, O)` restricted to `SL(2, ℤ)` is `ρ` composed with
+reduction modulo `4`. -/
+theorem comp_map_toZModFour_intCast {M : Type*} [Monoid M] (ρ : SpecialLinearGroup (Fin 2) (ZMod 4) →* M) :
+    (ρ.comp (SpecialLinearGroup.map toZModFour.toRingHom)).comp
+        (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1))) =
+      ρ.comp (SpecialLinearGroup.map (Int.castRingHom (ZMod 4))) := by
+  ext g : 1
+  simp only [MonoidHom.comp_apply]
+  congr 1
+  ext i j
+  simp [SpecialLinearGroup.map_apply_coe]
+
+/-- **The restriction to `SL(2, ℤ)` has the same image.** For a homomorphism `ρ` out of `SL(2, ℤ/4)`, the
+representation `ρ ∘ (ω ↦ 2)` of `SL(2, O)` and its restriction to `SL(2, ℤ)` have the same image as `ρ`. -/
+theorem range_restrict_intCast {G : Type*} [Group G] (ρ : SpecialLinearGroup (Fin 2) (ZMod 4) →* G) :
+    ((ρ.comp (SpecialLinearGroup.map toZModFour.toRingHom)).comp
+        (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)))).range = ρ.range := by
+  rw [comp_map_toZModFour_intCast, MonoidHom.range_comp,
+    MonoidHom.range_eq_top.mpr map_intCast_zmod_four_surjective, ← MonoidHom.range_eq_map]
+
+/-- **The character on the modular group's generators.** On `S = [[0, −1], [1, 0]]` and `T = [[1, 1], [0, 1]]` in
+`SL(2, ℤ)`, `characterSeven` takes the value `1`, a generator of `ℤ/4`. -/
+theorem characterSeven_S_T :
+    characterSeven (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)) ModularGroup.S) =
+        Multiplicative.ofAdd 1 ∧
+      characterSeven (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)) ModularGroup.T) =
+        Multiplicative.ofAdd 1 := by
+  have h := comp_map_toZModFour_intCast character
+  have hS : SpecialLinearGroup.map (Int.castRingHom (ZMod 4)) ModularGroup.S =
+      ⟨!![0, -1; 1, 0], by decide⟩ := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_S]
+  have hT : SpecialLinearGroup.map (Int.castRingHom (ZMod 4)) ModularGroup.T =
+      ⟨!![1, 1; 0, 1], by decide⟩ := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T]
+  refine ⟨?_, ?_⟩
+  · have := congrArg (fun φ => φ ModularGroup.S) h
+    simp only [MonoidHom.comp_apply] at this
+    rw [characterSeven, MonoidHom.comp_apply, this, hS]
+    decide
+  · have := congrArg (fun φ => φ ModularGroup.T) h
+    simp only [MonoidHom.comp_apply] at this
+    rw [characterSeven, MonoidHom.comp_apply, this, hT]
+    decide
 
 end LevelOneTwist

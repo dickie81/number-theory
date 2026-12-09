@@ -2321,6 +2321,11 @@ of class number one. -/
 #print axioms LevelOneTwist.even_twist_zmod_prime
 #print axioms LevelOneTwist.not_onlyEvenTwists_zmod
 #print axioms LevelOneTwist.det_eq_zero_of_odd_twist
+#print axioms LevelOneTwist.liftsFour_spec
+#print axioms LevelOneTwist.map_intCast_zmod_four_surjective
+#print axioms LevelOneTwist.comp_map_toZModFour_intCast
+#print axioms LevelOneTwist.range_restrict_intCast
+#print axioms LevelOneTwist.characterSeven_S_T
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

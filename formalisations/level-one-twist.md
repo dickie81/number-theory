@@ -99,6 +99,31 @@ theorem det_eq_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] 
     (B : Matrix (Fin d) (Fin d) K)
     (hB : (ρ S : Matrix (Fin d) (Fin d) K)ᵀ * B * (ρ S : Matrix (Fin d) (Fin d) K) = B) : B.det = 0
 
+def liftsFour : List (ℤ × ℤ × ℤ × ℤ)  -- 48 integer matrices (a, b, c, d) of determinant 1
+
+theorem liftsFour_spec : ∀ a b c d : ZMod 4, a * d - b * c = 1 →
+    ∃ t ∈ liftsFour, t.1 * t.2.2.2 - t.2.1 * t.2.2.1 = 1 ∧ ((t.1 : ℤ) : ZMod 4) = a ∧
+      ((t.2.1 : ℤ) : ZMod 4) = b ∧ ((t.2.2.1 : ℤ) : ZMod 4) = c ∧ ((t.2.2.2 : ℤ) : ZMod 4) = d
+
+theorem map_intCast_zmod_four_surjective :
+    Function.Surjective (SpecialLinearGroup.map (Int.castRingHom (ZMod 4)) :
+      SpecialLinearGroup (Fin 2) ℤ →* SpecialLinearGroup (Fin 2) (ZMod 4))
+
+theorem comp_map_toZModFour_intCast {M : Type*} [Monoid M] (ρ : SpecialLinearGroup (Fin 2) (ZMod 4) →* M) :
+    (ρ.comp (SpecialLinearGroup.map toZModFour.toRingHom)).comp
+        (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1))) =
+      ρ.comp (SpecialLinearGroup.map (Int.castRingHom (ZMod 4)))
+
+theorem range_restrict_intCast {G : Type*} [Group G] (ρ : SpecialLinearGroup (Fin 2) (ZMod 4) →* G) :
+    ((ρ.comp (SpecialLinearGroup.map toZModFour.toRingHom)).comp
+        (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)))).range = ρ.range
+
+theorem characterSeven_S_T :
+    characterSeven (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)) ModularGroup.S) =
+        Multiplicative.ofAdd 1 ∧
+      characterSeven (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)) ModularGroup.T) =
+        Multiplicative.ofAdd 1
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -143,6 +168,16 @@ every twist over a field of characteristic not `2` has even dimension (`even_twi
 containing a square root of `−1`, the character through `ℤ/N → ℤ/4` is a twist of dimension one
 (`odd_twist_of_ringHom`), so not every twist over `K` is even (`not_onlyEvenTwists_zmod`).
 
+The modular group inside. `SL(2, ℤ)` is a subgroup of `SL(2, O)` for the ring of `ℚ(√−7)`, and the composite
+`ℤ → O → ℤ/4` is reduction modulo `4`, so a representation `ρ ∘ (ω ↦ 2)` of `SL(2, O)` restricts to `SL(2, ℤ)` as
+`ρ` composed with reduction modulo `4` (`comp_map_toZModFour_intCast`). Reduction modulo `4` maps `SL(2, ℤ)` onto
+`SL(2, ℤ/4)` (`map_intCast_zmod_four_surjective`): `liftsFour` lists an integer matrix of determinant `1` over each
+of the 48 elements, and `liftsFour_spec` checks the list by evaluation. So the restriction has the same image as `ρ`
+(`range_restrict_intCast`), and a subspace invariant under `SL(2, ℤ)` is invariant under `SL(2, O)`: an irreducible
+representation of `SL(2, ℤ/4)` stays irreducible on `SL(2, ℤ)` (this consequence is not stated in Lean). The
+character of order four takes the value `1` on Mathlib's `ModularGroup.S = [[0, −1], [1, 0]]` and
+`ModularGroup.T = [[1, 1], [0, 1]]` (`characterSeven_S_T`), so `g ↦ i^χ(g)` sends both to `i`.
+
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
 ## Why it is here
@@ -166,6 +201,13 @@ character on `e^c`; nothing here selects three. A Majorana mass that respects su
 (`det_eq_zero_of_odd_twist`), so a family of odd size has none of full rank; with the even rank of a symmetric
 invariant form, it leaves an odd number of its fermions massless.
 
+The modular group `SL(2, ℤ)`, which preserves the vertical half-plane of `ℍ³` over the real axis, sits inside
+`SL(2, O)`, and there the twists of the ninth universe through `SL(2, ℤ/4)` become representations of
+`Γ′₄ = SL(2, ℤ)/Γ(4)` with the same images (`range_restrict_intCast`): the finite group of modular flavour symmetry at
+level `4`, with its hatted representations. The twist of dimension one sends `S` and `T` to `i`
+(`characterSeven_S_T`), as does the multiplier of `η⁶` in weight `3`: `η⁶(τ + 1) = i η⁶(τ)` and
+`τ⁻³ η⁶(−1/τ) = i η⁶(τ)`, checked numerically for this note and not formalised.
+
 For `N ≥ 3` the groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups `Γ_N` of modular
 flavour symmetry (for `N = 2`, `−1 = 1` and `Γ′₂ = Γ₂`). The modular forms of weight `k` for `Γ(N)` carry a
 representation of `Γ′_N` in which `−1` acts as `(−1)^k`, because `f|ₖ(−1) = (−1)^k f`; for odd `k` these
@@ -185,6 +227,8 @@ forms.
   generations were checked for this file. No source was found for the reading, and the search was not exhaustive.
 - The abelianisation of `SL(2, ℤ/4)` was computed for this file (it is `ℤ/4`, with `−1` of order `2`), and `chi` was
   read off the Bruhat decomposition; `chi_mul` checks it on all pairs.
+- That reduction modulo `N` maps `SL(2, ℤ)` onto `SL(2, ℤ/N)` for every `N` is classical; only `N = 4` is proved
+  here, by listing lifts, which were found by a search over small integers for this file.
 - The sums of two squares for `d ≡ 3 (mod 4)` were found from `m² − d g² = −2`: `x = −(m + g)/2 + gω` and
   `y = (m − g)/2 + gω` satisfy `x² + y² = −1`, with `(m, g) = (1, 1), (3, 1), (13, 3), (59, 9), (221, 27), (8005, 627)`
   for `d = 3, 11, 19, 43, 67, 163`. The equation is solvable for every prime `d ≡ 3 (mod 8)`, a classical fact not
@@ -204,6 +248,10 @@ No paper here uses these results; they are formalised for their own sake.
   gives a singular form; the even rank of a symmetric invariant form, and the readings for masses, are not formalised.
 - **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
   `N` with `4 ∤ N` is the remark above, not a theorem here.
+- **Only `N = 4` for reduction onto `SL(2, ℤ/N)`, and images, not irreducibility.** `map_intCast_zmod_four_surjective`
+  is proved for `N = 4` alone, and `range_restrict_intCast` compares images; that an irreducible representation stays
+  irreducible on `SL(2, ℤ)`, and the identification with the representations of modular flavour symmetry, are
+  readings.
 
 ## How it was done
 
@@ -215,9 +263,13 @@ over the `4⁸` entries, of which `48 × 48` pairs have determinant `1`; it take
 a homomorphism by expanding the product of two matrices entry by entry, `toZModFour` is `QuadraticAlgebra.lift` at
 `2`, and `odd_twist_seven` composes `i^k`, which is well defined because `i⁴ = 1` (`pow_eq_pow_mod`), with the scalar
 matrices of size one. `det_eq_zero_of_odd_twist` takes determinants in `ρ(S)ᵀ B ρ(S) = B`, with `(det ρ(S))² = −1`
-from `S² = −1` (`coe_S_sq`), and finishes with `linear_combination`.
+from `S² = −1` (`coe_S_sq`), and finishes with `linear_combination`. `liftsFour_spec` is `decide +kernel` over the
+`4⁴` matrices over `ℤ/4` and the 48 lifts; `map_intCast_zmod_four_surjective` takes the lift and closes each entry
+by unfolding. `comp_map_toZModFour_intCast` compares the two maps entry by entry (`simp` with `map_intCast`), and
+`range_restrict_intCast` rewrites with it, `MonoidHom.range_comp` and `MonoidHom.range_eq_top`.
 
 ## What is not here
 
-The reading for generations, and any representation at a level. Twists over `ℚ(√−7)` other than this character. Any
+The reading for generations, and any representation at a level. Twists over `ℚ(√−7)` other than this character and
+those through `SL(2, ℤ/4)`. Any
 reason why our universe would be one of these.
