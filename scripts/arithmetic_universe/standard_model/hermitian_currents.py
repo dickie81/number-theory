@@ -48,6 +48,14 @@
 #      be (README, "A twist of odd dimension is complex"), gives every Yukawa matrix of the four anomaly-free assignments
 #      singular values with a degenerate pair, (y1, y2, y2) or (y, y, 0), up and down diagonal in the same split, and no
 #      invariant Majorana mass for a triplet at all.
+#   8. Nor does the universe's cusp. A twisted function's component on which a translation t = x + y w of the cusp acts by
+#      e^(2 pi i s (x + 6y)/8) (through O -> O/p^3 = Z/8, w -> 6) has Fourier modes e^(2 pi i Re(mu conj z)), mu in a coset
+#      of the dual of O, which decay like e^(-2 pi |mu| r) at height r. The least |mu|^2 are 0, 1/14, 1/7, 1/7, 2/7, 1/7,
+#      1/7, 1/14 for s = 0, ..., 7: exponents 0, 1, sqrt 2, sqrt 2, 2, sqrt 2, sqrt 2, 1 in units of the least, where on
+#      the upper half-plane q^(s/8) gives s. For the Yukawa couplings of the level-8 pairings (README, "At level 8 the cusp
+#      gives a hierarchy"), every pairing of the four triplets with a Higgs of character 1 or chi^2, the generic masses
+#      are 1 : e^a : e^b with b/a - 1 = ln(m2/m1)/ln(m3/m2) equal to 0 or sqrt 2 - 1, where the upper half-plane gives
+#      2 or 6 and the data 1.1 (up), 0.74 (down) and 1.9 (charged leptons).
 # Run: python3 hermitian_currents.py   (about 3 s)
 import itertools
 import math
@@ -497,6 +505,34 @@ def residual_flavour(stab):
     print("   singular values, and a triplet has no invariant Majorana mass: the residual symmetry at the Standard Model")
     print("   point gives no hierarchy.")
 
+
+def cusp_hierarchy():
+    """least |mu|^2 per character of Z/8 at the cusp of SL(2, O)\\H^3, and the tropical masses of the level-8 pairings."""
+    from fractions import Fraction as Fr
+    def least(sv, N=8, wh=6):
+        best = None
+        for k in range(-N, N + 1):
+            u = Fr(sv, N) + k
+            for l in range(-3 * N, 3 * N + 1):
+                n2 = u * u + (2 * (Fr(sv * wh, N) + l) - u) ** 2 / 7      # u^2 + v^2, v = (2(s wh/N + l) - u)/sqrt 7
+                best = n2 if best is None or n2 < best else best
+        return best
+    mu2 = [least(sv) for sv in range(8)]
+    assert mu2 == [0, Fr(1, 14), Fr(1, 7), Fr(1, 7), Fr(2, 7), Fr(1, 7), Fr(1, 7), Fr(1, 14)]
+    e = [math.sqrt(m / mu2[1]) for m in mu2]
+    trip = [(0, 1, 5), (0, 3, 7), (0, 4, 6), (0, 2, 4)]
+    ratios = set()
+    for t1, t2, h in itertools.product(trip, trip, (0, 4)):
+        E = [[e[(a + b + h) % 8] for b in t2] for a in t1]
+        p3 = min(min(row) for row in E)
+        m2 = min(E[i][j] + E[k][l] for i, k in itertools.permutations(range(3), 2) for j, l in itertools.permutations(range(3), 2))
+        d = min(sum(E[i][q[i]] for i in range(3)) for q in itertools.permutations(range(3)))
+        if m2 - 2 * p3 > 1e-9:
+            ratios.add(round((d - 2 * m2 + p3) / (m2 - 2 * p3), 9))
+    assert ratios == {0.0, round(math.sqrt(2) - 1, 9)}
+    print("8. at the cusp of the universe the characters s = 0, ..., 7 of Z/8 decay with least |mu|^2 =", ", ".join(str(m) for m in mu2) + ";")
+    print("   the level-8 pairings give ln(m2/m1)/ln(m3/m2) = 0 or sqrt 2 - 1 (upper half-plane: 2 or 6; data 1.1, 0.74, 1.9)")
+
 if __name__ == "__main__":
     from sympy.matrices.normalforms import smith_normal_form
     out = table()
@@ -507,3 +543,4 @@ if __name__ == "__main__":
     print("   A3 is excluded there because 2 splits (d = 7 mod 8), and A2 + A1 occurs because d = 1 mod 3.")
     KH, stab = unique_point()
     residual_flavour(stab)
+    cusp_hierarchy()
