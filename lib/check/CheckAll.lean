@@ -2336,6 +2336,9 @@ of class number one. -/
 #print axioms LevelOneTwist.trace_ne_zero_of_odd_twist
 #print axioms LevelOneTwist.not_tracelessTwists_seven
 #print axioms LevelOneTwist.weighted_trace_odd
+#print axioms LevelOneTwist.rank_le_of_invariant_form
+#print axioms LevelOneTwist.rank_le_of_twist
+#print axioms LevelOneTwist.rank_le_two_of_triplet
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

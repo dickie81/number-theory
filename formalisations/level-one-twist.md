@@ -177,6 +177,26 @@ theorem weighted_trace_odd {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZ
       3 * (ρ 1 S : Matrix (Fin d) (Fin d) K).trace + 3 * (ρ 2 S : Matrix (Fin d) (Fin d) K).trace +
       2 * (ρ 3 S : Matrix (Fin d) (Fin d) K).trace + (ρ 4 S : Matrix (Fin d) (Fin d) K).trace) = a
 
+theorem rank_le_of_invariant_form {K : Type*} [Field K] [CharZero K] {d : ℕ} (i : K) (hi : i ^ 2 = -1)
+    (M : Matrix (Fin d) (Fin d) K) (hM : M * M = -1) (B : Matrix (Fin d) (Fin d) K)
+    (hB : Mᵀ * B * M = B) :
+    ∃ n : ℕ, n ≤ d ∧ i * M.trace = d - 2 * n ∧ B.rank ≤ 2 * n ∧ B.rank ≤ 2 * (d - n)
+
+theorem rank_le_of_twist {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ} (i : K)
+    (hi : i ^ 2 = -1) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1)
+    (B : Matrix (Fin d) (Fin d) K)
+    (hB : (ρ S : Matrix (Fin d) (Fin d) K)ᵀ * B * (ρ S : Matrix (Fin d) (Fin d) K) = B) :
+    ∃ n : ℕ, n ≤ d ∧ i * (ρ S : Matrix (Fin d) (Fin d) K).trace = d - 2 * n ∧ B.rank ≤ 2 * min n (d - n)
+
+theorem rank_le_two_of_triplet {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K]
+    (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 3) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 3) (Fin 3) K) = -1)
+    (B : Matrix (Fin 3) (Fin 3) K)
+    (hB : (ρ S : Matrix (Fin 3) (Fin 3) K)ᵀ * B * (ρ S : Matrix (Fin 3) (Fin 3) K) = B) : B.rank ≤ 2
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -214,7 +234,8 @@ when `−1` is a square in `K` (`odd_twist_seven_iff`). The same determinant sho
 nondegenerate invariant bilinear form: if `ρ(S)ᵀ B ρ(S) = B` then `det B = (det ρ(S))² det B = −det B`, so `B` is
 singular (`det_eq_zero_of_odd_twist`). Not formalised: over `ℂ` a twist of odd dimension is isomorphic neither to its
 dual nor to its complex conjugate, since `det ρ(S) = ±i` while both of those have `∓i` at `S`; and a symmetric
-invariant form has even rank, because `ρ(S)² = −1` makes `B ρ(S)` antisymmetric.
+invariant form has even rank, because `ρ(S)² = −1` makes `B ρ(S)` antisymmetric. A bound on the rank of every
+invariant form, symmetric or not, is proved below (`rank_le_of_twist`).
 
 The finite groups `SL(2, ℤ/N)`: for `N` prime, `−1` is a sum of two squares in `ℤ/N` (Mathlib's `ZMod.sq_add_sq`), so
 every twist over a field of characteristic not `2` has even dimension (`even_twist_zmod_prime`). For `4 ∣ N` and `K`
@@ -242,10 +263,19 @@ The trace of `S`. If a representation sends a commutator `⁅g, h⁆` to `−1`,
 to a matrix of trace zero (`trace_twist_S_eq_zero`), in particular in the eight rings (`tracelessTwists_eight`). If
 `M² = −1` and `i² = −1`, then `P = (1 − iM)/2` is idempotent, so its trace `(d − i tr M)/2` is its rank `n`
 (Mathlib's `LinearMap.IsProj.trace`), and `i · tr M = d − 2n` (`I_mul_trace_eq`); `n` is the dimension of the
-eigenspace of `−i`. Over a field of characteristic zero, a twist of odd dimension `d` therefore has `tr ρ(S) ≠ 0`,
-taking `i = det ρ(S)` (`trace_ne_zero_of_odd_twist`); the character of dimension one of the ninth ring is one
-(`not_tracelessTwists_seven`). For five twists of one odd dimension, `i` times the sum of their traces at `S`
+eigenspace of `i`, since `MP = iP`. Over a field of characteristic zero, a twist of odd dimension `d` therefore has
+`tr ρ(S) ≠ 0`, taking `i = det ρ(S)` (`trace_ne_zero_of_odd_twist`); the character of dimension one of the ninth ring
+is one (`not_tracelessTwists_seven`). For five twists of one odd dimension, `i` times the sum of their traces at `S`
 weighted `6, 3, 3, 2, 1` is `15d` minus an even number, an odd integer (`weighted_trace_odd`).
+
+An invariant form pairs the two eigenspaces. If `M² = −1`, `i² = −1` and `Mᵀ B M = B`, and `MX = cX` with `c² = −1`,
+then `Xᵀ B X = (MX)ᵀ B (MX) = c² Xᵀ B X = −Xᵀ B X`, so `Xᵀ B X = 0`: the form `B` vanishes on the eigenspace of `i`,
+the range of `P = (1 − iM)/2`, and on that of `−i`, the range of `Q = (1 + iM)/2`. Since `P + Q = 1`,
+`B = Pᵀ B Q + Qᵀ B P`, and each term has rank at most the smaller of `rank P = n` and `rank Q = d − n`; so over a field
+of characteristic zero `rank B ≤ 2 min(n, d − n)`, with `i · tr M = d − 2n` as before (`rank_le_of_invariant_form`).
+The form need not be symmetric. For a twist take `M = ρ(S)` (`rank_le_of_twist`); for a twist of dimension three,
+with `i = det ρ(S)`, the rank is at most `2` (`rank_le_two_of_triplet`). The bound is `d − |d − 2n|`, so at least
+`|i · tr ρ(S)|` dimensions are left in the kernel of `B`.
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
@@ -268,7 +298,11 @@ Over `ℚ(√−7)` the obstruction is absent for a single field: `SL(2, O)` map
 An odd number of generations, three in particular, is then possible at level one, for instance three copies of that
 character on `e^c`; nothing here selects three. A Majorana mass that respects such a twist is singular
 (`det_eq_zero_of_odd_twist`), so a family of odd size has none of full rank; with the even rank of a symmetric
-invariant form, it leaves an odd number of its fermions massless.
+invariant form, it leaves an odd number of its fermions massless. More precisely, a Majorana mass `ψᵀ B ψ` that
+respects the twist pairs the fermions on which `S` acts by `i` with those on which it acts by `−i`
+(`rank_le_of_twist`), so at least `|i · tr ρ(S)|` of the family stay massless, and in a triplet at least one
+(`rank_le_two_of_triplet`). This is anomaly matching for the count below: a mass pairs a fermion of charge `1` with
+one of charge `−1`, which together count `0`, so what the count does not cancel stays massless.
 
 The modular group `SL(2, ℤ)`, which preserves the vertical half-plane of `ℍ³` over the real axis, sits inside
 `SL(2, O)`, and there the twists of the ninth universe through `SL(2, ℤ/4)` become representations of
@@ -351,8 +385,10 @@ No paper here uses these results; they are formalised for their own sake.
   integers of `ℚ(√−d)`; that the two agree is standard and is not proved here.
 - **The ninth field's twist is a character through `ℤ/4`.** `odd_twist_seven` needs a square root of `−1` in the field
   of coefficients, as in `ℂ`, and `odd_twist_seven_iff` shows that it must.
-- **Only the determinant for Majorana masses.** `det_eq_zero_of_odd_twist` needs invariance under `ρ(S)` alone and
-  gives a singular form; the even rank of a symmetric invariant form, and the readings for masses, are not formalised.
+- **Ranks, not masses.** `det_eq_zero_of_odd_twist` and `rank_le_of_twist` need invariance under `ρ(S)` alone, and
+  no symmetry of `B`; `rank_le_of_invariant_form` bounds the rank by `2n` and by `2(d − n)` separately, and
+  `rank_le_of_twist` joins them with `min`. The even rank of a symmetric invariant form, and the readings for masses,
+  are not formalised.
 - **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
   `N` with `4 ∤ N` is the remark above, not a theorem here.
 - **Traces, not anomalies.** `tracelessTwists_eight`, `trace_ne_zero_of_odd_twist` and `weighted_trace_odd` are
@@ -385,7 +421,12 @@ to `GeneralLinearGroup.det ∘ ρ`. `trace_eq_zero_of_commutator` derives `ρ(g)
 `⁅g, h⁆ (h g) = g h` (`group`), then moves `ρ(h)` around the trace with `Matrix.trace_mul_comm`. `I_mul_trace_eq`
 squares `1 − iM` with `module`, passes the idempotent to `Matrix.toLin'`, and reads its trace off
 `LinearMap.IsIdempotentElem.isProj_range` and `LinearMap.IsProj.trace`; `trace_ne_zero_of_odd_twist` concludes with
-`Nat.cast_injective`, and `weighted_trace_odd` with `linear_combination`.
+`Nat.cast_injective`, and `weighted_trace_odd` with `linear_combination`. `rank_le_of_invariant_form` gets
+`Xᵀ B X = 0` for `X = P` and `X = Q` from `MX = ±iX`, expands `B = (P + Q)ᵀ B (P + Q)`, bounds the two cross terms
+with `Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right` and `Matrix.rank_transpose`, adds them with
+`rank_add_le_add` (from `LinearMap.range_add_le` and `Submodule.finrank_add_le_finrank_add_finrank`; Mathlib's
+`LinearMap.rank_add_le` is the cardinal version), and gets `rank P + rank Q = d` from the traces as in
+`I_mul_trace_eq`. `rank_le_two_of_triplet` takes `i = det ρ(S)`, whose square is `(−1)³`, and closes with `omega`.
 
 ## What is not here
 

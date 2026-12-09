@@ -33,7 +33,10 @@ zero (`trace_twist_S_eq_zero`, `tracelessTwists_eight`). If `M² = −1` and `i�
 `n` the rank of the idempotent `(1 − iM)/2` (`I_mul_trace_eq`); so over a field of characteristic zero a twist of odd
 dimension sends `S` to a matrix of nonzero trace (`trace_ne_zero_of_odd_twist`, `not_tracelessTwists_seven`), and for
 five twists of one odd dimension, `i` times the sum of the traces of `S` weighted `6, 3, 3, 2, 1` is an odd integer
-(`weighted_trace_odd`).
+(`weighted_trace_odd`). A bilinear form `B` with `Mᵀ B M = B` vanishes on the eigenspace of `i`, of dimension `n`, and
+on that of `−i`, of dimension `d − n`, so it pairs the two and has rank at most `2 min(n, d − n)`
+(`rank_le_of_invariant_form`, and `rank_le_of_twist` for `M = ρ(S)`), at most `2` for a twist of dimension three
+(`rank_le_two_of_triplet`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -46,7 +49,8 @@ the modular forms of odd weight `k` for `Γ(N)` carry a representation of `SL(2,
 `(−1)^k = −1`, a twist in this sense, so for odd prime `N` they come in multiplets of even dimension. A multiplet of
 odd dimension, such as the weight-one triplet of `S₄′ = SL(2, ℤ/4)` in that literature, needs `4 ∣ N`, since `−1` is a
 sum of two squares modulo every `N` with `4 ∤ N`. A Majorana mass that respects a twist of odd dimension is singular,
-so a family of odd size has no such mass of full rank. The modular group `SL(2, ℤ)` sits in `SL(2, O)` for
+so a family of odd size has no such mass of full rank; it pairs the fermions on which `S` acts by `i` with those on
+which it acts by `−i`, so at least `|i · tr ρ(S)|` of them stay massless, one at least in a triplet. The modular group `SL(2, ℤ)` sits in `SL(2, O)` for
 `ℚ(√−7)`, and on it the twists through `SL(2, ℤ/4)` are those of `Γ′₄ = SL(2, ℤ)/Γ(4)`, with the same images; the
 twist of dimension one sends `S` and `T` to `i`, as does the multiplier of `η⁶` in weight `3`. The translation `T`
 fixes the cusp and rotates nothing, so a twist has a channel of continuous spectrum there only if `ρ(T)` fixes a
@@ -629,5 +633,148 @@ theorem weighted_trace_odd {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZ
     exact ⟨15 * k + 7 - (6 * n₀ + 3 * n₁ + 3 * n₂ + 2 * n₃ + n₄ : ℤ), by push_cast; ring⟩
   · push_cast
     linear_combination 6 * h₀ + 3 * h₁ + 3 * h₂ + 2 * h₃ + h₄
+
+/-! ### A Majorana mass pairs the two eigenspaces of `S` -/
+
+/-- The rank of a sum of square matrices is at most the sum of their ranks. -/
+lemma rank_add_le_add {K : Type*} [Field K] {d : ℕ} (A C : Matrix (Fin d) (Fin d) K) :
+    (A + C).rank ≤ A.rank + C.rank := by
+  have h : (A + C).mulVecLin = A.mulVecLin + C.mulVecLin :=
+    LinearMap.ext fun v => Matrix.add_mulVec A C v
+  unfold Matrix.rank
+  rw [h]
+  calc Module.finrank K (LinearMap.range (A.mulVecLin + C.mulVecLin))
+      ≤ Module.finrank K ↥(LinearMap.range A.mulVecLin ⊔ LinearMap.range C.mulVecLin) :=
+        Submodule.finrank_mono (LinearMap.range_add_le _ _)
+    _ ≤ Module.finrank K (LinearMap.range A.mulVecLin) + Module.finrank K (LinearMap.range C.mulVecLin) :=
+        Submodule.finrank_add_le_finrank_add_finrank _ _
+
+/-- **An invariant form pairs the two eigenspaces.** If `M² = −1` and `i² = −1` over a field of characteristic zero
+and `Mᵀ B M = B`, then `B` vanishes on the eigenspace of `i` and on that of `−i`, of dimensions `n` and `d − n` with
+`i · tr M = d − 2n`; so `B = Pᵀ B Q + Qᵀ B P` for the two idempotents `P = (1 − iM)/2` and `Q = (1 + iM)/2`, and its rank
+is at most `2 min(n, d − n) = d − |d − 2n|`. -/
+theorem rank_le_of_invariant_form {K : Type*} [Field K] [CharZero K] {d : ℕ} (i : K) (hi : i ^ 2 = -1)
+    (M : Matrix (Fin d) (Fin d) K) (hM : M * M = -1) (B : Matrix (Fin d) (Fin d) K)
+    (hB : Mᵀ * B * M = B) :
+    ∃ n : ℕ, n ≤ d ∧ i * M.trace = d - 2 * n ∧ B.rank ≤ 2 * n ∧ B.rank ≤ 2 * (d - n) := by
+  have hii : i * i = -1 := by rw [← sq, hi]
+  obtain ⟨P, hP⟩ : ∃ P : Matrix (Fin d) (Fin d) K, P = (2⁻¹ : K) • (1 - i • M) := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Matrix (Fin d) (Fin d) K, Q = (2⁻¹ : K) • (1 + i • M) := ⟨_, rfl⟩
+  have hPQ : P + Q = 1 := by
+    rw [hP, hQ, ← smul_add]
+    have h : (1 - i • M) + (1 + i • M) = (2 : K) • (1 : Matrix (Fin d) (Fin d) K) := by
+      rw [two_smul]; abel
+    rw [h, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+  have hMP : M * P = i • P := by
+    have hX : M * (1 - i • M) = i • (1 - i • M) := by
+      rw [Matrix.mul_sub, Matrix.mul_one, Matrix.mul_smul, hM, smul_sub, smul_smul, hii]
+      module
+    rw [hP, Matrix.mul_smul, hX, smul_comm]
+  have hMQ : M * Q = (-i) • Q := by
+    have hY : M * (1 + i • M) = (-i) • (1 + i • M) := by
+      rw [Matrix.mul_add, Matrix.mul_one, Matrix.mul_smul, hM, smul_add, smul_smul, neg_mul, hii]
+      module
+    rw [hQ, Matrix.mul_smul, hY, smul_comm]
+  -- an invariant form vanishes on each eigenspace of `M`
+  have hvanish : ∀ (X : Matrix (Fin d) (Fin d) K) (c : K), c * c = -1 → M * X = c • X → Xᵀ * B * X = 0 := by
+    intro X c hc hMX
+    have h1 : Xᵀ * B * X = (M * X)ᵀ * B * (M * X) := by
+      conv_lhs => rw [← hB]
+      rw [Matrix.transpose_mul]
+      simp only [Matrix.mul_assoc]
+    rw [hMX, Matrix.transpose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hc,
+      neg_one_smul] at h1
+    have h2 : (2 : K) • (Xᵀ * B * X) = 0 := by
+      rw [two_smul]
+      nth_rewrite 1 [h1]
+      exact neg_add_cancel _
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+  have hPBP := hvanish P i hii hMP
+  have hQBQ := hvanish Q (-i) (by rw [neg_mul_neg, hii]) hMQ
+  have hsplit : B = Pᵀ * B * Q + Qᵀ * B * P := by
+    have h1 : B = (P + Q)ᵀ * B * (P + Q) := by
+      rw [hPQ, Matrix.transpose_one, Matrix.one_mul, Matrix.mul_one]
+    conv_lhs => rw [h1]
+    simp only [Matrix.transpose_add, Matrix.add_mul, Matrix.mul_add, hPBP, hQBQ, zero_add, add_zero]
+    exact add_comm _ _
+  have hrk : B.rank ≤ (Pᵀ * B * Q).rank + (Qᵀ * B * P).rank := by
+    conv_lhs => rw [hsplit]
+    exact rank_add_le_add _ _
+  have h1P : (Pᵀ * B * Q).rank ≤ P.rank :=
+    ((Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_left _ _)).trans_eq (Matrix.rank_transpose P)
+  have h1Q : (Pᵀ * B * Q).rank ≤ Q.rank := Matrix.rank_mul_le_right _ _
+  have h2Q : (Qᵀ * B * P).rank ≤ Q.rank :=
+    ((Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_left _ _)).trans_eq (Matrix.rank_transpose Q)
+  have h2P : (Qᵀ * B * P).rank ≤ P.rank := Matrix.rank_mul_le_right _ _
+  -- the rank of an idempotent is its trace
+  have hidem : ∀ X : Matrix (Fin d) (Fin d) K, X * X = X → (X.rank : K) = X.trace := by
+    intro X hX
+    have hL : IsIdempotentElem (Matrix.toLin' X) := by
+      unfold IsIdempotentElem
+      rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hX]
+    have htr := (LinearMap.IsIdempotentElem.isProj_range _ hL).trace
+    rw [Matrix.trace_toLin'_eq] at htr
+    rw [htr, Matrix.rank, ← Matrix.toLin'_apply']
+  have hPP : P * P = P := by
+    nth_rewrite 1 [hP]
+    rw [Matrix.smul_mul, Matrix.sub_mul, Matrix.one_mul, Matrix.smul_mul, hMP, smul_smul, hii, neg_one_smul,
+      sub_neg_eq_add, ← two_smul K P, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+  have hQQ : Q * Q = Q := by
+    nth_rewrite 1 [hQ]
+    rw [Matrix.smul_mul, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, hMQ, smul_smul, mul_neg, hii, neg_neg,
+      one_smul, ← two_smul K Q, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+  have hrP := hidem P hPP
+  have hrQ := hidem Q hQQ
+  have htrPQ : P.trace + Q.trace = d := by
+    rw [← Matrix.trace_add, hPQ, Matrix.trace_one, Fintype.card_fin]
+  have htrP : P.trace = 2⁻¹ * (d - i * M.trace) := by
+    rw [hP, Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_one, Matrix.trace_smul, Fintype.card_fin,
+      smul_eq_mul, smul_eq_mul]
+  have hQr : Q.rank = d - P.rank := by
+    have h : ((P.rank + Q.rank : ℕ) : K) = ((d : ℕ) : K) := by
+      push_cast
+      rw [hrP, hrQ, htrPQ]
+    have := Nat.cast_injective h
+    omega
+  refine ⟨P.rank, Matrix.rank_le_width P, ?_, by omega, by omega⟩
+  rw [hrP, htrP]
+  field_simp
+  ring
+
+/-- **A Majorana mass that respects a twist leaves the count massless.** For a twist `ρ` of dimension `d` and `i² = −1`
+over a field of characteristic zero, a matrix `B` with `ρ(S)ᵀ B ρ(S) = B` has rank at most `2 min(n, d − n)`, where
+`i · tr ρ(S) = d − 2n`: at most `d` minus the absolute value of the count `−i · tr ρ(S)`. -/
+theorem rank_le_of_twist {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ} (i : K)
+    (hi : i ^ 2 = -1) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1)
+    (B : Matrix (Fin d) (Fin d) K)
+    (hB : (ρ S : Matrix (Fin d) (Fin d) K)ᵀ * B * (ρ S : Matrix (Fin d) (Fin d) K) = B) :
+    ∃ n : ℕ, n ≤ d ∧ i * (ρ S : Matrix (Fin d) (Fin d) K).trace = d - 2 * n ∧ B.rank ≤ 2 * min n (d - n) := by
+  have hM : (ρ S : Matrix (Fin d) (Fin d) K) * (ρ S : Matrix (Fin d) (Fin d) K) = -1 := by
+    have h := hρ _ (coe_S_sq (R := R))
+    rwa [map_pow, sq, Units.val_mul] at h
+  obtain ⟨n, hn, htr, h1, h2⟩ := rank_le_of_invariant_form i hi _ hM B hB
+  exact ⟨n, hn, htr, by omega⟩
+
+/-- **A twisted triplet's Majorana mass has rank at most two.** Over a field of characteristic zero, a matrix `B` with
+`ρ(S)ᵀ B ρ(S) = B` for a twist `ρ` of dimension three has rank at most `2`: on a family of three left-handed Weyl
+fermions, a Majorana mass that respects the twist leaves at least one of them massless. -/
+theorem rank_le_two_of_triplet {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K]
+    (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 3) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 3) (Fin 3) K) = -1)
+    (B : Matrix (Fin 3) (Fin 3) K)
+    (hB : (ρ S : Matrix (Fin 3) (Fin 3) K)ᵀ * B * (ρ S : Matrix (Fin 3) (Fin 3) K) = B) : B.rank ≤ 2 := by
+  have hM : (ρ S : Matrix (Fin 3) (Fin 3) K) * (ρ S : Matrix (Fin 3) (Fin 3) K) = -1 := by
+    have h := hρ _ (coe_S_sq (R := R))
+    rwa [map_pow, sq, Units.val_mul] at h
+  have hi : (ρ S : Matrix (Fin 3) (Fin 3) K).det ^ 2 = -1 := by
+    have h := congrArg Matrix.det hM
+    rw [det_mul, det_neg, det_one, mul_one, Fintype.card_fin] at h
+    rw [sq, h]
+    norm_num
+  obtain ⟨n, hn, -, h⟩ := rank_le_of_twist _ hi ρ hρ B hB
+  omega
 
 end LevelOneTwist
