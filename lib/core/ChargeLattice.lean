@@ -81,6 +81,9 @@ orthogonal to `n`, and the squares modulo `7`. So any three independent roots sp
 in the universes `ℚ(√−d)` with `d ≡ 3 (mod 8)`, does not occur here. The other universes, and the glue `ℤ/6`, are
 computed in `scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch `arithmetic-universe`.
 
+Read through the levels of the currents, no such lattice gives the weak angle: integrality of the norm of `Q`'s
+weight forces the hypercharge term `−γY²` to have `|γ| ≥ 6`, so `sin²θ_W ≥ 3/4` (`weak_angle_bound`).
+
 This is a dictionary, not a derivation: nothing known requires the gauge group to be self-dual in this sense.
 Computations of the same statements, of the eight other global forms, and of the model by binary Hermitian forms over
 `ℤ[i]` are in `scripts/arithmetic_universe/standard_model/charge_lattice.py` on the branch `arithmetic-universe`.
@@ -1220,5 +1223,29 @@ theorem selected7_K : mink7 K K = -42 ∧ mink K ⟨0, 1, 0, 0⟩ = 1 ∧ mink7 
     mink7 W W = 2 ∧ mink7 α₁ K = 0 ∧ mink7 α₂ K = 0 ∧ mink7 W K = 0 ∧ (cols α₁ α₂ W K).det ≠ 0 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
   rw [det_four]; simp [cols, coord, α₁, α₂, W, K]
+
+/-- **No integral charge lattice gives the weak angle from its levels.** Give the weights of `S(U(2) × U(3))` an
+invariant form `|colour|² + |isospin|² − γY²` with roots of norm `2`. The weight of `Q` has `|colour|² = 2/3`,
+`|isospin|² = 1/2` and `Y = 1/6`, so if its norm `7/6 − γ/36` is an integer, then `γ ≡ 6 (mod 36)` and `|γ| ≥ 6`.
+Hypercharge is then a current of level `k_Y = 2/|γ| ≤ 1/3` against the level `1` of isospin, and equal couplings at
+unification give `sin²θ_W = 1/(1 + k_Y) ≥ 3/4`: `3/4` for `ℤ^{3,1}` (`γ = 6`), `21/22` for the lattice of
+`ℚ(√−7)` (`γ = 42`), never the `3/8` of the grand unified groups, which needs `|γ| = 6/5`. -/
+theorem weak_angle_bound (γ : ℚ) (hQ : ∃ n : ℤ, (7 / 6 - γ / 36 : ℚ) = n) :
+    6 ≤ |γ| ∧ 3 / 4 ≤ 1 / (1 + 2 / |γ|) := by
+  obtain ⟨n, hn⟩ := hQ
+  have hγ : γ = 42 - 36 * n := by linarith
+  have h6 : 6 ≤ |γ| := by
+    rw [hγ]
+    rcases le_or_gt n 1 with h | h
+    · have : (n : ℚ) ≤ 1 := by exact_mod_cast h
+      rw [abs_of_nonneg (by linarith)]; linarith
+    · have : (2 : ℚ) ≤ n := by exact_mod_cast h
+      rw [abs_of_neg (by linarith)]; linarith
+  refine ⟨h6, ?_⟩
+  have hpos : 0 < |γ| := by linarith
+  rw [le_div_iff₀ (by positivity)]
+  have : 2 / |γ| ≤ 1 / 3 := by
+    rw [div_le_div_iff₀ hpos (by norm_num)]; linarith
+  linarith
 
 end ChargeLattice

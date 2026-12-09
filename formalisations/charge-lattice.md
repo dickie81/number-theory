@@ -68,6 +68,8 @@ theorem selected7 (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w =
     (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
     (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
     mink7 n n = -42 ∧ mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 + mink7 r₂ r₃ ^ 2 = 1 ∧ ∀ u, 7 ∣ mink7 n u
+theorem weak_angle_bound (γ : ℚ) (hQ : ∃ n : ℤ, (7 / 6 - γ / 36 : ℚ) = n) :
+    6 ≤ |γ| ∧ 3 / 4 ≤ 1 / (1 + 2 / |γ|)
 ```
 
 `roots` is the list of the eight vectors `±(e₁ − e₂)`, `±(e₂ − e₃)`, `±(e₁ − e₃)`, `±(1; 1, 1, 1)`; `generation` is
@@ -121,6 +123,8 @@ The other printed theorems:
 - `ChargeLattice.Herm7.normSq`, `ChargeLattice.Herm7.form_self`, `ChargeLattice.herm7_form`,
   `ChargeLattice.toHerm7_ofHerm7`, `ChargeLattice.toHerm7_K`, `ChargeLattice.selected7`, `ChargeLattice.selected7_K`:
   the lattice of Hermitian forms of the ninth universe, `ℚ(√−7)`, and its selection of `A₂ + A₁`, below.
+- `ChargeLattice.weak_angle_bound`: no integral charge lattice of this kind gives the weak angle through its levels,
+  below.
 
 ## The point `K` is selected by its orthogonal lattice
 
@@ -188,6 +192,16 @@ that the glue of `n^⊥ + ℤn` in the lattice is `ℤ/6`, so that the global fo
 the other eight are computed in `scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch
 `arithmetic-universe`, not formalised; so is the argument for `d ≡ 3 (mod 4)` prime in general, of which `selected7` is
 the case `d = 7`.
+
+## No such lattice gives the weak angle
+
+Give the weights an invariant form `|colour|² + |isospin|² − γY²` with roots of norm `2`, as both lattices above do
+(`γ = 6` for `ℤ^{3,1}`, `γ = 42` for `ℚ(√−7)`). The weight of `Q` has norm `2/3 + 1/2 − γ/36`, so an integral lattice
+needs `γ ≡ 6 (mod 36)` and `|γ| ≥ 6` (`weak_angle_bound`); a scan of all weights with small labels finds every product
+integral exactly then. Read through the levels of the currents, as in a unified theory, hypercharge then has level
+`2/|γ| ≤ 1/3` against isospin's `1`, and equal couplings give `sin²θ_W = 1/(1 + 2/|γ|) ≥ 3/4`. The grand unified
+value `3/8` needs level `5/3`, that is `|γ| = 6/5`, which no integral lattice of rank `4` has. The reading of the weak
+angle through levels is the physics, not formalised; `weak_angle_bound` is the arithmetic.
 
 ## The family `S(U(m) × U(n))`
 
