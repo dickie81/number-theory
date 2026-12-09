@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2753 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2771 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 321 | 1465 |
+| `lib/core` | 322 | 1483 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -496,6 +496,27 @@ note of `formalisations/` that names it, if one does.
 - `ChainLocal.levG_spec`: The level group is `∏_w red_w(prX(R1 ∩ J_w))` ([note](../formalisations/alpoge-rh.md))
 - `ChainLocal.levU_zero`: Step 0 has the upper unitriangular group ([note](../formalisations/alpoge-rh.md))
 - `ChainLocal.levU_of_ne_zero`: The later steps have the sharp group ([note](../formalisations/alpoge-rh.md))
+
+#### `ChargeLattice`: The charge lattice of the Standard Model group is integer Minkowski space
+
+- `ChargeLattice.labels_injective`: Different vectors have different labels ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.six_dvd_labels`: The labels of every vector satisfy the congruence of `S(U(2) × U(3))`
+- `ChargeLattice.exists_labels`: Every solution of the congruence is the labels of a vector ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.six_mink`: The Minkowski form is the invariant form `|colour|² + |isospin|² − 6Y²` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.gram_det`: `ℤ^{3,1}` is unimodular
+- `ChargeLattice.odd_vector`: `ℤ^{3,1}` is odd
+- `ChargeLattice.K_norm`: `K` is timelike, of norm `−6`
+- `ChargeLattice.K_characteristic`: `K` is characteristic
+- `ChargeLattice.W_characteristic`: The weak root is characteristic too
+- `ChargeLattice.roots_perp_K`: The vectors of norm `2` orthogonal to `K` are the eight roots of `SU(3) × SU(2)`
+- `ChargeLattice.generation_norms`: The norms ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.generation_hypercharges`: The hypercharges ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.generation_labels`: The labels ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.generation_moments`: Anomaly cancellation as moments ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.fourteen_moments`: The fourteen weights other than `e^c` have the moments of `K` alone ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.ec_eq`: `e^c` is `−K` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.vertices`: The vertices of the chamber are weights of one generation ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.family`: The family `S(U(m) × U(n))` ([note](../formalisations/charge-lattice.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials
 

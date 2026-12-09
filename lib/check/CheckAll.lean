@@ -399,6 +399,7 @@ import ModWavePackets
 import HyperchargeFermat
 import GenerationMoments
 import MinimalGeneration
+import ChargeLattice
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1930,8 +1931,10 @@ Riemann hypothesis for it in every degree from the lattice of Manin's twist; Boh
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
 twin-form rates at `11/12`; the hypercharges of one generation of the Standard Model from the cancellation of its
 gauge anomalies, which is Fermat's Last Theorem for the exponent `3`, and the cancellation itself as the vanishing of
-the Möbius moments of additive functions; and one generation as the smallest chiral, anomaly-free representation of
-`SU(3) × SU(2) × U(1)` in which a doublet is charged. -/
+the Möbius moments of additive functions; one generation as the smallest chiral, anomaly-free representation of
+`SU(3) × SU(2) × U(1)` in which a doublet is charged; and the weight lattice of the Standard Model group, with its
+invariant form, as the lattice `ℤ^{3,1}` of integer special relativity, with hypercharge a characteristic vector and the
+anomalies of one generation as the vanishing of the first and third moments of its weights. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2251,6 +2254,24 @@ the Möbius moments of additive functions; and one generation as the smallest ch
 #print axioms MinimalGeneration.Theory.neutral_anomalyFree
 #print axioms MinimalGeneration.Theory.eq_standard_of_fermions_le
 #print axioms MinimalGeneration.Theory.fifteen_le_fermions
+#print axioms ChargeLattice.labels_injective
+#print axioms ChargeLattice.six_dvd_labels
+#print axioms ChargeLattice.exists_labels
+#print axioms ChargeLattice.six_mink
+#print axioms ChargeLattice.gram_det
+#print axioms ChargeLattice.odd_vector
+#print axioms ChargeLattice.K_norm
+#print axioms ChargeLattice.K_characteristic
+#print axioms ChargeLattice.W_characteristic
+#print axioms ChargeLattice.roots_perp_K
+#print axioms ChargeLattice.generation_norms
+#print axioms ChargeLattice.generation_hypercharges
+#print axioms ChargeLattice.generation_labels
+#print axioms ChargeLattice.generation_moments
+#print axioms ChargeLattice.fourteen_moments
+#print axioms ChargeLattice.ec_eq
+#print axioms ChargeLattice.vertices
+#print axioms ChargeLattice.family
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq
