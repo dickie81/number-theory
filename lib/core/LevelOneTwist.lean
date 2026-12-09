@@ -16,20 +16,25 @@ dimension one sending `−1` to `−1` over any field with a square root of `−
 the nine fields exactly `ℚ(√−7)` admits a twist of odd dimension (`twists_complex`). Without a square root of `−1` in
 the field of coefficients every twist has even dimension, over any ring, because `−1 = S²` and so `det ρ(S)² = (−1)^d`
 (`even_twist_of_not_square`); over `ℚ(√−7)` a twist of odd dimension over `K` exists exactly when `−1` is a square in
-`K` (`odd_twist_seven_iff`). For the finite groups `SL(2, ℤ/N)`, twists have even dimension when `N` is prime
-(`even_twist_zmod_prime`, since `−1` is a sum of two squares modulo a prime), and there is one of dimension one when
-`4 ∣ N` (`not_onlyEvenTwists_zmod`).
+`K` (`odd_twist_seven_iff`). For the finite groups `SL(2, ℤ/N)`, twists over a field of characteristic not `2` have
+even dimension when `N` is prime (`even_twist_zmod_prime`, since `−1` is a sum of two squares modulo a prime), while
+for `4 ∣ N`, over a field with a square root of `−1`, the character through `ℤ/N → ℤ/4` is a twist of dimension one
+(`odd_twist_of_ringHom`), so not every twist is even (`not_onlyEvenTwists_zmod`). Since `(det ρ(S))² = −1` for a
+twist of odd dimension, every bilinear form invariant under `ρ(S)` is singular (`det_eq_zero_of_odd_twist`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
 on spinors, so a fermion needs a twist: a representation `ρ` of `SL(2, O)` on its internal space, by gauge and flavour
 symmetries, with `ρ(−1) = −1`. The twist preserves each isotypic component of the gauge group's action, the fields of
 one kind, so each kind occurs with even total dimension. For the gauge singlet `e^c` that dimension is the number of
-generations. In these eight universes three generations cannot be fermion fields at level one; they need a level,
-or the ninth field, where a single field can be twisted. In modular flavour symmetry the modular forms of odd weight
-`k` for `Γ(N)` carry a representation of `SL(2, ℤ/N)` sending `−1` to `(−1)^k = −1`, a twist in this sense, so for
-prime `N` they come in multiplets of even dimension; the weight-one triplet of the group `S₄′ = SL(2, ℤ/4)` of that
-literature needs `4 ∣ N`. These readings are not formalised here.
+generations. In these eight universes three generations cannot be fermion fields at level one; they need a smaller
+group than `SL(2, O)`, a level, or the ninth field, where a single field can be twisted. In modular flavour symmetry
+the modular forms of odd weight `k` for `Γ(N)` carry a representation of `SL(2, ℤ/N)` sending `−1` to
+`(−1)^k = −1`, a twist in this sense, so for odd prime `N` they come in multiplets of even dimension. A multiplet of
+odd dimension, such as the weight-one triplet of `S₄′ = SL(2, ℤ/4)` in that literature, needs `4 ∣ N`, since `−1` is a
+sum of two squares modulo every `N` with `4 ∤ N`. A Majorana mass that respects a twist of odd dimension is singular,
+so a family of odd size has no such mass of full rank. These readings, and the step from prime `N` to every `N` with
+`4 ∤ N`, are not formalised here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
 `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`; that `−1` is a single commutator, the
@@ -296,10 +301,31 @@ theorem even_twist_zmod_prime (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (hK
   obtain ⟨a, b, h⟩ := ZMod.sq_add_sq p (-1)
   exact fun _ ρ hρ => even_twist a b h hK ρ hρ
 
-/-- **The finite modular groups `SL(2, ℤ/N)` with `4 ∣ N`** have a twist of dimension one over any field with a
-square root of `−1`. -/
+/-- **The finite modular groups `SL(2, ℤ/N)` with `4 ∣ N`** have a twist of odd dimension over any field with a
+square root of `−1`; the proof gives one of dimension one, through `ℤ/4`. -/
 theorem not_onlyEvenTwists_zmod {N : ℕ} (hN : 4 ∣ N) {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
     ¬ OnlyEvenTwists (ZMod N) K :=
   not_onlyEvenTwists_of_ringHom (ZMod.castHom hN (ZMod 4)) i hi
+
+/-! ### An odd twist has no nondegenerate invariant bilinear form -/
+
+/-- **No Majorana mass of full rank for an odd family.** If `ρ` is a twist of odd dimension over a field of
+characteristic not `2`, every matrix `B` with `ρ(S)ᵀ B ρ(S) = B` is singular, because `(det ρ(S))² = det ρ(−1) = −1`.
+On a family of left-handed Weyl fermions with twist `ρ`, such a `B` is a Majorana mass that respects the twist. -/
+theorem det_eq_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ}
+    (hd : Odd d) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1)
+    (B : Matrix (Fin d) (Fin d) K)
+    (hB : (ρ S : Matrix (Fin d) (Fin d) K)ᵀ * B * (ρ S : Matrix (Fin d) (Fin d) K) = B) : B.det = 0 := by
+  have h2 : (ρ S : Matrix (Fin d) (Fin d) K).det ^ 2 = -1 := by
+    have h := congrArg Matrix.det (hρ _ (coe_S_sq (R := R)))
+    rw [det_neg, det_one, mul_one, Fintype.card_fin, hd.neg_one_pow, map_pow, Units.val_pow_eq_pow_val,
+      det_pow] at h
+    exact h
+  have h3 := congrArg Matrix.det hB
+  rw [det_mul, det_mul, det_transpose] at h3
+  have h4 : (2 : K) * B.det = 0 := by linear_combination (-1 : K) * h3 + B.det * h2
+  exact (mul_eq_zero.mp h4).resolve_left hK
 
 end LevelOneTwist

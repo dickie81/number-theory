@@ -2320,6 +2320,7 @@ of class number one. -/
 #print axioms LevelOneTwist.odd_twist_seven_iff
 #print axioms LevelOneTwist.even_twist_zmod_prime
 #print axioms LevelOneTwist.not_onlyEvenTwists_zmod
+#print axioms LevelOneTwist.det_eq_zero_of_odd_twist
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

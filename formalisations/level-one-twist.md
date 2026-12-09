@@ -92,6 +92,13 @@ theorem even_twist_zmod_prime (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (hK
 theorem not_onlyEvenTwists_zmod {N : ℕ} (hN : 4 ∣ N) {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
     ¬ OnlyEvenTwists (ZMod N) K
 
+theorem det_eq_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ}
+    (hd : Odd d) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1)
+    (B : Matrix (Fin d) (Fin d) K)
+    (hB : (ρ S : Matrix (Fin d) (Fin d) K)ᵀ * B * (ρ S : Matrix (Fin d) (Fin d) K) = B) : B.det = 0
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -124,13 +131,17 @@ Composed with `ω ↦ 2` (`toZModFour`) it gives `characterSeven`, which sends `
 
 The square root of `−1` is necessary. In `SL(2, R)`, for any `R`, `−1 = S²`, so a twist of dimension `d` has
 `(det ρ(S))² = det ρ(−1) = (−1)^d`; if `−1` is not a square in `K`, then `d` is even (`even_twist_of_not_square`).
-Over `ℚ(√−7)` a twist of odd dimension over `K` therefore exists exactly when `−1` is a square in `K`
-(`odd_twist_seven_iff`), and a twist of odd dimension is never isomorphic to its complex conjugate, since
-`det ρ(S) = ±i`.
+For the ring of integers of `ℚ(√−7)` that is the only condition: there is a twist of odd dimension over `K` exactly
+when `−1` is a square in `K` (`odd_twist_seven_iff`). The same determinant shows that a twist of odd dimension has no
+nondegenerate invariant bilinear form: if `ρ(S)ᵀ B ρ(S) = B` then `det B = (det ρ(S))² det B = −det B`, so `B` is
+singular (`det_eq_zero_of_odd_twist`). Not formalised: over `ℂ` a twist of odd dimension is isomorphic neither to its
+dual nor to its complex conjugate, since `det ρ(S) = ±i` while both of those have `∓i` at `S`; and a symmetric
+invariant form has even rank, because `ρ(S)² = −1` makes `B ρ(S)` antisymmetric.
 
 The finite groups `SL(2, ℤ/N)`: for `N` prime, `−1` is a sum of two squares in `ℤ/N` (Mathlib's `ZMod.sq_add_sq`), so
-every twist has even dimension (`even_twist_zmod_prime`); for `4 ∣ N` the character through `ℤ/4` is a twist of
-dimension one (`not_onlyEvenTwists_zmod`).
+every twist over a field of characteristic not `2` has even dimension (`even_twist_zmod_prime`). For `4 ∣ N` and `K`
+containing a square root of `−1`, the character through `ℤ/N → ℤ/4` is a twist of dimension one
+(`odd_twist_of_ringHom`), so not every twist over `K` is even (`not_onlyEvenTwists_zmod`).
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
@@ -143,19 +154,23 @@ so equivariance forces `ρ(−1) = −1` wherever the field is not zero. The twi
 preserves each isotypic component of `V` under the gauge group, the fields of one kind; restricted to one it is again
 a twist, and so each kind has even total dimension. For `e^c`, the only left-handed field that is a singlet of
 `SU(3) × SU(2)` with `Y = 1`, the total dimension is the number of generations. So in these eight universes the
-number of generations is even at level one; three generations need a level (a congruence subgroup without `−1`) or
-the ninth field. The case `d = 1` says that no character of `SL(2, O)`, so neither a spin structure on the orbifold
+number of generations is even at level one; three generations need a smaller group than `SL(2, O)`, a level, or the
+ninth field. (A level need not drop `−1`: over `ℤ[i]`, `Γ₀(3)` keeps it, and `[[a, b], [c, d]] ↦ λ(d mod 3)`, with `λ`
+a character of order `8` of `𝔽₉^×`, sends it to `−1`.) The case `d = 1` says that no character of `SL(2, O)`, so neither a spin structure on the orbifold
 nor a twist by one `U(1)` charge, sends `−1` to `−1`.
 
 Over `ℚ(√−7)` the obstruction is absent for a single field: `SL(2, O)` maps onto `SL(2, ℤ/4)`, whose abelianisation is
 `ℤ/4` with `−1` of order `2`, so there is a character with values in `{±1, ±i}` and `−1 ↦ −1` (`odd_twist_seven`).
 An odd number of generations, three in particular, is then possible at level one, for instance three copies of that
-character on `e^c`; nothing here selects three.
+character on `e^c`; nothing here selects three. A Majorana mass that respects such a twist is singular
+(`det_eq_zero_of_odd_twist`), so a family of odd size has none of full rank; with the even rank of a symmetric
+invariant form, it leaves an odd number of its fermions massless.
 
-The groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups of modular flavour symmetry. The
-modular forms of weight `k` for `Γ(N)` carry a representation of `Γ′_N` in which `−1` acts as `(−1)^k`, because
-`f|ₖ(−1) = (−1)^k f`; for odd `k` these are the hatted representations of that literature, and they are twists in the
-sense here. So for prime `N`, including `Γ′₃ = T′`, `Γ′₅ = A₅′` and `Γ′₇`, every multiplet of modular forms of odd
+For `N ≥ 3` the groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups `Γ_N` of modular
+flavour symmetry (for `N = 2`, `−1 = 1` and `Γ′₂ = Γ₂`). The modular forms of weight `k` for `Γ(N)` carry a
+representation of `Γ′_N` in which `−1` acts as `(−1)^k`, because `f|ₖ(−1) = (−1)^k f`; for odd `k` these
+representations send `−1` to `−1`, so they are twists in the sense here (for `S₄′` they are the hatted
+representations of Novichkov, Penedo and Petcov). So for odd prime `N`, including `Γ′₃ = T′`, `Γ′₅ = A₅′` and `Γ′₇`, every multiplet of modular forms of odd
 weight has even dimension, while `Γ′₄ = S₄′ = SL(2, ℤ/4)` has a triplet of weight one (Novichkov, Penedo and Petcov,
 Nucl. Phys. B 963 (2021) 115301, arXiv:2006.03058). For every `N` not divisible by `4`, `−1` is a sum of two squares
 modulo `N` (modulo each odd prime power by Hensel's lemma, and modulo `2`), so the even dimension holds for those `N`
@@ -185,6 +200,8 @@ No paper here uses these results; they are formalised for their own sake.
   integers of `ℚ(√−d)`; that the two agree is standard and is not proved here.
 - **The ninth field's twist is a character through `ℤ/4`.** `odd_twist_seven` needs a square root of `−1` in the field
   of coefficients, as in `ℂ`, and `odd_twist_seven_iff` shows that it must.
+- **Only the determinant for Majorana masses.** `det_eq_zero_of_odd_twist` needs invariance under `ρ(S)` alone and
+  gives a singular form; the even rank of a symmetric invariant form, and the readings for masses, are not formalised.
 - **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
   `N` with `4 ∤ N` is the remark above, not a theorem here.
 
@@ -197,7 +214,8 @@ coordinate by coordinate with `ext` and `simp`; the two facts about `ZMod 4` are
 over the `4⁸` entries, of which `48 × 48` pairs have determinant `1`; it takes a few seconds. `character` turns it into
 a homomorphism by expanding the product of two matrices entry by entry, `toZModFour` is `QuadraticAlgebra.lift` at
 `2`, and `odd_twist_seven` composes `i^k`, which is well defined because `i⁴ = 1` (`pow_eq_pow_mod`), with the scalar
-matrices of size one.
+matrices of size one. `det_eq_zero_of_odd_twist` takes determinants in `ρ(S)ᵀ B ρ(S) = B`, with `(det ρ(S))² = −1`
+from `S² = −1` (`coe_S_sq`), and finishes with `linear_combination`.
 
 ## What is not here
 
