@@ -2287,6 +2287,16 @@ of class number one. -/
 #print axioms ChargeLattice.ec_eq
 #print axioms ChargeLattice.vertices
 #print axioms ChargeLattice.family
+#print axioms ChargeLattice.norm_nonneg_of_perp
+#print axioms ChargeLattice.root_product
+#print axioms ChargeLattice.selection
+#print axioms ChargeLattice.selection_chamber
+#print axioms ChargeLattice.selection_K
+#print axioms ChargeLattice.even_perp_iff
+#print axioms ChargeLattice.reduce
+#print axioms ChargeLattice.chamber_K
+#print axioms ChargeLattice.selected
+#print axioms ChargeLattice.selected_K
 #print axioms ChargeLattice.characteristic_iff
 #print axioms ChargeLattice.characteristic_norm
 #print axioms ChargeLattice.chamber_characteristic

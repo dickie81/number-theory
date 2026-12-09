@@ -34,12 +34,29 @@ of the conjugate of `d^c`; the short root `e₃` is a weight of `Q` (`vertices`)
 
 A vector `n` is characteristic exactly when its four coordinates are odd (`characteristic_iff`), and then
 `n · n ≡ 2 (mod 8)` (`characteristic_norm`), so a timelike one has `N = −n · n ≡ 6 (mod 8)`. In the chamber the only
-such vector with `N = 6` is `K` (`chamber_characteristic`). These are the steps in `ℤ` of a selection argument whose
-other steps are not formalised here: for primitive `n` the lattice orthogonal to `n` is even exactly when `n` is
-characteristic and has discriminant `N`; a root system of rank three is `A₃`, `A₂ + A₁` or `A₁ + A₁ + A₁`, of
-discriminants `4`, `6`, `8`; and every timelike vector is equivalent under the integer Lorentz group to one in the
-chamber (Vinberg). Together they say that `K` is, up to that group, the only point at which the orthogonal lattice is
-even and spanned by roots, and that the roots there are those of `SU(3) × SU(2)`.
+such vector with `N = 6` is `K` (`chamber_characteristic`).
+
+The selection. Let `n` be timelike, characteristic and primitive (some `w` has `n · w = 1`; the form is unimodular),
+and let `r₁, r₂, r₃` be vectors of norm `2` orthogonal to `n` that with `n` span a sublattice of full rank. Then
+`N = 6`, and the three roots span `A₂ + A₁`: exactly one of their products is nonzero, and it is `±1` (`selection`). In
+the chamber, `n = K` (`selection_chamber`), and `K` meets the hypotheses (`selection_K`). No classification of root
+systems is used. The lattice orthogonal to a timelike vector is positive definite (`norm_nonneg_of_perp`), so two
+roots in it that are neither equal nor opposite have product `−1`, `0` or `1` (`root_product`), and the Gram
+determinant `d` of `r₁, r₂, r₃` is `8 − 2(a² + b² + c²) + 2abc ≤ 8`. The Gram determinant of `r₁, r₂, r₃, n` is
+`−N d = −D²`, with `D` the determinant of their coordinates (`gram_eq`). Writing `n = −N w + p` with `p` orthogonal to
+`n` gives `D = −N D'` with `D'` an integer, so `d = N D'² ≥ N`. With `N ≡ 6 (mod 8)` this leaves `N = 6`, `D'² = 1`
+and `d = 6`.
+
+The lattice orthogonal to a primitive `n` is even exactly when `n` is characteristic (`even_perp_iff`), and every
+timelike vector is carried by the integer Lorentz group into the chamber `x, y, z ≥ 0`, `x + y + z ≤ t` by sign
+changes and reflections in `W` (`reduce`, Vinberg's reduction), where the only characteristic vector of norm `−6` is
+`K` (`chamber_K`). Together: if `n` is timelike and primitive, its orthogonal lattice is even, and three vectors of
+norm `2` orthogonal to it span with it a sublattice of full rank, then an automorphism of `ℤ^{3,1}` carries `n` to
+`K` (`selected`), and `K` meets these conditions (`selected_K`).
+
+Read as a space of couplings, a timelike `n` is a point, its orthogonal lattice holds the currents, and currents of
+full rank are three independent roots. So `K` is the only point, up to the integer Lorentz group, at which the
+orthogonal lattice is even and has currents of full rank, and the currents there are those of `SU(3) × SU(2)`.
 
 In the family `S(U(m) × U(n))`, an invariant form with roots of norm `2` on both factors is integral on the weights
 only if `m ∣ 1 + nz` and `n ∣ 1 + mz`, where `z` is the product of the two determinant characters, and it is
@@ -338,6 +355,445 @@ theorem chamber_characteristic (n : V) (h₁ : n.y ≤ n.x) (h₂ : n.z ≤ n.y)
   rw [hx, hy, hz'] at hN
   have ht : n.t = 3 := by nlinarith
   ext <;> simp [K, hx, hy, hz', ht]
+
+/-! ### The selection, without a classification of root systems -/
+
+@[simp] theorem neg_t (v : V) : (-v).t = -v.t := rfl
+@[simp] theorem neg_x (v : V) : (-v).x = -v.x := rfl
+@[simp] theorem neg_y (v : V) : (-v).y = -v.y := rfl
+@[simp] theorem neg_z (v : V) : (-v).z = -v.z := rfl
+
+theorem mink_comm (v w : V) : mink v w = mink w v := by
+  simp only [mink]; ring
+
+/-- The coordinates `(t, x, y, z)` of a vector. -/
+def coord (v : V) : Fin 4 → ℤ := ![v.t, v.x, v.y, v.z]
+
+/-- The integer matrix whose columns are the coordinates of `a, b, c, d`. -/
+def cols (a b c d : V) : Matrix (Fin 4) (Fin 4) ℤ := Matrix.of fun i j => coord (![a, b, c, d] j) i
+
+/-- The Gram matrix `diag(−1, 1, 1, 1)` of the Minkowski form in the coordinates `(t, x, y, z)`. -/
+def eta : Matrix (Fin 4) (Fin 4) ℤ := Matrix.diagonal ![-1, 1, 1, 1]
+
+/-- The determinant of a `4 × 4` matrix, expanded along the first row. -/
+theorem det_four (A : Matrix (Fin 4) (Fin 4) ℤ) :
+    A.det = A 0 0 * (A 1 1 * (A 2 2 * A 3 3 - A 2 3 * A 3 2) - A 1 2 * (A 2 1 * A 3 3 - A 2 3 * A 3 1)
+      + A 1 3 * (A 2 1 * A 3 2 - A 2 2 * A 3 1))
+    - A 0 1 * (A 1 0 * (A 2 2 * A 3 3 - A 2 3 * A 3 2) - A 1 2 * (A 2 0 * A 3 3 - A 2 3 * A 3 0)
+      + A 1 3 * (A 2 0 * A 3 2 - A 2 2 * A 3 0))
+    + A 0 2 * (A 1 0 * (A 2 1 * A 3 3 - A 2 3 * A 3 1) - A 1 1 * (A 2 0 * A 3 3 - A 2 3 * A 3 0)
+      + A 1 3 * (A 2 0 * A 3 1 - A 2 1 * A 3 0))
+    - A 0 3 * (A 1 0 * (A 2 1 * A 3 2 - A 2 2 * A 3 1) - A 1 1 * (A 2 0 * A 3 2 - A 2 2 * A 3 0)
+      + A 1 2 * (A 2 0 * A 3 1 - A 2 1 * A 3 0)) := by
+  rw [Matrix.det_succ_row_zero]
+  simp only [Fin.sum_univ_four, Matrix.det_fin_three, Matrix.submatrix_apply]
+  simp [Fin.succAbove, Fin.lt_def]
+  ring
+
+/-- The Gram matrix of four vectors is `Aᵀ η A`, with `A` the matrix of their coordinates. -/
+theorem gram_eq (a b c d : V) :
+    Matrix.transpose (cols a b c d) * eta * cols a b c d = Matrix.of fun i j => mink (![a, b, c, d] i) (![a, b, c, d] j) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [cols, coord, eta, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal_apply, mink] <;> ring
+
+/-- **A vector orthogonal to a timelike vector is spacelike or zero.** -/
+theorem norm_nonneg_of_perp {n v : V} (hn : mink n n < 0) (hv : mink v n = 0) :
+    0 ≤ mink v v ∧ (mink v v = 0 → v = ⟨0, 0, 0, 0⟩) := by
+  simp only [mink] at hn hv ⊢
+  have h1 : v.t * n.t = v.x * n.x + v.y * n.y + v.z * n.z := by linarith
+  have hT : 0 < n.t * n.t := by nlinarith [mul_self_nonneg n.x, mul_self_nonneg n.y, mul_self_nonneg n.z]
+  have e : n.t * n.t * (v.x * v.x + v.y * v.y + v.z * v.z - v.t * v.t) =
+      (v.x * v.x + v.y * v.y + v.z * v.z) * (n.t * n.t - n.x * n.x - n.y * n.y - n.z * n.z) +
+        ((v.x * n.y - v.y * n.x) * (v.x * n.y - v.y * n.x) + (v.x * n.z - v.z * n.x) * (v.x * n.z - v.z * n.x) +
+          (v.y * n.z - v.z * n.y) * (v.y * n.z - v.z * n.y)) := by
+    linear_combination (-(v.t * n.t + (v.x * n.x + v.y * n.y + v.z * n.z))) * h1
+  have hs : 0 ≤ v.x * v.x + v.y * v.y + v.z * v.z :=
+    add_nonneg (add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)) (mul_self_nonneg _)
+  have hN : 0 < n.t * n.t - n.x * n.x - n.y * n.y - n.z * n.z := by linarith
+  have hsq : 0 ≤ (v.x * n.y - v.y * n.x) * (v.x * n.y - v.y * n.x) +
+      (v.x * n.z - v.z * n.x) * (v.x * n.z - v.z * n.x) + (v.y * n.z - v.z * n.y) * (v.y * n.z - v.z * n.y) :=
+    add_nonneg (add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)) (mul_self_nonneg _)
+  have hprod : 0 ≤ n.t * n.t * (v.x * v.x + v.y * v.y + v.z * v.z - v.t * v.t) := by
+    rw [e]; have := mul_nonneg hs hN.le; linarith
+  refine ⟨?_, fun h0 => ?_⟩
+  · by_contra hneg
+    have := mul_neg_of_pos_of_neg hT (not_le.mp hneg)
+    linarith
+  · have h2 : (v.x * v.x + v.y * v.y + v.z * v.z) * (n.t * n.t - n.x * n.x - n.y * n.y - n.z * n.z) ≤ 0 := by
+      have : n.t * n.t * (v.x * v.x + v.y * v.y + v.z * v.z - v.t * v.t) = 0 := by rw [h0, mul_zero]
+      linarith
+    have hs0 : v.x * v.x + v.y * v.y + v.z * v.z = 0 := by
+      by_contra hne
+      have : 0 < (v.x * v.x + v.y * v.y + v.z * v.z) * (n.t * n.t - n.x * n.x - n.y * n.y - n.z * n.z) :=
+        mul_pos (lt_of_le_of_ne hs (Ne.symm hne)) hN
+      linarith
+    have hx : v.x = 0 := by nlinarith [mul_self_nonneg v.x, mul_self_nonneg v.y, mul_self_nonneg v.z]
+    have hy : v.y = 0 := by nlinarith [mul_self_nonneg v.x, mul_self_nonneg v.y, mul_self_nonneg v.z]
+    have hz : v.z = 0 := by nlinarith [mul_self_nonneg v.x, mul_self_nonneg v.y, mul_self_nonneg v.z]
+    rw [hx, hy, hz] at h1
+    have ht : v.t = 0 := by
+      have : v.t * n.t = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact h
+      · rw [h] at hT; simp at hT
+    ext <;> simp [hx, hy, hz, ht]
+
+/-- A matrix that kills a nonzero vector has determinant zero. -/
+theorem det_eq_zero_of_mulVec {A : Matrix (Fin 4) (Fin 4) ℤ} (u : Fin 4 → ℤ) (hu : u ≠ 0)
+    (h : Matrix.mulVec A u = 0) : A.det = 0 :=
+  Matrix.exists_mulVec_eq_zero_iff.mp ⟨u, hu, h⟩
+
+/-- If four vectors span a lattice of full rank, no two of the first three are equal or opposite. -/
+theorem cols_ne {a b c d : V} (h : (cols a b c d).det ≠ 0) :
+    a ≠ b ∧ a ≠ -b ∧ a ≠ c ∧ a ≠ -c ∧ b ≠ c ∧ b ≠ -c := by
+  have key : ∀ u : Fin 4 → ℤ, u ≠ 0 → Matrix.mulVec (cols a b c d) u ≠ 0 := fun u hu h0 =>
+    h (det_eq_zero_of_mulVec u hu h0)
+  refine ⟨fun e => ?_, fun e => ?_, fun e => ?_, fun e => ?_, fun e => ?_, fun e => ?_⟩
+  · apply key ![1, -1, 0, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  · apply key ![1, 1, 0, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  · apply key ![1, 0, -1, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  · apply key ![1, 0, 1, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  · apply key ![0, 1, -1, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  · apply key ![0, 1, 1, 0] (by decide); subst e
+    ext k; fin_cases k <;> simp [cols, coord, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+
+/-- **Two roots orthogonal to a timelike vector have product `−1`, `0` or `1`**, unless they are equal or
+opposite. -/
+theorem root_product {n r s : V} (hn : mink n n < 0) (hr : mink r r = 2) (hs : mink s s = 2)
+    (hr0 : mink r n = 0) (hs0 : mink s n = 0) (h₁ : r ≠ s) (h₂ : r ≠ -s) :
+    -1 ≤ mink r s ∧ mink r s ≤ 1 := by
+  have hd : mink ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ n = 0 := by
+    simp only [mink] at hr0 hs0 ⊢; linarith
+  have he : mink ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ n = 0 := by
+    simp only [mink] at hr0 hs0 ⊢; linarith
+  have dd : mink ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ =
+      4 - 2 * mink r s := by
+    simp only [mink] at hr hs ⊢; linear_combination hr + hs
+  have ee : mink ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ =
+      4 + 2 * mink r s := by
+    simp only [mink] at hr hs ⊢; linear_combination hr + hs
+  obtain ⟨d0, d1⟩ := norm_nonneg_of_perp hn hd
+  obtain ⟨e0, e1⟩ := norm_nonneg_of_perp hn he
+  have dne : 4 - 2 * mink r s ≠ 0 := fun h => h₁ (by
+    have := d1 (dd.trans h)
+    simp only [V.mk.injEq] at this
+    ext <;> linarith [this.1, this.2.1, this.2.2.1, this.2.2.2])
+  have ene : 4 + 2 * mink r s ≠ 0 := fun h => h₂ (by
+    have := e1 (ee.trans h)
+    simp only [V.mk.injEq] at this
+    ext <;> simp only [neg_t, neg_x, neg_y, neg_z] <;> linarith [this.1, this.2.1, this.2.2.1, this.2.2.2])
+  rw [dd] at d0
+  rw [ee] at e0
+  omega
+
+/-- `n` minus `n · n` times `w`: orthogonal to `n` when `n · w = 1`. -/
+def shift (n w : V) : V :=
+  ⟨n.t - mink n n * w.t, n.x - mink n n * w.x, n.y - mink n n * w.y, n.z - mink n n * w.z⟩
+
+/-- **The selection.** Let `n` be a timelike vector with odd coordinates (characteristic: the lattice orthogonal to
+it is even) and primitive (some `w` has `n · w = 1`, as the form is unimodular), and let `r₁, r₂, r₃` be vectors of
+norm `2` orthogonal to `n` which with `n` span a sublattice of full rank (currents of full rank). Then `n · n = −6`, and
+exactly one of the three products `rᵢ · rⱼ` is nonzero, and it is `±1`: the three roots span `A₂ + A₁`, the roots of
+`SU(3) × SU(2)`. -/
+theorem selection (n w r₁ r₂ r₃ : V) (hodd : Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z) (hn : mink n n < 0)
+    (hw : mink n w = 1) (h₁ : mink r₁ r₁ = 2) (h₂ : mink r₂ r₂ = 2) (h₃ : mink r₃ r₃ = 2)
+    (o₁ : mink r₁ n = 0) (o₂ : mink r₂ n = 0) (o₃ : mink r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
+    mink n n = -6 ∧ mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 + mink r₂ r₃ ^ 2 = 1 := by
+  obtain ⟨n12, n12', n13, n13', n23, n23'⟩ := cols_ne hind
+  obtain ⟨a0, a1⟩ := root_product hn h₁ h₂ o₁ o₂ n12 n12'
+  obtain ⟨b0, b1⟩ := root_product hn h₁ h₃ o₁ o₃ n13 n13'
+  obtain ⟨c0, c1⟩ := root_product hn h₂ h₃ o₂ o₃ n23 n23'
+  -- the Gram determinant of `r₁, r₂, r₃, n`
+  have hG : (Matrix.of fun i j => mink (![r₁, r₂, r₃, n] i) (![r₁, r₂, r₃, n] j)) =
+      !![2, mink r₁ r₂, mink r₁ r₃, 0; mink r₁ r₂, 2, mink r₂ r₃, 0; mink r₁ r₃, mink r₂ r₃, 2, 0;
+        0, 0, 0, mink n n] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [h₁, h₂, h₃, o₁, o₂, o₃, mink_comm n r₁, mink_comm n r₂, mink_comm n r₃, mink_comm r₂ r₁,
+        mink_comm r₃ r₁, mink_comm r₃ r₂]
+  have hdetG : (!![2, mink r₁ r₂, mink r₁ r₃, 0; mink r₁ r₂, 2, mink r₂ r₃, 0; mink r₁ r₃, mink r₂ r₃, 2, 0;
+        0, 0, 0, mink n n] : Matrix (Fin 4) (Fin 4) ℤ).det =
+      mink n n * (8 - 2 * (mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 + mink r₂ r₃ ^ 2) +
+        2 * mink r₁ r₂ * mink r₁ r₃ * mink r₂ r₃) := by
+    rw [det_four]; simp; ring
+  have heta : eta.det = -1 := by simp [eta, Matrix.det_diagonal, Fin.prod_univ_four]
+  have hsq : -(cols r₁ r₂ r₃ n).det ^ 2 = mink n n * (8 - 2 * (mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 +
+      mink r₂ r₃ ^ 2) + 2 * mink r₁ r₂ * mink r₁ r₃ * mink r₂ r₃) := by
+    have := congrArg Matrix.det (gram_eq r₁ r₂ r₃ n)
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, heta, hG, hdetG] at this
+    linear_combination this
+  -- primitivity: the determinant is `n · n` times an integer
+  have hlin : (cols r₁ r₂ r₃ n).det = mink n n * (cols r₁ r₂ r₃ w).det + (cols r₁ r₂ r₃ (shift n w)).det := by
+    rw [det_four, det_four, det_four]; simp [cols, coord, shift]; ring
+  have hpn : mink (shift n w) n = 0 := by
+    have e : mink (shift n w) n = mink n n - mink n n * mink w n := by simp only [shift, mink]; ring
+    rw [e, mink_comm w n, hw]; ring
+  have hp0 : (cols r₁ r₂ r₃ (shift n w)).det = 0 := by
+    apply Matrix.exists_vecMul_eq_zero_iff.mp
+    refine ⟨![-n.t, n.x, n.y, n.z], ?_, ?_⟩
+    · intro h0
+      have ht := congrFun h0 0
+      have hx := congrFun h0 1
+      have hy := congrFun h0 2
+      have hz := congrFun h0 3
+      simp at ht hx hy hz
+      simp only [mink, ht, hx, hy, hz] at hn
+      simp at hn
+    · have o₁' := o₁
+      have o₂' := o₂
+      have o₃' := o₃
+      have hpn' := hpn
+      simp only [mink] at o₁' o₂' o₃'
+      simp only [shift, mink] at hpn'
+      ext j
+      fin_cases j
+      · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord]; linear_combination o₁'
+      · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord]; linear_combination o₂'
+      · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord]; linear_combination o₃'
+      · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord, shift, mink]
+        linear_combination hpn'
+  rw [hp0, add_zero] at hlin
+  have hN8 := characteristic_norm n hodd.1 hodd.2.1 hodd.2.2.1 hodd.2.2.2
+  have hle : 8 - 2 * (mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 + mink r₂ r₃ ^ 2) +
+      2 * mink r₁ r₂ * mink r₁ r₃ * mink r₂ r₃ ≤ 8 := by
+    generalize mink r₁ r₂ = a at a0 a1 ⊢
+    generalize mink r₁ r₃ = b at b0 b1 ⊢
+    generalize mink r₂ r₃ = c at c0 c1 ⊢
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num
+  rw [hlin] at hsq hind
+  generalize (cols r₁ r₂ r₃ w).det = D at hsq hind
+  generalize hd3 : 8 - 2 * (mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 + mink r₂ r₃ ^ 2) +
+      2 * mink r₁ r₂ * mink r₁ r₃ * mink r₂ r₃ = d3 at hsq hle
+  generalize mink n n = M at hn hN8 hsq hind ⊢
+  have hD0 : D ≠ 0 := fun h => hind (by rw [h, mul_zero])
+  have hk : 1 ≤ D ^ 2 := by
+    rcases lt_trichotomy D 0 with h | h | h
+    · nlinarith
+    · exact absurd h hD0
+    · nlinarith
+  have key : d3 = -M * D ^ 2 := by
+    have hM0 : M ≠ 0 := by omega
+    have : M * (d3 + M * D ^ 2) = 0 := by linear_combination -hsq
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hM0
+    · linarith
+  have hNle : -M ≤ d3 := by rw [key]; nlinarith
+  have hM6 : M = -6 := by omega
+  refine ⟨hM6, ?_⟩
+  rw [hM6] at key
+  generalize D ^ 2 = k at key hk
+  have h6 : d3 = 6 := by omega
+  rw [h6] at hd3
+  generalize mink r₁ r₂ = a at a0 a1 hd3 ⊢
+  generalize mink r₁ r₃ = b at b0 b1 hd3 ⊢
+  generalize mink r₂ r₃ = c at c0 c1 hd3 ⊢
+  revert hd3
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num
+
+/-- **In the chamber the selected point is `K`.** With the hypotheses of `selection` and `n` in the chamber
+`x ≥ y ≥ z ≥ 0`, `t ≥ x + y + z`, `n = K`. -/
+theorem selection_chamber (n w r₁ r₂ r₃ : V) (hodd : Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z)
+    (hn : mink n n < 0) (hw : mink n w = 1) (h₁ : mink r₁ r₁ = 2) (h₂ : mink r₂ r₂ = 2)
+    (h₃ : mink r₃ r₃ = 2) (o₁ : mink r₁ n = 0) (o₂ : mink r₂ n = 0) (o₃ : mink r₃ n = 0)
+    (hind : (cols r₁ r₂ r₃ n).det ≠ 0) (c₁ : n.y ≤ n.x) (c₂ : n.z ≤ n.y) (c₃ : 0 ≤ n.z)
+    (c₄ : n.x + n.y + n.z ≤ n.t) : n = K :=
+  chamber_characteristic n c₁ c₂ c₃ c₄ hodd.2.2.2
+    (selection n w r₁ r₂ r₃ hodd hn hw h₁ h₂ h₃ o₁ o₂ o₃ hind).1
+
+/-- `K` meets the hypotheses, with the roots `e₁ − e₂`, `e₂ − e₃`, `W` and `w = (0; 1, 0, 0)`. -/
+theorem selection_K : (Odd K.t ∧ Odd K.x ∧ Odd K.y ∧ Odd K.z) ∧ mink K K < 0 ∧ mink K ⟨0, 1, 0, 0⟩ = 1 ∧
+    mink α₁ α₁ = 2 ∧ mink α₂ α₂ = 2 ∧ mink W W = 2 ∧ mink α₁ K = 0 ∧ mink α₂ K = 0 ∧ mink W K = 0 ∧
+    (cols α₁ α₂ W K).det ≠ 0 := by
+  refine ⟨⟨⟨1, rfl⟩, ⟨0, rfl⟩, ⟨0, rfl⟩, ⟨0, rfl⟩⟩, by decide, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
+  rw [det_four]; simp [cols, coord, α₁, α₂, W, K]
+
+/-- **The lattice orthogonal to a primitive vector is even exactly when the vector is characteristic**, that is,
+when its coordinates are odd. One way, `v · v ≡ v · n = 0`; the other, the vectors `(x; t, 0, 0)`, `(y; 0, t, 0)`,
+`(z; 0, 0, t)` are orthogonal to `n = (t; x, y, z)` with norms `t² − x²`, `t² − y²`, `t² − z²`, so the coordinates
+have one parity, and it is odd since `n · w = 1`. -/
+theorem even_perp_iff (n : V) (hp : ∃ w, mink n w = 1) :
+    (∀ v, mink v n = 0 → Even (mink v v)) ↔ Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z := by
+  constructor
+  · intro he
+    obtain ⟨w, hw⟩ := hp
+    have ex := he ⟨n.x, n.t, 0, 0⟩ (by simp only [mink]; ring)
+    have ey := he ⟨n.y, 0, n.t, 0⟩ (by simp only [mink]; ring)
+    have ez := he ⟨n.z, 0, 0, n.t⟩ (by simp only [mink]; ring)
+    simp only [mink, mul_zero, zero_add, add_zero, Int.even_sub, Int.even_mul, or_self] at ex ey ez
+    have ht : ¬Even n.t := by
+      intro h
+      have : Even (mink n w) := by
+        simp only [mink]
+        exact ((((ex.mp h).mul_right _).add ((ey.mp h).mul_right _)).add
+          ((ez.mp h).mul_right _)).sub (h.mul_right _)
+      rw [hw] at this
+      exact Int.not_even_one this
+    simp only [← Int.not_even_iff_odd]
+    exact ⟨ht, fun h => ht (ex.mpr h), fun h => ht (ey.mpr h), fun h => ht (ez.mpr h)⟩
+  · intro hodd v hv
+    have := (characteristic_iff n).mpr hodd v
+    rwa [hv, sub_zero] at this
+
+/-- An involution of `V`, as a permutation. -/
+def invol (f : V → V) (h : Function.Involutive f) : V ≃ V := ⟨f, f, h, h⟩
+
+@[simp] theorem invol_apply (f : V → V) (h : Function.Involutive f) (v : V) : invol f h v = f v := rfl
+
+/-- Change the signs of the coordinates marked `true`. -/
+def signs (b₀ b₁ b₂ b₃ : Bool) (v : V) : V :=
+  ⟨bif b₀ then -v.t else v.t, bif b₁ then -v.x else v.x, bif b₂ then -v.y else v.y,
+    bif b₃ then -v.z else v.z⟩
+
+theorem signs_involutive (b₀ b₁ b₂ b₃ : Bool) : Function.Involutive (signs b₀ b₁ b₂ b₃) := by
+  intro v; cases v; cases b₀ <;> cases b₁ <;> cases b₂ <;> cases b₃ <;> simp [signs]
+
+theorem mink_signs (b₀ b₁ b₂ b₃ : Bool) (v w : V) :
+    mink (signs b₀ b₁ b₂ b₃ v) (signs b₀ b₁ b₂ b₃ w) = mink v w := by
+  cases b₀ <;> cases b₁ <;> cases b₂ <;> cases b₃ <;> simp only [signs, mink, Bool.cond_true, Bool.cond_false] <;> ring
+
+theorem cond_abs (a : ℤ) : (bif decide (a < 0) then -a else a) = |a| := by
+  by_cases h : a < 0
+  · simp [h, abs_of_neg h]
+  · simp [h, abs_of_nonneg (not_lt.mp h)]
+
+/-- The automorphism that makes the coordinates of `n` nonnegative. -/
+def absPerm (n : V) : V ≃ V :=
+  invol (signs (decide (n.t < 0)) (decide (n.x < 0)) (decide (n.y < 0)) (decide (n.z < 0)))
+    (signs_involutive _ _ _ _)
+
+theorem absPerm_self (n : V) : absPerm n n = ⟨|n.t|, |n.x|, |n.y|, |n.z|⟩ := by
+  simp only [absPerm, invol_apply, signs, cond_abs]
+
+theorem mink_absPerm (n v w : V) : mink (absPerm n v) (absPerm n w) = mink v w := mink_signs _ _ _ _ v w
+
+/-- The reflection in the weak root, `v ↦ v − (v · W) W`. -/
+def reflectW (v : V) : V := ⟨v.t - mink v W, v.x - mink v W, v.y - mink v W, v.z - mink v W⟩
+
+theorem reflectW_involutive : Function.Involutive reflectW := by
+  intro v; ext <;> simp only [reflectW, mink, W] <;> ring
+
+theorem mink_reflectW (v w : V) : mink (reflectW v) (reflectW w) = mink v w := by
+  simp only [reflectW, mink, W]; ring
+
+/-- **Every timelike vector is carried by the integer Lorentz group into the chamber** `x, y, z ≥ 0`,
+`x + y + z ≤ t`: change signs, and while `x + y + z > t` reflect in `W`, which lowers `|t|` (Vinberg's reduction).
+Here `k` bounds `|t|`. -/
+theorem reduce (k : ℕ) : ∀ n : V, n.t.natAbs ≤ k → mink n n < 0 →
+    ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧
+      0 ≤ (g n).x ∧ 0 ≤ (g n).y ∧ 0 ≤ (g n).z ∧ (g n).x + (g n).y + (g n).z ≤ (g n).t := by
+  induction k with
+  | zero =>
+    intro n hk hn
+    have ht : n.t = 0 := Int.natAbs_eq_zero.mp (Nat.le_zero.mp hk)
+    simp only [mink, ht] at hn
+    exfalso
+    nlinarith [mul_self_nonneg n.x, mul_self_nonneg n.y, mul_self_nonneg n.z]
+  | succ k ih =>
+    intro n hk hn
+    by_cases hc : |n.x| + |n.y| + |n.z| ≤ |n.t|
+    · refine ⟨absPerm n, mink_absPerm n, ?_⟩
+      rw [absPerm_self]
+      exact ⟨abs_nonneg _, abs_nonneg _, abs_nonneg _, hc⟩
+    · have hq : (reflectW (absPerm n n)).t = 2 * |n.t| - (|n.x| + |n.y| + |n.z|) := by
+        rw [absPerm_self]; simp only [reflectW, mink, W]; ring
+      have hqn : mink (reflectW (absPerm n n)) (reflectW (absPerm n n)) = mink n n := by
+        rw [mink_reflectW, mink_absPerm]
+      have hn' : n.x * n.x + n.y * n.y + n.z * n.z < n.t * n.t := by simp only [mink] at hn; linarith
+      have hx : |n.x| < |n.t| := sq_lt_sq.mp (by nlinarith [mul_self_nonneg n.y, mul_self_nonneg n.z])
+      have hy : |n.y| < |n.t| := sq_lt_sq.mp (by nlinarith [mul_self_nonneg n.x, mul_self_nonneg n.z])
+      have hz : |n.z| < |n.t| := sq_lt_sq.mp (by nlinarith [mul_self_nonneg n.x, mul_self_nonneg n.y])
+      have hlt : |(reflectW (absPerm n n)).t| < |n.t| := by
+        rw [hq, abs_lt]; rw [not_le] at hc; constructor <;> linarith
+      have hk' : (reflectW (absPerm n n)).t.natAbs ≤ k := by
+        have h1 : ((reflectW (absPerm n n)).t.natAbs : ℤ) < (n.t.natAbs : ℤ) := by
+          rw [Int.natCast_natAbs, Int.natCast_natAbs]; exact hlt
+        omega
+      obtain ⟨g, hg, h⟩ := ih _ hk' (by rw [hqn]; exact hn)
+      refine ⟨((absPerm n).trans (invol reflectW reflectW_involutive)).trans g, fun v w => ?_, h⟩
+      simp only [Equiv.trans_apply, invol_apply, hg, mink_reflectW, mink_absPerm]
+
+/-- In the chamber `x, y, z ≥ 0`, `x + y + z ≤ t`, the only vector of norm `−6` with odd coordinates is `K`. -/
+theorem chamber_K (n : V) (hodd : Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z) (c₁ : 0 ≤ n.x) (c₂ : 0 ≤ n.y)
+    (c₃ : 0 ≤ n.z) (c₄ : n.x + n.y + n.z ≤ n.t) (hN : mink n n = -6) : n = K := by
+  obtain ⟨t, x, y, z⟩ := n
+  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩ := hodd
+  simp only [mink] at hN ha hb hc hd c₁ c₂ c₃ c₄
+  have hx1 : 1 ≤ x := by omega
+  have hy1 : 1 ≤ y := by omega
+  have hz1 : 1 ≤ z := by omega
+  have hsq : (x + y + z) * (x + y + z) ≤ t * t := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr c₄) (by linarith : (0 : ℤ) ≤ t + (x + y + z))]
+  have h3 : x * y + y * z + z * x ≤ 3 := by nlinarith
+  have hxy := mul_le_mul_of_nonneg_left hy1 c₁
+  have hxz := mul_le_mul_of_nonneg_left hz1 c₁
+  have hyz := mul_le_mul_of_nonneg_left hz1 c₂
+  have hyx := mul_le_mul_of_nonneg_left hx1 c₂
+  have hzx := mul_le_mul_of_nonneg_left hx1 c₃
+  have hzy := mul_le_mul_of_nonneg_left hy1 c₃
+  have ex : x = 1 := by nlinarith
+  have ey : y = 1 := by nlinarith
+  have ez : z = 1 := by nlinarith
+  subst ex ey ez
+  have et : t = 3 := by nlinarith
+  subst et
+  rfl
+
+/-- The square of the determinant of four vectors is minus the determinant of their Gram matrix. -/
+theorem det_sq (a b c d : V) :
+    (cols a b c d).det ^ 2 = -(Matrix.of fun i j => mink (![a, b, c, d] i) (![a, b, c, d] j)).det := by
+  have heta : eta.det = -1 := by simp [eta, Matrix.det_diagonal, Fin.prod_univ_four]
+  have := congrArg Matrix.det (gram_eq a b c d)
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, heta] at this
+  linear_combination -this
+
+/-- An isometry keeps the determinant of four vectors up to sign. -/
+theorem det_sq_isom (g : V ≃ V) (hg : ∀ v w, mink (g v) (g w) = mink v w) (a b c d : V) :
+    (cols (g a) (g b) (g c) (g d)).det ^ 2 = (cols a b c d).det ^ 2 := by
+  have hG : (Matrix.of fun i j => mink (![g a, g b, g c, g d] i) (![g a, g b, g c, g d] j)) =
+      Matrix.of fun i j => mink (![a, b, c, d] i) (![a, b, c, d] j) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [hg]
+  rw [det_sq, det_sq, hG]
+
+/-- **The selection, up to the integer Lorentz group.** Let `n` be a timelike vector that is primitive (some `w`
+has `n · w = 1`), whose orthogonal lattice is even, and to which three vectors of norm `2` are orthogonal that with
+`n` span a sublattice of full rank. Then an automorphism of `ℤ^{3,1}` carries `n` to `K`; there the vectors of norm
+`2` orthogonal to `n` are the roots of `SU(3) × SU(2)` (`roots_perp_K`). -/
+theorem selected (n : V) (hn : mink n n < 0) (hp : ∃ w, mink n w = 1)
+    (he : ∀ v, mink v n = 0 → Even (mink v v))
+    (hr : ∃ r₁ r₂ r₃ : V, mink r₁ r₁ = 2 ∧ mink r₂ r₂ = 2 ∧ mink r₃ r₃ = 2 ∧ mink r₁ n = 0 ∧
+      mink r₂ n = 0 ∧ mink r₃ n = 0 ∧ (cols r₁ r₂ r₃ n).det ≠ 0) :
+    ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K := by
+  obtain ⟨w, hw⟩ := hp
+  obtain ⟨r₁, r₂, r₃, h₁, h₂, h₃, o₁, o₂, o₃, hind⟩ := hr
+  obtain ⟨g, hg, c₁, c₂, c₃, c₄⟩ := reduce n.t.natAbs n le_rfl hn
+  refine ⟨g, hg, ?_⟩
+  have hodd := (even_perp_iff (g n) ⟨g w, by rw [hg]; exact hw⟩).mp fun v hv => by
+    have := he (g.symm v) (by rw [← hg, Equiv.apply_symm_apply]; exact hv)
+    rwa [← hg, Equiv.apply_symm_apply] at this
+  have hind' : (cols (g r₁) (g r₂) (g r₃) (g n)).det ≠ 0 := by
+    intro h0
+    apply hind
+    have := det_sq_isom g hg r₁ r₂ r₃ n
+    rw [h0] at this
+    exact pow_eq_zero_iff two_ne_zero |>.mp this.symm
+  have hsel := selection (g n) (g w) (g r₁) (g r₂) (g r₃) hodd (by rw [hg]; exact hn)
+    (by rw [hg]; exact hw) (by rw [hg]; exact h₁) (by rw [hg]; exact h₂) (by rw [hg]; exact h₃)
+    (by rw [hg]; exact o₁) (by rw [hg]; exact o₂) (by rw [hg]; exact o₃) hind'
+  exact chamber_K (g n) hodd c₁ c₂ c₃ c₄ hsel.1
+
+/-- `K` meets the hypotheses of `selected`. -/
+theorem selected_K : mink K K < 0 ∧ (∃ w, mink K w = 1) ∧ (∀ v, mink v K = 0 → Even (mink v v)) ∧
+    ∃ r₁ r₂ r₃ : V, mink r₁ r₁ = 2 ∧ mink r₂ r₂ = 2 ∧ mink r₃ r₃ = 2 ∧ mink r₁ K = 0 ∧
+      mink r₂ K = 0 ∧ mink r₃ K = 0 ∧ (cols r₁ r₂ r₃ K).det ≠ 0 := by
+  obtain ⟨hodd, hK, hw, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩ := selection_K
+  exact ⟨hK, ⟨_, hw⟩, (even_perp_iff K ⟨_, hw⟩).mpr hodd, α₁, α₂, W, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩
 
 /-- **The family `S(U(m) × U(n))`**: for `2 ≤ m ≤ n` and `z = ±1`, the conditions `m ∣ 1 + nz` and `n ∣ 1 + mz`
 leave only `m = 2`, `n = 3`, `z = 1`. -/

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2836 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2846 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1548 |
+| `lib/core` | 324 | 1558 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -519,6 +519,16 @@ note of `formalisations/` that names it, if one does.
 - `ChargeLattice.characteristic_iff`: A vector `n` is characteristic, `v · v ≡ v · n (mod 2)` for every `v`, exactly when its four coordinates are odd. ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.characteristic_norm`: A characteristic vector has norm `2 (mod 8)` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.chamber_characteristic`: In the chamber `x ≥ y ≥ z ≥ 0`, `t ≥ x + y + z`, the only vector of norm `−6` with odd coordinates is `K`. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.norm_nonneg_of_perp`: A vector orthogonal to a timelike vector is spacelike or zero ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.root_product`: Two roots orthogonal to a timelike vector have product `−1`, `0` or `1` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selection`: The selection ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selection_chamber`: In the chamber the selected point is `K` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selection_K`: `K` meets the hypotheses, with the roots `e₁ − e₂`, `e₂ − e₃`, `W` and `w = (0; 1, 0, 0)`. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.even_perp_iff`: The lattice orthogonal to a primitive vector is even exactly when the vector is characteristic ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.reduce`: Every timelike vector is carried by the integer Lorentz group into the chamber ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.chamber_K`: In the chamber `x, y, z ≥ 0`, `x + y + z ≤ t`, the only vector of norm `−6` with odd coordinates is `K`. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selected`: The selection, up to the integer Lorentz group ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selected_K`: `K` meets the hypotheses of `selected`. ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.family`: The family `S(U(m) × U(n))` ([note](../formalisations/charge-lattice.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials
@@ -1290,9 +1300,9 @@ note of `formalisations/` that names it, if one does.
 - `LevelOneTwist.rank_le_of_invariant_form`: An invariant form pairs the two eigenspaces ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.rank_le_of_twist`: A Majorana mass that respects a twist leaves the count massless ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.rank_le_two_of_triplet`: A twisted triplet's Majorana mass has rank at most two ([note](../formalisations/level-one-twist.md))
-- `LevelOneTwist.eight_dvd_jordanTwo`: An odd prime factor makes `J₂` a multiple of `8`
-- `LevelOneTwist.odd_jordanTwo_div_four_iff`: Half the cusps of `Γ(N)` is odd only for `N = 4`
-- `LevelOneTwist.jordanTwo_div_four_three_four_five`: Half the cusps of `Γ(3)`, `Γ(4)` and `Γ(5)`
+- `LevelOneTwist.eight_dvd_jordanTwo`: An odd prime factor makes `J₂` a multiple of `8` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.odd_jordanTwo_div_four_iff`: Half the cusps of `Γ(N)` is odd only for `N = 4` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.jordanTwo_div_four_three_four_five`: Half the cusps of `Γ(3)`, `Γ(4)` and `Γ(5)` ([note](../formalisations/level-one-twist.md))
 
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 

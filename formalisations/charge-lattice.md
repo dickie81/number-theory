@@ -1,7 +1,7 @@
 # The charge lattice of the Standard Model group is integer Minkowski space
 
-**Lean:** `ChargeLattice.labels_injective`, `ChargeLattice.exists_labels`, `ChargeLattice.six_mink` and the others
-listed below (`lib/core/ChargeLattice.lean`):
+**Lean:** `ChargeLattice.labels_injective`, `ChargeLattice.exists_labels`, `ChargeLattice.six_mink`,
+`ChargeLattice.selected` and the others listed below (`lib/core/ChargeLattice.lean`):
 
 ```lean
 structure V where   -- a vector (t; x, y, z) of ℤ⁴
@@ -42,6 +42,22 @@ theorem characteristic_norm (n : V) (ht : Odd n.t) (hx : Odd n.x) (hy : Odd n.y)
     mink n n % 8 = 2
 theorem chamber_characteristic (n : V) (h₁ : n.y ≤ n.x) (h₂ : n.z ≤ n.y) (h₃ : 0 ≤ n.z)
     (h₄ : n.x + n.y + n.z ≤ n.t) (hz : Odd n.z) (hN : mink n n = -6) : n = K
+
+-- cols a b c d: the 4 × 4 integer matrix with columns the coordinates of a, b, c, d
+theorem selection (n w r₁ r₂ r₃ : V) (hodd : Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z) (hn : mink n n < 0)
+    (hw : mink n w = 1) (h₁ : mink r₁ r₁ = 2) (h₂ : mink r₂ r₂ = 2) (h₃ : mink r₃ r₃ = 2)
+    (o₁ : mink r₁ n = 0) (o₂ : mink r₂ n = 0) (o₃ : mink r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
+    mink n n = -6 ∧ mink r₁ r₂ ^ 2 + mink r₁ r₃ ^ 2 + mink r₂ r₃ ^ 2 = 1
+theorem even_perp_iff (n : V) (hp : ∃ w, mink n w = 1) :
+    (∀ v, mink v n = 0 → Even (mink v v)) ↔ Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z
+theorem reduce (k : ℕ) : ∀ n : V, n.t.natAbs ≤ k → mink n n < 0 →
+    ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧
+      0 ≤ (g n).x ∧ 0 ≤ (g n).y ∧ 0 ≤ (g n).z ∧ (g n).x + (g n).y + (g n).z ≤ (g n).t
+theorem selected (n : V) (hn : mink n n < 0) (hp : ∃ w, mink n w = 1)
+    (he : ∀ v, mink v n = 0 → Even (mink v v))
+    (hr : ∃ r₁ r₂ r₃ : V, mink r₁ r₁ = 2 ∧ mink r₂ r₂ = 2 ∧ mink r₃ r₃ = 2 ∧ mink r₁ n = 0 ∧
+      mink r₂ n = 0 ∧ mink r₃ n = 0 ∧ (cols r₁ r₂ r₃ n).det ≠ 0) :
+    ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K
 ```
 
 `roots` is the list of the eight vectors `±(e₁ − e₂)`, `±(e₂ − e₃)`, `±(e₁ − e₃)`, `±(1; 1, 1, 1)`; `generation` is
@@ -85,23 +101,34 @@ The other printed theorems:
 - `ChargeLattice.family`: the last step of the classification in the family `S(U(m) × U(n))`, below.
 - `ChargeLattice.characteristic_iff`, `ChargeLattice.characteristic_norm`, `ChargeLattice.chamber_characteristic`:
   a vector is characteristic exactly when its four coordinates are odd, and then its norm is `2 (mod 8)`; in the
-  chamber, `K` is the only one of norm `−6`. These are the integer steps of the selection argument below.
+  chamber, `K` is the only one of norm `−6`.
+- `ChargeLattice.norm_nonneg_of_perp`, `ChargeLattice.root_product`, `ChargeLattice.selection`,
+  `ChargeLattice.selection_chamber`, `ChargeLattice.selection_K`, `ChargeLattice.even_perp_iff`,
+  `ChargeLattice.reduce`, `ChargeLattice.chamber_K`, `ChargeLattice.selected`, `ChargeLattice.selected_K`: the
+  selection of `K`, below.
 
 ## The point `K` is selected by its orthogonal lattice
 
 Read a primitive timelike `n` as a point of hyperbolic space, the velocity of an observer, and write `N = −n · n`.
-The lattice orthogonal to `n` is positive definite of rank `3` and discriminant `N`, and it is even exactly when `n` is
-characteristic (the parity form `v ↦ v · v mod 2` is `v ↦ v · c` for a characteristic `c`; on the orthogonal lattice it
-vanishes only if `c ≡ n (mod 2)`, since `ℤ^{3,1}` is odd). A characteristic `n` has `N ≡ 6 (mod 8)`
-(`characteristic_norm`). If the vectors of norm `2` orthogonal to `n` span a sublattice of rank `3`, it is the root
-lattice `A₃`, `A₂ + A₁` or `A₁ + A₁ + A₁`, of discriminant `4`, `6` or `8`, and that is `N` times the square of its
-index. With `N ≡ 6 (mod 8)` only `N = 6`, index `1` and `A₂ + A₁` remain: the orthogonal lattice is the root lattice of
-`SU(3) × SU(2)`. Every timelike vector is equivalent under the integer Lorentz group to one in the chamber, and there
-the only characteristic vector with `N = 6` is `K` (`chamber_characteristic`). So up to that group `K` is the only
-point whose orthogonal lattice is even and spanned by roots. In Lean are the steps in `ℤ`; the parity argument, the
-discriminant, the classification of root systems of rank three and Vinberg's reduction to the chamber are not
-formalised. `scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the branch `arithmetic-universe`
-checks the conclusion on the `738` primitive timelike vectors of the chamber with coordinates below `16`.
+The lattice orthogonal to `n` is positive definite of rank `3` (`norm_nonneg_of_perp`), and it is even exactly when
+`n` is characteristic, that is, when its coordinates are odd (`even_perp_iff`); then `N ≡ 6 (mod 8)`
+(`characteristic_norm`). Suppose three vectors `r₁, r₂, r₃` of norm `2` are orthogonal to `n` and span with it a
+sublattice of full rank. Two of them have product `−1`, `0` or `1`, since the lattice is positive definite
+(`root_product`), so their Gram determinant `d = 8 − 2(a² + b² + c²) + 2abc` is at most `8`. The Gram determinant of
+`r₁, r₂, r₃, n` is `−N d`, and it is `−D²` with `D` the determinant of their coordinates; writing `n = −N w + p` with
+`n · w = 1` and `p` orthogonal to `n` shows that `N` divides `D`, so `d = N (D/N)² ≥ N`. With `N ≡ 6 (mod 8)` and
+`d ≤ 8` this leaves `N = 6` and `d = 6`, and exactly one of the products is `±1`: the roots span `A₂ + A₁`
+(`selection`). No classification of root systems is used.
+
+Sign changes and the reflection in `W` are automorphisms of `ℤ^{3,1}`; making the coordinates nonnegative and
+reflecting while `x + y + z > t` lowers `|t|`, so every timelike vector is carried into the chamber
+`x, y, z ≥ 0`, `x + y + z ≤ t` (`reduce`, Vinberg's reduction), where the only characteristic vector of norm `−6` is `K`
+(`chamber_K`). So: if `n` is timelike and primitive, its orthogonal lattice is even, and three vectors of norm `2`
+orthogonal to it span with it a sublattice of full rank, then an automorphism of `ℤ^{3,1}` carries `n` to `K`
+(`selected`); `K` meets these conditions (`selected_K`); and the vectors of norm `2` orthogonal to `K` are the eight
+roots of `SU(3) × SU(2)` (`roots_perp_K`). `scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the
+branch `arithmetic-universe` checks the conclusion on the `738` primitive timelike vectors of the chamber with
+coordinates below `16`.
 
 ## The family `S(U(m) × U(n))`
 
@@ -152,17 +179,22 @@ No paper here uses these results; they are formalised for their own sake.
 - **The eight other global forms** of the Lie algebra, and the absence of an invariant unimodular form on their
   weights with roots of norm `2`, are computed in the script, not formalised.
 - **The family** is formalised from the divisibility conditions on.
-- **The integer Lorentz group** is used only through its simple roots: that it is the Coxeter group `[3, 4, 4]` with
-  these roots, and that the four vectors are the vertices of its chamber, is Vinberg's computation, not formalised.
+- **The integer Lorentz group** is used through its simple roots in `vertices`: that it is the Coxeter group
+  `[3, 4, 4]` with these roots, and that the four vectors are the vertices of its chamber, is Vinberg's computation,
+  not formalised. `selected` uses only that sign changes and the reflection in `W` preserve the form, and its
+  automorphisms are permutations of `ℤ⁴` that preserve the Minkowski product (`V ≃ V`), not elements of a Lie group.
+- **Full rank** is stated as the nonvanishing of the determinant of the coordinates of `r₁, r₂, r₃, n`.
 
 ## How it was done
 
 The bijection is linear algebra over `ℤ`: `omega` for injectivity, and an explicit preimage for surjectivity. The
 form identity and the moments are `ring` after the definitions are unfolded. `roots_perp_K` bounds the coordinates
 of a vector of norm `2` orthogonal to `K` by `1` (Cauchy–Schwarz, `nlinarith`) and checks the `81` cases by `decide`;
-the tables and `vertices` are `decide`.
+the tables and `vertices` are `decide`. `selection` computes the Gram determinant from `Aᵀ η A` (`gram_eq`, with a
+`4 × 4` determinant expanded by hand in `det_four`), takes `D = N D'` from the linearity of the determinant in its last
+column, and checks the `27` triples of products by `interval_cases`. `reduce` is an induction on a bound for `|t|`.
 
 ## What is not here
 
-A reason for the gauge group to be self-dual, or for the charge lattice to be the lattice of special relativity; three
-generations; any coupling.
+A reason for the gauge group to be self-dual, for the charge lattice to be the lattice of special relativity, or for
+the hypercharge direction to have an even orthogonal lattice spanned by roots; three generations; any coupling.
