@@ -71,6 +71,16 @@ only if `m ∣ 1 + nz` and `n ∣ 1 + mz`, where `z` is the product of the two d
 unimodular only if `z = ±1`. For `2 ≤ m ≤ n` this leaves `(m, n, z) = (2, 3, 1)` (`family`). The reduction to these
 divisibility conditions (the determinant of the form is `−z`) is computed, not formalised here.
 
+The ninth universe, `ℚ(√−7)`, has its own lattice: the binary Hermitian forms over its integers with `−2 det`, which
+is `V` with `v · w − (v · K)(w · K)`, of determinant `−7` (`herm7_form`, with `Herm7.form_self` and `Herm7.normSq`
+for `−2 det`), in the Standard Model's labels `|colour|² + |isospin|² − 42Y²`. Read as the charge lattice, it selects
+without any condition of characteristic, since it is even: every primitive timelike vector with three independent roots
+orthogonal to it has norm `−42`, its roots are `A₂ + A₁`, and its products with the lattice are multiples of `7`
+(`selected7`), and `K` is one (`selected7_K`). The proof is by the Gram determinant, the vector `(n · u) n − (n · n) u`
+orthogonal to `n`, and the squares modulo `7`. So any three independent roots span `A₂ + A₁`, and `A₃`, which occurs
+in the universes `ℚ(√−d)` with `d ≡ 3 (mod 8)`, does not occur here. The other universes, and the glue `ℤ/6`, are
+computed in `scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch `arithmetic-universe`.
+
 This is a dictionary, not a derivation: nothing known requires the gauge group to be self-dual in this sense.
 Computations of the same statements, of the eight other global forms, and of the model by binary Hermitian forms over
 `ℤ[i]` are in `scripts/arithmetic_universe/standard_model/charge_lattice.py` on the branch `arithmetic-universe`.
@@ -861,5 +871,354 @@ theorem family {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) (z : ℤ) (hz : z = 1 
       linarith
     · have : (0 : ℤ) ≤ n * k := by positivity
       linarith
+
+/-! ### The ninth universe
+
+The universe `ℚ(√−7)` acts on the binary Hermitian forms over its integers, with the form `−2 det`. That lattice is
+`V` with `v · w − (v · K)(w · K)` (`herm7_form`). In it every primitive timelike vector with three independent roots
+orthogonal to it has norm `−42`, its roots span `A₂ + A₁`, and its products with the lattice are multiples of `7`
+(`selected7`); `K` is such a vector (`selected7_K`). -/
+
+/-- A binary Hermitian form `[[a, b], [b̄, c]]` over the integers of `ℚ(√−7)`, with `a, c ∈ ℤ` and `b = x + yω`,
+`ω = (1 + √−7)/2`. -/
+@[ext]
+structure Herm7 where
+  a : ℤ
+  c : ℤ
+  x : ℤ
+  y : ℤ
+
+/-- The form `−2 det`, polarised. -/
+def Herm7.form (S T : Herm7) : ℤ :=
+  -(S.a * T.c + T.a * S.c) + 2 * S.x * T.x + S.x * T.y + T.x * S.y + 4 * S.y * T.y
+
+/-- `|x + yω|² = x² + xy + 2y²`, with `ω = (1 + √−7)/2`. -/
+theorem Herm7.normSq (x y : ℤ) :
+    Complex.normSq ((x : ℂ) + y * ((1 + Real.sqrt 7 * Complex.I) / 2)) = ((x ^ 2 + x * y + 2 * y ^ 2 : ℤ) : ℝ) := by
+  have h7 : Real.sqrt 7 * Real.sqrt 7 = 7 := Real.mul_self_sqrt (by norm_num)
+  have e : (x : ℂ) + y * ((1 + Real.sqrt 7 * Complex.I) / 2) = ⟨x + y / 2, y * Real.sqrt 7 / 2⟩ := by
+    apply Complex.ext <;> simp <;> ring
+  rw [e, Complex.normSq_mk]
+  push_cast
+  linear_combination (y : ℝ) ^ 2 / 4 * h7
+
+/-- **The form is `−2 det`**: `−2 (ac − |b|²)`, with `|x + yω|² = x² + xy + 2y²` (`Herm7.normSq`). -/
+theorem Herm7.form_self (S : Herm7) : S.form S = -2 * (S.a * S.c - (S.x ^ 2 + S.x * S.y + 2 * S.y ^ 2)) := by
+  simp only [Herm7.form]; ring
+
+/-- **A Hermitian form orthogonal to a timelike one is spacelike or zero.** With `S = (a, c, x, y)`,
+`T = (a', c', x', y')` and `P = 2x² + 2xy + 4y² = 2|b|²`, `T · S = 0` gives
+`2ac (T · T) = (2ac − P(x, y)) P(x', y') + 7(xy' − x'y)² + (ac' − a'c)²`, and `S · S < 0` gives `2ac > P(x, y) ≥ 0`. -/
+theorem Herm7.nonneg_of_perp {S T : Herm7} (hS : S.form S < 0) (hT : T.form S = 0) :
+    0 ≤ T.form T ∧ (T.form T = 0 → T = ⟨0, 0, 0, 0⟩) := by
+  obtain ⟨a, c, x, y⟩ := S
+  obtain ⟨a', c', x', y'⟩ := T
+  simp only [Herm7.form] at hS hT ⊢
+  have hP : 0 ≤ 2 * x * x + x * y + x * y + 4 * y * y := by
+    nlinarith [sq_nonneg x, sq_nonneg (x + y), sq_nonneg y]
+  have hP' : 0 ≤ 2 * x' * x' + x' * y' + x' * y' + 4 * y' * y' := by
+    nlinarith [sq_nonneg x', sq_nonneg (x' + y'), sq_nonneg y']
+  have hA : 0 < 2 * (a * c) - (2 * x * x + x * y + x * y + 4 * y * y) := by linarith
+  have hac : 0 < a * c := by linarith
+  have key : 2 * (a * c) * (-(a' * c' + a' * c') + 2 * x' * x' + x' * y' + x' * y' + 4 * y' * y') =
+      (2 * (a * c) - (2 * x * x + x * y + x * y + 4 * y * y)) * (2 * x' * x' + x' * y' + x' * y' + 4 * y' * y') +
+        7 * (x * y' - x' * y) ^ 2 + (a * c' - a' * c) ^ 2 := by
+    linear_combination (2 * x' * x + x' * y + x * y' + 4 * y' * y + a * c' + a' * c) * hT
+  have h0 : 0 ≤ 2 * (a * c) * (-(a' * c' + a' * c') + 2 * x' * x' + x' * y' + x' * y' + 4 * y' * y') := by
+    rw [key]
+    nlinarith [mul_nonneg hA.le hP', sq_nonneg (x * y' - x' * y), sq_nonneg (a * c' - a' * c)]
+  refine ⟨by nlinarith, fun h => ?_⟩
+  · rw [h, mul_zero] at key
+    have e1 : (2 * (a * c) - (2 * x * x + x * y + x * y + 4 * y * y)) *
+        (2 * x' * x' + x' * y' + x' * y' + 4 * y' * y') = 0 := by
+      nlinarith [mul_nonneg hA.le hP', sq_nonneg (x * y' - x' * y), sq_nonneg (a * c' - a' * c)]
+    have e2 : (a * c' - a' * c) ^ 2 = 0 := by
+      nlinarith [mul_nonneg hA.le hP', sq_nonneg (x * y' - x' * y), sq_nonneg (a * c' - a' * c)]
+    have hP0 : 2 * x' * x' + x' * y' + x' * y' + 4 * y' * y' = 0 := by
+      rcases mul_eq_zero.mp e1 with h1 | h1
+      · linarith
+      · exact h1
+    have hy0 : y' ^ 2 = 0 := by nlinarith [sq_nonneg x', sq_nonneg (x' + y'), sq_nonneg y']
+    have hy' : y' = 0 := (pow_eq_zero_iff two_ne_zero).mp hy0
+    subst hy'
+    have hx0 : x' ^ 2 = 0 := by nlinarith [sq_nonneg x']
+    have hx' : x' = 0 := (pow_eq_zero_iff two_ne_zero).mp hx0
+    subst hx'
+    have e3 : a * c' - a' * c = 0 := pow_eq_zero_iff (two_ne_zero) |>.mp e2
+    have e4 : a * c' = 0 := by linarith
+    have e5 : a' * c = 0 := by linarith
+    have ha : a ≠ 0 := by rintro rfl; simp at hac
+    have hc : c ≠ 0 := by rintro rfl; simp at hac
+    have hc' : c' = 0 := (mul_eq_zero.mp e4).resolve_left ha
+    have ha' : a' = 0 := (mul_eq_zero.mp e5).resolve_right hc
+    subst hc' ha'
+    rfl
+
+/-- The form of the ninth universe on `V`: `v · w − (v · K)(w · K)`. -/
+def mink7 (v w : V) : ℤ := mink v w - mink v K * mink w K
+
+theorem mink7_comm (v w : V) : mink7 v w = mink7 w v := by
+  simp only [mink7, mink]; ring
+
+/-- The coordinates `(t; x, y, z) ↦ (3t − x − z, 3t − y − z, z − 2t, t)`. -/
+def toHerm7 (v : V) : Herm7 := ⟨3 * v.t - v.x - v.z, 3 * v.t - v.y - v.z, v.z - 2 * v.t, v.t⟩
+
+/-- Their inverse. -/
+def ofHerm7 (S : Herm7) : V := ⟨S.y, -S.a - S.x + S.y, -S.c - S.x + S.y, S.x + 2 * S.y⟩
+
+theorem ofHerm7_toHerm7 (v : V) : ofHerm7 (toHerm7 v) = v := by
+  ext <;> simp [ofHerm7, toHerm7] <;> ring
+
+theorem toHerm7_ofHerm7 (S : Herm7) : toHerm7 (ofHerm7 S) = S := by
+  ext <;> simp [ofHerm7, toHerm7] <;> ring
+
+/-- **The lattice of Hermitian forms over the integers of `ℚ(√−7)` is `V` with `v · w − (v · K)(w · K)`**: the
+bijection `toHerm7` (inverse `ofHerm7`) carries one form to the other. In the Standard Model's labels that form is
+`|colour|² + |isospin|² − 42Y²`. -/
+theorem herm7_form (v w : V) : (toHerm7 v).form (toHerm7 w) = mink7 v w := by
+  simp only [Herm7.form, toHerm7, mink7, mink, K]; ring
+
+theorem toHerm7_K : toHerm7 K = ⟨7, 7, -5, 3⟩ := by
+  ext <;> simp [toHerm7, K]
+
+/-- **A vector orthogonal to a timelike vector is spacelike or zero**, for `v · w − (v · K)(w · K)`. -/
+theorem mink7_nonneg_of_perp {n v : V} (hn : mink7 n n < 0) (hv : mink7 v n = 0) :
+    0 ≤ mink7 v v ∧ (mink7 v v = 0 → v = ⟨0, 0, 0, 0⟩) := by
+  rw [← herm7_form] at hn hv ⊢
+  refine ⟨(Herm7.nonneg_of_perp hn hv).1, fun h => ?_⟩
+  have := congrArg ofHerm7 ((Herm7.nonneg_of_perp hn hv).2 h)
+  rw [ofHerm7_toHerm7] at this
+  rw [this]
+  simp [ofHerm7]
+
+/-- Two roots orthogonal to a timelike vector have product `−1`, `0` or `1`, unless they are equal or opposite. -/
+theorem root_product7 {n r s : V} (hn : mink7 n n < 0) (hr : mink7 r r = 2) (hs : mink7 s s = 2)
+    (hr0 : mink7 r n = 0) (hs0 : mink7 s n = 0) (h₁ : r ≠ s) (h₂ : r ≠ -s) :
+    -1 ≤ mink7 r s ∧ mink7 r s ≤ 1 := by
+  have hd : mink7 ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ n = 0 := by
+    simp only [mink7, mink] at hr0 hs0 ⊢; linear_combination hr0 - hs0
+  have he : mink7 ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ n = 0 := by
+    simp only [mink7, mink] at hr0 hs0 ⊢; linear_combination hr0 + hs0
+  have dd : mink7 ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ ⟨r.t - s.t, r.x - s.x, r.y - s.y, r.z - s.z⟩ =
+      4 - 2 * mink7 r s := by
+    simp only [mink7, mink] at hr hs ⊢; linear_combination hr + hs
+  have ee : mink7 ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ ⟨r.t + s.t, r.x + s.x, r.y + s.y, r.z + s.z⟩ =
+      4 + 2 * mink7 r s := by
+    simp only [mink7, mink] at hr hs ⊢; linear_combination hr + hs
+  obtain ⟨d0, d1⟩ := mink7_nonneg_of_perp hn hd
+  obtain ⟨e0, e1⟩ := mink7_nonneg_of_perp hn he
+  have dne : 4 - 2 * mink7 r s ≠ 0 := fun h => h₁ (by
+    have := d1 (dd.trans h)
+    simp only [V.mk.injEq] at this
+    ext <;> linarith [this.1, this.2.1, this.2.2.1, this.2.2.2])
+  have ene : 4 + 2 * mink7 r s ≠ 0 := fun h => h₂ (by
+    have := e1 (ee.trans h)
+    simp only [V.mk.injEq] at this
+    ext <;> simp only [neg_t, neg_x, neg_y, neg_z] <;> linarith [this.1, this.2.1, this.2.2.1, this.2.2.2])
+  rw [dd] at d0
+  rw [ee] at e0
+  omega
+
+/-- The Gram matrix of `v · w − (v · K)(w · K)`, of determinant `−7`. -/
+def eta7 : Matrix (Fin 4) (Fin 4) ℤ := !![-10, 3, 3, 3; 3, 0, -1, -1; 3, -1, 0, -1; 3, -1, -1, 0]
+
+theorem eta7_det : eta7.det = -7 := by
+  rw [det_four]; simp [eta7]
+
+theorem gram_eq7 (a b c d : V) :
+    Matrix.transpose (cols a b c d) * eta7 * cols a b c d =
+      Matrix.of fun i j => mink7 (![a, b, c, d] i) (![a, b, c, d] j) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [cols, coord, eta7, Matrix.mul_apply, Fin.sum_univ_four, mink7, mink, K] <;> ring
+
+/-- `(n · u) n − (n · n) u`, orthogonal to `n`. -/
+def shift7 (n u : V) : V :=
+  ⟨mink7 n u * n.t - mink7 n n * u.t, mink7 n u * n.x - mink7 n n * u.x, mink7 n u * n.y - mink7 n n * u.y,
+    mink7 n u * n.z - mink7 n n * u.z⟩
+
+/-- `7w + (w · K) K`, whose product with every `n` is `7 (n · w)`. -/
+def seven (w : V) : V := ⟨7 * w.t + 3 * mink w K, 7 * w.x + mink w K, 7 * w.y + mink w K, 7 * w.z + mink w K⟩
+
+theorem mink7_seven (n w : V) : mink7 n (seven w) = 7 * mink n w := by
+  simp only [mink7, mink, seven, K]; ring
+
+/-- **If every product of `n` with the lattice is a multiple of `7`, then `n · n ≡ 7s² (mod 49)`**, with
+`s = n · K` in `ℤ^{3,1}`: the four products with the basis give `n = (2α + 3β + 3γ + 3δ; 3α + 8β + γ + δ, …)`, and
+then `n · n − 7s² = 49(β² + γ² + δ² − α²)`. -/
+theorem cong7 (n : V) (h : ∀ u, 7 ∣ mink7 n u) : 49 ∣ mink7 n n - 7 * mink n K ^ 2 := by
+  obtain ⟨α, hα⟩ := h ⟨1, 0, 0, 0⟩
+  obtain ⟨β, hβ⟩ := h ⟨0, 1, 0, 0⟩
+  obtain ⟨γ, hγ⟩ := h ⟨0, 0, 1, 0⟩
+  obtain ⟨δ, hδ⟩ := h ⟨0, 0, 0, 1⟩
+  obtain ⟨t, x, y, z⟩ := n
+  simp only [mink7, mink, K] at hα hβ hγ hδ ⊢
+  have ht : t = 2 * α + 3 * β + 3 * γ + 3 * δ := by linarith
+  have hx : x = 3 * α + 8 * β + γ + δ := by linarith
+  have hy : y = 3 * α + β + 8 * γ + δ := by linarith
+  have hz : z = 3 * α + β + γ + 8 * δ := by linarith
+  subst ht hx hy hz
+  exact ⟨β ^ 2 + γ ^ 2 + δ ^ 2 - α ^ 2, by ring⟩
+
+/-- The squares modulo `7` are `0, 1, 2, 4`. -/
+theorem sq_mod_seven (s : ℤ) : s ^ 2 % 7 = 0 ∨ s ^ 2 % 7 = 1 ∨ s ^ 2 % 7 = 2 ∨ s ^ 2 % 7 = 4 := by
+  have h : s ^ 2 % 7 = (s % 7) ^ 2 % 7 := by rw [pow_two, pow_two, Int.mul_emod]
+  have h0 : 0 ≤ s % 7 := Int.emod_nonneg s (by norm_num)
+  have h1 : s % 7 < 7 := Int.emod_lt_of_pos s (by norm_num)
+  rw [h]
+  generalize s % 7 = r at h0 h1
+  interval_cases r <;> norm_num
+
+/-- The five cases left by the Gram determinant in `selected7`. -/
+def Cases7 (M e D : ℤ) : Prop :=
+  (M = -7 ∧ e = 4 ∧ (D = 2 ∨ D = -2)) ∨ (M = -28 ∧ e = 4 ∧ (D = 4 ∨ D = -4)) ∨
+    (M = -42 ∧ e = 6 ∧ (D = 6 ∨ D = -6)) ∨ (M = -14 ∧ e = 8 ∧ (D = 4 ∨ D = -4)) ∨
+    (M = -56 ∧ e = 8 ∧ (D = 8 ∨ D = -8))
+
+/-- The arithmetic of `selected7`: `−7D² = M e` and `7D = M E`, with `M < 0`, `D ≠ 0` and `e ∈ {0, 4, 6, 8}`, give
+`M E² = −7e`, so `E² ∣ 7e`, which leaves five cases. -/
+theorem arith7 {M D E e : ℤ} (hM : M < 0) (hD : D ≠ 0) (hsq : -7 * D ^ 2 = M * e) (hE : 7 * D = M * E)
+    (he : e = 0 ∨ e = 4 ∨ e = 6 ∨ e = 8) : Cases7 M e D := by
+  have hM0 : M ≠ 0 := by omega
+  have key : M * E ^ 2 = -7 * e := by
+    have h' : M * (M * E ^ 2 + 7 * e) = 0 := by
+      linear_combination (-(7 * D + M * E)) * hE - 7 * hsq
+    rcases mul_eq_zero.mp h' with h | h
+    · exact absurd h hM0
+    · linarith
+  have hE0 : E ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hE
+    omega
+  have he' : e = 4 ∨ e = 6 ∨ e = 8 := by
+    rcases he with h | h | h | h
+    · rw [h, mul_zero] at key
+      exact absurd key (mul_ne_zero hM0 (pow_ne_zero 2 hE0))
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr h)
+  have hEsq : E ^ 2 ≤ 56 := by
+    have h1 : 0 ≤ -(M + 1) * E ^ 2 := mul_nonneg (by omega) (sq_nonneg E)
+    rcases he' with h | h | h <;> rw [h] at key <;> nlinarith
+  have hEl : -7 ≤ E := by nlinarith
+  have hEu : E ≤ 7 := by nlinarith
+  clear hsq he hEsq
+  unfold Cases7
+  rw [sq] at key
+  interval_cases E <;> rcases he' with h | h | h <;> subst h <;> omega
+
+/-- In each case `7 ∤ D`, so `x D = M y` forces `7 ∣ x`. -/
+theorem div7 {M e D x y : ℤ} (hc : Cases7 M e D) (h : x * D = M * y) : 7 ∣ x := by
+  rcases hc with ⟨h1, -, h3 | h3⟩ | ⟨h1, -, h3 | h3⟩ | ⟨h1, -, h3 | h3⟩ | ⟨h1, -, h3 | h3⟩ |
+      ⟨h1, -, h3 | h3⟩ <;> subst h1 h3 <;> omega
+
+/-- `M ≡ 7s² (mod 49)` leaves only `M = −42`: `−1, −4, −2, −8` are not squares mod `7`, and `−6 = 1` is. -/
+theorem final7 {M e D s : ℤ} (hc : Cases7 M e D) (hs : 49 ∣ M - 7 * s ^ 2)
+    (hq : s ^ 2 % 7 = 0 ∨ s ^ 2 % 7 = 1 ∨ s ^ 2 % 7 = 2 ∨ s ^ 2 % 7 = 4) : M = -42 ∧ e = 6 := by
+  generalize s ^ 2 = q at hs hq
+  rcases hc with ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩ <;>
+    subst h1 h2 <;> omega
+
+/-- **The selection in the ninth universe.** Let `n` be primitive (some `w` has `n · w = 1` in `ℤ^{3,1}`) and
+timelike for `v · w − (v · K)(w · K)`, the lattice of Hermitian forms over the integers of `ℚ(√−7)`, and let
+`r₁, r₂, r₃` be vectors of norm `2` orthogonal to `n` which with `n` span a sublattice of full rank. Then
+`n · n = −42`, exactly one of the products `rᵢ · rⱼ` is nonzero, and it is `±1` (the roots span `A₂ + A₁`), and every
+product of `n` with the lattice is a multiple of `7`.
+
+The Gram determinant gives `7D² = N e`, with `N = −n · n`, `D` the determinant of `r₁, r₂, r₃, n` and `e ∈ {4, 6, 8}`
+that of the roots. The vector `(n · u) n − (n · n) u` is orthogonal to `n`, so `(n · u) D = −N D_u` for every `u`; at
+`u = 7w + (w · K) K`, where `n · u = 7`, this and the Gram determinant give `N E² = 7e`. That leaves
+`N ∈ {7, 14, 28, 42, 56}`, each with `7 ∤ D`, so `7` divides every `n · u`, and then `N/7 ≡ −s² (mod 7)`
+(`cong7`) leaves `N = 42`, as `1, 2, 4, 8` are `−` non-squares mod `7` and `6` is `−1`. -/
+theorem selected7 (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w = 1) (h₁ : mink7 r₁ r₁ = 2)
+    (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
+    (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
+    mink7 n n = -42 ∧ mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 + mink7 r₂ r₃ ^ 2 = 1 ∧ ∀ u, 7 ∣ mink7 n u := by
+  obtain ⟨n12, n12', n13, n13', n23, n23'⟩ := cols_ne hind
+  obtain ⟨a0, a1⟩ := root_product7 hn h₁ h₂ o₁ o₂ n12 n12'
+  obtain ⟨b0, b1⟩ := root_product7 hn h₁ h₃ o₁ o₃ n13 n13'
+  obtain ⟨c0, c1⟩ := root_product7 hn h₂ h₃ o₂ o₃ n23 n23'
+  -- the Gram determinant of `r₁, r₂, r₃, n`
+  have hG : (Matrix.of fun i j => mink7 (![r₁, r₂, r₃, n] i) (![r₁, r₂, r₃, n] j)) =
+      !![2, mink7 r₁ r₂, mink7 r₁ r₃, 0; mink7 r₁ r₂, 2, mink7 r₂ r₃, 0; mink7 r₁ r₃, mink7 r₂ r₃, 2, 0;
+        0, 0, 0, mink7 n n] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [h₁, h₂, h₃, o₁, o₂, o₃, mink7_comm n r₁, mink7_comm n r₂, mink7_comm n r₃, mink7_comm r₂ r₁,
+        mink7_comm r₃ r₁, mink7_comm r₃ r₂]
+  have hdetG : (!![2, mink7 r₁ r₂, mink7 r₁ r₃, 0; mink7 r₁ r₂, 2, mink7 r₂ r₃, 0;
+        mink7 r₁ r₃, mink7 r₂ r₃, 2, 0; 0, 0, 0, mink7 n n] : Matrix (Fin 4) (Fin 4) ℤ).det =
+      mink7 n n * (8 - 2 * (mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 + mink7 r₂ r₃ ^ 2) +
+        2 * mink7 r₁ r₂ * mink7 r₁ r₃ * mink7 r₂ r₃) := by
+    rw [det_four]; simp; ring
+  have hsq : -7 * (cols r₁ r₂ r₃ n).det ^ 2 = mink7 n n * (8 - 2 * (mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 +
+      mink7 r₂ r₃ ^ 2) + 2 * mink7 r₁ r₂ * mink7 r₁ r₃ * mink7 r₂ r₃) := by
+    have := congrArg Matrix.det (gram_eq7 r₁ r₂ r₃ n)
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, eta7_det, hG, hdetG] at this
+    linear_combination this
+  -- for every `u`, `(n · u) D = (n · n) D_u`
+  have hlin : ∀ u, mink7 n u * (cols r₁ r₂ r₃ n).det = mink7 n n * (cols r₁ r₂ r₃ u).det := by
+    intro u
+    have hsplit : (cols r₁ r₂ r₃ (shift7 n u)).det =
+        mink7 n u * (cols r₁ r₂ r₃ n).det - mink7 n n * (cols r₁ r₂ r₃ u).det := by
+      rw [det_four, det_four, det_four]; simp [cols, coord, shift7]; ring
+    have h0 : (cols r₁ r₂ r₃ (shift7 n u)).det = 0 := by
+      apply Matrix.exists_vecMul_eq_zero_iff.mp
+      refine ⟨![-n.t + 3 * mink n K, n.x - mink n K, n.y - mink n K, n.z - mink n K], ?_, ?_⟩
+      · intro h0
+        have e : mink7 n n = n.t * (-n.t + 3 * mink n K) + n.x * (n.x - mink n K) +
+            n.y * (n.y - mink n K) + n.z * (n.z - mink n K) := by
+          simp only [mink7, mink, K]; ring
+        have ht : -n.t + 3 * mink n K = 0 := congrFun h0 0
+        have hx : n.x - mink n K = 0 := congrFun h0 1
+        have hy : n.y - mink n K = 0 := congrFun h0 2
+        have hz : n.z - mink n K = 0 := congrFun h0 3
+        rw [e, ht, hx, hy, hz] at hn
+        simp at hn
+      · have o₁' := o₁
+        have o₂' := o₂
+        have o₃' := o₃
+        simp only [mink7, mink, K] at o₁' o₂' o₃'
+        ext j
+        fin_cases j
+        · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord, mink, K]
+          linear_combination o₁'
+        · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord, mink, K]
+          linear_combination o₂'
+        · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord, mink, K]
+          linear_combination o₃'
+        · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_four, cols, coord, shift7, mink7, mink, K]
+          ring
+    linear_combination h0 - hsplit
+  have hE := hlin (seven w)
+  rw [mink7_seven, hw, mul_one] at hE
+  have hd3 : ∀ a b c : ℤ, -1 ≤ a → a ≤ 1 → -1 ≤ b → b ≤ 1 → -1 ≤ c → c ≤ 1 →
+      (8 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) + 2 * a * b * c = 0 ∨ 8 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) + 2 * a * b * c = 4 ∨
+        8 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) + 2 * a * b * c = 6 ∨ 8 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) + 2 * a * b * c = 8) := by
+    intro a b c a0 a1 b0 b1 c0 c1
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num
+  have hpat : ∀ a b c : ℤ, -1 ≤ a → a ≤ 1 → -1 ≤ b → b ≤ 1 → -1 ≤ c → c ≤ 1 →
+      8 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) + 2 * a * b * c = 6 → a ^ 2 + b ^ 2 + c ^ 2 = 1 := by
+    intro a b c a0 a1 b0 b1 c0 c1
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num
+  have hd := hd3 _ _ _ a0 a1 b0 b1 c0 c1
+  have hp := hpat _ _ _ a0 a1 b0 b1 c0 c1
+  have hc := cong7 n
+  generalize (cols r₁ r₂ r₃ n).det = D at hsq hlin hE hind
+  generalize (cols r₁ r₂ r₃ (seven w)).det = E at hE
+  generalize 8 - 2 * (mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 + mink7 r₂ r₃ ^ 2) +
+      2 * mink7 r₁ r₂ * mink7 r₁ r₃ * mink7 r₂ r₃ = d3 at hsq hd hp
+  generalize hM : mink7 n n = M at hn hsq hlin hE hc ⊢
+  have hcases := arith7 hn hind hsq hE hd
+  have hall : ∀ u, 7 ∣ mink7 n u := fun u => div7 hcases (hlin u)
+  have h42 := final7 hcases (hc hall) (sq_mod_seven (mink n K))
+  exact ⟨h42.1, hp h42.2, hall⟩
+
+/-- `K` meets the hypotheses of `selected7`, with the roots `e₁ − e₂`, `e₂ − e₃`, `W` and `w = (0; 1, 0, 0)`. Under
+`toHerm7` it is the Hermitian form `[[7, −5 + 3ω], [−5 + 3ω̄, 7]]` (`toHerm7_K`). -/
+theorem selected7_K : mink7 K K = -42 ∧ mink K ⟨0, 1, 0, 0⟩ = 1 ∧ mink7 α₁ α₁ = 2 ∧ mink7 α₂ α₂ = 2 ∧
+    mink7 W W = 2 ∧ mink7 α₁ K = 0 ∧ mink7 α₂ K = 0 ∧ mink7 W K = 0 ∧ (cols α₁ α₂ W K).det ≠ 0 := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
+  rw [det_four]; simp [cols, coord, α₁, α₂, W, K]
 
 end ChargeLattice

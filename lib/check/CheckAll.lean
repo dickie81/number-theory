@@ -2298,6 +2298,13 @@ of class number one. -/
 #print axioms ChargeLattice.selected
 #print axioms ChargeLattice.selected_K
 #print axioms ChargeLattice.unimodular_bianchi
+#print axioms ChargeLattice.Herm7.normSq
+#print axioms ChargeLattice.Herm7.form_self
+#print axioms ChargeLattice.herm7_form
+#print axioms ChargeLattice.toHerm7_ofHerm7
+#print axioms ChargeLattice.toHerm7_K
+#print axioms ChargeLattice.selected7
+#print axioms ChargeLattice.selected7_K
 #print axioms ChargeLattice.characteristic_iff
 #print axioms ChargeLattice.characteristic_norm
 #print axioms ChargeLattice.chamber_characteristic
