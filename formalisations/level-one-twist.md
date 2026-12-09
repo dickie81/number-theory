@@ -1,8 +1,8 @@
 # At level one, fermions come in even numbers, except over `ℚ(√−7)`
 
 **Lean:** `LevelOneTwist.commutator_eq_neg_one`, `LevelOneTwist.even_of_commutator`, `LevelOneTwist.even_twist`,
-`LevelOneTwist.even_twist_eight`, `LevelOneTwist.odd_twist_seven`, `LevelOneTwist.twists_complex` and the others listed
-below (`lib/core/LevelOneTwist.lean`):
+`LevelOneTwist.even_twist_eight`, `LevelOneTwist.odd_twist_seven`, `LevelOneTwist.twists_complex`,
+`LevelOneTwist.odd_twist_seven_iff`, `LevelOneTwist.even_twist_zmod_prime` and the others listed below (`lib/core/LevelOneTwist.lean`):
 
 ```lean
 def S {R : Type*} [CommRing R] : SpecialLinearGroup (Fin 2) R  -- [[0, −1], [1, 0]]
@@ -67,6 +67,31 @@ theorem odd_twist_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
 theorem not_onlyEvenTwists_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
     ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K
 
+theorem character_map_neg_one {R : Type*} [CommRing R] (f : R →+* ZMod 4) (g : SpecialLinearGroup (Fin 2) R)
+    (hg : (g : Matrix (Fin 2) (Fin 2) R) = -1) :
+    character (SpecialLinearGroup.map f g) = Multiplicative.ofAdd 2
+
+theorem odd_twist_of_ringHom {R : Type*} [CommRing R] (f : R →+* ZMod 4) {K : Type*} [Field K] (i : K)
+    (hi : i ^ 2 = -1) :
+    ∃ ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 1) K,
+      ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+        (ρ g : Matrix (Fin 1) (Fin 1) K) = -1
+
+theorem not_onlyEvenTwists_of_ringHom {R : Type*} [CommRing R] (f : R →+* ZMod 4) {K : Type*} [Field K] (i : K)
+    (hi : i ^ 2 = -1) : ¬ OnlyEvenTwists R K
+
+theorem even_twist_of_not_square {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : ∀ x : K, x ^ 2 ≠ -1) :
+    OnlyEvenTwists R K
+
+theorem odd_twist_seven_iff {K : Type*} [Field K] :
+    ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K ↔ ∃ i : K, i ^ 2 = -1
+
+theorem even_twist_zmod_prime (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) :
+    OnlyEvenTwists (ZMod p) K
+
+theorem not_onlyEvenTwists_zmod {N : ℕ} (hN : 4 ∣ N) {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    ¬ OnlyEvenTwists (ZMod N) K
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -94,7 +119,18 @@ the argument does not reach it, and the conclusion is false there. `chi` is a ch
 Composed with `ω ↦ 2` (`toZModFour`) it gives `characterSeven`, which sends `−1` to `2`
 (`characterSeven_neg_one`), and `g ↦ i^χ(g)` is a representation of dimension one sending `−1` to `−1`
 (`odd_twist_seven`). So over `ℂ`, of the nine rings exactly the ninth has a twist of odd dimension
-(`twists_complex`).
+(`twists_complex`). The construction works for any ring with a map to `ℤ/4` (`character_map_neg_one`,
+`odd_twist_of_ringHom`, `not_onlyEvenTwists_of_ringHom`).
+
+The square root of `−1` is necessary. In `SL(2, R)`, for any `R`, `−1 = S²`, so a twist of dimension `d` has
+`(det ρ(S))² = det ρ(−1) = (−1)^d`; if `−1` is not a square in `K`, then `d` is even (`even_twist_of_not_square`).
+Over `ℚ(√−7)` a twist of odd dimension over `K` therefore exists exactly when `−1` is a square in `K`
+(`odd_twist_seven_iff`), and a twist of odd dimension is never isomorphic to its complex conjugate, since
+`det ρ(S) = ±i`.
+
+The finite groups `SL(2, ℤ/N)`: for `N` prime, `−1` is a sum of two squares in `ℤ/N` (Mathlib's `ZMod.sq_add_sq`), so
+every twist has even dimension (`even_twist_zmod_prime`); for `4 ∣ N` the character through `ℤ/4` is a twist of
+dimension one (`not_onlyEvenTwists_zmod`).
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
@@ -115,6 +151,16 @@ Over `ℚ(√−7)` the obstruction is absent for a single field: `SL(2, O)` map
 `ℤ/4` with `−1` of order `2`, so there is a character with values in `{±1, ±i}` and `−1 ↦ −1` (`odd_twist_seven`).
 An odd number of generations, three in particular, is then possible at level one, for instance three copies of that
 character on `e^c`; nothing here selects three.
+
+The groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups of modular flavour symmetry. The
+modular forms of weight `k` for `Γ(N)` carry a representation of `Γ′_N` in which `−1` acts as `(−1)^k`, because
+`f|ₖ(−1) = (−1)^k f`; for odd `k` these are the hatted representations of that literature, and they are twists in the
+sense here. So for prime `N`, including `Γ′₃ = T′`, `Γ′₅ = A₅′` and `Γ′₇`, every multiplet of modular forms of odd
+weight has even dimension, while `Γ′₄ = S₄′ = SL(2, ℤ/4)` has a triplet of weight one (Novichkov, Penedo and Petcov,
+Nucl. Phys. B 963 (2021) 115301, arXiv:2006.03058). For every `N` not divisible by `4`, `−1` is a sum of two squares
+modulo `N` (modulo each odd prime power by Hensel's lemma, and modulo `2`), so the even dimension holds for those `N`
+too; that step is not formalised. Matter fields in those models need not send `−1` to `−1`; the constraint is on the
+forms.
 
 ## Source
 
@@ -138,7 +184,9 @@ No paper here uses these results; they are formalised for their own sake.
 - **The rings are written out.** `even_twist_eight` is stated for `QuadraticAlgebra ℤ a b`, not for Mathlib's ring of
   integers of `ℚ(√−d)`; that the two agree is standard and is not proved here.
 - **The ninth field's twist is a character through `ℤ/4`.** `odd_twist_seven` needs a square root of `−1` in the field
-  of coefficients, as in `ℂ`; over a field without one, such as `ℝ`, it says nothing.
+  of coefficients, as in `ℂ`, and `odd_twist_seven_iff` shows that it must.
+- **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
+  `N` with `4 ∤ N` is the remark above, not a theorem here.
 
 ## How it was done
 

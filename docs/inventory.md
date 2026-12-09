@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2807 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2814 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1519 |
+| `lib/core` | 324 | 1526 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1260,10 +1260,17 @@ note of `formalisations/` that names it, if one does.
 - `LevelOneTwist.not_sq_add_sq_zmod_four`: The ninth field ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.seven_onto_zmod_four`: The map of the ninth field onto `ℤ/4` ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.chi_mul`: `chi` is multiplicative, checked on all pairs of matrices of determinant `1` over `ℤ/4`. ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.character_map_neg_one`: Through a ring map `f  ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.odd_twist_of_ringHom`: A twist of dimension one through `ℤ/4` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.not_onlyEvenTwists_of_ringHom`: If `R` maps to `ℤ/4` and `K` has a square root of `−1`, then `SL(2, R)` has a twist of odd dimension over `K`. ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.characterSeven_neg_one`: `characterSeven` sends `−1` to the element of order two. ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.odd_twist_seven`: The ninth field has a twist of dimension one ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.not_onlyEvenTwists_seven`: Odd twists over the ninth field ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.twists_complex`: Exactly one of the nine ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.even_twist_of_not_square`: Twists without `√−1` have even dimension ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.odd_twist_seven_iff`: The ninth field, exactly ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.even_twist_zmod_prime`: The finite modular groups `SL(2, ℤ/p)` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.not_onlyEvenTwists_zmod`: The finite modular groups `SL(2, ℤ/N)` with `4 ∣ N` ([note](../formalisations/level-one-twist.md))
 
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 

@@ -12,8 +12,13 @@ sum of two squares (`neg_one_sq_add_sq`), so the conclusion holds for `SL(2, O)`
 (`not_sq_add_sq_zmod_four`), because `O` maps onto `ℤ/4`, and the conclusion fails. `SL(2, ℤ/4)` has a character of
 order four that sends `−1` to the element of order two (`chi_mul`, `character`), so `SL(2, O)` has a representation of
 dimension one sending `−1` to `−1` over any field with a square root of `−1` (`odd_twist_seven`,
-`not_onlyEvenTwists_seven`). Over `ℂ`, of the nine fields exactly `ℚ(√−7)` admits a twist of odd dimension
-(`twists_complex`).
+`not_onlyEvenTwists_seven`); the same holds for any ring that maps to `ℤ/4` (`odd_twist_of_ringHom`). Over `ℂ`, of
+the nine fields exactly `ℚ(√−7)` admits a twist of odd dimension (`twists_complex`). Without a square root of `−1` in
+the field of coefficients every twist has even dimension, over any ring, because `−1 = S²` and so `det ρ(S)² = (−1)^d`
+(`even_twist_of_not_square`); over `ℚ(√−7)` a twist of odd dimension over `K` exists exactly when `−1` is a square in
+`K` (`odd_twist_seven_iff`). For the finite groups `SL(2, ℤ/N)`, twists have even dimension when `N` is prime
+(`even_twist_zmod_prime`, since `−1` is a sum of two squares modulo a prime), and there is one of dimension one when
+`4 ∣ N` (`not_onlyEvenTwists_zmod`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -21,7 +26,10 @@ on spinors, so a fermion needs a twist: a representation `ρ` of `SL(2, O)` on i
 symmetries, with `ρ(−1) = −1`. The twist preserves each isotypic component of the gauge group's action, the fields of
 one kind, so each kind occurs with even total dimension. For the gauge singlet `e^c` that dimension is the number of
 generations. In these eight universes three generations cannot be fermion fields at level one; they need a level,
-or the ninth field, where a single field can be twisted. That reading is not formalised here.
+or the ninth field, where a single field can be twisted. In modular flavour symmetry the modular forms of odd weight
+`k` for `Γ(N)` carry a representation of `SL(2, ℤ/N)` sending `−1` to `(−1)^k = −1`, a twist in this sense, so for
+prime `N` they come in multiplets of even dimension; the weight-one triplet of the group `S₄′ = SL(2, ℤ/4)` of that
+literature needs `4 ∣ N`. These readings are not formalised here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
 `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`; that `−1` is a single commutator, the
@@ -162,31 +170,24 @@ def character : SpecialLinearGroup (Fin 2) (ZMod 4) →* Multiplicative (ZMod 4)
     rw [← ofAdd_add, ← chi_mul _ _ _ _ (det_entries g) _ _ _ _ (det_entries h)]
     simp [mul_apply, Fin.sum_univ_two]
 
-/-- The ring of integers `ℤ[ω]` of `ℚ(√−7)`, `ω² = ω − 2`, maps onto `ℤ/4` by `ω ↦ 2`. -/
-def toZModFour : QuadraticAlgebra ℤ (-2) 1 →ₐ[ℤ] ZMod 4 :=
-  QuadraticAlgebra.lift ⟨2, by decide⟩
-
-/-- The character of `SL(2, O)`, `O` the ring of integers of `ℚ(√−7)`: reduce by `ω ↦ 2` and apply `character`. -/
-def characterSeven : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* Multiplicative (ZMod 4) :=
-  character.comp (SpecialLinearGroup.map toZModFour.toRingHom)
-
-/-- `characterSeven` sends `−1` to the element of order two. -/
-theorem characterSeven_neg_one (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1))
-    (hg : (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1) :
-    characterSeven g = Multiplicative.ofAdd 2 := by
-  have hm : ((SpecialLinearGroup.map toZModFour.toRingHom g : SpecialLinearGroup (Fin 2) (ZMod 4)) :
+/-- Through a ring map `f : R → ℤ/4`, `character` sends `−1` to the element of order two. -/
+theorem character_map_neg_one {R : Type*} [CommRing R] (f : R →+* ZMod 4) (g : SpecialLinearGroup (Fin 2) R)
+    (hg : (g : Matrix (Fin 2) (Fin 2) R) = -1) :
+    character (SpecialLinearGroup.map f g) = Multiplicative.ofAdd 2 := by
+  have hm : ((SpecialLinearGroup.map f g : SpecialLinearGroup (Fin 2) (ZMod 4)) :
       Matrix (Fin 2) (Fin 2) (ZMod 4)) = -1 := by
     rw [SpecialLinearGroup.map_apply_coe, hg, map_neg, map_one]
-  simp only [characterSeven, character, MonoidHom.comp_apply, MonoidHom.coe_mk, OneHom.coe_mk, hm]
+  simp only [character, MonoidHom.coe_mk, OneHom.coe_mk, hm]
   decide
 
-/-- **The ninth field has a twist of dimension one.** Let `O = ℤ[ω]`, `ω² = ω − 2`, be the ring of integers of
-`ℚ(√−7)`, and `K` a field with a square root `i` of `−1`. Then `g ↦ i^χ(g)`, with `χ` the character of order four
-through `ℤ/4`, is a representation of `SL(2, O)` of dimension one that sends `−1` to `−1`. -/
-theorem odd_twist_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
-    ∃ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 1) K,
-      ∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
-        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 1) (Fin 1) K) = -1 := by
+/-- **A twist of dimension one through `ℤ/4`.** If `R` maps to `ℤ/4` and `K` is a field with a square root `i` of
+`−1`, then `g ↦ i^χ(g)`, with `χ` the character of order four, is a representation of `SL(2, R)` of dimension one
+that sends `−1` to `−1`. -/
+theorem odd_twist_of_ringHom {R : Type*} [CommRing R] (f : R →+* ZMod 4) {K : Type*} [Field K] (i : K)
+    (hi : i ^ 2 = -1) :
+    ∃ ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 1) K,
+      ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+        (ρ g : Matrix (Fin 1) (Fin 1) K) = -1 := by
   have hi0 : i ≠ 0 := by
     rintro rfl
     have h1 : (1 : K) = 0 := by linear_combination hi
@@ -202,20 +203,49 @@ theorem odd_twist_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
       map_mul' := fun x y => by
         rw [toAdd_mul, ZMod.val_add, ← pow_eq_pow_mod _ hu4, pow_add] }
   refine ⟨(Units.map (Matrix.scalar (Fin 1) : K →+* Matrix (Fin 1) (Fin 1) K).toMonoidHom).comp
-    (ψ.comp characterSeven), fun g hg => ?_⟩
+    (ψ.comp (character.comp (SpecialLinearGroup.map f))), fun g hg => ?_⟩
   have h2 : (ψ (Multiplicative.ofAdd 2) : K) = -1 := by
     show ((u ^ (2 : ZMod 4).val : Kˣ) : K) = -1
     rw [show (2 : ZMod 4).val = 2 from rfl, Units.val_pow_eq_pow_val, Units.val_mk0, hi]
-  rw [MonoidHom.comp_apply, MonoidHom.comp_apply, characterSeven_neg_one g hg, Units.coe_map]
+  rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.comp_apply, character_map_neg_one f g hg,
+    Units.coe_map]
   show Matrix.scalar (Fin 1) ((ψ (Multiplicative.ofAdd 2) : Kˣ) : K) = -1
   rw [h2, map_neg, map_one]
+
+/-- If `R` maps to `ℤ/4` and `K` has a square root of `−1`, then `SL(2, R)` has a twist of odd dimension over `K`. -/
+theorem not_onlyEvenTwists_of_ringHom {R : Type*} [CommRing R] (f : R →+* ZMod 4) {K : Type*} [Field K] (i : K)
+    (hi : i ^ 2 = -1) : ¬ OnlyEvenTwists R K := fun h => by
+  obtain ⟨ρ, hρ⟩ := odd_twist_of_ringHom f i hi
+  exact Nat.not_even_one (h 1 ρ hρ)
+
+/-- The ring of integers `ℤ[ω]` of `ℚ(√−7)`, `ω² = ω − 2`, maps onto `ℤ/4` by `ω ↦ 2`. -/
+def toZModFour : QuadraticAlgebra ℤ (-2) 1 →ₐ[ℤ] ZMod 4 :=
+  QuadraticAlgebra.lift ⟨2, by decide⟩
+
+/-- The character of `SL(2, O)`, `O` the ring of integers of `ℚ(√−7)`: reduce by `ω ↦ 2` and apply `character`. -/
+def characterSeven : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* Multiplicative (ZMod 4) :=
+  character.comp (SpecialLinearGroup.map toZModFour.toRingHom)
+
+/-- `characterSeven` sends `−1` to the element of order two. -/
+theorem characterSeven_neg_one (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1))
+    (hg : (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1) :
+    characterSeven g = Multiplicative.ofAdd 2 :=
+  character_map_neg_one toZModFour.toRingHom g hg
+
+/-- **The ninth field has a twist of dimension one.** Let `O = ℤ[ω]`, `ω² = ω − 2`, be the ring of integers of
+`ℚ(√−7)`, and `K` a field with a square root `i` of `−1`. Then `g ↦ i^χ(g)`, with `χ` the character of order four
+through `ℤ/4`, is a representation of `SL(2, O)` of dimension one that sends `−1` to `−1`. -/
+theorem odd_twist_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    ∃ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 1) K,
+      ∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 1) (Fin 1) K) = -1 :=
+  odd_twist_of_ringHom toZModFour.toRingHom i hi
 
 /-- **Odd twists over the ninth field.** Over `ℚ(√−7)` there is a twist of odd dimension, over any field with a square
 root of `−1`. -/
 theorem not_onlyEvenTwists_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
-    ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K := fun h => by
-  obtain ⟨ρ, hρ⟩ := odd_twist_seven i hi
-  exact Nat.not_even_one (h 1 ρ hρ)
+    ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K :=
+  not_onlyEvenTwists_of_ringHom toZModFour.toRingHom i hi
 
 /-- **Exactly one of the nine.** Over `ℂ`, every twist of `SL(2, O)` has even dimension for the rings of integers of
 `ℚ(√−d)`, `d = 1, 2, 3, 11, 19, 43, 67, 163`, and not for that of `ℚ(√−7)`. -/
@@ -226,5 +256,50 @@ theorem twists_complex :
       OnlyEvenTwists (QuadraticAlgebra ℤ (-17) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-41) 1) ℂ) ∧
       ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) ℂ :=
   ⟨even_twist_eight two_ne_zero, not_onlyEvenTwists_seven Complex.I Complex.I_sq⟩
+
+/-! ### Twists without a square root of `−1`, and the finite modular groups -/
+
+/-- `S² = −1` in `SL(2, R)`. -/
+lemma coe_S_sq {R : Type*} [CommRing R] :
+    (((S : SpecialLinearGroup (Fin 2) R) ^ 2 : SpecialLinearGroup (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = -1 := by
+  change (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) R) ^ 2 = -1
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sq, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Twists without `√−1` have even dimension.** If `−1` is not a square in `K`, for instance `K = ℝ`, then for every
+`R` each representation of `SL(2, R)` over `K` that sends `−1` to `−1` has even dimension: `−1 = S²`, so
+`(−1)^d = det ρ(−1) = (det ρ(S))²`. -/
+theorem even_twist_of_not_square {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : ∀ x : K, x ^ 2 ≠ -1) :
+    OnlyEvenTwists R K := by
+  intro d ρ hρ
+  have h1 : (ρ (S ^ 2) : Matrix (Fin d) (Fin d) K) = -1 := hρ _ coe_S_sq
+  have h2 : ((GeneralLinearGroup.det (ρ (S ^ 2)) : Kˣ) : K) = (-1) ^ d := by
+    rw [GeneralLinearGroup.val_det_apply, h1, det_neg, det_one, mul_one, Fintype.card_fin]
+  rw [map_pow, map_pow, Units.val_pow_eq_pow_val] at h2
+  by_contra hodd
+  rw [Nat.not_even_iff_odd] at hodd
+  rw [hodd.neg_one_pow] at h2
+  exact hK _ h2
+
+/-- **The ninth field, exactly.** Over `ℚ(√−7)` there is a twist of odd dimension over `K` if and only if `−1` is a
+square in `K`. -/
+theorem odd_twist_seven_iff {K : Type*} [Field K] :
+    ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K ↔ ∃ i : K, i ^ 2 = -1 := by
+  refine ⟨fun h => ?_, fun ⟨i, hi⟩ => not_onlyEvenTwists_seven i hi⟩
+  by_contra hne
+  exact h (even_twist_of_not_square fun x hx => hne ⟨x, hx⟩)
+
+/-- **The finite modular groups `SL(2, ℤ/p)`.** For a prime `p`, every representation of `SL(2, ℤ/p)` over a field
+of characteristic not `2` that sends `−1` to `−1` has even dimension, since `−1` is a sum of two squares in `ℤ/p`. -/
+theorem even_twist_zmod_prime (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) :
+    OnlyEvenTwists (ZMod p) K := by
+  obtain ⟨a, b, h⟩ := ZMod.sq_add_sq p (-1)
+  exact fun _ ρ hρ => even_twist a b h hK ρ hρ
+
+/-- **The finite modular groups `SL(2, ℤ/N)` with `4 ∣ N`** have a twist of dimension one over any field with a
+square root of `−1`. -/
+theorem not_onlyEvenTwists_zmod {N : ℕ} (hN : 4 ∣ N) {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    ¬ OnlyEvenTwists (ZMod N) K :=
+  not_onlyEvenTwists_of_ringHom (ZMod.castHom hN (ZMod 4)) i hi
 
 end LevelOneTwist

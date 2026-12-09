@@ -2313,6 +2313,13 @@ of class number one. -/
 #print axioms LevelOneTwist.odd_twist_seven
 #print axioms LevelOneTwist.not_onlyEvenTwists_seven
 #print axioms LevelOneTwist.twists_complex
+#print axioms LevelOneTwist.character_map_neg_one
+#print axioms LevelOneTwist.odd_twist_of_ringHom
+#print axioms LevelOneTwist.not_onlyEvenTwists_of_ringHom
+#print axioms LevelOneTwist.even_twist_of_not_square
+#print axioms LevelOneTwist.odd_twist_seven_iff
+#print axioms LevelOneTwist.even_twist_zmod_prime
+#print axioms LevelOneTwist.not_onlyEvenTwists_zmod
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq
