@@ -203,6 +203,19 @@ theorem twists_complex :
       OnlyEvenTwists (QuadraticAlgebra ℤ (-5) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-11) 1) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-17) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-41) 1) ℂ) ∧
       ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) ℂ
+
+def jordanTwo (N : ℕ) : ℕ := N.factorization.prod fun p e => p ^ (2 * (e - 1)) * (p ^ 2 - 1)
+
+theorem jordanTwo_prime_pow {p e : ℕ} (hp : p.Prime) (he : e ≠ 0) :
+    jordanTwo (p ^ e) = p ^ (2 * (e - 1)) * (p ^ 2 - 1)
+
+theorem eight_dvd_jordanTwo {N p : ℕ} (hN : N ≠ 0) (hp : p.Prime) (hodd : Odd p) (hpN : p ∣ N) :
+    8 ∣ jordanTwo N
+
+theorem odd_jordanTwo_div_four_iff {N : ℕ} (hN : 3 ≤ N) : Odd (jordanTwo N / 4) ↔ N = 4
+
+theorem jordanTwo_div_four_three_four_five :
+    jordanTwo 3 / 4 = 2 ∧ jordanTwo 4 / 4 = 3 ∧ jordanTwo 5 / 4 = 6
 ```
 
 In words. In `SL(2, R)`, for any commutative ring `R`, if `a² + b² = −1` then `−1` is the commutator of the half-turn
@@ -276,6 +289,12 @@ of characteristic zero `rank B ≤ 2 min(n, d − n)`, with `i · tr M = d − 2
 The form need not be symmetric. For a twist take `M = ρ(S)` (`rank_le_of_twist`); for a twist of dimension three,
 with `i = det ρ(S)`, the rank is at most `2` (`rank_le_two_of_triplet`). The bound is `d − |d − 2n|`, so at least
 `|i · tr ρ(S)|` dimensions are left in the kernel of `B`.
+
+Half the cusps of `Γ(N)`. Jordan's totient `J₂(N) = N² ∏_{p ∣ N} (1 − 1/p²)` is defined as the product of
+`p^(2(e − 1)) (p² − 1)` over the prime powers `p^e` that exactly divide `N` (`jordanTwo`, `jordanTwo_prime_pow`). An
+odd prime `p` has `8 ∣ p² − 1`, so if one divides `N` then `8 ∣ J₂(N)` (`eight_dvd_jordanTwo`); otherwise `N = 2^e`
+and `J₂(N)/4 = 3 · 4^(e − 2)` for `e ≥ 2`. So for `N ≥ 3`, `J₂(N)/4` is odd exactly when `N = 4`
+(`odd_jordanTwo_div_four_iff`), and it is `2`, `3` and `6` for `N = 3, 4, 5` (`jordanTwo_div_four_three_four_five`).
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
@@ -354,6 +373,23 @@ modulo `N` (modulo each odd prime power by Hensel's lemma, and modulo `2`), so t
 too; that step is not formalised. Matter fields in those models need not send `−1` to `−1`; the constraint is on the
 forms.
 
+The generations as zero modes. The usual count of chiral generations is the index of a Dirac operator on an internal
+space. Take the internal space to be the modular plane, the copy of `ℍ²` in `ℍ³` on which `SL(2, ℤ)` acts, on the
+cover that sees the twisting group of least level: the modular curve `X(N)` of `Γ(N)`, with `N` the generator of the
+level's intersection with `ℤ`, `N = 5` for `d = 1, 19`, `N = 4` for `d = 7` and `N = 3` for the other six. For `N ≥ 3`
+the forms of weight `k` on `Γ(N)` are the sections of `ω^k`, with `ω² = K(C)`, `K` the canonical bundle and `C` the
+divisor of the `c = J₂(N)/2` cusps. So `ω` is a spinor bundle `K^{1/2}` coupled to a line bundle `M` with `M² = O(C)`,
+half a flux quantum at each cusp, and by Riemann–Roch the index of its Dirac operator is `deg M = c/2 = J₂(N)/4`; by
+Serre duality it is `dim M₁ − dim S₁`, the forms of weight one minus the cusp forms. The count is `2`, `3` and `6` for
+`N = 3, 4, 5`, so `3` in the ninth universe and even in the other eight, and `3` is the only odd value at any `N ≥ 3`
+(`odd_jordanTwo_div_four_iff`). The three zero modes of `X(4)` are the triplet of weight one of `S₄′`, Novichkov,
+Penedo and Petcov's `3̂`, a twist that rings. This count is on the compactified curve: a form of weight one with a
+nonzero constant term at a cusp is not square-integrable on the open curve, so only cusp forms of weight one would be
+`L²` harmonic spinors there. The construction is that of magnetized compactifications, in which the number of zero
+modes is the flux and they carry representations of the modular group (Ohki, Uemura and Watanabe, arXiv:2003.04174);
+for closed hyperbolic surfaces, the bottom of the Dirac spectrum is `0` exactly when a form of weight one exists
+(arXiv:2311.13330). The bundle, the index and the reading are not formalised.
+
 ## Source
 
 - That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]`, `ω³ = 1`, is in
@@ -379,6 +415,11 @@ forms.
   `y = (m − g)/2 + gω` satisfy `x² + y² = −1`, with `(m, g) = (1, 1), (3, 1), (13, 3), (59, 9), (221, 27), (8005, 627)`
   for `d = 3, 11, 19, 43, 67, 163`. The equation is solvable for every prime `d ≡ 3 (mod 8)`, a classical fact not
   used here: the Lean proof checks the eight identities directly.
+- That `Γ(N)` has `J₂(N)/2` cusps for `N ≥ 3`, and that `ω² = K(C)` on `X(N)`, are classical (F. Diamond and
+  J. Shurman, *A First Course in Modular Forms*, Springer (2005), §3.8 and §3.9; G. Shimura, *Introduction to the
+  Arithmetic Theory of Automorphic Functions* (1971), §1.6 and §2.6). The magnetized compactifications are Ohki, Uemura
+  and Watanabe's (arXiv:2003.04174) and the papers they cite. That `J₂(N)/4` is odd only for `N = 4`, and the reading
+  of it as a count of generations, were found for this file; no source was found for either.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -406,6 +447,10 @@ No paper here uses these results; they are formalised for their own sake.
   is proved for `N = 4` alone, and `range_restrict_intCast` compares images; that an irreducible representation stays
   irreducible on `SL(2, ℤ)`, and the identification with the representations of modular flavour symmetry, are
   readings.
+- **Arithmetic, not geometry, for the zero modes.** `odd_jordanTwo_div_four_iff` is a statement about the integer
+  `J₂(N)/4`; that it is half the number of cusps of `Γ(N)`, the degree of `M` and the index of a Dirac operator on
+  `X(N)` is the reading, and none of it is proved here. `jordanTwo` uses `Nat.factorization`; that it agrees with
+  `N² ∏ (1 − 1/p²)` is not stated.
 
 ## How it was done
 
@@ -432,9 +477,14 @@ with `Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right` and `Matrix.rank_tran
 `rank_add_le_add` (from `LinearMap.range_add_le` and `Submodule.finrank_add_le_finrank_add_finrank`; Mathlib's
 `LinearMap.rank_add_le` is the cardinal version), and gets `rank P + rank Q = d` from the traces as in
 `I_mul_trace_eq`. `rank_le_two_of_triplet` takes `i = det ρ(S)`, whose square is `(−1)³`, and closes with `omega`.
+`jordanTwo_prime_pow` rewrites with `Nat.Prime.factorization_pow` and `Finsupp.support_single`.
+`eight_dvd_sq_sub_one` checks `p² ≡ 1 (mod 8)` by `interval_cases` on `p mod 8`, and `eight_dvd_jordanTwo` picks
+out the factor at `p` with `Finset.dvd_prod_of_mem`. `odd_jordanTwo_div_four_iff` splits on whether an odd prime
+divides `N`; if none does, `N` is a power of `2` (`Nat.eq_prime_pow_of_unique_prime_dvd`), and `J₂(2^e)/4 = 3 · 4^(e − 2)`
+is odd only for `e = 2`, by `Nat.even_pow`.
 
 ## What is not here
 
-The reading for generations, and any representation at a level. Twists over `ℚ(√−7)` other than this character and
+The reading for generations, the count of zero modes as an index, and any representation at a level. Twists over `ℚ(√−7)` other than this character and
 those through `SL(2, ℤ/4)`. Any
 reason why our universe would be one of these.

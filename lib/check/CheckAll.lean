@@ -2339,6 +2339,9 @@ of class number one. -/
 #print axioms LevelOneTwist.rank_le_of_invariant_form
 #print axioms LevelOneTwist.rank_le_of_twist
 #print axioms LevelOneTwist.rank_le_two_of_triplet
+#print axioms LevelOneTwist.eight_dvd_jordanTwo
+#print axioms LevelOneTwist.odd_jordanTwo_div_four_iff
+#print axioms LevelOneTwist.jordanTwo_div_four_three_four_five
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

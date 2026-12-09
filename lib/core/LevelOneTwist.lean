@@ -36,7 +36,10 @@ five twists of one odd dimension, `i` times the sum of the traces of `S` weighte
 (`weighted_trace_odd`). A bilinear form `B` with `Mᵀ B M = B` vanishes on the eigenspace of `i`, of dimension `n`, and
 on that of `−i`, of dimension `d − n`, so it pairs the two and has rank at most `2 min(n, d − n)`
 (`rank_le_of_invariant_form`, and `rank_le_of_twist` for `M = ρ(S)`), at most `2` for a twist of dimension three
-(`rank_le_two_of_triplet`).
+(`rank_le_two_of_triplet`). Jordan's totient `J₂(N) = N² ∏_{p ∣ N} (1 − 1/p²)` (`jordanTwo`) is a
+multiple of `8` when an odd prime divides `N` (`eight_dvd_jordanTwo`), and `J₂(2^e) = 3 · 4^(e − 1)`
+(`jordanTwo_prime_pow`); so for `N ≥ 3`, `J₂(N)/4` is odd exactly when `N = 4` (`odd_jordanTwo_div_four_iff`), and it is
+`2`, `3` and `6` for `N = 3, 4, 5` (`jordanTwo_div_four_three_four_five`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -63,7 +66,10 @@ an odd number, so the fifteen Weyl fermions of a generation of the Standard Mode
 give an odd total, never a multiple of `16`; if the twist is gauged and nothing else cancels the anomaly, a further
 sector with an odd count is needed, which a gapped sector that keeps the symmetry cannot supply: more fermions,
 right-handed neutrinos for instance. The anomaly belongs to the field theory with this symmetry, not to the orbifold.
-These readings, the multiplier of `η⁶`, the criterion for continuous spectrum, the anomaly and its count, and the step
+On the modular curve `X(N)`, `N ≥ 3`, forms of weight one are the sections of a bundle `ω` with `ω² = K(C)`, `C` the
+cusps: a spinor bundle coupled to half a flux quantum at each cusp, whose Dirac operator has index `c/2`, half the
+number of cusps, which is `J₂(N)/4`. Read as generations, these zero modes number `3` only at `N = 4`, the level to which
+the least level of `ℚ(√−7)` restricts on the modular plane; there they are the triplet of `S₄′` of weight one. These readings, the count of cusps, the bundle `ω` and its index, the multiplier of `η⁶`, the criterion for continuous spectrum, the anomaly and its count, and the step
 from prime `N` to every `N` with `4 ∤ N` are not formalised here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
@@ -779,5 +785,98 @@ theorem rank_le_two_of_triplet {R : Type*} [CommRing R] {K : Type*} [Field K] [C
     norm_num
   obtain ⟨n, hn, -, h⟩ := rank_le_of_twist _ hi ρ hρ B hB
   omega
+
+/-! ### Half the cusps of `Γ(N)` -/
+
+/-- Jordan's totient `J₂(N) = N² ∏_{p ∣ N} (1 − 1/p²)`, written as `∏ p^(2(e − 1)) (p² − 1)` over the prime powers
+`p^e` that exactly divide `N`. For `N ≥ 3`, `Γ(N)` has `J₂(N)/2` cusps. -/
+def jordanTwo (N : ℕ) : ℕ := N.factorization.prod fun p e => p ^ (2 * (e - 1)) * (p ^ 2 - 1)
+
+/-- **`8 ∣ p² − 1` for odd `p`.** -/
+theorem eight_dvd_sq_sub_one {p : ℕ} (hp : Odd p) : 8 ∣ p ^ 2 - 1 := by
+  have h1 : 1 ≤ p ^ 2 := Nat.one_le_pow _ _ (Odd.pos hp)
+  apply (Nat.modEq_iff_dvd' h1).1
+  have h2 : p % 2 = 1 := Nat.odd_iff.1 hp
+  have h3 : p % 8 % 2 = 1 := by rw [Nat.mod_mod_of_dvd p (by norm_num : 2 ∣ 8)]; exact h2
+  unfold Nat.ModEq
+  rw [Nat.pow_mod]
+  have h4 : p % 8 < 8 := Nat.mod_lt _ (by norm_num)
+  interval_cases (p % 8) <;> simp_all
+
+/-- **`J₂` of a prime power.** `J₂(p^e) = p^(2(e − 1)) (p² − 1)` for `e ≥ 1`. -/
+theorem jordanTwo_prime_pow {p e : ℕ} (hp : p.Prime) (he : e ≠ 0) :
+    jordanTwo (p ^ e) = p ^ (2 * (e - 1)) * (p ^ 2 - 1) := by
+  unfold jordanTwo
+  rw [hp.factorization_pow, Finsupp.prod, Finsupp.support_single _ he, Finset.prod_singleton,
+    Finsupp.single_eq_same]
+
+/-- **An odd prime factor makes `J₂` a multiple of `8`.** -/
+theorem eight_dvd_jordanTwo {N p : ℕ} (hN : N ≠ 0) (hp : p.Prime) (hodd : Odd p) (hpN : p ∣ N) :
+    8 ∣ jordanTwo N := by
+  unfold jordanTwo Finsupp.prod
+  have hmem : p ∈ N.factorization.support := by
+    rw [Nat.support_factorization]
+    exact Nat.mem_primeFactors.2 ⟨hp, hpN, hN⟩
+  exact (eight_dvd_sq_sub_one hodd).trans
+    ((Dvd.intro_left _ rfl).trans (Finset.dvd_prod_of_mem _ hmem))
+
+/-- **Half the cusps of `Γ(N)` is odd only for `N = 4`.** For `N ≥ 3`, `J₂(N)/4` is odd exactly when `N = 4`. -/
+theorem odd_jordanTwo_div_four_iff {N : ℕ} (hN : 3 ≤ N) : Odd (jordanTwo N / 4) ↔ N = 4 := by
+  have hN0 : N ≠ 0 := by omega
+  by_cases h : ∃ p, p.Prime ∧ Odd p ∧ p ∣ N
+  · obtain ⟨p, hp, hodd, hpN⟩ := h
+    obtain ⟨m, hm⟩ := eight_dvd_jordanTwo hN0 hp hodd hpN
+    have hne : N ≠ 4 := by
+      rintro rfl
+      have : p ∣ 2 ^ 2 := by simpa using hpN
+      have h2 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).1 (hp.dvd_of_dvd_pow this)
+      subst h2
+      exact (Nat.not_even_iff_odd.2 hodd) even_two
+    have hev : Even (jordanTwo N / 4) := by
+      rw [hm, show 8 * m = 4 * (2 * m) by ring, Nat.mul_div_cancel_left _ (by norm_num)]
+      exact even_two_mul m
+    exact ⟨fun ho => absurd hev (Nat.not_even_iff_odd.2 ho), fun h4 => absurd h4 hne⟩
+  · push Not at h
+    have h2 : ∀ {d : ℕ}, d.Prime → d ∣ N → d = 2 := by
+      intro d hd hdN
+      rcases hd.eq_two_or_odd' with h' | h'
+      · exact h'
+      · exact absurd hdN (h d hd h')
+    obtain ⟨e, rfl⟩ : ∃ e, N = 2 ^ e := ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd hN0 h2⟩
+    have he2 : 2 ≤ e := by
+      by_contra hlt
+      have : 2 ^ e ≤ 2 ^ 1 := Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    rw [jordanTwo_prime_pow Nat.prime_two (by omega)]
+    obtain ⟨k, rfl⟩ : ∃ k, e = k + 2 := ⟨e - 2, by omega⟩
+    have hval : 2 ^ (2 * (k + 2 - 1)) * (2 ^ 2 - 1) / 4 = 3 * 4 ^ k := by
+      rw [show 2 * (k + 2 - 1) = 2 * k + 2 by omega, pow_add, pow_mul]
+      norm_num
+      rw [show 4 ^ k * 4 * 3 = 4 * (3 * 4 ^ k) by ring, Nat.mul_div_cancel_left _ (by norm_num)]
+    rw [hval]
+    constructor
+    · intro ho
+      have h4k : Odd (4 ^ k) := (Nat.odd_mul.1 ho).2
+      have hk0 : k = 0 := by
+        by_contra hk
+        exact (Nat.not_even_iff_odd.2 h4k) (Nat.even_pow.2 ⟨by decide, hk⟩)
+      subst hk0
+      norm_num
+    · intro h4
+      have hk : k + 2 = 2 := Nat.pow_right_injective le_rfl (h4.trans (by norm_num))
+      have hk0 : k = 0 := by omega
+      subst hk0
+      decide
+
+/-- **Half the cusps of `Γ(3)`, `Γ(4)` and `Γ(5)`.** `J₂(N)/4` is `2`, `3` and `6` for `N = 3, 4, 5`. -/
+theorem jordanTwo_div_four_three_four_five :
+    jordanTwo 3 / 4 = 2 ∧ jordanTwo 4 / 4 = 3 ∧ jordanTwo 5 / 4 = 6 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [show jordanTwo 3 = jordanTwo (3 ^ 1) by norm_num, jordanTwo_prime_pow Nat.prime_three one_ne_zero]
+    norm_num
+  · rw [show jordanTwo 4 = jordanTwo (2 ^ 2) by norm_num, jordanTwo_prime_pow Nat.prime_two two_ne_zero]
+    norm_num
+  · rw [show jordanTwo 5 = jordanTwo (5 ^ 1) by norm_num, jordanTwo_prime_pow Nat.prime_five one_ne_zero]
+    norm_num
 
 end LevelOneTwist
