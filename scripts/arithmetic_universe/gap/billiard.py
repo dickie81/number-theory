@@ -2,7 +2,7 @@
 # PSL(2, Z[w]) sorted by two parities:
 #   rho: under the extra rotation z -> u z (u = i, e^{i pi / 3}), which is c(u a) = rho c(a) on the coefficients;
 #   t:   under the mirror z -> -conj z, which is c(conj a) = t c(a) on the coefficients (the index a = 1 is fixed, so a
-#        Hecke eigenform, c(1) = 1, has t = +, and a form with t = - is the odd member of a mirror pair).
+#        form with t = - has c(1) = 0 and is not a Hecke eigenform: it is the odd member of a mirror pair).
 # The mirror z -> conj z has parity t on Z[i] (z -> -z is in the group) and rho * t on Z[w].
 # A reflection group's states vanish on every wall (De Clerck-Hartnoll-Yang, arXiv:2507.08788, eqs. 56, 58, 60):
 #   A2++, pure gravity in 4 + 1:              PSL(2, Z[w]),  t = -            (walls arg z = +-pi/6, Re z = 1/2, the unit sphere)
