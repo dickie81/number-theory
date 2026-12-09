@@ -18,9 +18,13 @@
 #       assignment (--scan) keeps those with s12 not suppressed and kappa >= 30 in both sectors in at least 30%
 #       of draws; refitted with 240 starts each, the 32 with 10 real parameters all fail, best chi^2 1260, with
 #       s23 near 0.001 or near 1 (data 0.040) and J at most 4e-7 (data 2.9e-5).
+#   (f) More parameters than data. The other 33 kept assignments have 12 or 14 real parameters, against 8
+#       observables; refitted with 240 starts each, the best chi^2 is 449: s23 = 0.044 there, but m_d/m_s is 37 times
+#       too small and s13 a third of its value. The next is 650 (every observable within a factor 1.7, pulls up to 15);
+#       only one of the 33 has s23 within 3 sigma, and the rest are above 1200.
 # Run: python3 quark_patterns.py          about 20 s (re-evaluates quark_patterns_points.json)
 #      python3 quark_patterns.py --scan   the selection of (e), about 3 CPU-minutes
-#      python3 quark_patterns.py --search the refits of (d) and (e), about 4 CPU-hours
+#      python3 quark_patterns.py --search the refits of (d), (e) and (f), about 12 CPU-hours
 import itertools
 import json
 import os
@@ -93,7 +97,7 @@ def cusp_exponents(g, a, y0=4.0):
 def aligned_and_split(rng):
     P = json.load(open(os.path.join(HERE, 'quark_patterns_points.json')))
     out = {}
-    for name in ('aligned', 'split'):
+    for name in ('aligned', 'split', 'split_more'):
         rows = []
         for e in P[name]:
             g = R.quark_groups(e['s'])
@@ -122,6 +126,15 @@ def aligned_and_split(rng):
           + ", ".join(f"{k} {v:.3g}" for k, v in b[1].items()))
     print(f"   s23 over the {len(sp)}: {sum(x < 0.002 for x in s23)} below 0.002, {sum(x > 0.99 for x in s23)} "
           f"above 0.99 (data 0.040); largest J {max(r[1]['J'] for r in sp):.1e} (data 2.9e-5)")
+    mo = sorted(out['split_more'], key=lambda r: r[0])
+    near = [r for r in mo if abs(r[1]['s23'] - R.QRK['s23'][0]) < 3 * R.QRK['s23'][1]]
+    assert len(mo) == 33 and mo[0][0] > 400 and mo[1][0] > 600 and mo[2][0] > 1200 and len(near) == 1
+    assert {R.npar(r[3]) for r in mo} <= {12, 14}
+    for c, o, s, g in mo[:2]:
+        pulls = {k: (o[k] - v) / e for k, (v, e) in R.QRK.items()}
+        print(f"(f) {R.npar(g)} parameters for 8 observables: chi^2 {c:.1f} (Q {s['rQ']}, u^c {s['ru']}, d^c {s['rd']}); "
+              + ", ".join(f"{k} {o[k]:.3g} ({pulls[k]:+.0f})" for k in R.QRK))
+    print(f"   the other {len(mo) - 2} have chi^2 from {mo[2][0]:.0f} to {mo[-1][0]:.0f}; s23 within 3 sigma in {len(near)} of {len(mo)}")
 
 
 def _scan_job(Q):
@@ -166,7 +179,7 @@ def _fit_job(args):
 def search():
     from multiprocessing import Pool
     P = json.load(open(os.path.join(HERE, 'quark_patterns_points.json')))
-    for name in ('aligned', 'split'):
+    for name in ('aligned', 'split', 'split_more'):
         tasks = [(e['s'], 1000 + 10 * i + j) for i, e in enumerate(P[name]) for j in range(4)]
         with Pool(11) as pool:
             out = pool.map(_fit_job, tasks)

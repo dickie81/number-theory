@@ -44,6 +44,9 @@
 #      positive-definite form: E8, E8 + <1>), but not for k = 4 (U(5), on Z^5) or
 #      k = 5 (SO(10) x U(1), on Z^5 + <+-1>). The Standard Model group is the case k = 3, the only one whose lattice has
 #      signature (3, 1).
+#   7. The selection in every rank: in Z^{k,1}, k <= 9, a point with k independent roots orthogonal to it is, up to the
+#      group, a vertex of Vinberg's chamber, and the one with odd coordinates is K_k: the selection picks E_k for
+#      k = 3 .. 8 and nothing for k = 1, 2, 9 (a scan of the chamber, t <= 11, agrees). Rank 4 is the least.
 # Known: Friedman and Morgan (arXiv:math/0009155, 2000, sections 1-2) have the series, its k = 4 double cover included;
 # Iqbal, Neitzke and Vafa (arXiv:hep-th/0111068, section 3.2) count the rational curve classes on dP6 by degree (compare the
 # end of section 5 of the output).
@@ -445,5 +448,42 @@ def series():
     print("   (1; 1, 1, 1) is the only neutral vector of norm 2, the tunnelling current of that edge (a match of lattices only)")
 
 
+def selection_series(T=11):
+    """Section 7: in Z^{k,1}, k = 1 .. 9, the bosonic points (n primitive, timelike, characteristic) with currents of full rank."""
+    print("7. the selection in every rank: in Z^{k,1}, the primitive timelike characteristic n (all coordinates odd) at which the")
+    print("   vectors of norm 2 orthogonal to n span a lattice of rank k. Vinberg's chamber for k <= 9 is x1 >= .. >= xk >= 0, t >= x1 + x2 + x3,")
+    print("   a simplex; a point on k independent mirrors is, up to the group, one of its vertices: (1; 0, ..), (2; 1, 1, 0, ..), the cusp (1; 1, 0, ..)")
+    print("   and (3; 1^i, 0^(k-i)), 3 <= i <= k. The one with odd coordinates is K_k = (3; 1^k), timelike for k <= 8. Checked by a scan of the chamber:")
+    def of_norm(k, m):
+        out = []
+        def rec(pre, left, i):
+            if i == k:
+                if left == 0: out.append(tuple(pre))
+                return
+            b = math.isqrt(left)
+            for v in range(-b, b + 1): rec(pre + [v], left - v * v, i + 1)
+        rec([], m, 0); return out
+    def perp_roots(n):
+        t, x = n[0], n[1:]; X2 = sum(v * v for v in x); amax = math.isqrt(2 * X2 // (t * t - X2)) + 1
+        return [(a,) + y for a in range(-amax, amax + 1) for y in of_norm(len(x), a * a + 2) if sum(p * q for p, q in zip(x, y)) == t * a]
+    found = {}
+    for k in range(1, 10):
+        hits = []
+        for t in range(1, T + 1, 2):
+            for x in itertools.product(range(1, t, 2), repeat=k):
+                if any(x[i] < x[i + 1] for i in range(k - 1)) or sum(x[:3]) > t or sum(v * v for v in x) >= t * t or math.gcd(t, *x) != 1:
+                    continue
+                R = perp_roots((t,) + x)
+                if R and sp.Matrix(R).rank() == k:
+                    hits.append(((t,) + x, t * t - sum(v * v for v in x), dynkin(simple_roots(R))))
+        found[k] = hits
+        print(f"      k = {k}:  " + ("; ".join(f"n = {n}, N = {N}, currents {typ}" for n, N, typ in hits) or "none"))
+    want = {3: "A2 + A1", 4: "A4", 5: "D5", 6: "E6", 7: "E7", 8: "E8"}
+    assert all(found[k] == ([((3,) + (1,) * k, 9 - k, want[k])] if k in want else []) for k in found)
+    print(f"   (scan: t <= {T}, beyond the vertices' t <= 3). So in every rank k from 3 to 8 the selection picks K_k and the del Pezzo root system E_k,")
+    print("   and in ranks 1, 2 and 9 nothing: rank 4, integer Minkowski space of 3 + 1 dimensions, is the least rank with a selected point, and its")
+    print("   currents are su(3) + su(2).")
+
+
 if __name__ == "__main__":
-    faces(); at_K(); partition(); characteristic(); moments(); series()
+    faces(); at_K(); partition(); characteristic(); moments(); series(); selection_series()
