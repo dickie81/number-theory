@@ -1,0 +1,449 @@
+# The integer Lorentz orbifold O+(3,1; Z)\H^3 as a space of couplings, and where the Standard Model group sits in it.
+#
+# Z^{3,1} (charge_lattice.py) is the charge lattice of three left-moving and one right-moving complex (Weyl) fermions in
+# 1 + 1 dimensions, exactly so at the point (1; 0, 0, 0), of which every other point is a current-current deformation:
+# equally, of the edge of an integer quantum Hall state with K = diag(1, 1, 1, -1) (for an edge with a conserved charge
+# vector t, only the stabiliser of t identifies points, so the quotient below is its parameter space only when no U(1)
+# charge is conserved). The theory is chiral (c = 3, cbar = 1)
+# and fermionic (the lattice is odd), so it is not modular invariant. A point of hyperbolic 3-space, a timelike direction
+# n, splits a charge v into the part along n and the part orthogonal to it, and the operator of charge v has weights
+#       hbar(v) = (v . n)^2 / (2 N),     h(v) = v . v / 2 + hbar(v),     N = -n . n:
+# spin h - hbar = v . v / 2, which the lattice fixes, and dimension h + hbar, which depends on n. Points related by
+# the integer Lorentz group give the same spectrum, so these theories are parametrised by O+(3,1; Z)\H^3: the [3, 4, 4]
+# simplex, of volume Catalan / 12 = 0.07633, a quarter of the Picard orbifold PSL(2, Z[i])\H^3 (PGL(2, Z[i]) has index 2
+# over PSL(2, Z[i]) and complex conjugation another 2; identify/lorentz.py, charge_lattice.py). The observer of
+# identify/lorentz.py is the coupling of this one, a light ray is an operator of spin 0, and its energy squared is its
+# dimension. Exact arithmetic, except the volume (numerical quadrature) and the partition sums (floating point); every
+# claim is an assert or a table.
+#   1. Currents. A vector with (h, hbar) = (1, 0) is a left-moving current: v . v = 2 and v . n = 0. These are the long
+#      roots of the parabolic subgroup fixing n (the argument is in faces()), so they are the same on each open face of
+#      the chamber: A3, A1 + A1 + A1 and A2 + A1 at the three vertices, A2 on the edge x = y = z, none on the wall z = 0
+#      (which has one free fermion) and none inside. A right-moving current, (0, 1), is v = +-n with N = 2: only at
+#      (2; 1, 1, 0), where the right-moving u(1) becomes su(2)_1; at (1; 0, 0, 0), N = 1, +-n is a right-moving free
+#      fermion. At the vertex K = (3; 1, 1, 1) the currents are su(3)_1 + su(2)_1 on the left and only a u(1) on the
+#      right: there, and only there, the symmetry is su(3) + su(2) + u(1).
+#   2. At K the lattice is A2 + A1 + <-6> glued by Z6, every weight is that of a representation of level-one
+#      su(3) + su(2) with hbar = 3 Y^2, and the lowest operator of each class with |6Y| < 5 is a field of one generation.
+#   3. The partition sum at K is  sum over k mod 6 of  theta_{A2, k}(q) theta_{A1, k}(q) conj theta_{<6>, k}(q).
+#   4. K is the shortest timelike characteristic vector, and n is characteristic exactly when its orthogonal complement
+#      is an even lattice: K is the integral point of smallest N whose purely left-moving operators (v . n = 0) all have
+#      integer spin. Selection: a bosonic point (n characteristic) has N = 6 mod 8, the roots at a point span a
+#      sublattice of discriminant N times a square, and the root lattices of rank 3 are A3, A2 + A1, A1 + A1 + A1, of
+#      discriminants 4, 6, 8. So K is the only bosonic point at which the currents have full rank, and su(3) + su(2) is
+#      the largest current algebra of any bosonic point.
+#   5. The fourteen weights of Q, u^c, d^c and L have first moment K and third moment K (x) K (x) K: one more weight,
+#      -K, cancels both. That is every perturbative gauge and gravitational anomaly of one generation, and the weight is
+#      e^c. (The global SU(2) anomaly is not a moment; it cancels because there are four doublets.)
+#   6. The series Z^{k,1}, K_k = (3; 1, ..., 1), k = 3 .. 8: the roots orthogonal to K_k are A2 + A1, A4, D5, E6, E7, E8,
+#      the glue group is Z_{9-k}, and the vectors of norm 1 with v . K_k = 1 are the 6, 10, 16, 27, 56, 240 lines of the
+#      del Pezzo surfaces, one Weyl orbit each. The groups with character lattice Z^{k,1} and these roots are S(U(2) x U(3)),
+#      the double cover of U(5), that is (SU(5) x U(1)) / Z5 with the 10 (not the 5) at unit charge, the group of flipped
+#      SU(5) (U(5) itself has only the positive-definite self-dual form Z^5), (Spin(10) x U(1)) / Z4, (E6 x U(1)) / Z3,
+#      (E7 x U(1)) / Z2 and E8 x U(1). Each is self-dual on Z^{k,1}. Of all compact connected groups with its Lie algebra
+#      (enumerated in quotients()) it is the only self-dual one for k = 3, 6, 7, 8 (for k = 7, 8 with a second,
+#      positive-definite form: E8, E8 + <1>), but not for k = 4 (U(5), on Z^5) or
+#      k = 5 (SO(10) x U(1), on Z^5 + <+-1>). The Standard Model group is the case k = 3, the only one whose lattice has
+#      signature (3, 1).
+# Known: Friedman and Morgan (arXiv:math/0009155, 2000, sections 1-2) have the series, its k = 4 double cover included;
+# Iqbal, Neitzke and Vafa (arXiv:hep-th/0111068, section 3.2) count the rational curve classes on dP6 by degree (compare the
+# end of section 5 of the output).
+# The Standard Model readings are, as far as the reviewers found, new.
+# What this is: an exact dictionary between three readings of one lattice. What it is not: a derivation of anything.
+#   python3 enhanced_symmetry.py
+import cmath, itertools, math
+from fractions import Fraction as F
+import mpmath as mp
+import sympy as sp
+from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+from sympy.utilities.iterables import multiset_permutations
+from charge_lattice import norm, dot, add, refl, K, A1, A2, AW, SHORT, FIELDS
+
+NEG = lambda v: tuple(-a for a in v)
+SIMPLE = {"e1 - e2": A1, "e2 - e3": A2, "e3": SHORT, "-(1; 1, 1, 1)": NEG(AW)}        # the chamber is v . r >= 0 for all four; the
+BOX = [v for v in itertools.product(range(-6, 7), repeat=4)]                            # positive weak root is AW = (1; 1, 1, 1) throughout
+NORM2 = [v for v in BOX if norm(v) == 2]; NORM1 = [v for v in BOX if norm(v) == 1]      # left-moving currents and free fermions
+NORMM2 = [v for v in BOX if norm(v) == -2]; NORMM1 = [v for v in BOX if norm(v) == -1]  # right-moving ones
+
+
+def weights(v, n):
+    """(h, hbar) of the charge v at the point n."""
+    hb = F(dot(v, n) ** 2, -2 * norm(n)); return F(norm(v), 2) + hb, hb
+
+
+def root_type(roots):
+    """Type of a simply laced root system given by its roots (all of norm 2)."""
+    left = set(roots); comps = []
+    while left:
+        comp = {left.pop()}; grew = True
+        while grew:
+            new = {r for r in left if any(dot(r, s) for s in comp)}; grew = bool(new); comp |= new; left -= new
+        comps.append((sp.Matrix([list(r) for r in comp]).rank(), len(comp)))
+    names = {(1, 2): "A1", (2, 6): "A2", (3, 12): "A3"}
+    return " + ".join(sorted((names[c] for c in comps), key=lambda s: (-int(s[1:]), s))) if comps else "-"
+
+
+# ---- 1. currents on the faces of the chamber ----------------------------------------------------------------------------
+def faces():
+    print("1. conserved currents on each face of the chamber x >= y >= z >= 0, t >= x + y + z (walls: the four simple roots)")
+    # The chamber in the upper half-space model, with its cusp l = (1; 1, 0, 0) at infinity: (X, Y, r), r > 0, is the point
+    # p = (l' + X e2 + Y e3 + (X^2 + Y^2 + r^2) l / 2) / r with l' = (1/2; -1/2, 0, 0), of norm -1, in the metric
+    # (dX^2 + dY^2 + dr^2) / r^2, of volume dX dY dr / r^3; a wall s is r p . s = s . l' + X s . e2 + Y s . e3 + (X^2 + Y^2 + r^2) s . l / 2 >= 0.
+    l, lp, e2, e3 = (1, 1, 0, 0), (F(1, 2), F(-1, 2), 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+    assert norm(l) == norm(lp) == 0 and dot(l, lp) == -1 and dot(l, e2) == dot(l, e3) == dot(lp, e2) == dot(lp, e3) == 0
+    wall = {nm: (dot(s, lp), dot(s, e2), dot(s, e3), dot(s, l)) for nm, s in SIMPLE.items()}
+    assert wall == {"e1 - e2": (F(-1, 2), -1, 0, 1), "e2 - e3": (0, 1, -1, 0), "e3": (0, 0, 1, 0), "-(1; 1, 1, 1)": (1, -1, -1, 0)}
+    with mp.workdps(30):
+        vol = mp.quad(lambda Y: mp.quad(lambda X: 1 / (2 * (2 - Y ** 2 - (X - 1) ** 2)), [Y, 1 - Y]), [0, mp.mpf(1) / 2])
+        humbert = 8 * mp.zeta(2) * mp.dirichlet(2, [0, 1, 0, -1]) / (4 * mp.pi ** 2)      # |d|^(3/2) zeta_Q(i)(2) / (4 pi^2), d = -4
+        assert abs(vol - mp.catalan / 12) < mp.mpf(10) ** -25 and abs(4 * vol - humbert) < mp.mpf(10) ** -25
+        print("   with its cusp (1; 1, 0, 0) at infinity of the upper half-space, the chamber is Y >= 0 (wall e3), X >= Y (e2 - e3), X + Y <= 1 (-(1; 1, 1, 1))")
+        print("   and (X - 1)^2 + Y^2 + r^2 >= 2 (e1 - e2). Its volume, the integral of dX dY / (2 r^2) over the triangle (numerical quadrature), is")
+        print(f"   {mp.nstr(vol, 12)} = Catalan / 12; four times it is {mp.nstr(4 * vol, 12)} = |d|^(3/2) zeta_Q(i)(2) / (4 pi^2), Humbert's volume of PSL(2, Z[i])\\H^3")
+    print("   left-moving: a current, (h, hbar) = (1, 0), is a vector of norm 2 orthogonal to the point, a free fermion, (1/2, 0), one of norm 1;")
+    print("   right-moving: a current, (0, 1), or a free fermion, (0, 1/2), has h = 0, so lies along n: v = +-n, with N = 2 or N = 1")
+    # One sample point per face is enough. O+(3,1; Z) is the reflection group [3, 4, 4], whose diagram has no symmetry, so
+    # the stabiliser of a point n of the closed chamber is the parabolic subgroup W_S generated by the reflections in the
+    # walls S through n. A vector r of norm 2 or 1 orthogonal to n gives a reflection s_r in O+(3,1; Z) that fixes n, so s_r
+    # is in W_S and r is a root, long or short, of the root system of S; conversely those roots are orthogonal to n. So the
+    # left-moving currents and free fermions are the same at every point of an open face. Right-moving ones need N <= 2,
+    # and in the chamber N >= (x + y + z)^2 - x^2 - y^2 - z^2 = 2 (xy + yz + zx): only (1; 0, 0, 0) and (2; 1, 1, 0) qualify.
+    # The box |v_i| <= 6 holds every v with h + hbar <= 1: Cauchy-Schwarz for the majorant v . v + 2 (v . n)^2 / N = 2 (h + hbar)
+    # gives |v_i|^2 <= 2 (h + hbar) (2 t^2 / N - 1).
+    cands = sorted((v for v in itertools.product(range(0, 9), repeat=4) if all(dot(v, r) >= 0 for r in SIMPLE.values()) and math.gcd(*v) == 1),
+                   key=lambda v: (F(v[0] ** 2, -norm(v)) if norm(v) < 0 else 10 ** 6, v))
+    assert {v for v in cands if 0 < -norm(v) <= 2} == {(1, 0, 0, 0), (2, 1, 1, 0)}
+    table = {}
+    for size in (3, 2, 1, 0):
+        for S in itertools.combinations(SIMPLE, size):
+            pts = [v for v in cands if norm(v) < 0 and {nm for nm, r in SIMPLE.items() if dot(v, r) == 0} == set(S)]
+            if not pts:
+                nul = [v for v in cands if norm(v) == 0 and {nm for nm, r in SIMPLE.items() if dot(v, r) == 0} == set(S)]
+                print(f"   walls {', '.join(S):34s} the cusp {nul[0]}"); continue
+            n = pts[0]; N = -norm(n); assert 2 * (2 * F(n[0] ** 2, N) - 1) < 49             # so the box holds every v with h + hbar <= 1
+            cur = [v for v in NORM2 if dot(v, n) == 0]; fer = [v for v in NORM1 if dot(v, n) == 0]
+            rcur = [v for v in NORMM2 if weights(v, n) == (0, 1)]; rfer = [v for v in NORMM1 if weights(v, n) == (0, F(1, 2))]
+            rk = sp.Matrix([list(r) for r in cur]).rank() if cur else 0
+            left = " + ".join(([root_type(cur)] if cur else []) + ([{1: "u(1)", 2: "2 u(1)", 3: "3 u(1)"}[3 - rk]] if rk < 3 else []))
+            table[S] = (n, root_type(cur), len(fer), len(rcur), len(rfer))
+            kind = {3: "vertex", 2: "edge", 1: "wall", 0: "interior"}[size]
+            print(f"   walls {', '.join(S) or '(none)':34s} {kind:8s} sample point {str(n):13s} N = {N:3d}  currents {len(cur):2d}: {root_type(cur):13s}"
+                  f" free fermions {len(fer) // 2}   right-moving: currents {len(rcur)}, free fermions {len(rfer) // 2}   symmetry: left {left}, right {'A1' if rcur else 'u(1)'}")
+    v = {S: t for S, t in table.items() if len(S) == 3}
+    assert sorted(t[1] for t in v.values()) == ["A1 + A1 + A1", "A2 + A1", "A3"]
+    (kv,) = [t for t in v.values() if t[1] == "A2 + A1"]; assert kv[0] == K and kv[2:] == (0, 0, 0)
+    assert all("A2" not in t[1] or t[0][1] == t[0][2] == t[0][3] for t in table.values())
+    assert {t[0]: t[3:] for t in table.values() if any(t[3:])} == {(1, 0, 0, 0): (0, 2), (2, 1, 1, 0): (2, 0)}
+    print("   A2 + A1 occurs at one point of the orbifold, the vertex K = (3; 1, 1, 1): su(3)_1 + su(2)_1 on the left, u(1) on the right, no free fermion")
+    print("   A2 occurs on the edge x = y = z that joins the vertex (1; 0, 0, 0), with A3 = so(6), to K")
+    print("   right-moving: su(2)_1 at (2; 1, 1, 0) (N = 2, the vectors +-n), a free complex fermion at (1; 0, 0, 0) (N = 1), and u(1) at every other point")
+    sc = {"A3": "SU(4)", "A1 + A1 + A1": "SU(2)^3", "A2 + A1": "SU(3) x SU(2)"}
+    for n, name in (((1, 0, 0, 0), " = SO(6) x U(1)"), ((2, 1, 1, 0), ""), (K, " = S(U(2) x U(3))")):
+        cur = [v for v in NORM2 if dot(v, n) == 0]; N = -norm(n)
+        # simple roots: a basis of the root lattice, by taking roots positive for a generic functional and indecomposable
+        f = lambda r: 1000 * r[0] + 100 * r[1] + 10 * r[2] + r[3]
+        pos = [r for r in cur if f(r) > 0]; simp = [r for r in pos if not any(add(a, b) == r for a in pos for b in pos)]
+        snf = smith_normal_form(sp.Matrix([list(r) for r in simp] + [list(n)]), domain=sp.ZZ)
+        glue = " x ".join(f"Z{abs(snf[i, i])}" for i in range(4) if abs(snf[i, i]) != 1)
+        rgt = "SU(2)" if any(weights(v, n) == (0, 1) for v in NORMM2) else "U(1)"
+        inside = all(dot(e, n) % N == 0 for e in ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))      # only when N = 1
+        quot = glue if " x " not in glue else f"({glue})"
+        print(f"   at {n}: Z^{{3,1}} / (left roots + Z n) = {glue}: the symmetry group is ({sc[root_type(cur)]} x {rgt}) / {quot}{name}, {rgt} right-moving"
+              + (f"; every v . n is a multiple of N = {N}, so the {glue} lies in {sc[root_type(cur)]}" if inside else ""))
+
+
+# ---- 2. the point K ---------------------------------------------------------------------------------------------------
+def rep_name(v):
+    a, b, c = dot(v, A1), dot(v, A2), dot(v, AW)
+    orb = {v}
+    for _ in range(4): orb |= {tuple(int(x) for x in refl(w, r)) for w in orb for r in (A1, A2, AW)}
+    (dom,) = [w for w in orb if dot(w, A1) >= 0 and dot(w, A2) >= 0 and dot(w, AW) >= 0]
+    col = {(0, 0): "1", (1, 0): "3", (0, 1): "3bar"}.get((dot(dom, A1), dot(dom, A2)), "?"); iso = {0: "1", 1: "2"}.get(dot(dom, AW), "?")
+    return f"({col}, {iso})", len(orb)
+
+
+def at_K():
+    print("2. the point K: Z^{3,1} contains A2 + A1 + <-6> = (colour roots) + (weak root) + Z K with index 6")
+    who = {}
+    for name, vs in FIELDS.items():
+        for v in vs: who[v] = name.split(" =")[0]; who[NEG(v)] = "conj " + name.split(" =")[0]
+    small = [v for v in itertools.product(range(-4, 5), repeat=4)]; ground = {}
+    for v in small:
+        k = dot(v, K); h, hb = weights(v, K); assert hb == F(k * k, 12)
+        hmin = (F(1, 3) if k % 3 else 0) + (F(1, 4) if k % 2 else 0)        # lowest weights of level-one su(3) and su(2) in the class of k
+        d = h - hmin; assert d >= 0 and d.denominator == 1, (v, h, hmin)
+        if d == 0: ground.setdefault(k, []).append(v)
+    print("   for every v in a box: hbar = 3 Y^2, and h = (lowest weight of level-one su(3) + su(2) in the class 6Y mod 6) + a non-negative integer")
+    print("   the operators with the lowest h in their class (the minuscule representations), by hypercharge:")
+    print("      6Y   representation  number  norm     h    hbar  dimension  spin   field")
+    for k in range(0, 8):
+        vs = ground[k]; nm, size = rep_name(vs[0]); assert size == len(vs); h, hb = weights(vs[0], K)
+        fld = who.get(vs[0], "the identity operator" if k == 0 else "not in a generation")
+        print(f"      {k:+d}   {nm:14s} {size:4d}    {norm(vs[0]):+d}   {str(h):>5s}  {str(hb):>5s}  {str(h + hb):>6s}    {str(h - hb):>4s}   {fld}")
+    print("   6Y mod 3 is triality and 6Y mod 2 is isospin parity: the quotient by Z6. The parity of the norm, the statistics of the operator, is 6Y mod 2")
+    return ground
+
+
+# ---- 3. the partition sum ---------------------------------------------------------------------------------------------
+def partition():
+    tau = complex(0.13, 0.9); q = lambda x: cmath.exp(2j * math.pi * tau * x); qb = lambda x: cmath.exp(-2j * math.pi * tau.conjugate() * x)
+    R = 13; lhs = 0
+    for v in itertools.product(range(-R, R + 1), repeat=4):
+        k = dot(v, K); hb = k * k / 12; h = norm(v) / 2 + hb
+        if h + hb < 40: lhs += q(h) * qb(hb)
+    def th_A2(c): return sum(q((m + 2 * c / 3) ** 2 - (m + 2 * c / 3) * (n + c / 3) + (n + c / 3) ** 2) for m in range(-30, 31) for n in range(-30, 31))
+    def th_A1(c): return sum(q((j + c / 2) ** 2) for j in range(-40, 41))
+    def th_6(k): return sum(qb((6 * j + k) ** 2 / 12) for j in range(-40, 41))
+    rhs = sum(th_A2(k % 3) * th_A1(k % 2) * th_6(k) for k in range(6))
+    free = sum(q(j * j / 2) for j in range(-40, 41)) ** 3 * sum(qb(j * j / 2) for j in range(-40, 41))
+    lhs0 = sum(q((v[1] ** 2 + v[2] ** 2 + v[3] ** 2) / 2) * qb(v[0] ** 2 / 2) for v in itertools.product(range(-R, R + 1), repeat=4))
+    print(f"3. the partition sum at tau = {tau}: sum over the lattice of q^h conj(q)^hbar")
+    print(f"   at K:             {lhs:.12f}")
+    print(f"   sum over k mod 6 of theta_A2,k theta_A1,k conj theta_6,k:  {rhs:.12f}   difference {abs(lhs - rhs):.1e}")
+    print(f"   at (1; 0, 0, 0):  {lhs0:.12f}  = theta_3^3 conj theta_3 = {free:.12f}: three left-moving and one right-moving free complex fermions")
+    assert abs(lhs - rhs) < 1e-9 and abs(lhs0 - free) < 1e-9
+
+
+# ---- 4. characteristic vectors -------------------------------------------------------------------------------------------
+def perp_basis(n):
+    """A basis of the integer vectors orthogonal to the primitive vector n, by unimodular column operations on v -> v . n."""
+    a = [-n[0], n[1], n[2], n[3]]; U = [[int(i == j) for j in range(4)] for i in range(4)]       # v . n = a . v; keep a = a_0 U
+    while sum(1 for x in a if x) > 1:
+        p = min((i for i in range(4) if a[i]), key=lambda i: abs(a[i]))
+        for i in range(4):
+            if i != p and a[i]:
+                q = a[i] // a[p]; a[i] -= q * a[p]
+                for row in U: row[i] -= q * row[p]
+    (p,) = [i for i in range(4) if a[i]]; assert abs(a[p]) == 1
+    return [tuple(U[r][i] for r in range(4)) for i in range(4) if i != p]
+
+
+def characteristic():
+    print("4. characteristic vectors: n with v . v = v . n mod 2 for all v, that is, all four coordinates odd")
+    for n in itertools.product(range(0, 8), repeat=4):
+        if math.gcd(*n) != 1 or norm(n) >= 0 or not all(dot(n, r) >= 0 for r in SIMPLE.values()) or n[0] > 7: continue
+        B = perp_basis(n); assert all(dot(b, n) == 0 for b in B) and sp.Matrix([[dot(a, b) for b in B] for a in B]).det() == -norm(n)
+        even = all(norm(b) % 2 == 0 for b in B); char = all(c % 2 for c in n)                   # a lattice is even when a basis is
+        assert even == char, n
+    chars = sorted((-norm(n), n) for n in itertools.product(range(0, 12), repeat=4)
+                   if all(c % 2 for c in n) and norm(n) < 0 and all(dot(n, r) >= 0 for r in SIMPLE.values()) and math.gcd(*n) == 1)
+    print("   for every primitive timelike n in the chamber with t <= 7: the lattice orthogonal to n (an integer basis, of discriminant N) is even")
+    print("   exactly when n is characteristic")
+    print("   the characteristic ones, by N = -n . n (always 6 mod 8):", ", ".join(f"{n} N = {N}" for N, n in chars[:6]))
+    assert chars[0] == (6, K) and all(N % 8 == 6 for N, _ in chars)
+    print("   K is the shortest: the integral point of smallest N whose purely left-moving operators (v . n = 0) all have integer spin; its currents are A2 + A1")
+    # selection: a bosonic point (n characteristic) with a current algebra of full rank 3
+    print("   selection: the lattice orthogonal to a primitive timelike n is positive definite of rank 3 and discriminant N. If its roots have rank 3")
+    print("   they form A3, A2 + A1 or A1 + A1 + A1, of discriminants 4, 6, 8, and the root lattice has discriminant N times the square of its index")
+    print("   in it. A bosonic point has N = 6 mod 8, so N = 6, index 1, roots A2 + A1: the lattice orthogonal to n is the root lattice of SU(3) x SU(2)")
+    tested = 0
+    for n in itertools.product(range(0, 16), repeat=4):
+        if math.gcd(*n) != 1 or norm(n) >= 0 or not all(dot(n, r) >= 0 for r in SIMPLE.values()): continue
+        N = -norm(n); R = math.isqrt(2 * n[0] ** 2 // N) + 1
+        cur = [v for v in itertools.product(range(-R, R + 1), repeat=3) if (n[1] * v[0] + n[2] * v[1] + n[3] * v[2]) % n[0] == 0]
+        cur = [(t,) + v for v in cur for t in [(n[1] * v[0] + n[2] * v[1] + n[3] * v[2]) // n[0]] if v[0] ** 2 + v[1] ** 2 + v[2] ** 2 - t * t == 2]
+        rk = sp.Matrix([list(r) for r in cur]).rank() if cur else 0; tested += 1
+        if rk == 3:
+            char = all(c % 2 for c in n)
+            print(f"      full rank at {n}: N = {N}, {root_type(cur)}, {'bosonic' if char else 'with free fermions' if any(norm(v) == 1 and dot(v, n) == 0 for v in NORM1) else 'odd'}")
+            assert (n, root_type(cur)) in [((1, 0, 0, 0), "A3"), ((2, 1, 1, 0), "A1 + A1 + A1"), (K, "A2 + A1")] and char == (n == K)
+    print(f"   checked on all {tested} primitive timelike n in the chamber with coordinates below 16: full rank occurs only at the three vertices,")
+    print("   and only K is bosonic. So su(3) + su(2) is the largest current algebra (in 1 + 1 dimensions, not a gauge algebra) of any bosonic")
+    print("   point, and it occurs at one point of the orbifold")
+
+
+# ---- 5. anomalies as moments ----------------------------------------------------------------------------------------------
+def moments():
+    print("5. anomalies as moments of the set of weights")
+    def m1(vs): return tuple(sum(v[i] for v in vs) for i in range(4))
+    def m3(vs): return {(i, j, k): sum(v[i] * v[j] * v[k] for v in vs) for i in range(4) for j in range(i, 4) for k in range(j, 4)}
+    allv = [v for vs in FIELDS.values() for v in vs]; four = [v for name, vs in FIELDS.items() if not name.startswith("e^c") for v in vs]
+    assert len(allv) == 15 and len(four) == 14
+    assert m1(allv) == (0, 0, 0, 0) and not any(m3(allv).values())
+    print("   the fifteen weights: first moment (sum of v) = 0 and third moment (sum of v (x) v (x) v, all twenty components) = 0")
+    print("   these are the perturbative anomalies: the first moment the mixed gauge-gravitational one, the third every gauge anomaly of the")
+    print("   maximal torus, hence of the group")
+    nd = sum(1 for v in allv if dot(v, AW) % 2) // 2; assert nd == 4                    # weights with odd isospin label, two per doublet
+    print(f"   the global SU(2) anomaly is not a moment; it cancels because the number of doublets, {nd}, is even")
+    assert m1(four) == K and m3(four) == m3([K])
+    print(f"   the fourteen weights of Q, u^c, d^c, L: first moment {m1(four)} = K, third moment = K (x) K (x) K exactly")
+    print("   so one more weight w cancels both exactly when w = -K = (-3; -1, -1, -1): the weight of e^c, with 6Y = 6")
+    # the fourteen as classes of rational curves: norm = 2 - |6Y| with |6Y| <= 4
+    rat = [v for v in itertools.product(range(-4, 5), repeat=4) if 1 <= abs(dot(v, K)) <= 4 and norm(v) == 2 - abs(dot(v, K))]
+    assert set(rat) == set(four) | {NEG(v) for v in four}
+    print("   the fourteen and their conjugates are exactly the vectors with norm = 2 - |6Y| and |6Y| <= 4: on the sextic del Pezzo surface,")
+    print("   (intersection form -b, canonical class K): rational curves C have C.C + C.K = -2, degree -K.C = 6Y; the fourteen are the classes of")
+    print("   the 6 lines (Q), 3 pencils of conics (d^c), 2 nets of twisted cubics (conj L) and 3 families of rational quartics (conj u^c),")
+    print("   and e^c = -K is the anticanonical class, of degree 6 and genus 1")
+    five = [v for v in itertools.product(range(-5, 6), repeat=4) if dot(v, K) == 5 and norm(v) == -3]
+    print(f"   the next class, |6Y| = 5 and norm -3: {len(five)} vectors, {rep_name(five[0])[0]} with Y = 5/6: the charges of the X boson of SU(5), not of a fermion")
+
+
+# ---- 6. the series ------------------------------------------------------------------------------------------------------
+def bk(v, w): return sum(a * b for a, b in zip(v[1:], w[1:])) - v[0] * w[0]           # the form of Z^{k,1}, v = (t; x_1, ..., x_k)
+
+
+def tuples(k, s1, s2, lo=None):
+    """Integer k-tuples in non-increasing order with sum s1 and sum of squares s2."""
+    if k == 0:
+        if s1 == 0 and s2 == 0: yield ()
+        return
+    top = math.isqrt(s2) if lo is None else min(lo, math.isqrt(s2))
+    for x in range(top, -math.isqrt(s2) - 1, -1):
+        r1, r2 = s1 - x, s2 - x * x
+        if r2 < 0 or r1 * r1 > (k - 1) * r2 or r1 > (k - 1) * x: continue
+        for rest in tuples(k - 1, r1, r2, x): yield (x,) + rest
+
+
+def vectors(k, nrm, q):
+    """All v in Z^{k,1} with v . v = nrm and v . K_k = q: sum x = q + 3 t and sum x^2 = nrm + t^2, so (q + 3 t)^2 <= k (nrm + t^2)
+    by Cauchy-Schwarz; this quadratic condition on t holds on an interval around -3 q / (9 - k), inside -40 < t < 40."""
+    assert all((q + 3 * t) ** 2 > k * (nrm + t * t) for t in (-40, 40)) and 3 * abs(q) < 40 * (9 - k)
+    return [(t,) + tuple(p) for t in range(-40, 41) if (q + 3 * t) ** 2 <= k * (nrm + t * t)
+            for x in tuples(k, q + 3 * t, nrm + t * t) for p in multiset_permutations(list(x))]
+
+
+def simple_roots(roots):
+    """The roots positive for a generic functional that are not sums of two positive roots: a basis of the root lattice."""
+    f = lambda r: sum(c * 1000 ** (len(r) - i) for i, c in enumerate(r))
+    pos = {r for r in roots if f(r) > 0}
+    return sorted(r for r in pos if not any(tuple(a - b for a, b in zip(r, s)) in pos for s in pos))
+
+
+def dynkin(simple):
+    """The type of a simply laced system from its simple roots: A_m for a chain, D_m or E_m by the arms at the branch node."""
+    n = len(simple); adj = {i: [j for j in range(n) if j != i and bk(simple[i], simple[j])] for i in range(n)}
+    assert all(bk(s, s) == 2 for s in simple) and all(bk(simple[i], simple[j]) == -1 for i in range(n) for j in adj[i])
+    seen, names = set(), []
+    for i in range(n):
+        if i in seen: continue
+        comp, stack = {i}, [i]
+        while stack:
+            for j in adj[stack.pop()]:
+                if j not in comp: comp.add(j); stack.append(j)
+        seen |= comp; br = [u for u in comp if len(adj[u]) == 3]
+        assert sum(len(adj[u]) for u in comp) == 2 * (len(comp) - 1) and len(br) <= 1 and all(len(adj[u]) <= 3 for u in comp)
+        if not br: names.append(f"A{len(comp)}"); continue
+        arms = []
+        for j in adj[br[0]]:
+            length, prev, cur = 1, br[0], j
+            while [x for x in adj[cur] if x != prev]: prev, cur = cur, [x for x in adj[cur] if x != prev][0]; length += 1
+            arms.append(length)
+        names.append({(1, 1): "D", (1, 2): "E"}[tuple(sorted(arms)[:2])] + str(len(comp)))
+    return " + ".join(sorted(names, key=lambda s: (-int(s[1:]), s)))
+
+
+def weyl_orbit(v, simple):
+    orb, new = {v}, [v]
+    while new:
+        new = [w for w in {tuple(a - bk(u, r) * b for a, b in zip(u, r)) for u in new for r in simple} if w not in orb]; orb |= set(new)
+    return orb
+
+
+def quotients(simple, line, n):
+    """The compact connected groups with Lie algebra g + u(1), g with these simple roots, whose simply connected group G_sc has
+    cyclic centre of order n. Each is (G_sc x U(1)) / Z_d, Z_d generated by (z^(n/d), exp(2 pi i a / d)) with d | n and a mod d,
+    where z is the central element on which the line takes the value exp(2 pi i / n): a finite central subgroup meets U(1)
+    trivially once U(1) is divided by the intersection, so it is the graph of a homomorphism on a subgroup of the centre. q -> -q
+    takes a to -a and the automorphisms of g act on the centre by +-1, so a is taken up to sign. In the basis of fundamental
+    weights (lam . lam' from the inverse Cartan matrix) the character lattice is {(lam, q) : [lam] + a q = 0 mod d}, [lam] the
+    class in P / Q = Z_n with [line] = 1, of index d in P + Z. An invariant form with roots of norm 2 is lam . lam' + kappa q q',
+    of determinant kappa d^2 / n there, so unimodular means kappa = +-n / d^2. Returns the number of pairs (d, a), and the
+    (d, a, kappa, signature, parity) for which that form is integral, checked on a basis (Hermite normal form)."""
+    r = len(simple); C = sp.Matrix([[bk(a, b) for b in simple] for a in simple]); Ci = C.inv()
+    gen = [bk(line, s) for s in simple]                                               # the Dynkin labels of the line
+    order = [t for t in range(1, n + 1) if all(x.is_integer for x in sp.Matrix([gen]) * Ci * t)][0]
+    assert C.det() == n and Ci.is_positive_definite and order == n
+    pairs, out = 0, []
+    for d in [d for d in range(1, n + 1) if n % d == 0]:
+        for a in range(d // 2 + 1):
+            pairs += 1
+            X = [list(C.row(i)) + [0] for i in range(r)] + [[0] * r + [d]] + \
+                [[c * g for g in gen] + [q] for c in range(n) for q in range(d) if (c + a * q) % d == 0]
+            B = hermite_normal_form(sp.Matrix(X).T); assert B.shape == (r + 1, r + 1) and abs(B.det()) == d
+            for kappa in (-F(n, d * d), F(n, d * d)):
+                gram = B.T * sp.diag(Ci, sp.Rational(kappa.numerator, kappa.denominator)) * B
+                if all(x.is_integer for x in gram):
+                    assert abs(gram.det()) == 1
+                    out.append((d, a, kappa, (r + (kappa > 0), int(kappa < 0)), "even" if all(gram[i, i] % 2 == 0 for i in range(r + 1)) else "odd"))
+    return pairs, out, gen, Ci
+
+
+def series():
+    print("6. the series Z^{k,1} with K_k = (3; 1, ..., 1), K_k . K_k = k - 9: the roots orthogonal to K_k and their type (from the simple roots of a")
+    print("   generic functional), the glue group Z^{k,1} / (roots + Z K_k) (Smith normal form), and the vectors of norm 1 with v . K_k = 1 (unit charge)")
+    print("      k   roots  type      glue   charge 1: vectors, one Weyl orbit, norm orthogonal to K_k   the group (character lattice Z^{k,1}, these roots)")
+    sc = {"A2 + A1": "SU(3) x SU(2)", "A4": "SU(5)", "D5": "Spin(10)", "E6": "E6", "E7": "E7", "E8": "E8"}
+    rep = {6: "(3, 2)", 10: "10", 16: "16", 27: "27", 56: "56"}             # minuscule representations: their weights are one orbit
+    want = {3: (8, "A2 + A1", 6), 4: (20, "A4", 10), 5: (40, "D5", 16), 6: (72, "E6", 27), 7: (126, "E7", 56), 8: (240, "E8", 240)}
+    quot = {}
+    for k in range(3, 9):
+        Kk = (3,) + (1,) * k
+        roots = vectors(k, 2, 0); lines = vectors(k, 1, 1); simp = simple_roots(roots); typ = dynkin(simp)
+        snf = smith_normal_form(sp.Matrix([list(r) for r in simp] + [list(Kk)]), domain=sp.ZZ)
+        inv = [abs(snf[i, i]) for i in range(k + 1) if abs(snf[i, i]) != 1]; glue = " x ".join(f"Z{d}" for d in inv) or "1"
+        orb = weyl_orbit(lines[0], simp); pn = 1 - F(1, bk(Kk, Kk))                    # v . v - (v . K_k)^2 / K_k . K_k for a line
+        assert (len(roots), typ, len(lines)) == want[k] and inv == ([9 - k] if k < 8 else []) and orb == set(lines)
+        grp = (f"({sc[typ]} x U(1)) / {glue} with the {rep[len(orb)]} at unit charge" if inv else f"{sc[typ]} x U(1)") + \
+            {3: " = S(U(2) x U(3)), the Standard Model group", 4: ": the double cover of U(5)"}.get(k, "")
+        print(f"      {k}   {len(roots):3d}    {typ:8s}  {glue:5s}  {len(lines):3d}   {str(orb == set(lines)):5s}   {str(pn):4s}       {grp}")
+        quot[k] = quotients(simp, lines[0], 9 - k); gen, Ci = sp.Matrix([quot[k][2]]), quot[k][3]
+        # v -> (Dynkin labels, v . K_k) maps Z^{k,1} isometrically, for kappa = -1/(9 - k), into the characters of (d, a) = (9 - k, -1):
+        # both lattices are unimodular, so it is onto, and this group is (9 - k, 1) after q -> -q
+        lam = lambda v: sp.Matrix([[bk(v, s) for s in simp]])
+        basis = [tuple(int(i == j) for j in range(k + 1)) for i in range(k + 1)]
+        assert all(all(x.is_integer for x in (lam(v) - bk(v, Kk) * gen) * Ci) for v in basis)
+        assert all(bk(u, v) == (lam(u) * Ci * lam(v).T)[0] - sp.Rational(bk(u, Kk) * bk(v, Kk), 9 - k) for u in basis for v in basis)
+        if k == 3: assert set(lines) == set(FIELDS["Q = (3, 2), Y = 1/6"])
+        if k == 4:
+            C = sp.Matrix([[bk(a, b) for b in simp] for a in simp]); fw = sorted({F(int(x.p), int(x.q)) for x in (C.inv()[i, i] for i in range(k))})
+            q5 = [q for q in range(5) if (F(4, 5) - F(q * q, 5)) % 1 == 0]           # charges mod 5 at which the class of the 5 can occur
+            assert fw == [F(4, 5), F(6, 5)] and [w for w in fw if (w - pn) % 1 == 0] == [F(6, 5)] and q5 == [2, 3]
+    print("   so each group is self-dual: Z^{k,1} is unimodular and its roots have norm 2. At k = 3 the lines are the weights of Q.")
+    print("   k = 4: a vector of charge q has a part orthogonal to K_4 of norm v . v + q^2 / 5, equal mod 1 to the norm of the fundamental weight of its")
+    print(f"   class: {fw[0]} for the 5, 5bar and {fw[1]} for the 10, 10bar. So the 10 has unit charge and the 5 occurs only at charges +-2 mod 5: the group is not U(5),")
+    c = sp.symbols("c"); dU = sp.expand((sp.eye(5) + c * sp.ones(5, 5)).det())
+    cs = [s for e in (1, -1) for s in sp.solve(sp.Eq(dU, e), c) if s.is_integer]; assert dU == 5 * c + 1 and cs == [0]
+    print(f"   which has the 5 at unit charge. The invariant forms of U(5) on its weight lattice Z^5 with roots e_i - e_j of norm 2 are I + c J, of")
+    print(f"   determinant {dU}, integral and unimodular only for c = {cs[0]}: the positive-definite Z^5")
+    print("   the compact connected groups with Lie algebra g + u(1), g the roots above, one for each pair (d, a): (G_sc x U(1)) / Z_d, d | n = 9 - k,")
+    print("   Z_d generated by (z^(n/d), exp(2 pi i a / d)), z the central element on which the lines take exp(2 pi i / n), a mod d up to sign (the")
+    print("   argument is in quotients()); characters (lam, q) with [lam] + a q = 0 mod d. The invariant form with roots of norm 2,")
+    print("   lam . lam' + kappa q q', is unimodular only for kappa = +-n / d^2; the pairs (d, a) for which it is also integral (exact, on a basis):")
+    print("      k   groups   self-dual: (d, a), kappa, signature, parity")
+    for k, (pairs, out, gen, Ci) in quot.items():
+        print(f"      {k}   {pairs:5d}    " + ";  ".join(f"({d}, {a}), {kap}, {sig}, {par}" for d, a, kap, sig, par in out))
+    ours = {k: ((9 - k, 1) if k < 8 else (1, 0)) for k in quot}                     # [line] + a = 0 mod n: the group of the table above
+    assert [p for p, _, _, _ in quot.values()] == [9, 4, 6, 3, 3, 1]
+    assert all((ours[k][0], ours[k][1], -F(1, 9 - k), (k, 1), "odd") in quot[k][1] for k in quot)
+    other = {k: sorted({(d, a) for d, a, _, _, _ in quot[k][1]} - {ours[k]}) for k in quot}
+    assert other == {3: [], 4: [(5, 2)], 5: [(2, 0)], 6: [], 7: [], 8: []}
+    # k = 4, (5, 2): the class at unit charge is -2 = 3 mod 5, whose weights have norm 4/5 mod 2, those of the 5: U(5) (q -> -q aside).
+    # k = 5, (2, 0): Z_2 is the subgroup of order 2 of the centre, the kernel of the vector representation (the class 2, norm 1 mod 2),
+    # and q is free: SO(10) x U(1)
+    g4, C4 = quot[4][2], quot[4][3]; g5, C5 = quot[5][2], quot[5][3]
+    assert ((sp.Matrix([g4]) * 3) * C4 * (sp.Matrix([g4]) * 3).T)[0] % 2 == sp.Rational(4, 5)
+    assert ((sp.Matrix([g5]) * 2) * C5 * (sp.Matrix([g5]) * 2).T)[0] % 2 == 1
+    assert [(kap, sig) for d, a, kap, sig, par in quot[7][1] if kap > 0] == [(F(1, 2), (8, 0))] and quot[7][1][-1][4] == "even"
+    z5 = [v for v in itertools.product((-1, 0, 1), repeat=5) if sum(x * x for x in v) == 2]; assert len(z5) == 40 and sum(1 for v in z5 if sum(v) == 0) == 20
+    print(f"   (d, a) = (n, 1) (for k = 8, (1, 0)), with kappa = -1/n, is the group of the table above: v -> (Dynkin labels, v . K_k) maps Z^{{k,1}}")
+    print(f"   onto its characters. So that group is the only self-dual group with its Lie algebra for k = 3, 6, 7, 8 (for k = 7 and 8 with a second,")
+    print(f"   positive-definite form: even unimodular of rank 8, E8, and E8 + <1>). It is not for k = 4, where (5, 2) is U(5) (the class of the 5 at")
+    print(f"   unit charge), on Z^5 (roots the {sum(1 for v in z5 if sum(v) == 0)} vectors of norm 2 and sum 0), nor for k = 5, where (2, 0) is SO(10) x U(1), on Z^5 + <+-1>")
+    print(f"   (roots the {len(z5)} vectors of norm 2 of Z^5; for the sign - that lattice is again Z^{{5,1}}, with other roots)")
+    Mg = sp.Matrix([[dot(a, b) for b in ((1, 0, 0, 0), (0, 1, 1, 1))] for a in ((1, 0, 0, 0), (0, 1, 1, 1))])
+    # the colour-blind plane: (a, b) = a (1; 0, 0, 0) + b (0; 1, 1, 1), Gram diag(-1, 3), 6Y = 3 (b - a), weak root (1, 1)
+    plane = [(a, b) for a in range(-9, 10) for b in range(-9, 10)]
+    gr = lambda u: -u[0] ** 2 + 3 * u[1] ** 2; y6 = lambda u: 3 * (u[1] - u[0])
+    neutral2 = [u for u in plane if gr(u) == 2 and y6(u) == 0]
+    # the nu = 2/3 edge (Kane-Fisher-Polchinski): electron lattice Z^2 with K = diag(1, -3), charge t . L with t = (1, 1) (Wen's convention)
+    kfp = [(l1, l2) for l1 in range(-9, 10) for l2 in range(-9, 10)]
+    iso = lambda u: (-u[0], u[1])                                             # (a, b) -> L = (-a, b): an isometry onto (Z^2, -K)
+    assert all(gr(u) == -(iso(u)[0] ** 2 - 3 * iso(u)[1] ** 2) and y6(u) == 3 * (iso(u)[0] + iso(u)[1]) for u in plane)
+    assert sorted(neutral2) == [(-1, -1), (1, 1)]
+    print(f"   the colour-blind plane, spanned by (1; 0, 0, 0) and (0; 1, 1, 1), has Gram matrix {Mg.tolist()}; (a, b) -> (-a, b) carries it, with 2Y,")
+    print("   onto the electron lattice of the quantum Hall edge at filling 2/3 with the form negated (Gram -K, K = diag(1, -3)) and its electric charge; the weak root")
+    print("   (1; 1, 1, 1) is the only neutral vector of norm 2, the tunnelling current of that edge (a match of lattices only)")
+
+
+if __name__ == "__main__":
+    faces(); at_K(); partition(); characteristic(); moments(); series()
