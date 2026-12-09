@@ -84,47 +84,53 @@ def show(f):
     return "  ".join(f"({NAME3.get((p, q), f'[{p},{q}]')},{d})_{y}" for p, q, d, y in sorted(f, key=lambda t: (-dim3(t[0], t[1]) * t[2], t)))
 
 
+def mass_forms(content, ys):
+    """The linear forms whose vanishing allows a mass term: y_i for a real field, y_i + y_j for a field and a field of
+    the conjugate type (two copies of a self-conjugate type included). A charge vector is chiral iff none vanishes."""
+    out = []
+    for i, (p, q, d) in enumerate(content):
+        if p == q and d % 2 == 1: out.append(ys[i])
+        for j, (p2, q2, d2) in enumerate(content):
+            if j > i and (p2, q2, d2) == (q, p, d): out.append(ys[i] + ys[j])
+    return out
+
+
 def exact(content):
-    """Without a box: solve the three linear conditions, factor the cubic on their solution space over Q, and test the
-    generic point of every component for a mass term. Returns (number of free charges, factor degrees, chiral components)."""
+    """Without a box. Solve the three linear conditions; if a mass form vanishes identically on their solution space,
+    every solution has a mass term. Otherwise factor the cubic over Q: a linear factor is a component, chiral at its
+    generic point iff no mass form vanishes identically on it (chirality is an open condition, so nothing chiral can
+    hide in a non-chiral component). Returns (free charges, kind, chiral components as (equation, excluded loci))."""
     import sympy as sp
-    k = len(content); ys = sp.symbols(f"y0:{k}"); dims = [tdim(t) for t in content]
+    k = len(content); ys = sp.symbols(f"y0:{k}"); dims = [tdim(t) for t in content]; forms = mass_forms(content, ys)
     rows = [[I3(p, q) * d for p, q, d in content], [I2(d) * dim3(p, q) for p, q, d in content], dims]
-    R, piv = Matrix(rows).rref(); free = [j for j in range(k) if j not in piv]
-    sub = {ys[j]: -sum(R[i, c] * ys[c] for c in free) for i, j in enumerate(piv)}
+    R, piv = Matrix(rows).rref(); free = [ys[j] for j in range(k) if j not in piv]
+    sub = {ys[j]: -sum(R[i, c] * ys[c] for c in range(k) if c not in piv) for i, j in enumerate(piv)}
+    uncharged = massless([t + (0,) for t in content])                      # the theory with every charge zero
+    if not free: return 0, "no free charge", [], uncharged
+    on_space = [sp.expand(m.subs(sub)) for m in forms]
+    if any(m == 0 for m in on_space): return len(free), "mass term forced by the linear conditions", [], uncharged
     cubic = sp.expand(sum(d * ys[i] ** 3 for i, d in enumerate(dims)).subs(sub))
-    def generic_chiral(extra):                                   # extra: one more linear equation, or None
-        sol = dict(sub); fr = list(free)
-        if extra is not None:
-            lead = next(v for v in [ys[c] for c in fr] if extra.coeff(v) != 0); val = sp.solve(extra, lead)[0]
-            sol = {key: sp.expand(e.subs(lead, val)) for key, e in sol.items()}; sol[lead] = val; fr = [c for c in fr if ys[c] != lead]
-        if not fr: return None
-        pt = {ys[c]: sp.Integer(7 + 13 * n * n + 5 * n) for n, c in enumerate(fr)}                 # a generic rational point
-        vals = [sp.nsimplify((sol.get(ys[i], ys[i])).subs(pt)) for i in range(k)]
-        vals = [sp.nsimplify(v.subs(pt)) if getattr(v, "free_symbols", None) else v for v in vals]
-        f = [t + (v,) for t, v in zip(content, vals)]
-        return f if massless(f) and any(v != 0 for v in vals) else None
-    if not free: return 0, [], []
-    if generic_chiral(None) is None: return len(free), ["forced"], []          # the linear conditions alone force a mass term
-    if cubic == 0: return len(free), ["0"], [("all", generic_chiral(None))]
-    fl = sp.factor_list(cubic, *[ys[c] for c in free])[1]; degs = [sp.Poly(f, *[ys[c] for c in free]).total_degree() for f, _ in fl]
-    comps = [(str(f), generic_chiral(f)) for (f, _), dg in zip(fl, degs) if dg == 1]
-    return len(free), degs, [c for c in comps if c[1]]
+    if cubic == 0: return len(free), "cubic vanishes identically", [("the whole linear space", [str(sp.factor(m)) for m in on_space])], uncharged
+    fl = sp.factor_list(cubic, *free)[1]; degs = [sp.Poly(f, *free).total_degree() for f, _ in fl]
+    if any(dg > 1 for dg in degs): return len(free), f"cubic does not split (degrees {degs})", [], uncharged
+    comps = []
+    for f, _ in fl:
+        lead = next(v for v in free if f.coeff(v) != 0); val = sp.solve(f, lead)[0]
+        on_comp = [sp.expand(m.subs(lead, val)) for m in on_space]
+        if all(m != 0 for m in on_comp): comps.append((str(f) + " = 0", sorted({str(sp.factor(m)) for m in on_comp})))
+    return len(free), "cubic splits into linear factors", comps, uncharged
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "exact":
-        cs = contents(); bad = 0; print(f"{len(cs)} contents with N <= {Nmax}: the cubic anomaly on the solutions of the three linear conditions")
-        tally = {"no free charge": 0, "mass term forced by the linear conditions": 0, "cubic vanishes identically": 0, "cubic splits into linear factors": 0}
-        for c in cs:
-            nf, degs, comps = exact(c); N = sum(tdim(t) for t in c)
-            key = ("no free charge" if nf == 0 else "mass term forced by the linear conditions" if degs == ["forced"] else
-                   "cubic vanishes identically" if degs == ["0"] else "cubic splits into linear factors" if all(dg == 1 for dg in degs) else None)
-            if key: tally[key] += 1
-            if key is None: bad += 1; print(f"   N = {N}: NOT a product of linear factors (degrees {degs}):", "  ".join(f"({NAME3.get((p, q), (p, q))},{d})" for p, q, d in c))
-            for name, f in comps: print(f"   N = {N}: chiral component {name} = 0 of", "  ".join(f"({NAME3.get((p, q), (p, q))},{d})" for p, q, d in c), "| generic member:", [str(x[3]) for x in f])
-        print("   " + "; ".join(f"{v} contents: {kd}" for kd, v in tally.items()))
-        print(f"contents left with a cubic that does not split into linear factors: {bad}"); sys.exit()
+        cs = contents(); tally = {}; print(f"{len(cs)} contents with N <= {Nmax}: the cubic anomaly on the solutions of the three linear conditions")
+        name = lambda c: "  ".join(f"({NAME3.get((p, q), (p, q))},{d})" for p, q, d in c)
+        for c in sorted(cs, key=lambda c: sum(tdim(t) for t in c)):
+            nf, kind, comps, uncharged = exact(c); N = sum(tdim(t) for t in c); tally[kind] = tally.get(kind, 0) + 1
+            if uncharged: print(f"   N = {N}: chiral with every charge zero: {name(c)}")
+            for eq, excl in comps: print(f"   N = {N}: chiral component {eq} of {name(c)}; a mass term appears only where one of {excl} vanishes")
+            if kind.startswith("cubic does not split"): print(f"   N = {N}: {kind}: {name(c)}")
+        print("   " + "; ".join(f"{v} contents: {kd}" for kd, v in tally.items())); sys.exit()
     cs = contents(); print(f"{len(cs)} non-abelian contents with N <= {Nmax} pass SU(3)^3 and Witten, with colour and isospin both present")
     sols = {}
     for c in cs:

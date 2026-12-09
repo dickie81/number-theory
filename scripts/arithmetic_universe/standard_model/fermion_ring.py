@@ -66,7 +66,9 @@ Yh = np.array([g[i:i + L + 1] for i in range(n - L)]); U, s, Vh = np.linalg.svd(
 for Mo in (24, 32):
     V = Vh[:Mo].conj().T; z = np.linalg.eigvals(np.linalg.pinv(V[:-1]) @ V[1:]); ex = np.log(z.astype(complex)) / dt
     amps = np.linalg.lstsq(np.exp(np.outer(taus - taus[0], ex)), g, rcond=None)[0]
-    print(f"matrix pencil, order {Mo}:   frequency   nearest zero   decay rate   |amplitude|")
-    for x, am in sorted(zip(ex, amps), key=lambda q: q[0].imag):
-        if x.imag > 0.5: print(f"   {x.imag:10.4f}   {min(zs, key=lambda q: abs(q - x.imag)):10.4f}   {1.5 - x.real:8.3f}   {abs(am):.1e}")
+    rows = [(x, am) for x, am in sorted(zip(ex, amps), key=lambda q: q[0].imag) if x.imag > 0.5]
+    print(f"matrix pencil, order {Mo}: {len(rows)} frequencies.   k   frequency   k-th zero   difference   decay rate   |amplitude|")
+    for k, (x, am) in enumerate(rows):          # the k-th frequency against the k-th zero, so that a skipped zero shows
+        zk = zs[k] if k < len(zs) else float("nan")
+        print(f"   {k + 1:2d}   {x.imag:10.4f}   {zk:10.4f}   {x.imag - zk:+9.1e}   {1.5 - x.real:8.4f}   {abs(am):.1e}")
 print(f"total {time.time() - t0:.0f}s")

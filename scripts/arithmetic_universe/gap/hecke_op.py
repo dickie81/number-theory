@@ -69,12 +69,13 @@ def eigenvalues(mode, primes, orbits):
 def stats(path, first=None, tol=1e-3):
     """The registered statistics of a saved run (rows: mu, Re pi, Im pi, c, spread)."""
     from scipy import stats as st
-    d = np.load(path); ok = d[:, 4] < tol; mu, re, im, c = d[ok, 0], d[ok, 1], d[ok, 2], d[ok, 3]; n = len(c); nrm = np.round(re ** 2 + im ** 2)
+    d = np.load(path) if path.endswith(".npy") else np.loadtxt(path)[:, [0, 1, 2, 4, 5]]          # photon_hecke.txt: mu Re Im norm c spread
+    ok = d[:, 4] < tol; mu, re, im, c = d[ok, 0], d[ok, 1], d[ok, 2], d[ok, 3]; n = len(c); nrm = np.round(re ** 2 + im ** 2)
     print(f"{n} of {len(d)} eigenvalues pass the filter (six estimates within {tol:g}); median spread {np.median(d[:, 4]):.1e}, largest kept {d[ok, 4].max():.1e}")
     print(f"1. Ramanujan: max |c| = {np.abs(c).max():.4f}  (bound 2);  the rejected ones have max |c| = {np.abs(d[~ok, 3]).max() if (~ok).any() else 0:.4f}")
     m2 = np.mean(c ** 2); se = np.std(c ** 2, ddof=1) / np.sqrt(n)
-    print(f"2. <c^2> = {m2:.4f} +- {se:.4f}:  {(m2 - 1) / se:+.1f} sigma from 1 (semicircle),  {(m2 - 4 / 3) / se:+.1f} from 4/3 (uniform);"
-          f"   <c^4> = {np.mean(c ** 4):.3f} +- {np.std(c ** 4, ddof=1) / np.sqrt(n):.3f} (semicircle 2),  <c> = {np.mean(c):+.4f} +- {np.std(c, ddof=1) / np.sqrt(n):.4f}")
+    print(f"2. <c^2> = {m2:.4f} +- {se:.4f}:  {(m2 - 1) / se:+.1f} sigma from 1 (semicircle, and CM type too),  {(m2 - 4 / 3) / se:+.1f} from 4/3 (uniform);"
+          f"   <c^4> = {np.mean(c ** 4):.3f} +- {np.std(c ** 4, ddof=1) / np.sqrt(n):.3f} (semicircle 2, CM type 3),  <c> = {np.mean(c):+.4f} +- {np.std(c, ddof=1) / np.sqrt(n):.4f}")
     F = lambda x: np.clip(x * np.sqrt(np.clip(4 - x * x, 0, None)) / (2 * np.pi) + 2 / np.pi * np.arcsin(np.clip(x / 2, 0, 1)), 0, 1)
     ks = st.kstest(np.abs(c), F); ku = st.kstest(np.abs(c), lambda x: np.clip(x / 2, 0, 1)); ka = st.kstest(np.abs(c), lambda x: 2 / np.pi * np.arcsin(np.clip(x / 2, 0, 1)))
     print(f"3. Kolmogorov-Smirnov of |c|: semicircle D = {ks.statistic:.4f}, p = {ks.pvalue:.3f};   uniform D = {ku.statistic:.4f}, p = {ku.pvalue:.1e};   arcsine p = {ka.pvalue:.1e}")
@@ -85,6 +86,19 @@ def stats(path, first=None, tol=1e-3):
         f = np.load(first); fd = {(round(m, 5), a, b): v for m, a, b, v in f}
         df = [abs(v - fd[(round(m, 5), a, b)]) for m, a, b, v in zip(mu, re, im, c) if (round(m, 5), a, b) in fd]
         print(f"5. against the first run (norm <= 200): {len(df)} common values, largest difference {max(df):.1e}")
+    # prime-race sums: (sum over N(pi) <= X of t log N) / sqrt X, averaged uniformly in log X over [30, max norm].
+    # Expected: -1 - <X^(-1/6)> = about -1.4 for t = c^2 - 1 (Sym^2 is orthogonal); -1 for t = c(pi) c(conj pi) over
+    # split p (the Asai L-function is orthogonal); 1 - 2r for t = c, r the order of vanishing at the centre.
+    grid = np.exp(np.linspace(np.log(30), np.log(nrm.max()), 300)); lg = np.log(nrm)
+    print("prime-race sums by mode:   mu        c^2 - 1      c        c(pi) c(conj pi)      rotation parity")
+    for m in np.unique(mu):
+        q = mu == m; N_, c_, lg_ = nrm[q], c[q], lg[q]
+        s2 = np.mean([np.sum(((c_ ** 2 - 1) * lg_)[N_ <= X]) / np.sqrt(X) for X in grid])
+        s1 = np.mean([np.sum((c_ * lg_)[N_ <= X]) / np.sqrt(X) for X in grid])
+        pm = [(a_, b_, v, dd[(mm, a_, -b_)]) for (mm, a_, b_), v in dd.items() if mm == m and b_ > 0 and (mm, a_, -b_) in dd]
+        sp_ = np.mean([sum(v * w * np.log(a_ * a_ + b_ * b_) for a_, b_, v, w in pm if a_ * a_ + b_ * b_ <= X) / np.sqrt(X) for X in grid])
+        par = "even" if round(float(m), 5) in (9.20351, 11.42472, 12.21505) else "odd (c defined up to sign)"
+        print(f"   {m:9.5f}   {s2:+.2f}       {s1:+.2f}        {sp_:+.2f}              {par}")
     print("by norm:   range        n    <c^2> +- se")
     for lo, hi in ((1, 200), (200, 1000), (1000, 2500), (2500, 5000)):
         q = (nrm > lo) & (nrm <= hi)

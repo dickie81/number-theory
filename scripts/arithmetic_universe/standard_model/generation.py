@@ -74,7 +74,11 @@ T3 = lambda s: Fr(int("up" in s) - int("down" in s), 2)
 sT, sQ = sum(T3(s) ** 2 for s in left), sum(Q(s) ** 2 for s in left)
 print(f"\nsum T3^2 = {sT}, sum Q^2 = {sQ} over the 16 left-handed fields:  sin^2 theta_W at unification = {sT / sQ}")
 print("   Q = T3 + Y/6 on every state:", all(Q(s) == T3(s) + Fr(Y(s), 6) for s in states))
-alpha, alpha_s, measured = 1 / 127.95, 0.1180, 0.23122                      # at the Z mass (PDG values, from memory)
+# Inputs at the Z mass, MS-bar scheme, Particle Data Group 2026: 1/alpha = 127.930(8), alpha_s = 0.1180(9),
+# sin^2 theta_W = 0.23122(6). The beta coefficients are those of the PDG review "Grand Unified Theories".
+# The one-loop supersymmetric value lands within 0.1% of the measurement; the PDG calls that "to some extent accidental":
+# with two loops and thresholds the agreement is at the percent level.
+alpha, alpha_s, measured = 1 / 127.930, 0.1180, 0.23122
 for name, b in (("Standard Model particles", (Fr(41, 10), Fr(-19, 6), Fr(-7))), ("with superpartners", (Fr(33, 5), Fr(1), Fr(-3)))):
     Bc = float((b[0] - b[1]) / (b[1] - b[2])); s2 = (0.6 + Bc * alpha / alpha_s) / (1.6 + Bc)
     print(f"   run to the Z mass, {name}: {s2:.4f}   (measured {measured}; difference {100 * (s2 / measured - 1):+.1f}%)")

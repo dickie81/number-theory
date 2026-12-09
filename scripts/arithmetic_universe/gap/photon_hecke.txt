@@ -1,5 +1,7 @@
 # Hecke eigenvalues c(pi) of the six Picard photon modes at the 669 Gaussian primes of norm <= 5000 with -pi/4 < arg pi <= pi/4,
-# from gap/hecke_op.py (the Hecke operator applied to the mode at two base points; spread = largest deviation among six estimates).
+# from gap/hecke_op.py (the Hecke operator applied to the mode at two base points; spread = largest deviation among the six
+# estimates of this one run, so an internal agreement; a reviewer's recomputation of 1020 values at other base points agrees to 2e-5).
+# For the three modes that are odd under the rotation z -> iz (8.64120, 9.85656, 11.77958) the sign of c depends on the generator pi.
 # mu  Re(pi)  Im(pi)  norm  c  spread
 8.64120 1 1 2 +1.590486 3e-06
 8.64120 2 -1 5 -0.142589 3e-06

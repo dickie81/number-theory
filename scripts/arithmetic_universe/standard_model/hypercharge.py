@@ -31,7 +31,7 @@ def search(B=60):
                 elif u == (N - 1) * q and e == 2 * N * q: fam["swapped"] += 1
                 else: fam["other"] += 1
         print(f"N = {N}: {sum(fam.values())} solutions with |q|, |u| <= {B}: {fam}; gravitational anomaly nonzero in {bad_grav}")
-    s2 = mp.sqrt(2); mp.mp.dps = 40
+    mp.mp.dps = 40; s2 = mp.sqrt(2)
     print("irrational charges: (18 + 17 sqrt2)^3 + (18 - 17 sqrt2)^3 - 42^3 =", mp.nstr((18 + 17 * s2) ** 3 + (18 - 17 * s2) ** 3 - 42 ** 3, 5),
           "; gravitational anomaly of (6, -6 + 17 sqrt2, -6 - 17 sqrt2, -18, 42) = 42 - 36 = 6")
     q = Fr(1, 6); print("N = 3, q = 1/6: (u, d, l, e) =", (-4 * q, 2 * q, -3 * q, 6 * q))

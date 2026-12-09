@@ -37,7 +37,7 @@ The channel rings only if |μ_K| divides 2h, where μ_K is the group of units of
 | `zomega.py` | ℤ[ω], h = 3 | rings | weight-7 level-3 CM form |
 | `photon_m2.py` | ℚ(√−2), h = 1 | rings (units ±1 only) | η(z)²η(2z)η(4z)η(8z)² (weight 3, level 8) |
 
-**Scope note.** The Lean RH/GRH archive covers RH and Dirichlet L-functions only. The scalar channels are covered by it; every helicity ≥ 1 channel needs GRH for Hecke characters.
+**Scope note.** The Lean RH/GRH archive covers RH and Dirichlet L-functions only. The scalar channels are covered by it; every channel of helicity ≥ ½ needs GRH for Hecke characters, the fermion channels of the section "What is a particle here?" included.
 
 ## The photon gap (`gap/`)
 
@@ -304,7 +304,7 @@ L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cus
 - **Why the mode is PGL-odd.** The twisted form's central character has infinity type (z/|z|)².
 - **Its L-function** is, by the standard identity, the Rankin–Selberg product L(1849.2.a.g × 1849.2.a.b, s). Its central value vanishes for the same geometric reason as every photon's.
 - **Consistency with known results.**
-  - There is no elliptic curve with good reduction everywhere over a class-number-one imaginary quadratic field (Stroeker). So massless light here cannot be an elliptic curve, and it is not.
+  - There is no elliptic curve with good reduction everywhere over an imaginary quadratic field of class number prime to 6 (Stroeker, Pacific J. Math. 108 (1983), Theorem 1.9, which rests on a theorem of Setzer). So massless light here cannot be an elliptic curve, and it is not.
   - d = 43 is not among Rahm–Şengün's fields with genuine level-one classes, and this mode is a twist of base change.
   - LMFDB lists no level-one trivial-character Bianchi newform over ℚ(√−43), consistent with the empty PGL census.
 
@@ -336,7 +336,42 @@ L(½) is the Wilson line of an even photon from the cusp 0 to ∞. The other cus
 - PGL-odd, so the PGL universe is gapped;
 - the twisted base change BC(g) ⊗ ψ_K of a non-CM rank-1 newform on Γ₀(d²) with inner twist by χ₋d.
 
-The number of photons equals half the dimension of g's orbit: 1 for 1849.2.a.g (dimension 2) and 2 for 4489.2.a.e (dimension 4). These counts, 1 and 2, agree with my recollection of the cuspidal cohomology dimensions in Finis–Grunewald–Tirao, which I have not re-checked.
+The number of photons equals half the dimension of g's orbit: 1 for 1849.2.a.g (dimension 2) and 2 for 4489.2.a.e (dimension 4). These counts, 1 and 2, agree with LMFDB's level-one weight-2 dimensions for the two fields, and with the dimension of the lift subspace given by Finis, Grunewald and Tirao (Experiment. Math. 19 (2010), Theorem 4.17, as a reviewer evaluated it). An earlier version of this file cited their tables from memory; they computed ten smaller fields, not these.
+
+### ℚ(√−163): six massless photons, one number field (`zero_mode/field163.py`)
+
+**Pre-registered** in `zero_mode/prereg_163.md`, before the run returned: exactly six zero modes; all odd under z → −z; six distinct Hecke eigenvalues at the prime above 41; and, as a guess, a single Galois orbit.
+
+**The run** (`zero_cm.py 163 17 0.105 0.125`; 5,800 modes, five minutes).
+- **Six zero modes.** The six smallest singular values at μ = 0 are 1.9·10⁻⁵ to 2.7·10⁻⁵, and the next is 0.54.
+- **All six are odd under z → −z**, so the PGL universe of ℚ(√−163) is gapped, like the other eight.
+- **All six are Hecke eigenforms.** c(π)² − c(π²) = 1 at the primes resolved, and the eigenvalues at conjugate primes agree.
+- **Integrality.** With a(p) = c(π)·√p·ε(π) as for d = 43 and 67, the sum of the six a(p) is 0, −7, −14, −5, 15, −28 at p = 41, 43, 47, 53, 61, 71, each within 10⁻³ of the integer. At the twelve inert primes up to 37 the sum of the six values of a(p)² is an integer to 4·10⁻³.
+
+**One Galois orbit.**
+- **No sub-orbit.** No proper subset of the six has a near-integer sum at every split prime.
+- **The characteristic polynomials.** At p = 41, 43 and 47 the six values round to the roots of
+  - x⁶ − 122x⁴ + 244x³ + 3697x² − 14385x + 12329,
+  - x⁶ + 7x⁵ − 95x⁴ − 165x³ + 2746x² − 5707x + 2851,
+  - x⁶ + 14x⁵ − 30x⁴ − 858x³ − 2239x² + 33x + 441.
+
+  Their discriminants are 14,613,673, a prime, times squares, and the three square cofactors have no common factor. So the three polynomials define one field, of discriminant 14,613,673. At 53, 61 and 71 the eigenvalues are less accurate and the rounding does not reproduce this.
+- **The field.** LMFDB lists one sextic field of that discriminant, 6.6.14613673.1: totally real, Galois group S₆, class number 1, defined by x⁶ − 2x⁵ − 8x⁴ + 13x³ + 18x² − 15x − 14. With θ a root of it,
+  - a(41) = 15 + 5θ − 14θ² − 7θ³ + 2θ⁴ + θ⁵,
+  - a(43) = −3 − 11θ + 5θ² + 8θ³ − θ⁴ − θ⁵,
+  - a(47) = 9 − 19θ − 16θ² + 19θ³ + 3θ⁴ − 3θ⁵.
+- **Six photons, six embeddings.** Putting the six real roots of that polynomial for θ gives, one root for each photon, all three eigenvalues of that photon, to 2·10⁻⁴.
+
+**A second set-up agrees** (`zero_cm.py 163 18 0.10 0.12`: a larger cutoff and other matching heights, seven minutes; output in `zero_mode/zero163_b.txt`).
+- The same six zero modes: singular values 1.1·10⁻⁵ to 1.8·10⁻⁵, the next 0.54. The same traces, the same three polynomials, the same three expressions in θ.
+- **A fourth prime.** This run also resolves p = 71: the polynomial rounds to x⁶ + 28x⁵ + 201x⁴ − 360x³ − 6181x² − 4564x + 59, the squarefree part of its discriminant is again 14,613,673, and a(71) = 11 + 26θ − 14θ² − 16θ³ + 2θ⁴ + 2θ⁵. One labelling of the six roots now reproduces all six photons at four primes, to 2·10⁻⁴.
+- **A near-integer that means nothing.** At p = 43 two of the six exact roots sum to −4.99991. The Galois group S₆ moves that pair to every other pair, so the sum is not rational, and at the other three primes the same two photons sum to nothing near an integer.
+
+**Reading.** The massless photons of this universe are the six real places of one number field, and S₆ permutes them. The pattern over the one-cusp universes is now: one photon with rational charges at d = 43, two conjugate over ℚ(√5) at d = 67, six conjugate over an S₆ sextic at d = 163.
+
+**Caveats.**
+- The eigenvalues are good to about four digits. The identification rests on the integrality checks, on the common prime in three discriminants, and on the three expressions in θ, whose coefficients are at most 19.
+- By the dictionary of the two sections above, each photon is the twisted base change of a newform of level 163² = 26,569 with an inner twist. That level is beyond LMFDB's tables of modular forms, so the eigenvalues themselves have no external check. The field does.
 
 ## Is light chaotic? Level statistics (`gap/levels.py`)
 
@@ -407,7 +442,8 @@ For light the trace formula weights each closed geodesic by its holonomy, so the
 **Volume.** Prasad's formula, with every local factor trivial, gives
 
   vol = ζ(m)/2^(m−1) · ∏_{i<m} |B₂ᵢ|/(4i), with m = (n + 1)/2 = 109.
-- It reproduces exactly the known 9-dimensional value ζ(5)/22,295,347,200 (the Coxeter simplex [3^{6,2,1}]).
+- This closed form is Emery's (J. reine angew. Math. 690 (2014), Corollary 2), who derives it from Prasad's formula.
+- It reproduces exactly the known 9-dimensional value ζ(5)/22,295,347,200 (the Coxeter simplex [3^{6,2,1}]; Johnson, Kellerhals, Ratcliffe and Tschantz, 1999).
 - For n = 17 it gives ζ(9)·691·3617/(2³⁹·3¹⁰·5⁴·7²·11·13·17).
 - For n = 217 it gives 10^10347.9. The volume shrinks up to dimension 17 and then grows superexponentially.
 
@@ -483,7 +519,7 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
   | largest \|D\| | 163 | 427 | 907 | 1555 | 2683 | 3763 | 5923 | 6307 |
 
   These agree with Watkins's lists (Math. Comp. 73 (2004), from memory), which are proved complete. ℚ(√−217) is one of 131 universes with eight cusps.
-- **Number of massless photons, one-cusp universes.** In the PSL universes the zero-mode counts are 0 for d = 1, 2, 3, 7, 11, 19, then 1, 2 and 6 for d = 43, 67 and 163. The first two are the census above, and 6 is LMFDB's SL₂ level-one dimension. All three equal Rohlfs's lower bound φ(d)/24 − 3/4, which counts lifts (Rohlfs 1985, from memory). If the bound is quoted correctly, none of these photons is genuine. "One cusp and exactly one massless photon" therefore describes a single universe, ℚ(√−43). All nine PGL universes are gapped.
+- **Number of massless photons, one-cusp universes.** In the PSL universes the zero-mode counts are 0 for d = 1, 2, 3, 7, 11, 19, then 1, 2 and 6 for d = 43, 67 and 163. All three are computed above; 6 is also LMFDB's SL₂ level-one dimension. All three equal the dimension of the lift subspace (Finis–Grunewald–Tirao, Theorem 4.17), so none of these photons is genuine. Here that dimension coincides with Rohlfs's lower bound φ(d)/24 − 1/4 − h/2 (Math. Z. 188 (1985), Theorem 4.2), which is a bound and not a count of lifts. Rahm and Şengün's computations (LMS J. Comput. Math. 16 (2013), Table 5) list no genuine class over these three fields. "One cusp and exactly one massless photon" therefore describes a single universe, ℚ(√−43). All nine PGL universes are gapped.
 - **PGL-invariant massless light comes in mirror pairs.** LMFDB's level-one GL₂ dimensions are 0 for 317 fields and even for the other 183. These are the 500 fields fetched before the captcha, with |D| ≤ 2468; they are not a complete range. My explanation, not checked against the literature: a form equal to its own mirror image would be a base change from ℚ, and the level and character conditions force it to be a twist of a weight-2 form of level one, which does not exist. For odd class number this means the PGL universe never has exactly one massless photon. ℚ(√−223), with dimension 2, is the first genuine pair in the literature (Rahm–Şengün, from memory).
 
 **What the 7 December 2026 claims would add.** Alpöge's archive of that date gives statements only. Nothing in it is proved.
@@ -545,13 +581,14 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 | Theory near a singularity | Reflection group | Which of our forms | Ground state ε₁ | Higher states found |
 |---|---|---|---|---|
-| gravity, 3 + 1 | PGL(2, ℤ) on H² | odd Maass forms of SL(2, ℤ) | 9.53370 (Hartnoll–Yang; not computed here) | – |
+| gravity, 3 + 1 | PGL(2, ℤ) on H² | odd Maass forms of SL(2, ℤ) | **9.53369526** (`gap/billiard2d.py`; the value Hartnoll and Yang use) | 12.17300832, 14.35850952, 16.13807317, 16.64425920, 18.18091783 |
 | gravity, 4 + 1 | A₂⁺⁺, rotations PSL(2, ℤ[ω]) | t = − | **16.13724** | 19.35097, 21.93318, 22.65486, 23.27489, 24.50334 |
 | Einstein–Maxwell, 4 + 1 (bosonic minimal supergravity) | G₂⁺⁺ = [3, 3, 6] | (ρ, t) = (+, −) on ℤ[ω] | **22.65486** | none up to 26.2 |
 | Einstein–Maxwell–axion–dilaton, 3 + 1 | C₂⁺⁺ = [3, 4, 4] | (ρ, t) = (+, −) on ℤ[i] | **17.45132** | 20.70799, 22.96230, 23.88978, 25.72392 |
 
 - **Every billiard state is half of a mirror pair.** Each level in the table is doubly degenerate in the PSL universe: a Hecke eigenform f and its mirror image. The billiard state is f minus its mirror image. The lifts from ℚ are their own mirror images, so no lift is a billiard state.
 - **So the ground state of 4 + 1 gravity's wavefunction is the first Eisenstein form that does not come from ℚ.** Below it lie six forms, all lifts: 7.07200, 11.00811, 12.50010, 13.29316, 14.86360 and 15.00971.
+- **Two numbers that are not the same.** The fourth state of the 3 + 1 billiard, 16.13807, and the ground state of the 4 + 1 billiard, 16.13724, differ in the fourth decimal. Both are resolved to eight and five decimals, and I know of no relation between them.
 - **Second setups.** The three computed ground states, 24.50334 and 25.72392 were refined again with a larger cutoff. Every digit agrees, and both singular values of each pair are at most 4·10⁻⁹.
 
 **Checks against published tables.** A second literature pass found the tables after the scans were done.
@@ -562,14 +599,14 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 **Checks against the billiard paper's numbers.**
 - **Two eigenvalues from the paper.** It quotes a "Gaussian waveform at ε ≈ 25.7239" and an "Eisenstein waveform at ε ≈ 24.5033", each with an odd partner. Our solver finds mirror pairs at 25.72392 on ℤ[i], with ρ = +, and at 24.50334 on ℤ[ω], with ρ = −. I read these two numbers before running the solver there, so this is a check and not a prediction.
-- **The 3 + 1 states, lifted.** The first two odd Maass forms of SL(2, ℤ) have ε = 9.53369526 and 12.17300832 (Then, arXiv:0712.4322). Their base changes to ℚ(√−3) should sit at twice those values. The Eisenstein scan has forms with (ρ, t) = (+, +) at 19.06739 and 24.34602. Then's Picard table has the same two numbers.
+- **The 3 + 1 states, lifted.** The first two odd Maass forms of SL(2, ℤ) have ε = 9.53369526 and 12.17300832 (Then, arXiv:0712.4322, Table 1; LMFDB Maass forms 1.1 and 1.2; computed here by `gap/billiard2d.py`). Their base changes to ℚ(√−3) should sit at twice those values. The Eisenstein scan has forms with (ρ, t) = (+, +) at 19.06739 and 24.34602. Then's Picard table has the same two numbers.
 - **The Bessel routine.** The scans above r = 13 needed a new one, because the old trapezoid rule cancels to e^(−πr/2). The new one integrates the Bessel equation inwards and agrees with mpmath to 2·10⁻¹¹ up to r = 28. The old one is off by 10⁻⁷ at r = 13 and 2·10⁻³ at r = 20. With the new routine the smallest singular value at a level drops from 10⁻⁶ to 10⁻⁹.
 
 **What the literature does and does not say.** A literature pass read these sources; quotation marks are theirs.
 - **The groups.** Feingold–Kleinschmidt–Nicolai (J. Algebra 322 (2009)): "W⁺(A₂⁺⁺) ≅ PSL₂(E)", and the even Weyl groups of C₂⁺⁺ and G₂⁺⁺ are PSL₂ of the Gaussian and Eisenstein integers extended by 2. For 3 + 1 gravity "the Weyl group of AE₃ is PGL₂(ℤ)" (Damour–Henneaux–Julia–Nicolai, Phys. Lett. B 509 (2001)). Pure gravity gives a finite-volume billiard only up to 9 + 1 dimensions.
 - **The quantum states.** Kleinschmidt–Koehn–Nicolai (Phys. Rev. D 80 (2009)) and Perry (arXiv:2106.03715): the wavefunction is an odd Maass form, and it tends to zero at the singularity.
 - **Primes.** Hartnoll–Yang (JHEP 07 (2025) 281) and De Clerck–Hartnoll–Yang (JHEP 11 (2025) 160): in a basis of dilatations the wavefunction is an L-function on its critical line, and that L-function is the partition function of a gas of oscillators labelled by the primes of ℤ, ℤ[i] or ℤ[ω].
-- **Eleven dimensions.** The billiard of 11-dimensional supergravity is the Weyl chamber of E₁₀ in H⁹ (Damour–Henneaux, Phys. Rev. Lett. 86 (2001)). The Weyl group of E₁₀ is the reflection group of II₉,₁, so this is the 9-dimensional pure-ζ universe of the section "A 217-dimensional universe", of volume ζ(5)/22,295,347,200. That last identification is mine, from Vinberg's and Conway's description of II₉,₁ (from memory).
+- **Eleven dimensions.** The billiard of 11-dimensional supergravity is the Weyl chamber of E₁₀ in H⁹ (Damour–Henneaux, Phys. Rev. Lett. 86 (2001)). The Weyl group of E₁₀ is the reflection group of II₉,₁, so this is the 9-dimensional pure-ζ universe of the section "A 217-dimensional universe", of volume ζ(5)/22,295,347,200. PO(II₉,₁) is that Coxeter group itself, with index 1 (Conway, J. Algebra 80 (1983); Emery, J. reine angew. Math. 690 (2014), Sec. 3, and Corollary 2 for the volume). A reviewer checked this in Emery's paper and Borcherds's thesis; Vinberg's and Conway's papers were not read.
 - **A correction to my own summary.** The two rotating universes of this file are the tables of three theories, none of them the one we live in. General relativity in 3 + 1 dimensions gives PGL(2, ℤ)\H², the universe of the integers.
 
 **The walls, checked** (`billiard.py cartan`). From the wall forms of Damour–Henneaux–Nicolai, in exact arithmetic: the Cartan matrix of gravity in 3 + 1 is that of A₁⁺⁺, of gravity in 4 + 1 a triangle with a tail (A₂⁺⁺), of Einstein–Maxwell in 4 + 1 a chain with a triple bond (G₂⁺⁺), and of 11-dimensional supergravity the E₁₀ diagram. The wall forms themselves are taken from that paper.
@@ -577,11 +614,16 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 **An estimate for eleven dimensions, not a computation** (`billiard.py threshold`).
 - **The first Fourier mode is the Weyl vector.** A billiard state is antisymmetric under the finite Weyl group of its cusp, so its Fourier modes are regular vectors, and the shortest regular vector is the Weyl vector ρ. With the inversion wall the unit sphere this gives |k|² = 2|ρ|²: 1, 5, 4 and 28/3 for the four billiards above, which is where the symmetry of each class puts its first non-zero coefficient.
 - **A rough floor.** The mode with wave vector k oscillates only below height ε/(2π|k|), and the chamber's lowest point is at height y₀. So a state needs ε above about x₀ = 2π|k|y₀. That is 5.44, 9.94, 10.26 and 15.67 for the four billiards. Their ground states, 9.53, 17.45, 16.14 and 22.65, are 1.45 to 1.76 times higher.
-- **E₁₀.** The cusp lattice is E₈, whose Weyl vector has norm 620, and y₀ = 1/√2. So x₀ = 156. The billiard of 11-dimensional supergravity has no state below ε of about 156, and by the ratios above its ground state would be near 230 to 280. That carries a ratio from two and three dimensions to nine, so it is a guess at the size. I know of no computation of it.
+- **E₁₀.** The cusp lattice is E₈, whose Weyl vector has norm 620, and y₀ = 1/√2. So x₀ = 156: below ε of about 156 the first Fourier mode of a state of 11-dimensional supergravity's billiard decays everywhere in the chamber. That is a heuristic floor and not a bound; the argument of Roelcke type that I can make rigorous gives only about 50. By the ratios above the ground state would be near 230 to 280. That carries a ratio from two and three dimensions to nine, so it is a guess at the size. I know of no computation of it.
 
 **What changes for this file.**
 - **The ring-down and the billiard are different sectors.** The Eisenstein series is even under every wall, so the billiard's spectrum is discrete and the zeros of ζ_K do not ring in it. The ring-down of the first sections lives in the even sector.
-- **A scalar field spoils it.** With a minimally coupled massless scalar the bounces stop after finitely many, and the approach to the singularity is no longer a billiard of finite volume (Belinskii–Khalatnikov, 1973; Andersson–Rendall, 2001; both from memory). The Standard Model has such a field, the Higgs. So even the 3 + 1 statement is about gravity without scalars, not about the Standard Model coupled to gravity.
+- **A scalar field spoils it.** With a minimally coupled massless scalar the oscillations are expected to stop after finitely many bounces, and the approach to the singularity is then no longer a billiard of finite volume.
+  - That is Belinskii and Khalatnikov's argument (Sov. Phys. JETP 36 (1973) 591), and it is heuristic.
+  - Andersson and Rendall (Commun. Math. Phys. 218 (2001) 479) prove that a family of analytic solutions with as many free functions as the general solution has no oscillations. They do not prove that the bounces stop in every solution.
+  - A Maxwell or Yang–Mills field does not bring the oscillations back unless it couples to the scalar with strength above √(2/3) (Damour, Henneaux, Rendall and Weaver, Ann. Henri Poincaré 3 (2002) 1049). The vector field that restores them in the 1973 paper is the Kaluza–Klein one, with coupling √6.
+  - A charged scalar's own gauge coupling does not bring them back either (Henneaux, JHEP 03 (2022) 062, a billiard analysis).
+  - The Standard Model has such a scalar, the Higgs, with no coupling of the kind that would restore the billiard. So even the 3 + 1 statement is about gravity without scalars, not about the Standard Model coupled to gravity.
 - **The universes are derived, in a limit.** A Bianchi orbifold was put in by hand at the start of this file. The billiard literature gets the same orbifolds from Einstein's equations near a singularity, as the space of shapes of the collapsing geometry. That is a statement about gravity near a singularity, conjectural in general, and not about space today.
 
 ## What is a particle here?
@@ -594,9 +636,9 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 **Three readings of the list.**
 1. **Charges.** One conserved quantum number per prime. Levels with different charges do not repel, which is the Poisson statistics measured above.
 2. **A gas of primes.** The mode's L-function is ∏_𝔭 (1 − c(𝔭)N𝔭^(−s) + N𝔭^(−2s))^(−1). Hartnoll and Yang read it as "the partition function of a gas of non-interacting charged oscillators labeled by prime numbers", of energy log N𝔭, at inverse temperature s, with chemical potential set by θ_𝔭. The older statements are Julia's and Spector's (1990): ζ(s) is the partition function of a gas with one boson of energy log p per prime, and for the gas with one fermion per prime the Möbius function is (−1)^F, so that 1/ζ(s) is that gas's index. The ring-down of this file is such a product. Its series ζ_K(w − 1)/ζ_K(w) is the bosonic gas of the prime ideals at w − 1, times the fermionic index at w. That is the "p" and the "−1" in a(p) = (1 + χ_D(p))(p − 1).
-3. **A geometric object.** For a massless photon the list is the list of Frobenius traces of an abelian variety: an elliptic curve at d = 259, a surface at d = 43, a fourfold at d = 67 (all checked above).
+3. **A geometric object.** For a massless photon the list is the list of Frobenius traces of an abelian variety: an elliptic curve at d = 259, a surface at d = 43, a fourfold at d = 67 (all checked above). The species of one such object are the embeddings of its Hecke field: at d = 163 the six massless photons are the six real embeddings of one sextic field.
 
-**Pre-registered test: a photon's charges are Sato–Tate distributed** (`gap/sato_tate.py`, committed before the run).
+**Pre-registered test: a photon's charges are Sato–Tate distributed** (`gap/sato_tate.py`; the predictions below were committed before the run, in 258bc14d, and the script with the results).
 - **The claim being tested.** If a photon mode is a species in the sense above, and is neither a lift nor of CM type, its charges c(𝔭) over the primes should be distributed like the trace of a random element of SU(2): the semicircle law on [−2, 2]. De Clerck, Hartnoll and Yang report this for scalar modes of the billiards. I know of no test for a vector field.
 - **Data.** The six Picard photon modes found above, μ = 8.64120, 9.20351, 9.85656, 11.42472, 11.77958, 12.21505. For each, c(π)/c(1) at every Gaussian prime π of norm at most 200 with −π/4 < arg π ≤ π/4, solved in two setups (R = 20 and R = 22). A prime is kept if the two setups agree to 10⁻³. The pooled sample should have about 270 values.
 - **Predictions.**
@@ -605,15 +647,17 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
   3. A Kolmogorov–Smirnov test of |c| against the semicircle law gives p > 0.05.
   4. Over the split primes, the correlation between c(π) and c(π̄) is within 2σ of zero: the two helicity partners carry independent charges.
 - **What counts as failure.** Any |c| > 2 beyond the setups' disagreement, or prediction 2 or 3 failing.
+- **Two errors in this registration, found afterwards** and corrected in the outcomes below. A form of CM type has c = 0 at half the primes and the arcsine law at the rest, so its second moment is 1, not 2: the second moment cannot separate it from Sato–Tate, and the fourth moment (2 against 3) can. And predictions 2 and 4 ignore a known finite-size bias.
 
 **Outcome of the first run: three of the four predictions missed, narrowly.** The sample is 272 eigenvalues (`gap/sato_tate.py`; 44 to 46 of the 46 primes pass the two-setup filter for each mode).
 1. **Ramanujan: passed.** The largest |c| is 1.9875.
 2. **Second moment: missed.** ⟨c²⟩ = 0.870 ± 0.057, which is 2.3σ below 1. It is 8σ from the uniform value and 20σ from the arcsine value.
 3. **Kolmogorov–Smirnov: missed.** D = 0.086, p = 0.033 against the semicircle. The uniform and arcsine laws are rejected outright.
 4. **Pair correlation: missed.** Over 122 pairs the correlation of c(π) with c(π̄) is −0.229 ± 0.091, which is 2.5σ from zero.
-- **Not a truncation artefact.** ⟨c²⟩ is 0.86, 0.76, 0.92 and 0.93 in four bins of the norm up to 200, so the deficit is not at the large primes. By mode it runs from 0.76 to 0.94.
-- **An explanation I tried and rejected.** A bias of Chebyshev type would pull ⟨c²⟩ down by about π(√X)/(2π(X)), which is 0.07 to 0.09 at X = 200, and would make the pair correlation negative. I tested that formula on exact data: 60 elliptic curves over ℚ without complex multiplication, all primes up to 200, 800 and 3200 (`gap/bias_check.py`). At X = 200 it predicts −0.087 and the curves give +0.019 ± 0.020. So the bias is not there at this size, and I do not use it.
-- **What is left.** Either three related fluctuations of a little over 2σ in a sample of 272, or a real departure. More data decides.
+- **Not a truncation artefact.** ⟨c²⟩ is 0.86, 0.76, 0.92 and 0.93 for norms in (1, 30], (30, 75], (75, 125] and (125, 200], so the deficit is not at the large primes. By mode it runs from 0.76 to 0.94.
+- **The explanation is a prime-race bias.** For a form of conductor 1 the explicit formula pulls ⟨c²⟩ below 1 by about [π(√X)/2 + π(∛X)/3]/π(X), and makes the mean of c(π)·c(π̄) over split primes negative by about π(√X)/(2·#split primes), because the symmetric square and the Asai L-functions are orthogonal (Rubinstein–Sarnak; Sarnak's letter to Mazur). At X = 200 these are 0.09 and 0.14. Against the corrected expectations nothing in the first run is off by more than 1σ.
+- **I first rejected this explanation, wrongly.** I tested the formula on 60 elliptic curves and found no bias at X = 200. Those curves have conductors larger than X, and the bias shows only once X is past the conductor. The reviewer's control uses the six rational level-one eigenforms, which have conductor 1 like the photon modes. It is now in `gap/bias_check.py`: ⟨c²⟩ − 1 = −0.128 ± 0.020 at X = 200 against the formula's −0.087, and −0.067 ± 0.018 for pairs of forms against −0.065.
+- **So the predictions were naive.** Predictions 2 and 4 failed as registered, because they ignored a known effect, and prediction 3 failed with them.
 
 **Follow-up, registered before the run** (`gap/hecke_op.py`).
 - **A second method.** Apply the Hecke operator to the computed mode: (T_π ω)(P) = Σ g*ω(P) over the N(π) + 1 cosets, which equals |π|·c(π)·ω(P). Each point gP is pulled back into the fundamental domain, where a short Fourier sum suffices, so large primes cost no more per coset than small ones. On the two modes tried, the 34 eigenvalues at primes of norm up to 60 agree with the first run to 6·10⁻⁶.
@@ -626,22 +670,28 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
   5. At the primes of norm at most 200 the new values agree with the first run's to 10⁻⁴.
 - **What counts as failure.** Prediction 2 or 3 failing again. With fifteen times the data that would mean the charges of these modes are not Sato–Tate distributed, or that the modes are not what I take them to be.
 
-**Outcome of the follow-up: Sato–Tate holds.** The sample is 4014 eigenvalues: all 669 primes for each of the six modes, every one with its six estimates within 9·10⁻⁵ (`gap/photon_hecke.txt`; statistics by `hecke_op.py stats`).
+**Outcome of the follow-up: consistent with Sato–Tate.** The sample is 4014 eigenvalues: all 669 primes for each of the six modes, every one with its six estimates within 9·10⁻⁵ (`gap/photon_hecke.txt`; statistics by `hecke_op.py stats gap/photon_hecke.txt`). A reviewer recomputed 1020 of them at other base points and found agreement to 2·10⁻⁵.
 1. **Ramanujan: passed.** The largest |c| is 1.9875.
-2. **Second moment: passed.** ⟨c²⟩ = 0.9845 ± 0.0156, which is 1.0σ below 1 and 22σ from the uniform value. The fourth moment is 1.94 ± 0.05, against 2 for the semicircle.
+2. **Second moment: passed.** ⟨c²⟩ = 0.9845 ± 0.0156, which is 1.0σ below 1 and 22σ from the uniform value. The fourth moment is 1.94 ± 0.05: the semicircle gives 2 and a form of CM type gives 3.
 3. **Kolmogorov–Smirnov: passed.** Against the semicircle D = 0.013 and p = 0.51. Against the uniform law p = 4·10⁻⁵⁸.
-4. **Pair correlation: passed.** Over 1974 pairs it is −0.038 ± 0.023, which is 1.7σ from zero. It is negative in each of the six modes, between −0.01 and −0.06, so a small negative correlation is not excluded.
+4. **Pair correlation: passed.** Over 1974 pairs it is −0.038 ± 0.023, which is 1.7σ from zero. It is negative in each of the six modes. The bias above predicts about −0.03 at this size.
 5. **Agreement with the first run: failed as worded.** Of the 272 common values the median difference is 3·10⁻⁶, but 27 differ by more than 10⁻⁴ and the largest difference is 1.3·10⁻³. All 27 are at norms above 100, where the first method is near its cutoff and its own filter allowed 10⁻³. The first run's statistics do not change: on the primes of norm at most 200 the new values give ⟨c²⟩ = 0.861 ± 0.056.
-- **So the first run's misses were the small primes.** By norm, ⟨c²⟩ is 0.86 ± 0.06 up to 200, 0.97 ± 0.04 from 200 to 1000, 1.00 ± 0.03 from 1000 to 2500 and 1.00 ± 0.02 from 2500 to 5000. The deficit at the 46 smallest primes is 2.5σ. I have no explanation for it and treat it as a fluctuation.
-- **What this establishes.** Each photon mode carries, at every prime, a charge that behaves like the trace of a random element of SU(2), and the two helicity partners of a mode carry charges that are independent or nearly so. To my knowledge this is the first such test for a vector field.
+- **The small primes carry the bias.** By norm, ⟨c²⟩ is 0.86 ± 0.06 up to 200, 0.97 ± 0.04 from 200 to 1000, 1.00 ± 0.03 from 1000 to 2500 and 1.00 ± 0.02 from 2500 to 5000. The bias formula gives 0.91 up to 200 and 0.98 over the whole range.
+- **The bias, measured directly.** Take the sum of (c² − 1)·log N over the primes of norm at most X, divide by √X, and average over X from 30 to 5000 on a logarithmic scale. The explicit formula gives about −1.4. The six modes give −1.47, −1.67, −1.38, −1.30, −1.47 and −1.24.
+- **The forced zero shows in the race.** The same sum with c in place of c² − 1 should be 1 − 2r, with r the order of vanishing of the mode's L-function at the centre. The three even modes give −0.99, −0.95 and −1.14, which is r = 1: the forced central zero of the section "The photon's L-function", seen in the Hecke eigenvalues alone. For the three odd modes the sign of c depends on the generator, and the sum means nothing.
+- **What it shows.** Over the primes, each mode's charges are consistent with the traces of random elements of SU(2), and not with a form of CM type. For the three odd modes this is up to the sign of the generator; the tested quantities |c|, c² and c(π)·c(π̄) do not depend on it. The two helicity partners of a mode are uncorrelated up to the expected bias. This is a non-rejection on 669 primes for each mode, not a proof.
+- **What is known.** For massless photons, which are Bianchi modular forms of weight 2, Sato–Tate is a theorem (Boxer, Calegari, Gee, Newton and Thorne, Forum Math. Pi 13 (2025)). For massive modes I know of no earlier numerical test; De Clerck, Hartnoll and Yang show histograms for two scalar forms.
 
 **Bosons live at level one. A fermion needs a prime in the level.**
-- **Why.** The matrix −1 lies in SL(2, O_K) and acts by −1 on every field of half-integer helicity. So a level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
-- **What it takes.** A level 𝔣 and a character χ of (O_K/𝔣)^× with χ(u) = u⁻¹ on the units. The cusp channel then rings with the L-function of a weight-2 form with complex multiplication, of level |D|·N𝔣.
+- **Why.** PSL(2, O_K) contains the half-turn S = [[0, −1], [1, 0]], and both lifts of S to SL(2, ℂ) square to −1. So the group has no lift to SL(2, ℂ), and the orbifold has no spin structure: a discrete subgroup of PSL(2, ℂ) lifts exactly when it has no element of order 2 (Culler, 1986). A level-one universe carries only integer spin: scalars, photons, gravitons. This is the helicity rule above at h = ½: |μ_K| never divides 1.
+- **A twist does not help the two rotating universes.** Over ℤ[i] and ℤ[ω] the matrix −1 is a product of commutators in SL(2, O_K), so no character is −1 on it. Over ℚ(√−7), where 2 splits, there is a character of order 4 with χ(−1) = −1, so twisted spinors exist at level one there; that twist has no cusp channel. Both are a reviewer's computations.
+- **What it takes for a spinor.** A subgroup of SL(2, O_K) that does not contain −1. Among congruence subgroups that forces a level. Every finite cover without elements of order 2 has spinors, non-congruence ones too.
+- **What it takes for a ringing fermion.** In addition, a spin structure that is trivial along a cusp. Otherwise the Dirac spectrum is discrete and no channel opens (Bär, J. Differential Geom. 54 (2000)): that is the case on every hyperbolic manifold with one cusp, the figure-eight knot complement included, which covers the Eisenstein orbifold with index 12. For the group Γ₁(𝔣) the condition is a character χ of (O_K/𝔣)^× with χ(u) = u⁻¹ on the units, so the units must inject into (O_K/𝔣)^×. The cusp channel then rings with the L-function of a weight-2 form with complex multiplication, of level |D|·N𝔣 when χ is primitive.
 - **The two rotating universes.** The smallest mirror-symmetric choices are 𝔣 = (3) over ℤ[ω] and 𝔣 = (1 + i)³ over ℤ[i]: levels 27 and 32. These are the L-functions of two curves of Fermat's: x³ + y³ = z³, and y² = x³ − x, the curve of his descent (no right triangle with rational sides has square area, from which fourth powers follow).
 - **Checked** (`standard_model/hypercharge.py curve`, `lvalues`). For each curve the Hecke character gives a_p = p + 1 − #E(𝔽_p) at all 167 good primes below 1000. The central values are L(E, 1) = 0.588879583428 = Γ(⅓)³/(6π√3) and 0.655514388573 = Γ(¼)²/(8√(2π)). The first zeros are at 1 + it with t = 4.04304, 6.04894, 8.21765 (level 27) and t = 3.67478, 5.87146, 7.77199 (level 32).
-- **The channel rings at those zeros** (`standard_model/fermion_ring.py`). The channel's coefficients are B(n) = Σ c_I φ_K(I), over the ideals I of norm n prime to 𝔣, with c_I the generator ≡ 1 mod 𝔣. Then Σ B(n)n^(−w) = L(E, w − 1)/L(E, w), checked at w = 6 to 12 digits. A matrix-pencil fit to the falling-front signal, with n up to 2·10⁷, returns eleven frequencies for each universe. They are the first eleven zeros: the first four agree to 7·10⁻⁴ and all eleven to 10⁻². The fitted decay rate is 1.500 ± 0.002 on every mode.
-- **What that run is.** The zeros were in this file (commit 238c60cd) before the signal was computed. The agreement is expected, because the series identity is a theorem; the run checks the bookkeeping of the level and the fit. As in the helicity scripts above, it is the channel's Dirichlet series, not a spinor field solved on the orbifold.
+- **The channel rings at those zeros** (`standard_model/fermion_ring.py`). The channel's coefficients are B(n) = Σ c_I φ_K(I), over the ideals I of norm n prime to 𝔣, with c_I the generator ≡ 1 mod 𝔣. Then Σ B(n)n^(−w) = L(E, w − 1)/L(E, w), checked at w = 6 to 12 digits. A matrix-pencil fit to the falling-front signal, with n up to 2·10⁷, returns fifteen frequencies for each universe at pencil order 32. The lowest eleven are the first eleven zeros, in order: the first four within 7·10⁻⁴, all eleven within 4·10⁻³ (ℤ[ω]) and 9·10⁻³ (ℤ[i]), with fitted decay rates between 1.497 and 1.502. The other four are not converged, and at order 24 only the first six or seven are. The script prints the k-th frequency beside the k-th zero, so a skipped zero would show. An earlier version of this paragraph said "eleven frequencies" and "1.500 ± 0.002 on every mode"; that mixed the two orders and was wrong for the unconverged ones.
+- **What that run is.** The first three zeros of each curve were in this file (commit 238c60cd) before the signal was computed. The rest are computed from the curve in the same run, and the fit never sees any of them. The agreement is expected, because the series identity is a theorem; the run checks the bookkeeping of the level and the fit.
+- **Without a fit.** A reviewer rebuilt the signal from the explicit formula over the zeros, with amplitudes computed from L(E, s) and nothing fitted. It matches to 4·10⁻⁴ against a signal of size 5·10⁻². Moving one zero off the line by 0.005 in that signal changes its fitted decay rate from 1.499 to 1.504, so the rate is measured and not imposed. As in the helicity scripts above, it is the channel's Dirichlet series, not a spinor field solved on the orbifold.
 
 **Handedness.**
 - **In these universes it comes in pairs.** The mirror is the Galois conjugation of K. A massive photon is chiral and its mirror image is another mode. A billiard state is a mode minus its mirror image.
@@ -651,20 +701,21 @@ The ingredients are Gindikin–Karpelevich over every ℚ_p (where II₂₁₇,�
 
 ## Anchoring the Standard Model
 
-One part of the Standard Model is fixed by number theory, by a theorem. The rest of this section is bookkeeping, part of it also proved, and published conjecture. The last paragraph lists what is missing.
+Given its gauge group, one generation of the Standard Model is the smallest consistent, chiral set of fermions in which every field carries hypercharge. Its charges are then forced, by Fermat's theorem for cubes, and three is the smallest number of colours for which this works. That is proved in Lean, in three modules, for fundamental representations, and a script extends the minimality to all representations. The rest of this section is one coupling ratio that follows if the forces unify, a published count of three generations, and a list of what is missing.
 
 **Proved in Lean: the hypercharges** (`lib/core/HyperchargeFermat.lean` and `formalisations/hypercharge-fermat.md`, on the branch `hypercharge-fermat`).
 - **Setting.** One generation with N colours, every field left-handed: quark doublet, anti-up, anti-down, lepton doublet, anti-electron, with hypercharges q, u, d, l, e. The gauge theory is consistent only if 2q + u + d = 0, Nq + l = 0 and 2Nq³ + Nu³ + Nd³ + 2l³ + e³ = 0.
 - **Theorem.** If the charges are rational, they are (u, d, l, e) = (−(N + 1)q, (N − 1)q, −Nq, 2Nq), or the same with u and d exchanged, or the trivial q = l = e = 0, d = −u. For N = 3 and q = 1/6 this is (−2/3, 1/3, −1/2, 1): the Standard Model. The gravitational condition 2Nq + Nu + Nd + 2l + e = 0 then holds without being assumed.
 - **Why.** On the two linear conditions the cubic one is x³ + y³ = e³, with x = (N + 1)q + u and y = (N − 1)q − u. The three families are x = 0, y = 0 and e = 0. That there is nothing else is Fermat's Last Theorem for cubes.
-- **It is exactly Fermat's theorem.** Over any ordered field, "gauge anomalies cancel ⇒ the gravitational one cancels" holds if and only if x³ + y³ = z³ has no solution in nonzero elements. Over ℝ it fails: the charges (6, −6 + 17√2, −6 − 17√2, −18, 42) cancel the gauge anomalies and not the gravitational one, because (18 + 17√2)³ + (18 − 17√2)³ = 42³. So the charges must be rational, which is what a compact U(1) gives.
-- **Credit.** The theorem for N = 3 is Lohitsiri and Tong's (SciPost Phys. 8 (2020)). Its statement on the gravitational anomaly was formalised before, in physlib. The Lean module here adds N colours, the list of solutions, the converse and the real counterexample. The kernel accepts it with the three standard axioms. I built the module alone; the repository's full check file was not rebuilt locally.
+- **It is exactly Fermat's theorem.** Over any ordered field, "gauge anomalies cancel ⇒ the gravitational one cancels" holds if and only if x³ + y³ = z³ has no solution in nonzero elements. Over ℝ it fails: the charges (6, −6 + 17√2, −6 − 17√2, −18, 42) cancel the gauge anomalies and not the gravitational one, because (18 + 17√2)³ + (18 − 17√2)³ = 42³. Rational charges are the hypothesis that makes the conclusion hold, and they are what a compact U(1) gives.
+- **Credit.** The theorem for N = 3 is Lohitsiri and Tong's (SciPost Phys. 8 (2020)). Its statement on the gravitational anomaly was formalised before, in physlib, which also has the N = 3 solutions in its own parametrisation. The Lean module here adds N colours, the solutions as explicit charges, the converse and the real counterexample. The kernel accepts it with the three standard axioms. I built the modules one at a time; the repository's full check file was not rebuilt locally, and no CI has run on the branch.
+- **Three colours.** Witten's global anomaly needs an even number N + 1 of doublets, so N is odd. For N = 1 the weak condition is l = −q, so the two doublets are conjugate and can pair into a mass (`conjugate_doublets_of_one_colour`). Three is the smallest number of colours for which a generation is consistent and chiral.
 - **Numerics** (`hypercharge.py search`). For N = 3 there are 211 integer solutions with |q|, |u| ≤ 60: 121 trivial, 30 standard, 60 exchanged, none other. The same holds for N = 1, …, 5.
 
 **The cubic is the Eisenstein universe's fermion channel.**
-- **The curve.** x³ + y³ = e³ is the elliptic curve of conductor 27 with complex multiplication by ℤ[ω]. Its three rational points are the three families of charges. "Nothing else" says the curve has rank 0.
-- **Its L-function** is the one in the previous section: the spin-½ cusp channel of the Eisenstein universe at level 3.
-- **A second proof of rank 0.** For curves with complex multiplication, L(E, 1) ≠ 0 implies finitely many rational points (Coates–Wiles, 1977; from memory). Here L(E, 1) = 0.58888.
+- **The curve.** x³ + y³ = e³ is an elliptic curve of conductor 27 (Cremona's 27a1) with complex multiplication by ℤ[ω]. Its three rational points are the three families of charges. "Nothing else" says the curve has rank 0 and torsion ℤ/3.
+- **Its L-function** is the one in the previous section: the spin-½ cusp channel of the Eisenstein universe at level (3), an ideal of norm 9.
+- **A second proof of rank 0.** If a curve over ℚ has complex multiplication by the ring of integers of an imaginary quadratic field of class number one, then L(E, 1) ≠ 0 implies finitely many rational points (Coates and Wiles, Invent. Math. 39 (1977), Theorem 1). Here the ring is ℤ[ω] and L(E, 1) = 0.58888.
 - **In this file's words.** The hypercharges are forced because the central value of that channel is not zero. Compare the photons: every even photon mode has a forced zero at the centre, and the massless photon of ℚ(√−259) is a curve of rank 1.
 - **Status.** Each link is a theorem or a check above. The sentence that joins them is my reading. It does not explain why nature has this gauge group or these fields.
 
@@ -672,10 +723,43 @@ One part of the Standard Model is fixed by number theory, by a theorem. The rest
 - **The dictionary.** The 32 states of one generation with antiparticles are the exterior algebra of ℂ⁵ = ℂ² ⊕ ℂ³, isospin and colour (the SU(5) picture; Baez–Huerta's five-bit code). A basis state is a set of the five labels, so a divisor d of N = p_↑p_↓p_r p_g p_b. I used 2310 = 2·3·5·7·11; which primes carry which label is arbitrary.
 - **Chirality is the Möbius function.** μ(d) = +1 on the 16 left-handed fields. Their hypercharges come out as the Standard Model's, {1: 6, −4: 3, 2: 3, −3: 2, 6: 1, 0: 1} in units of the quark doublet's.
 - **Charges are additive.** Y(d) = 3·(isospin primes in d) − 2·(colour primes in d), and the electric charge is [p_↑ divides d] − ⅓·(colour primes in d). The antiparticle is N/d.
-- **Anomaly cancellation is inclusion–exclusion.** A gauge rotation acts by a completely multiplicative function χ, and Σ_d μ(d)χ(d) = ∏_p (1 − χ(p)), an Euler product over five primes. Each factor vanishes to first order at the identity, so every moment of degree below 5 vanishes. The anomalies are the moments of degree 1 and 3. The script confirms all mixed moments of degree ≤ 4 vanish, and the first that does not is Σ Y⁵ = 4320 = (5!/2)·3²·2³ over the 16 fields.
+- **Anomaly cancellation is inclusion–exclusion.** A gauge rotation acts by a completely multiplicative function χ, and Σ_d μ(d)χ(d) = ∏_p (1 − χ(p)), an Euler product over five primes. Each factor vanishes to first order at the identity, so every moment of degree below 5 vanishes. The anomalies are the moments of degree 1 and 3. The script confirms all mixed moments of degree ≤ 4 vanish. The first signed moment that does not is the fifth, 8640 = −5!·3²·(−2)³ over the 32 states, which is Σ Y⁵ = 4320 over the 16 left-handed fields.
 - **Why five.** With r primes the left-handed half is chiral only if r is odd, since d → N/d flips μ only then. Every cubic anomaly cancels, for all additive charges, only if r > 3. The smallest r with both is 5 (the script's last table).
-- **Proved in Lean** (`lib/core/GenerationMoments.lean` and `formalisations/generation-moments.md`, on the branch `hypercharge-fermat`). For a squarefree n with more than k prime factors, Σ_{d | n} μ(d) f₁(d)⋯f_k(d) = 0 for additive f_i. On the 32 subsets of five labels, the sixteen with μ = +1 have exactly the Standard Model's hypercharges, the signed moments of degree below 5 vanish, the fifth is 8640, and with three labels the cubic moment is −6. That anomalies are these moments, and that chirality needs an odd number of labels, is not in the Lean.
+- **Proved in Lean** (`lib/core/GenerationMoments.lean` and `formalisations/generation-moments.md`, on the branch `hypercharge-fermat`). For a squarefree n with more than k prime factors, Σ_{d | n} μ(d) f₁(d)⋯f_k(d) = 0 for additive f_i. On the 32 subsets of five labels, the sixteen with μ = +1 have exactly the Standard Model's hypercharges and electric charges, the signed moments of degree below 5 vanish, the fifth is 8640, and with three labels the cubic moment is −6. That anomalies are these moments, and that chirality needs an odd number of labels, is not in the Lean.
 - **Status.** This repackages known facts: the 16 of Spin(10) is anomaly-free, and Spin(10) is the smallest such group with complex spinors. It is exact and elementary. It does not explain the split 5 = 2 + 3, which is the choice of gauge group.
+
+**The smallest chiral representations of the gauge group: a neutral 14, then the generation** (`standard_model/minimal.py`; Lean: `lib/core/MinimalGeneration.lean` on the branch `hypercharge-fermat`).
+- **The question.** Fix the gauge group SU(3) × SU(2) × U(1) and nothing else. Which sets of left-handed fermions are consistent and chiral? Consistent means that the five perturbative anomalies and Witten's global SU(2) anomaly cancel. Chiral means that no gauge-invariant mass term exists. Colour and isospin must each act on something.
+- **The answer up to 16 fermions**, with every irreducible representation of SU(3) and SU(2) allowed:
+  - fewer than 14: none;
+  - 14: a quark doublet and a lepton doublet, both neutral, with two antitriplets of charges u and −u (u = 0 included);
+  - 15: exactly one, a Standard Model generation, hypercharges included;
+  - 16: the charges stop being rigid. The generation with a second singlet has hypercharge mixed with B − L, one free parameter up to scale. A neutral SU(2) quadruplet beside two triplets and two antitriplets is a second family, in two decoupled sectors. A lone (8, 2) with no charge is a third theory.
+- **So** one generation is the smallest chiral, anomaly-free representation of its gauge group in which every field carries hypercharge, and its charges cannot be deformed. It is enough to ask that one doublet carries hypercharge. Without any such condition the smallest is the 14, so the unqualified sentence "the generation is the smallest chiral representation" is false.
+- **It depends on two conventions**, and the result changes with them as follows.
+  - **A single neutral doublet.** It has no mass term, so the 14-fermion theory counts as chiral here. If every field must carry hypercharge, or if a field equivalent to its own conjugate does not count as chiral, there is nothing below 15 and the generation is the unique smallest theory.
+  - **Witten's anomaly.** Without it the lepton doublet of the 14-fermion theory can be dropped, and the minimum is 12.
+- **How exact.** The script lists every multiset of representations (85 with at most 15 fermions, 134 with at most 16). For each it solves the three linear conditions and factors the cubic over ℚ. Every case is one of three kinds: a mass term is forced by the linear conditions, the cubic vanishes identically, or it splits into linear factors. So no bound on the charges is needed. The test for a mass term is symbolic. A box search with |Y| ≤ 12 gives the same list. At 17 fermions the cubic of the generation with three singlets is irreducible, and the method stops.
+- **Checked independently.** A reviewer's separate implementation, built from Gelfand–Tsetlin weights and explicit generator matrices, agrees on all 134 contents and on the box searches.
+- **Proved in Lean, for fundamental representations.** With fields that are triplets, antitriplets or singlets of colour and doublets or singlets of isospin: if the six anomalies cancel, no quark doublet or triplet has its conjugate present, colour acts and some doublet is charged, then there are at least 15 fermions, and with 15 the theory is one generation or its conjugate (`eq_standard_of_fermions_le`, `fifteen_le_fermions`). The 14-fermion theory is `neutral_anomalyFree`. The step that fixes the charges is the hypercharge theorem above, so it rests on Fermat's theorem for cubes.
+- **What is known.**
+  - Geng and Marshak (Phys. Rev. D 39 (1989) 693) take colour triplets or singlets and weak doublets or singlets, with no gauge-invariant mass term. The triangle and Witten anomalies then select the fifteen states as the minimal content, and the mixed gravitational anomaly fixes the hypercharges. Their step that excludes the case with no singlet divides by the quark doublet's charge, which sets aside the branch with neutral doublets. A reviewer read this in the preprint; the published text was not read.
+  - Minahan, Ramond and Warner (Phys. Rev. D 41 (1990) 715; abstract only read) keep the fifteen fields and find a second hypercharge assignment: zero for the two doublets and the lepton singlet, opposite charges for the two antiquarks. They make no claim of minimality. Dropping the neutral singlet from their assignment leaves the 14.
+  - Froggatt, Smith and Nielsen (arXiv:hep-ph/9605251, App. A.3) write the 14 as the smallest set, found by Geng and Marshak and ruled out by them because its doublets can get no mass.
+  - Herms and Ruhdorfer (Phys. Rev. D 112 (2025) 115041) enumerate all representations with local anomalies only and find 12 and 15.
+- **What is added here.** All irreducible representations together with Witten's condition, no bound on the charges, the complete list at 16, and the Lean proof.
+- **What it assumes.** The gauge group. Fermions only. Davighi, Gripaios and Lohitsiri (JHEP 07 (2020) 232) find no global anomaly beyond Witten's for this group, so the list of conditions is complete.
+
+**One coupling, if the forces unify** (`generation.py`; Lean: `GenerationMoments.weak_mixing`).
+- **The arithmetic.** Over the sixteen fields Σ T₃² = 2 and Σ Q² = 16/3. Their ratio, 3/8, is the value of sin²θ_W at a scale where the three gauge couplings are equal (Georgi and Glashow, and Georgi, Quinn and Weinberg, both 1974; I have not read the sentence in either letter). In the dictionary above it is the ratio of the squared lengths of the two weight vectors, (½, −½, 0, 0, 0) and (1, 0, −⅓, −⅓, −⅓). For N colours it is N/(2(N + 1)).
+- **Against measurement.** The measured value at the Z mass is 0.23122 ± 0.00006, in the MS-bar scheme (Particle Data Group, 2026). Running 3/8 down at one loop gives 0.208 with the Standard Model's particles, which is 10% low, and 0.231 with superpartners at the Z mass (predicted by Dimopoulos, Raby and Wilczek, 1981; met by the LEP data in Ellis–Kelley–Nanopoulos, Amaldi–de Boer–Fürstenau and Langacker–Luo, 1990–91). So 3/8 agrees with experiment only if there are particles beyond the Standard Model's, and no such particle has been seen.
+- **How close.** The one-loop supersymmetric value is within 0.1% of the measurement, and that is better than the formula deserves. The Particle Data Group's review calls the agreement "to some extent accidental": with two-loop running and thresholds it is at the percent level, and needs corrections of a few percent at the unification scale.
+- **Status.** The 3/8 is arithmetic and is proved. That the couplings unify is a hypothesis. The running uses the one-loop coefficients as the Particle Data Group's review gives them, with no thresholds.
+
+**A single U(1)** (Lean: `HyperchargeFermat.abelian_three`, `abelian_four`, `abelian_four_taxicab`, `abelian_five`).
+- Three charges with a³ + b³ + c³ = 0 have abc = 0. That is Fermat's theorem for cubes again, now as the statement that no chiral U(1) theory has three fermions.
+- Four charges that cancel both the cubic and the gravitational anomaly cancel in pairs. Without gravity they need not: 1³ + 12³ = 9³ + 10³, Ramanujan's taxicab number, gives a chiral four-fermion theory whose only anomaly is gravitational.
+- Five charges can be chiral: 1, 5, −7, −8, 9. So five is the smallest number. Chiral means here that no charge is zero and no two sum to zero. The five and the example are in Batra, Dobrescu and Spivak (J. Math. Phys. 47 (2006) 082301, Sec. 2 and Table 1), who credit "at least five" to Babu and Seidl (2004) and to Davoudiasl, Kitano, Kribs and Murayama (2005).
 
 **Three generations: one published count** (`standard_model/n8.py`).
 - **The count.** N = 8 supergravity has 56 spin-½ fermions. Remove 8 Goldstinos and 48 remain: the number of quarks and leptons in three generations, with right-handed neutrinos (Gell-Mann, 1983). Under SU(3) × U(1) the 48 match weight for weight, if SU(3) is the diagonal of colour and family, U(1) is electric charge, and every charge is shifted by ±1/6 (Meissner–Nicolai, Phys. Rev. D 91 (2015)). The script reproduces the match.
@@ -684,4 +768,4 @@ One part of the Standard Model is fixed by number theory, by a theorem. The rest
 
 **Sixteen.** If a certain ℤ₄ built from B − L is gauged, the number of Weyl fermions must be a multiple of 16, which is one generation with a right-handed neutrino (García-Etxebarria–Montero, JHEP 08 (2019) 003). The group behind it is ℤ₁₆, the bordism group Ω₄^{Pin⁺}.
 
-**What is not anchored.** The gauge group SU(3) × SU(2) × U(1). The number of generations, beyond a count. The weak force and parity violation. Every mass, mixing angle and coupling constant. The cosmological constant. No number measured in a laboratory is derived in this file.
+**What is anchored, and what is not.** Given the gauge group, and asking that every field carry hypercharge, the smallest consistent chiral set of fermions is one generation, with its hypercharges and electric charges, and three is the smallest number of colours that allows it. That rests on consistency, minimality and Fermat's theorem for cubes, and it is proved. If the couplings unify, one coupling ratio is fixed as well, and it then disagrees with measurement unless there are particles beyond the Standard Model's. Not anchored: the gauge group SU(3) × SU(2) × U(1) itself; the number of generations, beyond a count; the weak force's violation of parity; every mass and mixing angle; the cosmological constant.
