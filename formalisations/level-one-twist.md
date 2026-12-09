@@ -124,6 +124,19 @@ theorem characterSeven_S_T :
       characterSeven (SpecialLinearGroup.map (Int.castRingHom (QuadraticAlgebra ℤ (-2) 1)) ModularGroup.T) =
         Multiplicative.ofAdd 1
 
+def T {R : Type*} [CommRing R] : SpecialLinearGroup (Fin 2) R  -- [[1, 1], [0, 1]]
+
+lemma ST_cube {R : Type*} [CommRing R] : ((S : SpecialLinearGroup (Fin 2) R) * T) ^ 3 = S ^ 2
+
+theorem map_neg_one_of_map_T {R : Type*} [CommRing R] {M : Type*} [CommGroup M]
+    (ψ : SpecialLinearGroup (Fin 2) R →* M) (hT : ψ T = 1) (g : SpecialLinearGroup (Fin 2) R)
+    (hg : (g : Matrix (Fin 2) (Fin 2) R) = -1) : ψ g = 1
+
+theorem twist_one_T_ne_one {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : (2 : K) ≠ 0)
+    (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 1) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 1) (Fin 1) K) = -1) : ρ T ≠ 1
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -178,6 +191,11 @@ representation of `SL(2, ℤ/4)` stays irreducible on `SL(2, ℤ)` (this consequ
 character of order four takes the value `1` on Mathlib's `ModularGroup.S = [[0, −1], [1, 0]]` and
 `ModularGroup.T = [[1, 1], [0, 1]]` (`characterSeven_S_T`), so `g ↦ i^χ(g)` sends both to `i`.
 
+A twist of dimension one never fixes `T`. In `SL(2, R)`, for any `R`, `(ST)³ = S²` (`ST_cube`); so a homomorphism `ψ`
+to a commutative group with `ψ(T) = 1` has `ψ(S)³ = ψ(S)²`, hence `ψ(S) = 1` and `ψ(−1) = ψ(S)² = 1`
+(`map_neg_one_of_map_T`). Applied to the determinant of a twist of dimension one, which sends `−1` to `−1`, this gives
+`ρ(T) ≠ 1` over a field of characteristic not `2` (`twist_one_T_ne_one`).
+
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
 ## Why it is here
@@ -207,6 +225,13 @@ The modular group `SL(2, ℤ)`, which preserves the vertical half-plane of `ℍ�
 level `4`, with its hatted representations. The twist of dimension one sends `S` and `T` to `i`
 (`characterSeven_S_T`), as does the multiplier of `η⁶` in weight `3`: `η⁶(τ + 1) = i η⁶(τ)` and
 `τ⁻³ η⁶(−1/τ) = i η⁶(τ)`, checked numerically for this note and not formalised.
+
+A twisted spinor field has continuous spectrum at a cusp, and so rings, only if the cusp group fixes a vector of
+`spinor ⊗ twist` (Bär, J. Differential Geom. 54 (2000), for the untwisted case). The translation `T` lies in the cusp
+group at `∞` of every `SL(2, O)` and acts trivially on spinors, so a twist that rings has a vector fixed by `ρ(T)`;
+by `twist_one_T_ne_one` no twist of dimension one does. A single generation never rings, in any of the nine
+universes, and the same holds for any group containing `SL(2, ℤ)` (apply the theorem with `R = ℤ`). The criterion
+and the reading are not formalised.
 
 For `N ≥ 3` the groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups `Γ_N` of modular
 flavour symmetry (for `N = 2`, `−1 = 1` and `Γ′₂ = Γ₂`). The modular forms of weight `k` for `Γ(N)` carry a
@@ -248,6 +273,8 @@ No paper here uses these results; they are formalised for their own sake.
   gives a singular form; the even rank of a symmetric invariant form, and the readings for masses, are not formalised.
 - **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
   `N` with `4 ∤ N` is the remark above, not a theorem here.
+- **Only the necessary condition for ringing.** `twist_one_T_ne_one` says that `ρ(T)` is not `1`; the spectral
+  criterion that turns this into the absence of continuous spectrum is not formalised.
 - **Only `N = 4` for reduction onto `SL(2, ℤ/N)`, and images, not irreducibility.** `map_intCast_zmod_four_surjective`
   is proved for `N = 4` alone, and `range_restrict_intCast` compares images; that an irreducible representation stays
   irreducible on `SL(2, ℤ)`, and the identification with the representations of modular flavour symmetry, are
@@ -266,7 +293,9 @@ matrices of size one. `det_eq_zero_of_odd_twist` takes determinants in `ρ(S)ᵀ
 from `S² = −1` (`coe_S_sq`), and finishes with `linear_combination`. `liftsFour_spec` is `decide +kernel` over the
 `4⁴` matrices over `ℤ/4` and the 48 lifts; `map_intCast_zmod_four_surjective` takes the lift and closes each entry
 by unfolding. `comp_map_toZModFour_intCast` compares the two maps entry by entry (`simp` with `map_intCast`), and
-`range_restrict_intCast` rewrites with it, `MonoidHom.range_comp` and `MonoidHom.range_eq_top`.
+`range_restrict_intCast` rewrites with it, `MonoidHom.range_comp` and `MonoidHom.range_eq_top`. `ST_cube`
+multiplies out; `map_neg_one_of_map_T` applies `ψ` to it and cancels with `group`, and `twist_one_T_ne_one` applies it
+to `GeneralLinearGroup.det ∘ ρ`.
 
 ## What is not here
 

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2820 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2823 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1532 |
+| `lib/core` | 324 | 1535 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1277,6 +1277,9 @@ note of `formalisations/` that names it, if one does.
 - `LevelOneTwist.comp_map_toZModFour_intCast`: The twists of the ninth field restrict to `SL(2, ℤ)` through reduction modulo `4` ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.range_restrict_intCast`: The restriction to `SL(2, ℤ)` has the same image ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.characterSeven_S_T`: The character on the modular group's generators ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.ST_cube`: `(ST)³ = S²` in `SL(2, R)`. ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.map_neg_one_of_map_T`: A character that kills `T` kills `−1` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.twist_one_T_ne_one`: One generation never rings ([note](../formalisations/level-one-twist.md))
 
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 

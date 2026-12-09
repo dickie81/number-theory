@@ -2326,6 +2326,9 @@ of class number one. -/
 #print axioms LevelOneTwist.comp_map_toZModFour_intCast
 #print axioms LevelOneTwist.range_restrict_intCast
 #print axioms LevelOneTwist.characterSeven_S_T
+#print axioms LevelOneTwist.ST_cube
+#print axioms LevelOneTwist.map_neg_one_of_map_T
+#print axioms LevelOneTwist.twist_one_T_ne_one
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

@@ -25,7 +25,9 @@ On the subgroup `SL(2, ℤ)` of `SL(2, O)` for `ℚ(√−7)`, the map `ω ↦ 2
 (`comp_map_toZModFour_intCast`), which maps `SL(2, ℤ)` onto `SL(2, ℤ/4)` (`map_intCast_zmod_four_surjective`, from
 integer lifts of the 48 elements, `liftsFour_spec`); so a representation of `SL(2, O)` through `SL(2, ℤ/4)` has the
 same image on `SL(2, ℤ)` (`range_restrict_intCast`), and the character of order four is `1` on `S` and on
-`T = [[1, 1], [0, 1]]` (`characterSeven_S_T`).
+`T = [[1, 1], [0, 1]]` (`characterSeven_S_T`). Since `(ST)³ = S²` (`ST_cube`), a homomorphism to a commutative group
+that kills `T` kills `−1` (`map_neg_one_of_map_T`), so a twist of dimension one never fixes `T`
+(`twist_one_T_ne_one`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -40,8 +42,11 @@ odd dimension, such as the weight-one triplet of `S₄′ = SL(2, ℤ/4)` in tha
 sum of two squares modulo every `N` with `4 ∤ N`. A Majorana mass that respects a twist of odd dimension is singular,
 so a family of odd size has no such mass of full rank. The modular group `SL(2, ℤ)` sits in `SL(2, O)` for
 `ℚ(√−7)`, and on it the twists through `SL(2, ℤ/4)` are those of `Γ′₄ = SL(2, ℤ)/Γ(4)`, with the same images; the
-twist of dimension one sends `S` and `T` to `i`, as does the multiplier of `η⁶` in weight `3`. These readings, the
-multiplier of `η⁶`, and the step from prime `N` to every `N` with `4 ∤ N` are not formalised here.
+twist of dimension one sends `S` and `T` to `i`, as does the multiplier of `η⁶` in weight `3`. The translation `T`
+fixes the cusp and rotates nothing, so a twist has a channel of continuous spectrum there only if `ρ(T)` fixes a
+vector; a twist of dimension one never does, so a single generation never rings. These readings, the multiplier of
+`η⁶`, the criterion for continuous spectrum, and the step from prime `N` to every `N` with `4 ∤ N` are not formalised
+here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
 `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`; that `−1` is a single commutator, the
@@ -421,5 +426,53 @@ theorem characterSeven_S_T :
     simp only [MonoidHom.comp_apply] at this
     rw [characterSeven, MonoidHom.comp_apply, this, hT]
     decide
+
+/-! ### One generation never rings
+
+The translation `T = [[1, 1], [0, 1]]` fixes the cusp at `∞` and rotates nothing, so a twist has a channel of
+continuous spectrum there only if `ρ(T)` fixes a vector. In `SL(2, R)`, `(ST)³ = S²` (`ST_cube`), so a homomorphism to
+a commutative group that kills `T` kills `S` and hence `−1 = S²` (`map_neg_one_of_map_T`). A twist of dimension one
+therefore never fixes `T` (`twist_one_T_ne_one`). -/
+
+/-- The translation `T = [[1, 1], [0, 1]]`. -/
+def T {R : Type*} [CommRing R] : SpecialLinearGroup (Fin 2) R :=
+  ⟨!![1, 1; 0, 1], by simp [det_fin_two_of]⟩
+
+/-- `(ST)³ = S²` in `SL(2, R)`. -/
+lemma ST_cube {R : Type*} [CommRing R] :
+    ((S : SpecialLinearGroup (Fin 2) R) * T) ^ 3 = S ^ 2 := by
+  apply Subtype.ext
+  change ((!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) R) * !![1, 1; 0, 1]) ^ 3 = (!![0, -1; 1, 0]) ^ 2
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **A character that kills `T` kills `−1`.** For a homomorphism `ψ` from `SL(2, R)` to a commutative group with
+`ψ(T) = 1`, `(ST)³ = S²` gives `ψ(S)³ = ψ(S)²`, so `ψ(S) = 1` and `ψ(−1) = ψ(S)² = 1`. -/
+theorem map_neg_one_of_map_T {R : Type*} [CommRing R] {M : Type*} [CommGroup M]
+    (ψ : SpecialLinearGroup (Fin 2) R →* M) (hT : ψ T = 1) (g : SpecialLinearGroup (Fin 2) R)
+    (hg : (g : Matrix (Fin 2) (Fin 2) R) = -1) : ψ g = 1 := by
+  have hgS : g = S ^ 2 := Subtype.ext (hg.trans coe_S_sq.symm)
+  have h := congrArg ψ (ST_cube (R := R))
+  rw [map_pow, map_pow, map_mul, hT, mul_one] at h
+  have hS : ψ S = 1 := by
+    calc ψ S = (ψ S ^ 2)⁻¹ * ψ S ^ 3 := by group
+      _ = 1 := by rw [h]; group
+  rw [hgS, map_pow, hS, one_pow]
+
+/-- **One generation never rings.** Over a field of characteristic not `2`, a twist `ρ` of dimension one has
+`ρ(T) ≠ 1`, so the translation `T` of the cusp fixes no vector of the twist. -/
+theorem twist_one_T_ne_one {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : (2 : K) ≠ 0)
+    (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 1) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 1) (Fin 1) K) = -1) : ρ T ≠ 1 := by
+  intro hT
+  have h1 := map_neg_one_of_map_T (GeneralLinearGroup.det.comp ρ)
+    (by rw [MonoidHom.comp_apply, hT, map_one]) (S ^ 2) coe_S_sq
+  have h2 : ((GeneralLinearGroup.det (ρ (S ^ 2)) : Kˣ) : K) = -1 := by
+    rw [GeneralLinearGroup.val_det_apply, hρ _ coe_S_sq, det_neg, det_one, mul_one, Fintype.card_fin, pow_one]
+  rw [MonoidHom.comp_apply] at h1
+  rw [h1, Units.val_one] at h2
+  apply hK
+  linear_combination h2
 
 end LevelOneTwist
