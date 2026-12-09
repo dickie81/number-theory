@@ -7,9 +7,10 @@
 # orthogonal to n. It is full when its rank is 5, so that with the u(1) along n it has the rank of the lattice.
 #   1. The orders. For each p the basis is closed under multiplication and contains 1. The trace form has determinant
 #      p^2, so the order is maximal. The units number 24, 12, 6, 4, 2, as the mass formula (p - 1)/24 requires.
-#   2. The full algebras (a scan, not a proof). The scan covers small vectors and p times small dual vectors.
+#   2. The full algebras. The scan covers small vectors and p times small dual vectors.
 #        p = 2:  A1 + D4, D5, A2 + 3A1;   p = 3:  A1 + 2A2, A5, A2 + A3;
 #        p = 5:  A4 + A1 only, all at |n.n| = 10;   p = 7, 13: none.
+#      For p = 5, 7 and 13 the lists are complete, by 6; for p = 2 and 3 they are a scan.
 #      So B_5 has one full current algebra, su(5) + su(2). ℚ(√−7)'s lattice likewise has one, su(3) + su(2).
 #   3. The join. B_p contains ℚ(√−7) exactly when p does not split in it: p = 3, 5, 7, 13, not 2. The order O_p then
 #      contains an omega with omega^2 - omega + 2 = 0. Its span with 1 has trace form [[2, 1], [1, 4]], so
@@ -24,11 +25,47 @@
 #      Georgi and Glashow's hypercharge, 6 (1/3, 1/3, 1/3, -1/2, -1/2) = (2, 2, 2, -3, -3). In lattice terms, the
 #      Standard Model point of ℚ(√−7) is the su(5) point moved along su(5)'s hypercharge and the extra su(2)'s root:
 #      Georgi and Glashow's breaking by an adjoint along Y.
+#      Of the four points where the su(2) is the extra one, the two nearest K7 (K7 . n = 3 n . n) have
+#          K7 = 3 n + 2 (1, 1, 1, -3, 0) = 3 n + 6 (B - L),
+#      with su(3) inside an su(4) of su(5), and B - L = (1, 1, 1, -3)/3 Pati and Salam's charge in that su(4).
 #   5. The weak angle at the su(5) point. With T3 = beta/2 (beta an su(2) root) and Y = (6Y)/6, the levels are
 #      |T3|^2 = 1/2 and |Y|^2 = 5/6. So k_Y = 5/3 and sin^2 theta_W = 3/8, the value that hermitian_currents.py
 #      (section 9) runs to 0.2309 with the particles of the MSSM.
-# What it is: an exact embedding and a scan. Not proved: that the scan's lists are complete. Not explained: what
-# the extra su(2) and u(1) are.
+#   6. Why 5. Let B be any definite quaternion algebra over Q, ramified at the primes dividing D (an odd number of
+#      them), O a maximal order and L = U + (O, Tr). Then L is even of determinant -D^2, and x . x lies in (2/D) Z for
+#      x in the dual, since the dual of O is the inverse different, of reduced norm (1/D) Z (checked for the five
+#      orders: p T^-1 is even). Let n be primitive and timelike, N = -n . n and n . L = g Z. Then x = n/g is in the
+#      dual, and [L : n^perp + Z n] = N/g gives det(n^perp) = D^2 N / g^2 = D^2 |x . x|, a positive multiple of 2D.
+#      If the roots orthogonal to n have rank 5 they generate a root lattice R of finite index in n^perp, so
+#      det R = det(n^perp) [n^perp : R]^2. By Hadamard's inequality det R <= 2^5 = 32, so D <= 16: D is 2, 3, 5,
+#      7, 11 or 13 (a product of three primes is at least 30). The determinants of the root lattices of rank 5 are
+#      4, 6, 8, 10, 12, 16, 18, 24 and 32. None is a multiple of 14, 22 or 26, so for D = 7, 11, 13 there is no
+#      full algebra. For D = 5 the only one is 10: R = n^perp = A4 + A1, and N/g^2 = 2/5 forces g = 5, N = 10.
+#      D = 2 and D = 3 have three kinds each (2). So B_5 is the only definite quaternion algebra over Q whose
+#      lattice has exactly one kind of full algebra, the rank-6 counterpart of hermitian_currents.py's selection
+#      of ℚ(√−7) in rank 4. And 5 is inert in ℚ(√−7) but splits in ℚ(√−11), the other field of rank 4 with a
+#      single full algebra (A3), so B_5 contains the Standard Model's field and not the other.
+#   7. What the extra su(2) + u(1) is. At a full point of L_5, L_5 contains A4 + A1 + Z n with index N/g = 2, and the
+#      only glue of order 2 that is isotropic is (alpha + n)/2, alpha the extra root ((alpha/2)^2 = 1/2, (n/2)^2 =
+#      -5/2). So phi = (alpha + n)/2 lies in L_5, and A4's simple roots, alpha and phi are a basis:
+#          L_5 = A4 + <alpha, phi>,   Gram of <alpha, phi> = [[2, 1], [1, -2]],
+#      the lattice of the golden integers Z[(1 + sqrt 5)/2] with the form Tr(x y'), y' the Galois conjugate: alpha
+#      = 1, phi the golden ratio, n = 2 phi - 1 = sqrt 5. (The even binary lattice of determinant -5 is unique.) The
+#      decomposition is determined by n, so the full points form one orbit of the isometries of L_5. The extra su(2)
+#      + u(1) is the golden lattice; the point is sqrt 5.
+#   8. ℚ(√−7)'s point is golden. At the two Georgi-Glashow points of 4, K7 = 3n + 6Y + 3 alpha (alpha the extra
+#      root with K7 . alpha > 0) reads K7 = 6 (Y + phi): Georgi and Glashow's hypercharge plus the golden ratio,
+#      |6Y|^2 + |6 phi|^2 = 30 - 72 = -42.
+#   9. Every twist of a quaternionic universe has even dimension. J = [[0, 1], [-1, 0]] and D = diag(-1, 1) lie in
+#      SL(2, O) for every order O of a quaternion algebra (the reduced norm of D is nrd(-1) nrd(1) = 1, where over a
+#      field det D = -1), they act on L_p as isometries, and J D J^-1 D^-1 = -1. So if rho(-1) = -1, rho(D) is
+#      conjugate to -rho(D) and squares to 1: its trace is 0 and the dimension is even. D normalises SL(2, O_7) and
+#      acts on SL(2, Z/4) by (a, b, c, d) -> (a, -b, -c, d), sending each odd twist of S4' (chi and the two
+#      triplets) to its complex conjugate, which differs from it. So a twist of finite image of B_5's universe,
+#      restricted to ℚ(√−7)'s, contains each odd twist and its conjugate equally often. The generation triplets of
+#      ℚ(√−7) do not extend to B_5: there the gauge group, here the generations.
+# What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
+# two. It uses the classification of root lattices and Hadamard's inequality.
 #   python3 quaternion_currents.py      (about a minute)
 import itertools
 import math
@@ -199,12 +236,14 @@ def candidates(p, T, Z=2):
 
 def census(p, T):
     G = lattice(T)
-    found = {}
+    found, pts = {}, []
     for n in candidates(p, T):
-        t, rk = rtype(G, roots_perp(G, n))
+        R = roots_perp(G, n)
+        t, rk = rtype(G, R)
         if rk == 5:
             found.setdefault(t, set()).add(-int(n @ G @ n))
-    return found
+            pts.append((n, R, t))
+    return found, pts
 
 
 # ---- the join with ℚ(√−7)
@@ -228,15 +267,80 @@ def join(p):
     return G, T, K7, SM
 
 
+# ---- why 5: the determinant bound
+
+
+def ade_dets(rank):
+    """Determinants of the ADE root lattices of the given rank: A_k has k + 1, D_k (k >= 4) has 4, E_k has 9 - k."""
+    comps = [(f'A{k}', k, k + 1) for k in range(1, rank + 1)] + [(f'D{k}', k, 4) for k in range(4, rank + 1)]
+    comps += [(f'E{k}', k, 9 - k) for k in (6, 7, 8) if k <= rank]
+    out = {}
+
+    def rec(i, left, names, det):
+        if left == 0:
+            out[' + '.join(sorted(names))] = det
+            return
+        for j in range(i, len(comps)):
+            nm, k, d = comps[j]
+            if k <= left:
+                rec(j, left - k, names + [nm], det * d)
+    rec(0, rank, [], 1)
+    return out
+
+
+def allowed(D, dets):
+    """Root types R with det R = det(n^perp) [n^perp : R]^2 and det(n^perp) in 2 D Z: the full algebras D permits."""
+    return sorted(t for t, d in dets.items() if any(d % (2 * D * i * i) == 0 for i in range(1, 6)))
+
+
+def divisor(G, n):
+    return reduce(gcd, [int(x) for x in G @ n])
+
+
+def simple_roots(G, comp):
+    indep = []
+    for r in comp:
+        if np.linalg.matrix_rank(np.array(indep + [r], dtype=float)) > len(indep):
+            indep.append(r)
+    h = sum(5 ** k * r for k, r in enumerate(indep))     # r . h is a balanced base-5 number with digits r . r_k
+    assert all(int(r @ G @ h) != 0 for r in comp)
+    pos = [r for r in comp if int(r @ G @ h) > 0]
+    pset = {tuple(int(x) for x in r) for r in pos}
+    return [r for r in pos if not any(tuple(int(x) for x in r - t) in pset for t in pos)]
+
+
+def golden(G, n, R):
+    """At a full point of L_5: A4's simple roots, the extra root alpha and phi = (n + alpha)/2, a Z-basis of L_5."""
+    A4 = next(c for c in components(G, R) if len(c) == 20)
+    alpha = next(c for c in components(G, R) if len(c) == 2)[0]
+    assert all(int(x) % 2 == 0 for x in n + alpha)
+    phi = (n + alpha) // 2
+    B = np.array(simple_roots(G, A4) + [alpha, phi], dtype=np.int64)
+    return B, alpha, phi
+
+
+# ---- twists: the reflection of ℚ(√−7) is a spin element over a quaternion order
+
+
+def chi4(g):
+    """The character of order 4 of SL(2, Z/4) (level_one_twist.py, Lean's LevelOneTwist), as an exponent of i."""
+    a, b, c, d = g
+    if c * c % 4 == 1:
+        return c * (a + d + 1) % 4
+    if b * b % 4 == 1:
+        return -b * (a + d + 1) % 4
+    return (a - 1 + b + c) % 4
+
+
 def main():
     print("1. maximal orders (closed, det of the trace form p^2, units):")
     orders = {p: order(p) for p in PIZER}
     for p, o in orders.items():
         print(f"   p = {p}: i^2 = -{o[0][0]}, j^2 = -{o[0][1]}, {o[4]} units")
     print("2. full current algebras of L_p (scan):")
-    full = {}
+    full, pts = {}, {}
     for p, o in orders.items():
-        full[p] = census(p, o[2])
+        full[p], pts[p] = census(p, o[2])
         print(f"   p = {p}: " + ("; ".join(f"{t} (|n.n| {sorted(N)})" for t, N in sorted(full[p].items(), key=lambda x: min(x[1])))
                                  or "none"))
     assert set(full[5]) == {'A1 + A4'} and full[5]['A1 + A4'] == {10} and not full[7] and not full[13]
@@ -269,6 +373,7 @@ def main():
             a1set = {tuple(int(x) for x in r) for r in A1}
             for c in components(G, SM):
                 assert {tuple(int(x) for x in r) for r in c} <= (a4set if len(c) == 6 else a1set)
+            assert int(K7 @ G @ A1[0]) == 0
     print(f"   {len(inside)} points with all eight in su(5), {len(beside)} with su(3) in su(5) and su(2) the extra one")
     assert (len(inside), len(beside)) == (2, 4)
     for n, A4, A1 in inside:
@@ -288,6 +393,95 @@ def main():
     kY = F(30, 36) / F(int(su2[0] @ G @ su2[0]), 4)          # |Y|^2 / |T3|^2, T3 = beta/2
     print(f"5. levels at the su(5) point: |T3|^2 = 1/2, |Y|^2 = 5/6, k_Y = {kY}, sin^2 theta_W = {1 / (1 + kY)}")
     assert kY == F(5, 3) and 1 / (1 + kY) == F(3, 8)
+    print("   the nearest points beside, K7 . n = 3 n . n: K7 = 3n + 6 (B - L), B - L in su(4) inside su(5)")
+    near = [b for b in beside if int(K7 @ G @ b[0]) == 3 * int(b[0] @ G @ b[0])]
+    assert len(near) == 2
+    for n, A4, A1 in near:
+        w = K7 - 3 * n                                 # in su(5): orthogonal to n and to the extra root
+        prods = sorted(int(w @ G @ r) for r in A4)
+        # w = 2 (1, 1, 1, -3, 0) in the coordinates of A4 in R^5: products +-8 (x3), +-2 (x3), +-6, and 0 on su(3)
+        assert int(w @ G @ w) == 48 and prods == sorted([8, -8] * 3 + [2, -2] * 3 + [6, -6] + [0] * 6)
+        assert all(int(w @ G @ r) == 0 for r in SM)
+        print(f"   n = {n.tolist()}: |K7 - 3n|^2 = 48, products with su(5)'s roots +-8, +-2 (three each), +-6 and "
+              f"0 on su(3): K7 - 3n = 2 (1, 1, 1, -3, 0) = 6 (B - L)")
+
+    print("6. why 5: a determinant bound, for every definite quaternion algebra over Q")
+    dets = ade_dets(5)
+    assert sorted(dets.values()) == [4, 6, 8, 10, 12, 16, 18, 24, 32]
+    print("   determinants of the root lattices of rank 5: " + ", ".join(f"{t} {d}" for t, d in sorted(dets.items(),
+                                                                                                  key=lambda x: x[1])))
+    for p, o in orders.items():                       # x . x in (2/p) Z on the dual of (O, Tr): p T^-1 is even
+        pTi = np.rint(p * np.linalg.inv(o[2].astype(float))).astype(np.int64)
+        assert np.array_equal(pTi @ o[2], p * np.eye(4, dtype=np.int64)) and all(pTi[i, i] % 2 == 0 for i in range(4))
+    perm = {D: allowed(D, dets) for D in (2, 3, 5, 7, 11, 13)}
+    for D, ts in perm.items():
+        print(f"   D = {D}: det(n^perp) in {2 * D}Z, permitted: {', '.join(ts) or 'none'}")
+    assert perm[5] == ['A1 + A4'] and not perm[7] and not perm[11] and not perm[13]
+    assert set(full[2]) <= set(perm[2]) and set(full[3]) <= set(perm[3])
+    for p in orders:                                  # the census points obey det(n^perp) = p^2 N / g^2
+        G = lattice(orders[p][2])
+        for n, R, t in pts[p]:
+            K = np.array(kernel1(n @ G))
+            dp = round(np.linalg.det((K @ G @ K.T).astype(float)))
+            N, g = -int(n @ G @ n), divisor(G, n)
+            assert dp * g * g == p * p * N and dp % (2 * p) == 0 and dets[t] % dp == 0
+    print("   so full algebras occur only for D = 2, 3, 5, and D = 5 permits A4 + A1 alone, with n^perp = A4 + A1,")
+    print("   N = 10 and n . L = 5Z; D = 2 and 3 have three kinds each (section 2): B_5 alone has exactly one")
+
+    print("7. L_5 = A4 + Z[phi]: at every full point, (n + alpha)/2 lies in L_5 and completes A4's simple roots and")
+    print("   the extra root alpha to a basis; <alpha, phi> has Gram [[2, 1], [1, -2]], the trace form Tr(x y') of")
+    print("   the golden integers Z[(1 + sqrt 5)/2], with alpha = 1, phi = (1 + sqrt 5)/2 and n = 2 phi - 1 = sqrt 5")
+    G = lattice(orders[5][2])
+    for n, R, t in pts[5]:
+        B, alpha, phi = golden(G, n, R)
+        Gm = B @ G @ B.T
+        assert abs(round(np.linalg.det(B.astype(float)))) == 1 and round(np.linalg.det(Gm[:4, :4].astype(float))) == 5
+        assert not Gm[:4, 4:].any() and Gm[4:, 4:].tolist() == [[2, 1], [1, -2]] and divisor(G, n) == 5
+    print(f"   checked at all {len(pts[5])} full points of the scan")
+    print("8. ℚ(√−7)'s point is golden: at the two Georgi-Glashow points K7 = 6 (Y + phi), with phi = (n + alpha)/2 for")
+    print("   the extra root alpha with K7 . alpha > 0; |6Y|^2 = 30 and |6 phi|^2 = -72 add to -42")
+    for n, A4, A1 in inside:
+        a = A1[0] if int(K7 @ G @ A1[0]) > 0 else -A1[0]
+        phi = (n + a) // 2
+        y6 = K7 - 6 * phi
+        assert np.array_equal(2 * phi, n + a) and int(phi @ G @ phi) == -2 and int(y6 @ G @ y6) == 30
+        assert sorted(int(y6 @ G @ r) for r in A4) == sorted([5, -5] * 6 + [0] * 8)
+
+    print("9. every twist of a quaternionic universe has even dimension")
+    J, Dg, I2 = np.array([[0, 1], [-1, 0]]), np.array([[-1, 0], [0, 1]]), np.eye(2, dtype=int)
+    Ji = np.array([[0, -1], [1, 0]])
+    assert np.array_equal(J @ Ji, I2) and np.array_equal(J @ Dg @ Ji @ Dg, -I2)   # J D J^-1 D^-1 = -1
+    for p, o in orders.items():                       # both act on L_p, S -> g S g*, as isometries
+        (al, be), Bq, T, one, _ = o
+        cj = np.array([[int(v) for v in coords(conj(b), Bq)] for b in Bq]).T          # conjugation on coordinates
+        MJ = np.zeros((6, 6), dtype=np.int64)
+        MJ[0, 1] = MJ[1, 0] = 1
+        MJ[2:, 2:] = -cj                                  # [[a, b], [b*, c]] -> [[c, -b*], [-b, a]]
+        MD = np.diag([1, 1, -1, -1, -1, -1])              # -> [[a, -b], [-b*, c]]
+        Gp = lattice(T)
+        assert all(np.array_equal(M.T @ Gp @ M, Gp) for M in (MJ, MD))
+    print("   J = [[0, 1], [-1, 0]] and D = diag(-1, 1) lie in SL(2, O) for every order O of a quaternion algebra")
+    print("   (reduced norm nrd(-1) nrd(1) = 1), act on each L_p as isometries, and J D J^-1 D^-1 = -1. So for a")
+    print("   representation rho with rho(-1) = -1, rho(D) is conjugate to -rho(D) and squares to 1: trace 0, even")
+    print("   dimension. Over ℚ(√−7) det D = -1, so D is not in SL(2, O_7); it normalises it and acts on")
+    print("   SL(2, Z/4) by (a, b, c, d) -> (a, -b, -c, d):")
+    m4 = lambda x, y: ((x[0] * y[0] + x[1] * y[2]) % 4, (x[0] * y[1] + x[1] * y[3]) % 4,      # noqa: E731
+                       (x[2] * y[0] + x[3] * y[2]) % 4, (x[2] * y[1] + x[3] * y[3]) % 4)
+    S4p = [g for g in itertools.product(range(4), repeat=4) if (g[0] * g[3] - g[1] * g[2]) % 4 == 1]
+    pw = lambda g, k: reduce(m4, [g] * k, (1, 0, 0, 1))                                      # noqa: E731
+    subs = {frozenset([(1, 0, 0, 1), g, m4(g, g)]) for g in S4p if pw(g, 3) == (1, 0, 0, 1) and g != (1, 0, 0, 1)}
+    inv4 = lambda g: (g[3], -g[1] % 4, -g[2] % 4, g[0])                                      # noqa: E731
+    fix = lambda g: sum(1 for h in subs if frozenset(m4(m4(g, x), inv4(g)) for x in h) == h)  # noqa: E731
+    ad = lambda g: (g[0], -g[1] % 4, -g[2] % 4, g[3])                                         # noqa: E731
+    tw = {'chi': lambda g: 1j ** chi4(g), 'chi x standard': lambda g: 1j ** chi4(g) * (fix(g) - 1),
+          'chi x sign x standard': lambda g: 1j ** chi4(g) * (-1) ** chi4(g) * (fix(g) - 1)}   # chi mod 2 = sign
+    assert len(S4p) == 48 and len(subs) == 4
+    for name, ch in tw.items():
+        assert all(abs(ch(ad(g)) - np.conj(ch(g))) < 1e-12 for g in S4p)
+        assert any(abs(ch(g) - np.conj(ch(g))) > 1e-9 for g in S4p)
+    print("   each odd twist of S4' (chi, and the two triplets chi x standard, chi x sign x standard) goes to its")
+    print("   complex conjugate, which differs from it. So a twist of B_5's universe, restricted to ℚ(√−7)'s inside it,")
+    print("   contains each odd twist and its conjugate equally often: the generation triplets do not extend")
 
 
 if __name__ == '__main__':
