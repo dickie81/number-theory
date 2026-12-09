@@ -2308,6 +2308,11 @@ of class number one. -/
 #print axioms LevelOneTwist.even_twist_eight
 #print axioms LevelOneTwist.not_sq_add_sq_zmod_four
 #print axioms LevelOneTwist.seven_onto_zmod_four
+#print axioms LevelOneTwist.chi_mul
+#print axioms LevelOneTwist.characterSeven_neg_one
+#print axioms LevelOneTwist.odd_twist_seven
+#print axioms LevelOneTwist.not_onlyEvenTwists_seven
+#print axioms LevelOneTwist.twists_complex
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

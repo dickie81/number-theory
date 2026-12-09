@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2802 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2807 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1514 |
+| `lib/core` | 324 | 1519 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1250,7 +1250,7 @@ note of `formalisations/` that names it, if one does.
 - `LetterFock.thetaB_mem_nab_iff`: The flat model and the `∇`-lattice ([note](../formalisations/alpoge-rh.md))
 - `LetterFock.thetaB_mem_edgeLat_iff`: The flat model and the edge lattices ([note](../formalisations/alpoge-rh.md))
 
-#### `LevelOneTwist`: At level one, fermions come in even numbers
+#### `LevelOneTwist`: At level one, fermions come in even numbers, except over `ℚ(√−7)`
 
 - `LevelOneTwist.commutator_eq_neg_one`: If `a² + b² = −1`, then `−1 = ⁅S, Y⁆` in `SL(2, R)`. ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.even_of_commutator`: Even dimension ([note](../formalisations/level-one-twist.md))
@@ -1259,6 +1259,11 @@ note of `formalisations/` that names it, if one does.
 - `LevelOneTwist.even_twist_eight`: Eight Bianchi universes ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.not_sq_add_sq_zmod_four`: The ninth field ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.seven_onto_zmod_four`: The map of the ninth field onto `ℤ/4` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.chi_mul`: `chi` is multiplicative, checked on all pairs of matrices of determinant `1` over `ℤ/4`. ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.characterSeven_neg_one`: `characterSeven` sends `−1` to the element of order two. ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.odd_twist_seven`: The ninth field has a twist of dimension one ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.not_onlyEvenTwists_seven`: Odd twists over the ninth field ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.twists_complex`: Exactly one of the nine ([note](../formalisations/level-one-twist.md))
 
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 

@@ -1,7 +1,8 @@
-# At level one, fermions come in even numbers
+# At level one, fermions come in even numbers, except over `ℚ(√−7)`
 
 **Lean:** `LevelOneTwist.commutator_eq_neg_one`, `LevelOneTwist.even_of_commutator`, `LevelOneTwist.even_twist`,
-`LevelOneTwist.even_twist_eight` and the others listed below (`lib/core/LevelOneTwist.lean`):
+`LevelOneTwist.even_twist_eight`, `LevelOneTwist.odd_twist_seven`, `LevelOneTwist.twists_complex` and the others listed
+below (`lib/core/LevelOneTwist.lean`):
 
 ```lean
 def S {R : Type*} [CommRing R] : SpecialLinearGroup (Fin 2) R  -- [[0, −1], [1, 0]]
@@ -43,6 +44,35 @@ theorem even_twist_eight {K : Type*} [Field K] (hK : (2 : K) ≠ 0) :
 theorem not_sq_add_sq_zmod_four : ∀ a b : ZMod 4, a ^ 2 + b ^ 2 ≠ -1
 
 theorem seven_onto_zmod_four : (2 : ZMod 4) ^ 2 = 2 - 2
+
+def chi (a b c d : ZMod 4) : ZMod 4 :=
+  if c * c = 1 then c * (a + d + 1) else if b * b = 1 then -b * (a + d + 1) else a - 1 + b + c
+
+theorem chi_mul : ∀ a b c d : ZMod 4, a * d - b * c = 1 → ∀ e f g h : ZMod 4, e * h - f * g = 1 →
+    chi (a * e + b * g) (a * f + b * h) (c * e + d * g) (c * f + d * h) = chi a b c d + chi e f g h
+
+def character : SpecialLinearGroup (Fin 2) (ZMod 4) →* Multiplicative (ZMod 4)
+def toZModFour : QuadraticAlgebra ℤ (-2) 1 →ₐ[ℤ] ZMod 4  -- ω ↦ 2
+def characterSeven : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* Multiplicative (ZMod 4)
+
+theorem characterSeven_neg_one (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1))
+    (hg : (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1) :
+    characterSeven g = Multiplicative.ofAdd 2
+
+theorem odd_twist_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    ∃ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 1) K,
+      ∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 1) (Fin 1) K) = -1
+
+theorem not_onlyEvenTwists_seven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) K
+
+theorem twists_complex :
+    (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
+      OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
+      OnlyEvenTwists (QuadraticAlgebra ℤ (-5) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-11) 1) ℂ ∧
+      OnlyEvenTwists (QuadraticAlgebra ℤ (-17) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-41) 1) ℂ) ∧
+      ¬ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 1) ℂ
 ```
 
 In words. In `SL(2, R)`, for any commutative ring `R`, if `a² + b² = −1` then `−1` is the commutator of the half-turn
@@ -57,7 +87,14 @@ of `ℚ(√−d)` for `d = 1, 2, 3, 11, 19, 43, 67, 163`: `ω² = −1`, `ω² =
 has even dimension (`even_twist_eight`). These are eight of the nine imaginary quadratic fields of class number one.
 The ninth, `ℚ(√−7)`, is the one in which `2` splits: its ring `ℤ[ω]`, `ω² = ω − 2`, maps onto `ℤ/4` by `ω ↦ 2`
 (`seven_onto_zmod_four`), and in `ℤ/4` the number `−1` is not a sum of two squares (`not_sq_add_sq_zmod_four`), so
-the argument does not reach it.
+the argument does not reach it, and the conclusion is false there. `chi` is a character of order four of
+`SL(2, ℤ/4)` (`chi_mul`), with `chi(−1) = 2`. For a unit `c` it is the Bruhat decomposition
+`[[a, b], [c, d]] = Tᵃᶜ [[0, −c], [c, 0]] Tᵈᶜ` (`c⁻¹ = c` in `ℤ/4`) with `T = [[1, 1], [0, 1]] ↦ 1` and
+`[[0, −c], [c, 0]] ↦ c`; for a unit `b` the same with the lower unipotents; the other matrices are `1` modulo `2`.
+Composed with `ω ↦ 2` (`toZModFour`) it gives `characterSeven`, which sends `−1` to `2`
+(`characterSeven_neg_one`), and `g ↦ i^χ(g)` is a representation of dimension one sending `−1` to `−1`
+(`odd_twist_seven`). So over `ℂ`, of the nine rings exactly the ninth has a twist of odd dimension
+(`twists_complex`).
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
@@ -75,8 +112,9 @@ the ninth field. The case `d = 1` says that no character of `SL(2, O)`, so neith
 nor a twist by one `U(1)` charge, sends `−1` to `−1`.
 
 Over `ℚ(√−7)` the obstruction is absent for a single field: `SL(2, O)` maps onto `SL(2, ℤ/4)`, whose abelianisation is
-`ℤ/4` with `−1` of order `2`, so there is a character with values in `{±1, ±i}` and `−1 ↦ −1`. That was computed
-numerically and is not in Lean.
+`ℤ/4` with `−1` of order `2`, so there is a character with values in `{±1, ±i}` and `−1 ↦ −1` (`odd_twist_seven`).
+An odd number of generations, three in particular, is then possible at level one, for instance three copies of that
+character on `e^c`; nothing here selects three.
 
 ## Source
 
@@ -84,6 +122,8 @@ numerically and is not in Lean.
   `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`.
 - That `−1` is a single commutator, the even dimension, the list of eight fields and the reading for the number of
   generations were checked for this file. No source was found for the reading, and the search was not exhaustive.
+- The abelianisation of `SL(2, ℤ/4)` was computed for this file (it is `ℤ/4`, with `−1` of order `2`), and `chi` was
+  read off the Bruhat decomposition; `chi_mul` checks it on all pairs.
 - The sums of two squares for `d ≡ 3 (mod 4)` were found from `m² − d g² = −2`: `x = −(m + g)/2 + gω` and
   `y = (m − g)/2 + gω` satisfy `x² + y² = −1`, with `(m, g) = (1, 1), (3, 1), (13, 3), (59, 9), (221, 27), (8005, 627)`
   for `d = 3, 11, 19, 43, 67, 163`. The equation is solvable for every prime `d ≡ 3 (mod 8)`, a classical fact not
@@ -97,18 +137,21 @@ No paper here uses these results; they are formalised for their own sake.
   are about representations of `SL(2, R)`.
 - **The rings are written out.** `even_twist_eight` is stated for `QuadraticAlgebra ℤ a b`, not for Mathlib's ring of
   integers of `ℚ(√−d)`; that the two agree is standard and is not proved here.
-- **The ninth field is only excluded from the argument.** `not_sq_add_sq_zmod_four` and `seven_onto_zmod_four` show
-  that `−1` is not a sum of two squares in the ring of `ℚ(√−7)`; that a twist of odd dimension exists there is the
-  numerical computation above.
+- **The ninth field's twist is a character through `ℤ/4`.** `odd_twist_seven` needs a square root of `−1` in the field
+  of coefficients, as in `ℂ`; over a field without one, such as `ℝ`, it says nothing.
 
 ## How it was done
 
 `commutator_eq_neg_one` writes the commutator in `SL(2, R)` as `A B adj(A) adj(B)` (`coe_commutator`) and multiplies
 out entry by entry. `even_of_commutator` takes determinants: `GeneralLinearGroup.det` is a homomorphism to the abelian
 group `Kˣ`, so it sends a commutator to `1`, while `det(−1) = (−1)^d`. `neg_one_sq_add_sq` checks the eight identities
-coordinate by coordinate with `ext` and `simp`; the two facts about `ZMod 4` are `decide`.
+coordinate by coordinate with `ext` and `simp`; the two facts about `ZMod 4` are `decide`. `chi_mul` is `decide +kernel`
+over the `4⁸` entries, of which `48 × 48` pairs have determinant `1`; it takes a few seconds. `character` turns it into
+a homomorphism by expanding the product of two matrices entry by entry, `toZModFour` is `QuadraticAlgebra.lift` at
+`2`, and `odd_twist_seven` composes `i^k`, which is well defined because `i⁴ = 1` (`pow_eq_pow_mod`), with the scalar
+matrices of size one.
 
 ## What is not here
 
-The reading for generations, and any representation at a level. The character of order `4` over `ℚ(√−7)`. Any
+The reading for generations, and any representation at a level. Twists over `ℚ(√−7)` other than this character. Any
 reason why our universe would be one of these.
