@@ -22,8 +22,12 @@ degree `1` or `3`. So every such anomaly cancels because `3 < 5`.
   `HyperchargeFermat.standardModel` at `q = 1` (`gaugeAnomalyFree_generation`).
 * **Their anomalies** (`generation_moment_eq_zero`, `generation_anomalies`). The signed moments of degree `0` to `4`
   vanish. On the sixteen left-handed fields the sum of the hypercharges and the sum of their cubes are `0`, and the
-  sum of their fifth powers is `4320 = (5!/2)·3²·2³`, the first moment that does not vanish
-  (`generation_fifth_moment`).
+  sum of their fifth powers is `4320`: half the signed fifth moment `8640 = −5!·3²·(−2)³`, the first signed moment
+  that does not vanish (`generation_fifth_moment`).
+* **Electric charge and the weak mixing angle** (`charge_eq`, `generation_charges`, `weak_mixing`). With `T₃`
+  additive too (`±1/2` on the two isospin labels), the electric charge is `Q = T₃ + Y/6`, the sixteen fields have the
+  Standard Model's electric charges, and `Σ T₃² / Σ Q² = 3/8` over them: the value of `sin²θ_W` when the three gauge
+  couplings are equal.
 * **Three labels are too few** (`three_labels_cubic_moment`): with three labels the cubic moment of the counting
   function is `−6`.
 
@@ -160,6 +164,43 @@ theorem gaugeAnomalyFree_generation : HyperchargeFermat.GaugeAnomalyFree 3 (1 : 
 theorem three_labels_cubic_moment :
     ∑ t ∈ (Finset.univ : Finset (Fin 3)).powerset, (-1 : ℤ) ^ #t * (#t : ℤ) ^ 3 = -6 := by
   decide
+
+/-- **Twice the weak isospin `T₃`** of a state: `+1` for the label `0` (isospin up), `−1` for the label `1`. -/
+def isospin2 (t : Finset (Fin 5)) : ℤ := ∑ j ∈ t, if j.val = 0 then 1 else if j.val = 1 then -1 else 0
+
+/-- **Three times the electric charge** of a state: `3` for the label `0`, `0` for the label `1`, `−1` for a colour. -/
+def charge3 (t : Finset (Fin 5)) : ℤ := ∑ j ∈ t, if j.val = 0 then 3 else if j.val = 1 then 0 else -1
+
+/-- **The electric charge is `Q = T₃ + Y/6`**, with `Y` in units of the quark doublet's hypercharge. -/
+theorem charge_eq : ∀ t : Finset (Fin 5), 2 * charge3 t = 3 * isospin2 t + hypercharge t := by
+  decide
+
+/-- **The sixteen left-handed fields have the Standard Model's electric charges**, here times `3`: the neutrino and
+anti-neutrino `0`, the electron `−3` and anti-electron `3`, and three colours each of the up quark `2`, the down quark
+`−1`, the anti-up `−2` and the anti-down `1`. -/
+theorem generation_charges :
+    leftHanded.val.map charge3 = {0, 3, 2, 2, 2, -1, -1, -1, -2, -2, -2, 1, 1, 1, 0, -3} := by
+  decide
+
+/-- Over the sixteen left-handed fields `Σ (2T₃)² = 8` and `Σ (3Q)² = 48`. -/
+theorem weak_mixing_sums :
+    ∑ t ∈ leftHanded, isospin2 t ^ 2 = 8 ∧ ∑ t ∈ leftHanded, charge3 t ^ 2 = 48 := by
+  decide
+
+/-- **`Σ T₃² / Σ Q² = 3/8` over one generation.** This ratio is the value of `sin²θ_W` when the three gauge couplings
+are equal; that reading is physics and is not part of the statement. -/
+theorem weak_mixing :
+    (∑ t ∈ leftHanded, ((isospin2 t : ℚ) / 2) ^ 2) / (∑ t ∈ leftHanded, ((charge3 t : ℚ) / 3) ^ 2) = 3 / 8 := by
+  have e1 : ∑ t ∈ leftHanded, ((isospin2 t : ℚ) / 2) ^ 2 = ((∑ t ∈ leftHanded, isospin2 t ^ 2 : ℤ) : ℚ) / 4 := by
+    push_cast
+    rw [Finset.sum_div]
+    exact Finset.sum_congr rfl fun t _ => by ring
+  have e2 : ∑ t ∈ leftHanded, ((charge3 t : ℚ) / 3) ^ 2 = ((∑ t ∈ leftHanded, charge3 t ^ 2 : ℤ) : ℚ) / 9 := by
+    push_cast
+    rw [Finset.sum_div]
+    exact Finset.sum_congr rfl fun t _ => by ring
+  rw [e1, e2, weak_mixing_sums.1, weak_mixing_sums.2]
+  norm_num
 
 end Generation
 

@@ -28,6 +28,17 @@ The first two are linear, and on them the cubic one is Fermat's equation (`cubic
   `(q, u, d, l, e) = (6, −6 + 17√2, −6 − 17√2, −18, 42)` cancel the three gauge anomalies for `N = 3` and not the
   gravitational one: `(18 + 17√2)³ + (18 − 17√2)³ = 42³`.
 
+* **One field fewer, one field more** (`neutral_of_no_singlet`, `anomalyFree_with_second_singlet`). Without the
+  singlet `e` the conditions force `q = l = 0` and `d = −u`, over any ordered field: the doublets are neutral. With a
+  second singlet they no longer fix the charges: `(q, u, d, l, e) = (q, −q − t, −q + t, −Nq, Nq + t)` with the second
+  singlet at `Nq − t` cancels all four anomalies for every `q` and `t`.
+* **Three colours** (`conjugate_doublets_of_one_colour`). Witten's global anomaly needs an even number `N + 1` of
+  doublets, so `N` is odd; and for `N = 1` the two doublets are conjugate. Three is the smallest number that works.
+* **A single `U(1)`** (`abelian_three`, `abelian_four`, `abelian_four_taxicab`, `abelian_five`). Three rational
+  charges with `a³ + b³ + c³ = 0` have `abc = 0`, which is Fermat's theorem again. Four charges that cancel both
+  anomalies cancel in pairs, and without the gravitational condition they need not: `1³ + 12³ = 9³ + 10³`. Five
+  charges can be chiral: `1, 5, −7, −8, 9`.
+
 Source: N. Lohitsiri and D. Tong, *Hypercharge quantisation and Fermat's Last Theorem*, SciPost Phys. 8 (2020), for
 `N = 3`. Fermat's Last Theorem for the exponent `3` is Mathlib's. The statement for `N = 3` that the gauge conditions
 imply the gravitational one was formalised before, in physlib (`SM.SMNoGrav.One.accGravSatisfied`); see
@@ -225,5 +236,94 @@ theorem exists_real_gravAnomaly_ne_zero :
 theorem not_fermat_real : ¬FermatLastTheoremWith ℝ 3 := fun hF => by
   obtain ⟨q, u, d, l, e, h, hg⟩ := exists_real_gravAnomaly_ne_zero
   exact hg (gravAnomaly_eq_zero_of_fermat hF (by norm_num) h)
+
+/-- **Without the singlet the doublets are neutral.** Over an ordered field, charges of the four fields
+`q, u, d, l` alone (`e = 0`) that cancel the three gauge anomalies have `q = l = 0` and `d = −u`. Fermat's theorem is
+not needed: with `e = 0` the cubic condition is `x³ = (−y)³`. -/
+theorem neutral_of_no_singlet {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {N : ℕ} (hN : N ≠ 0)
+    {q u d l : K} (h : GaugeAnomalyFree N q u d l 0) : q = 0 ∧ l = 0 ∧ d = -u := by
+  obtain ⟨hc, hw, h3⟩ := h
+  have hN' : (N : K) ≠ 0 := Nat.cast_ne_zero.2 hN
+  have key := cubicAnomaly_eq N (0 : K) hc hw
+  rw [h3] at key
+  have hc' : 2 * q + u + d = 0 := hc
+  have hw' : (N : K) * q + l = 0 := hw
+  have hxy : (N + 1) * q + u = -((N - 1) * q - u) :=
+    (by decide : Odd 3).pow_inj.1 (by linear_combination key)
+  have hq : q = 0 := by
+    have h2 : (2 : K) * N * q = 0 := by linear_combination hxy
+    rcases mul_eq_zero.1 h2 with h | h
+    · exact absurd h (mul_ne_zero two_ne_zero hN')
+    · exact h
+  refine ⟨hq, ?_, ?_⟩
+  · rw [hq] at hw'; linear_combination hw'
+  · rw [hq] at hc'; linear_combination hc'
+
+/-- **With a second singlet the charges are not fixed.** For every `q` and `t` the charges
+`(q, u, d, l, e) = (q, −q − t, −q + t, −Nq, Nq + t)`, with a second singlet of charge `Nq − t`, cancel the three
+gauge anomalies and the gravitational one. At `t = Nq` the second singlet is neutral and these are the charges of
+`gaugeAnomalyFree_standard`; `t` mixes the hypercharge with baryon minus lepton number. -/
+theorem anomalyFree_with_second_singlet {K : Type*} [Field K] (N : ℕ) (q t : K) :
+    colourAnomaly q (-q - t) (-q + t) = 0 ∧ weakAnomaly N q (-N * q) = 0 ∧
+      cubicAnomaly N q (-q - t) (-q + t) (-N * q) (N * q + t) + (N * q - t) ^ 3 = 0 ∧
+      gravAnomaly N q (-q - t) (-q + t) (-N * q) (N * q + t) + (N * q - t) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [colourAnomaly]; ring
+  · simp only [weakAnomaly]; ring
+  · simp only [cubicAnomaly]; ring
+  · simp only [gravAnomaly]; ring
+
+/-- **One colour is too few.** For `N = 1` the `SU(2)² U(1)` condition alone makes the two doublets conjugate,
+`l = −q`, so they can pair into a mass term. With Witten's condition (`N + 1` doublets, an even number), three is
+the smallest number of colours for which a generation is consistent and chiral. -/
+theorem conjugate_doublets_of_one_colour {K : Type*} [Field K] {q l : K} (h : weakAnomaly 1 q l = 0) : l = -q := by
+  have h' : ((1 : ℕ) : K) * q + l = 0 := h
+  push_cast at h'
+  linear_combination h'
+
+/-! ### A single `U(1)`
+
+For a gauge group `U(1)` alone, with left-handed fermions of charges `a, b, …`, the anomalies are the sum of the cubes
+and, with gravity, the sum. A theory is chiral when no charge is `0` and no two charges sum to `0`. -/
+
+/-- **Three charges, without gravity**: `a³ + b³ + c³ = 0` in rationals forces `abc = 0`. This is Fermat's Last
+Theorem for cubes. -/
+theorem abelian_three (a b c : ℚ) (h : a ^ 3 + b ^ 3 + c ^ 3 = 0) : a * b * c = 0 := by
+  by_contra hne
+  have ha : a ≠ 0 := fun h0 => hne (by rw [h0]; ring)
+  have hb : b ≠ 0 := fun h0 => hne (by rw [h0]; ring)
+  have hc : -c ≠ 0 := fun h0 => hne (by rw [neg_eq_zero.1 h0]; ring)
+  exact fermat_rat a b (-c) ha hb hc (by linear_combination h)
+
+/-- **Four charges, with gravity**: `a + b + c + d = 0` and `a³ + b³ + c³ + d³ = 0` force the charges to cancel in
+two pairs. So no chiral theory has four fermions. -/
+theorem abelian_four (a b c d : ℚ) (h1 : a + b + c + d = 0) (h3 : a ^ 3 + b ^ 3 + c ^ 3 + d ^ 3 = 0) :
+    (a + b = 0 ∧ c + d = 0) ∨ (a + c = 0 ∧ b + d = 0) ∨ (b + c = 0 ∧ a + d = 0) := by
+  have hd : d = -(a + b + c) := by linarith
+  rw [hd] at h3
+  have h : (3 : ℚ) * ((a + b) * (a + c) * (b + c)) = 0 := by linear_combination -h3
+  have h' : (a + b) * (a + c) * (b + c) = 0 := by
+    rcases mul_eq_zero.1 h with h | h
+    · norm_num at h
+    · exact h
+  rcases mul_eq_zero.1 h' with h' | h'
+  · rcases mul_eq_zero.1 h' with h' | h'
+    · exact Or.inl ⟨h', by linarith⟩
+    · exact Or.inr (Or.inl ⟨h', by linarith⟩)
+  · exact Or.inr (Or.inr ⟨h', by linarith⟩)
+
+/-- **Four charges, without gravity**: Ramanujan's `1³ + 12³ = 9³ + 10³`. The charges `1, 12, −9, −10` cancel the
+cubic anomaly, no charge is `0` and no two are opposite, and their sum, the gravitational anomaly, is `−6`. -/
+theorem abelian_four_taxicab :
+    (1 : ℤ) ^ 3 + 12 ^ 3 + (-9) ^ 3 + (-10) ^ 3 = 0 ∧ (1 : ℤ) + 12 + (-9) + (-10) = -6 ∧
+      ∀ a ∈ ([1, 12, -9, -10] : List ℤ), ∀ b ∈ ([1, 12, -9, -10] : List ℤ), a + b ≠ 0 := by
+  decide
+
+/-- **Five charges**: `1, 5, −7, −8, 9` cancel both anomalies, no charge is `0` and no two are opposite. With
+`abelian_three` and `abelian_four`, five is the smallest number of fermions in a chiral theory. -/
+theorem abelian_five :
+    (1 : ℤ) ^ 3 + 5 ^ 3 + (-7) ^ 3 + (-8) ^ 3 + 9 ^ 3 = 0 ∧ (1 : ℤ) + 5 + (-7) + (-8) + 9 = 0 ∧
+      ∀ a ∈ ([1, 5, -7, -8, 9] : List ℤ), ∀ b ∈ ([1, 5, -7, -8, 9] : List ℤ), a + b ≠ 0 := by
+  decide
 
 end HyperchargeFermat

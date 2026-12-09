@@ -57,6 +57,20 @@ classification over an ordered field `K` from Fermat's theorem over `K`;
 gravitational one, from `(18 + 17√2)³ + (18 − 17√2)³ = 42³`; and `HyperchargeFermat.not_fermat_real`, Fermat's
 theorem for cubes fails over `ℝ`, which is the same fact read through the equivalence.
 
+Two more bracket the generation's field content. `HyperchargeFermat.neutral_of_no_singlet`: without the singlet
+(`e = 0`) the three gauge conditions give `q = l = 0` and `d = −u`, so the doublets are neutral; this holds over every
+ordered field and does not need Fermat's theorem, since with `e = 0` the cubic condition is `x³ = (−y)³`.
+`HyperchargeFermat.anomalyFree_with_second_singlet`: with a second singlet, of charge `Nq − t`, the charges
+`(q, u, d, l, e) = (q, −q − t, −q + t, −Nq, Nq + t)` cancel the three gauge anomalies and the gravitational one for
+every `q` and `t`, so they are no longer fixed; at `t = Nq` they are the Standard Model's, and `t` mixes the
+hypercharge with baryon minus lepton number. [minimal-generation.md](minimal-generation.md) makes this a statement
+about every small theory.
+
+And one on the number of colours. Witten's condition asks for an even number `N + 1` of doublets, so `N` is odd.
+`HyperchargeFermat.conjugate_doublets_of_one_colour`: for `N = 1` the `SU(2)² U(1)` condition is `l = −q`, so the two
+doublets are conjugate and the theory is not chiral. Three is the smallest number of colours for which a generation
+is both consistent and chiral.
+
 ## The equivalence
 
 `HyperchargeFermat.fermatLastTheoremWith_three_iff` says that the statement "charges that cancel the three gauge
@@ -69,9 +83,24 @@ anomalies cancel the gravitational one" is Fermat's theorem for cubes, over each
    `q = (a + b)/(2N)` and `u = (a − b)/2 − q`. Their gravitational anomaly is `c − a − b`, and `c = a + b` would give
    `3ab(a + b) = 0`.
 
-Neither direction uses Fermat's theorem for `ℚ`. So the equivalence has content: it holds for `ℚ`, where Fermat's
-theorem is Euler's, and it fails for `ℝ` and for `ℚ(√2)`, where the charges above are a counterexample. Rational
-charges are what a compact `U(1)` has; with real charges the gauge anomalies do not fix the hypercharges.
+Neither direction uses Fermat's theorem for `ℚ`. So the equivalence has content: both sides hold for `ℚ`, where
+Fermat's theorem is Euler's, and both fail for `ℝ` and for `ℚ(√2)`, where the charges above are a counterexample.
+Rational charges are what a compact `U(1)` has; with real charges the gauge anomalies do not fix the hypercharges.
+
+## A single `U(1)`
+
+For the gauge group `U(1)` alone, with left-handed fermions of charges `a, b, …`, the anomalies are the sum of the
+cubes and, with gravity, the sum. A theory is chiral when no charge is `0` and no two charges are opposite.
+
+- `HyperchargeFermat.abelian_three`: rational `a, b, c` with `a³ + b³ + c³ = 0` have `abc = 0`. This is Fermat's
+  theorem for cubes once more: no chiral theory has three fermions, even without the gravitational condition.
+- `HyperchargeFermat.abelian_four`: `a + b + c + d = 0` and `a³ + b³ + c³ + d³ = 0` make the four charges cancel in
+  two pairs, so no chiral theory has four fermions.
+- `HyperchargeFermat.abelian_four_taxicab`: the charges `1, 12, −9, −10` cancel the cubic anomaly, by Ramanujan's
+  `1³ + 12³ = 9³ + 10³`, none is `0` and no two are opposite, and their sum is `−6`. Without the gravitational
+  condition four fermions can be chiral. (It is not the smallest such set: `3, 4, 5, −6` is.)
+- `HyperchargeFermat.abelian_five`: the charges `1, 5, −7, −8, 9` cancel both, none is `0` and no two are opposite.
+  So five is the smallest number of fermions in a chiral theory that satisfies both conditions.
 
 ## Source
 
@@ -109,10 +138,12 @@ No paper here uses these results; they are formalised for their own sake.
 - **Rational charges.** The source takes integer charges, the normalisation of a compact `U(1)`; the conditions are
   homogeneous, so rational charges are the same statement.
 - **One generation, no right-handed neutrino.** A field with no gauge charge enters none of the four conditions.
-- **Ordered fields.** `classification_of_fermat` and the equivalence are over an ordered field, which is where a
-  cube determines its root. Over a field with a primitive cube root of unity `ζ` the equivalence is false, because
-  `e` enters the gauge conditions only through `e³`: replacing `e` by `ζe` keeps them and breaks the gravitational
-  one.
+- **Ordered fields.** `classification_of_fermat` and the equivalence are over an ordered field. What the forward
+  direction uses is that a cube determines its root, and an order is a sufficient condition for that. Over a field
+  with a primitive cube root of unity `ζ`, "gauge implies gravitational" is always false, because `e` enters the gauge
+  conditions only through `e³`: replacing `e` by `ζe` keeps them and breaks the gravitational one. So there the
+  equivalence fails wherever Fermat's theorem for cubes holds, for example over `ℚ(ζ)` (Gauss); over `ℂ` both sides
+  are false.
 - **Witten's anomaly.** The global `SU(2)` anomaly asks for an even number of doublets, here `N + 1`, so an odd
   `N`. It is not part of the statement.
 

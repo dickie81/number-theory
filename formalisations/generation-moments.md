@@ -43,8 +43,15 @@ hypercharge is `8640`, the first that does not vanish; `GenerationMoments.genera
 left-handed fields the hypercharges sum to `0`, their cubes to `0` and their fifth powers to `4320`;
 `GenerationMoments.gaugeAnomalyFree_generation`, the charges `(q, u, d, l, e) = (1, −4, 2, −3, 6)` read off
 `generation_hypercharges` cancel the three gauge anomalies of [hypercharge-fermat.md](hypercharge-fermat.md), where
-they are shown to be the only rational ones that do; and `GenerationMoments.three_labels_cubic_moment`, with three
+they are shown to be the only rational ones with `q = 1`, up to exchanging `u` and `d`; and `GenerationMoments.three_labels_cubic_moment`, with three
 labels the cubic moment of the counting function is `−6`, so three labels are too few.
+
+And three on the electric charge. With `T₃ = ±1/2` on the two isospin labels, also additive:
+`GenerationMoments.charge_eq`, the electric charge is `Q = T₃ + Y/6` on every state;
+`GenerationMoments.generation_charges`, the sixteen left-handed states have the Standard Model's electric charges
+(`0, 1, ⅔, −⅓, −⅔, ⅓, 0, −1`, the quarks three times each); and `GenerationMoments.weak_mixing`,
+`Σ T₃² / Σ Q² = 3/8` over them. That ratio is the value of `sin²θ_W` at a scale where the three gauge couplings are
+equal; the Lean states the ratio, not that reading.
 
 ## Why five
 
@@ -63,6 +70,8 @@ cubic invariant. The parity statement is not formalised.
   bit and `−2/3` on a colour bit (here `3` and `−2`), and the left-handed particles in the even grades.
 - D. Spector, *Supersymmetry and the Möbius inversion function*, Commun. Math. Phys. 127 (1990): the Möbius
   function as `(−1)^F` for a gas of fermions labelled by the primes.
+- H. Georgi, H. R. Quinn and S. Weinberg, *Hierarchy of interactions in unified gauge theories*, Phys. Rev. Lett. 33
+  (1974): `sin²θ_W = 3/8` when the couplings are equal.
 
 The vanishing of the moments is elementary and has no single source. No paper here uses these results; they are
 formalised for their own sake.
@@ -79,6 +88,8 @@ formalised for their own sake.
 - **Hypercharge only.** The general theorem covers every additive charge, so every element of the Cartan torus;
   the concrete statements are for the hypercharge.
 - **Units.** Hypercharge is in units of the quark doublet's, so that the charges are integers.
+- **Squarefree `n`.** The divisor form assumes `n` squarefree for convenience. The Möbius function vanishes on the
+  other divisors, so the identity holds for every `n ≠ 0` with more than `k` prime factors.
 
 ## How it was done
 
@@ -94,4 +105,5 @@ formalised for their own sake.
 
 The representation theory: the action of `SU(5)` or of `Spin(10)` on the exterior algebra, the non-abelian
 anomalies as statements about that action, and Witten's global anomaly. The statement that chirality needs an odd
-number of labels. Other dimensions, where the anomaly has another degree.
+number of labels. That the couplings do become equal, and the running of the mixing angle down to the energies where
+it is measured. Other dimensions, where the anomaly has another degree.

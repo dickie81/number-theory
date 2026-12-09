@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2739 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2753 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1451 |
+| `lib/core` | 321 | 1465 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -876,6 +876,9 @@ note of `formalisations/` that names it, if one does.
 - `GenerationMoments.generation_anomalies`: The anomalies of one generation ([note](../formalisations/generation-moments.md))
 - `GenerationMoments.gaugeAnomalyFree_generation`: The same charges cancel the three gauge anomalies ([note](../formalisations/generation-moments.md))
 - `GenerationMoments.three_labels_cubic_moment`: Three labels are too few ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.charge_eq`: The electric charge is `Q = T₃ + Y/6` ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.generation_charges`: The sixteen left-handed fields have the Standard Model's electric charges ([note](../formalisations/generation-moments.md))
+- `GenerationMoments.weak_mixing`: `Σ T₃² / Σ Q² = 3/8` over one generation ([note](../formalisations/generation-moments.md))
 
 #### `GlRep`: Representations of `gl_n`: extremal projectors, the Casimir and complete reducibility
 
@@ -1071,6 +1074,13 @@ note of `formalisations/` that names it, if one does.
 - `HyperchargeFermat.standardModel`: Three colours ([note](../formalisations/hypercharge-fermat.md))
 - `HyperchargeFermat.exists_real_gravAnomaly_ne_zero`: Rationality is needed ([note](../formalisations/hypercharge-fermat.md))
 - `HyperchargeFermat.not_fermat_real`: Fermat's theorem fails over `ℝ` ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.neutral_of_no_singlet`: Without the singlet the doublets are neutral ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.anomalyFree_with_second_singlet`: With a second singlet the charges are not fixed ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.conjugate_doublets_of_one_colour`: One colour is too few ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.abelian_three`: Three charges, without gravity ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.abelian_four`: Four charges, with gravity ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.abelian_four_taxicab`: Four charges, without gravity ([note](../formalisations/hypercharge-fermat.md))
+- `HyperchargeFermat.abelian_five`: Five charges ([note](../formalisations/hypercharge-fermat.md))
 
 #### `InertModel`: The inert local model: lattice tuples, local Weyl lattices and Hecke operators
 
@@ -1318,6 +1328,13 @@ note of `formalisations/` that names it, if one does.
 - `PsiOmega.mertens_omega_half`: `M(x) = Ω±(x^θ)` for every `0 < θ < ½`, unconditionally
 - `PsiOmega.rh_of_liouville_bound`: A one-sided bound `εL(x) ≤ c√x` gives RH ([note](../formalisations/weil-positivity.md))
 - `PsiOmega.rh_of_polya`: Pólya's conjecture implies RH ([note](../formalisations/weil-positivity.md))
+
+#### `MinimalGeneration`: One generation is the smallest chiral representation of its gauge group
+
+- `MinimalGeneration.Theory.standard_anomalyFree`: One generation cancels every anomaly ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.neutral_anomalyFree`: The theory with neutral doublets cancels every anomaly ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.eq_standard_of_fermions_le`: A chiral theory with a charged doublet and at most `15` fermions is one generation ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.fifteen_le_fermions`: A chiral theory with a charged doublet has at least `15` fermions ([note](../formalisations/minimal-generation.md))
 
 #### `ModContinuation`: The completed Eisenstein series of `SL(2, ℤ)`: continuation, functional equation and constant term
 

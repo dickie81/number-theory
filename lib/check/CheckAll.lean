@@ -398,6 +398,7 @@ import ModLaxPhillips
 import ModWavePackets
 import HyperchargeFermat
 import GenerationMoments
+import MinimalGeneration
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1929,7 +1930,8 @@ Riemann hypothesis for it in every degree from the lattice of Manin's twist; Boh
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
 twin-form rates at `11/12`; the hypercharges of one generation of the Standard Model from the cancellation of its
 gauge anomalies, which is Fermat's Last Theorem for the exponent `3`, and the cancellation itself as the vanishing of
-the Möbius moments of additive functions. -/
+the Möbius moments of additive functions; and one generation as the smallest chiral, anomaly-free representation of
+`SU(3) × SU(2) × U(1)` in which a doublet is charged. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2227,6 +2229,13 @@ the Möbius moments of additive functions. -/
 #print axioms HyperchargeFermat.standardModel
 #print axioms HyperchargeFermat.exists_real_gravAnomaly_ne_zero
 #print axioms HyperchargeFermat.not_fermat_real
+#print axioms HyperchargeFermat.neutral_of_no_singlet
+#print axioms HyperchargeFermat.anomalyFree_with_second_singlet
+#print axioms HyperchargeFermat.conjugate_doublets_of_one_colour
+#print axioms HyperchargeFermat.abelian_three
+#print axioms HyperchargeFermat.abelian_four
+#print axioms HyperchargeFermat.abelian_four_taxicab
+#print axioms HyperchargeFermat.abelian_five
 #print axioms GenerationMoments.sum_powerset_neg_one_pow_card_mul_prod_sum
 #print axioms GenerationMoments.sum_divisors_moebius_mul_prod
 #print axioms GenerationMoments.generation_moment_eq_zero
@@ -2235,6 +2244,13 @@ the Möbius moments of additive functions. -/
 #print axioms GenerationMoments.generation_anomalies
 #print axioms GenerationMoments.gaugeAnomalyFree_generation
 #print axioms GenerationMoments.three_labels_cubic_moment
+#print axioms GenerationMoments.charge_eq
+#print axioms GenerationMoments.generation_charges
+#print axioms GenerationMoments.weak_mixing
+#print axioms MinimalGeneration.Theory.standard_anomalyFree
+#print axioms MinimalGeneration.Theory.neutral_anomalyFree
+#print axioms MinimalGeneration.Theory.eq_standard_of_fermions_le
+#print axioms MinimalGeneration.Theory.fifteen_le_fermions
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq
