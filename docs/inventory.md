@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2797 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2802 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1509 |
+| `lib/core` | 324 | 1514 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1383,9 +1383,14 @@ note of `formalisations/` that names it, if one does.
 - `MinimalGeneration.Theory.neutral_anomalyFree`: The theory with neutral doublets cancels every anomaly ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.eq_standard_of_fermions_le`: A chiral theory with a charged doublet and at most `15` fermions is one generation ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.fifteen_le_fermions`: A chiral theory with a charged doublet has at least `15` fermions ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.GlobalForm.oddDoublets`: The global form `S(U(2) × U(3))` has odd doublets. ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.OddDoublets.ne_zero`: With odd doublets every doublet is charged. ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.doublet_ne_zero`: Under the global form every doublet is charged ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.standard_globalForm`: One generation with `y = 1` on the quark doublet has the global form. ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.neutral_not_globalForm`: The theory with neutral doublets is not a theory of the global form. ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.neutral_not_oddDoublets`: The theory with neutral doublets does not have odd doublets, so it is a theory of none of the global forms with `ℤ₂ ⊆ Γ`. ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.eq_standard_of_oddDoublets`: With odd doublets no condition on the hypercharges is needed ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.fifteen_le_fermions_of_oddDoublets`: A chiral theory of a global form with `ℤ₂ ⊆ Γ`, on which colour and isospin both act, has at least `15` fermions ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.eq_standard_of_globalForm`: With the global form no condition on the hypercharges is needed ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.fifteen_le_fermions_of_globalForm`: A chiral theory of `S(U(2) × U(3))` on which colour and isospin both act has at least `15` fermions ([note](../formalisations/minimal-generation.md))
 

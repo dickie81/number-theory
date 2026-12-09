@@ -2264,6 +2264,11 @@ of class number one. -/
 #print axioms MinimalGeneration.Theory.neutral_not_globalForm
 #print axioms MinimalGeneration.Theory.eq_standard_of_globalForm
 #print axioms MinimalGeneration.Theory.fifteen_le_fermions_of_globalForm
+#print axioms MinimalGeneration.Theory.GlobalForm.oddDoublets
+#print axioms MinimalGeneration.Theory.OddDoublets.ne_zero
+#print axioms MinimalGeneration.Theory.neutral_not_oddDoublets
+#print axioms MinimalGeneration.Theory.eq_standard_of_oddDoublets
+#print axioms MinimalGeneration.Theory.fifteen_le_fermions_of_oddDoublets
 #print axioms ChargeLattice.labels_injective
 #print axioms ChargeLattice.six_dvd_labels
 #print axioms ChargeLattice.exists_labels

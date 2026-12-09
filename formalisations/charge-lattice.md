@@ -122,10 +122,22 @@ for `2 ≤ m ≤ n ≤ 9` exactly.
 - The global form of the Standard Model group and its `ℤ₆`: for instance D. Tong, *Line operators in the Standard
   Model*, JHEP 07 (2017) 104.
 - E. B. Vinberg, the reflection group of the lattice `I_{3,1}` (1972); its Coxeter diagram `[3, 4, 4]`.
-- That the Standard Model group is the only global form of its Lie algebra that is self-dual in this sense appears in a
-  preprint of 2026 (Zenodo, doi:10.5281/zenodo.23578556), which has not been reviewed. The identification of the
-  lattice with `ℤ^{3,1}`, hypercharge as a characteristic vector, the moments, and the vertices are written out here
-  for the first time as far as we know.
+- R. Friedman and J. W. Morgan, *Exceptional groups and del Pezzo surfaces*, arXiv:math/0009155 (2000), §§1–2: the
+  lattice of the maximal torus of `(SL₃ × SL₂) ×_{ℤ/6} ℂ*`, the complexification of `S(U(2) × U(3))`, is `H²` of the
+  del Pezzo surface of degree `6`, a unimodular lattice of signature `(1, 3)`, with the canonical class as its central
+  direction; and the series `E_r ×_{ℤ/(9−r)} ℂ*` for the other del Pezzo surfaces, whose member for `r = 4` is the
+  double cover of `GL₅`. They do not mention the Standard Model. A reviewer read the paper; it was not read for this
+  file.
+- W. Tan, Zenodo, 22 October 2026, doi:10.5281/zenodo.23578556, not refereed: the self-duality of `S(U(2) × U(3))`
+  with the form `|colour|² + |isospin|² − 6Y²`, odd and unimodular of signature `(3, 1)`, and that it is the only
+  self-dual group among the quotients by subgroups of `ℤ₆` and among the `S(U(m) × U(n))`, `m, n ≥ 2`. A reviewer read
+  it. An odd indefinite unimodular lattice is determined by its signature, so this is `ℤ^{3,1}`; the record does not
+  say so.
+- That a canonical class is characteristic is Wu's formula. The counts of rational curve classes of each degree on
+  that surface are in A. Iqbal, A. Neitzke and C. Vafa, *A mysterious duality*, arXiv:hep-th/0111068, §3.2.
+- New here, as far as the reviewers found: the Standard Model readings, that is, the weights of one generation as
+  vectors of `ℤ^{3,1}`, hypercharge as that characteristic vector, the moments, the weights at the vertices of the
+  chamber, and the selection of `K` by its orthogonal lattice.
 
 No paper here uses these results; they are formalised for their own sake.
 

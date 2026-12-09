@@ -75,6 +75,29 @@ What each needs, and what it does not give:
 | 4 | that one generation is a spinor | three colours | why a spinor |
 | 5 | that chirality be an exact `ℤ₄` built from `B − L` and hypercharge | `N ≡ 3 (mod 4)` | `3` rather than `7` |
 
+Other published threes, each with its own condition, are not formalised here. Reviewers for this file listed them;
+they were not read for it:
+
+- six-dimensional supersymmetry on `T²/ℤ₃`, whose three fixed points, `ker(1 − ω)` on `ℂ/ℤ[ω]`, are taken as the three
+  families (T. Watari and T. Yanagida, Phys. Lett. B 532 (2002) 252);
+- the heterotic orbifold `T⁶/ℤ₃` with Wilson lines on at most two of its three planes, where every sector is triply
+  degenerate (L. E. Ibáñez, J. E. Kim, H. P. Nilles and F. Quevedo, Phys. Lett. B 191 (1987) 282);
+- `3-3-1` models, in which anomaly cancellation needs the number of families to be a multiple of the number of
+  colours and asymptotic freedom then leaves `3` (P. H. Frampton, Phys. Rev. Lett. 69 (1992) 2889; F. Pisano and
+  V. Pleitez, Phys. Rev. D 46 (1992) 410);
+- intersecting D6-branes with exactly the Standard Model's spectrum, where the tadpole conditions give
+  `N_gen = N_c` (L. E. Ibáñez, F. Marchesano and R. Rabadán, JHEP 11 (2001) 002);
+- an anomaly-free discrete R-symmetry with a minimal unified embedding (J. L. Evans, M. Ibe, J. Kehayias and
+  T. T. Yanagida, Phys. Rev. Lett. 109 (2012) 181801);
+- the bound `N_f ≤ 3` for D3-branes at toric singularities, which `ℂ³/ℤ₃` attains (S. Krippendorf, M. J. Dolan,
+  A. Maharana and F. Quevedo, JHEP 06 (2010) 092);
+- `N_f = N_c = 3` as the unique minimal solution when a `ℤ_N` gauge theory built from an extension by the centre of
+  colour replaces the right-handed neutrinos (Wan, Wang and Yau, accepted in Phys. Rev. D, 2026, arXiv:2605.26202).
+
+The three fixed points of `z ↦ ωz` on `ℂ/ℤ[ω]` are the rational `3`-torsion of the curve `y² + y = x³` (Cremona
+`27a3`). On the Fermat cubic (`27a1`), whose three rational points give the three families of hypercharges in
+`formalisations/hypercharge-fermat.md`, the rational points of order dividing `3` form a different subgroup.
+
 ## Source
 
 - G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities: a bottom-up approach to the
