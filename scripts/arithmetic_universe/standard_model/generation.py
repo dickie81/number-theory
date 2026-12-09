@@ -64,3 +64,17 @@ for r in range(1, 8):
                  if any(sum((-1) ** len(s) * __import__("math").prod(int(j in s) for j in js) for s in subs) for js in product(labels, repeat=deg)))
     print(f"   {r}       {2 ** r:4d}      {'yes' if r % 2 else 'no '}         {first}                                          {'yes' if first > 3 else 'no'}"
           + ("    <- the smallest chiral, anomaly-free case" if r == 5 else ""))
+
+# One coupling. If the three gauge couplings are equal at some high scale, the weak mixing angle there is
+#   sin^2 theta_W = sum T3^2 / sum Q^2 over the generation = |weights of T3|^2 / |weights of Q|^2 = (1/2) / (4/3) = 3/8.
+# (For N colours it is N / (2 (N + 1)).) Running down to the Z mass at one loop, with no thresholds:
+#   sin^2 theta_W(M_Z) = (3/5 + B alpha / alpha_s) / (8/5 + B),   B = (b1 - b2) / (b2 - b3),
+# with (b1, b2, b3) = (41/10, -19/6, -7) for the Standard Model's particles and (33/5, 1, -3) with superpartners.
+T3 = lambda s: Fr(int("up" in s) - int("down" in s), 2)
+sT, sQ = sum(T3(s) ** 2 for s in left), sum(Q(s) ** 2 for s in left)
+print(f"\nsum T3^2 = {sT}, sum Q^2 = {sQ} over the 16 left-handed fields:  sin^2 theta_W at unification = {sT / sQ}")
+print("   Q = T3 + Y/6 on every state:", all(Q(s) == T3(s) + Fr(Y(s), 6) for s in states))
+alpha, alpha_s, measured = 1 / 127.95, 0.1180, 0.23122                      # at the Z mass (PDG values, from memory)
+for name, b in (("Standard Model particles", (Fr(41, 10), Fr(-19, 6), Fr(-7))), ("with superpartners", (Fr(33, 5), Fr(1), Fr(-3)))):
+    Bc = float((b[0] - b[1]) / (b[1] - b[2])); s2 = (0.6 + Bc * alpha / alpha_s) / (1.6 + Bc)
+    print(f"   run to the Z mass, {name}: {s2:.4f}   (measured {measured}; difference {100 * (s2 / measured - 1):+.1f}%)")
