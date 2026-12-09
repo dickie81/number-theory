@@ -20,21 +20,35 @@
 #       1 : eps : eps^3 and 1 : eps : eps^7 need.
 #   (b) Without the 45 (or the (15,2,2), or the 126), M_e is M_d or its transpose. Then m_d/m_s = m_e/m_mu and
 #       m_s/m_b = m_mu/m_tau whatever the forms, so chi^2 >= 123 from the data alone.
-#   (c) The fits. The scan covers every assignment with at most 14 real parameters: 154 Pati-Salam, 214 su(5) with
-#       the 45, 19 so(10). Each got 60 starts; the best six of each kind were refitted with 300.
-#       - Pati and Salam: best chi^2 45 with 14 parameters, near the cusp (Im tau = 4.6). Every observable fits except
-#         m_d/m_s, which comes out five times too small (pull -6.5).
-#       - su(5): best chi^2 66 with 14 parameters, at tau = -0.479 + 0.888i, next to the corner omega. It misses
-#         m_u/m_c (+5.8) and s13 (-4.3).
-#       - so(10): best chi^2 253 with 14 parameters. m_s/m_b comes out five times too small.
-#       - With at most 12 parameters the best are 367 (Pati-Salam), 475 (su(5)) and 1937 (so(10)), in the 60-start
-#         scan.
+#   (c) The fits. Each Higgs has weight 0, or (second scan) a free weight, so that each coupling's form weight is 2, 4
+#       or 6 on its own; the second scan takes only the cases that the first does not cover. Every assignment with at
+#       most 14 real parameters got 60 starts: 154 Pati-Salam, 214 su(5) and 19 so(10) with Higgs of weight 0; 214,
+#       1391 and 76 more with free weights. The best six of each kind and scan were refitted with 300.
+#       - Pati and Salam: best chi^2 45 in both scans, with 14 parameters (51 with 12), near the cusp. Every
+#         observable fits except m_d/m_s, five times too small (pull -6.5).
+#       - su(5), weight 0: best chi^2 66, next to the corner omega, missing m_u/m_c and s13.
+#       - su(5), free weights: one exact fit (chi^2 1e-17, also with the forms evaluated to 30 digits by
+#         level8_eis). The 10 and the 5bar are both in {0,3,7}, all three couplings have weight 4, 5_H and 5bar_H are
+#         trivial, 45bar_H is chi^2, and tau = 0.111 + 4.850i. It has 14 parameters for 10 observables and gives
+#         m_b/m_tau = 0.92. Next best: 37 with 14 parameters, 74 with 12, 83 with 10.
+#       - so(10): best chi^2 253, already reached with 10 parameters. m_s/m_b is five times too small.
 #   (d) Pati and Salam's best coupling gives 1 : eps : eps^7 at the cusp.
 #   (e) Every Pati-Salam content, with nu^c in the right-handed triplet, passes every cyclic anomaly test of
-#       SL(2, Z/8) (../twist_anomaly_level8.py), so the fits are not excluded by the anomaly.
-# The neutrinos are not fitted: their Majorana couplings leave the charged chi^2 unchanged, so they cannot rescue it.
+#       SL(2, Z/8) (../twist_anomaly_level8.py), so the anomaly does not exclude the fits.
+#   (f) Why Pati and Salam fail. At the unification scale their best fits give m_d/m_e = 0.36 and m_s/m_mu = 0.17,
+#       against the data's 3.4 and 0.32 times m_b/m_tau. The (15,2,2) dominates both light generations, so the down
+#       quark comes out lighter than the electron. Georgi and Jarlskog's texture, with the 15 in the second
+#       generation only, does not occur.
+#   (g) The exact su(5) fit is tuned. Some observables move up to 160 times faster than the parameters
+#       (log-derivatives; m_e/m_mu the most), as the cusp obstruction for 10 10 leads one to expect.
+#   (h) Its neutrinos fail. The Weinberg operator 5bar 5bar H_u H_u couples {0,3,7} to itself: pattern (0,2,2) at the
+#       cusp, so the two lighter neutrinos come out near eps^2 = 5e-4 of the heaviest at Im tau = 4.85, while
+#       dm21^2/dm31^2 = 0.03 needs about 0.17. Refitted with the PMNS angles and that ratio, 14 observables, at weights
+#       2, 4, 6 and both orderings: best chi^2 417 (16 parameters, normal ordering); inverted about 1e5.
+#       A seesaw would add more parameters than the neutrinos have observables.
 # Run: python3 unified_fits.py            re-evaluates unified_fits_points.json (a few seconds)
-#      python3 unified_fits.py --search   the scan and refit of (c), under an hour on eleven cores
+#      python3 unified_fits.py --search   the scans and refits of (c) and the fits of (h): several hours on
+#                                         eleven cores (the su(5) scan with free weights is most of it)
 import itertools
 import json
 import os
@@ -115,9 +129,10 @@ def obs(Mu, Md, Me):
 
 
 def su5_groups(s):
-    g = [sym(s['T10'], 2 * s['k10'], s['hu']), gen(s['T10'], s['T5'], s['k10'] + s['k5'], s['hd'])]
+    Ku, KA, KB = (s['Ku'], s['KA'], s['KB']) if 'Ku' in s else (2 * s['k10'],) + (s['k10'] + s['k5'],) * 2
+    g = [sym(s['T10'], Ku, s['hu']), gen(s['T10'], s['T5'], KA, s['hd'])]
     if s['h45']:
-        g.append(gen(s['T10'], s['T5'], s['k10'] + s['k5'], s['h45']))
+        g.append(gen(s['T10'], s['T5'], KB, s['h45']))
     return g
 
 
@@ -138,7 +153,8 @@ def su5_npar(g):
 
 
 def so10_groups(s):
-    return [sym(s['T'], 2 * s['k'], s['h10']), sym(s['T'], 2 * s['k'], s['h126'])]
+    KH, KF = (s['KH'], s['KF']) if 'KH' in s else (2 * s['k'],) * 2
+    return [sym(s['T'], KH, s['h10']), sym(s['T'], KF, s['h126'])]
 
 
 def so10_obs(p, g):
@@ -155,8 +171,8 @@ def so10_npar(g):
 
 
 def ps_groups(s):
-    K = s['kL'] + s['kR']
-    return [gen(s['TL'], s['TR'], K, s['hP']), gen(s['TL'], s['TR'], K, s['hS'])]
+    KP, KS = (s['KP'], s['KS']) if 'KP' in s else (s['kL'] + s['kR'],) * 2
+    return [gen(s['TL'], s['TR'], KP, s['hP']), gen(s['TL'], s['TR'], KS, s['hS'])]
 
 
 def ps_obs(p, g):
@@ -172,6 +188,59 @@ def ps_obs(p, g):
 
 def ps_npar(g):
     return 2 + 2 * (len(g[0]) - 1) + 2 * len(g[1]) + 2
+
+
+DATA_NU = dict(DATA, p12=R.LEP['s12'], p13=R.LEP['s13'], p23=R.LEP['s23'], r=R.LEP['r'])
+
+
+def su5_nu_groups(s, KW):
+    """su(5) with the Weinberg operator 5bar 5bar H_u H_u: T5 coupled to itself, character hu^2 = 1."""
+    return su5_groups(s) + [sym(s['T5'], KW, '1+:0')]
+
+
+def su5_nu_obs(p, g, ordering):
+    tau = p[0] + 1j * p[1]
+    cu, k = coeffs(p, 2, len(g[0]), False)
+    ca, k = coeffs(p, k, len(g[1]), False)
+    cb, k = coeffs(p, k, len(g[2]), True)
+    cw, k = coeffs(p, k, len(g[3]), False)
+    Mu, A, B, W = (mat(c, x, tau) for c, x in zip((cu, ca, cb, cw), g))
+    o = obs(Mu, A + B, (A - 3 * B).T)
+    Me = (A - 3 * B).T
+    we, ve = np.linalg.eigh(Me @ Me.conj().T)
+    Un, sv = R.takagi(W)
+    cols = [0, 1, 2] if ordering == 'NO' else [1, 2, 0]
+    m = sv[cols]
+    a = np.abs(ve.conj().T @ Un[:, cols]) ** 2
+    o.update(p12=a[0, 1] / (1 - a[0, 2]), p13=a[0, 2], p23=a[1, 2] / (1 - a[0, 2]),
+             r=(m[1] ** 2 - m[0] ** 2) / abs(m[2] ** 2 - (m[0] ** 2 if ordering == 'NO' else m[1] ** 2)))
+    return o
+
+
+def chi2_nu(o):
+    return float(sum(((o[k] - v[0]) / v[1]) ** 2 for k, v in DATA_NU.items()))
+
+
+def _fit_nu(args):
+    s, p0, KW, ordering, starts, seed = args
+    g = su5_nu_groups(s, KW)
+    n = len(p0) + 2 * (len(g[3]) - 1)
+    rng = np.random.default_rng(seed)
+    lo, hi = [-0.5, 0.8] + [-50.0] * (n - 2), [0.5, 6.0] + [50.0] * (n - 2)
+    best = None
+    for j in range(starts):
+        if j % 2 == 0:      # from the exact charged fit, Weinberg coefficients random
+            q = np.concatenate([p0, rng.normal(0, 5, n - len(p0))])
+        else:
+            q = np.concatenate([[rng.uniform(-0.5, 0.5), rng.uniform(0.85, 5.0)], rng.normal(0, 5, n - 2)])
+        f = lambda q: R.safe([(su5_nu_obs(q, g, ordering)[k] - v[0]) / v[1] for k, v in DATA_NU.items()])  # noqa
+        try:
+            r = least_squares(f, np.clip(q, lo, hi), bounds=(lo, hi), max_nfev=800)
+        except (np.linalg.LinAlgError, ValueError):
+            continue
+        if best is None or 2 * r.cost < best[0]:
+            best = (2 * r.cost, list(r.x))
+    return KW, ordering, n, best
 
 
 def resid(o):
@@ -217,6 +286,32 @@ def ps_assignments():
             yield s, ps_npar(ps_groups(s))
 
 
+def weighted_assignments(kind, maxpar=14):
+    """Higgs weights free: each coupling's form weight in {2, 4, 6} on its own; only the new cases (weights not all
+    equal to those of a Higgs of weight 0)."""
+    Ks = (2, 4, 6)
+    if kind == 'ps':
+        for TL, TR, KP, KS, hP, hS in itertools.product(RING, RING, Ks, Ks, HIGGS, HIGGS):
+            s = dict(TL=TL, TR=TR, KP=KP, KS=KS, hP=hP, hS=hS)
+            if KP != KS and L8.mass_terms(TL, TR, KP, hP) and L8.mass_terms(TL, TR, KS, hS):
+                if ps_npar(ps_groups(s)) <= maxpar:
+                    yield s
+    elif kind == 'so10':
+        for T, KH, KF, h10, h126 in itertools.product(RING, Ks, Ks, HIGGS, HIGGS):
+            s = dict(T=T, KH=KH, KF=KF, h10=h10, h126=h126)
+            if KH != KF and L8.mass_terms(T, T, KH, h10, symmetric=True) and \
+                    L8.mass_terms(T, T, KF, h126, symmetric=True) and so10_npar(so10_groups(s)) <= maxpar:
+                yield s
+    else:
+        for T10, T5, Ku, KA, KB, hu, hd, h45 in itertools.product(RING, RING, Ks, Ks, Ks, HIGGS, HIGGS, HIGGS):
+            s = dict(T10=T10, T5=T5, Ku=Ku, KA=KA, KB=KB, hu=hu, hd=hd, h45=h45)
+            if KA == KB and (Ku, KA) in ((2, 2), (2, 4), (6, 4), (6, 6)):
+                continue                      # weight 0 Higgs: k10, k5 in {1, 3} give these, scanned before
+            if L8.mass_terms(T10, T10, Ku, hu, symmetric=True) and L8.mass_terms(T10, T5, KA, hd) and \
+                    L8.mass_terms(T10, T5, KB, h45) and su5_npar(su5_groups(s)) <= maxpar:
+                yield s
+
+
 KINDS = dict(su5=(su5_groups, su5_obs, su5_npar), so10=(so10_groups, so10_obs, so10_npar),
              ps=(ps_groups, ps_obs, ps_npar))
 
@@ -240,12 +335,17 @@ def _fit(args):
     return kind, s, n, best
 
 
-def scan(starts=60):
-    """Every assignment with at most 14 real parameters, 60 starts each."""
+def scan(weighted, starts=60):
+    """Every assignment with at most 14 real parameters, 60 starts each: Higgs of weight 0, or (weighted) the
+    new cases with each coupling's form weight free."""
     from multiprocessing import Pool
-    tasks = [('so10', s, starts, 7 + i) for i, (s, n) in enumerate(so10_assignments()) if n <= 14]
-    tasks += [('su5', s, starts, 1000 + i) for i, (s, n) in enumerate(su5_assignments(14))]
-    tasks += [('ps', s, starts, 5000 + i) for i, (s, n) in enumerate(ps_assignments()) if n <= 14]
+    if weighted:
+        tasks = [(k, s, starts, 40000 + 1000 * j + i) for j, k in enumerate(('ps', 'so10', 'su5'))
+                 for i, s in enumerate(weighted_assignments(k))]
+    else:
+        tasks = [('so10', s, starts, 7 + i) for i, (s, n) in enumerate(so10_assignments()) if n <= 14]
+        tasks += [('su5', s, starts, 1000 + i) for i, (s, n) in enumerate(su5_assignments(14))]
+        tasks += [('ps', s, starts, 5000 + i) for i, (s, n) in enumerate(ps_assignments()) if n <= 14]
     with Pool(11) as pool:
         return [dict(kind=k, s=s, npar=n, chi2=b[0] if b else None, p=b[1] if b else None)
                 for k, s, n, b in pool.imap_unordered(_fit, tasks)]
@@ -269,11 +369,22 @@ def refit(res, top=6, starts=300):
 
 if __name__ == '__main__':
     if '--search' in sys.argv:
-        res = scan()
-        print('best chi^2 per kind and number of parameters:',
-              {(r['kind'], r['npar']): min(x['chi2'] for x in res if (x['kind'], x['npar']) == (r['kind'], r['npar'])
-                                         and x['chi2'] is not None) for r in res})
-        json.dump(refit(res), open(os.path.join(HERE, 'unified_fits_points.json'), 'w'), indent=1)
+        points = {}
+        for weighted in (False, True):
+            res = scan(weighted)
+            print('best chi^2 per kind and number of parameters:',
+                  {(r['kind'], r['npar']): min(x['chi2'] for x in res if (x['kind'], x['npar']) ==
+                                             (r['kind'], r['npar']) and x['chi2'] is not None) for r in res})
+            points.update({k + ('_w' if weighted else ''): v for k, v in refit(res).items()})
+        b = points['su5_w']
+        if b['chi2'] < 1e-6:          # the exact su(5) fit: add the neutrinos
+            from multiprocessing import Pool
+            tasks = [(b['s'], np.array(b['p']), KW, o, 40, 7 + 10 * KW + (o == 'IO')) for KW in (2, 4, 6)
+                     for o in ('NO', 'IO')]
+            with Pool(6) as pool:
+                points['su5_nu'] = [dict(KW=KW, ordering=o, npar=n, chi2=c[0], p=c[1])
+                                    for KW, o, n, c in pool.imap_unordered(_fit_nu, tasks)]
+        json.dump(points, open(os.path.join(HERE, 'unified_fits_points.json'), 'w'), indent=1)
         sys.exit()
     if not os.path.exists(os.path.join(HERE, 'forms_eis.json')):
         sys.exit("build the forms first: python3 sl2z8.py && python3 build_forms.py 10 80")
@@ -290,19 +401,23 @@ if __name__ == '__main__':
     assert 123 < f < 124
     B = json.load(open(os.path.join(HERE, 'unified_fits_points.json')))
     names = dict(su5='su(5) with the 45', so10='so(10) with 10 and 126', ps="Pati and Salam's pattern")
-    for kind in ('ps', 'su5', 'so10'):
-        b = B[kind]
+    for key in ('ps', 'ps_w', 'su5', 'su5_w', 'so10', 'so10_w'):
+        if key not in B:
+            continue
+        b, kind = B[key], key.split('_')[0]
         groups, f_obs, npar = KINDS[kind]
         g = groups(b['s'])
         o = f_obs(np.array(b['p']), g)
         c = chi2(o)
-        assert abs(c - b['chi2']) < 1e-6 * b['chi2'] and npar(g) == b['npar'] <= 14 and c > 40
-        print(f"(c) {names[kind]}: best chi^2 {c:.1f} for 10 observables with {b['npar']} real parameters, "
+        assert abs(c - b['chi2']) < 1e-6 * b['chi2'] + 1e-12 and npar(g) == b['npar'] <= 14
+        assert c < 1e-10 if key == 'su5_w' else c > 40
+        print(f"(c) {names[kind]}{', Higgs weights free' if key.endswith('_w') else ''}: best chi^2 {c:.1f} for 10 "
+              f"observables with {b['npar']} real parameters, "
               f"tau = {b['p'][0]:+.3f} {b['p'][1]:+.3f}i; {b['s']}")
         print("    " + ", ".join(f"{k} {o[k]:.3g} ({(o[k] - v[0]) / v[1]:+.1f})" for k, v in DATA.items())
               + f"; m_b/m_tau {o['mb_mtau']:.2f}")
     s = B['ps']['s']
-    g = gen(s['TL'], s['TR'], s['kL'] + s['kR'], s['hP'])
+    g = ps_groups(s)[0]
     c = np.concatenate([[1.0], rng.normal(size=len(g) - 1) + 1j * rng.normal(size=len(g) - 1)])
     sv = [np.linalg.svd(mat(c, g, 0.123 + 1j * y), compute_uv=False) for y in (7.0, 8.0)]
     e = -(np.log(sv[1]) - np.log(sv[0])) / (2 * np.pi / 8)
@@ -318,3 +433,47 @@ if __name__ == '__main__':
     print(f"(e) every Pati-Salam content (nu^c in the right-handed triplet) passes every cyclic anomaly test of "
           f"SL(2, Z/8): {ok}")
     assert ok
+    print("(f) generation by generation at Pati and Salam's best fits (data at the unification scale: m_d/m_e = "
+          f"{DATA['md_ms'][0] * DATA['ms_mb'][0] / (DATA['me_mmu'][0] * DATA['mmu_mtau'][0]):.2f} x m_b/m_tau, "
+          f"m_s/m_mu = {DATA['ms_mb'][0] / DATA['mmu_mtau'][0]:.2f} x m_b/m_tau):")
+    for key in ('ps', 'ps_w'):
+        b = B[key]
+        g, p = ps_groups(b['s']), np.array(b['p'])
+        tau = p[0] + 1j * p[1]
+        cp, k = coeffs(p, 2, len(g[0]), False)
+        cs, k = coeffs(p, k, len(g[1]), True)
+        P, S = mat(cp, g[0], tau), mat(cs, g[1], tau)
+        r = np.sort(np.linalg.svd(P + S, compute_uv=False)) / np.sort(np.linalg.svd(P - 3 * S, compute_uv=False))
+        print(f"   {key}: m_d/m_e {r[0]:.2f}, m_s/m_mu {r[1]:.2f}, m_b/m_tau {r[2]:.2f}")
+        assert r[0] < 0.5 and 0.1 < r[1] < 0.3
+    b = B['su5_w']
+    g, p = su5_groups(b['s']), np.array(b['p'])
+    fl = lambda q: np.log([su5_obs(q, g)[k] for k in DATA])  # noqa: E731
+    J = np.array([(fl(p + h) - fl(p - h)) / 2e-7 for h in np.eye(len(p)) * 1e-7]).T * np.abs(p)
+    worst = np.max(np.abs(J), axis=1)
+    print("(g) the exact su(5) fit is tuned: largest |d log(observable) / d log|parameter|| "
+          + ", ".join(f"{k} {w:.0f}" for k, w in zip(DATA, worst)))
+    assert max(worst) > 100
+    import mpmath as mp
+    mp.mp.dps = 30
+    tau, k, ms = mp.mpc(p[0], p[1]), 2, []
+    for (K, ra, rb, h, sy), x in zip(((b['s']['Ku'], b['s']['T10'], b['s']['T10'], b['s']['hu'], True),
+                                       (b['s']['KA'], b['s']['T10'], b['s']['T5'], b['s']['hd'], False),
+                                       (b['s']['KB'], b['s']['T10'], b['s']['T5'], b['s']['h45'], False)), g):
+        c, k = coeffs(p, k, len(x), len(ms) == 2)
+        M = L8.mass_matrix(L8.mass_terms(ra, rb, K, h, symmetric=sy), [mp.mpc(z.real, z.imag) for z in map(complex, c)],
+                           K, tau)
+        ms.append(np.array(M.tolist(), complex))
+    c30 = chi2(obs(ms[0], ms[1] + ms[2], (ms[1] - 3 * ms[2]).T))
+    print(f"    with the forms evaluated to 30 digits (level8_eis), chi^2 {c30:.1e}")
+    assert c30 < 1e-10
+    print("(h) its neutrinos, from the Weinberg operator of the 5bar (T5 coupled to itself), fitted with "
+          "14 observables (the 10 above, the three PMNS angles and dm21^2/|dm3l^2|):")
+    for e in sorted(B['su5_nu'], key=lambda e: (e['KW'], e['ordering'])):
+        g = su5_nu_groups(b['s'], e['KW'])
+        o = su5_nu_obs(np.array(e['p']), g, e['ordering'])
+        c = chi2_nu(o)
+        assert abs(c - e['chi2']) < 1e-6 * e['chi2'] and c > 300
+        print(f"   weight {e['KW']}, {e['ordering']}: chi^2 {c:.0f} with {e['npar']} real parameters; "
+              + ", ".join(f"{k} {o[k]:.3g} ({(o[k] - v[0]) / v[1]:+.1f})" for k, v in DATA_NU.items()
+                          if abs((o[k] - v[0]) / v[1]) > 3))
