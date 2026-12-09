@@ -36,6 +36,12 @@ theorem fourteen_moments (w : V) :
       (fourteen.map fun v => mink v w ^ 3).sum = mink K w ^ 3
 theorem family {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) (z : ℤ) (hz : z = 1 ∨ z = -1)
     (h1 : (m : ℤ) ∣ 1 + n * z) (h2 : (n : ℤ) ∣ 1 + m * z) : m = 2 ∧ n = 3 ∧ z = 1
+theorem characteristic_iff (n : V) :
+    (∀ v : V, Even (mink v v - mink v n)) ↔ Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z
+theorem characteristic_norm (n : V) (ht : Odd n.t) (hx : Odd n.x) (hy : Odd n.y) (hz : Odd n.z) :
+    mink n n % 8 = 2
+theorem chamber_characteristic (n : V) (h₁ : n.y ≤ n.x) (h₂ : n.z ≤ n.y) (h₃ : 0 ≤ n.z)
+    (h₄ : n.x + n.y + n.z ≤ n.t) (hz : Odd n.z) (hN : mink n n = -6) : n = K
 ```
 
 `roots` is the list of the eight vectors `±(e₁ − e₂)`, `±(e₂ − e₃)`, `±(e₁ − e₃)`, `±(1; 1, 1, 1)`; `generation` is
@@ -77,6 +83,25 @@ The other printed theorems:
   weights of `L`, `u^c`, the conjugate of `e^c` and the conjugate of `d^c`; the short simple root `e₃` is a weight of
   `Q`.
 - `ChargeLattice.family`: the last step of the classification in the family `S(U(m) × U(n))`, below.
+- `ChargeLattice.characteristic_iff`, `ChargeLattice.characteristic_norm`, `ChargeLattice.chamber_characteristic`:
+  a vector is characteristic exactly when its four coordinates are odd, and then its norm is `2 (mod 8)`; in the
+  chamber, `K` is the only one of norm `−6`. These are the integer steps of the selection argument below.
+
+## The point `K` is selected by its orthogonal lattice
+
+Read a primitive timelike `n` as a point of hyperbolic space, the velocity of an observer, and write `N = −n · n`.
+The lattice orthogonal to `n` is positive definite of rank `3` and discriminant `N`, and it is even exactly when `n` is
+characteristic (the parity form `v ↦ v · v mod 2` is `v ↦ v · c` for a characteristic `c`; on the orthogonal lattice it
+vanishes only if `c ≡ n (mod 2)`, since `ℤ^{3,1}` is odd). A characteristic `n` has `N ≡ 6 (mod 8)`
+(`characteristic_norm`). If the vectors of norm `2` orthogonal to `n` span a sublattice of rank `3`, it is the root
+lattice `A₃`, `A₂ + A₁` or `A₁ + A₁ + A₁`, of discriminant `4`, `6` or `8`, and that is `N` times the square of its
+index. With `N ≡ 6 (mod 8)` only `N = 6`, index `1` and `A₂ + A₁` remain: the orthogonal lattice is the root lattice of
+`SU(3) × SU(2)`. Every timelike vector is equivalent under the integer Lorentz group to one in the chamber, and there
+the only characteristic vector with `N = 6` is `K` (`chamber_characteristic`). So up to that group `K` is the only
+point whose orthogonal lattice is even and spanned by roots. In Lean are the steps in `ℤ`; the parity argument, the
+discriminant, the classification of root systems of rank three and Vinberg's reduction to the chamber are not
+formalised. `scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the branch `arithmetic-universe`
+checks the conclusion on the `738` primitive timelike vectors of the chamber with coordinates below `16`.
 
 ## The family `S(U(m) × U(n))`
 

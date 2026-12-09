@@ -32,6 +32,15 @@ with simple roots `e₁ − e₂`, `e₂ − e₃`, `e₃` and `(1; 1, 1, 1)`: t
 generation: `(1; 0, 0, 0)` of `L`, `(2; 1, 1, 0)` of `u^c`, `K` of the conjugate of `e^c`, and the cusp `(1; 1, 0, 0)`
 of the conjugate of `d^c`; the short root `e₃` is a weight of `Q` (`vertices`).
 
+A vector `n` is characteristic exactly when its four coordinates are odd (`characteristic_iff`), and then
+`n · n ≡ 2 (mod 8)` (`characteristic_norm`), so a timelike one has `N = −n · n ≡ 6 (mod 8)`. In the chamber the only
+such vector with `N = 6` is `K` (`chamber_characteristic`). These are the steps in `ℤ` of a selection argument whose
+other steps are not formalised here: for primitive `n` the lattice orthogonal to `n` is even exactly when `n` is
+characteristic and has discriminant `N`; a root system of rank three is `A₃`, `A₂ + A₁` or `A₁ + A₁ + A₁`, of
+discriminants `4`, `6`, `8`; and every timelike vector is equivalent under the integer Lorentz group to one in the
+chamber (Vinberg). Together they say that `K` is, up to that group, the only point at which the orthogonal lattice is
+even and spanned by roots, and that the roots there are those of `SU(3) × SU(2)`.
+
 In the family `S(U(m) × U(n))`, an invariant form with roots of norm `2` on both factors is integral on the weights
 only if `m ∣ 1 + nz` and `n ∣ 1 + mz`, where `z` is the product of the two determinant characters, and it is
 unimodular only if `z = ±1`. For `2 ≤ m ≤ n` this leaves `(m, n, z) = (2, 3, 1)` (`family`). The reduction to these
@@ -275,6 +284,60 @@ theorem vertices :
       (⟨1, 0, 0, 0⟩ : V) ∈ L ∧ (⟨2, 1, 1, 0⟩ : V) ∈ uc ∧ -K ∈ ec ∧ -(⟨1, 1, 0, 0⟩ : V) ∈ dc ∧
       (⟨0, 0, 0, 1⟩ : V) ∈ Q ∧ mink ⟨1, 1, 0, 0⟩ ⟨1, 1, 0, 0⟩ = 0 := by
   decide
+
+/-- A vector `n` is characteristic, `v · v ≡ v · n (mod 2)` for every `v`, exactly when its four coordinates are
+odd. -/
+theorem characteristic_iff (n : V) :
+    (∀ v : V, Even (mink v v - mink v n)) ↔ Odd n.t ∧ Odd n.x ∧ Odd n.y ∧ Odd n.z := by
+  constructor
+  · intro h
+    have h₀ := h ⟨1, 0, 0, 0⟩
+    have h₁ := h ⟨0, 1, 0, 0⟩
+    have h₂ := h ⟨0, 0, 1, 0⟩
+    have h₃ := h ⟨0, 0, 0, 1⟩
+    simp only [mink, Int.even_iff, Int.odd_iff] at h₀ h₁ h₂ h₃ ⊢
+    omega
+  · rintro ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩ v
+    have e : mink v v - mink v n = v.x * (v.x - 1) + v.y * (v.y - 1) + v.z * (v.z - 1) - v.t * (v.t - 1) +
+        2 * (a * v.t - b * v.x - c * v.y - d * v.z) := by
+      simp only [mink]
+      rw [ha, hb, hc, hd]
+      ring
+    rw [e]
+    exact ((((Int.even_mul_pred_self v.x).add (Int.even_mul_pred_self v.y)).add
+      (Int.even_mul_pred_self v.z)).sub (Int.even_mul_pred_self v.t)).add (even_two_mul _)
+
+/-- A characteristic vector has norm `2 (mod 8)`: for a timelike one, `N = −n · n ≡ 6 (mod 8)`. -/
+theorem characteristic_norm (n : V) (ht : Odd n.t) (hx : Odd n.x) (hy : Odd n.y) (hz : Odd n.z) :
+    mink n n % 8 = 2 := by
+  obtain ⟨a, ha⟩ := ht
+  obtain ⟨b, hb⟩ := hx
+  obtain ⟨c, hc⟩ := hy
+  obtain ⟨d, hd⟩ := hz
+  obtain ⟨p, hp⟩ := Int.even_mul_succ_self a
+  obtain ⟨q, hq⟩ := Int.even_mul_succ_self b
+  obtain ⟨r, hr⟩ := Int.even_mul_succ_self c
+  obtain ⟨s, hs⟩ := Int.even_mul_succ_self d
+  have e : mink n n = 8 * (q + r + s - p) + 2 := by
+    simp only [mink]
+    rw [ha, hb, hc, hd]
+    linear_combination 4 * hq + 4 * hr + 4 * hs - 4 * hp
+  omega
+
+/-- In the chamber `x ≥ y ≥ z ≥ 0`, `t ≥ x + y + z`, the only vector of norm `−6` with odd coordinates is `K`. -/
+theorem chamber_characteristic (n : V) (h₁ : n.y ≤ n.x) (h₂ : n.z ≤ n.y) (h₃ : 0 ≤ n.z)
+    (h₄ : n.x + n.y + n.z ≤ n.t) (hz : Odd n.z) (hN : mink n n = -6) : n = K := by
+  obtain ⟨d, hd⟩ := hz
+  have hz₁ : 1 ≤ n.z := by omega
+  simp only [mink] at hN
+  have hsq : (n.x + n.y + n.z) * (n.x + n.y + n.z) ≤ n.t * n.t := by nlinarith
+  have hs : n.x * n.y + n.y * n.z + n.z * n.x ≤ 3 := by nlinarith
+  have hx : n.x = 1 := by nlinarith
+  have hy : n.y = 1 := by nlinarith
+  have hz' : n.z = 1 := by nlinarith
+  rw [hx, hy, hz'] at hN
+  have ht : n.t = 3 := by nlinarith
+  ext <;> simp [K, hx, hy, hz', ht]
 
 /-- **The family `S(U(m) × U(n))`**: for `2 ≤ m ≤ n` and `z = ±1`, the conditions `m ∣ 1 + nz` and `n ∣ 1 + mz`
 leave only `m = 2`, `n = 3`, `z = 1`. -/

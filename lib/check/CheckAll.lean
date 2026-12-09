@@ -400,6 +400,7 @@ import HyperchargeFermat
 import GenerationMoments
 import MinimalGeneration
 import ChargeLattice
+import ConditionalThrees
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1934,7 +1935,8 @@ gauge anomalies, which is Fermat's Last Theorem for the exponent `3`, and the ca
 the Möbius moments of additive functions; one generation as the smallest chiral, anomaly-free representation of
 `SU(3) × SU(2) × U(1)` in which a doublet is charged; and the weight lattice of the Standard Model group, with its
 invariant form, as the lattice `ℤ^{3,1}` of integer special relativity, with hypercharge a characteristic vector and the
-anomalies of one generation as the vanishing of the first and third moments of its weights. -/
+anomalies of one generation as the vanishing of the first and third moments of its weights; and the arithmetic behind
+five published threes, each conditional on a structure the Standard Model does not supply. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2272,6 +2274,20 @@ anomalies of one generation as the vanishing of the first and third moments of i
 #print axioms ChargeLattice.ec_eq
 #print axioms ChargeLattice.vertices
 #print axioms ChargeLattice.family
+#print axioms ChargeLattice.characteristic_iff
+#print axioms ChargeLattice.characteristic_norm
+#print axioms ChargeLattice.chamber_characteristic
+#print axioms ConditionalThrees.markov_three_dvd
+#print axioms ConditionalThrees.markov_examples
+#print axioms ConditionalThrees.anomalyFree_iff
+#print axioms ConditionalThrees.conformal_iff
+#print axioms ConditionalThrees.orbifold_three
+#print axioms ConditionalThrees.sixteen
+#print axioms ConditionalThrees.sixteen_attained
+#print axioms ConditionalThrees.sixteen_unique
+#print axioms ConditionalThrees.twentySeven
+#print axioms ConditionalThrees.spinor_colours
+#print axioms ConditionalThrees.mod_four_colours
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

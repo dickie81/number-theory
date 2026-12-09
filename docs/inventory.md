@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2771 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2785 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 1483 |
+| `lib/core` | 323 | 1497 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -516,6 +516,9 @@ note of `formalisations/` that names it, if one does.
 - `ChargeLattice.fourteen_moments`: The fourteen weights other than `e^c` have the moments of `K` alone ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.ec_eq`: `e^c` is `−K` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.vertices`: The vertices of the chamber are weights of one generation ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.characteristic_iff`: A vector `n` is characteristic, `v · v ≡ v · n (mod 2)` for every `v`, exactly when its four coordinates are odd. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.characteristic_norm`: A characteristic vector has norm `2 (mod 8)` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.chamber_characteristic`: In the chamber `x ≥ y ≥ z ≥ 0`, `t ≥ x + y + z`, the only vector of norm `−6` with odd coordinates is `K`. ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.family`: The family `S(U(m) × U(n))` ([note](../formalisations/charge-lattice.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials
@@ -553,6 +556,20 @@ note of `formalisations/` that names it, if one does.
 #### `Concave`: Pólya's theorem for even concave probes, with no representation hypothesis
 
 - `WeilForm.realRooted_of_ae_concaveOn`: For probes ([note](../formalisations/weil-positivity.md))
+
+#### `ConditionalThrees`: Threes that need an extra structure
+
+- `ConditionalThrees.markov_three_dvd`: Markov–Hurwitz ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.markov_examples`: The solution of `ℂ³/ℤ₃`, three arrows between each pair of nodes, and the next two Markov triples times three. ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.anomalyFree_iff`: Anomaly freedom of the triangle quiver ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.conformal_iff`: The conformal triangle quivers ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.orbifold_three`: Abelian orbifolds ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.sixteen`: Sixteen ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.sixteen_attained`: The bound is attained ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.sixteen_unique`: With values in `{1, −3, 5}`, taken `x`, `y`, `z` times, the two conditions force `(x, y, z) = (10, 5, 1) z`. ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.twentySeven`: Twenty-seven ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.spinor_colours`: Colours as a spinor ([note](../formalisations/conditional-threes.md))
+- `ConditionalThrees.mod_four_colours`: Chirality as an exact `ℤ₄` ([note](../formalisations/conditional-threes.md))
 
 #### `CrossCriteria`: GRH modulo real zeros, and the missing Props stated
 
