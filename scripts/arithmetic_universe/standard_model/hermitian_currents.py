@@ -32,7 +32,23 @@
 #   5. Why 7: A3 is excluded exactly when 2 splits in Q(sqrt -d) (-2 a non-square mod d: d = 7 mod 8), and A2 + A1 occurs
 #      exactly when d = 1 mod 3. Of the nine, only d = 7 has both. The splitting of 2 is also what gives Q(sqrt -7) its
 #      twists of odd dimension, through O_7 / p^2 = Z/4 and S4' = SL(2, Z/4) (README, "Which twisted fermions ring").
-# Run: python3 hermitian_currents.py   (about 2 s)
+#   6. Up to the Bianchi group the Standard Model point is unique. A point of L_7 with full currents is, by 4 and Lean's
+#      ChargeLattice.selected7, a positive form [[a, b], [conj b, c]] of determinant 21 with a, c in 7Z and b in
+#      sqrt(-7) O, and these conditions are invariant. Its minimum m over primitive vectors is then a multiple of 7, and at
+#      most sqrt(2) (det)^(1/4) of the quaternary Z-lattice, that is sqrt(2 * 21 * 7/4) < 9 (Hermite's constant
+#      gamma_4 = sqrt 2, Korkine and Zolotarev), so m = 7. Moving a minimal vector to (1, 0) and b into the Voronoi cell of
+#      7 O, where |b|^2 <= 49 * 4/7 = 28, gives c = (21 + |b|^2)/7 <= 7, so c = 7 and |b|^2 = 28. The forms
+#      [[7, b], [conj b, 7]] with |b|^2 = 28 and b in sqrt(-7) O fall into one class under PGL(2, O), that of K, and two
+#      under PSL(2, O), exchanged by diag(1, -1); a scan of the points with a, c <= 70 agrees. K's stabiliser in PSL(2, O)
+#      is S3, of order 6 with elements of orders 2 and 3: the Standard Model point is a cone point of the ninth universe
+#      PSL(2, O)\H^3, at z = b/a = -1/2 + (3 sqrt 7 / 14) i, height sqrt(21)/7.
+#   7. The residual flavour symmetry there does not give masses. K's stabiliser in SL(2, O), of order 12, maps
+#      injectively into S4' = SL(2, Z/4) by either reduction O -> O/p^2, O/pbar^2 = Z/4, and a triplet twist of S4'
+#      restricted to it is a singlet plus a doublet. So a coupling invariant there, as a Lorentz scalar at the point must
+#      be (README, "A twist of odd dimension is complex"), gives every Yukawa matrix of the four anomaly-free assignments
+#      singular values with a degenerate pair, (y1, y2, y2) or (y, y, 0), up and down diagonal in the same split, and no
+#      invariant Majorana mass for a triplet at all.
+# Run: python3 hermitian_currents.py   (about 3 s)
 import itertools
 import math
 import sys
@@ -265,6 +281,222 @@ def at_seven(iso):
     print("   the group is (SU(3) x SU(2) x U(1)) / Z6 with Z6 faithful on each factor, S(U(2) x U(3))")
 
 
+
+# ---- 6 and 7: the classes of the Standard Model point and its stabiliser, over O = Z[w], w = (1 + sqrt -7)/2 ----
+# an element x + y w is the pair (x, y); w^2 = w - 2, conj w = 1 - w, |x + y w|^2 = x^2 + x y + 2 y^2.
+def omul(p, q): return (p[0] * q[0] - 2 * p[1] * q[1], p[0] * q[1] + p[1] * q[0] + p[1] * q[1])
+def oadd(p, q): return (p[0] + q[0], p[1] + q[1])
+def osub(p, q): return (p[0] - q[0], p[1] - q[1])
+def oconj(p): return (p[0] + p[1], -p[1])
+def onrm(p): return p[0] * p[0] + p[0] * p[1] + 2 * p[1] * p[1]
+def ocx(p): return complex(p[0] + p[1] / 2, p[1] * math.sqrt(7) / 2)
+OZ, O1 = (0, 0), (1, 0)
+
+
+def disc(center, radius):
+    """the elements of O within radius of center."""
+    out = []
+    ymax = int((radius + abs(center.imag)) * 2 / math.sqrt(7)) + 2
+    for y in range(-ymax, ymax + 1):
+        dy = y * math.sqrt(7) / 2 - center.imag
+        if abs(dy) > radius + 1e-9:
+            continue
+        rest = math.sqrt(max(0.0, radius * radius - dy * dy))
+        for x in range(math.ceil(center.real - y / 2 - rest - 1e-9), math.floor(center.real - y / 2 + rest + 1e-9) + 1):
+            out.append((x, y))
+    return out
+
+
+def hact(S, g):
+    """g* S g, for S = (a, b, c) = [[a, b], [conj b, c]] and g = ((p, q), (r, s))."""
+    a, b, c = S
+    (p, q), (r, s) = g
+    cb = oconj(b)
+    m11, m12 = oadd(omul((a, 0), p), omul(b, r)), oadd(omul((a, 0), q), omul(b, s))
+    m21, m22 = oadd(omul(cb, p), omul((c, 0), r)), oadd(omul(cb, q), omul((c, 0), s))
+    A = oadd(omul(oconj(p), m11), omul(oconj(r), m21))
+    B = oadd(omul(oconj(p), m12), omul(oconj(r), m22))
+    C = oadd(omul(oconj(q), m12), omul(oconj(s), m22))
+    assert A[1] == 0 and C[1] == 0
+    return (A[0], B, C[0])
+
+
+def hval(S, u, v):
+    a, b, c = S
+    t = omul(omul(oconj(u), b), v)
+    return a * onrm(u) + 2 * t[0] + t[1] + c * onrm(v)
+
+
+def hdet(S): return S[0] * S[2] - onrm(S[1])
+
+
+def complete(u, v):
+    """(p, q) with u q - v p = 1, by Euclid in O (norm-Euclidean)."""
+    def dm(x, y):
+        t = min(disc(ocx(x) / ocx(y), 1.0), key=lambda t: onrm(osub(x, omul(t, y))))
+        return t, osub(x, omul(t, y))
+    r0, r1, s0, s1, t0, t1 = u, v, O1, OZ, OZ, O1
+    while r1 != OZ:
+        q, r = dm(r0, r1)
+        r0, r1, s0, s1, t0, t1 = r1, r, s1, osub(s0, omul(q, s1)), t1, osub(t0, omul(q, t1))
+    assert r0 in [(1, 0), (-1, 0)]
+    s0, t0 = omul(s0, r0), omul(t0, r0)
+    p, q = (-t0[0], -t0[1]), s0
+    assert osub(omul(u, q), omul(v, p)) == O1
+    return p, q
+
+
+def minimal(S):
+    a, b, c = S
+    D, m0, vecs = hdet(S), min(a, c), []
+    for v in disc(0j, math.sqrt(a * m0 / D) + 1e-9):
+        for u in disc(-ocx(b) * ocx(v) / a, math.sqrt(m0 / a) + 1e-9):
+            if (u, v) != (OZ, OZ) and hval(S, u, v) <= m0:
+                vecs.append((hval(S, u, v), u, v))
+    m = min(x[0] for x in vecs)
+    return m, [(u, v) for val, u, v in vecs if val == m]
+
+
+def canon(S, extra=()):
+    """a canonical form of the class of S under SL(2, O), or under the group with the maps in extra."""
+    keys = []
+    for T in [S] + [f(S) for f in extra]:
+        m, vecs = minimal(T)
+        for u, v in vecs:
+            p, q = complete(u, v)
+            T2 = hact(T, ((u, p), (v, q)))
+            reps = [osub(T2[1], omul((m, 0), t)) for t in disc(ocx(T2[1]) / m, 1.0)]
+            k = min(onrm(r) for r in reps)
+            keys += [(m, r, (hdet(T) + k) // m) for r in reps if onrm(r) == k]
+    return min(keys)
+
+
+def flipb(S): return (S[0], (-S[1][0], -S[1][1]), S[2])
+
+
+def selected_forms(A):
+    """the forms (a, b, c) with a, c in 7Z, 0 < a, c <= A, b = x + y w with x = 3y mod 7, ac - |b|^2 = 21, primitive."""
+    out = []
+    for a in range(7, A + 1, 7):
+        for c in range(7, A + 1, 7):
+            t = a * c - 21
+            for y in range(-int(math.sqrt(4 * t / 7)) - 1, int(math.sqrt(4 * t / 7)) + 2):
+                dd = y * y - 4 * (2 * y * y - t)
+                if dd < 0 or math.isqrt(dd) ** 2 != dd:
+                    continue
+                for x in {(-y + math.isqrt(dd)) // 2, (-y - math.isqrt(dd)) // 2}:
+                    if onrm((x, y)) == t and (x - 3 * y) % 7 == 0 and math.gcd(math.gcd(a, c), math.gcd(x, y)) == 1:
+                        out.append((a, (x, y), c))
+    return out
+
+
+def unique_point():
+    KH = (7, (-5, 3), 7)                       # K in these coordinates (section 3's isometry for d = 7)
+    # the reduction: minimum 7, then c = 7 and |b|^2 = 28
+    assert math.sqrt(2) * (21 * 7 / 4) ** 0.5 < 14 and 49 * 4 / 7 == 28
+    reduced = [(7, b, 7) for b in disc(0j, math.sqrt(28) + 1e-9) if onrm(b) == 28 and (b[0] - 3 * b[1]) % 7 == 0]
+    scan = selected_forms(70)
+    assert KH in scan and all(S[0] == 7 and S[2] == 7 for S in reduced)
+    out = {}
+    for name, extra in [("PSL(2, O)", ()), ("PGL(2, O)", (flipb,))]:
+        cr = {canon(S, extra) for S in reduced}
+        cs = {canon(S, extra) for S in scan}
+        assert cr == cs, (name, cr, cs)
+        out[name] = cr
+    assert len(out["PSL(2, O)"]) == 2 and len(out["PGL(2, O)"]) == 1
+    assert canon(KH, (flipb,)) in out["PGL(2, O)"] and canon(flipb(KH)) != canon(KH)
+    # the stabiliser of K in SL(2, O)
+    m, vecs = minimal(KH)
+    stab = []
+    for (u, v), (p, q) in itertools.product(vecs, vecs):
+        if osub(omul(u, q), omul(v, p)) == O1 and hact(KH, ((u, p), (v, q))) == KH:
+            stab.append(((u, p), (v, q)))
+
+    def gmul(g, h):
+        (a, b), (c, d) = g; (e, f), (x, y) = h
+        return ((oadd(omul(a, e), omul(b, x)), oadd(omul(a, f), omul(b, y))),
+                (oadd(omul(c, e), omul(d, x)), oadd(omul(c, f), omul(d, y))))
+
+    def porder(g):
+        h, k = g, 1
+        while not (h[0][1] == OZ and h[1][0] == OZ and h[0][0] == h[1][1]):
+            h, k = gmul(h, g), k + 1
+        return k
+    orders = sorted(porder(g) for g in stab)
+    assert len(stab) == 12 and orders == [1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+    print(f"6. the points of L_7 with full currents reduce to [[7, b], [conj b, 7]] with |b|^2 = 28: {len(reduced)} forms,")
+    print(f"   in one class under PGL(2, O), that of K, and two under PSL(2, O), exchanged by diag(1, -1); the {len(scan)}")
+    print("   such points with a, c <= 70 agree. K's stabiliser in PSL(2, O) has order 6, with three elements of order 2 and")
+    print("   two of order 3: S3. So the Standard Model point is unique up to the universe's group, and a cone point of it.")
+    return KH, stab
+
+
+def residual_flavour(stab):
+    """the triplet twists of S4' = SL(2, Z/4) restricted to K's stabiliser, and the couplings invariant there."""
+    def m4(x, y):
+        a, b, c, d = x; e, f, g, h = y
+        return ((a * e + b * g) % 4, (a * f + b * h) % 4, (c * e + d * g) % 4, (c * f + d * h) % 4)
+    I4 = (1, 0, 0, 1)
+    G, front = {I4}, [I4]
+    while front:
+        front = [y for x in front for y in (m4(x, (0, 3, 1, 0)), m4(x, (1, 1, 0, 1))) if y not in G and not G.add(y)]
+    assert len(G) == 48
+
+    def chi(g):                                    # level_one_twist.py, section 2
+        a, b, c, d = g
+        if c * c % 4 == 1: return c * (a + d + 1) % 4
+        if b * b % 4 == 1: return -b * (a + d + 1) % 4
+        return (a - 1 + b + c) % 4
+
+    def pw(g, k):
+        x = I4
+        for _ in range(k): x = m4(x, g)
+        return x
+    inv4 = lambda x: (x[3] % 4, -x[1] % 4, -x[2] % 4, x[0] % 4)
+    subs = sorted({frozenset([I4, g, m4(g, g)]) for g in G if pw(g, 3) == I4 and g != I4}, key=sorted)
+    P = {g: tuple(subs.index(frozenset(m4(m4(g, x), inv4(g)) for x in s)) for s in subs) for g in G}
+    Bm = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, -1, -1]], float)
+    Bp = np.linalg.pinv(Bm)
+
+    def std(g):
+        m = np.zeros((4, 4))
+        for i in range(4): m[P[g][i], i] = 1
+        return Bp @ m @ Bm
+    w, V = np.linalg.eigh(sum(std(g).T @ std(g) for g in G))
+    R = V @ np.diag(np.sqrt(w)) @ V.T
+    rhoT = lambda g: (1j ** chi(g)) * (R @ std(g) @ np.linalg.inv(R))        # a triplet twist, unitary
+    rhoTs = lambda g: np.conj(rhoT(g))                                       # its dual, the other triplet
+    rng = np.random.default_rng(7)
+
+    def invariant(ops):
+        M = np.vstack([np.kron(C.T, A) - np.eye(9) for A, C in ops])
+        u, s, vh = np.linalg.svd(M)
+        return [n.reshape(3, 3, order="F") for n in vh[np.sum(s > 1e-9):].conj()]
+    lines = []
+    for wv, name in [(2, "p^2"), (3, "pbar^2")]:
+        red = lambda z: (z[0] + z[1] * wv) % 4
+        img = [(red(g[0][0]), red(g[0][1]), red(g[1][0]), red(g[1][1])) for g in stab]
+        assert len(set(img)) == 12 and set(img) <= G
+        norm = sum(abs(np.trace(rhoT(x))) ** 2 for x in img) / len(img)
+        assert abs(norm - 2) < 1e-9                               # a singlet plus a doublet
+        for hname, h in [("trivial", lambda x: 1), ("chi^2", lambda x: (-1) ** chi(x))]:
+            for r1, r2 in [(rhoT, rhoTs), (rhoT, rhoT), (rhoTs, rhoTs)]:
+                sp_ = invariant([(h(x) * r1(x).T, r2(x)) for x in img])
+                assert 1 <= len(sp_) <= 2
+                for _ in range(3):
+                    Y = sum((rng.normal() + 1j * rng.normal()) * Z for Z in sp_)
+                    sv = np.linalg.svd(Y, compute_uv=False)
+                    assert min(abs(sv[0] - sv[1]), abs(sv[1] - sv[2])) < 1e-9 * sv[0]     # a degenerate pair
+        for r in (rhoT, rhoTs):
+            maj = [Z + Z.T for Z in invariant([(r(x).T, r(x)) for x in img])]
+            assert all(np.abs(Z).max() < 1e-9 for Z in maj)                            # no Majorana mass
+        lines.append(name)
+    print(f"7. K's stabiliser in SL(2, O), of order 12, maps injectively into S4' = SL(2, Z/4) mod {' and mod '.join(lines)};")
+    print("   a triplet twist restricted to it is a singlet plus a doublet, so with either triplet, a Higgs of character")
+    print("   1 or chi^2 and every pairing (T x T*, T x T, T* x T*), each invariant Yukawa matrix has a degenerate pair of")
+    print("   singular values, and a triplet has no invariant Majorana mass: the residual symmetry at the Standard Model")
+    print("   point gives no hierarchy.")
+
 if __name__ == "__main__":
     from sympy.matrices.normalforms import smith_normal_form
     out = table()
@@ -273,3 +505,5 @@ if __name__ == "__main__":
     at_seven(iso)
     print("5. so exactly one universe, Q(sqrt -7), has su(3) + su(2) as the only full current algebra of its lattice:")
     print("   A3 is excluded there because 2 splits (d = 7 mod 8), and A2 + A1 occurs because d = 1 mod 3.")
+    KH, stab = unique_point()
+    residual_flavour(stab)
