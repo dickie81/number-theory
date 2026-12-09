@@ -2329,6 +2329,13 @@ of class number one. -/
 #print axioms LevelOneTwist.ST_cube
 #print axioms LevelOneTwist.map_neg_one_of_map_T
 #print axioms LevelOneTwist.twist_one_T_ne_one
+#print axioms LevelOneTwist.trace_eq_zero_of_commutator
+#print axioms LevelOneTwist.trace_twist_S_eq_zero
+#print axioms LevelOneTwist.tracelessTwists_eight
+#print axioms LevelOneTwist.I_mul_trace_eq
+#print axioms LevelOneTwist.trace_ne_zero_of_odd_twist
+#print axioms LevelOneTwist.not_tracelessTwists_seven
+#print axioms LevelOneTwist.weighted_trace_odd
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

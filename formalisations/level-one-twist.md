@@ -137,6 +137,46 @@ theorem twist_one_T_ne_one {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : 
     (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
       (ρ g : Matrix (Fin 1) (Fin 1) K) = -1) : ρ T ≠ 1
 
+theorem trace_eq_zero_of_commutator {G : Type*} [Group G] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ}
+    (ρ : G →* GL (Fin d) K) (g h : G) (hρ : (ρ ⁅g, h⁆ : Matrix (Fin d) (Fin d) K) = -1) :
+    (ρ g : Matrix (Fin d) (Fin d) K).trace = 0
+
+theorem trace_twist_S_eq_zero {R : Type*} [CommRing R] (a b : R) (h : a ^ 2 + b ^ 2 = -1) {K : Type*} [Field K]
+    (hK : (2 : K) ≠ 0) {d : ℕ} (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) : (ρ S : Matrix (Fin d) (Fin d) K).trace = 0
+
+def TracelessTwists (R : Type*) [CommRing R] (K : Type*) [Field K] : Prop :=
+  ∀ (d : ℕ) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K),
+    (∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) → (ρ S : Matrix (Fin d) (Fin d) K).trace = 0
+
+theorem tracelessTwists_eight {K : Type*} [Field K] (hK : (2 : K) ≠ 0) :
+    TracelessTwists (QuadraticAlgebra ℤ (-1) 0) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-2) 0) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-1) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-3) 1) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-5) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-11) 1) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-17) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-41) 1) K
+
+theorem I_mul_trace_eq {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ} (i : K) (hi : i ^ 2 = -1)
+    (M : Matrix (Fin d) (Fin d) K) (hM : M * M = -1) :
+    ∃ n : ℕ, i * M.trace = d - 2 * n
+
+theorem trace_ne_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ}
+    (hd : Odd d) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) : (ρ S : Matrix (Fin d) (Fin d) K).trace ≠ 0
+
+theorem not_tracelessTwists_seven {K : Type*} [Field K] [CharZero K] (i : K) (hi : i ^ 2 = -1) :
+    ¬ TracelessTwists (QuadraticAlgebra ℤ (-2) 1) K
+
+theorem weighted_trace_odd {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ} (hd : Odd d)
+    (i : K) (hi : i ^ 2 = -1) (ρ : Fin 5 → (SpecialLinearGroup (Fin 2) R →* GL (Fin d) K))
+    (hρ : ∀ k, ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ k g : Matrix (Fin d) (Fin d) K) = -1) :
+    ∃ a : ℤ, Odd a ∧ i * (6 * (ρ 0 S : Matrix (Fin d) (Fin d) K).trace +
+      3 * (ρ 1 S : Matrix (Fin d) (Fin d) K).trace + 3 * (ρ 2 S : Matrix (Fin d) (Fin d) K).trace +
+      2 * (ρ 3 S : Matrix (Fin d) (Fin d) K).trace + (ρ 4 S : Matrix (Fin d) (Fin d) K).trace) = a
+
 theorem twists_complex :
     (OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 0) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-2) 0) ℂ ∧
       OnlyEvenTwists (QuadraticAlgebra ℤ (-1) 1) ℂ ∧ OnlyEvenTwists (QuadraticAlgebra ℤ (-3) 1) ℂ ∧
@@ -196,6 +236,17 @@ to a commutative group with `ψ(T) = 1` has `ψ(S)³ = ψ(S)²`, hence `ψ(S) = 
 (`map_neg_one_of_map_T`). Applied to the determinant of a twist of dimension one, which sends `−1` to `−1`, this gives
 `ρ(T) ≠ 1` over a field of characteristic not `2` (`twist_one_T_ne_one`).
 
+The trace of `S`. If a representation sends a commutator `⁅g, h⁆` to `−1`, then `ρ(g) ρ(h) = −ρ(h) ρ(g)`, so
+`ρ(h)⁻¹ ρ(g) ρ(h) = −ρ(g)` and `tr ρ(g) = −tr ρ(g)`, which is `0` over a field of characteristic not `2`
+(`trace_eq_zero_of_commutator`). With `g = S` and `h = Y`: where `−1` is a sum of two squares, every twist sends `S`
+to a matrix of trace zero (`trace_twist_S_eq_zero`), in particular in the eight rings (`tracelessTwists_eight`). If
+`M² = −1` and `i² = −1`, then `P = (1 − iM)/2` is idempotent, so its trace `(d − i tr M)/2` is its rank `n`
+(Mathlib's `LinearMap.IsProj.trace`), and `i · tr M = d − 2n` (`I_mul_trace_eq`); `n` is the dimension of the
+eigenspace of `−i`. Over a field of characteristic zero, a twist of odd dimension `d` therefore has `tr ρ(S) ≠ 0`,
+taking `i = det ρ(S)` (`trace_ne_zero_of_odd_twist`); the character of dimension one of the ninth ring is one
+(`not_tracelessTwists_seven`). For five twists of one odd dimension, `i` times the sum of their traces at `S`
+weighted `6, 3, 3, 2, 1` is `15d` minus an even number, an odd integer (`weighted_trace_odd`).
+
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
 ## Why it is here
@@ -233,6 +284,31 @@ by `twist_one_T_ne_one` no twist of dimension one does. A single generation neve
 universes, and the same holds for any group containing `SL(2, ℤ)` (apply the theorem with `R = ℤ`). The criterion
 and the reading are not formalised.
 
+The trace of `S` is an anomaly. `S` has order four and `S² = −1`, so restricted to `⟨S⟩` a twist gives each Weyl
+fermion a charge in `ℤ/4`, `1` where `ρ(S)` acts by `i` and `−1` where it acts by `−i`, whose square is fermion parity:
+the symmetry type `(Spin × ℤ₄)/ℤ₂`, named by Tachikawa and Yonekura (arXiv:1805.02772, §3.4), a case of Hsieh's
+`(Spin × G)/ℤ₂` (arXiv:1808.02881). Its anomaly in four dimensions lies in `ℤ/16` (García-Etxebarria and Montero,
+JHEP 08 (2019) 003, arXiv:1808.00009, eq. (4.14)), and it is the number of Weyl fermions of charge `1` minus the
+number of charge `−1`, each component counted with its gauge multiplicity (Hsieh, eqs. (2.49)–(2.50) at `m = 2`, and
+footnote 11); on a family with twist `ρ` that number is `−i · tr ρ(S)`, up to an overall sign. In the eight universes
+it vanishes for every twist, kind by kind (`tracelessTwists_eight`); other cyclic subgroups can still carry anomalies
+there (`⟨ST⟩`, with `(ST)³ = −1`, has one in `ℤ/9`, which a reviewer found nonzero on a doublet of `T′`). In the ninth,
+a kind with an odd number of generations has an odd count (`trace_ne_zero_of_odd_twist`), and the fifteen Weyl
+fermions of one generation of the Standard Model, `Q, u^c, d^c, L, e^c` with multiplicities `6, 3, 3, 2, 1` from
+colour and isospin, give an odd total in an odd number of generations (`weighted_trace_odd`), which is not a multiple
+of `16`, whatever twists the kinds carry. So if the twist is gauged, and no Green–Schwarz term or inflow cancels the
+anomaly, an odd number of generations in the ninth universe needs a further sector with an odd count. A gapped sector
+that keeps the symmetry carries only even counts (Córdova and Ohmori, arXiv:1912.13069), so the sector is gapless: more
+fermions with an odd count, possibly a single one, for instance right-handed neutrinos. With Yukawa couplings of full
+rank to a Higgs without twist, `u^c, d^c` carry the dual of the twist of `Q` and `e^c` that of `L`, the total is the
+count of `L`'s twist alone, and `ν^c` with the dual of `L`'s twist cancels it exactly. García-Etxebarria and Montero
+made the argument for a `ℤ₄` built from `B − L` and hypercharge, chosen by hand; here the geometry imposes one. No
+element of the Standard Model's gauge group acts as `−1` on every fermion, so a twist acts through flavour, `B − L` or
+another new symmetry. The anomaly belongs to the field theory with this symmetry, on every background that carries the
+structure, not to the orbifold, whose part is to impose the symmetry. The anomaly, its value, and the reading are not
+formalised; the theorems are about traces, and a nonzero count on `⟨S⟩` is an obstruction for the whole twisting
+group, while a zero count is not a cancellation.
+
 For `N ≥ 3` the groups `SL(2, ℤ/N)` are the double covers `Γ′_N` of the finite modular groups `Γ_N` of modular
 flavour symmetry (for `N = 2`, `−1 = 1` and `Γ′₂ = Γ₂`). The modular forms of weight `k` for `Γ(N)` carry a
 representation of `Γ′_N` in which `−1` acts as `(−1)^k`, because `f|ₖ(−1) = (−1)^k f`; for odd `k` these
@@ -252,6 +328,12 @@ forms.
   generations were checked for this file. No source was found for the reading, and the search was not exhaustive.
 - The abelianisation of `SL(2, ℤ/4)` was computed for this file (it is `ℤ/4`, with `−1` of order `2`), and `chi` was
   read off the Bruhat decomposition; `chi_mul` checks it on all pairs.
+- The symmetry type `(Spin × ℤ₄)/ℤ₂` and its name are Tachikawa and Yonekura's (arXiv:1805.02772, §3.4); its anomaly
+  group `ℤ/16` is García-Etxebarria and Montero's (arXiv:1808.00009, eq. (4.14) and Appendix C.4); the count with
+  charge `−1` weighted `−1` follows from Hsieh's anomaly formula (arXiv:1808.02881, eqs. (2.49)–(2.50), footnote 11);
+  that a symmetric gapped topological sector carries only even counts is Córdova and Ohmori's (arXiv:1912.13069). That
+  anomalies pull back to subgroups is in Davighi and Lohitsiri (SciPost Phys. 10, 074 (2021), §2). That a twist's `S`
+  is traceless where `−1` is a commutator, and odd-traced on a twist of odd dimension, was found for this file.
 - That reduction modulo `N` maps `SL(2, ℤ)` onto `SL(2, ℤ/N)` for every `N` is classical; only `N = 4` is proved
   here, by listing lifts, which were found by a search over small integers for this file.
 - The sums of two squares for `d ≡ 3 (mod 4)` were found from `m² − d g² = −2`: `x = −(m + g)/2 + gω` and
@@ -273,6 +355,10 @@ No paper here uses these results; they are formalised for their own sake.
   gives a singular form; the even rank of a symmetric invariant form, and the readings for masses, are not formalised.
 - **Only prime `N` for the finite modular groups.** `even_twist_zmod_prime` is stated for `ℤ/p`; the extension to every
   `N` with `4 ∤ N` is the remark above, not a theorem here.
+- **Traces, not anomalies.** `tracelessTwists_eight`, `trace_ne_zero_of_odd_twist` and `weighted_trace_odd` are
+  about `tr ρ(S)`; that `−i · tr ρ(S)` counts an anomaly, the multiplicities `6, 3, 3, 2, 1`, and the need for it to
+  vanish modulo `16` are the reading. `I_mul_trace_eq` asks for `M² = −1` and a square root of `−1` in `K`;
+  `trace_ne_zero_of_odd_twist` finds one as `det ρ(S)`.
 - **Only the necessary condition for ringing.** `twist_one_T_ne_one` says that `ρ(T)` is not `1`; the spectral
   criterion that turns this into the absence of continuous spectrum is not formalised.
 - **Only `N = 4` for reduction onto `SL(2, ℤ/N)`, and images, not irreducibility.** `map_intCast_zmod_four_surjective`
@@ -295,7 +381,11 @@ from `S² = −1` (`coe_S_sq`), and finishes with `linear_combination`. `liftsFo
 by unfolding. `comp_map_toZModFour_intCast` compares the two maps entry by entry (`simp` with `map_intCast`), and
 `range_restrict_intCast` rewrites with it, `MonoidHom.range_comp` and `MonoidHom.range_eq_top`. `ST_cube`
 multiplies out; `map_neg_one_of_map_T` applies `ψ` to it and cancels with `group`, and `twist_one_T_ne_one` applies it
-to `GeneralLinearGroup.det ∘ ρ`.
+to `GeneralLinearGroup.det ∘ ρ`. `trace_eq_zero_of_commutator` derives `ρ(g) ρ(h) = −ρ(h) ρ(g)` from
+`⁅g, h⁆ (h g) = g h` (`group`), then moves `ρ(h)` around the trace with `Matrix.trace_mul_comm`. `I_mul_trace_eq`
+squares `1 − iM` with `module`, passes the idempotent to `Matrix.toLin'`, and reads its trace off
+`LinearMap.IsIdempotentElem.isProj_range` and `LinearMap.IsProj.trace`; `trace_ne_zero_of_odd_twist` concludes with
+`Nat.cast_injective`, and `weighted_trace_odd` with `linear_combination`.
 
 ## What is not here
 

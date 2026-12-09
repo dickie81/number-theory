@@ -27,7 +27,13 @@ integer lifts of the 48 elements, `liftsFour_spec`); so a representation of `SL(
 same image on `SL(2, ℤ)` (`range_restrict_intCast`), and the character of order four is `1` on `S` and on
 `T = [[1, 1], [0, 1]]` (`characterSeven_S_T`). Since `(ST)³ = S²` (`ST_cube`), a homomorphism to a commutative group
 that kills `T` kills `−1` (`map_neg_one_of_map_T`), so a twist of dimension one never fixes `T`
-(`twist_one_T_ne_one`).
+(`twist_one_T_ne_one`). If a representation sends `⁅g, h⁆` to `−1`, then `ρ(g)` is conjugate to `−ρ(g)` and has trace
+zero (`trace_eq_zero_of_commutator`); so where `−1` is a sum of two squares every twist sends `S` to a matrix of trace
+zero (`trace_twist_S_eq_zero`, `tracelessTwists_eight`). If `M² = −1` and `i² = −1`, then `i · tr M = d − 2n`, with
+`n` the rank of the idempotent `(1 − iM)/2` (`I_mul_trace_eq`); so over a field of characteristic zero a twist of odd
+dimension sends `S` to a matrix of nonzero trace (`trace_ne_zero_of_odd_twist`, `not_tracelessTwists_seven`), and for
+five twists of one odd dimension, `i` times the sum of the traces of `S` weighted `6, 3, 3, 2, 1` is an odd integer
+(`weighted_trace_odd`).
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -44,9 +50,17 @@ so a family of odd size has no such mass of full rank. The modular group `SL(2, 
 `ℚ(√−7)`, and on it the twists through `SL(2, ℤ/4)` are those of `Γ′₄ = SL(2, ℤ)/Γ(4)`, with the same images; the
 twist of dimension one sends `S` and `T` to `i`, as does the multiplier of `η⁶` in weight `3`. The translation `T`
 fixes the cusp and rotates nothing, so a twist has a channel of continuous spectrum there only if `ρ(T)` fixes a
-vector; a twist of dimension one never does, so a single generation never rings. These readings, the multiplier of
-`η⁶`, the criterion for continuous spectrum, and the step from prime `N` to every `N` with `4 ∤ N` are not formalised
-here.
+vector; a twist of dimension one never does, so a single generation never rings. Restricted to the group `⟨S⟩` of
+order four, in which `S² = −1`, a twist gives each fermion a charge in `ℤ/4` whose square is fermion parity, the
+symmetry type `(Spin × ℤ₄)/ℤ₂`; its anomaly in four dimensions lies in `ℤ/16` and is the number of Weyl fermions on
+which `S` acts by `i` minus the number on which it acts by `−i`, which on a twist is `−i · tr ρ(S)`. In eight
+universes that count vanishes for each kind separately. In the ninth, each kind with an odd number of generations adds
+an odd number, so the fifteen Weyl fermions of a generation of the Standard Model, in an odd number of generations,
+give an odd total, never a multiple of `16`; if the twist is gauged and nothing else cancels the anomaly, a further
+sector with an odd count is needed, which a gapped sector that keeps the symmetry cannot supply: more fermions,
+right-handed neutrinos for instance. The anomaly belongs to the field theory with this symmetry, not to the orbifold.
+These readings, the multiplier of `η⁶`, the criterion for continuous spectrum, the anomaly and its count, and the step
+from prime `N` to every `N` with `4 ∤ N` are not formalised here.
 
 Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ[ω]` is in
 `scripts/arithmetic_universe/README.md` on the branch `arithmetic-universe`; that `−1` is a single commutator, the
@@ -474,5 +488,146 @@ theorem twist_one_T_ne_one {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : 
   rw [h1, Units.val_one] at h2
   apply hK
   linear_combination h2
+
+/-! ### The twist's `ℤ/4`: the trace of `S`
+
+`S² = −1`, so a twist restricts to the cyclic group `⟨S⟩` of order four as a representation whose element of order two
+acts as `−1`. The eigenvalues of `ρ(S)` are `±i`, and the number of eigenvalues `i` minus the number of eigenvalues
+`−i` is `−i · tr ρ(S)`. Where `−1` is the commutator `⁅S, Y⁆`, `Y⁻¹ S Y = −S`, so the trace vanishes for every twist
+(`trace_twist_S_eq_zero`): in eight of the nine universes the two eigenvalues come in equal numbers
+(`tracelessTwists_eight`). Over a field of characteristic zero, `i · tr ρ(S) = d − 2n` with `n` the dimension of the
+eigenspace of `−i` (`I_mul_trace_eq`), an odd integer for a twist of odd dimension (`trace_ne_zero_of_odd_twist`), so
+in the ninth universe the trace need not vanish (`not_tracelessTwists_seven`). For five twists of one odd dimension
+weighted `6, 3, 3, 2, 1`, the sum of these integers is odd (`weighted_trace_odd`). -/
+
+/-- **Anticommuting matrices are traceless.** If `ρ(⁅g, h⁆) = −1`, then `ρ(g) ρ(h) = −ρ(h) ρ(g)`, so `ρ(g)` is
+conjugate to `−ρ(g)` and `tr ρ(g) = 0` over a field of characteristic not `2`. -/
+theorem trace_eq_zero_of_commutator {G : Type*} [Group G] {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ}
+    (ρ : G →* GL (Fin d) K) (g h : G) (hρ : (ρ ⁅g, h⁆ : Matrix (Fin d) (Fin d) K) = -1) :
+    (ρ g : Matrix (Fin d) (Fin d) K).trace = 0 := by
+  have hAB : (ρ g : Matrix (Fin d) (Fin d) K) * (ρ h : Matrix (Fin d) (Fin d) K) =
+      -((ρ h : Matrix (Fin d) (Fin d) K) * (ρ g : Matrix (Fin d) (Fin d) K)) := by
+    have h1 : ⁅g, h⁆ * (h * g) = g * h := by rw [commutatorElement_def]; group
+    have h2 := congrArg (fun x : G => ((ρ x : GL (Fin d) K) : Matrix (Fin d) (Fin d) K)) h1
+    simp only [map_mul, Units.val_mul, hρ, neg_one_mul] at h2
+    exact h2.symm
+  have key : (ρ g : Matrix (Fin d) (Fin d) K).trace = -(ρ g : Matrix (Fin d) (Fin d) K).trace := by
+    calc (ρ g : Matrix (Fin d) (Fin d) K).trace
+        = ((ρ g : Matrix (Fin d) (Fin d) K) * (ρ h : Matrix (Fin d) (Fin d) K) *
+            (((ρ h)⁻¹ : GL (Fin d) K) : Matrix (Fin d) (Fin d) K)).trace := by
+          rw [Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]
+      _ = -((ρ h : Matrix (Fin d) (Fin d) K) * ((ρ g : Matrix (Fin d) (Fin d) K) *
+            (((ρ h)⁻¹ : GL (Fin d) K) : Matrix (Fin d) (Fin d) K))).trace := by
+          rw [hAB, Matrix.neg_mul, Matrix.trace_neg, Matrix.mul_assoc]
+      _ = -(((ρ g : Matrix (Fin d) (Fin d) K) * (((ρ h)⁻¹ : GL (Fin d) K) : Matrix (Fin d) (Fin d) K)) *
+            (ρ h : Matrix (Fin d) (Fin d) K)).trace := by
+          rw [Matrix.trace_mul_comm (ρ h : Matrix (Fin d) (Fin d) K)]
+      _ = -(ρ g : Matrix (Fin d) (Fin d) K).trace := by
+          rw [Matrix.mul_assoc, Units.inv_mul, Matrix.mul_one]
+  have h2 : (2 : K) * (ρ g : Matrix (Fin d) (Fin d) K).trace = 0 := by linear_combination key
+  exact (mul_eq_zero.mp h2).resolve_left hK
+
+/-- **Where `−1` is a sum of two squares, every twist sends `S` to a matrix of trace zero.** -/
+theorem trace_twist_S_eq_zero {R : Type*} [CommRing R] (a b : R) (h : a ^ 2 + b ^ 2 = -1) {K : Type*} [Field K]
+    (hK : (2 : K) ≠ 0) {d : ℕ} (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) : (ρ S : Matrix (Fin d) (Fin d) K).trace = 0 :=
+  trace_eq_zero_of_commutator hK ρ S (Y a b h) (hρ _ (commutator_eq_neg_one a b h))
+
+/-- Every representation of `SL(2, R)` over `K` that sends `−1` to `−1` sends `S` to a matrix of trace zero. -/
+def TracelessTwists (R : Type*) [CommRing R] (K : Type*) [Field K] : Prop :=
+  ∀ (d : ℕ) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K),
+    (∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) → (ρ S : Matrix (Fin d) (Fin d) K).trace = 0
+
+/-- **Eight Bianchi universes.** For `O` the ring of integers of `ℚ(√−d)`, `d = 1, 2, 3, 11, 19, 43, 67, 163`, every
+twist of `SL(2, O)` over a field of characteristic not `2` sends `S` to a matrix of trace zero. -/
+theorem tracelessTwists_eight {K : Type*} [Field K] (hK : (2 : K) ≠ 0) :
+    TracelessTwists (QuadraticAlgebra ℤ (-1) 0) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-2) 0) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-1) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-3) 1) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-5) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-11) 1) K ∧
+      TracelessTwists (QuadraticAlgebra ℤ (-17) 1) K ∧ TracelessTwists (QuadraticAlgebra ℤ (-41) 1) K := by
+  obtain ⟨h₁, h₂, h₃, h₁₁, h₁₉, h₄₃, h₆₇, h₁₆₃⟩ := neg_one_sq_add_sq
+  exact ⟨fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₁ hK ρ hρ, fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₂ hK ρ hρ,
+    fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₃ hK ρ hρ, fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₁₁ hK ρ hρ,
+    fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₁₉ hK ρ hρ, fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₄₃ hK ρ hρ,
+    fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₆₇ hK ρ hρ, fun _ ρ hρ => trace_twist_S_eq_zero _ _ h₁₆₃ hK ρ hρ⟩
+
+/-- **`i · tr M` counts eigenvalues.** If `M² = −1` and `i² = −1` over a field of characteristic not `2`, then
+`P = (1 − iM)/2` is idempotent, its trace `(d − i tr M)/2` is its rank `n`, and so `i · tr M = d − 2n`. -/
+theorem I_mul_trace_eq {K : Type*} [Field K] (hK : (2 : K) ≠ 0) {d : ℕ} (i : K) (hi : i ^ 2 = -1)
+    (M : Matrix (Fin d) (Fin d) K) (hM : M * M = -1) :
+    ∃ n : ℕ, i * M.trace = d - 2 * n := by
+  have hX : (1 - i • M) * (1 - i • M) = (2 : K) • (1 - i • M) := by
+    have hii : i * i = -1 := by rw [← sq, hi]
+    simp only [sub_mul, mul_sub, one_mul, mul_one, smul_mul_smul_comm, hM, hii]
+    module
+  have hP : IsIdempotentElem ((2⁻¹ : K) • (1 - i • M)) := by
+    unfold IsIdempotentElem
+    rw [smul_mul_smul_comm, hX, smul_smul]
+    congr 1
+    field_simp
+  have hL : IsIdempotentElem (Matrix.toLin' ((2⁻¹ : K) • (1 - i • M))) := by
+    unfold IsIdempotentElem
+    rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hP]
+  have htr := (LinearMap.IsIdempotentElem.isProj_range _ hL).trace
+  rw [Matrix.trace_toLin'_eq] at htr
+  refine ⟨Module.finrank K (LinearMap.range (Matrix.toLin' ((2⁻¹ : K) • (1 - i • M)))), ?_⟩
+  rw [← htr, Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_one, Matrix.trace_smul, Fintype.card_fin,
+    smul_eq_mul, smul_eq_mul]
+  field_simp
+  ring
+
+/-- **An odd twist moves the trace of `S`.** Over a field of characteristic zero, a twist of odd dimension `d` has
+`tr ρ(S) ≠ 0`: `det ρ(S)` squares to `−1`, and with `i = det ρ(S)`, `i · tr ρ(S) = d − 2n` is odd. -/
+theorem trace_ne_zero_of_odd_twist {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ}
+    (hd : Odd d) (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) K) = -1) : (ρ S : Matrix (Fin d) (Fin d) K).trace ≠ 0 := by
+  have hM : (ρ S : Matrix (Fin d) (Fin d) K) * (ρ S : Matrix (Fin d) (Fin d) K) = -1 := by
+    have h := hρ _ (coe_S_sq (R := R))
+    rwa [map_pow, sq, Units.val_mul] at h
+  have hi : (ρ S : Matrix (Fin d) (Fin d) K).det ^ 2 = -1 := by
+    have h := congrArg Matrix.det hM
+    rwa [det_mul, det_neg, det_one, mul_one, Fintype.card_fin, hd.neg_one_pow, ← sq] at h
+  obtain ⟨n, hn⟩ := I_mul_trace_eq two_ne_zero _ hi _ hM
+  intro h0
+  rw [h0, mul_zero] at hn
+  have hdn : ((d : ℕ) : K) = ((2 * n : ℕ) : K) := by push_cast; linear_combination -hn
+  have h2n : d = 2 * n := Nat.cast_injective hdn
+  exact (Nat.not_even_iff_odd.mpr hd) ⟨n, by omega⟩
+
+/-- **The ninth universe.** Over a field of characteristic zero with a square root of `−1`, `SL(2, O)`, for `O` the
+ring of integers of `ℚ(√−7)`, has a twist that sends `S` to a matrix of nonzero trace. -/
+theorem not_tracelessTwists_seven {K : Type*} [Field K] [CharZero K] (i : K) (hi : i ^ 2 = -1) :
+    ¬ TracelessTwists (QuadraticAlgebra ℤ (-2) 1) K := fun h => by
+  obtain ⟨ρ, hρ⟩ := odd_twist_seven i hi
+  exact trace_ne_zero_of_odd_twist odd_one ρ hρ (h 1 ρ hρ)
+
+/-- **Fifteen odd numbers.** If twists `ρ₀, …, ρ₄` of `SL(2, R)` have one odd dimension `d` over a field of
+characteristic zero and `i² = −1`, then `i · (6 tr ρ₀(S) + 3 tr ρ₁(S) + 3 tr ρ₂(S) + 2 tr ρ₃(S) + tr ρ₄(S))` is an odd
+integer. With the multiplicities `6, 3, 3, 2, 1` of the kinds `Q, u^c, d^c, L, e^c` of one generation, it counts the
+fermion components on which `S` acts by `i` minus those on which it acts by `−i` (up to the sign of `i`). -/
+theorem weighted_trace_odd {R : Type*} [CommRing R] {K : Type*} [Field K] [CharZero K] {d : ℕ} (hd : Odd d)
+    (i : K) (hi : i ^ 2 = -1) (ρ : Fin 5 → (SpecialLinearGroup (Fin 2) R →* GL (Fin d) K))
+    (hρ : ∀ k, ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ k g : Matrix (Fin d) (Fin d) K) = -1) :
+    ∃ a : ℤ, Odd a ∧ i * (6 * (ρ 0 S : Matrix (Fin d) (Fin d) K).trace +
+      3 * (ρ 1 S : Matrix (Fin d) (Fin d) K).trace + 3 * (ρ 2 S : Matrix (Fin d) (Fin d) K).trace +
+      2 * (ρ 3 S : Matrix (Fin d) (Fin d) K).trace + (ρ 4 S : Matrix (Fin d) (Fin d) K).trace) = a := by
+  have key : ∀ k, ∃ n : ℕ, i * (ρ k S : Matrix (Fin d) (Fin d) K).trace = d - 2 * n := fun k => by
+    have h := hρ k _ (coe_S_sq (R := R))
+    rw [map_pow, sq, Units.val_mul] at h
+    exact I_mul_trace_eq two_ne_zero i hi _ h
+  obtain ⟨n₀, h₀⟩ := key 0
+  obtain ⟨n₁, h₁⟩ := key 1
+  obtain ⟨n₂, h₂⟩ := key 2
+  obtain ⟨n₃, h₃⟩ := key 3
+  obtain ⟨n₄, h₄⟩ := key 4
+  refine ⟨(15 * d : ℤ) - 2 * (6 * n₀ + 3 * n₁ + 3 * n₂ + 2 * n₃ + n₄ : ℤ), ?_, ?_⟩
+  · obtain ⟨k, rfl⟩ := hd
+    exact ⟨15 * k + 7 - (6 * n₀ + 3 * n₁ + 3 * n₂ + 2 * n₃ + n₄ : ℤ), by push_cast; ring⟩
+  · push_cast
+    linear_combination 6 * h₀ + 3 * h₁ + 3 * h₂ + 2 * h₃ + h₄
 
 end LevelOneTwist
