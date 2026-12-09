@@ -368,6 +368,11 @@ forms.
   that a symmetric gapped topological sector carries only even counts is Córdova and Ohmori's (arXiv:1912.13069). That
   anomalies pull back to subgroups is in Davighi and Lohitsiri (SciPost Phys. 10, 074 (2021), §2). That a twist's `S`
   is traceless where `−1` is a commutator, and odd-traced on a twist of odd dimension, was found for this file.
+- That a mass term invariant under a symmetry with charges `±1` pairs the fermions of charge `1` with those of charge
+  `−1` into `min(n₊, n₋)` Dirac neutrinos and leaves `|n₊ − n₋|` massless is the counting rule of Leung and Petcov
+  (Phys. Lett. B 125 (1983) 461, as cited by Granelli, Meloni, Parriciatu, Penedo and Petcov, arXiv:2505.21405, who
+  apply it at the fixed points of modular flavour symmetry); `rank_le_of_invariant_form` is its bound on the rank, for
+  any invariant matrix, symmetric or not. The reading as anomaly matching is ours.
 - That reduction modulo `N` maps `SL(2, ℤ)` onto `SL(2, ℤ/N)` for every `N` is classical; only `N = 4` is proved
   here, by listing lifts, which were found by a search over small integers for this file.
 - The sums of two squares for `d ≡ 3 (mod 4)` were found from `m² − d g² = −2`: `x = −(m + g)/2 + gω` and

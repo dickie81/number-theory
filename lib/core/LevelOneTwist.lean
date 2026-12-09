@@ -71,7 +71,10 @@ Sources. That a twist by a character cannot remove `−1` over `ℤ[i]` and `ℤ
 even dimension and the reading for generations were checked for this file, as was the list of eight fields: for
 `d ≡ 3 (mod 4)` the solutions come from `m² − d g² = −2` (`m = 1, 3, 13, 59, 221, 8005` and `g = 1, 1, 3, 9, 27, 627`
 for `d = 3, 11, 19, 43, 67, 163`), which is solvable for primes `d ≡ 3 (mod 8)`. The character of `SL(2, ℤ/4)` was
-found by computing its abelianisation, `ℤ/4`, and written down from the Bruhat decomposition for this file.
+found by computing its abelianisation, `ℤ/4`, and written down from the Bruhat decomposition for this file. That an
+invariant mass pairs the charges `1` and `−1` into Dirac pairs and leaves `|n₊ − n₋|` massless is the counting rule of
+Leung and Petcov (Phys. Lett. B 125 (1983) 461, as cited by Granelli et al., arXiv:2505.21405); the rank bound here is
+its form for any invariant matrix.
 -/
 import Mathlib
 
