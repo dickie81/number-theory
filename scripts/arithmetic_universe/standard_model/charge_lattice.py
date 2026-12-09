@@ -24,6 +24,10 @@
 #      the corner of angle pi / 3 of the image of the vertical plane over R, which is PGL(2, Z)\H^2, the modular surface folded
 #      by its mirror. The three colours are the cusps infinity, 0 and -1 around it, the reflection in the weak-isospin root
 #      is complex conjugation, the Galois group of Q(i), and in PSL(2, Z[i])\H^3 the class of K is two points.
+#   6. Of the nine universes of class number one, only the Picard universe has a unimodular lattice of Hermitian forms.
+#      Over O_d the forms with -2 det are U + 2 (norm form of O_d), of determinant -4, -8 or -d; over Q the space is
+#      <-1, 1, 1, d>, and a lattice in it with the form scaled by c has determinant -d (c^2 det P)^2. So it is unimodular
+#      only when d is a square, d = 1 (Lean: ChargeLattice.unimodular_bianchi on the branch hypercharge-fermat).
 # Known: W. Tan (Zenodo, 22 Oct 2026, doi:10.5281/zenodo.23578556; found by a reviewer) has the self-duality of S(U(2) x U(3))
 # with this form, and its uniqueness, with every root sent to its coroot, among the Z_k quotients and among S(U(m) x U(n)).
 # Friedman and Morgan (arXiv:math/0009155, 2000, sections 1-2) have the lattice, with the canonical class (here K) as
@@ -294,5 +298,23 @@ def hermitian():
     print(f"   The same search gives the stabiliser of K' in PSL(2, Z[i]): order {len(stab) // 2}, all the rotations among the 12 elements fixing K (section 4)")
 
 
+def universes():
+    print("6. the nine universes of class number one: binary Hermitian forms [[a, b], [conj b, c]] over O_d, b = x + y w, with -2 det")
+    sq = []
+    for d in (1, 2, 3, 7, 11, 19, 43, 67, 163):
+        # the norm form of O_d in the basis 1, w: w = sqrt(-d) for d = 1, 2, and w = (1 + sqrt(-d)) / 2 for d = 3 mod 4
+        nf = sp.Matrix([[1, 0], [0, d]]) if d in (1, 2) else sp.Matrix([[1, sp.Rational(1, 2)], [sp.Rational(1, 2), sp.Rational(d + 1, 4)]])
+        G = sp.diag(sp.Matrix([[0, -1], [-1, 0]]), 2 * nf)                     # v . v = 2 N(b) - 2 a c, basis (a, c, x, y)
+        assert all(e.is_integer for e in G) and all(G[i, i] % 2 == 0 for i in range(4))   # an even lattice
+        D = G.det(); core = sp.factorint(abs(D)); sqf = sp.prod(p for p, e in core.items() if e % 2)
+        assert sqf == d                                                         # -det G is d times a square
+        print(f"   d = {d:3d}: determinant {D}, = -{d} times a square; unimodular overlattice: {'yes, index ' + str(sp.sqrt(abs(D))) if sp.sqrt(abs(D)).is_integer else 'no'}")
+        if sp.sqrt(abs(D)).is_integer: sq.append(d)
+    assert sq == [1]
+    print("   Over Q the space is <-1, 1, 1, d>: a lattice in it with the form scaled by c has Gram c P^T G P, of determinant c^4 det(P)^2 det G,")
+    print("   -d times a rational square. The group is Zariski dense, so every lattice and form it preserves is of this kind: unimodular only for d = 1,")
+    print("   where the forms are the even sublattice of Z^{3,1} (section 5), and signature (3, 1) forbids an even unimodular lattice: Z^{3,1} is the one.")
+
+
 if __name__ == "__main__":
-    nine_groups(); family(); lattice(); hermitian()
+    nine_groups(); family(); lattice(); hermitian(); universes()
