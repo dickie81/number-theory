@@ -74,6 +74,10 @@
 #      the vertices of the chamber of E10 (Vinberg): deleting one node of E10 leaves D9, A1 + A8, A1 + A2 + A6, A4 + A5,
 #      A4 + D5, A3 + E6, A2 + E7, A1 + E8 or A9. Nine kinds, so the rule picks ℚ(√−7) in rank 4, B_5 in rank 6 and
 #      nothing in rank 10.
+#  12. Where the selected points sit on the modular plane. The plane b real is the H^2 of SL(2, Z) inside H^3 and H^5;
+#      the nearest point of it to a form is [[a, Re b], [Re b, c]]. K7 and the six su(5) + su(2) points of 4 all project
+#      to the corner omega = e^(i pi/3), exactly, where ringing families get no hierarchy (README, "At the corners").
+#      The mass fits of level8/ sit near the cusp instead, at Im tau = 4.85: the arithmetic selects the wrong end.
 # What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
 # two. It uses the classification of root lattices and Hadamard's inequality.
 #   python3 quaternion_currents.py      (about a minute)
@@ -580,6 +584,25 @@ def main():
     print("    " + ", ".join(kinds))
     assert len(kinds) == 9 and 'A4 + D5' in kinds
     print("    nine kinds, so the rule that picks ℚ(√−7) in rank 4 and B_5 in rank 6 picks nothing in rank 10")
+
+    print("12. on the modular plane (b real, the H^2 of SL(2, Z) inside both universes), K7 and every su(5) + su(2)")
+    print("    point of section 4 project to the corner omega = e^(i pi/3), where ringing families get no hierarchy;")
+    print("    the mass fits (level8/) sit near the cusp, Im tau = 4.85")
+
+    def tau_of(v):                                    # the nearest point of the plane: [[a, Re b], [Re b, c]]
+        a, c = F(int(v[0])), F(int(v[1]))
+        r = sum(F(int(v[2 + k])) * F(Bq[k][0]) for k in range(4))
+        d = a * c - r * r
+        assert a > 0 and d > 0
+        x, y2 = -r / a, d / (a * a)                   # tau = x + i sqrt(y2), reduced exactly
+        while True:
+            x -= math.floor(x + F(1, 2))
+            if x * x + y2 < 1:
+                x, y2 = -x / (x * x + y2), y2 / (x * x + y2) ** 2
+            else:
+                return x, y2
+    for v in [K7] + [b[0] for b in inside + beside]:
+        assert tau_of(v) in ((F(1, 2), F(3, 4)), (F(-1, 2), F(3, 4)))
 
 
 if __name__ == '__main__':
