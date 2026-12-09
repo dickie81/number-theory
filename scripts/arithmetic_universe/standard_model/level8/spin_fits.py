@@ -3,7 +3,7 @@
 # same character, since both characters are real).
 # Build the forms of level 8 first (ringing_fits.py says how); this script needs only irreps.json and the
 # group-theory helpers of level8_eis.py.
-# Default run (about a minute): the structures and the rigid predictions, then a re-evaluation of the best points of the
+# Default run (about 40 s): the structures and the rigid predictions, then a re-evaluation of the best points of the
 # searches (spin_fits_points.json).
 #   (a) A triplet new at level 8 facing one of S4''s has exactly one coupling structure, through 6+:013457, with
 #       either Higgs. So its mass ratios depend on tau alone. Pattern A (015 x 024 and 037 x 046 with the trivial
@@ -16,9 +16,11 @@
 #       triplet the anomaly at level 8 needs a triplet nu^c in the new partner, which is e^c's twist; the type-I
 #       seesaw then has no free parameter, and misses the data by chi^2 ~ 1.5e4 (Weinberg instead: 2 real
 #       parameters, best chi^2 ~ 2300).
-#   (d) Searches with free coefficients (--search, about 15 minutes on 11 cores): every lepton assignment, with the
-#       Weinberg operator or a seesaw with nu^c in a ringing triplet; every quark assignment with one Higgs. Eleven
-#       lepton fits are exact; the best quark chi^2 is about 2000 for 8 observables.
+#   (d) Searches with free coefficients (--search, about 10 minutes on 11 cores; a new search keeps, for each
+#       assignment, the better of its point and the stored one): every lepton assignment, with the
+#       Weinberg operator or a seesaw with nu^c in a ringing triplet; every quark assignment, with one Higgs or with
+#       two Higgs doublets of different characters for the up and down quarks. Eleven lepton fits are exact; the best
+#       quark chi^2 is about 2000 for 8 observables either way.
 #   (e) Of the exact lepton fits, those that pass every cyclic anomaly test of SL(2, Z/8) with ringing quarks are
 #       two assignments, in Pati and Salam's pattern (Q, L in 3-:015; u^c, d^c, e^c, nu^c in 3-:037; trivial
 #       Higgs) and in SO(10)'s (everything in 3-:046, Higgs chi^2). The quarks of those assignments miss by
@@ -157,7 +159,7 @@ def _lepton_job(arg):
 
 def _quark_job(arg):
     i, s, starts = arg
-    Ts = [SF.structures(s['rQ'], s['ru'], s['rH']), SF.structures(s['rQ'], s['rd'], s['rH'])]
+    Ts = [SF.structures(s['rQ'], s['ru'], s['hu']), SF.structures(s['rQ'], s['rd'], s['hd'])]
     if not all(Ts):
         return None
     Ks = [SF.stack(T) for T in Ts]
@@ -166,18 +168,37 @@ def _quark_job(arg):
     return [dict(s, npar=n, chi2=c, p=p)]
 
 
+def qkey(r):
+    return (r['rQ'], r['ru'], r['rd'], r['hu'], r['hd'])
+
+
+def lkey(r):
+    return (r['rL'], r['re'], r['rH'], r['rN'], r['order'])
+
+
 def run_search(starts_l=40, starts_q=60, procs=11):
     from multiprocessing import Pool
     L = [dict(rL=a, re=b, rH=h, rN=n) for a, b, h, n in itertools.product(RING, RING, ('1+:0', '1+:4'), ['W'] + RING)]
-    Q = [dict(rQ=a, ru=b, rd=c, rH=h) for a, b, c, h in itertools.product(RING, RING, RING, ('1+:0', '1+:4'))]
+    Q = [dict(rQ=a, ru=b, rd=c, hu=h, hd=k)
+         for a, b, c, h, k in itertools.product(RING, RING, RING, ('1+:0', '1+:4'), ('1+:0', '1+:4'))]
     with Pool(procs) as pool:
         lep = [x for r in pool.map(_lepton_job, [(i, s, starts_l) for i, s in enumerate(L)]) if r for x in r]
         qrk = [x for r in pool.map(_quark_job, [(i, s, starts_q) for i, s in enumerate(Q)]) if r for x in r]
+    n_lep = len(lep)
+    path = os.path.join(HERE, 'spin_fits_points.json')
+    if os.path.exists(path):          # keep, for each assignment, the better of this search and the stored one
+        P = json.load(open(path))
+        best = {qkey(r): r for r in qrk}
+        for r in P['quarks']:
+            if qkey(r) not in best or r['chi2'] < best[qkey(r)]['chi2']:
+                best[qkey(r)] = r
+        qrk = list(best.values())
+        have = {lkey(r) for r in lep if r['chi2'] < EXACT}
+        lep += [r for r in P['leptons'] if lkey(r) not in have]
     lep.sort(key=lambda r: r['chi2'])
     qrk.sort(key=lambda r: r['chi2'])
     exact = [r for r in lep if r['chi2'] < EXACT]
-    json.dump(dict(leptons=exact, quarks=qrk, n_lepton_fits=len(lep), n_quark_fits=len(qrk)),
-              open(os.path.join(HERE, 'spin_fits_points.json'), 'w'))
+    json.dump(dict(leptons=exact, quarks=qrk, n_lepton_fits=n_lep, n_quark_fits=len(qrk)), open(path, 'w'))
     print(f"leptons: {len(lep)} fits, {len(exact)} with chi^2 < {EXACT}; quarks: {len(qrk)} fits, best chi^2 "
           f"{qrk[0]['chi2']:.1f}; written to spin_fits_points.json")
 
@@ -252,15 +273,18 @@ def main():
     for b in P['leptons']:
         o = lepton_point(np.array(b['p']), [SF.stack(T) for T in lepton_structs(b)], b['order'])
         assert abs(chi2(o, LEP) - b['chi2']) < 1e-6
-    QF = {(b['rQ'], b['ru'], b['rd'], b['rH']): b for b in P['quarks']}
+    QF = {(b['rQ'], b['ru'], b['rd'], b['hu']): b for b in P['quarks'] if b['hu'] == b['hd']}
     for b in P['quarks']:
-        Ks = [SF.stack(SF.structures(b['rQ'], b['ru'], b['rH'])), SF.stack(SF.structures(b['rQ'], b['rd'], b['rH']))]
+        Ks = [SF.stack(SF.structures(b['rQ'], b['ru'], b['hu'])), SF.stack(SF.structures(b['rQ'], b['rd'], b['hd']))]
         c = chi2(quark_point(np.array(b['p']), Ks), QRK)
         assert abs(c - b['chi2']) < 1e-6 * c
-    b = P['quarks'][0]
-    print(f"   best quark model: Q {b['rQ']}, u^c {b['ru']}, d^c {b['rd']}, Higgs {b['rH']} ({b['npar']} real "
-          f"parameters): chi^2 {b['chi2']:.0f} for 8 observables")
-    assert 1500 < b['chi2']
+    one = [b for b in P['quarks'] if b['hu'] == b['hd']]
+    two = [b for b in P['quarks'] if b['hu'] != b['hd']]
+    for name, X in (('one Higgs', one), ('two Higgs doublets of different characters', two)):
+        b = X[0]
+        print(f"   best quark model with {name} ({len(X)} assignments): Q {b['rQ']}, u^c {b['ru']} (Higgs {b['hu']}), "
+              f"d^c {b['rd']} (Higgs {b['hd']}), {b['npar']} real parameters: chi^2 {b['chi2']:.0f} for 8 observables")
+        assert 1500 < b['chi2']
 
     print("(e) the exact lepton fits against every cyclic anomaly test of SL(2, Z/8) (../twist_anomaly_level8.py), "
           "with Q, u^c, d^c in ringing triplets:")
