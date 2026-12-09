@@ -2297,6 +2297,7 @@ of class number one. -/
 #print axioms ChargeLattice.chamber_K
 #print axioms ChargeLattice.selected
 #print axioms ChargeLattice.selected_K
+#print axioms ChargeLattice.unimodular_bianchi
 #print axioms ChargeLattice.characteristic_iff
 #print axioms ChargeLattice.characteristic_norm
 #print axioms ChargeLattice.chamber_characteristic

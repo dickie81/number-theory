@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2846 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2847 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1558 |
+| `lib/core` | 324 | 1559 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -529,6 +529,7 @@ note of `formalisations/` that names it, if one does.
 - `ChargeLattice.chamber_K`: In the chamber `x, y, z ≥ 0`, `x + y + z ≤ t`, the only vector of norm `−6` with odd coordinates is `K`. ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected`: The selection, up to the integer Lorentz group ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected_K`: `K` meets the hypotheses of `selected`. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.unimodular_bianchi`: Of the nine Bianchi universes of class number one, only the Picard universe has a unimodular lattice ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.family`: The family `S(U(m) × U(n))` ([note](../formalisations/charge-lattice.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials

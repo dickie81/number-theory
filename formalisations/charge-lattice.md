@@ -58,6 +58,10 @@ theorem selected (n : V) (hn : mink n n < 0) (hp : ∃ w, mink n w = 1)
     (hr : ∃ r₁ r₂ r₃ : V, mink r₁ r₁ = 2 ∧ mink r₂ r₂ = 2 ∧ mink r₃ r₃ = 2 ∧ mink r₁ n = 0 ∧
       mink r₂ n = 0 ∧ mink r₃ n = 0 ∧ (cols r₁ r₂ r₃ n).det ≠ 0) :
     ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K
+theorem unimodular_bianchi (d : ℕ) (hd : d ∈ ({1, 2, 3, 7, 11, 19, 43, 67, 163} : Finset ℕ)) (c : ℚ)
+    (P : Matrix (Fin 4) (Fin 4) ℚ)
+    (h : (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det = 1 ∨
+      (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det = -1) : d = 1
 ```
 
 `roots` is the list of the eight vectors `±(e₁ − e₂)`, `±(e₂ − e₃)`, `±(e₁ − e₃)`, `±(1; 1, 1, 1)`; `generation` is
@@ -106,6 +110,8 @@ The other printed theorems:
   `ChargeLattice.selection_chamber`, `ChargeLattice.selection_K`, `ChargeLattice.even_perp_iff`,
   `ChargeLattice.reduce`, `ChargeLattice.chamber_K`, `ChargeLattice.selected`, `ChargeLattice.selected_K`: the
   selection of `K`, below.
+- `ChargeLattice.unimodular_bianchi`: of the nine Bianchi universes of class number one, only the Picard universe
+  has a unimodular lattice, below.
 
 ## The point `K` is selected by its orthogonal lattice
 
@@ -129,6 +135,20 @@ orthogonal to it span with it a sublattice of full rank, then an automorphism of
 roots of `SU(3) × SU(2)` (`roots_perp_K`). `scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the
 branch `arithmetic-universe` checks the conclusion on the `738` primitive timelike vectors of the chamber with
 coordinates below `16`.
+
+## Only the Picard universe has a unimodular lattice
+
+The binary Hermitian forms `[[a, b], [b̄, c]]` over `ℤ[i]`, with `−2 det`, are the vectors of `ℤ^{3,1}` with
+`t + x + y + z` even, and `PGL(2, ℤ[i])` with complex conjugation, acting by `S ↦ g S g*`, is the integer Lorentz group
+(`scripts/arithmetic_universe/identify/lorentz.py` on the branch `arithmetic-universe`). For the other universes of
+class number one, `ℚ(√−d)` with `d = 2, 3, 7, 11, 19, 43, 67, 163`, the Hermitian forms with `−det` are
+`|b|² − ac`, the rational quadratic space `⟨−1, 1, 1, d⟩` of determinant `−d`. The Bianchi group is Zariski dense in
+the Lorentz group, so a lattice it preserves spans a multiple of this space, and a form it preserves is a multiple of
+`det`. Such a lattice therefore has Gram matrix `c Pᵀ diag(−1, 1, 1, d) P` with `c` and `P` rational, of determinant
+`−d (c² det P)²`; it is unimodular only if `d` is a square, that is, only for `d = 1` (`unimodular_bianchi`). There the
+unimodular lattice of signature `(3, 1)` is odd, since an even one needs signature divisible by `8`, and an odd
+indefinite unimodular lattice is determined by its rank and signature: it is `ℤ^{3,1}`. The Zariski density and the
+two classification facts are not formalised; `unimodular_bianchi` is the determinant step.
 
 ## The family `S(U(m) × U(n))`
 
@@ -164,7 +184,9 @@ for `2 ≤ m ≤ n ≤ 9` exactly.
   that surface are in A. Iqbal, A. Neitzke and C. Vafa, *A mysterious duality*, arXiv:hep-th/0111068, §3.2.
 - New here, as far as the reviewers found: the Standard Model readings, that is, the weights of one generation as
   vectors of `ℤ^{3,1}`, hypercharge as that characteristic vector, the moments, the weights at the vertices of the
-  chamber, and the selection of `K` by its orthogonal lattice.
+  chamber, and the selection of `K` by its orthogonal lattice. That the discriminant of a quaternary form fixes the
+  imaginary quadratic field of its spin group is classical; its use to single out the Picard universe was not
+  checked against the literature.
 
 No paper here uses these results; they are formalised for their own sake.
 

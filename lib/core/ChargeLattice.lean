@@ -58,6 +58,14 @@ Read as a space of couplings, a timelike `n` is a point, its orthogonal lattice 
 full rank are three independent roots. So `K` is the only point, up to the integer Lorentz group, at which the
 orthogonal lattice is even and has currents of full rank, and the currents there are those of `SU(3) × SU(2)`.
 
+The lattice is the Picard universe's: the binary Hermitian forms over `ℤ[i]` are the vectors of `ℤ^{3,1}` with
+`t + x + y + z` even, and `PGL(2, ℤ[i])` with conjugation is the integer Lorentz group (computed in the script). Of
+the nine Bianchi universes of class number one only this one has a unimodular lattice: the Hermitian forms over
+`ℚ(√−d)` with `−det` are the rational space `⟨−1, 1, 1, d⟩`, a lattice in it with the form scaled by `c` has
+determinant `−d (c² det P)²`, and that is `±1` only if `d` is a square (`unimodular_bianchi`). That every lattice
+and form preserved by a Bianchi group lies in this space up to scaling (the group is Zariski dense) is not
+formalised here.
+
 In the family `S(U(m) × U(n))`, an invariant form with roots of norm `2` on both factors is integral on the weights
 only if `m ∣ 1 + nz` and `n ∣ 1 + mz`, where `z` is the product of the two determinant characters, and it is
 unimodular only if `z = ±1`. For `2 ≤ m ≤ n` this leaves `(m, n, z) = (2, 3, 1)` (`family`). The reduction to these
@@ -794,6 +802,34 @@ theorem selected_K : mink K K < 0 ∧ (∃ w, mink K w = 1) ∧ (∀ v, mink v K
       mink r₂ K = 0 ∧ mink r₃ K = 0 ∧ (cols r₁ r₂ r₃ K).det ≠ 0 := by
   obtain ⟨hodd, hK, hw, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩ := selection_K
   exact ⟨hK, ⟨_, hw⟩, (even_perp_iff K ⟨_, hw⟩).mpr hodd, α₁, α₂, W, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩
+
+/-- **Of the nine Bianchi universes of class number one, only the Picard universe has a unimodular lattice.** The
+binary Hermitian forms over `ℚ(√−d)` with the form `−det` are the rational quadratic space `⟨−1, 1, 1, d⟩`. A lattice in
+it, with the form scaled by any `c`, has Gram matrix `c Pᵀ diag(−1, 1, 1, d) P` for a rational `P`, of determinant
+`−d (c² det P)²`. If that is `±1`, then `d` is a square, and of `1, 2, 3, 7, 11, 19, 43, 67, 163` only `1` is. -/
+theorem unimodular_bianchi (d : ℕ) (hd : d ∈ ({1, 2, 3, 7, 11, 19, 43, 67, 163} : Finset ℕ)) (c : ℚ)
+    (P : Matrix (Fin 4) (Fin 4) ℚ)
+    (h : (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det = 1 ∨
+      (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det = -1) : d = 1 := by
+  have hdet : (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det =
+      -((d : ℚ) * (c ^ 2 * P.det) ^ 2) := by
+    rw [Matrix.det_smul, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal,
+      Fin.prod_univ_four]
+    simp; ring
+  rw [hdet] at h
+  have hsq : IsSquare (d : ℚ) := by
+    rcases h with h | h
+    · exfalso
+      nlinarith [mul_nonneg (Nat.cast_nonneg d : (0 : ℚ) ≤ d) (sq_nonneg (c ^ 2 * P.det))]
+    · have h1 : (d : ℚ) * (c ^ 2 * P.det) ^ 2 = 1 := by linarith
+      refine ⟨(c ^ 2 * P.det)⁻¹, ?_⟩
+      rw [eq_inv_of_mul_eq_one_left h1, sq, mul_inv]
+  rw [Rat.isSquare_natCast_iff] at hsq
+  obtain ⟨r, hr⟩ := hsq
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hd
+  have hr13 : r ≤ 13 := by
+    rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> nlinarith
+  interval_cases r <;> omega
 
 /-- **The family `S(U(m) × U(n))`**: for `2 ≤ m ≤ n` and `z = ±1`, the conditions `m ∣ 1 + nz` and `n ∣ 1 + mz`
 leave only `m = 2`, `n = 3`, `z = 1`. -/
