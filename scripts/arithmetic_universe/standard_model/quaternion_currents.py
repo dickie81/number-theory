@@ -64,6 +64,16 @@
 #      triplets) to its complex conjugate, which differs from it. So a twist of finite image of B_5's universe,
 #      restricted to ℚ(√−7)'s, contains each odd twist and its conjugate equally often. The generation triplets of
 #      ℚ(√−7) do not extend to B_5: there the gauge group, here the generations.
+#  10. Where ℚ(√−7)'s fermions sit. Through the isometry of hermitian_currents.py (section 3) the fifteen weights of a
+#      generation (charge_lattice.py) lie in L_7, hence in L_5. At both Georgi-Glashow points each is x = a - 6Y phi with a
+#      in su(5) of Georgi-Glashow hypercharge -5Y. So the golden charge of these fermions is hypercharge again: L_7's span
+#      meets the golden plane only along K7. For the quark doublet a is a root of su(5), a weight of the X boson (3, 2)
+#      with Y = -5/6. The plane normal to ℚ(√−7)'s H^3 carries L_7^perp = 5 (Z[omega], Tr), of determinant 175, and
+#      L_7 + L_7^perp has index 7 in L_5: B_5 = ℚ(√−7) + ℚ(√−7) j with j^2 = -5.
+#  11. One level further the selection stops. The integral octonions are E8, U + E8 = II_9,1, and its full algebras are
+#      the vertices of the chamber of E10 (Vinberg): deleting one node of E10 leaves D9, A1 + A8, A1 + A2 + A6, A4 + A5,
+#      A4 + D5, A3 + E6, A2 + E7, A1 + E8 or A9. Nine kinds, so the rule picks ℚ(√−7) in rank 4, B_5 in rank 6 and
+#      nothing in rank 10.
 # What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
 # two. It uses the classification of root lattices and Hadamard's inequality.
 #   python3 quaternion_currents.py      (about a minute)
@@ -332,6 +342,46 @@ def chi4(g):
     return (a - 1 + b + c) % 4
 
 
+def perp(G, rows):
+    """An integer basis of the vectors orthogonal to the given vectors."""
+    basis = np.eye(len(G), dtype=np.int64)
+    for r in rows:
+        basis = np.array([k @ basis for k in kernel1(basis @ G @ r)], dtype=np.int64)
+    return basis
+
+
+def e10_vertices():
+    """The kinds of the spherical diagrams left when one node of E10 = T(2, 3, 7) is deleted."""
+    A = 2 * np.eye(10, dtype=np.int64)
+    for i in range(8):
+        A[i, i + 1] = A[i + 1, i] = -1
+    A[2, 9] = A[9, 2] = -1
+    assert round(np.linalg.det(A.astype(float))) == -1
+    kinds = []
+    for r in range(10):
+        rest, comps = set(range(10)) - {r}, []
+        while rest:
+            st = [rest.pop()]
+            c = set(st)
+            while st:
+                x = st.pop()
+                for y in [y for y in rest if A[x, y]]:
+                    rest.discard(y)
+                    c.add(y)
+                    st.append(y)
+            comps.append(sorted(c))
+        names = []
+        for c in comps:
+            sub = A[np.ix_(c, c)].astype(float)
+            if np.linalg.eigvalsh(sub).min() <= 1e-9:
+                break
+            deg = max(sum(1 for y in c if y != x and A[x, y]) for x in c)
+            names.append(f"A{len(c)}" if deg <= 2 else (f"D{len(c)}" if round(np.linalg.det(sub)) == 4 else f"E{len(c)}"))
+        else:
+            kinds.append(' + '.join(sorted(names)))
+    return kinds
+
+
 def main():
     print("1. maximal orders (closed, det of the trace form p^2, units):")
     orders = {p: order(p) for p in PIZER}
@@ -482,6 +532,54 @@ def main():
     print("   each odd twist of S4' (chi, and the two triplets chi x standard, chi x sign x standard) goes to its")
     print("   complex conjugate, which differs from it. So a twist of B_5's universe, restricted to ℚ(√−7)'s inside it,")
     print("   contains each odd twist and its conjugate equally often: the generation triplets do not extend")
+
+    print("10. ℚ(√−7)'s fermions inside L_5, and the plane normal to its H^3")
+    import contextlib
+    import io
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import charge_lattice as CL
+    import hermitian_currents as HC
+    with contextlib.redirect_stdout(io.StringIO()):
+        P7 = HC.isometries()[7]                      # Z^4 with v . w - (v . K)(w . K)  ->  (a, c, x, y) of L_7
+    P7i = np.rint(np.linalg.inv(P7.astype(float))).astype(np.int64)
+    assert np.array_equal(P7i @ P7, np.eye(4, dtype=np.int64))
+    (al, be), Bq, T5, one, _ = orders[5]
+    G = lattice(T5)
+    w = omega(5, al, be, Bq)[0]
+    emb = lambda h: np.concatenate([[h[0], h[1]], h[2] * one + h[3] * w])   # noqa: E731
+    assert np.array_equal(emb(np.array(CL.K) @ P7i), K7)
+    for n, A4, A1 in inside:
+        a = A1[0] if int(K7 @ G @ A1[0]) > 0 else -A1[0]
+        phi = (n + a) // 2
+        y6 = K7 - 6 * phi
+        for name, vs in CL.FIELDS.items():
+            for v in vs:
+                x, y = emb(np.array(v) @ P7i), CL.dot(v, CL.K)                  # y = 6Y
+                assert int(x @ G @ K7) == 7 * y                                   # 42 Y
+                part = x + y * phi                                                # x = part - 6Y phi
+                assert int(part @ G @ a) == 0 and int(part @ G @ n) == 0 and int(part @ G @ y6) == -5 * y
+                if name.startswith('Q'):
+                    assert int(part @ G @ part) == 2 and any(np.array_equal(part, r) for r in A4)
+    print("   at both Georgi-Glashow points every weight of a generation is x = a - 6Y phi, with a in su(5) of")
+    print("   Georgi-Glashow hypercharge -5Y: the golden charge of ℚ(√−7)'s fermions is hypercharge again, and the")
+    print("   su(5) part of the quark doublet is a root, a weight of the X boson (3, 2) with Y = -5/6")
+    L7 = np.array([[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], np.concatenate([[0, 0], one]), np.concatenate([[0, 0], w])])
+    Np = np.array(lll(list(perp(G, L7)), G), dtype=np.int64)
+    Gn = Np @ G @ Np.T
+    assert sorted(np.diag(Gn).tolist()) == [10, 20] and abs(int(Gn[0, 1])) == 5
+    assert not Np[:, :2].any()          # elements b of O_5 orthogonal to 1 and omega: pure, anticommuting with sqrt -7
+    assert round(abs(np.linalg.det(np.vstack([L7, Np]).astype(float)))) == 7
+    print(f"   L_7^perp has Gram {Gn.tolist()} = 5 (Z[omega], Tr), and L_7 + L_7^perp has index 7 in L_5:")
+    print("   B_5 = ℚ(√−7) + ℚ(√−7) j with j^2 = -5, the Cayley-Dickson double of the ninth universe's field")
+
+    print("11. one level further, the octonions: the integral octonions are E8, U + E8 = II_9,1, and its full algebras are")
+    print("    the vertices of E10's chamber (Vinberg), the spherical diagrams left when a node of E10 is deleted:")
+    kinds = e10_vertices()
+    print("    " + ", ".join(kinds))
+    assert len(kinds) == 9 and 'A4 + D5' in kinds
+    print("    nine kinds, so the rule that picks ℚ(√−7) in rank 4 and B_5 in rank 6 picks nothing in rank 10")
 
 
 if __name__ == '__main__':
