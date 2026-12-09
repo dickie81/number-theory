@@ -56,6 +56,12 @@
 #      gives a hierarchy"), every pairing of the four triplets with a Higgs of character 1 or chi^2, the generic masses
 #      are 1 : e^a : e^b with b/a - 1 = ln(m2/m1)/ln(m3/m2) equal to 0 or sqrt 2 - 1, where the upper half-plane gives
 #      2 or 6 and the data 1.1 (up), 0.74 (down) and 1.9 (charged leptons).
+#   9. The weak angle. With roots of norm 2 and hypercharge term -gamma Y^2, Q's norm 7/6 - gamma/36 is an integer only
+#      for gamma = 6 mod 36 (and then every product is, on all weights with small labels), so hypercharge has level
+#      2/|gamma| <= 1/3 and sin^2 theta_W = 1/(1 + 2/|gamma|) >= 3/4 (Lean: ChargeLattice.weak_angle_bound). In rank 5
+#      and 6 the same selection gives su(5) and so(10) (enhanced_symmetry.py, section 7), with hypercharge a Cartan
+#      generator of level 5/3, so 3/8; at one loop from M_Z (1/alpha = 127.95, alpha_s = 0.118) that is 0.2309 with the
+#      MSSM's particles and 0.2076 with the Standard Model's, against 0.2312.
 # Run: python3 hermitian_currents.py   (about 3 s)
 import itertools
 import math
@@ -533,6 +539,31 @@ def cusp_hierarchy():
     print("8. at the cusp of the universe the characters s = 0, ..., 7 of Z/8 decay with least |mu|^2 =", ", ".join(str(m) for m in mu2) + ";")
     print("   the level-8 pairings give ln(m2/m1)/ln(m3/m2) = 0 or sqrt 2 - 1 (upper half-plane: 2 or 6; data 1.1, 0.74, 1.9)")
 
+
+def weak_angle():
+    from fractions import Fraction as Fr
+    W = [v for v in itertools.product(range(-2, 3), range(-2, 3), range(-2, 3), range(-12, 13))
+         if (2 * v[0] + 4 * v[1] + 3 * v[2] + v[3]) % 6 == 0]
+    def B(v, w, g):
+        a, b, c, q = v; a2, b2, c2, q2 = w
+        return Fr(2, 3) * a * a2 + Fr(1, 3) * (a * b2 + b * a2) + Fr(2, 3) * b * b2 + Fr(1, 2) * c * c2 - Fr(g, 36) * q * q2
+    ok = [g for g in range(-200, 201) if all(B(v, w, g).denominator == 1 for v in W[::3] for w in W[::5])]
+    assert ok == [g for g in range(-200, 201) if g % 36 == 6]
+    assert min(abs(g) for g in ok) == 6 and Fr(1) / (1 + Fr(2, 6)) == Fr(3, 4) and Fr(1) / (1 + Fr(2, 42)) == Fr(21, 22)
+    Y = np.array([-1 / 3, -1 / 3, -1 / 3, 1 / 2, 1 / 2]); T3 = np.array([0, 0, 0, 1 / 2, -1 / 2])
+    kY = 2 * Y @ Y / (2 * T3 @ T3)
+    assert abs(kY - 5 / 3) < 1e-12 and abs(1 / (1 + kY) - 3 / 8) < 1e-12
+    out = {}
+    aem, a3 = 1 / 127.95, 0.118
+    for name, (b1, b2, b3) in [("MSSM", (33 / 5, 1, -3)), ("SM", (41 / 10, -19 / 6, -7))]:
+        A = np.array([[1, b3 / (2 * math.pi), 0], [1, b2 / (2 * math.pi), -1 / aem], [1, b1 / (2 * math.pi), 0.6 / aem]])
+        x = np.linalg.solve(A, np.array([1 / a3, 0, 0.6 / aem]))
+        out[name] = (x[2], 91.19 * math.exp(x[1]))
+    assert abs(out["MSSM"][0] - 0.2309) < 5e-4 and abs(out["SM"][0] - 0.2076) < 5e-4
+    print("9. integral forms need gamma = 6 mod 36, so sin^2 theta_W >= 3/4 in rank 4 (3/4 for Z^{3,1}, 21/22 for L_7);")
+    print(f"   su(5) in rank 5 gives level 5/3 and 3/8, which runs to {out['MSSM'][0]:.4f} with the MSSM "
+          f"(M_GUT {out['MSSM'][1]:.1e} GeV) and {out['SM'][0]:.4f} with the Standard Model, against 0.2312")
+
 if __name__ == "__main__":
     from sympy.matrices.normalforms import smith_normal_form
     out = table()
@@ -544,3 +575,4 @@ if __name__ == "__main__":
     KH, stab = unique_point()
     residual_flavour(stab)
     cusp_hierarchy()
+    weak_angle()
