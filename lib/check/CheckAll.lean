@@ -401,6 +401,7 @@ import GenerationMoments
 import MinimalGeneration
 import ChargeLattice
 import ConditionalThrees
+import LevelOneTwist
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -1935,8 +1936,10 @@ gauge anomalies, which is Fermat's Last Theorem for the exponent `3`, and the ca
 the Möbius moments of additive functions; one generation as the smallest chiral, anomaly-free representation of
 `SU(3) × SU(2) × U(1)` in which a doublet is charged; and the weight lattice of the Standard Model group, with its
 invariant form, as the lattice `ℤ^{3,1}` of integer special relativity, with hypercharge a characteristic vector and the
-anomalies of one generation as the vanishing of the first and third moments of its weights; and the arithmetic behind
-five published threes, each conditional on a structure the Standard Model does not supply. -/
+anomalies of one generation as the vanishing of the first and third moments of its weights; the arithmetic behind
+five published threes, each conditional on a structure the Standard Model does not supply; and the even dimension of
+every twist that lets a fermion live on a level-one Bianchi orbifold over eight of the nine imaginary quadratic fields
+of class number one. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -2256,6 +2259,11 @@ five published threes, each conditional on a structure the Standard Model does n
 #print axioms MinimalGeneration.Theory.neutral_anomalyFree
 #print axioms MinimalGeneration.Theory.eq_standard_of_fermions_le
 #print axioms MinimalGeneration.Theory.fifteen_le_fermions
+#print axioms MinimalGeneration.Theory.doublet_ne_zero
+#print axioms MinimalGeneration.Theory.standard_globalForm
+#print axioms MinimalGeneration.Theory.neutral_not_globalForm
+#print axioms MinimalGeneration.Theory.eq_standard_of_globalForm
+#print axioms MinimalGeneration.Theory.fifteen_le_fermions_of_globalForm
 #print axioms ChargeLattice.labels_injective
 #print axioms ChargeLattice.six_dvd_labels
 #print axioms ChargeLattice.exists_labels
@@ -2288,6 +2296,13 @@ five published threes, each conditional on a structure the Standard Model does n
 #print axioms ConditionalThrees.twentySeven
 #print axioms ConditionalThrees.spinor_colours
 #print axioms ConditionalThrees.mod_four_colours
+#print axioms LevelOneTwist.commutator_eq_neg_one
+#print axioms LevelOneTwist.even_of_commutator
+#print axioms LevelOneTwist.even_twist
+#print axioms LevelOneTwist.neg_one_sq_add_sq
+#print axioms LevelOneTwist.even_twist_eight
+#print axioms LevelOneTwist.not_sq_add_sq_zmod_four
+#print axioms LevelOneTwist.seven_onto_zmod_four
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

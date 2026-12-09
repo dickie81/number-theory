@@ -20,6 +20,14 @@ with two antitriplets of charges `u` and `−u` cancel every anomaly with `14` f
 mass term, so this theory is chiral in that sense. If every field must carry hypercharge, or a field equivalent to its
 own conjugate does not count as chiral, one generation is the smallest theory outright.
 
+The global form of the gauge group does this by itself. For `S(U(2) × U(3)) = (SU(3) × SU(2) × U(1)) / ℤ₆`, the
+charge `6Y` of a field is an integer fixed modulo `6` by its representation of `SU(3) × SU(2)` (`Theory.GlobalForm`),
+and on a doublet it is odd, so never zero (`Theory.doublet_ne_zero`). So for theories of `S(U(2) × U(3))` on which
+colour and isospin both act, no condition on the hypercharges is needed (`Theory.fifteen_le_fermions_of_globalForm`,
+`Theory.eq_standard_of_globalForm`): the `14`-fermion theory is not one of them (`Theory.neutral_not_globalForm`), and
+the generation is (`Theory.standard_globalForm`). This is the global form whose weight lattice, with its invariant
+form, is self-dual (`ChargeLattice`).
+
 The proof is a count. The `SU(3)³` condition, Witten's condition and the bound `15` leave four shapes. In two of them
 the `SU(3)² U(1)` condition forces a conjugate pair. In the third, the shape of a generation without its singlet, the
 gravitational condition makes the doublets neutral. The fourth is the shape of a generation, where
@@ -217,6 +225,78 @@ theorem fifteen_le_fermions (X : Theory) (h : X.AnomalyFree) (hq : ∀ y ∈ X.Q
   obtain ⟨q, -, hX | hX⟩ := eq_standard_of_fermions_le X h hq ht hcol hd (by omega)
   · rw [hX] at hlt; exact hlt (by simp [standard, fermions])
   · rw [hX] at hlt; exact hlt (by simp [standardConj, fermions])
+
+/-! ### The global form `S(U(2) × U(3))` -/
+
+/-- **The global form.** Normalise the charge `y = 6Y` so that the quark doublet of the Standard Model has `y = 1`. A
+representation of `SU(3) × SU(2) × U(1)` is one of `S(U(2) × U(3)) = (SU(3) × SU(2) × U(1)) / ℤ₆` exactly when `y` is
+an integer congruent to the triality mod `3` and to the isospin parity mod `2`: `y ≡ 1, 5, 4, 2, 3, 0 (mod 6)` on
+`(3, 2)`, `(3̄, 2)`, `(3, 1)`, `(3̄, 1)`, `(1, 2)`, `(1, 1)`. -/
+def GlobalForm (X : Theory) : Prop :=
+  (∀ y ∈ X.Q, ∃ k : ℤ, y = 6 * k + 1) ∧ (∀ y ∈ X.Qc, ∃ k : ℤ, y = 6 * k + 5) ∧
+    (∀ y ∈ X.T, ∃ k : ℤ, y = 6 * k + 4) ∧ (∀ y ∈ X.Tc, ∃ k : ℤ, y = 6 * k + 2) ∧
+    (∀ y ∈ X.D, ∃ k : ℤ, y = 6 * k + 3) ∧ ∀ y ∈ X.S, ∃ k : ℤ, y = 6 * k
+
+/-- Under the global form every doublet is charged: its charge is an odd integer. -/
+theorem doublet_ne_zero {X : Theory} (hG : X.GlobalForm) {y : ℚ} (hy : y ∈ X.Q ∨ y ∈ X.Qc ∨ y ∈ X.D) :
+    y ≠ 0 := by
+  obtain ⟨hQ, hQc, -, -, hD, -⟩ := hG
+  rcases hy with hy | hy | hy
+  · obtain ⟨k, rfl⟩ := hQ y hy
+    intro h
+    have : (6 * k + 1 : ℤ) = 0 := by exact_mod_cast h
+    omega
+  · obtain ⟨k, rfl⟩ := hQc y hy
+    intro h
+    have : (6 * k + 5 : ℤ) = 0 := by exact_mod_cast h
+    omega
+  · obtain ⟨k, rfl⟩ := hD y hy
+    intro h
+    have : (6 * k + 3 : ℤ) = 0 := by exact_mod_cast h
+    omega
+
+/-- One generation with `y = 1` on the quark doublet has the global form. -/
+theorem standard_globalForm : (standard 1).GlobalForm := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro y hy <;> simp [standard] at hy
+  · exact ⟨0, by rw [hy]; norm_num⟩
+  · rcases hy with rfl | rfl
+    · exact ⟨-1, by norm_num⟩
+    · exact ⟨0, by norm_num⟩
+  · exact ⟨-1, by rw [hy]; norm_num⟩
+  · exact ⟨1, by rw [hy]; norm_num⟩
+
+/-- The theory with neutral doublets is not a theory of the global form. -/
+theorem neutral_not_globalForm (u : ℚ) : ¬ (neutral u).GlobalForm := by
+  rintro ⟨hQ, -⟩
+  obtain ⟨k, hk⟩ := hQ 0 (by simp [neutral])
+  have : (6 * k + 1 : ℤ) = 0 := by exact_mod_cast hk.symm
+  omega
+
+private lemma exists_charged_doublet {X : Theory} (hG : X.GlobalForm)
+    (hiso : card X.Q + card X.Qc + card X.D ≠ 0) : ∃ y, (y ∈ X.Q ∨ y ∈ X.Qc ∨ y ∈ X.D) ∧ y ≠ 0 := by
+  have hne : X.Q ≠ 0 ∨ X.Qc ≠ 0 ∨ X.D ≠ 0 := by
+    by_contra hc
+    simp only [not_or, not_not] at hc
+    obtain ⟨h₁, h₂, h₃⟩ := hc
+    simp [h₁, h₂, h₃] at hiso
+  rcases hne with hne | hne | hne <;> obtain ⟨y, hy⟩ := Multiset.exists_mem_of_ne_zero hne
+  · exact ⟨y, Or.inl hy, doublet_ne_zero hG (Or.inl hy)⟩
+  · exact ⟨y, Or.inr (Or.inl hy), doublet_ne_zero hG (Or.inr (Or.inl hy))⟩
+  · exact ⟨y, Or.inr (Or.inr hy), doublet_ne_zero hG (Or.inr (Or.inr hy))⟩
+
+/-- **With the global form no condition on the hypercharges is needed.** A chiral theory of `S(U(2) × U(3))` on which
+colour and isospin both act, with at most `15` fermions, is one generation or its conjugate. -/
+theorem eq_standard_of_globalForm (X : Theory) (h : X.AnomalyFree) (hq : ∀ y ∈ X.Q, -y ∉ X.Qc)
+    (ht : ∀ y ∈ X.T, -y ∉ X.Tc) (hcol : card X.Q + card X.Qc + card X.T + card X.Tc ≠ 0)
+    (hiso : card X.Q + card X.Qc + card X.D ≠ 0) (hG : X.GlobalForm) (hN : X.fermions ≤ 15) :
+    ∃ q : ℚ, q ≠ 0 ∧ (X = standard q ∨ X = standardConj q) :=
+  eq_standard_of_fermions_le X h hq ht hcol (exists_charged_doublet hG hiso) hN
+
+/-- **A chiral theory of `S(U(2) × U(3))` on which colour and isospin both act has at least `15` fermions.** -/
+theorem fifteen_le_fermions_of_globalForm (X : Theory) (h : X.AnomalyFree) (hq : ∀ y ∈ X.Q, -y ∉ X.Qc)
+    (ht : ∀ y ∈ X.T, -y ∉ X.Tc) (hcol : card X.Q + card X.Qc + card X.T + card X.Tc ≠ 0)
+    (hiso : card X.Q + card X.Qc + card X.D ≠ 0) (hG : X.GlobalForm) : 15 ≤ X.fermions :=
+  fifteen_le_fermions X h hq ht hcol (exists_charged_doublet hG hiso)
 
 end Theory
 

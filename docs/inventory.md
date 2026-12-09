@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2785 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2797 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 1497 |
+| `lib/core` | 324 | 1509 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1250,6 +1250,16 @@ note of `formalisations/` that names it, if one does.
 - `LetterFock.thetaB_mem_nab_iff`: The flat model and the `∇`-lattice ([note](../formalisations/alpoge-rh.md))
 - `LetterFock.thetaB_mem_edgeLat_iff`: The flat model and the edge lattices ([note](../formalisations/alpoge-rh.md))
 
+#### `LevelOneTwist`: At level one, fermions come in even numbers
+
+- `LevelOneTwist.commutator_eq_neg_one`: If `a² + b² = −1`, then `−1 = ⁅S, Y⁆` in `SL(2, R)`. ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.even_of_commutator`: Even dimension ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.even_twist`: The twist of a fermion ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.neg_one_sq_add_sq`: In the rings of integers of `ℚ(√−d)` for `d = 1, 2, 3, 11, 19, 43, 67, 163`, written `ℤ[ω]` with `ω² = −1`, `−2` or `ω − (1 + d)/4`, the number `−1` is a… ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.even_twist_eight`: Eight Bianchi universes ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.not_sq_add_sq_zmod_four`: The ninth field ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.seven_onto_zmod_four`: The map of the ninth field onto `ℤ/4` ([note](../formalisations/level-one-twist.md))
+
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 
 - `WeilForm.rh_of_pairing_and_realRooted`: 1bu(ii) + item 6, assembled ([note](../formalisations/weil-positivity.md))
@@ -1373,6 +1383,11 @@ note of `formalisations/` that names it, if one does.
 - `MinimalGeneration.Theory.neutral_anomalyFree`: The theory with neutral doublets cancels every anomaly ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.eq_standard_of_fermions_le`: A chiral theory with a charged doublet and at most `15` fermions is one generation ([note](../formalisations/minimal-generation.md))
 - `MinimalGeneration.Theory.fifteen_le_fermions`: A chiral theory with a charged doublet has at least `15` fermions ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.doublet_ne_zero`: Under the global form every doublet is charged ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.standard_globalForm`: One generation with `y = 1` on the quark doublet has the global form. ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.neutral_not_globalForm`: The theory with neutral doublets is not a theory of the global form. ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.eq_standard_of_globalForm`: With the global form no condition on the hypercharges is needed ([note](../formalisations/minimal-generation.md))
+- `MinimalGeneration.Theory.fifteen_le_fermions_of_globalForm`: A chiral theory of `S(U(2) × U(3))` on which colour and isospin both act has at least `15` fermions ([note](../formalisations/minimal-generation.md))
 
 #### `ModContinuation`: The completed Eisenstein series of `SL(2, ℤ)`: continuation, functional equation and constant term
 

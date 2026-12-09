@@ -33,6 +33,15 @@ theorem eq_standard_of_fermions_le (X : Theory) (h : X.AnomalyFree) (hq : ∀ y 
 theorem fifteen_le_fermions (X : Theory) (h : X.AnomalyFree) (hq : ∀ y ∈ X.Q, -y ∉ X.Qc)
     (ht : ∀ y ∈ X.T, -y ∉ X.Tc) (hcol : card X.Q + card X.Qc + card X.T + card X.Tc ≠ 0)
     (hd : ∃ y, (y ∈ X.Q ∨ y ∈ X.Qc ∨ y ∈ X.D) ∧ y ≠ 0) : 15 ≤ X.fermions
+
+def GlobalForm (X : Theory) : Prop :=
+  (∀ y ∈ X.Q, ∃ k : ℤ, y = 6 * k + 1) ∧ (∀ y ∈ X.Qc, ∃ k : ℤ, y = 6 * k + 5) ∧
+    (∀ y ∈ X.T, ∃ k : ℤ, y = 6 * k + 4) ∧ (∀ y ∈ X.Tc, ∃ k : ℤ, y = 6 * k + 2) ∧
+    (∀ y ∈ X.D, ∃ k : ℤ, y = 6 * k + 3) ∧ ∀ y ∈ X.S, ∃ k : ℤ, y = 6 * k
+
+theorem fifteen_le_fermions_of_globalForm (X : Theory) (h : X.AnomalyFree) (hq : ∀ y ∈ X.Q, -y ∉ X.Qc)
+    (ht : ∀ y ∈ X.T, -y ∉ X.Tc) (hcol : card X.Q + card X.Qc + card X.T + card X.Tc ≠ 0)
+    (hiso : card X.Q + card X.Qc + card X.D ≠ 0) (hG : X.GlobalForm) : 15 ≤ X.fermions
 ```
 
 A theory is six multisets of rational hypercharges, one for each representation of `SU(3) × SU(2)` built from the
@@ -51,6 +60,26 @@ The other printed theorems: `MinimalGeneration.Theory.standard_anomalyFree`, one
 anomalies and has `15` fermions; and `MinimalGeneration.Theory.neutral_anomalyFree`, the theory `neutral u`, a quark
 doublet and a lepton doublet of charge `0` with antitriplets of charges `u` and `−u`, cancels them with `14`. So the
 hypothesis that some doublet is charged cannot be dropped.
+
+## The global form makes the hypothesis automatic
+
+The gauge group of the Standard Model is `S(U(2) × U(3)) = (SU(3) × SU(2) × U(1)) / ℤ₆`. With the charge `y = 6Y`
+normalised so that its quark doublet has `y = 1`, a representation of `SU(3) × SU(2) × U(1)` is a representation of
+this group exactly when `y` is an integer congruent to the triality mod `3` and to the isospin parity mod `2`, which
+for the six kinds of field is `y ≡ 1, 5, 4, 2, 3, 0 (mod 6)` (`Theory.GlobalForm`). A doublet then has odd charge, so
+it is charged (`Theory.doublet_ne_zero`), and the hypothesis on the doublet becomes the hypothesis that isospin acts:
+
+- `MinimalGeneration.Theory.fifteen_le_fermions_of_globalForm` and `MinimalGeneration.Theory.eq_standard_of_globalForm`:
+  a chiral, anomaly-free theory of `S(U(2) × U(3))` on which colour and isospin both act has at least `15` fermions,
+  and with at most `15` it is one generation or its conjugate;
+- `MinimalGeneration.Theory.standard_globalForm`: the generation with `q = 1` is such a theory;
+- `MinimalGeneration.Theory.neutral_not_globalForm`: the `14`-fermion theory is not, since its quark doublet is
+  neutral.
+
+So given the global form, no condition on the hypercharges is needed. The global form is the one whose weight
+lattice with its invariant form is self-dual, the lattice `ℤ^{3,1}` ([charge-lattice.md](charge-lattice.md)). The
+observation that the `ℤ₆` congruence can replace the condition on the doublet came from a literature sweep run in
+another session; it was not found in print there.
 
 ## The count
 
