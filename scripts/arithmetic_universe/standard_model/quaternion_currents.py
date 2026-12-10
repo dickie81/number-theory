@@ -16,9 +16,13 @@
 #      contains an omega with omega^2 - omega + 2 = 0. Its span with 1 has trace form [[2, 1], [1, 4]], so
 #      L_7 = U + (Z[omega], Tr) is a sublattice of L_p, and H^3 sits inside H^5.
 #   4. In B_5 the Standard Model of ℚ(√−7) sits in su(5). K7 = (7, 7, -5 + 3 omega) is ℚ(√−7)'s Standard Model point.
-#      Its roots in L_5 are still A2 + A1, the same eight as in L_7. Of the su(5) + su(2) points, six contain those
-#      eight roots: in two, all eight lie in su(5); in four, su(3) lies in su(5) and the su(2) is the extra one.
-#      At each of the first two,
+#      Its roots in L_5 are still A2 + A1, the same eight as in L_7. Infinitely many su(5) + su(2) points contain
+#      those eight roots: the reflections in the extra roots alpha, alpha' of two of them (alpha . alpha' = -3) fix
+#      the eight, and their product has infinite order. Up to the isometries that fix the eight there are two kinds:
+#      all eight in su(5), or su(3) in su(5) and the su(2) the extra one. (Full points form one orbit, by 7; at one
+#      of them L_5 = A4 + the golden plane, so every isometry of A4 extends, O(A4) = W(A4) x {+-1} is transitive on
+#      the embeddings of A2 + A1 of each kind, and the reflection in the extra root changes its sign.) The scan finds
+#      two of the first kind and four of the second. At each of the first two,
 #          K7 = 3 n + 6Y + 3 alpha,
 #      with alpha a root of the extra su(2). 6Y lies in su(5), is orthogonal to su(3) + su(2) and has norm 30. Its
 #      products with the 20 roots of su(5) are 0 on the 8 of su(3) + su(2) and +-5 on the other 12. So 6Y is
@@ -77,19 +81,33 @@
 #      A4 + D5, A3 + E6, A2 + E7, A1 + E8 or A9. Nine kinds, so the rule picks ℚ(√−7) in rank 4, B_5 in rank 6 and
 #      nothing in rank 10.
 #  12. Where the selected points sit on the modular plane. The plane b real is the H^2 of SL(2, Z) inside H^3 and H^5;
-#      the nearest point of it to a form is [[a, Re b], [Re b, c]]. K7 and the six su(5) + su(2) points of 4 all project
-#      to the corner omega = e^(i pi/3), exactly, where ringing families get no hierarchy (README, "At the corners").
+#      the nearest point of it to a form is [[a, Re b], [Re b, c]]. K7 and the six su(5) + su(2) points found in 4
+#      project to the corner omega = e^(i pi/3), exactly, where ringing families get no hierarchy (README, "At the
+#      corners").
 #      The mass fits of level8/ sit near the cusp instead, at Im tau = 4.85: the arithmetic selects the wrong end.
-#  13. The selected points are deep holes. The mirrors of the roots (nrd(a) - 1, 1, a), a in O, are the unit spheres
-#      around the elements of O (for Euclidean O, the floor of the Ford domain). Above a hole of O of depth mu (the reduced norm of the
-#      distance to its nearest elements) those around its vertices meet at height sqrt(1 - mu), which exists exactly
-#      when mu < 1; O is norm-Euclidean when every hole has mu < 1. B_2, B_3, B_5 have one depth each, 1/2, 2/3, 4/5,
-#      with D5, A5 and A1 + A4 above; B_7 and B_13 have depths >= 8/7 and no full algebra at all; the norm-Euclidean
-#      definite algebras over Q are exactly 2, 3, 5, that is (-1,-1), (-1,-3), (-2,-5) (Cerri, Chaubert and Lezowski,
-#      "Euclidean totally definite quaternion fields over the rational field and over quadratic number fields";
-#      Vigneras had remarked it). For the fields the deepest hole has depth (d + 1)^2 / 16d for d = 3 mod 4: 4/7
-#      under A2 + A1 (N = 42, the Standard Model point), 9/11 under A3 (N = 44), and more than 1 from d = 19 on. For
-#      Z it is 1/4, and the point above is omega. For d = 7, 11 and p = 5 the hole's point is the only full point.
+#  13. The selected points are deep holes. The mirrors of the level-one roots (nrd(a) - 1, 1, a), a in O, are the
+#      unit spheres around the elements of O. A hole of O is a vertex of its Voronoi cell (found exactly, from Voronoi's
+#      relevant vectors), of depth mu, the reduced norm of the distance to its nearest elements; O is norm-Euclidean
+#      exactly when every mu < 1. Above a hole with mu < 1 the spheres around its nearest elements meet at height
+#      sqrt(1 - mu), and the point there is full: those elements are affinely independent, so their roots alone have
+#      rank m + 1 (no ring structure is used). B_2, B_3, B_5 have one depth each, 1/2, 2/3, 4/5, with D5, A5 and
+#      A1 + A4 above; B_7's holes have depth 8/7, B_13's 18/13 and 20/13. So a definite quaternion algebra over Q has a
+#      full point exactly when it is norm-Euclidean, and that is 2, 3, 5: (-1,-1), (-1,-3), (-2,-5) (Cerri, Chaubert
+#      and Lezowski, Int. J. Number Theory 9 (2013), Theorem 1.6; Vigneras had remarked it, and the depths of all five
+#      orders are in Chaubert's thesis, EPFL 3717, 2006), a list which 6 and the points above the holes prove again.
+#      For the fields d = 3 mod 4 the holes have depth (d + 1)^2 / 16d (as in Lemmermeyer's survey "The Euclidean
+#      algorithm in algebraic number fields"): 4/7 under A2 + A1 (N = 42, the Standard Model point K: Cremona's vertex
+#      P of the fundamental domain, Compositio Math. 51 (1984), moved by -1), 9/11 under A3 (N = 44), more than 1 from
+#      d = 19 on. The hole is the centre of the triangle 0, 1, omega, whose level-one roots have Gram
+#      [[2, 1, e], [1, 2, e], [e, e, 2]], e = 2 - nrd(omega) = (7 - d)/4: A3 for d = 3 and 11, and A2 + A1 for d = 7
+#      alone, where omega has norm 2: su(3) from the edge 0, 1, su(2) from omega. For Z the hole 1/2 has depth 1/4,
+#      and the point above is omega, with A2. For d = 7, 11 and p = 5 the algebra above the hole is the only kind
+#      there is (for d = 7 the point is unique up to PGL(2, O): hermitian_currents.py, 6; for p = 5 up to the
+#      isometries of L_5: 7). 5 is the largest norm-Euclidean algebra and the only one with one kind; 7 and 11 are
+#      the largest d of the Euclidean fields and the two of class number one with one kind, because 2 splits in
+#      Q(sqrt -7) and 3 in Q(sqrt -11), which class number one allows only for d <= 11. For larger class numbers one
+#      kind is common (d = 31, 59, 79, 83, ...), so the edge of the Euclidean range is here the edge of class number
+#      one; and by discriminant Q(sqrt -2) (8) lies between 7 and 11, with two kinds.
 # What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
 # two. It uses the classification of root lattices and Hadamard's inequality.
 #   python3 quaternion_currents.py      (about a minute)
@@ -417,32 +435,61 @@ def solve_exact(A, b):
     return [M[i][n] / M[i][i] for i in range(n)]
 
 
-def holes(T, R=2):
-    """The holes of the lattice (Z^n, x T x / 2) up to translation: (depth mu, centre c), with mu the squared
-    circumradius of a Delaunay cell (reduced norm, or norm, of the distance to its nearest lattice points)."""
-    from scipy.spatial import Delaunay
-    T = np.array(T, dtype=np.int64)
+def idet(A):
+    """Determinant of a small integer matrix (Laplace expansion)."""
+    if len(A) == 1:
+        return A[0][0]
+    return sum((-1) ** j * A[0][j] * idet([r[:j] + r[j + 1:] for r in A[1:]]) for j in range(len(A)) if A[0][j])
+
+
+def holes(T):
+    """The holes of the lattice (Z^n, x T x / 2), T even, up to translation: (depth mu, centre c, number of nearest
+    lattice points), mu the reduced norm (the norm, for a field) of the distance from c to them. Exact and complete:
+    the holes are the vertices of the Voronoi cell of 0 (every Delaunay cell has a vertex, which a translation moves
+    to 0). The cell is cut out by the bisectors of the relevant vectors, the v that with -v are the only shortest
+    vectors of v + 2L (Voronoi); each class of L/2L has a representative in {0, 1}^n, which bounds the search, and
+    every vertex is the intersection of n bisectors, solved by Cramer's rule in integers."""
+    T = [[int(x) for x in row] for row in T]
     n = len(T)
-    if n == 1:
-        return [(F(int(T[0, 0]), 8), [F(1, 2)])]
-    Lc = np.linalg.cholesky(T.astype(float) / 2)
-    pts = np.array(list(itertools.product(range(-R, R + 1), repeat=n)), dtype=np.int64)
-    X = pts @ Lc
-    fr = lambda x: x if isinstance(x, F) else F(int(x))  # noqa: E731
-    q = lambda v: sum(fr(v[i]) * int(T[i, j]) * fr(v[j]) for i in range(n) for j in range(n)) / 2  # noqa: E731
+    q2 = lambda v: sum(v[i] * T[i][j] * v[j] for i in range(n) for j in range(n))  # noqa: E731   2 nrd, even
+    Ti = [solve_exact(T, [int(i == j) for i in range(n)]) for j in range(n)]          # columns of T^-1
+    box = lambda B: [math.isqrt(math.floor(B * Ti[i][i])) for i in range(n)]        # noqa: E731   q2(v) <= B
+    B0 = max(q2(e) for e in itertools.product((0, 1), repeat=n))
+    short = [v for v in itertools.product(*[range(-k, k + 1) for k in box(B0)]) if q2(v) <= B0]
+    cls = {}
+    for v in short:
+        if any(x % 2 for x in v):
+            cls.setdefault(tuple(x % 2 for x in v), []).append(v)
+    assert len(cls) == 2 ** n - 1
+    rel = []
+    for vs in cls.values():
+        m = min(q2(v) for v in vs)
+        mins = [v for v in vs if q2(v) == m]
+        if len(mins) == 2:
+            rel += mins
+    rows = [([sum(T[i][j] * v[j] for j in range(n)) for i in range(n)], q2(v) // 2) for v in rel]  # (T v) x <= q(v)
+    verts = set()
+    for sub in itertools.combinations(rows, n):
+        A = [r[0] for r in sub]
+        D = idet(A)
+        if D == 0:
+            continue
+        Nx = [idet([r[:i] + [b] + r[i + 1:] for r, b in zip(A, [s[1] for s in sub])]) for i in range(n)]
+        if D < 0:
+            D, Nx = -D, [-x for x in Nx]
+        if all(sum(a * x for a, x in zip(r, Nx)) <= b * D for r, b in rows):
+            verts.add(tuple(F(x, D) for x in Nx))
     out = {}
-    for simplex in Delaunay(X).simplices:
-        a = [pts[k] for k in simplex]
-        A = [[sum(int(a[i][k] - a[0][k]) * int(T[k, j]) for k in range(n)) for j in range(n)] for i in range(1, n + 1)]
-        b = [(q([F(int(x)) for x in a[i]]) - q([F(int(x)) for x in a[0]])) for i in range(1, n + 1)]
-        c = solve_exact(A, b)
-        if c is None or any(abs(x) > 1 for x in c):
+    for c in verts:
+        key = tuple(x % 1 for x in c)
+        if key in out:
             continue
-        mu = q([c[k] - int(a[0][k]) for k in range(n)])
-        cf = np.array([float(x) for x in c]) @ Lc
-        if np.min(((X - cf) ** 2).sum(1)) < float(mu) - 1e-9:
-            continue
-        out[tuple(x % 1 for x in c)] = (mu, c)
+        mu = q2(c) / 2                                # 0 is one of the nearest points of a vertex of its cell
+        s = [math.isqrt(math.floor(2 * mu * Ti[i][i])) + 1 for i in range(n)]
+        near = sum(1 for w in itertools.product(*[range(math.floor(c[i]) - s[i], math.floor(c[i]) + s[i] + 2)
+                                                  for i in range(n)])
+                   if q2([c[i] - w[i] for i in range(n)]) == 2 * mu)
+        out[key] = (mu, list(c), near)
     return sorted(out.values())
 
 
@@ -459,19 +506,21 @@ def above(T, c, mu):
 
 
 def hole_algebras(T):
-    """For each hole: its depth, and the root system and N at the point above it (None if mu >= 1)."""
+    """For each hole: its depth, the root system, rank and N at the point above it (None if mu >= 1), and the
+    number of its nearest lattice points, which is the number of level-one roots there."""
     G = np.zeros((len(T) + 2, len(T) + 2), dtype=np.int64)
     G[0, 1] = G[1, 0] = -1
-    G[2:, 2:] = T
+    G[2:, 2:] = np.array(T, dtype=np.int64)
     res = []
-    for mu, c in holes(T, R=2 if len(T) > 2 else 3):
+    for mu, c, near in holes(T):
         if mu >= 1:
-            res.append((mu, None, None, None))
+            res.append((mu, None, None, None, near))
             continue
         n = above(T, c, mu)
         R = roots_perp(G, n)
         t, rk = rtype(G, R)
-        res.append((mu, t, rk, -int(n @ G @ n)))
+        assert sum(1 for r in R if r[1] == 1) == near    # level one: k = 1
+        res.append((mu, t, rk, -int(n @ G @ n), near))
     return res
 
 
@@ -532,6 +581,22 @@ def main():
         assert all(int(y6 @ G @ r) == 0 for r in SM)
         print(f"   n = {n.tolist()}: K7 = 3n + 6Y {'+' if ca > 0 else '-'} 3 alpha; |6Y|^2 = 30; "
               f"6Y . (roots of su(5)) = 0 on 8, +-5 on 12")
+    a1, a2 = inside[0][2][0], inside[1][2][0]          # the extra roots of the two Georgi-Glashow points
+    a2 = -a2 if int(a1 @ G @ a2) > 0 else a2
+    refl = lambda a: np.eye(6, dtype=np.int64) - np.outer(a, a @ G)     # noqa: E731   x -> x - (x . a) a
+    Sg = refl(a1) @ refl(a2)
+    assert int(a1 @ G @ a2) == -3 and np.array_equal(Sg.T @ G @ Sg, G) and all(np.array_equal(Sg @ r, r) for r in SM)
+    m, seen = inside[0][0], []
+    for _ in range(3):
+        m = Sg @ m
+        R = roots_perp(G, m)
+        assert int(m @ G @ m) == -10 and rtype(G, R)[0] == 'A1 + A4'
+        assert smset <= {tuple(int(x) for x in r) for r in next(c for c in components(G, R) if len(c) == 20)}
+        seen.append(-int(K7 @ G @ m))
+    assert seen[0] < seen[1] < seen[2]
+    print("   the reflections in their extra roots (alpha . alpha' = -3) fix the eight roots; their product has")
+    print("   infinite order and moves the first to Georgi-Glashow points with -K7 . n = "
+          + ", ".join(map(str, seen)) + ", ...")
     su2 = next(c for c in components(G, SM) if len(c) == 2)
     kY = F(30, 36) / F(int(su2[0] @ G @ su2[0]), 4)          # |Y|^2 / |T3|^2, T3 = beta/2
     print(f"5. levels at the su(5) point: |T3|^2 = 1/2, |Y|^2 = 5/6, k_Y = {kY}, sin^2 theta_W = {1 / (1 + kY)}")
@@ -678,9 +743,9 @@ def main():
     assert len(kinds) == 9 and 'A4 + D5' in kinds
     print("    nine kinds, so the rule that picks ℚ(√−7) in rank 4 and B_5 in rank 6 picks nothing in rank 10")
 
-    print("12. on the modular plane (b real, the H^2 of SL(2, Z) inside both universes), K7 and every su(5) + su(2)")
-    print("    point of section 4 project to the corner omega = e^(i pi/3), where ringing families get no hierarchy;")
-    print("    the mass fits (level8/) sit near the cusp, Im tau = 4.85")
+    print("12. on the modular plane (b real, the H^2 of SL(2, Z) inside both universes), K7 and the six su(5) + su(2)")
+    print("    points found in section 4 project to the corner omega = e^(i pi/3), where ringing families get no")
+    print("    hierarchy; the mass fits (level8/) sit near the cusp, Im tau = 4.85")
 
     def tau_of(v):                                    # the nearest point of the plane: [[a, Re b], [Re b, c]]
         a, c = F(int(v[0])), F(int(v[1]))
@@ -697,43 +762,100 @@ def main():
     for v in [K7] + [b[0] for b in inside + beside]:
         assert tau_of(v) in ((F(1, 2), F(3, 4)), (F(-1, 2), F(3, 4)))
 
-    print("13. the selected points are the deep holes: above a hole of O of depth mu < 1 (the reduced norm of the")
-    print("    distance from its centre to its nearest elements) the unit spheres around those elements, mirrors of")
-    print("    roots, meet at height sqrt(1 - mu). O is norm-Euclidean exactly when every mu < 1.")
-    expect = {2: ({F(1, 2)}, 'D5', 4), 3: ({F(2, 3)}, 'A5', 6), 5: ({F(4, 5)}, 'A1 + A4', 10)}
-    for p in (2, 3, 5, 7, 13):
-        (_, _), _, Tp, _, _ = order(p)
-        H = hole_algebras(Tp)
-        mus = {h[0] for h in H}
-        if p in expect:
-            assert mus == expect[p][0] and all(h[1:] == (expect[p][1], 5, expect[p][2]) for h in H)
-            print(f"    B_{p}: every hole has depth {min(mus)}; the point above it is {H[0][1]}, N = {H[0][3]}")
+    print("13. the selected points are the deep holes. The holes of O are the vertices of the Voronoi cell of 0, found")
+    print("    exactly (Voronoi's relevant vectors); the depth mu of a hole is the reduced norm of the distance to its")
+    print("    nearest elements. Above a hole with mu < 1 the unit spheres around those elements, mirrors of the")
+    print("    level-one roots (nrd(a) - 1, 1, a), meet at height sqrt(1 - mu), and the point there is full: the")
+    print("    nearest elements are affinely independent, so their roots alone have rank m + 1. O is norm-Euclidean")
+    print("    exactly when every mu < 1.")
+    expect = {2: ([(F(1, 2), 3, 8)], 'D5', 4), 3: ([(F(2, 3), 4, 9)], 'A5', 6), 5: ([(F(4, 5), 6, 7)], 'A1 + A4', 10),
+              7: ([(F(8, 7), 4, 9)], None, None), 13: ([(F(18, 13), 4, 6), (F(20, 13), 4, 7)], None, None)}
+    for p, (depths, t, N) in expect.items():
+        H = hole_algebras(order(p)[2])
+        got = sorted({(h[0], sum(1 for x in H if x[0] == h[0]), h[4]) for h in H})
+        assert got == depths and all(h[1:4] == ((t, 5, N) if t else (None, None, None)) for h in H)
+        if t:
+            print(f"    B_{p}: {len(H)} holes, all of depth {H[0][0]}, each with {H[0][4]} nearest elements; the point "
+                  f"above is {t}, N = {N}")
         else:
-            assert min(mus) >= 1 and all(h[1] is None for h in H)
-            print(f"    B_{p}: holes of depth {min(mus)} and more, not Euclidean: no point above them, and no full")
-            print("          algebra at all (section 6)")
+            print(f"    B_{p}: " + " and ".join(f"{k} holes of depth {m} ({c} nearest elements)" for m, k, c in depths))
+            print("          not norm-Euclidean, no point above")
+    print("    So a definite quaternion algebra over Q has a full point exactly when it is norm-Euclidean: by 6 only")
+    print("    D = 2, 3, 5 can have one, and when every hole has mu < 1 the holes give one. The norm-Euclidean ones")
+    print("    are (-1,-1), (-1,-3), (-2,-5) (Cerri, Chaubert and Lezowski, Theorem 1.6; the depths of all five orders")
+    print("    are in Chaubert's thesis, EPFL 3717, 2006); the determinant bound of 6 gives this list a second proof.")
+    T5l = [[int(x) for x in r] for r in orders[5][2]]
+    nrd5 = lambda v: sum(v[i] * T5l[i][j] * v[j] for i in range(4) for j in range(4)) / 2      # noqa: E731
+    tri = [[-int(x) for x in one], [0, 0, 0, 0], [int(x) - int(y) for x, y in zip(w, one)]]   # -1, 0, omega - 1
+    z7 = [F(int(x), 7) for x in K7[2:]]
+    assert all(nrd5([z7[i] - v[i] for i in range(4)]) == F(4, 7) for v in tri)
+    assert np.array_equal(above(orders[5][2], z7, F(4, 7)), K7)
+    cells = set()
+    Ti5 = np.linalg.inv(np.array(T5l, dtype=float))
+    for mu, c, _ in holes(orders[5][2]):           # centres cc in c + O with nrd(cc) = mu, since 0 is a vertex
+        b = [math.sqrt(2 * float(mu) * Ti5[i, i]) + 1 for i in range(4)]
+        for t in itertools.product(*[range(math.floor(-c[i] - b[i]), math.ceil(-c[i] + b[i]) + 1) for i in range(4)]):
+            cc = [c[i] + t[i] for i in range(4)]
+            if all(nrd5([cc[i] - v[i] for i in range(4)]) == mu for v in tri):
+                cells.add(tuple(int(x) for x in above(orders[5][2], cc, mu)))
+    assert sorted(cells) == sorted(tuple(int(x) for x in n) for n, _, _ in inside + near)
+    print("    In B_5, K7 lies above ℚ(√−7)'s hole triangle -1, 0, omega - 1 (depth 4/7, height sqrt(3/7)), a face of")
+    print("    the Delaunay cells of O_5; above the four cells around that face lie exactly the two Georgi-Glashow")
+    print("    points and the two nearest points beside them (sections 4 and 5).")
     fields = {1: [[2, 0], [0, 2]], 2: [[2, 0], [0, 4]]}
     fields.update({d: [[2, 1], [1, (d + 1) // 2]] for d in (3, 7, 11, 19, 43, 67, 163)})
     want = {1: ('A3', 4), 2: ('A3', 2), 3: ('A3', 12), 7: ('A1 + A2', 42), 11: ('A3', 44)}
     for d, Td in fields.items():
         H = hole_algebras(Td)
-        deepest = max(h[0] for h in H)
+        mus = {h[0] for h in H}
+        assert len(mus) == 1 and len(H) == (1 if d < 3 else 2)      # one depth; for d = 3 mod 4 two holes, z and -z
+        mu = H[0][0]
         if d in want:
-            assert deepest < 1 and {h[1:] for h in H if h[0] == deepest} == {(want[d][0], 3, want[d][1])}
-            print(f"    ℚ(√−{d}): deepest hole {deepest}; the point above it is {want[d][0]}, N = {want[d][1]}")
+            assert mu < 1 and all(h[1:4] == (want[d][0], 3, want[d][1]) for h in H)
+            print(f"    ℚ(√−{d}): {len(H)} hole{'s' if len(H) > 1 else ''} of depth {mu}; the point above is "
+                  f"{want[d][0]}, N = {want[d][1]}")
         else:
-            assert deepest == F((d + 1) ** 2, 16 * d) and min(h[0] for h in H) >= 1
-            print(f"    ℚ(√−{d}): holes of depth {deepest} > 1: not Euclidean, no point above them")
+            assert mu == F((d + 1) ** 2, 16 * d) and mu > 1
+            print(f"    ℚ(√−{d}): holes of depth {mu} > 1: not Euclidean, no point above them")
+    print("    For d = 3 mod 4 the hole is the centre of the triangle 0, 1, omega, omega = (1 + √−d)/2. Its level-one")
+    print("    roots have Gram [[2, 1, e], [1, 2, e], [e, e, 2]], e = r_0 . r_omega = 2 - nrd(omega) = (7 - d)/4, of")
+    print("    determinant 6 - 2e^2: positive for d = 3, 7, 11 only (mu < 1), and split, e = 0, only for d = 7, where")
+    print("    nrd(omega) = 2. There the roots are A2 + A1: su(3) from the edge 0, 1 (the hole of Z below), su(2) from")
+    print("    the element omega of norm 2.")
+    for d in (3, 7, 11, 19, 43, 67, 163):
+        Gd = np.zeros((4, 4), dtype=np.int64)
+        Gd[0, 1] = Gd[1, 0] = -1
+        Gd[2:, 2:] = fields[d]
+        rs = [np.array([int(np.array(a) @ np.array(fields[d]) @ np.array(a)) // 2 - 1, 1] + list(a), dtype=np.int64)
+              for a in ((0, 0), (1, 0), (0, 1))]              # (nrd(a) - 1, 1, a) for a = 0, 1, omega
+        Gr = [[int(x @ Gd @ y) for y in rs] for x in rs]
+        e = F(7 - d, 4)
+        assert e.denominator == 1 and Gr == [[2, 1, e], [1, 2, e], [e, e, 2]]
+        dt = 6 - 2 * e * e
+        assert (dt > 0) == (d in (3, 7, 11)) and dt == 6 - F((d - 7) ** 2, 8)
     H = hole_algebras([[2]])
-    assert H == [(F(1, 4), 'A2', 2, 6)]
+    assert H == [(F(1, 4), 'A2', 2, 6, 2)]
     print("    Z itself: the hole 1/2 has depth 1/4, and the point above it, at height sqrt(3)/2, is the corner omega")
-    print("    of SL(2, Z), with roots A2. So the Standard Model point K of L_7 (unique, N = 42) is the point above")
-    print("    the deep hole of Z[(1 + √−7)/2], and B_5's su(5) + su(2) points are those above the holes of its order:")
-    print("    for d = 7, 11 and p = 5 the hole's point is the only full point; the Euclidean rings of smaller")
-    print("    discriminant have more units, and other points add more kinds. 5 is the largest norm-Euclidean")
-    print("    definite algebra over ℚ; 11 the largest Euclidean imaginary quadratic field, 7 the one before it,")
-    print("    and the one in B_5.")
+    print("    of SL(2, Z), with roots A2. So the Standard Model point K of L_7 (N = 42, unique up to PGL(2, O)) is")
+    print("    the point above the deep hole of Z[(1 + √−7)/2], Cremona's vertex P of the fundamental domain moved by")
+    print("    -1 (Compositio Math. 51, 1984, p. 289), and B_5's su(5) + su(2) points are those above the holes of its")
+    print("    order. 5 is the largest norm-Euclidean definite algebra over ℚ and the only one with one kind of full")
+    print("    algebra; 7 and 11 are the largest d of the Euclidean fields and, of the nine of class number one, the")
+    print("    two with one kind (hermitian_currents.py, 2 and 5: 2 splits in ℚ(√−7), 3 in ℚ(√−11); with class number")
+    print("    one a split 2 or 3 is the norm of an integer, at least (d + 1)/4, so d <= 11). With larger class")
+    print("    numbers one kind is common and not Euclidean: d = 31, 59, 79, 83, ...")
 
+    def classno(D):                                   # reduced forms of discriminant D < 0
+        return sum(1 for a in range(1, math.isqrt(-D // 3) + 1) for b in range(-a + 1, a + 1)
+                   if (b * b - D) % (4 * a) == 0 and (b * b - D) // (4 * a) >= a
+                   and not (b < 0 and (b * b - D) // (4 * a) == a))
+    onekind = []
+    for d in range(7, 100, 4):                        # primes d = 3 mod 4: A3 iff -2, A2 + A1 iff -3 is a square
+        if all(d % k for k in range(2, math.isqrt(d) + 1)):       # mod d (hermitian_currents.py, 2)
+            kinds = [pow(-2 % d, (d - 1) // 2, d) == 1, pow(-3 % d, (d - 1) // 2, d) == 1]
+            if sum(kinds) == 1:
+                onekind.append((d, classno(-d)))
+    assert onekind == [(7, 1), (11, 1), (31, 3), (59, 3), (79, 5), (83, 3)]
 
 if __name__ == '__main__':
     main()
