@@ -58,9 +58,19 @@
 #      (2s (2s - 2) / 3) times the sum there, and has a saddle at K. Their gap, the least 2 (v . u)^2, is largest at
 #      E1: in the chamber |u . (1; 1, 0, 0)| <= 1, since 2tx >= 2x^2 + y^2 + z^2 when t >= x + y + z and
 #      x >= y >= z >= 0, with equality only at E1.
+#   6. The heterotic string's statistics. In the nine-dimensional heterotic string without supersymmetry the charges
+#      of the bosons form an odd unimodular lattice and those of the fermions its shadow (heterotic_k.py). With bosons
+#      of weight b on every v in Z^{3,1} and fermions of weight f on the shadow, Poisson summation gives
+#      V_D = const - c_D [(b - f) Z_even + (b + f) Z_odd] at s = 2 + D/2, the sums over the even and the odd vectors.
+#      At every D = 1 .. 12 and every ratio f / b, E1 is a local minimum and K is not: along W it is a local maximum
+#      for every ratio (V2 is a local minimum for a window of ratios above 1). For f <= b the energy also falls without
+#      bound towards the cusp, like y^(2s) when f < b, the even multiples of (1; 1, 0, 0) becoming light, and like y
+#      when f = b, so there E1 is only a local minimum.
 # Conclusion: with free-particle masses, of the assignments tested only fermions of comparable weights hold the
-# couplings at K; with the lattice's own statistics K is a saddle and the couplings run to the cusp. The Standard Model
-# supplies no assignment by charge: the Higgs and the conjugate of L have the same charges and opposite statistics.
+# couplings at K; with the lattice's own statistics K is a saddle and the couplings run to the cusp, and with the
+# string's, K is never a minimum. The Standard Model supplies no assignment by charge: the Higgs and the conjugate of L
+# have the same charges and opposite statistics. In the string itself K is a point of maximal enhancement with a
+# tachyon (heterotic_k.py).
 # Requires numpy and scipy. Run: python3 coupling_potential.py (about twenty seconds).
 import itertools
 import math
@@ -475,6 +485,54 @@ def mass_formula(T=200):
     print(f"  the gap among the null vectors, least 2 (v . u)^2: E1 2, K 4/3, V2 1")
 
 
+def string_statistics():
+    print("\n6. The heterotic string's statistics: bosons on Z^{3,1}, fermions on the shadow (heterotic_k.py)")
+    B = np.array([[1, 1, 0, 0], [1, 0, 1, 0], [1, 1, 1, 1], [1, 1, 1, -1]], float)   # rows span the even vectors
+    LE = Lattice(B @ ETA @ B.T)
+
+    def z_even(u, s):                         # the sum over the even vectors of Z^{3,1}
+        return LE.zeta(np.linalg.solve(B.T, u), s)
+
+    def F(u, s, r):                           # V_D = const - c_D b F, with r = f / b
+        return (1 - r) * z_even(u, s) + (1 + r) * (Z31.zeta(u, s) - z_even(u, s))
+    for D in DS:
+        s = 2 + D / 2
+        He = {name: corner_hessian(lambda x: z_even(x, s), name) for name in CORNERS}
+        Ho = {name: corner_hessian(lambda x: Z31.zeta(x, s) - z_even(x, s), name) for name in CORNERS}
+        # a local minimum where (1 - r) He + (1 + r) Ho is negative definite: (He + Ho) + r (Ho - He) < 0 in each
+        # direction of the corner's frame
+        e, o = He["E1"][0], Ho["E1"][0]
+        assert e + o < 0 and o - e < 0                    # E1: a local minimum for every r >= 0
+        e, o = He["K"][0], Ho["K"][0]
+        assert e + o > 0 and o - e > 0                    # K, along W: a local maximum for every r >= 0
+        e, o = He["K"][1], Ho["K"][1]
+        assert e + o > 0 and o - e < 0                    # K, in the wall: negative until r = (e + o) / (e - o)
+        lo, hi = 0.0, math.inf                            # V2: a local minimum exactly for lo < r < hi
+        for k in range(3):
+            c0, c1 = He["V2"][k] + Ho["V2"][k], Ho["V2"][k] - He["V2"][k]
+            if c1 < 0:
+                lo = max(lo, -c0 / c1)
+            else:
+                hi = min(hi, -c0 / c1)
+        assert 1 < lo < hi
+        if D in (1, 4, 9, 12):
+            print(f"  D = {D:2d}: E1 a local minimum for every ratio r = f / b; K a local maximum for r <"
+                  f" {(e + o) / (e - o):.3f}, a saddle of index 1 above; V2 a local minimum for"
+                  f" {lo:.3f} < r < {hi:.3f}")
+    # the cusp: the multiples k n of the null vector n = (1; 1, 0, 0) are even, with M_u(k n) = 2 k^2 / y^2, so
+    # Z_even >= 2^(1 - s) zeta(2s) y^(2s); and for r = 1, F = 2 Z_odd grows like y, the odd vectors orthogonal to n
+    # forming a tower that becomes dense (D = 4, s = 4, on the edge from E1 to the cusp, y = e^theta)
+    s, E1 = 4.0, Z31.unit(CORNERS["E1"])
+    vals = {}
+    for th in (2.0, 3.0):
+        u = np.array([math.cosh(th), math.sinh(th), 0, 0])
+        assert z_even(u, s) >= 2 ** (1 - s) * zeta(2 * s) * math.exp(2 * s * th)
+        vals[th] = {r: F(u, s, r) - F(E1, s, r) for r in (0.0, 0.5, 1.0)}
+    assert all(v > 0 for th in vals for v in vals[th].values()) and vals[3.0][1.0] > 2 * vals[2.0][1.0]
+    print("  so with these statistics K is never a minimum; but for f <= b the energy falls without bound towards the"
+          " cusp (like y^(2s) when f < b,\n    like y when f = b), so E1 is then only a local minimum")
+
+
 if __name__ == "__main__":
     poisson()
     own_statistics()
@@ -483,3 +541,4 @@ if __name__ == "__main__":
     compact_boson()
     even_lattices()
     mass_formula()
+    string_statistics()
