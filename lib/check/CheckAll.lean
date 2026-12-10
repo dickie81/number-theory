@@ -2297,6 +2297,10 @@ of class number one. -/
 #print axioms ChargeLattice.chamber_K
 #print axioms ChargeLattice.selected
 #print axioms ChargeLattice.selected_K
+#print axioms ChargeLattice.gap_le
+#print axioms ChargeLattice.gap_K
+#print axioms ChargeLattice.gap_eq
+#print axioms ChargeLattice.max_gap
 #print axioms ChargeLattice.unimodular_bianchi
 #print axioms ChargeLattice.Herm7.normSq
 #print axioms ChargeLattice.Herm7.form_self

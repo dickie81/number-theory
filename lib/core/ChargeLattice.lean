@@ -58,6 +58,20 @@ Read as a space of couplings, a timelike `n` is a point, its orthogonal lattice 
 full rank are three independent roots. So `K` is the only point, up to the integer Lorentz group, at which the
 orthogonal lattice is even and has currents of full rank, and the currents there are those of `SU(3) × SU(2)`.
 
+The coupling of largest gap. At the coupling `n`, with `N = −n · n`, the operator of charge `v` has
+`h̄ = (v · n)²/(2N)` and `h = v · v/2 + h̄`, so `2N` times its dimension is `N (v · v) + 2 (v · n)²` (`dimN`); every
+`v ≠ 0` counts, odd `v · v` (half-integer spin) included. Every timelike `n` has an operator of dimension at most `2/3`
+(`gap_le`): in the chamber `N ≥ (x + y + z)² − x² − y² − z² = 2(xy + yz + zx)`, which is at least `6c²` with `c` the
+least of `x, y, z`, and the unit vector `e` with `e · n = c` has `2N` times its dimension `N + 2c² ≤ 4N/3`. At `K`
+none is below `2/3` (`gap_K`): `3 (v · v) + (v · K)²` is positive for `v ≠ 0`, even since `K` is characteristic, and
+a square modulo `3`, so never `2`. A primitive `n` with none below `2/3` is carried to `K` (`gap_eq`): equality forces
+`x = y = z` and `t = 3x`. So among the rational points of the space of couplings `K` is, up to the integer Lorentz
+group, the only one with the largest gap (`max_gap`), with no condition of characteristic or of currents. This is the
+case of rank `4` of C. Bavard's theorem on the densest orthogonal Lorentzian lattices (Comment. Math. Helv. 82 (2007),
+Théorème 1), and the proof follows his: one length bounds the gap on Vinberg's chamber (§1.3), and `v · v − v · K` is
+even (§1.5). At the real points the bound follows by continuity, since the rational points are dense; that only `K`'s
+orbit attains it there needs the reduction of real vectors, which is not formalised here.
+
 The lattice is the Picard universe's: the binary Hermitian forms over `ℤ[i]` are the vectors of `ℤ^{3,1}` with
 `t + x + y + z` even, and `PGL(2, ℤ[i])` with conjugation is the integer Lorentz group (computed in the script). Of
 the nine Bianchi universes of class number one only this one has a unimodular lattice: the Hermitian forms over
@@ -826,6 +840,176 @@ theorem selected_K : mink K K < 0 ∧ (∃ w, mink K w = 1) ∧ (∀ v, mink v K
       mink r₂ K = 0 ∧ mink r₃ K = 0 ∧ (cols r₁ r₂ r₃ K).det ≠ 0 := by
   obtain ⟨hodd, hK, hw, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩ := selection_K
   exact ⟨hK, ⟨_, hw⟩, (even_perp_iff K ⟨_, hw⟩).mpr hodd, α₁, α₂, W, a₁, a₂, a₃, b₁, b₂, b₃, hdet⟩
+
+/-! ### The coupling of largest gap -/
+
+/-- `2N` times the dimension of the operator of charge `v` at the coupling `n`, with `N = −n · n`:
+`N (v · v) + 2 (v · n)²`, since `h̄ = (v · n)² / (2N)` and `h = v · v / 2 + h̄`. -/
+def dimN (n v : V) : ℤ := -mink n n * mink v v + 2 * mink v n ^ 2
+
+/-- **At every rational coupling some operator has dimension at most `2/3`**: for timelike `n` some `v ≠ 0` has
+`3 · 2NΔ ≤ 4N`. Carry `n` into the chamber `x, y, z ≥ 0`, `x + y + z ≤ t` (`reduce`); there
+`N = t² − x² − y² − z² ≥ (x + y + z)² − x² − y² − z² = 2(xy + yz + zx) ≥ 6c²` with `c` the least of `x, y, z`, and
+the unit vector `e` with `e · n = c` has `2NΔ = N + 2c² ≤ 4N/3`. -/
+theorem gap_le (n : V) (hn : mink n n < 0) :
+    ∃ v : V, v ≠ ⟨0, 0, 0, 0⟩ ∧ 3 * dimN n v ≤ 4 * -mink n n := by
+  obtain ⟨g, hg, c₁, c₂, c₃, c₄⟩ := reduce n.t.natAbs n le_rfl hn
+  have hN : mink n n = mink (g n) (g n) := (hg n n).symm
+  have key : ∀ e : V, mink e e = 1 → 6 * mink e (g n) ^ 2 ≤ -mink (g n) (g n) →
+      ∃ v : V, v ≠ ⟨0, 0, 0, 0⟩ ∧ 3 * dimN n v ≤ 4 * -mink n n := by
+    intro e he hle
+    have h1 : mink (g.symm e) (g.symm e) = 1 := by rw [← hg, Equiv.apply_symm_apply, he]
+    have h2 : mink (g.symm e) n = mink e (g n) := by rw [← hg, Equiv.apply_symm_apply]
+    refine ⟨g.symm e, fun h0 => ?_, ?_⟩
+    · rw [h0] at h1; simp [mink] at h1
+    · simp only [dimN, h1, h2, hN]; linarith
+  have pick : ∀ c : ℤ, 0 ≤ c → c ≤ (g n).x → c ≤ (g n).y → c ≤ (g n).z → 6 * c ^ 2 ≤ -mink (g n) (g n) := by
+    intro c hc0 hcx hcy hcz
+    have hxy := mul_le_mul hcx hcy hc0 c₁
+    have hyz := mul_le_mul hcy hcz hc0 c₂
+    have hzx := mul_le_mul hcz hcx hc0 c₃
+    have hT : ((g n).x + (g n).y + (g n).z) * ((g n).x + (g n).y + (g n).z) ≤ (g n).t * (g n).t :=
+      mul_self_le_mul_self (by linarith) c₄
+    simp only [mink]; nlinarith
+  have ex : mink ⟨0, 1, 0, 0⟩ (g n) = (g n).x := by simp [mink]
+  have ey : mink ⟨0, 0, 1, 0⟩ (g n) = (g n).y := by simp [mink]
+  have ez : mink ⟨0, 0, 0, 1⟩ (g n) = (g n).z := by simp [mink]
+  rcases le_total (g n).x (g n).y with hxy | hxy
+  · rcases le_total (g n).x (g n).z with hxz | hxz
+    · exact key _ rfl (by rw [ex]; exact pick _ c₁ le_rfl hxy hxz)
+    · exact key _ rfl (by rw [ez]; exact pick _ c₃ hxz (hxz.trans hxy) le_rfl)
+  · rcases le_total (g n).y (g n).z with hyz | hyz
+    · exact key _ rfl (by rw [ey]; exact pick _ c₂ hxy le_rfl hyz)
+    · exact key _ rfl (by rw [ez]; exact pick _ c₃ (hyz.trans hxy) hyz le_rfl)
+
+/-- **At `K` every operator has dimension at least `2/3`.** Here `2NΔ = 6 (v · v) + 2 (v · K)²`, so the claim is
+`F = 3 (v · v) + (v · K)² ≥ 4` for `v ≠ 0`. `F` is positive definite (`2F` is a sum of squares), even since `K` is
+characteristic, and `F ≡ (v · K)² (mod 3)` is never `2`. -/
+theorem gap_K (v : V) (hv : v ≠ ⟨0, 0, 0, 0⟩) : 4 * -mink K K ≤ 3 * dimN K v := by
+  have hF : 3 * dimN K v - 4 * -mink K K = 6 * (3 * mink v v + mink v K ^ 2 - 4) := by
+    simp only [dimN, K_norm]; ring
+  suffices h : 4 ≤ 3 * mink v v + mink v K ^ 2 by linarith
+  have hpos : 0 < 3 * mink v v + mink v K ^ 2 := by
+    obtain ⟨t, x, y, z⟩ := v
+    have e : 2 * (3 * mink ⟨t, x, y, z⟩ ⟨t, x, y, z⟩ + mink ⟨t, x, y, z⟩ K ^ 2) =
+        3 * (2 * t - (x + y + z)) ^ 2 + (x + y + z) ^ 2 + 2 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by
+      simp only [mink, K]; ring
+    by_contra hle
+    push Not at hle
+    have q1 := sq_nonneg (2 * t - (x + y + z))
+    have q2 := sq_nonneg (x + y + z)
+    have q3 := sq_nonneg (x - y)
+    have q4 := sq_nonneg (y - z)
+    have q5 := sq_nonneg (z - x)
+    have s1 : x + y + z = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    have s2 : x - y = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    have s3 : y - z = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    have s4 : 2 * t - (x + y + z) = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    exact hv (by ext <;> simp only <;> linarith)
+  have heven : Even (3 * mink v v + mink v K ^ 2) := by
+    obtain ⟨k, hk⟩ := K_characteristic v
+    have e : 3 * mink v v + mink v K ^ 2 = 3 * (k + k) + mink v K * (mink v K + 1) + 2 * mink v K := by
+      rw [← hk]; ring
+    rw [e]
+    exact (((show Even (k + k) from ⟨k, rfl⟩).mul_left 3).add (Int.even_mul_succ_self _)).add (even_two_mul _)
+  have hne2 : 3 * mink v v + mink v K ^ 2 ≠ 2 := by
+    intro h
+    have h3 := congrArg (Int.cast : ℤ → ZMod 3) h
+    push_cast at h3
+    have z3 : (3 : ZMod 3) = 0 := rfl
+    rw [z3, zero_mul, zero_add] at h3
+    revert h3
+    generalize ((mink v K : ℤ) : ZMod 3) = a
+    revert a
+    decide
+  obtain ⟨r, hr⟩ := heven
+  omega
+
+/-- **Up to the integer Lorentz group, `K` is the only primitive coupling with no operator below `2/3`.** If `n` is
+timelike and primitive and every operator at `n` has dimension at least `2/3`, an automorphism of `ℤ^{3,1}` carries `n`
+to `K`. In the chamber the three unit vectors give `6x², 6y², 6z² ≥ N`, so `6xy, 6yz, 6zx ≥ N`, while
+`N ≥ 2(xy + yz + zx)`: all are equalities, so `x = y = z`, `t = 3x`, and primitivity gives `x = 1`. -/
+theorem gap_eq (n : V) (hn : mink n n < 0) (hp : ∃ w, mink n w = 1)
+    (hgap : ∀ v : V, v ≠ ⟨0, 0, 0, 0⟩ → 4 * -mink n n ≤ 3 * dimN n v) :
+    ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K := by
+  obtain ⟨g, hg, c₁, c₂, c₃, c₄⟩ := reduce n.t.natAbs n le_rfl hn
+  refine ⟨g, hg, ?_⟩
+  have hN : mink n n = mink (g n) (g n) := (hg n n).symm
+  have unit : ∀ e : V, mink e e = 1 → -mink (g n) (g n) ≤ 6 * mink e (g n) ^ 2 := by
+    intro e he
+    have h1 : mink (g.symm e) (g.symm e) = 1 := by rw [← hg, Equiv.apply_symm_apply, he]
+    have h2 : mink (g.symm e) n = mink e (g n) := by rw [← hg, Equiv.apply_symm_apply]
+    have := hgap (g.symm e) (fun h0 => by rw [h0] at h1; simp [mink] at h1)
+    simp only [dimN, h1, h2, hN] at this
+    linarith
+  have ux := unit ⟨0, 1, 0, 0⟩ rfl
+  have uy := unit ⟨0, 0, 1, 0⟩ rfl
+  have uz := unit ⟨0, 0, 0, 1⟩ rfl
+  obtain ⟨w, hw⟩ := hp
+  have hw' : mink (g n) (g w) = 1 := by rw [hg]; exact hw
+  rw [hN] at hn
+  generalize g n = m at *
+  generalize g w = w' at *
+  obtain ⟨t, x, y, z⟩ := m
+  simp only [mink] at ux uy uz hn hw' c₁ c₂ c₃ c₄ ⊢
+  simp only [zero_mul, one_mul, add_zero, zero_add, sub_zero] at ux uy uz
+  have hNpos : 0 < t * t - x * x - y * y - z * z := by linarith
+  have hT : (x + y + z) * (x + y + z) ≤ t * t := mul_self_le_mul_self (by linarith) c₄
+  have p6 : ∀ a b : ℤ, 0 ≤ a → 0 ≤ b → t * t - x * x - y * y - z * z ≤ 6 * a ^ 2 →
+      t * t - x * x - y * y - z * z ≤ 6 * b ^ 2 → t * t - x * x - y * y - z * z ≤ 6 * (a * b) := by
+    intro a b ha hb haN hbN
+    by_contra h
+    push Not at h
+    have h1 : (6 * (a * b)) * (6 * (a * b)) <
+        (t * t - x * x - y * y - z * z) * (t * t - x * x - y * y - z * z) :=
+      mul_self_lt_mul_self (by positivity) h
+    have h2 := mul_le_mul haN hbN hNpos.le (by positivity)
+    nlinarith
+  have hxy := p6 x y c₁ c₂ (by linarith) (by linarith)
+  have hyz := p6 y z c₂ c₃ (by linarith) (by linarith)
+  have hzx := p6 z x c₃ c₁ (by linarith) (by linarith)
+  have e1 : 6 * (x * y) = t * t - x * x - y * y - z * z := by nlinarith
+  have e2 : 6 * (y * z) = t * t - x * x - y * y - z * z := by nlinarith
+  have hx0 : 0 < x := by
+    rcases c₁.lt_or_eq with h | h
+    · exact h
+    · subst h; nlinarith
+  have hy0 : 0 < y := by
+    rcases c₂.lt_or_eq with h | h
+    · exact h
+    · subst h; nlinarith
+  have hz0 : 0 < z := by
+    rcases c₃.lt_or_eq with h | h
+    · exact h
+    · subst h; nlinarith
+  have exy : x = y := by
+    apply le_antisymm
+    · by_contra h; push Not at h; nlinarith [mul_lt_mul_of_pos_left h hy0]
+    · by_contra h; push Not at h; nlinarith [mul_lt_mul_of_pos_left h hx0]
+  subst exy
+  have eyz : x = z := by
+    apply le_antisymm
+    · by_contra h; push Not at h; nlinarith [mul_lt_mul_of_pos_left h hz0]
+    · by_contra h; push Not at h; nlinarith [mul_lt_mul_of_pos_left h hx0]
+  subst eyz
+  have et : t = 3 * x := by nlinarith
+  subst et
+  have h1 : x * (w'.x + w'.y + w'.z - 3 * w'.t) = 1 := by linarith
+  have hx1 := Int.eq_one_of_mul_eq_one_right hx0.le h1
+  subst hx1
+  rfl
+
+/-- **Up to the integer Lorentz group, `K` is the coupling of largest gap among the rational points**: every timelike
+`n` has an operator of dimension at most `2/3`, every operator at `K` has dimension at least `2/3`, and a primitive
+`n` where none is below `2/3` is carried to `K`. The case of rank `4` of Bavard's Théorème 1 (Comment. Math. Helv. 82
+(2007)), at the rational points. -/
+theorem max_gap :
+    (∀ n : V, mink n n < 0 → ∃ v : V, v ≠ ⟨0, 0, 0, 0⟩ ∧ 3 * dimN n v ≤ 4 * -mink n n) ∧
+    (∀ v : V, v ≠ ⟨0, 0, 0, 0⟩ → 4 * -mink K K ≤ 3 * dimN K v) ∧
+    ∀ n : V, mink n n < 0 → (∃ w, mink n w = 1) →
+      (∀ v : V, v ≠ ⟨0, 0, 0, 0⟩ → 4 * -mink n n ≤ 3 * dimN n v) →
+      ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K :=
+  ⟨gap_le, gap_K, gap_eq⟩
 
 /-- **Of the nine Bianchi universes of class number one, only the Picard universe has a unimodular lattice.** The
 binary Hermitian forms over `ℚ(√−d)` with the form `−det` are the rational quadratic space `⟨−1, 1, 1, d⟩`. A lattice in

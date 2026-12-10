@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2865 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2869 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1577 |
+| `lib/core` | 324 | 1581 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -500,15 +500,15 @@ note of `formalisations/` that names it, if one does.
 #### `ChargeLattice`: The charge lattice of the Standard Model group is integer Minkowski space
 
 - `ChargeLattice.labels_injective`: Different vectors have different labels ([note](../formalisations/charge-lattice.md))
-- `ChargeLattice.six_dvd_labels`: The labels of every vector satisfy the congruence of `S(U(2) × U(3))`
+- `ChargeLattice.six_dvd_labels`: The labels of every vector satisfy the congruence of `S(U(2) × U(3))` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.exists_labels`: Every solution of the congruence is the labels of a vector ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.six_mink`: The Minkowski form is the invariant form `|colour|² + |isospin|² − 6Y²` ([note](../formalisations/charge-lattice.md))
-- `ChargeLattice.gram_det`: `ℤ^{3,1}` is unimodular
-- `ChargeLattice.odd_vector`: `ℤ^{3,1}` is odd
-- `ChargeLattice.K_norm`: `K` is timelike, of norm `−6`
-- `ChargeLattice.K_characteristic`: `K` is characteristic
-- `ChargeLattice.W_characteristic`: The weak root is characteristic too
-- `ChargeLattice.roots_perp_K`: The vectors of norm `2` orthogonal to `K` are the eight roots of `SU(3) × SU(2)`
+- `ChargeLattice.gram_det`: `ℤ^{3,1}` is unimodular ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.odd_vector`: `ℤ^{3,1}` is odd ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.K_norm`: `K` is timelike, of norm `−6` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.K_characteristic`: `K` is characteristic ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.W_characteristic`: The weak root is characteristic too ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.roots_perp_K`: The vectors of norm `2` orthogonal to `K` are the eight roots of `SU(3) × SU(2)` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.generation_norms`: The norms ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.generation_hypercharges`: The hypercharges ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.generation_labels`: The labels ([note](../formalisations/charge-lattice.md))
@@ -529,6 +529,10 @@ note of `formalisations/` that names it, if one does.
 - `ChargeLattice.chamber_K`: In the chamber `x, y, z ≥ 0`, `x + y + z ≤ t`, the only vector of norm `−6` with odd coordinates is `K`. ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected`: The selection, up to the integer Lorentz group ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected_K`: `K` meets the hypotheses of `selected`. ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.gap_le`: At every rational coupling some operator has dimension at most `2/3` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.gap_K`: At `K` every operator has dimension at least `2/3` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.gap_eq`: Up to the integer Lorentz group, `K` is the only primitive coupling with no operator below `2/3` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.max_gap`: Up to the integer Lorentz group, `K` is the coupling of largest gap among the rational points ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.unimodular_bianchi`: Of the nine Bianchi universes of class number one, only the Picard universe has a unimodular lattice ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.family`: The family `S(U(m) × U(n))` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.Herm7.normSq`: `|x + yω|² = x² + xy + 2y²`, with `ω = (1 + √−7)/2`. ([note](../formalisations/charge-lattice.md))

@@ -58,6 +58,13 @@ theorem selected (n : V) (hn : mink n n < 0) (hp : ∃ w, mink n w = 1)
     (hr : ∃ r₁ r₂ r₃ : V, mink r₁ r₁ = 2 ∧ mink r₂ r₂ = 2 ∧ mink r₃ r₃ = 2 ∧ mink r₁ n = 0 ∧
       mink r₂ n = 0 ∧ mink r₃ n = 0 ∧ (cols r₁ r₂ r₃ n).det ≠ 0) :
     ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K
+def dimN (n v : V) : ℤ := -mink n n * mink v v + 2 * mink v n ^ 2   -- 2N times the dimension of v at n
+theorem max_gap :
+    (∀ n : V, mink n n < 0 → ∃ v : V, v ≠ ⟨0, 0, 0, 0⟩ ∧ 3 * dimN n v ≤ 4 * -mink n n) ∧
+    (∀ v : V, v ≠ ⟨0, 0, 0, 0⟩ → 4 * -mink K K ≤ 3 * dimN K v) ∧
+    ∀ n : V, mink n n < 0 → (∃ w, mink n w = 1) →
+      (∀ v : V, v ≠ ⟨0, 0, 0, 0⟩ → 4 * -mink n n ≤ 3 * dimN n v) →
+      ∃ g : V ≃ V, (∀ v w, mink (g v) (g w) = mink v w) ∧ g n = K
 theorem unimodular_bianchi (d : ℕ) (hd : d ∈ ({1, 2, 3, 7, 11, 19, 43, 67, 163} : Finset ℕ)) (c : ℚ)
     (P : Matrix (Fin 4) (Fin 4) ℚ)
     (h : (c • (P.transpose * Matrix.diagonal ![-1, 1, 1, (d : ℚ)] * P)).det = 1 ∨
@@ -131,6 +138,8 @@ The other printed theorems:
   `ChargeLattice.selection_chamber`, `ChargeLattice.selection_K`, `ChargeLattice.even_perp_iff`,
   `ChargeLattice.reduce`, `ChargeLattice.chamber_K`, `ChargeLattice.selected`, `ChargeLattice.selected_K`: the
   selection of `K`, below.
+- `ChargeLattice.gap_le`, `ChargeLattice.gap_K`, `ChargeLattice.gap_eq`, `ChargeLattice.max_gap`: `K` is the coupling of
+  largest gap, below.
 - `ChargeLattice.unimodular_bianchi`: of the nine Bianchi universes of class number one, only the Picard universe
   has a unimodular lattice, below.
 - `ChargeLattice.Herm7.normSq`, `ChargeLattice.Herm7.form_self`, `ChargeLattice.herm7_form`,
@@ -165,6 +174,46 @@ orthogonal to it span with it a sublattice of full rank, then an automorphism of
 roots of `SU(3) × SU(2)` (`roots_perp_K`). `scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the
 branch `arithmetic-universe` checks the conclusion on the `738` primitive timelike vectors of the chamber with
 coordinates below `16`.
+
+## `K` is the coupling of largest gap
+
+Read a timelike `n` as a coupling of the theory whose charge lattice is `ℤ^{3,1}`: three left-moving and one
+right-moving complex fermion in `1 + 1` dimensions, in the reading of `scripts/arithmetic_universe/README.md` on the
+branch `arithmetic-universe`. With `N = −n · n`, the operator of charge `v` has `h̄ = (v · n)²/(2N)` and
+`h = v · v/2 + h̄`, so its dimension `Δ = h + h̄` satisfies `2NΔ = N (v · v) + 2 (v · n)²` (`dimN`). The gap at `n`
+is the least `Δ` over `v ≠ 0`.
+
+Every timelike `n` has an operator with `Δ ≤ 2/3` (`gap_le`). Carry `n` into the chamber `x, y, z ≥ 0`,
+`x + y + z ≤ t` (`reduce`). There `t ≥ x + y + z ≥ 0` gives `N = t² − x² − y² − z² ≥ 2(xy + yz + zx)`, which is at
+least `6c²` with `c` the least of `x, y, z`, and the unit vector `e` with `e · n = c` has `2NΔ = N + 2c² ≤ 4N/3`.
+
+At `K` every operator has `Δ ≥ 2/3` (`gap_K`). With `N = 6` the claim is `F = 3 (v · v) + (v · K)² ≥ 4`. Twice `F`
+is `3(2t − s)² + s² + 2((x − y)² + (y − z)² + (z − x)²)` with `s = x + y + z`, so `F > 0` for `v ≠ 0`; `F` is even,
+since `K` is characteristic; and `F ≡ (v · K)² (mod 3)` is not `2`. So `F ≥ 4`.
+
+Only `K` attains it (`gap_eq`). If `n` is primitive and no operator has `Δ < 2/3`, then in the chamber the three unit
+vectors give `6x², 6y², 6z² ≥ N`, hence `6xy, 6yz, 6zx ≥ N`, while `N ≥ 2(xy + yz + zx)`. So all of these are
+equalities, `x = y = z` and `t = 3x`, and primitivity gives `x = 1`: the vector is `K`. `max_gap` collects the three
+statements.
+
+So among the rational points of the space of couplings `K` is, up to the integer Lorentz group, the only one with the
+largest gap, and no condition of characteristic or of currents enters: an extremum alone characterises the point that
+`selected` picks out. This is not new. It is the case of rank `4` of Bavard's theorem on the densest orthogonal
+Lorentzian lattices (Comment. Math. Helv. 82 (2007), Théorème 1; Source below): `2Δ` is his Euclidean structure at
+`x = n`, the gap is half his Hermite invariant, his maximum `p₃ = [1, 1, 1, 3]` is `K`, and the proof here follows
+his: the bound by the single length of `e₃` on Vinberg's chamber (§1.3) and the parity of `v · v − v · K` (§1.5). For
+`3 ≤ k ≤ 7` his maximum in `ℤ^{k,1}` is `K_k = (3; 1, …, 1)`.
+
+The gap counts every `v ≠ 0`, those of half-integer spin (`v · v` odd) included, and the extremum depends on it. The
+`18` operators of dimension `2/3` at `K` carry the charges of `Q`, twelve of spin `1/2`, and of `d^c`, six of spin
+`0`, with their conjugates; the currents, at dimension `1`, play no part. Over the even vectors alone, which are the
+Picard universe's own lattice, the largest gap is `1`, at `(1; 0, 0, 0)`, and `K` has `2/3`; in the lattice of
+Hermitian forms of `ℚ(√−7)` (below) `K` is a local minimum of the gap. At `K`, `3 · 2Δ` is `A₂ ⊗ A₂`, the lattice of
+the `SU(3)₁` point of the `c = 2` Narain theories, where the gap is also largest. So the extremum belongs to a lattice
+that is densest both among the lattices at the couplings of `ℤ^{3,1}` and among the `c = 2` Narain lattices, though not
+among all lattices of rank `4` (`D₄` is denser), rather than to the Standard Model.
+`scripts/arithmetic_universe/standard_model/enhanced_symmetry.py` on the branch `arithmetic-universe` checks these
+statements, the lightest operators at `K`, and the values at `K_k` for `3 ≤ k ≤ 8`.
 
 ## Only the Picard universe has a unimodular lattice
 
@@ -314,6 +363,15 @@ for `2 ≤ m ≤ n ≤ 9` exactly.
   F. Grunewald and J. Mennicke, Math. Ann. 277 (1987), 655–708, Proposition 1.1, and E. Mendoza, *Cohomology of
   `PGL₂` over imaginary quadratic integers*, Bonner Math. Schriften 128 (1979). That `K` is the extreme form of `ℤ[ω]`
   is classical.
+- C. Bavard, *Invariant d'Hermite isotrope et densité des réseaux orthogonaux lorentziens*, Comment. Math. Helv. 82
+  (2007), 39–60: Théorème 1 and Table 1, the largest minimum of the Euclidean structures
+  `u · v − 2 (u · x)(v · x)/(x · x)` of the odd unimodular lattice of signature `(n, 1)`, `n ≤ 11`, attained at one
+  point modulo the integer Lorentz group, which for `3 ≤ n ≤ 7` is `p_n = [1, …, 1, 3]`; §1.3 bounds it on Vinberg's
+  chamber by a single length and §1.5 evaluates it at `p_n` by the parity of `u² − u · x₀`. `max_gap` is the case
+  `n = 3` at the rational points, by the same proof; it is not new. C. Bavard, *Isodualité des réseaux euclidiens en
+  petite dimension*, arXiv:1411.2142 (2014), §4.7, Proposition 4.24: the lattice at `p₃` is also the maximum among the
+  orthogonal lattices of even type and signature `(2, 2)`, the `SU(3)₁` point of the `c = 2` Narain theories, where
+  H. Chu and Y. Jung, arXiv:2610.22633 (2026), Theorem 1, prove the gap largest.
 - New here, as far as the reviewers found: that the vector the roots select is that extreme form; the Standard Model
   readings, that is, the weights of one generation as vectors of `ℤ^{3,1}`, hypercharge as that characteristic vector,
   the moments, the weights at the vertices of the chamber, and the selection of `K` by its orthogonal lattice. That the
@@ -338,6 +396,10 @@ No paper here uses these results; they are formalised for their own sake.
   not formalised. `selected` uses only that sign changes and the reflection in `W` preserve the form, and its
   automorphisms are permutations of `ℤ⁴` that preserve the Minkowski product (`V ≃ V`), not elements of a Lie group.
 - **Full rank** is stated as the nonvanishing of the determinant of the coordinates of `r₁, r₂, r₃, n`.
+- **Rational couplings.** `max_gap` is stated for integer vectors `n`, the rational points of the space of couplings,
+  and its operators are integer vectors `v`. The gap is continuous and the rational points are dense, so the bound
+  holds at every point; that only the orbit of `K` attains it among the real points is Bavard's theorem, or the same
+  argument once real vectors are carried into the chamber, which is not formalised.
 
 ## How it was done
 
@@ -355,8 +417,12 @@ is an induction on a bound for `c`, with the rounding of `exists_round` from `In
 inequality is `nlinarith` with the four products of the identity as hints, and its equality case `cover7_eq` is
 `linarith` on the identity. `Herm7.K_min` bounds the coordinates through the sum of squares and checks the remaining
 cases by `interval_cases` and `omega`, and `Herm7.six_smul` is `Herm7.six` with a scale `k`.
+`gap_le` and `gap_eq` reduce by `reduce` and finish with `nlinarith` on the products of the chamber's inequalities;
+`gap_K` writes `2F` as a sum of squares and reads `F` modulo `3` in `ZMod 3`, by `decide`. The argument is Bavard's,
+except the step modulo `3`, which replaces his case analysis of `v · v = −1, 0, 1` (§1.5).
 
 ## What is not here
 
 A reason for the gauge group to be self-dual, for the charge lattice to be the lattice of special relativity, or for
-the hypercharge direction to have an even orthogonal lattice spanned by roots; three generations; any coupling.
+the hypercharge direction to have an even orthogonal lattice spanned by roots, or for the vacuum to sit at the
+coupling of largest gap; three generations; any coupling.
