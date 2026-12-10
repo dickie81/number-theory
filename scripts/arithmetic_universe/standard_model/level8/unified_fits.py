@@ -70,8 +70,30 @@
 #         20-44 meV at chi^2 2.4-2.6 (the sum up to 0.123 eV); with Majorana weight 4, the sum runs up to 0.2 eV.
 #       So the reading predicts m_bb and the sum only in its most economical options: Sigma m = 0.100 eV and
 #       m_bb = 45-47 meV, inside KamLAND-Zen's range of limits.
+#   (k) Is tau fixed by the arithmetic? From each inverted fit, Im tau is held at each value of a grid, walking away
+#       from the fit on both sides, and everything else (Re tau included) refitted, 6 starts per value (a local search,
+#       so each chi^2 is an upper bound on the profile). Im tau is pinned: chi^2 stays within 4 of its minimum, 2.5,
+#       only between 4.78 and 5.0, in all four options, while Re tau is not: inside that window it lies anywhere from
+#       -0.38 to 0.29, by option and height. So the data fix one number, eps = |q|^(1/8) = exp(-pi Im tau / 4) = 0.022,
+#       and not Re tau. Pre-registered test (prereg_cm_tau.md, written before the profile was read): the principal CM
+#       points of Q(sqrt -7) of conductor 1, 2, 3 and 4, the forms [1, b, c], have Im tau = sqrt 7/2, sqrt 7,
+#       3 sqrt 7/2 and 2 sqrt 7, and the hypothesis that the modulus is one of them passes if one comes within
+#       chi^2 + 4. None does: Delta chi^2 is about 115 at 2 sqrt 7 = 5.29 and over 4000 at 3 sqrt 7/2 = 3.97 and
+#       below. Post hoc (an addendum to prereg_cm_tau.md): the list left out the non-principal points of conductor 3
+#       and 4, [2, +-1, 8] at tau = -+1/4 + 1.984i, [4, +-1, 4] at -+1/8 + 0.992i and [4, 0, 7] at 1.323i; with tau
+#       fixed there and the coefficients refitted (--cm-np), chi^2 is above 1.5e6 at all five. The modulus is not a
+#       CM point of the ninth field of conductor up to 4. (Every tau in Q(sqrt -7) is a CM point of some conductor,
+#       so only small conductors make a test; the first inside the window has conductor 15.) Nor is it the bound on the
+#       coefficients that pins Im tau: from the profile's points at 3 sqrt 7/2, 4.5, 4.84, 5.0 and 2 sqrt 7, refits with
+#       the bound widened from 50 to 200, 1000 and 1e5, four starts each (--tau-box), lower chi^2 by at most 1.2 from
+#       4.84 to 5.29, with coefficients up to 85, and by up to a tenth at 4.5 and 3.97, where it stays in the hundreds
+#       and thousands. Every conclusion stands.
 # Run: python3 unified_fits.py            re-evaluates unified_fits_points.json (a few seconds)
 #      python3 unified_fits.py --profile  the profiles of (j), stored in the same file: about 40 minutes on eight cores
+#      python3 unified_fits.py --profile-tau  the profile of (k), stored in the same file: about an hour on eight cores
+#      python3 unified_fits.py --tau-box  the wider-bound refits of (k), stored in the same file: two hours, nine cores
+#      python3 unified_fits.py --cm-np    the post-hoc refits of (k) at the non-principal CM points, stored in the same
+#                                         file: about 40 minutes on ten cores
 #      python3 unified_fits.py --search   the scans and refits of (c) and the fits of (h) and (i): several hours on
 #                                         eleven cores (the su(5) scan with free weights is most of it)
 import itertools
@@ -385,6 +407,117 @@ def _profile_ss(args):
     return e, kind, out
 
 
+CM_TAU = {-7: 7 ** 0.5 / 2, -28: 7 ** 0.5, -63: 3 * 7 ** 0.5 / 2, -112: 2 * 7 ** 0.5}  # Im tau of [1, b, c], D = -7f^2
+TAU_GRID = tuple(sorted(set(CM_TAU.values()) | {2.0, 3.3, 4.2, 4.5, 4.7, 4.78, 4.84, 4.87, 4.9, 5.0, 5.15}))
+
+
+def _profile_tau(args):
+    """From an inverted seesaw fit, hold Im tau at each value of TAU_GRID on one side of the fit, walking away from it,
+    and refit everything else (Re tau included), continuing from the previous value; 6 starts per value."""
+    s, e, p0, side, seed = args
+    g = su5_ss_groups(s, e)
+    rng = np.random.default_rng(seed)
+    res = lambda q: [(su5_ss_obs(q, g, 'IO')[k] - v[0]) / v[1] for k, v in DATA_NU.items()]  # noqa: E731
+    p0 = np.array(p0)
+    lo, hi = np.array([-0.5] + [-50.0] * (len(p0) - 2)), np.array([0.5] + [50.0] * (len(p0) - 2))
+    ys = sorted((y for y in TAU_GRID if y >= p0[1]) if side == 'up' else (y for y in TAU_GRID if y < p0[1]),
+                reverse=(side != 'up'))
+    p, out = p0.copy(), []
+    for y in ys:
+        def f(q):
+            try:
+                return R.safe(res(np.concatenate([[q[0], y], q[1:]])))
+            except (np.linalg.LinAlgError, ValueError):
+                return np.full(len(DATA_NU), 1e6)
+        best = None
+        for j in range(6):
+            q0 = np.delete(p, 1)
+            if j:
+                q0 = q0 + rng.normal(0, 0.1, len(q0)) * (np.abs(q0) + 0.1)
+            if j == 5:
+                q0[0] = rng.uniform(-0.5, 0.5)
+            try:
+                r = least_squares(f, np.clip(q0, lo, hi), bounds=(lo, hi), max_nfev=3000)
+            except (np.linalg.LinAlgError, ValueError):
+                continue
+            if best is None or 2 * r.cost < best[0]:
+                best = (2 * r.cost, np.concatenate([[r.x[0], y], r.x[1:]]))
+        p = best[1]
+        out.append(dict(y=y, chi2=float(best[0]), p=[float(x) for x in p]))
+    return e, side, out
+
+TAU_BOX_HEIGHTS = (CM_TAU[-63], 4.5, 4.84, 5.0, CM_TAU[-112])
+TAU_BOXES = (200.0, 1000.0, 1e5)
+
+
+def _tau_box(args):
+    """From a point of the Im tau profile, refit with the bound on the coefficients widened from 50 to each of
+    TAU_BOXES in turn: from the previous best, from the fit itself (Im tau moved) and from two perturbed points."""
+    s, e, p0, y, q, seed = args
+    g = su5_ss_groups(s, e)
+    rng = np.random.default_rng(seed)
+    res = lambda r: [(su5_ss_obs(r, g, 'IO')[k] - v[0]) / v[1] for k, v in DATA_NU.items()]  # noqa: E731
+
+    def f(r):
+        try:
+            return R.safe(res(np.concatenate([[r[0], y], r[1:]])))
+        except (np.linalg.LinAlgError, ValueError):
+            return np.full(len(DATA_NU), 1e6)
+    cur, out = np.delete(np.array(q), 1), []
+    for B in TAU_BOXES:
+        lo, hi = np.array([-0.5] + [-B] * (len(cur) - 1)), np.array([0.5] + [B] * (len(cur) - 1))
+        starts = [cur.copy(), np.delete(np.array(p0), 1)]
+        for _ in range(2):
+            starts.append(cur + rng.normal(0, 0.3, len(cur)) * (np.abs(cur) + 1.0))
+        best = None
+        for q0 in starts:
+            try:
+                r = least_squares(f, np.clip(q0, lo, hi), bounds=(lo, hi), max_nfev=5000)
+            except (np.linalg.LinAlgError, ValueError):
+                continue
+            if best is None or 2 * r.cost < best[0]:
+                best = (2 * r.cost, r.x)
+        if best[0] < float(np.sum(f(cur) ** 2)):
+            cur = best[1]
+        out.append(dict(B=B, chi2=float(np.sum(f(cur) ** 2)),
+                        p=[float(x) for x in np.concatenate([[cur[0], y], cur[1:]])]))
+    return e, y, out
+
+
+# Post hoc: the non-principal CM points of Q(sqrt -7) of conductor 3 and 4 (tau = (-b + sqrt D)/2a), which the
+# pre-registered list of principal forms [1, b, c] left out; [4, -1, 4] is [4, 1, 4] moved by tau -> -1/tau.
+CM_NP = {'[4, 1, 4]': (-1 / 8, 63 ** 0.5 / 8), '[4, -1, 4]': (1 / 8, 63 ** 0.5 / 8),
+         '[2, 1, 8]': (-1 / 4, 63 ** 0.5 / 4), '[2, -1, 8]': (1 / 4, 63 ** 0.5 / 4), '[4, 0, 7]': (0.0, 112 ** 0.5 / 8)}
+
+
+def _cm_np(args):
+    """Hold tau at a CM point and refit the coefficients (bound 50): from the fit, from the profile's point at the
+    nearest height, from the fits near omega with the same weights, from four perturbed points and two random ones."""
+    s, e, starts, name, tau, seed = args
+    g = su5_ss_groups(s, e)
+    rng = np.random.default_rng(seed)
+    res = lambda q: [(su5_ss_obs(q, g, 'IO')[k] - v[0]) / v[1] for k, v in DATA_NU.items()]  # noqa: E731
+
+    def f(c):
+        try:
+            return R.safe(res(np.concatenate([[tau[0], tau[1]], c])))
+        except (np.linalg.LinAlgError, ValueError):
+            return np.full(len(DATA_NU), 1e6)
+    n = len(starts[0])
+    lo, hi = np.full(n, -50.0), np.full(n, 50.0)
+    allstarts = list(starts) + [starts[0] + rng.normal(0, 0.3, n) * (np.abs(starts[0]) + 1.0) for _ in range(4)] + \
+        [rng.uniform(-5, 5, n) for _ in range(2)]
+    best = None
+    for c0 in allstarts:
+        try:
+            r = least_squares(f, np.clip(c0, lo, hi), bounds=(lo, hi), max_nfev=3000)
+        except (np.linalg.LinAlgError, ValueError):
+            continue
+        if best is None or 2 * r.cost < best[0]:
+            best = (2 * r.cost, [float(x) for x in r.x])
+    return name, e, best
+
+
 def resid(o):
     return R.safe([(o[k] - v[0]) / v[1] for k, v in DATA.items()])
 
@@ -520,6 +653,62 @@ if __name__ == '__main__':
         from multiprocessing import Pool
         with Pool(8) as pool:
             points['su5_ss_profile'] = [dict(e=e, kind=k, points=o) for e, k, o in pool.imap_unordered(_profile_ss, tasks)]
+        json.dump(points, open(path, 'w'), indent=1)
+        sys.exit()
+    if '--profile-tau' in sys.argv:
+        path = os.path.join(HERE, 'unified_fits_points.json')
+        points = json.load(open(path))
+        b = points['su5_w']
+        io = [x for x in points['su5_ss'] if x['ordering'] == 'IO' and x['e']['hR'] == '1+:0']
+        tasks = [(b['s'], x['e'], np.array(x['p']), side, 1100 + 10 * i + j) for i, x in enumerate(io)
+                 for j, side in enumerate(('up', 'down'))]
+        from multiprocessing import Pool
+        with Pool(8) as pool:
+            walks = list(pool.imap_unordered(_profile_tau, tasks))
+        prof = {}
+        for e, side, o in walks:
+            prof.setdefault(json.dumps(e, sort_keys=True), []).extend(o)
+        points['su5_ss_tau_profile'] = [dict(e=json.loads(k), points=sorted(v, key=lambda q: q['y']))
+                                        for k, v in prof.items()]
+        json.dump(points, open(path, 'w'), indent=1)
+        sys.exit()
+    if '--tau-box' in sys.argv:
+        path = os.path.join(HERE, 'unified_fits_points.json')
+        points = json.load(open(path))
+        b = points['su5_w']
+        io = {json.dumps(x['e'], sort_keys=True): x for x in points['su5_ss']
+              if x['ordering'] == 'IO' and x['e']['hR'] == '1+:0'}
+        tasks = []
+        for i, x in enumerate(points['su5_ss_tau_profile']):
+            for j, h in enumerate(TAU_BOX_HEIGHTS):
+                q = min(x['points'], key=lambda q: abs(q['y'] - h))
+                assert abs(q['y'] - h) < 1e-3
+                tasks.append((b['s'], x['e'], io[json.dumps(x['e'], sort_keys=True)]['p'], q['y'], q['p'],
+                              500 + 10 * i + j))
+        from multiprocessing import Pool
+        with Pool(9) as pool:
+            points['su5_ss_tau_box'] = [dict(e=e, y=y, boxes=o) for e, y, o in pool.imap_unordered(_tau_box, tasks)]
+        json.dump(points, open(path, 'w'), indent=1)
+        sys.exit()
+    if '--cm-np' in sys.argv:
+        path = os.path.join(HERE, 'unified_fits_points.json')
+        points = json.load(open(path))
+        b = points['su5_w']
+        io = [x for x in points['su5_ss'] if x['ordering'] == 'IO' and x['e']['hR'] == '1+:0']
+        prof = {json.dumps(x['e'], sort_keys=True): x['points'] for x in points['su5_ss_tau_profile']}
+        omega = [x for x in points['su5_ss'] if x['p'][1] < 1.4]
+        tasks = []
+        for i, x in enumerate(io):
+            pr = prof[json.dumps(x['e'], sort_keys=True)]
+            for j, (name, tau) in enumerate(CM_NP.items()):
+                near = min(pr, key=lambda q: abs(q['y'] - tau[1]))
+                starts = [np.array(x['p'][2:]), np.array(near['p'][2:])]
+                starts += [np.array(w['p'][2:]) for w in omega if len(w['p']) == len(x['p']) and w['e'] == x['e']]
+                tasks.append((b['s'], x['e'], starts, name, tau, 7000 + 10 * i + j))
+        from multiprocessing import Pool
+        with Pool(10) as pool:
+            out = list(pool.imap_unordered(_cm_np, tasks))
+        points['su5_ss_cm_np'] = [dict(form=n, e=e, chi2=r[0], p=list(CM_NP[n]) + r[1]) for n, e, r in out]
         json.dump(points, open(path, 'w'), indent=1)
         sys.exit()
     if '--search' in sys.argv:
@@ -680,3 +869,69 @@ if __name__ == '__main__':
         else:                      # the mass sum free from 0.12 eV up to 0.2 eV
             assert all(q['chi2'] < 3 for q in ps) and all(abs(q['sum'] - q['target']) < 2e-3 for q in ps
                                                           if q['target'] >= 0.12)
+
+    print("(k) Is tau fixed by the arithmetic? Im tau held at each value of a grid, everything else refitted "
+          "(--profile-tau):")
+    pre = {round(y, 3): D for D, y in CM_TAU.items()}
+    for x in sorted(B['su5_ss_tau_profile'], key=lambda x: (x['e']['KD'], x['e']['KR'])):
+        g = su5_ss_groups(b['s'], x['e'])
+        qs = x['points']
+        for q in qs:            # the stored points reproduce their chi^2
+            c = chi2_nu(su5_ss_obs(np.array(q['p']), g, 'IO'))
+            assert abs(c - q['chi2']) < 1e-6 * max(1.0, q['chi2']) and q['p'][1] == q['y']
+        best = min(qs, key=lambda q: q['chi2'])
+        print(f"   Dirac weight {x['e']['KD']}, Majorana weight {x['e']['KR']}: "
+              + ", ".join(f"{q['y']:.3f}{'*' if round(q['y'], 3) in pre else ''}: {q['chi2']:.1f}" for q in qs)
+              + f"; Re tau over the walk {min(q['p'][0] for q in qs):+.2f} to {max(q['p'][0] for q in qs):+.2f}")
+        assert 4.8 < best['y'] < 4.95 and best['chi2'] < 3
+        inside = [q['y'] for q in qs if q['chi2'] - best['chi2'] < 4]
+        assert min(inside) > 4.78 and max(inside) < 5.0          # Im tau pinned to (4.78, 5.0)
+        for q in qs:            # pre-registered (prereg_cm_tau.md): every CM height of Q(sqrt -7) fails
+            if round(q['y'], 3) in pre:
+                assert q['chi2'] - best['chi2'] > 100
+    print("   (* = the principal CM points [1, b, c] of Q(sqrt -7) of conductor 1, 2, 3, 4: Im tau = sqrt7/2, sqrt7, "
+          "3 sqrt7/2, 2 sqrt7.)")
+    print("   On the grid, from sqrt7/2 up, Im tau is pinned within (4.78, 5.0) at Delta chi^2 < 4 in all four "
+          "options, Re tau is not; every principal CM height of the ninth field costs Delta chi^2 > 100: the "
+          "pre-registered test fails.")
+    print("   Not the bound on the coefficients (--tau-box): from the profile's points at five heights, refitted with")
+    print("   the bound widened from 50 to 200, 1000 and 1e5, four starts each; chi^2 over the four options:")
+    prof = {json.dumps(x['e'], sort_keys=True): x['points'] for x in B['su5_ss_tau_profile']}
+    rows = {}
+    for x in B['su5_ss_tau_box']:
+        g = su5_ss_groups(b['s'], x['e'])
+        q50 = next(q for q in prof[json.dumps(x['e'], sort_keys=True)] if q['y'] == x['y'])
+        for o in x['boxes']:            # the stored refits reproduce their chi^2 and respect their bound
+            c = chi2_nu(su5_ss_obs(np.array(o['p']), g, 'IO'))
+            assert abs(c - o['chi2']) < 1e-6 * max(1.0, o['chi2']) and o['p'][1] == x['y']
+            assert max(abs(v) for v in o['p'][2:]) <= o['B']
+        assert [o['B'] for o in x['boxes']] == list(TAU_BOXES) and x['boxes'][-1]['chi2'] <= q50['chi2']
+        best = min(min(q['chi2'] for q in prof[json.dumps(x['e'], sort_keys=True)]),
+                   min(o['chi2'] for y in B['su5_ss_tau_box'] if y['e'] == x['e'] for o in y['boxes']))
+        rows.setdefault(round(x['y'], 3), []).append((q50['chi2'], x['boxes'][-1]['chi2'], best,
+                                                      max(abs(v) for v in x['boxes'][-1]['p'][2:])))
+    for y, r in sorted(rows.items()):
+        c50, cB = [t[0] for t in r], [t[1] for t in r]
+        print(f"      Im tau {y:.3f}{'*' if y in pre else ''}: {min(c50):.1f} to {max(c50):.1f} with the bound 50, "
+              f"{min(cB):.1f} to {max(cB):.1f} with 1e5; coefficients up to {max(t[3] for t in r):.0f}")
+        assert len(r) == 4
+        if 4.8 < y < 5.3:               # near the window the bound changes chi^2 by less than 1.5
+            assert all(t[0] - t[1] < 1.5 for t in r)
+        if y in pre:                    # and every CM height still fails
+            assert all(t[1] - t[2] > 100 for t in r)
+        assert (y == 4.84) == all(t[1] - t[2] < 4 for t in r)
+    print("   so the bound on the coefficients does not pin Im tau: the data do.")
+    print("   Post hoc (--cm-np; addendum to prereg_cm_tau.md): the non-principal CM points of conductor 3 and 4, "
+          "which the list left out, with tau fixed and the coefficients refitted; chi^2 over the four options:")
+    rows = {}
+    for o in B['su5_ss_cm_np']:         # the stored refits reproduce their chi^2, at the CM point itself
+        g = su5_ss_groups(b['s'], o['e'])
+        c = chi2_nu(su5_ss_obs(np.array(o['p']), g, 'IO'))
+        assert abs(c - o['chi2']) < 1e-6 * max(1.0, o['chi2']) and tuple(o['p'][:2]) == CM_NP[o['form']]
+        assert max(abs(v) for v in o['p'][2:]) <= 50
+        rows.setdefault(o['form'], []).append(o['chi2'])
+    for n, (x, y) in CM_NP.items():
+        print(f"      {n} at tau = {x:+.3f} + {y:.3f}i: {min(rows[n]):.3g} to {max(rows[n]):.3g}")
+        assert len(rows[n]) == 4 and min(rows[n]) > 1e6
+    print("   so no CM point of the ninth field of conductor up to 4 is the modulus. Every tau in Q(sqrt -7) is a CM "
+          "point of some conductor; the first inside the window is [4, +-3, 99], of conductor 15, at -+3/8 + 4.961i.")

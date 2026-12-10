@@ -83,7 +83,8 @@
 #  12. Where the selected points sit on the modular plane. The plane b real is the H^2 of SL(2, Z) inside H^3 and H^5;
 #      the nearest point of it to a form is [[a, Re b], [Re b, c]]. K7 and the six su(5) + su(2) points found in 4
 #      project to the corner omega = e^(i pi/3), exactly, where ringing families get no hierarchy (README, "At the
-#      corners").
+#      corners"). So does every point whose roots contain ℚ(√−7)'s su(3): they include the level-one roots of 0 and -1,
+#      the ends of an edge of Z (13), and orthogonality to those two alone forces a = c and Re b = -a/2.
 #      The mass fits of level8/ sit near the cusp instead, at Im tau = 4.85: the arithmetic selects the wrong end.
 #  13. The selected points are deep holes. The mirrors of the level-one roots (nrd(a) - 1, 1, a), a in O, are the
 #      unit spheres around the elements of O. A hole of O is a vertex of its Voronoi cell (found exactly, from Voronoi's
@@ -102,15 +103,25 @@
 #      [[2, 1, e], [1, 2, e], [e, e, 2]], e = 2 - nrd(omega) = (7 - d)/4: A3 for d = 3 and 11, and A2 + A1 for d = 7
 #      alone, where omega has norm 2: su(3) from the edge 0, 1, su(2) from omega. For Z the hole 1/2 has depth 1/4,
 #      and the point above is omega, with A2. For d = 7, 11 and p = 5 the algebra above the hole is the only kind
-#      there is (for d = 7 the point is unique up to PGL(2, O): hermitian_currents.py, 6; for p = 5 up to the
-#      isometries of L_5: 7). 5 is the largest norm-Euclidean algebra and the only one with one kind; 7 and 11 are
+#      there is (for d = 7 the point is unique up to PGL(2, O): hermitian_currents.py, 6, and in Lean
+#      ChargeLattice.selected7_unique on the branch hypercharge-fermat; for p = 5 up to the isometries of L_5: 7).
+#      5 is the largest norm-Euclidean algebra and the only one with one kind; 7 and 11 are
 #      the largest d of the Euclidean fields and the two of class number one with one kind, because 2 splits in
 #      Q(sqrt -7) and 3 in Q(sqrt -11), which class number one allows only for d <= 11. For larger class numbers one
 #      kind is common (d = 31, 59, 79, 83, ...), so the edge of the Euclidean range is here the edge of class number
-#      one; and by discriminant Q(sqrt -2) (8) lies between 7 and 11, with two kinds.
+#      one; and by discriminant Q(sqrt -2) (8) lies between 7 and 11, with two kinds. The deepest point is the
+#      farthest from the cusp: a form of determinant D with least value m on (u, v) != 0 lies at height sqrt(D)/m in
+#      its best chart, Euclid's covering gives m^2 <= D/(1 - mu), and the selected points attain it (exact minima:
+#      7^2 = 21/(3/7) for K, 5^2 = 5/(1/5) for B_5's points, and for omega 2^2 = 3/(3/4)), as omega, the desert point
+#      of the species scale (arXiv:2212.06841), does on the modular curve. For Q(sqrt -7) Lean proves, on the
+#      branch hypercharge-fermat, that K attains Hermite's bound 3m^2 <= 7D over Z[omega], and up to isometry only its
+#      multiples do among the positive integral forms (ChargeLattice.K_extreme, ChargeLattice.extreme7_unique,
+#      ChargeLattice.covering7); the bound sqrt(7/3) is Perron's (1933), and Chan, Icaza and Lauret (Math. Comp. 84,
+#      2015) list the real extreme forms. Read in H^3 (not formalised), K and its mirror image under diag(1, -1) are
+#      the two points of PSL(2, Z[omega])\H^3 farthest from the cusp, one point of PGL(2, Z[omega])\H^3.
 # What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
 # two. It uses the classification of root lattices and Hadamard's inequality.
-#   python3 quaternion_currents.py      (about a minute)
+#   python3 quaternion_currents.py      (about a minute and a half)
 import itertools
 import math
 from fractions import Fraction as F
@@ -761,6 +772,13 @@ def main():
                 return x, y2
     for v in [K7] + [b[0] for b in inside + beside]:
         assert tau_of(v) in ((F(1, 2), F(3, 4)), (F(-1, 2), F(3, 4)))
+    r0, rm1 = np.concatenate([[-1, 1], 0 * one]), np.concatenate([[0, 1], -one])   # (nrd(a) - 1, 1, a), a = 0, -1
+    assert all(any(np.array_equal(r, x) for x in SM) for r in (r0, rm1))
+    assert [int(G[0, 1]), int(one @ T5 @ one)] == [-1, 2]
+    print("    Not by chance: the eight roots contain r_0 = (-1, 1, 0) and r_-1 = (0, 1, -1), the level-one roots of")
+    print("    0 and -1, the ends of an edge of Z (section 13: the point above the hole of Z is the corner omega).")
+    print("    n . r_0 = 0 gives a = c and n . r_-1 = 0 gives Re b = -a/2, so every point whose roots contain this")
+    print("    su(3) lies over tau = 1/2 + i sqrt(3)/2: colour is the A2 of the corner, and it takes the point there.")
 
     print("13. the selected points are the deep holes. The holes of O are the vertices of the Voronoi cell of 0, found")
     print("    exactly (Voronoi's relevant vectors); the depth mu of a hole is the reduced norm of the distance to its")
@@ -856,6 +874,70 @@ def main():
             if sum(kinds) == 1:
                 onekind.append((d, classno(-d)))
     assert onekind == [(7, 1), (11, 1), (31, 3), (59, 3), (79, 5), (83, 3)]
+
+    def least(T, mul, a, D, x):     # least value of a nrd(u) + Tr(conj(u) x v) + c nrd(v) on (u, v) != 0, exactly:
+        T = np.array(T, dtype=np.int64)  # it is a nrd(u + xv/a) + (D/a) nrd(v), so nrd(v) <= a^2/D, and for each v
+        Ti = np.linalg.inv(T.astype(float))  # the u nearest -xv/a, within nrd 1 of it (Euclid's covering)
+        best = F(a)                                     # v = 0: a nrd(u) >= a
+        rv = [math.isqrt(int(2 * a * a / D * Ti[i, i]) + 1) + 1 for i in range(len(T))]
+        ru = [math.sqrt(2 * Ti[i, i]) + 1 for i in range(len(T))]
+        for v in itertools.product(*[range(-k, k + 1) for k in rv]):
+            v = np.array(v, dtype=np.int64)
+            nv = F(int(v @ T @ v), 2)
+            if v.any() and nv * D <= a * a:
+                wv = mul(x, v)
+                U = np.array(list(itertools.product(*[range(math.floor((-wv[i] - a * ru[i]) / a),
+                                                            math.ceil((-wv[i] + a * ru[i]) / a) + 1)
+                                                      for i in range(len(T))])), dtype=np.int64)
+                Y = a * U + wv
+                best = min(best, F(int(np.einsum('ij,jk,ik->i', Y, T, Y).min()), 2 * a) + D * nv / a)
+        return best
+
+    def fmul(d):                                      # products in Z[w], w = (1 + sqrt -d)/2 or sqrt -d
+        if d % 4 == 3:
+            return lambda x, v: np.array([x[0] * v[0] - (d + 1) // 4 * x[1] * v[1],
+                                          x[0] * v[1] + x[1] * v[0] + x[1] * v[1]], dtype=np.int64)
+        return lambda x, v: np.array([x[0] * v[0] - d * x[1] * v[1], x[0] * v[1] + x[1] * v[0]], dtype=np.int64)
+
+    def qmul_basis(p):                                # x v in the basis of Pizer's order
+        (al_, be_), Bp = PIZER[p]
+        q = lambda c: [sum(F(int(c[k])) * F(Bp[k][m]) for k in range(4)) for m in range(4)]  # noqa: E731
+        return lambda x, v: np.array([int(t) for t in coords(qmul(q(x), q(v), al_, be_), Bp)], dtype=np.int64)
+    print("    The deepest point is the farthest from the cusp. A point [[a, b], [b̄, c]] of determinant D lies at")
+    print("    height sqrt(D)/c in the chart of the cusp at infinity, and at sqrt(D)/m in the best chart, m the least")
+    print("    value of the form on (u, v) != 0. By Euclid's covering (reduce b mod cO, swap while a < c)")
+    print("    m^2 <= D/(1 - mu), so every point is at height at least sqrt(1 - mu) in some chart. The points above")
+    print("    the holes reach the bound:")
+    rings = [('Z', [[2]], lambda x, v: x * v)]
+    rings += [(f'ℚ(√−{d})', fields[d], fmul(d)) for d in (1, 2, 3, 7, 11)]
+    rings += [(f'B_{p}', orders[p][2], qmul_basis(p)) for p in (2, 3, 5)]
+    found = set()
+    for name, T, mul in rings:
+        for mu, c, _ in (holes(T) if len(T) > 1 else [(F(1, 4), [F(1, 2)], 2)]):
+            n = above(T, c, mu)
+            a, D = int(n[0]), int(n[0]) * int(n[1]) - int(n[2:] @ np.array(T) @ n[2:]) // 2
+            m = least(T, mul, a, D, n[2:])
+            assert m * m == D / (1 - mu)
+            found.add((name, mu, int(m), D))
+    assert sorted(found) == sorted([('Z', F(1, 4), 2, 3), ('ℚ(√−1)', F(1, 2), 2, 2), ('ℚ(√−2)', F(3, 4), 2, 1),
+                                    ('ℚ(√−3)', F(1, 3), 3, 6), ('ℚ(√−7)', F(4, 7), 7, 21),
+                                    ('ℚ(√−11)', F(9, 11), 11, 22), ('B_2', F(1, 2), 2, 2), ('B_3', F(2, 3), 3, 3),
+                                    ('B_5', F(4, 5), 5, 5)])
+    assert least(fields[7], fmul(7), 7, 21, np.array([-5, 3])) == 7          # K itself
+    for n, _, _ in inside + beside:                                           # and the six points of section 4
+        D = int(n[0]) * int(n[1]) - int(n[2:] @ orders[5][2] @ n[2:]) // 2
+        assert D == 5 and least(orders[5][2], qmul_basis(5), int(n[0]), D, n[2:]) == 5
+    print("    m^2 = D/(1 - mu) at every hole of Z (omega: 2^2 = 3/(3/4)), of the five Euclidean fields")
+    print("    (K: 7^2 = 21/(3/7); ℚ(√−11): 11^2 = 22/(2/11)) and of B_2, B_3, B_5 (the six su(5) + su(2) points of")
+    print("    section 4: 5^2 = 5/(1/5)).")
+    print("    So where the roots select one kind of point (ℚ(√−7), ℚ(√−11), B_5), it is the point of its universe")
+    print("    farthest from the cusp, up to the mirror diag(1, −1) (for ℚ(√−7), K and its mirror image are two points")
+    print("    of PSL(2, ℤ[ω])\\ℍ³, one of PGL(2, ℤ[ω])\\ℍ³); in Z, ℚ(√−1, −2, −3), B_2 and B_3 the point above the")
+    print("    hole is one of several kinds of full point. For ℚ(√−7) Lean proves the bound and its forms")
+    print("    (ChargeLattice.K_extreme, extreme7_unique, on the branch hypercharge-fermat; the bound is Perron's,")
+    print("    1933). On the modular curve the farthest point is omega, where the species scale")
+    print("    has its desert point (arXiv:2212.06841). That is the other end from i infinity, where the mass fits")
+    print("    of level8/ sit.")
 
 if __name__ == '__main__':
     main()
