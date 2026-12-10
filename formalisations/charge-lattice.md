@@ -72,6 +72,15 @@ theorem selected7_unique (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : min
     (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
     (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
     ∃ g : V ≃ V, (∀ v v', mink7 (g v) (g v') = mink7 v v') ∧ g n = K
+theorem covering7 : (∀ x y c : ℤ, 0 < c → ∃ m₁ m₂ : ℤ, 7 * nrd7 (x + m₁ * c) (y + m₂ * c) ≤ 4 * c ^ 2) ∧
+    ∀ m₁ m₂ : ℤ, 28 ≤ nrd7 (-5 + 7 * m₁) (3 + 7 * m₂)
+theorem K_extreme : (toHerm7 K).det = 21 ∧
+    (∀ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) → 7 ≤ (toHerm7 K).value u₁ u₂ v₁ v₂) ∧
+    ∀ S : Herm7, 0 < S.a → 0 < S.det →
+      ∃ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) ∧ 0 < S.value u₁ u₂ v₁ v₂ ∧
+        3 * S.value u₁ u₂ v₁ v₂ ^ 2 ≤ 7 * S.det
+theorem extreme7_unique : (∀ k : ℤ, 0 < k → (⟨7 * k, 7 * k, -5 * k, 3 * k⟩ : Herm7).Extreme) ∧
+    ∀ S : Herm7, 0 < S.a → 0 < S.det → S.Extreme → ∃ k : ℤ, 0 < k ∧ S.Isometric ⟨7 * k, 7 * k, -5 * k, 3 * k⟩
 theorem weak_angle_bound (γ : ℚ) (hQ : ∃ n : ℤ, (7 / 6 - γ / 36 : ℚ) = n) :
     6 ≤ |γ| ∧ 3 / 4 ≤ 1 / (1 + 2 / |γ|)
 ```
@@ -128,6 +137,9 @@ The other printed theorems:
   `ChargeLattice.toHerm7_ofHerm7`, `ChargeLattice.toHerm7_K`, `ChargeLattice.selected7`, `ChargeLattice.selected7_K`,
   `ChargeLattice.selected7_unique`: the lattice of Hermitian forms of the ninth universe, `ℚ(√−7)`, its selection of
   `A₂ + A₁`, and the uniqueness of `K`, below.
+- `ChargeLattice.covering7`, `ChargeLattice.K_extreme`, `ChargeLattice.extreme7_unique`: the covering radius of
+  `ℤ[ω]` on the points of `ℚ(√−7)`, Hermite's bound over `ℤ[ω]` for integral forms, and `K` as the extreme form,
+  below.
 - `ChargeLattice.weak_angle_bound`: no integral charge lattice of this kind gives the weak angle through its levels,
   below.
 
@@ -200,10 +212,51 @@ descent (`Herm7.descent`): if `c > 0`, translate `b = x + yω` by a multiple of 
 descend. Otherwise `c² ≤ ac = 21 + |b|² ≤ 21 + 11c²/16`, so `c ≤ 8`. Every product of `n` with the lattice is a
 multiple of `7` (`selected7`), and `−c` and `−a` are its products with two basis vectors: `c = 7`, then `a = 7` and
 `|b|² = 28`. The six such `b` are `±(−5 + 3ω)`, `±(2 + 3ω)` and `±(−2 + 4ω)`, and sign, swap and the translation
-by `ω − 1` carry each to `K` (`Herm7.six`). Read in the upper half-space, `b/7` is at distance `√(4/7)` from the
-integers of `ℚ(√−7)`, the most that any point is: `K` is the point above a deep hole
-(`scripts/arithmetic_universe/standard_model/quaternion_currents.py`, section 13, on `arithmetic-universe`, not
-formalised).
+by `ω − 1` carry each to `K` (`Herm7.six`). `b/7` is at distance `√(4/7)` from the integers of `ℚ(√−7)`, the most
+that any point of `ℚ(√−7)` is (`covering7`; for all of `ℂ` by density, not formalised): read in the upper half-space
+(not formalised), `K` is a point above a deep hole.
+
+## `K` is the extreme form
+
+A positive form `S = [[a, b], [b̄, c]]`, of determinant `D = ac − |b|² > 0`, is the point `(−b/a, √D/a)` of
+hyperbolic space `ℍ³` (Elstrodt, Grunewald and Mennicke, Math. Ann. 277 (1987), Proposition 1.1). For coprime `u`,
+`v` its height in the chart of the cusp `u/v` is `√D / S(u, v)`, with `S(u, v) = a|u|² + Tr(ū b v) + c|v|²`; so the
+larger its least value `m` on nonzero vectors is against `√D`, the farther the point is from the cusp. In Lean,
+`nrd7 x y = x² + xy + 2y²` is `|x + yω|²`, `Herm7.det S` is `ac − |b|²`, `Herm7.value S u₁ u₂ v₁ v₂` is `S(u, v)` at
+`u = u₁ + u₂ω`, `v = v₁ + v₂ω`, and `Herm7.Extreme S` says that `3 S(u, v)² ≥ 7 det S` at every nonzero `(u, v)`.
+
+Over `ℤ[ω]`, `3m² ≤ 7D` for every positive integral form (`Herm7.hermite`, in `K_extreme`). The proof is Hermite's
+descent again, now with the covering radius of `ℤ[ω]`. In the coordinates `X = 2x + y`, `Y = y` of `b = x + yω`, where
+`4|b|² = X² + 7Y²`, translate `b` so that `0 ≤ Y < c` and `−c ≤ X < c`; then `b`, `b − cω` or `b + c(1 − ω)` has
+`7|b|² ≤ 4c²` (`cover7`), because on the trapezoid `0 ≤ X ≤ c`, `0 ≤ Y`, `X + 7Y ≤ 4c`,
+`16c² − 7X² − 49Y² = 4(c − X)(4c − X − 7Y) + 8X(c − X) + 7Y(4c − X − 7Y) + 3X(4c − X − 7Y) ≥ 0`
+(`cover7_ineq`). If then `a < c`, swap and descend; otherwise `c` is a value and `c² ≤ ac = D + |b|² ≤ D + 4c²/7`.
+The bound is attained. `(−5 + 3ω)/7` is at distance exactly `√(4/7)` from `ℤ[ω]` (`covering7`), and `K`, of
+determinant `21`, has least value `7`, since
+`4K(u, v) = 7(2u₁ + u₂ − v₁ − 2v₂)² + (7u₂ + 3v₁ − 2v₂)² + 3(2v₁ + v₂)² + 21v₂²` (`Herm7.K_min`), and
+`3 · 7² = 7 · 21` (`K_extreme`).
+
+Up to isometry the positive integral forms that attain the bound are the multiples `kK`, `k > 0`
+(`extreme7_unique`). In the descent, equality forces `a = c` and `7|b|² = 4c²`, and since every translate of `b`
+gives another value `a' ≥ c`, no translate of `b` is shorter. Equality in the identity above leaves only the corners
+`(X, Y) = (0, 4c/7)` and `(c, 3c/7)` (`cover7_eq`), so `c = 7k` and a translate of `b` is `k` times one of the six
+numbers of norm `28` (`deep7`): over `7` these are the vertices of the Voronoi hexagon of `0`, so `b/c` is a deep hole,
+`±(2 + 3ω)/7` mod `ℤ[ω]`, and the form is `kK` up to translation, sign and swap (`Herm7.six_smul`). So the vector that
+the roots select (`selected7_unique`) is the extreme form of the ninth universe, the binary Hermitian form over `ℤ[ω]`
+of largest minimum for its determinant.
+
+The constant `√(7/3)` is Perron's (1933). For real forms, Chan, Icaza and Lauret (2015, Tables 1 and 2) give the
+constant and the extreme forms of `ℚ(√−7)`, `[√7/√3, ±2i/√3, √7/√3]`: two classes under `SL(2, ℤ[ω])`, which up to
+scale are `K` and its mirror image under `diag(1, −1)`. By their Proposition 2.9 these are the points of `ℍ³` farthest
+from the cusps: `K`'s point and its mirror image are the two points of `PSL(2, ℤ[ω])\ℍ³` farthest from the cusp.
+`diag(1, −1)` is in `PGL(2, ℤ[ω])` but not in `PSL(2, ℤ[ω])`, so they are one point of `PGL(2, ℤ[ω])\ℍ³`. The Lean
+statements are about integral forms; the correspondence with `ℍ³`, the extension of the bound to real forms (by
+density) and the uniqueness among real forms are not formalised.
+
+That the points above the deep holes attain the bound for `ℤ`, for the other four Euclidean fields `ℚ(√−d)`,
+`d = 1, 2, 3, 11`, and for the maximal orders of the definite quaternion algebras of discriminant `2`, `3` and `5` is
+computed, by exact minima, in `scripts/arithmetic_universe/standard_model/quaternion_currents.py`, section 13, on
+`arithmetic-universe`, not formalised.
 
 That `ℚ(√−7)` is the only one of the nine universes whose lattice has `A₂ + A₁` as its only algebra of full currents,
 that the glue of `n^⊥ + ℤn` in the lattice is `ℤ/6`, so that the global form is `S(U(2) × U(3))`, and the lattices of
@@ -253,11 +306,19 @@ for `2 ≤ m ≤ n ≤ 9` exactly.
   say so.
 - That a canonical class is characteristic is Wu's formula. The counts of rational curve classes of each degree on
   that surface are in A. Iqbal, A. Neitzke and C. Vafa, *A mysterious duality*, arXiv:hep-th/0111068, §3.2.
-- New here, as far as the reviewers found: the Standard Model readings, that is, the weights of one generation as
-  vectors of `ℤ^{3,1}`, hypercharge as that characteristic vector, the moments, the weights at the vertices of the
-  chamber, and the selection of `K` by its orthogonal lattice. That the discriminant of a quaternary form fixes the
-  imaginary quadratic field of its spin group is classical; its use to single out the Picard universe was not
-  checked against the literature.
+- O. Perron, *Über das Minimum positiver Hermitescher Formen*, Math. Z. 36 (1933), 148–160: Hermite's constant
+  `√(7/3)` over `ℤ[ω]`, extending A. Speiser, J. Reine Angew. Math. 167 (1932), 88–97. W. K. Chan, M. I. Icaza and
+  E. A. Lauret, *A generalized Hermite constant and its computations for imaginary quadratic fields*, Math. Comp. 84
+  (2015), 1883–1900, arXiv:1307.3714: Tables 1 and 2 (the constant and the extreme forms), Theorem 2.1 and
+  Proposition 2.9 (forms as points of `ℍ³`, extreme forms as the points farthest from the cusps), after J. Elstrodt,
+  F. Grunewald and J. Mennicke, Math. Ann. 277 (1987), 655–708, Proposition 1.1, and E. Mendoza, *Cohomology of
+  `PGL₂` over imaginary quadratic integers*, Bonner Math. Schriften 128 (1979). That `K` is the extreme form of `ℤ[ω]`
+  is classical.
+- New here, as far as the reviewers found: that the vector the roots select is that extreme form; the Standard Model
+  readings, that is, the weights of one generation as vectors of `ℤ^{3,1}`, hypercharge as that characteristic vector,
+  the moments, the weights at the vertices of the chamber, and the selection of `K` by its orthogonal lattice. That the
+  discriminant of a quaternary form fixes the imaginary quadratic field of its spin group is classical; its use to
+  single out the Picard universe was not checked against the literature.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -289,7 +350,11 @@ column, and checks the `27` triples of products by `interval_cases`. `reduce` is
 `selected7` reuses that frame with the Gram matrix of `v · w − (v · K)(w · K)`; its arithmetic is `omega` over the
 `15` values of `E` and the squares modulo `7`, in lemmas of their own (`arith7`, `div7`, `final7`). `Herm7.descent`
 is an induction on a bound for `c`, with the rounding of `exists_round` from `Int.emod`, and `Herm7.six` checks the
-`135` pairs `(x, y)` with `|x| ≤ 7`, `|y| ≤ 4` by `interval_cases` and `omega`.
+`135` pairs `(x, y)` with `|x| ≤ 7`, `|y| ≤ 4` by `interval_cases` and `omega`. `Herm7.hermite` and
+`Herm7.extreme_descent` are the same induction, with the covering `cover7` in place of `Herm7.exists_reduced`; its
+inequality is `nlinarith` with the four products of the identity as hints, and its equality case `cover7_eq` is
+`linarith` on the identity. `Herm7.K_min` bounds the coordinates through the sum of squares and checks the remaining
+cases by `interval_cases` and `omega`, and `Herm7.six_smul` is `Herm7.six` with a scale `k`.
 
 ## What is not here
 

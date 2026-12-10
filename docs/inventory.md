@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2856 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2859 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1568 |
+| `lib/core` | 324 | 1571 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -538,7 +538,10 @@ note of `formalisations/` that names it, if one does.
 - `ChargeLattice.toHerm7_K` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected7`: The selection in the ninth universe ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.selected7_K`: `K` meets the hypotheses of `selected7`, with the roots `e₁ − e₂`, `e₂ − e₃`, `W` and `w = (0; 1, 0, 0)`. ([note](../formalisations/charge-lattice.md))
-- `ChargeLattice.selected7_unique`: In the ninth universe the selected vector is unique ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.selected7_unique`: In the ninth universe the selected vector is unique up to isometry ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.covering7`: On the points of `ℚ(√−7)`, the covering radius of `ℤ[ω]` is `√(4/7)` ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.K_extreme`: `K` attains Hermite's bound ([note](../formalisations/charge-lattice.md))
+- `ChargeLattice.extreme7_unique`: Up to isometry, the positive forms attaining Hermite's bound are the multiples of `K` ([note](../formalisations/charge-lattice.md))
 - `ChargeLattice.weak_angle_bound`: No integral charge lattice gives the weak angle from its levels ([note](../formalisations/charge-lattice.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials

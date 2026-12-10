@@ -2306,6 +2306,9 @@ of class number one. -/
 #print axioms ChargeLattice.selected7
 #print axioms ChargeLattice.selected7_K
 #print axioms ChargeLattice.selected7_unique
+#print axioms ChargeLattice.covering7
+#print axioms ChargeLattice.K_extreme
+#print axioms ChargeLattice.extreme7_unique
 #print axioms ChargeLattice.weak_angle_bound
 #print axioms ChargeLattice.characteristic_iff
 #print axioms ChargeLattice.characteristic_norm

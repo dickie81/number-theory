@@ -81,8 +81,16 @@ orthogonal to `n`, and the squares modulo `7`. So any three independent roots sp
 in the universes `ℚ(√−d)` with `d ≡ 3 (mod 8)`, does not occur here. Up to isometry `K` is the only such vector
 (`selected7_unique`): Hermite's reduction (translate `b` by multiples of `c`, swap `a` and `c` while `a < c`) brings
 `n` to `c ≤ 8`, divisibility by `7` then gives `a = c = 7` and `|b|² = 28`, and the six such forms are `K` up to
-sign, swap and translation. The other universes, and the glue `ℤ/6`, are computed in
-`scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch `arithmetic-universe`.
+sign, swap and translation. It is also the extreme form of the universe. Every positive integral form `S` has a
+nonzero vector with `3 S(u, v)² ≤ 7 det S`, by Hermite's descent with the covering radius `√(4/7)` of `ℤ[ω]` on the
+points of `ℚ(√−7)` (`covering7`); `K`, of determinant `21` and least value `7`, attains the bound (`K_extreme`), and up
+to isometry only its multiples do (`extreme7_unique`), since equality puts `b/c` on a deep hole of `ℤ[ω]` (`deep7`).
+The constant is Perron's (Math. Z. 36, 1933). Read in hyperbolic space, where a form of determinant `D` is a point at
+height `√D / S(u, v)` in the chart of the cusp `u/v`, `K` and its mirror image under `diag(1, −1)` are the two points
+of `PSL(2, ℤ[ω])\ℍ³` farthest from the cusp, one point of `PGL(2, ℤ[ω])\ℍ³`; that reading, and the step from integral
+to real forms, are not formalised (see the section on the point farthest from the cusp). The other universes, and the
+glue `ℤ/6`, are computed in `scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch
+`arithmetic-universe`.
 
 Read through the levels of the currents, no such lattice gives the weak angle: integrality of the norm of `Q`'s
 weight forces the hypercharge term `−γY²` to have `|γ| ≥ 6`, so `sin²θ_W ≥ 3/4` (`weak_angle_bound`).
@@ -883,7 +891,9 @@ theorem family {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) (z : ℤ) (hz : z = 1 
 The universe `ℚ(√−7)` acts on the binary Hermitian forms over its integers, with the form `−2 det`. That lattice is
 `V` with `v · w − (v · K)(w · K)` (`herm7_form`). In it every primitive timelike vector with three independent roots
 orthogonal to it has norm `−42`, its roots span `A₂ + A₁`, and its products with the lattice are multiples of `7`
-(`selected7`); `K` is such a vector (`selected7_K`), and up to isometry the only one (`selected7_unique`). -/
+(`selected7`); `K` is such a vector (`selected7_K`), and up to isometry the only one (`selected7_unique`). It is
+also the extreme form: it attains Hermite's bound over `ℤ[ω]`, and up to isometry only its multiples do among the
+positive integral forms (`K_extreme`, `extreme7_unique`). -/
 
 /-- A binary Hermitian form `[[a, b], [b̄, c]]` over the integers of `ℚ(√−7)`, with `a, c ∈ ℤ` and `b = x + yω`,
 `ω = (1 + √−7)/2`. -/
@@ -1403,9 +1413,9 @@ theorem Herm7.unique (S : Herm7) (hn : S.form S = -42) (h7 : ∀ U, 7 ∣ S.form
     exact e.trans (Herm7.descent _ _ le_rfl (by show 0 < -S.c; omega) (e.form_eq.trans hn) (e.dvd h7))
   · exact Herm7.descent _ S le_rfl hc hn h7
 
-/-- **In the ninth universe the selected vector is unique.** Every `n` that `selected7` selects is carried to `K` by
-an isometry of the lattice `v · w − (v · K)(w · K)`: by `selected7`, `n · n = −42` and every product of `n` with the
-lattice is a multiple of `7`, and Hermite's reduction of the Hermitian form `toHerm7 n` does the rest
+/-- **In the ninth universe the selected vector is unique up to isometry.** Every `n` that `selected7` selects is
+carried to `K` by an isometry of the lattice `v · w − (v · K)(w · K)`: by `selected7`, `n · n = −42` and every product
+of `n` with the lattice is a multiple of `7`, and Hermite's reduction of the Hermitian form `toHerm7 n` does the rest
 (`Herm7.unique`). -/
 theorem selected7_unique (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w = 1) (h₁ : mink7 r₁ r₁ = 2)
     (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
@@ -1424,6 +1434,410 @@ theorem selected7_unique (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : min
     rw [← herm7_form, toHerm7_ofHerm7, toHerm7_ofHerm7, hg, herm7_form]
   · show ofHerm7 (g (toHerm7 n)) = K
     rw [hgn, ← toHerm7_K, ofHerm7_toHerm7]
+
+/-! ### The point farthest from the cusp
+
+A positive binary Hermitian form `S = [[a, b], [b̄, c]]`, of determinant `D = ac − |b|² > 0`, is the point
+`(−b/a, √D/a)` of hyperbolic space `ℍ³` (Elstrodt, Grunewald and Mennicke, Math. Ann. 277, 1987, Prop. 1.1), and for
+coprime `u`, `v` its height in the chart of the cusp `u/v` is `√D / S(u, v)`. So the larger the least value `m` of `S`
+on nonzero vectors is against `√D`, the farther the point is from the cusp. Over `ℤ[ω]` every positive integral form
+has `3m² ≤ 7D` (`Herm7.hermite`), by Hermite's descent with the covering radius `√(4/7)` of `ℤ[ω]` on the points of
+`ℚ(√−7)` (`cover7`, `covering7`). `K` attains the bound (`K_extreme`), and up to isometry the integral forms that
+attain it are its multiples (`extreme7_unique`), since equality puts `b/c` on a deep hole (`deep7`). The isometries
+used are the translations, the swap and `diag(1, −1)`, all in `GL(2, ℤ[ω])`.
+
+The constant `√(7/3)` is Perron's (Math. Z. 36, 1933), and for real forms Chan, Icaza and Lauret (Math. Comp. 84,
+2015, Tables 1 and 2) list the extreme forms of `ℚ(√−7)` as two classes under `SL(2, ℤ[ω])`: up to scale, `K` and its
+mirror image under `diag(1, −1)`. Read in `ℍ³` (their Proposition 2.9), these are the two points of `PSL(2, ℤ[ω])\ℍ³`
+farthest from the cusp, and one point of `PGL(2, ℤ[ω])\ℍ³`: the vector that `selected7` selects is, up to that mirror,
+the point of the ninth universe farthest from its cusp. The statements here are about integral forms; the
+correspondence with `ℍ³` and the step to real forms are not formalised. -/
+
+/-- `|x + yω|² = x² + xy + 2y²`. -/
+def nrd7 (x y : ℤ) : ℤ := x ^ 2 + x * y + 2 * y ^ 2
+
+theorem nrd7_nonneg (x y : ℤ) : 0 ≤ nrd7 x y := by
+  simp only [nrd7]; nlinarith [sq_nonneg (2 * x + y), sq_nonneg y]
+
+/-- The determinant `ac − |b|²`; the norm of `S` in the lattice is `−2 det S` (`Herm7.form_self`). -/
+def Herm7.det (S : Herm7) : ℤ := S.a * S.c - nrd7 S.x S.y
+
+/-- The value `a|u|² + Tr(ū b v) + c|v|²` of the Hermitian form `S` at `(u, v)`, with `u = u₁ + u₂ω`, `v = v₁ + v₂ω`,
+`bv = (x v₁ − 2y v₂) + (x v₂ + y v₁ + y v₂)ω` and `Tr(ū w) = 2u₁w₁ + u₁w₂ + u₂w₁ + 4u₂w₂`. -/
+def Herm7.value (S : Herm7) (u₁ u₂ v₁ v₂ : ℤ) : ℤ :=
+  S.a * nrd7 u₁ u₂ +
+    (2 * u₁ * (S.x * v₁ - 2 * S.y * v₂) + u₁ * (S.x * v₂ + S.y * v₁ + S.y * v₂) +
+      u₂ * (S.x * v₁ - 2 * S.y * v₂) + 4 * u₂ * (S.x * v₂ + S.y * v₁ + S.y * v₂)) +
+    S.c * nrd7 v₁ v₂
+
+/-- `S` attains Hermite's bound (`Herm7.hermite`): `3 S(u, v)² ≥ 7 det S` at every nonzero `(u, v)`. For a positive
+`S` its least value on nonzero vectors is then the largest its determinant allows: `S` is absolutely extreme, not
+merely extreme in Voronoi's local sense. For an indefinite or degenerate `S`, `det S ≤ 0`, it holds trivially. -/
+def Herm7.Extreme (S : Herm7) : Prop :=
+  ∀ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) → 7 * S.det ≤ 3 * S.value u₁ u₂ v₁ v₂ ^ 2
+
+/-- Under the translation `[[1, m], [0, 1]]` the value at `(u, v)` is the old value at `(u, m̄u + v)`. -/
+theorem Herm7.value_tr (m₁ m₂ : ℤ) (S : Herm7) (u₁ u₂ v₁ v₂ : ℤ) :
+    (Herm7.tr m₁ m₂ S).value u₁ u₂ v₁ v₂ =
+      S.value u₁ u₂ (v₁ + (m₁ * u₁ + m₂ * u₁ + 2 * m₂ * u₂)) (v₂ + (m₁ * u₂ - m₂ * u₁)) := by
+  simp only [Herm7.value, Herm7.tr, nrd7]; ring
+
+/-- Under the swap the value at `(u, v)` is the old value at `(v, u)`. -/
+theorem Herm7.value_swap (S : Herm7) (u₁ u₂ v₁ v₂ : ℤ) : (Herm7.swap S).value u₁ u₂ v₁ v₂ = S.value v₁ v₂ u₁ u₂ := by
+  simp only [Herm7.value, Herm7.swap, nrd7]; ring
+
+theorem Herm7.det_tr (m₁ m₂ : ℤ) (S : Herm7) : (Herm7.tr m₁ m₂ S).det = S.det := by
+  simp only [Herm7.det, Herm7.tr, nrd7]; ring
+
+theorem Herm7.det_swap (S : Herm7) : (Herm7.swap S).det = S.det := by
+  simp only [Herm7.det, Herm7.swap, nrd7]; ring
+
+/-- `(u, m̄u + v)` is nonzero when `(u, v)` is. -/
+theorem Herm7.ne_zero_tr (m₁ m₂ u₁ u₂ v₁ v₂ : ℤ) (h : u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) :
+    u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ + (m₁ * u₁ + m₂ * u₁ + 2 * m₂ * u₂) ≠ 0 ∨ v₂ + (m₁ * u₂ - m₂ * u₁) ≠ 0 := by
+  by_contra hz
+  simp only [not_or, not_not] at hz
+  obtain ⟨z₁, z₂, z₃, z₄⟩ := hz
+  rw [z₁, z₂] at z₃ z₄
+  simp only [mul_zero, add_zero, sub_zero] at z₃ z₄
+  rcases h with h | h | h | h
+  · exact h z₁
+  · exact h z₂
+  · exact h z₃
+  · exact h z₄
+
+/-- The polytope bound behind the covering radius: `0 ≤ X ≤ c`, `0 ≤ Y` and `X + 7Y ≤ 4c` give
+`7(X² + 7Y²) ≤ 16c²`, since `16c² − 7X² − 49Y²` is
+`4(c − X)(4c − X − 7Y) + 8X(c − X) + 7Y(4c − X − 7Y) + 3X(4c − X − 7Y)`. -/
+theorem cover7_ineq (X Y c : ℤ) (h₁ : 0 ≤ X) (h₂ : X ≤ c) (h₃ : 0 ≤ Y) (h₄ : X + 7 * Y ≤ 4 * c) :
+    7 * (X ^ 2 + 7 * Y ^ 2) ≤ 16 * c ^ 2 := by
+  nlinarith [mul_nonneg (sub_nonneg.2 h₂) (sub_nonneg.2 h₄), mul_nonneg h₁ (sub_nonneg.2 h₂),
+    mul_nonneg h₃ (sub_nonneg.2 h₄), mul_nonneg h₁ (sub_nonneg.2 h₄)]
+
+/-- Equality in `cover7_ineq` holds only at the two corners `(0, 4c/7)` and `(c, 3c/7)`. -/
+theorem cover7_eq (X Y c : ℤ) (hc : 0 < c) (h₁ : 0 ≤ X) (h₂ : X ≤ c) (h₃ : 0 ≤ Y) (h₄ : X + 7 * Y ≤ 4 * c)
+    (h : 16 * c ^ 2 ≤ 7 * (X ^ 2 + 7 * Y ^ 2)) : (X = 0 ∧ 7 * Y = 4 * c) ∨ (X = c ∧ 7 * Y = 3 * c) := by
+  have t₁ := mul_nonneg (sub_nonneg.2 h₂) (sub_nonneg.2 h₄)
+  have t₂ := mul_nonneg h₁ (sub_nonneg.2 h₂)
+  have t₃ := mul_nonneg h₃ (sub_nonneg.2 h₄)
+  have t₄ := mul_nonneg h₁ (sub_nonneg.2 h₄)
+  have key : 16 * c ^ 2 - 7 * (X ^ 2 + 7 * Y ^ 2) =
+      4 * ((c - X) * (4 * c - (X + 7 * Y))) + 8 * (X * (c - X)) + 7 * (Y * (4 * c - (X + 7 * Y))) +
+        3 * (X * (4 * c - (X + 7 * Y))) := by ring
+  have e₁ : (c - X) * (4 * c - (X + 7 * Y)) = 0 := by linarith
+  have e₂ : X * (c - X) = 0 := by linarith
+  have e₄ : X * (4 * c - (X + 7 * Y)) = 0 := by linarith
+  rcases mul_eq_zero.1 e₂ with hX | hX
+  · rcases mul_eq_zero.1 e₁ with h' | h'
+    · omega
+    · exact Or.inl ⟨hX, by omega⟩
+  · rcases mul_eq_zero.1 e₄ with h' | h'
+    · omega
+    · exact Or.inr ⟨by omega, by omega⟩
+
+/-- **Every point of `ℚ(√−7)` is within `√(4/7)` of `ℤ[ω]`**: for `c > 0`, some translate of `b = x + yω` by
+`cℤ[ω]` has `7|b|² ≤ 4c²`. Put `y` in `[0, c)` and `2x + y` in `[−c, c)`; then `b`, `b − cω` or `b + c(1 − ω)` will do,
+by `cover7_ineq` in the coordinates `(2x + y, y)`, where `4|b|² = (2x + y)² + 7y²`. -/
+theorem cover7 (x y c : ℤ) (hc : 0 < c) : ∃ m₁ m₂ : ℤ, 7 * nrd7 (x + m₁ * c) (y + m₂ * c) ≤ 4 * c ^ 2 := by
+  have e1 := Int.emod_nonneg y (by omega : c ≠ 0)
+  have e2 := Int.emod_lt_of_pos y hc
+  have e3 := Int.mul_ediv_add_emod y c
+  obtain ⟨n₁, h₃, h₄⟩ := exists_round (2 * x + (y + -(y / c) * c)) c hc
+  have h₁ : 0 ≤ y + -(y / c) * c := by linarith
+  have h₂ : y + -(y / c) * c < c := by linarith
+  set n₂ := -(y / c)
+  have key : ∀ m₁ m₂ : ℤ, 4 * nrd7 (x + m₁ * c) (y + m₂ * c) =
+      (2 * (x + m₁ * c) + (y + m₂ * c)) ^ 2 + 7 * (y + m₂ * c) ^ 2 := fun _ _ => by simp only [nrd7]; ring
+  rcases le_total 0 (2 * (x + n₁ * c) + (y + n₂ * c)) with hX | hX
+  · rcases le_total (2 * (x + n₁ * c) + (y + n₂ * c) + 7 * (y + n₂ * c)) (4 * c) with hY | hY
+    · refine ⟨n₁, n₂, ?_⟩
+      have := cover7_ineq _ _ c hX (by linarith) h₁ hY
+      nlinarith [key n₁ n₂]
+    · refine ⟨n₁, n₂ - 1, ?_⟩
+      have := cover7_ineq (c - (2 * (x + n₁ * c) + (y + n₂ * c))) (c - (y + n₂ * c)) c (by linarith)
+        (by linarith) (by linarith) (by linarith)
+      nlinarith [key n₁ (n₂ - 1)]
+  · rcases le_total (-(2 * (x + n₁ * c) + (y + n₂ * c)) + 7 * (y + n₂ * c)) (4 * c) with hY | hY
+    · refine ⟨n₁, n₂, ?_⟩
+      have := cover7_ineq (-(2 * (x + n₁ * c) + (y + n₂ * c))) _ c (by linarith) (by linarith) h₁ hY
+      nlinarith [key n₁ n₂]
+    · refine ⟨n₁ + 1, n₂ - 1, ?_⟩
+      have := cover7_ineq (c + (2 * (x + n₁ * c) + (y + n₂ * c))) (c - (y + n₂ * c)) c (by linarith)
+        (by linarith) (by linarith) (by linarith)
+      nlinarith [key (n₁ + 1) (n₂ - 1)]
+
+/-- The deep holes, for `b` reduced as in `cover7`: if no translate of `b` by `cℤ[ω]` has `7|b|² < 4c²`, then
+`c = 7k` and a translate of `b` is `k` times one of the six numbers of norm `28` (`cover7_eq`). -/
+theorem deep7_red (x y c : ℤ) (hc : 0 < c) (h₁ : 0 ≤ y) (h₂ : y < c) (h₃ : -c ≤ 2 * x + y) (h₄ : 2 * x + y < c)
+    (hge : ∀ m₁ m₂ : ℤ, 4 * c ^ 2 ≤ 7 * nrd7 (x + m₁ * c) (y + m₂ * c)) :
+    ∃ k s₁ s₂ m₁ m₂ : ℤ, c = 7 * k ∧ nrd7 s₁ s₂ = 28 ∧ x + m₁ * c = k * s₁ ∧ y + m₂ * c = k * s₂ := by
+  have hg : ∀ m₁ m₂ : ℤ, 16 * c ^ 2 ≤ 7 * ((2 * x + y + (2 * m₁ + m₂) * c) ^ 2 + 7 * (y + m₂ * c) ^ 2) := by
+    intro m₁ m₂
+    have := hge m₁ m₂
+    have e : 4 * nrd7 (x + m₁ * c) (y + m₂ * c) = (2 * x + y + (2 * m₁ + m₂) * c) ^ 2 + 7 * (y + m₂ * c) ^ 2 := by
+      simp only [nrd7]; ring
+    linarith
+  rcases le_total 0 (2 * x + y) with hX | hX
+  · rcases le_total (2 * x + y + 7 * y) (4 * c) with hY | hY
+    · rcases cover7_eq (2 * x + y) y c hc hX h₄.le h₁ hY (by linarith [hg 0 0]) with ⟨e₁, e₂⟩ | ⟨e₁, e₂⟩
+      · exact ⟨c / 7, -2, 4, 0, 0, by omega, by decide, by omega, by omega⟩
+      · exact ⟨c / 7, 2, 3, 0, 0, by omega, by decide, by omega, by omega⟩
+    · rcases cover7_eq (c - (2 * x + y)) (c - y) c hc (by linarith) (by linarith) (by linarith) (by linarith)
+        (by linarith [hg 0 (-1)]) with ⟨e₁, e₂⟩ | ⟨e₁, e₂⟩
+      · exact ⟨c / 7, 2, -4, 0, -1, by omega, by decide, by omega, by omega⟩
+      · exact ⟨c / 7, -2, -3, 0, -1, by omega, by decide, by omega, by omega⟩
+  · rcases le_total (-(2 * x + y) + 7 * y) (4 * c) with hY | hY
+    · rcases cover7_eq (-(2 * x + y)) y c hc (by linarith) (by linarith) h₁ hY (by linarith [hg 0 0]) with
+        ⟨e₁, e₂⟩ | ⟨e₁, e₂⟩
+      · exact ⟨c / 7, -2, 4, 0, 0, by omega, by decide, by omega, by omega⟩
+      · exact ⟨c / 7, -5, 3, 0, 0, by omega, by decide, by omega, by omega⟩
+    · rcases cover7_eq (c + (2 * x + y)) (c - y) c hc (by linarith) (by linarith) (by linarith) (by linarith)
+        (by linarith [hg 1 (-1)]) with ⟨e₁, e₂⟩ | ⟨e₁, e₂⟩
+      · exact ⟨c / 7, 2, -4, 1, -1, by omega, by decide, by omega, by omega⟩
+      · exact ⟨c / 7, 5, -3, 1, -1, by omega, by decide, by omega, by omega⟩
+
+/-- **The deep holes of `ℤ[ω]`.** If no translate of `b = x + yω` by `cℤ[ω]` has `7|b|² < 4c²`, then `c = 7k` and
+some translate of `b` is `k` times one of the six numbers of norm `28`. Over `7` these are the vertices of the
+Voronoi hexagon of `0`, in two classes mod `ℤ[ω]`: `b/c ≡ ±(2 + 3ω)/7`. -/
+theorem deep7 (x y c : ℤ) (hc : 0 < c) (hge : ∀ m₁ m₂ : ℤ, 4 * c ^ 2 ≤ 7 * nrd7 (x + m₁ * c) (y + m₂ * c)) :
+    ∃ k s₁ s₂ m₁ m₂ : ℤ, c = 7 * k ∧ nrd7 s₁ s₂ = 28 ∧ x + m₁ * c = k * s₁ ∧ y + m₂ * c = k * s₂ := by
+  have e1 := Int.emod_nonneg y (by omega : c ≠ 0)
+  have e2 := Int.emod_lt_of_pos y hc
+  have e3 := Int.mul_ediv_add_emod y c
+  obtain ⟨n₁, h₃, h₄⟩ := exists_round (2 * x + (y + -(y / c) * c)) c hc
+  obtain ⟨k, s₁, s₂, m₁, m₂, hk, hs, hx, hy⟩ := deep7_red (x + n₁ * c) (y + -(y / c) * c) c hc (by linarith)
+    (by linarith) (by linarith) (by linarith) (fun m₁ m₂ => by
+      have := hge (n₁ + m₁) (-(y / c) + m₂)
+      have e : x + (n₁ + m₁) * c = x + n₁ * c + m₁ * c := by ring
+      have e' : y + (-(y / c) + m₂) * c = y + -(y / c) * c + m₂ * c := by ring
+      rw [e, e'] at this
+      exact this)
+  exact ⟨k, s₁, s₂, n₁ + m₁, -(y / c) + m₂, hk, hs, by rw [← hx]; ring, by rw [← hy]; ring⟩
+
+/-- **Hermite's bound over `ℤ[ω]`.** A form with `c > 0` and `det S > 0` has a nonzero `(u, v)` with
+`0 < S(u, v)` and `3 S(u, v)² ≤ 7 det S`. Translate `b` by the covering (`cover7`); if then `a < c`, swap and
+descend; otherwise `c² ≤ ac = det S + |b|² ≤ det S + 4c²/7` at `(u, v) = (0, 1)`. -/
+theorem Herm7.hermite (n : ℕ) : ∀ S : Herm7, S.c.toNat ≤ n → 0 < S.c → 0 < S.det →
+    ∃ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) ∧ 0 < S.value u₁ u₂ v₁ v₂ ∧
+      3 * S.value u₁ u₂ v₁ v₂ ^ 2 ≤ 7 * S.det := by
+  induction n with
+  | zero => intro S hn hc; omega
+  | succ n ih =>
+    intro S hn hc hD
+    obtain ⟨m₁, m₂, hm⟩ := cover7 S.x S.y S.c hc
+    have hN := nrd7_nonneg (S.x + m₁ * S.c) (S.y + m₂ * S.c)
+    have hTa : (Herm7.tr m₁ m₂ S).a * S.c = S.det + nrd7 (S.x + m₁ * S.c) (S.y + m₂ * S.c) := by
+      simp only [Herm7.det, Herm7.tr, nrd7]; ring
+    by_cases hlt : (Herm7.tr m₁ m₂ S).a < S.c
+    · have hpos : 0 < (Herm7.tr m₁ m₂ S).a := by
+        by_contra hneg
+        nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hc.le]
+      have hdet : (Herm7.swap (Herm7.tr m₁ m₂ S)).det = S.det := by rw [Herm7.det_swap, Herm7.det_tr]
+      obtain ⟨u₁, u₂, v₁, v₂, hne, hp, hb⟩ := ih (Herm7.swap (Herm7.tr m₁ m₂ S))
+        (by show (Herm7.tr m₁ m₂ S).a.toNat ≤ n; omega) hpos (by rw [hdet]; exact hD)
+      rw [Herm7.value_swap, Herm7.value_tr] at hp hb
+      rw [hdet] at hb
+      exact ⟨v₁, v₂, _, _, Herm7.ne_zero_tr m₁ m₂ v₁ v₂ u₁ u₂ (by tauto), hp, hb⟩
+    · refine ⟨0, 0, 1, 0, by simp, ?_, ?_⟩
+      · simp only [Herm7.value, nrd7]; linarith
+      · have hv : S.value 0 0 1 0 = S.c := by simp only [Herm7.value, nrd7]; ring
+        rw [hv]
+        have hcc : S.c * S.c ≤ (Herm7.tr m₁ m₂ S).a * S.c := mul_le_mul_of_nonneg_right (not_lt.mp hlt) hc.le
+        nlinarith
+
+/-- `4 K(u, v) = 7(2u₁ + u₂ − v₁ − 2v₂)² + (7u₂ + 3v₁ − 2v₂)² + 3(2v₁ + v₂)² + 21v₂²`, so `K`'s least value on
+nonzero vectors is `7`. -/
+theorem Herm7.K_min (u₁ u₂ v₁ v₂ : ℤ) (h : u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) :
+    7 ≤ (⟨7, 7, -5, 3⟩ : Herm7).value u₁ u₂ v₁ v₂ := by
+  have e : 4 * (⟨7, 7, -5, 3⟩ : Herm7).value u₁ u₂ v₁ v₂ =
+      7 * ((2 * u₁ + u₂ - v₁ - 2 * v₂) * (2 * u₁ + u₂ - v₁ - 2 * v₂)) +
+        (7 * u₂ + 3 * v₁ - 2 * v₂) * (7 * u₂ + 3 * v₁ - 2 * v₂) + 3 * ((2 * v₁ + v₂) * (2 * v₁ + v₂)) +
+        21 * (v₂ * v₂) := by
+    simp only [Herm7.value, nrd7]; ring
+  by_contra hlt
+  have h24 : 4 * (⟨7, 7, -5, 3⟩ : Herm7).value u₁ u₂ v₁ v₂ ≤ 24 := by omega
+  have sA := mul_self_nonneg (2 * u₁ + u₂ - v₁ - 2 * v₂)
+  have sB := mul_self_nonneg (7 * u₂ + 3 * v₁ - 2 * v₂)
+  have sC := mul_self_nonneg (2 * v₁ + v₂)
+  have sE := mul_self_nonneg v₂
+  have hv₂ : v₂ * v₂ ≤ 1 := by nlinarith
+  have hv₂a : -1 ≤ v₂ := by nlinarith
+  have hv₂b : v₂ ≤ 1 := by nlinarith
+  have hC : (2 * v₁ + v₂) * (2 * v₁ + v₂) ≤ 8 := by nlinarith
+  have hv₁a : -1 ≤ v₁ := by nlinarith
+  have hv₁b : v₁ ≤ 1 := by nlinarith
+  have hB : (7 * u₂ + 3 * v₁ - 2 * v₂) * (7 * u₂ + 3 * v₁ - 2 * v₂) ≤ 24 := by nlinarith
+  have hu₂a : -1 ≤ u₂ := by nlinarith
+  have hu₂b : u₂ ≤ 1 := by nlinarith
+  have hA : (2 * u₁ + u₂ - v₁ - 2 * v₂) * (2 * u₁ + u₂ - v₁ - 2 * v₂) ≤ 3 := by nlinarith
+  have hu₁a : -2 ≤ u₁ := by nlinarith
+  have hu₁b : u₁ ≤ 2 := by nlinarith
+  interval_cases v₂ <;> interval_cases v₁ <;> interval_cases u₂ <;> interval_cases u₁ <;> omega
+
+/-- **On the points of `ℚ(√−7)`, the covering radius of `ℤ[ω]` is `√(4/7)`**: every `b/c` lies within `√(4/7)` of
+`ℤ[ω]` (`cover7`), and `(−5 + 3ω)/7` is no nearer to any point of it (`Herm7.K_min` at `(m, 1)`:
+`|−5 + 3ω + 7m|² = 7 K(m, 1) − 21`). These points are dense in `ℂ`, so the radius is the same there; that step is not
+formalised. -/
+theorem covering7 : (∀ x y c : ℤ, 0 < c → ∃ m₁ m₂ : ℤ, 7 * nrd7 (x + m₁ * c) (y + m₂ * c) ≤ 4 * c ^ 2) ∧
+    ∀ m₁ m₂ : ℤ, 28 ≤ nrd7 (-5 + 7 * m₁) (3 + 7 * m₂) := by
+  refine ⟨fun x y c hc => cover7 x y c hc, fun m₁ m₂ => ?_⟩
+  have := Herm7.K_min m₁ m₂ 1 0 (by simp)
+  have e : nrd7 (-5 + 7 * m₁) (3 + 7 * m₂) = 7 * (⟨7, 7, -5, 3⟩ : Herm7).value m₁ m₂ 1 0 - 21 := by
+    simp only [nrd7, Herm7.value]; ring
+  linarith
+
+/-- **`K` attains Hermite's bound.** Every form with `a > 0` and `det S > 0` has a nonzero vector with
+`3 S(u, v)² ≤ 7 det S` (`Herm7.hermite`), and `K`, of determinant `21`, has least value `7` (`Herm7.K_min`), with
+`3 · 7² = 7 · 21`. A positive form of determinant `D` is a point of the upper half-space, at height `√D/S(u, v)` in
+the chart of the cusp `u/v` for coprime `u`, `v` (not formalised here); so among the points of integral forms, `K`'s
+is as far from the cusp as any. -/
+theorem K_extreme : (toHerm7 K).det = 21 ∧
+    (∀ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) → 7 ≤ (toHerm7 K).value u₁ u₂ v₁ v₂) ∧
+    ∀ S : Herm7, 0 < S.a → 0 < S.det →
+      ∃ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) ∧ 0 < S.value u₁ u₂ v₁ v₂ ∧
+        3 * S.value u₁ u₂ v₁ v₂ ^ 2 ≤ 7 * S.det := by
+  refine ⟨by rw [toHerm7_K]; decide, fun u₁ u₂ v₁ v₂ h => ?_, fun S ha hD => ?_⟩
+  · rw [toHerm7_K]; exact Herm7.K_min u₁ u₂ v₁ v₂ h
+  · have hN := nrd7_nonneg S.x S.y
+    have hd : S.det = S.a * S.c - nrd7 S.x S.y := rfl
+    have hc : 0 < S.c := by
+      by_contra hneg
+      nlinarith [mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp hneg)]
+    exact Herm7.hermite _ S le_rfl hc hD
+
+/-- The six forms `[[7k, kb], [k b̄, 7k]]` with `|b|² = 28` are `k K` up to sign, swap and translation, as in
+`Herm7.six`. -/
+theorem Herm7.six_smul (k x y : ℤ) (h : nrd7 x y = 28) :
+    (⟨7 * k, 7 * k, k * x, k * y⟩ : Herm7).Isometric ⟨7 * k, 7 * k, -5 * k, 3 * k⟩ := by
+  have mv : ∀ {S T T' : Herm7}, S.Isometric T → T = T' → S.Isometric T' := fun h e => e ▸ h
+  have i₀ : (⟨7 * k, 7 * k, k * -5, k * 3⟩ : Herm7).Isometric ⟨7 * k, 7 * k, -5 * k, 3 * k⟩ :=
+    mv (Herm7.Isometric.refl _) (Herm7.ext rfl rfl (mul_comm _ _) (mul_comm _ _))
+  have i₁ : (⟨7 * k, 7 * k, k * -5, k * 3⟩ : Herm7).Isometric ⟨7 * k, 7 * k, k * 5, k * -3⟩ :=
+    mv (Herm7.isometric_sign _) (by ext <;> simp only [Herm7.sign] <;> ring)
+  have i₂ : (⟨7 * k, 7 * k, k * -5, k * 3⟩ : Herm7).Isometric ⟨7 * k, 7 * k, k * -2, k * -3⟩ :=
+    mv (Herm7.isometric_swap _) (by ext <;> simp only [Herm7.swap] <;> ring)
+  have i₃ : (⟨7 * k, 7 * k, k * -2, k * -3⟩ : Herm7).Isometric ⟨7 * k, 7 * k, k * 2, k * 3⟩ :=
+    mv (Herm7.isometric_sign _) (by ext <;> simp only [Herm7.sign] <;> ring)
+  have i₄ : (⟨7 * k, 7 * k, k * 5, k * -3⟩ : Herm7).Isometric ⟨7 * k, 7 * k, k * -2, k * 4⟩ :=
+    mv (Herm7.isometric_tr (-1) 1 _) (by ext <;> simp only [Herm7.tr] <;> ring)
+  have i₅ : (⟨7 * k, 7 * k, k * -2, k * 4⟩ : Herm7).Isometric ⟨7 * k, 7 * k, k * 2, k * -4⟩ :=
+    mv (Herm7.isometric_sign _) (by ext <;> simp only [Herm7.sign] <;> ring)
+  have h' : x * x + x * y + 2 * (y * y) = 28 := by rw [← h]; simp only [nrd7]; ring
+  have hy1 : -4 ≤ y := by nlinarith [mul_self_nonneg (2 * x + y)]
+  have hy2 : y ≤ 4 := by nlinarith [mul_self_nonneg (2 * x + y)]
+  have hx1 : -10 ≤ 2 * x + y := by nlinarith [mul_self_nonneg y]
+  have hx2 : 2 * x + y ≤ 10 := by nlinarith [mul_self_nonneg y]
+  have hx3 : -7 ≤ x := by omega
+  have hx4 : x ≤ 7 := by omega
+  clear h
+  interval_cases y <;> interval_cases x <;> first
+    | omega
+    | exact i₀
+    | exact i₁.symm.trans i₀
+    | exact i₂.symm.trans i₀
+    | exact (i₂.trans i₃).symm.trans i₀
+    | exact (i₁.trans i₄).symm.trans i₀
+    | exact ((i₁.trans i₄).trans i₅).symm.trans i₀
+
+/-- **Descent for the extreme forms.** Translate `b` by the covering (`cover7`); if then `a < c`, swap and descend.
+Otherwise `c` is a value, so `7 det S ≤ 3c²`, while `c² ≤ ac = det S + |b|² ≤ det S + 4c²/7`: so `a = c`,
+`7|b|² = 4c²`, and since every translate gives another value `a'` with `a' ≥ c`, no translate of `b` is shorter.
+Then `b/c` is a deep hole (`deep7`), and the form is `k K` up to translation, sign and swap (`Herm7.six_smul`). -/
+theorem Herm7.extreme_descent (n : ℕ) : ∀ S : Herm7, S.c.toNat ≤ n → 0 < S.c → S.Extreme → 0 < S.det →
+    ∃ k : ℤ, 0 < k ∧ S.Isometric ⟨7 * k, 7 * k, -5 * k, 3 * k⟩ := by
+  induction n with
+  | zero => intro S hn hc; omega
+  | succ n ih =>
+    intro S hn hc hext hD
+    obtain ⟨m₁, m₂, hm⟩ := cover7 S.x S.y S.c hc
+    have hN := nrd7_nonneg (S.x + m₁ * S.c) (S.y + m₂ * S.c)
+    have hTa : (Herm7.tr m₁ m₂ S).a * S.c = S.det + nrd7 (S.x + m₁ * S.c) (S.y + m₂ * S.c) := by
+      simp only [Herm7.det, Herm7.tr, nrd7]; ring
+    have hextT : ∀ u₁ u₂ v₁ v₂ : ℤ, (u₁ ≠ 0 ∨ u₂ ≠ 0 ∨ v₁ ≠ 0 ∨ v₂ ≠ 0) →
+        7 * S.det ≤ 3 * (Herm7.tr m₁ m₂ S).value u₁ u₂ v₁ v₂ ^ 2 := fun u₁ u₂ v₁ v₂ hne => by
+      rw [Herm7.value_tr]; exact hext _ _ _ _ (Herm7.ne_zero_tr m₁ m₂ u₁ u₂ v₁ v₂ hne)
+    by_cases hlt : (Herm7.tr m₁ m₂ S).a < S.c
+    · have hpos : 0 < (Herm7.tr m₁ m₂ S).a := by
+        by_contra hneg
+        nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hc.le]
+      have hdet : (Herm7.swap (Herm7.tr m₁ m₂ S)).det = S.det := by rw [Herm7.det_swap, Herm7.det_tr]
+      obtain ⟨k, hk, hiso⟩ := ih (Herm7.swap (Herm7.tr m₁ m₂ S))
+        (by show (Herm7.tr m₁ m₂ S).a.toNat ≤ n; omega) hpos
+        (fun u₁ u₂ v₁ v₂ hne => by rw [hdet, Herm7.value_swap]; exact hextT _ _ _ _ (by tauto))
+        (by rw [hdet]; exact hD)
+      exact ⟨k, hk, ((Herm7.isometric_tr m₁ m₂ S).trans (Herm7.isometric_swap _)).trans hiso⟩
+    · have hge : S.c ≤ (Herm7.tr m₁ m₂ S).a := not_lt.mp hlt
+      have hcv : 7 * S.det ≤ 3 * S.c ^ 2 := by
+        have := hextT 0 0 1 0 (by simp)
+        have e : (Herm7.tr m₁ m₂ S).value 0 0 1 0 = S.c := by simp only [Herm7.value, Herm7.tr, nrd7]; ring
+        rwa [e] at this
+      have hcc : S.c * S.c ≤ (Herm7.tr m₁ m₂ S).a * S.c := mul_le_mul_of_nonneg_right hge hc.le
+      have h3 : 7 * S.det = 3 * S.c ^ 2 := by nlinarith
+      have hmin : ∀ j₁ j₂ : ℤ, 4 * S.c ^ 2 ≤
+          7 * nrd7 (S.x + m₁ * S.c + j₁ * S.c) (S.y + m₂ * S.c + j₂ * S.c) := by
+        intro j₁ j₂
+        have hv := hextT 1 0 (j₁ + j₂) (-j₂) (Or.inl one_ne_zero)
+        have e : (Herm7.tr m₁ m₂ S).value 1 0 (j₁ + j₂) (-j₂) = (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a := by
+          simp only [Herm7.value, Herm7.tr, nrd7]; ring
+        have hdet' : (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a * S.c =
+            S.det + nrd7 (S.x + m₁ * S.c + j₁ * S.c) (S.y + m₂ * S.c + j₂ * S.c) := by
+          simp only [Herm7.det, Herm7.tr, nrd7]; ring
+        rw [e] at hv
+        have hN' := nrd7_nonneg (S.x + m₁ * S.c + j₁ * S.c) (S.y + m₂ * S.c + j₂ * S.c)
+        have ha' : 0 < (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a := by
+          by_contra hneg
+          nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hc.le]
+        have hca : S.c ≤ (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a := by
+          by_contra hlt'
+          have h' := not_le.mp hlt'
+          nlinarith [mul_lt_mul'' h' h' ha'.le ha'.le]
+        nlinarith [mul_le_mul_of_nonneg_right hca hc.le]
+      obtain ⟨k, s₁, s₂, j₁, j₂, hk, hs, hx, hy⟩ := deep7 _ _ S.c hc hmin
+      have hkpos : 0 < k := by omega
+      have hT' : Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S) = ⟨7 * k, 7 * k, k * s₁, k * s₂⟩ := by
+        have hdet' : (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a * S.c = S.det + nrd7 (k * s₁) (k * s₂) := by
+          rw [← hx, ← hy]; simp only [Herm7.det, Herm7.tr, nrd7]; ring
+        have hks : nrd7 (k * s₁) (k * s₂) = 28 * k ^ 2 := by
+          rw [← hs]; simp only [nrd7]; ring
+        rw [hks, hk] at hdet'
+        rw [hk] at h3
+        have e0 : ((Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a - 7 * k) * (7 * k) = 0 := by linarith
+        have ea : (Herm7.tr j₁ j₂ (Herm7.tr m₁ m₂ S)).a = 7 * k := by
+          rcases mul_eq_zero.1 e0 with h | h
+          · linarith
+          · omega
+        ext
+        · exact ea
+        · exact hk
+        · exact hx
+        · exact hy
+      have i := (Herm7.isometric_tr m₁ m₂ S).trans (Herm7.isometric_tr j₁ j₂ (Herm7.tr m₁ m₂ S))
+      rw [hT'] at i
+      exact ⟨k, hkpos, i.trans (Herm7.six_smul k s₁ s₂ hs)⟩
+
+/-- **Up to isometry, the positive forms attaining Hermite's bound are the multiples of `K`.** The forms `k K`,
+`k > 0`, attain it (`Herm7.K_min`), and every form with `a > 0` and `det S > 0` that attains it is isometric to one
+of them (`Herm7.extreme_descent`), by translations, the swap and `diag(1, −1)`. Read in hyperbolic space (not
+formalised), among the points of integral forms only `K`'s and its mirror image's are farthest from the cusp. -/
+theorem extreme7_unique : (∀ k : ℤ, 0 < k → (⟨7 * k, 7 * k, -5 * k, 3 * k⟩ : Herm7).Extreme) ∧
+    ∀ S : Herm7, 0 < S.a → 0 < S.det → S.Extreme → ∃ k : ℤ, 0 < k ∧ S.Isometric ⟨7 * k, 7 * k, -5 * k, 3 * k⟩ := by
+  refine ⟨fun k hk u₁ u₂ v₁ v₂ h => ?_, fun S ha hD hext => ?_⟩
+  · have e₁ : (⟨7 * k, 7 * k, -5 * k, 3 * k⟩ : Herm7).det = 21 * k ^ 2 := by simp only [Herm7.det, nrd7]; ring
+    have e₂ : (⟨7 * k, 7 * k, -5 * k, 3 * k⟩ : Herm7).value u₁ u₂ v₁ v₂ =
+        k * (⟨7, 7, -5, 3⟩ : Herm7).value u₁ u₂ v₁ v₂ := by
+      simp only [Herm7.value, nrd7]; ring
+    rw [e₁, e₂]
+    have h7 := Herm7.K_min u₁ u₂ v₁ v₂ h
+    have h49 : 49 ≤ (⟨7, 7, -5, 3⟩ : Herm7).value u₁ u₂ v₁ v₂ ^ 2 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left h49 (sq_nonneg k)]
+  · have hN := nrd7_nonneg S.x S.y
+    have hd : S.det = S.a * S.c - nrd7 S.x S.y := rfl
+    have hc : 0 < S.c := by
+      by_contra hneg
+      nlinarith [mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp hneg)]
+    exact Herm7.extreme_descent _ S le_rfl hc hext hD
+
+/-! ### The weak angle -/
 
 /-- **No integral charge lattice gives the weak angle from its levels.** Give the weights of `S(U(2) × U(3))` an
 invariant form `|colour|² + |isospin|² − γY²` with roots of norm `2`. The weight of `Q` has `|colour|² = 2/3`,
