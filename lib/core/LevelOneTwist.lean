@@ -40,6 +40,10 @@ on that of `−i`, of dimension `d − n`, so it pairs the two and has rank at m
 multiple of `8` when an odd prime divides `N` (`eight_dvd_jordanTwo`), and `J₂(2^e) = 3 · 4^(e − 1)`
 (`jordanTwo_prime_pow`); so for `N ≥ 3`, `J₂(N)/4` is odd exactly when `N = 4` (`odd_jordanTwo_div_four_iff`), and it is
 `2`, `3` and `6` for `N = 3, 4, 5` (`jordanTwo_div_four_three_four_five`).
+The half-turn `S` and `Y` of `commutator_eq_neg_one` are also a quaternion pair, `S² = Y² = −1` and `SY = −YS`
+(`quaternion_pair_of_sq_add_sq`); modulo `4` there is no quaternion pair (`no_quaternion_pair_zmod_four`), so there is
+none over `ℚ(√−7)` (`no_quaternion_pair_seven`), and of the nine rings exactly that one has none (`quaternion_pairs`):
+there `PSL(2, O)` has no Klein four-group and no tetrahedral group.
 
 Why it is here. A Bianchi universe of level one is `PSL(2, O)\ℍ³`, and a spinor field on it is a field on `ℍ³` that
 transforms under the preimage `SL(2, O)` of the group. The element `−1` of `SL(2, O)` moves no point but acts as `−1`
@@ -878,5 +882,76 @@ theorem jordanTwo_div_four_three_four_five :
     norm_num
   · rw [show jordanTwo 5 = jordanTwo (5 ^ 1) by norm_num, jordanTwo_prime_pow Nat.prime_five one_ne_zero]
     norm_num
+
+/-! ### Quaternion pairs: a Klein four-group in eight universes, none in the ninth
+
+A Klein four-group of `PSL(2, O)` lifts to two matrices `A` and `B` of `SL(2, O)` with `A² = B² = −1` and
+`AB = −BA`, a quaternion pair: an involution of `PSL(2, ℂ)` lifts to a square root of `−1`, and two such lifts that
+commuted would make `(AB)² = 1`, so `AB = ±1`. Every tetrahedral group `A₄` contains a Klein four-group. Where `−1`
+is a sum of two squares, the matrices `S` and `Y` of `commutator_eq_neg_one` are a quaternion pair; modulo `4` there
+is none, so over `ℚ(√−7)` `PSL(2, O)` has no Klein four-group and no tetrahedral group. -/
+
+/-- **Modulo `4`, the corner entries already fail.** For `A = [[a, b], [c, ·]]` and `B = [[e, f], [g, ·]]` over
+`ℤ/4`, the corner entries of `A² = −1`, `B² = −1` and `AB + BA = 0` cannot hold together. -/
+theorem no_quaternion_pair_zmod_four_entries : ∀ a b c e f g : ZMod 4,
+    a * a + b * c = -1 → e * e + f * g = -1 → a * e + b * g + (e * a + f * c) = 0 → False := by
+  decide
+
+/-- **No quaternion pair modulo `4`.** There are no `2 × 2` matrices `A` and `B` over `ℤ/4` with `A² = B² = −1` and
+`AB = −BA`. -/
+theorem no_quaternion_pair_zmod_four (A B : Matrix (Fin 2) (Fin 2) (ZMod 4)) (hA : A * A = -1)
+    (hB : B * B = -1) : A * B ≠ -(B * A) := by
+  intro hAB
+  have hA0 := congrFun (congrFun hA 0) 0
+  have hB0 := congrFun (congrFun hB 0) 0
+  have hAB0 := congrFun (congrFun hAB 0) 0
+  simp [mul_apply, Fin.sum_univ_two] at hA0 hB0 hAB0
+  exact no_quaternion_pair_zmod_four_entries (A 0 0) (A 0 1) (A 1 0) (B 0 0) (B 0 1) (B 1 0)
+    (by linear_combination hA0) (by linear_combination hB0) (by linear_combination hAB0)
+
+/-- **No quaternion pair through `ℤ/4`.** If a commutative ring `R` maps to `ℤ/4`, there are no `2 × 2` matrices `A`
+and `B` over `R` with `A² = B² = −1` and `AB = −BA`. -/
+theorem no_quaternion_pair_of_ringHom {R : Type*} [CommRing R] (φ : R →+* ZMod 4)
+    (A B : Matrix (Fin 2) (Fin 2) R) (hA : A * A = -1) (hB : B * B = -1) : A * B ≠ -(B * A) := by
+  intro hAB
+  refine no_quaternion_pair_zmod_four (φ.mapMatrix A) (φ.mapMatrix B) ?_ ?_ ?_
+  · rw [← map_mul, hA, map_neg, map_one]
+  · rw [← map_mul, hB, map_neg, map_one]
+  · rw [← map_mul, ← map_mul, ← map_neg, hAB]
+
+/-- **The ninth field has no quaternion pair.** Over the ring of integers `ℤ[ω]`, `ω² = ω − 2`, of `ℚ(√−7)`, there
+are no `2 × 2` matrices `A` and `B` with `A² = B² = −1` and `AB = −BA`: reduce by `ω ↦ 2`. -/
+theorem no_quaternion_pair_seven (A B : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) (hA : A * A = -1)
+    (hB : B * B = -1) : A * B ≠ -(B * A) :=
+  no_quaternion_pair_of_ringHom toZModFour.toRingHom A B hA hB
+
+/-- **A quaternion pair from two squares.** If `a² + b² = −1` in `R`, then `S = [[0, −1], [1, 0]]` and
+`Y = [[a, b], [b, −a]]` satisfy `S² = Y² = −1` and `SY = −YS`. -/
+theorem quaternion_pair_of_sq_add_sq {R : Type*} [CommRing R] (a b : R) (h : a ^ 2 + b ^ 2 = -1) :
+    ∃ A B : Matrix (Fin 2) (Fin 2) R, A * A = -1 ∧ B * B = -1 ∧ A * B = -(B * A) := by
+  refine ⟨!![0, -1; 1, 0], !![a, b; b, -a], ?_, ?_, ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp
+  · rw [mul_fin_two]; ext i j; fin_cases i <;> fin_cases j <;> simp <;> first | ring1 | linear_combination h
+  · rw [mul_fin_two, mul_fin_two]; ext i j; fin_cases i <;> fin_cases j <;> simp
+
+/-- A quaternion pair over `R`: `2 × 2` matrices `A` and `B` with `A² = B² = −1` and `AB = −BA`. -/
+def HasQuaternionPair (R : Type*) [CommRing R] : Prop :=
+  ∃ A B : Matrix (Fin 2) (Fin 2) R, A * A = -1 ∧ B * B = -1 ∧ A * B = -(B * A)
+
+/-- **Exactly one of the nine has no quaternion pair.** Over the rings of integers of `ℚ(√−d)`,
+`d = 1, 2, 3, 11, 19, 43, 67, 163`, there is a quaternion pair, and over that of `ℚ(√−7)` there is none. -/
+theorem quaternion_pairs :
+    (HasQuaternionPair (QuadraticAlgebra ℤ (-1) 0) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-2) 0) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-1) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-3) 1) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-5) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-11) 1) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-17) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-41) 1)) ∧
+    ¬ HasQuaternionPair (QuadraticAlgebra ℤ (-2) 1) := by
+  obtain ⟨h₁, h₂, h₃, h₁₁, h₁₉, h₄₃, h₆₇, h₁₆₃⟩ := neg_one_sq_add_sq
+  refine ⟨⟨quaternion_pair_of_sq_add_sq _ _ h₁, quaternion_pair_of_sq_add_sq _ _ h₂,
+    quaternion_pair_of_sq_add_sq _ _ h₃, quaternion_pair_of_sq_add_sq _ _ h₁₁,
+    quaternion_pair_of_sq_add_sq _ _ h₁₉, quaternion_pair_of_sq_add_sq _ _ h₄₃,
+    quaternion_pair_of_sq_add_sq _ _ h₆₇, quaternion_pair_of_sq_add_sq _ _ h₁₆₃⟩, ?_⟩
+  rintro ⟨A, B, hA, hB, hAB⟩
+  exact no_quaternion_pair_seven A B hA hB hAB
 
 end LevelOneTwist

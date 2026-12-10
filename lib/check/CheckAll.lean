@@ -2365,6 +2365,12 @@ of class number one. -/
 #print axioms LevelOneTwist.eight_dvd_jordanTwo
 #print axioms LevelOneTwist.odd_jordanTwo_div_four_iff
 #print axioms LevelOneTwist.jordanTwo_div_four_three_four_five
+#print axioms LevelOneTwist.no_quaternion_pair_zmod_four_entries
+#print axioms LevelOneTwist.no_quaternion_pair_zmod_four
+#print axioms LevelOneTwist.no_quaternion_pair_of_ringHom
+#print axioms LevelOneTwist.no_quaternion_pair_seven
+#print axioms LevelOneTwist.quaternion_pair_of_sq_add_sq
+#print axioms LevelOneTwist.quaternion_pairs
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq

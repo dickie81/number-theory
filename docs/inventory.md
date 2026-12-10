@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2859 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2865 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 324 | 1571 |
+| `lib/core` | 324 | 1577 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1316,6 +1316,12 @@ note of `formalisations/` that names it, if one does.
 - `LevelOneTwist.eight_dvd_jordanTwo`: An odd prime factor makes `J₂` a multiple of `8` ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.odd_jordanTwo_div_four_iff`: Half the cusps of `Γ(N)` is odd only for `N = 4` ([note](../formalisations/level-one-twist.md))
 - `LevelOneTwist.jordanTwo_div_four_three_four_five`: Half the cusps of `Γ(3)`, `Γ(4)` and `Γ(5)` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.no_quaternion_pair_zmod_four_entries`: Modulo `4`, the corner entries already fail ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.no_quaternion_pair_zmod_four`: No quaternion pair modulo `4` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.no_quaternion_pair_of_ringHom`: No quaternion pair through `ℤ/4` ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.no_quaternion_pair_seven`: The ninth field has no quaternion pair ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.quaternion_pair_of_sq_add_sq`: A quaternion pair from two squares ([note](../formalisations/level-one-twist.md))
+- `LevelOneTwist.quaternion_pairs`: Exactly one of the nine has no quaternion pair ([note](../formalisations/level-one-twist.md))
 
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 

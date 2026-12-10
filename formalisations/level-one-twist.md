@@ -216,6 +216,31 @@ theorem odd_jordanTwo_div_four_iff {N : ℕ} (hN : 3 ≤ N) : Odd (jordanTwo N /
 
 theorem jordanTwo_div_four_three_four_five :
     jordanTwo 3 / 4 = 2 ∧ jordanTwo 4 / 4 = 3 ∧ jordanTwo 5 / 4 = 6
+
+theorem no_quaternion_pair_zmod_four_entries : ∀ a b c e f g : ZMod 4,
+    a * a + b * c = -1 → e * e + f * g = -1 → a * e + b * g + (e * a + f * c) = 0 → False
+
+theorem no_quaternion_pair_zmod_four (A B : Matrix (Fin 2) (Fin 2) (ZMod 4)) (hA : A * A = -1)
+    (hB : B * B = -1) : A * B ≠ -(B * A)
+
+theorem no_quaternion_pair_of_ringHom {R : Type*} [CommRing R] (φ : R →+* ZMod 4)
+    (A B : Matrix (Fin 2) (Fin 2) R) (hA : A * A = -1) (hB : B * B = -1) : A * B ≠ -(B * A)
+
+theorem no_quaternion_pair_seven (A B : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) (hA : A * A = -1)
+    (hB : B * B = -1) : A * B ≠ -(B * A)
+
+theorem quaternion_pair_of_sq_add_sq {R : Type*} [CommRing R] (a b : R) (h : a ^ 2 + b ^ 2 = -1) :
+    ∃ A B : Matrix (Fin 2) (Fin 2) R, A * A = -1 ∧ B * B = -1 ∧ A * B = -(B * A)
+
+def HasQuaternionPair (R : Type*) [CommRing R] : Prop :=
+  ∃ A B : Matrix (Fin 2) (Fin 2) R, A * A = -1 ∧ B * B = -1 ∧ A * B = -(B * A)
+
+theorem quaternion_pairs :
+    (HasQuaternionPair (QuadraticAlgebra ℤ (-1) 0) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-2) 0) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-1) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-3) 1) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-5) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-11) 1) ∧
+      HasQuaternionPair (QuadraticAlgebra ℤ (-17) 1) ∧ HasQuaternionPair (QuadraticAlgebra ℤ (-41) 1)) ∧
+    ¬ HasQuaternionPair (QuadraticAlgebra ℤ (-2) 1)
 ```
 
 In words. In `SL(2, R)`, for any commutative ring `R`, if `a² + b² = −1` then `−1` is the commutator of the half-turn
@@ -295,6 +320,17 @@ Half the cusps of `Γ(N)`. Jordan's totient `J₂(N) = N² ∏_{p ∣ N} (1 − 
 odd prime `p` has `8 ∣ p² − 1`, so if one divides `N` then `8 ∣ J₂(N)` (`eight_dvd_jordanTwo`); otherwise `N = 2^e`
 and `J₂(N)/4 = 3 · 4^(e − 2)` for `e ≥ 2`. So for `N ≥ 3`, `J₂(N)/4` is odd exactly when `N = 4`
 (`odd_jordanTwo_div_four_iff`), and it is `2`, `3` and `6` for `N = 3, 4, 5` (`jordanTwo_div_four_three_four_five`).
+
+Quaternion pairs. Two `2 × 2` matrices `A` and `B` with `A² = B² = −1` and `AB = −BA` are a quaternion pair. Where
+`a² + b² = −1`, the half-turn `S` and `Y = [[a, b], [b, −a]]` of `commutator_eq_neg_one` are one
+(`quaternion_pair_of_sq_add_sq`). Modulo `4` there is none: the corner entries of `A² = −1`, `B² = −1` and
+`AB + BA = 0` already have no common solution, checked on all `4⁶` cases (`no_quaternion_pair_zmod_four_entries`,
+`no_quaternion_pair_zmod_four`). So there is none over a ring that maps to `ℤ/4` (`no_quaternion_pair_of_ringHom`), in
+particular over the ring of integers of `ℚ(√−7)` (`no_quaternion_pair_seven`), and of the nine rings exactly that one
+has none (`quaternion_pairs`). A Klein four-group of `PSL(2, O)` lifts to a quaternion pair in `SL(2, O)`, since an
+involution of `PSL(2, ℂ)` lifts to a square root of `−1` and two commuting lifts would give `(AB)² = 1`; and every
+tetrahedral group `A₄` contains a Klein four-group. So over `ℚ(√−7)` the group `PSL(2, O)` has neither, while in the
+other eight the images of `S` and `Y` generate a Klein four-group.
 
 The theorems depend on `propext`, `Classical.choice` and `Quot.sound` only (`lib/check/CheckAll.lean`).
 
