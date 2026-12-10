@@ -47,9 +47,33 @@
 #   7. The selection in every rank: in Z^{k,1}, k <= 9, a point with k independent roots orthogonal to it is, up to the
 #      group, a vertex of Vinberg's chamber, and the one with odd coordinates is K_k: the selection picks E_k for
 #      k = 3 .. 8 and nothing for k = 1, 2, 9 (a scan of the chamber, t <= 11, agrees). Rank 4 is the least.
+#   8. The gap, the least dimension h + hbar of an operator v != 0, of either spin. At every point some operator has
+#      dimension at most 2/3: in the chamber N = t^2 - x^2 - y^2 - z^2 >= 2(xy + yz + zx) >= 6 z^2, so e3 has dimension
+#      1/2 + z^2 / N <= 2/3, with equality only at K. At K none is lower: 6 (h + hbar) = 3 v . v + (v . K)^2 is
+#      positive, even (K is characteristic) and a square mod 3, so at least 4. The 18 operators of dimension 2/3 carry
+#      the charges of Q, twelve of spin 1/2, and of d^c, six of spin 0, with their conjugates. So, up to the group, K is
+#      the one point of largest gap, with no condition of characteristic or of currents (Lean: ChargeLattice.max_gap,
+#      at the rational points). This is not new: it is the rank-4 case of Bavard's theorem on the densest orthogonal
+#      Lorentzian lattices, and the proof follows his. In Z^{k,1} the bound is 1/2 + 1/(9 - k), attained at K_k for
+#      k = 3 .. 7, where the lightest operators are plus or minus the lines of the del Pezzo surface (with the three
+#      conic classes at k = 3, and the roots of E7 and K_7 at k = 7, where twice the dimension is the norm of E8), and
+#      not for k = 8, where K_8 itself has dimension 1/2. At K three times twice the dimension is A2 (x) A2, as at the
+#      SU(3)_1 point of the c = 2 Narain theories, the point of largest gap there: the dimensions agree with their
+#      multiplicities, and only the spins differ. The extremum needs the operators of half-integer spin: over the even
+#      sublattice (the bosonic operators, and the Picard universe's own lattice) the largest gap is 1, at (1; 0, 0, 0),
+#      where twice the dimension is the norm of D4, and K has 2/3. In the lattice of Hermitian forms of Q(sqrt -7), K's
+#      gap is 1, the dimension of its own currents, and K is a local minimum of the gap there; the point (10; 3, 4, 2)
+#      has gap 513/512. So the largest gap characterises K in Z^{3,1}, but not in the even sublattice or in the lattice
+#      of Q(sqrt -7).
 # Known: Friedman and Morgan (arXiv:math/0009155, 2000, sections 1-2) have the series, its k = 4 double cover included;
 # Iqbal, Neitzke and Vafa (arXiv:hep-th/0111068, section 3.2) count the rational curve classes on dP6 by degree (compare the
 # end of section 5 of the output).
+# Bavard (Comment. Math. Helv. 82 (2007) 39-60, Theorem 1 and Table 1, sections 1.3 and 1.5) has the largest gap of
+# section 8 for Z^{k,1}, k <= 11, its maximum at K_k for k = 3 .. 7, and the proof above but for the step mod 3 (he
+# works through v . v = -1, 0, 1); Bavard (arXiv:1411.2142,
+# 2014, section 4.7) has the lattice at K as the maximum for the c = 2 Narain type too, which Chu and Jung
+# (arXiv:2610.22633, 2026, Theorem 1) prove for the Narain gap. The del Pezzo reading of the lightest operators was not
+# found in the literature.
 # The Standard Model readings are, as far as the reviewers found, new.
 # What this is: an exact dictionary between three readings of one lattice. What it is not: a derivation of anything.
 #   python3 enhanced_symmetry.py
@@ -485,5 +509,134 @@ def selection_series(T=11):
     print("   currents are su(3) + su(2).")
 
 
+# ---- 8. the gap -------------------------------------------------------------------------------------------------------
+def chamber_points(k, T):
+    """The primitive timelike integer points of Vinberg's chamber of Z^{k,1}, x1 >= .. >= xk >= 0, t >= x1 + x2 + x3, t <= T."""
+    def desc(m, top):
+        if m == 0: yield (); return
+        for a in range(top, -1, -1):
+            for rest in desc(m - 1, a): yield (a,) + rest
+    return [(t,) + x for t in range(1, T + 1) for x in desc(k, t) if sum(x[:3]) <= t
+            and t * t > sum(a * a for a in x) and math.gcd(t, *x) == 1]
+
+
+def lorentz_gap(G, n, R):
+    """Twice the least dimension, M(v) = v . v + 2 (v . n)^2 / N with N = -n . n, over the integer v != 0, for the
+    Lorentzian Gram matrix G, exactly, with the values of M up to R and how often each occurs. Every v with M(v) <= R
+    lies in the box v_i^2 <= R (M^-1)_ii, by Cauchy-Schwarz, and M^-1 = G^-1 M G^-1 since M G^-1 M = G."""
+    Gs, ns = sp.Matrix(G), sp.Matrix(n); N = -(ns.T * Gs * ns)[0]; assert N > 0
+    Ms = Gs + 2 * (Gs * ns) * (Gs * ns).T / N; Mi = Gs.inv() * Ms * Gs.inv()
+    M = [[F(int(sp.numer(Ms[i, j])), int(sp.denom(Ms[i, j]))) for j in range(4)] for i in range(4)]
+    box = [int(sp.floor(sp.sqrt(R * Mi[i, i]))) for i in range(4)]
+    shells = {}
+    for v in itertools.product(*[range(-b, b + 1) for b in box]):
+        if any(v):
+            m = sum(M[i][j] * v[i] * v[j] for i in range(4) for j in range(4))
+            if m <= R: shells.setdefault(m, []).append(v)
+    return dict(sorted(shells.items()))
+
+
+def gap(T=40, Tk=7):
+    """Section 8: the gap at n, the least dimension h + hbar = v . v / 2 + (v . n)^2 / N of an operator v != 0."""
+    print("8. the gap: the least dimension h + hbar = v . v / 2 + (v . n)^2 / N of an operator v != 0 at the point n")
+    dim = lambda v, n: sum(weights(v, n))
+    # at K, 6 (h + hbar) = Fk(v) = 3 v . v + (v . K)^2, and 2 Fk = 3 (2t - s)^2 + s^2 + 2 ((x - y)^2 + (y - z)^2 +
+    # (z - x)^2) with s = x + y + z: Fk <= 4 forces |s| <= 2, |2t - s| <= 1 and |x - y|, |y - z|, |z - x| <= 2, so
+    # every coordinate is at most 2 in size
+    Fk = lambda v: 3 * norm(v) + dot(v, K) ** 2
+    sq = lambda v: (3 * (2 * v[0] - sum(v[1:])) ** 2 + sum(v[1:]) ** 2
+                    + 2 * sum((v[i] - v[i % 3 + 1]) ** 2 for i in (1, 2, 3)))
+    assert all(2 * Fk(v) == sq(v) and 6 * dim(v, K) == Fk(v) and Fk(v) % 2 == 0 and Fk(v) % 3 != 2 for v in BOX)
+    low = [v for v in BOX if any(v) and Fk(v) <= 4]
+    who = {}
+    for name, vs in FIELDS.items():
+        for v in vs: who[v] = name.split(" =")[0]; who[NEG(v)] = "conj " + name.split(" =")[0]
+    assert len(low) == 18 and all(Fk(v) == 4 and max(map(abs, v)) <= 2 for v in low)
+    assert sorted(who.get(v, "?") for v in low) == sorted(["Q"] * 6 + ["conj Q"] * 6 + ["d^c"] * 3 + ["conj d^c"] * 3)
+    hh = sorted((who[v].replace("conj ", ""), weights(v, K)) for v in low)
+    assert hh == [("Q", (F(7, 12), F(1, 12)))] * 12 + [("d^c", (F(1, 3), F(1, 3)))] * 6
+    print("   at K, 6 (h + hbar) = 3 v . v + (v . K)^2 is positive, even and a square mod 3, so at least 4: the gap is")
+    print("   2/3, and the 18 operators of dimension 2/3 carry the charges of Q, (h, hbar) = (7/12, 1/12), spin 1/2, and of")
+    print("   d^c, (1/3, 1/3), spin 0, and their conjugates; the currents, at dimension 1, play no part")
+    pts = chamber_points(3, T); e3 = (0, 0, 0, 1)
+    assert all(dim(e3, n) <= F(2, 3) for n in pts) and [n for n in pts if dim(e3, n) == F(2, 3)] == [K]
+    assert dim(e3, (1, 0, 0, 0)) == dim(e3, (2, 1, 1, 0)) == F(1, 2)
+    print("   every point: in the chamber N >= 2(xy + yz + zx) >= 6 z^2, so e3 has dimension 1/2 + z^2 / N <= 2/3, equal")
+    print(f"   only at K (checked at the {len(pts)} primitive timelike points of the chamber with t <= {T}; at the vertices")
+    print("   (1; 0, 0, 0) and (2; 1, 1, 0), e3 has dimension 1/2). So K is the one point of the space of couplings with the")
+    print("   largest gap: Bavard's theorem (2007) in rank 4. In Z^{k,1} the chamber gives N >= (9 - k) xk^2, so the gap is at")
+    print("   most 1/2 + 1/(9 - k); at K_k (all classes (v . v, v . K_k) of dimension at most that, with every vector of each")
+    print("   class), with the lightest operators by (v . v, |v . K_k|):")
+    print("      k   bound    gap at K_k   lightest operators   attained   chamber points checked   by (v . v, |v . K_k|)")
+    got, kinds = {}, {}
+    for k in range(3, 9):
+        Kk, Nk = (3,) + (1,) * k, 9 - k; bound = F(1, 2) + F(1, Nk)
+        cls = {}
+        for nrm in range(-3, 4):          # timelike v has (v . K_k)^2 >= -v . v Nk, so dimension >= -v . v / 2: |v . v| <= 3
+            for q in range(-6, 7):        # and (v . K_k)^2 <= Nk (bound - v . v / 2) <= 18
+                d = F(nrm, 2) + F(q * q, Nk)
+                if d <= bound and (nrm, q) != (0, 0) and (nrm >= 0 or q * q >= -nrm * Nk):   # (0, 0) holds only v = 0
+                    vs = vectors(k, nrm, q)
+                    if vs: cls[(nrm, q)] = (d, len(vs))
+        g = min(d for d, _ in cls.values()); cnt = sum(c for d, c in cls.values() if d == g)
+        kinds[k] = {}
+        for (nrm, q), (d, c) in cls.items():
+            if d == g: kinds[k][(nrm, abs(q))] = kinds[k].get((nrm, abs(q)), 0) + c
+        ck = chamber_points(k, Tk)
+        dk = lambda n: F(1, 2) + F(n[-1] ** 2, -bk(n, n))
+        assert all(dk(n) <= bound for n in ck) and [n for n in ck if dk(n) == bound] == [Kk]
+        got[k] = (g, cnt)
+        by = ", ".join(f"({a}, {b}): {c}" for (a, b), c in sorted(kinds[k].items(), key=lambda kv: -kv[1]))
+        print(f"      {k}   {str(bound):5s}    {str(g):5s}        {cnt:4d}                 {str(g == bound):5s}"
+              f"      {len(ck):4d} (t <= {Tk})            {by}")
+    assert got == {3: (F(2, 3), 18), 4: (F(7, 10), 20), 5: (F(3, 4), 32), 6: (F(5, 6), 54), 7: (F(1), 240), 8: (F(1, 2), 2)}
+    assert kinds == {3: {(1, 1): 12, (0, 2): 6}, 4: {(1, 1): 20}, 5: {(1, 1): 32}, 6: {(1, 1): 54},
+                     7: {(1, 1): 112, (2, 0): 126, (-2, 2): 2}, 8: {(-1, 1): 2}}
+    print("   the vectors (1, 1) are plus or minus the 6, 10, 16, 27, 56 lines of the del Pezzo surfaces (section 6), (0, 2) at")
+    print("   k = 3 the three conic classes, (2, 0) at k = 7 the roots of E7 and (-2, 2) the vectors +-K_7. At k = 7 twice the")
+    print("   dimension, v . v + (v . K_7)^2, is even (K_7 is characteristic) and unimodular with 240 vectors of norm 2: E8.")
+    print("   At k = 8 the bound 3/2 is not attained: K_8 itself, of norm -1, has dimension 1/2")
+    # at K three times twice the dimension, Fk, is A2 (x) A2, and so is the SU(3)_1 point of the c = 2 Narain theories,
+    # whose majorant on the basis (roots, 0), (weights, weights) is [[C, I], [I, 2 C^-1]], C the Cartan matrix of A2
+    C2 = [[2, -1], [-1, 2]]; A2A2 = [[C2[i // 2][j // 2] * C2[i % 2][j % 2] for j in range(4)] for i in range(4)]
+    Fb = lambda v, w: 3 * dot(v, w) + dot(v, K) * dot(w, K)
+    BK = [(-1, 0, -1, -1), (0, 0, 1, 0), (1, 0, 1, 0), (-1, -1, -1, 0)]
+    assert [[Fb(a, b) for b in BK] for a in BK] == A2A2 and abs(sp.Matrix(BK).det()) == 1
+    GN = [[6, -3, 3, 0], [-3, 6, 0, 3], [3, 0, 4, 2], [0, 3, 2, 4]]                     # 3 [[C, I], [I, 2 C^-1]]
+    LN = [[2, -1, 1, 0], [-1, 2, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]]                     # pL^2 - pR^2: even, determinant 1
+    BN = [(-1, -1, 0, 1), (0, 0, 1, -1), (0, 1, 1, -1), (0, 0, -1, 0)]
+    gram = lambda G, B: [[sum(G[i][j] * a[i] * b[j] for i in range(4) for j in range(4)) for b in B] for a in B]
+    assert gram(GN, BN) == A2A2 and abs(sp.Matrix(BN).det()) == 1 and sp.Matrix(LN).det() == 1
+    minN = [v for v in itertools.product(range(-2, 3), repeat=4) if gram(GN, [v])[0][0] == 4]
+    assert len(minN) == 18 and all(gram(LN, [v])[0][0] == 0 for v in minN)
+    print("   at K, 3 (v . v + (v . K)^2 / 3) is A2 (x) A2 (an explicit basis), and so is 3 (pL^2 + pR^2) at the SU(3)_1 point")
+    print("   of the c = 2 Narain theories, the point of largest gap there (Bavard 2014; Chu and Jung 2026): the same")
+    print("   dimensions with the same multiplicities, but there the 18 lightest operators have spin 0, at K 12 of them 1/2")
+    # the bosonic operators, v . v even: the even sublattice, which is the Picard universe's own lattice
+    ev = [v for v in BOX if any(v) and norm(v) % 2 == 0]; E1 = (1, 0, 0, 0)
+    gE = min(dim(v, E1) for v in ev); gK = min(dim(v, K) for v in ev)
+    nE = sum(1 for v in ev if dim(v, E1) == gE); nK = sum(1 for v in ev if dim(v, K) == gK)
+    assert (gE, nE, gK, nK) == (1, 24, F(2, 3), 6)
+    f = (1, 1, 0, 0)     # in the chamber, with x the largest, 2tx >= 2x^2 + 2xy + 2xz >= 2x^2 + y^2 + z^2: (t - x)^2 <= N
+    assert all(dim(f, n) <= 1 for n in pts) and [n for n in pts if dim(f, n) == 1] == [E1]
+    print(f"   the bosonic operators alone, the even sublattice (the Picard universe's own lattice): at (1; 0, 0, 0) the gap")
+    print(f"   is {gE}, with {nE} operators (twice the dimension is the norm of D4); at K it is {gK} ({nK}, the d^c). In the")
+    print("   chamber the null vector (1; 1, 0, 0) has dimension (t - x)^2 / N <= 1, equal only at (1; 0, 0, 0): there the")
+    print("   largest gap is at (1; 0, 0, 0), not at K, so the extremum at K needs the operators of half-integer spin")
+    # the lattice of Hermitian forms of Q(sqrt -7): Z^4 with v . w - (v . K)(w . K) (hermitian_currents.py, section 3)
+    b7 = lambda v, w: dot(v, w) - dot(v, K) * dot(w, K)
+    E4 = [tuple(int(i == j) for j in range(4)) for i in range(4)]
+    G7 = [[b7(a, b) for b in E4] for a in E4]
+    atK = lorentz_gap(G7, K, F(5, 2))
+    assert list(atK) == [2, F(7, 3)] and len(atK[2]) == 8 and all(b7(v, v) == 2 and b7(v, K) == 0 for v in atK[2])
+    W = (10, 3, 4, 2); atW = lorentz_gap(G7, W, F(9, 4))
+    assert b7(W, W) == -512 and min(atW) == F(513, 256) and len(atW[F(513, 256)]) == 6
+    print("   in the lattice of Hermitian forms of Q(sqrt -7) the gap at K is 1, attained only by its 8 currents (the next")
+    print("   dimension is 7/6); a root r has dimension 1 + (r . u)^2 >= 1 at every point u, so near K the gap is at least 1:")
+    print("   K is a local minimum of the gap there, and the point (10; 3, 4, 2) has gap 513/512. The largest gap")
+    print("   characterises K in Z^{3,1}, as the rank-4 case of a theorem about densest lattices, but not in the even")
+    print("   sublattice or in the lattice of Q(sqrt -7)")
+
+
 if __name__ == "__main__":
-    faces(); at_K(); partition(); characteristic(); moments(); series(); selection_series()
+    faces(); at_K(); partition(); characteristic(); moments(); series(); selection_series(); gap()
