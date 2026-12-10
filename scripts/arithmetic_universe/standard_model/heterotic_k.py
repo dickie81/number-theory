@@ -1,4 +1,4 @@
-# Is K a vacuum of a consistent string? Z^{3,1} in the nine-dimensional heterotic string without supersymmetry (exact).
+# Is K a vacuum of a consistent string? The universe in the nine-dimensional heterotic string without supersymmetry.
 #
 # coupling_potential.py leaves open the spectrum of a consistent string with the currents massless at K. The
 # nine-dimensional heterotic string without supersymmetry, the O(16) x O(16) string on a circle (to which five of the
@@ -42,13 +42,58 @@
 #      the vectors of norm 1 of N give tachyons of mass^2 -2 at every point of the slice. Off the slice, at u' = a + b
 #      with b in N (x) R, the p_R^2 of every vector of Z^{3,1} grows by the factor 1 + b . b: Wilson lines that break
 #      the symmetry of N lift these tachyons, so K is the least tachyonic point only within the slice.
-# Conclusion: the consistent string with this structure realises K four times, always with the currents of
-# su(3) + su(2) massless and always with a tachyon with the quantum numbers of Q, so K is a point of maximal
-# enhancement there but not a stable vacuum (the tachyon is there at tree level), no point of the slice is one, and
-# the massless states at K carry no hypercharge. Off the slice the one tachyon-free maximal enhancement with
-# su(3) + su(2) among its factors, A1 + A2 + D6 + D8 (their no. 40), is a saddle of the one-loop energy with fifteen
-# unstable directions (their table 5).
-# Run: python3 heterotic_k.py (pure Python, about a second).
+#   3. The universe sits in the string a second way, through the even sublattice of Z^{3,1} alone, and then nothing is
+#      tachyonic. Put the Wilson line in two directions of one block, A = (a1, a2, 0^14), in their coordinates
+#      |w, n; pi>, <Z|Z> = 2nw + pi . pi, where p_R = (n - E w - pi . A) / (sqrt 2 R) and E = R^2 + A^2/2. The charges
+#      in the plane of (w, n, pi1, pi2) form U + D2 (the first block of pi must be in the class 0, so pi1 + pi2 is
+#      even), and psi(w, n, pi1, pi2) = (w - n + pi1; pi1 - n, w + pi1, -pi2) is an isometry of U + Z^2 onto Z^{3,1}
+#      taking U + D2 to the even sublattice, the weights with 6Y even, which are the binary Hermitian forms over Z[i]
+#      (charge_lattice.py), and the half-integral points to the shadow. The right-moving direction is psi(1, -E, -A) =
+#      (1 + E - a1; E - a1, 1 - a1, a2), so the slice is this universe again, Vinberg's chamber being the Wilson lines
+#      in the triangle 0 <= a2 <= a1 <= 1 - a2 with E >= 1: its walls x = y, y = z, z = 0 and t = x + y + z are E = 1,
+#      a1 + a2 = 1, a2 = 0 and a1 = a2. Its corners are the triangle's at E = 1, where all eight tachyon-free maximal
+#      enhancements lie (their table 3): V2 is A = 0 at the self-dual radius, E1 is A = (1, 0), K is A = (1/2, 1/2);
+#      its cusp is R -> infinity, the ten-dimensional O(16) x O(16) string. The chamber's reflections are dualities of
+#      the string: three are reflections in roots of Gamma_v, and a2 -> -a2 is, with pi3 -> -pi3, two sign changes in
+#      one block.
+#      Write a charge as x + y, x in the plane and y in its complement T, whose roots are D6 + D8, massless on the
+#      whole slice. For a vector of Gamma_0, y . y >= 2 (at least 3, 2, 5/2, 5/2 as x is even, odd or in either class
+#      of the shadow), so x . x = 1 - y . y <= -1 and p_R^2 = (x . u)^2 >= 1 (u of norm -1): no point of the slice has
+#      a tachyon, and a massless scalar of Gamma_0 needs u = +-x of norm -1, which in the chamber is E1 alone. The
+#      tachyon of section 1 had x odd, 6Y = +-1, and y = 0; here a charge with 6Y odd, a doublet's, comes with one of
+#      T. A massless state needs x . u = 0, so x = 0 or x . x is 2 (x even), 1 (x odd) or 1/2 (x in the shadow), and
+#      then x or 2x is a root of Z^{3,1}, whose mirror does not cross Vinberg's chamber: inside the chamber the
+#      massless states are the 172 roots of T and 320 fermions, all with x = 0, and each wall adds those of its
+#      reflection (on z = 0, so(12) becomes so(14)).
+#      The corners are three of their eight tachyon-free maximal enhancements, recomputed here: K is their no. 40,
+#      su(3) + su(2) + so(12) + so(16), the only one of the eight with su(3) + su(2) among its factors; V2 is no. 41,
+#      su(2) + so(16) + so(16); E1 is no. 51, so(18) + so(16), with 256 massless scalars, half of which become tachyons
+#      once a Wilson line off the slice breaks the so(16), the energy then dropping to -infinity (a knife edge). Their
+#      table 5 gives the one-loop energy, 383.5, 431.4 and 305.0 in units of (4 pi^2 alpha')^(-9/2), and the
+#      eigenvalues of its Hessian on the 17 moduli, of signatures (2+, 15-), (1+, 16-) and (9+, 8-). The Weyl group of
+#      the gauge algebra fixes the point and acts on its tangent space as on the Cartan subalgebra, so the Hessian is a
+#      multiple of the identity on the Cartan of each simple factor (Schur), and the multiplicities fix which: positive
+#      on su(3) at K, on su(2) at V2 and on so(18) at E1, negative on the rest. (A sentence of their section 5.2.1
+#      calls no. 40 a local minimum in a plot through it; these eigenvalues say otherwise.) The slice's directions are,
+#      at K, the Cartan of su(3) and that of su(2), along W, the edge to E1; at V2 the su(2) and two in one so(16); at
+#      E1 three in so(18). So on this slice the one-loop energy has a local minimum at E1, a saddle of index 1 at K,
+#      falling towards E1 along W, and a saddle of index 2 at V2. With the stabilisers 48, 12 and 16,
+#      1/48 - 1/12 + 1/16 = 0, the orbifold Euler characteristic of the chamber, as Morse theory requires if these are
+#      the only critical points (the energy tends to +infinity at the cusp, their section 5.2.1): the count is
+#      consistent with that, not a proof of it. At K the energy rises only along the Cartan of su(3): it is stable
+#      against the Wilson lines that would break colour and unstable against those that break su(2) to u(1), or the
+#      hidden so(12) + so(16). So it keeps colour and not isospin, as the Standard Model does, though by an adjoint
+#      Wilson line, which keeps the rank, where the Standard Model uses a doublet. The free-particle energy with the
+#      statistics of the first slice (coupling_potential.py, section 6) agrees in part: it too has a minimum at E1 and
+#      falls from K along W, but in nine dimensions K is a saddle of index 1 only when the fermions outweigh the bosons
+#      more than 2.17 to 1.
+# Conclusion: the consistent string with this structure realises K in each slice, always with the currents of
+# su(3) + su(2) massless and every massless state of hypercharge 0. Where Z^{3,1} itself is in the charges, K carries a
+# tachyon with the quantum numbers of Q, and every point of that slice has a tachyon. Through the even sublattice alone
+# nothing is tachyonic and K is the string's one tachyon-free point of maximal enhancement with su(3) + su(2) among its
+# factors, but the one-loop energy has a saddle there, stable only along the Cartan of su(3), and falls from it towards
+# E1, where the gauge algebra is so(18) + so(16). Either way the string does not hold the couplings at K.
+# Run: python3 heterotic_k.py (pure Python, a few seconds).
 
 import itertools
 import random
@@ -239,6 +284,265 @@ def check_slice(trials=20000):
           f" over them is z^2 <= 1/6 (exhaustively), so m^2 <= -5/3, with equality only at K")
 
 
+# 3. The even sublattice: the Wilson line in two directions of one block, in Fraiman et al.'s coordinates |w, n; pi>,
+# pi in Q^16 = (first block | second block), with the sectors given by the classes of the two blocks.
+SECTOR = {("0", "0"): "v", ("s", "s"): "v", ("v", "c"): "0", ("c", "v"): "0",
+          ("s", "0"): "s", ("0", "s"): "s", ("v", "v"): "c", ("c", "c"): "c"}
+CORNERS = {    # (R^2, a1, a2), their number, algebra by root counts, N_b, N_f, massless scalars; tables 3, 5 and 8
+    "K": ((Fr(3, 4), HALF, HALF), "40", [2, 6, 60, 112], 180, 384, 0),
+    "V2": ((Fr(1), Fr(0), Fr(0)), "41", [2, 112, 112], 226, 512, 0),
+    "E1": ((Fr(1, 2), Fr(1), Fr(0)), "51", [112, 144], 256, 416, 256),
+}
+TABLE5 = {"K": (383.5, {544: 2, -307: 15}), "V2": (431.4, {831: 1, -306: 16}), "E1": (305.0, {588: 9, -1283: 8})}
+RANK = {2: 1, 6: 2, 60: 6, 112: 8, 144: 9}                 # A1, A2, D6, D8, D9 by their numbers of roots
+WALLS = {     # (R^2, a1, a2): (N_b, N_f), on the walls and edges of the chamber; inside it, 172 and 320
+    (Fr(27, 32), HALF, Fr(1, 4)): (174, 320),          # x = y, E = 1: the root (0; 1, -1, 0)
+    (Fr(11, 9), Fr(2, 3), Fr(1, 3)): (174, 320),       # y = z, a1 + a2 = 1: (0; 0, 1, -1)
+    (Fr(11, 8), HALF, Fr(0)): (196, 352),              # z = 0, a2 = 0: so(12) becomes so(14)
+    (Fr(25, 18), Fr(1, 3), Fr(1, 3)): (174, 384),      # t = x + y + z, a1 = a2: -(1; 1, 1, 1)
+    (Fr(7, 8), HALF, Fr(0)): (198, 352),               # the edges from E1 to V2,
+    (Fr(13, 18), Fr(2, 3), Fr(1, 3)): (178, 320),      # from E1 to K
+    (Fr(15, 16), Fr(1, 4), Fr(1, 4)): (176, 384),      # and from V2 to K
+}
+
+
+def block_class(integral, parity):
+    return ("0", "v")[parity] if integral else ("s", "c")[parity]
+
+
+def psi(w, n, p1, p2):
+    """U + Z^2 -> Z^{3,1}, an isometry: w (1; 0, 1, 0) + n (-1; -1, 0, 0) + p1 (1; 1, 1, 0) + p2 (0; 0, 0, -1)."""
+    return (w - n + p1, p1 - n, w + p1, -p2)
+
+
+def psi_inv(v):
+    t, x, y, z = v
+    return (t - x, y - t, x + y - t, -z)
+
+
+def t_parts():
+    """The parts (pi_3, .., pi_8 | pi_9, .., pi_16) of norm at most 3, as (twice the vector, norm, whether the first
+    six are integral, the parity of their sum, the class of the second block)."""
+    out = []
+    six = [v for v in itertools.product((-2, 0, 2), repeat=6) if sum(x * x for x in v) <= 12]
+    six += list(itertools.product((-1, 1), repeat=6))                       # half-integral: norm 3/2
+    eight = [v for v in itertools.product((-2, 0, 2), repeat=8) if sum(x * x for x in v) <= 12]
+    eight += list(itertools.product((-1, 1), repeat=8))                     # half-integral: norm 2
+    for r in six:
+        nr = sum(x * x for x in r)
+        for s in eight:
+            ns = sum(x * x for x in s)
+            if nr + ns <= 12:
+                cls2 = block_class(s[0] % 2 == 0, (sum(s) // 2) % 2)
+                out.append((r + s, Fr(nr + ns, 4), r[0] % 2 == 0, (sum(r) // 2) % 2, cls2))
+    return out
+
+
+T_PARTS = t_parts()
+T_COUNTS = {}
+for _v, _n, _int, _par, _cls in T_PARTS:
+    T_COUNTS.setdefault((_int, _par, _cls), Counter())[_n] += 1
+
+
+def sector(plane_integral, plane_parity, t_key):
+    integral, parity, cls2 = t_key
+    if integral != plane_integral:
+        return None
+    return SECTOR.get((block_class(integral, (plane_parity + parity) % 2), cls2))
+
+
+def plane_parts(R2, a1, a2):
+    """The (w, n, pi1, pi2) that can carry a state with P_L^2 <= 2 and p_R^2 <= 1 at (R^2, a1, a2), with their norm
+    and p_R^2, from p_R = (n - E w - pi . A) / (sqrt 2 R) and p_L - p_R = sqrt 2 R w."""
+    E = R2 + (a1 * a1 + a2 * a2) / 2
+    R = float(R2) ** 0.5
+    W = int((2 ** 0.5 + 1) / (2 ** 0.5 * R)) + 1
+    for w in range(-W, W + 1):
+        for half in (Fr(0), HALF):
+            def near(c):                  # |pi_i + w a_i| <= sqrt 2
+                lo = int(float(c - half) - 2) - 1
+                return [k + half for k in range(lo, lo + 6) if (k + half - c) ** 2 <= 2]
+            for p1 in near(-w * a1):
+                for p2 in near(-w * a2):
+                    if (p1 + w * a1) ** 2 + (p2 + w * a2) ** 2 > 2:
+                        continue
+                    centre = E * w + a1 * p1 + a2 * p2
+                    for n in range(int(float(centre) - 2 * R) - 1, int(float(centre) + 2 * R) + 2):
+                        pr2 = (n - centre) ** 2 / (2 * R2)
+                        xx = 2 * n * w + p1 * p1 + p2 * p2
+                        if pr2 <= 1 and xx + pr2 <= 2:
+                            yield (w, n, p1, p2), half == 0, int(p1 + p2) % 2, xx, pr2
+
+
+def picard_spectrum(R2, a1, a2):
+    nb = nf = 0
+    scalars = Counter()
+    for _, integral, parity, xx, pr2 in plane_parts(R2, a1, a2):
+        for key, norms in T_COUNTS.items():
+            sec = sector(integral, parity, key)
+            if sec is None:
+                continue
+            for ny, c in norms.items():
+                vv = xx + ny
+                if vv == 2 and pr2 == 0:
+                    if sec == "v":
+                        nb += c
+                    elif sec in "sc":
+                        nf += c
+                elif sec == "0" and vv == 1:
+                    scalars[-2 * (1 - pr2)] += c
+    return nb, nf, scalars
+
+
+def picard_roots(R2, a1, a2):
+    roots = []
+    for x, integral, parity, xx, pr2 in plane_parts(R2, a1, a2):
+        if pr2 != 0:
+            continue
+        for y, ny, i6, par6, cls2 in T_PARTS:
+            if xx + ny == 2 and sector(integral, parity, (i6, par6, cls2)) == "v":
+                roots.append((x, y))
+    return roots
+
+
+def components(roots):
+    def ip(a, b):
+        (w, n, p1, p2), y = a
+        (w2, n2, q1, q2), y2 = b
+        return n * w2 + n2 * w + p1 * q1 + p2 * q2 + Fr(sum(i * j for i, j in zip(y, y2)), 4)
+    parent = list(range(len(roots)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, j in itertools.combinations(range(len(roots)), 2):
+        if ip(roots[i], roots[j]) != 0:
+            parent[find(i)] = find(j)
+    comps = {}
+    for i, r in enumerate(roots):
+        comps.setdefault(find(i), []).append(r)
+    return list(comps.values())
+
+
+def coxeter_order(roots):
+    """The order of the group generated by the reflections of Z^{3,1} in the given roots (a finite group)."""
+    def refl(a):
+        return lambda v: tuple(v[k] - Fr(2 * dot(v, a), dot(a, a)) * a[k] for k in range(4))
+    gens = [refl(a) for a in roots]
+    probe = (Fr(7), Fr(3), Fr(2), Fr(1))                 # a vector fixed by no reflection, so orbit = group
+    seen, todo = {probe}, [probe]
+    while todo:
+        v = todo.pop()
+        for g in gens:
+            u = g(v)
+            if u not in seen:
+                seen.add(u)
+                todo.append(u)
+    return len(seen)
+
+
+def check_picard(trials=40):
+    print("3. The even sublattice in the string, Wilson line A = (a1, a2, 0^14):")
+    rnd = random.Random(2)
+    # the dictionary: psi is an isometry of U + Z^2 onto Z^{3,1}, and p_R is (x . u)^2 with u = psi(1, -E, -A)
+    for _ in range(200):
+        R2 = Fr(rnd.randint(20, 400), 100)
+        a1, a2 = Fr(rnd.randint(-100, 100), 97), Fr(rnd.randint(-100, 100), 89)
+        E = R2 + (a1 * a1 + a2 * a2) / 2
+        z = (rnd.randint(-5, 5), rnd.randint(-5, 5)) + tuple(Fr(rnd.randint(-9, 9), 2) for _ in range(2))
+        w, n, p1, p2 = z
+        x, u = psi(*z), psi(1, -E, -a1, -a2)
+        assert dot(x, x) == 2 * n * w + p1 * p1 + p2 * p2 and psi_inv(x) == z
+        assert dot(u, u) == -2 * R2 and (n - E * w - a1 * p1 - a2 * p2) ** 2 / (2 * R2) == dot(x, u) ** 2 / -dot(u, u)
+    basis = [psi(1, 0, 0, 0), psi(0, 1, 0, 0), psi(0, 0, 1, 0), psi(0, 0, 0, 1)]
+    det = Fr(0)
+    for perm in itertools.permutations(range(4)):
+        sign = (-1) ** sum(1 for i, j in itertools.combinations(range(4), 2) if perm[i] > perm[j])
+        prod = 1
+        for i in range(4):
+            prod *= basis[i][perm[i]]
+        det += sign * prod
+    assert abs(det) == 1                                       # onto Z^{3,1}
+    for name, ((R2, a1, a2), *_rest) in CORNERS.items():
+        E = R2 + (a1 * a1 + a2 * a2) / 2
+        u = psi(1, -E, -a1, -a2)
+        assert E == 1 and u == {"K": (Fr(3, 2), HALF, HALF, HALF), "V2": (2, 1, 1, 0), "E1": (1, 0, 0, 0)}[name]
+    # the glue: the plane part x and the part y in the complement T; for Gamma_0, y . y >= 2 in every class of x
+    least = {}
+    for integral in (True, False):
+        for parity in (0, 1):
+            ns = [n for key, norms in T_COUNTS.items() if sector(integral, parity, key) == "0" for n in norms]
+            least[(integral, parity)] = min(ns)
+    assert least == {(True, 0): 3, (True, 1): 2, (False, 0): Fr(5, 2), (False, 1): Fr(5, 2)}, least
+    t_roots = sum(c[2] for key, c in T_COUNTS.items() if sector(True, 0, key) == "v")
+    assert t_roots == 60 + 112                                  # D6 + D8, massless everywhere on the slice
+    print(f"  psi(1, -E, -A) = (1 + E - a1; E - a1, 1 - a1, a2); for Gamma_0 the complement's part has norm >= 2,"
+          f" least {', '.join(str(v) for v in least.values())} by the class of the plane part, so p_R^2 >= 1")
+    # the corners, against Fraiman et al.'s tables 3 and 8
+    slice_dims = {}
+    for name, ((R2, a1, a2), row, sizes, nb0, nf0, n00) in CORNERS.items():
+        nb, nf, scalars = picard_spectrum(R2, a1, a2)
+        assert (nb, nf) == (nb0, nf0) and all(m >= 0 for m in scalars) and scalars[0] == n00, (name, nb, nf, scalars)
+        comps = components(picard_roots(R2, a1, a2))
+        assert sorted(len(c) for c in comps) == sizes
+        # the directions of the slice: the roots with no part in T, and the factors they fall in
+        dims = Counter()
+        for c in comps:
+            plane = [psi(*x) for x, y in c if not any(y)]
+            if plane:
+                assert len(plane) in (len(c), 4, 12)            # a whole factor, or 2 A1 / a D3 inside a D
+                rank = {2: 1, 4: 2, 6: 2, 12: 3}[len(plane)]
+                dims[len(c)] += rank
+        slice_dims[name] = dims
+        print(f"  {name:2s} = no. {row} (R^2 = {R2}, A = ({a1}, {a2})): N_b = {nb}, N_f = {nf}, massless scalars"
+              f" {scalars[0]}, factors by roots {sorted(len(c) for c in comps)}, slice directions in {dict(dims)}")
+    assert slice_dims == {"K": {6: 2, 2: 1}, "V2": {2: 1, 112: 2}, "E1": {144: 3}}
+    # inside the chamber, 0 < a2 < a1 < 1 - a2 and E > 1, no charge of the plane is massless: the spectrum is the
+    # 172 roots of T and 320 fermions, with no tachyon; the walls and edges add the states of their reflections
+    for _ in range(trials):
+        a2 = Fr(rnd.randint(1, 49), 101)
+        a1 = a2 + Fr(rnd.randint(1, 100), 101) * (1 - 2 * a2)
+        R2 = 1 - (a1 * a1 + a2 * a2) / 2 + Fr(rnd.randint(1, 300), 100)
+        assert picard_spectrum(R2, a1, a2) == (172, 320, Counter()), (R2, a1, a2)
+    for (R2, a1, a2), (nb0, nf0) in WALLS.items():
+        assert picard_spectrum(R2, a1, a2) == (nb0, nf0, Counter()), (R2, a1, a2)
+    print(f"  inside the chamber N_b = 172, N_f = 320 at {trials} points; on its walls and edges (N_b, N_f) ="
+          f" {sorted(set(WALLS.values()))}; no tachyon anywhere")
+    # the Hessians of their table 5: a multiple of the identity on each simple factor (Schur); signs from multiplicities
+    index, positives = {}, {}
+    for name, (lam, eig) in TABLE5.items():
+        sizes = CORNERS[name][2]
+        npos = sum(m for e, m in eig.items() if e > 0)
+        signs = set()
+        for k in range(len(sizes) + 1):
+            for pos in itertools.combinations(range(len(sizes)), k):
+                if sum(RANK[sizes[i]] for i in pos) == npos:
+                    signs.add(pos)                              # by factor, so isomorphic factors are told apart
+        assert len(signs) == 1, (name, signs)
+        positive = positives[name] = {sizes[i] for i in signs.pop()}
+        dims = slice_dims[name]
+        index[name] = sum(d for s, d in dims.items() if s not in positive)
+    assert positives == {"K": {6}, "V2": {2}, "E1": {144}}       # su(3) at K, su(2) at V2, so(18) at E1
+    assert index == {"E1": 0, "K": 1, "V2": 2}
+    a1, a2, a3, a4 = (0, 1, -1, 0), (0, 0, 1, -1), (0, 0, 0, 1), (-1, -1, -1, -1)
+    stab = {"E1": coxeter_order([a1, a2, a3]), "V2": coxeter_order([a1, a3, a4]), "K": coxeter_order([a1, a2, a4])}
+    assert stab == {"E1": 48, "V2": 16, "K": 12}
+    # the orbifold Euler characteristic of the chamber: its faces, with the orders of their stabilisers
+    chi = Fr(0)
+    for k in range(4):
+        for S in itertools.combinations([a1, a2, a3, a4], k):
+            if k == 3 and set(S) == {a2, a3, a4}:
+                continue                                       # the cusp
+            chi += Fr((-1) ** (3 - k), coxeter_order(list(S)) if S else 1)
+    morse = sum(Fr((-1) ** index[c], stab[c]) for c in stab)
+    assert chi == 0 and morse == 0
+    print(f"  Table 5: energy {', '.join(f'{c} {TABLE5[c][0]}' for c in TABLE5)}; the Hessian is positive only on"
+          f" the factor with {positives} roots (at K su(3)); on the slice it has index {index}; stabilisers {stab}:"
+          f" sum of (-1)^index / |stabiliser| = {morse} = Euler characteristic {chi}")
+
+
 if __name__ == "__main__":
     check_k()
     check_slice()
+    check_picard()

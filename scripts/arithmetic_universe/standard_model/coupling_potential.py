@@ -69,8 +69,8 @@
 # Conclusion: with free-particle masses, of the assignments tested only fermions of comparable weights hold the
 # couplings at K; with the lattice's own statistics K is a saddle and the couplings run to the cusp, and with the
 # string's, K is never a minimum. The Standard Model supplies no assignment by charge: the Higgs and the conjugate of L
-# have the same charges and opposite statistics. In the string itself K is a point of maximal enhancement with a
-# tachyon (heterotic_k.py).
+# have the same charges and opposite statistics. In the string itself K is a point of maximal enhancement, with a
+# tachyon or, through the even sublattice, without one but at a saddle of the one-loop energy (heterotic_k.py).
 # Requires numpy and scipy. Run: python3 coupling_potential.py (about twenty seconds).
 import itertools
 import math
