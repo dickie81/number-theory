@@ -80,6 +80,16 @@
 #      the nearest point of it to a form is [[a, Re b], [Re b, c]]. K7 and the six su(5) + su(2) points of 4 all project
 #      to the corner omega = e^(i pi/3), exactly, where ringing families get no hierarchy (README, "At the corners").
 #      The mass fits of level8/ sit near the cusp instead, at Im tau = 4.85: the arithmetic selects the wrong end.
+#  13. The selected points are deep holes. The mirrors of the roots (nrd(a) - 1, 1, a), a in O, are the unit spheres
+#      around the elements of O (for Euclidean O, the floor of the Ford domain). Above a hole of O of depth mu (the reduced norm of the
+#      distance to its nearest elements) those around its vertices meet at height sqrt(1 - mu), which exists exactly
+#      when mu < 1; O is norm-Euclidean when every hole has mu < 1. B_2, B_3, B_5 have one depth each, 1/2, 2/3, 4/5,
+#      with D5, A5 and A1 + A4 above; B_7 and B_13 have depths >= 8/7 and no full algebra at all; the norm-Euclidean
+#      definite algebras over Q are exactly 2, 3, 5, that is (-1,-1), (-1,-3), (-2,-5) (Cerri, Chaubert and Lezowski,
+#      "Euclidean totally definite quaternion fields over the rational field and over quadratic number fields";
+#      Vigneras had remarked it). For the fields the deepest hole has depth (d + 1)^2 / 16d for d = 3 mod 4: 4/7
+#      under A2 + A1 (N = 42, the Standard Model point), 9/11 under A3 (N = 44), and more than 1 from d = 19 on. For
+#      Z it is 1/4, and the point above is omega. For d = 7, 11 and p = 5 the hole's point is the only full point.
 # What it is: exact embeddings, a proof for p = 5, 7, 13 and every other algebra but p = 2, 3, and a scan for those
 # two. It uses the classification of root lattices and Hadamard's inequality.
 #   python3 quaternion_currents.py      (about a minute)
@@ -388,6 +398,83 @@ def e10_vertices():
     return kinds
 
 
+# ---- holes: the points above the deep holes of O are the selected points
+
+
+def solve_exact(A, b):
+    """Solve A x = b over Q (A square, Fractions); None if singular."""
+    n = len(A)
+    M = [list(map(F, A[i])) + [F(b[i])] for i in range(n)]
+    for c in range(n):
+        r = next((r for r in range(c, n) if M[r][c] != 0), None)
+        if r is None:
+            return None
+        M[c], M[r] = M[r], M[c]
+        for r in range(n):
+            if r != c and M[r][c] != 0:
+                f = M[r][c] / M[c][c]
+                M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def holes(T, R=2):
+    """The holes of the lattice (Z^n, x T x / 2) up to translation: (depth mu, centre c), with mu the squared
+    circumradius of a Delaunay cell (reduced norm, or norm, of the distance to its nearest lattice points)."""
+    from scipy.spatial import Delaunay
+    T = np.array(T, dtype=np.int64)
+    n = len(T)
+    if n == 1:
+        return [(F(int(T[0, 0]), 8), [F(1, 2)])]
+    Lc = np.linalg.cholesky(T.astype(float) / 2)
+    pts = np.array(list(itertools.product(range(-R, R + 1), repeat=n)), dtype=np.int64)
+    X = pts @ Lc
+    fr = lambda x: x if isinstance(x, F) else F(int(x))  # noqa: E731
+    q = lambda v: sum(fr(v[i]) * int(T[i, j]) * fr(v[j]) for i in range(n) for j in range(n)) / 2  # noqa: E731
+    out = {}
+    for simplex in Delaunay(X).simplices:
+        a = [pts[k] for k in simplex]
+        A = [[sum(int(a[i][k] - a[0][k]) * int(T[k, j]) for k in range(n)) for j in range(n)] for i in range(1, n + 1)]
+        b = [(q([F(int(x)) for x in a[i]]) - q([F(int(x)) for x in a[0]])) for i in range(1, n + 1)]
+        c = solve_exact(A, b)
+        if c is None or any(abs(x) > 1 for x in c):
+            continue
+        mu = q([c[k] - int(a[0][k]) for k in range(n)])
+        cf = np.array([float(x) for x in c]) @ Lc
+        if np.min(((X - cf) ** 2).sum(1)) < float(mu) - 1e-9:
+            continue
+        out[tuple(x % 1 for x in c)] = (mu, c)
+    return sorted(out.values())
+
+
+def above(T, c, mu):
+    """The primitive vector of U + (O, Tr) at the point over c at height sqrt(1 - mu): it lies on the unit spheres,
+    the mirrors of the roots (nrd(a) - 1, 1, a), around the vertices a of the hole."""
+    n = len(T)
+    nc = sum(c[i] * int(T[i][j]) * c[j] for i in range(n) for j in range(n)) / 2
+    v = [nc + 1 - mu, F(1)] + list(c)
+    den = reduce(lambda x, y: x * y // gcd(x, y), [x.denominator for x in v])
+    w = [int(x * den) for x in v]
+    g = reduce(gcd, w)
+    return np.array([x // g for x in w], dtype=np.int64)
+
+
+def hole_algebras(T):
+    """For each hole: its depth, and the root system and N at the point above it (None if mu >= 1)."""
+    G = np.zeros((len(T) + 2, len(T) + 2), dtype=np.int64)
+    G[0, 1] = G[1, 0] = -1
+    G[2:, 2:] = T
+    res = []
+    for mu, c in holes(T, R=2 if len(T) > 2 else 3):
+        if mu >= 1:
+            res.append((mu, None, None, None))
+            continue
+        n = above(T, c, mu)
+        R = roots_perp(G, n)
+        t, rk = rtype(G, R)
+        res.append((mu, t, rk, -int(n @ G @ n)))
+    return res
+
+
 def main():
     print("1. maximal orders (closed, det of the trace form p^2, units):")
     orders = {p: order(p) for p in PIZER}
@@ -609,6 +696,43 @@ def main():
                 return x, y2
     for v in [K7] + [b[0] for b in inside + beside]:
         assert tau_of(v) in ((F(1, 2), F(3, 4)), (F(-1, 2), F(3, 4)))
+
+    print("13. the selected points are the deep holes: above a hole of O of depth mu < 1 (the reduced norm of the")
+    print("    distance from its centre to its nearest elements) the unit spheres around those elements, mirrors of")
+    print("    roots, meet at height sqrt(1 - mu). O is norm-Euclidean exactly when every mu < 1.")
+    expect = {2: ({F(1, 2)}, 'D5', 4), 3: ({F(2, 3)}, 'A5', 6), 5: ({F(4, 5)}, 'A1 + A4', 10)}
+    for p in (2, 3, 5, 7, 13):
+        (_, _), _, Tp, _, _ = order(p)
+        H = hole_algebras(Tp)
+        mus = {h[0] for h in H}
+        if p in expect:
+            assert mus == expect[p][0] and all(h[1:] == (expect[p][1], 5, expect[p][2]) for h in H)
+            print(f"    B_{p}: every hole has depth {min(mus)}; the point above it is {H[0][1]}, N = {H[0][3]}")
+        else:
+            assert min(mus) >= 1 and all(h[1] is None for h in H)
+            print(f"    B_{p}: holes of depth {min(mus)} and more, not Euclidean: no point above them, and no full")
+            print("          algebra at all (section 6)")
+    fields = {1: [[2, 0], [0, 2]], 2: [[2, 0], [0, 4]]}
+    fields.update({d: [[2, 1], [1, (d + 1) // 2]] for d in (3, 7, 11, 19, 43, 67, 163)})
+    want = {1: ('A3', 4), 2: ('A3', 2), 3: ('A3', 12), 7: ('A1 + A2', 42), 11: ('A3', 44)}
+    for d, Td in fields.items():
+        H = hole_algebras(Td)
+        deepest = max(h[0] for h in H)
+        if d in want:
+            assert deepest < 1 and {h[1:] for h in H if h[0] == deepest} == {(want[d][0], 3, want[d][1])}
+            print(f"    ℚ(√−{d}): deepest hole {deepest}; the point above it is {want[d][0]}, N = {want[d][1]}")
+        else:
+            assert deepest == F((d + 1) ** 2, 16 * d) and min(h[0] for h in H) >= 1
+            print(f"    ℚ(√−{d}): holes of depth {deepest} > 1: not Euclidean, no point above them")
+    H = hole_algebras([[2]])
+    assert H == [(F(1, 4), 'A2', 2, 6)]
+    print("    Z itself: the hole 1/2 has depth 1/4, and the point above it, at height sqrt(3)/2, is the corner omega")
+    print("    of SL(2, Z), with roots A2. So the Standard Model point K of L_7 (unique, N = 42) is the point above")
+    print("    the deep hole of Z[(1 + √−7)/2], and B_5's su(5) + su(2) points are those above the holes of its order:")
+    print("    for d = 7, 11 and p = 5 the hole's point is the only full point; the Euclidean rings of smaller")
+    print("    discriminant have more units, and other points add more kinds. 5 is the largest norm-Euclidean")
+    print("    definite algebra over ℚ; 11 the largest Euclidean imaginary quadratic field, 7 the one before it,")
+    print("    and the one in B_5.")
 
 
 if __name__ == '__main__':
