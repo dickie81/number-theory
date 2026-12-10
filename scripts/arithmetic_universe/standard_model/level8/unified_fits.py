@@ -56,9 +56,22 @@
 #         0.100-0.122 eV and m_bb = 0.041-0.047 eV. delta_CP differs from one option to the next, so it is not fixed.
 #       - Majorana character chi^2: chi^2 3e3 or more in inverted ordering, 1.1e3 or more in normal.
 #       - Normal ordering: best chi^2 238 (Dirac weight 4, Majorana weight 2).
-#       Inverted ordering with that sum is disfavoured by DESI DR2 with the CMB, which give sum < 0.064 eV
-#       (95%, arXiv:2503.14744).
+#       Inverted ordering with that sum is disfavoured by DESI DR2 with the CMB in LCDM, sum < 0.064 eV (95%,
+#       arXiv:2503.14744), as every inverted spectrum is (sum >= 0.099 eV), but allowed in w0waCDM, which DR2 prefers:
+#       sum < 0.163 eV, 0.129 eV with DES Y5 supernovae (arXiv:2503.14738). KamLAND-Zen 800 gives m_bb < 28-122 meV
+#       (90%, by nuclear matrix element; arXiv:2406.11438).
+#   (j) What the inverted fits predict: profiles. From each fit, m_bb (or the mass sum) is held at a target by a stiff
+#       extra residual and the 14 observables refitted, target after target (a local search, so each chi^2 is an upper
+#       bound on the profile).
+#       - The two options with 18 parameters (Dirac weight 2) keep the lightest mass near 1 meV: the sum stays at
+#         0.100-0.101 eV, the least that inverted ordering allows, even when held at 0.2 eV. m_bb stays near the top
+#         of its band: 45-47 meV at the fit, and holding it at 35 meV costs chi^2 +11 and +15.
+#       - With Dirac weight 4 (20 parameters) the extra freedom moves them: with Majorana weight 2, m_bb runs over
+#         20-44 meV at chi^2 2.4-2.6 (the sum up to 0.123 eV); with Majorana weight 4, the sum runs up to 0.2 eV.
+#       So the reading predicts m_bb and the sum only in its most economical options: Sigma m = 0.100 eV and
+#       m_bb = 45-47 meV, inside KamLAND-Zen's range of limits.
 # Run: python3 unified_fits.py            re-evaluates unified_fits_points.json (a few seconds)
+#      python3 unified_fits.py --profile  the profiles of (j), stored in the same file: about 40 minutes on eight cores
 #      python3 unified_fits.py --search   the scans and refits of (c) and the fits of (h) and (i): several hours on
 #                                         eleven cores (the su(5) scan with free weights is most of it)
 import itertools
@@ -246,9 +259,9 @@ def su5_ss_obs(p, g, ordering):
                       g[:3] + [[_Fixed(W)]], ordering)
 
 
-def su5_ss_predict(s, e, p, ordering, dm2=None):
+def su5_ss_predict(s, e, p, ordering, dm2=None, g=None):
     """Neutrino masses (eV, scaled to |dm^2_3l|), their sum, m_bb and delta_CP at a seesaw fit."""
-    g = su5_ss_groups(s, e)
+    g = g or su5_ss_groups(s, e)
     tau = p[0] + 1j * p[1]
     k = 2 + 2 * (len(g[0]) - 1)
     ca, k = coeffs(p, k, len(g[1]), False)
@@ -333,6 +346,43 @@ def _fit_ss(args):
 
 SEESAWS = [dict(TN='3-:037', KD=2, KR=KR, hR=hR) for KR, hR in ((2, '1+:0'), (4, '1+:0'), (4, '1+:4'), (6, '1+:4'))] + \
           [dict(TN='3-:037', KD=4, KR=KR, hR=hR) for KR, hR in ((2, '1+:0'), (4, '1+:0'), (4, '1+:4'), (6, '1+:4'))]
+
+
+MBB_TARGETS = (0.044, 0.040, 0.035, 0.030, 0.025, 0.020)
+SUM_TARGETS = (0.100, 0.105, 0.120, 0.140, 0.160, 0.200)
+
+
+def _profile_ss(args):
+    """From an inverted seesaw fit, hold m_bb (or the mass sum) at each target in turn, by a stiff extra residual,
+    and refit the 14 observables, continuing from the previous target; 4 starts per target."""
+    s, e, p0, kind, seed = args
+    g = su5_ss_groups(s, e)
+    lo, hi = [-0.5, 0.8] + [-50.0] * (len(p0) - 2), [0.5, 6.0] + [50.0] * (len(p0) - 2)
+    rng = np.random.default_rng(seed)
+    res = lambda q: [(su5_ss_obs(q, g, 'IO')[k] - v[0]) / v[1] for k, v in DATA_NU.items()]  # noqa: E731
+    p, out = np.array(p0), []
+    for t in (MBB_TARGETS if kind == 'mbb' else SUM_TARGETS):
+        def f(q):
+            try:
+                x = su5_ss_predict(s, e, q, 'IO', g=g)
+                return R.safe(res(q) + [((x[2] if kind == 'mbb' else x[1]) - t) / (5e-4 if kind == 'mbb' else 1e-3)])
+            except (np.linalg.LinAlgError, ValueError):
+                return np.full(len(DATA_NU) + 1, 1e6)
+        best = None
+        for j in range(4):
+            q0 = p.copy() if j == 0 else p + rng.normal(0, 0.05, len(p)) * (np.abs(p) + 0.1)
+            q0[1] = p[1]
+            try:
+                r = least_squares(f, np.clip(q0, lo, hi), bounds=(lo, hi), max_nfev=3000)
+            except (np.linalg.LinAlgError, ValueError):
+                continue
+            c = float(np.sum(np.array(res(r.x)) ** 2))
+            x = su5_ss_predict(s, e, r.x, 'IO', g=g)
+            if best is None or c < best[0]:
+                best = (c, float(x[2]), float(x[1]), r.x)
+        p = best[3]
+        out.append(dict(target=t, chi2=best[0], mbb=best[1], sum=best[2]))
+    return e, kind, out
 
 
 def resid(o):
@@ -460,6 +510,18 @@ def refit(res, top=6, starts=300):
 
 
 if __name__ == '__main__':
+    if '--profile' in sys.argv:
+        path = os.path.join(HERE, 'unified_fits_points.json')
+        points = json.load(open(path))
+        b = points['su5_w']
+        io = [x for x in points['su5_ss'] if x['ordering'] == 'IO' and x['e']['hR'] == '1+:0']
+        tasks = [(b['s'], x['e'], np.array(x['p']), kind, 900 + 10 * i + j) for i, x in enumerate(io)
+                 for j, kind in enumerate(('mbb', 'sum'))]
+        from multiprocessing import Pool
+        with Pool(8) as pool:
+            points['su5_ss_profile'] = [dict(e=e, kind=k, points=o) for e, k, o in pool.imap_unordered(_profile_ss, tasks)]
+        json.dump(points, open(path, 'w'), indent=1)
+        sys.exit()
     if '--search' in sys.argv:
         points = {}
         for weighted in (False, True):
@@ -601,3 +663,20 @@ if __name__ == '__main__':
     assert len(io) == 4 and max(e['chi2'] for e in io) < 3 and min(e['chi2'] for e in no) > 200
     sums = [su5_ss_predict(b['s'], e['e'], np.array(e['p']), 'IO')[1] for e in io]
     assert 0.099 < min(sums) and max(sums) < 0.13
+    print("(j) Profiles of the four inverted fits: m_bb, or the mass sum, held at each target in turn (--profile):")
+    prof = {(json.dumps(x['e'], sort_keys=True), x['kind']): x['points'] for x in B['su5_ss_profile']}
+    for e in io:
+        key = json.dumps(e['e'], sort_keys=True)
+        pm, ps = prof[(key, 'mbb')], prof[(key, 'sum')]
+        print(f"   Dirac weight {e['e']['KD']}, Majorana weight {e['e']['KR']} ({e['npar']} parameters, best chi^2 "
+              f"{e['chi2']:.2f}):")
+        print("      m_bb  " + ", ".join(f"{q['mbb'] * 1e3:.0f} meV: {q['chi2']:.1f}" for q in pm))
+        print("      sum   " + ", ".join(f"{q['sum'] * 1e3:.0f} meV: {q['chi2']:.1f}" for q in ps))
+        at35 = next(q for q in pm if q['target'] == 0.035)
+        if e['npar'] == 18:        # the mass sum stays at the inverted minimum, and m_bb near the top of its band
+            assert all(q['sum'] < 0.1015 for q in ps) and at35['chi2'] - e['chi2'] > 9
+        elif e['e']['KR'] == 2:    # m_bb free across the band
+            assert all(q['chi2'] < 3 and abs(q['mbb'] - q['target']) < 1e-3 for q in pm)
+        else:                      # the mass sum free from 0.12 eV up to 0.2 eV
+            assert all(q['chi2'] < 3 for q in ps) and all(abs(q['sum'] - q['target']) < 2e-3 for q in ps
+                                                          if q['target'] >= 0.12)

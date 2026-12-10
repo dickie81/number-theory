@@ -59,7 +59,9 @@
 #   9. Every twist of a quaternionic universe has even dimension. J = [[0, 1], [-1, 0]] and D = diag(-1, 1) lie in
 #      SL(2, O) for every order O of a quaternion algebra (the reduced norm of D is nrd(-1) nrd(1) = 1, where over a
 #      field det D = -1), they act on L_p as isometries, and J D J^-1 D^-1 = -1. So if rho(-1) = -1, rho(D) is
-#      conjugate to -rho(D) and squares to 1: its trace is 0 and the dimension is even. D normalises SL(2, O_7) and
+#      conjugate to -rho(D) and squares to 1: its trace is 0 and the dimension is even. Also D S D^-1 = S^-1 and
+#      S^2 = -1, so for a unitary twist tr rho(S) is both real and imaginary, hence 0: the Spin-Z4 anomaly -i tr rho(S)
+#      (README, "The twist's Z/4") vanishes for every twist of finite image. D normalises SL(2, O_7) and
 #      acts on SL(2, Z/4) by (a, b, c, d) -> (a, -b, -c, d), sending each odd twist of S4' (chi and the two
 #      triplets) to its complex conjugate, which differs from it. So a twist of finite image of B_5's universe,
 #      restricted to ℚ(√−7)'s, contains each odd twist and its conjugate equally often. The generation triplets of
@@ -505,6 +507,8 @@ def main():
     J, Dg, I2 = np.array([[0, 1], [-1, 0]]), np.array([[-1, 0], [0, 1]]), np.eye(2, dtype=int)
     Ji = np.array([[0, -1], [1, 0]])
     assert np.array_equal(J @ Ji, I2) and np.array_equal(J @ Dg @ Ji @ Dg, -I2)   # J D J^-1 D^-1 = -1
+    S2 = np.array([[0, -1], [1, 0]])
+    assert np.array_equal(Dg @ S2 @ Dg, -S2) and np.array_equal(S2 @ S2, -I2)      # D S D^-1 = S^-1, S^2 = -1
     for p, o in orders.items():                       # both act on L_p, S -> g S g*, as isometries
         (al, be), Bq, T, one, _ = o
         cj = np.array([[int(v) for v in coords(conj(b), Bq)] for b in Bq]).T          # conjugation on coordinates
@@ -517,7 +521,9 @@ def main():
     print("   J = [[0, 1], [-1, 0]] and D = diag(-1, 1) lie in SL(2, O) for every order O of a quaternion algebra")
     print("   (reduced norm nrd(-1) nrd(1) = 1), act on each L_p as isometries, and J D J^-1 D^-1 = -1. So for a")
     print("   representation rho with rho(-1) = -1, rho(D) is conjugate to -rho(D) and squares to 1: trace 0, even")
-    print("   dimension. Over ℚ(√−7) det D = -1, so D is not in SL(2, O_7); it normalises it and acts on")
+    print("   dimension. Also D S D^-1 = S^-1, so for a unitary twist tr rho(S) is real, and imaginary since rho(S)^2 = -1:")
+    print("   tr rho(S) = 0, and the Spin-Z4 anomaly -i tr rho(S) of every such twist vanishes.")
+    print("   Over ℚ(√−7) det D = -1, so D is not in SL(2, O_7); it normalises it and acts on")
     print("   SL(2, Z/4) by (a, b, c, d) -> (a, -b, -c, d):")
     m4 = lambda x, y: ((x[0] * y[0] + x[1] * y[2]) % 4, (x[0] * y[1] + x[1] * y[3]) % 4,      # noqa: E731
                        (x[2] * y[0] + x[3] * y[2]) % 4, (x[2] * y[1] + x[3] * y[3]) % 4)
