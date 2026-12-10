@@ -78,8 +78,11 @@ without any condition of characteristic, since it is even: every primitive timel
 orthogonal to it has norm `−42`, its roots are `A₂ + A₁`, and its products with the lattice are multiples of `7`
 (`selected7`), and `K` is one (`selected7_K`). The proof is by the Gram determinant, the vector `(n · u) n − (n · n) u`
 orthogonal to `n`, and the squares modulo `7`. So any three independent roots span `A₂ + A₁`, and `A₃`, which occurs
-in the universes `ℚ(√−d)` with `d ≡ 3 (mod 8)`, does not occur here. The other universes, and the glue `ℤ/6`, are
-computed in `scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch `arithmetic-universe`.
+in the universes `ℚ(√−d)` with `d ≡ 3 (mod 8)`, does not occur here. Up to isometry `K` is the only such vector
+(`selected7_unique`): Hermite's reduction (translate `b` by multiples of `c`, swap `a` and `c` while `a < c`) brings
+`n` to `c ≤ 8`, divisibility by `7` then gives `a = c = 7` and `|b|² = 28`, and the six such forms are `K` up to
+sign, swap and translation. The other universes, and the glue `ℤ/6`, are computed in
+`scripts/arithmetic_universe/standard_model/hermitian_currents.py` on the branch `arithmetic-universe`.
 
 Read through the levels of the currents, no such lattice gives the weak angle: integrality of the norm of `Q`'s
 weight forces the hypercharge term `−γY²` to have `|γ| ≥ 6`, so `sin²θ_W ≥ 3/4` (`weak_angle_bound`).
@@ -880,7 +883,7 @@ theorem family {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) (z : ℤ) (hz : z = 1 
 The universe `ℚ(√−7)` acts on the binary Hermitian forms over its integers, with the form `−2 det`. That lattice is
 `V` with `v · w − (v · K)(w · K)` (`herm7_form`). In it every primitive timelike vector with three independent roots
 orthogonal to it has norm `−42`, its roots span `A₂ + A₁`, and its products with the lattice are multiples of `7`
-(`selected7`); `K` is such a vector (`selected7_K`). -/
+(`selected7`); `K` is such a vector (`selected7_K`), and up to isometry the only one (`selected7_unique`). -/
 
 /-- A binary Hermitian form `[[a, b], [b̄, c]]` over the integers of `ℚ(√−7)`, with `a, c ∈ ℤ` and `b = x + yω`,
 `ω = (1 + √−7)/2`. -/
@@ -1223,6 +1226,204 @@ theorem selected7_K : mink7 K K = -42 ∧ mink K ⟨0, 1, 0, 0⟩ = 1 ∧ mink7 
     mink7 W W = 2 ∧ mink7 α₁ K = 0 ∧ mink7 α₂ K = 0 ∧ mink7 W K = 0 ∧ (cols α₁ α₂ W K).det ≠ 0 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
   rw [det_four]; simp [cols, coord, α₁, α₂, W, K]
+
+/-! ### Uniqueness in the ninth universe
+
+Up to isometry `K` is the only vector that `selected7` selects (`selected7_unique`). The isometries used are those of
+`GL(2, ℤ[ω])`, the translations `[[1, m], [0, 1]]`, the swap and `diag(1, −1)`, and `−1`; Hermite's reduction of
+binary Hermitian forms does the rest. -/
+
+/-- An isometry of the lattice of Hermitian forms carries `S` to `T`. -/
+def Herm7.Isometric (S T : Herm7) : Prop :=
+  ∃ g : Herm7 ≃ Herm7, (∀ U W, (g U).form (g W) = U.form W) ∧ g S = T
+
+theorem Herm7.Isometric.refl (S : Herm7) : S.Isometric S := ⟨Equiv.refl _, fun _ _ => rfl, rfl⟩
+
+theorem Herm7.Isometric.symm {S T : Herm7} (h : S.Isometric T) : T.Isometric S := by
+  obtain ⟨g, hg, rfl⟩ := h
+  refine ⟨g.symm, fun U W => ?_, g.symm_apply_apply S⟩
+  have := hg (g.symm U) (g.symm W)
+  rw [g.apply_symm_apply, g.apply_symm_apply] at this
+  exact this.symm
+
+theorem Herm7.Isometric.trans {S T U : Herm7} (h₁ : S.Isometric T) (h₂ : T.Isometric U) : S.Isometric U := by
+  obtain ⟨g, hg, rfl⟩ := h₁
+  obtain ⟨g', hg', rfl⟩ := h₂
+  exact ⟨g.trans g', fun U W => by simp only [Equiv.trans_apply, hg', hg], rfl⟩
+
+theorem Herm7.Isometric.form_eq {S T : Herm7} (h : S.Isometric T) : T.form T = S.form S := by
+  obtain ⟨g, hg, rfl⟩ := h
+  exact hg S S
+
+theorem Herm7.Isometric.dvd {S T : Herm7} (h : S.Isometric T) (h7 : ∀ U, 7 ∣ S.form U) (U : Herm7) :
+    7 ∣ T.form U := by
+  obtain ⟨g, hg, rfl⟩ := h
+  rw [← g.apply_symm_apply U, hg]
+  exact h7 _
+
+/-- The translation `[[1, m], [0, 1]]`, `m = m₁ + m₂ω`: `b ↦ b + mc` and `a ↦ a + Tr(m̄b) + |m|²c`. -/
+def Herm7.tr (m₁ m₂ : ℤ) (S : Herm7) : Herm7 :=
+  ⟨S.a + (2 * m₁ * S.x + m₁ * S.y + m₂ * S.x + 4 * m₂ * S.y) + (m₁ ^ 2 + m₁ * m₂ + 2 * m₂ ^ 2) * S.c, S.c,
+    S.x + m₁ * S.c, S.y + m₂ * S.c⟩
+
+/-- The swap `[[0, 1], [1, 0]]`: `a ↔ c` and `b ↦ b̄ = (x + y) − yω`. -/
+def Herm7.swap (S : Herm7) : Herm7 := ⟨S.c, S.a, S.x + S.y, -S.y⟩
+
+/-- `diag(1, −1)`: `b ↦ −b`. -/
+def Herm7.sign (S : Herm7) : Herm7 := ⟨S.a, S.c, -S.x, -S.y⟩
+
+/-- `−1`. -/
+def Herm7.neg (S : Herm7) : Herm7 := ⟨-S.a, -S.c, -S.x, -S.y⟩
+
+theorem Herm7.isometric_tr (m₁ m₂ : ℤ) (S : Herm7) : S.Isometric (Herm7.tr m₁ m₂ S) :=
+  ⟨⟨Herm7.tr m₁ m₂, Herm7.tr (-m₁) (-m₂), fun T => by ext <;> simp only [Herm7.tr] <;> ring,
+      fun T => by ext <;> simp only [Herm7.tr] <;> ring⟩,
+    fun U W => by simp only [Equiv.coe_fn_mk, Herm7.tr, Herm7.form]; ring, rfl⟩
+
+theorem Herm7.isometric_swap (S : Herm7) : S.Isometric (Herm7.swap S) :=
+  ⟨⟨Herm7.swap, Herm7.swap, fun T => by ext <;> simp only [Herm7.swap] <;> ring,
+      fun T => by ext <;> simp only [Herm7.swap] <;> ring⟩,
+    fun U W => by simp only [Equiv.coe_fn_mk, Herm7.swap, Herm7.form]; ring, rfl⟩
+
+theorem Herm7.isometric_sign (S : Herm7) : S.Isometric (Herm7.sign S) :=
+  ⟨⟨Herm7.sign, Herm7.sign, fun T => by ext <;> simp only [Herm7.sign, neg_neg],
+      fun T => by ext <;> simp only [Herm7.sign, neg_neg]⟩,
+    fun U W => by simp only [Equiv.coe_fn_mk, Herm7.sign, Herm7.form]; ring, rfl⟩
+
+theorem Herm7.isometric_neg (S : Herm7) : S.Isometric (Herm7.neg S) :=
+  ⟨⟨Herm7.neg, Herm7.neg, fun T => by ext <;> simp only [Herm7.neg, neg_neg],
+      fun T => by ext <;> simp only [Herm7.neg, neg_neg]⟩,
+    fun U W => by simp only [Equiv.coe_fn_mk, Herm7.neg, Herm7.form]; ring, rfl⟩
+
+/-- Rounding: some `z + 2mk` lies in `[−k, k)`. -/
+theorem exists_round (z k : ℤ) (hk : 0 < k) : ∃ m : ℤ, -k ≤ z + m * (2 * k) ∧ z + m * (2 * k) < k := by
+  have h1 := Int.emod_nonneg (z + k) (by omega : 2 * k ≠ 0)
+  have h2 := Int.emod_lt_of_pos (z + k) (by omega : 0 < 2 * k)
+  have h3 := Int.mul_ediv_add_emod (z + k) (2 * k)
+  exact ⟨-((z + k) / (2 * k)), by linarith, by linarith⟩
+
+/-- **Translation reduces `b`**: with `c > 0`, some translate has `16|b|² ≤ 11c²`. Round `y` to `|2y| ≤ c`, then
+`x` to `|2x + y| ≤ c`; then `16|b|² = 4(2x + y)² + 7(2y)²`. -/
+theorem Herm7.exists_reduced (S : Herm7) (hc : 0 < S.c) : ∃ T : Herm7, S.Isometric T ∧ T.c = S.c ∧
+    16 * (T.x * T.x + T.x * T.y + 2 * (T.y * T.y)) ≤ 11 * (S.c * S.c) := by
+  obtain ⟨m₂, h₁, h₂⟩ := exists_round (2 * S.y) S.c hc
+  obtain ⟨m₁, h₃, h₄⟩ := exists_round (2 * S.x + (S.y + m₂ * S.c)) S.c hc
+  refine ⟨Herm7.tr m₁ m₂ S, Herm7.isometric_tr m₁ m₂ S, rfl, ?_⟩
+  simp only [Herm7.tr]
+  have hX : (2 * (S.x + m₁ * S.c) + (S.y + m₂ * S.c)) * (2 * (S.x + m₁ * S.c) + (S.y + m₂ * S.c)) ≤
+      S.c * S.c := by nlinarith [mul_nonneg (sub_nonneg.mpr h₃) (sub_nonneg.mpr h₄.le)]
+  have hY : (2 * (S.y + m₂ * S.c)) * (2 * (S.y + m₂ * S.c)) ≤ S.c * S.c := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr h₁) (sub_nonneg.mpr h₂.le)]
+  nlinarith
+
+/-- The six forms `[[7, b], [b̄, 7]]` with `|b|² = 28`, `b = ±(−5 + 3ω), ±(2 + 3ω), ±(−2 + 4ω)`, are `K` up to sign,
+swap and translation. -/
+theorem Herm7.six (x y : ℤ) (h : x * x + x * y + 2 * (y * y) = 28) :
+    (⟨7, 7, x, y⟩ : Herm7).Isometric ⟨7, 7, -5, 3⟩ := by
+  have i₁ : (⟨7, 7, -5, 3⟩ : Herm7).Isometric ⟨7, 7, 5, -3⟩ := Herm7.isometric_sign _
+  have i₂ : (⟨7, 7, -5, 3⟩ : Herm7).Isometric ⟨7, 7, -2, -3⟩ := Herm7.isometric_swap _
+  have i₃ : (⟨7, 7, -2, -3⟩ : Herm7).Isometric ⟨7, 7, 2, 3⟩ := Herm7.isometric_sign _
+  have i₄ : (⟨7, 7, 5, -3⟩ : Herm7).Isometric ⟨7, 7, -2, 4⟩ := Herm7.isometric_tr (-1) 1 _
+  have i₅ : (⟨7, 7, -2, 4⟩ : Herm7).Isometric ⟨7, 7, 2, -4⟩ := Herm7.isometric_sign _
+  have hy1 : -4 ≤ y := by nlinarith [mul_self_nonneg (2 * x + y)]
+  have hy2 : y ≤ 4 := by nlinarith [mul_self_nonneg (2 * x + y)]
+  have hx1 : -10 ≤ 2 * x + y := by nlinarith [mul_self_nonneg y]
+  have hx2 : 2 * x + y ≤ 10 := by nlinarith [mul_self_nonneg y]
+  have hx3 : -7 ≤ x := by omega
+  have hx4 : x ≤ 7 := by omega
+  interval_cases y <;> interval_cases x <;> first
+    | omega
+    | exact Herm7.Isometric.refl _
+    | exact i₁.symm
+    | exact i₂.symm
+    | exact (i₂.trans i₃).symm
+    | exact (i₁.trans i₄).symm
+    | exact ((i₁.trans i₄).trans i₅).symm
+
+/-- **Hermite's descent.** A form with `c > 0` and norm `−42` whose products with the lattice are all multiples of
+`7` is `K` up to isometry. Translate `b` (`Herm7.exists_reduced`); if then `a < c`, swap and descend. Otherwise
+`c² ≤ ac = 21 + |b|² ≤ 21 + 11c²/16` gives `c ≤ 8`; `7` divides `c` and `a`, its products with two basis vectors, so
+`c = a = 7` and `|b|² = 28` (`Herm7.six`). -/
+theorem Herm7.descent (k : ℕ) : ∀ S : Herm7, S.c.toNat ≤ k → 0 < S.c → S.form S = -42 →
+    (∀ U, 7 ∣ S.form U) → S.Isometric ⟨7, 7, -5, 3⟩ := by
+  induction k with
+  | zero => intro S hk hc; omega
+  | succ k ih =>
+    intro S hk hc hn h7
+    obtain ⟨T, e, hTc, hb⟩ := Herm7.exists_reduced S hc
+    have hnT : T.form T = -42 := e.form_eq.trans hn
+    have h7T := e.dvd h7
+    have hcT : 0 < T.c := by rw [hTc]; exact hc
+    have hdet : T.a * T.c - (T.x * T.x + T.x * T.y + 2 * (T.y * T.y)) = 21 := by
+      have := Herm7.form_self T
+      rw [hnT] at this
+      linarith
+    have hN : 0 ≤ T.x * T.x + T.x * T.y + 2 * (T.y * T.y) := by
+      nlinarith [mul_self_nonneg (2 * T.x + T.y), mul_self_nonneg T.y]
+    rcases lt_or_ge T.a T.c with hlt | hge
+    · have hpos : 0 < T.a := by
+        by_contra hneg
+        nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hcT.le]
+      have e₂ := Herm7.isometric_swap T
+      refine (e.trans e₂).trans (ih _ ?_ hpos (e₂.form_eq.trans hnT) (e₂.dvd h7T))
+      show T.a.toNat ≤ k
+      omega
+    · have hc7 : 7 ∣ T.c := by
+        have := h7T ⟨1, 0, 0, 0⟩
+        simp only [Herm7.form] at this
+        simpa using this
+      have ha7 : 7 ∣ T.a := by
+        have := h7T ⟨0, 1, 0, 0⟩
+        simp only [Herm7.form] at this
+        simpa using this
+      have hcc : T.c * T.c ≤ T.a * T.c := mul_le_mul_of_nonneg_right hge hcT.le
+      rw [← hTc] at hb
+      have hc8 : T.c ≤ 8 := by nlinarith [mul_self_nonneg (T.c - 9)]
+      have hc' : T.c = 7 := by omega
+      rw [hc'] at hdet hb hge
+      have h28 : T.x * T.x + T.x * T.y + 2 * (T.y * T.y) = 28 ∧ T.a = 7 := by
+        generalize T.x * T.x + T.x * T.y + 2 * (T.y * T.y) = N at hdet hb hN ⊢
+        omega
+      have eT : T = ⟨7, 7, T.x, T.y⟩ := by ext <;> simp [h28.2, hc']
+      have := Herm7.six T.x T.y h28.1
+      rw [← eT] at this
+      exact e.trans this
+
+/-- A form of norm `−42` whose products with the lattice are all multiples of `7` is `K` up to isometry: if `c < 0`,
+apply `−1`, and descend (`Herm7.descent`); `c = 0` would make the norm `2|b|² ≥ 0`. -/
+theorem Herm7.unique (S : Herm7) (hn : S.form S = -42) (h7 : ∀ U, 7 ∣ S.form U) :
+    S.Isometric ⟨7, 7, -5, 3⟩ := by
+  have hc0 : S.c ≠ 0 := by
+    intro h0
+    have := Herm7.form_self S
+    rw [hn, h0] at this
+    nlinarith [mul_self_nonneg (2 * S.x + S.y), mul_self_nonneg S.y]
+  rcases lt_or_gt_of_ne hc0 with hc | hc
+  · have e := Herm7.isometric_neg S
+    exact e.trans (Herm7.descent _ _ le_rfl (by show 0 < -S.c; omega) (e.form_eq.trans hn) (e.dvd h7))
+  · exact Herm7.descent _ S le_rfl hc hn h7
+
+/-- **In the ninth universe the selected vector is unique.** Every `n` that `selected7` selects is carried to `K` by
+an isometry of the lattice `v · w − (v · K)(w · K)`: by `selected7`, `n · n = −42` and every product of `n` with the
+lattice is a multiple of `7`, and Hermite's reduction of the Hermitian form `toHerm7 n` does the rest
+(`Herm7.unique`). -/
+theorem selected7_unique (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w = 1) (h₁ : mink7 r₁ r₁ = 2)
+    (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
+    (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
+    ∃ g : V ≃ V, (∀ v v', mink7 (g v) (g v') = mink7 v v') ∧ g n = K := by
+  obtain ⟨h42, -, h7⟩ := selected7 n w r₁ r₂ r₃ hn hw h₁ h₂ h₃ o₁ o₂ o₃ hind
+  have hS : (toHerm7 n).form (toHerm7 n) = -42 := by rw [herm7_form]; exact h42
+  have hS7 : ∀ U, 7 ∣ (toHerm7 n).form U := by
+    intro U
+    rw [← toHerm7_ofHerm7 U, herm7_form]
+    exact h7 _
+  obtain ⟨g, hg, hgn⟩ := Herm7.unique _ hS hS7
+  let e : V ≃ Herm7 := ⟨toHerm7, ofHerm7, ofHerm7_toHerm7, toHerm7_ofHerm7⟩
+  refine ⟨e.trans (g.trans e.symm), fun v v' => ?_, ?_⟩
+  · show mink7 (ofHerm7 (g (toHerm7 v))) (ofHerm7 (g (toHerm7 v'))) = mink7 v v'
+    rw [← herm7_form, toHerm7_ofHerm7, toHerm7_ofHerm7, hg, herm7_form]
+  · show ofHerm7 (g (toHerm7 n)) = K
+    rw [hgn, ← toHerm7_K, ofHerm7_toHerm7]
 
 /-- **No integral charge lattice gives the weak angle from its levels.** Give the weights of `S(U(2) × U(3))` an
 invariant form `|colour|² + |isospin|² − γY²` with roots of norm `2`. The weight of `Q` has `|colour|² = 2/3`,

@@ -68,6 +68,10 @@ theorem selected7 (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w =
     (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
     (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
     mink7 n n = -42 ∧ mink7 r₁ r₂ ^ 2 + mink7 r₁ r₃ ^ 2 + mink7 r₂ r₃ ^ 2 = 1 ∧ ∀ u, 7 ∣ mink7 n u
+theorem selected7_unique (n w r₁ r₂ r₃ : V) (hn : mink7 n n < 0) (hw : mink n w = 1) (h₁ : mink7 r₁ r₁ = 2)
+    (h₂ : mink7 r₂ r₂ = 2) (h₃ : mink7 r₃ r₃ = 2) (o₁ : mink7 r₁ n = 0) (o₂ : mink7 r₂ n = 0)
+    (o₃ : mink7 r₃ n = 0) (hind : (cols r₁ r₂ r₃ n).det ≠ 0) :
+    ∃ g : V ≃ V, (∀ v v', mink7 (g v) (g v') = mink7 v v') ∧ g n = K
 theorem weak_angle_bound (γ : ℚ) (hQ : ∃ n : ℤ, (7 / 6 - γ / 36 : ℚ) = n) :
     6 ≤ |γ| ∧ 3 / 4 ≤ 1 / (1 + 2 / |γ|)
 ```
@@ -121,8 +125,9 @@ The other printed theorems:
 - `ChargeLattice.unimodular_bianchi`: of the nine Bianchi universes of class number one, only the Picard universe
   has a unimodular lattice, below.
 - `ChargeLattice.Herm7.normSq`, `ChargeLattice.Herm7.form_self`, `ChargeLattice.herm7_form`,
-  `ChargeLattice.toHerm7_ofHerm7`, `ChargeLattice.toHerm7_K`, `ChargeLattice.selected7`, `ChargeLattice.selected7_K`:
-  the lattice of Hermitian forms of the ninth universe, `ℚ(√−7)`, and its selection of `A₂ + A₁`, below.
+  `ChargeLattice.toHerm7_ofHerm7`, `ChargeLattice.toHerm7_K`, `ChargeLattice.selected7`, `ChargeLattice.selected7_K`,
+  `ChargeLattice.selected7_unique`: the lattice of Hermitian forms of the ninth universe, `ℚ(√−7)`, its selection of
+  `A₂ + A₁`, and the uniqueness of `K`, below.
 - `ChargeLattice.weak_angle_bound`: no integral charge lattice of this kind gives the weak angle through its levels,
   below.
 
@@ -163,7 +168,7 @@ unimodular lattice of signature `(3, 1)` is odd, since an even one needs signatu
 indefinite unimodular lattice is determined by its rank and signature: it is `ℤ^{3,1}`. The Zariski density and the
 two classification facts are not formalised; `unimodular_bianchi` is the determinant step.
 
-## The ninth universe selects `A₂ + A₁` in its own lattice
+## The ninth universe selects `A₂ + A₁` and `K` in its own lattice
 
 The ninth universe, `ℚ(√−7)`, acts on its own lattice: the binary Hermitian forms `[[a, x + yω], [x + yω̄, c]]` over
 its integers, `ω = (1 + √−7)/2`, with `−2 det = −2ac + 2(x² + xy + 2y²)` (`Herm7.form_self`, with
@@ -186,6 +191,19 @@ The vector `(n · u) n − (n · n) u` is orthogonal to `n`, so `(n · u) D = �
 `u = 7w + (w · K) K`, where `n · u = 7 (n · w) = 7`, this gives `N E² = 7e`, which leaves
 `N ∈ {7, 14, 28, 42, 56}`, in each case with `7 ∤ D`; so `7` divides every `n · u`, and then `n ≡ sK (mod 7)` and
 `N/7 ≡ −s² (mod 7)` (`cong7`). Of `1, 2, 4, 6, 8`, only `6` is minus a square modulo `7`: `N = 42`.
+
+Up to isometry `K` is the only such vector (`selected7_unique`), as `K` is in `ℤ^{3,1}` (`selected`). The isometries
+used are those of `GL(2, ℤ[ω])`, the translations `[[1, m], [0, 1]]`, the swap `[[0, 1], [1, 0]]` and `diag(1, −1)`,
+and `−1` (`Herm7.isometric_tr`, `Herm7.isometric_swap`, `Herm7.isometric_sign`, `Herm7.isometric_neg`). Hermite's
+descent (`Herm7.descent`): if `c > 0`, translate `b = x + yω` by a multiple of `c` so that `|2y| ≤ c` and
+`|2x + y| ≤ c`, so that `16|b|² = 4(2x + y)² + 7(2y)² ≤ 11c²` (`Herm7.exists_reduced`); if then `a < c`, swap and
+descend. Otherwise `c² ≤ ac = 21 + |b|² ≤ 21 + 11c²/16`, so `c ≤ 8`. Every product of `n` with the lattice is a
+multiple of `7` (`selected7`), and `−c` and `−a` are its products with two basis vectors: `c = 7`, then `a = 7` and
+`|b|² = 28`. The six such `b` are `±(−5 + 3ω)`, `±(2 + 3ω)` and `±(−2 + 4ω)`, and sign, swap and the translation
+by `ω − 1` carry each to `K` (`Herm7.six`). Read in the upper half-space, `b/7` is at distance `√(4/7)` from the
+integers of `ℚ(√−7)`, the most that any point is: `K` is the point above a deep hole
+(`scripts/arithmetic_universe/standard_model/quaternion_currents.py`, section 13, on `arithmetic-universe`, not
+formalised).
 
 That `ℚ(√−7)` is the only one of the nine universes whose lattice has `A₂ + A₁` as its only algebra of full currents,
 that the glue of `n^⊥ + ℤn` in the lattice is `ℤ/6`, so that the global form is `S(U(2) × U(3))`, and the lattices of
@@ -269,7 +287,9 @@ the tables and `vertices` are `decide`. `selection` computes the Gram determinan
 `4 × 4` determinant expanded by hand in `det_four`), takes `D = N D'` from the linearity of the determinant in its last
 column, and checks the `27` triples of products by `interval_cases`. `reduce` is an induction on a bound for `|t|`.
 `selected7` reuses that frame with the Gram matrix of `v · w − (v · K)(w · K)`; its arithmetic is `omega` over the
-`15` values of `E` and the squares modulo `7`, in lemmas of their own (`arith7`, `div7`, `final7`).
+`15` values of `E` and the squares modulo `7`, in lemmas of their own (`arith7`, `div7`, `final7`). `Herm7.descent`
+is an induction on a bound for `c`, with the rounding of `exists_round` from `Int.emod`, and `Herm7.six` checks the
+`135` pairs `(x, y)` with `|x| ≤ 7`, `|y| ≤ 4` by `interval_cases` and `omega`.
 
 ## What is not here
 
