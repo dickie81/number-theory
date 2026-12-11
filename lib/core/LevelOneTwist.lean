@@ -31,7 +31,10 @@ that kills `T` kills `−1` (`map_neg_one_of_map_T`), so a twist of dimension on
 congruence or not (`twist_two_T_seven_int`): with `ω² = ω − 2` and `U = [[1, ω], [0, 1]]`, `W = S T U⁻¹ S U`
 has trace `0`, so `W² = −1` (`seven_relation`) and `(det ρ(T))² = 1` (`det_twist_two_T_sq`), and over a field
 of characteristic zero, if `A² = −1`, `(AB)³ = −1`, `B` has finite order and `(det B)² = 1`, then `B` fixes no
-nonzero vector (`fixed_eq_zero_of_det_sq`).
+nonzero vector (`fixed_eq_zero_of_det_sq`). A triplet of `S₄′`, induced from a character of the matrices
+with `c` even, is a twist of `SL(2, O)` in which every translation fixes `(0, 1, i)`
+(`tripletSeven_translation`), so in the ninth universe three is the least dimension of a twist with a
+vector fixed by every translation (`least_ringing_seven`).
 If a representation sends `⁅g, h⁆` to `−1`, then `ρ(g)` is conjugate to `−ρ(g)` and has trace
 zero (`trace_eq_zero_of_commutator`); so where `−1` is a sum of two squares every twist sends `S` to a matrix of trace
 zero (`trace_twist_S_eq_zero`, `tracelessTwists_eight`). If `M² = −1` and `i² = −1`, then `i · tr M = d − 2n`, with
@@ -732,6 +735,205 @@ theorem twist_two_T_seven_int {K : Type*} [Field K] [CharZero K]
       (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 2) (Fin 2) K) = -1)
     (hfin : IsOfFinOrder (ρ T)) (v : Fin 2 → K) (hv : (ρ T : Matrix (Fin 2) (Fin 2) K) *ᵥ v = v) : v = 0 :=
   twist_two_T_seven _ omega_sq_seven ρ hρ hfin v hv
+
+/-! ### Three can: a triplet of `S₄′` rings
+
+`SL(2, ℤ/4)` permutes the three cosets of its matrices with `c` even, which are the points of `P¹(𝔽₂)`. Inducing the
+character `d − 1 + bd` of that subgroup, to the base `i`, gives a monomial triplet (`triplet4`, multiplicative by
+`triplet_mul`, a finite check). Through `ω ↦ 2` it is a twist of `SL(2, O)` for `ℚ(√−7)` (`tripletSeven`,
+`tripletSeven_neg_one`), and every translation fixes `(0, 1, i)` (`tripletSeven_translation`). With
+`twist_one_T_ne_one` and `twist_two_T_seven_int`: in the ninth universe three is the least dimension of a twist with a
+vector fixed by every translation (`least_ringing_seven`). -/
+
+/-- A `2 × 2` matrix over `ℤ/4` by its entries `(a, b, c, d)`. -/
+abbrev Quad4 := ZMod 4 × ZMod 4 × ZMod 4 × ZMod 4
+
+/-- The product of `[[a, b], [c, d]]` and `[[e, f], [g, h]]`, by entries. -/
+def quadMul : Quad4 → Quad4 → Quad4
+  | (a, b, c, d), (e, f, g, h) => (a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h)
+
+/-- Representatives `1`, `[[0, 1], [−1, 0]]` and `[[1, 0], [1, 1]]` of the cosets of the matrices with `c` even. -/
+def quadRep : Fin 3 → Quad4 := ![(1, 0, 0, 1), (0, 1, 3, 0), (1, 0, 1, 1)]
+
+/-- Their inverses. -/
+def quadRepInv : Fin 3 → Quad4 := ![(1, 0, 0, 1), (0, 3, 1, 0), (1, 0, 3, 1)]
+
+/-- The coset of a matrix with first column `(x, y)`: the point `(x : y)` of `P¹(𝔽₂)`, numbered `(1 : 0) ↦ 0`,
+`(0 : 1) ↦ 1` and `(1 : 1) ↦ 2`. -/
+def quadCoset : Quad4 → Fin 3
+  | (x, _, y, _) => if x.val % 2 = 1 then (if y.val % 2 = 0 then 0 else 2) else 1
+
+/-- The character `d − 1 + bd` of the matrices with `c` even, as an exponent of `i`. -/
+def quadChar : Quad4 → ZMod 4
+  | (_, b, _, d) => d - 1 + b * d
+
+/-- The permutation of the cosets by a matrix. -/
+def tripletPerm (g : Quad4) (j : Fin 3) : Fin 3 := quadCoset (quadMul g (quadRep j))
+
+/-- The phases of the induced representation, as exponents of `i`. -/
+def tripletPhase (g : Quad4) (j : Fin 3) : ZMod 4 :=
+  quadChar (quadMul (quadMul (quadRepInv (tripletPerm g j)) g) (quadRep j))
+
+/-- **The induced triplet is multiplicative**, checked on all pairs of matrices of determinant `1` over `ℤ/4`. -/
+theorem triplet_mul : ∀ a b c d : ZMod 4, a * d - b * c = 1 → ∀ e f g h : ZMod 4, e * h - f * g = 1 →
+    ∀ k : Fin 3,
+      tripletPerm (quadMul (a, b, c, d) (e, f, g, h)) k = tripletPerm (a, b, c, d) (tripletPerm (e, f, g, h) k) ∧
+      tripletPhase (quadMul (a, b, c, d) (e, f, g, h)) k =
+        tripletPhase (e, f, g, h) k + tripletPhase (a, b, c, d) (tripletPerm (e, f, g, h) k) := by
+  decide +kernel
+
+/-- The monomial matrix sending `e_j` to `i^(φ j) e_(p j)`. -/
+def monomial3 {K : Type*} [Field K] (i : K) (p : Fin 3 → Fin 3) (φ : Fin 3 → ZMod 4) :
+    Matrix (Fin 3) (Fin 3) K :=
+  fun r j => if p j = r then i ^ (φ j).val else 0
+
+lemma pow_val_add {K : Type*} [Field K] {i : K} (hi : i ^ 2 = -1) (m n : ZMod 4) :
+    i ^ (m + n).val = i ^ m.val * i ^ n.val := by
+  have h4 : i ^ 4 = 1 := by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hi]
+    norm_num
+  rw [ZMod.val_add, ← pow_add, ← pow_eq_pow_mod _ h4]
+
+lemma monomial3_mul {K : Type*} [Field K] {i : K} (hi : i ^ 2 = -1) (p q : Fin 3 → Fin 3)
+    (φ ψ : Fin 3 → ZMod 4) :
+    monomial3 i p φ * monomial3 i q ψ = monomial3 i (fun k => p (q k)) (fun k => ψ k + φ (q k)) := by
+  ext r k
+  simp only [monomial3, Matrix.mul_apply]
+  rw [Finset.sum_eq_single (q k)]
+  · simp only [↓reduceIte]
+    split_ifs <;> simp [pow_val_add hi, mul_comm]
+  · intro j _ hj
+    simp [Ne.symm hj]
+  · simp
+
+lemma monomial3_one {K : Type*} [Field K] (i : K) : monomial3 i id 0 = 1 := by
+  ext r j
+  simp [monomial3, Matrix.one_apply, eq_comm]
+
+/-- The entries of a matrix over `ℤ/4`. -/
+def toQuad (g : SpecialLinearGroup (Fin 2) (ZMod 4)) : Quad4 :=
+  ((g : Matrix (Fin 2) (Fin 2) (ZMod 4)) 0 0, (g : Matrix (Fin 2) (Fin 2) (ZMod 4)) 0 1,
+    (g : Matrix (Fin 2) (Fin 2) (ZMod 4)) 1 0, (g : Matrix (Fin 2) (Fin 2) (ZMod 4)) 1 1)
+
+lemma toQuad_mul (g h : SpecialLinearGroup (Fin 2) (ZMod 4)) : toQuad (g * h) = quadMul (toQuad g) (toQuad h) := by
+  simp [toQuad, quadMul, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **A triplet of `SL(2, ℤ/4)`**: the representation induced from the character `d − 1 + bd`, to the base `i`, of
+the matrices with `c` even. -/
+def triplet4 {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    SpecialLinearGroup (Fin 2) (ZMod 4) →* Matrix (Fin 3) (Fin 3) K where
+  toFun g := monomial3 i (tripletPerm (toQuad g)) (tripletPhase (toQuad g))
+  map_one' := by
+    have hp : tripletPerm (toQuad 1) = id := by
+      funext k
+      fin_cases k <;> decide
+    have hφ : tripletPhase (toQuad 1) = 0 := by
+      funext k
+      fin_cases k <;> decide
+    rw [hp, hφ, monomial3_one]
+  map_mul' g h := by
+    rw [toQuad_mul, monomial3_mul hi]
+    have H := triplet_mul _ _ _ _ (det_entries g) _ _ _ _ (det_entries h)
+    congr 1
+    · funext k
+      exact (H k).1
+    · funext k
+      exact (H k).2
+
+/-- **The triplet as a twist of the ninth universe**, through `ω ↦ 2`, `SL(2, O) → SL(2, ℤ/4)`, `O` the integers of
+`ℚ(√−7)`. -/
+def tripletSeven {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) :
+    SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 3) K :=
+  (triplet4 i hi).toHomUnits.comp (SpecialLinearGroup.map toZModFour.toRingHom)
+
+lemma tripletSeven_apply {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1)
+    (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) :
+    (tripletSeven i hi g : Matrix (Fin 3) (Fin 3) K) =
+      monomial3 i (tripletPerm (toQuad (SpecialLinearGroup.map toZModFour.toRingHom g)))
+        (tripletPhase (toQuad (SpecialLinearGroup.map toZModFour.toRingHom g))) := rfl
+
+lemma toQuad_map (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) :
+    toQuad (SpecialLinearGroup.map toZModFour.toRingHom g) =
+      (toZModFour ((g : Matrix (Fin 2) (Fin 2) _) 0 0), toZModFour ((g : Matrix (Fin 2) (Fin 2) _) 0 1),
+        toZModFour ((g : Matrix (Fin 2) (Fin 2) _) 1 0), toZModFour ((g : Matrix (Fin 2) (Fin 2) _) 1 1)) := rfl
+
+/-- **It is a twist**: it sends `−1` to `−1`. -/
+theorem tripletSeven_neg_one {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1)
+    (g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1))
+    (hg : (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1) :
+    (tripletSeven i hi g : Matrix (Fin 3) (Fin 3) K) = -1 := by
+  have hq : toQuad (SpecialLinearGroup.map toZModFour.toRingHom g) = (-1, 0, 0, -1) := by
+    rw [toQuad_map, hg]
+    simp
+  have hp : tripletPerm (-1, 0, 0, -1) = id := by
+    funext k
+    fin_cases k <;> decide
+  have hφ : tripletPhase (-1, 0, 0, -1) = fun _ => 2 := by
+    funext k
+    fin_cases k <;> decide
+  rw [tripletSeven_apply, hq, hp, hφ]
+  ext r j
+  by_cases h : j = r
+  · subst h
+    simp [monomial3, show (2 : ZMod 4).val = 2 from rfl, hi]
+  · simp [monomial3, h, Ne.symm h]
+
+/-- On a translation of `SL(2, ℤ/4)` the triplet's data: `T^t` fixes the coset `0` and, for `t` odd, swaps the
+other two with phases `i` and `−i`. -/
+lemma triplet_translation_data : ∀ t : ZMod 4, tripletPerm (1, t, 0, 1) 0 = 0 ∧
+    ((tripletPerm (1, t, 0, 1) 1 = 1 ∧ tripletPerm (1, t, 0, 1) 2 = 2 ∧ tripletPhase (1, t, 0, 1) 1 = 0 ∧
+        tripletPhase (1, t, 0, 1) 2 = 0) ∨
+      (tripletPerm (1, t, 0, 1) 1 = 2 ∧ tripletPerm (1, t, 0, 1) 2 = 1 ∧ tripletPhase (1, t, 0, 1) 1 = 1 ∧
+        tripletPhase (1, t, 0, 1) 2 = 3)) := by
+  decide
+
+lemma monomial3_fix {K : Type*} [Field K] {i : K} (hi : i ^ 2 = -1) (p : Fin 3 → Fin 3) (φ : Fin 3 → ZMod 4)
+    (h0 : p 0 = 0)
+    (h : (p 1 = 1 ∧ p 2 = 2 ∧ φ 1 = 0 ∧ φ 2 = 0) ∨ (p 1 = 2 ∧ p 2 = 1 ∧ φ 1 = 1 ∧ φ 2 = 3)) :
+    monomial3 i p φ *ᵥ ![0, 1, i] = ![0, 1, i] := by
+  rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+  · ext r
+    fin_cases r <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, monomial3, h0, h1, h2, h3, h4]
+  · ext r
+    fin_cases r <;>
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, monomial3, h0, h1, h2, h3, h4,
+        show (1 : ZMod 4).val = 1 from rfl, show (3 : ZMod 4).val = 3 from rfl]
+    linear_combination (i ^ 2 - 1) * hi
+
+/-- **The triplet rings**: every translation `[[1, x], [0, 1]]` of `SL(2, O)` fixes `(0, 1, i)`. -/
+theorem tripletSeven_translation {K : Type*} [Field K] (i : K) (hi : i ^ 2 = -1) (x : QuadraticAlgebra ℤ (-2) 1) :
+    (tripletSeven i hi (translation x) : Matrix (Fin 3) (Fin 3) K) *ᵥ ![0, 1, i] = ![0, 1, i] := by
+  have hq : toQuad (SpecialLinearGroup.map toZModFour.toRingHom (translation x)) = (1, toZModFour x, 0, 1) := by
+    rw [toQuad_map]
+    simp [translation]
+  rw [tripletSeven_apply, hq]
+  obtain ⟨h0, h⟩ := triplet_translation_data (toZModFour x)
+  exact monomial3_fix hi _ _ h0 h
+
+/-- **In the ninth universe three is the least number of generations that can ring.** Over `ℂ`, for `SL(2, O)`, `O`
+the integers of `ℚ(√−7)`: a twist of dimension one never has `ρ(T) = 1`; a twist of dimension two with `ρ(T)` of
+finite order has no nonzero vector fixed by `ρ(T)`; and a twist of dimension three has a nonzero vector fixed by every
+translation. -/
+theorem least_ringing_seven :
+    (∀ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 1) ℂ,
+      (∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 1) (Fin 1) ℂ) = -1) →
+      ρ T ≠ 1) ∧
+    (∀ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 2) ℂ,
+      (∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 2) (Fin 2) ℂ) = -1) →
+      IsOfFinOrder (ρ T) → ∀ v : Fin 2 → ℂ, (ρ T : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = v → v = 0) ∧
+    (∃ ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 3) ℂ,
+      (∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+        (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 3) (Fin 3) ℂ) = -1) ∧
+      ∃ v : Fin 3 → ℂ, v ≠ 0 ∧
+        ∀ x, (ρ (translation x) : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ v = v) := by
+  refine ⟨fun ρ hρ => twist_one_T_ne_one two_ne_zero ρ hρ, fun ρ hρ hfin v hv => twist_two_T_seven_int ρ hρ hfin v hv,
+    tripletSeven Complex.I Complex.I_sq, tripletSeven_neg_one _ _, ![0, 1, Complex.I], ?_,
+    tripletSeven_translation _ _⟩
+  intro h
+  have := congrFun h 1
+  simp at this
 
 /-! ### The twist's `ℤ/4`: the trace of `S`
 
