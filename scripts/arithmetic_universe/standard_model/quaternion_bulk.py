@@ -21,6 +21,10 @@
 #      Standard-Model state is neutral; and a state with no part in L_7 has Y = 0 and no colour or isospin. That is
 #      factorisation, not invisibility: products of the two factors, from W+- times the second su(2)'s current at
 #      Delta = 2 on, carry both an electric charge and a charge of the second su(2).
+#   4. B_7's E8 points (n.n = -14, n.L = 7Z) nearest the H^3 lie over Standard-Model points: sinh^2 d = N(x) >= 2 by
+#      a congruence mod 7, and at 2 the brane part v has v.v = -42 and v.L_7 in 7Z, so it is K7 up to isometry (Lean,
+#      Herm7.unique). Over K7 itself four of them, each with roots A4 containing su(3) + su(2). This is K7's own
+#      extremum read from the bulk; the README says why it selects nothing new.
 import itertools
 import math
 import os
@@ -183,6 +187,55 @@ def main():
     print(f"   the lightest weights with both an electric charge and a charge of the second su(2) have Delta = "
           f"{both[0]} (W+- times that su(2)'s current); dark means that the states factorise, not that no product",
           "is charged")
+    shadow(G, L7, K7, R, s, dark[0][0])
+
+
+def shadow(G, L7, K7, R, s, dj):
+    """B_7's E8 points (n.n = -14, n.L = 7Z) nearest the H^3. n = v + u with v in 7 L_7^dual (a, c in 7Z, b = sqrt(-7)
+    beta) and u in 7 N^dual = sqrt(-7) O_7 i, so u.u = 14 N(x) and sinh^2 d(n, H^3) = u.u/|n.n| = N(x); and n.n = -14
+    reads 7 a'c' - N(beta) - N(x) = 1."""
+    print("\n4. B_7's E8 points nearest the H^3 lie over Standard-Model points")
+    sq = {(x * x + x * y + 2 * y * y) % 7 for x in range(7) for y in range(7)}
+    assert sq == {0, 1, 2, 4}                                   # N(x + y omega) = (x + 4y)^2 mod 7
+    allowed = sorted({t for b in sq for t in sq if (b + t) % 7 == 6})
+    assert allowed == [2, 4]
+    print("   norms from Z[omega] are squares mod 7, so N(beta) + N(x) = 6 (mod 7) forces N(x) = 2 or 4 (mod 7):",
+          "sinh^2 d >= 2, and at 2 the brane part v has v.v = -42 and v.L_7 in 7Z, hence is K7 (Lean Herm7.unique)")
+    P = perp(G, L7)
+    GP = np.array([[int(a @ G @ b) for b in P] for a in P], dtype=np.int64)
+    adj = np.array([[GP[1, 1], -GP[0, 1]], [-GP[1, 0], GP[0, 0]]], dtype=np.int64)    # 7 N^dual = adj Z^2 in P
+    us = [(adj @ np.array(m)) @ np.array(P) for m in itertools.product(range(-6, 7), repeat=2)]
+    assert all(int(u @ G @ p) % 7 == 0 for u in us for p in P)
+    assert sorted({int(u @ G @ u) for u in us})[:3] == [0, 14, 28]
+    four = [u for u in us if int(u @ G @ u) == 28]
+    assert len(four) == 4
+    sm = [r for r in R if all(int(r @ G @ x) == 0 for x in P)]   # the eight roots of su(3) + su(2)
+    assert len(sm) == 8
+    for u in four:
+        n = K7 + u
+        assert int(n @ G @ n) == -14 and all(int(e @ G @ n) % 7 == 0 for e in np.eye(6, dtype=np.int64))
+        assert F(int(u @ G @ u), 14) == 2                         # sinh^2 d(n, H^3)
+        Rn = qc.roots_perp(G, n)
+        assert len(Rn) == 20 and len(qc.components(G, Rn)) == 1     # A4
+        assert all(any((r == x).all() for x in Rn) for r in sm) and not any((dj == x).all() for x in Rn)
+    print("   over K7: exactly four u in 7 N^dual with u.u = 28; each K7 + u has n.n = -14, n.L = 7Z, sinh^2 d = 2,",
+          "roots A4 containing the eight roots of su(3) + su(2) and not the second su(2)'s")
+    # more brane forms with det 21 and values in 7Z: each is K7's class (Herm7.unique); here, each has K7's roots
+    (al, be), B, _, one, _ = qc.order(7)
+    w = qc.omega(7, al, be, B)[0]
+    count = 0
+    for a1, c1 in itertools.product(range(1, 4), repeat=2):
+        for p, q in itertools.product(range(-12, 13), repeat=2):
+            if p * p + p * q + 2 * q * q != 7 * a1 * c1 - 3:
+                continue
+            v = np.concatenate([[7 * a1, 7 * c1], -(p + 4 * q) * one + (2 * p + q) * w])   # b = sqrt(-7)(p + q w)
+            assert int(v @ G @ v) == -42
+            Rv = qc.roots_perp(G, v)
+            assert len(Rv) == 10 and sorted(len(c) for c in qc.components(G, Rv)) == [2, 2, 6]
+            count += 1
+    assert count > 0
+    print(f"   {count} brane forms v = (7a', 7c', sqrt(-7) beta) of det 21 with a', c' <= 3: each has K7's roots,",
+          "A2 + A1 + the second su(2)")
 
 
 if __name__ == "__main__":
