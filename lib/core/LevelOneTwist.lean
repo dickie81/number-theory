@@ -34,7 +34,8 @@ of characteristic zero, if `A² = −1`, `(AB)³ = −1`, `B` has finite order a
 nonzero vector (`fixed_eq_zero_of_det_sq`). A triplet of `S₄′`, induced from a character of the matrices
 with `c` even, is a twist of `SL(2, O)` in which every translation fixes `(0, 1, i)`
 (`tripletSeven_translation`), so in the ninth universe three is the least dimension of a twist with a
-vector fixed by every translation (`least_ringing_seven`).
+vector fixed by every translation (`least_ringing_seven`), and of the nine universes it is the only one with such a
+twist of dimension three (`rings_three_only_seven`).
 If a representation sends `⁅g, h⁆` to `−1`, then `ρ(g)` is conjugate to `−ρ(g)` and has trace
 zero (`trace_eq_zero_of_commutator`); so where `−1` is a sum of two squares every twist sends `S` to a matrix of trace
 zero (`trace_twist_S_eq_zero`, `tracelessTwists_eight`). If `M² = −1` and `i² = −1`, then `i · tr M = d − 2n`, with
@@ -934,6 +935,52 @@ theorem least_ringing_seven :
   intro h
   have := congrFun h 1
   simp at this
+
+/-- A twist of `SL(2, R)` of dimension `d` over `ℂ` **rings** if `ρ(T)` has finite order and some nonzero vector is
+fixed by every translation. -/
+def Rings (R : Type*) [CommRing R] (d : ℕ) : Prop :=
+  ∃ ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin d) ℂ,
+    (∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin d) (Fin d) ℂ) = -1) ∧
+    IsOfFinOrder (ρ T) ∧ ∃ v : Fin d → ℂ, v ≠ 0 ∧ ∀ x : R, (ρ (translation x) : Matrix (Fin d) (Fin d) ℂ) *ᵥ v = v
+
+lemma translation_one {R : Type*} [CommRing R] : translation (1 : R) = T := rfl
+
+lemma not_rings_three {R : Type*} [CommRing R] (h : OnlyEvenTwists R ℂ) : ¬ Rings R 3 :=
+  fun ⟨ρ, hρ, _⟩ => absurd (h 3 ρ hρ) (by decide)
+
+/-- **Of the nine universes, a kind of three generations rings only in `ℚ(√−7)`, and there no fewer ring.** In the
+other eight every twist has even dimension (`even_twist_eight`); in `ℚ(√−7)` neither one generation nor two rings,
+and a triplet of `S₄′` does (`least_ringing_seven`). -/
+theorem rings_three_only_seven :
+    (¬ Rings (QuadraticAlgebra ℤ (-1) 0) 3 ∧ ¬ Rings (QuadraticAlgebra ℤ (-2) 0) 3 ∧
+      ¬ Rings (QuadraticAlgebra ℤ (-1) 1) 3 ∧ ¬ Rings (QuadraticAlgebra ℤ (-3) 1) 3 ∧
+      ¬ Rings (QuadraticAlgebra ℤ (-5) 1) 3 ∧ ¬ Rings (QuadraticAlgebra ℤ (-11) 1) 3 ∧
+      ¬ Rings (QuadraticAlgebra ℤ (-17) 1) 3 ∧ ¬ Rings (QuadraticAlgebra ℤ (-41) 1) 3) ∧
+    ¬ Rings (QuadraticAlgebra ℤ (-2) 1) 1 ∧ ¬ Rings (QuadraticAlgebra ℤ (-2) 1) 2 ∧
+      Rings (QuadraticAlgebra ℤ (-2) 1) 3 := by
+  obtain ⟨h₁, h₂, h₃, h₁₁, h₁₉, h₄₃, h₆₇, h₁₆₃⟩ := even_twist_eight (K := ℂ) two_ne_zero
+  obtain ⟨one, two, ρ, hρ, v, hv, hfix⟩ := least_ringing_seven
+  refine ⟨⟨not_rings_three h₁, not_rings_three h₂, not_rings_three h₃, not_rings_three h₁₁, not_rings_three h₁₉,
+    not_rings_three h₄₃, not_rings_three h₆₇, not_rings_three h₁₆₃⟩, ?_, ?_, ?_⟩
+  · rintro ⟨σ, hσ, -, w, hw, hwfix⟩
+    refine one σ hσ (Units.ext ?_)
+    have h := congrFun (hwfix 1) 0
+    rw [translation_one] at h
+    have hw0 : w 0 ≠ 0 := fun h0 => hw (funext fun j => by rw [Subsingleton.elim j 0, h0]; rfl)
+    ext i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    simp [mulVec, dotProduct] at h
+    simpa using mul_right_cancel₀ hw0 (h.trans (one_mul _).symm)
+  · rintro ⟨σ, hσ, hfin, w, hw, hwfix⟩
+    exact hw (two σ hσ hfin w (by rw [← translation_one]; exact hwfix 1))
+  · refine ⟨tripletSeven Complex.I Complex.I_sq, tripletSeven_neg_one _ _, ?_, ![0, 1, Complex.I], ?_,
+      tripletSeven_translation _ _⟩
+    · exact (triplet4 Complex.I Complex.I_sq).toHomUnits.isOfFinOrder (isOfFinOrder_of_finite
+        (SpecialLinearGroup.map toZModFour.toRingHom (T : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1))))
+    · intro h
+      have := congrFun h 1
+      simp at this
 
 /-! ### The twist's `ℤ/4`: the trace of `S`
 

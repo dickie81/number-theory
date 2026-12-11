@@ -2365,6 +2365,7 @@ of class number one. -/
 #print axioms LevelOneTwist.tripletSeven_neg_one
 #print axioms LevelOneTwist.tripletSeven_translation
 #print axioms LevelOneTwist.least_ringing_seven
+#print axioms LevelOneTwist.rings_three_only_seven
 #print axioms LevelOneTwist.trace_eq_zero_of_commutator
 #print axioms LevelOneTwist.trace_twist_S_eq_zero
 #print axioms LevelOneTwist.tracelessTwists_eight
