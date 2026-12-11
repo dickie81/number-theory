@@ -27,7 +27,12 @@ integer lifts of the 48 elements, `liftsFour_spec`); so a representation of `SL(
 same image on `SL(2, ℤ)` (`range_restrict_intCast`), and the character of order four is `1` on `S` and on
 `T = [[1, 1], [0, 1]]` (`characterSeven_S_T`). Since `(ST)³ = S²` (`ST_cube`), a homomorphism to a commutative group
 that kills `T` kills `−1` (`map_neg_one_of_map_T`), so a twist of dimension one never fixes `T`
-(`twist_one_T_ne_one`). If a representation sends `⁅g, h⁆` to `−1`, then `ρ(g)` is conjugate to `−ρ(g)` and has trace
+(`twist_one_T_ne_one`). Over `ℚ(√−7)` neither does a twist of dimension two in which `ρ(T)` has finite order,
+congruence or not (`twist_two_T_seven_int`): with `ω² = ω − 2` and `U = [[1, ω], [0, 1]]`, `W = S T U⁻¹ S U`
+has trace `0`, so `W² = −1` (`seven_relation`) and `(det ρ(T))² = 1` (`det_twist_two_T_sq`), and over a field
+of characteristic zero, if `A² = −1`, `(AB)³ = −1`, `B` has finite order and `(det B)² = 1`, then `B` fixes no
+nonzero vector (`fixed_eq_zero_of_det_sq`).
+If a representation sends `⁅g, h⁆` to `−1`, then `ρ(g)` is conjugate to `−ρ(g)` and has trace
 zero (`trace_eq_zero_of_commutator`); so where `−1` is a sum of two squares every twist sends `S` to a matrix of trace
 zero (`trace_twist_S_eq_zero`, `tracelessTwists_eight`). If `M² = −1` and `i² = −1`, then `i · tr M = d − 2n`, with
 `n` the rank of the idempotent `(1 − iM)/2` (`I_mul_trace_eq`); so over a field of characteristic zero a twist of odd
@@ -505,6 +510,228 @@ theorem twist_one_T_ne_one {R : Type*} [CommRing R] {K : Type*} [Field K] (hK : 
   rw [h1, Units.val_one] at h2
   apply hK
   linear_combination h2
+
+/-! ### Nor do two, over `ℚ(√−7)`
+
+With `ω² = ω − 2` and `U = [[1, ω], [0, 1]]`, the element `W = S T U⁻¹ S U = [[−1, −ω], [1 − ω, 1]]` has trace `0`
+and determinant `1`, so `W² = −1` (`seven_relation`); for `ω² = ω − m` its trace is `m − 2`, so the relation is the
+ninth universe's own. The determinant of a twist `ρ` of dimension two, applied to it, gives `(det ρ(T))² = 1`
+(`det_twist_two_T_sq`). Over a field of characteristic zero that leaves no vector fixed by `ρ(T)` when `ρ(T)` has
+finite order (`fixed_eq_zero_of_det_sq`), so over `ℚ(√−7)` no twist of dimension two rings, congruence or not
+(`twist_two_T_seven`, `twist_two_T_seven_int`). -/
+
+/-- **Cayley–Hamilton in dimension two.** `M² = (tr M) M − (det M) 1`. -/
+lemma cayley_hamilton_two {K : Type*} [CommRing K] (M : Matrix (Fin 2) (Fin 2) K) :
+    M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+
+/-- A scalar matrix commutes with every matrix. -/
+lemma scalar_mul_comm {K : Type*} [CommRing K] (c : K) (B : Matrix (Fin 2) (Fin 2) K) :
+    (c • (1 : Matrix (Fin 2) (Fin 2) K)) * B = B * (c • 1) := by
+  rw [Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one]
+
+/-- If `c • M = d • 1` with `c ≠ 0`, then `M` is scalar. -/
+lemma scalar_of_smul_eq {K : Type*} [Field K] {M : Matrix (Fin 2) (Fin 2) K} {c d : K} (hc : c ≠ 0)
+    (h : c • M = d • (1 : Matrix (Fin 2) (Fin 2) K)) : M = (c⁻¹ * d) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  rw [mul_smul, ← h, smul_smul, inv_mul_cancel₀ hc, one_smul]
+
+/-- **A doublet with `(det ρ(T))² = 1` fixes nothing.** Over a field of characteristic zero, let `A` and `B` be
+`2 × 2` matrices with `A² = −1` and `(AB)³ = −1`, as the images of `S` and `T` under a twist are, with `B` of finite
+order and `(det B)² = 1`. Then `B` fixes no nonzero vector. If `A` and `B` commute, `AB³ = 1`, so a vector fixed by
+`B` is fixed by `A`, against `A² = −1`. Otherwise neither `A` nor `C = AB` is scalar, so by Cayley–Hamilton
+`tr A = 0`, `det A = 1`, `det C = (tr C)²` and `tr C · det C = 1`; then `(det B)² = (tr C)⁴ = 1` and `(tr C)³ = 1`
+give `tr C = 1` and `det B = 1`, a fixed vector gives `tr B = 2`, so `B − 1` squares to `0`, and `B` of finite order
+is `1`, which makes `tr C = tr A = 0`. -/
+theorem fixed_eq_zero_of_det_sq {K : Type*} [Field K] [CharZero K] (A B : Matrix (Fin 2) (Fin 2) K)
+    (hA : A * A = -1) (hAB : (A * B) ^ 3 = -1) (hdet : B.det ^ 2 = 1) {n : ℕ} (hn : 0 < n)
+    (hBn : B ^ n = 1) (v : Fin 2 → K) (hv : B *ᵥ v = v) : v = 0 := by
+  by_contra hv0
+  by_cases hc : A * B = B * A
+  · have hA3 : A ^ 3 = -A := by rw [pow_succ, pow_two, hA, neg_one_mul]
+    have h3 : A * B ^ 3 = 1 := by
+      have h := hAB
+      rw [Commute.mul_pow hc 3, hA3, neg_mul] at h
+      exact neg_inj.mp h
+    have hB3v : B ^ 3 *ᵥ v = v := by
+      rw [pow_succ, pow_succ, pow_one, ← mulVec_mulVec, ← mulVec_mulVec, hv, hv, hv]
+    have hAv : A *ᵥ v = v := by
+      calc A *ᵥ v = A *ᵥ (B ^ 3 *ᵥ v) := by rw [hB3v]
+        _ = (A * B ^ 3) *ᵥ v := by rw [mulVec_mulVec]
+        _ = v := by rw [h3, one_mulVec]
+    have hAAv : (A * A) *ᵥ v = v := by rw [← mulVec_mulVec, hAv, hAv]
+    rw [hA, neg_mulVec, one_mulVec] at hAAv
+    apply hv0
+    have h2 : (2 : K) • v = 0 := by
+      rw [two_smul]
+      nth_rewrite 1 [← hAAv]
+      exact neg_add_cancel v
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+  · -- `A` is not scalar: `tr A = 0` and `det A = 1`
+    have hA2 := cayley_hamilton_two A
+    rw [hA] at hA2
+    have htrA : A.trace = 0 := by
+      by_contra htr
+      apply hc
+      have h1 : A.trace • A = (A.det - 1) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+        linear_combination (norm := module) -hA2
+      rw [scalar_of_smul_eq htr h1, scalar_mul_comm]
+    have hdetA : A.det = 1 := by
+      have h00 := congrFun (congrFun hA2 0) 0
+      simp only [Matrix.neg_apply, Matrix.one_apply_eq, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, htrA,
+        zero_mul, zero_sub, mul_one] at h00
+      linear_combination h00
+    -- `C = AB` is not scalar: `det C = (tr C)²` and `tr C · det C = 1`
+    obtain ⟨C, hC⟩ : ∃ C, C = A * B := ⟨_, rfl⟩
+    rw [← hC] at hAB
+    have hC2 := cayley_hamilton_two C
+    have hC3 : (C.trace ^ 2 - C.det) • C = (C.trace * C.det - 1) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+      have h := hAB
+      rw [pow_succ, pow_two, hC2, sub_mul, Matrix.smul_mul, Matrix.smul_mul, one_mul, hC2] at h
+      linear_combination (norm := module) h
+    have hδ : C.trace ^ 2 - C.det = 0 := by
+      by_contra hne
+      apply hc
+      obtain ⟨s, hs⟩ : ∃ s : K, C = s • (1 : Matrix (Fin 2) (Fin 2) K) := ⟨_, scalar_of_smul_eq hne hC3⟩
+      have hB : B = -A * C := by rw [hC, ← mul_assoc, neg_mul, hA, neg_neg, one_mul]
+      rw [← hC, hs, hB, hs, Matrix.mul_smul, mul_one, Matrix.smul_mul, neg_mul, hA, neg_neg]
+    have htδ : C.trace * C.det = 1 := by
+      rw [hδ, zero_smul] at hC3
+      have h00 := congrFun (congrFun hC3 0) 0
+      simp only [Matrix.zero_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
+      linear_combination -h00
+    have hdetC : C.det = B.det := by rw [hC, Matrix.det_mul, hdetA, one_mul]
+    have ht3 : C.trace ^ 3 = 1 := by linear_combination htδ + C.trace * hδ
+    have ht1 : C.trace = 1 := by
+      have h4 : C.trace ^ 4 = 1 := by
+        have hB : B.det = C.trace ^ 2 := by rw [← hdetC]; linear_combination -hδ
+        rw [hB] at hdet
+        linear_combination hdet
+      linear_combination h4 - C.trace * ht3
+    have hdetB : B.det = 1 := by rw [← hdetC]; linear_combination -hδ + (C.trace + 1) * ht1
+    -- a fixed vector gives `tr B = 2`
+    have hB2 := cayley_hamilton_two B
+    have htrB : B.trace = 2 := by
+      have h := congrArg (fun M => M *ᵥ v) hB2
+      simp only [← mulVec_mulVec, hv, sub_mulVec, smul_mulVec, one_mulVec, hdetB, one_smul] at h
+      have h2 : (B.trace - 2) • v = 0 := by linear_combination (norm := module) (-1 : K) • h
+      exact sub_eq_zero.mp ((smul_eq_zero.mp h2).resolve_right hv0)
+    rw [htrB, hdetB, one_smul] at hB2
+    -- `B − 1` squares to `0`, so `B ^ k = 1 + k (B − 1)`
+    have hNB : (B - 1) * B = B - 1 := by
+      rw [sub_mul, one_mul, hB2]
+      module
+    have hpow : ∀ k : ℕ, B ^ k = 1 + (k : K) • (B - 1) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        rw [pow_succ, ih, add_mul, one_mul, Matrix.smul_mul, hNB]
+        push_cast
+        module
+    have hB1 : B = 1 := by
+      have h := hpow n
+      rw [hBn] at h
+      have h2 : (n : K) • (B - 1) = 0 := by linear_combination (norm := module) (-1 : K) • h
+      exact sub_eq_zero.mp ((smul_eq_zero.mp h2).resolve_left (Nat.cast_ne_zero.mpr hn.ne'))
+    have h0 : C.trace = 0 := by rw [hC, hB1, mul_one, htrA]
+    rw [h0] at ht1
+    exact zero_ne_one ht1
+
+/-- The translation `[[1, x], [0, 1]]`. -/
+def translation {R : Type*} [CommRing R] (x : R) : SpecialLinearGroup (Fin 2) R :=
+  ⟨!![1, x; 0, 1], by simp [det_fin_two_of]⟩
+
+/-- Translations add. -/
+lemma translation_mul {R : Type*} [CommRing R] (x y : R) :
+    translation x * translation y = translation (x + y) := by
+  apply Subtype.ext
+  change (!![1, x; 0, 1] : Matrix (Fin 2) (Fin 2) R) * !![1, y; 0, 1] = !![1, x + y; 0, 1]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+
+/-- The translation by `0` is the identity. -/
+lemma translation_zero {R : Type*} [CommRing R] : translation (0 : R) = 1 := by
+  apply Subtype.ext
+  change (!![1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R) = 1
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+
+/-- **The relation of `ℚ(√−7)`.** If `w² = w − 2`, then `W = S T U⁻¹ S U`, with `U = [[1, w], [0, 1]]`, is
+`[[−1, −w], [1 − w, 1]]`, of trace `0` and determinant `1`, so `W² = −1`. -/
+lemma seven_relation {R : Type*} [CommRing R] (w : R) (hw : w ^ 2 = w - 2) :
+    ((((S * T * translation (-w) * S * translation w) ^ 2 : SpecialLinearGroup (Fin 2) R)) :
+      Matrix (Fin 2) (Fin 2) R) = -1 := by
+  change ((!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) R) * !![1, 1; 0, 1] * !![1, -w; 0, 1] * !![0, -1; 1, 0] *
+    !![1, w; 0, 1]) ^ 2 = -1
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sq, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination hw
+  · linear_combination w * hw
+  · linear_combination (w - 1) * hw
+  · linear_combination (w ^ 2 - w + 1) * hw
+
+/-- **Over `ℚ(√−7)` a twist of dimension two has `(det ρ(T))² = 1`.** The determinant of `ρ(W)`, `W` of
+`seven_relation`, is `(det ρ(S))² det ρ(T)`, and `W² = S² = −1`. -/
+theorem det_twist_two_T_sq {R : Type*} [CommRing R] (w : R) (hw : w ^ 2 = w - 2) {K : Type*} [Field K]
+    (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 2) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 2) (Fin 2) K) = -1) :
+    (ρ T : Matrix (Fin 2) (Fin 2) K).det ^ 2 = 1 := by
+  have hd : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 2) (Fin 2) K).det = 1 := by
+    intro g hg
+    rw [hρ g hg, det_neg, det_one]
+    simp
+  have hS := hd _ (coe_S_sq (R := R))
+  have hW := hd _ (seven_relation w hw)
+  have hU : (ρ (translation (-w)) : Matrix (Fin 2) (Fin 2) K).det *
+      (ρ (translation w) : Matrix (Fin 2) (Fin 2) K).det = 1 := by
+    rw [← det_mul, ← Units.val_mul, ← map_mul, translation_mul, neg_add_cancel, translation_zero, map_one,
+      Units.val_one, det_one]
+  simp only [map_pow, map_mul, Units.val_pow_eq_pow_val, Units.val_mul, det_pow, det_mul] at hS hW
+  linear_combination hW - (ρ T : Matrix (Fin 2) (Fin 2) K).det ^ 2 *
+    ((ρ S : Matrix (Fin 2) (Fin 2) K).det ^ 2 * (ρ (translation (-w)) : Matrix (Fin 2) (Fin 2) K).det *
+      (ρ (translation w) : Matrix (Fin 2) (Fin 2) K).det + 1) *
+    ((ρ S : Matrix (Fin 2) (Fin 2) K).det ^ 2 * hU + hS)
+
+/-- **Nor do two generations ring, over `ℚ(√−7)`.** Let `R` be a commutative ring with a `w` such that `w² = w − 2`,
+such as the integers `ℤ[ω]` of `ℚ(√−7)`, and `ρ` a twist of dimension two of `SL(2, R)` over a field of
+characteristic zero, with `ρ(T)` of finite order. Then `ρ(T)` fixes no nonzero vector. No congruence condition is
+needed. -/
+theorem twist_two_T_seven {R : Type*} [CommRing R] (w : R) (hw : w ^ 2 = w - 2) {K : Type*} [Field K]
+    [CharZero K] (ρ : SpecialLinearGroup (Fin 2) R →* GL (Fin 2) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) R, (g : Matrix (Fin 2) (Fin 2) R) = -1 →
+      (ρ g : Matrix (Fin 2) (Fin 2) K) = -1)
+    (hfin : IsOfFinOrder (ρ T)) (v : Fin 2 → K) (hv : (ρ T : Matrix (Fin 2) (Fin 2) K) *ᵥ v = v) : v = 0 := by
+  obtain ⟨n, hn, hpow⟩ := isOfFinOrder_iff_pow_eq_one.mp hfin
+  have hA : (ρ S : Matrix (Fin 2) (Fin 2) K) * (ρ S : Matrix (Fin 2) (Fin 2) K) = -1 := by
+    have h := hρ _ (coe_S_sq (R := R))
+    rwa [map_pow, Units.val_pow_eq_pow_val, sq] at h
+  have hAB : ((ρ S : Matrix (Fin 2) (Fin 2) K) * (ρ T : Matrix (Fin 2) (Fin 2) K)) ^ 3 = -1 := by
+    have h := congrArg (fun g => ((ρ g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) (ST_cube (R := R))
+    simp only [map_pow, map_mul, Units.val_pow_eq_pow_val, Units.val_mul] at h
+    rw [h, sq, hA]
+  have hBn : (ρ T : Matrix (Fin 2) (Fin 2) K) ^ n = 1 := by
+    rw [← Units.val_pow_eq_pow_val, hpow, Units.val_one]
+  exact fixed_eq_zero_of_det_sq _ _ hA hAB (det_twist_two_T_sq w hw ρ hρ) hn hBn v hv
+
+/-- `ω² = ω − 2` in the integers `ℤ[ω]` of `ℚ(√−7)`. -/
+lemma omega_sq_seven :
+    (QuadraticAlgebra.omega : QuadraticAlgebra ℤ (-2) 1) ^ 2 = QuadraticAlgebra.omega - 2 := by
+  rw [QuadraticAlgebra.omega_pow_two_eq_add]
+  ext <;> simp [QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]
+
+/-- **In the ninth universe no twist of dimension two rings.** For a twist `ρ` of dimension two of `SL(2, O)`, `O` the
+integers of `ℚ(√−7)`, over a field of characteristic zero, with `ρ(T)` of finite order, `ρ(T)` fixes no nonzero
+vector. -/
+theorem twist_two_T_seven_int {K : Type*} [Field K] [CharZero K]
+    (ρ : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1) →* GL (Fin 2) K)
+    (hρ : ∀ g : SpecialLinearGroup (Fin 2) (QuadraticAlgebra ℤ (-2) 1),
+      (g : Matrix (Fin 2) (Fin 2) (QuadraticAlgebra ℤ (-2) 1)) = -1 → (ρ g : Matrix (Fin 2) (Fin 2) K) = -1)
+    (hfin : IsOfFinOrder (ρ T)) (v : Fin 2 → K) (hv : (ρ T : Matrix (Fin 2) (Fin 2) K) *ᵥ v = v) : v = 0 :=
+  twist_two_T_seven _ omega_sq_seven ρ hρ hfin v hv
 
 /-! ### The twist's `ℤ/4`: the trace of `S`
 
