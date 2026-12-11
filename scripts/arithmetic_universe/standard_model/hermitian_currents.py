@@ -9,7 +9,11 @@
 # assert or a printed table.
 #   1. The full current algebras of the nine L_d: A1 + A1 + A1, A3 and A2 + A1 for d = 1; A3 and A1 + A1 + A1 for d = 2;
 #      A2 + A1 and A3 for d = 3; A2 + A1 alone for d = 7; A3 alone for d = 11; A3 and A2 + A1 for d = 19, 43, 67, 163.
-#      For d = 1 and 2 this is a scan of the vectors with coordinates up to 6; for d = 3 mod 4 it is complete, by 2.
+#      The list is complete. For d = 1 and 2 (a reviewer's argument): n . L = g Z with g dividing the exponent of
+#      L^dual / L (2 or 4), and the roots' determinant 4, 6 or 8 is det n^perp = |det L| N / g^2 times a square, so
+#      N <= 8 or 16; a positive form is equivalent under GL(2, O) to one with a its minimum, b = x + y w with
+#      |x|, |y| <= a / 2, and c >= a, so ac - N(b) >= (3 - d) a^2 / 4, and the few such forms give the table. For
+#      d = 3 mod 4 it is complete by 2.
 #   2. Why, for d prime and 3 mod 4. Let n be primitive with three independent roots r_i orthogonal to it, N = -n . n,
 #      e the Gram determinant of the r_i (4, 6 or 8: A3, A2 + A1, A1 + A1 + A1, by the products -1, 0, 1 of roots in a
 #      positive-definite lattice), and n . L = g Z. Then g divides d (n / g lies in the dual, and L^dual / L = Z/d), and
@@ -62,7 +66,7 @@
 #      and 6 the same selection gives su(5) and so(10) (enhanced_symmetry.py, section 7), with hypercharge a Cartan
 #      generator of level 5/3, so 3/8; at one loop from M_Z (1/alpha = 127.95, alpha_s = 0.118) that is 0.2309 with the
 #      MSSM's particles and 0.2076 with the Standard Model's, against 0.2312.
-# Run: python3 hermitian_currents.py   (about 3 s)
+# Run: python3 hermitian_currents.py   (about 4 s)
 import itertools
 import math
 import sys
@@ -200,6 +204,40 @@ def table():
                     7: ['A2 + A1'], 11: ['A3'], 19: ['A2 + A1', 'A3'], 43: ['A2 + A1', 'A3'],
                     67: ['A2 + A1', 'A3'], 163: ['A2 + A1', 'A3']}, algs
     return out
+
+
+def complete_small(out):
+    """For d = 1 and 2 the table is complete: a bound on N, then Hermite reduction of the forms."""
+    print("   complete for d = 1, 2: n . L = g Z with g | exponent of L^dual / L, and det n^perp = |det L| N / g^2")
+    print("   is the roots' 4, 6 or 8 over a square, so N <= 8 g^2 / |det L|; a positive form is equivalent under")
+    print("   GL(2, O) to one with a its minimum, b = x + y w reduced mod a O (|x|, |y| <= a / 2) and c >= a, so")
+    print("   a c - N(b) >= (3 - d) a^2 / 4")
+    for d in (1, 2):
+        G = herm_gram(d)
+        delta = -round(np.linalg.det(G))
+        expo = int(sp.ilcm(*[x.q for x in sp.Matrix(G.tolist()).inv()]))
+        Nmax = 8 * expo * expo // delta
+        amax = math.isqrt(2 * Nmax // (3 - d))
+        seen, count = set(), 0
+        for a in range(1, amax + 1):
+            for x, y in itertools.product(range(-(a // 2), a // 2 + 1), repeat=2):
+                Nb = x * x + d * y * y
+                for c in range(a, (Nmax // 2 + Nb) // a + 1):
+                    n = (a, c, x, y)
+                    if a * c - Nb < 1 or math.gcd(*n) != 1:
+                        continue
+                    count += 1
+                    R, det = currents(G, n)
+                    if len(R) < 6 or np.linalg.matrix_rank(np.array(R, dtype=float)) < 3:
+                        continue
+                    N = 2 * (a * c - Nb)
+                    g = math.gcd(*[int(v) for v in np.array(n) @ G])
+                    assert expo % g == 0 and det * g * g == delta * N <= 8 * g * g
+                    seen.add((root_type(G, R), N))
+        assert seen == {(t, N) for (t, N, g, det), _ in out[d]}, (d, seen)
+        found = ", ".join(f"{t} at N = {N}" for t, N in sorted(seen, key=lambda s: s[1]))
+        print(f"   d = {d}: |det L| = {delta}, exponent {expo}, so N <= {Nmax} and a <= {amax}; of the {count} "
+              f"primitive reduced forms those with full currents give {found}")
 
 
 def prediction(out):
@@ -567,6 +605,7 @@ def weak_angle():
 if __name__ == "__main__":
     from sympy.matrices.normalforms import smith_normal_form
     out = table()
+    complete_small(out)
     prediction(out)
     iso = isometries()
     at_seven(iso)
