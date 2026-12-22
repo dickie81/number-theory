@@ -1157,7 +1157,7 @@ theorem trace_anomaly_spinor_two {m n N : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) :
   rw [trace_anomaly_spinor (by omega) hmn]
   constructor
   · rintro (⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | h | ⟨rfl, -, -⟩)
-    all_goals first | omega | exact h
+    all_goals omega
   · intro h
     exact Or.inr (Or.inr (Or.inr (Or.inl h)))
 
