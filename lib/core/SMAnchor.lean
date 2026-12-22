@@ -56,7 +56,7 @@ answer.
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
   `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
   `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`,
-  `trace_anomaly_spinor_lock`): if
+  `trace_anomaly_spinor_lock`, `trace_anomaly_spinor_chiral`): if
   dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
   propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
   with Standard Model families this holds, with more than one colour, only for three colours and three families,
@@ -69,8 +69,14 @@ answer.
   (`trace_anomaly_spinor`, `trace_anomaly_spinor_two`), though a third block admits `S(U(2) × U(2) × U(3))` with one
   family (`trace_anomaly_three_blocks`). Of the two-block solutions, those whose lock passes the test over an
   imaginary quadratic field are `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, and `(2, 3)` has the largest lock
-  (`trace_anomaly_spinor_lock`). The coefficients are physics taken as given, the proposal was made knowing the
+  (`trace_anomaly_spinor_lock`). Asking also for a chiral family free of gauge anomalies leaves `(1, 4)` with four
+  families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
+  (`trace_anomaly_spinor_chiral`). The coefficients are physics taken as given, the proposal was made knowing the
   answer, and its physics is disputed.
+* **Spinor families: anomalies and chirality** (`spinor_family_anomaly`, `spinor_family_conjugate`,
+  `spinor_family_centre`): the even exterior algebra of `C^s` has no cubic gauge anomaly and no mixed
+  gauge-gravitational anomaly under any subgroup of `SU(s)` when `s ≥ 4`, while for `s = 3` its cubic anomaly is
+  `−∑ h³` (after Roepstorff); it is equivalent to its conjugate for even `s` and chiral for odd `s ≥ 3`.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -1272,6 +1278,250 @@ theorem trace_anomaly_spinor_lock {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
     · revert h2
       decide
   · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> decide
+
+/-! ### Spinor families: anomalies and chirality -/
+
+/-- Moments of the subset sums `σ_t = ∑_{i ∈ t} h i` over all subsets `t ⊆ U`, up to the third. With
+`n = |U|`, `p₁ = ∑ h` and `p₂ = ∑ h²` they are `2ⁿ`, `2ⁿ⁻¹ p₁`, `2ⁿ⁻² (p₁² + p₂)` and
+`2ⁿ⁻³ (p₁³ + 3 p₁ p₂)`. -/
+private theorem subset_moments {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) :
+    ∑ t ∈ U.powerset, (1 : ℚ) = 2 ^ U.card ∧
+      2 * ∑ t ∈ U.powerset, ∑ i ∈ t, h i = 2 ^ U.card * ∑ i ∈ U, h i ∧
+      4 * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 = 2 ^ U.card * ((∑ i ∈ U, h i) ^ 2 + ∑ i ∈ U, h i ^ 2) ∧
+      8 * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 3 =
+        2 ^ U.card * ((∑ i ∈ U, h i) ^ 3 + 3 * (∑ i ∈ U, h i) * ∑ i ∈ U, h i ^ 2) := by
+  induction U using Finset.induction_on with
+  | empty => simp
+  | insert x U hx ih =>
+    obtain ⟨ih0, ih1, ih2, ih3⟩ := ih
+    have hs : ∀ t ∈ U.powerset, ∑ i ∈ insert x t, h i = h x + ∑ i ∈ t, h i := fun t ht =>
+      Finset.sum_insert fun hxt => hx (Finset.mem_powerset.1 ht hxt)
+    have e1 : ∑ t ∈ U.powerset, ∑ i ∈ insert x t, h i =
+        h x * ∑ t ∈ U.powerset, (1 : ℚ) + ∑ t ∈ U.powerset, ∑ i ∈ t, h i := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hs t ht]; ring
+    have e2 : ∑ t ∈ U.powerset, (∑ i ∈ insert x t, h i) ^ 2 =
+        h x ^ 2 * ∑ t ∈ U.powerset, (1 : ℚ) + 2 * h x * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
+          ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hs t ht]; ring
+    have e3 : ∑ t ∈ U.powerset, (∑ i ∈ insert x t, h i) ^ 3 =
+        h x ^ 3 * ∑ t ∈ U.powerset, (1 : ℚ) + 3 * h x ^ 2 * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
+          3 * h x * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 + ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 3 := by
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hs t ht]; ring
+    rw [Finset.sum_powerset_insert hx, Finset.sum_powerset_insert hx, Finset.sum_powerset_insert hx,
+      Finset.sum_powerset_insert hx, e1, e2, e3, Finset.card_insert_of_notMem hx, Finset.sum_insert hx,
+      Finset.sum_insert hx]
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · linear_combination 2 * ih0
+    · linear_combination 2 * ih1 + 2 * h x * ih0
+    · linear_combination 2 * ih2 + 4 * h x ^ 2 * ih0 + 4 * h x * ih1
+    · linear_combination 2 * ih3 + 8 * h x ^ 3 * ih0 + 12 * h x ^ 2 * ih1 + 6 * h x * ih2
+
+/-- Alternating moments of the subset sums: `A_j = ∑_{t ⊆ U} (−1)^{|t|} σ_t^j` vanishes when `|U| > j`, and for
+`|U| = j ≤ 3` it is `(−1)^j j! ∏_{i ∈ U} h i` (finite differences of a polynomial of degree `j`). -/
+private theorem subset_moments_alt {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) :
+    (1 ≤ U.card → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card = 0) ∧
+      (U.card = 0 → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card = 1) ∧
+      (2 ≤ U.card → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i = 0) ∧
+      (U.card = 1 → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i = -∏ i ∈ U, h i) ∧
+      (3 ≤ U.card → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 2 = 0) ∧
+      (U.card = 2 → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 2 = 2 * ∏ i ∈ U, h i) ∧
+      (4 ≤ U.card → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 3 = 0) ∧
+      (U.card = 3 → ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 3 = -6 * ∏ i ∈ U, h i) := by
+  induction U using Finset.induction_on with
+  | empty => simp
+  | insert x U hx ih =>
+    obtain ⟨a0, a0', a1, a1', a2, a2', -, -⟩ := ih
+    have hs : ∀ t ∈ U.powerset, ∑ i ∈ insert x t, h i = h x + ∑ i ∈ t, h i := fun t ht =>
+      Finset.sum_insert fun hxt => hx (Finset.mem_powerset.1 ht hxt)
+    have hc : ∀ t ∈ U.powerset, (insert x t).card = t.card + 1 := fun t ht =>
+      Finset.card_insert_of_notMem fun hxt => hx (Finset.mem_powerset.1 ht hxt)
+    have g0 : ∑ t ∈ U.powerset, (-1 : ℚ) ^ (insert x t).card = -∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card := by
+      rw [← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hc t ht]; ring
+    have g1 : ∑ t ∈ U.powerset, (-1 : ℚ) ^ (insert x t).card * ∑ i ∈ insert x t, h i =
+        -(h x * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card) - ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i := by
+      rw [Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hc t ht, hs t ht]; ring
+    have g2 : ∑ t ∈ U.powerset, (-1 : ℚ) ^ (insert x t).card * (∑ i ∈ insert x t, h i) ^ 2 =
+        -(h x ^ 2 * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card) -
+          2 * h x * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i -
+          ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 2 := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib,
+        ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hc t ht, hs t ht]; ring
+    have g3 : ∑ t ∈ U.powerset, (-1 : ℚ) ^ (insert x t).card * (∑ i ∈ insert x t, h i) ^ 3 =
+        -(h x ^ 3 * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card) -
+          3 * h x ^ 2 * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i -
+          3 * h x * ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 2 -
+          ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 3 := by
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib,
+        ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun t ht => by rw [hc t ht, hs t ht]; ring
+    rw [Finset.sum_powerset_insert hx, Finset.sum_powerset_insert hx, Finset.sum_powerset_insert hx,
+      Finset.sum_powerset_insert hx, g0, g1, g2, g3, Finset.card_insert_of_notMem hx, Finset.prod_insert hx]
+    refine ⟨fun _ => by ring, fun hn => absurd hn (by omega), fun hn => ?_, fun hn => ?_, fun hn => ?_,
+      fun hn => ?_, fun hn => ?_, fun hn => ?_⟩
+    · rw [a0 (by omega)]
+      ring
+    · rw [a0' (by omega), Finset.card_eq_zero.1 (show U.card = 0 by omega), Finset.prod_empty]
+      ring
+    · rw [a0 (by omega), a1 (by omega)]
+      ring
+    · rw [a0 (by omega), a1' (by omega)]
+      ring
+    · rw [a0 (by omega), a1 (by omega), a2 (by omega)]
+      ring
+    · rw [a0 (by omega), a1 (by omega), a2' (by omega)]
+      ring
+
+/-- **Spinor families are free of gauge anomalies, except over three indices.** Take a family to be the even
+exterior algebra of `C^s` (the chiral spinor of `Spin(2s)`), whose weights along a diagonal direction `h` of `su(s)`
+(so `∑ h = 0`) are the sums `σ_t = ∑_{i ∈ t} h i` over the subsets `t` of even size. The cubic sum `∑ σ_t³` is the
+cubic gauge anomaly along `h`: it vanishes for every such `h` when `s ≥ 4`, while for `s = 3` it is `−∑ h³`, which is
+not zero in general (the even part of `C³` is `1 + 3̄`). The linear sum, the mixed gauge-gravitational anomaly,
+vanishes for `s ≥ 2`. Every element of `su(s)` is conjugate to a diagonal one, and mixed anomalies follow by
+polarisation, so this covers every subgroup of `SU(s)`, among them every `S(U(n₁) × ⋯ × U(n_k))` with `∑ nᵢ = s`.
+Exterior-algebra families and the exceptional role of `SU(3)` are in Roepstorff (2000); the proof here goes
+through the moments of the subset sums, with and without the signs `(−1)^{|t|}`. -/
+theorem spinor_family_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι)
+    (h0 : ∑ i ∈ U, h i = 0) :
+    (2 ≤ U.card → ∑ t ∈ U.powerset.filter (fun t => Even t.card), ∑ i ∈ t, h i = 0) ∧
+      (4 ≤ U.card → ∑ t ∈ U.powerset.filter (fun t => Even t.card), (∑ i ∈ t, h i) ^ 3 = 0) ∧
+      (U.card = 3 →
+        ∑ t ∈ U.powerset.filter (fun t => Even t.card), (∑ i ∈ t, h i) ^ 3 = -∑ i ∈ U, h i ^ 3) := by
+  have key : ∀ f : Finset ι → ℚ, 2 * ∑ t ∈ U.powerset.filter (fun t => Even t.card), f t =
+      ∑ t ∈ U.powerset, f t + ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * f t := by
+    intro f
+    rw [Finset.sum_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rcases Nat.even_or_odd t.card with he | ho
+    · rw [if_pos he, he.neg_one_pow]
+      ring
+    · rw [if_neg (Nat.not_even_iff_odd.2 ho), ho.neg_one_pow]
+      ring
+  have k1 : 2 * ∑ t ∈ U.powerset.filter (fun t => Even t.card), ∑ i ∈ t, h i =
+      ∑ t ∈ U.powerset, ∑ i ∈ t, h i + ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i := key _
+  have k3 : 2 * ∑ t ∈ U.powerset.filter (fun t => Even t.card), (∑ i ∈ t, h i) ^ 3 =
+      ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 3 + ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * (∑ i ∈ t, h i) ^ 3 :=
+    key _
+  obtain ⟨-, m1, -, m3⟩ := subset_moments h U
+  obtain ⟨-, -, a1, -, -, -, a3, a3'⟩ := subset_moments_alt h U
+  refine ⟨fun hn => ?_, fun hn => ?_, fun hn => ?_⟩
+  · linear_combination (1 / 2 : ℚ) * k1 + (1 / 2 : ℚ) * a1 hn + (1 / 4 : ℚ) * m1 +
+      (1 / 4 : ℚ) * 2 ^ U.card * h0
+  · linear_combination (1 / 2 : ℚ) * k3 + (1 / 2 : ℚ) * a3 hn + (1 / 16 : ℚ) * m3 +
+      (1 / 16 : ℚ) * 2 ^ U.card * ((∑ i ∈ U, h i) ^ 2 + 3 * ∑ i ∈ U, h i ^ 2) * h0
+  · have e := a3' hn
+    rw [hn] at m3
+    obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.1 hn
+    have ha : a ∉ ({b, c} : Finset ι) := by simp [hab, hac]
+    have hb : b ∉ ({c} : Finset ι) := by simp [hbc]
+    have q1 : ∑ i ∈ ({a, b, c} : Finset ι), h i = h a + h b + h c := by
+      rw [Finset.sum_insert ha, Finset.sum_insert hb, Finset.sum_singleton]
+      ring
+    have q3 : ∑ i ∈ ({a, b, c} : Finset ι), h i ^ 3 = h a ^ 3 + h b ^ 3 + h c ^ 3 := by
+      rw [Finset.sum_insert ha, Finset.sum_insert hb, Finset.sum_singleton]
+      ring
+    have p : ∏ i ∈ ({a, b, c} : Finset ι), h i = h a * h b * h c := by
+      rw [Finset.prod_insert ha, Finset.prod_insert hb, Finset.prod_singleton]
+      ring
+    linear_combination (1 / 2 : ℚ) * k3 + (1 / 16 : ℚ) * m3 +
+      (1 / 2 : ℚ) * ((∑ i ∈ ({a, b, c} : Finset ι), h i) ^ 2 + 3 * ∑ i ∈ ({a, b, c} : Finset ι), h i ^ 2) * h0 +
+      (1 / 2 : ℚ) * e - 3 * p + q3 +
+      (h a ^ 2 + h b ^ 2 + h c ^ 2 - h a * h b - h b * h c - h c * h a) * (h0 - q1)
+
+/-- **For even `s` the spinor family is not chiral.** If `|U|` is even, taking complements `t ↦ U \ t` maps the subsets
+of even size to themselves and, when `∑ h = 0`, changes the sign of every weight `σ_t`. So for every function `g` the
+sums of `g(σ_t)` and of `g(−σ_t)` over the even subsets agree: the weights are symmetric under `σ ↦ −σ`, the family is
+equivalent to its conjugate, and any gauge group inside `SU(s)` acts on it as on a vector-like theory. -/
+theorem spinor_family_conjugate {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) (hU : Even U.card)
+    (h0 : ∑ i ∈ U, h i = 0) (g : ℚ → ℚ) :
+    ∑ t ∈ U.powerset.filter (fun t => Even t.card), g (∑ i ∈ t, h i) =
+      ∑ t ∈ U.powerset.filter (fun t => Even t.card), g (-∑ i ∈ t, h i) := by
+  have hmem : ∀ t ∈ U.powerset.filter (fun t => Even t.card),
+      U \ t ∈ U.powerset.filter (fun t => Even t.card) := by
+    intro t ht
+    simp only [Finset.mem_filter, Finset.mem_powerset] at ht ⊢
+    refine ⟨Finset.sdiff_subset, ?_⟩
+    have h1 := Finset.card_sdiff_of_subset ht.1
+    have h2 := Finset.card_le_card ht.1
+    have h3 : (U \ t).card + t.card = U.card := by omega
+    rw [← h3, Nat.even_add] at hU
+    exact hU.2 ht.2
+  refine Finset.sum_nbij' (fun t => U \ t) (fun t => U \ t) hmem hmem ?_ ?_ ?_
+  · intro t ht
+    exact Finset.sdiff_sdiff_eq_self (Finset.mem_powerset.1 (Finset.mem_filter.1 ht).1)
+  · intro t ht
+    exact Finset.sdiff_sdiff_eq_self (Finset.mem_powerset.1 (Finset.mem_filter.1 ht).1)
+  · intro t ht
+    have hs := Finset.sum_sdiff (Finset.mem_powerset.1 (Finset.mem_filter.1 ht).1) (f := h)
+    show g (∑ i ∈ t, h i) = g (-∑ i ∈ U \ t, h i)
+    congr 1
+    linarith
+
+/-- **For odd `s ≥ 3` the spinor family is chiral.** The centre of `SU(s)`, the scalars `ζ` with `ζ^s = 1`, lies in
+every `S(U(n₁) × ⋯ × U(n_k))` and acts on `Λ^k C^s`, the subsets of size `k`, by `ζ^k`. The family has no state on
+which it acts by `ζ`, since no even `k ≤ s` is `1` modulo `s`; its conjugate, on which the centre acts by `ζ^{−k}`, has
+`s` of them, the subsets of size `s − 1`. So the family is not equivalent to its conjugate. -/
+theorem spinor_family_centre {s : ℕ} (hs : 3 ≤ s) (hodd : Odd s) :
+    ((Finset.univ : Finset (Fin s)).powerset.filter (fun t => Even t.card ∧ t.card % s = 1)).card = 0 ∧
+      ((Finset.univ : Finset (Fin s)).powerset.filter (fun t => Even t.card ∧ t.card % s = s - 1)).card = s := by
+  have hle : ∀ t : Finset (Fin s), t.card ≤ s := fun t => by
+    simpa using Finset.card_le_univ t
+  have he1 : Even (s - 1) := by
+    obtain ⟨k, hk⟩ := hodd
+    exact ⟨k, by omega⟩
+  constructor
+  · rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    rintro t - ⟨he, hm⟩
+    rcases (hle t).lt_or_eq with hlt | heq
+    · rw [Nat.mod_eq_of_lt hlt] at hm
+      rw [hm] at he
+      exact absurd he (by decide)
+    · rw [heq, Nat.mod_self] at hm
+      omega
+  · have hset : (Finset.univ : Finset (Fin s)).powerset.filter (fun t => Even t.card ∧ t.card % s = s - 1) =
+        Finset.powersetCard (s - 1) Finset.univ := by
+      ext t
+      simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_powersetCard, Finset.subset_univ, true_and]
+      constructor
+      · rintro ⟨-, hm⟩
+        rcases (hle t).lt_or_eq with hlt | heq
+        · rwa [Nat.mod_eq_of_lt hlt] at hm
+        · rw [heq, Nat.mod_self] at hm
+          omega
+      · intro hc
+        refine ⟨by rw [hc]; exact he1, ?_⟩
+        rw [hc, Nat.mod_eq_of_lt (show s - 1 < s by omega)]
+    rw [hset, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin, Nat.choose_symm (show 1 ≤ s by omega),
+      Nat.choose_one_right]
+
+/-- **Two blocks, two fields.** Add to the spinor count of `trace_anomaly_spinor` three conditions on
+`S(U(m) × U(n))`: the family is chiral, which for spinor families means `m + n` odd (`spinor_family_conjugate`,
+`spinor_family_centre`); it is free of gauge anomalies, which means `m + n ≠ 3` (`spinor_family_anomaly`); and its lock
+passes the test over an imaginary quadratic field (`lock_quadratic_pairs`). Exactly two theories remain: `(1, 4)` with
+four families, whose lock of order 4 is rational exactly over `ℚ(i)`, and `(2, 3)` with three, whose lock of order 6 is
+rational exactly over `ℚ(√−3)`; these are the two imaginary quadratic fields with roots of unity other than `±1`
+(`quadratic_roots_of_unity`). Chirality removes `(1, 1)`, the anomaly removes `(1, 2)`, and the lock test removes
+`(1, 8)`. The global `SU(2)` anomaly does not change this: an `SU(2)` block of a spinor family carries `2^{m+n−3}`
+doublets, even for `m + n ≥ 4` (a count not formalised here). Found after the answer was known; the count rests on
+Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_chiral {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    (N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ∧ Odd (m + n) ∧ m + n ≠ 3 ∧ (Nat.lcm m n).totient ≤ 2) ↔
+      (m = 1 ∧ n = 4 ∧ N = 4) ∨ (m = 2 ∧ n = 3 ∧ N = 3) := by
+  constructor
+  · rintro ⟨h1, hodd, h3, hl⟩
+    rcases (trace_anomaly_spinor_lock hm hmn).1 ⟨h1, hl⟩ with
+      ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · exact absurd hodd (by decide)
+    · exact (h3 rfl).elim
+    · exact Or.inl ⟨rfl, rfl, rfl⟩
+    · exact Or.inr ⟨rfl, rfl, rfl⟩
+  · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> decide
 
 /-! ### The Standard Model's fibre -/
 

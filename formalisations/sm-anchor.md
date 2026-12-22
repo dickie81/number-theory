@@ -97,7 +97,7 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
   `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
-  `SMAnchor.trace_anomaly_spinor_lock`): for
+  `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -116,7 +116,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3), (1, 8, 1)`, so with `m, n ≥ 2` only for `(2, 3)` and three
   families. With three blocks, all of size at least 2, it holds exactly for `S(U(2) × U(2) × U(3))` with one family.
   Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with
-  locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8.
+  locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8. Adding `m + n` odd and `m + n ≠ 3` leaves exactly
+  `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`.
+- **Spinor families: anomalies and chirality** (`SMAnchor.spinor_family_anomaly`, `SMAnchor.spinor_family_conjugate`,
+  `SMAnchor.spinor_family_centre`): for a finite set `U` and `h : U → ℚ` with `∑ h = 0`, write `σ_t = ∑_{i ∈ t} h i`.
+  Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
+  `∑ σ_t³ = −∑ h³` when `|U| = 3`. If `|U|` is even, `∑ g(σ_t) = ∑ g(−σ_t)` for every function `g`. If `s ≥ 3` is
+  odd, no subset of `{1, …, s}` of even size has size `1` modulo `s`, and exactly `s` have size `−1` modulo `s`.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -198,8 +204,15 @@ an arithmetic home and show where that home stops.
   family (`SMAnchor.trace_anomaly_three_blocks`). The lock test can replace the second input: of the five two-block
   solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
   `S(U(2) × U(3))` with three families; the lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four
-  (`SMAnchor.trace_anomaly_spinor_lock`). This form of the check was found by this project after the answer
-  was known, and its prediction for three blocks (no solution) failed. The proposal was made knowing the answer,
+  (`SMAnchor.trace_anomaly_spinor_lock`). Two physical conditions sharpen this. A spinor family has no gauge anomaly
+  under any subgroup of `SU(m + n)` unless `m + n = 3` (`SMAnchor.spinor_family_anomaly`, after Roepstorff), and it is
+  chiral exactly when `m + n` is odd (`SMAnchor.spinor_family_conjugate`, `SMAnchor.spinor_family_centre`). With them
+  only two theories remain, `S(U(1) × U(4))` with four families and `S(U(2) × U(3))` with three, and their locks, of
+  orders 4 and 6, are rational exactly over `ℚ(i)` and `ℚ(√−3)`, the two imaginary quadratic fields with roots of unity
+  other than `±1` (`SMAnchor.trace_anomaly_spinor_chiral`). The arithmetic then decides between two fields, not among
+  many groups; choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or two non-abelian factors. This form of the
+  check was found by this project after the answer was known, and its prediction for three blocks (no solution)
+  failed. The proposal was made knowing the answer,
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
   weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of
   the new fields to curvature the cancellation would be possible for any field content, and that their coupling to
@@ -265,6 +278,8 @@ itself. What is proved is relative, as listed.
 - Later work: L. Boyle, N. Turok and V. Vaibhav, *Fixed points of classical gravity coupled with a Standard-Model-like
   theory*, arXiv 2509.09346 (2025); S. Bateman and N. Turok, *Escape from Ostrogradsky via hidden ghost parity*,
   arXiv 2607.00096 (2026).
+- Exterior-algebra families and the exceptional role of `SU(3)`: G. Roepstorff, *A class of anomaly-free gauge
+  theories*, arXiv hep-th/0005079 (2000).
 - Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
   (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
   (1992).
@@ -338,6 +353,12 @@ No paper here uses these results; they are formalised for their own sake.
   `(48(2 − w), 80 + 20w, 32 − w, 90)` solves the three conditions for every `w`. The singlet and vector counts are
   bounded as for the colours and then checked case by case. For the spinor families, `8s² < 2^s` for `s ≥ 10`
   (induction from `s = 10`) bounds `m + n` (or `a + b + c`) by 9, and the remaining cases are checked one by one.
+- **Spinor-family anomalies.** Writing `[|t| even] = (1 + (−1)^{|t|})/2` splits the even sum into the sum over all
+  subsets and the alternating one. By induction over `U` (adding one element `x`, `σ_{t ∪ {x}} = h x + σ_t`), the sums
+  of `σ_t^j` over all subsets are `2^{n−j}` times polynomials in `∑ h` and `∑ h²`, which vanish when `∑ h = 0`; the
+  alternating sums of `σ_t^j` vanish when `|U| > j` and equal `(−1)^j j! ∏ h` when `|U| = j`. For `|U| = 3` and
+  `h_a + h_b + h_c = 0`, `h_a³ + h_b³ + h_c³ = 3 h_a h_b h_c`. Self-conjugacy for even `|U|` is the bijection
+  `t ↦ U \ t`, and the count for odd `s` is `C(s, s − 1) = s`.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is
@@ -351,5 +372,6 @@ No paper here uses these results; they are formalised for their own sake.
 
 The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
 the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory
-behind the trace-anomaly coefficients; the bordism groups behind the conditions modulo 9, 16 and 24; the gauge
-couplings, masses and mixing angles, on which these results say nothing.
+behind the trace-anomaly coefficients; the representation theory that reads subset sums as weights, and the count of
+`SU(2)` doublets (`2^{m+n−3}`) behind the global `SU(2)` anomaly of spinor families; the bordism groups behind the
+conditions modulo 9, 16 and 24; the gauge couplings, masses and mixing angles, on which these results say nothing.
