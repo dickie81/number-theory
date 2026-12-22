@@ -1,5 +1,7 @@
-/- This file prints the axioms of every final theorem of the library. It is not built by default. Every line it
-prints must be `[propext, Classical.choice, Quot.sound]`, a subset of them, or none. -/
+/- This file prints the axioms of every final theorem of the library but those of the Linnik paper's certificates,
+which `CheckLinnik.lean` prints (they are opt-in), those of the zeta23 layer (`CheckZeta23.lean`) and those of
+`lib/dh` (`CheckDH.lean`). It is not built by default. Every line it prints must be
+`[propext, Classical.choice, Quot.sound]`, a subset of them, or none. -/
 import PrimeNumberTheoremAnd.Consequences
 import PNTKV
 import KaiserKV
@@ -27,6 +29,7 @@ import BallUpperEta
 import BallGap
 import BallPivot
 import PivotSharp
+import BallSlopeLattice
 import OrbitWindow
 import BallLoud
 import BallLow
@@ -85,8 +88,6 @@ import LinnikSubconvex
 import MertensChi
 import ShortCharSums
 import LeastPrimitiveRoot
-import SieveBrunW
-import LeastPrimitiveRootLog
 import LucasWitness
 import CyclotomicFrobenius
 import MillerTest
@@ -331,16 +332,10 @@ import SieveMain2
 import LinnikCGLSteps
 import SieveCurve7D
 import SieveBox
-import SieveHint21500
-import Linnik21500
-import SieveHint21000
-import Linnik21000
 import SieveAdCount
-import Linnik21500Count
-import Linnik21000Count
 import LinnikG7
-import LinnikAlmostAll
 import LinnikGRH
+import LinnikAlmostAll
 import ShortPrimesHalfPlane
 import LinnikWeylBridge
 import ZetaHuxley
@@ -372,6 +367,7 @@ import BallHadamard
 import BallPsi
 import BallFlat
 import BallWeil
+import BallUnitary
 import PurityRational
 import PurityPsi
 import PurityQuaternion
@@ -388,6 +384,19 @@ import EpsteinSeven
 import EpsteinFlat
 import XiReflection
 import WengRankTwo
+import PavlovFaddeev
+import ModEisenstein
+import ModContinuation
+import ModFD
+import ModFourier
+import ModTruncation
+import ModMaassSelberg
+import ModLaplacian
+import ModKronecker
+import ModMasser
+import ModLaxPhillips
+import ModWavePackets
+import PaleyGap
 import XiReflectionBand
 import SquaresCongruences
 import RamanujanCongruences
@@ -448,6 +457,168 @@ import OddMargin2
 import GsMain
 import V3Gen
 import ParityGround
+import WindowGRH
+import ZetaFrame
+import EuclidLattice
+import HermitianLattice
+import FrameAtPlace
+import KLattice
+import FrameRescale
+import HermClasses
+import WeylFock
+import CMHost
+import HermForms
+import ForcedOrders
+import PeriodTarget
+import ThetaChain
+import SharpBound
+import SharpChain
+import ThetaNorm
+import ThetaVol
+import RowSpace
+import SharpInputs
+import HermFinite
+import WeylSpan
+import SharpPiecesProved
+import HermFormsLattice
+import FormSlope
+import SlopeIndex
+import SlopeV
+import AuxPrimes
+import HermFree
+import KLatticeVolume
+import WeylZForm
+import WeylDet
+import StdSlope
+import LatticePseudo
+import DeltaVolume
+import FormSlopeExact
+import SlopeFExact
+import RelationFree
+import PairSetting
+import DesignScale
+import DesignTops
+import DesignHC
+import DesignPrimes
+import SharpAdm
+import SharpParams
+import CoeffField
+import QuadSub
+import SharpCores
+import InertModel
+import SelectionLemma
+import TraceSlope
+import BranchConst
+import SharpInterlace
+import SlopeSingle
+import ChainCanon
+import LocalLattice
+import ChainLocal
+import ChainHeis
+import ChainField
+import SharpChainU
+import SharpNI
+import CMFormalInert
+import CMThetaOne
+import WeylSandwich
+import CMFormalGroup
+import LocalRank
+import FockNorm
+import WeylCount
+import PadicUnits
+import EllipticAdd
+import EllipticLegendre
+import EllipticDivisor
+import EllipticSigma
+import CMThetaJets
+import CMFormalBiadd
+import RowsLattice
+import LetterFock
+import GlRep
+import IsoProjectors
+import TwistedDegree
+import PathBasis
+import GenIndex
+import LocalOrbit
+import SymbolData
+import ChainData
+import FormMuMax
+import SharpTarget
+import SharpFrame
+import GainCert
+import GainConsts
+import DesignOrbits
+import SharpRangeCert
+import SourceMuMax
+import PathSpan
+import PathStraighten
+import TwistSlope
+import TwistPair
+import SourceMuMaxTw
+import SharpMuMaxProof
+import CMFormalGauss
+import CMEquiv
+import UnramFrobLift
+import EllipticDivPoly
+import TorsionInt
+import GqAdd
+import TorsTransl
+import CMTorsion
+import MvTay
+import ThetaHeis
+import ThetaCompare
+import HermGS
+import FormalQuad
+import HClass
+import ThetaGauss
+import FirstMeans
+import FirstAssembly
+import OffTop
+import SourceKeys
+import SourceCore
+import SourceOneSided
+import GainExponents
+import GainOrbit
+import GainAsk
+import GainSums
+import GainLoss
+import GainLoss2
+import GainErrors
+import GainCount
+import DesignTiles
+import ProdWeights
+import TileProb
+import TopsSelect
+import DesignG2
+import TwistWeights
+import CapStates
+import CapacityWeights
+import CapacityTop
+import CapacitySpan
+import FlatDimPf
+import FirstCloudBase
+import FirstCloudCount
+import FirstCloudEdge
+import FirstCloudPair
+import FirstCloudDim
+import FirstCloud
+import HarmDecomp
+import TwoLetter
+import HarmSplitPf
+import WeylDimPf
+import HwSatPf
+import JetMinor
+import KernelCount
+import LocalKernels
+import HeckeTheta
+import ZetaThin
+import ZetaPair
+import SixTerm
+import RHJoinsLinnik
+import RHHarvest
+import BallWindowBridge
+import BallBalance
+import RHJoinsBall
 #print axioms Landau.zeroFree_of_growth
 #print axioms Landau.logDerivBnd_of_growth
 #print axioms Landau.rung3_of_growth
@@ -633,6 +804,20 @@ if and only if `w_1` is a shortest vector of the orbit lattice, and under RH `±
 #print axioms PivotSharp.shortest_of_rh
 #print axioms PivotSharp.shortest_unique
 #print axioms PivotSharp.rh_iff_shortest
+#print axioms BallSlope.form_pos
+#print axioms BallSlope.OrbitSpace.covol_ge
+#print axioms BallSlope.OrbitSpace.covol_sq_ge
+#print axioms BallSlope.OrbitSpace.maxSlope
+#print axioms BallSlope.OrbitSpace.covol_top
+#print axioms BallSlope.OrbitSpace.deg_top
+#print axioms BallSlope.OrbitSpace.det_ge
+#print axioms BallSlope.OrbitSpace.inner_mulMap
+#print axioms BallSlope.OrbitSpace.norm_mulMap
+#print axioms BallSlope.OrbitSpace.norm_mulMapL_le
+#print axioms BallSlope.OrbitSpace.rk_img_mul
+#print axioms BallSlope.OrbitSpace.deg_img_mul
+#print axioms BallSlope.OrbitSpace.bost_mul
+#print axioms BallSlope.OrbitSpace.mul_frame
 
 /- The orbit form is Weil's form on a window (`formalisations/ball-rate.md`): on `Σ_n x_n = 0`, `Q_N(x)` is Weil's form
 of the step function `u^{1/2}Σ_n x_n 1_{(0, n]}(u)` on `[1, N]`, by the explicit formula for `ĝ(z)ĝ(−z)` at any parity. Under
@@ -1302,26 +1487,16 @@ Minkowski's bound, with every prime up to it inert. -/
 #print axioms LinnikCGLSteps.charDensity_inT
 #print axioms SieveCurve7D.counts_7d
 #print axioms SieveRough.shareBox
-#print axioms Linnik21500.tree21500
-#print axioms Linnik21500.linnik_21500
-#print axioms Linnik21000.tree21000
-#print axioms Linnik21000.linnik_21000
 #print axioms SieveAd.count_of_large
 #print axioms SieveAd.count_large_bd
 #print axioms SieveAd.count_bd
 #print axioms SieveAd.count_large_pr
 #print axioms SieveAd.count_pr
-#print axioms Linnik21500.count_21500
-#print axioms Linnik21500.count_large_21500
-#print axioms Linnik21000.count_21000
-#print axioms Linnik21000.count_large_21000
 /- The Linnik paper's Theorem 1.1, at `21/10` (`papers/linnik-exponent/main.tex`, Sections 8 to 10): the declarations
 of its claims table (Appendix A, second block) that no line above prints, in the table's order by name. The others
-of that block are printed above: the resonant window and its steps, the leaves' estimate, the tests' soundness, the
-certificate's bound and the theorem. -/
-#print axioms Linnik21000.part21000
-#print axioms Linnik21000.sound21000
-#print axioms Linnik21000.soundF21000
+of that block are printed above: the resonant window and its steps, the leaves' estimate and the tests' soundness.
+The theorem, its corollary in number and its certificate's bound and parts (`Linnik21000.linnik_21000`,
+`Linnik21000.tree21000`, `Linnik21000.part21000`) are printed by `CheckLinnik.lean`, which builds the certificate. -/
 #print axioms LinnikCGLStep.charDensity_cglGen
 #print axioms SieveAd.altFDYH
 #print axioms SieveAd.altFDYH_sound
@@ -1387,14 +1562,6 @@ certificate's bound and the theorem. -/
 #print axioms SieveCurve7D.g7d_le_lin
 #print axioms LinnikG7.charDensity_g7d
 #print axioms LinnikG7.linnik_g7d
-#print axioms LinnikAlmostAll.least_prime_of_charDensity
-#print axioms LinnikAlmostAll.few_of_charDensity
-#print axioms LinnikAlmostAll.meanSq_of_charDensity
-#print axioms LinnikAlmostAll.entropy_of_charDensity
-#print axioms LinnikAlmostAll.least_prime_g7d
-#print axioms LinnikAlmostAll.few_g7d
-#print axioms LinnikAlmostAll.meanSq_g7d
-#print axioms LinnikAlmostAll.entropy_g7d
 #print axioms LinnikDetect.LSeries_aXχ
 #print axioms LinnikDetect.detect_identityχ
 #print axioms LinnikDetect.dichotomy
@@ -1435,12 +1602,6 @@ certificate's bound and the theorem. -/
 #print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_rpow_prime
 #print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_rpow_pow
 #print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_safe
-#print axioms SieveBrun.fundamentalW
-#print axioms LeastPrimitiveRoot.abs_sum_yv_sub_le
-#print axioms LeastPrimitiveRoot.sum_primRoot_ge
-#print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_log
-#print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_log_prime
-#print axioms LeastPrimitiveRoot.exists_prime_primRoot_le_log_pow
 #print axioms LucasWitness.prime_iff_exists_lucas_le_rpow
 #print axioms LucasWitness.prime_iff_exists_lucas_le_safe
 #print axioms CyclotomicFrobenius.closure_frob_eq_top
@@ -1498,6 +1659,21 @@ certificate's bound and the theorem. -/
 #print axioms LinnikGRH.linnik_two_of_GRH
 #print axioms ShortPrimesHalfPlane.zeroFreeXi_of_halfplane
 #print axioms LinnikWeylBridge.weylBound_of_PYWeyl
+
+/- Primes in almost all reduced classes (`LinnikAlmostAll`), the classical deduction in mean square: from a density
+estimate `CharDensity A B C`, all the reduced classes mod `q` but `Kφ(q)q^{−c}` hold a prime `p ≤ Kq^{A/2+η}`. Under
+GRH the exponent is `1 + η`; from the curve `g7d` it is `11667/10000 + η`, CONDITIONAL on the half-plane and on Chen,
+Gupta and Li's Proposition 3.1. Under GRH, a bound of Turán's type: all classes but `Kq^{1−δ+η}` hold a prime
+`p ≤ Kq^{1+δ}`, `0 < δ ≤ 1`. These hold for almost all classes, not every class; each is named in
+`formalisations/README.md`. -/
+#print axioms LinnikAlmostAll.sum_norm_sq_eq
+#print axioms LinnikAlmostAll.card_bad_le
+#print axioms LinnikAlmostAll.error_sq_le
+#print axioms LinnikAlmostAll.almostAll_of_charDensity
+#print axioms LinnikAlmostAll.almostAll_one_of_GRH
+#print axioms LinnikAlmostAll.almostAll_one
+#print axioms LinnikAlmostAll.almostAll_g7d
+#print axioms LinnikAlmostAll.almostAll_turan
 
 /- Results that no paper uses and nothing else printed here uses, kept for their own sake: each is named in
 `formalisations/` (`scripts/dead_code.py`). -/
@@ -1750,7 +1926,7 @@ densities of sums of two and four squares; Hasse's bound for the curves `y² = x
 Eisenstein integer, and for every elliptic curve over a finite field of odd characteristic, by Manin's proof, with the
 Riemann hypothesis for it in every degree from the lattice of Manin's twist; Bohr's torus; Landau's theorem for
 Dirichlet series with nonnegative coefficients; the band `1/12 ≤ Re ρ ≤ 11/12` for every Dirichlet `L`-function, and the
-twin-form rates at `11/12`. -/
+twin-form rates at `11/12`; the Paley graph's eigenvalues `(−1 ± g)/2` and its spectral gap, from the Gauss sum `g`. -/
 #print axioms BallTower.count_div_pow_tendsto_ballVol
 #print axioms BallTower.counted_volume_max_five
 #print axioms AngularResidue.residue_angular
@@ -1896,6 +2072,149 @@ twin-form rates at `11/12`. -/
 #print axioms WengRankTwo.rh_wengNum
 #print axioms WengRankTwo.rh_weng
 #print axioms WengRankTwo.differenced_real
+#print axioms PavlovFaddeev.scatteringMatrix_mul_one_sub
+#print axioms PavlovFaddeev.completed_conj
+#print axioms PavlovFaddeev.scatteringMatrix_conj
+#print axioms PavlovFaddeev.completed_ne_zero_of_one_le_re
+#print axioms PavlovFaddeev.completed_ne_zero_of_re_le_zero
+#print axioms PavlovFaddeev.numerator_ne_zero
+#print axioms PavlovFaddeev.denominator_zero_strip
+#print axioms PavlovFaddeev.norm_scatteringMatrix_line
+#print axioms PavlovFaddeev.tendsto_norm_scatteringMatrix
+#print axioms PavlovFaddeev.pole_iff
+#print axioms PavlovFaddeev.rh_iff_resonances_on_quarter
+#print axioms PavlovFaddeev.rh_iff_poles_on_quarter
+#print axioms ModEisenstein.summable_norm_term
+#print axioms ModEisenstein.term_smul
+#print axioms ModEisenstein.E_smul
+#print axioms ModEisenstein.epstein_smul
+#print axioms ModEisenstein.summable_norm_E
+#print axioms ModEisenstein.zeta_mul_E
+#print axioms ModEisenstein.E_eq_epstein
+#print axioms ModEisenstein.integral_G
+#print axioms ModEisenstein.integral_rpow_sq_add
+#print axioms ModEisenstein.hasSum_integral_mul_add
+#print axioms ModEisenstein.hasSum_integral_term
+#print axioms ModEisenstein.integral_epstein
+#print axioms ModEisenstein.zeta_ratio_beta
+#print axioms ModEisenstein.constTerm_eq
+#print axioms ModContinuation.theta_inv
+#print axioms ModContinuation.Estar_one_sub
+#print axioms ModContinuation.differentiableAt_Estar
+#print axioms ModContinuation.differentiableOn_Estar
+#print axioms ModContinuation.theta_smul
+#print axioms ModContinuation.Estar_smul
+#print axioms ModContinuation.Lambda_eq_epstein
+#print axioms ModContinuation.Estar_eq
+#print axioms ModContinuation.constTerm_Estar
+#print axioms ModFD.volume_fd
+#print axioms ModFD.volume_fd_diff_fdo
+#print axioms ModFD.ae_tsum_indicator_fd
+#print axioms ModFD.lintegral_fd_tsum_SL
+#print axioms ModFD.lintegral_fd_tsum_coprime
+#print axioms ModFD.lintegral_strip_im
+#print axioms ModFD.lintegral_fd_tsum_coprime_im
+#print axioms ModFD.lintegral_fd_tsum_nq
+#print axioms ModFourier.theta_le_zero
+#print axioms ModFourier.integral_mul_Λ₀
+#print axioms ModFourier.integral_mul_Lambda
+#print axioms ModFourier.differentiable_mellin_avgF
+#print axioms ModFourier.integral_Estar
+#print axioms ModFourier.differentiableAt_constTerm
+#print axioms ModFourier.constTerm_Estar_all
+#print axioms ModFourier.integral_ek_theta
+#print axioms ModFourier.mellin_term
+#print axioms ModFourier.integral_ek_Lambda
+#print axioms ModFourier.fourierCoeff_Estar
+#print axioms ModFourier.sum_D
+#print axioms ModFourier.fourierCoeff_Estar_divisors
+#print axioms ModFourier.Estar_periodic
+#print axioms ModFourier.continuous_Estar_x
+#print axioms ModFourier.norm_fourierCoeff_Estar_le
+#print axioms ModFourier.summable_fourierCoeff_Estar
+#print axioms ModFourier.hasSum_fourier_Estar
+#print axioms ModFourier.hasSum_cos_Estar
+#print axioms ModFourier.hasSum_fourier_Estar_explicit
+#print axioms ModTruncation.integral_eq_coords
+#print axioms ModTruncation.differentiableOn_integral
+#print axioms ModTruncation.measurable_Estar
+#print axioms ModTruncation.norm_Estar_sub_ct_le
+#print axioms ModTruncation.exists_bound_EstarY
+#print axioms ModTruncation.memLp_EstarY
+#print axioms ModTruncation.integrable_EstarY_mul
+#print axioms ModTruncation.differentiableOn_integral_EstarY
+#print axioms ModMaassSelberg.integral_fd_tsum
+#print axioms ModMaassSelberg.EstarY_eq_P
+#print axioms ModMaassSelberg.integral_EstarY_mul_eq
+#print axioms ModMaassSelberg.integrableOn_fS
+#print axioms ModMaassSelberg.integral_fS
+#print axioms ModMaassSelberg.integral_a0_H
+#print axioms ModMaassSelberg.integral_EstarY_mul_region
+#print axioms ModMaassSelberg.IY_cleared
+#print axioms ModMaassSelberg.maass_selberg
+#print axioms ModMaassSelberg.maass_selberg_diag
+#print axioms ModMaassSelberg.memLp_EY
+#print axioms ModMaassSelberg.maass_selberg_phi
+#print axioms ModMaassSelberg.maass_selberg_phi_diag
+#print axioms ModMaassSelberg.Estar_conj
+#print axioms ModMaassSelberg.EstarY_conj
+#print axioms ModMaassSelberg.EY_conj
+#print axioms ModMaassSelberg.integral_norm_EY_sq_critical
+#print axioms ModMaassSelberg.integral_norm_EY_sq_critical_re
+#print axioms ModMaassSelberg.integral_norm_EY_sq
+#print axioms ModMaassSelberg.integral_norm_EY_sq_re
+#print axioms ModLaplacian.hk_ode
+#print axioms ModLaplacian.Λ₀_eq_tsum
+#print axioms ModLaplacian.Estar_eq_tsum
+#print axioms ModLaplacian.tsum_boundary
+#print axioms ModLaplacian.lap_Estar
+#print axioms ModLaplacian.lap_Estar_div
+#print axioms ModLaplacian.lap_E
+#print axioms ModKronecker.besselK_half
+#print axioms ModKronecker.hasSum_divisor_inv
+#print axioms ModKronecker.log_norm_eta
+#print axioms ModKronecker.hasSum_cos_one
+#print axioms ModKronecker.Estar_sub_constTerm_one
+#print axioms ModKronecker.completedRiemannZeta_two
+#print axioms ModKronecker.continuous_Estar_sub_constTerm
+#print axioms ModKronecker.tendsto_Estar_sub_pole
+#print axioms ModKronecker.tendsto_Lambda_sub_pole
+#print axioms ModKronecker.tendsto_E_sub_pole
+#print axioms ModMasser.tsum_telescope
+#print axioms ModMasser.hasSum_e2Summand_zetaW
+#print axioms ModMasser.zetaW_half_eq_G2
+#print axioms ModMasser.s2_tauPair
+#print axioms ModMasser.hasDerivAt_kron_re
+#print axioms ModMasser.hasDerivAt_kron_im
+#print axioms ModMasser.wirtinger_kron
+#print axioms ModMasser.s2_eq_wirtinger_kron
+#print axioms ModLaxPhillips.LPData.Z_zero
+#print axioms ModLaxPhillips.LPData.Z_add
+#print axioms ModLaxPhillips.LPData.norm_Z_le
+#print axioms ModLaxPhillips.LPData.adjoint_Z
+#print axioms ModLaxPhillips.S0_eq
+#print axioms ModLaxPhillips.differentiableAt_S0
+#print axioms ModLaxPhillips.norm_S0_line
+#print axioms ModLaxPhillips.S0_mul_one_sub
+#print axioms ModLaxPhillips.S0_eq_zero_iff
+#print axioms ModLaxPhillips.mem_resonances
+#print axioms ModLaxPhillips.resonance_reflect
+#print axioms ModLaxPhillips.rh_iff_resonances_quarter
+#print axioms ModLaxPhillips.rh_iff_resonances_le_quarter
+#print axioms ModLaxPhillips.maass_selberg_ineq
+#print axioms ModLaxPhillips.norm_scatteringMatrix_le
+#print axioms ModLaxPhillips.norm_S0_le
+#print axioms ModLaxPhillips.e_mem_K
+#print axioms ModLaxPhillips.Zstar_e
+#print axioms ModLaxPhillips.norm_Zstar_e
+#print axioms ModLaxPhillips.exp_le_norm_Z
+#print axioms ModLaxPhillips.rh_iff_uniform_decay
+#print axioms ModLaxPhillips.rh_iff_decay_le_quarter
+#print axioms ModWavePackets.integral_cuspFn_Estar
+#print axioms ModWavePackets.integral_cuspFn_EY
+#print axioms ModWavePackets.memLp_wavePacket
+#print axioms ModWavePackets.msKernel_eq
+#print axioms ModWavePackets.integral_wavePacket_mul_conj
 #print axioms XiReflectionBand.reflect_band
 #print axioms XiReflectionBand.reflect_xi_band
 #print axioms SquaresCongruences.hex_modEq
@@ -1945,6 +2264,30 @@ twin-form rates at `11/12`. -/
 #print axioms FermatCubicCount.card_proj_eq
 #print axioms FermatCubicCount.card_proj_eq_of_mod_three_ne_one
 #print axioms FermatCubicCount.abs_sub_le
+#print axioms PaleyGap.mem_squares
+#print axioms PaleyGap.paley_adj
+#print axioms PaleyGap.chi_corr
+#print axioms PaleyGap.two_smul_adjMatrix
+#print axioms PaleyGap.jacobsthal_mul_self
+#print axioms PaleyGap.adj_apply
+#print axioms PaleyGap.adj_charVec
+#print axioms PaleyGap.gauss_sq
+#print axioms PaleyGap.gauss_eq_sqrt
+#print axioms PaleyGap.eig_of_ne_zero
+#print axioms PaleyGap.card_eig
+#print axioms PaleyGap.inner_charVec
+#print axioms PaleyGap.spectrum_adjMatrix
+#print axioms PaleyGap.norm_jac
+#print axioms PaleyGap.re_inner_adj_le
+#print axioms PaleyGap.neg_le_re_inner_adj
+#print axioms PaleyGap.norm_adj_le
+#print axioms PaleyGap.isRegular
+#print axioms PaleyGap.lap_eq
+#print axioms PaleyGap.lap_const
+#print axioms PaleyGap.re_inner_lap_ge
+#print axioms PaleyGap.gap_pos
+#print axioms PaleyGap.lap_eq_zero_iff
+#print axioms PaleyGap.connected
 #print axioms FourSquareTeeth.r4_two_pow_mul
 #print axioms FourSquareTeeth.r4_pow_mul
 #print axioms FourSquareTeeth.lseries_r4
@@ -2030,6 +2373,17 @@ twin-form rates at `11/12`. -/
 #print axioms BallWeil.weil_bound
 #print axioms BallWeil.rh_iff_weil_bound
 #print axioms BallWeil.rh_of_pivots
+#print axioms BallUnitary.weights_eq_zero
+#print axioms BallUnitary.dil_apply
+#print axioms BallUnitary.dil_add
+#print axioms BallUnitary.dil_zpow
+#print axioms BallUnitary.dil_single
+#print axioms BallUnitary.not_wandering_zpow
+#print axioms BallUnitary.not_wandering
+#print axioms BallUnitary.Up_not_wandering
+#print axioms BallUnitary.Up_eq_phi
+#print axioms BallUnitary.Up_orbit
+#print axioms BallUnitary.inner_orbit
 #print axioms HodgeCounting.hodge_index
 #print axioms HodgeCounting.rh_iff_counting
 #print axioms HodgeCounting.CountingModel.riemannRoch_of_hilbertSamuel
@@ -2218,6 +2572,714 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms V3Gen.coer_vprime
 #print axioms V3Gen.pos_vprime
 #print axioms WeilOdd.L05_mixed
+#print axioms HalfPlaneGRH.zeroFreeRightOf_half_iff
+#print axioms LandauWindow.re_le_of_windows
+#print axioms WindowGRH.rhAndGRH_of_windowBound
+#print axioms WindowGRH.riemannHypothesis_of_zetaWindowBound
+#print axioms BallWindow.kappa_eq
+#print axioms BallWindow.kappa_eq_digamma
+#print axioms BallWindow.archH_add_cosh_le
+#print axioms BallWindow.kerHψ_sub_ramp
+#print axioms BallWindow.abs_kerHψ_sub_ramp_le
+#print axioms BallWindow.abs_kerH_sub_ramp_le
+#print axioms BallWindow.norm_kerH_le_of_rh
+#print axioms BallWindow.abs_zetaRamp_le_of_rh
+#print axioms WindowGRH.rh_iff_zetaWindowBound
+#print axioms WindowGRH.riemannHypothesis_of_zetaWindowLowerBound
+#print axioms WindowGRH.rh_iff_zetaWindowLowerBound
+#print axioms ZetaBalance.Setting.balance_const
+#print axioms ZetaBalance.Setting.gram_primePart
+#print axioms ZetaBalance.Setting.ASK_const
+#print axioms ZetaBalance.Setting.balance
+#print axioms ZetaBalance.BalanceData.zeta_le
+#print axioms ZetaBalance.riemannHypothesis_of_zetaBalanceBound
+#print axioms ZetaBalance.BalanceData.cyclicG_le
+#print axioms ZetaBalance.rhAndGRH_of_balanceBound
+#print axioms SlopeFrame.frame_inequality
+#print axioms GramVolume.vol_comp_le
+#print axioms EuclidLattice.bost
+#print axioms EuclidLattice.supClosed
+#print axioms EuclidLattice.frame
+#print axioms GramVolume.volLe_iSup
+#print axioms PlaceLattice.bost
+#print axioms PlaceLattice.frame
+#print axioms HermitianLattice.balanced
+#print axioms HermitianLattice.frame
+#print axioms FrameAtPlace.FrameCond.codim_le
+#print axioms FrameAtPlace.FrameCond.codim_le_padded
+#print axioms FrameAtPlace.FrameCond.restrictScalars
+#print axioms PlaceLattice.spread_of_frameCond
+#print axioms HermitianLattice.spread_of_frameCond
+#print axioms KLattice.inner_ψ
+#print axioms KLattice.isHermitian_map
+#print axioms KLattice.hom_ψ
+#print axioms KLattice.spread_of_frameCond
+#print axioms KLattice.slope_withLattice
+#print axioms KLattice.rk_top
+#print axioms KLattice.deg_scale
+#print axioms SlopeFrame.Frame.Spread.loss_le_rescale
+#print axioms SlopeFrame.SlopeLattice.muMax_rescale
+#print axioms SlopeFrame.Frame.loss_le_rescale_iff
+#print axioms SlopeFrame.Frame.slope_rescale
+#print axioms SlopeFrame.SlopeLattice.muMin_le_slope_le_muMax
+#print axioms SlopeFrame.SlopeLattice.slopeGe_iff_le_muMin
+#print axioms HermitianLattice.dual_anti
+#print axioms HermitianLattice.saturation_top
+#print axioms HermClasses.instMulActionDeco
+#print axioms HermClasses.Lsh_of_isEmpty
+#print axioms HermClasses.dia_smul
+#print axioms HermClasses.mass_mk
+#print axioms HermClasses.act_ext_eLast
+#print axioms WeylFock.hw_mem_nabla
+#print axioms WeylFock.DeltaOL_subset_DeltaN_std
+#print axioms ZetaBalance.Setting.f_eq
+#print axioms ZetaBalance.Setting.card_gal
+#print axioms ZetaBalance.Setting.τ_eq
+#print axioms HermForms.conj_pet
+#print axioms HermForms.dOp_mem
+#print axioms HermForms.gram_isHermitian
+#print axioms HermForms.source_G
+#print axioms HermForms.petAt_eq_map
+#print axioms ZetaBalance.Setting.lpF_nonneg_le
+#print axioms ZetaBalance.Setting.Ranks.FTypeG_nonpos
+#print axioms ZetaBalance.Setting.Ranks.FInert_nonneg
+#print axioms PeriodTarget.coeff_coefLast
+#print axioms PeriodTarget.per_eq_classSum
+#print axioms PeriodTarget.mem_Ctgt
+#print axioms PeriodTarget.Nsrc_le
+#print axioms ThetaChain.opU_zero
+#print axioms ThetaChain.Chain.comp_zero
+#print axioms ThetaChain.Chain.lift_add
+#print axioms ThetaChain.detShift_wt_succ
+#print axioms ThetaChain.Top.col_of_isEmpty
+#print axioms ThetaChain.instMulActionDecoF
+#print axioms ZetaBalance.rhAndGRH_of_sharpBound
+#print axioms ZetaBalance.SharpData.nonempty_sixTermData
+#print axioms ZetaBalance.KFrame.frame_le_of_frameCond
+#print axioms ZetaBalance.rhAndGRH_of_sharpBoundPinned
+#print axioms ZetaBalance.sixTermBound_of_inputs
+#print axioms ZetaBalance.rhAndGRH_of_inputs
+#print axioms HermClasses.finite_DCl
+#print axioms HermClasses.finite_stab
+#print axioms WeylFock.bidet_mem_nabla
+#print axioms WeylFock.span_bidet
+#print axioms ZetaBalance.finiteClasses_proved
+#print axioms HermForms.formsLattice
+#print axioms ZetaBalance.formsLattice_proved
+#print axioms KLattice.slope_withLattice_eq
+#print axioms KLattice.slope_rescale_withLattice_eq
+#print axioms ZetaBalance.SharpObj.slopeFV_of_slopeM
+#print axioms HermForms.isLattice_span_Mω
+#print axioms ZetaBalance.SharpObj.isLattice_map_M
+#print axioms HermForms.muArch_source_ge
+#print axioms ZetaBalance.SharpObj.slopeFV_exact
+#print axioms ZetaBalance.sharpParams
+#print axioms ZetaBalance.Setting.Ranks.wt0_antitone
+#print axioms ZetaBalance.SharpDesign.Adm.sum_natW_le
+#print axioms ZetaBalance.SharpDesign.Adm.sum_wt0_le
+#print axioms ZetaBalance.SharpDesign.Adm.log_k_le
+#print axioms ZetaBalance.SharpDesign.Adm.card_E_le
+#print axioms ZetaBalance.SharpDesign.Adm.lam_bounds
+#print axioms ZetaBalance.SharpDesign.Adm.lam_add_log_two_le
+#print axioms ZetaBalance.SharpDesign.Adm.logM_cube_le
+#print axioms ZetaBalance.SharpDesign.Adm.log_g_mem
+#print axioms ZetaBalance.exists_prime_norm_window
+#print axioms ZetaBalance.SharpDesign.exists_prime_arithT
+#print axioms ZetaBalance.sharpPrimes
+#print axioms ZetaBalance.sharpSlopeFV
+#print axioms ZetaBalance.frameLoss_of_sharpNI
+#print axioms ZetaBalance.sharpBoundTheta_of_pinned
+#print axioms ThetaChain.Data.comp_zero_inp
+#print axioms ThetaNorm.th0_zero
+#print axioms ThetaNorm.F0_zero
+#print axioms ThetaNorm.sgStar_zero
+#print axioms ThetaVol.volN_pos
+#print axioms ThetaVol.XiFull.scale
+#print axioms RowSpace.idemOf_empty
+#print axioms RowSpace.map_Amb_eq_range
+#print axioms RowSpace.tyPt_mul
+#print axioms RowSpace.tyRep_apply
+#print axioms InertModel.finite_edges
+#print axioms InertModel.hecke_comm
+#print axioms InertModel.exists_basis_edge
+#print axioms InertModel.smul_mem_DeltaT_of_edge
+#print axioms InertModel.smul_mem_NablaT_of_edge
+#print axioms InertModel.hecke_mem_forms_DeltaT
+#print axioms InertModel.hecke_mem_forms_NablaT
+#print axioms InertModel.forms_free_DeltaT
+#print axioms InertModel.forms_free_NablaT
+#print axioms SelectionLemma.length_le
+#print axioms SelectionLemma.selection
+#print axioms KLattice.slopeArch_pseudo
+#print axioms KLattice.slopeArch_ge_of_span
+#print axioms KLattice.slopeArch_dual
+#print axioms KLattice.slopeArch_le_of_dual_span
+#print axioms PeriodTarget.antitone_of_interlace_right
+#print axioms PeriodTarget.brConst_ne_zero
+#print axioms PeriodTarget.exists_isFockProj
+#print axioms ZetaBalance.Setting.Ranks.interlace
+#print axioms ZetaBalance.SharpDesign.PinnedTo.interlace
+#print axioms KLattice.exists_ker_sublattice
+#print axioms ZetaBalance.KFrame.one_word_le
+#print axioms ZetaBalance.KFrame.frame_le_of_one_word
+#print axioms ChainCanon.discr_cmLat
+#print axioms ChainCanon.tC_spec
+#print axioms ChainCanon.sC_pos
+#print axioms ChainCanon.mem_ideA
+#print axioms ChainCanon.isTheta0_canonPin_iff
+#print axioms ChainCanon.slice_slot0
+#print axioms LocalLattice.nab_subset_edgeLat
+#print axioms LocalLattice.bdual_nab_le_edgeDual
+#print axioms LocalLattice.nab_subset_srcLat
+#print axioms LocalLattice.bdual_nab_le_tgtLat
+#print axioms LocalLattice.edgeLat_dualPair
+#print axioms LocalLattice.bdual_edgeDual
+#print axioms LocalLattice.exists_adapted_basis
+#print axioms LocalLattice.exists_basis_NablaT
+#print axioms LocalLattice.bdual_NablaT
+#print axioms LocalLattice.bdual_nablaB_dualLat
+#print axioms LocalLattice.bdual_NablaT_compare
+#print axioms LocalLattice.pairE_mem_of_small
+#print axioms LocalLattice.llpAt_of_llpAt
+#print axioms LocalLattice.kappa_eq
+#print axioms LocalLattice.kappa_nonneg
+#print axioms LocalLattice.kappa_le_one
+#print axioms LocalLattice.kappa_le
+#print axioms LocalLattice.llpAt_of_kappa_lt
+#print axioms ChainLocal.ideleOf_apply
+#print axioms ChainLocal.isLocAt_unique
+#print axioms ChainLocal.eq_idAtE
+#print axioms ChainLocal.psi0_add
+#print axioms ChainLocal.locOk
+#print axioms ChainLocal.levG_spec
+#print axioms ChainLocal.levU_zero
+#print axioms ChainLocal.levU_of_ne_zero
+#print axioms ChainHeis.isReps_repsOf
+#print axioms ChainHeis.zero_mem_repsOf
+#print axioms ChainHeis.card_repsOf
+#print axioms ChainHeis.xdPin_xdU
+#print axioms ChainHeis.unif_spec
+#print axioms ChainHeis.isIdeleFam_detComp
+#print axioms ChainHeis.not_evenPos_comp_conj
+#print axioms ChainHeis.evenPos_or_comp_conj
+#print axioms ZetaBalance.muC_spec
+#print axioms ZetaBalance.muC_of_le
+#print axioms ZetaBalance.genB_spec
+#print axioms ZetaBalance.gτC_pow
+#print axioms ZetaBalance.psi0_mem
+#print axioms ZetaBalance.sqrt_mem
+#print axioms ZetaBalance.subset_chainField
+#print axioms ThetaChain.Hecke.coe_restrict
+#print axioms ZetaBalance.isLift_muK
+#print axioms ZetaBalance.coe_gτK
+#print axioms ThetaChain.Data.jetsRat_iff
+#print axioms ThetaChain.Top.jetsRat_iff
+#print axioms ZetaBalance.kOk_of
+#print axioms CMFormalInert.expLT_eq
+#print axioms CMFormalInert.pow_mul_coeff_expLT
+#print axioms CMFormalInert.coeff_expLT_eq_zero
+#print axioms CMFormalInert.norm_coeff_expLT_le
+#print axioms CMFormalInert.norm_coeff_subst_expLT_le
+#print axioms CMFormalInert.norm_factorial_mul_coeff_subst_expLT_le
+#print axioms CMFormalInert.exists_ltCoord
+#print axioms CMFormalInert.cm_inert_jets
+#print axioms CMFormalInert.Simeq.refl
+#print axioms CMFormalInert.Simeq.symm
+#print axioms CMFormalInert.Simeq.trans
+#print axioms CMFormalInert.Simeq.add
+#print axioms CMFormalInert.Simeq.neg
+#print axioms CMFormalInert.Simeq.subst
+#print axioms CMFormalInert.simeq_iff_sub
+#print axioms CMFormalInert.simeq_smul_ell
+#print axioms CMFormalInert.dwork
+#print axioms CMFormalInert.simeq_zero_of_dwork
+#print axioms CMFormalInert.coeff_serAB_herm
+#print axioms CMFormalInert.expand_serAB_add_smul
+#print axioms CMFormalInert.expLT_subst_logLT
+#print axioms CMThetaOne.th0L_zero
+#print axioms CMThetaOne.hasDerivAt_zetaW
+#print axioms CMThetaOne.hasDerivAt_sigmaW
+#print axioms CMThetaOne.eqOn_deriv_derivWeierstrassP
+#print axioms CMThetaOne.zetaW_half
+#print axioms CMThetaOne.th0_taylor
+#print axioms CMThetaOne.th0_jets_mem
+#print axioms CMThetaOne.th0_jets_mem_closure
+#print axioms CMThetaOne.th0_jets_mem_range
+#print axioms CMThetaOne.th0_jets_isAlgebraic
+#print axioms CMThetaOne.th0_jets_int
+#print axioms CMThetaOne.canon_jets_isAlgebraic
+#print axioms CMThetaOne.canon_jets_int
+#print axioms CMThetaOne.canon_jets_mem_range
+#print axioms WeylSandwich.Delta_subset_nablaInt
+#print axioms WeylSandwich.pow_smul_mem_Delta
+#print axioms WeylSandwich.sandwich
+#print axioms WeylSandwich.DeltaT_subset_NablaT
+#print axioms WeylSandwich.pow_smul_mem_DeltaT
+#print axioms WeylSandwich.forms_DeltaT_subset
+#print axioms WeylSandwich.pow_smul_mem_forms
+#print axioms WeylSandwich.sandExp_le
+#print axioms CMFormalInert.isIntK_expLT_subst
+#print axioms CMFormalInert.isIntK_ltAdd
+#print axioms CMFormalInert.logLT_subst_ltAdd
+#print axioms CMFormalInert.isDivK_of_isIntK_exp
+#print axioms CMFormalInert.simeq_zero_iff_dwork
+#print axioms CMFormalInert.isIntK_of_pow_eq
+#print axioms CMFormalInert.C_mul_X_mul_exp_neg_ph
+#print axioms CMFormalInert.map_be
+#print axioms CMFormalInert.constantCoeff_be
+#print axioms LocalRank.llpAt_of_rankAll
+#print axioms LocalRank.goodSys_of_primitive
+#print axioms LocalRank.goodSys_transport
+#print axioms LocalRank.goodSys_card_le
+#print axioms LocalRank.ncard_outEdges
+#print axioms LocalRank.nEdges_ge
+#print axioms LocalRank.nEdges_one
+#print axioms LocalRank.smith_split
+#print axioms LocalRank.goodRank_eq_smith
+#print axioms FockNorm.capelli
+#print axioms FockNorm.kapN_formula
+#print axioms FockNorm.sandExp_le'
+#print axioms WeylCount.dimW_eq_prod
+#print axioms WeylCount.dimW_dual
+#print axioms WeylCount.dimW_mul_choose
+#print axioms WeylCount.dimW_flatW
+#print axioms WeylCount.sum_har
+#print axioms WeylCount.sum_prod_har
+#print axioms WeylCount.pow_le_card_codim
+#print axioms WeylCount.card_hyperplanes
+#print axioms PadicUnits.legendre_lower
+#print axioms PadicUnits.legendre_upper
+#print axioms PadicUnits.factorial_eq_unit
+#print axioms PadicUnits.norm_fUnit
+#print axioms PadicUnits.exists_binomial_approx
+#print axioms PadicUnits.exists_diagonal_congr
+#print axioms PadicUnits.gram_window
+#print axioms EllipticAdd.sigmaW_add_mul_sub
+#print axioms EllipticAdd.weierstrassP_eq_iff
+#print axioms EllipticAdd.zetaW_add
+#print axioms EllipticAdd.weierstrassP_add
+#print axioms EllipticAdd.sigmaW_two_mul
+#print axioms EllipticAdd.wpC_eq_lc
+#print axioms EllipticAdd.wpC_eq_G
+#print axioms EllipticAdd.hasSum_weierstrassP
+#print axioms EllipticLegendre.legendre
+#print axioms EllipticDivisor.EllPole.exists_poly
+#print axioms EllipticDivisor.Gq_pow_eq_poly
+#print axioms EllipticDivisor.Gq_eq_zero_iff
+#print axioms EllipticDivisor.tendsto_mul_Gq
+#print axioms EllipticDivisor.hasDerivAt_Gq_neg
+#print axioms EllipticDivisor.hasDerivAt_Gq
+#print axioms EllipticDivisor.logDeriv_Gq
+#print axioms EllipticDivisor.legendre_ne_zero
+#print axioms EllipticSigma.sgStar_taylor
+#print axioms EllipticSigma.sigE_taylor
+#print axioms CMThetaOne.zetaW_half'
+#print axioms CMThetaOne.th0_taylor'
+#print axioms CMThetaOne.th0_jets_mem'
+#print axioms CMThetaOne.th0_jets_mem_closure'
+#print axioms CMThetaOne.th0_jets_mem_range'
+#print axioms CMThetaOne.th0_jets_isAlgebraic'
+#print axioms CMThetaOne.th0_jets_int'
+#print axioms CMThetaOne.canon_jets_isAlgebraic'
+#print axioms CMThetaOne.canon_jets_int'
+#print axioms CMThetaOne.canon_jets_mem_range'
+#print axioms HermForms.rows_span
+#print axioms HermForms.rows_fg
+#print axioms HermForms.DeltaN_subset_nablaN
+#print axioms HermForms.kapN_smul_mem_DeltaN
+#print axioms HermForms.exists_int_smul_mem_nablaN
+#print axioms HermForms.exists_coeff_twist_mem_nablaN
+#print axioms LetterFock.planeOf
+#print axioms LetterFock.frob_pow
+#print axioms LetterFock.liftSub_mem_gInt
+#print axioms LetterFock.theta0_mem_nabla
+#print axioms LetterFock.theta0_injOn
+#print axioms LetterFock.theta0_surj
+#print axioms LetterFock.theta_shape
+#print axioms LetterFock.rowOp_theta0
+#print axioms LetterFock.nf_theta0
+#print axioms LetterFock.theta0_mem_nablaInt_iff
+#print axioms LetterFock.thetaB_mem_nab_iff
+#print axioms LetterFock.thetaB_mem_edgeLat_iff
+#print axioms LetterFock.bilin_eq_lfock
+#print axioms LetterFock.lfock_monomial
+#print axioms LetterFock.lfock_letE
+#print axioms LetterFock.theta0_nondeg
+#print axioms GlRep.E_pfac
+#print axioms GlRep.E_pfac_pfac
+#print axioms GlRep.kill_of_chain
+#print axioms GlRep.xproj_of_hw
+#print axioms GlRep.isHw_xproj
+#print axioms GlRep.xproj_lowSp
+#print axioms GlRep.cas_comm
+#print axioms GlRep.cas_gen
+#print axioms GlRep.casVal_lt
+#print axioms GlRep.le_hwSum
+#print axioms GlRep.hwSum_eq
+#print axioms GlRep.hw_eq_zero_of_mem_lowSp
+#print axioms GlRep.isoPart_indep
+#print axioms GlRep.iSup_isoPart
+#print axioms GlRep.typeProj_E
+#print axioms GlRep.typeProj_comp
+#print axioms GlRep.typeProj_comm
+#print axioms GlRep.typeProj_comm_typeProj
+#print axioms GlRep.xproj_eq_typeProj
+#print axioms GlRep.invForm_zero
+#print axioms GlRep.isoAvg_spec
+#print axioms GlRep.hwProj_int
+#print axioms GlRep.isoProj_int
+#print axioms GlRep.typeProj_int
+#print axioms GlRep.kostant_int
+#print axioms TwistedDegree.twCol_int
+#print axioms TwistedDegree.twCol_deg
+#print axioms TwistedDegree.twCol_ord
+#print axioms TwistedDegree.twCol_cong
+#print axioms TwistedDegree.JoinCond.colCond
+#print axioms TwistedDegree.colK_plane
+#print axioms TwistedDegree.colK_plane_const
+#print axioms CMFormalBiadd.addLaw_lattice
+#print axioms CMFormalBiadd.weierODE_lattice
+#print axioms CMFormalBiadd.addLaw_weierODE_map
+#print axioms CMFormalBiadd.isInt_rhoLT
+#print axioms CMFormalBiadd.parallelogram
+#print axioms CMFormalBiadd.be_symm
+#print axioms CMFormalBiadd.be_biadd
+#print axioms CMFormalBiadd.be_biadd_cm
+#print axioms CMFormalBiadd.isInt_translate
+#print axioms CMFormalBiadd.th0_eq_exp_neg_ph_mul
+#print axioms CMFormalBiadd.serAB_biadd
+#print axioms CMFormalBiadd.isHerm_C_mul_serAB
+#print axioms CMFormalBiadd.be_classification
+#print axioms CMFormalBiadd.be_classification_cm
+#print axioms AddSubgroup.logIdx_add
+#print axioms AddSubgroup.logIdx_mono
+#print axioms Submodule.logIdx_smul
+#print axioms Submodule.relIndex_smul
+#print axioms Submodule.relIndex_inf_iInf_le
+#print axioms NumberField.log_abs_norm_map_div
+#print axioms LocalOrbit.prevVDist_spec
+#print axioms LocalOrbit.even_posOf_iff
+#print axioms LocalOrbit.FrameSys.rows_mem
+#print axioms LocalOrbit.FrameSys.rows_strictMono
+#print axioms LocalOrbit.FrameSys.Proper.le_card_evBefore
+#print axioms LocalOrbit.FrameSys.card_evBefore_ge_anchor
+#print axioms LocalOrbit.FrameSys.Proper.anchor_mem_seg
+#print axioms LocalOrbit.FrameSys.Proper.anchor_lt_f
+#print axioms LocalOrbit.FrameSys.push_le_push_first
+#print axioms LocalOrbit.FrameSys.Proper.push_add_lt_push_anchor
+#print axioms LocalOrbit.FrameSys.Proper.late_eq
+#print axioms LocalOrbit.FrameSys.Proper.seg_eq
+#print axioms LocalOrbit.FrameSys.Proper.card_late
+#print axioms LocalOrbit.FrameSys.Proper.exists_row_of_top
+#print axioms LocalOrbit.FrameSys.Proper.lateAt_strictMono
+#print axioms LocalOrbit.FrameSys.Proper.lateAt_mem_late
+#print axioms LocalOrbit.FrameSys.Proper.seg_add_J
+#print axioms LocalOrbit.FrameSys.Proper.late_add_J
+#print axioms LocalOrbit.FrameSys.Proper.loose_add_J
+#print axioms LocalOrbit.FrameSys.Proper.nL_add_J
+#print axioms LocalOrbit.FrameSys.Proper.push_add_J
+#print axioms LocalOrbit.FrameSys.Proper.sum_late
+#print axioms LocalOrbit.FrameSys.Proper.sum_card_late
+#print axioms LocalOrbit.FrameSys.Proper.lt_J_mul
+#print axioms LocalOrbit.FrameSys.Proper.three_lt_J
+#print axioms LocalOrbit.SegOK
+#print axioms LocalOrbit.IsGoodSet
+#print axioms SymbolData.valS_zero
+#print axioms SymbolData.topS_zero
+#print axioms SymbolData.sum_piDeg
+#print axioms LocalOrbit.FrameSys.isOneSided_zero
+#print axioms LocalOrbit.FrameSys.segPush_X
+#print axioms LocalOrbit.FrameSys.half_B_le_thrStar
+#print axioms LocalOrbit.FrameSys.symGen
+#print axioms LocalOrbit.FrameSys.mStar
+#print axioms LocalOrbit.FrameSys.cPrime
+#print axioms ChainData.letES_X
+#print axioms ChainData.letES_comm
+#print axioms ChainData.isWH_derivation
+#print axioms ChainData.letES_X_isWH
+#print axioms ChainData.letES_X_isWH_row
+#print axioms ChainData.letES_diag_X
+#print axioms ChainData.letES_diag_of_isWH
+#print axioms ChainData.letterRep
+#print axioms ChainData.finiteDimensional_LHom
+#print axioms ChainData.letterRep_stable
+#print axioms ChainData.modelMap
+#print axioms ChainData.IsY
+#print axioms ChainData.HCond
+#print axioms ChainData.Dm
+#print axioms ChainData.Dl
+#print axioms ChainData.κp
+#print axioms ChainData.n₀
+#print axioms LocalOrbit.FrameSys.Mem
+#print axioms PathBasis.colK_isWH
+#print axioms PathBasis.PieriPath.card_change
+#print axioms PathBasis.PieriPath.pathPoly_isWH
+#print axioms PathBasis.PieriPath.colH_step
+#print axioms PathBasis.PieriPath.colCond
+#print axioms PathBasis.pathPoly_eq_prod
+#print axioms PathBasis.pathPoly_map
+#print axioms PathBasis.isStdFilling_canFill
+#print axioms PathBasis.card_stdFilling
+#print axioms PathBasis.sum_dimW_paths
+#print axioms PathBasis.card_pathIdx
+#print axioms PathBasis.pathFam
+#print axioms KLattice.slopeLe_of_coord
+#print axioms ZetaBalance.quotGram_spec
+#print axioms KLattice.norm_hom_le_of_coisometry
+#print axioms ZetaBalance.frame_of_sharpNI
+#print axioms ZetaBalance.SharpObj.frameExists_of
+#print axioms ZetaBalance.SharpObj.GainCert.idx_ge
+#print axioms ZetaBalance.SharpObj.gain_of_cert
+#print axioms ZetaBalance.SharpObj.GainCert.colength_le
+#print axioms ZetaBalance.SharpObj.GainCert.le_N
+#print axioms ZetaBalance.SharpObj.GainCert.N_le
+#print axioms ZetaBalance.SharpObj.idx_eq_logIdx
+#print axioms ZetaBalance.SharpObj.N_eq_of_principal
+#print axioms ZetaBalance.Setting.DesignAdm.lt_of_cls_ne_split
+#print axioms ZetaBalance.orbitPos_mem_topPositions
+#print axioms ZetaBalance.TilePar.IsGood.prevV_spec
+#print axioms ZetaBalance.Setting.DesignAdm.two_mul_scL1_le
+#print axioms ZetaBalance.pairSetting_twoAdic
+#print axioms ZetaBalance.Setting.TwoAdic.sum_log_div_le
+#print axioms ZetaBalance.Setting.DesignAdm.sum_log_div_smallOrder_le
+#print axioms ZetaBalance.Setting.not_collides_of_signal
+#print axioms ZetaBalance.basePoint_mul_pow
+#print axioms ZetaBalance.mem_scWb
+#print axioms ZetaBalance.SharpDesign.FamAt.aZ_mem_scWa
+#print axioms ZetaBalance.TilePar.IsGood.winCard_le_K
+#print axioms ZetaBalance.Setting.collides_iff_of_inert
+#print axioms ZetaBalance.tilePar_ok
+#print axioms ZetaBalance.TilePar.IsGood.winCard_le_N₁
+#print axioms ZetaBalance.IsVType
+#print axioms ZetaBalance.SharpDesign.badTops
+#print axioms ZetaBalance.Setting.cand
+#print axioms ZetaBalance.sharpRange_of_cert
+#print axioms KLattice.slopeLe_rescale_of_le_smul
+#print axioms ZetaBalance.SharpObj.rangeLe_of_cert
+#print axioms ZetaBalance.SharpObj.sourceRangeLe_of_muMaxLe
+#print axioms KLattice.exists_smul_sublattice
+#print axioms ZetaBalance.sharpMuMax_of_coordCert
+#print axioms ZetaBalance.SharpObj.muMaxLe_of_coordCert
+#print axioms PathSpan.inv_empty_left
+#print axioms PathSpan.inv_singleton_left
+#print axioms PathSpan.sg_eq_sgn
+#print axioms PathSpan.straighten
+#print axioms PathSpan.garnir_step
+#print axioms PathSpan.garnir_all
+#print axioms PathSpan.card_monomials
+#print axioms PathBasis.pathFam_basis
+#print axioms PathBasis.pathFam_basis_apply
+#print axioms KLattice.slopeLe_of_twPair
+#print axioms HermForms.pair_mem_one
+#print axioms HermForms.pow_smul_mem_DeltaN_of_le
+#print axioms HermForms.petTw_mem_of_Mint
+#print axioms HermForms.slopeLe_source
+#print axioms ZetaBalance.sharpMuMax
+#print axioms ZetaBalance.sharpRange_of_certSmall
+#print axioms ZetaBalance.frameLoss_of_sharpNI_cert
+#print axioms CMFormalGauss.gauss_structure
+#print axioms CMFormalGauss.gaussClass_of_isClosed
+#print axioms CMFormalGauss.gaussClass_unramC
+#print axioms CMFormalGauss.be_classification_cm'
+#print axioms CMFormalGauss.be_classification_cm_bdd
+#print axioms CMEquiv.sgStar_omK0_mul
+#print axioms CMEquiv.cm_equiv
+#print axioms CMEquiv.be_simeq_serAB_cm
+#print axioms CMEquiv.isHerm_be_cm
+#print axioms CMEquiv.be_classification_cm_omega
+#print axioms UnramFrobLift.unramFrob
+#print axioms UnramFrobLift.isHerm_be_cm'
+#print axioms UnramFrobLift.be_classification_cm_omega'
+#print axioms EllipticDivPoly.eval_ΨSq_eq_zero
+#print axioms TorsTransl.isInt_translate'
+#print axioms CMTorsion.cm_equiv'
+#print axioms CMTorsion.be_simeq_serAB_cm'
+#print axioms CMTorsion.isHerm_be_cm_classical
+#print axioms CMTorsion.be_classification_cm_classical
+#print axioms MvTay.mtay_mul
+#print axioms MvTay.mtay_congr
+#print axioms MvTay.constantCoeff_mtay
+#print axioms MvTay.lineR_mtay
+#print axioms MvTay.mtay_unit
+#print axioms ThetaHeis.Iop_Iop_eq_smul
+#print axioms ThetaHeis.Iop_mem_Th
+#print axioms ThetaHeis.comp_mem_Th
+#print axioms ThetaHeis.Iop_comp
+#print axioms ThetaHeis.Iop_eq_finsum
+#print axioms ThetaCompare.eq_smul_F0c
+#print axioms ThetaCompare.thMoved_mem_Th
+#print axioms ThetaCompare.theta_compare
+#print axioms HermGS.exists_gsBasis
+#print axioms HermGS.orth4_spec
+#print axioms HermGS.pow4_theta_edual
+#print axioms FormalQuad.quad_transfer
+#print axioms FormalQuad.ph_simeq_serAB_diag
+#print axioms ThetaHClass.isIntK_expMv_of_small
+#print axioms ThetaHClass.hClass_exp
+#print axioms ThetaHClass.HClass.mul
+#print axioms ThetaHClass.HClass.change
+#print axioms ThetaGauss.norm_coeff_pow_four_le
+#print axioms ThetaGauss.theta_gauss
+#print axioms ThetaGauss.theta_gauss'
+#print axioms FirstMeans.boxSum_mono
+#print axioms FirstMeans.prod_sum_rho
+#print axioms FirstMeans.ext_add
+#print axioms FirstAssembly.goodSys_le
+#print axioms FirstAssembly.goodSys_split
+#print axioms FirstAssembly.key_ineq
+#print axioms FirstAssembly.boxSum_kappaF_le
+#print axioms FirstAssembly.llp_first
+#print axioms FirstAssembly.first_local
+#print axioms OffTop.goodSys_offTop
+#print axioms OffTop.offTop
+#print axioms OffTop.first_local'
+#print axioms SourceKeys.locPoly_offPlane
+#print axioms SourceKeys.ad_one_Tp
+#print axioms SourceCore.ordGe_of_gInt
+#print axioms SourceCore.keyprod_gInt
+#print axioms SourceCore.keyPres_unscaled
+#print axioms SourceCore.keyPresSpan_mul
+#print axioms SourceCore.iterate
+#print axioms SourceCore.realise_core
+#print axioms SourceOneSided.GapZeroKeyed
+#print axioms SourceOneSided.DetDiv
+#print axioms SourceOneSided.budgetDet
+#print axioms SourceOneSided.label_keyPres
+#print axioms SourceOneSided.otherDeg_le
+#print axioms ZetaBalance.SharpDesign.Eexp_rat_nonneg
+#print axioms ZetaBalance.SharpDesign.Eexp_gi_sub_nonneg
+#print axioms ZetaBalance.SharpDesign.errT_nonneg
+#print axioms ZetaBalance.SharpDesign.Fexp_rat_nonneg
+#print axioms ZetaBalance.SharpDesign.Fexp_gi_nonpos
+#print axioms ZetaBalance.SharpDesign.Fexp_sqrtd_nonpos
+#print axioms ZetaBalance.SharpDesign.sExp_gi
+#print axioms ZetaBalance.SharpDesign.sExp_gbar
+#print axioms ZetaBalance.SharpDesign.sExp_cut
+#print axioms ZetaBalance.SharpDesign.sExp_sqrtd
+#print axioms ZetaBalance.SharpDesign.sExp_rat_of_not_mem
+#print axioms ZetaBalance.SharpDesign.arithT_sharpT
+#print axioms ZetaBalance.SharpDesign.gainAlpha₀_ne_zero
+#print axioms ZetaBalance.SharpDesign.gainBeta₀_ne_zero
+#print axioms ZetaBalance.SharpDesign.abs_sum_round_le
+#print axioms ZetaBalance.SharpDesign.lnorm_elt_of_adm
+#print axioms ZetaBalance.SharpDesign.log_norm_gain
+#print axioms ZetaBalance.SharpDesign.log_norm_gain_map
+#print axioms ZetaBalance.SharpDesign.gain_le
+#print axioms ZetaBalance.SharpDesign.orbit_ineq
+#print axioms ZetaBalance.SharpDesign.orbit_ineq_tr
+#print axioms ZetaBalance.SharpDesign.card_basePts_mul_le
+#print axioms ZetaBalance.SharpDesign.gains_ge_ask
+#print axioms ZetaBalance.SharpDesign.ask_eq_sum
+#print axioms ZetaBalance.SharpDesign.askU_eq_askE
+#print axioms ZetaBalance.SharpDesign.sum_wt_filter
+#print axioms ZetaBalance.SharpDesign.gain_le_of_adm
+#print axioms ZetaBalance.SharpDesign.fallback_le
+#print axioms ZetaBalance.Setting.pos_twistTop
+#print axioms ZetaBalance.SharpDesign.wt_orbit
+#print axioms ZetaBalance.tilePar_r
+#print axioms ZetaBalance.gainBig_eventually
+#print axioms ZetaBalance.Setting.TwoAdic.le_of_odd
+#print axioms ZetaBalance.SharpDesign.losses_le
+#print axioms ZetaBalance.SharpDesign.errors_le
+#print axioms ZetaBalance.SharpDesign.rounding_le
+#print axioms ZetaBalance.SharpDesign.cG_le
+#print axioms ZetaBalance.SharpDesign.log_sharpT_le_lam
+#print axioms ZetaBalance.SharpDesign.sum_sExp_logN
+#print axioms ZetaBalance.SharpDesign.sum_Fexp_eq_Fo
+#print axioms ZetaBalance.SharpDesign.gain_numbers
+#print axioms ZetaBalance.SharpDesign.gain_numbers_adm
+#print axioms ZetaBalance.SharpDesign.fewBadTops_iff
+#print axioms ZetaBalance.ProdWeights.ind_le_sum_powersetCard
+#print axioms ZetaBalance.ProdWeights.pexp_marked_ge
+#print axioms ZetaBalance.Setting.DesignAdm.exists_tops_G1
+#print axioms ZetaBalance.shares_of_approx
+#print axioms ZetaBalance.SharpDesign.BTNarrow
+#print axioms ZetaBalance.SharpDesign.G2At
+#print axioms ZetaBalance.exists_le_boxMean
+#print axioms ZetaBalance.Setting.DesignAdm.exists_design
+#print axioms TwistWeights.twistSub_eq_comp
+#print axioms TwistWeights.twistExps_eq
+#print axioms TwistWeights.le_valS_iff
+#print axioms TwistWeights.topS_le_iff
+#print axioms CapacitySpan.valS_pathPoly
+#print axioms CapacitySpan.topS_pathPoly
+#print axioms CapacitySpan.span_subset_capSet
+#print axioms CapacitySpan.finrank_capSpan
+#print axioms CapacitySpan.card_capOK
+#print axioms CapacitySpan.mem_capSet_map_iff
+#print axioms CapacitySpan.gcomp_top_linearIndependent
+#print axioms CapacitySpan.repr_eq_zero_of_mem_capSet
+#print axioms CapacitySpan.capSet_eq_span
+#print axioms CapacitySpan.capSet_image_map
+#print axioms FlatDimPf.flatDim_le
+#print axioms FlatDimPf.flatDim
+#print axioms FlatDimPf.first_local_flat
+#print axioms FirstCloud.cloud_count
+#print axioms FirstCloud.exists_retract_targets
+#print axioms FirstCloud.exists_adj_tgt
+#print axioms FirstCloud.goodSys_cloud
+#print axioms FirstCloud.cloud_dims
+#print axioms FirstCloud.cloudStep
+#print axioms FirstCloud.first_local''
+#print axioms HarmDecomp.Pairs.sum_piL
+#print axioms HarmDecomp.piL_mem_intP
+#print axioms HarmDecomp.fj_mem_intP
+#print axioms TwoLetter.eq_zero_of_beta
+#print axioms HarmSplitPf.harmSplit_of
+#print axioms HarmSplitPf.harmSplit
+#print axioms HarmSplitPf.first_local''
+#print axioms WeylDimPf.stdProd_linearIndependent
+#print axioms WeylDimPf.nabla_eq_span
+#print axioms WeylDimPf.finrank_nabla
+#print axioms WeylDimPf.weylDim
+#print axioms HwSatPf.hwSat_blocks
+#print axioms HwSatPf.hwSat
+#print axioms HwSatPf.first_local_cloud
+#print axioms JetMinor.det_add_rankOne
+#print axioms JetMinor.hasseDir_minorProd_eq_zero
+#print axioms JetMinor.hasseDir_minorProd_eq_zero_cols
+#print axioms JetMinor.frameJet
+#print axioms KernelCount.qBinom_add
+#print axioms KernelCount.card_subspace_eq_qBinom
+#print axioms KernelCount.edge_count
+#print axioms KernelCount.hecke_adjoint
+#print axioms LocalContract.LocalChain.chain
+#print axioms LocalContract.LocalChain.vGe
+#print axioms LocalContract.LocalChain.Iprod
+#print axioms LocalContract.Bridge
+#print axioms LocalContract.NormLaw
+#print axioms HeckeTheta.sum_conv
+#print axioms HeckeTheta.hecke_chain
+#print axioms HeckeTheta.iterate_hecke
+#print axioms ZetaBalance.riemannHypothesis_of_zetaLatticeBound
+#print axioms ZetaBalance.rhAndGRH_of_latticeBound
+#print axioms ZetaBalance.riemannHypothesis_of_zetaTwistBound
+#print axioms ZetaTwist.exists_winPair_twists
+#print axioms ZetaTwist.exists_winPair_twists_one
+#print axioms TwistFamily.exists_good_fin
+#print axioms ZetaBalance.riemannHypothesis_of_zetaPairBound
+#print axioms ZetaBalance.rhAndGRH_of_pairBound
+#print axioms ZetaBalance.rhAndGRH_of_sixTermBound
+#print axioms LinnikGRH.dirichletRH_of_rhAndGRH
+#print axioms HalfPlaneGRH.RHandGRH.posDef_psi
+#print axioms HalfPlaneGRH.RHandGRH.orbitLattice
+#print axioms HalfPlaneGRH.RHandGRH.shortest
+#print axioms HalfPlaneGRH.RHandGRH.balance
+#print axioms HalfPlaneGRH.RHandGRH.weil_bound
+#print axioms HalfPlaneGRH.RHandGRH.zetaWindowBound
+#print axioms HalfPlaneGRH.RHandGRH.zetaRamp_le
+#print axioms HalfPlaneGRH.RHandGRH.ball
+#print axioms HalfPlaneGRH.RHandGRH.LFunction_ne_zero
+#print axioms HalfPlaneGRH.RHandGRH.riemannZeta_ne_zero
+#print axioms HalfPlaneGRH.RHandGRH.weylBound
+#print axioms HalfPlaneGRH.RHandGRH.zeta_bound
+#print axioms HalfPlaneGRH.RHandGRH.short_primes
+#print axioms HalfPlaneGRH.RHandGRH.psi_isBigO
+#print axioms HalfPlaneGRH.RHandGRH.psiChi_isBigO
+#print axioms HalfPlaneGRH.RHandGRH.psiAP_isBigO
+#print axioms HalfPlaneGRH.RHandGRH.divisor_isBigO
+#print axioms HalfPlaneGRH.RHandGRH.squarefree_isBigO
+#print axioms HalfPlaneGRH.RHandGRH.corollaries
 
 /-! ### What `cglDensity` uses
 

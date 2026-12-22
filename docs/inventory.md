@@ -3,20 +3,23 @@
 Written by `scripts/inventory.py` from the sources; do not edit it by hand. `python3 scripts/inventory.py`
 rewrites it, and CI checks that it is current (`--check`).
 
-`lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean` and
-`lib/check/Check.lean` print the axioms of 1851 theorems: the library's final results (those of the
-zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`) and the
-papers' theorems, of which there are 210, marked *paper*. Each line gives a theorem's name and the
-headline of its docstring, and links the note of `formalisations/` that names it, if one does.
+`lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
+and `lib/check/CheckLinnik.lean` print the axioms of 2746 theorems: the library's final results (those
+of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
+and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
+which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
+certificates: only `CheckLinnik` prints them, and only its build, which is opt-in, checks them
+(`docs/building.md`). Each line gives a theorem's name and the headline of its docstring, and links the
+note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 198 | 712 |
-| `lib/pnt` | 350 | 1026 |
+| `lib/core` | 319 | 1458 |
+| `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
 
-## The results of `CheckAll`, `CheckZeta23`, `CheckDH` and `Check`
+## The results of `CheckAll`, `CheckZeta23`, `CheckDH`, `Check` and `CheckLinnik`
 
 ### `lib/core`
 
@@ -37,6 +40,12 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `ArakelovRiemannRoch.tendsto_h0_atBot`: Vanishing in negative degree
 - `ArakelovRiemannRoch.tendsto_h0_sub_atTop`: `h⁰` is the degree in large degree
 - `ArakelovRiemannRoch.Z_eq_integral`: Lagarias and Rains's `Z(w, s)` is van der Geer and Schoof's integral over the Arakelov divisors of `ℚ`
+
+#### `BallBalance`: The balance identity at a constant weight, and the ball's Gram entries
+
+- `ZetaBalance.Setting.balance_const`: Lemma B at a constant weight
+- `ZetaBalance.Setting.gram_primePart`: The prime part of the ball's Gram entry
+- `ZetaBalance.Setting.ASK_const`: `ASK` at a constant weight is the ball's prime part, filtered
 
 #### `BallCurve`: The orbit curve: a realization of `K` along the positive reals
 
@@ -196,11 +205,42 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `BallSlice.rh_iff_weil_bound_pair`: The Riemann hypothesis is the upper Weil bound for the divisors of the slice
 - `BallSlice.rh_iff_castelnuovo_severi_pair`: The Riemann hypothesis is Castelnuovo–Severi for the divisors of the slice
 
+#### `BallSlopeLattice`: The orbit lattice as an Arakelov lattice: its slopes, and multiplication by `k`
+
+- `BallSlope.form_pos`: Under RH the orbit form is positive definite
+- `BallSlope.OrbitSpace.covol_ge`: The covolume bound
+- `BallSlope.OrbitSpace.covol_sq_ge`: Hadamard for the orbit lattice
+- `BallSlope.OrbitSpace.covol_top`: `covol Λ_N = √det G_N`.
+- `BallSlope.OrbitSpace.deg_top`: The Arakelov degree of `Λ_N`
+- `BallSlope.OrbitSpace.det_ge`: The Gram determinant
+- `BallSlope.OrbitSpace.inner_mulMap`: Multiplication by `k` is a similitude of ratio `√k`
+- `BallSlope.OrbitSpace.norm_mulMap`: `‖kx‖ = √k·‖x‖`.
+- `BallSlope.OrbitSpace.norm_mulMapL_le`: Multiplication by `k` has height `½·log k`
+- `BallSlope.OrbitSpace.bost_mul`: Bost's inequality for multiplication by `k`
+- `BallSlope.OrbitSpace.rk_img_mul`: Multiplication by `k` keeps ranks
+- `BallSlope.OrbitSpace.deg_img_mul`: The degree shift
+- `BallSlope.OrbitSpace.mul_frame`: The frame inequality for the multiplications
+- `BallSlope.OrbitSpace.maxSlope`: The maximal slope of the orbit lattice
+
 #### `BallTower`: The ball tower from integers and primes (formalised)
 
 - `BallTower.ballVol_lt_five`: The ball volume is largest in dimension 5
 - `BallTower.sphereArea_lt_seven`: The sphere area is largest in dimension 7 (the sphere `S⁶`)
 - `BallTower.completing_factor_unique`: Uniqueness of the completing factor
+
+#### `BallUnitary`: The dilations of the ball orbit are unitary, and have no wandering vector
+
+- `BallUnitary.weights_eq_zero`: A discrete measure on the circle with vanishing Fourier coefficients is zero
+- `BallUnitary.dil_apply`: `U(t)` multiplies the coordinate of `ρ` by `e^{iγt}`.
+- `BallUnitary.dil_add`: `U(s + t) = U(s)U(t)`
+- `BallUnitary.dil_zpow`: `U(t)^k = U(kt)`
+- `BallUnitary.dil_single`: The spectrum of `U(t)` is pure point
+- `BallUnitary.not_wandering_zpow`: `U(t)` has no wandering vector, over `ℤ`
+- `BallUnitary.not_wandering`: `U(t)` has no wandering vector
+- `BallUnitary.Up_not_wandering`: `U_p` has no wandering vector
+- `BallUnitary.Up_eq_phi`: Under RH, `U_p = φ_p/√p`
+- `BallUnitary.Up_orbit`: `U_p(w_r) = w_{pr}/√p`
+- `BallUnitary.inner_orbit`: The orbit's Gram matrix
 
 #### `BallUpper`: The upper bound for the rate: the mean value from above, and the alternating vector
 
@@ -221,6 +261,20 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `BallWeil.weil_bound`: The Weil bound
 - `BallWeil.rh_iff_weil_bound`: The upper Weil bound gives the Riemann hypothesis *paper*
 - `BallWeil.rh_of_pivots`: The orbit-lattice conjecture implies the Riemann hypothesis *paper* ([note](../formalisations/ball-rate.md))
+
+#### `BallWindowBridge`: The ball kernel and the rebuild's ramp error
+
+- `BallWindow.kappa_eq`: The archimedean constant
+- `BallWindow.kappa_eq_digamma`: `κ = ψ(½)`
+- `BallWindow.archH_add_cosh_le`: The archimedean term less its growth is bounded
+- `BallWindow.kerHψ_sub_ramp`: The bridge, exactly
+- `BallWindow.abs_kerHψ_sub_ramp_le`: The ball kernel is the ramp error of `ζ`, up to a bounded term
+- `BallWindow.abs_kerH_sub_ramp_le`: The two names of the kernel agree on `(0, ∞)`, so the bridge holds for `K_H` itself.
+- `BallWindow.norm_kerH_le_of_rh`: Under RH, `‖K_H(x)‖ ≤ ‖K_H(1)‖`
+- `BallWindow.abs_zetaRamp_le_of_rh`: Von Koch's bound for the ramp, under RH
+- `WindowGRH.rh_iff_zetaWindowBound`: RH is the frontier for `ζ` alone
+- `WindowGRH.riemannHypothesis_of_zetaWindowLowerBound`: The Riemann hypothesis from the mirror frontier
+- `WindowGRH.rh_iff_zetaWindowLowerBound`: RH is the mirror frontier for `ζ`
 
 #### `BohrJoins`: The geometric picture joined to the library
 
@@ -247,15 +301,201 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `BohrTorus.agree_not_rigid`: The additive system is not rigid beyond its dimension
 - `BohrTorus.tendsto_mean_moment_rearrangements`: The limiting means of `|Σ_{p∈F} p^{−it}|^{2ℓ}` count the pairs of rearrangements
 
+#### `BranchConst`: The branching constant is nonzero, and the Fock projection exists
+
+- `PeriodTarget.antitone_of_interlace_right`: Interlacing makes `σ` antitone ([note](../formalisations/alpoge-rh.md))
+- `PeriodTarget.brConst_ne_zero`: The branching constant is nonzero under interlacing ([note](../formalisations/alpoge-rh.md))
+- `PeriodTarget.exists_isFockProj`: The Fock projection exists ([note](../formalisations/alpoge-rh.md))
+
 #### `CAClosed`: The closed forms `c₀ = −¼ log(27/4)` and `c₁ = ¾ log(3/4)`
 
 - `CAClosed.cA_zero`: `c₀ = −¼ log(27/4)` ([note](../formalisations/d2-density.md))
 - `CAClosed.cA_one`: `c₁ = ¾ log(3/4)` ([note](../formalisations/d2-density.md))
 
+#### `CMEquiv`: CM equivariance for `ω`, and the classification `be ≃ c·serAB` without the hermitian input
+
+- `CMEquiv.sgStar_omK0_mul`: The CM product formula ([note](../formalisations/alpoge-rh.md))
+- `CMEquiv.cm_equiv`: CM equivariance ([note](../formalisations/alpoge-rh.md))
+- `CMEquiv.be_simeq_serAB_cm`: The classification without `IsHerm` ([note](../formalisations/alpoge-rh.md))
+- `CMEquiv.isHerm_be_cm`: The hermitian property of `be` for the CM curve, proved ([note](../formalisations/alpoge-rh.md))
+- `CMEquiv.be_classification_cm_omega`: The classification for the CM curve without the hermitian input ([note](../formalisations/alpoge-rh.md))
+
+#### `CMFormalBiadd`: The formal Gaussian at an inert prime: biadditivity of `be`, the translates, and `c·serAB`
+
+- `CMFormalBiadd.weierODE_lattice`: The formal differential equation for the lattice ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.addLaw_lattice`: The formal addition law for the lattice ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.addLaw_weierODE_map`: The formal identities hold for the image of every lattice ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.isInt_rhoLT`: `ρ = ε²T²℘(z(T))` is integral ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.parallelogram`: The parallelogram law ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.be_symm`: `be` is symmetric ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.be_biadd`: Biadditivity of the Gaussian pairing ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.be_biadd_cm`: Biadditivity for the CM curve at an inert prime ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.serAB_biadd`: The explicit Gaussian is biadditive ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.isInt_translate`: The translate in Lubin–Tate coordinates is an integral unit ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.th0_eq_exp_neg_ph_mul`: `th0 = exp(−ph)·U` in Lubin–Tate coordinates ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.isHerm_C_mul_serAB`: `c·serAB` is hermitian ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.be_classification`: The classification `be ≃ c·serAB` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalBiadd.be_classification_cm`: The classification for the CM curve ([note](../formalisations/alpoge-rh.md))
+
+#### `CMFormalGauss`: The uniqueness half of the formal-Gaussian classification
+
+- `CMFormalGauss.gauss_structure`: The structure theorem ([note](../formalisations/alpoge-rh.md))
+- `CMFormalGauss.gaussClass_of_isClosed`: The uniqueness half of the classification, proved ([note](../formalisations/alpoge-rh.md))
+- `CMFormalGauss.gaussClass_unramC`: `GaussClass` holds for `unramC` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalGauss.be_classification_cm'`: The classification for the CM curve without `GaussClass` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalGauss.be_classification_cm_bdd`: The classification for the CM curve under the bounded-coefficient form of the hermitian input ([note](../formalisations/alpoge-rh.md))
+
+#### `CMFormalGroup`: The Lubin–Tate formal group at an inert prime: the integral group law, Dwork's converse, the formal Gaussian
+
+- `CMFormalInert.isIntK_expLT_subst`: Hazewinkel's functional-equation lemma ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.logLT_subst_ltAdd`: The logarithm of the group law ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.isIntK_ltAdd`: The Lubin–Tate group law is integral ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.isDivK_of_isIntK_exp`: Dwork's converse ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.simeq_zero_iff_dwork`: Dwork's criterion for `≃`, both directions ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.C_mul_X_mul_exp_neg_ph`: `ph` is minus the logarithm of the formal `Σ*` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.constantCoeff_be`: `be` has no constant term ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.isIntK_of_pow_eq`: Prime-to-`ℓ` roots of integral series are integral ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.map_be`: The Gaussian pairing is carried to the Gaussian pairing ([note](../formalisations/alpoge-rh.md))
+
+#### `CMFormalInert`: The formal group of a CM curve at an inert prime: the Lubin–Tate exponential and the formal Gaussian
+
+- `CMFormalInert.expLT_subst_logLT`: `e` is a left inverse ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.expLT_eq`: The exponential in terms of its integral model ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.pow_mul_coeff_expLT`: The coefficients of the exponential ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.coeff_expLT_eq_zero`: Support of the exponential ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.norm_coeff_expLT_le`: The Lubin–Tate exponential bound ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.norm_coeff_subst_expLT_le`: The divided-power comparison in `ℂ_ℓ` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.norm_factorial_mul_coeff_subst_expLT_le`: The jets of a Lubin–Tate-integral series ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.exists_ltCoord`: Lubin–Tate coordinates ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.cm_inert_jets`: The CM curve at an inert prime ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.dwork`: Dwork's lemma ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.refl`: `≃` is reflexive ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.symm`: `≃` is symmetric ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.trans`: `≃` is transitive ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.add`: `≃` is additive ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.neg`: `≃` is stable under negation ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.simeq_iff_sub`: `f ≃ g` iff `f − g ≃ 0` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.Simeq.subst`: `≃` is stable under integral substitution ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.simeq_smul_ell`: `ℓ·(integral) ≃ 0` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.simeq_zero_of_dwork`: Dwork's criterion for `≃` ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.coeff_serAB_herm`: `serAB` is hermitian ([note](../formalisations/alpoge-rh.md))
+- `CMFormalInert.expand_serAB_add_smul`: The Frobenius defect of `serAB` ([note](../formalisations/alpoge-rh.md))
+
+#### `CMHost`: The CM host of a setting
+
+- `ZetaBalance.Setting.f_eq`: `f = |Φ| = 2|A|`. ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.card_gal`: `|Gal(E/ℚ)| = [E  ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.τ_eq`: `τ` does not depend on the lift ([note](../formalisations/alpoge-rh.md))
+
+#### `CMThetaJets`: The jets of the one-variable CM theta, with Legendre's relation proved
+
+- `CMThetaOne.zetaW_half'`: Masser's half-period identity ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_taylor'`: The Hurwitz formula for `th0` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_mem'`: The jets of `th0` are polynomials over `ℤ` in `g₂/2`, `℘(t)`, `s₂` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_mem_closure'`: The jets of `th0` lie in `ℤ[g₂/2, ℘(t), s₂]` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_mem_range'`: The jets of `th0` lie in `σ₀(K)` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_isAlgebraic'`: The jets of `th0` are algebraic ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_int'`: The jets of `th0` are `ℓ`-integral ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.canon_jets_isAlgebraic'`: The canonical jets are algebraic ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.canon_jets_int'`: The canonical jets are `ℓ`-integral ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.canon_jets_mem_range'`: The canonical jets lie in `σ₀(K)` ([note](../formalisations/alpoge-rh.md))
+
+#### `CMThetaOne`: The one-variable CM theta by the Hurwitz route
+
+- `CMThetaOne.hasDerivAt_zetaW`: `ζ_W′ = −℘` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.hasDerivAt_sigmaW`: `σ_W′ = σ_W·ζ_W` off the lattice ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.eqOn_deriv_derivWeierstrassP`: The second-order equation `℘″ = 6℘² − g₂/2` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.zetaW_half`: Masser's half-period identity
+- `CMThetaOne.th0L_zero`: `th0(0) = 1` ([note](../formalisations/alpoge-rh.md))
+- `CMThetaOne.th0_jets_mem`: The jets of `th0` are polynomials over `ℤ` in `g₂/2`, `℘(t)`, `s₂`
+- `CMThetaOne.th0_jets_mem_closure`: The jets of `th0` lie in `ℤ[g₂/2, ℘(t), s₂]`
+- `CMThetaOne.th0_taylor`: The Hurwitz formula for `th0`
+- `CMThetaOne.th0_jets_mem_range`: The jets of `th0` lie in `σ₀(K)`
+- `CMThetaOne.th0_jets_isAlgebraic`: The jets of `th0` are algebraic
+- `CMThetaOne.th0_jets_int`: The jets of `th0` are `ℓ`-integral
+- `CMThetaOne.canon_jets_isAlgebraic`: The canonical jets are algebraic
+- `CMThetaOne.canon_jets_int`: The canonical jets are `ℓ`-integral
+- `CMThetaOne.canon_jets_mem_range`: The canonical jets lie in `σ₀(K)`
+
+#### `CMTorsion`: CM equivariance and the classification `be ≃ c·serAB` without the torsion input
+
+- `CMTorsion.cm_equiv'`: CM equivariance without the torsion input ([note](../formalisations/alpoge-rh.md))
+- `CMTorsion.be_simeq_serAB_cm'`: The classification without `IsHerm` and without the torsion input ([note](../formalisations/alpoge-rh.md))
+- `CMTorsion.isHerm_be_cm_classical`: The hermitian property of `be` for the CM curve from the classical CM inputs alone ([note](../formalisations/alpoge-rh.md))
+- `CMTorsion.be_classification_cm_classical`: The classification for the CM curve from the classical CM inputs alone ([note](../formalisations/alpoge-rh.md))
+
+#### `CapacitySpan`: Capacity-constrained spans of the path basis (T3)
+
+- `CapacitySpan.gcomp_top_linearIndependent`: (E3) Top components are independent ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.repr_eq_zero_of_mem_capSet`: (T3, coefficient form) ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.capSet_eq_span`: (T3) The capacity set is the span of the admissible path polynomials ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.capSet_image_map`: Reduction ([note](../formalisations/alpoge-rh.md))
+
+#### `CapacityWeights`: Capacity-constrained spans of the path basis (T3)
+
+- `CapacitySpan.valS_pathPoly`: V4 (`val`) ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.topS_pathPoly`: V4 (`top`) ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.span_subset_capSet`: The easy inclusion over any ring ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.finrank_capSpan`: Dimension = chain sum ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.card_capOK`: The chain sum ([note](../formalisations/alpoge-rh.md))
+- `CapacitySpan.mem_capSet_map_iff`: Saturation ([note](../formalisations/alpoge-rh.md))
+
 #### `CertInstances`: The certificate theorems as instances of the weighted certificate
 
 - `CertInstances.weilQ_ge_of_cert'`: `PoleRelax.weilQ_ge_of_cert`, verbatim statement, as the `(K, N, T) = (2, 6, 3.033953)` instance.
 - `CertInstances.weilQ_ge_of_certP'`: `PrimeRelax.weilQ_ge_of_certP`, verbatim statement, as the `(K, N, T) = (3, 60, 5.098076)` instance.
+
+#### `ChainCanon`: The canonical theta of the chain
+
+- `ChainCanon.discr_cmLat`: `Δ(Lc) = 1` ([note](../formalisations/alpoge-rh.md))
+- `ChainCanon.tC_spec`: `t = δ/2` is a 2-torsion point killed by neither `(1 ± √−d)/2` ([note](../formalisations/alpoge-rh.md))
+- `ChainCanon.sC_pos`: `s > 0` ([note](../formalisations/alpoge-rh.md))
+- `ChainCanon.slice_slot0`: The slices of `(v, 0, 0, 0)` ([note](../formalisations/alpoge-rh.md))
+- `ChainCanon.isTheta0_canonPin_iff`: `bigG` is the `G` of `IsTheta0` ([note](../formalisations/alpoge-rh.md))
+- `ChainCanon.mem_ideA`: `x ∈ 𝔟⁻¹` iff `xy` is integral for every `y ∈ 𝔟` ([note](../formalisations/alpoge-rh.md))
+
+#### `ChainData`: Chain data, the level map, the joint projectors and the membership condition
+
+- `ChainData.letES_X`: `E_{ab}` on a generator ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letES_comm`: The commutation relations ([note](../formalisations/alpoge-rh.md))
+- `ChainData.isWH_derivation`: Derivations shifting weights ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letES_X_isWH`: `E_{ab}` shifts the weight by `e_a − e_b` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letES_X_isWH_row`: `E_{ab}` keeps the letter multidegree ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letES_diag_X`: `E_{aa}` on a generator ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letES_diag_of_isWH`: `E_{aa}` on a weight vector ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letterRep`: The `gl_n` action on letter polynomials through the letters of `S` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.finiteDimensional_LHom`: The multidegree components are finite-dimensional ([note](../formalisations/alpoge-rh.md))
+- `ChainData.letterRep_stable`: The multidegree components are stable ([note](../formalisations/alpoge-rh.md))
+- `ChainData.modelMap`: The model map ([note](../formalisations/alpoge-rh.md))
+- `ChainData.IsY`: `𝒴_{a,b}(G)` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.HCond`: `H(C)` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.Dm`: `D_m = (Σ_j (nL j + 1))·e₁` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.Dl`: `D_l = J(r − 1)·e₁` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.κp`: `κ_p = Σ_x r·ℓ(d_x)` ([note](../formalisations/alpoge-rh.md))
+- `ChainData.n₀`: `n₀ = v_p(∏_x d_x!)/2` ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Mem`: Membership ([note](../formalisations/alpoge-rh.md))
+
+#### `ChainHeis`: The Heisenberg data and the determinant ideles of the chain
+
+- `ChainHeis.isReps_repsOf`: `repsOf` is a set of representatives ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.zero_mem_repsOf`: `0` is the representative of the zero class ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.card_repsOf`: There are `[Λ₂ : Λ₁ ∩ Λ₂]` representatives ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.xdPin_xdU`: The explicit Heisenberg data are the pinned ones ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.not_evenPos_comp_conj`: Conjugate positions are not both even ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.evenPos_or_comp_conj`: At a split place one of two conjugate positions is even ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.unif_spec`: It is a uniformiser ([note](../formalisations/alpoge-rh.md))
+- `ChainHeis.isIdeleFam_detComp`: The components of `dIU` form an idele ([note](../formalisations/alpoge-rh.md))
+
+#### `ChainLocal`: The local data of the Stage-U theta chain at the level places `SG`
+
+- `ChainLocal.ideleOf_apply`: The components of `ideleOf x` ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.isLocAt_unique`: An idele is determined by being single-place at `P` with a given component ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.eq_idAtE`: It is the only such idele ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.psi0_add`: `ψ₀` is additive ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.locOk`: The local parameters at `SG` realise `ThetaVol.LocOk` ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.levG_spec`: The level group is `∏_w red_w(prX(R1 ∩ J_w))` ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.levU_zero`: Step 0 has the upper unitriangular group ([note](../formalisations/alpoge-rh.md))
+- `ChainLocal.levU_of_ne_zero`: The later steps have the sharp group ([note](../formalisations/alpoge-rh.md))
 
 #### `CmAsm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15s) jₘ(15s) ds` against the piecewise model and the Bessel polynomials
 
@@ -370,6 +610,41 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `Eis.fBound_gcd`: Heath-Brown's Lemma 2
 - `Eis.fBound_sep`: Heath-Brown's Lemma 10
 
+#### `EllipticAdd`: The addition theorems of the Weierstrass functions
+
+- `EllipticAdd.sigmaW_add_mul_sub`: The `σ` addition formula ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.weierstrassP_eq_iff`: `℘(z) = ℘(w)` exactly when `z ≡ ±w` ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.zetaW_add`: The addition theorem for `ζ` ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.weierstrassP_add`: The addition theorem for `℘` ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.sigmaW_two_mul`: The duplication formula ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.wpC_eq_lc`: The Laurent coefficients of `℘` are `wpC` ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.wpC_eq_G`: The Laurent coefficients of `℘` by Eisenstein series ([note](../formalisations/alpoge-rh.md))
+- `EllipticAdd.hasSum_weierstrassP`: The Laurent expansion of `℘` at `0` with the coefficients `wpC` ([note](../formalisations/alpoge-rh.md))
+
+#### `EllipticDivPoly`: The division values of `σ` and Mathlib's division polynomials
+
+- `EllipticDivPoly.eval_ΨSq_eq_zero`: `℘(q)` is a root of `ΨSq_N` ([note](../formalisations/alpoge-rh.md))
+
+#### `EllipticDivisor`: Elliptic functions with poles at the periods, and the translates `G_q`
+
+- `EllipticDivisor.legendre_ne_zero`: `η₁ω₂ − η₂ω₁ ≠ 0` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.EllPole.exists_poly`: Elliptic functions with poles only at the periods are polynomials in `℘` and `℘′` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.Gq_pow_eq_poly`: `G_qᴺ` is a polynomial in `℘` and `℘′` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.Gq_eq_zero_iff`: The zeros of `G_q` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.tendsto_mul_Gq`: The pole of `G_q` at `0` is simple with residue `1` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.hasDerivAt_Gq_neg`: The zero of `G_q` at `−q` is simple ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.hasDerivAt_Gq`: The logarithmic derivative of `G_q` ([note](../formalisations/alpoge-rh.md))
+- `EllipticDivisor.logDeriv_Gq`: The logarithmic derivative of `G_q` as a rational function ([note](../formalisations/alpoge-rh.md))
+
+#### `EllipticLegendre`: Legendre's relation
+
+- `EllipticLegendre.legendre`: Legendre's relation ([note](../formalisations/alpoge-rh.md))
+
+#### `EllipticSigma`: The Taylor series of the normalised sigma is the formal `σ*`
+
+- `EllipticSigma.sigE_taylor`: The Taylor series of `sigE` is `exp(logSig)` ([note](../formalisations/alpoge-rh.md))
+- `EllipticSigma.sgStar_taylor`: The Taylor series of `σ*` at `0` is the formal `σ*` ([note](../formalisations/alpoge-rh.md))
+
 #### `EpsteinFlat`: Flat lattices: the Epstein zeta function of `ℤ ⊕ yℤ` has a zero off its critical line once `y > e²`
 
 - `EpsteinFlat.hasSum_theta`: `θ_y(t) = Σ_{(m, n) ∈ ℤ²} e^{−πt(m² + y²n²)/y}`
@@ -437,6 +712,12 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `EpsteinTwo.rh_iff`: The Riemann hypothesis for `x² + 2y²` is RH for `ζ` and GRH for `χ₋₈` ([note](../formalisations/weil-positivity.md))
 - `EpsteinTwo.rh_iff_twins`: …and so it is Weil's twin criterion for `ζ_{ℚ(√−2)}` ([note](../formalisations/weil-positivity.md))
 
+#### `EuclidLattice`: Euclidean lattices and their slopes
+
+- `EuclidLattice.supClosed`: Saturated sums of sublattices of minimal slope at least `θ` have minimal slope at least `θ`. ([note](../formalisations/alpoge-rh.md))
+- `EuclidLattice.bost`: Bost's inequality ([note](../formalisations/alpoge-rh.md))
+- `EuclidLattice.frame`: Euclidean frames ([note](../formalisations/alpoge-rh.md))
+
 #### `EulerGammaBinet`: Euler's constant to seven digits, from Binet's formula
 
 - `Electron.eulerMascheroni_bounds`: Euler's constant to seven digits
@@ -459,9 +740,74 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `FermatCubicCount.card_proj_eq_of_mod_three_ne_one`: The projective Fermat cubic
 - `FermatCubicCount.abs_sub_le`: The Hasse–Weil bound for the Fermat cubic
 
+#### `FirstAssembly`: The first local theorem: assembly from the flat-weight ranks (L5, layer 1)
+
+- `FirstAssembly.goodSys_le`: Sub-systems ([note](../formalisations/alpoge-rh.md))
+- `FirstAssembly.goodSys_split`: Splitting the good systems of the tensor ([note](../formalisations/alpoge-rh.md))
+- `FirstAssembly.key_ineq`: The key inequality ([note](../formalisations/alpoge-rh.md))
+- `FirstAssembly.boxSum_kappaF_le`: The box sum of `κ_F` on a shifted window ([note](../formalisations/alpoge-rh.md))
+- `FirstAssembly.llp_first`: The per-weight assembly ([note](../formalisations/alpoge-rh.md))
+- `FirstAssembly.first_local`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
+#### `FirstCloud`: The cloud step: from the flat weights to the actual top weights (L5, A-N15–N17)
+
+- `FirstCloud.cloudStep`: The cloud step ([note](../formalisations/alpoge-rh.md))
+- `FirstCloud.first_local''`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
+#### `FirstCloudCount`: The cloud count: good directions of a flat system at the next flat weight (L5, A-N17)
+
+- `FirstCloud.exists_retract_targets`: The retraction targets ([note](../formalisations/alpoge-rh.md))
+- `FirstCloud.cloud_count`: The cloud count ([note](../formalisations/alpoge-rh.md))
+
+#### `FirstCloudDim`: The dimensions of the cloud step (L5, A-N15, the Weyl count)
+
+- `FirstCloud.cloud_dims`: The dimensions of the cloud step ([note](../formalisations/alpoge-rh.md))
+
+#### `FirstCloudPair`: The cloud pairing and the cloud maps at one edge (L5, A-N16, A-N17)
+
+- `FirstCloud.exists_adj_tgt`: The cloud targets ([note](../formalisations/alpoge-rh.md))
+- `FirstCloud.goodSys_cloud`: The cloud step at one edge ([note](../formalisations/alpoge-rh.md))
+
 #### `FirstFailure`: The first positivity failure
 
 - `WeilForm.first_failure`: The first positivity failure ([note](../formalisations/weil-positivity.md))
+
+#### `FirstMeans`: The first local theorem without lattices: windows, box means and numerics (L5, layer 1)
+
+- `FirstMeans.boxSum_mono`: Box sums are monotone ([note](../formalisations/alpoge-rh.md))
+- `FirstMeans.prod_sum_rho`: The shifts multiply over the tops ([note](../formalisations/alpoge-rh.md))
+- `FirstMeans.ext_add`: `ext` is additive ([note](../formalisations/alpoge-rh.md))
+
+#### `FlatDimPf`: `FlatDim` from the path basis
+
+- `FlatDimPf.flatDim_le`: `FlatDim`, the half `FirstAssembly` uses ([note](../formalisations/alpoge-rh.md))
+- `FlatDimPf.flatDim`: `FlatDim` ([note](../formalisations/alpoge-rh.md))
+- `FlatDimPf.first_local_flat`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
+#### `FockNorm`: The Fock norm of the highest weight vector
+
+- `FockNorm.capelli`: The Capelli identity ([note](../formalisations/alpoge-rh.md))
+- `FockNorm.kapN_formula`: The Fock norm of the highest weight vector ([note](../formalisations/alpoge-rh.md))
+- `FockNorm.sandExp_le'`: The sandwich exponent is logarithmic ([note](../formalisations/alpoge-rh.md))
+
+#### `ForcedOrders`: The forced orders
+
+- `ZetaBalance.Setting.lpF_nonneg_le`: `0 ≤ lpF(ℓ, n, D) ≤ ℓ/(ℓ² − 1)·Σ D` for `ℓ > 1` and `D ≥ 0` (the archive's `FactLpF`). ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.Ranks.FTypeG_nonpos`: The forced order at `g₀, g₁` is at most `0`. ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.Ranks.FInert_nonneg`: The forced order at an inert or signal prime is nonnegative when the weights are. ([note](../formalisations/alpoge-rh.md))
+
+#### `FormMuMax`: An upper bound for the maximal slope from integral coordinates
+
+- `KLattice.slopeLe_of_coord`: The maximal slope from integral coordinates ([note](../formalisations/alpoge-rh.md))
+
+#### `FormSlopeExact`: The exact cut and the slope bound (F) for the source of the forms
+
+- `HermForms.muArch_source_ge`: C4, the slope bound for the source ([note](../formalisations/alpoge-rh.md))
+
+#### `FormalQuad`: Rational combinations in the Lubin–Tate group and the quadratic transfer
+
+- `FormalQuad.quad_transfer`: The rational quadratic transfer ([note](../formalisations/alpoge-rh.md))
+- `FormalQuad.ph_simeq_serAB_diag`: `ph ≃ (γ/2)·serAB(X, X)` ([note](../formalisations/alpoge-rh.md))
 
 #### `FourSquareResidue`: `ζ(2) = π²/6` from the points of `ℤ⁴` in a ball
 
@@ -483,6 +829,25 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WeilForm.groundState_unique_below_log2`: The ground state of `Q` is unique up to sign for every `a > 0` with `2a < log 2` ([note](../formalisations/weil-positivity.md))
 - `WeilForm.groundState_unique_035`: The ground state of `Q` is unique up to sign for every `0 < a ≤ 0.35` ([note](../formalisations/weil-positivity.md))
 
+#### `FrameAtPlace`: The frame condition at one place
+
+- `FrameAtPlace.FrameCond.codim_le`: The frame condition at one place forces rank spreading ([note](../formalisations/alpoge-rh.md))
+- `FrameAtPlace.FrameCond.codim_le_padded`: The padded target ([note](../formalisations/alpoge-rh.md))
+- `FrameAtPlace.FrameCond.restrictScalars`: The frame condition over `ℝ` for complex-linear maps ([note](../formalisations/alpoge-rh.md))
+- `PlaceLattice.spread_of_frameCond`: Rank spreading from the frame condition at one place ([note](../formalisations/alpoge-rh.md))
+- `HermitianLattice.spread_of_frameCond`: Rank spreading for hermitian frames from the frame condition at one complex place ([note](../formalisations/alpoge-rh.md))
+
+#### `FrameRescale`: Rescaled frames, extreme slopes, duals and saturation
+
+- `SlopeFrame.Frame.slope_rescale`: The slope of the target rescales ([note](../formalisations/alpoge-rh.md))
+- `SlopeFrame.Frame.loss_le_rescale_iff`: Invariance of the conclusion ([note](../formalisations/alpoge-rh.md))
+- `SlopeFrame.Frame.Spread.loss_le_rescale`: The frame inequality in the archive's units ([note](../formalisations/alpoge-rh.md))
+- `SlopeFrame.SlopeLattice.slopeGe_iff_le_muMin`: `μ_min(a)` is the greatest `θ` with `SlopeGe a θ` ([note](../formalisations/alpoge-rh.md))
+- `SlopeFrame.SlopeLattice.muMin_le_slope_le_muMax`: `μ_min ≤ μ ≤ μ_max` ([note](../formalisations/alpoge-rh.md))
+- `SlopeFrame.SlopeLattice.muMax_rescale`: `μ_max` rescales ([note](../formalisations/alpoge-rh.md))
+- `HermitianLattice.dual_anti`: Duality reverses inclusion ([note](../formalisations/alpoge-rh.md))
+- `HermitianLattice.saturation_top`: Saturating in the whole space changes nothing ([note](../formalisations/alpoge-rh.md))
+
 #### `GapBound`: The pole-overlap gap bound
 
 - `WeilForm.simple_of_pole_overlap`: Simplicity from a nonzero pole overlap ([note](../formalisations/weil-positivity.md))
@@ -491,6 +856,44 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `WeilForm.pole_overlap_identity`: The pole-overlap identity ([note](../formalisations/weil-positivity.md))
 - `WeilForm.simpleGround_of_gap`: Energy gap ⇒ simplicity ([note](../formalisations/weil-positivity.md))
+
+#### `GenIndex`: The generalised index of commensurable lattices
+
+- `AddSubgroup.logIdx_add`: The cocycle rule ([note](../formalisations/alpoge-rh.md))
+- `AddSubgroup.logIdx_mono`: Monotonicity ([note](../formalisations/alpoge-rh.md))
+- `Submodule.relIndex_smul`: Integral scaling ([note](../formalisations/alpoge-rh.md))
+- `Submodule.logIdx_smul`: Scaling ([note](../formalisations/alpoge-rh.md))
+- `Submodule.relIndex_inf_iInf_le`: Gluing local conditions ([note](../formalisations/alpoge-rh.md))
+- `NumberField.log_abs_norm_map_div`: Normalised norms do not depend on the field ([note](../formalisations/alpoge-rh.md))
+
+#### `GlRep`: Representations of `gl_n`: extremal projectors, the Casimir and complete reducibility
+
+- `GlRep.E_pfac`: The rank-one lemma ([note](../formalisations/alpoge-rh.md))
+- `GlRep.E_pfac_pfac`: The rank-two lemma ([note](../formalisations/alpoge-rh.md))
+- `GlRep.xproj_of_hw`: The extremal projector fixes highest weight vectors ([note](../formalisations/alpoge-rh.md))
+- `GlRep.kill_of_chain`: Consecutive pairs suffice ([note](../formalisations/alpoge-rh.md))
+- `GlRep.cas_comm`: The Casimir is central ([note](../formalisations/alpoge-rh.md))
+- `GlRep.cas_gen`: The Casimir on a highest weight module ([note](../formalisations/alpoge-rh.md))
+- `GlRep.casVal_lt`: The Casimir value is strictly monotone ([note](../formalisations/alpoge-rh.md))
+- `GlRep.isHw_xproj`: The highest weight projector ([note](../formalisations/alpoge-rh.md))
+- `GlRep.le_hwSum`: Highest weight vectors generate ([note](../formalisations/alpoge-rh.md))
+- `GlRep.hwSum_eq`: Highest weight vectors generate ([note](../formalisations/alpoge-rh.md))
+- `GlRep.hw_eq_zero_of_mem_lowSp`: Uniqueness ([note](../formalisations/alpoge-rh.md))
+- `GlRep.isoPart_indep`: The isotypic parts are independent ([note](../formalisations/alpoge-rh.md))
+- `GlRep.iSup_isoPart`: The isotypic parts exhaust `W` ([note](../formalisations/alpoge-rh.md))
+- `GlRep.typeProj_E`: Type projectors are equivariant ([note](../formalisations/alpoge-rh.md))
+- `GlRep.typeProj_comp`: Type projectors commute with the weight projections ([note](../formalisations/alpoge-rh.md))
+- `GlRep.typeProj_comm`: Type projectors commute with equivariant operators ([note](../formalisations/alpoge-rh.md))
+- `GlRep.xproj_eq_typeProj`: The extremal projector is the isotypic projector on the dominant weight spaces ([note](../formalisations/alpoge-rh.md))
+- `GlRep.isoAvg_spec`: The isotypic projector is an integer multiple of the average ([note](../formalisations/alpoge-rh.md))
+- `GlRep.invForm_zero`: Invariant forms vanishing on highest weight pairs vanish ([note](../formalisations/alpoge-rh.md))
+- `GlRep.xproj_lowSp`: The extremal projector kills the lowering images ([note](../formalisations/alpoge-rh.md))
+- `GlRep.typeProj_comm_typeProj`: Type projectors of commuting actions commute ([note](../formalisations/alpoge-rh.md))
+
+#### `GramVolume`: Volumes of parallelotopes
+
+- `GramVolume.vol_comp_le`: Hadamard's inequality for maps ([note](../formalisations/alpoge-rh.md))
+- `GramVolume.volLe_iSup`: Hadamard place by place ([note](../formalisations/alpoge-rh.md))
 
 #### `GroundState`: Ground states of Weil's form: the structural facts
 
@@ -531,9 +934,20 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `GsUpper.trial_upper`: Upper bound for the ground state
 
+#### `HClass`: The class `HClass(h)`: coefficients `Σ_i ℓ^{−i}·[hⁱ·g_i]` with `g_i` integral
+
+- `ThetaHClass.isIntK_expMv_of_small`: `exp` of a series with small coefficients is integral ([note](../formalisations/alpoge-rh.md))
+- `ThetaHClass.hClass_exp`: The class of a Gaussian ([note](../formalisations/alpoge-rh.md))
+- `ThetaHClass.HClass.mul`: Integral multiples stay in the class ([note](../formalisations/alpoge-rh.md))
+- `ThetaHClass.HClass.change`: Changing `h` modulo `ℓ` ([note](../formalisations/alpoge-rh.md))
+
 #### `HadamardApply`: Hadamard's factorisation for even functions, applied to `ĝ` and `Ξ`
 
 - `WeilForm.rh_of_D_and_realRooted_proved`: §11 item 1 ⇒ RH with Hadamard's factorisation proved ([note](../formalisations/weil-positivity.md))
+
+#### `HalfPlaneGRH`: The Riemann hypothesis for `ζ` and every Dirichlet `L`-function, from a zero-free half-plane
+
+- `HalfPlaneGRH.zeroFreeRightOf_half_iff`: The half-plane at `1/2` is equivalent to the Riemann hypothesis for `ζ` and every Dirichlet `L`-function ([note](../formalisations/alpoge-rh.md))
 
 #### `HalfPlaneJoinsChar`: The band for every `L(s, χ)` and the twin-form rates at `11/12`
 
@@ -554,11 +968,66 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `HalfPlaneJoins.lam_prefactor_eleven_twelfths`: The prefactor ([note](../formalisations/weil-positivity.md))
 - `BohrJoins.shell_eleven_twelfths`: The Bohr shell at `11/12`
 
+#### `HarmDecomp`: The harmonic decomposition of letter-pair polynomials, with denominators
+
+- `HarmDecomp.fj_mem_intP`: The harmonic pieces lose at most `p^{(k + 1)L}` ([note](../formalisations/alpoge-rh.md))
+- `HarmDecomp.Pairs.sum_piL`: The harmonic decomposition at several positions ([note](../formalisations/alpoge-rh.md))
+- `HarmDecomp.piL_mem_intP`: The projector of a list loses `p^{Σ_s (k + 1)L_s}` ([note](../formalisations/alpoge-rh.md))
+
+#### `HarmSplitPf`: The harmonic splitting with denominators (L5, A-N7)
+
+- `HarmSplitPf.harmSplit_of`: The harmonic splitting ([note](../formalisations/alpoge-rh.md))
+- `HarmSplitPf.harmSplit`: The harmonic splitting ([note](../formalisations/alpoge-rh.md))
+- `HarmSplitPf.first_local''`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
 #### `HasseEisenstein`: Hasse's bound for the curves `y² = x³ + D`: the Frobenius is an Eisenstein integer of norm `q`
 
 - `HasseEisenstein.card_points_of_mod_three_eq_two`: `y² = x³ + D` has `q + 1` points when `q ≡ 2 (mod 3)`
 - `HasseEisenstein.exists_eisenstein_trace`: The Frobenius of `y² = x³ + D` is an Eisenstein integer of norm `q`
 - `HasseEisenstein.abs_trace_le`: Hasse's bound for `y² = x³ + D`
+
+#### `HeckeTheta`: The Hecke relation of the theta chain and its iteration
+
+- `HeckeTheta.sum_conv`: A convolution in two steps ([note](../formalisations/alpoge-rh.md))
+- `HeckeTheta.hecke_chain`: The Hecke operators along the chain ([note](../formalisations/alpoge-rh.md))
+- `HeckeTheta.iterate_hecke`: The iteration lemma ([note](../formalisations/alpoge-rh.md))
+
+#### `HermClasses`: Hermitian spaces, decorated unimodular lattices and their classes
+
+- `HermClasses.instMulActionDeco`: The action is a group action ([note](../formalisations/alpoge-rh.md))
+- `HermClasses.Lsh_of_isEmpty`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermClasses.dia_smul`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermClasses.mass_mk`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermClasses.act_ext_eLast`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `HermFinite`: Finitely many classes of decorated unimodular lattices, finite stabilisers
+
+- `HermClasses.finite_DCl`: Finitely many classes ([note](../formalisations/alpoge-rh.md))
+- `HermClasses.finite_stab`: Finite stabilisers ([note](../formalisations/alpoge-rh.md))
+
+#### `HermForms`: Forms on decorated lattices, the Petersson form, the ramified cut and the source lattices
+
+- `HermForms.conj_pet`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermForms.petAt_eq_map`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermForms.dOp_mem`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermForms.gram_isHermitian`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `HermForms.source_G`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `HermFormsLattice`: The forms are finite-dimensional, the integral forms a lattice, the Petersson form positive
+
+- `HermForms.formsLattice`: The piece `FormsLattice` ([note](../formalisations/alpoge-rh.md))
+- `HermForms.isLattice_span_Mω`: The integral forms in any subspace of the cut are a lattice ([note](../formalisations/alpoge-rh.md))
+
+#### `HermGS`: Gram–Schmidt over `ℤ_(ℓ)[ω]` and the four-squares orthonormal basis of `C⁴`
+
+- `HermGS.pow4_theta_edual`: `C⁴` is a self-dual theta lattice ([note](../formalisations/alpoge-rh.md))
+- `HermGS.exists_gsBasis`: Existence of an `ℓ`-adapted orthogonal basis with unit diagonal ([note](../formalisations/alpoge-rh.md))
+- `HermGS.orth4_spec`: The four-squares isometry ([note](../formalisations/alpoge-rh.md))
+
+#### `HermitianLattice`: Hermitian lattices over a totally complex field
+
+- `HermitianLattice.balanced`: Spans of stable discrete subgroups are balanced ([note](../formalisations/alpoge-rh.md))
+- `HermitianLattice.frame`: Hermitian frames ([note](../formalisations/alpoge-rh.md))
 
 #### `HodgeCounting`: The Hodge index theorem from counting: Minkowski's theorem as the bridge to `BallWeil`
 
@@ -574,6 +1043,31 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WeilForm.rh_of_simple_ground_states`: The chain with the zero-swap lemma plugged in ([note](../formalisations/weil-positivity.md))
 - `WeilForm.rh_of_simple_ground_states'`: The chain, with `ζ ≠ 0` on `(0, 1)` discharged ([note](../formalisations/weil-positivity.md))
 
+#### `HwSatPf`: Saturation of highest weight vectors (`FirstCloud.HwSat`) and the first local theorem with the cloud inputs
+
+- `HwSatPf.hwSat_blocks`: Highest weight vectors are saturated ([note](../formalisations/alpoge-rh.md))
+- `HwSatPf.hwSat`: `HwSat` ([note](../formalisations/alpoge-rh.md))
+- `HwSatPf.first_local_cloud`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
+
+#### `InertModel`: The inert local model: lattice tuples, local Weyl lattices and Hecke operators
+
+- `InertModel.finite_edges`: Finiteness of the edges ([note](../formalisations/alpoge-rh.md))
+- `InertModel.hecke_comm`: Commutation ([note](../formalisations/alpoge-rh.md))
+- `InertModel.exists_basis_edge`: Edge bases ([note](../formalisations/alpoge-rh.md))
+- `InertModel.smul_mem_DeltaT_of_edge`: Integrality, `Δ` ([note](../formalisations/alpoge-rh.md))
+- `InertModel.smul_mem_NablaT_of_edge`: Integrality, `∇` ([note](../formalisations/alpoge-rh.md))
+- `InertModel.hecke_mem_forms_DeltaT`: The Hecke operators keep `M` ([note](../formalisations/alpoge-rh.md))
+- `InertModel.hecke_mem_forms_NablaT`: The Hecke operators keep `M∇` ([note](../formalisations/alpoge-rh.md))
+- `InertModel.forms_free_DeltaT`: `M` is free of rank `d = |R|·dim ∇` ([note](../formalisations/alpoge-rh.md))
+- `InertModel.forms_free_NablaT`: `M∇` is free of rank `d = |R|·dim ∇` ([note](../formalisations/alpoge-rh.md))
+
+#### `IsoProjectors`: Isotypic projectors with bounded denominators, and Kostant integrality
+
+- `GlRep.hwProj_int`: The highest weight projector (T5 with T6's bound) ([note](../formalisations/alpoge-rh.md))
+- `GlRep.isoProj_int`: Isotypic integrality ([note](../formalisations/alpoge-rh.md))
+- `GlRep.kostant_int`: Kostant integrality ([note](../formalisations/alpoge-rh.md))
+- `GlRep.typeProj_int`: Type projector integrality ([note](../formalisations/alpoge-rh.md))
+
 #### `JacobiEightSquares`: Jacobi's eight-square theorem
 
 - `JacobiEightSquares.r8_zero`: `r₈(0) = 1`
@@ -587,9 +1081,33 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `JacobiFourSquares.r4_zero`: `r₄(0) = 1`
 - `JacobiFourSquares.r4_eq`: Jacobi's four-square theorem
 
+#### `JetMinor`: The jet pairing, minors and directional Hasse derivatives
+
+- `JetMinor.det_add_rankOne`: The rank-one update of a determinant ([note](../formalisations/alpoge-rh.md))
+- `JetMinor.hasseDir_minorProd_eq_zero`: Hits beyond the columns vanish ([note](../formalisations/alpoge-rh.md))
+- `JetMinor.hasseDir_minorProd_eq_zero_cols`: Hits beyond the selected columns vanish ([note](../formalisations/alpoge-rh.md))
+- `JetMinor.frameJet`: The frame jet ([note](../formalisations/alpoge-rh.md))
+
+#### `KLattice`: Hermitian `O_K`-lattices in `K^ι`
+
+- `KLattice.inner_ψ`: The metric ([note](../formalisations/alpoge-rh.md))
+- `KLattice.rk_top`: Ranks ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slope_withLattice`: The slope after an index ([note](../formalisations/alpoge-rh.md))
+- `KLattice.deg_scale`: Scaling the metrics ([note](../formalisations/alpoge-rh.md))
+- `KLattice.isHermitian_map`: A matrix hermitian for a star on `K` is hermitian at an embedding `σ` where the star is complex conjugation, `σ ∘ star = conj ∘ σ`. ([note](../formalisations/alpoge-rh.md))
+- `KLattice.hom_ψ`: The map of `B` extends `B` ([note](../formalisations/alpoge-rh.md))
+- `KLattice.spread_of_frameCond`: Rank spreading from the frame condition at one complex place ([note](../formalisations/alpoge-rh.md))
+
 #### `KaiserBulk`: The bulk of the Kaiser probe and the doubled rate
 
 - `Kaiser.lam_kaiser`: Rung 0, doubled rate ([note](../formalisations/weil-positivity.md))
+
+#### `KernelCount`: Gaussian binomials, the edge count and Hecke adjointness
+
+- `KernelCount.qBinom_add`: q-Vandermonde ([note](../formalisations/alpoge-rh.md))
+- `KernelCount.card_subspace_eq_qBinom`: Subspaces of dimension `m` number `[n, m]_q` ([note](../formalisations/alpoge-rh.md))
+- `KernelCount.edge_count`: The edge count ([note](../formalisations/alpoge-rh.md))
+- `KernelCount.hecke_adjoint`: Hecke adjointness ([note](../formalisations/alpoge-rh.md))
 
 #### `KubotaCharacter`: Kubota's character
 
@@ -629,6 +1147,10 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `LagariasCriterion.lagarias_upto_5040`: Lagarias's inequality for `1 ≤ n ≤ 5040` ([note](../formalisations/lagarias-criterion.md))
 - `LagariasCriterion.lagarias_criterion`: Lagarias's criterion ([note](../formalisations/lagarias-criterion.md))
 
+#### `LandauWindow`: Landau's theorem on windows
+
+- `LandauWindow.re_le_of_windows`: Landau's theorem on windows ([note](../formalisations/alpoge-rh.md))
+
 #### `LatticeCount`: The ball tower from counting integer points
 
 - `BallTower.count_div_pow_tendsto_ballVol`: Same statement by radius
@@ -638,10 +1160,100 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `LegSpan.poly_hx`: Every polynomial cut to `[−1/2, 1/2]` is a Legendre mode sum `hx N x y`
 
+#### `LetterFock`: Letters, the Fock form, the lift substitution and the flat model
+
+- `LetterFock.lfock_monomial`: The Fock form on monomials ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.lfock_letE`: Contravariance ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.bilin_eq_lfock`: Contravariant forms are multiples of the Fock form ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.frob_pow`: Frobenius congruence ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.liftSub_mem_gInt`: Coefficient divisibility ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.planeOf`: The plane of a matrix ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.rowOp_theta0`: The letter/row intertwining ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta0_mem_nabla`: `θ°` lands in `∇` ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.nf_theta0`: The Fock comparison ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta0_nondeg`: `θ°` is nondegenerate ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta0_injOn`: `θ°` is injective ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta_shape`: The shape condition ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta0_surj`: `θ°` is onto `∇` ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.theta0_mem_nablaInt_iff`: The `A`-structure ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.thetaB_mem_nab_iff`: The flat model and the `∇`-lattice ([note](../formalisations/alpoge-rh.md))
+- `LetterFock.thetaB_mem_edgeLat_iff`: The flat model and the edge lattices ([note](../formalisations/alpoge-rh.md))
+
 #### `Limit`: Step (iii): Theorem 1bu(ii)'s limit shape, and the chain to `RiemannHypothesis`
 
 - `WeilForm.rh_of_pairing_and_realRooted`: 1bu(ii) + item 6, assembled ([note](../formalisations/weil-positivity.md))
 - `WeilForm.rh_of_D_and_realRooted`: Theorem 1bu(ii) + item 6 in the paper's own terms ([note](../formalisations/weil-positivity.md))
+
+#### `LocalKernels`: The local chain at a served prime and the D1 → D2 contract
+
+- `LocalContract.LocalChain.vGe`: `F ∈ ϖ^{⌈2g⌉}·Int_j` ([note](../formalisations/alpoge-rh.md))
+- `LocalContract.LocalChain.chain`: The composite ([note](../formalisations/alpoge-rh.md))
+- `LocalContract.LocalChain.Iprod`: The served Hecke-product lattice ([note](../formalisations/alpoge-rh.md))
+- `LocalContract.Bridge`: (K3) The bridge ([note](../formalisations/alpoge-rh.md))
+- `LocalContract.NormLaw`: (K4) The normalisation law ([note](../formalisations/alpoge-rh.md))
+
+#### `LocalLattice`: The local lattice problem: edge lattices, the pairing and the model facts
+
+- `LocalLattice.bdual_nablaB_dualLat`: Model fact 5 for block lattices ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.exists_basis_NablaT`: Model fact 4 (spanning) ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.bdual_NablaT`: Model fact 5 (duality) ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.bdual_NablaT_compare`: Model fact 5, up to the Gram constants ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.exists_adapted_basis`: Model fact 3 (adapted basis) ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.nab_subset_edgeLat`: Model fact 1, source side ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.bdual_nab_le_edgeDual`: Model fact 1, target side ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.edgeLat_dualPair`: Model fact 2 (perfect pairing) ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.bdual_edgeDual`: Model fact 2, the duals ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.nab_subset_srcLat`: `∇(L″)` lies in its source lattices ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.bdual_nab_le_tgtLat`: `∇(L)^∨` lies in its target lattices ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.pairE_mem_of_small`: What smallness means ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.kappa_nonneg`: `κ ≥ 0` ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.kappa_le_one`: `κ ≤ 1` ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.kappa_le`: `κ` is at most any fraction for which the local lattice problem holds at every lattice ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.llpAt_of_kappa_lt`: Above `κ` the local lattice problem holds ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.llpAt_of_llpAt`: Model fact 6 (one lattice suffices) ([note](../formalisations/alpoge-rh.md))
+- `LocalLattice.kappa_eq`: `κ` at one lattice ([note](../formalisations/alpoge-rh.md))
+
+#### `LocalOrbit`: Orbits, V-tops, the tile condition and the frames of the local theorems
+
+- `LocalOrbit.prevVDist_spec`: The previous V-top is attained ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.SegOK`: L5's segment condition ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.IsGoodSet`: The tile condition ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.even_posOf_iff`: Parity is well defined on positions ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.rows_mem`: The rows are even letters of the segment before `x` ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.rows_strictMono`: The rows are strictly increasing ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.card_evBefore_ge_anchor`: The rows are all the even letters of the segment from the anchor on ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.push_le_push_first`: The first letter of a segment has the largest push ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.le_card_evBefore`: A late letter has at least `r` even letters of its segment before it ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.anchor_mem_seg`: The anchor of a late letter is a letter of the segment ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.exists_row_of_top`: A top between the first and the last row of a frame is a row ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.anchor_lt_f`: The anchor is not a row of the frame ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.push_add_lt_push_anchor`: The anchor is pushed at least `L₁ + 1` further than the letter ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.late_eq`: The late letters are the loose letters and the rows of the frame ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.card_late`: A segment has `nL j + r` late letters ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.seg_eq`: The letters of a segment are the rows of the previous frame and the late letters ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.lateAt_mem_late`: The late letters in order are late letters ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.lateAt_strictMono`: The late letters are enumerated in increasing order ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.seg_add_J`: Segments are periodic ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.late_add_J`: Late letters are periodic ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.loose_add_J`: Loose letters are periodic ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.nL_add_J`: The number of loose letters is periodic ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.push_add_J`: Pushes are periodic ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.sum_late`: The late letters of one period read every top once ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.sum_card_late`: The late letters of one period are as many as the tops ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.lt_J_mul`: The number of frames ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.Proper.three_lt_J`: At least four frames ([note](../formalisations/alpoge-rh.md))
+
+#### `LocalRank`: Local ranks: good systems at the edges and the assembly of the local lattice problem
+
+- `LocalRank.smith_split`: Smith splitting ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.goodRank_eq_smith`: The good rank by Smith invariants ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.llpAt_of_rankAll`: The assembly ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.goodSys_transport`: Edge transport ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.nEdges_ge`: Edge count ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.nEdges_one`: Edge count, type `1` ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.ncard_outEdges`: As many edges out of a lattice as into one ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.goodSys_card_le`: Per-edge upper bound ([note](../formalisations/alpoge-rh.md))
+- `LocalRank.goodSys_of_primitive`: A good system from primitive tests ([note](../formalisations/alpoge-rh.md))
 
 #### `LocalTeeth`: The teeth, one prime at a time
 
@@ -684,9 +1296,187 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `PsiOmega.rh_of_liouville_bound`: A one-sided bound `εL(x) ≤ c√x` gives RH ([note](../formalisations/weil-positivity.md))
 - `PsiOmega.rh_of_polya`: Pólya's conjecture implies RH ([note](../formalisations/weil-positivity.md))
 
+#### `ModContinuation`: The completed Eisenstein series of `SL(2, ℤ)`: continuation, functional equation and constant term
+
+- `ModContinuation.theta_inv`: The self-duality of `θ_z`
+- `ModContinuation.Estar_one_sub`: The functional equation
+- `ModContinuation.differentiableAt_Estar`: `E*(z, ·)` is holomorphic off `s = 0, 1`
+- `ModContinuation.differentiableOn_Estar`: `E*(z, ·)` is holomorphic on `ℂ \ {0, 1}`.
+- `ModContinuation.theta_smul`: `θ_{γz} = θ_z`
+- `ModContinuation.Estar_smul`: `SL(2, ℤ)`-invariance
+- `ModContinuation.Lambda_eq_epstein`: On `Re s > 1`, `Λ_z(s) = π^{−s}Γ(s)Σ_v(y/|v₀z + v₁|²)^s`
+- `ModContinuation.Estar_eq`: `E*(z, s) = Λ(2s)E(z, s)`
+- `ModContinuation.constTerm_Estar`: The constant term of `E*`
+
+#### `ModEisenstein`: The non-holomorphic Eisenstein series of `SL(2, ℤ)`: invariance, the Epstein identity and the constant term
+
+- `ModEisenstein.summable_norm_term`: Absolute convergence
+- `ModEisenstein.term_smul`: The summand under `γ`
+- `ModEisenstein.E_smul`: `SL(2, ℤ)`-invariance
+- `ModEisenstein.epstein_smul`: `SL(2, ℤ)`-invariance of the Epstein sum
+- `ModEisenstein.summable_norm_E`: Absolute convergence of `E` for `Re s > 1`.
+- `ModEisenstein.zeta_mul_E`: The Epstein-sum identity
+- `ModEisenstein.E_eq_epstein`: `E = Epstein/(2ζ(2s))` for `Re s > 1`.
+- `ModEisenstein.integral_G`: `∫_ℝ (1 + u²)^{−s} du = B(½, s − ½)`
+- `ModEisenstein.integral_rpow_sq_add`: `∫_ℝ (y/(t² + a²))^s dt = a(y/a²)^s B(½, s − ½)`
+- `ModEisenstein.hasSum_integral_mul_add`: Unfolding a sum of shifts
+- `ModEisenstein.hasSum_integral_term`: Termwise integration
+- `ModEisenstein.integral_epstein`: The integral of the Epstein sum over a period
+- `ModEisenstein.zeta_ratio_beta`: `√π Γ(s − ½)ζ(2s − 1)/(Γ(s)ζ(2s)) = Λ(2s − 1)/Λ(2s)`, written with the Beta integral.
+- `ModEisenstein.constTerm_eq`: The constant term of `E`
+
+#### `ModFD`: The fundamental domain of `SL(2, ℤ)`: its area, and unfolding over `Γ_∞\SL(2, ℤ)`
+
+- `ModFD.volume_fd`: The hyperbolic area of the fundamental domain
+- `ModFD.volume_fd_diff_fdo`: The boundary `𝒟 \ 𝒟ᵒ` is null for the invariant measure.
+- `ModFD.ae_tsum_indicator_fd`: Off a null set, each point has exactly two `SL(2,ℤ)`-translates (`±g`) in `𝒟`.
+- `ModFD.lintegral_fd_tsum_SL`: Unfolding over `SL(2,ℤ)`
+- `ModFD.lintegral_fd_tsum_coprime`: Unfolding over `Γ∞\Γ`
+- `ModFD.lintegral_strip_im`: Integrating a function of `im z` over the strip
+- `ModFD.lintegral_fd_tsum_coprime_im`: Rankin–Selberg unfolding
+- `ModFD.lintegral_fd_tsum_nq`: Rankin–Selberg unfolding, in the coordinates of `E`
+
+#### `ModFourier`: The Fourier expansion of the completed Eisenstein series of `SL(2, ℤ)`
+
+- `ModFourier.theta_le_zero`: The majorant
+- `ModFourier.integral_mul_Λ₀`: Fubini
+- `ModFourier.integral_mul_Lambda`: `∫_0^1 w(x)Λ_{x+iy}(s) dx`
+- `ModFourier.differentiable_mellin_avgF`: The Mellin transform of the average is entire
+- `ModFourier.integral_Estar`: The constant term of `E*` for every `s`
+- `ModFourier.differentiableAt_constTerm`: `s ↦ ∫_0^1 E*(x + iy, s) dx` is holomorphic off `s = 0, 1`
+- `ModFourier.constTerm_Estar_all`: The constant term of `E*` for every `s ≠ 0, ½, 1`
+- `ModFourier.integral_ek_theta`: The `k`-th Fourier coefficient of `θ_{x+iy}(t)`
+- `ModFourier.mellin_term`: One term of the Fourier coefficient
+- `ModFourier.integral_ek_Lambda`: The `k`-th Fourier coefficient of `Λ_{x+iy}(s)`
+- `ModFourier.fourierCoeff_Estar`: The nonzero Fourier coefficients of `E*`
+- `ModFourier.sum_D`: The divisor sum
+- `ModFourier.fourierCoeff_Estar_divisors`: The Fourier coefficients of `E*` with the divisor function
+- `ModFourier.Estar_periodic`: `E*(x + iy, s)` is `1`-periodic in `x`
+- `ModFourier.continuous_Estar_x`: `x ↦ E*(x + iy, s)` is continuous
+- `ModFourier.norm_fourierCoeff_Estar_le`: Exponential decay of the Fourier coefficients
+- `ModFourier.summable_fourierCoeff_Estar`: The Fourier coefficients of `E*` are summable
+- `ModFourier.hasSum_fourier_Estar`: The Fourier series of `E*`
+- `ModFourier.hasSum_cos_Estar`: The Fourier expansion of `E*` as a cosine series
+- `ModFourier.hasSum_fourier_Estar_explicit`: The Fourier expansion of `E*`
+
+#### `ModKronecker`: Kronecker's first limit formula
+
+- `ModKronecker.besselK_half`: `K_{1/2}` is elementary
+- `ModKronecker.hasSum_divisor_inv`: The `q`-series of `−log ∏(1 − qᵐ)`
+- `ModKronecker.log_norm_eta`: `log|η(z)| = −πy/12 + Re Σ_{m ≥ 1} log(1 − qᵐ)`
+- `ModKronecker.hasSum_cos_one`: The cosine series at `s = 1`
+- `ModKronecker.Estar_sub_constTerm_one`: `E*(z, 1)` minus its constant term
+- `ModKronecker.completedRiemannZeta_two`: `Λ(2) = π/6` (`Λ(2) = π^{−1}Γ(1)ζ(2)`).
+- `ModKronecker.continuous_Estar_sub_constTerm`: `s ↦ E*(z, s) − ∫_0^1 E*(u + iy, s) du` is entire
+- `ModKronecker.tendsto_Estar_sub_pole`: Kronecker's first limit formula
+- `ModKronecker.tendsto_Lambda_sub_pole`: Kronecker's first limit formula for the Epstein zeta function
+- `ModKronecker.tendsto_E_sub_pole`: Kronecker's first limit formula for `E(z, s) = E*(z, s)/Λ(2s)`
+
+#### `ModLaplacian`: The hyperbolic Laplacian and the eigen-equation of the Eisenstein series of `SL(2, ℤ)`
+
+- `ModLaplacian.hk_ode`: The profile equation
+- `ModLaplacian.Λ₀_eq_tsum`: `Λ₀_z(s) = Σ_{v ≠ 0} h₀(q_z(v))`
+- `ModLaplacian.Estar_eq_tsum`: `E*` as a lattice sum
+- `ModLaplacian.tsum_boundary`: The boundary identity
+- `ModLaplacian.lap_Estar`: `ΔE*(·, s) = s(1 − s)E*(·, s)`
+- `ModLaplacian.lap_Estar_div`: The normalised eigen-equation
+- `ModLaplacian.lap_E`: `ΔE(·, s) = s(1 − s)E(·, s)`
+
+#### `ModLaxPhillips`: Lax–Phillips scattering for `SL(2, ℤ)\ℍ²`: the semigroup `Z(t)`, the inner scattering function, and RH
+
+- `ModLaxPhillips.LPData.Z_zero`: `Z(0) = P_K`
+- `ModLaxPhillips.LPData.Z_add`: The semigroup law
+- `ModLaxPhillips.LPData.norm_Z_le`: `Z(t)` is a contraction
+- `ModLaxPhillips.LPData.adjoint_Z`: `Z(t)* = P_K U(−t) P_K`
+- `ModLaxPhillips.S0_eq`: `S₀(s) = ((s − 1)/s)φ(s)`
+- `ModLaxPhillips.differentiableAt_S0`: `S₀` is holomorphic on a neighbourhood of every point of `Re s ≥ ½`
+- `ModLaxPhillips.norm_S0_line`: `S₀` is unimodular on the critical line
+- `ModLaxPhillips.S0_mul_one_sub`: The functional equation
+- `ModLaxPhillips.S0_eq_zero_iff`: The zeros of `S₀` in `Re s > ½`
+- `ModLaxPhillips.mem_resonances`: The resonances are half the nontrivial zeros
+- `ModLaxPhillips.resonance_reflect`: The resonances come in pairs
+- `ModLaxPhillips.rh_iff_resonances_quarter`: RH is one decay rate for every resonance
+- `ModLaxPhillips.rh_iff_resonances_le_quarter`: RH is the slowest decay
+- `ModLaxPhillips.maass_selberg_ineq`: The Maass–Selberg inequality at `Y = 1`
+- `ModLaxPhillips.norm_scatteringMatrix_le`: Polynomial growth of `φ` from Maass–Selberg
+- `ModLaxPhillips.norm_S0_le`: The same bound for `S₀`
+- `ModLaxPhillips.e_mem_K`: Each resonant state lies in the scattering subspace
+- `ModLaxPhillips.Zstar_e`: Each resonance is an eigenvalue of the Lax–Phillips semigroup
+- `ModLaxPhillips.norm_Zstar_e`: The decay rate of a resonant state
+- `ModLaxPhillips.exp_le_norm_Z`: No faster decay of the semigroup than any resonance
+- `ModLaxPhillips.rh_iff_uniform_decay`: RH is one uniform decay rate
+- `ModLaxPhillips.rh_iff_decay_le_quarter`: RH is no resonant state decaying faster than `e^{−t/4}`
+
+#### `ModMaassSelberg`: The Maass–Selberg relation for `SL(2, ℤ)`
+
+- `ModMaassSelberg.integral_fd_tsum`: Unfolding over `Γ_∞\SL(2, ℤ)` for integrable functions
+- `ModMaassSelberg.EstarY_eq_P`: On `𝒟`, for `Y ≥ 1` and `Re s > 1`, `E*^Y(z, s) = Λ(2s)P^Y(z, s)`
+- `ModMaassSelberg.integral_EstarY_mul_eq`: Dropping one truncation
+- `ModMaassSelberg.integrableOn_fS`: The unfolded integrand is integrable on the strip
+- `ModMaassSelberg.integral_fS`: The unfolded integral in coordinates
+- `ModMaassSelberg.integral_a0_H`: The profile integral
+- `ModMaassSelberg.integral_EstarY_mul_region`: Maass–Selberg, region of absolute convergence
+- `ModMaassSelberg.IY_cleared`: The cleared Maass–Selberg relation
+- `ModMaassSelberg.maass_selberg`: The Maass–Selberg relation
+- `ModMaassSelberg.maass_selberg_diag`
+- `ModMaassSelberg.memLp_EY`
+- `ModMaassSelberg.maass_selberg_phi`: The Maass–Selberg relation
+- `ModMaassSelberg.maass_selberg_phi_diag`: The Maass–Selberg relation on the anti-diagonal
+- `ModMaassSelberg.Estar_conj`: `E*(z, s̄) = conj E*(z, s)`
+- `ModMaassSelberg.EstarY_conj`
+- `ModMaassSelberg.EY_conj`
+- `ModMaassSelberg.integral_norm_EY_sq_critical`: The `L²` norm of `E^Y` on the critical line
+- `ModMaassSelberg.integral_norm_EY_sq_critical_re`: The real form, and **positivity**
+- `ModMaassSelberg.integral_norm_EY_sq`: The `L²` norm of `E^Y` off the critical line
+- `ModMaassSelberg.integral_norm_EY_sq_re`: The real form, and **positivity**, off the critical line.
+
+#### `ModMasser`: Masser's `s₂`, `E₂*` and the Kronecker limit function
+
+- `ModMasser.tsum_telescope`: A telescoping series over `ℤ`
+- `ModMasser.hasSum_e2Summand_zetaW`: The quasi-period `η₁ = 2ζ_W(1/2)` of `ℤ + ℤτ` as an iterated Eisenstein sum
+- `ModMasser.zetaW_half_eq_G2`: `η₁ = G₂(τ)`
+- `ModMasser.s2_tauPair`: Masser's `s₂` of `ℤ + ℤτ` is `(π²/3)E₂*(τ)`
+- `ModMasser.hasDerivAt_kron_re`: `∂_x kron(τ) = −2 Re(η′/η)(τ)`
+- `ModMasser.hasDerivAt_kron_im`: `∂_y kron(τ) = −1/(2y) + 2 Im(η′/η)(τ)`
+- `ModMasser.wirtinger_kron`: `E₂*` is `∂_τ` of the Kronecker limit function
+- `ModMasser.s2_eq_wirtinger_kron`: Masser's `s₂` is `4πi ∂_τ` of the Kronecker limit function
+
+#### `ModTruncation`: The truncated Eisenstein series of `SL(2, ℤ)`: boundedness, square-integrability, holomorphy in `s`
+
+- `ModTruncation.integral_eq_coords`: The invariant integral in coordinates
+- `ModTruncation.differentiableOn_integral`: Holomorphy of a parameter integral
+- `ModTruncation.measurable_Estar`: `z ↦ E*(z, s)` is measurable on `ℍ`
+- `ModTruncation.norm_Estar_sub_ct_le`: Uniform exponential decay of `E* − a₀`
+- `ModTruncation.exists_bound_EstarY`: `E*^Y` is bounded on `Im z ≥ ½`, locally uniformly in `s ∈ ℂ \ {0, ½, 1}`
+- `ModTruncation.memLp_EstarY`: `E*^Y(·, s)` is square-integrable on the fundamental domain
+- `ModTruncation.integrable_EstarY_mul`
+- `ModTruncation.differentiableOn_integral_EstarY`: `s ↦ ∫_𝒟 E*^Y(z, s₁)E*^Y(z, s) dμ` is holomorphic on `ℂ \ {0, ½, 1}`
+
+#### `ModWavePackets`: Eisenstein wave packets on `SL(2, ℤ)\ℍ²`: the cusp transform and the Maass–Selberg inner product
+
+- `ModWavePackets.integral_cuspFn_Estar`: The Eisenstein transform of a cusp function is its constant-term transform
+- `ModWavePackets.integral_cuspFn_EY`: The scattering matrix between incoming and outgoing cusp waves
+- `ModWavePackets.memLp_wavePacket`: Eisenstein wave packets are square-integrable on `𝒟`
+- `ModWavePackets.msKernel_eq`: The kernel explicitly
+- `ModWavePackets.integral_wavePacket_mul_conj`: The Maass–Selberg relation for wave packets
+
+#### `MvTay`: Multivariable Taylor series at `0`
+
+- `MvTay.lineR_mtay`: `mtay` on a line is `tay` ([note](../formalisations/alpoge-rh.md))
+- `MvTay.mtay_mul`: `mtay` is multiplicative ([note](../formalisations/alpoge-rh.md))
+- `MvTay.constantCoeff_mtay`: The constant term of `mtay G` is `G(0)` ([note](../formalisations/alpoge-rh.md))
+- `MvTay.mtay_congr`: `mtay` only sees a neighbourhood of `0` ([note](../formalisations/alpoge-rh.md))
+- `MvTay.mtay_unit`: In one variable `mtay` is `tay` ([note](../formalisations/alpoge-rh.md))
+
 #### `OddMargin2`: Odd-sector margin `4·10⁻⁵` at `L = 1/2`
 
 - `OddMargin2.odd_margin2`
+
+#### `OffTop`: The off-top step: from the top part of a weight to the weight (L5, A-N18)
+
+- `OffTop.goodSys_offTop`: The off-top step at one edge ([note](../formalisations/alpoge-rh.md))
+- `OffTop.offTop`: The off-top step ([note](../formalisations/alpoge-rh.md))
+- `OffTop.first_local'`: The first local theorem (L5) ([note](../formalisations/alpoge-rh.md))
 
 #### `OrbitWindow`: The orbit form is Weil's form on a window: the step functions of the orbit
 
@@ -699,6 +1489,43 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `Orthogonality.tendsto_mean_sq_norm_primeSum`: The radius is the root mean square of the prime sum
 - `Orthogonality.pythagoras_lpGauge_iff`: Orthogonality forces `p = 2`
+
+#### `PadicUnits`: `p`-adic factorial units, Mahler decay and the Gram-window lemma
+
+- `PadicUnits.legendre_lower`: Legendre, lower bound ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.legendre_upper`: Legendre, upper bound ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.factorial_eq_unit`: The factorisation ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.norm_fUnit`: `u(e)` is a `p`-adic unit ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.exists_binomial_approx`: Binomial approximation ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.exists_diagonal_congr`: Jordan splitting, matrix form ([note](../formalisations/alpoge-rh.md))
+- `PadicUnits.gram_window`: The Gram-window lemma ([note](../formalisations/alpoge-rh.md))
+
+#### `PaleyGap`: The Paley graph: its eigenvalues are Gauss sums, and its spectral gap is `|g| = √p`
+
+- `PaleyGap.mem_squares`: The nonzero squares ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.paley_adj`: The adjacency of the Paley graph ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.chi_corr`: The autocorrelation of `χ` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.two_smul_adjMatrix`: `2A = J − I + Q` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.jacobsthal_mul_self`: `Q² = pI − J` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gauss_sq`: `g² = p` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gauss_eq_sqrt`: `g = ±√p` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.isRegular`: The Paley graph is `(p − 1)/2`-regular ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.adj_apply`: The adjacency operator, pointwise ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.adj_charVec`: The characters are eigenvectors of `A` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_eq`: `L = (p − 1)/2 − A` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_const`: `L` kills the constants ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.norm_jac`: `‖Qf‖ = √p‖f‖` on mean-zero `f` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.re_inner_adj_le`: The spectral gap, upper side ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.neg_le_re_inner_adj`: The spectral gap, lower side ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.norm_adj_le`: The norm bound ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.gap_pos`: The mass gap `Δ = (p − √p)/2` is positive ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.re_inner_lap_ge`: The mass gap ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.lap_eq_zero_iff`: The kernel of `L` is the constants ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.connected`: The Paley graph is connected ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.eig_of_ne_zero`: The eigenvalues off `0` are `(−1 ± √p)/2` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.card_eig`: Each nontrivial eigenvalue has multiplicity `(p − 1)/2` ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.inner_charVec`: The characters are orthogonal ([note](../formalisations/paley-spectral-gap.md))
+- `PaleyGap.spectrum_adjMatrix`: The spectrum of the Paley graph ([note](../formalisations/paley-spectral-gap.md))
 
 #### `ParityCert`: Weil positivity in both parity sectors, as far as the relaxation reaches
 
@@ -724,6 +1551,58 @@ headline of its docstring, and links the note of `formalisations/` that names it
 #### `ParitySplit`: Weil's form splits by parity: positivity for every real `g`
 
 - `WeilForm.weilQg_ge_twentieth_all`: Weil positivity for every real `g`, pure Lean ([note](../formalisations/weil-positivity.md))
+
+#### `PathBasis`: Pieri paths, standard fillings and the path polynomials (T2: objects, columns, count)
+
+- `PathBasis.sum_dimW_paths`: Pieri's count over the Pieri paths ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.card_stdFilling`: The number of standard fillings ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.pathPoly_eq_prod`: The path polynomial over any window ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.pathPoly_map`: The path polynomial is defined over `ℤ` ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.colK_isWH`: The column states are multilinear ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.PieriPath.colH_step`: The column heights of a Pieri path move by at most one per letter ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.PieriPath.colCond`: The columns `c ≥ 1` of a Pieri path satisfy T9f's column conditions ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.PieriPath.card_change`: Each letter changes exactly `B_t` column heights ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.PieriPath.pathPoly_isWH`: The path polynomial has multidegree `B` ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.isStdFilling_canFill`: The canonical filling is standard ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.pathFam`: The path family ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.card_pathIdx`: The number of pairs (Pieri path, standard filling) ([note](../formalisations/alpoge-rh.md))
+
+#### `PathSpan`: The path basis (T2 (i), (iii)): the straightening machinery
+
+- `PathSpan.inv_empty_left`: The inversion count with the empty set ([note](../formalisations/alpoge-rh.md))
+- `PathSpan.inv_singleton_left`: The inversion count with a single left entry ([note](../formalisations/alpoge-rh.md))
+- `PathSpan.sg_eq_sgn`: `sg` is an inversion sign ([note](../formalisations/alpoge-rh.md))
+
+#### `PathStraighten`: The path basis (T2 (i), (iii)): the Garnir relations, straightening and the basis
+
+- `PathSpan.garnir_step`: The Garnir relations propagate along one more letter ([note](../formalisations/alpoge-rh.md))
+- `PathSpan.garnir_all`: (Garnir) Every path satisfies the Garnir relations ([note](../formalisations/alpoge-rh.md))
+- `PathSpan.straighten`: (Straightening) The straightening law ([note](../formalisations/alpoge-rh.md))
+- `PathSpan.card_monomials`: The number of monomials of multidegree `B` ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.pathFam_basis`: (T2) The path basis ([note](../formalisations/alpoge-rh.md))
+- `PathBasis.pathFam_basis_apply`: The vectors of the path basis are the path polynomials ([note](../formalisations/alpoge-rh.md))
+
+#### `PavlovFaddeev`: The scattering matrix of the modular surface: unitarity, and RH as one decay rate for its resonances
+
+- `PavlovFaddeev.scatteringMatrix_mul_one_sub`: `φ(s)φ(1 − s) = 1`
+- `PavlovFaddeev.completed_conj`: `Λ(s̄) = conj Λ(s)`
+- `PavlovFaddeev.scatteringMatrix_conj`: `φ(s̄) = conj φ(s)`
+- `PavlovFaddeev.completed_ne_zero_of_one_le_re`: `Λ` has no zero on `Re s ≥ 1`
+- `PavlovFaddeev.completed_ne_zero_of_re_le_zero`: `Λ` has no zero on `Re s ≤ 0`
+- `PavlovFaddeev.numerator_ne_zero`: The numerator vanishes nowhere on `Re s ≤ ½`
+- `PavlovFaddeev.denominator_zero_strip`: The denominator vanishes only in `0 < Re s < ½`
+- `PavlovFaddeev.norm_scatteringMatrix_line`: `φ` is unitary on the line of the continuous spectrum
+- `PavlovFaddeev.tendsto_norm_scatteringMatrix`: Each zero of the denominator is a pole of `φ`
+- `PavlovFaddeev.pole_iff`: In `0 < Re s < ½` the poles of `φ` are the zeros of `Λ(2s)`
+- `PavlovFaddeev.rh_iff_resonances_on_quarter`: RH is one decay rate for every resonance
+- `PavlovFaddeev.rh_iff_poles_on_quarter`: RH is the poles of `φ` on one line
+
+#### `PeriodTarget`: Branching, periods, the target `C_u` and the sources `N_ω`
+
+- `PeriodTarget.coeff_coefLast`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `PeriodTarget.per_eq_classSum`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `PeriodTarget.mem_Ctgt`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `PeriodTarget.Nsrc_le`: Sanity ([note](../formalisations/alpoge-rh.md))
 
 #### `PhiDExp`: Double-exponential upper bounds on the first three rungs
 
@@ -775,6 +1654,11 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `PivotTop.mertens_le_small`: Mertens' bound, small range *paper*
 - `PivotTop.mertens_le_uniform`: Mertens' bound, uniform *paper* ([note](../formalisations/ball-rate.md))
 - `PivotTop.top_bound`: The top vertex keeps 13/10 of its diagonal *paper* ([note](../formalisations/ball-rate.md))
+
+#### `PlaceLattice`: Lattices with places, and heights averaged over them
+
+- `PlaceLattice.bost`: Bost's inequality with averaged heights ([note](../formalisations/alpoge-rh.md))
+- `PlaceLattice.frame`: Frames with averaged heights ([note](../formalisations/alpoge-rh.md))
 
 #### `PoleRelax`: Past `λ₀ = 0`: the pole term through a finite relaxation
 
@@ -862,6 +1746,17 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `QuadIdeals.trichotomy`: Every prime splits, is inert or ramifies
 
+#### `RHJoinsBall`: The rebuild's Riemann hypothesis, in the words of the ball conjecture
+
+- `HalfPlaneGRH.RHandGRH.posDef_psi`: The kernel from the primes is positive-definite
+- `HalfPlaneGRH.RHandGRH.orbitLattice`: The orbit-lattice conjecture
+- `HalfPlaneGRH.RHandGRH.shortest`: `w_1` is a shortest vector of the orbit lattice
+- `HalfPlaneGRH.RHandGRH.balance`: The balance of the ball
+- `HalfPlaneGRH.RHandGRH.weil_bound`: The Weil bound
+- `HalfPlaneGRH.RHandGRH.zetaWindowBound`: The rebuild's frontier for `ζ`
+- `HalfPlaneGRH.RHandGRH.zetaRamp_le`: Von Koch's bound for the ramp
+- `HalfPlaneGRH.RHandGRH.ball`: The ball conjecture's criteria, from the top
+
 #### `RamanujanCongruences`: Ramanujan's partition congruences, from Jacobi's cube and Euler's pentagonal theorem
 
 - `RamanujanCongruences.P_mul_E`: Euler
@@ -892,6 +1787,27 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WeilForm.rh_of_realRooted_limit`: Item 6's step, proved ([note](../formalisations/weil-positivity.md))
 - `WeilForm.rh_of_ground_states`: The roadmap's endpoint, as a theorem ([note](../formalisations/weil-positivity.md))
 
+#### `RowSpace`: The row space `V0 = e·Amb`
+
+- `RowSpace.idemOf_empty`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `RowSpace.map_Amb_eq_range`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `RowSpace.tyPt_mul`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `RowSpace.tyRep_apply`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `RowsLattice`: The integral rows span the row space and lie in a finitely generated module
+
+- `HermForms.DeltaN_subset_nablaN`: `Δ_N ⊆ ∇_N` ([note](../formalisations/alpoge-rh.md))
+- `HermForms.kapN_smul_mem_DeltaN`: `κ·∇_N ⊆ Δ_N` ([note](../formalisations/alpoge-rh.md))
+- `HermForms.exists_int_smul_mem_nablaN`: Every vector of `VV(σ)` has a nonzero integer multiple in `∇_N` ([note](../formalisations/alpoge-rh.md))
+- `HermForms.exists_coeff_twist_mem_nablaN`: `∇_N` has bounded denominators ([note](../formalisations/alpoge-rh.md))
+- `HermForms.rows_span`: The integral rows span the row space ([note](../formalisations/alpoge-rh.md))
+- `HermForms.rows_fg`: The integral rows lie in a finitely generated `O_L`-module ([note](../formalisations/alpoge-rh.md))
+
+#### `SelectionLemma`: The selection lemma
+
+- `SelectionLemma.length_le`: The selection lemma, sharp form ([note](../formalisations/alpoge-rh.md))
+- `SelectionLemma.selection`: The selection lemma ([note](../formalisations/alpoge-rh.md))
+
 #### `ShellSchur`: Shell–interior coupling: Schur-type positivity and its finite chain
 
 - `ShellSchur.nonneg_of_coupling`: Coupling bound ⇒ nonnegativity
@@ -911,6 +1827,41 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `WeilForm.first_degeneracy_036`: Simplicity route, with its start discharged ([note](../formalisations/weil-positivity.md))
 - `WeilForm.not_simple_iff_secular`: The exact secular characterisation ([note](../formalisations/weil-positivity.md))
+
+#### `SlopeFrame`: The frame inequality for slopes
+
+- `SlopeFrame.frame_inequality`: The frame inequality ([note](../formalisations/alpoge-rh.md))
+
+#### `SlopeIndex`: The slope of a hermitian `O_K`-lattice moves by an index
+
+- `KLattice.slope_withLattice_eq`: The slope and the index ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slope_rescale_withLattice_eq`: The slope and the index in the archive's units ([note](../formalisations/alpoge-rh.md))
+
+#### `SourceCore`: The realisation core of the second local theorem: key presentations, conversion, iteration (L6 N8, C4)
+
+- `SourceCore.ordGe_of_gInt`: Graded-integral polynomials are integral ([note](../formalisations/alpoge-rh.md))
+- `SourceCore.keyPres_unscaled`: Unscaled polynomials are key-presentable of degree `0` ([note](../formalisations/alpoge-rh.md))
+- `SourceCore.keyPresSpan_mul`: `keyPresSpan` is closed under products ([note](../formalisations/alpoge-rh.md))
+- `SourceCore.iterate`: The iteration lemma ([note](../formalisations/alpoge-rh.md))
+- `SourceCore.keyprod_gInt`: The key product is graded-integral and on the tops ([note](../formalisations/alpoge-rh.md))
+- `SourceCore.realise_core`: The realisation core ([note](../formalisations/alpoge-rh.md))
+
+#### `SourceKeys`: The source keys of the second local theorem: Frobenius alignment, keys and the localiser (L6 N8, C1–C3)
+
+- `SourceKeys.ad_one_Tp`: `Φ_1` fixes `Tp` ([note](../formalisations/alpoge-rh.md))
+- `SourceKeys.locPoly_offPlane`: The localiser vanishes off the plane ([note](../formalisations/alpoge-rh.md))
+
+#### `SourceMuMaxTw`: The maximal slope of the source of the forms
+
+- `HermForms.slopeLe_source`: (SM1) **`μ_max` of the source of the forms** (the twin of `muArch_source_ge`) ([note](../formalisations/alpoge-rh.md))
+
+#### `SourceOneSided`: The one-sided side of the second local theorem: interfaces, budgets, labels, other rows (L6 N8, C5)
+
+- `SourceOneSided.GapZeroKeyed`: Interface `GapZeroKeyed` ([note](../formalisations/alpoge-rh.md))
+- `SourceOneSided.DetDiv`: Interface `DetDiv` ([note](../formalisations/alpoge-rh.md))
+- `SourceOneSided.budgetDet`: `Dv_j = ∏_{x ∈ late j} rowDet(j, x)^{m₁}·prevFrameDet(j)^{m₂}` ([note](../formalisations/alpoge-rh.md))
+- `SourceOneSided.label_keyPres`: Labels ([note](../formalisations/alpoge-rh.md))
+- `SourceOneSided.otherDeg_le`: Other-row degree bound ([note](../formalisations/alpoge-rh.md))
 
 #### `SquaresCongruences`: Congruences for sums of squares and the binary forms of class number one
 
@@ -942,14 +1893,109 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WeilForm.zeros_real_or_imag'`: Zeros of a simple ground state lie on `ℝ ∪ iℝ` ([note](../formalisations/weil-positivity.md))
 - `WeilForm.rh_of_eventually_simple`: RH from (a) and eventual simplicity ([note](../formalisations/weil-positivity.md))
 
+#### `SymbolData`: Twisted degrees, segment symbol spaces, symbols and one-sided elements
+
+- `SymbolData.valS_zero`: `val_S 0 = ⊤` ([note](../formalisations/alpoge-rh.md))
+- `SymbolData.topS_zero`: `top_S 0 = ⊥` ([note](../formalisations/alpoge-rh.md))
+- `SymbolData.sum_piDeg`: The total `ϖ`-degree is `nd` ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.cPrime`: N8's source margin ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.mStar`: N8's realisation gap ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.half_B_le_thrStar`: The starred threshold is at least `B/2` ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.segPush_X`: The push on a generator ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.symGen`: The symbol generators ([note](../formalisations/alpoge-rh.md))
+- `LocalOrbit.FrameSys.isOneSided_zero`: `0` is a one-sided element ([note](../formalisations/alpoge-rh.md))
+
 #### `TheoremC`: Theorem C, formal, in `H²` generality
 
 - `WeilForm.simple_iff_no_flat`: The corollary, formal in `H²` form: the ground state is simple iff no nonzero ground-space element is `H²`-flat at the edges ([note](../formalisations/weil-positivity.md))
 - `WeilForm.simple_not_flat`: A simple ground state is never edge-flat ([note](../formalisations/weil-positivity.md))
 
+#### `ThetaChain`: Hecke characters, theta kernels and the theta chain
+
+- `ThetaChain.detShift_wt_succ`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.instMulActionDecoF`: The action on the points is a group action ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Chain.comp_zero`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Chain.lift_add`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Data.comp_zero_inp`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Top.col_of_isEmpty`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.opU_zero`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `ThetaCompare`: The standard theta space is a line, and the comparison `θ = c·Θ_g`
+
+- `ThetaCompare.eq_smul_F0c`: The standard theta space is the line `ℂ·F0` ([note](../formalisations/alpoge-rh.md))
+- `ThetaCompare.theta_compare`: The per-prime comparison ([note](../formalisations/alpoge-rh.md))
+- `ThetaCompare.thMoved_mem_Th`: The moved theta lies in `Th(La(N, N′))` ([note](../formalisations/alpoge-rh.md))
+
+#### `ThetaGauss`: The Gaussian factorisation of the theta at an inert prime: `θ = c₀·exp(−Ψ)·U`
+
+- `ThetaGauss.norm_coeff_pow_four_le`: The diagonal trick ([note](../formalisations/alpoge-rh.md))
+- `ThetaGauss.theta_gauss`: D1b's Gaussian factorisation ([note](../formalisations/alpoge-rh.md))
+- `ThetaGauss.theta_gauss'`: `theta_gauss` for the Frobenius lift `UnramFrobLift.frobUnram` ([note](../formalisations/alpoge-rh.md))
+
+#### `ThetaHeis`: The Heisenberg algebra of the theta functions and the injectivity identity
+
+- `ThetaHeis.Iop_mem_Th`: `Iop` maps `Th(Λ₁)` to `Th(Λ₂)` ([note](../formalisations/alpoge-rh.md))
+- `ThetaHeis.Iop_Iop_eq_smul`: The injectivity identity ([note](../formalisations/alpoge-rh.md))
+- `ThetaHeis.comp_mem_Th`: Transport of theta spaces ([note](../formalisations/alpoge-rh.md))
+- `ThetaHeis.Iop_eq_finsum`: The representatives of `Iop` do not matter ([note](../formalisations/alpoge-rh.md))
+- `ThetaHeis.Iop_comp`: `Iop` commutes with an `H`-isometry ([note](../formalisations/alpoge-rh.md))
+
+#### `ThetaNorm`: The normalisation of the base theta
+
+- `ThetaNorm.th0_zero`: `th0(0) = 1` for a pin with `Pin.Ok`. ([note](../formalisations/alpoge-rh.md))
+- `ThetaNorm.F0_zero`: `F0(0) = 1` for a pin with `Pin.Ok` (spec-3 §2, as in the archive's `ProductThetaMem`). ([note](../formalisations/alpoge-rh.md))
+- `ThetaNorm.sgStar_zero`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `ThetaVol`: The local volumes of the theta kernels (spec-3 §1)
+
+- `ThetaVol.volN_pos`: The volume is positive ([note](../formalisations/alpoge-rh.md))
+- `ThetaVol.XiFull.scale`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `TorsTransl`: Every prime-to-`ℓ` torsion translate is an integral unit
+
+- `TorsTransl.isInt_translate'`: Every prime-to-`ℓ` torsion translate is an integral unit ([note](../formalisations/alpoge-rh.md))
+
+#### `TraceSlope`: The trace bound for the slope of a hermitian `O_K`-lattice, and duality
+
+- `KLattice.slopeArch_pseudo`: The archive slope of a pseudo-basis lattice ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slopeArch_ge_of_span`: The trace bound ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slopeArch_dual`: Duality ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slopeArch_le_of_dual_span`: The dual trace bound ([note](../formalisations/alpoge-rh.md))
+
 #### `TwinLandau`: The Landau argument for twin forms, for any zero family
 
 - `TwinLandau.Q_ge_of_rates`: The converse bound with a rate per pole
+
+#### `TwistPair`: The twisted Petersson pairing is integral
+
+- `HermForms.pair_mem_one`: Pair: the `c`-twisted pairing of `Δ_Y` with `Δ_{Y^#}` is integral ([note](../formalisations/alpoge-rh.md))
+- `HermForms.pow_smul_mem_DeltaN_of_le`: Sub: shrinking the lattice ([note](../formalisations/alpoge-rh.md))
+- `HermForms.petTw_mem_of_Mint`: Theorem B: the twisted Petersson form is integral up to `m^{2n·negW λ}` on integral forms ([note](../formalisations/alpoge-rh.md))
+
+#### `TwistSlope`: The maximal slope from an integral twisted pairing
+
+- `KLattice.slopeLe_of_twPair`: (TS10) **Theorem A, the maximal slope from an integral twisted pairing** ([note](../formalisations/alpoge-rh.md))
+
+#### `TwistWeights`: The generic translate and the twisted exponents (H1 of T3)
+
+- `TwistWeights.twistSub_eq_comp`: The factorisation ([note](../formalisations/alpoge-rh.md))
+- `TwistWeights.twistExps_eq`: (H1, equality; domains) ([note](../formalisations/alpoge-rh.md))
+- `TwistWeights.le_valS_iff`: `θ ≤ val_S F` ([note](../formalisations/alpoge-rh.md))
+- `TwistWeights.topS_le_iff`: `top_S F ≤ M` ([note](../formalisations/alpoge-rh.md))
+
+#### `TwistedDegree`: Frobenius-twisted column states (T9f)
+
+- `TwistedDegree.twCol_deg`: (deg) ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.twCol_int`: (int) ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.twCol_ord`: (ord) ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.JoinCond.colCond`: A plane-dominant joined path satisfies the column conditions ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.colK_plane`: The plane column state with a plane box ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.colK_plane_const`: The plane column state without a plane box ([note](../formalisations/alpoge-rh.md))
+- `TwistedDegree.twCol_cong`: (cong) ([note](../formalisations/alpoge-rh.md))
+
+#### `TwoLetter`: The two-letter identification (Annex I's I4)
+
+- `TwoLetter.eq_zero_of_beta`: The flat model is injective on polynomials harmonic at every position ([note](../formalisations/alpoge-rh.md))
 
 #### `TwoVariableZeta`: The two-variable zeta function of Lagarias and Rains
 
@@ -987,6 +2033,12 @@ headline of its docstring, and links the note of `formalisations/` that names it
 #### `Uniqueness`: The ground-state space, and when the ground state is unique
 
 - `WeilForm.groundState_unique_of_gap`: Uniqueness up to sign, gap form ([note](../formalisations/weil-positivity.md))
+
+#### `UnramFrobLift`: A Frobenius lift on `K^ur`
+
+- `UnramFrobLift.unramFrob`: A Frobenius lift on `K^ur` exists ([note](../formalisations/alpoge-rh.md))
+- `UnramFrobLift.isHerm_be_cm'`: The hermitian property of `be` for the CM curve, without the Frobenius input ([note](../formalisations/alpoge-rh.md))
+- `UnramFrobLift.be_classification_cm_omega'`: The classification for the CM curve, without the Frobenius input ([note](../formalisations/alpoge-rh.md))
 
 #### `V3Asm`: Quadrature of `∫₀¹ wψ(30s) jₙ(15λs) jₘ(15λs) ds`, `λ = log 3`, against the `L = 1/2` piecewise model
 
@@ -1278,6 +2330,45 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WengRankTwo.rh_weng`: The Riemann hypothesis for Weng's rank-2 zeta function of `ℚ` ([note](../formalisations/weil-positivity.md))
 - `WengRankTwo.differenced_real`: The differenced `Ξ`
 
+#### `WeylCount`: Weyl dimensions as Gelfand–Tsetlin counts
+
+- `WeylCount.dimW_eq_prod`: The Weyl dimension formula ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.dimW_dual`: Duality ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.dimW_mul_choose`: Pieri ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.dimW_flatW`: `dim fl(α, β) = Har_m(α, β)` ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.sum_har`: The `Har` sum ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.sum_prod_har`: The `Har` sum over the tops ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.pow_le_card_codim`: `q^{r(k−r)}` subspaces of codimension `r` ([note](../formalisations/alpoge-rh.md))
+- `WeylCount.card_hyperplanes`: The hyperplane count ([note](../formalisations/alpoge-rh.md))
+
+#### `WeylDimPf`: The Weyl dimension formula for `∇` (`FirstCloud.WeylDim`)
+
+- `WeylDimPf.stdProd_linearIndependent`: The block products of standard row path polynomials are independent ([note](../formalisations/alpoge-rh.md))
+- `WeylDimPf.nabla_eq_span`: `∇` is the span of the block products of standard row path polynomials ([note](../formalisations/alpoge-rh.md))
+- `WeylDimPf.finrank_nabla`: The Weyl dimension formula for `∇`, block by block ([note](../formalisations/alpoge-rh.md))
+- `WeylDimPf.weylDim`: The Weyl dimension formula ([note](../formalisations/alpoge-rh.md))
+
+#### `WeylFock`: Weights, dual Weyl modules, the Fock form and the lattices `Δ_N`
+
+- `WeylFock.hw_mem_nabla`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `WeylFock.DeltaOL_subset_DeltaN_std`: Sanity ([note](../formalisations/alpoge-rh.md))
+
+#### `WeylSandwich`: The sandwich `Δ_O ⊆ ∇_O` and `p^e·∇_O ⊆ Δ_O`
+
+- `WeylSandwich.Delta_subset_nablaInt`: `Δ_A ⊆ ∇_A` ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.pow_smul_mem_Delta`: `p^e·∇_A ⊆ Δ_A` ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.sandExp_le`: The size of the exponent, given the Fock norm of `hw_ν` ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.sandwich`: The sandwich ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.DeltaT_subset_NablaT`: `Δ_L ⊆ ∇_L` ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.pow_smul_mem_DeltaT`: `p^e·∇_L ⊆ Δ_L` ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.forms_DeltaT_subset`: The sandwich for the local forms ([note](../formalisations/alpoge-rh.md))
+- `WeylSandwich.pow_smul_mem_forms`: The sandwich for the local forms ([note](../formalisations/alpoge-rh.md))
+
+#### `WeylSpan`: Bideterminants span the dual Weyl module
+
+- `WeylFock.bidet_mem_nabla`: `⊆` ([note](../formalisations/alpoge-rh.md))
+- `WeylFock.span_bidet`: Bideterminants span the dual Weyl module ([note](../formalisations/alpoge-rh.md))
+
 #### `WindowForm`: The prime-side window form: its algebra, its certification logic, and the counterexample mechanism
 
 - `WindowForm.ghat_cos`: The window basis transform
@@ -1290,6 +2381,11 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `WindowForm.gram_pos`: A positive-definite Gram matrix makes the form strictly positive on every nonzero combination of the basis
 - `WindowForm.quadruple_sum`: The off-line quadruple.
 - `WindowForm.offline_negative`: The mechanism of positivity loss
+
+#### `WindowGRH`: The Riemann hypothesis from a windowed bound on smoothed prime sums
+
+- `WindowGRH.rhAndGRH_of_windowBound`: The Riemann hypothesis for `ζ` and every Dirichlet `L`-function, from the frontier `WindowBound` ([note](../formalisations/alpoge-rh.md))
+- `WindowGRH.riemannHypothesis_of_zetaWindowBound`: The Riemann hypothesis from the frontier for `ζ` alone ([note](../formalisations/alpoge-rh.md))
 
 #### `XiBounds`: The order of `Ξ`, from Riemann's theta kernel
 
@@ -1322,6 +2418,22 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 - `ZerosInfinite.infinite_ZIdx`: `ζ` has infinitely many nontrivial zeros
 
+#### `ZetaBalance`: The balance identity
+
+- `ZetaBalance.Setting.balance`: Lemma B, the balance identity ([note](../formalisations/alpoge-rh.md))
+
+#### `ZetaFrame`: From lattices to the inert-prime gap
+
+- `ZetaBalance.riemannHypothesis_of_zetaLatticeBound`: The Riemann hypothesis from lattice data on windows ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.rhAndGRH_of_latticeBound`: The Riemann hypothesis for `ζ` and every Dirichlet `L`-function from lattice data on windows ([note](../formalisations/alpoge-rh.md))
+
+#### `ZetaGap`: From the inert-prime gap to the Riemann hypothesis for `ζ` and every Dirichlet `L`-function
+
+- `ZetaBalance.BalanceData.cyclicG_le`: Theorem Z ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.BalanceData.zeta_le`: Theorem Z for `ζ` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.riemannHypothesis_of_zetaBalanceBound`: The Riemann hypothesis from balance data on windows ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.rhAndGRH_of_balanceBound`: The Riemann hypothesis for `ζ` and every Dirichlet `L`-function from balance data on windows ([note](../formalisations/alpoge-rh.md))
+
 #### `ZetaInputs`: Discharging the remaining classical inputs over the zeros of `ζ`
 
 - `WeilForm.pinned_zeta`: The pinning theorem over the zeros of `ζ` ([note](../formalisations/weil-positivity.md))
@@ -1341,6 +2453,11 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `AlmostAll.almost_all_of_density`: Primes in almost all short intervals, from a density estimate ([note](../formalisations/zeta-density.md))
 - `AlmostAll.almost_all_short_primes`: Primes in almost all short intervals for every `θ > 1/6` ([note](../formalisations/zeta-density.md))
 
+#### `AuxPrimes`: The auxiliary primes (T) from the short-interval input
+
+- `ZetaBalance.exists_prime_norm_window`: Primes of the shape of (T) in a dyadic window ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.exists_prime_arithT`: The auxiliary primes of a design ([note](../formalisations/alpoge-rh.md))
+
 #### `BallUpperEta`: The alternating vector at the low zeros, and the rate from above
 
 - `BallUpperEta.dpoly_xa_le`: The low zeros ([note](../formalisations/ball-rate.md))
@@ -1350,6 +2467,22 @@ headline of its docstring, and links the note of `formalisations/` that names it
 #### `BohrKV`: The Korobov–Vinogradov region as a shell around the Bohr sphere
 
 - `BohrKV.shell_of_KV`: The Korobov–Vinogradov region is a shell at each height
+
+#### `ChainField`: The coefficient field of the explicit chain
+
+- `ThetaChain.Hecke.coe_restrict`: The restriction keeps the values ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Data.jetsRat_iff`: `JetsRat` is rationality of the jets of every first `m` steps ([note](../formalisations/alpoge-rh.md))
+- `ThetaChain.Top.jetsRat_iff`: `Top.JetsRat` is rationality of the top's jets ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.muC_spec`: `μ^ℂ_{0,j}` is a lift character ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.muC_of_le`: From `j = m` on the characters repeat ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.genB_spec`: The generator generates `𝔟^h` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.gτC_pow`: `g_p^h = τ_p(a)⁻¹` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.psi0_mem`: The residue character takes values in `F` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sqrt_mem`: `√q_P ∈ F` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.subset_chainField`: Under `KOk` the field contains the generators ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.kOk_of`: `KOk` from the two infinite families ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.isLift_muK`: Under `KOk`, `μ_{0,j}` is a lift character over `K` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.coe_gτK`: Under `KOk` the coordinate generators in the field are the `g_p` ([note](../formalisations/alpoge-rh.md))
 
 #### `ChiPNT`: `ψ(x, χ) = O(x^{11/12+η})` for every Dirichlet character `χ ≠ 1`
 
@@ -1450,6 +2583,41 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `GSTail.tail_pos`: CONDITIONAL. Tail identity for positive fundamental discriminants ([note](../formalisations/d2-density.md))
 - `GSTail.tail_neg`: CONDITIONAL. Tail identity for negative fundamental discriminants ([note](../formalisations/d2-density.md))
 
+#### `DesignG2`: The Stage-2 clause G2 and the narrow window of the top shifts: statements
+
+- `ZetaBalance.SharpDesign.BTNarrow`: (A7, Stage 2) The narrow window ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.G2At`: (G2) ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.exists_le_boxMean`: The box selection ([note](../formalisations/alpoge-rh.md))
+
+#### `DesignOrbits`: The orbit combinatorics of the design
+
+- `ZetaBalance.Setting.DesignAdm.lt_of_cls_ne_split`: Non-split primes are large ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.basePoint_mul_pow`: The base point is constant on orbits ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.IsVType`: A top is V-type ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.orbitPos_mem_topPositions`: A top sits at its position ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.not_collides_of_signal`: No collisions at signal primes ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.collides_iff_of_inert`: Collisions at inert primes ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.TilePar.IsGood.winCard_le_K`: Fewer than `r` tops nearby ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.TilePar.IsGood.winCard_le_N₁`: At most `N₁` tops nearby ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.TilePar.IsGood.prevV_spec`: The spacing of the V-tops ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.tilePar_ok`: The side conditions of `TilePar.IsGood.prevV_spec` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.DesignAdm.two_mul_scL1_le`: `2L₁(p) ≤ L₂` at every non-split prime ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.mem_scWb`: Membership in `W_b` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.cand`: The candidates ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.FamAt.aZ_mem_scWa`: The scales lie in `W_a` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.TwoAdic.sum_log_div_le`: Small orders are sparse ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.DesignAdm.sum_log_div_smallOrder_le`: Small orders are sparse at an admissible design ([note](../formalisations/alpoge-rh.md))
+
+#### `DesignTiles`: The tile condition and the 2-adic clause: the definitions of the Stage-2 clauses
+
+- `ZetaBalance.SharpDesign.badTops`: The bad tops at `p` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.fewBadTops_iff`: G1 is design-free ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.pairSetting_twoAdic`: The settings of pairs are 2-adic ([note](../formalisations/alpoge-rh.md))
+
+#### `DesignTops`: The tops of the design: translates with approximate coset counts
+
+- `ZetaBalance.shares_of_approx`: The shares from approximate counts ([note](../formalisations/alpoge-rh.md))
+
 #### `DetectEM`: Zero detection by Euler–Maclaurin
 
 - `DetectEM.density_unconditional`: Zero density
@@ -1487,6 +2655,79 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `ExplicitSmooth.contDiff_ν₀`
 - `ExplicitSmooth.mass_ν₀`
 - `ExplicitSmooth.mellin_ν₀_le_geom`: The Mellin transform of `Smooth1 ν₀ ε` on a line, with its constant
+
+#### `GainAsk`: The ask
+
+- `ZetaBalance.Setting.pos_twistTop`: The twisted top's orbit meets the frontier's partners ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.ask_eq_sum`: The ask as a finite sum ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.wt_orbit`: The gain's weight on the orbit of a top is the frontier's weight at the partner ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.askU_eq_askE`: The two coordinates agree, at every `κ` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sum_wt_filter`: Sums of the gain's weights over a sign-defined set of places are the frontier's ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gain_le_of_adm`: The size of the gain at an admissible design ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.fallback_le`: The fallback ([note](../formalisations/alpoge-rh.md))
+
+#### `GainCert`: The gain's certificate: the index term from two elements and a sublattice
+
+- `ZetaBalance.SharpObj.idx_eq_logIdx`: The index term as a generalised index ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.N_eq_of_principal`: The source for principal `𝔞^±` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.GainCert.le_N`: The lower sandwich ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.GainCert.N_le`: The upper sandwich ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.GainCert.colength_le`: The colength bound ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.GainCert.idx_ge`: The index lemma ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.gain_of_cert`: The gain from certificates ([note](../formalisations/alpoge-rh.md))
+
+#### `GainCount`: The gain's numbers
+
+- `ZetaBalance.SharpDesign.gain_numbers`: The gain's numbers ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gain_numbers_adm`: The gain's numbers at every admissible design ([note](../formalisations/alpoge-rh.md))
+
+#### `GainErrors`: The gain's errors
+
+- `ZetaBalance.SharpDesign.log_sharpT_le_lam`: `log T ≤ Λ_u + log 2` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sum_sExp_logN`: The exponent sum ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sum_Fexp_eq_Fo`: The forced orders ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.errors_le`: The errors ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.rounding_le`: The rounding ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.cG_le`: The constant ([note](../formalisations/alpoge-rh.md))
+
+#### `GainExponents`: The gain's exponents
+
+- `ZetaBalance.SharpDesign.Eexp_rat_nonneg`: The error exponent at a rational prime is nonnegative ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Eexp_gi_sub_nonneg`: The error exponent at `g_i` exceeds the forced order ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.errT_nonneg`: The error at the cut is nonnegative ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Fexp_rat_nonneg`: The forced order at a rational prime is nonnegative ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Fexp_gi_nonpos`: The forced order at `g_i` is at most `0` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Fexp_sqrtd_nonpos`: The forced order at `√−d` is at most `0` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sExp_gi`: At `g_i` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sExp_gbar`: At `π̄_i` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sExp_cut`: At the cut ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sExp_sqrtd`: At `√−d` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.sExp_rat_of_not_mem`: At a rational prime beyond `inertPrimes(X″)` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.arithT_sharpT`: The auxiliary prime has the shape `ArithT` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gainAlpha₀_ne_zero`: `α₀ ≠ 0` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gainBeta₀_ne_zero`: `β₀ ≠ 0` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.abs_sum_round_le`: The rounding bound ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.log_norm_gain`: The norm of the gain ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.lnorm_elt_of_adm`: The values `λ(ϖ) = log N(ϖ)` at an admissible design ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.log_norm_gain_map`: The certificate's norm term ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gain_le`: The size of the gain ([note](../formalisations/alpoge-rh.md))
+
+#### `GainLoss2`: The losses
+
+- `ZetaBalance.SharpDesign.losses_le`: The losses ([note](../formalisations/alpoge-rh.md))
+
+#### `GainOrbit`: The per-orbit inequality
+
+- `ZetaBalance.SharpDesign.orbit_ineq`: The per-orbit inequality ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.orbit_ineq_tr`: The per-orbit inequality, trivial-gain form ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.card_basePts_mul_le`: The orbits of the tops cover at most `2|A|` positions ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.gains_ge_ask`: The gains cover the asks ([note](../formalisations/alpoge-rh.md))
+
+#### `GainSums`: The gain's sums
+
+- `ZetaBalance.tilePar_r`: The rank `r = ⌈8(h* + 2)/ε⌉ + 1` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.gainBig_eventually`: The growth package holds eventually ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.Setting.TwoAdic.le_of_odd`: A prime of odd order is large ([note](../formalisations/alpoge-rh.md))
 
 #### `HalfPlaneFinal`: The half-plane `Re s > 11/12` in the prime number theorem
 
@@ -1567,36 +2808,28 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `LeastPrimitiveRoot.exists_prime_primRoot_le_rpow_pow`: The least prime primitive root mod a prime power
 - `LeastPrimitiveRoot.exists_prime_primRoot_le_safe`: Safe primes
 
-#### `LeastPrimitiveRootLog`: The least prime primitive root is at most a power of `log q`
-
-- `LeastPrimitiveRoot.abs_sum_yv_sub_le`: The prime powers that are `ℓ`-th powers for every `ℓ ∈ s`
-- `LeastPrimitiveRoot.sum_primRoot_ge`: The prime powers that are primitive roots, from below
-- `LeastPrimitiveRoot.exists_prime_primRoot_le_log`: The least prime primitive root is at most a power of `log q`
-- `LeastPrimitiveRoot.exists_prime_primRoot_le_log_prime`: The least prime primitive root mod a prime is at most a power of `log p`
-- `LeastPrimitiveRoot.exists_prime_primRoot_le_log_pow`: The least prime primitive root mod a prime power
-
 #### `Linnik21000`: Linnik's theorem with exponent `2100 / 1000`, by a search led by hints
 
-- `Linnik21000.tree21000`: The first term at `2100 / 1000` ([note](../formalisations/harman-sieve.md))
-- `Linnik21000.linnik_21000`: Linnik's theorem with exponent `2100 / 1000`, by a search led by hints ([note](../formalisations/chen-gupta-li-density.md))
+- `Linnik21000.tree21000`: The first term at `2100 / 1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
+- `Linnik21000.linnik_21000`: Linnik's theorem with exponent `2100 / 1000`, by a search led by hints *paper* *opt-in* ([note](../formalisations/chen-gupta-li-density.md))
 
 #### `Linnik21000Count`: The number of primes in a class at the exponent `2100/1000`
 
-- `Linnik21000.count_21000`: Primes in every class, in number, at the exponent `2100/1000` ([note](../formalisations/harman-sieve.md))
-- `Linnik21000.count_large_21000`: The primes of a class in `(q^L, 2q^L]` at `L = 2100/1000` ([note](../formalisations/harman-sieve.md))
+- `Linnik21000.count_21000`: Primes in every class, in number, at the exponent `2100/1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
+- `Linnik21000.count_large_21000`: The primes of a class in `(q^L, 2q^L]` at `L = 2100/1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
 
 #### `Linnik21500`: Linnik's theorem with exponent `2150 / 1000`, by a search led by hints
 
-- `Linnik21500.sound21500`: The tests at `2150 / 1000` are sound. *paper*
-- `Linnik21500.soundF21500`: The tests in one pass at `2150 / 1000` are sound *paper*
-- `Linnik21500.part21500`: A part of the search bounds its term *paper*
-- `Linnik21500.tree21500`: The first term at `2150 / 1000` *paper* ([note](../formalisations/harman-sieve.md))
-- `Linnik21500.linnik_21500`: Linnik's theorem with exponent `2150 / 1000`, by a search led by hints *paper* ([note](../formalisations/chen-gupta-li-density.md))
+- `Linnik21500.sound21500`: The tests at `2150 / 1000` are sound. *paper* *opt-in*
+- `Linnik21500.soundF21500`: The tests in one pass at `2150 / 1000` are sound *paper* *opt-in*
+- `Linnik21500.part21500`: A part of the search bounds its term *paper* *opt-in*
+- `Linnik21500.tree21500`: The first term at `2150 / 1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
+- `Linnik21500.linnik_21500`: Linnik's theorem with exponent `2150 / 1000`, by a search led by hints *paper* *opt-in* ([note](../formalisations/chen-gupta-li-density.md))
 
 #### `Linnik21500Count`: The number of primes in a class at the exponent `2150/1000`
 
-- `Linnik21500.count_21500`: Primes in every class, in number, at the exponent `2150/1000` *paper* ([note](../formalisations/harman-sieve.md))
-- `Linnik21500.count_large_21500`: The primes of a class in `(q^L, 2q^L]` at `L = 2150/1000` *paper* ([note](../formalisations/harman-sieve.md))
+- `Linnik21500.count_21500`: Primes in every class, in number, at the exponent `2150/1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
+- `Linnik21500.count_large_21500`: The primes of a class in `(q^L, 2q^L]` at `L = 2150/1000` *paper* *opt-in* ([note](../formalisations/harman-sieve.md))
 
 #### `LinnikAFE`: The approximate functional equation for `L(s, χ)²`
 
@@ -1604,16 +2837,16 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `LinnikGamma.verticalIntegral_sub_eq`: Moving the line of integration across a simple pole at `0` ([note](../formalisations/chen-gupta-li-density.md))
 - `LinnikGamma.afe`: The approximate functional equation for `L(s, χ)²` ([note](../formalisations/hybrid-fourth-moment.md))
 
-#### `LinnikAlmostAll`: Primes in almost every residue class, and the entropy of the primes mod `q`
+#### `LinnikAlmostAll`: Primes in almost all reduced classes: below `q^{1+η}` under GRH, and `q^{1.1667+η}` from the curve `g7d`
 
-- `LinnikAlmostAll.few_of_charDensity`: Primes in almost every class
-- `LinnikAlmostAll.least_prime_of_charDensity`: The least prime of almost every class
-- `LinnikAlmostAll.meanSq_of_charDensity`: The mean square of the primes mod `q`
-- `LinnikAlmostAll.entropy_of_charDensity`: The entropy of the primes mod `q`
-- `LinnikAlmostAll.few_g7d`: Primes in almost every class, with no hypothesis
-- `LinnikAlmostAll.least_prime_g7d`: The least prime of almost every class, with no hypothesis
-- `LinnikAlmostAll.meanSq_g7d`: The mean square of the primes mod `q`, with no hypothesis
-- `LinnikAlmostAll.entropy_g7d`: The entropy of the primes mod `q`, with no hypothesis
+- `LinnikAlmostAll.sum_norm_sq_eq`: Parseval over the classes
+- `LinnikAlmostAll.card_bad_le`: Counting the classes with no small prime, by Parseval
+- `LinnikAlmostAll.error_sq_le`: The characters other than the trivial one, in mean square
+- `LinnikAlmostAll.almostAll_of_charDensity`: Primes in almost all reduced classes, from a density estimate
+- `LinnikAlmostAll.almostAll_one_of_GRH`: Primes in almost all classes under GRH, below `q^{1+η}`
+- `LinnikAlmostAll.almostAll_one`: Primes in almost all classes below `q^{1+η}`, from GRH as L. Alpöge's Lean archive proves it ([note](../formalisations/alpoge-rh.md))
+- `LinnikAlmostAll.almostAll_g7d`: CONDITIONAL. Primes in almost all classes below `q^{11667/10000+η}`, from the curve `g7d`
+- `LinnikAlmostAll.almostAll_turan`: All the classes but `Kq^{1−δ+η}` have a prime below `Kq^{1+δ}`, under GRH as L. Alpöge's Lean archive proves it
 
 #### `LinnikBuckets`: The off-diagonal pairs in dyadic buckets of the analytic conductor
 
@@ -2040,7 +3273,8 @@ headline of its docstring, and links the note of `formalisations/` that names it
 #### `LinnikGRH`: GRH for every Dirichlet L-function gives the density hypothesis `CharDensity 2 0 1`, and so Linnik's exponent `2 + η`
 
 - `LinnikGRH.charDensity_two_of_GRH`: GRH for every Dirichlet character gives `Linnik.CharDensity 2 0 1`
-- `LinnikGRH.linnik_two_of_GRH`: The consequence
+- `LinnikGRH.linnik_two_of_GRH`: The consequence *paper*
+- `LinnikGRH.linnik_two`: Linnik's theorem with every exponent above `2`, from GRH as L. Alpöge's Lean archive proves it *paper* ([note](../formalisations/alpoge-rh.md))
 
 #### `LinnikGammaRatio`: Ratios of `Γ` on vertical lines, and the functional equation reflected to the modulus `q`
 
@@ -2286,13 +3520,17 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `PNTMertens.E₂Λ.abs_le`: The error in Mertens' second theorem
 - `PNTMertens.sum_mangoldt_div_log_eq`: Mertens' second theorem with Euler's constant
 
-#### `PNTProgressions`: The prime number theorem modulo the divisors of `24`
+#### `PNTProgressions`: The prime number theorem in progressions
 
 - `PNTProgressions.sum_dvd_le_log`: `Σ_{n ≤ N, p ∣ n} Λ(n) ≤ log N` for a prime `p`
 - `PNTProgressions.sum_not_coprime_le`: `Σ_{n ≤ N, (n, q) > 1} Λ(n) ≤ ω(q) log N` for `q ≠ 0`.
 - `PNTProgressions.psiChi_one`: `ψ(x, χ)` for the trivial character mod `q`
 - `PNTProgressions.psiAP_eq_sum`: Orthogonality
 - `PNTProgressions.psiAP_isBigO`: The prime number theorem in progressions modulo every `q`
+
+#### `ProdWeights`: Independent selections as weighted finite sums
+
+- `ZetaBalance.ProdWeights.ind_le_sum_powersetCard`: Counting tail ([note](../formalisations/alpoge-rh.md))
 
 #### `PsiExponent`: The exponent of the error in the prime number theorem
 
@@ -2377,12 +3615,106 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `QuantMoments.moment_quant_pos`: Quantitative moments, positive fundamental discriminants ([note](../formalisations/d2-density.md))
 - `QuantMoments.moment_quant_neg`: Quantitative moments, negative fundamental discriminants ([note](../formalisations/d2-density.md))
 
+#### `RHHarvest`: The corollaries of the top: RH and GRH through the library's zero-free half-planes
+
+- `HalfPlaneGRH.RHandGRH.LFunction_ne_zero`: GRH: no zero of `L(s, χ)` on `Re s > 1/2`
+- `HalfPlaneGRH.RHandGRH.riemannZeta_ne_zero`: RH: no zero of `ζ` on `Re s > 1/2`
+- `HalfPlaneGRH.RHandGRH.weylBound`: Weyl's bound
+- `HalfPlaneGRH.RHandGRH.zeta_bound`: `ζ(s)` and `1/ζ(s)` are `≪ |t|^ε` on `Re s ≥ σ₀ > 1/2`
+- `HalfPlaneGRH.RHandGRH.short_primes`: Primes in short intervals
+- `HalfPlaneGRH.RHandGRH.psi_isBigO`: The prime number theorem with a square-root error
+- `HalfPlaneGRH.RHandGRH.psiChi_isBigO`: `ψ(x, χ) = O(x^{1/2+η})`
+- `HalfPlaneGRH.RHandGRH.psiAP_isBigO`: The prime number theorem in progressions with a square-root error
+- `HalfPlaneGRH.RHandGRH.divisor_isBigO`: The divisor problems
+- `HalfPlaneGRH.RHandGRH.squarefree_isBigO`: Squarefree numbers
+- `HalfPlaneGRH.RHandGRH.corollaries`: The corollaries of the top
+
+#### `RHJoinsLinnik`: The rebuild's Riemann hypothesis, in the words of the Linnik results
+
+- `LinnikGRH.dirichletRH_of_rhAndGRH`: GRH from the rebuild, in the archive's words ([note](../formalisations/alpoge-rh.md))
+
 #### `RandModel`: Lamzouri's random model for `L'/L(1, χ_D)` (milestone B2, unconditional)
 
 - `RandModel.ae_tendsto_X` ([note](../formalisations/d2-density.md))
 - `RandModel.integrable_exp_X`: Finite mgf ([note](../formalisations/d2-density.md))
 - `RandModel.integrable_exp_abs_ν` ([note](../formalisations/d2-density.md))
 - `RandModel.integrable_pow_ν`: Every moment of `ν` is finite. ([note](../formalisations/d2-density.md))
+
+#### `SharpAdm`: Admissible designs
+
+- `ZetaBalance.Setting.Ranks.wt0_antitone`: The step-0 weights are antitone ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.log_k_le`: `log k ≤ 6 log x`. ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.card_E_le`: `[E:ℚ] ≤ Σ_t a_t/x` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.log_g_mem`: `16x^ε ≤ log(g₀g₁) ≤ 17x^ε`, from `g_i ∈ [(kb)^8, 2(kb)^8]`. ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.lam_bounds`: The size of `Λ_u` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.lam_add_log_two_le`: `Λ_u + log 2 ≤ x` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.logM_cube_le`: `(log 4dM²)³ ≤ Λ_u` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.sum_natW_le`: (F): `|ν| = Σ_{ρ,i} ν_{ρ,i} ≤ 2Σ_t a_t` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.Adm.sum_wt0_le`: (F): `(ΣΛ)⁺ = max(0, Σ_{ρ,i} λ_{ρ,i}) ≤ 2Σ_t a_t` ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpBound`: The sharp frontier `SharpBound` and its bridge to `SixTermData` — CONDITIONAL on the half-plane
+
+- `ZetaBalance.KFrame.frame_le_of_frameCond`: The frame loss from the frame condition ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpData.nonempty_sixTermData`: Sanity ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.rhAndGRH_of_sharpBound`: CONDITIONAL. The Riemann hypothesis for `ζ` and every Dirichlet `L`-function from the sharp frontier ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpChain`: The sharp frontier with the theta chain — CONDITIONAL on the half-plane
+
+- `ZetaBalance.sharpBoundTheta_of_pinned`: The pinned frontier implies `SharpBoundTheta`. ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.rhAndGRH_of_sharpBoundPinned`: CONDITIONAL. RH and GRH from the pinned frontier ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpCores`: The pieces (T) and (F) + (V) for the construction
+
+- `ZetaBalance.sharpPrimes`: (T) for the construction ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sharpSlopeFV`: (F) + (V) for the construction ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpFrame`: The frame of the construction, from (NI)
+
+- `ZetaBalance.SharpObj.frameExists_of`: An object of one word has a frame ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.frame_of_sharpNI`: The frame of the construction, from (NI) ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpInputs`: The six-term frontier from its inputs and its pieces — CONDITIONAL on the half-plane
+
+- `ZetaBalance.sixTermBound_of_inputs`: The six-term frontier from the inputs and the pieces ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.rhAndGRH_of_inputs`: CONDITIONAL. RH and GRH from the inputs and the pieces ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpInterlace`: The design's weights interlace
+
+- `ZetaBalance.Setting.Ranks.interlace`: The branching weight interlaces the column weight ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpDesign.PinnedTo.interlace`: A pinned word family's `λ_m` interlaces the translate's `σ` ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpMuMaxProof`: The maximal slope of the integral forms: `SharpMuMax`
+
+- `ZetaBalance.sharpMuMax`: (SP3) **`SharpMuMax`**, at every admissible design (`ε₁ = 1`, `x₀ = 0`) ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sharpRange_of_certSmall`: (SP4) **(R′) from small certificates alone** ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.frameLoss_of_sharpNI_cert`: The frame loss of the construction from (NI) and small certificates ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpNI`: The frame loss of the construction from (NI) and the range
+
+- `ZetaBalance.frameLoss_of_sharpNI`: The frame loss of the construction from (NI) and the range ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpParams`: The design's parameters
+
+- `ZetaBalance.Setting.DesignAdm.exists_design`: An admissible design at `x` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sharpParams`: `SharpPieces.params` ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpPiecesProved`: The pieces of the frontier's proof that are proved
+
+- `ZetaBalance.finiteClasses_proved`: The piece `FiniteClasses`, proved ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.formsLattice_proved`: The piece `FormsLattice`, proved ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpRangeCert`: The range (R′) of the frame loss from the gain's certificate
+
+- `KLattice.exists_smul_sublattice`: Scaling a sublattice ([note](../formalisations/alpoge-rh.md))
+- `KLattice.slopeLe_rescale_of_le_smul`: The range under a sandwich ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.sourceRangeLe_of_muMaxLe`: The range of `M_ω` from its maximal slope and (F) + (V) ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.rangeLe_of_cert`: (R′) from the range of `M_ω` and certificates ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sharpRange_of_cert`: (R′) from the bound on `μ_max(M_ω)` and small certificates ([note](../formalisations/alpoge-rh.md))
+
+#### `SharpTarget`: The target metric: the Petersson metric pushed through the period map
+
+- `KLattice.norm_hom_le_of_coisometry`: The map of a co-isometry is a contraction ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.quotGram_spec`: The quotient metric is positive definite, and `P` a co-isometry for it ([note](../formalisations/alpoge-rh.md))
 
 #### `ShortCharSums`: Short character sums
 
@@ -2876,10 +4208,6 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `SieveBrun.fundamental`: The fundamental lemma in product form, abstractly *paper* ([note](../formalisations/harman-sieve.md))
 - `SieveBrun.gap_le`: For even `k_j`, `0 ≤ g ≤ 1` on each `T_j`, `C₀ ≥ 0` with `Σ_{T_j} g ≤ C₀`, and `∏_{T_j} (1 − g) ≥ c₀ > 0` ([note](../formalisations/harman-sieve.md))
 
-#### `SieveBrunW`: Brun's sieve in product form, with weights and abstract events
-
-- `SieveBrun.fundamentalW`: The fundamental lemma in product form, with weights and abstract events
-
 #### `SieveCert`: Buchstab's `ω` on a box, and the cells' factors
 
 - `SieveCert.omegaC_le_w`: `ω*` on a box *paper*
@@ -2960,9 +4288,9 @@ headline of its docstring, and links the note of `formalisations/` that names it
 
 #### `SieveHint21000R`: The route and the parts' bound at `L = 2100 / 1000`
 
-- `Linnik21000.sound21000`: The tests at `2100 / 1000` are sound.
-- `Linnik21000.soundF21000`: The tests in one pass with the resonant window, its lines named by the hint, the cofactor and the test at the two corners at `2100 / 1000` are sound.
-- `Linnik21000.part21000`: A part of the search bounds its term
+- `Linnik21000.sound21000`: The tests at `2100 / 1000` are sound. *paper* *opt-in*
+- `Linnik21000.soundF21000`: The tests in one pass with the resonant window, its lines named by the hint, the cofactor and the test at the two corners at `2100 / 1000` are sound. *paper* *opt-in*
+- `Linnik21000.part21000`: A part of the search bounds its term *paper* *opt-in*
 
 #### `SieveLeaf`: The leaves of Buchstab's tree, by the fundamental lemma
 
@@ -3308,6 +4636,25 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `SieveWeight.norm_Sw_wy_le`: Lemma 1 for the weights `ψ_P`, in `Λ` form, uniformly in `P ≥ 4`
 - `SieveWeight.norm_Sp_le`: Lemma 1 for primes *paper* ([note](../formalisations/chen-gupta-li-density.md))
 
+#### `SixTerm`: The six-term interface below the frame inequality — CONDITIONAL on the half-plane
+
+- `ZetaBalance.rhAndGRH_of_sixTermBound`: CONDITIONAL. The Riemann hypothesis for `ζ` and every Dirichlet `L`-function from the six-term frontier ([note](../formalisations/alpoge-rh.md))
+
+#### `SlopeFExact`: The piece (F) + (V) from the exact slope bound
+
+- `ZetaBalance.SharpObj.slopeFV_exact`: (F) + (V) from the exact slope bound ([note](../formalisations/alpoge-rh.md))
+
+#### `SlopeSingle`: The frame inequality for one word
+
+- `KLattice.exists_ker_sublattice`: The kernel sublattice ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.KFrame.one_word_le`: The frame inequality for one word ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.KFrame.frame_le_of_one_word`: The frame loss of one word ([note](../formalisations/alpoge-rh.md))
+
+#### `SlopeV`: The index bookkeeping (V): `SlopeFV` from the slope bound on `M_ω`
+
+- `ZetaBalance.SharpObj.slopeFV_of_slopeM`: (V): `SlopeFV` from the slope bound on `M_ω` ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.SharpObj.isLattice_map_M`: `M_ω` is a lattice in any coordinates ([note](../formalisations/alpoge-rh.md))
+
 #### `SmallPrimes`: The small primes generate the units mod `q`
 
 - `SmallPrimes.exists_prime_not_mem`: The least prime outside a proper subgroup
@@ -3323,6 +4670,11 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `SmoothPerron.norm_smoothedSum_sub_le`: Unsmoothing
 - `SmoothPerron.verticalIntegral_integrand_shift`: Moving the Perron integral from `Re s = 2` to `Re s = σ′`
 - `SmoothPerron.smoothedSum_eq_verticalIntegral_left`: The smoothed sum as an integral on a line left of `1`
+
+#### `SourceMuMax`: The maximal slope of the source from integral coordinates
+
+- `ZetaBalance.SharpObj.muMaxLe_of_coordCert`: The maximal slope of `M_ω` from integral coordinates ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.sharpMuMax_of_coordCert`: The bound on `μ_max(M_ω)` from integral coordinates ([note](../formalisations/alpoge-rh.md))
 
 #### `SquarefreeCount`: Squarefree numbers in a zero-free half-plane
 
@@ -3350,12 +4702,24 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `Subconvexity.zeta_strip_eleven_twelfths_of_crit`: At `11/12`, from the half-plane
 - `Subconvexity.zeta_strip_eleven_twelfths_of_weyl`: At `11/12`, under Weyl's bound
 
+#### `TileProb`: The tile condition under independent selection
+
+- `ZetaBalance.ProdWeights.pexp_marked_ge`: A marked block ([note](../formalisations/alpoge-rh.md))
+
+#### `TopsSelect`: The random tops: coset counts, the density window and G1 at once
+
+- `ZetaBalance.Setting.DesignAdm.exists_tops_G1`: The tops ([note](../formalisations/alpoge-rh.md))
+
 #### `TwinKV`: The Korobov–Vinogradov region as a lower bound on the twin form
 
 - `TwinKV.twins_lower_KV`: The KV-graded lower bound for the twin form
 - `TwinKV.twins_lower_KV'`: The KV-graded lower bound in explicit shape
 - `TwinKV.twins_lower_cut`: The lower bound with a free cutoff `u`
 - `TwinKV.twins_lower_KV_sharp`: The twin form with the PNT exponent
+
+#### `TwistFamily`: A family of primes whose quadratic twists are small on a window — CONDITIONAL on the half-plane
+
+- `TwistFamily.exists_good_fin`: CONDITIONAL. A member good for finitely many complex weights ([note](../formalisations/alpoge-rh.md))
 
 #### `ZetaAFE`: The approximate functional equation for `ξ(s)²`
 
@@ -3403,6 +4767,20 @@ headline of its docstring, and links the note of `formalisations/` that names it
 - `ZetaKernel.hm_duality_pts`: The Halász–Montgomery duality inequality at points
 - `ZetaKernel.norm_kz_le`: The kernel bound ([note](../formalisations/zeta-density.md))
 - `ZetaKernel.power_count_pts`: Large values of a power at well-spaced heights
+
+#### `ZetaPair`: The pair-first frontiers — CONDITIONAL on the half-plane
+
+- `ZetaBalance.rhAndGRH_of_pairBound`: CONDITIONAL. The Riemann hypothesis for `ζ` and every Dirichlet `L`-function from the pair-first frontier ([note](../formalisations/alpoge-rh.md))
+- `ZetaBalance.riemannHypothesis_of_zetaPairBound`: CONDITIONAL. The Riemann hypothesis from the pair-first frontier ([note](../formalisations/alpoge-rh.md))
+
+#### `ZetaThin`: The thin scales for `ζ` — CONDITIONAL on the half-plane
+
+- `ZetaBalance.riemannHypothesis_of_zetaTwistBound`: CONDITIONAL. The Riemann hypothesis from lattice data with small twists ([note](../formalisations/alpoge-rh.md))
+
+#### `ZetaTwist`: A pair of primes with small twists on a window — CONDITIONAL on the half-plane
+
+- `ZetaTwist.exists_winPair_twists`: CONDITIONAL. The twists for every character ([note](../formalisations/alpoge-rh.md))
+- `ZetaTwist.exists_winPair_twists_one`: CONDITIONAL. The twists for `ζ` ([note](../formalisations/alpoge-rh.md))
 
 ### `lib/dh`
 
