@@ -759,7 +759,7 @@ theorem central_of_conj_finite {G : Type*} [Group G] [TopologicalSpace G] [Conti
   have hall : ∀ y : G, y * g * y⁻¹ ∈ (fun h => h * g * h⁻¹) '' S := fun y =>
     hfin.isClosed.closure_subset
       (image_closure_subset_closure_image hφ ⟨y, hS y, rfl⟩)
-  have hrest : ((fun h => h * g * h⁻¹) '' S \ {g}).Finite := hfin.subset Set.diff_subset
+  have hrest : ((fun h => h * g * h⁻¹) '' S \ {g}).Finite := hfin.subset Set.sdiff_subset
   have hcl : IsClosed ((fun h : G => h * g * h⁻¹) ⁻¹' {g}) := isClosed_singleton.preimage hφ
   have hop : IsOpen ((fun h : G => h * g * h⁻¹) ⁻¹' {g}) := by
     have he : ((fun h : G => h * g * h⁻¹) ⁻¹' {g})ᶜ =
