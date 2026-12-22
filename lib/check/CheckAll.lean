@@ -3313,6 +3313,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.summable_pow_class_eq_zero
 #print axioms SMAnchor.gauge_weight_support
 #print axioms SMAnchor.controlled_translation_covariant
+#print axioms SMAnchor.single_link_update_central
 #print axioms SMAnchor.central_of_conj_finite
 #print axioms SMAnchor.gauge_weight_central
 #print axioms SMAnchor.summable_discontinuous_dense

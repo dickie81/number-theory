@@ -45,18 +45,19 @@ answer.
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
   `gauge_weight_support`, `central_of_conj_finite`, `gauge_weight_central`, `summable_discontinuous_dense`,
-  `controlled_translation_covariant`): a summable real function constant on an infinite set is zero there, so a summable
-  class function on a group vanishes on every infinite conjugacy class, and a summable weight on configurations `ι → G`
-  invariant under conjugating every coordinate by the same element is nonzero only where every coordinate has finitely
-  many conjugates. In a lattice gauge theory with link variables in a countable group, counting measure and the links of
-  a maximal tree fixed, a finite partition function therefore sees only links in the FC-centre, the elements with
-  finitely many conjugates. In a subgroup dense in a connected group such an element is central in the whole group
-  (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's group are
-  dense in it is not proved here (see above). On a dense subset of a connected space with closed points and more than
-  one point, a summable real function is discontinuous at every point where it is nonzero
+  `controlled_translation_covariant`, `single_link_update_central`): a summable real function constant on an infinite
+  set is zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable
+  weight on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only
+  where every coordinate has finitely many conjugates. In a lattice gauge theory with link variables in a countable
+  group, counting measure and the links of a maximal tree fixed, a finite partition function therefore sees only links
+  in the FC-centre, the elements with finitely many conjugates. In a subgroup dense in a connected group such an element
+  is central in the whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the
+  Standard Model's group are dense in it is not proved here (see above). On a dense subset of a connected space with
+  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
   (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous function of
   the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics are not
-  restricted this way.
+  restricted this way; an update that looks only at the link itself is covariant only if it is a central translation
+  (`single_link_update_central`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -831,6 +832,16 @@ them. -/
 theorem controlled_translation_covariant {G : Type*} [Group G] (g k p u : G) :
     g * p * g⁻¹ * (g * u * k⁻¹) = g * (p * u) * k⁻¹ := by
   group
+
+/-- **A covariant update of a single link is a central translation.** If an update `φ` of one link commutes with
+gauge transformations at both of its ends, `φ (a u b⁻¹) = a (φ u) b⁻¹`, then `φ u = c u` with `c = φ 1`, and `c`
+commutes with every element. So an exactly gauge-covariant update that looks only at the link itself moves it by
+the centre; the updates of `controlled_translation_covariant` escape because they also look at a holonomy. -/
+theorem single_link_update_central {G : Type*} [Group G] (φ : G → G)
+    (h : ∀ a b u : G, φ (a * u * b⁻¹) = a * φ u * b⁻¹) : (∀ g : G, g * φ 1 = φ 1 * g) ∧ ∀ u : G, φ u = φ 1 * u := by
+  have h1 : ∀ u, φ u = u * φ 1 := fun u => by simpa using h u 1 1
+  have h2 : ∀ u, φ u = φ 1 * u := fun u => by simpa using h 1 u⁻¹ 1
+  exact ⟨fun g => (h1 g).symm.trans (h2 g), h2⟩
 
 /-- **In a dense subgroup of a connected group, an element with finitely many conjugates is central.** If the
 conjugates `h g h⁻¹` with `h` in a dense set `S` are finitely many, then by continuity every conjugate `x g x⁻¹` lies
