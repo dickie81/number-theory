@@ -24,6 +24,13 @@ answer.
 * **The lock on the particles** (`lockPhase_eq_one_iff`, `sm_lock_trivial`): the lock's generator acts on a
   multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, trivially exactly when
   `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
+* **The lock's ring with a prime inverted** (`eisenstein_two_norms_three_pow`, `eisenstein_norm_four_pow`,
+  `eisenstein_prime_witnesses`): over `ℤ[ω]` every unitary matrix is monomial with sixth roots of unity as entries,
+  so `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` is finite. Allowing `√−3` in denominators leaves `U(2)` monomial but not `U(3)`;
+  allowing `2` gives `U(2)` a matrix that is not monomial but adds no element of norm one, so `U(1)` is still the
+  lock's `μ₆`; allowing `7 = N(3 + ω)` gives `U(1)` an element of infinite order. What other primes do, and whether
+  the groups that become infinite are dense in the real groups, is the local theory of Hermitian forms and is not
+  proved here.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -424,6 +431,86 @@ theorem sm_lock_trivial {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ
     lockPhase ζ 1 1 1 = 1 ∧ lockPhase ζ (-4) 0 2 = 1 ∧ lockPhase ζ 2 0 2 = 1 ∧ lockPhase ζ (-3) 1 0 = 1 ∧
       lockPhase ζ 6 0 0 = 1 ∧ lockPhase ζ 0 0 0 = 1 ∧ lockPhase ζ 3 1 0 = 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [lockPhase_eq_one_iff hζ] <;> omega
+
+/-! ### The lock's ring with a prime inverted -/
+
+/-- The norm form `x² − xy + y²` of `ℤ[ω]` vanishes only at `0`. -/
+private lemma eis_norm_eq_zero {x y : ℤ} (h : x ^ 2 - x * y + y ^ 2 = 0) : x = 0 ∧ y = 0 := by
+  have hy : y = 0 := mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (2 * x - y)]) (mul_self_nonneg y))
+  subst hy
+  exact ⟨mul_self_eq_zero.mp (le_antisymm (by nlinarith) (mul_self_nonneg x)), rfl⟩
+
+/-- **Inverting `√−3` leaves `U(2)` monomial.** If two norms `N(x + yω) = x² − xy + y²` from `ℤ[ω]` add up to a
+power of `3`, one of the two numbers is `0`. Every element of `ℤ[ω, 1/3]` is `α/√−3^k` with `α ∈ ℤ[ω]`, so a row
+`(α, β)/√−3^k` of a unitary matrix over `ℤ[ω, 1/3]` has `N(α) + N(β) = 3^k` and a zero entry: every matrix in
+`U(2, ℤ[ω, 1/3])` is monomial, as every matrix in `U(2, ℤ[ω])` is (`k = 0`). Its nonzero entries have norm one and
+are sixth roots of unity (unique factorisation in `ℤ[ω]`, not formalised). The proof divides by `√−3`: three
+divides `N(x + yω)` exactly when it divides `x + y`. -/
+theorem eisenstein_two_norms_three_pow (k : ℕ) :
+    ∀ x y z w : ℤ, x ^ 2 - x * y + y ^ 2 + (z ^ 2 - z * w + w ^ 2) = 3 ^ k → (x = 0 ∧ y = 0) ∨ (z = 0 ∧ w = 0) := by
+  induction k with
+  | zero =>
+    intro x y z w h
+    have h1 : 0 ≤ x ^ 2 - x * y + y ^ 2 := by nlinarith [sq_nonneg (2 * x - y), sq_nonneg y]
+    have h2 : 0 ≤ z ^ 2 - z * w + w ^ 2 := by nlinarith [sq_nonneg (2 * z - w), sq_nonneg w]
+    rw [pow_zero] at h
+    rcases (show x ^ 2 - x * y + y ^ 2 = 0 ∨ z ^ 2 - z * w + w ^ 2 = 0 by omega) with h0 | h0
+    · exact Or.inl (eis_norm_eq_zero h0)
+    · exact Or.inr (eis_norm_eq_zero h0)
+  | succ k ih =>
+    intro x y z w h
+    have hd : (3 : ℤ) ∣ x ^ 2 - x * y + y ^ 2 + (z ^ 2 - z * w + w ^ 2) := by
+      rw [h, pow_succ]
+      exact dvd_mul_left 3 _
+    have h3 := (ZMod.intCast_zmod_eq_zero_iff_dvd (x ^ 2 - x * y + y ^ 2 + (z ^ 2 - z * w + w ^ 2)) 3).2
+      (by exact_mod_cast hd)
+    push_cast at h3
+    have key : ∀ a b c d : ZMod 3, a ^ 2 - a * b + b ^ 2 + (c ^ 2 - c * d + d ^ 2) = 0 → a + b = 0 ∧ c + d = 0 := by
+      decide
+    obtain ⟨hab, hcd⟩ := key _ _ _ _ h3
+    obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (x + y) 3).1 (by push_cast; exact hab)
+    obtain ⟨n, hn⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (z + w) 3).1 (by push_cast; exact hcd)
+    push_cast at hm hn
+    obtain rfl : y = 3 * m - x := by linarith
+    obtain rfl : w = 3 * n - z := by linarith
+    have h' : 3 * ((x - m) ^ 2 - (x - m) * m + m ^ 2 + ((z - n) ^ 2 - (z - n) * n + n ^ 2)) = 3 * 3 ^ k := by
+      linear_combination h
+    rcases ih _ _ _ _ (mul_left_cancel₀ (by norm_num) h') with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl ⟨by linarith, by linarith⟩
+    · exact Or.inr ⟨by linarith, by linarith⟩
+
+/-- **Inverting `2` adds no element of norm one.** If `N(x + yω) = 4^k` then `2^k` divides `x` and `y`. An element
+`α/2^k` of `ℤ[ω, 1/2]` of norm one has `N(α) = 4^k`, so it lies in `ℤ[ω]` and is one of the six units:
+`U(1, ℤ[ω, 1/2])` is still the lock's `μ₆`. The proof uses that `N(x + yω)` is odd unless `x` and `y` are even. -/
+theorem eisenstein_norm_four_pow (k : ℕ) : ∀ x y : ℤ, x ^ 2 - x * y + y ^ 2 = 4 ^ k → 2 ^ k ∣ x ∧ 2 ^ k ∣ y := by
+  induction k with
+  | zero => intro x y _; simp
+  | succ k ih =>
+    intro x y h
+    have hd : (2 : ℤ) ∣ x ^ 2 - x * y + y ^ 2 := by
+      rw [h, pow_succ]
+      exact dvd_mul_of_dvd_right (by norm_num) _
+    have h2 := (ZMod.intCast_zmod_eq_zero_iff_dvd (x ^ 2 - x * y + y ^ 2) 2).2 (by exact_mod_cast hd)
+    push_cast at h2
+    have key : ∀ a b : ZMod 2, a ^ 2 - a * b + b ^ 2 = 0 → a = 0 ∧ b = 0 := by decide
+    obtain ⟨ha, hb⟩ := key _ _ h2
+    obtain ⟨u, rfl⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd x 2).1 ha
+    obtain ⟨v, rfl⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd y 2).1 hb
+    push_cast at h ⊢
+    have h' : 4 * (u ^ 2 - u * v + v ^ 2) = 4 * 4 ^ k := by linear_combination h
+    obtain ⟨hu, hv⟩ := ih u v (mul_left_cancel₀ (by norm_num) h')
+    rw [pow_succ']
+    exact ⟨mul_dvd_mul_left 2 hu, mul_dvd_mul_left 2 hv⟩
+
+/-- **Which prime frees which factor.** `N(1) + N(1 + 2ω) = 1 + 3 = 2²`, so `(1, √−3)/2` (with `√−3 = 1 + 2ω`) is a
+row of `[[1, √−3], [√−3, 1]]/2 ∈ SU(2, ℤ[ω, 1/2])`, which is not monomial; `N(1) + N(1) + N(1) = 3`, so
+`(1, 1, 1)/√−3` is a row of the discrete Fourier matrix `(ω^{ij})/√−3 ∈ U(3, ℤ[ω, 1/3])`; and `N(8 + 5ω) = 7²` with
+`7 ∤ 8`, so `(8 + 5ω)/7 = (3 + ω)²/7` has norm one and lies outside `ℤ[ω]`, hence is not a root of unity, and
+`U(1, ℤ[ω, 1/7])` is infinite. -/
+theorem eisenstein_prime_witnesses :
+    (1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2 + (1 ^ 2 - 1 * 2 + 2 ^ 2) = 2 ^ 2 ∧ 3 * ((1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2) = 3 ∧
+      (8 : ℤ) ^ 2 - 8 * 5 + 5 ^ 2 = 7 ^ 2 ∧ ¬ (7 : ℤ) ∣ 8 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by omega⟩
 
 /-! ### Hypercharge from anomalies -/
 

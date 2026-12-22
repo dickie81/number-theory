@@ -43,6 +43,12 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
 - **The lock on the particles** (`SMAnchor.lockPhase_eq_one_iff`, `SMAnchor.sm_lock_trivial`): the lock's generator
   acts on a multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of
   unity, so trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for `Q, u^c, d^c, L, e^c, ν^c` and the Higgs field.
+- **The lock's ring with a prime inverted** (`SMAnchor.eisenstein_two_norms_three_pow`,
+  `SMAnchor.eisenstein_norm_four_pow`, `SMAnchor.eisenstein_prime_witnesses`): with `N(x + yω) = x² − xy + y²`, if
+  `N(α) + N(β) = 3^k` then `α = 0` or `β = 0`, so every matrix in `U(2, ℤ[ω, 1/3])` is monomial; if `N(α) = 4^k` then
+  `2^k ∣ α`, so the elements of norm one in `ℤ[ω, 1/2]` are the six units; and `N(1) + N(1 + 2ω) = 2²`,
+  `3·N(1) = 3` and `N(8 + 5ω) = 7²` with `7 ∤ 8` give a matrix in `SU(2, ℤ[ω, 1/2])` that is not monomial, the
+  discrete Fourier matrix in `U(3, ℤ[ω, 1/3])` and an element of infinite order in `U(1, ℤ[ω, 1/7])`.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
