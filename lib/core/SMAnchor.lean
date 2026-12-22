@@ -55,7 +55,8 @@ answer.
   families exactly when the order of one family's anomaly divides `N` (`anomaly_families`).
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
   `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
-  `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`): if
+  `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`,
+  `trace_anomaly_spinor_lock`): if
   dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
   propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
   with Standard Model families this holds, with more than one colour, only for three colours and three families,
@@ -66,8 +67,10 @@ answer.
   Model's vectors (`trace_anomaly_vectors`). With spinor families (the even exterior algebra of `C^{m+n}`) for
   `S(U(m) × U(n))`, the condition also picks the gauge group: with `m, n ≥ 2` only `(2, 3)` with three families
   (`trace_anomaly_spinor`, `trace_anomaly_spinor_two`), though a third block admits `S(U(2) × U(2) × U(3))` with one
-  family (`trace_anomaly_three_blocks`). The coefficients are physics taken as given, the proposal was made
-  knowing the answer, and its physics is disputed.
+  family (`trace_anomaly_three_blocks`). Of the two-block solutions, those whose lock passes the test over an
+  imaginary quadratic field are `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, and `(2, 3)` has the largest lock
+  (`trace_anomaly_spinor_lock`). The coefficients are physics taken as given, the proposal was made knowing the
+  answer, and its physics is disputed.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -1247,6 +1250,28 @@ theorem trace_anomaly_three_blocks {a b c N : ℕ} (ha : 2 ≤ a) (hab : a ≤ b
     interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num at h ⊢ <;> omega
   · rintro ⟨rfl, rfl, rfl, rfl⟩
     norm_num
+
+/-- **The spinor count and the lock test meet at the Standard Model.** Of the five pairs the spinor count allows
+(`trace_anomaly_spinor`), exactly four have a lock that passes the test over an imaginary quadratic field
+(`lock_quadratic_pairs`): `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, with locks of order 1, 2, 4 and 6, while `(1, 8)`
+has a lock of order 8. The largest of these locks, of order 6, is that of `S(U(2) × U(3))`, with three families; the
+lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four. So with the spinor count, the largest lock the test
+allows picks the Standard Model's group and its three families without asking for the smallest group. Both selections
+were found knowing the answer, and the count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_lock {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    (N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ∧ (Nat.lcm m n).totient ≤ 2) ↔
+      (m = 1 ∧ n = 1 ∧ N = 2) ∨ (m = 1 ∧ n = 2 ∧ N = 4) ∨ (m = 1 ∧ n = 4 ∧ N = 4) ∨
+        (m = 2 ∧ n = 3 ∧ N = 3) := by
+  rw [trace_anomaly_spinor hm hmn, lock_quadratic_pairs hm hmn]
+  constructor
+  · rintro ⟨h | h | h | h | ⟨rfl, rfl, rfl⟩, h2⟩
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr h))
+    · revert h2
+      decide
+  · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> decide
 
 /-! ### The Standard Model's fibre -/
 

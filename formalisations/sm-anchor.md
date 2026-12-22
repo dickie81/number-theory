@@ -96,7 +96,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
-  `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`): for
+  `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
+  `SMAnchor.trace_anomaly_spinor_lock`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -114,6 +115,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `(2, 3)` one Standard Model family with `ν^c`), `nh = 4n₁` holds with `1 ≤ m ≤ n` exactly for
   `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3), (1, 8, 1)`, so with `m, n ≥ 2` only for `(2, 3)` and three
   families. With three blocks, all of size at least 2, it holds exactly for `S(U(2) × U(2) × U(3))` with one family.
+  Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with
+  locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -192,7 +195,10 @@ an arithmetic home and show where that home stops.
   groups `S(U(m) × U(n))` with two non-abelian factors it holds only for `S(U(2) × U(3))`, with three families
   (`SMAnchor.trace_anomaly_spinor_two`). That still needs the two-block class and the two non-abelian factors as
   inputs: without the second, `(1, 4)` and `(1, 8)` pass, and a third block admits `S(U(2) × U(2) × U(3))` with one
-  family (`SMAnchor.trace_anomaly_three_blocks`). This form of the check was found by this project after the answer
+  family (`SMAnchor.trace_anomaly_three_blocks`). The lock test can replace the second input: of the five two-block
+  solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
+  `S(U(2) × U(3))` with three families; the lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four
+  (`SMAnchor.trace_anomaly_spinor_lock`). This form of the check was found by this project after the answer
   was known, and its prediction for three blocks (no solution) failed. The proposal was made knowing the answer,
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
   weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of

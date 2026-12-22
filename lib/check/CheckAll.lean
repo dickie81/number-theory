@@ -3331,6 +3331,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.trace_anomaly_spinor
 #print axioms SMAnchor.trace_anomaly_spinor_two
 #print axioms SMAnchor.trace_anomaly_three_blocks
+#print axioms SMAnchor.trace_anomaly_spinor_lock
 #print axioms SMAnchor.fibre_twin
 #print axioms SMAnchor.fibre_three_families
 #print axioms SMAnchor.fibre_d3_families
