@@ -3304,6 +3304,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.eisenstein_prime_witnesses
 #print axioms SMAnchor.lock_order_norms
 #print axioms SMAnchor.z6_wilson_not_selfdual
+#print axioms SMAnchor.summable_const_eq_zero
+#print axioms SMAnchor.summable_class_eq_zero
+#print axioms SMAnchor.summable_pow_class_eq_zero
+#print axioms SMAnchor.gauge_weight_support
+#print axioms SMAnchor.controlled_translation_covariant
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique

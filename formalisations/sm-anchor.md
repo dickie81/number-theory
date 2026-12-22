@@ -56,6 +56,14 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
 - **The Wilson action has no self-dual coupling** (`SMAnchor.z6_wilson_not_selfdual`): for `ℤ₆`, the Fourier
   transform of a Wilson plaquette weight `exp(b cos(πk/3))` (`SMAnchor.z6Fourier`, `SMAnchor.z6Wilson`) is never a
   multiple of a Wilson weight, whatever the couplings.
+- **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
+  `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`,
+  `SMAnchor.controlled_translation_covariant`): a summable real function that is constant on an infinite set is zero
+  there. So a summable class function on a group vanishes on every infinite conjugacy class, as does a class function
+  with a summable power; and a summable weight on configurations `ι → G` that is invariant under conjugating every
+  coordinate by the same element is nonzero only on configurations whose coordinates each have finitely many
+  conjugates. An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with
+  these transformations in any group.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -314,6 +322,21 @@ an arithmetic home and show where that home stops.
   terms of complex multiplication for two-tori, and Chen, Cherman and Neuzil note that the topological manipulations
   of a `ℤ₆` one-form symmetry in a fermionic theory such as the Standard Model form a group of order 72,
   `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories are equivalent.
+- **Whole-number forces: a partition function sees only the FC-centre.** In a lattice gauge theory whose link
+  variables lie in a countable group, such as the S-integer points of the Standard Model's group, a measure on the
+  links invariant under gauge transformations is a multiple of counting measure (a standard fact, not formalised
+  here), and once the links of a maximal tree are fixed the remaining gauge transformations conjugate every link by
+  the same element. A finite partition function is then a summable weight of the kind in
+  `SMAnchor.gauge_weight_support`, so it vanishes unless every link lies in the FC-centre, the elements with finitely
+  many conjugates. This is the lattice form of a fact about operator algebras: the centre of a group's von Neumann
+  algebra consists, in Banica's words, "of the functions which are constant on the finite conjugacy classes". For a
+  group whose FC-centre is its centre, the partition function sees only a gauge theory of the abelian centre, and the
+  non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links; they need a limit, a
+  finite group or a weaker invariance. Which elements of the S-integer points of the Standard Model's group have
+  finitely many conjugates is not proved here. The statement is about summable weights: deterministic updates of the
+  kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group. 't Hooft asked for
+  "a unitary transformation group based on integers" in place of the Standard Model's local symmetry group, and
+  R. A. Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -393,6 +416,10 @@ itself. What is proved is relative, as listed.
   occurring as norms of vectors in any regular planar lattice*; D. van de Heisteeg, L. Lin and G. Maggiorotti,
   *Arithmetic of duality defects in 4d Maxwell theory*, arXiv 2610.18959 (2026), abstract; S. Chen, A. Cherman and
   M. Neuzil, *Symmetry theta angles and topological Witten effects*, arXiv 2507.00220 (2025), §8, eq. (8.3).
+- Whole-number gauge fields: T. Banica, *Principles of operator algebras*, arXiv 2208.03600 (v5, 2024), p. 260 and
+  Definition 11.18 (the centre of `L(Γ)` and the FC subgroup); G. 't Hooft, *Projecting local and global symmetries
+  to the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*,
+  arXiv 2202.08263 (2022), abstract and §2.1.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -481,12 +508,18 @@ No paper here uses these results; they are formalised for their own sake.
   weight. A Wilson weight has `w(0)w(3) = w(1)w(2)`, while with `x = e^{b/2}` the transform has
   `ŵ(0)ŵ(3) − ŵ(1)ŵ(2) = −3(x − 1/x)(x + 1/x − 2)`; this vanishes only at `x = 1`, where `ŵ(1) = 0` while `ŵ(0) = 6`,
   so no multiple of a Wilson weight matches.
+- **Summable weights.** A summable function tends to `0` along the cofinite filter (Mathlib's
+  `Summable.tendsto_cofinite_zero`), so it takes a nonzero value only finitely often. A conjugacy class, or an orbit of
+  configurations under simultaneous conjugation, on which the weight is constant is therefore finite or has weight
+  `0`; the orbit of a configuration maps onto the conjugacy class of each of its links. The covariance of `u ↦ pu` is
+  checked by `group`.
 
 ## What is not here
 
 The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on the
 Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory
-behind the trace-anomaly coefficients; the representation theory that reads subset sums as weights, the count of `SU(2)`
-doublets (`2^{m+n−3}`) and the bordism argument behind the cancellation of global anomalies of spinor families; the
-bordism groups behind the conditions modulo 9, 16 and 24; the gauge couplings, masses and mixing angles, on which these
-results say nothing.
+behind the trace-anomaly coefficients; the lattice behind `SMAnchor.gauge_weight_support` (plaquettes, maximal trees,
+the uniqueness of counting measure) and the conjugacy classes of the S-integer groups; the representation theory that
+reads subset sums as weights, the count of `SU(2)` doublets (`2^{m+n−3}`) and the bordism argument behind the
+cancellation of global anomalies of spinor families; the bordism groups behind the conditions modulo 9, 16 and 24; the
+gauge couplings, masses and mixing angles, on which these results say nothing.

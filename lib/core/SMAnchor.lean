@@ -37,6 +37,15 @@ answer.
   non-invertible duality or triality is therefore gapless or breaks it. The description was found knowing the answer,
   and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
+* **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
+  `gauge_weight_support`, `controlled_translation_covariant`): a summable real function constant on an infinite set is
+  zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable weight
+  on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only where
+  every coordinate has finitely many conjugates. In a lattice gauge theory with link variables in a countable group,
+  counting measure and the links of a maximal tree fixed, a finite partition function therefore sees only links in
+  the FC-centre, the elements with finitely many conjugates. Which elements of the S-integer points of the Standard
+  Model's group have finitely many conjugates is not proved here. Updates `u ↦ pu`, with `p` a holonomy, are gauge
+  covariant in any group, so deterministic dynamics are not restricted this way.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -687,6 +696,55 @@ theorem z6_wilson_not_selfdual (b : ℝ) : ¬ ∃ c b' : ℝ, ∀ m < 6, z6Fouri
   · exact Real.exp_pos _
   · exact e _
   · exact e _
+
+/-! ### Whole-number gauge fields -/
+
+/-- **A summable function is constant on an infinite set only with value `0`.** Summability makes `f` tend to `0`
+along the cofinite filter, so `f` takes a nonzero value only finitely often. -/
+theorem summable_const_eq_zero {α : Type*} {f : α → ℝ} (hf : Summable f) {s : Set α} (hs : s.Infinite) {c : ℝ}
+    (hc : ∀ x ∈ s, f x = c) : c = 0 := by
+  by_contra hne
+  have h := hf.tendsto_cofinite_zero.eventually (eventually_ne_nhds (Ne.symm hne))
+  rw [Filter.eventually_cofinite] at h
+  exact hs (h.subset fun x hx => by simpa using hc x hx)
+
+/-- **A summable class function vanishes on every infinite conjugacy class.** -/
+theorem summable_class_eq_zero {G : Type*} [Group G] {f : G → ℝ} (hf : Summable f)
+    (hc : ∀ g h : G, f (h * g * h⁻¹) = f g) {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Infinite) :
+    f g = 0 :=
+  summable_const_eq_zero hf hg (by rintro _ ⟨h, rfl⟩; exact hc g h)
+
+/-- **The same for a class function with a summable power.** In a lattice a link lies in several plaquettes, so the
+configurations that differ from the trivial one in a single link give the summability of a power of the plaquette
+weight rather than of the weight itself. -/
+theorem summable_pow_class_eq_zero {G : Type*} [Group G] {w : G → ℝ} {k : ℕ} (hk : k ≠ 0)
+    (hw : Summable fun x => w x ^ k) (hc : ∀ g h : G, w (h * g * h⁻¹) = w g) {g : G}
+    (hg : (Set.range fun h : G => h * g * h⁻¹).Infinite) : w g = 0 :=
+  (pow_eq_zero_iff hk).mp (summable_class_eq_zero hw (fun g h => by simp only [hc g h]) hg)
+
+/-- **A summable gauge-invariant weight lives on the FC-centre.** Let `ι` index the links outside a maximal tree of a
+lattice, so that a configuration with the tree's links set to `1` is `U : ι → G`, and the gauge transformations that
+keep the tree's links at `1` conjugate every link by the same element. A summable weight invariant under them is
+nonzero only on configurations each of whose links has finitely many conjugates. Neither a product form of the
+weight, nor its sign, nor any symmetry of it is used. -/
+theorem gauge_weight_support {G ι : Type*} [Group G] {W : (ι → G) → ℝ} (hW : Summable W)
+    (hinv : ∀ (h : G) (U : ι → G), W (fun i => h * U i * h⁻¹) = W U) {U : ι → G} (hU : W U ≠ 0) (i : ι) :
+    (Set.range fun h : G => h * U i * h⁻¹).Finite := by
+  by_contra hfin
+  refine hU (summable_const_eq_zero hW (s := Set.range fun h : G => fun j => h * U j * h⁻¹) ?_ ?_)
+  · intro horb
+    exact hfin ((horb.image fun V : ι → G => V i).subset (by rintro _ ⟨h, rfl⟩; exact ⟨_, ⟨h, rfl⟩, rfl⟩))
+  · rintro _ ⟨h, rfl⟩
+    exact hinv h U
+
+/-- **Controlled translations are gauge covariant in any group.** A link variable `u` transforms as `u ↦ g u k⁻¹`
+under gauge transformations `g` and `k` at its two ends, and a holonomy `p` based at its first end as `p ↦ g p g⁻¹`;
+the update `u ↦ p u` commutes with these transformations. Deterministic dynamics built from such updates therefore
+exist for link variables in any group, and `gauge_weight_support`, which is about summable weights, does not restrict
+them. -/
+theorem controlled_translation_covariant {G : Type*} [Group G] (g k p u : G) :
+    g * p * g⁻¹ * (g * u * k⁻¹) = g * (p * u) * k⁻¹ := by
+  group
 
 /-! ### Hypercharge from anomalies -/
 
