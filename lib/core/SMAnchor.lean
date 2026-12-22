@@ -1285,7 +1285,7 @@ theorem trace_anomaly_spinor_lock {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
 `n = |U|`, `p₁ = ∑ h` and `p₂ = ∑ h²` they are `2ⁿ`, `2ⁿ⁻¹ p₁`, `2ⁿ⁻² (p₁² + p₂)` and
 `2ⁿ⁻³ (p₁³ + 3 p₁ p₂)`. -/
 private theorem subset_moments {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) :
-    ∑ t ∈ U.powerset, (1 : ℚ) = 2 ^ U.card ∧
+    ∑ _t ∈ U.powerset, (1 : ℚ) = 2 ^ U.card ∧
       2 * ∑ t ∈ U.powerset, ∑ i ∈ t, h i = 2 ^ U.card * ∑ i ∈ U, h i ∧
       4 * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 = 2 ^ U.card * ((∑ i ∈ U, h i) ^ 2 + ∑ i ∈ U, h i ^ 2) ∧
       8 * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 3 =
@@ -1297,16 +1297,16 @@ private theorem subset_moments {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U
     have hs : ∀ t ∈ U.powerset, ∑ i ∈ insert x t, h i = h x + ∑ i ∈ t, h i := fun t ht =>
       Finset.sum_insert fun hxt => hx (Finset.mem_powerset.1 ht hxt)
     have e1 : ∑ t ∈ U.powerset, ∑ i ∈ insert x t, h i =
-        h x * ∑ t ∈ U.powerset, (1 : ℚ) + ∑ t ∈ U.powerset, ∑ i ∈ t, h i := by
+        h x * ∑ _t ∈ U.powerset, (1 : ℚ) + ∑ t ∈ U.powerset, ∑ i ∈ t, h i := by
       rw [Finset.mul_sum, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun t ht => by rw [hs t ht]; ring
     have e2 : ∑ t ∈ U.powerset, (∑ i ∈ insert x t, h i) ^ 2 =
-        h x ^ 2 * ∑ t ∈ U.powerset, (1 : ℚ) + 2 * h x * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
+        h x ^ 2 * ∑ _t ∈ U.powerset, (1 : ℚ) + 2 * h x * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
           ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 := by
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun t ht => by rw [hs t ht]; ring
     have e3 : ∑ t ∈ U.powerset, (∑ i ∈ insert x t, h i) ^ 3 =
-        h x ^ 3 * ∑ t ∈ U.powerset, (1 : ℚ) + 3 * h x ^ 2 * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
+        h x ^ 3 * ∑ _t ∈ U.powerset, (1 : ℚ) + 3 * h x ^ 2 * ∑ t ∈ U.powerset, ∑ i ∈ t, h i +
           3 * h x * ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 2 + ∑ t ∈ U.powerset, (∑ i ∈ t, h i) ^ 3 := by
       rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
         ← Finset.sum_add_distrib]
@@ -1399,9 +1399,9 @@ theorem spinor_family_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U 
     rw [Finset.sum_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun t _ => ?_
     rcases Nat.even_or_odd t.card with he | ho
-    · rw [if_pos he, he.neg_one_pow]
+    · rw [ite_eq_left he, he.neg_one_pow]
       ring
-    · rw [if_neg (Nat.not_even_iff_odd.2 ho), ho.neg_one_pow]
+    · rw [ite_eq_right (Nat.not_even_iff_odd.2 ho), ho.neg_one_pow]
       ring
   have k1 : 2 * ∑ t ∈ U.powerset.filter (fun t => Even t.card), ∑ i ∈ t, h i =
       ∑ t ∈ U.powerset, ∑ i ∈ t, h i + ∑ t ∈ U.powerset, (-1 : ℚ) ^ t.card * ∑ i ∈ t, h i := key _
