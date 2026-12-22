@@ -107,6 +107,12 @@ an arithmetic home and show where that home stops.
   parameter (`SMAnchor.hypercharge_not_unique`).
 - **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is singled out by some
   `ℤ_N` (`SMAnchor.family_number_free`), so anomalies alone single out no number of families.
+- **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
+  `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
+  monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
+  charge, `M₁`, is allowed only when `Γ = Z₆`, and for `Γ = Z₃`, `Z₂`, `1` the smallest are `M₂`, `M₃`, `M₆`. The
+  θ-angles and the quantisation of axion couplings also depend on `Γ` (Alonso, Chadha-Day, Dimakou, Ha and Khoze
+  2026). The arithmetic home above is a home for `Γ = Z₆` alone.
 
 The statement that *no natural* arithmetic condition singles out the Standard Model is not proved, and is not a
 mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
@@ -122,6 +128,14 @@ itself. What is proved is relative, as listed.
   J. A. Minahan, P. Ramond and R. C. Warner, Phys. Rev. D 41 (1990), 715; N. Lohitsiri and D. Tong, *Hypercharge
   quantisation and Fermat's last theorem*, SciPost Phys. 8 (2020), 009, where the equations become `x³ + y³ = z³`.
 - Roots of unity in quadratic fields, and `φ(n) ≤ 2`: textbook (the crystallographic restriction).
+- The smallest consistent matter: C. D. Froggatt, D. J. Smith and H. B. Nielsen, *Extending the Standard Model using
+  charge quantisation rules*, arXiv hep-ph/9605251 (1996), appendix A.3; P. H. Frampton and R. N. Mohapatra, Phys.
+  Rev. D 50 (1994), 3569, arXiv hep-ph/9312230.
+- Observing the global form: H. Gomes, *Geometry first and the global form of the Standard Model gauge group*, arXiv
+  2612.29358 (2026); R. Alonso, D. Dimakou, Y. Ha and V. V. Khoze, *Charge quantisation, monopoles and emergent
+  symmetry in the Standard Model and its embeddings*, JHEP 12 (2025), 121, arXiv 2507.01777; R. Alonso,
+  F. Chadha-Day, D. Dimakou, Y. Ha and V. V. Khoze, *Dyonic lattices, θ-angles and axions in the Standard Model*, arXiv
+  2606.20319 (2026).
 
 No paper here uses these results; they are formalised for their own sake.
 
