@@ -44,16 +44,19 @@ answer.
   and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
-  `gauge_weight_support`, `central_of_conj_finite`, `gauge_weight_central`, `controlled_translation_covariant`): a
-  summable real function constant on an infinite set is zero there, so a summable class function on a group vanishes on
-  every infinite conjugacy class, and a summable weight on configurations `ι → G` invariant under conjugating every
-  coordinate by the same element is nonzero only where every coordinate has finitely many conjugates. In a lattice gauge
-  theory with link variables in a countable group, counting measure and the links of a maximal tree fixed, a finite
-  partition function therefore sees only links in the FC-centre, the elements with finitely many conjugates. In a
-  subgroup dense in a connected group such an element is central in the whole group (`central_of_conj_finite`,
-  `gauge_weight_central`); whether the S-integer points of the Standard Model's group are dense in it is not proved
-  here (see above). Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics
-  are not restricted this way.
+  `gauge_weight_support`, `central_of_conj_finite`, `gauge_weight_central`, `summable_discontinuous_dense`,
+  `controlled_translation_covariant`): a summable real function constant on an infinite set is zero there, so a summable
+  class function on a group vanishes on every infinite conjugacy class, and a summable weight on configurations `ι → G`
+  invariant under conjugating every coordinate by the same element is nonzero only where every coordinate has finitely
+  many conjugates. In a lattice gauge theory with link variables in a countable group, counting measure and the links of
+  a maximal tree fixed, a finite partition function therefore sees only links in the FC-centre, the elements with
+  finitely many conjugates. In a subgroup dense in a connected group such an element is central in the whole group
+  (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's group are
+  dense in it is not proved here (see above). On a dense subset of a connected space with closed points and more than
+  one point, a summable real function is discontinuous at every point where it is nonzero
+  (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous function of
+  the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics are not
+  restricted this way.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -865,6 +868,63 @@ theorem gauge_weight_central {G ι : Type*} [Group G] [TopologicalSpace G] [Cont
   refine ((gauge_weight_support hW hinv hU i).image Subtype.val).subset ?_
   rintro _ ⟨h, hh, rfl⟩
   exact ⟨(⟨h, hh⟩ : Γ) * U i * (⟨h, hh⟩ : Γ)⁻¹, ⟨⟨h, hh⟩, rfl⟩, rfl⟩
+
+/-- **A summable function on a dense set is discontinuous wherever it is nonzero.** Let `S` be dense in a connected
+space with closed points and more than one point, and `f` a summable real function on `S`. If `f` were continuous, for
+the topology `S` inherits, at a point `s` with `f s ≠ 0`, the points of `S` near `s` with `|f| > |f s| / 2` would
+contain a nonempty open set of `S` with finitely many points; such a set is cut out by an open set of the whole space,
+which by density is itself finite, and a finite nonempty open set has an isolated point, which a connected space with
+closed points and more than one point does not have. So on link variables in a subgroup dense in a connected group, a
+summable one-link weight is not a continuous function of the link near any link it does not suppress: Wilson's weight
+and every other continuous weight are excluded, and a normalisable weight has to depend on something the group's
+topology does not see, such as the denominators of the entries. -/
+theorem summable_discontinuous_dense {X : Type*} [TopologicalSpace X] [T1Space X] [ConnectedSpace X] [Nontrivial X]
+    {S : Set X} (hS : Dense S) {f : S → ℝ} (hsum : Summable f) {s : S} (hs : f s ≠ 0) : ¬ ContinuousAt f s := by
+  intro hf
+  have hc : 0 < |f s| / 2 := half_pos (abs_pos.mpr hs)
+  have hev : ∀ᶠ z in nhds (0 : ℝ), |z| < |f s| / 2 :=
+    (isOpen_lt continuous_abs (continuous_const : Continuous fun _ : ℝ => |f s| / 2)).mem_nhds
+      (show |(0 : ℝ)| < |f s| / 2 by rw [abs_zero]; exact hc)
+  have h := hsum.tendsto_cofinite_zero.eventually hev
+  rw [Filter.eventually_cofinite] at h
+  have hfin : {t : S | |f s| / 2 < |f t|}.Finite := h.subset fun t ht h' => lt_asymm h' ht
+  have hnhds : {t : S | |f s| / 2 < |f t|} ∈ nhds s :=
+    (continuous_abs.continuousAt.comp hf).preimage_mem_nhds
+      ((isOpen_lt (continuous_const : Continuous fun _ : ℝ => |f s| / 2) continuous_id).mem_nhds
+        (half_lt_self (abs_pos.mpr hs)))
+  obtain ⟨U, hUsub, hU, hsU⟩ := mem_nhds_iff.mp hnhds
+  obtain ⟨V, hV, hVU⟩ := isOpen_induced_iff.mp hU
+  have key := Set.ext_iff.mp hVU
+  have hsV : (s : X) ∈ V := (key s).mpr hsU
+  have hF : IsClosed (Subtype.val '' {t : S | |f s| / 2 < |f t|}) := (hfin.image Subtype.val).isClosed
+  have hVF : V ⊆ Subtype.val '' {t : S | |f s| / 2 < |f t|} := by
+    intro y hy
+    by_contra hyF
+    have hSW : S ⊆ (V ∩ (Subtype.val '' {t : S | |f s| / 2 < |f t|})ᶜ)ᶜ := by
+      intro w hwS hw
+      exact hw.2 ⟨⟨w, hwS⟩, hUsub ((key ⟨w, hwS⟩).mp hw.1), rfl⟩
+    exact closure_minimal hSW (isClosed_compl_iff.mpr (hV.inter hF.isOpen_compl)) (hS y) ⟨hy, hyF⟩
+  have hVfin : V.Finite := (hfin.image Subtype.val).subset hVF
+  have hso : IsOpen ({(s : X)} : Set X) := by
+    have hW : IsClosed (V ∩ {(s : X)}ᶜ) := (hVfin.subset Set.inter_subset_left).isClosed
+    have he : ({(s : X)} : Set X) = V ∩ (V ∩ {(s : X)}ᶜ)ᶜ := by
+      ext y
+      constructor
+      · rintro rfl
+        exact ⟨hsV, fun h => h.2 (Set.mem_singleton _)⟩
+      · rintro ⟨hyV, hy⟩
+        by_contra hne
+        exact hy ⟨hyV, hne⟩
+    rw [he]
+    exact hV.inter hW.isOpen_compl
+  have hcl : IsClosed ({(s : X)} : Set X) := isClosed_singleton
+  have hclo : IsClopen ({(s : X)} : Set X) := by
+    refine ⟨?_, ?_⟩ <;> assumption
+  obtain ⟨y, hy⟩ := exists_ne (s : X)
+  have hys : y ∈ ({(s : X)} : Set X) := by
+    rw [hclo.eq_univ ⟨_, Set.mem_singleton _⟩]
+    exact Set.mem_univ y
+  exact hy hys
 
 /-! ### Hypercharge from anomalies -/
 

@@ -66,16 +66,18 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   multiple of a Wilson weight, whatever the couplings.
 - **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
   `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.central_of_conj_finite`,
-  `SMAnchor.gauge_weight_central`, `SMAnchor.controlled_translation_covariant`): a summable real function that is
-  constant on an infinite set is zero there. So a summable class function on a group vanishes on every infinite
-  conjugacy class, as does a class function with a summable power; and a summable weight on configurations `ι → G` that
-  is invariant under conjugating every coordinate by the same element is nonzero only on configurations whose
-  coordinates each have finitely many conjugates. If the conjugates of an element by a dense subset of a connected group
-  (with continuous product and inverse and closed points) are finitely many, the element is central in the group
-  (`SMAnchor.central_of_conj_finite`); so for link variables in a subgroup dense in a connected group, such a weight is
-  nonzero only on configurations whose links are all central in the connected group (`SMAnchor.gauge_weight_central`).
-  An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with these
-  transformations in any group.
+  `SMAnchor.gauge_weight_central`, `SMAnchor.summable_discontinuous_dense`,
+  `SMAnchor.controlled_translation_covariant`): a summable real function that is constant on an infinite set is zero
+  there. So a summable class function on a group vanishes on every infinite conjugacy class, as does a class function
+  with a summable power; and a summable weight on configurations `ι → G` that is invariant under conjugating every
+  coordinate by the same element is nonzero only on configurations whose coordinates each have finitely many conjugates.
+  If the conjugates of an element by a dense subset of a connected group (with continuous product and inverse and closed
+  points) are finitely many, the element is central in the group (`SMAnchor.central_of_conj_finite`); so for link
+  variables in a subgroup dense in a connected group, such a weight is nonzero only on configurations whose links are
+  all central in the connected group (`SMAnchor.gauge_weight_central`). On a dense subset of a connected space with
+  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
+  (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as
+  `p ↦ g p g⁻¹`, commutes with these transformations in any group.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -346,12 +348,15 @@ an arithmetic home and show where that home stops.
   circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so if the S-integer points of the group are
   dense in it (not proved here), the partition function sees only an abelian gauge theory of hypercharge, and the
   non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links; they need a limit, a
-  finite group or a weaker invariance. The statement is about summable weights: deterministic updates of the kind in
-  `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group. 't Hooft asked for "a unitary
-  transformation group based on integers" in place of the Standard Model's local symmetry group, and R. A. Wilson
-  proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. Of finite groups,
-  `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has
-  one (`SMAnchor.gaussian_su2_quaternion`).
+  finite group or a weaker invariance. Nor can a summable weight on links in a dense group be a continuous function of
+  the link near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other
+  continuous weight are excluded, so a normalisable weight on such links has to depend on something the group's topology
+  does not see, such as the denominators of the entries. The statement is about summable weights: deterministic updates
+  of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group. 't Hooft asked
+  for "a unitary transformation group based on integers" in place of the Standard Model's local symmetry group, and R.
+  A. Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. Of finite
+  groups, `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)`
+  it has one (`SMAnchor.gaussian_su2_quaternion`).
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -525,11 +530,14 @@ No paper here uses these results; they are formalised for their own sake.
   so no multiple of a Wilson weight matches.
 - **Summable weights.** A summable function tends to `0` along the cofinite filter (Mathlib's
   `Summable.tendsto_cofinite_zero`), so it takes a nonzero value only finitely often. A conjugacy class, or an orbit of
-  configurations under simultaneous conjugation, on which the weight is constant is therefore finite or has weight
-  `0`; the orbit of a configuration maps onto the conjugacy class of each of its links. For centrality, `x ↦ x g x⁻¹`
-  is continuous, so it maps the closure of a dense set, the whole group, into the closure of a finite set, the set
-  itself; the points it sends to `g` then form a set that is open and closed and contains `1`, hence everything in a
-  connected group. The covariance of `u ↦ pu` is checked by `group`.
+  configurations under simultaneous conjugation, on which the weight is constant is therefore finite or has weight `0`;
+  the orbit of a configuration maps onto the conjugacy class of each of its links. For centrality, `x ↦ x g x⁻¹` is
+  continuous, so it maps the closure of a dense set, the whole group, into the closure of a finite set, the set itself;
+  the points it sends to `g` then form a set that is open and closed and contains `1`, hence everything in a connected
+  group. For discontinuity, if a summable `f` were continuous at `s` with `f s ≠ 0`, an open set of `S` around `s` would
+  lie in the finite set where `|f| > |f s| / 2`; it is cut out by an open set of the whole space, which density makes
+  finite, and a finite nonempty open set in a space with closed points has an isolated point, open and closed, which
+  connectedness and a second point forbid. The covariance of `u ↦ pu` is checked by `group`.
 - **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
   `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
   `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives
