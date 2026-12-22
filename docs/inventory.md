@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2785 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2788 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1497 |
+| `lib/core` | 320 | 1500 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1840,8 +1840,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.families_eq_colours`: Models with `SU(3)_L` or `SU(4)_L` copy the number of colours ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_ray`: The trace-anomaly ray ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_relation`: Without elementary scalars, two of the three conditions suffice ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.trace_anomaly_weight`: The vacuum-energy weight decides `n₀ = 0`
 - `SMAnchor.trace_anomaly_colours`: Colours and families from `nh = 4 n₁` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_families`: Families from the trace anomaly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.trace_anomaly_singlets`: The count needs exactly one `ν^c` per family
+- `SMAnchor.trace_anomaly_vectors`: The count needs the Standard Model's vectors alone
 - `SMAnchor.trace_anomaly_one_colour`: The one-colour solution is vector-like ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_twin`: The Higgsing network does not single out the Standard Model's fibre ([note](../formalisations/sm-anchor.md))
 

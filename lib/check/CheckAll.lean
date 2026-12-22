@@ -3318,8 +3318,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.families_eq_colours
 #print axioms SMAnchor.trace_anomaly_ray
 #print axioms SMAnchor.trace_anomaly_relation
+#print axioms SMAnchor.trace_anomaly_weight
 #print axioms SMAnchor.trace_anomaly_colours
 #print axioms SMAnchor.trace_anomaly_families
+#print axioms SMAnchor.trace_anomaly_singlets
+#print axioms SMAnchor.trace_anomaly_vectors
 #print axioms SMAnchor.trace_anomaly_one_colour
 #print axioms SMAnchor.fibre_twin
 

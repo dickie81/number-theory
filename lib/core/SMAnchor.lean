@@ -49,13 +49,17 @@ answer.
   group is enlarged to `SU(3)_L` or `SU(4)_L` (`families_eq_colours`), the cubic anomaly and asymptotic freedom give
   as many families as colours: the three is copied from the colours, not derived.
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
-  `trace_anomaly_relation`, `trace_anomaly_one_colour`): if
+  `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
+  `trace_anomaly_vectors`): if
   dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
   propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
   with Standard Model families this holds, with more than one colour, only for three colours and three families,
   right-handed neutrinos included; the one-colour solution is vector-like (`trace_anomaly_one_colour`), and without
-  elementary scalars two of the three conditions imply the third (`trace_anomaly_relation`). The coefficients are
-  physics taken as given, the proposal was made knowing the answer, and its physics is disputed.
+  elementary scalars two of the three conditions imply the third (`trace_anomaly_relation`). The count needs the
+  vacuum-energy weight `2` of the dimension-zero scalars (`trace_anomaly_weight`), exactly one `ν^c` per family
+  (`trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives no solution) and only the Standard
+  Model's vectors (`trace_anomaly_vectors`). The coefficients are physics taken as given, the proposal was made
+  knowing the answer, and its physics is disputed.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -963,6 +967,22 @@ theorem trace_anomaly_relation (n₀ nh n₁ n₀' : ℚ) :
       9 / 8 * (n₀ + 3 * nh + 12 * n₁ - 8 * n₀') = 15 / 8 * n₀ := by
   ring
 
+/-- **The vacuum-energy weight decides `n₀ = 0`.** Give the dimension-zero scalars weight `w` in the vacuum-energy
+condition instead of Boyle and Turok's `2`. The three conditions force `n₀ = 0` exactly when `w = 2`; otherwise
+`(48(2 − w), 80 + 20w, 32 − w, 90)` solves them, with all entries non-negative only for `−4 ≤ w ≤ 2`. Cline and Hell
+(arXiv 2603.05683, eq. (62)) write the weight as `s₁ + s₂`, the signs of the `iε` prescriptions of the two fields of
+a dimension-zero scalar; `w = 2` needs both positive, which gives the ghost among them positive energy and negative
+norm. -/
+theorem trace_anomaly_weight (w : ℚ) :
+    (∀ n₀ nh n₁ n₀' : ℚ, n₀ - 2 * nh + 2 * n₁ + w * n₀' = 0 → n₀ + 11 / 2 * nh + 62 * n₁ - 28 * n₀' = 0 →
+      n₀ + 3 * nh + 12 * n₁ - 8 * n₀' = 0 → n₀ = 0) ↔ w = 2 := by
+  constructor
+  · intro h
+    have h0 := h (48 * (2 - w)) (80 + 20 * w) (32 - w) 90 (by ring) (by ring) (by ring)
+    linarith
+  · rintro rfl n₀ nh n₁ n₀' h1 h2 h3
+    linear_combination (8 / 15 : ℚ) * h1 - (2 / 15 : ℚ) * h2 + (3 / 5 : ℚ) * h3
+
 /-- **Colours and families from `nh = 4 n₁`.** Take the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)`, with `n * n + 3`
 vectors, and `N` copies of the family `Q, u^c, d^c, L, e^c, ν^c` with `n` colours, `4n + 4` Weyl fermions each. The
 condition `nh = 4 n₁` of `trace_anomaly_ray` holds exactly for `n = 1, N = 2` and for `n = 3, N = 3`. Without `ν^c`,
@@ -1016,6 +1036,57 @@ theorem trace_anomaly_families {n N n₀ n₀' : ℕ} (hn : 1 ≤ n) :
     · exact Or.inl ⟨rfl, rfl, by omega⟩
     · exact Or.inr ⟨rfl, rfl, by omega⟩
   · rintro ⟨rfl, ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩⟩ <;> norm_num
+
+/-- **The count needs exactly one `ν^c` per family.** With three colours a family has the twelve coloured Weyl
+fermions of `Q, u^c, d^c` and `L` colour singlets (four in the Standard Model: two in the lepton doublet, `e^c` and
+`ν^c`). The condition `nh = 4 n₁ = 48` of `trace_anomaly_ray` holds for `N` such families exactly when
+`(L, N) = (0, 4), (4, 3), (12, 2)` or `(36, 1)`. -/
+theorem trace_anomaly_singlets {L N : ℕ} :
+    N * (12 + L) = 48 ↔ (L = 0 ∧ N = 4) ∨ (L = 4 ∧ N = 3) ∨ (L = 12 ∧ N = 2) ∨ (L = 36 ∧ N = 1) := by
+  constructor
+  · intro h
+    have hN : 1 ≤ N := by
+      rcases Nat.eq_zero_or_pos N with h0 | h0
+      · subst h0
+        omega
+      · omega
+    have h2 : 1 * (12 + L) ≤ N * (12 + L) := Nat.mul_le_mul_right (12 + L) hN
+    have hL : L ≤ 36 := by nlinarith
+    interval_cases L <;> omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> omega
+
+/-- **The count needs the Standard Model's vectors alone.** Keep the families of `trace_anomaly_colours` but count
+the vectors of a larger algebra: `su(2) ⊕ su(2) ⊕ su(n) ⊕ u(1)` (left-right, `n * n + 6` vectors) or
+`su(n + 1) ⊕ su(2) ⊕ su(2)` (Pati-Salam, `n * n + 2 * n + 6`). Then `nh = 4 n₁` holds only for `n = N = 6`, and
+only for `n = 4, N = 6`: never with three colours. -/
+theorem trace_anomaly_vectors {n N : ℕ} (hn : 1 ≤ n) :
+    (N * (4 * n + 4) = 4 * (n * n + 6) ↔ n = 6 ∧ N = 6) ∧
+      (N * (4 * n + 4) = 4 * (n * n + 2 * n + 6) ↔ n = 4 ∧ N = 6) := by
+  refine ⟨⟨fun h => ?_, ?_⟩, ⟨fun h => ?_, ?_⟩⟩
+  · have hn6 : n ≤ 6 := by
+      by_contra hc
+      have h7 : 7 ≤ n := by omega
+      rcases Nat.lt_or_ge N n with hN | hN
+      · have hN' : N + 1 ≤ n := by omega
+        have h5 : (N + 1) * (4 * n + 4) ≤ n * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN'
+        nlinarith
+      · have h5 : n * (4 * n + 4) ≤ N * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN
+        nlinarith
+    interval_cases n <;> omega
+  · rintro ⟨rfl, rfl⟩
+    omega
+  · have hn4 : n ≤ 4 := by
+      by_contra hc
+      have h5 : 5 ≤ n := by omega
+      rcases Nat.lt_or_ge N (n + 2) with hN | hN
+      · have hN' : N ≤ n + 1 := by omega
+        have h6 : N * (4 * n + 4) ≤ (n + 1) * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN'
+        nlinarith
+      · have h6 : (n + 2) * (4 * n + 4) ≤ N * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN
+        nlinarith
+    interval_cases n <;> omega
+  · rintro ⟨rfl, rfl⟩
+    omega
 
 /-- **The one-colour solution is vector-like.** For `n = 1` the family of `trace_anomaly_colours` is two doublets
 `Q, L` and four singlets `u^c, d^c, e^c, ν^c` of `su(2) ⊕ u(1)`. If the anomalies `SU(2)²U(1)`, gravitational and

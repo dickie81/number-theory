@@ -85,7 +85,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   colours, the cubic `SU(n)_L` anomaly cancels when `N_g + N_c n_t = N_c n_a`; with one-loop asymptotic freedom of
   `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
-  `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`, `SMAnchor.trace_anomaly_one_colour`): for
+  `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
+  `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -94,7 +95,11 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `n = 3, N = 3`, the latter with 36 dimension-zero scalars; without `ν^c` exactly for `n = N = 4`. The three forms
   satisfy `E − a/4 + 9c/8 = (15/8) n₀`, so with `n₀ = 0` any two of the conditions imply the third. For `n = 1`
   the anomalies force `Y_L = −Y_Q` and split the four singlets into pairs of opposite hypercharge: that solution is
-  vector-like, and three colours with three families is the only chiral one.
+  vector-like, and three colours with three families is the only chiral one. With weight `w` for the
+  dimension-zero scalars in the vacuum energy, the conditions force `n₀ = 0` exactly when `w = 2`. With three
+  colours, `N` families of `12 + L` Weyl fermions (`L` colour singlets) meet `nh = 48` only for
+  `(L, N) = (0, 4), (4, 3), (12, 2), (36, 1)`. Counting the vectors of `su(2) ⊕ su(2) ⊕ su(n) ⊕ u(1)` instead gives
+  only `n = N = 6`, and those of `su(n + 1) ⊕ su(2) ⊕ su(2)` only `n = 4, N = 6`.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -143,15 +148,20 @@ an arithmetic home and show where that home stops.
 - **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
   scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four
   times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
-  no elementary Higgs field. For `su(2) ⊕ su(n) ⊕ u(1)` with families of the same shape the condition holds, with
-  more than one colour, only for three colours and three families (`SMAnchor.trace_anomaly_families`); the colour
-  count is a direct check of their condition, and the one-colour solution is vector-like
-  (`SMAnchor.trace_anomaly_one_colour`). The number three is not copied from another input here, but it rests on a
-  hypothesis about physics, not on arithmetic: exactly one `ν^c` per family and no other fermions (any further
-  vector-like matter spoils the count), no elementary Higgs field, and dimension-zero scalars as the only fields
-  that cancel. The proposal was made knowing the answer, and its physics is disputed: Cline and Hell (2026) argue
-  that the theory has a ghost that violates unitarity, that without it the vacuum energy is not cancelled, and that
-  the coupling to ordinary matter gives a confining fifth force.
+  no elementary Higgs field. In that form the colours enter through the 12 vectors and the 16 fermions per family.
+  With the number of colours left free, for `su(2) ⊕ su(n) ⊕ u(1)` and families of the same shape, the condition
+  holds with more than one colour only for three colours and three families (`SMAnchor.trace_anomaly_families`), and
+  the one-colour solution is vector-like (`SMAnchor.trace_anomaly_one_colour`). A divisibility condition of this
+  kind has few solutions in general, so the failure of the other numbers of colours is a check of the condition
+  rather than evidence for it. The count rests on a hypothesis about physics, not on arithmetic: the weight `2` of
+  the dimension-zero scalars in the vacuum energy (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and
+  no other fermions (`SMAnchor.trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives `48/15`),
+  only the Standard Model's vectors, with no larger gauge algebra (`SMAnchor.trace_anomaly_vectors`), no elementary
+  Higgs field, and dimension-zero scalars as the only fields that cancel. The proposal was made knowing the answer,
+  and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
+  weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of
+  the new fields to curvature the cancellation would be possible for any field content, and that their coupling to
+  ordinary matter gives a confining fifth force.
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -252,7 +262,9 @@ No paper here uses these results; they are formalised for their own sake.
   `N` strictly between `n − 1` and `n`, and the cases `n ≤ 3` are checked. Without `ν^c`, `N(4n + 3) = 4n² + 12` does
   the same for `n ≥ 5`. The relation `E − a/4 + 9c/8 = (15/8) n₀` is `ring`. For one colour, `Y_L = −Y_Q` and
   `Y_ν = −(Y_u + Y_d + Y_e)` reduce the cubic to `Y_u³ + Y_d³ + Y_e³ − (Y_u + Y_d + Y_e)³ =
-  −3(Y_u + Y_d)(Y_d + Y_e)(Y_e + Y_u)`, and each factor gives one pairing.
+  −3(Y_u + Y_d)(Y_d + Y_e)(Y_e + Y_u)`, and each factor gives one pairing. For the weight, the witness
+  `(48(2 − w), 80 + 20w, 32 − w, 90)` solves the three conditions for every `w`. The singlet and vector counts are
+  bounded as for the colours and then checked case by case.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 
