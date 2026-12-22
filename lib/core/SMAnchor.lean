@@ -1857,6 +1857,25 @@ theorem trace_anomaly_spinor_wang {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length)
   · rintro ⟨rfl, rfl⟩
     decide
 
+/-- **A cyclic lock instead of more than one family.** The lock of `S(U(n₁) × ⋯ × U(n_k))`, `k ≥ 2`, has order
+`n₁ ⋯ n_k / gcd(nᵢ)` and exponent `lcm(nᵢ)` (a computation made in this project, not formalised), so it is cyclic
+exactly when `lcm(nᵢ) · gcd(nᵢ) = n₁ ⋯ n_k`. Of the nine theories of `trace_anomaly_spinor_all`, a cyclic lock that needs
+an imaginary quadratic field leaves the same two as `trace_anomaly_spinor_replicated`, `S(U(1) × U(4))` with four
+families and `S(U(2) × U(3))` with three, without asking for more than one family: it removes `S(U(2) × U(2) × U(3))`,
+whose lock `ℤ/2 × ℤ/6` is not cyclic. A finite group of roots of unity in a field is cyclic (textbook), so this asks
+that the lock can sit in the units of one field. The count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_cyclic {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) :
+    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ (l.foldr Nat.lcm 1).totient = 2 ∧
+        l.foldr Nat.lcm 1 * l.foldr Nat.gcd 0 = l.prod) ↔
+      (l = [1, 4] ∧ N = 4) ∨ (l = [2, 3] ∧ N = 3) := by
+  constructor
+  · rintro ⟨hc, hf, hy⟩
+    rcases (trace_anomaly_spinor_all hk hl hpos).mp hc with
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      first | exact Or.inl ⟨rfl, rfl⟩ | exact Or.inr ⟨rfl, rfl⟩ | exact absurd hf (by decide) | exact absurd hy (by decide)
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
 /-! ### The Standard Model's fibre -/
 
 /-- The toric Higgsings between the sixteen toric hypersurface fibrations `X_{F_i}` of F-theory, as listed by Klevers,

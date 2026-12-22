@@ -99,7 +99,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
   `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`,
   `SMAnchor.trace_anomaly_spinor_replicated`, `SMAnchor.trace_anomaly_spinor_all`,
-  `SMAnchor.trace_anomaly_spinor_fields`, `SMAnchor.trace_anomaly_spinor_wang`): for
+  `SMAnchor.trace_anomaly_spinor_fields`, `SMAnchor.trace_anomaly_spinor_wang`,
+  `SMAnchor.trace_anomaly_spinor_cyclic`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -228,10 +229,11 @@ an arithmetic home and show where that home stops.
   two physical conditions: with two or more blocks of any sizes, asking for more than one family and a lock that needs
   an imaginary quadratic field (not `ℚ`) leaves the same two, both chiral and anomaly-free
   (`SMAnchor.trace_anomaly_spinor_replicated`). One family would also admit `S(U(2) × U(2) × U(3))`, whose lock
-  `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the same two; a check, not
-  formalised), and a lock over `ℚ` would admit groups with locks of order 1 and 2, the chiral anomaly-free ones being
-  `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock, `SU(5)` with six and `SU(7)`
-  with three. The full list for two or more blocks has nine theories, and it gives a dictionary from fields to
+  `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the same two:
+  `SMAnchor.trace_anomaly_spinor_cyclic`), and a lock over `ℚ` would admit groups whose locks are made of signs, the
+  chiral anomaly-free ones being `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock,
+  `SU(5)` with six and `SU(7)` with three. The full list for two or more blocks has nine theories, and it gives a
+  dictionary from fields to
   theories (`SMAnchor.trace_anomaly_spinor_all`, `SMAnchor.trace_anomaly_spinor_fields`): five locks are made of signs,
   `ℚ(i)` belongs only to `S(U(1) × U(4))` with four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and
   `S(U(2) × U(2) × U(3))` with one, and `ℚ(ζ₈)` to `S(U(1) × U(8))` with one (the field from the exponent of the lock:
@@ -246,7 +248,9 @@ an arithmetic home and show where that home stops.
   the same pair returns wherever a rule fixes five split in two. In grand unification an `SU(5)` adjoint Higgs field
   with a potential even in the field leaves `S(U(2) × U(3))` or `S(U(1) × U(4))` according to the sign of one quartic
   coupling (checked numerically in this project; the classic analysis of such breaking patterns is Li's): that moves
-  the choice to a sign and does not make it. This form of the
+  the choice to a sign and does not make it. Krasnov (2025) meets the same pair as the subgroups of `SO(10)` that
+  commute with two commuting complex structures, `U(4) × U(1)` and `U(3) × U(2)`, and picks the second by a condition
+  on pure spinors. This form of the
   check was found by this project after the answer was known, and its prediction for three blocks (no solution)
   failed. The proposal was made knowing the answer,
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
@@ -262,7 +266,9 @@ an arithmetic home and show where that home stops.
   gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok and Vaibhav (2025) give a
   related condition, that the stress tensor and its correlators be finite in the ultraviolet; it amounts to the same
   three linear conditions, so it is met by the same content (12 vectors, three families of 16 Weyl fermions and 36
-  four-derivative scalars) and selects nothing new.
+  four-derivative scalars) and selects nothing new. An older count of the same kind fixes the size of a gauge group:
+  the divergences and anomalies of `N = 4` conformal supergravity cancel when it is coupled to `N = 4` super
+  Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin, 2017).
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -322,6 +328,10 @@ itself. What is proved is relative, as listed.
   theories*, arXiv hep-th/0005079 (2000).
 - Breaking patterns of `SU(n)` by Higgs fields up to second-rank tensors: L.-F. Li, *Group theory of the spontaneously
   broken gauge symmetries*, Phys. Rev. D 9 (1974), 1723.
+- The same two subgroups of `SO(10)`: K. Krasnov, *Octonions, complex structures and Standard Model fermions*, arXiv
+  2504.16465 (2025), eq. (12).
+- A count of the same kind for `N = 4` conformal supergravity: A. A. Tseytlin, *On divergences in non-minimal N=4
+  conformal supergravity*, arXiv 1708.08727 (2017).
 - Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
   (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
   (1992).
