@@ -31,6 +31,12 @@ answer.
   lock's `μ₆`; allowing `7 = N(3 + ω)` gives `U(1)` an element of infinite order. What other primes do, and whether
   the groups that become infinite are dense in the real groups, is the local theory of Hermitian forms and is not
   proved here.
+* **The lock and self-dual phases** (`lock_order_norms`): of the lock orders the test allows, `1` and `4` are norms
+  from both `ℤ[i]` and `ℤ[ω]`, `2` only from `ℤ[i]`, `3` only from `ℤ[ω]`, and `6` from neither, the least positive
+  integer that is neither. By a criterion of Córdova, Hsin and Zhang, a theory with a `ℤ₆` one-form symmetry and a
+  non-invertible duality or triality is therefore gapless or breaks it. The description was found knowing the answer,
+  and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
+  expected to be gapless.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -511,6 +517,63 @@ theorem eisenstein_prime_witnesses :
     (1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2 + (1 ^ 2 - 1 * 2 + 2 ^ 2) = 2 ^ 2 ∧ 3 * ((1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2) = 3 ∧
       (8 : ℤ) ^ 2 - 8 * 5 + 5 ^ 2 = 7 ^ 2 ∧ ¬ (7 : ℤ) ∣ 8 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by omega⟩
+
+/-! ### The lock and self-dual phases -/
+
+/-- **Which lock orders are norms from `ℤ[i]` and from `ℤ[ω]`.** Of the orders `1, 2, 3, 4, 6` that the lock test
+allows, `1` and `4` have both the form `a² + b²` (a norm from `ℤ[i]`) and the form `a² + ab + b²` (a norm from
+`ℤ[ω]`), `2` only the first, `3` only the second, and `6` neither; `6` is also the least positive integer of neither
+form. The proof reads `a² + b²` modulo `9` and `a² + ab + b²` modulo `8`. Córdova, Hsin and Zhang (arXiv:2308.11706,
+eq. (2.19)) find that a theory in 3 + 1 dimensions with a `ℤ_N` one-form symmetry and a non-invertible duality `S`,
+or triality `ST`, can be gapped with that symmetry kept exactly when `N = a² + b²`, or `N = a² + ab + b²`, and that
+otherwise the symmetry "can only appear in gapless phases"; Apte, Córdova and Lam (arXiv:2212.14605, Theorems 5 and 6)
+give the same conditions in the form `N = k²ℓ`. So `6` is the only allowed lock order excluded for both. This was
+found after the answer was known, and it does not single out what happens: the conditions are those found on spin
+manifolds, gapped phases without topological order are excluded for both already at `N = 4`, in the phase diagram
+that Apte, Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling the orders `5` and `6`
+behave alike (both gapless), and in the whole-number Standard Model only the abelian sector at zero non-abelian
+coupling has such a one-form symmetry. -/
+theorem lock_order_norms :
+    (∀ n ∈ ({1, 2, 4} : Finset ℤ), ∃ a b : ℤ, a ^ 2 + b ^ 2 = n) ∧
+      (∀ n ∈ ({1, 3, 4} : Finset ℤ), ∃ a b : ℤ, a ^ 2 + a * b + b ^ 2 = n) ∧
+      (∀ a b : ℤ, a ^ 2 + b ^ 2 ≠ 3 ∧ a ^ 2 + b ^ 2 ≠ 6) ∧
+      (∀ a b : ℤ, a ^ 2 + a * b + b ^ 2 ≠ 2 ∧ a ^ 2 + a * b + b ^ 2 ≠ 6) ∧
+      ∀ n : ℤ, 0 < n → n < 6 → (∃ a b : ℤ, a ^ 2 + b ^ 2 = n) ∨ ∃ a b : ℤ, a ^ 2 + a * b + b ^ 2 = n := by
+  refine ⟨?_, ?_, fun a b => ?_, fun a b => ?_, fun n h0 h6 => ?_⟩
+  · intro n hn
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hn
+    rcases hn with rfl | rfl | rfl
+    exacts [⟨1, 0, by norm_num⟩, ⟨1, 1, by norm_num⟩, ⟨2, 0, by norm_num⟩]
+  · intro n hn
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hn
+    rcases hn with rfl | rfl | rfl
+    exacts [⟨1, 0, by norm_num⟩, ⟨1, 1, by norm_num⟩, ⟨2, 0, by norm_num⟩]
+  · have key : ∀ x y : ZMod 9, x ^ 2 + y ^ 2 ≠ 3 ∧ x ^ 2 + y ^ 2 ≠ 6 := by decide
+    constructor
+    · intro h
+      have h9 := congrArg (Int.cast : ℤ → ZMod 9) h
+      push_cast at h9
+      exact (key a b).1 h9
+    · intro h
+      have h9 := congrArg (Int.cast : ℤ → ZMod 9) h
+      push_cast at h9
+      exact (key a b).2 h9
+  · have key : ∀ x y : ZMod 8, x ^ 2 + x * y + y ^ 2 ≠ 2 ∧ x ^ 2 + x * y + y ^ 2 ≠ 6 := by decide
+    constructor
+    · intro h
+      have h8 := congrArg (Int.cast : ℤ → ZMod 8) h
+      push_cast at h8
+      exact (key a b).1 h8
+    · intro h
+      have h8 := congrArg (Int.cast : ℤ → ZMod 8) h
+      push_cast at h8
+      exact (key a b).2 h8
+  · interval_cases n
+    · exact Or.inl ⟨1, 0, by norm_num⟩
+    · exact Or.inl ⟨1, 1, by norm_num⟩
+    · exact Or.inr ⟨1, 1, by norm_num⟩
+    · exact Or.inl ⟨2, 0, by norm_num⟩
+    · exact Or.inl ⟨1, 2, by norm_num⟩
 
 /-! ### Hypercharge from anomalies -/
 

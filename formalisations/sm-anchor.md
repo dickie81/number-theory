@@ -49,6 +49,10 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `2^k ∣ α`, so the elements of norm one in `ℤ[ω, 1/2]` are the six units; and `N(1) + N(1 + 2ω) = 2²`,
   `3·N(1) = 3` and `N(8 + 5ω) = 7²` with `7 ∤ 8` give a matrix in `SU(2, ℤ[ω, 1/2])` that is not monomial, the
   discrete Fourier matrix in `U(3, ℤ[ω, 1/3])` and an element of infinite order in `U(1, ℤ[ω, 1/7])`.
+- **The lock and self-dual phases** (`SMAnchor.lock_order_norms`): `1, 2, 4` have the form `a² + b²` and `1, 3, 4`
+  the form `a² + ab + b²`; `3` and `6` do not have the first, `2` and `6` not the second; and every integer from `1`
+  to `5` has one of them. So of the lock orders the test allows, only `6` is a norm from neither `ℤ[i]` nor `ℤ[ω]`;
+  the integers of neither form are OEIS A383785 (`6, 11, 14, 15, 22, …`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -290,6 +294,18 @@ an arithmetic home and show where that home stops.
   construction; the smallest `K̄³` among the toric bases examined here, 4, admits only `N = 2`; and the sextic double
   solid, `K̄³ = 2`, admits `N = 1` and `N = 3` (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every
   other consistency condition is not checked.
+- **Self-dual phases: a description, not a selection.** Córdova, Hsin and Zhang show that a theory in 3 + 1 dimensions
+  with a `ℤ_N` one-form symmetry and a non-invertible duality `S`, or triality `ST`, has a symmetric gapped phase
+  exactly when `N = a² + b²`, or `N = a² + ab + b²`, and otherwise "can only appear in gapless phases"; Apte, Córdova
+  and Lam give the same conditions in another form, and their table of the duality case lists `6` among the orders
+  that force a gapless phase. With `SMAnchor.lock_order_norms`, `6` is the only lock order the test allows that is
+  excluded for both. This was found after the answer was known, and it selects no behaviour. The conditions are those
+  found on spin manifolds; gapped phases without topological order are excluded for both already at `N = 4`; in the
+  phase diagram that Apte, Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5`
+  and `N = 6` alike flow to the photon (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality; in the
+  Cardy–Rabinovici model, where the triality is realised on the lattice, a mixed anomaly with gravity excludes
+  triality-invariant gapped phases for every `N`; and in the whole-number Standard Model only the abelian sector, at
+  zero non-abelian coupling, has an exact one-form symmetry.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -357,6 +373,16 @@ itself. What is proved is relative, as listed.
 - Discrete and topological family conditions: I. García-Etxebarria and M. Montero, *Dai-Freed anomalies in particle
   physics*, arXiv 1808.00009 (2018), §4.2 (eq. (4.10), table 1) and §4.3 (eq. (4.13)); J. Wang, *Family puzzle,
   framing topology, c₋ = 24 and 3(E₈)₁ conformal field theories*, arXiv 2312.14928 (2023), eqs. (6) and (17).
+- The lock's ring with a prime inverted: A. Bocharov, X. Cui, V. Kliuchnikov and Z. Wang, *Efficient topological
+  compilation for a weakly integral anyonic model*, Phys. Rev. A 93 (2016), 012313, arXiv 1504.03383, Lemma 25 (the
+  descent behind `SMAnchor.eisenstein_two_norms_three_pow`, for unit vectors of length two over `ℤ[ω, 1/3]`) and
+  Theorem 26 (`U(3, ℤ[ω, 1/3])` as the gates of metaplectic anyons); R. Dalal, S. Evra and O. Parzanchevski, *Optimal
+  expansion in unitary groups I: golden adelic groups and cutoff*, arXiv 2509.09047 (2025), proof of Proposition 4.11
+  (`U(4, ℤ[ω])` is the monomial group `⟨ζ₆⟩⁴ ⋊ S₄`, of order 31104 and class number one).
+- Self-dual phases: C. Córdova, P.-S. Hsin and C. Zhang, *Anomalies of non-invertible symmetries in (3+1)d*, arXiv
+  2308.11706 (2023), eqs. (2.17)–(2.21); A. Apte, C. Córdova and H. T. Lam, *Obstructions to gapped phases from
+  non-invertible symmetries*, arXiv 2212.14605 (2022), Theorems 5 and 6, Table I and §IV; OEIS A383785, *Numbers not
+  occurring as norms of vectors in any regular planar lattice*.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -438,6 +464,9 @@ No paper here uses these results; they are formalised for their own sake.
   when each square does.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked.
+- **Norm forms.** Modulo 9, `a² + b²` takes only the values `0, 1, 2, 4, 5, 7, 8`, and modulo 8, `a² + ab + b²` only
+  `0, 1, 3, 4, 5, 7` (`decide` in `ZMod`); the representations are explicit, and `interval_cases` runs through `1` to
+  `5`.
 
 ## What is not here
 
