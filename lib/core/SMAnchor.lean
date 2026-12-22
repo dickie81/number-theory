@@ -1,0 +1,389 @@
+/-
+# The Standard Model's gauge group: what arithmetic fixes, and what it leaves open
+
+Plain statement. The gauge group of the Standard Model is `S(U(2) × U(3)) = (U(1) × SU(2) × SU(3))/Z₆`; the
+six-element subgroup divided out, the *lock*, acts trivially on every known particle. This module proves the
+arithmetic facts behind the question whether number theory singles the group out, and the facts that limit the
+answer.
+
+* **Rotation orders** (`totient_le_two_iff`): `φ(n) ≤ 2` exactly for `n = 1, 2, 3, 4, 6`; so a cyclic group of
+  order `n` has at most two automorphisms exactly then (`units_card_le_two_iff`).
+* **Roots of unity in a quadratic field** (`order_of_primitiveRoot`, `quadratic_roots_of_unity`): a field of degree
+  2 over `ℚ` has a primitive `n`-th root of unity only for `n = 1, 2, 3, 4, 6`; for `n = 3, 6` it contains a
+  square root of `−3`, for `n = 4` one of `−1`.
+* **The lock test** (`lockRational_six_iff`, `lockRational_two`): over a field of characteristic zero, a lock of
+  order 6 is made of rational points exactly when the field contains `√−3`; a lock of order 2, as for `Sp(n)·U(1)`
+  with any `n`, always is. The test sees the order of the lock and the field, nothing else of the group.
+* **The lock** (`lock_kernel`, `lock_mem_kernel`): on `F^× × SL₂(F) × SL₃(F)` the map `(s, A, B) ↦ (s³A, s⁻²B)`
+  has kernel `{(s, s⁻³, s²) : s⁶ = 1}` (scalar matrices).
+* **The lock on the particles** (`lockPhase_eq_one_iff`, `sm_lock_trivial`): the lock's generator acts on a
+  multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, trivially exactly when
+  `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
+* **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
+  anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
+  solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them.
+* **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
+  on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
+  polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
+  families that some such `ℤ_N` requires, so anomalies single out no number of families.
+
+What this does not prove. That no *natural* arithmetic condition singles out the Standard Model is not a
+mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description
+of itself. What is proved is relative: the lock test depends only on the lock's order and the field
+(`lockRational_two`), anomaly cancellation fixes hypercharges only for a chosen particle content
+(`hypercharge_unique` against `hypercharge_not_unique`), and it fixes no number of families
+(`family_number_free`). The facts about compact Lie groups used to read these statements (the centres of the
+simple groups, and that central elements act on an irreducible representation by a scalar) are textbook and are
+not proved here.
+-/
+import Mathlib
+
+namespace SMAnchor
+
+/-! ### Rotation orders -/
+
+/-- A divisor of `n > 0` with `φ(n) ≤ 2` has `φ ≤ 2`. -/
+theorem totient_le_two_of_dvd {n d : ℕ} (hn : 0 < n) (h : n.totient ≤ 2) (hd : d ∣ n) :
+    d.totient ≤ 2 :=
+  (Nat.le_of_dvd (Nat.totient_pos.2 hn) (Nat.totient_dvd_of_dvd hd)).trans h
+
+/-- **Rotation orders.** `φ(n) ≤ 2` exactly for `n = 1, 2, 3, 4, 6`. -/
+theorem totient_le_two_iff {n : ℕ} (hn : 0 < n) :
+    n.totient ≤ 2 ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6 := by
+  constructor
+  · intro h
+    obtain ⟨a, m, hm2, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn.ne' 2 (by norm_num)
+    have hm0 : m ≠ 0 := by
+      rintro rfl
+      simp at hn
+    obtain ⟨b, r, hr3, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm0 3 (by norm_num)
+    -- a prime factor of `r` would be at least 5, and its totient at least 4
+    have hr : r = 1 := by
+      by_contra hr1
+      obtain ⟨p, hp, hpr⟩ := Nat.exists_prime_and_dvd hr1
+      have h1 := totient_le_two_of_dvd hn h ((hpr.mul_left (3 ^ b)).mul_left (2 ^ a))
+      rw [Nat.totient_prime hp] at h1
+      have h2 := hp.two_le
+      have hp2 : p ≠ 2 := by
+        rintro rfl
+        exact hm2 (hpr.mul_left _)
+      have hp3 : p ≠ 3 := by
+        rintro rfl
+        exact hr3 hpr
+      omega
+    subst hr
+    rw [mul_one] at h hn
+    rw [mul_one]
+    -- `8` and `9` do not divide `n`
+    have ha : a ≤ 2 := by
+      by_contra ha
+      have h8 := totient_le_two_of_dvd hn h ((pow_dvd_pow (2 : ℕ) (by omega : 3 ≤ a)).mul_right (3 ^ b))
+      rw [Nat.totient_prime_pow Nat.prime_two (by norm_num : 0 < 3)] at h8
+      norm_num at h8
+    have hb : b ≤ 1 := by
+      by_contra hb
+      have h9 := totient_le_two_of_dvd hn h ((pow_dvd_pow (3 : ℕ) (by omega : 2 ≤ b)).mul_left (2 ^ a))
+      rw [Nat.totient_prime_pow Nat.prime_three (by norm_num : 0 < 2)] at h9
+      norm_num at h9
+    -- `12` does not divide `n`: `φ(12) = 4`
+    have h12 : ¬ (a = 2 ∧ b = 1) := by
+      rintro ⟨rfl, rfl⟩
+      rw [Nat.totient_mul (Nat.Coprime.pow 2 1 (by norm_num : Nat.Coprime 2 3)),
+        Nat.totient_prime_pow Nat.prime_two (by norm_num : 0 < 2),
+        Nat.totient_prime_pow Nat.prime_three (by norm_num : 0 < 1)] at h
+      norm_num at h
+    rcases (by omega : (a = 0 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) ∨ (a = 1 ∧ b = 1) ∨
+        (a = 2 ∧ b = 0)) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    all_goals norm_num
+  · rintro (rfl | rfl | rfl | rfl | rfl)
+    · simp
+    · exact (Nat.totient_prime Nat.prime_two).le.trans (by norm_num)
+    · exact (Nat.totient_prime Nat.prime_three).le.trans (by norm_num)
+    · calc Nat.totient 4 = Nat.totient (2 ^ 2) := by norm_num
+        _ = 2 ^ (2 - 1) * (2 - 1) := Nat.totient_prime_pow Nat.prime_two (by norm_num : 0 < 2)
+        _ ≤ 2 := by norm_num
+    · calc Nat.totient 6 = Nat.totient (2 * 3) := by norm_num
+        _ = Nat.totient 2 * Nat.totient 3 := Nat.totient_mul (by norm_num : Nat.Coprime 2 3)
+        _ = (2 - 1) * (3 - 1) := by rw [Nat.totient_prime Nat.prime_two, Nat.totient_prime Nat.prime_three]
+        _ ≤ 2 := by norm_num
+
+/-- **Automorphisms of a cyclic group.** `ℤ/n` has at most two units (so at most the automorphisms `±1`) exactly
+for `n = 1, 2, 3, 4, 6`. -/
+theorem units_card_le_two_iff (n : ℕ) [NeZero n] :
+    Fintype.card (ZMod n)ˣ ≤ 2 ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6 := by
+  rw [ZMod.card_units_eq_totient]
+  exact totient_le_two_iff (Nat.pos_of_ne_zero (NeZero.ne n))
+
+/-! ### Roots of unity in a quadratic field -/
+
+/-- **Roots of unity in a quadratic field.** A field of degree 2 over `ℚ` has a primitive `n`-th root of unity only
+for `n = 1, 2, 3, 4, 6`. -/
+theorem order_of_primitiveRoot {K : Type*} [Field K] [CharZero K] [FiniteDimensional ℚ K]
+    (hK : Module.finrank ℚ K = 2) {ζ : K} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) :
+    n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6 := by
+  have h : (minpoly ℚ ζ).natDegree ≤ Module.finrank ℚ K := minpoly.natDegree_le ζ
+  rw [hK, ← Polynomial.cyclotomic_eq_minpoly_rat hζ hn, Polynomial.natDegree_cyclotomic] at h
+  exact (totient_le_two_iff hn).1 h
+
+/-- A cube root of unity `ω ≠ 1` has `(2ω + 1)² = −3`. -/
+theorem sq_eq_neg_three_of_cube {K : Type*} [Field K] {ω : K} (h3 : ω ^ 3 = 1) (h1 : ω ≠ 1) :
+    (2 * ω + 1) ^ 2 = -3 := by
+  have h0 : (ω - 1) * (ω ^ 2 + ω + 1) = 0 := by linear_combination h3
+  have h2 : ω ^ 2 + ω + 1 = 0 := (mul_eq_zero.1 h0).resolve_left (sub_ne_zero.2 h1)
+  linear_combination 4 * h2
+
+/-- A field with a primitive root of unity of order 3 or 6 contains a square root of `−3`. -/
+theorem sq_eq_neg_three {K : Type*} [Field K] {ζ : K} {n : ℕ} (hζ : IsPrimitiveRoot ζ n)
+    (hn : n = 3 ∨ n = 6) : ∃ x : K, x ^ 2 = -3 := by
+  rcases hn with rfl | rfl
+  · refine ⟨2 * ζ + 1, sq_eq_neg_three_of_cube hζ.pow_eq_one fun h => ?_⟩
+    have h' : (3 : ℕ) ∣ 1 := (hζ.pow_eq_one_iff_dvd 1).1 (by rw [pow_one]; exact h)
+    omega
+  · refine ⟨2 * ζ ^ 2 + 1, sq_eq_neg_three_of_cube ?_ fun h => ?_⟩
+    · calc (ζ ^ 2) ^ 3 = ζ ^ 6 := by ring
+        _ = 1 := hζ.pow_eq_one
+    · have h' : (6 : ℕ) ∣ 2 := (hζ.pow_eq_one_iff_dvd 2).1 h
+      omega
+
+/-- A field with a primitive fourth root of unity contains a square root of `−1`. -/
+theorem sq_eq_neg_one {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 4) : ∃ x : K, x ^ 2 = -1 := by
+  refine ⟨ζ, ?_⟩
+  have h0 : (ζ ^ 2 - 1) * (ζ ^ 2 + 1) = 0 := by linear_combination hζ.pow_eq_one
+  have h2 : ζ ^ 2 ≠ 1 := fun h => by
+    have h' : (4 : ℕ) ∣ 2 := (hζ.pow_eq_one_iff_dvd 2).1 h
+    omega
+  linear_combination (mul_eq_zero.1 h0).resolve_left (sub_ne_zero.2 h2)
+
+/-- **The quadratic fields with more roots of unity than `±1`.** A field of degree 2 over `ℚ` with a primitive
+`n`-th root of unity, `n > 2`, has `n = 3` or `6` and contains `√−3`, or has `n = 4` and contains `√−1`. -/
+theorem quadratic_roots_of_unity {K : Type*} [Field K] [CharZero K] [FiniteDimensional ℚ K]
+    (hK : Module.finrank ℚ K = 2) {ζ : K} {n : ℕ} (hn : 2 < n) (hζ : IsPrimitiveRoot ζ n) :
+    ((n = 3 ∨ n = 6) ∧ ∃ x : K, x ^ 2 = -3) ∨ (n = 4 ∧ ∃ x : K, x ^ 2 = -1) := by
+  rcases order_of_primitiveRoot hK (by omega) hζ with h | h | h | h | h
+  · omega
+  · omega
+  · exact Or.inl ⟨Or.inl h, sq_eq_neg_three hζ (Or.inl h)⟩
+  · subst h
+    exact Or.inr ⟨rfl, sq_eq_neg_one hζ⟩
+  · exact Or.inl ⟨Or.inr h, sq_eq_neg_three hζ (Or.inr h)⟩
+
+/-! ### The lock test -/
+
+/-- A lock of order `m` is made of rational points over `K` when `K` has a primitive `m`-th root of unity. -/
+def LockRational (K : Type*) [Field K] (m : ℕ) : Prop :=
+  ∃ ζ : K, IsPrimitiveRoot ζ m
+
+/-- A square root `x` of `−3` gives the primitive sixth root of unity `ζ = (1 + x)/2`. -/
+theorem primitiveRoot_six_of_sq {K : Type*} [Field K] [CharZero K] {x ζ : K} (hx : x ^ 2 = -3)
+    (hζ : 2 * ζ = 1 + x) : IsPrimitiveRoot ζ 6 := by
+  have h4 : (4 : K) * (ζ ^ 2 - ζ + 1) = 0 := by linear_combination (2 * ζ - 1 + x) * hζ + hx
+  have h0 : ζ ^ 2 - ζ + 1 = 0 := (mul_eq_zero.1 h4).resolve_left (by norm_num)
+  have h3 : ζ ^ 3 = -1 := by linear_combination (ζ + 1) * h0
+  have h6 : ζ ^ 6 = 1 := by linear_combination (ζ ^ 3 - 1) * h3
+  refine IsPrimitiveRoot.mk_of_lt ζ (by norm_num) h6 fun l hl0 hl6 hl => ?_
+  interval_cases l
+  · have h' : (1 : K) = 0 := by linear_combination h0 - ζ * hl
+    norm_num at h'
+  · have h' : (3 : K) = 0 := by linear_combination (ζ + 2) * h0 - (ζ + 1) * hl
+    norm_num at h'
+  · have h' : (2 : K) = 0 := by linear_combination h3 - hl
+    norm_num at h'
+  · have h' : (3 : K) = 0 := by linear_combination (1 - (ζ - 2) * (ζ ^ 2 + ζ)) * h0 + (ζ - 2) * hl
+    norm_num at h'
+  · have h' : (1 : K) = 0 := by
+      linear_combination (1 - (ζ - 1) * (ζ ^ 3 + ζ ^ 2 - 1)) * h0 + (ζ - 1) * hl
+    norm_num at h'
+
+/-- **The lock test for order 6.** Over a field of characteristic zero a lock of order 6 is made of rational
+points exactly when the field contains a square root of `−3`. -/
+theorem lockRational_six_iff (K : Type*) [Field K] [CharZero K] :
+    LockRational K 6 ↔ ∃ x : K, x ^ 2 = -3 := by
+  constructor
+  · rintro ⟨ζ, hζ⟩
+    exact sq_eq_neg_three hζ (Or.inr rfl)
+  · rintro ⟨x, hx⟩
+    exact ⟨(1 + x) / 2, primitiveRoot_six_of_sq hx (by ring)⟩
+
+/-- **The lock test for order 2.** Over every field of characteristic zero a lock of order 2 is made of rational
+points: the test passes `Sp(n)·U(1) = (Sp(n) × U(1))/Z₂` for every `n`. -/
+theorem lockRational_two (K : Type*) [Field K] [CharZero K] : LockRational K 2 :=
+  ⟨-1, IsPrimitiveRoot.neg_one 0 (by norm_num)⟩
+
+/-- **The lock test over a quadratic field** sees only the order: it passes at most the orders `1, 2, 3, 4, 6`. -/
+theorem lockRational_quadratic {K : Type*} [Field K] [CharZero K] [FiniteDimensional ℚ K]
+    (hK : Module.finrank ℚ K = 2) {m : ℕ} (hm : 0 < m) (h : LockRational K m) :
+    m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 6 := by
+  obtain ⟨ζ, hζ⟩ := h
+  exact order_of_primitiveRoot hK hm hζ
+
+/-! ### The lock -/
+
+/-- **The lock.** On `F^× × SL₂(F) × SL₃(F)`, if `(s³A, s⁻²B)` is the identity then `s⁶ = 1`, `A = s⁻³` and
+`B = s²` (scalar matrices). -/
+theorem lock_kernel {F : Type*} [Field F] {s : F} (hs : s ≠ 0) {A : Matrix (Fin 2) (Fin 2) F}
+    {B : Matrix (Fin 3) (Fin 3) F} (hA : A.det = 1) (h2 : s ^ 3 • A = 1) (h3 : s⁻¹ ^ 2 • B = 1) :
+    s ^ 6 = 1 ∧ A = s⁻¹ ^ 3 • (1 : Matrix (Fin 2) (Fin 2) F) ∧
+      B = s ^ 2 • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  have hA' : A = s⁻¹ ^ 3 • (1 : Matrix (Fin 2) (Fin 2) F) := by
+    rw [← h2, smul_smul, ← mul_pow, inv_mul_cancel₀ hs, one_pow, one_smul]
+  have hB' : B = s ^ 2 • (1 : Matrix (Fin 3) (Fin 3) F) := by
+    rw [← h3, smul_smul, ← mul_pow, mul_inv_cancel₀ hs, one_pow, one_smul]
+  refine ⟨?_, hA', hB'⟩
+  have hdet := hA
+  rw [hA', Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one] at hdet
+  exact inv_eq_one.1 (by rw [← hdet]; ring)
+
+/-- Each `(s, s⁻³, s²)` with `s⁶ = 1` lies in `F^× × SL₂(F) × SL₃(F)` and maps to the identity. -/
+theorem lock_mem_kernel {F : Type*} [Field F] {s : F} (h6 : s ^ 6 = 1) :
+    (s⁻¹ ^ 3 • (1 : Matrix (Fin 2) (Fin 2) F)).det = 1 ∧ (s ^ 2 • (1 : Matrix (Fin 3) (Fin 3) F)).det = 1 ∧
+      s ^ 3 • s⁻¹ ^ 3 • (1 : Matrix (Fin 2) (Fin 2) F) = 1 ∧
+      s⁻¹ ^ 2 • s ^ 2 • (1 : Matrix (Fin 3) (Fin 3) F) = 1 := by
+  have hs : s ≠ 0 := by
+    rintro rfl
+    norm_num at h6
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one,
+      show (s⁻¹ ^ 3) ^ 2 = (s ^ 6)⁻¹ by ring, h6, inv_one]
+  · rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one, show (s ^ 2) ^ 3 = s ^ 6 by ring, h6]
+  · rw [smul_smul, ← mul_pow, mul_inv_cancel₀ hs, one_pow, one_smul]
+  · rw [smul_smul, ← mul_pow, inv_mul_cancel₀ hs, one_pow, one_smul]
+
+/-! ### The lock on the particles -/
+
+/-- The phase by which the lock's generator `(ζ, ζ⁻³, ζ²)` acts on a multiplet with `6Y = y`, weak isospin
+`j₂/2` and triality `t`: `ζ^y` from `U(1)`, `(ζ⁻³)^j₂` from the centre of `SU(2)` (which acts on isospin `j` by
+`(−1)^{2j}`) and `(ζ²)^t` from the centre of `SU(3)`. -/
+def lockPhase {K : Type*} [Field K] (ζ : K) (y j₂ t : ℤ) : K :=
+  ζ ^ y * (ζ ^ (-3 : ℤ)) ^ j₂ * (ζ ^ (2 : ℤ)) ^ t
+
+theorem lockPhase_eq {K : Type*} [Field K] {ζ : K} (hζ : ζ ≠ 0) (y j₂ t : ℤ) :
+    lockPhase ζ y j₂ t = ζ ^ (y - 3 * j₂ + 2 * t) := by
+  rw [lockPhase, ← zpow_mul, ← zpow_mul, ← zpow_add₀ hζ, ← zpow_add₀ hζ]
+  congr 1
+  ring
+
+/-- **The lock on a multiplet.** The lock's generator acts trivially exactly when `6 ∣ 6Y − 3·2j + 2t`. -/
+theorem lockPhase_eq_one_iff {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 6) (y j₂ t : ℤ) :
+    lockPhase ζ y j₂ t = 1 ↔ (6 : ℤ) ∣ y - 3 * j₂ + 2 * t := by
+  rw [lockPhase_eq (hζ.ne_zero (by norm_num))]
+  exact_mod_cast hζ.zpow_eq_one_iff_dvd (y - 3 * j₂ + 2 * t)
+
+/-- **The lock on the particles.** The lock acts trivially on the seven multiplets of the Standard Model, given as
+`(6Y, 2j, t)`: `Q = (1, 1, 1)`, `u^c = (−4, 0, 2)`, `d^c = (2, 0, 2)`, `L = (−3, 1, 0)`, `e^c = (6, 0, 0)`,
+`ν^c = (0, 0, 0)` and the Higgs field `H = (3, 1, 0)`. -/
+theorem sm_lock_trivial {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 6) :
+    lockPhase ζ 1 1 1 = 1 ∧ lockPhase ζ (-4) 0 2 = 1 ∧ lockPhase ζ 2 0 2 = 1 ∧ lockPhase ζ (-3) 1 0 = 1 ∧
+      lockPhase ζ 6 0 0 = 1 ∧ lockPhase ζ 0 0 0 = 1 ∧ lockPhase ζ 3 1 0 = 1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [lockPhase_eq_one_iff hζ] <;> omega
+
+/-! ### Hypercharge from anomalies -/
+
+/-- **Hypercharge from anomalies.** For the left-handed fields `Q, u^c, d^c, L, e^c` of one family, the anomalies
+`SU(3)²U(1)`, `SU(2)²U(1)`, gravitational and `U(1)³` vanish only if `Y_L = −3Y_Q`, `Y_e = 6Y_Q` and
+`{Y_u, Y_d} = {−4Y_Q, 2Y_Q}`, or `Y_Q = 0` and `Y_d = −Y_u`. With `Y_Q = 1/6` these are the Standard Model's. -/
+theorem hypercharge_unique {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0) (h2 : 3 * yQ + yL = 0)
+    (hg : 6 * yQ + 3 * yu + 3 * yd + 2 * yL + ye = 0)
+    (hc : 6 * yQ ^ 3 + 3 * yu ^ 3 + 3 * yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 = 0) :
+    yL = -3 * yQ ∧ ye = 6 * yQ ∧
+      ((yu = -4 * yQ ∧ yd = 2 * yQ) ∨ (yu = 2 * yQ ∧ yd = -4 * yQ) ∨ (yQ = 0 ∧ yd = -yu)) := by
+  have hL : yL = -3 * yQ := by linarith
+  have hd : yd = -2 * yQ - yu := by linarith
+  have he : ye = 6 * yQ := by linarith
+  refine ⟨hL, he, ?_⟩
+  have key : yQ * ((yu + 4 * yQ) * (yu - 2 * yQ)) = 0 := by
+    rw [hL, hd, he] at hc
+    linear_combination (-1 / 18 : ℚ) * hc
+  rcases mul_eq_zero.1 key with h0 | h0
+  · exact Or.inr (Or.inr ⟨h0, by rw [hd, h0]; ring⟩)
+  · rcases mul_eq_zero.1 h0 with h1 | h1
+    · exact Or.inl ⟨by linarith, by linarith⟩
+    · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
+
+/-- The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. -/
+theorem sm_anomaly_free :
+    2 * (1 / 6 : ℚ) + (-2 / 3) + 1 / 3 = 0 ∧ 3 * (1 / 6 : ℚ) + (-1 / 2) = 0 ∧
+      6 * (1 / 6 : ℚ) + 3 * (-2 / 3) + 3 * (1 / 3) + 2 * (-1 / 2) + 1 = 0 ∧
+      6 * (1 / 6 : ℚ) ^ 3 + 3 * (-2 / 3) ^ 3 + 3 * (1 / 3) ^ 3 + 2 * (-1 / 2) ^ 3 + 1 ^ 3 = 0 := by
+  norm_num
+
+/-- **With a right-handed neutrino, no uniqueness.** Adding `ν^c` (charge `y_n`, in the gravitational and cubic
+anomalies), every combination `a·Y + b·(B − L)` solves the four anomaly equations: its charges on
+`Q, u^c, d^c, L, e^c, ν^c` are `a/6 + b/3, −2a/3 − b/3, a/3 − b/3, −a/2 − b, a + b, b`. -/
+theorem hypercharge_not_unique (a b : ℚ) :
+    2 * (a / 6 + b / 3) + (-2 * a / 3 - b / 3) + (a / 3 - b / 3) = 0 ∧
+      3 * (a / 6 + b / 3) + (-a / 2 - b) = 0 ∧
+      6 * (a / 6 + b / 3) + 3 * (-2 * a / 3 - b / 3) + 3 * (a / 3 - b / 3) + 2 * (-a / 2 - b) + (a + b) + b = 0 ∧
+      6 * (a / 6 + b / 3) ^ 3 + 3 * (-2 * a / 3 - b / 3) ^ 3 + 3 * (a / 3 - b / 3) ^ 3 + 2 * (-a / 2 - b) ^ 3 +
+        (a + b) ^ 3 + b ^ 3 = 0 :=
+  ⟨by ring, by ring, by ring, by ring⟩
+
+/-! ### Families -/
+
+/-- **Families.** A symmetry acting alike on `N` families with charges `q, u, d, l, e, n` on
+`Q, u^c, d^c, L, e^c, ν^c` and `h` on the Higgs field respects the four Yukawa couplings exactly when
+`u = −q − h`, `d = −q + h`, `e = −l + h`, `n = −l − h`. -/
+theorem yukawa_charges (q u d l e n h : ℚ) :
+    (q + u + h = 0 ∧ q + d - h = 0 ∧ l + e - h = 0 ∧ l + n + h = 0) ↔
+      (u = -q - h ∧ d = -q + h ∧ e = -l + h ∧ n = -l - h) := by
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **The anomalies of a family symmetry.** With the charges `a, −a − h, −a + h, b, −b + h, −b − h` of
+`yukawa_charges`, the anomaly coefficients `SU(3)²X`, `Y²X`, `YX²`, gravitational and `X³` of `N` families are
+`0`, `−N(3a + b)/2`, `−2hN(3a + b)`, `0` and `−6h²N(3a + b)`; that of `SU(2)²X` is `N(3a + b)`. -/
+theorem family_anomalies (N a b h : ℚ) :
+    N * (2 * a + (-a - h) + (-a + h)) = 0 ∧
+      N * (6 * (1 / 6) ^ 2 * a + 3 * (-2 / 3) ^ 2 * (-a - h) + 3 * (1 / 3) ^ 2 * (-a + h) +
+        2 * (-1 / 2) ^ 2 * b + (-b + h)) = -(N * (3 * a + b)) / 2 ∧
+      N * (6 * (1 / 6) * a ^ 2 + 3 * (-2 / 3) * (-a - h) ^ 2 + 3 * (1 / 3) * (-a + h) ^ 2 +
+        2 * (-1 / 2) * b ^ 2 + (-b + h) ^ 2) = -2 * h * (N * (3 * a + b)) ∧
+      N * (6 * a + 3 * (-a - h) + 3 * (-a + h) + 2 * b + (-b + h) + (-b - h)) = 0 ∧
+      N * (6 * a ^ 3 + 3 * (-a - h) ^ 3 + 3 * (-a + h) ^ 3 + 2 * b ^ 3 + (-b + h) ^ 3 + (-b - h) ^ 3) =
+        -6 * h ^ 2 * (N * (3 * a + b)) :=
+  ⟨by ring, by ring, by ring, by ring, by ring⟩
+
+/-- **Discrete family symmetries.** For integer charges as in `family_anomalies` and `N` families, the six anomaly
+conditions of a `ℤ_n` symmetry modulo `n` (the hypercharge ones in the integer normalisations `36·Y²X` and
+`6·YX²`) hold exactly when `n ∣ N(3a + b)`. -/
+theorem family_anomaly_free_iff (n N a b h : ℤ) :
+    (n ∣ N * (2 * a + (-a - h) + (-a + h)) ∧ n ∣ N * (3 * a + b) ∧
+      n ∣ N * (6 * a + 3 * 16 * (-a - h) + 3 * 4 * (-a + h) + 2 * 9 * b + 36 * (-b + h)) ∧
+      n ∣ N * (6 * a ^ 2 + 3 * (-4) * (-a - h) ^ 2 + 3 * 2 * (-a + h) ^ 2 + 2 * (-3) * b ^ 2 + 6 * (-b + h) ^ 2) ∧
+      n ∣ N * (6 * a + 3 * (-a - h) + 3 * (-a + h) + 2 * b + (-b + h) + (-b - h)) ∧
+      n ∣ N * (6 * a ^ 3 + 3 * (-a - h) ^ 3 + 3 * (-a + h) ^ 3 + 2 * b ^ 3 + (-b + h) ^ 3 + (-b - h) ^ 3)) ↔
+      n ∣ N * (3 * a + b) := by
+  constructor
+  · rintro ⟨-, h2, -⟩
+    exact h2
+  · intro hd
+    have e1 : N * (2 * a + (-a - h) + (-a + h)) = 0 := by ring
+    have e3 : N * (6 * a + 3 * 16 * (-a - h) + 3 * 4 * (-a + h) + 2 * 9 * b + 36 * (-b + h)) =
+        -18 * (N * (3 * a + b)) := by ring
+    have e4 : N * (6 * a ^ 2 + 3 * (-4) * (-a - h) ^ 2 + 3 * 2 * (-a + h) ^ 2 + 2 * (-3) * b ^ 2 +
+        6 * (-b + h) ^ 2) = -12 * h * (N * (3 * a + b)) := by ring
+    have e5 : N * (6 * a + 3 * (-a - h) + 3 * (-a + h) + 2 * b + (-b + h) + (-b - h)) = 0 := by ring
+    have e6 : N * (6 * a ^ 3 + 3 * (-a - h) ^ 3 + 3 * (-a + h) ^ 3 + 2 * b ^ 3 + (-b + h) ^ 3 + (-b - h) ^ 3) =
+        -6 * h ^ 2 * (N * (3 * a + b)) := by ring
+    rw [e1, e3, e4, e5, e6]
+    exact ⟨dvd_zero n, hd, hd.mul_left _, hd.mul_left _, dvd_zero n, hd.mul_left _⟩
+
+/-- **No number of families is singled out.** For every `N ≥ 2` there is a family symmetry, `ℤ_N` acting on the
+lepton doublets (`a = 0`, `b = 1`, `h = 0`), that is anomalous for one family and anomaly-free for `N`. -/
+theorem family_number_free (N : ℤ) (hN : 2 ≤ N) :
+    ∃ n a b h : ℤ, 2 ≤ n ∧ ¬ n ∣ 1 * (3 * a + b) ∧
+      (n ∣ N * (2 * a + (-a - h) + (-a + h)) ∧ n ∣ N * (3 * a + b) ∧
+        n ∣ N * (6 * a + 3 * 16 * (-a - h) + 3 * 4 * (-a + h) + 2 * 9 * b + 36 * (-b + h)) ∧
+        n ∣ N * (6 * a ^ 2 + 3 * (-4) * (-a - h) ^ 2 + 3 * 2 * (-a + h) ^ 2 + 2 * (-3) * b ^ 2 +
+          6 * (-b + h) ^ 2) ∧
+        n ∣ N * (6 * a + 3 * (-a - h) + 3 * (-a + h) + 2 * b + (-b + h) + (-b - h)) ∧
+        n ∣ N * (6 * a ^ 3 + 3 * (-a - h) ^ 3 + 3 * (-a + h) ^ 3 + 2 * b ^ 3 + (-b + h) ^ 3 +
+          (-b - h) ^ 3)) := by
+  refine ⟨N, 0, 1, 0, hN, fun h1 => ?_, (family_anomaly_free_iff N N 0 1 0).2 (dvd_mul_right N _)⟩
+  rw [show (1 : ℤ) * (3 * 0 + 1) = 1 by norm_num] at h1
+  have := Int.le_of_dvd one_pos h1
+  omega
+
+end SMAnchor

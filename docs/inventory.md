@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2746 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2764 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 319 | 1458 |
+| `lib/core` | 320 | 1476 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1802,6 +1802,27 @@ note of `formalisations/` that names it, if one does.
 - `HermForms.exists_coeff_twist_mem_nablaN`: `∇_N` has bounded denominators ([note](../formalisations/alpoge-rh.md))
 - `HermForms.rows_span`: The integral rows span the row space ([note](../formalisations/alpoge-rh.md))
 - `HermForms.rows_fg`: The integral rows lie in a finitely generated `O_L`-module ([note](../formalisations/alpoge-rh.md))
+
+#### `SMAnchor`: The Standard Model's gauge group: what arithmetic fixes, and what it leaves open
+
+- `SMAnchor.totient_le_two_iff`: Rotation orders ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.units_card_le_two_iff`: Automorphisms of a cyclic group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.order_of_primitiveRoot`: Roots of unity in a quadratic field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.quadratic_roots_of_unity`: The quadratic fields with more roots of unity than `±1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lockRational_six_iff`: The lock test for order 6 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lockRational_two`: The lock test for order 2 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lockRational_quadratic`: The lock test over a quadratic field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_kernel`: The lock ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_mem_kernel`: Each `(s, s⁻³, s²)` with `s⁶ = 1` lies in `F^× × SL₂(F) × SL₃(F)` and maps to the identity. ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lockPhase_eq_one_iff`: The lock on a multiplet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.sm_lock_trivial`: The lock on the particles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hypercharge_unique`: Hypercharge from anomalies ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.sm_anomaly_free`: The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hypercharge_not_unique`: With a right-handed neutrino, no uniqueness ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_anomalies`: The anomalies of a family symmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_anomaly_free_iff`: Discrete family symmetries ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_number_free`: No number of families is singled out ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

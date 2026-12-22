@@ -619,6 +619,7 @@ import RHHarvest
 import BallWindowBridge
 import BallBalance
 import RHJoinsBall
+import SMAnchor
 #print axioms Landau.zeroFree_of_growth
 #print axioms Landau.logDerivBnd_of_growth
 #print axioms Landau.rung3_of_growth
@@ -3280,6 +3281,26 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms HalfPlaneGRH.RHandGRH.divisor_isBigO
 #print axioms HalfPlaneGRH.RHandGRH.squarefree_isBigO
 #print axioms HalfPlaneGRH.RHandGRH.corollaries
+
+/- The Standard Model's gauge group: what arithmetic fixes, and what it leaves open (formalisations/sm-anchor.md). -/
+#print axioms SMAnchor.totient_le_two_iff
+#print axioms SMAnchor.units_card_le_two_iff
+#print axioms SMAnchor.order_of_primitiveRoot
+#print axioms SMAnchor.quadratic_roots_of_unity
+#print axioms SMAnchor.lockRational_six_iff
+#print axioms SMAnchor.lockRational_two
+#print axioms SMAnchor.lockRational_quadratic
+#print axioms SMAnchor.lock_kernel
+#print axioms SMAnchor.lock_mem_kernel
+#print axioms SMAnchor.lockPhase_eq_one_iff
+#print axioms SMAnchor.sm_lock_trivial
+#print axioms SMAnchor.hypercharge_unique
+#print axioms SMAnchor.sm_anomaly_free
+#print axioms SMAnchor.hypercharge_not_unique
+#print axioms SMAnchor.yukawa_charges
+#print axioms SMAnchor.family_anomalies
+#print axioms SMAnchor.family_anomaly_free_iff
+#print axioms SMAnchor.family_number_free
 
 /-! ### What `cglDensity` uses
 

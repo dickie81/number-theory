@@ -1,0 +1,123 @@
+# The Standard Model's gauge group: what arithmetic fixes, and what it leaves open
+
+**Lean:** `SMAnchor.lock_kernel`, `SMAnchor.sm_lock_trivial`, `SMAnchor.lockRational_six_iff`,
+`SMAnchor.hypercharge_unique`, `SMAnchor.family_number_free` and the others listed below (`lib/core/SMAnchor.lean`):
+
+```lean
+theorem totient_le_two_iff {n : ℕ} (hn : 0 < n) :
+    n.totient ≤ 2 ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6
+
+theorem lockRational_six_iff (K : Type*) [Field K] [CharZero K] :
+    LockRational K 6 ↔ ∃ x : K, x ^ 2 = -3
+
+theorem lock_kernel {F : Type*} [Field F] {s : F} (hs : s ≠ 0) {A : Matrix (Fin 2) (Fin 2) F}
+    {B : Matrix (Fin 3) (Fin 3) F} (hA : A.det = 1) (h2 : s ^ 3 • A = 1) (h3 : s⁻¹ ^ 2 • B = 1) :
+    s ^ 6 = 1 ∧ A = s⁻¹ ^ 3 • (1 : Matrix (Fin 2) (Fin 2) F) ∧
+      B = s ^ 2 • (1 : Matrix (Fin 3) (Fin 3) F)
+
+theorem hypercharge_unique {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0) (h2 : 3 * yQ + yL = 0)
+    (hg : 6 * yQ + 3 * yu + 3 * yd + 2 * yL + ye = 0)
+    (hc : 6 * yQ ^ 3 + 3 * yu ^ 3 + 3 * yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 = 0) :
+    yL = -3 * yQ ∧ ye = 6 * yQ ∧
+      ((yu = -4 * yQ ∧ yd = 2 * yQ) ∨ (yu = 2 * yQ ∧ yd = -4 * yQ) ∨ (yQ = 0 ∧ yd = -yu))
+
+theorem family_number_free (N : ℤ) (hN : 2 ≤ N) :
+    ∃ n a b h : ℤ, 2 ≤ n ∧ ¬ n ∣ 1 * (3 * a + b) ∧ (the six anomaly conditions of `ℤ_n` for `N` families)
+```
+
+with `LockRational K m` the statement that `K` has a primitive `m`-th root of unity (a lock of order `m`, a central
+subgroup `μ_m`, is then made of `K`-points).
+
+In words. The gauge group of the Standard Model is `S(U(2) × U(3)) = (U(1) × SU(2) × SU(3))/Z₆`, and the subgroup
+divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every known particle. The module proves:
+
+- **The lock** (`SMAnchor.lock_kernel`, `SMAnchor.lock_mem_kernel`): over any field, the kernel of
+  `(s, A, B) ↦ (s³A, s⁻²B)` on `F^× × SL₂(F) × SL₃(F)` is `{(s, s⁻³, s²) : s⁶ = 1}`, scalar matrices.
+- **The lock on the particles** (`SMAnchor.lockPhase_eq_one_iff`, `SMAnchor.sm_lock_trivial`): the lock's generator
+  acts on a multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of
+  unity, so trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for `Q, u^c, d^c, L, e^c, ν^c` and the Higgs field.
+- **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
+  `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
+- **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
+  `SMAnchor.lockRational_quadratic`): a field of degree 2 over `ℚ` has a primitive `n`-th root of unity only for
+  `n = 1, 2, 3, 4, 6`; for `n = 3, 6` it contains `√−3`, for `n = 4` it contains `√−1`.
+- **The lock test** (`SMAnchor.lockRational_six_iff`, `SMAnchor.lockRational_two`): in characteristic zero a lock of
+  order 6 is made of rational points exactly when the field contains `√−3`, that is, over a quadratic field, exactly
+  for `ℚ(√−3)`; a lock of order 2, as for `Sp(n)·U(1)`, always is.
+- **Hypercharge from anomalies** (`SMAnchor.hypercharge_unique`, `SMAnchor.sm_anomaly_free`): for the fields
+  `Q, u^c, d^c, L, e^c` of one family, the anomalies `SU(3)²U(1)`, `SU(2)²U(1)`, gravitational and `U(1)³` vanish
+  only for the Standard Model's hypercharges up to scale (and the exchange `u^c ↔ d^c`), or for the vector-like
+  `Y_Q = 0`. With a right-handed neutrino (`SMAnchor.hypercharge_not_unique`) every `aY + b(B − L)` solves them.
+- **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
+  `SMAnchor.family_number_free`): a symmetry acting alike on `N` families and respecting the four Yukawa couplings has
+  charges `a, −a − h, −a + h, b, −b + h, −b − h`; every anomaly coefficient is `N(3a + b)` times a fixed polynomial in
+  `h`, so a `ℤ_n` symmetry is anomaly-free exactly when `n ∣ N(3a + b)`; and every `N ≥ 2` is the number of families
+  that some such `ℤ_N` needs.
+
+The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
+only (`lib/check/CheckAll.lean`).
+
+## What the results say, and what they do not
+
+The question behind them: does number theory single out the Standard Model's gauge group? The results give the group
+an arithmetic home and show where that home stops.
+
+- **A home.** The lock is the group of units `{±1, ±ω, ±ω²}` of `ℤ[ω]`, `ω = e^{2πi/3}`: over `ℚ(√−3)` and no other
+  quadratic field the lock of order 6 is made of rational points (`SMAnchor.lockRational_six_iff`,
+  `SMAnchor.quadratic_roots_of_unity`), and the group's centre is then made of the units of `ℤ[ω]`.
+- **Not a selection.** The lock test sees only the order of the lock and the field: a lock of order 2 passes over
+  every field (`SMAnchor.lockRational_two`), so `U(2) = (U(1) × SU(2))/Z₂`, `Sp(n)·U(1)` and many other groups pass
+  it as well. Among compact groups with one `U(1)` factor, the test does not prefer `S(U(2) × U(3))`.
+- **Hypercharges need the particle content.** Anomaly cancellation fixes the hypercharges only once the content is
+  chosen: without a right-handed neutrino it does (`SMAnchor.hypercharge_unique`), with one it leaves a free
+  parameter (`SMAnchor.hypercharge_not_unique`).
+- **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is singled out by some
+  `ℤ_N` (`SMAnchor.family_number_free`), so anomalies alone single out no number of families.
+
+The statement that *no natural* arithmetic condition singles out the Standard Model is not proved, and is not a
+mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
+itself. What is proved is relative, as listed.
+
+## Source
+
+- The global form `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and the groups allowed by the particles' charges:
+  I. Agricola, *Covering groups of the gauge group for the standard elementary particle model*, arXiv
+  hep-th/9801011 (1998), which finds them by congruences of quantum numbers and singles out one by experiment; D. Tong, *Line
+  operators in the Standard Model*, arXiv 1705.01853 (2017).
+- Hypercharge from anomaly cancellation in one family: C. Q. Geng and R. E. Marshak, Phys. Rev. D 39 (1989), 693;
+  J. A. Minahan, P. Ramond and R. C. Warner, Phys. Rev. D 41 (1990), 715; N. Lohitsiri and D. Tong, *Hypercharge
+  quantisation and Fermat's last theorem*, SciPost Phys. 8 (2020), 009, where the equations become `x³ + y³ = z³`.
+- Roots of unity in quadratic fields, and `φ(n) ≤ 2`: textbook (the crystallographic restriction).
+
+No paper here uses these results; they are formalised for their own sake.
+
+## How the Lean statement differs
+
+- **Algebra, not Lie groups.** The lock is computed in `F^× × SL₂(F) × SL₃(F)` over a field, with scalar matrices;
+  the compact groups are not used. That central elements act on an irreducible representation by a scalar, and the
+  centres of `SU(2)` and `SU(3)`, are taken as known: the multiplets enter as `(6Y, 2j, t)`
+  (`SMAnchor.lockPhase`).
+- **The lock test** is stated as the existence of a primitive root of unity in the field, the condition for `μ_m` to
+  be made of `K`-points; the compact `ℚ`-forms of the groups are not constructed.
+- **Anomalies as polynomials.** The anomaly equations are written out, with each field's multiplicity (colours times
+  weak components); the family conditions modulo `n` use the integer normalisations `36·Y²X` and `6·YX²`. The
+  non-abelian discrete anomalies, and mixed ones with gravity beyond the linear one, are not considered.
+
+## How it was done
+
+- **Rotation orders.** A divisor `d` of `n` has `φ(d) ∣ φ(n)` (Mathlib's `Nat.totient_dvd_of_dvd`). So a prime
+  factor `p` has `p − 1 ≤ 2`, and `n = 2^a·3^b`; `φ(8) = 4`, `φ(9) = 6` and `φ(12) = 4` leave `a ≤ 2`, `b ≤ 1`,
+  `(a, b) ≠ (2, 1)`.
+- **Quadratic fields.** The minimal polynomial of a primitive `n`-th root of unity over `ℚ` is the cyclotomic
+  polynomial (Mathlib's `Polynomial.cyclotomic_eq_minpoly_rat`), of degree `φ(n)`, at most the degree of the field.
+  For `ω³ = 1 ≠ ω`, `(2ω + 1)² = −3`; conversely `ζ = (1 + √−3)/2` has `ζ² − ζ + 1 = 0`, and the powers `ζ^l`,
+  `l = 1, …, 5`, are not `1`, each by an explicit combination with that relation.
+- **The lock.** `s³A = 1` gives `A = s⁻³`, and `det A = 1` gives `s⁻⁶ = 1` (Mathlib's `Matrix.det_smul`).
+- **Anomalies.** With `Y_L = −3Y_Q`, `Y_d = −2Y_Q − Y_u` and `Y_e = 6Y_Q` from the linear equations, the cubic is
+  `−18·Y_Q(Y_u + 4Y_Q)(Y_u − 2Y_Q)`; the rest is `ring`.
+
+## What is not here
+
+The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
+the Standard Model's fields; the smallest anomaly-free chiral content (15 fields per family); the gauge couplings,
+masses and mixing angles, on which these results say nothing.
