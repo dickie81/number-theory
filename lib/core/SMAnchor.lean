@@ -30,6 +30,13 @@ answer.
   hypercharges the gravitational anomaly is not needed (`hypercharge_unique_rat`, `grav_of_gauge_rat`): the cubic is
   then Fermat's `v³ + w³ = 1`, and Fermat's last theorem for cubes, proved in `ℤ[ω]`, decides it; over `ℝ` it is
   needed (`gauge_not_grav_real`).
+* **The smallest consistent matter** (`weyl_ge_fourteen`, `weyl_ge_fifteen`, `exotic_fourteen`,
+  `smFamily_consistent`): among contents made of colour singlets and triplets and weak singlets and doublets, an
+  anomaly-free one with no gauge-invariant mass term, on which `SU(3)`, `SU(2)` and `U(1)` all act, has at least
+  fourteen Weyl fermions, and the only one with fourteen has `Y = 0` on its `(3,2)` and `(1,2)`. If a part of the lock
+  (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only one with fifteen is one family of the
+  Standard Model. The lock does the work of the older assumption "no fermion has `Y = 0`"; the minimality is still an
+  input, and it gives one family, not three.
 * **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
   on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
@@ -479,6 +486,297 @@ theorem gauge_not_grav_real : ∃ ye : ℝ,
   have h6 : (54 : ℝ) ^ ((1 : ℝ) / 3) = 6 := by linarith
   rw [h6] at h
   norm_num at h
+
+/-! ### The smallest consistent matter -/
+
+/-- A fermion content made of colour singlets and triplets and weak singlets and doublets: for each of the six kinds
+`(1,1), (1,2), (3,1), (3̄,1), (3,2), (3̄,2)` of `SU(3) × SU(2)` multiplet, the list of the values `6Y` of its
+left-handed Weyl multiplets. -/
+structure Content where
+  /-- the `(1,1)` multiplets -/
+  s : List ℤ
+  /-- the `(1,2)` multiplets -/
+  d : List ℤ
+  /-- the `(3,1)` multiplets -/
+  t : List ℤ
+  /-- the `(3̄,1)` multiplets -/
+  tb : List ℤ
+  /-- the `(3,2)` multiplets -/
+  q : List ℤ
+  /-- the `(3̄,2)` multiplets -/
+  qb : List ℤ
+
+namespace Content
+
+/-- The number of Weyl fermions. -/
+def weyl (c : Content) : ℕ :=
+  c.s.length + 2 * c.d.length + 3 * c.t.length + 3 * c.tb.length + 6 * c.q.length + 6 * c.qb.length
+
+/-- The anomalies cancel: `SU(3)³`; Witten's `SU(2)` anomaly (an even number of doublets); `SU(3)²U(1)` and
+`SU(2)²U(1)` (each doubled); gravity`²U(1)`; and `U(1)³`. -/
+def AnomalyFree (c : Content) : Prop :=
+  (c.t.length : ℤ) - c.tb.length + 2 * c.q.length - 2 * c.qb.length = 0 ∧
+    (c.d.length + 3 * c.q.length + 3 * c.qb.length) % 2 = 0 ∧
+    c.t.sum + c.tb.sum + 2 * c.q.sum + 2 * c.qb.sum = 0 ∧
+    c.d.sum + 3 * c.q.sum + 3 * c.qb.sum = 0 ∧
+    c.s.sum + 2 * c.d.sum + 3 * c.t.sum + 3 * c.tb.sum + 6 * c.q.sum + 6 * c.qb.sum = 0 ∧
+    (c.s.map (· ^ 3)).sum + 2 * (c.d.map (· ^ 3)).sum + 3 * (c.t.map (· ^ 3)).sum +
+      3 * (c.tb.map (· ^ 3)).sum + 6 * (c.q.map (· ^ 3)).sum + 6 * (c.qb.map (· ^ 3)).sum = 0
+
+/-- No gauge-invariant mass term: no singlet with `Y = 0` (it is real), no two singlets and no two doublets with
+opposite `Y`, and no triplet and antitriplet of the same weak kind with opposite `Y`. One doublet with `Y = 0` has
+none: the doublet is pseudoreal. -/
+def Chiral (c : Content) : Prop :=
+  (∀ x ∈ c.s, x ≠ 0) ∧ c.s.Pairwise (fun x y => x + y ≠ 0) ∧ c.d.Pairwise (fun x y => x + y ≠ 0) ∧
+    (∀ x ∈ c.t, ∀ y ∈ c.tb, x + y ≠ 0) ∧ ∀ x ∈ c.q, ∀ y ∈ c.qb, x + y ≠ 0
+
+/-- `SU(3)`, `SU(2)` and `U(1)` all act. -/
+def Nontrivial (c : Content) : Prop :=
+  0 < c.t.length + c.tb.length + c.q.length + c.qb.length ∧ 0 < c.d.length + c.q.length + c.qb.length ∧
+    ∃ x ∈ c.s ++ c.d ++ c.t ++ c.tb ++ c.q ++ c.qb, x ≠ 0
+
+/-- The content is a representation of `(U(1) × SU(2) × SU(3))/Z_m`, `m = 2, 3, 6`: the part of order `m` of the
+lock acts trivially, `6Y ≡ 3·(2j) − 2·(triality) (mod m)` (compare `sm_lock_trivial`). -/
+def Lock (c : Content) (m : ℤ) : Prop :=
+  (∀ x ∈ c.s, x % m = 0) ∧ (∀ x ∈ c.d, x % m = 3 % m) ∧ (∀ x ∈ c.t, x % m = -2 % m) ∧
+    (∀ x ∈ c.tb, x % m = -4 % m) ∧ (∀ x ∈ c.q, x % m = 1 % m) ∧ ∀ x ∈ c.qb, x % m = -1 % m
+
+end Content
+
+/-- One family of the Standard Model, `e^c + L + u^c + d^c + Q`, in units of `Y/6`. -/
+def smFamily : Content := ⟨[6], [-3], [], [-4, 2], [1], []⟩
+
+/-- The fourteen-fermion content `(3,2)₀ + (3̄,1)₁ + (3̄,1)₋₁ + (1,2)₀`. -/
+def exotic : Content := ⟨[], [0], [], [1, -1], [0], []⟩
+
+/-- One family of the Standard Model is consistent and chiral, with fifteen Weyl fermions, and the lock acts
+trivially on it. -/
+theorem smFamily_consistent : smFamily.AnomalyFree ∧ smFamily.Chiral ∧ smFamily.Nontrivial ∧
+    smFamily.weyl = 15 ∧ smFamily.Lock 6 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold Content.AnomalyFree smFamily
+    decide
+  · unfold Content.Chiral smFamily
+    decide
+  · unfold Content.Nontrivial smFamily
+    decide
+  · unfold Content.weyl smFamily
+    decide
+  · unfold Content.Lock smFamily
+    decide
+
+/-- `exotic` is consistent and chiral, with fourteen Weyl fermions; no part of the lock acts trivially on it, since
+its `(3,2)` has `Y = 0`. -/
+theorem exotic_fourteen : exotic.AnomalyFree ∧ exotic.Chiral ∧ exotic.Nontrivial ∧ exotic.weyl = 14 ∧
+    ∀ m : ℤ, m = 2 ∨ m = 3 ∨ m = 6 → ¬ exotic.Lock m := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold Content.AnomalyFree exotic
+    decide
+  · unfold Content.Chiral exotic
+    decide
+  · unfold Content.Nontrivial exotic
+    decide
+  · unfold Content.weyl exotic
+    decide
+  · rintro m hm ⟨-, -, -, -, hq, -⟩
+    have h := hq 0 (by simp [exotic])
+    rcases hm with rfl | rfl | rfl <;> omega
+
+private theorem eq_nil_of_length {l : List ℤ} (h : l.length = 0) : l = [] := by
+  cases l with
+  | nil => rfl
+  | cons _ _ => simp at h
+
+private theorem eq_single_of_length {l : List ℤ} (h : l.length = 1) : ∃ a, l = [a] := by
+  rcases l with _ | ⟨a, _ | ⟨_, _⟩⟩
+  · simp at h
+  · exact ⟨a, rfl⟩
+  · simp at h <;> omega
+
+private theorem eq_pair_of_length {l : List ℤ} (h : l.length = 2) : ∃ a b, l = [a, b] := by
+  rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨_, _⟩⟩⟩
+  · simp at h
+  · simp at h
+  · exact ⟨a, b, rfl⟩
+  · simp at h <;> omega
+
+/-- The shapes of a consistent chiral content with at most fifteen Weyl fermions: one `(3,2)`, two `(3̄,1)`, one
+`(1,2)` and at most one singlet, or the colour mirror of that. -/
+private theorem shape {c : Content} (ha : c.AnomalyFree) (hc : c.Chiral) (hn : c.Nontrivial)
+    (hw : c.weyl ≤ 15) :
+    (c.t = [] ∧ c.qb = [] ∧ c.q.length = 1 ∧ c.tb.length = 2 ∧ c.d.length = 1 ∧ c.s.length ≤ 1) ∨
+      (c.tb = [] ∧ c.q = [] ∧ c.qb.length = 1 ∧ c.t.length = 2 ∧ c.d.length = 1 ∧ c.s.length ≤ 1) := by
+  obtain ⟨h33, hW, h1, -, -, -⟩ := ha
+  obtain ⟨-, -, -, htt, hqq⟩ := hc
+  obtain ⟨n3, n2, -⟩ := hn
+  unfold Content.weyl at hw
+  have hcases : (c.q.length = 0 ∧ c.qb.length = 0 ∧ c.t.length = 1 ∧ c.tb.length = 1) ∨
+      (c.q.length = 1 ∧ c.qb.length = 1 ∧ c.t.length = 0 ∧ c.tb.length = 0) ∨
+      (c.t.length = 0 ∧ c.qb.length = 0 ∧ c.q.length = 1 ∧ c.tb.length = 2 ∧ c.d.length = 1 ∧
+        c.s.length ≤ 1) ∨
+      (c.tb.length = 0 ∧ c.q.length = 0 ∧ c.qb.length = 1 ∧ c.t.length = 2 ∧ c.d.length = 1 ∧
+        c.s.length ≤ 1) := by
+    omega
+  rcases hcases with ⟨hq, hqb, ht, htb⟩ | ⟨hq, hqb, ht, htb⟩ | ⟨ht, hqb, hq, htb, hd, hs⟩ |
+      ⟨htb, hq, hqb, ht, hd, hs⟩
+  · obtain ⟨x, hx⟩ := eq_single_of_length ht
+    obtain ⟨y, hy⟩ := eq_single_of_length htb
+    rw [eq_nil_of_length hq, eq_nil_of_length hqb, hx, hy] at h1
+    rw [hx, hy] at htt
+    have h : x + y = 0 := by
+      simp at h1
+      linarith
+    exact absurd h (htt x (by simp) y (by simp))
+  · obtain ⟨x, hx⟩ := eq_single_of_length hq
+    obtain ⟨y, hy⟩ := eq_single_of_length hqb
+    rw [eq_nil_of_length ht, eq_nil_of_length htb, hx, hy] at h1
+    rw [hx, hy] at hqq
+    have h : x + y = 0 := by
+      simp at h1
+      linarith
+    exact absurd h (hqq x (by simp) y (by simp))
+  · exact Or.inl ⟨eq_nil_of_length ht, eq_nil_of_length hqb, hq, htb, hd, hs⟩
+  · exact Or.inr ⟨eq_nil_of_length htb, eq_nil_of_length hq, hqb, ht, hd, hs⟩
+
+/-- The equations of the shape `(3,2)_x + (3̄,1)_y + (3̄,1)_z + (1,2)_w`, plus at most one singlet (the colour
+mirror has the same equations). -/
+private theorem shape_solve {x y z w : ℤ} {s : List ℤ} (hs : s.length ≤ 1) (hs0 : ∀ e ∈ s, e ≠ 0)
+    (h1 : y + z + 2 * x = 0) (h2 : w + 3 * x = 0) (hg : s.sum + 2 * w + 3 * y + 3 * z + 6 * x = 0)
+    (hc : (s.map (· ^ 3)).sum + 2 * w ^ 3 + 3 * y ^ 3 + 3 * z ^ 3 + 6 * x ^ 3 = 0) :
+    (s = [] ∧ x = 0 ∧ w = 0 ∧ z = -y) ∨
+      (s = [6 * x] ∧ x ≠ 0 ∧ w = -3 * x ∧ ((y = -4 * x ∧ z = 2 * x) ∨ (y = 2 * x ∧ z = -4 * x))) := by
+  rcases s with _ | ⟨e, _ | ⟨_, _⟩⟩
+  · simp only [List.sum_nil, zero_add] at hg
+    exact Or.inl ⟨rfl, by linarith, by linarith, by linarith⟩
+  · simp only [List.sum_cons, List.sum_nil, add_zero, List.map_cons, List.map_nil] at hg hc
+    have he0 : e ≠ 0 := hs0 e (by simp)
+    have he : e = 6 * x := by linarith
+    have hw : w = -3 * x := by linarith
+    have hz : z = -2 * x - y := by linarith
+    subst he hw hz
+    have key : -18 * (x * ((y + 4 * x) * (y - 2 * x))) = 0 := by linear_combination hc
+    have hx : x ≠ 0 := by
+      rintro rfl
+      exact he0 (by ring)
+    refine Or.inr ⟨rfl, hx, rfl, ?_⟩
+    rcases mul_eq_zero.1 key with h | h
+    · norm_num at h
+    rcases mul_eq_zero.1 h with h | h
+    · exact absurd h hx
+    rcases mul_eq_zero.1 h with h | h
+    · left
+      constructor <;> linarith
+    · right
+      constructor <;> linarith
+  · simp at hs <;> omega
+
+/-- **Fourteen without a lock.** A consistent chiral content (anomaly-free, with no gauge-invariant mass term, and on
+which `SU(3)`, `SU(2)` and `U(1)` all act) made of colour singlets and triplets and weak singlets and doublets has at
+least fourteen Weyl fermions; with fourteen it is `(3,2)₀ + (3̄,1)_y + (3̄,1)_{−y} + (1,2)₀`, as `exotic`, or its
+colour mirror. -/
+theorem weyl_ge_fourteen {c : Content} (ha : c.AnomalyFree) (hc : c.Chiral) (hn : c.Nontrivial) :
+    14 ≤ c.weyl ∧ (c.weyl = 14 → c.s = [] ∧ c.d = [0] ∧ ∃ y : ℤ, y ≠ 0 ∧
+      ((c.t = [] ∧ c.qb = [] ∧ c.q = [0] ∧ c.tb = [y, -y]) ∨
+        (c.tb = [] ∧ c.q = [] ∧ c.qb = [0] ∧ c.t = [y, -y]))) := by
+  by_cases hw : c.weyl ≤ 15
+  swap
+  · exact ⟨by omega, fun _ => by omega⟩
+  have hs0 : ∀ e ∈ c.s, e ≠ 0 := hc.1
+  have hsh := shape ha hc hn hw
+  obtain ⟨-, -, v, hv, hv0⟩ := hn
+  rcases hsh with ⟨ht, hqb, hq, htb, hd, hs⟩ | ⟨htb, hq, hqb, ht, hd, hs⟩
+  · obtain ⟨x, hx⟩ := eq_single_of_length hq
+    obtain ⟨y, z, hyz⟩ := eq_pair_of_length htb
+    obtain ⟨w, hwd⟩ := eq_single_of_length hd
+    obtain ⟨-, -, h1, h2, hg, hcub⟩ := ha
+    rw [ht, hyz, hx, hqb] at h1
+    rw [hwd, hx, hqb] at h2
+    rw [hwd, ht, hyz, hx, hqb] at hg hcub
+    simp only [List.sum_cons, List.sum_nil, List.map_cons, List.map_nil] at h1 h2 hg hcub
+    rcases shape_solve (x := x) (y := y) (z := z) (w := w) hs hs0 (by linarith) (by linarith) (by linarith)
+        (by linear_combination hcub) with
+      ⟨hs', rfl, rfl, rfl⟩ | ⟨hs', -, -, -⟩
+    · have hy : y ≠ 0 := by
+        rintro rfl
+        rw [hs', hwd, ht, hyz, hx, hqb] at hv
+        simp at hv
+        omega
+      have h14 : c.weyl = 14 := by simp [Content.weyl, hs', hwd, ht, hyz, hx, hqb]
+      exact ⟨by omega, fun _ => ⟨hs', hwd, y, hy, Or.inl ⟨ht, hqb, hx, hyz⟩⟩⟩
+    · have h15 : c.weyl = 15 := by simp [Content.weyl, hs', hwd, ht, hyz, hx, hqb]
+      exact ⟨by omega, fun _ => by omega⟩
+  · obtain ⟨x, hx⟩ := eq_single_of_length hqb
+    obtain ⟨y, z, hyz⟩ := eq_pair_of_length ht
+    obtain ⟨w, hwd⟩ := eq_single_of_length hd
+    obtain ⟨-, -, h1, h2, hg, hcub⟩ := ha
+    rw [hyz, htb, hq, hx] at h1
+    rw [hwd, hq, hx] at h2
+    rw [hwd, hyz, htb, hq, hx] at hg hcub
+    simp only [List.sum_cons, List.sum_nil, List.map_cons, List.map_nil] at h1 h2 hg hcub
+    rcases shape_solve (x := x) (y := y) (z := z) (w := w) hs hs0 (by linarith) (by linarith) (by linarith)
+        (by linear_combination hcub) with
+      ⟨hs', rfl, rfl, rfl⟩ | ⟨hs', -, -, -⟩
+    · have hy : y ≠ 0 := by
+        rintro rfl
+        rw [hs', hwd, hyz, htb, hq, hx] at hv
+        simp at hv
+        omega
+      have h14 : c.weyl = 14 := by simp [Content.weyl, hs', hwd, hyz, htb, hq, hx]
+      exact ⟨by omega, fun _ => ⟨hs', hwd, y, hy, Or.inr ⟨htb, hq, hx, hyz⟩⟩⟩
+    · have h15 : c.weyl = 15 := by simp [Content.weyl, hs', hwd, hyz, htb, hq, hx]
+      exact ⟨by omega, fun _ => by omega⟩
+
+/-- **Fifteen with a lock: one family.** If the content is moreover a representation of
+`(U(1) × SU(2) × SU(3))/Z_m` for `m = 2, 3` or `6` (`m = 6`: the Standard Model's group), it has at least fifteen
+Weyl fermions, and with fifteen it is one family of the Standard Model, `Q = (3,2)_x`, `{u^c, d^c} =
+{(3̄,1)_{−4x}, (3̄,1)_{2x}}`, `L = (1,2)_{−3x}`, `e^c = (1,1)_{6x}`, or its colour mirror. -/
+theorem weyl_ge_fifteen {c : Content} {m : ℤ} (hm : m = 2 ∨ m = 3 ∨ m = 6) (ha : c.AnomalyFree)
+    (hc : c.Chiral) (hn : c.Nontrivial) (hl : c.Lock m) :
+    15 ≤ c.weyl ∧ (c.weyl = 15 → ∃ x : ℤ, x ≠ 0 ∧ c.d = [-3 * x] ∧ c.s = [6 * x] ∧
+      ((c.t = [] ∧ c.qb = [] ∧ c.q = [x] ∧ (c.tb = [-4 * x, 2 * x] ∨ c.tb = [2 * x, -4 * x])) ∨
+        (c.tb = [] ∧ c.q = [] ∧ c.qb = [x] ∧ (c.t = [-4 * x, 2 * x] ∨ c.t = [2 * x, -4 * x])))) := by
+  by_cases hw : c.weyl ≤ 15
+  swap
+  · exact ⟨by omega, fun _ => by omega⟩
+  have hs0 : ∀ e ∈ c.s, e ≠ 0 := hc.1
+  obtain ⟨-, -, -, -, hlq, hlqb⟩ := hl
+  rcases shape ha hc hn hw with ⟨ht, hqb, hq, htb, hd, hs⟩ | ⟨htb, hq, hqb, ht, hd, hs⟩
+  · obtain ⟨x, hx⟩ := eq_single_of_length hq
+    obtain ⟨y, z, hyz⟩ := eq_pair_of_length htb
+    obtain ⟨w, hwd⟩ := eq_single_of_length hd
+    obtain ⟨-, -, h1, h2, hg, hcub⟩ := ha
+    rw [ht, hyz, hx, hqb] at h1
+    rw [hwd, hx, hqb] at h2
+    rw [hwd, ht, hyz, hx, hqb] at hg hcub
+    simp only [List.sum_cons, List.sum_nil, List.map_cons, List.map_nil] at h1 h2 hg hcub
+    rcases shape_solve (x := x) (y := y) (z := z) (w := w) hs hs0 (by linarith) (by linarith) (by linarith)
+        (by linear_combination hcub) with
+      ⟨-, rfl, -, -⟩ | ⟨hs', hx0, rfl, hyz'⟩
+    · have h := hlq 0 (by simp [hx])
+      rcases hm with rfl | rfl | rfl <;> omega
+    · have h15 : c.weyl = 15 := by simp [Content.weyl, hs', hwd, ht, hyz, hx, hqb]
+      refine ⟨by omega, fun _ => ⟨x, hx0, hwd, hs', Or.inl ⟨ht, hqb, hx, ?_⟩⟩⟩
+      rcases hyz' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact Or.inl hyz
+      · exact Or.inr hyz
+  · obtain ⟨x, hx⟩ := eq_single_of_length hqb
+    obtain ⟨y, z, hyz⟩ := eq_pair_of_length ht
+    obtain ⟨w, hwd⟩ := eq_single_of_length hd
+    obtain ⟨-, -, h1, h2, hg, hcub⟩ := ha
+    rw [hyz, htb, hq, hx] at h1
+    rw [hwd, hq, hx] at h2
+    rw [hwd, hyz, htb, hq, hx] at hg hcub
+    simp only [List.sum_cons, List.sum_nil, List.map_cons, List.map_nil] at h1 h2 hg hcub
+    rcases shape_solve (x := x) (y := y) (z := z) (w := w) hs hs0 (by linarith) (by linarith) (by linarith)
+        (by linear_combination hcub) with
+      ⟨-, rfl, -, -⟩ | ⟨hs', hx0, rfl, hyz'⟩
+    · have h := hlqb 0 (by simp [hx])
+      rcases hm with rfl | rfl | rfl <;> omega
+    · have h15 : c.weyl = 15 := by simp [Content.weyl, hs', hwd, hyz, htb, hq, hx]
+      refine ⟨by omega, fun _ => ⟨x, hx0, hwd, hs', Or.inr ⟨htb, hq, hx, ?_⟩⟩⟩
+      rcases hyz' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact Or.inl hyz
+      · exact Or.inr hyz
 
 /-! ### Families -/
 

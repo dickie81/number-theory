@@ -61,6 +61,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   turns the cubic into `v³ + w³ = 1`, and Fermat's last theorem for cubes (Mathlib's `fermatLastTheoremThree`, proved
   in `ℤ[ω]`) leaves `v = 0` or `w = 0`. Over `ℝ` the gravitational anomaly is not implied: `Y_e = 54^{1/3}` with
   `Y_Q = 1` solves the gauge anomalies and not it.
+- **The smallest consistent matter** (`SMAnchor.weyl_ge_fourteen`, `SMAnchor.weyl_ge_fifteen`,
+  `SMAnchor.exotic_fourteen`, `SMAnchor.smFamily_consistent`): take a fermion content made of colour singlets and
+  triplets and weak singlets and doublets, anomaly-free (including Witten's `SU(2)` anomaly), with no gauge-invariant
+  mass term, and with `SU(3)`, `SU(2)` and `U(1)` all acting. It has at least fourteen Weyl fermions, and the only
+  content with fourteen is `(3,2)₀ + (3̄,1)_y + (3̄,1)_{−y} + (1,2)₀` (or its colour mirror). If a part of the lock
+  (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only content with fifteen is one family of the
+  Standard Model, `Q + u^c + d^c + L + e^c` with the hypercharges up to scale.
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry acting alike on `N` families and respecting the four Yukawa couplings has
   charges `a, −a − h, −a + h, b, −b + h, −b − h`; every anomaly coefficient is `N(3a + b)` times a fixed polynomial in
@@ -81,6 +88,12 @@ an arithmetic home and show where that home stops.
 - **Not a selection by itself.** The lock test sees only the order of the lock and the field: a lock of order 2
   passes over every field (`SMAnchor.lockRational_two`), so `U(2) = (U(1) × SU(2))/Z₂`, `Sp(n)·U(1)` and many other
   groups pass it as well. Within the groups `S(U(m) × U(n))` it passes thirteen (`SMAnchor.lock_quadratic_pairs`).
+- **The lock and the matter.** The older theorems that one family is the smallest anomaly-free chiral content
+  (Geng and Marshak; Frampton and Mohapatra) assume that no fermion has `Y = 0`. Without that assumption and without a
+  lock the minimum is the fourteen-fermion content above, whose `(3,2)` and `(1,2)` have `Y = 0`
+  (`SMAnchor.exotic_fourteen`). Any part of the lock forbids that, and the minimum becomes one family
+  (`SMAnchor.weyl_ge_fifteen`). So the lock does real work for the matter as well as for the group. The minimality is
+  still an input, and it gives one family where three are observed.
 - **A characterisation, with two inputs that are not arithmetic.** Asking for the largest lock the test allows, the
   whole unit group of `ℤ[ω]`, leaves five groups `S(U(m) × U(n))`, and `S(U(2) × U(3))` is the smallest
   (`SMAnchor.lcm_six_iff`, `SMAnchor.sm_smallest`). So the Standard Model's group is "the smallest `S(U(m) × U(n))`
@@ -120,6 +133,11 @@ No paper here uses these results; they are formalised for their own sake.
 - **Anomalies as polynomials.** The anomaly equations are written out, with each field's multiplicity (colours times
   weak components); the family conditions modulo `n` use the integer normalisations `36·Y²X` and `6·YX²`. The
   non-abelian discrete anomalies, and mixed ones with gravity beyond the linear one, are not considered.
+- **Contents as lists.** A content (`SMAnchor.Content`) lists the values `6Y` of its multiplets of each of the six
+  kinds `(1,1), (1,2), (3,1), (3̄,1), (3,2), (3̄,2)`; larger multiplets are not covered in Lean. An exact computer
+  search over all `SU(3) × SU(2)` multiplets of dimension at most fifteen (not in Lean, rules fixed before it ran) gives
+  the same two minima. "No mass term" lists the possible invariant mass terms of these six kinds; the global anomalies
+  of the quotient groups beyond Witten's are not considered.
 
 ## How it was done
 
