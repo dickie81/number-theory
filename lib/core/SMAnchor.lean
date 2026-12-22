@@ -576,14 +576,14 @@ theorem lock_order_norms :
     · exact Or.inl ⟨1, 2, by norm_num⟩
 
 /-- The Wilson weight `exp(b cos(πk/3))` of a plaquette carrying `ℤ₆` flux `k`. -/
-def z6Wilson (b : ℝ) (k : ℕ) : ℝ := Real.exp (b * Real.cos (Real.pi * k / 3))
+noncomputable def z6Wilson (b : ℝ) (k : ℕ) : ℝ := Real.exp (b * Real.cos (Real.pi * k / 3))
 
 /-- The Fourier transform over `ℤ₆` of an even weight `w`, `m ↦ ∑ₖ w(k) cos(πkm/3)`. In four dimensions the duality of
 a `ℤ₆` lattice gauge theory replaces the weight of a plaquette by its transform. -/
-def z6Fourier (w : ℕ → ℝ) (m : ℕ) : ℝ := ∑ k ∈ Finset.range 6, w k * Real.cos (Real.pi * ((k * m : ℕ) : ℝ) / 3)
+noncomputable def z6Fourier (w : ℕ → ℝ) (m : ℕ) : ℝ := ∑ k ∈ Finset.range 6, w k * Real.cos (Real.pi * ((k * m : ℕ) : ℝ) / 3)
 
 /-- `cos(πr/3)` for `r < 6`. -/
-private def cosSixth : ℕ → ℝ
+private noncomputable def cosSixth : ℕ → ℝ
   | 0 => 1
   | 1 => 1 / 2
   | 2 => -(1 / 2)
