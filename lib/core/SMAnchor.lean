@@ -51,7 +51,8 @@ answer.
   do the same (`triality_families`, `z16_families`, `wang_families`): baryon triality's mod-9 anomaly asks `3 ∣ N`
   because the symmetry has order three, the mod-16 anomaly ties the right-handed neutrinos to the families without
   fixing their number, and a mod-24 condition on the chiral central charge makes three the least number of families
-  only for `c ≡ 3, 7 (mod 12)` colours.
+  only for `c ≡ 3, 7 (mod 12)` colours. In general an anomaly is additive over identical families, so it allows `N`
+  families exactly when the order of one family's anomaly divides `N` (`anomaly_families`).
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
   `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
   `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`): if
@@ -984,6 +985,24 @@ theorem wang_families (c N : ℕ) :
     ((24 ∣ 2 * (c + 1) * 3 ∧ ¬ 24 ∣ 2 * (c + 1) * 1 ∧ ¬ 24 ∣ 2 * (c + 1) * 2) ↔ c % 12 = 3 ∨ c % 12 = 7) ∧
       (24 ∣ 2 * (3 + 1) * N ↔ 3 ∣ N) := by
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩ <;> omega
+
+/-- **An anomaly gives the families only the order of one family's anomaly.** An anomaly is additive: for `N`
+identical families it is `N` times one family's anomaly `x`, in an abelian group (`ℤ` for a perturbative anomaly, a
+finite group such as `ℤ₉`, `ℤ₁₆` or `ℤ₂₄` for a discrete or global one). So `N` families are anomaly-free exactly
+when the order of `x` divides `N`, and the least number of families is that order: a three from an anomaly is the
+order of an element of the anomaly group, set by the symmetry imposed (`triality_families`, `wang_families`). An
+integer anomaly allows no positive number of families unless it vanishes for one. -/
+theorem anomaly_families {A : Type*} [AddCommGroup A] (x : A) (N : ℕ) :
+    (N • x = 0 ↔ addOrderOf x ∣ N) ∧ (∀ y : ℤ, 0 < N → (N • y = 0 ↔ y = 0)) := by
+  refine ⟨addOrderOf_dvd_iff_nsmul_eq_zero.symm, fun y hN => ?_⟩
+  rw [nsmul_eq_mul]
+  constructor
+  · intro h
+    rcases mul_eq_zero.1 h with h | h
+    · omega
+    · exact h
+  · rintro rfl
+    simp
 
 /-! ### Families from the trace anomaly -/
 

@@ -90,7 +90,9 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   The mod-16 condition `16 ∣ 15N + n` holds exactly when the number `n` of right-handed neutrinos is `≡ N (mod 16)`, and
   the `4(c + 1)` Weyl fermions of a family with `c` colours and `ν^c` are a multiple of 16 exactly when
   `c ≡ 3 (mod 4)`. With `c₋ = 2(c + 1)N`, the condition `c₋ ≡ 0 (mod 24)` makes three the least number of families
-  exactly when `c ≡ 3` or `7 (mod 12)`, and for three colours it reads `3 ∣ N`.
+  exactly when `c ≡ 3` or `7 (mod 12)`, and for three colours it reads `3 ∣ N`. In general
+  (`SMAnchor.anomaly_families`), for `x` in any abelian group, `N • x = 0` exactly when the order of `x` divides `N`;
+  for `x ∈ ℤ` and `N > 0`, exactly when `x = 0`.
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
@@ -170,7 +172,9 @@ an arithmetic home and show where that home stops.
   count uses `−1`). The mod-16 anomaly fixes the number of right-handed neutrinos given the families, not the families
   (`SMAnchor.z16_families`). Wang's condition `c₋ ≡ 0 (mod 24)` gives `3 ∣ N` from the sixteen Weyl fermions of a
   family, so from the three colours (`SMAnchor.wang_families`), and it assumes that all fermions reduce with one
-  chirality.
+  chirality. All three are cases of one fact: an anomaly is additive over identical families, so the least number of
+  families it allows is the order of one family's anomaly in the anomaly group (`SMAnchor.anomaly_families`). A
+  three can only come from that group, and so from the symmetry imposed.
 - **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
   scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four
   times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
@@ -321,7 +325,8 @@ No paper here uses these results; they are formalised for their own sake.
   (induction from `s = 10`) bounds `m + n` (or `a + b + c`) by 9, and the remaining cases are checked one by one.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
-- **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it.
+- **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is
+  Mathlib's `addOrderOf_dvd_iff_nsmul_eq_zero`.
 - **Any finite data.** A product of rationals vanishes exactly when one factor does, and a sum of squares exactly
   when each square does.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180

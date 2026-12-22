@@ -3319,6 +3319,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.triality_families
 #print axioms SMAnchor.z16_families
 #print axioms SMAnchor.wang_families
+#print axioms SMAnchor.anomaly_families
 #print axioms SMAnchor.trace_anomaly_ray
 #print axioms SMAnchor.trace_anomaly_relation
 #print axioms SMAnchor.trace_anomaly_weight
