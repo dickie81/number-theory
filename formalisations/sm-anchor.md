@@ -219,10 +219,14 @@ an arithmetic home and show where that home stops.
   ordinary matter gives a confining fifth force. Bateman and Turok (2026) present a four-derivative scalar theory
   quantised on an indefinite (Krein) space of states, with perturbative unitarity in the form of the optical theorem
   and positive tree-level probabilities; whether this answers the objections for the dimension-zero scalars is not
-  settled here. In a unitary theory the coefficient `c` is positive, so a cancellation of `c` needs such a sector.
-  Boyle, Turok and Vaibhav (2025) give a related condition, that the stress tensor and its correlators be finite in
-  the ultraviolet, met by the same content: 12 vectors, three families of 16 Weyl fermions and 36 four-derivative
-  scalars.
+  settled here: it treats one shift-symmetric scalar in flat space, which it relates to the conformal factor of the
+  metric in quadratic gravity, not 36 conformally coupled scalars on a curved background. For unitary conformal
+  matter the coefficient `c` is positive (it is proportional to the two-point function of the stress tensor;
+  textbook), so with such matter alone a cancellation of `c` needs a sector like this one; Boyle and Turok note that
+  gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok and Vaibhav (2025) give a
+  related condition, that the stress tensor and its correlators be finite in the ultraviolet; it amounts to the same
+  three linear conditions, so it is met by the same content (12 vectors, three families of 16 Weyl fermions and 36
+  four-derivative scalars) and selects nothing new.
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
