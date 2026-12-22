@@ -35,8 +35,8 @@ answer.
   anomaly-free one with no gauge-invariant mass term, on which `SU(3)`, `SU(2)` and `U(1)` all act, has at least
   fourteen Weyl fermions, and the only one with fourteen has `Y = 0` on its `(3,2)` and `(1,2)`. If a part of the lock
   (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only one with fifteen is one family of the
-  Standard Model. The lock does the work of the older assumption "no fermion has `Y = 0`"; the minimality is still an
-  input, and it gives one family, not three.
+  Standard Model. The lock does the work of the older assumption "no fermion has `Y = 0`", as Froggatt, Smith and
+  Nielsen observed for the full lock; the minimality is still an input, and it gives one family, not three.
 * **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
   on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
@@ -591,14 +591,14 @@ private theorem eq_single_of_length {l : List ℤ} (h : l.length = 1) : ∃ a, l
   rcases l with _ | ⟨a, _ | ⟨_, _⟩⟩
   · simp at h
   · exact ⟨a, rfl⟩
-  · simp at h <;> omega
+  · simp at h
 
 private theorem eq_pair_of_length {l : List ℤ} (h : l.length = 2) : ∃ a b, l = [a, b] := by
   rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨_, _⟩⟩⟩
   · simp at h
   · simp at h
   · exact ⟨a, b, rfl⟩
-  · simp at h <;> omega
+  · simp at h
 
 /-- The shapes of a consistent chiral content with at most fifteen Weyl fermions: one `(3,2)`, two `(3̄,1)`, one
 `(1,2)` and at most one singlet, or the colour mirror of that. -/
@@ -668,7 +668,7 @@ private theorem shape_solve {x y z w : ℤ} {s : List ℤ} (hs : s.length ≤ 1)
       constructor <;> linarith
     · right
       constructor <;> linarith
-  · simp at hs <;> omega
+  · simp at hs
 
 /-- **Fourteen without a lock.** A consistent chiral content (anomaly-free, with no gauge-invariant mass term, and on
 which `SU(3)`, `SU(2)` and `U(1)` all act) made of colour singlets and triplets and weak singlets and doublets has at

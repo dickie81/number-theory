@@ -88,12 +88,15 @@ an arithmetic home and show where that home stops.
 - **Not a selection by itself.** The lock test sees only the order of the lock and the field: a lock of order 2
   passes over every field (`SMAnchor.lockRational_two`), so `U(2) = (U(1) × SU(2))/Z₂`, `Sp(n)·U(1)` and many other
   groups pass it as well. Within the groups `S(U(m) × U(n))` it passes thirteen (`SMAnchor.lock_quadratic_pairs`).
-- **The lock and the matter.** The older theorems that one family is the smallest anomaly-free chiral content
-  (Geng and Marshak; Frampton and Mohapatra) assume that no fermion has `Y = 0`. Without that assumption and without a
-  lock the minimum is the fourteen-fermion content above, whose `(3,2)` and `(1,2)` have `Y = 0`
-  (`SMAnchor.exotic_fourteen`). Any part of the lock forbids that, and the minimum becomes one family
-  (`SMAnchor.weyl_ge_fifteen`). So the lock does real work for the matter as well as for the group. The minimality is
-  still an input, and it gives one family where three are observed.
+- **The lock and the matter: known, now formal.** The fourteen-fermion content is the smallest solution found by Geng
+  and Marshak (1989), who set it aside with arguments about masses; Frampton and Mohapatra (1994) instead assume that no
+  fermion has `Y = 0`. Froggatt, Smith and Nielsen (1996, appendix A.3, arXiv:hep-ph/9605251) observed that the
+  Standard Model's charge quantisation rule, the `Z₆` quotient, already excludes it, leaving one family with its
+  hypercharges scaled by `6n + 1`; Gomes (2026, arXiv:2612.29358) makes the same remark about `Y = 0` for `Q`. The Lean
+  theorems prove this for the six kinds of multiplet (`SMAnchor.exotic_fourteen`, `SMAnchor.weyl_ge_fifteen`), and
+  show that the `Z₂` or the `Z₃` part of the lock alone suffices; the `6n + 1` is the condition `x ≡ 1 (mod 6)` of
+  `Content.Lock 6` on the `(3,2)`. The minimality is still an input, and it gives one family where three are
+  observed.
 - **A characterisation, with two inputs that are not arithmetic.** Asking for the largest lock the test allows, the
   whole unit group of `ℤ[ω]`, leaves five groups `S(U(m) × U(n))`, and `S(U(2) × U(3))` is the smallest
   (`SMAnchor.lcm_six_iff`, `SMAnchor.sm_smallest`). So the Standard Model's group is "the smallest `S(U(m) × U(n))`
