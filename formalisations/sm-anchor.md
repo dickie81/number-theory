@@ -97,7 +97,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
   `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
-  `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`): for
+  `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`,
+  `SMAnchor.trace_anomaly_spinor_replicated`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -117,7 +118,9 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   families. With three blocks, all of size at least 2, it holds exactly for `S(U(2) × U(2) × U(3))` with one family.
   Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with
   locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8. Adding `m + n` odd and `m + n ≠ 3` leaves exactly
-  `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`.
+  `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`. For any number of blocks, given as a list `l` of sizes in increasing order,
+  the count with `N ≥ 2`, `s = ∑ l` odd and not 3, and `φ(lcm l) = 2` holds, for lists of length at least 2, exactly
+  for `l = [1, 4]`, `N = 4` and `l = [2, 3]`, `N = 3`.
 - **Spinor families: anomalies and chirality** (`SMAnchor.spinor_family_anomaly`, `SMAnchor.spinor_family_conjugate`,
   `SMAnchor.spinor_family_centre`): for a finite set `U` and `h : U → ℚ` with `∑ h = 0`, write `σ_t = ∑_{i ∈ t} h i`.
   Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
@@ -200,17 +203,31 @@ an arithmetic home and show where that home stops.
   the gauge group: with spinor families (the even exterior algebra, which leaves no choice of particles), among the
   groups `S(U(m) × U(n))` with two non-abelian factors it holds only for `S(U(2) × U(3))`, with three families
   (`SMAnchor.trace_anomaly_spinor_two`). That still needs the two-block class and the two non-abelian factors as
-  inputs: without the second, `(1, 4)` and `(1, 8)` pass, and a third block admits `S(U(2) × U(2) × U(3))` with one
+  inputs: without the second, `(1, 1)`, `(1, 2)`, `(1, 4)` and `(1, 8)` pass, and a third block admits
+  `S(U(2) × U(2) × U(3))` with one
   family (`SMAnchor.trace_anomaly_three_blocks`). The lock test can replace the second input: of the five two-block
   solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
   `S(U(2) × U(3))` with three families; the lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four
-  (`SMAnchor.trace_anomaly_spinor_lock`). Two physical conditions sharpen this. A spinor family has no gauge anomaly
-  under any subgroup of `SU(m + n)` unless `m + n = 3` (`SMAnchor.spinor_family_anomaly`, after Roepstorff), and it is
-  chiral exactly when `m + n` is odd (`SMAnchor.spinor_family_conjugate`, `SMAnchor.spinor_family_centre`). With them
-  only two theories remain, `S(U(1) × U(4))` with four families and `S(U(2) × U(3))` with three, and their locks, of
-  orders 4 and 6, are rational exactly over `ℚ(i)` and `ℚ(√−3)`, the two imaginary quadratic fields with roots of unity
-  other than `±1` (`SMAnchor.trace_anomaly_spinor_chiral`). The arithmetic then decides between two fields, not among
-  many groups; choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or two non-abelian factors. This form of the
+  (`SMAnchor.trace_anomaly_spinor_lock`). Two physical conditions sharpen this. A spinor family has no perturbative
+  gauge anomaly (cubic, or mixed with gravity) under any subgroup of `SU(m + n)` unless `m + n = 3`:
+  `SMAnchor.spinor_family_anomaly` proves this along diagonal directions, and the extension to the whole Lie algebra is
+  Roepstorff's eq. (23), not formalised; for `m + n ≥ 4` Witten's `SU(2)` anomaly also cancels (a count not
+  formalised), and other global anomalies are not examined here. The family is chiral under `S(U(m) × U(n))` exactly
+  when `m + n` is odd (`SMAnchor.spinor_family_conjugate`, `SMAnchor.spinor_family_centre`; reading the subset sums as
+  weights is textbook). Together with the lock test these conditions leave only two theories, `S(U(1) × U(4))` with
+  four families and `S(U(2) × U(3))` with three, and their locks, of orders 4 and 6, are rational exactly over `ℚ(i)`
+  and `ℚ(√−3)`, the two imaginary quadratic fields with roots of unity other than `±1`
+  (`SMAnchor.trace_anomaly_spinor_chiral`). The two physical conditions alone also leave `S(U(1) × U(8))` with one
+  family, whose lock of order 8 fails the test; the lock test removes only that one, so that the survivors use the two
+  special fields follows from their lock orders and is not evidence. The two-block assumption can go: with two or more
+  blocks of any sizes, asking for more than one family and a lock that needs an imaginary quadratic field leaves the
+  same two (`SMAnchor.trace_anomaly_spinor_replicated`), while one family would admit `S(U(2) × U(2) × U(3))`, and a
+  lock over `ℚ` would admit `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock,
+  `SU(5)` with six and `SU(7)` with three. The two survivors differ in kind: the `(1, 4)` family is equivalent to its
+  conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
+  `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not
+  among many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or
+  two non-abelian factors. This form of the
   check was found by this project after the answer was known, and its prediction for three blocks (no solution)
   failed. The proposal was made knowing the answer,
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
@@ -359,10 +376,13 @@ No paper here uses these results; they are formalised for their own sake.
   (induction from `s = 10`) bounds `m + n` (or `a + b + c`) by 9, and the remaining cases are checked one by one.
 - **Spinor-family anomalies.** Writing `[|t| even] = (1 + (−1)^{|t|})/2` splits the even sum into the sum over all
   subsets and the alternating one. By induction over `U` (adding one element `x`, `σ_{t ∪ {x}} = h x + σ_t`), the sums
-  of `σ_t^j` over all subsets are `2^{n−j}` times polynomials in `∑ h` and `∑ h²`, which vanish when `∑ h = 0`; the
+  of `σ_t^j` over all subsets are `2^n`, `2^{n−1} p₁`, `2^{n−2}(p₁² + p₂)` and `2^{n−3}(p₁³ + 3p₁p₂)` for `j = 0, …, 3`,
+  with `p₁ = ∑ h` and `p₂ = ∑ h²`, so for `j = 1` and `3` they vanish when `∑ h = 0`; the
   alternating sums of `σ_t^j` vanish when `|U| > j` and equal `(−1)^j j! ∏ h` when `|U| = j`. For `|U| = 3` and
   `h_a + h_b + h_c = 0`, `h_a³ + h_b³ + h_c³ = 3 h_a h_b h_c`. Self-conjugacy for even `|U|` is the bijection
-  `t ↦ U \ t`, and the count for odd `s` is `C(s, s − 1) = s`.
+  `t ↦ U \ t`, and the count for odd `s` is `C(s, s − 1) = s`. For two or more blocks, `∑ nᵢ² ≤ s²` and
+  `4s² ≤ 2^s` for `s ≥ 8` bound `s` by 7 once `N ≥ 2`; parity and `s ≠ 1, 3` leave `s = 5, 7`, and the lists of
+  positive sizes with these sums are checked one by one (`interval_cases`, with `decide` for the order and the lock).
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is

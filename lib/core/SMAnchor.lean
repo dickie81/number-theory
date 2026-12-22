@@ -69,14 +69,18 @@ answer.
   (`trace_anomaly_spinor`, `trace_anomaly_spinor_two`), though a third block admits `S(U(2) × U(2) × U(3))` with one
   family (`trace_anomaly_three_blocks`). Of the two-block solutions, those whose lock passes the test over an
   imaginary quadratic field are `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, and `(2, 3)` has the largest lock
-  (`trace_anomaly_spinor_lock`). Asking also for a chiral family free of gauge anomalies leaves `(1, 4)` with four
-  families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
-  (`trace_anomaly_spinor_chiral`). The coefficients are physics taken as given, the proposal was made knowing the
-  answer, and its physics is disputed.
+  (`trace_anomaly_spinor_lock`). Asking also for a chiral family free of perturbative gauge anomalies leaves `(1, 4)`
+  with four families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
+  (`trace_anomaly_spinor_chiral`); with two or more blocks of any sizes, asking for more than one family and a lock
+  that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two (`trace_anomaly_spinor_replicated`). The
+  coefficients are physics taken as given. These selections were found by this project after the answer was known;
+  Boyle and Turok's proposal was made knowing the answer, and its physics is disputed.
 * **Spinor families: anomalies and chirality** (`spinor_family_anomaly`, `spinor_family_conjugate`,
   `spinor_family_centre`): the even exterior algebra of `C^s` has no cubic gauge anomaly and no mixed
   gauge-gravitational anomaly under any subgroup of `SU(s)` when `s ≥ 4`, while for `s = 3` its cubic anomaly is
-  `−∑ h³` (after Roepstorff); it is equivalent to its conjugate for even `s` and chiral for odd `s ≥ 3`.
+  `−∑ h³` (after Roepstorff); it is equivalent to its conjugate for even `s`, and for odd `s ≥ 3` it is chiral under
+  `SU(s)` and under every subgroup containing the centre of `SU(s)`, such as every `S(U(n₁) × ⋯ × U(n_k))`, though not
+  under every subgroup (under `SU(4) ⊂ SU(5)` it is equivalent to its conjugate).
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -95,7 +99,10 @@ and topological anomalies or the D3-brane count (`triality_families`, `z16_famil
 network (`fibre_twin`). Being singled out is not itself an anchor: every finite set of rational points is
 exactly the zero set of a polynomial (`data_zero_set`), so any finite data are singled out by some equation. The facts
 about compact Lie groups used to read these statements (the centres of the simple groups, and that central elements
-act on an irreducible representation by a scalar) are textbook and are not proved here.
+act on an irreducible representation by a scalar) are textbook and are not proved here, as are the readings of the
+spinor-family statements: that the subset sums are the weights of the exterior algebra, that anomalies along diagonal
+directions determine them on all of `su(s)`, and that a quadratic field containing `√−1` or `√−3` is `ℚ(i)` or
+`ℚ(√−3)`.
 -/
 import Mathlib
 
@@ -1378,15 +1385,17 @@ private theorem subset_moments_alt {ι : Type*} [DecidableEq ι] (h : ι → ℚ
     · rw [a0 (by omega), a1 (by omega), a2' (by omega)]
       ring
 
-/-- **Spinor families are free of gauge anomalies, except over three indices.** Take a family to be the even
+/-- **Spinor families are free of perturbative gauge anomalies, except over three indices.** Take a family to be the
+even
 exterior algebra of `C^s` (the chiral spinor of `Spin(2s)`), whose weights along a diagonal direction `h` of `su(s)`
 (so `∑ h = 0`) are the sums `σ_t = ∑_{i ∈ t} h i` over the subsets `t` of even size. The cubic sum `∑ σ_t³` is the
 cubic gauge anomaly along `h`: it vanishes for every such `h` when `s ≥ 4`, while for `s = 3` it is `−∑ h³`, which is
-not zero in general (the even part of `C³` is `1 + 3̄`). The linear sum, the mixed gauge-gravitational anomaly,
-vanishes for `s ≥ 2`. Every element of `su(s)` is conjugate to a diagonal one, and mixed anomalies follow by
-polarisation, so this covers every subgroup of `SU(s)`, among them every `S(U(n₁) × ⋯ × U(n_k))` with `∑ nᵢ = s`.
-Exterior-algebra families and the exceptional role of `SU(3)` are in Roepstorff (2000); the proof here goes
-through the moments of the subset sums, with and without the signs `(−1)^{|t|}`. -/
+not zero in general (the even part of `C³` is `1 + 3̄`; for `h = (1, 1, −2)` it is `6`). The linear sum, the mixed
+gauge-gravitational anomaly, vanishes for `s ≥ 2`. Every element of `su(s)` is conjugate to a diagonal one, and mixed
+anomalies follow by polarisation, so this covers every subgroup of `SU(s)`, among them every `S(U(n₁) × ⋯ × U(n_k))`
+with `∑ nᵢ = s` (textbook, not formalised; Roepstorff's eq. (23) states the anomaly on all of `su(s)`). Global
+anomalies are not covered. Exterior-algebra families and the exceptional role of `SU(3)` are in Roepstorff (2000); the
+proof here goes through the moments of the subset sums, with and without the signs `(−1)^{|t|}`. -/
 theorem spinor_family_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι)
     (h0 : ∑ i ∈ U, h i = 0) :
     (2 ≤ U.card → ∑ t ∈ U.powerset.filter (fun t => Even t.card), ∑ i ∈ t, h i = 0) ∧
@@ -1436,8 +1445,10 @@ theorem spinor_family_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U 
 
 /-- **For even `s` the spinor family is not chiral.** If `|U|` is even, taking complements `t ↦ U \ t` maps the subsets
 of even size to themselves and, when `∑ h = 0`, changes the sign of every weight `σ_t`. So for every function `g` the
-sums of `g(σ_t)` and of `g(−σ_t)` over the even subsets agree: the weights are symmetric under `σ ↦ −σ`, the family is
-equivalent to its conjugate, and any gauge group inside `SU(s)` acts on it as on a vector-like theory. -/
+sums of `g(σ_t)` and of `g(−σ_t)` over the even subsets agree: the weights are symmetric under `σ ↦ −σ`, and the
+family is equivalent to its conjugate. For even `s` the wedge pairing `Λ^k × Λ^{s−k} → Λ^s` is moreover a symmetric
+`SU(s)`-invariant form on it, so under any subgroup of `SU(s)` every fermion can have a gauge-invariant mass
+(textbook, not formalised). -/
 theorem spinor_family_conjugate {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) (hU : Even U.card)
     (h0 : ∑ i ∈ U, h i = 0) (g : ℚ → ℚ) :
     ∑ t ∈ U.powerset.filter (fun t => Even t.card), g (∑ i ∈ t, h i) =
@@ -1463,10 +1474,12 @@ theorem spinor_family_conjugate {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (
     congr 1
     linarith
 
-/-- **For odd `s ≥ 3` the spinor family is chiral.** The centre of `SU(s)`, the scalars `ζ` with `ζ^s = 1`, lies in
-every `S(U(n₁) × ⋯ × U(n_k))` and acts on `Λ^k C^s`, the subsets of size `k`, by `ζ^k`. The family has no state on
-which it acts by `ζ`, since no even `k ≤ s` is `1` modulo `s`; its conjugate, on which the centre acts by `ζ^{−k}`, has
-`s` of them, the subsets of size `s − 1`. So the family is not equivalent to its conjugate. -/
+/-- **For odd `s ≥ 3` the spinor family is chiral.** The centre of `SU(s)`, the scalars whose `s`-th power is `1`,
+lies in every `S(U(n₁) × ⋯ × U(n_k))`. Let `ζ` be a primitive `s`-th root of unity; the scalar `ζ` acts on `Λ^k C^s`,
+the subsets of size `k`, by `ζ^k`. The family has no state on which it acts by `ζ`, since no even `k ≤ s` is `1`
+modulo `s`; its conjugate, on which it acts by `ζ^{−k}`, has `s` of them, the subsets of size `s − 1`. So the family
+is not equivalent to its conjugate under any subgroup of `SU(s)` that contains the centre. Under a subgroup without
+it, such as `SU(4) ⊂ SU(5)`, it can be: for `(1, 4)` only the `U(1)` makes the family chiral. -/
 theorem spinor_family_centre {s : ℕ} (hs : 3 ≤ s) (hodd : Odd s) :
     ((Finset.univ : Finset (Fin s)).powerset.filter (fun t => Even t.card ∧ t.card % s = 1)).card = 0 ∧
       ((Finset.univ : Finset (Fin s)).powerset.filter (fun t => Even t.card ∧ t.card % s = s - 1)).card = s := by
@@ -1502,14 +1515,18 @@ theorem spinor_family_centre {s : ℕ} (hs : 3 ≤ s) (hodd : Odd s) :
 
 /-- **Two blocks, two fields.** Add to the spinor count of `trace_anomaly_spinor` three conditions on
 `S(U(m) × U(n))`: the family is chiral, which for spinor families means `m + n` odd (`spinor_family_conjugate`,
-`spinor_family_centre`); it is free of gauge anomalies, which means `m + n ≠ 3` (`spinor_family_anomaly`); and its lock
-passes the test over an imaginary quadratic field (`lock_quadratic_pairs`). Exactly two theories remain: `(1, 4)` with
-four families, whose lock of order 4 is rational exactly over `ℚ(i)`, and `(2, 3)` with three, whose lock of order 6 is
-rational exactly over `ℚ(√−3)`; these are the two imaginary quadratic fields with roots of unity other than `±1`
-(`quadratic_roots_of_unity`). Chirality removes `(1, 1)`, the anomaly removes `(1, 2)`, and the lock test removes
-`(1, 8)`. The global `SU(2)` anomaly does not change this: an `SU(2)` block of a spinor family carries `2^{m+n−3}`
-doublets, even for `m + n ≥ 4` (a count not formalised here). Found after the answer was known; the count rests on
-Boyle and Turok's hypothesis. -/
+`spinor_family_centre`; the singlet `Λ⁰`, `ν^c` for `(2, 3)`, can still take a mass); it is free of perturbative gauge
+anomalies, which for `m, n ≥ 1` means `m + n ≠ 3` (`spinor_family_anomaly` covers `m + n ≥ 4`, for `m + n = 2` every
+weight is `0`, and for `m + n = 3` the `U(1)³` anomaly of `S(U(1) × U(2))` along `diag(−2, 1, 1)` is `6`); and its
+lock passes the test over an imaginary quadratic field (`lock_quadratic_pairs`). Exactly two theories remain: `(1, 4)`
+with four families, whose lock of order 4 is rational exactly over `ℚ(i)`, and `(2, 3)` with three, whose lock of
+order 6 is rational exactly over `ℚ(√−3)`; these are the two imaginary quadratic fields with roots of unity other than
+`±1` (`quadratic_roots_of_unity`). Chirality removes `(1, 1)`, the anomaly removes `(1, 2)`, and the lock test removes
+only `(1, 8)`: that the survivors use the two special fields follows from their lock orders, and is not evidence. The
+global `SU(2)` anomaly does not change this: an `SU(2)` block of a spinor family carries `2^{m+n−3}` doublets, even for
+`m + n ≥ 4` (a count not formalised here); other global anomalies are not examined here. Under its `SU(4)` alone the
+`(1, 4)` family is equivalent to its conjugate, so its chirality rests on the `U(1)`. Found after the answer was known;
+the count rests on Boyle and Turok's hypothesis. -/
 theorem trace_anomaly_spinor_chiral {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
     (N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ∧ Odd (m + n) ∧ m + n ≠ 3 ∧ (Nat.lcm m n).totient ≤ 2) ↔
       (m = 1 ∧ n = 4 ∧ N = 4) ∨ (m = 2 ∧ n = 3 ∧ N = 3) := by
@@ -1522,6 +1539,122 @@ theorem trace_anomaly_spinor_chiral {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     · exact Or.inl ⟨rfl, rfl, rfl⟩
     · exact Or.inr ⟨rfl, rfl, rfl⟩
   · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> decide
+
+/-- `4 s² ≤ 2^s` from `s = 8` on. -/
+private theorem four_sq_le_two_pow {s : ℕ} (hs : 8 ≤ s) : 4 * (s * s) ≤ 2 ^ s := by
+  induction s, hs using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    rw [pow_succ]
+    nlinarith
+
+/-- The sum of the squares of a list of naturals is at most the square of its sum. -/
+private theorem list_sum_sq_le (l : List ℕ) : (l.map (fun x => x * x)).sum ≤ l.sum * l.sum := by
+  induction l with
+  | nil => simp
+  | cons x t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    nlinarith [ih, Nat.zero_le (x * t.sum)]
+
+/-- **Any number of blocks: the same two theories.** Let the gauge group be `S(U(n₁) × ⋯ × U(n_k))` with `k ≥ 2`
+blocks, given by the list `l` of block sizes in increasing order, and let each family be the even exterior algebra of
+`C^s`, `s = ∑ nᵢ`. The lock, the kernel of the covering of the group by its central torus times `∏ SU(nᵢ)`, has
+exponent `lcm(nᵢ)` (a short check, not formalised here), so it is made of points of an imaginary quadratic field but
+not of `ℚ` exactly when `φ(lcm(nᵢ)) = 2`. With the spinor count of `trace_anomaly_spinor`, more than one family, a
+chiral family (`s` odd: `spinor_family_conjugate`, `spinor_family_centre`), no perturbative gauge anomaly (`s ≠ 3`:
+`spinor_family_anomaly`) and such a lock, exactly two theories remain, `S(U(1) × U(4))` with four families and
+`S(U(2) × U(3))` with three: those of `trace_anomaly_spinor_chiral`, now without assuming two blocks. Allowing one
+family adds `S(U(2) × U(2) × U(3))`. Allowing a lock made of points of `ℚ` adds `S(U(1) × U(2) × U(2))` with two
+families, and, with a single block, `SU(5)` with six families and `SU(7)` with three, whose lock is trivial. Found
+after the answer was known; the count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) :
+    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ 2 ≤ N ∧ Odd l.sum ∧ l.sum ≠ 3 ∧
+        (l.foldr Nat.lcm 1).totient = 2) ↔
+      (l = [1, 4] ∧ N = 4) ∨ (l = [2, 3] ∧ N = 3) := by
+  constructor
+  · rintro ⟨hc, hN, hodd, h3, hphi⟩
+    have hq := list_sum_sq_le l
+    have hs7 : l.sum ≤ 7 := by
+      by_contra hcon
+      have h1 := four_sq_le_two_pow (s := l.sum) (by omega)
+      have h2 : 2 * 2 ^ l.sum ≤ N * 2 ^ l.sum := Nat.mul_le_mul_right (2 ^ l.sum) hN
+      linarith
+    have hodd' : l.sum % 2 = 1 := Nat.odd_iff.1 hodd
+    have h57 : l.sum = 5 ∨ l.sum = 7 := by
+      have h1 : l.sum ≠ 1 := by
+        intro h1
+        rw [h1, pow_one] at hc
+        rw [h1] at hq
+        omega
+      omega
+    clear hodd hodd' h3 hs7 hq
+    rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨i, t⟩⟩⟩⟩⟩⟩⟩⟩
+    · simp at hk
+    · simp at hk
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb⟩ := hpos
+      have ha' : a ≤ 6 := by omega
+      have hb' : b ≤ 6 := by omega
+      interval_cases a <;> interval_cases b <;>
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb, hc'⟩ := hpos
+      have ha' : a ≤ 5 := by omega
+      have hb' : b ≤ 5 := by omega
+      have hc'' : c ≤ 5 := by omega
+      interval_cases a <;> interval_cases b <;> interval_cases c <;>
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb, hc', hd⟩ := hpos
+      have ha' : a ≤ 4 := by omega
+      have hb' : b ≤ 4 := by omega
+      have hc'' : c ≤ 4 := by omega
+      have hd' : d ≤ 4 := by omega
+      interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb, hc', hd, he⟩ := hpos
+      have ha' : a ≤ 3 := by omega
+      have hb' : b ≤ 3 := by omega
+      have hc'' : c ≤ 3 := by omega
+      have hd' : d ≤ 3 := by omega
+      have he' : e ≤ 3 := by omega
+      interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> interval_cases e <;>
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb, hc', hd, he, hf⟩ := hpos
+      have ha' : a ≤ 2 := by omega
+      have hb' : b ≤ 2 := by omega
+      have hc'' : c ≤ 2 := by omega
+      have hd' : d ≤ 2 := by omega
+      have he' : e ≤ 2 := by omega
+      have hf' : f ≤ 2 := by omega
+      interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> interval_cases e <;>
+        interval_cases f <;>
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨ha, hb, hc', hd, he, hf, hg⟩ := hpos
+      have ha' : a = 1 := by omega
+      have hb' : b = 1 := by omega
+      have hc'' : c = 1 := by omega
+      have hd' : d = 1 := by omega
+      have he' : e = 1 := by omega
+      have hf' : f = 1 := by omega
+      have hg' : g = 1 := by omega
+      subst ha' hb' hc'' hd' he' hf' hg'
+      exact absurd hphi (by decide)
+    · simp only [List.sum_cons] at h57
+      simp only [List.forall_mem_cons] at hpos
+      obtain ⟨ha, hb, hc', hd, he, hf, hg, hi, -⟩ := hpos
+      omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
 
 /-! ### The Standard Model's fibre -/
 
