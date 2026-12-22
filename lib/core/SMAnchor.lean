@@ -47,24 +47,42 @@ answer.
   `gauge_weight_support`, `gauge_weight_support_sharp`, `central_of_conj_finite`, `gauge_weight_central`,
   `summable_discontinuous_dense`, `controlled_translation_covariant`, `single_link_update_central`, `fc_scalar_fin_two`,
   `eisHalfA_mem`, `eisHalfB_mem`, `eisenstein_weak_fc_scalar`, `eisenstein_weak_fc_pm_one`,
-  `eisenstein_weak_gauge_weight`): a summable real function constant on an infinite set is zero there, so a summable
-  class function on a group vanishes on every infinite conjugacy class, and a summable weight on configurations `ι → G`
-  invariant under conjugating every coordinate by the same element is nonzero only where every coordinate has finitely
-  many conjugates; with finitely many coordinates, every such configuration carries one (`gauge_weight_support_sharp`).
-  In a lattice gauge theory with link variables in a countable group, counting measure and the links of a maximal tree
-  fixed, a finite partition function therefore sees only links in the FC-centre, the elements with finitely many
-  conjugates. In a subgroup dense in a connected group such an element is central in the whole group
-  (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's group are
-  dense in it is not proved here (see above). For the weak factor at `S = {2}` no density is needed: two non-commuting
-  elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω` (`eisHalfA_mem`,
-  `eisHalfB_mem`), leave only `±1` with finitely many conjugates in any group of determinant-one 2×2 matrices over a
-  field of characteristic zero that contains them (`fc_scalar_fin_two`, `eisenstein_weak_fc_scalar`,
+  `eisenstein_weak_gauge_weight`, `scalar_of_commute_blocks`, `blkUp_mem`, `blkDown_mem`, `eisenstein_colour_fc_scalar`,
+  `eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`): a summable real function constant on an infinite set is
+  zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable weight
+  on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only where every
+  coordinate has finitely many conjugates; with finitely many coordinates, every such configuration carries one
+  (`gauge_weight_support_sharp`). In a lattice gauge theory with link variables in a countable group, counting measure
+  and the links of a maximal tree fixed, a finite partition function therefore sees only links in the FC-centre, the
+  elements with finitely many conjugates. In a subgroup dense in a connected group such an element is central in the
+  whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's
+  group are dense in it is not proved here (see above). For the weak factor at `S = {2}` no density is needed: two
+  non-commuting elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω`
+  (`eisHalfA_mem`, `eisHalfB_mem`), leave only `±1` with finitely many conjugates in any group of determinant-one 2×2
+  matrices over a field of characteristic zero that contains them (`fc_scalar_fin_two`, `eisenstein_weak_fc_scalar`,
   `eisenstein_weak_fc_pm_one`), so a summable gauge-invariant weight on such links sees only `±1`
-  (`eisenstein_weak_gauge_weight`). On a dense subset of a connected space with closed points and more than one point, a
-  summable real function is discontinuous at every point where it is nonzero (`summable_discontinuous_dense`), so a
-  summable one-link weight on a dense link group is not a continuous function of the link. Updates `u ↦ pu`, with `p` a
-  holonomy, are gauge covariant in any group, so deterministic dynamics are not restricted this way; an update that
-  looks only at the link itself is covariant only if it is a central translation (`single_link_update_central`).
+  (`eisenstein_weak_gauge_weight`). Colour goes the same way: the two matrices placed in the two corners of a 3×3 matrix
+  lie in `SU(3, ℤ[ω, 1/2])` (`blkUp_mem`, `blkDown_mem`), and a 3×3 matrix that commutes with powers of all four is
+  scalar (`scalar_of_commute_blocks`, `eisenstein_colour_fc_scalar`). So for `S(U(2) × U(3))` with entries in
+  `ℤ[ω, 1/2]` a summable gauge-invariant weight sees only links whose `U(2)` and `U(3)` parts are both scalar, which is
+  the centre (`eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`). On a dense subset of a connected space with
+  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
+  (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous function of
+  the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics are not
+  restricted this way; an update that looks only at the link itself is covariant only if it is a central translation
+  (`single_link_update_central`).
+* **Tables and site fields on whole-number links** (`table_weight_support`, `eisenstein_weak_adjoint_table`,
+  `eisenstein_colour_adjoint_table`, `eisenstein_doublet_table`, `eisenstein_triplet_table`, `infinite_dist_of_compact`,
+  `gauge_class_sum_diverges`, `summable_prod_links`, `exists_biinvariant_weight`, `exists_ruler_weight`,
+  `summable_den_pow`): tables of numbers on which the gauge group acts are no better than links. A summable invariant
+  weight sees only tables with finitely many images, and over `ℤ[ω, 1/2]` these are the zero table when there is a
+  doublet or a triplet index, and the multiples of `1` for an adjoint pair of indices. A field at each site helps only
+  if few gauge transformations fix it. Take loops in a group that sits in a compact metric space, with conjugation
+  preserving distances: if infinitely many loops are images of one loop under transformations that fix the site field,
+  the sum of a product of gauge-invariant one-loop weights, nonzero there, diverges even when each gauge class is
+  counted once (`gauge_class_sum_diverges`). A site field in `Γ/K` with `K` finite is enough: there is then a positive
+  gauge-invariant weight, a product over the links, that is summable over the links (`exists_ruler_weight`). A power of
+  the denominator is an explicit summable one-link weight (`summable_den_pow`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -1293,6 +1311,668 @@ theorem eisenstein_weak_gauge_weight {F G ι : Type*} [Field F] [CharZero F] [Gr
     (hinv : ∀ (h : G) (U : ι → G), W (fun i => h * U i * h⁻¹) = W U) {U : ι → G} (hU : W U ≠ 0) (i : ι) :
     ρ (U i) = 1 ∨ ρ (U i) = -1 :=
   eisenstein_weak_fc_pm_one hω ρ hdet h₁ h₂ (gauge_weight_support hW hinv hU i)
+
+/-! ### The colour part of the whole-number links -/
+
+/-- **A 2×2 matrix commuting with a non-scalar power of `A` commutes with `A`:** it is `a • 1 + b • Aⁿ⁺¹`
+(`fin_two_commute_eq`). -/
+theorem commute_of_commute_pow {F : Type*} [Field F] {A X : Matrix (Fin 2) (Fin 2) F} {n : ℕ}
+    (hn : ∀ c : F, A ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F)) (h : X * A ^ (n + 1) = A ^ (n + 1) * X) :
+    X * A = A * X := by
+  obtain ⟨a, b, hab⟩ := fin_two_commute_eq hn h.symm
+  rw [hab]
+  exact (((Commute.one_left A).smul_left a).add_left (((Commute.refl A).pow_left (n + 1)).smul_left b)).eq
+
+/-- **A 2×2 matrix commuting with two non-commuting matrices is scalar:** otherwise both would be polynomials in it
+(`fin_two_commute_eq`) and would commute. -/
+theorem scalar_of_commute_two {F : Type*} [Field F] {A B X : Matrix (Fin 2) (Fin 2) F} (hAB : A * B ≠ B * A)
+    (hA : X * A = A * X) (hB : X * B = B * X) : ∃ c : F, X = c • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  by_contra hns
+  push Not at hns
+  obtain ⟨a₁, b₁, e₁⟩ := fin_two_commute_eq hns hA
+  obtain ⟨a₂, b₂, e₂⟩ := fin_two_commute_eq hns hB
+  apply hAB
+  rw [e₁, e₂]
+  have hX : Commute (a₁ • (1 : Matrix (Fin 2) (Fin 2) F) + b₁ • X) X :=
+    ((Commute.one_left X).smul_left a₁).add_left ((Commute.refl X).smul_left b₁)
+  exact (((Commute.one_right _).smul_right a₂).add_right (hX.smul_right b₂)).eq
+
+/-- **No positive power has trace `2`** for a 2×2 matrix of determinant `1` with `q · tr M = t`, `q` even and `t`
+odd: `qⁿ tr(Mⁿ)` is odd for `n ≥ 1` (`traceSeqPair_odd`). -/
+theorem trace_pow_ne_two_of_odd {F : Type*} [Field F] [CharZero F] {M : Matrix (Fin 2) (Fin 2) F}
+    (hM : M.det = 1) {q t : ℤ} (hq : Even q) (ht : Odd t) (htr : (q : F) * M.trace = t) (n : ℕ) :
+    (M ^ (n + 1)).trace ≠ 2 := by
+  intro h
+  have htr' := (traceSeqPair_cast hM htr n).2
+  obtain ⟨a, ha⟩ := traceSeqPair_odd hq ht n
+  rw [h, ha] at htr'
+  have hint : ((2 * q ^ (n + 1) : ℤ) : F) = ((2 * a + 1 : ℤ) : F) := by
+    push_cast at htr' ⊢
+    linear_combination htr'
+  have h2 := Int.cast_injective hint
+  have h21 : (2 : ℤ) ∣ 1 := ⟨q ^ (n + 1) - a, by linear_combination -h2⟩
+  omega
+
+/-- **Positive powers of `eisHalfA ω`** have determinant `1`, trace other than `2`, and are not scalar. -/
+theorem eisHalfA_pow {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (n : ℕ) :
+    (eisHalfA ω ^ (n + 1)).det = 1 ∧ (eisHalfA ω ^ (n + 1)).trace ≠ 2 ∧
+      ∀ c : F, eisHalfA ω ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F) :=
+  ⟨by rw [Matrix.det_pow, eisHalfA_det hω, one_pow],
+    trace_pow_ne_two_of_odd (q := 4) (t := 7) (eisHalfA_det hω) ⟨2, by norm_num⟩ ⟨3, by norm_num⟩
+      (eisHalfA_trace hω) n,
+    pow_ne_smul_one_of_odd (q := 4) (t := 7) (eisHalfA_det hω) ⟨2, by norm_num⟩ ⟨3, by norm_num⟩
+      (eisHalfA_trace hω) n⟩
+
+/-- **Positive powers of `eisHalfB ω`** have determinant `1`, trace other than `2`, and are not scalar. -/
+theorem eisHalfB_pow {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (n : ℕ) :
+    (eisHalfB ω ^ (n + 1)).det = 1 ∧ (eisHalfB ω ^ (n + 1)).trace ≠ 2 ∧
+      ∀ c : F, eisHalfB ω ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F) :=
+  ⟨by rw [Matrix.det_pow, eisHalfB_det hω, one_pow],
+    trace_pow_ne_two_of_odd (q := 2) (t := 3) (eisHalfB_det hω) ⟨1, by norm_num⟩ ⟨1, by norm_num⟩
+      (eisHalfB_trace ω) n,
+    pow_ne_smul_one_of_odd (q := 2) (t := 3) (eisHalfB_det hω) ⟨1, by norm_num⟩ ⟨1, by norm_num⟩
+      (eisHalfB_trace ω) n⟩
+
+/-- A 2×2 matrix in the top-left corner of a 3×3 matrix, with `1` in the remaining diagonal place. -/
+def blkUp {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) : Matrix (Fin 3) (Fin 3) F :=
+  !![M 0 0, M 0 1, 0; M 1 0, M 1 1, 0; 0, 0, 1]
+
+/-- A 2×2 matrix in the bottom-right corner of a 3×3 matrix, with `1` in the remaining diagonal place. -/
+def blkDown {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) : Matrix (Fin 3) (Fin 3) F :=
+  !![1, 0, 0; 0, M 0 0, M 0 1; 0, M 1 0, M 1 1]
+
+/-- **`blkUp` is multiplicative.** -/
+theorem blkUp_mul {F : Type*} [Field F] (M N : Matrix (Fin 2) (Fin 2) F) : blkUp (M * N) = blkUp M * blkUp N := by
+  ext i j
+  rw [Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [blkUp, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **`blkDown` is multiplicative.** -/
+theorem blkDown_mul {F : Type*} [Field F] (M N : Matrix (Fin 2) (Fin 2) F) :
+    blkDown (M * N) = blkDown M * blkDown N := by
+  ext i j
+  rw [Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [blkDown, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **`blkUp 1 = 1`.** -/
+theorem blkUp_one {F : Type*} [Field F] : blkUp (1 : Matrix (Fin 2) (Fin 2) F) = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [blkUp]
+
+/-- **`blkDown 1 = 1`.** -/
+theorem blkDown_one {F : Type*} [Field F] : blkDown (1 : Matrix (Fin 2) (Fin 2) F) = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [blkDown]
+
+/-- **`blkUp (Mⁿ) = (blkUp M)ⁿ`.** -/
+theorem blkUp_pow {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) (n : ℕ) : blkUp (M ^ n) = blkUp M ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, blkUp_one]
+  | succ n ih => rw [pow_succ, pow_succ, blkUp_mul, ih]
+
+/-- **`blkDown (Mⁿ) = (blkDown M)ⁿ`.** -/
+theorem blkDown_pow {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) (n : ℕ) :
+    blkDown (M ^ n) = blkDown M ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, blkDown_one]
+  | succ n ih => rw [pow_succ, pow_succ, blkDown_mul, ih]
+
+/-- **`blkUp` of a special unitary matrix is special unitary.** -/
+theorem blkUp_mem {F : Type*} [Field F] [StarRing F] {M : Matrix (Fin 2) (Fin 2) F}
+    (hM : M ∈ Matrix.specialUnitaryGroup (Fin 2) F) : blkUp M ∈ Matrix.specialUnitaryGroup (Fin 3) F := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff] at hM ⊢
+  obtain ⟨hu, hd⟩ := hM
+  have hs : star (blkUp M) = blkUp (star M) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [blkUp]
+  refine ⟨by rw [hs, ← blkUp_mul, hu, blkUp_one], ?_⟩
+  rw [← hd]
+  simp [blkUp, Matrix.det_fin_three, Matrix.det_fin_two]
+
+/-- **`blkDown` of a special unitary matrix is special unitary.** -/
+theorem blkDown_mem {F : Type*} [Field F] [StarRing F] {M : Matrix (Fin 2) (Fin 2) F}
+    (hM : M ∈ Matrix.specialUnitaryGroup (Fin 2) F) : blkDown M ∈ Matrix.specialUnitaryGroup (Fin 3) F := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff] at hM ⊢
+  obtain ⟨hu, hd⟩ := hM
+  have hs : star (blkDown M) = blkDown (star M) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [blkDown]
+  refine ⟨by rw [hs, ← blkDown_mul, hu, blkDown_one], ?_⟩
+  rw [← hd]
+  simp [blkDown, Matrix.det_fin_three, Matrix.det_fin_two]
+
+/-- **A 3×3 matrix commuting with `blkUp M`**, for `M` of determinant `1` and trace other than `2` (so without the
+eigenvalue `1`), is block diagonal, and its top-left 2×2 block commutes with `M`. -/
+theorem commute_blkUp {F : Type*} [Field F] {M : Matrix (Fin 2) (Fin 2) F} (hM : M.det = 1) (ht : M.trace ≠ 2)
+    {X : Matrix (Fin 3) (Fin 3) F} (h : X * blkUp M = blkUp M * X) :
+    X 0 2 = 0 ∧ X 1 2 = 0 ∧ X 2 0 = 0 ∧ X 2 1 = 0 ∧
+      !![X 0 0, X 0 1; X 1 0, X 1 1] * M = M * !![X 0 0, X 0 1; X 1 0, X 1 1] := by
+  have e : ∀ i j, (X * blkUp M) i j = (blkUp M * X) i j := fun i j => by rw [h]
+  have e00 := e 0 0
+  have e01 := e 0 1
+  have e02 := e 0 2
+  have e10 := e 1 0
+  have e11 := e 1 1
+  have e12 := e 1 2
+  have e20 := e 2 0
+  have e21 := e 2 1
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_three] at e00 e01 e02 e10 e11 e12 e20 e21
+  change X 0 0 * M 0 0 + X 0 1 * M 1 0 + X 0 2 * 0 = M 0 0 * X 0 0 + M 0 1 * X 1 0 + 0 * X 2 0 at e00
+  change X 0 0 * M 0 1 + X 0 1 * M 1 1 + X 0 2 * 0 = M 0 0 * X 0 1 + M 0 1 * X 1 1 + 0 * X 2 1 at e01
+  change X 0 0 * 0 + X 0 1 * 0 + X 0 2 * 1 = M 0 0 * X 0 2 + M 0 1 * X 1 2 + 0 * X 2 2 at e02
+  change X 1 0 * M 0 0 + X 1 1 * M 1 0 + X 1 2 * 0 = M 1 0 * X 0 0 + M 1 1 * X 1 0 + 0 * X 2 0 at e10
+  change X 1 0 * M 0 1 + X 1 1 * M 1 1 + X 1 2 * 0 = M 1 0 * X 0 1 + M 1 1 * X 1 1 + 0 * X 2 1 at e11
+  change X 1 0 * 0 + X 1 1 * 0 + X 1 2 * 1 = M 1 0 * X 0 2 + M 1 1 * X 1 2 + 0 * X 2 2 at e12
+  change X 2 0 * M 0 0 + X 2 1 * M 1 0 + X 2 2 * 0 = 0 * X 0 0 + 0 * X 1 0 + 1 * X 2 0 at e20
+  change X 2 0 * M 0 1 + X 2 1 * M 1 1 + X 2 2 * 0 = 0 * X 0 1 + 0 * X 1 1 + 1 * X 2 1 at e21
+  have hM' : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by rwa [Matrix.det_fin_two] at hM
+  have htr : M.trace = M 0 0 + M 1 1 := Matrix.trace_fin_two M
+  have hne : 2 - M.trace ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have z02 : X 0 2 * (2 - M.trace) = 0 := by
+    linear_combination (1 - M 1 1) * e02 + M 0 1 * e12 - X 0 2 * hM' - X 0 2 * htr
+  have z12 : X 1 2 * (2 - M.trace) = 0 := by
+    linear_combination M 1 0 * e02 + (1 - M 0 0) * e12 - X 1 2 * hM' - X 1 2 * htr
+  have z20 : X 2 0 * (2 - M.trace) = 0 := by
+    linear_combination (M 1 1 - 1) * e20 - M 1 0 * e21 - X 2 0 * hM' - X 2 0 * htr
+  have z21 : X 2 1 * (2 - M.trace) = 0 := by
+    linear_combination -M 0 1 * e20 + (M 0 0 - 1) * e21 - X 2 1 * hM' - X 2 1 * htr
+  refine ⟨(mul_eq_zero.mp z02).resolve_right hne, (mul_eq_zero.mp z12).resolve_right hne,
+    (mul_eq_zero.mp z20).resolve_right hne, (mul_eq_zero.mp z21).resolve_right hne, ?_⟩
+  ext i j
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j
+  · change X 0 0 * M 0 0 + X 0 1 * M 1 0 = M 0 0 * X 0 0 + M 0 1 * X 1 0
+    linear_combination e00
+  · change X 0 0 * M 0 1 + X 0 1 * M 1 1 = M 0 0 * X 0 1 + M 0 1 * X 1 1
+    linear_combination e01
+  · change X 1 0 * M 0 0 + X 1 1 * M 1 0 = M 1 0 * X 0 0 + M 1 1 * X 1 0
+    linear_combination e10
+  · change X 1 0 * M 0 1 + X 1 1 * M 1 1 = M 1 0 * X 0 1 + M 1 1 * X 1 1
+    linear_combination e11
+
+/-- **A 3×3 matrix commuting with `blkDown M`**, for `M` of determinant `1` and trace other than `2`, is block
+diagonal, and its bottom-right 2×2 block commutes with `M`. -/
+theorem commute_blkDown {F : Type*} [Field F] {M : Matrix (Fin 2) (Fin 2) F} (hM : M.det = 1) (ht : M.trace ≠ 2)
+    {X : Matrix (Fin 3) (Fin 3) F} (h : X * blkDown M = blkDown M * X) :
+    X 0 1 = 0 ∧ X 0 2 = 0 ∧ X 1 0 = 0 ∧ X 2 0 = 0 ∧
+      !![X 1 1, X 1 2; X 2 1, X 2 2] * M = M * !![X 1 1, X 1 2; X 2 1, X 2 2] := by
+  have e : ∀ i j, (X * blkDown M) i j = (blkDown M * X) i j := fun i j => by rw [h]
+  have e01 := e 0 1
+  have e02 := e 0 2
+  have e10 := e 1 0
+  have e11 := e 1 1
+  have e12 := e 1 2
+  have e20 := e 2 0
+  have e21 := e 2 1
+  have e22 := e 2 2
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_three] at e01 e02 e10 e11 e12 e20 e21 e22
+  change X 0 0 * 0 + X 0 1 * M 0 0 + X 0 2 * M 1 0 = 1 * X 0 1 + 0 * X 1 1 + 0 * X 2 1 at e01
+  change X 0 0 * 0 + X 0 1 * M 0 1 + X 0 2 * M 1 1 = 1 * X 0 2 + 0 * X 1 2 + 0 * X 2 2 at e02
+  change X 1 0 * 1 + X 1 1 * 0 + X 1 2 * 0 = 0 * X 0 0 + M 0 0 * X 1 0 + M 0 1 * X 2 0 at e10
+  change X 1 0 * 0 + X 1 1 * M 0 0 + X 1 2 * M 1 0 = 0 * X 0 1 + M 0 0 * X 1 1 + M 0 1 * X 2 1 at e11
+  change X 1 0 * 0 + X 1 1 * M 0 1 + X 1 2 * M 1 1 = 0 * X 0 2 + M 0 0 * X 1 2 + M 0 1 * X 2 2 at e12
+  change X 2 0 * 1 + X 2 1 * 0 + X 2 2 * 0 = 0 * X 0 0 + M 1 0 * X 1 0 + M 1 1 * X 2 0 at e20
+  change X 2 0 * 0 + X 2 1 * M 0 0 + X 2 2 * M 1 0 = 0 * X 0 1 + M 1 0 * X 1 1 + M 1 1 * X 2 1 at e21
+  change X 2 0 * 0 + X 2 1 * M 0 1 + X 2 2 * M 1 1 = 0 * X 0 2 + M 1 0 * X 1 2 + M 1 1 * X 2 2 at e22
+  have hM' : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by rwa [Matrix.det_fin_two] at hM
+  have htr : M.trace = M 0 0 + M 1 1 := Matrix.trace_fin_two M
+  have hne : 2 - M.trace ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have z01 : X 0 1 * (2 - M.trace) = 0 := by
+    linear_combination (M 1 1 - 1) * e01 - M 1 0 * e02 - X 0 1 * hM' - X 0 1 * htr
+  have z02 : X 0 2 * (2 - M.trace) = 0 := by
+    linear_combination -M 0 1 * e01 + (M 0 0 - 1) * e02 - X 0 2 * hM' - X 0 2 * htr
+  have z10 : X 1 0 * (2 - M.trace) = 0 := by
+    linear_combination (1 - M 1 1) * e10 + M 0 1 * e20 - X 1 0 * hM' - X 1 0 * htr
+  have z20 : X 2 0 * (2 - M.trace) = 0 := by
+    linear_combination M 1 0 * e10 + (1 - M 0 0) * e20 - X 2 0 * hM' - X 2 0 * htr
+  refine ⟨(mul_eq_zero.mp z01).resolve_right hne, (mul_eq_zero.mp z02).resolve_right hne,
+    (mul_eq_zero.mp z10).resolve_right hne, (mul_eq_zero.mp z20).resolve_right hne, ?_⟩
+  ext i j
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j
+  · change X 1 1 * M 0 0 + X 1 2 * M 1 0 = M 0 0 * X 1 1 + M 0 1 * X 2 1
+    linear_combination e11
+  · change X 1 1 * M 0 1 + X 1 2 * M 1 1 = M 0 0 * X 1 2 + M 0 1 * X 2 2
+    linear_combination e12
+  · change X 2 1 * M 0 0 + X 2 2 * M 1 0 = M 1 0 * X 1 1 + M 1 1 * X 2 1
+    linear_combination e21
+  · change X 2 1 * M 0 1 + X 2 2 * M 1 1 = M 1 0 * X 1 2 + M 1 1 * X 2 2
+    linear_combination e22
+
+/-- **The entries of a scalar 2×2 matrix.** -/
+theorem fin_two_scalar_entries {F : Type*} [Field F] {a b c d z : F}
+    (h : !![a, b; c, d] = z • (1 : Matrix (Fin 2) (Fin 2) F)) : a = z ∧ b = 0 ∧ c = 0 ∧ d = z := by
+  have e : ∀ i j, (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) F) i j = (z • (1 : Matrix (Fin 2) (Fin 2) F)) i j :=
+    fun i j => by rw [h]
+  exact ⟨by simpa using e 0 0, by simpa using e 0 1, by simpa using e 1 0, by simpa using e 1 1⟩
+
+/-- **A 3×3 matrix commuting with powers of four block matrices is scalar.** Let `A` and `B` be 2×2 matrices that do
+not commute, every positive power of each having determinant `1`, trace other than `2` and not being scalar. A matrix
+commuting with positive powers of `blkUp A`, `blkUp B`, `blkDown A` and `blkDown B` is block diagonal for both corners
+(`commute_blkUp`, `commute_blkDown`), each of its two 2×2 blocks commutes with `A` and `B`
+(`commute_of_commute_pow`), so each is scalar (`scalar_of_commute_two`), and the two blocks share an entry. -/
+theorem scalar_of_commute_blocks {F : Type*} [Field F] {A B : Matrix (Fin 2) (Fin 2) F} (hAB : A * B ≠ B * A)
+    (hA : ∀ n : ℕ, (A ^ (n + 1)).det = 1 ∧ (A ^ (n + 1)).trace ≠ 2 ∧
+      ∀ c : F, A ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F))
+    (hB : ∀ n : ℕ, (B ^ (n + 1)).det = 1 ∧ (B ^ (n + 1)).trace ≠ 2 ∧
+      ∀ c : F, B ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F))
+    {T : Matrix (Fin 3) (Fin 3) F} {n₁ n₂ n₃ n₄ : ℕ}
+    (e₁ : blkUp A ^ (n₁ + 1) * T = T * blkUp A ^ (n₁ + 1)) (e₂ : blkUp B ^ (n₂ + 1) * T = T * blkUp B ^ (n₂ + 1))
+    (e₃ : blkDown A ^ (n₃ + 1) * T = T * blkDown A ^ (n₃ + 1))
+    (e₄ : blkDown B ^ (n₄ + 1) * T = T * blkDown B ^ (n₄ + 1)) :
+    ∃ c : F, T = c • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  rw [← blkUp_pow] at e₁ e₂
+  rw [← blkDown_pow] at e₃ e₄
+  obtain ⟨u02, -, u20, -, uA⟩ := commute_blkUp (hA n₁).1 (hA n₁).2.1 e₁.symm
+  obtain ⟨-, -, -, -, uB⟩ := commute_blkUp (hB n₂).1 (hB n₂).2.1 e₂.symm
+  obtain ⟨-, -, -, -, dA⟩ := commute_blkDown (hA n₃).1 (hA n₃).2.1 e₃.symm
+  obtain ⟨-, -, -, -, dB⟩ := commute_blkDown (hB n₄).1 (hB n₄).2.1 e₄.symm
+  obtain ⟨c, hc⟩ := scalar_of_commute_two hAB (commute_of_commute_pow (hA n₁).2.2 uA)
+    (commute_of_commute_pow (hB n₂).2.2 uB)
+  obtain ⟨d, hd⟩ := scalar_of_commute_two hAB (commute_of_commute_pow (hA n₃).2.2 dA)
+    (commute_of_commute_pow (hB n₄).2.2 dB)
+  obtain ⟨t00, t01, t10, t11⟩ := fin_two_scalar_entries hc
+  obtain ⟨s11, s12, s21, s22⟩ := fin_two_scalar_entries hd
+  have t22 : T 2 2 = c := s22.trans (s11.symm.trans t11)
+  refine ⟨c, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [t00, t01, u02, t10, t11, s12, u20, s21, t22]
+
+/-- **A point with finitely many images is fixed by a positive power of every element.** For an action `act` of a
+group, the images of `x` under `1, g, g², …` cannot all differ. -/
+theorem exists_pow_fixed_of_finite {G X : Type*} [Group G] {act : G → X → X} (h1 : ∀ x, act 1 x = x)
+    (hmul : ∀ (a b : G) (x : X), act (a * b) x = act a (act b x)) (g : G) {x : X}
+    (hx : (Set.range fun h : G => act h x).Finite) : ∃ n : ℕ, act (g ^ (n + 1)) x = x := by
+  have := hx.to_subtype
+  obtain ⟨i, j, hij, hf⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun k : ℕ => (⟨act (g ^ k) x, ⟨g ^ k, rfl⟩⟩ : Set.range fun h : G => act h x))
+  have hf' : act (g ^ i) x = act (g ^ j) x := congrArg Subtype.val hf
+  have aux : ∀ a b : ℕ, a < b → act (g ^ a) x = act (g ^ b) x → ∃ n : ℕ, act (g ^ (n + 1)) x = x := by
+    intro a b hab h
+    obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hab
+    refine ⟨n, ?_⟩
+    have e : (g ^ a)⁻¹ * g ^ (a + n + 1) = g ^ (n + 1) := by
+      rw [add_assoc a n 1, pow_add g a (n + 1), inv_mul_cancel_left]
+    rw [← e, hmul, ← h, ← hmul, inv_mul_cancel, h1]
+  rcases lt_or_gt_of_ne hij with hlt | hlt
+  · exact aux i j hlt hf'
+  · exact aux j i hlt hf'.symm
+
+/-- **A table with an adjoint pair of indices and finitely many images commutes with a positive power of every
+element:** `exists_pow_fixed_of_finite` for the action `T ↦ ρ(h) T ρ(h)⁻¹`. -/
+theorem exists_pow_commute_table {F G m : Type*} [Field F] [Group G] [Fintype m] [DecidableEq m]
+    (ρ : G →* Matrix m m F) (x : G) {T : Matrix m m F} (hT : (Set.range fun h : G => ρ h * T * ρ h⁻¹).Finite) :
+    ∃ n : ℕ, ρ x ^ (n + 1) * T = T * ρ x ^ (n + 1) := by
+  have h1 : ∀ S : Matrix m m F, ρ 1 * S * ρ (1 : G)⁻¹ = S := fun S => by
+    rw [inv_one, map_one ρ, one_mul, mul_one]
+  have hm : ∀ (a b : G) (S : Matrix m m F), ρ (a * b) * S * ρ (a * b)⁻¹ = ρ a * (ρ b * S * ρ b⁻¹) * ρ a⁻¹ :=
+    fun a b S => by
+      rw [mul_inv_rev, map_mul ρ, map_mul ρ]
+      simp only [mul_assoc]
+  obtain ⟨n, hn⟩ := exists_pow_fixed_of_finite (act := fun (h : G) (S : Matrix m m F) => ρ h * S * ρ h⁻¹) h1 hm x hT
+  have hn' : ρ (x ^ (n + 1)) * T * ρ (x ^ (n + 1))⁻¹ = T := hn
+  refine ⟨n, ?_⟩
+  rw [← map_pow ρ]
+  calc ρ (x ^ (n + 1)) * T = ρ (x ^ (n + 1)) * T * (ρ (x ^ (n + 1))⁻¹ * ρ (x ^ (n + 1))) := by
+        rw [← map_mul ρ, inv_mul_cancel, map_one ρ, mul_one]
+    _ = ρ (x ^ (n + 1)) * T * ρ (x ^ (n + 1))⁻¹ * ρ (x ^ (n + 1)) := (mul_assoc _ _ _).symm
+    _ = T * ρ (x ^ (n + 1)) := by rw [hn']
+
+/-- **Weak tables with an adjoint pair of indices: only multiples of `1`.** Let a group act by 2×2 matrices over a
+field of characteristic zero, two of them `eisHalfA ω` and `eisHalfB ω`. A 2×2 table with finitely many images
+`ρ(h) T ρ(h)⁻¹` is a multiple of `1`. -/
+theorem eisenstein_weak_adjoint_table {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 2) (Fin 2) F) {g₁ g₂ : G} (h₁ : ρ g₁ = eisHalfA ω)
+    (h₂ : ρ g₂ = eisHalfB ω) {T : Matrix (Fin 2) (Fin 2) F}
+    (hT : (Set.range fun h : G => ρ h * T * ρ h⁻¹).Finite) : ∃ c : F, T = c • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  obtain ⟨n₁, e₁⟩ := exists_pow_commute_table ρ g₁ hT
+  obtain ⟨n₂, e₂⟩ := exists_pow_commute_table ρ g₂ hT
+  rw [h₁] at e₁
+  rw [h₂] at e₂
+  exact scalar_of_commute_two (eisHalf_mul_ne hω) (commute_of_commute_pow (eisHalfA_pow hω n₁).2.2 e₁.symm)
+    (commute_of_commute_pow (eisHalfB_pow hω n₂).2.2 e₂.symm)
+
+/-- **Colour tables with an adjoint pair of indices: only multiples of `1`.** Let a group act by 3×3 matrices over a
+field of characteristic zero, four of them `blkUp` and `blkDown` of `eisHalfA ω` and `eisHalfB ω`. A 3×3 table with
+finitely many images `ρ(h) T ρ(h)⁻¹` is a multiple of `1` (`scalar_of_commute_blocks`). -/
+theorem eisenstein_colour_adjoint_table {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 3) (Fin 3) F) {g₁ g₂ g₃ g₄ : G}
+    (h₁ : ρ g₁ = blkUp (eisHalfA ω)) (h₂ : ρ g₂ = blkUp (eisHalfB ω)) (h₃ : ρ g₃ = blkDown (eisHalfA ω))
+    (h₄ : ρ g₄ = blkDown (eisHalfB ω)) {T : Matrix (Fin 3) (Fin 3) F}
+    (hT : (Set.range fun h : G => ρ h * T * ρ h⁻¹).Finite) : ∃ c : F, T = c • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  obtain ⟨n₁, e₁⟩ := exists_pow_commute_table ρ g₁ hT
+  obtain ⟨n₂, e₂⟩ := exists_pow_commute_table ρ g₂ hT
+  obtain ⟨n₃, e₃⟩ := exists_pow_commute_table ρ g₃ hT
+  obtain ⟨n₄, e₄⟩ := exists_pow_commute_table ρ g₄ hT
+  rw [h₁] at e₁
+  rw [h₂] at e₂
+  rw [h₃] at e₃
+  rw [h₄] at e₄
+  exact scalar_of_commute_blocks (eisHalf_mul_ne hω) (eisHalfA_pow hω) (eisHalfB_pow hω) e₁ e₂ e₃ e₄
+
+/-- **Over `ℤ[ω, 1/2]` the colour group has no non-scalar element with finitely many conjugates.** Any group acting
+by 3×3 matrices over a field of characteristic zero that contains elements acting by `blkUp` and `blkDown` of
+`eisHalfA ω` and `eisHalfB ω` (`ω² + ω + 1 = 0`) has every element with finitely many conjugates acting by a multiple
+of `1` (`eisenstein_colour_adjoint_table`). These four lie in `SU(3)` with entries in `ℤ[ω, 1/2]` (`blkUp_mem`,
+`blkDown_mem`), so this applies to `SU(3, ℤ[ω, 1/2])` and to every group of matrices containing it, with no density
+statement. -/
+theorem eisenstein_colour_fc_scalar {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 3) (Fin 3) F) {g₁ g₂ g₃ g₄ : G}
+    (h₁ : ρ g₁ = blkUp (eisHalfA ω)) (h₂ : ρ g₂ = blkUp (eisHalfB ω)) (h₃ : ρ g₃ = blkDown (eisHalfA ω))
+    (h₄ : ρ g₄ = blkDown (eisHalfB ω)) {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) :
+    ∃ c : F, ρ g = c • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  refine eisenstein_colour_adjoint_table hω ρ h₁ h₂ h₃ h₄ ((hg.image ⇑ρ).subset ?_)
+  rintro _ ⟨h, rfl⟩
+  exact ⟨h * g * h⁻¹, ⟨h, rfl⟩, show ρ (h * g * h⁻¹) = ρ h * ρ g * ρ h⁻¹ by rw [map_mul ρ, map_mul ρ]⟩
+
+/-- **In the whole-number Standard Model group only the centre has finitely many conjugates.** Let a group act
+through a `U(2)` part `ρ₂` and a `U(3)` part `ρ₃`, and contain elements whose `U(2)` parts are `eisHalfA ω` and
+`eisHalfB ω` and elements whose `U(3)` parts are `blkUp` and `blkDown` of them, as `S(U(2) × U(3))` with entries in
+`ℤ[ω, 1/2]` does (with the other part `1`). An element with finitely many conjugates has both parts scalar, so it lies
+in the centre of the Standard Model's group (`eisenstein_weak_fc_scalar`, `eisenstein_colour_fc_scalar`). -/
+theorem eisenstein_sm_fc_central {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (ρ₂ : G →* Matrix (Fin 2) (Fin 2) F) (ρ₃ : G →* Matrix (Fin 3) (Fin 3) F) {w₁ w₂ c₁ c₂ c₃ c₄ : G}
+    (hw₁ : ρ₂ w₁ = eisHalfA ω) (hw₂ : ρ₂ w₂ = eisHalfB ω) (hc₁ : ρ₃ c₁ = blkUp (eisHalfA ω))
+    (hc₂ : ρ₃ c₂ = blkUp (eisHalfB ω)) (hc₃ : ρ₃ c₃ = blkDown (eisHalfA ω)) (hc₄ : ρ₃ c₄ = blkDown (eisHalfB ω))
+    {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) :
+    (∃ z : F, ρ₂ g = z • (1 : Matrix (Fin 2) (Fin 2) F)) ∧ ∃ w : F, ρ₃ g = w • (1 : Matrix (Fin 3) (Fin 3) F) :=
+  ⟨eisenstein_weak_fc_scalar hω ρ₂ hw₁ hw₂ hg, eisenstein_colour_fc_scalar hω ρ₃ hc₁ hc₂ hc₃ hc₄ hg⟩
+
+/-- **Whole-number Standard Model links: a summable gauge-invariant weight sees only the centre.** With link
+variables in a group as in `eisenstein_sm_fc_central`, such as `S(U(2) × U(3))` with entries in `ℤ[ω, 1/2]`, counting
+measure and the links of a maximal tree fixed, a summable weight invariant under the remaining gauge transformations
+is nonzero only where every other link has scalar `U(2)` and `U(3)` parts (`gauge_weight_support`). -/
+theorem eisenstein_sm_gauge_weight {F G ι : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ₂ : G →* Matrix (Fin 2) (Fin 2) F) (ρ₃ : G →* Matrix (Fin 3) (Fin 3) F)
+    {w₁ w₂ c₁ c₂ c₃ c₄ : G} (hw₁ : ρ₂ w₁ = eisHalfA ω) (hw₂ : ρ₂ w₂ = eisHalfB ω)
+    (hc₁ : ρ₃ c₁ = blkUp (eisHalfA ω)) (hc₂ : ρ₃ c₂ = blkUp (eisHalfB ω)) (hc₃ : ρ₃ c₃ = blkDown (eisHalfA ω))
+    (hc₄ : ρ₃ c₄ = blkDown (eisHalfB ω)) {W : (ι → G) → ℝ} (hW : Summable W)
+    (hinv : ∀ (h : G) (U : ι → G), W (fun i => h * U i * h⁻¹) = W U) {U : ι → G} (hU : W U ≠ 0) (i : ι) :
+    (∃ z : F, ρ₂ (U i) = z • (1 : Matrix (Fin 2) (Fin 2) F)) ∧
+      ∃ w : F, ρ₃ (U i) = w • (1 : Matrix (Fin 3) (Fin 3) F) :=
+  eisenstein_sm_fc_central hω ρ₂ ρ₃ hw₁ hw₂ hc₁ hc₂ hc₃ hc₄ (gauge_weight_support hW hinv hU i)
+
+/-! ### Tables on whole-number links -/
+
+/-- **A summable weight on tables that is invariant under a family of transformations is nonzero only on tables with
+finitely many images** (`summable_const_eq_zero`). `gauge_weight_support` is the case of links. -/
+theorem table_weight_support {G X : Type*} {act : G → X → X} {f : X → ℝ} (hf : Summable f)
+    (hinv : ∀ (g : G) (x : X), f (act g x) = f x) {x : X} (hx : f x ≠ 0) :
+    (Set.range fun g : G => act g x).Finite := by
+  by_contra hinf
+  exact hx (summable_const_eq_zero hf hinf (by rintro _ ⟨g, rfl⟩; exact hinv g x))
+
+/-- **A 2×2 matrix of determinant `1` and trace other than `2` fixes no nonzero vector:** it has no eigenvalue
+`1`. -/
+theorem fin_two_fixed {F : Type*} [Field F] {N : Matrix (Fin 2) (Fin 2) F} (hN : N.det = 1) (ht : N.trace ≠ 2)
+    {x y : F} (hx : N 0 0 * x + N 0 1 * y = x) (hy : N 1 0 * x + N 1 1 * y = y) : x = 0 ∧ y = 0 := by
+  rw [Matrix.det_fin_two] at hN
+  rw [Matrix.trace_fin_two] at ht
+  have hne : 2 - (N 0 0 + N 1 1) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have zx : x * (2 - (N 0 0 + N 1 1)) = 0 := by
+    linear_combination (N 1 1 - 1) * hx - N 0 1 * hy - x * hN
+  have zy : y * (2 - (N 0 0 + N 1 1)) = 0 := by
+    linear_combination (N 0 0 - 1) * hy - N 1 0 * hx - y * hN
+  exact ⟨(mul_eq_zero.mp zx).resolve_right hne, (mul_eq_zero.mp zy).resolve_right hne⟩
+
+/-- **A table fixed by `blkUp N` has zero first and second rows**, for `N` as in `fin_two_fixed`. -/
+theorem blkUp_fixed {F n : Type*} [Field F] {N : Matrix (Fin 2) (Fin 2) F} (hN : N.det = 1) (ht : N.trace ≠ 2)
+    {T : Matrix (Fin 3) n F} (h : blkUp N * T = T) (j : n) : T 0 j = 0 ∧ T 1 j = 0 := by
+  have e0 : (blkUp N * T) 0 j = T 0 j := by rw [h]
+  have e1 : (blkUp N * T) 1 j = T 1 j := by rw [h]
+  rw [Matrix.mul_apply, Fin.sum_univ_three] at e0 e1
+  change N 0 0 * T 0 j + N 0 1 * T 1 j + 0 * T 2 j = T 0 j at e0
+  change N 1 0 * T 0 j + N 1 1 * T 1 j + 0 * T 2 j = T 1 j at e1
+  exact fin_two_fixed hN ht (by linear_combination e0) (by linear_combination e1)
+
+/-- **A table fixed by `blkDown N` has zero second and third rows**, for `N` as in `fin_two_fixed`. -/
+theorem blkDown_fixed {F n : Type*} [Field F] {N : Matrix (Fin 2) (Fin 2) F} (hN : N.det = 1) (ht : N.trace ≠ 2)
+    {T : Matrix (Fin 3) n F} (h : blkDown N * T = T) (j : n) : T 1 j = 0 ∧ T 2 j = 0 := by
+  have e1 : (blkDown N * T) 1 j = T 1 j := by rw [h]
+  have e2 : (blkDown N * T) 2 j = T 2 j := by rw [h]
+  rw [Matrix.mul_apply, Fin.sum_univ_three] at e1 e2
+  change 0 * T 0 j + N 0 0 * T 1 j + N 0 1 * T 2 j = T 1 j at e1
+  change 0 * T 0 j + N 1 0 * T 1 j + N 1 1 * T 2 j = T 2 j at e2
+  exact fin_two_fixed hN ht (by linear_combination e1) (by linear_combination e2)
+
+/-- **A table with finitely many images under left multiplication is fixed by a positive power of every element.** -/
+theorem exists_pow_mul_table {F G m n : Type*} [Field F] [Group G] [Fintype m] [DecidableEq m]
+    (ρ : G →* Matrix m m F) (x : G) {T : Matrix m n F} (hT : (Set.range fun h : G => ρ h * T).Finite) :
+    ∃ k : ℕ, ρ x ^ (k + 1) * T = T := by
+  have h1 : ∀ S : Matrix m n F, ρ 1 * S = S := fun S => by rw [map_one ρ, Matrix.one_mul]
+  have hm : ∀ (a b : G) (S : Matrix m n F), ρ (a * b) * S = ρ a * (ρ b * S) := fun a b S => by
+    rw [map_mul ρ, Matrix.mul_assoc]
+  obtain ⟨k, hk⟩ := exists_pow_fixed_of_finite (act := fun (h : G) (S : Matrix m n F) => ρ h * S) h1 hm x hT
+  refine ⟨k, ?_⟩
+  rw [← map_pow ρ]
+  exact hk
+
+/-- **Whole-number weak tables: a doublet index leaves only the zero table.** Let a group act on tables with a
+doublet index, and any other indices `n`, by 2×2 matrices over a field of characteristic zero, one of them
+`eisHalfA ω`. A table with finitely many images is zero: a positive power of `eisHalfA ω` fixes it, and that power has
+determinant `1` and trace other than `2`. So a summable weight on such tables that is invariant under the group, for
+instance under `SU(2)` with entries in `ℤ[ω, 1/2]`, is nonzero only at the zero table (`table_weight_support`). -/
+theorem eisenstein_doublet_table {F G n : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 2) (Fin 2) F) {g : G} (hg : ρ g = eisHalfA ω)
+    {T : Matrix (Fin 2) n F} (hT : (Set.range fun h : G => ρ h * T).Finite) : T = 0 := by
+  obtain ⟨k, hk⟩ := exists_pow_mul_table ρ g hT
+  rw [hg] at hk
+  have key : ∀ j, T 0 j = 0 ∧ T 1 j = 0 := fun j => by
+    have e0 : (eisHalfA ω ^ (k + 1) * T) 0 j = T 0 j := by rw [hk]
+    have e1 : (eisHalfA ω ^ (k + 1) * T) 1 j = T 1 j := by rw [hk]
+    rw [Matrix.mul_apply, Fin.sum_univ_two] at e0 e1
+    exact fin_two_fixed (eisHalfA_pow hω k).1 (eisHalfA_pow hω k).2.1 e0 e1
+  ext i j
+  fin_cases i
+  · exact (key j).1
+  · exact (key j).2
+
+/-- **Whole-number colour tables: a triplet index leaves only the zero table.** The same for tables with a triplet
+index and a group acting by 3×3 matrices, two of them `blkUp (eisHalfA ω)` and `blkDown (eisHalfA ω)`, as
+`SU(3)` with entries in `ℤ[ω, 1/2]` does. -/
+theorem eisenstein_triplet_table {F G n : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 3) (Fin 3) F) {g₁ g₂ : G} (h₁ : ρ g₁ = blkUp (eisHalfA ω))
+    (h₂ : ρ g₂ = blkDown (eisHalfA ω)) {T : Matrix (Fin 3) n F} (hT : (Set.range fun h : G => ρ h * T).Finite) :
+    T = 0 := by
+  obtain ⟨k₁, e₁⟩ := exists_pow_mul_table ρ g₁ hT
+  obtain ⟨k₂, e₂⟩ := exists_pow_mul_table ρ g₂ hT
+  rw [h₁, ← blkUp_pow] at e₁
+  rw [h₂, ← blkDown_pow] at e₂
+  ext i j
+  fin_cases i
+  · exact (blkUp_fixed (eisHalfA_pow hω k₁).1 (eisHalfA_pow hω k₁).2.1 e₁ j).1
+  · exact (blkUp_fixed (eisHalfA_pow hω k₁).1 (eisHalfA_pow hω k₁).2.1 e₁ j).2
+  · exact (blkDown_fixed (eisHalfA_pow hω k₂).1 (eisHalfA_pow hω k₂).2.1 e₂ j).2
+
+/-! ### Site fields that make whole-number links summable -/
+
+/-- **Distances within an infinite set of points of a compact metric space take infinitely many values.** If they
+took finitely many, the positive ones would all be at least some `ε`; finitely many balls of radius `ε/2` cover the
+space, and each would contain at most one point of the set. The points are given by an injective map `e`. -/
+theorem infinite_dist_of_compact {Γ X : Type*} [MetricSpace X] [CompactSpace X] {e : Γ → X}
+    (he : Function.Injective e) {O : Set Γ} (hO : O.Infinite) :
+    {r : ℝ | ∃ a ∈ O, ∃ b ∈ O, dist (e a) (e b) = r}.Infinite := by
+  intro hfin
+  have hU : ({r : ℝ | ∃ a ∈ O, ∃ b ∈ O, dist (e a) (e b) = r} \ {0})ᶜ ∈ nhds (0 : ℝ) :=
+    (hfin.subset Set.sdiff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 (Set.mem_singleton _)
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hU
+  have hsep : ∀ a ∈ O, ∀ b ∈ O, dist (e a) (e b) < ε → a = b := by
+    intro a ha b hb hab
+    by_contra hne
+    have hmem : dist (e a) (e b) ∈ Metric.ball (0 : ℝ) ε := by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg]
+      exact hab
+    exact hball hmem ⟨⟨a, ha, b, hb, rfl⟩, fun h0 => hne (he (dist_eq_zero.mp (Set.mem_singleton_iff.mp h0)))⟩
+  have hone : ∀ z : X, {a : Γ | a ∈ O ∧ dist (e a) z < ε / 2}.Finite := by
+    intro z
+    refine Set.Subsingleton.finite fun a ha b hb => hsep a ha.1 b hb.1 ?_
+    have h1 : dist (e a) z < ε / 2 := ha.2
+    have h2 : dist z (e b) < ε / 2 := by
+      rw [dist_comm]
+      exact hb.2
+    linarith [dist_triangle (e a) z (e b)]
+  obtain ⟨t, -, hcov⟩ := isCompact_univ.elim_nhds_subcover (fun x : X => Metric.ball x (ε / 2))
+    fun x _ => Metric.ball_mem_nhds x (half_pos hε)
+  refine hO ((t.finite_toSet.biUnion fun z _ => hone z).subset fun a ha => ?_)
+  obtain ⟨z, hz, haz⟩ := Set.mem_iUnion₂.mp (hcov (Set.mem_univ (e a)))
+  exact Set.mem_iUnion₂.mpr ⟨z, Finset.mem_coe.mpr hz, ha, Metric.mem_ball.mp haz⟩
+
+/-- **Counting each gauge class once does not make a local whole-number weight summable.** Take loops at one site with
+values in a group `Γ` that sits, by an injective map `e`, in a compact metric space whose distances conjugation by `Γ`
+preserves, such as a whole-number group in a compact Lie group, and a site field with values in any set `S` on which
+`Γ` acts. Let two loops `a` and `b` have the weight `φ a s · ψ b s`, each factor gauge invariant, and count each gauge
+class once, `cls` being any labelling that gives the same label only to gauge-equivalent configurations. If infinitely
+many loops are images of one loop `u`, allowed by both factors, under gauge transformations that fix the site field
+`s`, the sum over labels diverges: two loops taken from these images always have the same weight, while the distance
+between them, which is gauge invariant, takes infinitely many values (`infinite_dist_of_compact`). -/
+theorem gauge_class_sum_diverges {Γ S X Q : Type*} [Group Γ] [MulAction Γ S] [MetricSpace X] [CompactSpace X]
+    {e : Γ → X} (he : Function.Injective e)
+    (hiso : ∀ g a b : Γ, dist (e (g * a * g⁻¹)) (e (g * b * g⁻¹)) = dist (e a) (e b))
+    {φ ψ : Γ → S → ℝ} (hφ : ∀ (g a : Γ) (s : S), φ (g * a * g⁻¹) (g • s) = φ a s)
+    (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {u : Γ} {s : S} (hφu : φ u s ≠ 0)
+    (hψu : ψ u s ≠ 0) {O : Set Γ} (hO : O.Infinite) (hOu : ∀ a ∈ O, ∃ g : Γ, g • s = s ∧ g * u * g⁻¹ = a)
+    {cls : Γ → Γ → S → Q}
+    (hcls : ∀ {a b a' b' : Γ} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : Γ) (r : S), f (cls a b r) = φ a r * ψ b r) : ¬ Summable f := by
+  intro hsum
+  have hφO : ∀ a ∈ O, φ a s = φ u s := by
+    intro a ha
+    obtain ⟨g, hg, rfl⟩ := hOu a ha
+    calc φ (g * u * g⁻¹) s = φ (g * u * g⁻¹) (g • s) := by rw [hg]
+      _ = φ u s := hφ g u s
+  have hψO : ∀ a ∈ O, ψ a s = ψ u s := by
+    intro a ha
+    obtain ⟨g, hg, rfl⟩ := hOu a ha
+    calc ψ (g * u * g⁻¹) s = ψ (g * u * g⁻¹) (g • s) := by rw [hg]
+      _ = ψ u s := hψ g u s
+  obtain ⟨D, hD, hpick⟩ : ∃ D : Set ℝ, D.Infinite ∧ ∀ r ∈ D, ∃ a ∈ O, ∃ b ∈ O, dist (e a) (e b) = r :=
+    ⟨_, infinite_dist_of_compact he hO, fun _ hr => hr⟩
+  choose! a ha b hb hab using hpick
+  have hinj : Set.InjOn (fun r => cls (a r) (b r) s) D := by
+    intro r hr r' hr' h
+    obtain ⟨g, h1, h2, -⟩ := hcls h
+    calc r = dist (e (a r)) (e (b r)) := (hab r hr).symm
+      _ = dist (e (g * a r * g⁻¹)) (e (g * b r * g⁻¹)) := (hiso g (a r) (b r)).symm
+      _ = dist (e (a r')) (e (b r')) := by rw [h1, h2]
+      _ = r' := hab r' hr'
+  refine mul_ne_zero hφu hψu (summable_const_eq_zero hsum (s := (fun r => cls (a r) (b r) s) '' D) ?_ ?_)
+  · intro hfin
+    exact hD (Set.Finite.of_finite_image hfin hinj)
+  · rintro _ ⟨r, hr, rfl⟩
+    show f (cls (a r) (b r) s) = φ u s * ψ u s
+    rw [hf, hφO _ (ha r hr), hψO _ (hb r hr)]
+
+/-- **A product of summable one-link weights is summable over link configurations.** -/
+theorem summable_prod_links {Γ ι : Type*} [Fintype ι] {φ : ι → Γ → ℝ} (h0 : ∀ l u, 0 ≤ φ l u)
+    (hφ : ∀ l, Summable (φ l)) : Summable fun U : ι → Γ => ∏ l, φ l (U l) := by
+  classical
+  refine summable_of_sum_le (c := ∏ l, ∑' u, φ l u) (fun U => Finset.prod_nonneg fun l _ => h0 l (U l)) fun s => ?_
+  calc ∑ U ∈ s, ∏ l, φ l (U l)
+      ≤ ∑ U ∈ Fintype.piFinset (fun l => s.image fun U : ι → Γ => U l), ∏ l, φ l (U l) := by
+        refine Finset.sum_le_sum_of_subset_of_nonneg (fun U hU => ?_)
+          fun U _ _ => Finset.prod_nonneg fun l _ => h0 l (U l)
+        exact Fintype.mem_piFinset.mpr fun l => Finset.mem_image_of_mem _ hU
+    _ = ∏ l, ∑ u ∈ s.image (fun U : ι → Γ => U l), φ l u := (Finset.prod_univ_sum _ _).symm
+    _ ≤ ∏ l, ∑' u, φ l u :=
+        Finset.prod_le_prod₀ (fun l _ => Finset.sum_nonneg fun u _ => h0 l u)
+          fun l _ => (hφ l).sum_le_tsum _ fun u _ => h0 l u
+
+/-- **A countable group has a positive summable function invariant on both sides under a finite subgroup:** average
+one over the subgroup. -/
+theorem exists_biinvariant_weight {Γ : Type*} [Group Γ] [Countable Γ] (K : Subgroup Γ) [Finite K] :
+    ∃ φ : Γ → ℝ, Summable φ ∧ (∀ u, 0 < φ u) ∧ ∀ (c d : K) (u : Γ), φ ((c : Γ) * u * (d : Γ)) = φ u := by
+  let _ : Fintype K := Fintype.ofFinite K
+  obtain ⟨⟨j, hj⟩⟩ := (inferInstance : Countable Γ)
+  have hf : Summable fun u : Γ => (1 / 2 : ℝ) ^ j u := summable_geometric_two.comp_injective hj
+  refine ⟨fun u => ∑ a : K, ∑ b : K, (1 / 2 : ℝ) ^ j ((a : Γ) * u * (b : Γ)), ?_, ?_, ?_⟩
+  · refine summable_sum fun a _ => summable_sum fun b _ => ?_
+    exact hf.comp_injective (i := fun u : Γ => (a : Γ) * u * (b : Γ)) fun u v h =>
+      mul_left_cancel (mul_right_cancel h)
+  · intro u
+    exact Finset.sum_pos (fun a _ => Finset.sum_pos (fun b _ => by positivity) Finset.univ_nonempty)
+      Finset.univ_nonempty
+  · intro c d u
+    calc ∑ a : K, ∑ b : K, (1 / 2 : ℝ) ^ j ((a : Γ) * ((c : Γ) * u * (d : Γ)) * (b : Γ))
+        = ∑ a : K, ∑ b : K, (1 / 2 : ℝ) ^ j (((a * c : K) : Γ) * u * ((d * b : K) : Γ)) := by
+          refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+          have h : (a : Γ) * ((c : Γ) * u * (d : Γ)) * (b : Γ) = ((a * c : K) : Γ) * u * ((d * b : K) : Γ) := by
+            simp only [Subgroup.coe_mul, mul_assoc]
+          rw [h]
+      _ = ∑ a : K, ∑ b : K, (1 / 2 : ℝ) ^ j (((a * c : K) : Γ) * u * (b : Γ)) :=
+          Finset.sum_congr rfl fun a _ => Fintype.sum_equiv (Equiv.mulLeft d) _ _ fun _ => rfl
+      _ = ∑ a : K, ∑ b : K, (1 / 2 : ℝ) ^ j ((a : Γ) * u * (b : Γ)) :=
+          Fintype.sum_equiv (Equiv.mulRight c) _ _ fun _ => rfl
+
+/-- **Site fields with a finite stabiliser make whole-number links summable.** Let the links `l`, from site `s l` to
+site `t l` of a finite graph, take values in a countable group `Γ`, and let each site carry a point of `Γ / K` for a
+finite subgroup `K`, written as an element `x v` of `Γ` that matters only up to right multiplication by `K`. There is a
+weight, a product of one factor `φ (x(s l)⁻¹ U_l x(t l))` for each link, that is positive on every configuration,
+invariant under gauge transformations at every site, dependent on `x v` only through its class in `Γ / K`, and summable
+over the links for every choice of site fields. On the links alone this is impossible: for `Γ = SU(2, ℤ[ω, 1/2])`, with
+the links of a maximal tree fixed, a summable gauge-invariant weight sees only `±1` (`eisenstein_weak_gauge_weight`). -/
+theorem exists_ruler_weight {Γ ι V : Type*} [Group Γ] [Countable Γ] [Finite ι] (K : Subgroup Γ) [Finite K]
+    (s t : ι → V) :
+    ∃ W : (ι → Γ) → (V → Γ) → ℝ, (∀ U x, 0 < W U x) ∧ (∀ x, Summable fun U => W U x) ∧
+      (∀ (g : V → Γ) U x, W (fun l => g (s l) * U l * (g (t l))⁻¹) (fun v => g v * x v) = W U x) ∧
+      ∀ (k : V → K) U x, W U (fun v => x v * (k v : Γ)) = W U x := by
+  let _ : Fintype ι := Fintype.ofFinite ι
+  obtain ⟨φ, hφ, h0, hK⟩ := exists_biinvariant_weight K
+  refine ⟨fun U x => ∏ l, φ ((x (s l))⁻¹ * U l * x (t l)), fun U x => Finset.prod_pos fun l _ => h0 _,
+    fun x => ?_, fun g U x => ?_, fun k U x => ?_⟩
+  · refine summable_prod_links (φ := fun l u => φ ((x (s l))⁻¹ * u * x (t l))) (fun l u => (h0 _).le) fun l => ?_
+    exact hφ.comp_injective (i := fun u : Γ => (x (s l))⁻¹ * u * x (t l)) fun u v h =>
+      mul_left_cancel (mul_right_cancel h)
+  · refine Finset.prod_congr rfl fun l _ => ?_
+    have h : (g (s l) * x (s l))⁻¹ * (g (s l) * U l * (g (t l))⁻¹) * (g (t l) * x (t l)) =
+        (x (s l))⁻¹ * U l * x (t l) := by
+      group
+    exact congrArg φ h
+  · refine Finset.prod_congr rfl fun l _ => ?_
+    have h : (x (s l) * (k (s l) : Γ))⁻¹ * U l * (x (t l) * (k (t l) : Γ)) =
+        (((k (s l))⁻¹ : K) : Γ) * ((x (s l))⁻¹ * U l * x (t l)) * (k (t l) : Γ) := by
+      rw [Subgroup.coe_inv]
+      group
+    exact (congrArg φ h).trans (hK _ _ _)
+
+/-- **`∑ (1 + |a|)⁻²` over the integers converges.** -/
+theorem summable_int_one_add_abs_sq_inv : Summable fun a : ℤ => ((1 + |(a : ℝ)|) ^ 2)⁻¹ := by
+  have h : Summable fun n : ℕ => ((1 + (n : ℝ)) ^ 2)⁻¹ := by
+    have h1 := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 one_lt_two)
+    refine h1.congr fun n => ?_
+    show 1 / ((n + 1 : ℕ) : ℝ) ^ 2 = ((1 + (n : ℝ)) ^ 2)⁻¹
+    rw [one_div, Nat.cast_add, Nat.cast_one, add_comm (n : ℝ) 1]
+  refine Summable.of_nat_of_neg ?_ ?_
+  · refine h.congr fun n => ?_
+    simp only [Int.cast_natCast, Nat.abs_cast]
+  · refine h.congr fun n => ?_
+    simp only [Int.cast_neg, Int.cast_natCast, abs_neg, Nat.abs_cast]
+
+/-- **Denominators make links summable.** Let links be told apart by finitely many integers `c u i`, each at most `C`
+times a positive integer `n u` in size. Then `n u ^ (-2m)`, with `m` the number of integers, is summable: it is at most
+a constant times `∏ (1 + |c u i|)⁻²`. -/
+theorem summable_den_pow {Γ ι : Type*} [Fintype ι] {c : Γ → ι → ℤ} (hc : Function.Injective c) {n : Γ → ℕ}
+    (hn : ∀ u, 0 < n u) {C : ℝ} (hcn : ∀ u i, |(c u i : ℝ)| ≤ C * n u) :
+    Summable fun u => (((n u : ℝ) ^ 2)⁻¹) ^ Fintype.card ι := by
+  have hprod : Summable fun a : ι → ℤ => ∏ i, ((1 + |(a i : ℝ)|) ^ 2)⁻¹ :=
+    summable_prod_links (φ := fun (_ : ι) (a : ℤ) => ((1 + |(a : ℝ)|) ^ 2)⁻¹)
+      (fun _ _ => inv_nonneg.mpr (sq_nonneg _)) fun _ => summable_int_one_add_abs_sq_inv
+  have hcomp := (hprod.comp_injective hc).mul_left (((1 + C) ^ 2) ^ Fintype.card ι)
+  refine Summable.of_nonneg_of_le (fun u => by positivity) (fun u => ?_) hcomp
+  have h1 : (1 : ℝ) ≤ n u := by exact_mod_cast hn u
+  have hi : ∀ i, ((n u : ℝ) ^ 2)⁻¹ ≤ (1 + C) ^ 2 * ((1 + |(c u i : ℝ)|) ^ 2)⁻¹ := fun i => by
+    have h2 : 1 + |(c u i : ℝ)| ≤ (1 + C) * n u := by nlinarith [hcn u i]
+    have h3 : (1 + |(c u i : ℝ)|) ^ 2 ≤ ((1 + C) * n u) ^ 2 := pow_le_pow_left₀ (by positivity) h2 2
+    have hp : (0 : ℝ) < (n u : ℝ) ^ 2 := pow_pos (by linarith) 2
+    have hq : (0 : ℝ) < (1 + |(c u i : ℝ)|) ^ 2 := by positivity
+    rw [← div_eq_mul_inv, inv_eq_one_div, div_le_div_iff₀ hp hq, one_mul, ← mul_pow]
+    exact h3
+  calc (((n u : ℝ) ^ 2)⁻¹) ^ Fintype.card ι = ∏ _i : ι, ((n u : ℝ) ^ 2)⁻¹ := by
+        rw [Finset.prod_const, Finset.card_univ]
+    _ ≤ ∏ i, (1 + C) ^ 2 * ((1 + |(c u i : ℝ)|) ^ 2)⁻¹ :=
+        Finset.prod_le_prod₀ (fun _ _ => inv_nonneg.mpr (sq_nonneg _)) fun i _ => hi i
+    _ = ((1 + C) ^ 2) ^ Fintype.card ι * ∏ i, ((1 + |(c u i : ℝ)|) ^ 2)⁻¹ := by
+        rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
 
 /-! ### Hypercharge from anomalies -/
 

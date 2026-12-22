@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2834 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2851 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1546 |
+| `lib/core` | 320 | 1563 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1846,6 +1846,23 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eisenstein_weak_fc_scalar`: Over `ℤ[ω, 1/2]` the weak group has no non-scalar element with finitely many conjugates ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_weak_fc_pm_one`: The FC-centre of the whole-number weak group is `{±1}` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_weak_gauge_weight`: Whole-number weak links: a summable gauge-invariant weight sees only `±1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.blkUp_mem`: `blkUp` of a special unitary matrix is special unitary ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.blkDown_mem`: `blkDown` of a special unitary matrix is special unitary ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.scalar_of_commute_blocks`: A 3×3 matrix commuting with powers of four block matrices is scalar ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_weak_adjoint_table`: Weak tables with an adjoint pair of indices: only multiples of `1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_colour_adjoint_table`: Colour tables with an adjoint pair of indices: only multiples of `1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_colour_fc_scalar`: Over `ℤ[ω, 1/2]` the colour group has no non-scalar element with finitely many conjugates ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_sm_fc_central`: In the whole-number Standard Model group only the centre has finitely many conjugates ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_sm_gauge_weight`: Whole-number Standard Model links: a summable gauge-invariant weight sees only the centre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.table_weight_support`: A summable weight on tables that is invariant under a family of transformations is nonzero only on tables with finitely many images ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_doublet_table`: Whole-number weak tables: a doublet index leaves only the zero table ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_triplet_table`: Whole-number colour tables: a triplet index leaves only the zero table ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.infinite_dist_of_compact`: Distances within an infinite set of points of a compact metric space take infinitely many values ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.gauge_class_sum_diverges`: Counting each gauge class once does not make a local whole-number weight summable ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.summable_prod_links`: A product of summable one-link weights is summable over link configurations ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_biinvariant_weight`: A countable group has a positive summable function invariant on both sides under a finite subgroup ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_ruler_weight`: Site fields with a finite stabiliser make whole-number links summable ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.summable_den_pow`: Denominators make links summable ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_unique`: Hypercharge from anomalies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_anomaly_free`: The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_not_unique`: With a right-handed neutrino, no uniqueness ([note](../formalisations/sm-anchor.md))
