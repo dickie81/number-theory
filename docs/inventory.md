@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2791 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2796 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1503 |
+| `lib/core` | 320 | 1508 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1838,6 +1838,9 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.family_anomaly_free_iff`: Discrete family symmetries ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.family_number_free`: No number of families is singled out ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_eq_colours`: Models with `SU(3)_L` or `SU(4)_L` copy the number of colours ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.triality_families`: Baryon triality copies its own order ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.z16_families`: The mod-16 anomaly ties the neutrinos to the families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.wang_families`: A mod-24 condition copies the colours ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_ray`: The trace-anomaly ray ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_relation`: Without elementary scalars, two of the three conditions suffice ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_weight`: The vacuum-energy weight decides `n₀ = 0` ([note](../formalisations/sm-anchor.md))
@@ -1850,6 +1853,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.trace_anomaly_spinor_two`: With two non-abelian factors only the Standard Model remains ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_three_blocks`: A third block lets in a one-family model ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_twin`: The Higgsing network does not single out the Standard Model's fibre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fibre_three_families`: Three families: the bases the D3 count allows ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fibre_d3_families`: The D3 count does not fix the number of families ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

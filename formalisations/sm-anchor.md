@@ -84,6 +84,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   or `4`, lepton families in `n`-plets, `n_t` quark families in `n`-plets and `n_a` in conjugates, each in `N_c`
   colours, the cubic `SU(n)_L` anomaly cancels when `N_g + N_c n_t = N_c n_a`; with one-loop asymptotic freedom of
   `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
+- **Families from discrete and topological anomalies** (`SMAnchor.triality_families`, `SMAnchor.z16_families`,
+  `SMAnchor.wang_families`): with baryon triality's charges and `H_d ↦ −1`, the mod-9 count for `N` families and the
+  Higgsinos is `−3N`, which vanishes exactly when `3 ∣ N`; with the printed `H_d ↦ 1` it is `4 − 3N` and never vanishes.
+  The mod-16 condition `16 ∣ 15N + n` holds exactly when the number `n` of right-handed neutrinos is `≡ N (mod 16)`, and
+  the `4(c + 1)` Weyl fermions of a family with `c` colours and `ν^c` are a multiple of 16 exactly when
+  `c ≡ 3 (mod 4)`. With `c₋ = 2(c + 1)N`, the condition `c₋ ≡ 0 (mod 24)` makes three the least number of families
+  exactly when `c ≡ 3` or `7 (mod 12)`, and for three colours it reads `3 ∣ N`.
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
@@ -110,6 +117,11 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
   onto itself, and it sends `F₁₁`, the fibre with the Standard Model's group and matter, to `F₁₂`, whose gauge algebra
   is `su(2)² ⊕ u(1)²`.
+- **The fibre over a base** (`SMAnchor.fibre_three_families`, `SMAnchor.fibre_d3_families`): for `F₁₁` with
+  `S₇ = S₉ = K̄` and the three-family flux, `n_{D3} = 12 + 5K/8 − 45/(2K)` (`K = K̄³`) is a natural number exactly for
+  `K = 2, 6, 10, 18, 30, 90`. For `N` families, `12 + 5K/8 − 5N²/(2K)` equals `12` at `N = K/2` for every `K ≠ 0`; it is
+  a natural number for `K = 4` only at `N = 2`, for `K = 2` exactly at `N = 1, 3`, and for `K = 10` exactly at
+  `N = 1, 3, 5, 7`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -149,7 +161,14 @@ an arithmetic home and show where that home stops.
   `ℤ_N` (`SMAnchor.family_number_free`), so anomalies alone single out no number of families. Where a model does
   fix the number, it takes it from another input: from the colours in the models with `SU(3)_L`
   (`SMAnchor.families_eq_colours`; Frampton 1992), and from the choice of flux in the F-theory models below, where
-  "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and Tian 2019, eq. (8)).
+  "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and Tian 2019, eq. (8)). Discrete and
+  topological conditions behave the same way. Baryon triality's mod-9 anomaly asks for a multiple of three families
+  because the symmetry imposed has order three (`SMAnchor.triality_families`; the `H_d` charge printed in
+  García-Etxebarria and Montero's table 1, `1`, would give the Yukawa couplings and the `μ`-term charge `2`, so the
+  count uses `−1`). The mod-16 anomaly fixes the number of right-handed neutrinos given the families, not the families
+  (`SMAnchor.z16_families`). Wang's condition `c₋ ≡ 0 (mod 24)` gives `3 ∣ N` from the sixteen Weyl fermions of a
+  family, so from the three colours (`SMAnchor.wang_families`), and it assumes that all fermions reduce with one
+  chirality.
 - **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
   scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four
   times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
@@ -178,7 +197,13 @@ an arithmetic home and show where that home stops.
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
   picks `F₁₁` out of the sixteen; the Higgsing network cannot, since a symmetry of it exchanges `F₁₁` and `F₁₂`
   (`SMAnchor.fibre_twin`), and the number of families is set by the flux. That the network has exactly four
-  symmetries, with `F₁₁` and `F₁₂` the only images of `F₁₁`, is a computer check, not in Lean.
+  symmetries, with `F₁₁` and `F₁₂` the only images of `F₁₁`, is a computer check, not in Lean. Over a base, the D3
+  count of the three-family models allows exactly the six values of `K̄³` the source lists
+  (`SMAnchor.fibre_three_families`). Generalised to `N` families (our step, giving necessary conditions only), it does
+  not fix `N`: `N = K̄³/2` is allowed on every base, so an ensemble whose smallest `K̄³` is 6 gives three families by
+  construction; the smallest `K̄³` among the toric bases examined here, 4, admits only `N = 2`; and the sextic double
+  solid, `K̄³ = 2`, admits `N = 1` and `N = 3` (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every
+  other consistency condition is not checked.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -220,7 +245,10 @@ itself. What is proved is relative, as listed.
   all toric hypersurface fibrations and its Higgs branches*, arXiv 1408.4808 (2014), section 3.5.1 and appendix D
   (tables 36–38); M. Cvetič and L. Lin, *The global gauge group structure of F-theory compactification with U(1)s*,
   arXiv 1706.08521 (2017); M. Cvetič, J. Halverson, L. Lin, M. Liu and J. Tian, *A quadrillion Standard Models from
-  F-theory*, arXiv 1903.00009 (2019).
+  F-theory*, arXiv 1903.00009 (2019), eqs. (9), (10) and (A8).
+- Discrete and topological family conditions: I. García-Etxebarria and M. Montero, *Dai-Freed anomalies in particle
+  physics*, arXiv 1808.00009 (2018), §4.2 (eq. (4.10), table 1) and §4.3 (eq. (4.13)); J. Wang, *Family puzzle,
+  framing topology, c₋ = 24 and 3(E₈)₁ conformal field theories*, arXiv 2312.14928 (2023), eqs. (6) and (17).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -249,6 +277,12 @@ No paper here uses these results; they are formalised for their own sake.
 - **The trace anomaly as counts.** `SMAnchor.trace_anomaly_ray` takes the three linear forms from the source; the
   one-loop computation, the dimension-zero fields and their gauge symmetry are not formalised. Fermions are counted as
   Weyl fermions, so a Majorana `ν^c` counts once.
+- **Discrete anomalies as counts.** `SMAnchor.triality_families`, `SMAnchor.z16_families` and `SMAnchor.wang_families`
+  take the conditions modulo 9, 16 and 24 from the sources and write the counts out; the bordism computations behind
+  them are not formalised.
+- **The D3 count as a formula.** `SMAnchor.fibre_three_families` takes `n_{D3}` from the source. The `N`-family form in
+  `SMAnchor.fibre_d3_families` is our generalisation; the elliptic fibration, the flux and its quantisation are not
+  formalised.
 
 ## How it was done
 
@@ -279,9 +313,13 @@ No paper here uses these results; they are formalised for their own sake.
   (induction from `s = 10`) bounds `m + n` (or `a + b + c`) by 9, and the remaining cases are checked one by one.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
+- **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it.
+- **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
+  cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked.
 
 ## What is not here
 
 The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
-the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings`; the field theory behind the
-trace-anomaly coefficients; the gauge couplings, masses and mixing angles, on which these results say nothing.
+the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory
+behind the trace-anomaly coefficients; the bordism groups behind the conditions modulo 9, 16 and 24; the gauge
+couplings, masses and mixing angles, on which these results say nothing.

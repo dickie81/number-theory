@@ -47,7 +47,11 @@ answer.
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
   families that some such `ℤ_N` requires, so anomalies single out no number of families. In models where the weak
   group is enlarged to `SU(3)_L` or `SU(4)_L` (`families_eq_colours`), the cubic anomaly and asymptotic freedom give
-  as many families as colours: the three is copied from the colours, not derived.
+  as many families as colours: the three is copied from the colours, not derived. Discrete and topological conditions
+  do the same (`triality_families`, `z16_families`, `wang_families`): baryon triality's mod-9 anomaly asks `3 ∣ N`
+  because the symmetry has order three, the mod-16 anomaly ties the right-handed neutrinos to the families without
+  fixing their number, and a mod-24 condition on the chiral central charge makes three the least number of families
+  only for `c ≡ 3, 7 (mod 12)` colours.
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
   `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
   `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`): if
@@ -66,15 +70,19 @@ answer.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
-  fibre.
+  fibre. Over a base (`fibre_three_families`, `fibre_d3_families`), the D3-brane count of the three-family models
+  allows exactly `K̄³ = 2, 6, 10, 18, 30, 90`; generalised to `N` families it does not fix `N`: `N = K̄³/2` is always
+  allowed, `K̄³ = 4` admits only `N = 2`, and `K̄³ = 2` admits `N = 1` and `N = 3`.
 
 What this does not prove. That no *natural* arithmetic condition singles out the Standard Model is not a
 mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
 itself. What is proved is relative: the lock test depends only on the lock's order and the field
 (`lockRational_two`), anomaly cancellation fixes hypercharges only for a chosen particle content
 (`hypercharge_unique` against `hypercharge_not_unique`; with `ν^c` not even together with the lock,
-`lock_hypercharge_free`), it fixes no number of families (`family_number_free`, `families_eq_colours`), and the
-toric fibres of F-theory do not single out the Standard Model's by their Higgsing network (`fibre_twin`). The facts
+`lock_hypercharge_free`), it fixes no number of families (`family_number_free`, `families_eq_colours`), nor do discrete
+and topological anomalies or the D3-brane count (`triality_families`, `z16_families`, `wang_families`,
+`fibre_d3_families`), and the toric fibres of F-theory do not single out the Standard Model's by their Higgsing
+network (`fibre_twin`). The facts
 about compact Lie groups used to read these statements (the centres of the simple groups, and that central elements
 act on an irreducible representation by a scalar) are textbook and are not proved here.
 -/
@@ -943,6 +951,39 @@ theorem families_eq_colours {Nc Ng nt na n : ℕ} (hn : n = 3 ∨ n = 4) (hg : 0
   have h6 : Nc * (nt + 1) = Nc * nt + Nc := by ring
   exact ⟨by omega, ⟨nt, by omega⟩⟩
 
+/-- **Baryon triality copies its own order** (García-Etxebarria and Montero, arXiv 1808.00009, §4.2, eq. (4.10) and
+table 1). For a `ℤ₃` symmetry the Dai–Freed anomaly is the number of Weyl fermions of charge `1` minus the number of
+charge `2`, modulo `9`. Baryon triality gives `Q, Ū, D̄, L, Ē, H_u` the charges `0, −1, 1, −1, −1, 1`; with `H_d ↦ −1`
+the count for `N` families (multiplicities `6, 3, 3, 2, 1`) and the two Higgsino doublets is `−3N`, which vanishes
+modulo `9` exactly when `3 ∣ N`. The three is the order of the symmetry imposed. Table 1 prints `H_d ↦ 1`; with that
+value the count is `4 − 3N`, never `0` modulo `9`, and the couplings `Q D̄ H_d`, `L Ē H_d` and `H_u H_d` carry charge
+`2`, so the count here uses `−1`, the value those couplings require. -/
+theorem triality_families (N : ℤ) :
+    ((9 : ℤ) ∣ N * (6 * 0 + 3 * (-1) + 3 * 1 + 2 * (-1) + 1 * (-1)) + (2 * 1 + 2 * (-1)) ↔ 3 ∣ N) ∧
+      ¬ (9 : ℤ) ∣ N * (6 * 0 + 3 * (-1) + 3 * 1 + 2 * (-1) + 1 * (-1)) + (2 * 1 + 2 * 1) := by
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, fun h => ?_⟩ <;> omega
+
+/-- **The mod-16 anomaly ties the neutrinos to the families** (García-Etxebarria and Montero, §4.3). Under the `ℤ₄`
+of their eq. (4.13), a combination of hypercharge and `B − L`, every Weyl fermion of a family, `ν^c` included, has
+charge `1` modulo `4`, and the anomaly vanishes exactly when the number of such fermions is a multiple of `16`. For `N`
+families of fifteen and `n` right-handed neutrinos this reads `n ≡ N (mod 16)`: it fixes the neutrinos given the
+families, not the number of families. A family with `c` colours and `ν^c` has `4(c + 1)` Weyl fermions, a multiple of
+`16` exactly when `c ≡ 3 (mod 4)`; whether a `ℤ₄` giving all of them charge `1` exists for `c ≠ 3` is not
+considered. -/
+theorem z16_families (N n c : ℕ) :
+    (16 ∣ 15 * N + n ↔ n % 16 = N % 16) ∧ (16 ∣ 4 * (c + 1) ↔ c % 4 = 3) := by
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩ <;> omega
+
+/-- **A mod-24 condition copies the colours** (Wang, arXiv 2312.14928, eqs. (6) and (17)). Reduced to two dimensions
+with one chirality, each Weyl fermion gives a Majorana–Weyl fermion of chiral central charge `1/2`, and Wang imposes
+`c₋ ≡ 0 (mod 24)`. With `c` colours and `ν^c` a family has `4(c + 1)` Weyl fermions, so `N` families give
+`c₋ = 2(c + 1)N`: three is the least number of families allowed exactly when `c ≡ 3` or `7 (mod 12)`, and for three
+colours the condition is `3 ∣ N`. -/
+theorem wang_families (c N : ℕ) :
+    ((24 ∣ 2 * (c + 1) * 3 ∧ ¬ 24 ∣ 2 * (c + 1) * 1 ∧ ¬ 24 ∣ 2 * (c + 1) * 2) ↔ c % 12 = 3 ∨ c % 12 = 7) ∧
+      (24 ∣ 2 * (3 + 1) * N ↔ 3 ∣ N) := by
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩ <;> omega
+
 /-! ### Families from the trace anomaly -/
 
 /-- **The trace-anomaly ray** (Boyle and Turok). For `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁`
@@ -1212,5 +1253,82 @@ theorem fibre_twin : (∀ i < 17, fibreSwap (fibreSwap i) = i) ∧
     (∀ i < 17, ∀ j < 17, ((i, j) ∈ fibreHiggsings ↔ (fibreSwap i, fibreSwap j) ∈ fibreHiggsings)) ∧
     fibreSwap 11 = 12 := by
   decide +kernel
+
+/-! ### The fibre over a base: the D3-brane count -/
+
+/-- **Three families: the bases the D3 count allows** (Cvetič, Halverson, Lin, Liu and Tian, arXiv 1903.00009). For the
+fibre `F₁₁` with `S₇ = S₉ = K̄` and their flux giving three families, the number of D3-branes is
+`n_{D3} = 12 + 5K/8 − 45/(2K)`, `K = K̄³` (their eqs. (9) and (A8), taken as given). It is a natural number exactly for
+`K = 2, 6, 10, 18, 30, 90`, their list (10). -/
+theorem fibre_three_families {K : ℕ} (hK : 0 < K) :
+    (∃ m : ℕ, (m : ℚ) = 12 + 5 * K / 8 - 45 / (2 * K)) ↔
+      K = 2 ∨ K = 6 ∨ K = 10 ∨ K = 18 ∨ K = 30 ∨ K = 90 := by
+  constructor
+  · rintro ⟨m, hm⟩
+    have h2K : (2 * K : ℚ) ≠ 0 := mul_ne_zero two_ne_zero (Nat.cast_ne_zero.mpr hK.ne')
+    have ht : 45 / (2 * (K : ℚ)) * (2 * K) = 45 := by
+      rw [div_mul_eq_mul_div, mul_div_assoc, div_self h2K, mul_one]
+    have h : (8 * K * m + 180 : ℚ) = 96 * K + 5 * K * K := by
+      linear_combination (8 * (K : ℚ)) * hm - 4 * ht
+    have h' : 8 * K * m + 180 = 96 * K + 5 * K * K := by exact_mod_cast h
+    have hdvd : K ∣ 180 := by
+      have h1 : K ∣ 8 * K * m + 180 := by
+        rw [h']
+        exact ⟨96 + 5 * K, by ring⟩
+      have h2 : K ∣ 8 * K * m := ⟨8 * m, by ring⟩
+      exact (Nat.dvd_add_right h2).1 h1
+    have hle : K ≤ 180 := Nat.le_of_dvd (by norm_num) hdvd
+    interval_cases K <;> omega
+  · rintro (rfl | rfl | rfl | rfl | rfl | rfl)
+    · exact ⟨2, by norm_num⟩
+    · exact ⟨12, by norm_num⟩
+    · exact ⟨16, by norm_num⟩
+    · exact ⟨22, by norm_num⟩
+    · exact ⟨30, by norm_num⟩
+    · exact ⟨68, by norm_num⟩
+
+/-- **The D3 count does not fix the number of families.** Scaling the three-family flux by `N/3` scales its square by
+`N²/9`, so `N` families give `n_{D3} = 12 + 5K/8 − 5N²/(2K) = 12 + 5(K − 2N)(K + 2N)/(8K)`. This generalisation is made
+in this project (the source treats `N = 3`), and asking `n_{D3}` to be a natural number gives necessary conditions
+only. Then `N = K/2` gives `12` on every base; `K = 4`, the smallest `K̄³` among the toric bases examined in this
+project, admits only `N = 2`; `K = 2`, the sextic double solid, admits `N = 1` and `N = 3`; and `K = 10` admits
+`N = 1, 3, 5, 7`. -/
+theorem fibre_d3_families :
+    (∀ K : ℚ, K ≠ 0 → 12 + 5 * K / 8 - 5 * (K / 2) ^ 2 / (2 * K) = 12) ∧
+      (∀ N : ℕ, (∃ m : ℕ, (m : ℚ) = 12 + 5 * 4 / 8 - 5 * N ^ 2 / (2 * 4)) ↔ N = 2) ∧
+      (∀ N : ℕ, (∃ m : ℕ, (m : ℚ) = 12 + 5 * 2 / 8 - 5 * N ^ 2 / (2 * 2)) ↔ N = 1 ∨ N = 3) ∧
+      (∀ N : ℕ, (∃ m : ℕ, (m : ℚ) = 12 + 5 * 10 / 8 - 5 * N ^ 2 / (2 * 10)) ↔
+        N = 1 ∨ N = 3 ∨ N = 5 ∨ N = 7) := by
+  refine ⟨fun K hK => ?_, fun N => ⟨?_, ?_⟩, fun N => ⟨?_, ?_⟩, fun N => ⟨?_, ?_⟩⟩
+  · have h : 5 * (K / 2) ^ 2 / (2 * K) = 5 * K / 8 := by
+      rw [div_eq_iff (mul_ne_zero two_ne_zero hK)]
+      ring
+    rw [h]
+    ring
+  · rintro ⟨m, hm⟩
+    have h : (8 * m + 5 * (N * N) : ℚ) = 116 := by linear_combination 8 * hm
+    have h' : 8 * m + 5 * (N * N) = 116 := by exact_mod_cast h
+    have hN : N ≤ 4 := by nlinarith
+    interval_cases N <;> omega
+  · rintro rfl
+    exact ⟨12, by norm_num⟩
+  · rintro ⟨m, hm⟩
+    have h : (4 * m + 5 * (N * N) : ℚ) = 53 := by linear_combination 4 * hm
+    have h' : 4 * m + 5 * (N * N) = 53 := by exact_mod_cast h
+    have hN : N ≤ 3 := by nlinarith
+    interval_cases N <;> omega
+  · rintro (rfl | rfl)
+    · exact ⟨12, by norm_num⟩
+    · exact ⟨2, by norm_num⟩
+  · rintro ⟨m, hm⟩
+    have h : (4 * m + N * N : ℚ) = 73 := by linear_combination 4 * hm
+    have h' : 4 * m + N * N = 73 := by exact_mod_cast h
+    have hN : N ≤ 8 := by nlinarith
+    interval_cases N <;> omega
+  · rintro (rfl | rfl | rfl | rfl)
+    · exact ⟨18, by norm_num⟩
+    · exact ⟨16, by norm_num⟩
+    · exact ⟨12, by norm_num⟩
+    · exact ⟨6, by norm_num⟩
 
 end SMAnchor

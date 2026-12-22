@@ -3316,6 +3316,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.family_anomaly_free_iff
 #print axioms SMAnchor.family_number_free
 #print axioms SMAnchor.families_eq_colours
+#print axioms SMAnchor.triality_families
+#print axioms SMAnchor.z16_families
+#print axioms SMAnchor.wang_families
 #print axioms SMAnchor.trace_anomaly_ray
 #print axioms SMAnchor.trace_anomaly_relation
 #print axioms SMAnchor.trace_anomaly_weight
@@ -3328,6 +3331,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.trace_anomaly_spinor_two
 #print axioms SMAnchor.trace_anomaly_three_blocks
 #print axioms SMAnchor.fibre_twin
+#print axioms SMAnchor.fibre_three_families
+#print axioms SMAnchor.fibre_d3_families
 
 /-! ### What `cglDensity` uses
 
