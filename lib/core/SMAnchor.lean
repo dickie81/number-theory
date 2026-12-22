@@ -48,6 +48,12 @@ answer.
   families that some such `ℤ_N` requires, so anomalies single out no number of families. In models where the weak
   group is enlarged to `SU(3)_L` or `SU(4)_L` (`families_eq_colours`), the cubic anomaly and asymptotic freedom give
   as many families as colours: the three is copied from the colours, not derived.
+* **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`): if
+  dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
+  propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
+  with Standard Model families this holds, with more than one colour, only for three colours and three families,
+  right-handed neutrinos included. The coefficients are physics taken as given, and the proposal was made knowing the
+  answer.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -927,6 +933,79 @@ theorem families_eq_colours {Nc Ng nt na n : ℕ} (hn : n = 3 ∨ n = 4) (hg : 0
   subst h1
   have h6 : Nc * (nt + 1) = Nc * nt + Nc := by ring
   exact ⟨by omega, ⟨nt, by omega⟩⟩
+
+/-! ### Families from the trace anomaly -/
+
+/-- **The trace-anomaly ray** (Boyle and Turok). For `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁`
+vectors and `n₀'` dimension-zero scalars on a curved background, Boyle and Turok (arXiv 2110.06258, eqs. (13), (16a)
+and (16b)) give the one-loop vacuum energy per mode and the two coefficients `a` and `c` of the trace anomaly as
+positive multiples of the three left-hand sides below. All three vanish exactly when `n₀ = 0`, `nh = 4 n₁` and
+`n₀' = 3 n₁`, their eq. (17). The coefficients are taken as given; the field theory behind them is not formalised. -/
+theorem trace_anomaly_ray (n₀ nh n₁ n₀' : ℚ) :
+    (n₀ - 2 * nh + 2 * n₁ + 2 * n₀' = 0 ∧ n₀ + 11 / 2 * nh + 62 * n₁ - 28 * n₀' = 0 ∧
+      n₀ + 3 * nh + 12 * n₁ - 8 * n₀' = 0) ↔ (n₀ = 0 ∧ nh = 4 * n₁ ∧ n₀' = 3 * n₁) := by
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨?_, ?_, ?_⟩
+    · linear_combination (8 / 15 : ℚ) * h1 - (2 / 15 : ℚ) * h2 + (3 / 5 : ℚ) * h3
+    · linear_combination (-4 / 15 : ℚ) * h1 - (2 / 15 : ℚ) * h2 + (2 / 5 : ℚ) * h3
+    · linear_combination (-1 / 30 : ℚ) * h1 - (1 / 15 : ℚ) * h2 + (1 / 10 : ℚ) * h3
+  · rintro ⟨rfl, rfl, rfl⟩
+    exact ⟨by ring, by ring, by ring⟩
+
+/-- **Colours and families from `nh = 4 n₁`.** Take the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)`, with `n * n + 3`
+vectors, and `N` copies of the family `Q, u^c, d^c, L, e^c, ν^c` with `n` colours, `4n + 4` Weyl fermions each. The
+condition `nh = 4 n₁` of `trace_anomaly_ray` holds exactly for `n = 1, N = 2` and for `n = 3, N = 3`. Without `ν^c`,
+`4n + 3` Weyl fermions per family, it holds exactly for `n = N = 4`. -/
+theorem trace_anomaly_colours {n N : ℕ} (hn : 1 ≤ n) :
+    (N * (4 * n + 4) = 4 * (n * n + 3) ↔ (n = 1 ∧ N = 2) ∨ (n = 3 ∧ N = 3)) ∧
+      (N * (4 * n + 3) = 4 * (n * n + 3) ↔ n = 4 ∧ N = 4) := by
+  refine ⟨⟨fun h => ?_, ?_⟩, ⟨fun h => ?_, ?_⟩⟩
+  · have hn3 : n ≤ 3 := by
+      by_contra hc
+      have h4 : 4 ≤ n := by omega
+      rcases Nat.lt_or_ge N n with hN | hN
+      · have hN' : N + 1 ≤ n := by omega
+        have h5 : (N + 1) * (4 * n + 4) ≤ n * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN'
+        nlinarith
+      · have h5 : n * (4 * n + 4) ≤ N * (4 * n + 4) := Nat.mul_le_mul_right (4 * n + 4) hN
+        nlinarith
+    interval_cases n <;> omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> omega
+  · have hn4 : n ≤ 4 := by
+      by_contra hc
+      have h5 : 5 ≤ n := by omega
+      rcases Nat.lt_or_ge N n with hN | hN
+      · have hN' : N + 1 ≤ n := by omega
+        have h6 : (N + 1) * (4 * n + 3) ≤ n * (4 * n + 3) := Nat.mul_le_mul_right (4 * n + 3) hN'
+        nlinarith
+      · have h6 : n * (4 * n + 3) ≤ N * (4 * n + 3) := Nat.mul_le_mul_right (4 * n + 3) hN
+        nlinarith
+    interval_cases n <;> omega
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+/-- **Families from the trace anomaly.** For the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)` with `N` families
+`Q, u^c, d^c, L, e^c, ν^c` of `n` colours, `n₀` conformally coupled real scalars and `n₀'` dimension-zero scalars, the
+vacuum energy and both trace-anomaly coefficients of `trace_anomaly_ray` vanish exactly when `n₀ = 0` and either
+`n = 1, N = 2, n₀' = 12` or `n = 3, N = 3, n₀' = 36`. With more than one colour the only solution is three colours,
+three families and 36 dimension-zero scalars, Boyle and Turok's solution for the Standard Model; it needs `ν^c`
+(`trace_anomaly_colours`) and leaves no room for an elementary Higgs field (`n₀ = 0`). -/
+theorem trace_anomaly_families {n N n₀ n₀' : ℕ} (hn : 1 ≤ n) :
+    ((n₀ : ℚ) - 2 * (N * (4 * n + 4)) + 2 * (n * n + 3) + 2 * n₀' = 0 ∧
+        (n₀ : ℚ) + 11 / 2 * (N * (4 * n + 4)) + 62 * (n * n + 3) - 28 * n₀' = 0 ∧
+        (n₀ : ℚ) + 3 * (N * (4 * n + 4)) + 12 * (n * n + 3) - 8 * n₀' = 0) ↔
+      n₀ = 0 ∧ ((n = 1 ∧ N = 2 ∧ n₀' = 12) ∨ (n = 3 ∧ N = 3 ∧ n₀' = 36)) := by
+  rw [trace_anomaly_ray]
+  constructor
+  · rintro ⟨h0, h1, h2⟩
+    have h1' : N * (4 * n + 4) = 4 * (n * n + 3) := by exact_mod_cast h1
+    have h2' : n₀' = 3 * (n * n + 3) := by exact_mod_cast h2
+    refine ⟨by exact_mod_cast h0, ?_⟩
+    rcases (trace_anomaly_colours hn).1.1 h1' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact Or.inl ⟨rfl, rfl, by omega⟩
+    · exact Or.inr ⟨rfl, rfl, by omega⟩
+  · rintro ⟨rfl, ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩⟩ <;> norm_num
 
 /-! ### The Standard Model's fibre -/
 

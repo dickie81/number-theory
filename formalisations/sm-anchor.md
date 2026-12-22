@@ -84,6 +84,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   or `4`, lepton families in `n`-plets, `n_t` quark families in `n`-plets and `n_a` in conjugates, each in `N_c`
   colours, the cubic `SU(n)_L` anomaly cancels when `N_g + N_c n_t = N_c n_a`; with one-loop asymptotic freedom of
   `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
+- **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_colours`,
+  `SMAnchor.trace_anomaly_families`): for `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
+  `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
+  coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
+  all vanish exactly when `n₀ = 0`, `nh = 4n₁` and `n₀' = 3n₁`. For `su(2) ⊕ su(n) ⊕ u(1)` (`n² + 3` vectors) with `N`
+  families `Q, u^c, d^c, L, e^c, ν^c` (`4n + 4` Weyl fermions each) this holds exactly for `n = 1, N = 2` and
+  `n = 3, N = 3`, the latter with 36 dimension-zero scalars; without `ν^c` exactly for `n = N = 4`.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -129,6 +136,13 @@ an arithmetic home and show where that home stops.
   fix the number, it takes it from another input: from the colours in the models with `SU(3)_L`
   (`SMAnchor.families_eq_colours`; Frampton 1992), and from the choice of flux in the F-theory models below, where
   "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and Tian 2019, eq. (8)).
+- **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
+  scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four
+  times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
+  no elementary Higgs field. For `su(2) ⊕ su(n) ⊕ u(1)` with families of the same shape the condition holds, with
+  more than one colour, only for three colours and three families (`SMAnchor.trace_anomaly_families`); the colour
+  count is a direct check of their condition. The number three is not copied from another input here, but it rests on
+  a hypothesis about physics, not on arithmetic, and the proposal was made knowing the answer.
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -165,6 +179,9 @@ itself. What is proved is relative, as listed.
   F. Chadha-Day, D. Dimakou, Y. Ha and V. V. Khoze, *Dyonic lattices, θ-angles and axions in the Standard Model*, arXiv
   2606.20319 (2026).
 
+- Families from the trace anomaly: L. Boyle and N. Turok, *Cancelling the vacuum energy and Weyl anomaly in the
+  standard model with dimension-zero scalar fields*, arXiv 2110.06258 (2021, revised 2022), eqs. (13), (16a), (16b)
+  and (17).
 - Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
   (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
   (1992).
@@ -198,6 +215,9 @@ No paper here uses these results; they are formalised for their own sake.
   Higgsings themselves are not formalised.
 - **Models with `SU(3)_L` as counts.** `SMAnchor.families_eq_colours` takes the anomaly and the asymptotic freedom
   conditions as stated; the models are not built.
+- **The trace anomaly as counts.** `SMAnchor.trace_anomaly_ray` takes the three linear forms from the source; the
+  one-loop computation, the dimension-zero fields and their gauge symmetry are not formalised. Fermions are counted as
+  Weyl fermions, so a Majorana `ν^c` counts once.
 
 ## How it was done
 
@@ -216,11 +236,16 @@ No paper here uses these results; they are formalised for their own sake.
   linear equations the cubic is `−18·Y_Q(Y_u − 2Y_Q + Y_e)(Y_u + 4Y_Q − Y_e)`, and each factor gives one plane.
 - **Families from colours.** The anomaly gives `N_g = N_c(n_a − n_t)`, so `n_a > n_t`; `n_a ≥ n_t + 2` would give
   `N_g ≥ 2N_c` and `2n N_g ≥ 12 N_c`, against asymptotic freedom; so `n_a = n_t + 1` and `N_c = N_g = 2n_t + 1`.
+- **The trace anomaly.** The three forms have rank 3, with kernel spanned by `(n₀, nh, n₁, n₀') = (0, 4, 1, 3)`; each
+  of `n₀`, `nh − 4n₁` and `n₀' − 3n₁` is an explicit combination of them (`linear_combination`). With `n₁ = n² + 3` and
+  `nh = 4N(n + 1)`, the condition `nh = 4n₁` reads `N(n + 1) = n² + 3 = (n + 1)(n − 1) + 4`; for `n ≥ 4` this puts
+  `N` strictly between `n − 1` and `n`, and the cases `n ≤ 3` are checked. Without `ν^c`, `N(4n + 3) = 4n² + 12` does
+  the same for `n ≥ 5`.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 
 ## What is not here
 
 The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
-the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings`; the gauge couplings, masses and
-mixing angles, on which these results say nothing.
+the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings`; the field theory behind the
+trace-anomaly coefficients; the gauge couplings, masses and mixing angles, on which these results say nothing.
