@@ -99,7 +99,7 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
   `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`,
   `SMAnchor.trace_anomaly_spinor_replicated`, `SMAnchor.trace_anomaly_spinor_all`,
-  `SMAnchor.trace_anomaly_spinor_fields`): for
+  `SMAnchor.trace_anomaly_spinor_fields`, `SMAnchor.trace_anomaly_spinor_wang`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -124,7 +124,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   and `l = [2, 3]`, `N = 3`. The count alone holds, for lists of length at least 2, exactly for the nine pairs
   `(l, N)` = `([1, 1], 2)`, `([1, 2], 4)`, `([1, 1, 1], 2)`, `([1, 4], 4)`, `([2, 3], 3)`, `([1, 2, 2], 2)`,
   `([1, 1, 1, 1, 1], 1)`, `([2, 2, 3], 1)` and `([1, 8], 1)`; for them `φ(lcm l)` is `1` for the five whose sizes are
-  all `1` or `2`, `2` for `[1, 4]`, `[2, 3]` and `[2, 2, 3]`, and `4` for `[1, 8]`.
+  all `1` or `2`, `2` for `[1, 4]`, `[2, 3]` and `[2, 2, 3]`, and `4` for `[1, 8]`. Adding Wang's condition
+  `96 ∣ N · 2^s` (`c₋ ≡ 0 (mod 24)` with `c₋` half the number of Weyl fermions) leaves only `l = [2, 3]`, `N = 3`.
 - **Spinor families: anomalies and chirality** (`SMAnchor.spinor_family_anomaly`, `SMAnchor.spinor_family_conjugate`,
   `SMAnchor.spinor_family_centre`): for a finite set `U` and `h : U → ℚ` with `∑ h = 0`, write `σ_t = ∑_{i ∈ t} h i`.
   Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
@@ -234,8 +235,11 @@ an arithmetic home and show where that home stops.
   theories (`SMAnchor.trace_anomaly_spinor_all`, `SMAnchor.trace_anomaly_spinor_fields`): five locks are made of signs,
   `ℚ(i)` belongs only to `S(U(1) × U(4))` with four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and
   `S(U(2) × U(2) × U(3))` with one, and `ℚ(ζ₈)` to `S(U(1) × U(8))` with one (the field from the exponent of the lock:
-  textbook). The two survivors differ in kind: the `(1, 4)` family is equivalent to its
-  conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
+  textbook). Wang's mod-24 condition, imposed on the nine, leaves only `S(U(2) × U(3))` with three families
+  (`SMAnchor.trace_anomaly_spinor_wang`; with a single block `SU(5)` with six and `SU(7)` with three also pass, a
+  check not formalised); it was proposed knowing the answer and its physical status is open, so this is one more
+  selection made after the fact, not evidence. The two survivors differ in kind: the `(1, 4)` family is equivalent to
+  its conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
   `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not
   among many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or
   two non-abelian factors. Both survivors have `s = 5`, and they are the only ways to split five into two blocks, so

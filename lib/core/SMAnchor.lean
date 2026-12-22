@@ -75,9 +75,10 @@ answer.
   lock that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two
   (`trace_anomaly_spinor_replicated`). With two or more blocks the count alone has exactly nine solutions
   (`trace_anomaly_spinor_all`); their locks need `ℚ` for five, `ℚ(i)` only for `(1, 4)` with four families, `ℚ(√−3)`
-  for `(2, 3)` with three and `(2, 2, 3)` with one, and `ℚ(ζ₈)` for `(1, 8)` with one (`trace_anomaly_spinor_fields`).
-  The coefficients are physics taken as given. These selections were found by this project after the answer was known;
-  Boyle and Turok's proposal was made knowing the answer, and its physics is disputed.
+  for `(2, 3)` with three and `(2, 2, 3)` with one, and `ℚ(ζ₈)` for `(1, 8)` with one (`trace_anomaly_spinor_fields`);
+  Wang's mod-24 condition leaves only `(2, 3)` with three (`trace_anomaly_spinor_wang`). The coefficients are physics
+  taken as given. These selections were found by this project after the answer was known; Boyle and Turok's proposal
+  was made knowing the answer, and its physics is disputed.
 * **Spinor families: anomalies and chirality** (`spinor_family_anomaly`, `spinor_family_conjugate`,
   `spinor_family_centre`): the even exterior algebra of `C^s` has no cubic gauge anomaly and no mixed
   gauge-gravitational anomaly under any subgroup of `SU(s)` when `s ≥ 4`, while for `s = 3` its cubic anomaly is
@@ -1653,14 +1654,6 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       omega
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
 
-/-- `8 s² < 2^s` from `s = 10` on. -/
-private theorem eight_sq_lt_two_pow {s : ℕ} (hs : 10 ≤ s) : 8 * (s * s) < 2 ^ s := by
-  induction s, hs using Nat.le_induction with
-  | base => norm_num
-  | succ k hk ih =>
-    rw [pow_succ]
-    nlinarith
-
 /-- The sum of a list of naturals is at most the sum of their squares. -/
 private theorem list_sum_le_sum_sq (l : List ℕ) : l.sum ≤ (l.map (fun x => x * x)).sum := by
   induction l with
@@ -1845,6 +1838,23 @@ theorem trace_anomaly_spinor_fields {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.lengt
       ((l.foldr Nat.lcm 1).totient = 4 ↔ l = [1, 8] ∧ N = 1) := by
   rcases (trace_anomaly_spinor_all hk hl hpos).mp hc with
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+    decide
+
+/-- **Wang's mod-24 condition on the nine.** Wang's condition `c₋ ≡ 0 (mod 24)` (`wang_families`), with `c₋` half the
+number of Weyl fermions, reads `96 ∣ N · 2^s` for `N` spinor families of `C^s`. Of the nine theories of
+`trace_anomaly_spinor_all` it holds only for `S(U(2) × U(3))` with three families: under the count it says that `12`
+divides the number of gauge bosons. With a single block, `SU(5)` with six families and `SU(7)` with three also meet
+both conditions (a check made in this project, not formalised). Wang's condition was proposed knowing the answer and
+its physical status is open; the count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_wang {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) :
+    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ 96 ∣ N * 2 ^ l.sum) ↔ l = [2, 3] ∧ N = 3 := by
+  constructor
+  · rintro ⟨hc, hw⟩
+    rcases (trace_anomaly_spinor_all hk hl hpos).mp hc with
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      first | exact ⟨rfl, rfl⟩ | exact absurd hw (by decide)
+  · rintro ⟨rfl, rfl⟩
     decide
 
 /-! ### The Standard Model's fibre -/
