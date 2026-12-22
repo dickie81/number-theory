@@ -3292,6 +3292,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.lockRational_quadratic
 #print axioms SMAnchor.lock_kernel
 #print axioms SMAnchor.lock_mem_kernel
+#print axioms SMAnchor.lock_order
+#print axioms SMAnchor.lock_order_mem
+#print axioms SMAnchor.lock_quadratic_pairs
+#print axioms SMAnchor.lcm_six_iff
+#print axioms SMAnchor.sm_smallest
 #print axioms SMAnchor.lockPhase_eq_one_iff
 #print axioms SMAnchor.sm_lock_trivial
 #print axioms SMAnchor.hypercharge_unique

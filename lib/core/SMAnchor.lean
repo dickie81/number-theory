@@ -16,6 +16,11 @@ answer.
   with any `n`, always is. The test sees the order of the lock and the field, nothing else of the group.
 * **The lock** (`lock_kernel`, `lock_mem_kernel`): on `F^× × SL₂(F) × SL₃(F)` the map `(s, A, B) ↦ (s³A, s⁻²B)`
   has kernel `{(s, s⁻³, s²) : s⁶ = 1}` (scalar matrices).
+* **The groups `S(U(m) × U(n))`** (`lock_order`, `lock_order_mem`, `lock_quadratic_pairs`, `lcm_six_iff`,
+  `sm_smallest`): the lock of `S(U(m) × U(n))` has order `lcm(m, n)`; for `1 ≤ m ≤ n` the lock test passes thirteen
+  pairs, the largest lock it allows (order 6) five, and `S(U(2) × U(3))` is the smallest of those five. The arithmetic
+  condition picks the Standard Model's group only together with minimality, and with the family `S(U(m) × U(n))`
+  chosen beforehand.
 * **The lock on the particles** (`lockPhase_eq_one_iff`, `sm_lock_trivial`): the lock's generator acts on a
   multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, trivially exactly when
   `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
@@ -251,6 +256,81 @@ theorem lock_mem_kernel {F : Type*} [Field F] {s : F} (h6 : s ^ 6 = 1) :
   · rw [smul_smul, ← mul_pow, mul_inv_cancel₀ hs, one_pow, one_smul]
   · rw [smul_smul, ← mul_pow, inv_mul_cancel₀ hs, one_pow, one_smul]
 
+/-! ### The groups `S(U(m) × U(n))` -/
+
+/-- `(n / gcd(m, n))·m = lcm(m, n)`. -/
+theorem lcm_eq_div_mul (m n : ℕ) : n / Nat.gcd m n * m = Nat.lcm m n := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp
+  · have hg : 0 < Nat.gcd m n := Nat.gcd_pos_of_pos_left n hm
+    apply Nat.eq_of_mul_eq_mul_left hg
+    rw [Nat.gcd_mul_lcm, mul_comm (n / _) m, ← mul_assoc, mul_comm (Nat.gcd m n) m, mul_assoc,
+      Nat.mul_div_cancel' (Nat.gcd_dvd_right m n)]
+
+/-- **The lock of `S(U(m) × U(n))`.** With `g = gcd(m, n)`, `S(U(m) × U(n))` is the image of
+`(s, A, B) ↦ (s^{n/g}A, s^{−m/g}B)` on `U(1) × SU(m) × SU(n)`; over any field, an element of `F^× × SL_m(F) × SL_n(F)`
+in its kernel has `s^{lcm(m, n)} = 1`, `A = s^{−n/g}` and `B = s^{m/g}`. -/
+theorem lock_order {F : Type*} [Field F] {m n : ℕ} {s : F} (hs : s ≠ 0)
+    {A : Matrix (Fin m) (Fin m) F} {B : Matrix (Fin n) (Fin n) F} (hA : A.det = 1)
+    (h2 : s ^ (n / Nat.gcd m n) • A = 1) (h3 : (s ^ (m / Nat.gcd m n))⁻¹ • B = 1) :
+    s ^ Nat.lcm m n = 1 ∧ A = (s ^ (n / Nat.gcd m n))⁻¹ • (1 : Matrix (Fin m) (Fin m) F) ∧
+      B = s ^ (m / Nat.gcd m n) • (1 : Matrix (Fin n) (Fin n) F) := by
+  have hA' : A = (s ^ (n / Nat.gcd m n))⁻¹ • (1 : Matrix (Fin m) (Fin m) F) := by
+    rw [← h2, smul_smul, inv_mul_cancel₀ (pow_ne_zero _ hs), one_smul]
+  have hB' : B = s ^ (m / Nat.gcd m n) • (1 : Matrix (Fin n) (Fin n) F) := by
+    rw [← h3, smul_smul, mul_inv_cancel₀ (pow_ne_zero _ hs), one_smul]
+  refine ⟨?_, hA', hB'⟩
+  have hdet := hA
+  rw [hA', Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one, inv_pow, inv_eq_one, ← pow_mul,
+    lcm_eq_div_mul] at hdet
+  exact hdet
+
+/-- Each `s` with `s^{lcm(m, n)} = 1` gives the element `(s, s^{−n/g}, s^{m/g})` of the kernel: both matrices have
+determinant `1`. -/
+theorem lock_order_mem {F : Type*} [Field F] {m n : ℕ} {s : F} (hl : s ^ Nat.lcm m n = 1) :
+    ((s ^ (n / Nat.gcd m n))⁻¹ • (1 : Matrix (Fin m) (Fin m) F)).det = 1 ∧
+      (s ^ (m / Nat.gcd m n) • (1 : Matrix (Fin n) (Fin n) F)).det = 1 := by
+  constructor
+  · rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one, inv_pow, ← pow_mul, lcm_eq_div_mul, hl,
+      inv_one]
+  · rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, mul_one, ← pow_mul, Nat.gcd_comm, lcm_eq_div_mul n m,
+      Nat.lcm_comm, hl]
+
+/-- **The lock test on `S(U(m) × U(n))`.** For `1 ≤ m ≤ n` the lock's order `lcm(m, n)` has `φ ≤ 2`, the condition
+for a lock made of rational points over an imaginary quadratic field (`lockRational_quadratic`), for exactly thirteen
+pairs. -/
+theorem lock_quadratic_pairs {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    (Nat.lcm m n).totient ≤ 2 ↔
+      (m = 1 ∧ (n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6)) ∨ (m = 2 ∧ (n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6)) ∨
+        (m = 3 ∧ (n = 3 ∨ n = 6)) ∨ (m = 4 ∧ n = 4) ∨ (m = 6 ∧ n = 6) := by
+  have hpos : 0 < Nat.lcm m n := Nat.lcm_pos (by omega) (by omega)
+  have hl : n ≤ Nat.lcm m n := Nat.le_of_dvd hpos (Nat.dvd_lcm_right m n)
+  rw [totient_le_two_iff hpos]
+  by_cases hn : n < 7
+  · have hm7 : m < 7 := by omega
+    interval_cases m <;> interval_cases n <;> decide
+  · constructor <;> intro h <;> omega
+
+/-- **The largest lock.** For `1 ≤ m ≤ n` the lock has order 6, the largest order allowed over an imaginary
+quadratic field and that of the units `±1, ±ω, ±ω²` of `ℤ[ω]`, for exactly five pairs:
+`(1, 6), (2, 3), (2, 6), (3, 6), (6, 6)`. -/
+theorem lcm_six_iff {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    Nat.lcm m n = 6 ↔
+      (m = 1 ∧ n = 6) ∨ (m = 2 ∧ n = 3) ∨ (m = 2 ∧ n = 6) ∨ (m = 3 ∧ n = 6) ∨ (m = 6 ∧ n = 6) := by
+  have hpos : 0 < Nat.lcm m n := Nat.lcm_pos (by omega) (by omega)
+  have hl : n ≤ Nat.lcm m n := Nat.le_of_dvd hpos (Nat.dvd_lcm_right m n)
+  by_cases hn : n < 7
+  · have hm7 : m < 7 := by omega
+    interval_cases m <;> interval_cases n <;> decide
+  · constructor <;> intro h <;> omega
+
+/-- **The Standard Model's group is the smallest with the largest lock.** Among the five groups `S(U(m) × U(n))`,
+`1 ≤ m ≤ n`, whose lock has order 6, `S(U(2) × U(3))` has the least dimension, `m² + n² − 1 = 12`; the others have
+36, 39, 44 and 71. -/
+theorem sm_smallest {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) (h : Nat.lcm m n = 6) :
+    12 ≤ m ^ 2 + n ^ 2 - 1 ∧ (m ^ 2 + n ^ 2 - 1 = 12 ↔ m = 2 ∧ n = 3) := by
+  rcases (lcm_six_iff hm hmn).1 h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+
 /-! ### The lock on the particles -/
 
 /-- The phase by which the lock's generator `(ζ, ζ⁻³, ζ²)` acts on a multiplet with `6Y = y`, weak isospin
@@ -354,9 +434,9 @@ theorem hypercharge_unique_rat {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0
     have hflt := fermatLastTheoremFor_iff_rat.1 fermatLastTheoremThree
     have hvw : 3 * yQ - (yu - yd) / 2 = 0 ∨ 3 * yQ + (yu - yd) / 2 = 0 := by
       by_contra hne
-      push_neg at hne
+      obtain ⟨hv, hw⟩ := not_or.1 hne
       refine hflt ((3 * yQ - (yu - yd) / 2) / ye) ((3 * yQ + (yu - yd) / 2) / ye) 1
-        (div_ne_zero hne.1 hye) (div_ne_zero hne.2 hye) one_ne_zero ?_
+        (div_ne_zero hv hye) (div_ne_zero hw hye) one_ne_zero ?_
       rw [div_pow, div_pow, ← add_div, div_eq_iff (pow_ne_zero 3 hye)]
       linear_combination -key
     have hs : yu - yd = 6 * yQ ∨ yu - yd = -6 * yQ := by

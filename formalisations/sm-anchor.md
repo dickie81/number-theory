@@ -33,6 +33,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
 
 - **The lock** (`SMAnchor.lock_kernel`, `SMAnchor.lock_mem_kernel`): over any field, the kernel of
   `(s, A, B) ↦ (s³A, s⁻²B)` on `F^× × SL₂(F) × SL₃(F)` is `{(s, s⁻³, s²) : s⁶ = 1}`, scalar matrices.
+- **The groups `S(U(m) × U(n))`** (`SMAnchor.lock_order`, `SMAnchor.lock_order_mem`): with `g = gcd(m, n)`, the
+  kernel of `(s, A, B) ↦ (s^{n/g}A, s^{−m/g}B)` on `F^× × SL_m(F) × SL_n(F)` is `{(s, s^{−n/g}, s^{m/g}) :
+  s^{lcm(m, n)} = 1}`, so the lock of `S(U(m) × U(n))` has order `lcm(m, n)`.
+- **Which of them pass** (`SMAnchor.lock_quadratic_pairs`, `SMAnchor.lcm_six_iff`, `SMAnchor.sm_smallest`): for
+  `1 ≤ m ≤ n`, `φ(lcm(m, n)) ≤ 2`, the lock test over imaginary quadratic fields, holds for thirteen pairs; the lock
+  has order 6, the largest the test allows, for five, `(1, 6), (2, 3), (2, 6), (3, 6), (6, 6)`; and of those five,
+  `S(U(2) × U(3))` has the least dimension (12, against 36, 39, 44 and 71).
 - **The lock on the particles** (`SMAnchor.lockPhase_eq_one_iff`, `SMAnchor.sm_lock_trivial`): the lock's generator
   acts on a multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of
   unity, so trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for `Q, u^c, d^c, L, e^c, ν^c` and the Higgs field.
@@ -71,9 +78,14 @@ an arithmetic home and show where that home stops.
 - **A home.** The lock is the group of units `{±1, ±ω, ±ω²}` of `ℤ[ω]`, `ω = e^{2πi/3}`: over `ℚ(√−3)` and no other
   quadratic field the lock of order 6 is made of rational points (`SMAnchor.lockRational_six_iff`,
   `SMAnchor.quadratic_roots_of_unity`), and the group's centre is then made of the units of `ℤ[ω]`.
-- **Not a selection.** The lock test sees only the order of the lock and the field: a lock of order 2 passes over
-  every field (`SMAnchor.lockRational_two`), so `U(2) = (U(1) × SU(2))/Z₂`, `Sp(n)·U(1)` and many other groups pass
-  it as well. Among compact groups with one `U(1)` factor, the test does not prefer `S(U(2) × U(3))`.
+- **Not a selection by itself.** The lock test sees only the order of the lock and the field: a lock of order 2
+  passes over every field (`SMAnchor.lockRational_two`), so `U(2) = (U(1) × SU(2))/Z₂`, `Sp(n)·U(1)` and many other
+  groups pass it as well. Within the groups `S(U(m) × U(n))` it passes thirteen (`SMAnchor.lock_quadratic_pairs`).
+- **A characterisation, with two inputs that are not arithmetic.** Asking for the largest lock the test allows, the
+  whole unit group of `ℤ[ω]`, leaves five groups `S(U(m) × U(n))`, and `S(U(2) × U(3))` is the smallest
+  (`SMAnchor.lcm_six_iff`, `SMAnchor.sm_smallest`). So the Standard Model's group is "the smallest `S(U(m) × U(n))`
+  whose lock is the unit group of `ℤ[ω]`". The family `S(U(m) × U(n))` and the minimality are inputs, and the
+  statement was found knowing the answer: it characterises the group and predicts nothing else.
 - **Hypercharges need the particle content.** Anomaly cancellation fixes the hypercharges only once the content is
   chosen: without a right-handed neutrino it does (`SMAnchor.hypercharge_unique`), with one it leaves a free
   parameter (`SMAnchor.hypercharge_not_unique`).
