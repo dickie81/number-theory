@@ -992,7 +992,8 @@ theorem fin_two_commute_eq {F : Type*} [Field F] {A B : Matrix (Fin 2) (Fin 2) F
         intro hd
         apply hA (A 0 0)
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [hb, hc] <;> first | linear_combination -hd | linear_combination hd
+        fin_cases i <;> fin_cases j <;> simp [hb, hc]
+        linear_combination -hd
       have h01 : B 0 1 = 0 := by
         have h : B 0 1 * (A 0 0 - A 1 1) = 0 := by linear_combination e01 + (B 0 0 - B 1 1) * hb
         exact (mul_eq_zero.mp h).resolve_right hd
@@ -1002,22 +1003,21 @@ theorem fin_two_commute_eq {F : Type*} [Field F] {A B : Matrix (Fin 2) (Fin 2) F
       have hs : (A 0 0 - A 1 1) • B = ((A 0 0 - A 1 1) * B 0 0 - (B 0 0 - B 1 1) * A 0 0) •
           (1 : Matrix (Fin 2) (Fin 2) F) + (B 0 0 - B 1 1) • A := by
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [hb, hc, h01, h10] <;> ring1
+        fin_cases i <;> fin_cases j <;> simp [hb, hc, h01, h10]
+        ring1
       refine ⟨(A 0 0 - A 1 1)⁻¹ * ((A 0 0 - A 1 1) * B 0 0 - (B 0 0 - B 1 1) * A 0 0),
         (A 0 0 - A 1 1)⁻¹ * (B 0 0 - B 1 1), ?_⟩
       rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hd, one_smul]
     · have hs : A 1 0 • B = (A 1 0 * B 0 0 - B 1 0 * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) F) + B 1 0 • A := by
         ext i j
         fin_cases i <;> fin_cases j <;> simp <;>
-          first | ring1 | linear_combination -e00 | linear_combination -e10 | linear_combination e00 |
-            linear_combination e10
+          first | ring1 | linear_combination -e00 | linear_combination -e10
       refine ⟨(A 1 0)⁻¹ * (A 1 0 * B 0 0 - B 1 0 * A 0 0), (A 1 0)⁻¹ * B 1 0, ?_⟩
       rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hc, one_smul]
   · have hs : A 0 1 • B = (A 0 1 * B 0 0 - B 0 1 * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) F) + B 0 1 • A := by
       ext i j
       fin_cases i <;> fin_cases j <;> simp <;>
-        first | ring1 | linear_combination e00 | linear_combination e01 | linear_combination -e00 |
-          linear_combination -e01
+        first | ring1 | linear_combination e00 | linear_combination e01
     refine ⟨(A 0 1)⁻¹ * (A 0 1 * B 0 0 - B 0 1 * A 0 0), (A 0 1)⁻¹ * B 0 1, ?_⟩
     rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hb, one_smul]
 
@@ -1058,7 +1058,7 @@ theorem fc_scalar_fin_two {F G : Type*} [Field F] [Group G] (ρ : G →* Matrix 
     {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) :
     ∃ c : F, ρ g = c • (1 : Matrix (Fin 2) (Fin 2) F) := by
   by_contra hns
-  push_neg at hns
+  push Not at hns
   have key : ∀ x : G, (∀ (n : ℕ) (c : F), ρ x ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F)) →
       ρ x * ρ g = ρ g * ρ x := by
     intro x hx
