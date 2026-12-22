@@ -65,20 +65,21 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   transform of a Wilson plaquette weight `exp(b cos(πk/3))` (`SMAnchor.z6Fourier`, `SMAnchor.z6Wilson`) is never a
   multiple of a Wilson weight, whatever the couplings.
 - **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
-  `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.central_of_conj_finite`,
-  `SMAnchor.gauge_weight_central`, `SMAnchor.summable_discontinuous_dense`, `SMAnchor.controlled_translation_covariant`,
-  `SMAnchor.single_link_update_central`): a summable real function that is constant on an infinite set is zero there. So
-  a summable class function on a group vanishes on every infinite conjugacy class, as does a class function with a
-  summable power; and a summable weight on configurations `ι → G` that is invariant under conjugating every coordinate
-  by the same element is nonzero only on configurations whose coordinates each have finitely many conjugates. If the
-  conjugates of an element by a dense subset of a connected group (with continuous product and inverse and closed
-  points) are finitely many, the element is central in the group (`SMAnchor.central_of_conj_finite`); so for link
-  variables in a subgroup dense in a connected group, such a weight is nonzero only on configurations whose links are
-  all central in the connected group (`SMAnchor.gauge_weight_central`). On a dense subset of a connected space with
-  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
-  (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as
-  `p ↦ g p g⁻¹`, commutes with these transformations in any group; an update `φ` of one link with
-  `φ (a u b⁻¹) = a (φ u) b⁻¹` for all `a, b, u` is `u ↦ c u` with `c = φ 1` central
+  `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.gauge_weight_support_sharp`,
+  `SMAnchor.central_of_conj_finite`, `SMAnchor.gauge_weight_central`, `SMAnchor.summable_discontinuous_dense`,
+  `SMAnchor.controlled_translation_covariant`, `SMAnchor.single_link_update_central`): a summable real function that is
+  constant on an infinite set is zero there. So a summable class function on a group vanishes on every infinite
+  conjugacy class, as does a class function with a summable power; and a summable weight on configurations `ι → G` that
+  is invariant under conjugating every coordinate by the same element is nonzero only on configurations whose
+  coordinates each have finitely many conjugates, while for finitely many coordinates every such configuration carries
+  one (`SMAnchor.gauge_weight_support_sharp`). If the conjugates of an element by a dense subset of a connected group
+  (with continuous product and inverse and closed points) are finitely many, the element is central in the group
+  (`SMAnchor.central_of_conj_finite`); so for link variables in a subgroup dense in a connected group, such a weight is
+  nonzero only on configurations whose links are all central in the connected group (`SMAnchor.gauge_weight_central`).
+  On a dense subset of a connected space with closed points and more than one point, a summable real function is
+  discontinuous at every point where it is nonzero (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where
+  `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with these transformations in any group; an update
+  `φ` of one link with `φ (a u b⁻¹) = a (φ u) b⁻¹` for all `a, b, u` is `u ↦ c u` with `c = φ 1` central
   (`SMAnchor.single_link_update_central`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
@@ -343,19 +344,20 @@ an arithmetic home and show where that home stops.
   under gauge transformations is a multiple of counting measure (a standard fact, not formalised here), and once the
   links of a maximal tree are fixed the remaining gauge transformations conjugate every link by the same element. A
   finite partition function is then a summable weight of the kind in `SMAnchor.gauge_weight_support`, so it vanishes
-  unless every link lies in the FC-centre, the elements with finitely many conjugates. This is the lattice form of a
-  fact about operator algebras: the centre of a group's von Neumann algebra consists, in Banica's words, "of the
-  functions which are constant on the finite conjugacy classes". When the link group is dense in a connected group, the
-  surviving links are central in it (`SMAnchor.gauge_weight_central`). The centre of the Standard Model's group is a
-  circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so if the S-integer points of the group are
-  dense in it (not proved here), the partition function sees only an abelian gauge theory of hypercharge, and the
-  non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links; they need a limit, a
-  finite group or a weaker invariance. Nor can a summable weight on links in a dense group be a continuous function of
-  the link near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other
-  continuous weight are excluded, so a normalisable weight on such links has to depend on something the group's topology
-  does not see, such as the denominators of the entries. The statement is about summable weights: deterministic updates
-  of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update
-  that looks only at the link itself is covariant only if it is a central translation
+  unless every link lies in the FC-centre, the elements with finitely many conjugates; on a finite lattice every
+  configuration of such links carries one, the indicator of its orbit (`SMAnchor.gauge_weight_support_sharp`). This is
+  the lattice form of a fact about operator algebras: the centre of a group's von Neumann algebra consists, in Banica's
+  words, "of the functions which are constant on the finite conjugacy classes". When the link group is dense in a
+  connected group, the surviving links are central in it (`SMAnchor.gauge_weight_central`). The centre of the Standard
+  Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so if the S-integer points
+  of the group are dense in it (not proved here), the partition function sees only an abelian gauge theory of
+  hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links;
+  they need a limit, a finite group or a weaker invariance. Nor can a summable weight on links in a dense group be a
+  continuous function of the link near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's
+  weight and every other continuous weight are excluded, so a normalisable weight on such links has to depend on
+  something the group's topology does not see, such as the denominators of the entries. The statement is about summable
+  weights: deterministic updates of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant
+  in any group, while an update that looks only at the link itself is covariant only if it is a central translation
   (`SMAnchor.single_link_update_central`). 't Hooft asked for "a unitary transformation group based on integers" in
   place of the Standard Model's local symmetry group, and R. A. Wilson proposed a finite group, isomorphic to the binary
   icosahedral group of order 120, as the answer. Of finite groups, `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
@@ -534,14 +536,16 @@ No paper here uses these results; they are formalised for their own sake.
 - **Summable weights.** A summable function tends to `0` along the cofinite filter (Mathlib's
   `Summable.tendsto_cofinite_zero`), so it takes a nonzero value only finitely often. A conjugacy class, or an orbit of
   configurations under simultaneous conjugation, on which the weight is constant is therefore finite or has weight `0`;
-  the orbit of a configuration maps onto the conjugacy class of each of its links. For centrality, `x ↦ x g x⁻¹` is
-  continuous, so it maps the closure of a dense set, the whole group, into the closure of a finite set, the set itself;
-  the points it sends to `g` then form a set that is open and closed and contains `1`, hence everything in a connected
-  group. For discontinuity, if a summable `f` were continuous at `s` with `f s ≠ 0`, an open set of `S` around `s` would
-  lie in the finite set where `|f| > |f s| / 2`; it is cut out by an open set of the whole space, which density makes
-  finite, and a finite nonempty open set in a space with closed points has an isolated point, open and closed, which
-  connectedness and a second point forbid. The covariance of `u ↦ pu` is checked by `group`; for a single-link update,
-  `a = u, b = 1` and `a = 1, b = u⁻¹` at the identity give `φ u = u (φ 1) = (φ 1) u`.
+  the orbit of a configuration maps onto the conjugacy class of each of its links. Conversely, with finitely many links
+  the orbit lies in the product of the links' conjugacy classes, so it is finite when they are, and its indicator is
+  summable and invariant. For centrality, `x ↦ x g x⁻¹` is continuous, so it maps the closure of a dense set, the whole
+  group, into the closure of a finite set, the set itself; the points it sends to `g` then form a set that is open and
+  closed and contains `1`, hence everything in a connected group. For discontinuity, if a summable `f` were continuous
+  at `s` with `f s ≠ 0`, an open set of `S` around `s` would lie in the finite set where `|f| > |f s| / 2`; it is cut
+  out by an open set of the whole space, which density makes finite, and a finite nonempty open set in a space with
+  closed points has an isolated point, open and closed, which connectedness and a second point forbid. The covariance of
+  `u ↦ pu` is checked by `group`; for a single-link update, `a = u, b = 1` and `a = 1, b = u⁻¹` at the identity give
+  `φ u = u (φ 1) = (φ 1) u`.
 - **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
   `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
   `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives

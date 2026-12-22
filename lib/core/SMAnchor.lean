@@ -44,20 +44,21 @@ answer.
   and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
-  `gauge_weight_support`, `central_of_conj_finite`, `gauge_weight_central`, `summable_discontinuous_dense`,
-  `controlled_translation_covariant`, `single_link_update_central`): a summable real function constant on an infinite
-  set is zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable
-  weight on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only
-  where every coordinate has finitely many conjugates. In a lattice gauge theory with link variables in a countable
-  group, counting measure and the links of a maximal tree fixed, a finite partition function therefore sees only links
-  in the FC-centre, the elements with finitely many conjugates. In a subgroup dense in a connected group such an element
-  is central in the whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the
-  Standard Model's group are dense in it is not proved here (see above). On a dense subset of a connected space with
-  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
-  (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous function of
-  the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics are not
-  restricted this way; an update that looks only at the link itself is covariant only if it is a central translation
-  (`single_link_update_central`).
+  `gauge_weight_support`, `gauge_weight_support_sharp`, `central_of_conj_finite`, `gauge_weight_central`,
+  `summable_discontinuous_dense`, `controlled_translation_covariant`, `single_link_update_central`): a summable real
+  function constant on an infinite set is zero there, so a summable class function on a group vanishes on every infinite
+  conjugacy class, and a summable weight on configurations `ι → G` invariant under conjugating every coordinate by the
+  same element is nonzero only where every coordinate has finitely many conjugates; with finitely many coordinates,
+  every such configuration carries one (`gauge_weight_support_sharp`). In a lattice gauge theory with link variables in
+  a countable group, counting measure and the links of a maximal tree fixed, a finite partition function therefore sees
+  only links in the FC-centre, the elements with finitely many conjugates. In a subgroup dense in a connected group such
+  an element is central in the whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer
+  points of the Standard Model's group are dense in it is not proved here (see above). On a dense subset of a connected
+  space with closed points and more than one point, a summable real function is discontinuous at every point where it is
+  nonzero (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous
+  function of the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic
+  dynamics are not restricted this way; an update that looks only at the link itself is covariant only if it is a
+  central translation (`single_link_update_central`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -823,6 +824,38 @@ theorem gauge_weight_support {G ι : Type*} [Group G] {W : (ι → G) → ℝ} (
     exact hfin ((horb.image fun V : ι → G => V i).subset (by rintro _ ⟨h, rfl⟩; exact ⟨_, ⟨h, rfl⟩, rfl⟩))
   · rintro _ ⟨h, rfl⟩
     exact hinv h U
+
+/-- **The FC-centre condition is sharp.** With finitely many links outside the tree, every configuration whose links
+each have finitely many conjugates carries a summable weight invariant under simultaneous conjugation, the
+indicator of its orbit, which is finite. So `gauge_weight_support` describes exactly the configurations that a
+finite partition function can see. -/
+theorem gauge_weight_support_sharp {G ι : Type*} [Group G] [Finite ι] (U : ι → G)
+    (hU : ∀ i, (Set.range fun h : G => h * U i * h⁻¹).Finite) :
+    ∃ W : (ι → G) → ℝ, Summable W ∧ (∀ (h : G) (V : ι → G), W (fun i => h * V i * h⁻¹) = W V) ∧ W U ≠ 0 := by
+  classical
+  have hO : (Set.range fun h : G => fun i => h * U i * h⁻¹).Finite := by
+    refine (Set.Finite.pi hU).subset ?_
+    rintro _ ⟨h, rfl⟩
+    exact Set.mem_univ_pi.mpr fun i => ⟨h, rfl⟩
+  have hmem : ∀ (h : G) (V : ι → G), (fun i => h * V i * h⁻¹) ∈ (Set.range fun h : G => fun i => h * U i * h⁻¹) ↔
+      V ∈ (Set.range fun h : G => fun i => h * U i * h⁻¹) := by
+    intro h V
+    constructor
+    · rintro ⟨k, hk⟩
+      refine ⟨h⁻¹ * k, funext fun i => ?_⟩
+      have hi : k * U i * k⁻¹ = h * V i * h⁻¹ := congrFun hk i
+      calc h⁻¹ * k * U i * (h⁻¹ * k)⁻¹ = h⁻¹ * (k * U i * k⁻¹) * h := by group
+        _ = h⁻¹ * (h * V i * h⁻¹) * h := by rw [hi]
+        _ = V i := by group
+    · rintro ⟨k, rfl⟩
+      exact ⟨h * k, funext fun i => by group⟩
+  refine ⟨fun V => if V ∈ (Set.range fun h : G => fun i => h * U i * h⁻¹) then 1 else 0, ?_, ?_, ?_⟩
+  · exact summable_of_ne_finset_zero (s := hO.toFinset) fun V hV => if_neg (by simpa using hV)
+  · intro h V
+    simp only [hmem h V]
+  · dsimp only
+    rw [if_pos ⟨1, funext fun i => by group⟩]
+    exact one_ne_zero
 
 /-- **Controlled translations are gauge covariant in any group.** A link variable `u` transforms as `u ↦ g u k⁻¹`
 under gauge transformations `g` and `k` at its two ends, and a holonomy `p` based at its first end as `p ↦ g p g⁻¹`;

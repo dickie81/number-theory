@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2827 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2828 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1539 |
+| `lib/core` | 320 | 1540 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1834,6 +1834,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.summable_class_eq_zero`: A summable class function vanishes on every infinite conjugacy class ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.summable_pow_class_eq_zero`: The same for a class function with a summable power ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.gauge_weight_support`: A summable gauge-invariant weight lives on the FC-centre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.gauge_weight_support_sharp`: The FC-centre condition is sharp ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.controlled_translation_covariant`: Controlled translations are gauge covariant in any group ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.single_link_update_central`: A covariant update of a single link is a central translation ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.central_of_conj_finite`: In a dense subgroup of a connected group, an element with finitely many conjugates is central ([note](../formalisations/sm-anchor.md))
