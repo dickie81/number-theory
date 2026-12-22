@@ -1840,11 +1840,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.families_eq_colours`: Models with `SU(3)_L` or `SU(4)_L` copy the number of colours ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_ray`: The trace-anomaly ray ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_relation`: Without elementary scalars, two of the three conditions suffice ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.trace_anomaly_weight`: The vacuum-energy weight decides `n₀ = 0`
+- `SMAnchor.trace_anomaly_weight`: The vacuum-energy weight decides `n₀ = 0` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_colours`: Colours and families from `nh = 4 n₁` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_families`: Families from the trace anomaly ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.trace_anomaly_singlets`: The count needs exactly one `ν^c` per family
-- `SMAnchor.trace_anomaly_vectors`: The count needs the Standard Model's vectors alone
+- `SMAnchor.trace_anomaly_singlets`: The count needs exactly one `ν^c` per family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.trace_anomaly_vectors`: The count needs the Standard Model's vectors alone ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trace_anomaly_one_colour`: The one-colour solution is vector-like ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_twin`: The Higgsing network does not single out the Standard Model's fibre ([note](../formalisations/sm-anchor.md))
 
