@@ -203,7 +203,13 @@ an arithmetic home and show where that home stops.
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
   weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of
   the new fields to curvature the cancellation would be possible for any field content, and that their coupling to
-  ordinary matter gives a confining fifth force.
+  ordinary matter gives a confining fifth force. Bateman and Turok (2026) present a four-derivative scalar theory
+  quantised on an indefinite (Krein) space of states, with perturbative unitarity in the form of the optical theorem
+  and positive tree-level probabilities; whether this answers the objections for the dimension-zero scalars is not
+  settled here. In a unitary theory the coefficient `c` is positive, so a cancellation of `c` needs such a sector.
+  Boyle, Turok and Vaibhav (2025) give a related condition, that the stress tensor and its correlators be finite in
+  the ultraviolet, met by the same content: 12 vectors, three families of 16 Weyl fermions and 36 four-derivative
+  scalars.
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -256,6 +262,9 @@ itself. What is proved is relative, as listed.
   standard model with dimension-zero scalar fields*, arXiv 2110.06258 (2021, revised 2022), eqs. (13), (16a), (16b)
   and (17).
 - The critique: J. M. Cline and A. Hell, *Pathologies of dimension-zero scalar fields*, arXiv 2603.05683 (2026).
+- Later work: L. Boyle, N. Turok and V. Vaibhav, *Fixed points of classical gravity coupled with a Standard-Model-like
+  theory*, arXiv 2509.09346 (2025); S. Bateman and N. Turok, *Escape from Ostrogradsky via hidden ghost parity*,
+  arXiv 2607.00096 (2026).
 - Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
   (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
   (1992).
