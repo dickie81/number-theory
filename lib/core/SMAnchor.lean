@@ -38,14 +38,16 @@ answer.
   and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
-  `gauge_weight_support`, `controlled_translation_covariant`): a summable real function constant on an infinite set is
-  zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable weight
-  on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only where
-  every coordinate has finitely many conjugates. In a lattice gauge theory with link variables in a countable group,
-  counting measure and the links of a maximal tree fixed, a finite partition function therefore sees only links in
-  the FC-centre, the elements with finitely many conjugates. Which elements of the S-integer points of the Standard
-  Model's group have finitely many conjugates is not proved here. Updates `u ↦ pu`, with `p` a holonomy, are gauge
-  covariant in any group, so deterministic dynamics are not restricted this way.
+  `gauge_weight_support`, `central_of_conj_finite`, `gauge_weight_central`, `controlled_translation_covariant`): a
+  summable real function constant on an infinite set is zero there, so a summable class function on a group vanishes on
+  every infinite conjugacy class, and a summable weight on configurations `ι → G` invariant under conjugating every
+  coordinate by the same element is nonzero only where every coordinate has finitely many conjugates. In a lattice gauge
+  theory with link variables in a countable group, counting measure and the links of a maximal tree fixed, a finite
+  partition function therefore sees only links in the FC-centre, the elements with finitely many conjugates. In a
+  subgroup dense in a connected group such an element is central in the whole group (`central_of_conj_finite`,
+  `gauge_weight_central`); whether the S-integer points of the Standard Model's group are dense in it is not proved
+  here (see above). Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics
+  are not restricted this way.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -745,6 +747,43 @@ them. -/
 theorem controlled_translation_covariant {G : Type*} [Group G] (g k p u : G) :
     g * p * g⁻¹ * (g * u * k⁻¹) = g * (p * u) * k⁻¹ := by
   group
+
+/-- **In a dense subgroup of a connected group, an element with finitely many conjugates is central.** If the
+conjugates `h g h⁻¹` with `h` in a dense set `S` are finitely many, then by continuity every conjugate `x g x⁻¹` lies
+in that finite set, and the set of `x` with `x g x⁻¹ = g` is open and closed and contains `1`, so it is the whole
+connected group. -/
+theorem central_of_conj_finite {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [ContinuousInv G]
+    [T1Space G] [ConnectedSpace G] {S : Set G} (hS : Dense S) {g : G}
+    (hfin : ((fun h => h * g * h⁻¹) '' S).Finite) (x : G) : x * g * x⁻¹ = g := by
+  have hφ : Continuous fun h : G => h * g * h⁻¹ := by fun_prop
+  have hall : ∀ y : G, y * g * y⁻¹ ∈ (fun h => h * g * h⁻¹) '' S := fun y =>
+    hfin.isClosed.closure_subset
+      (image_closure_subset_closure_image hφ ⟨y, hS y, rfl⟩)
+  have hrest : ((fun h => h * g * h⁻¹) '' S \ {g}).Finite := hfin.subset Set.diff_subset
+  have hcl : IsClosed ((fun h : G => h * g * h⁻¹) ⁻¹' {g}) := isClosed_singleton.preimage hφ
+  have hop : IsOpen ((fun h : G => h * g * h⁻¹) ⁻¹' {g}) := by
+    have he : ((fun h : G => h * g * h⁻¹) ⁻¹' {g})ᶜ =
+        (fun h : G => h * g * h⁻¹) ⁻¹' ((fun h => h * g * h⁻¹) '' S \ {g}) :=
+      Set.ext fun y => ⟨fun hy => ⟨hall y, hy⟩, fun hy => hy.2⟩
+    rw [← isClosed_compl_iff, he]
+    exact hrest.isClosed.preimage hφ
+  have hclo : IsClopen ((fun h : G => h * g * h⁻¹) ⁻¹' {g}) := by
+    refine ⟨?_, ?_⟩ <;> assumption
+  have hx : x ∈ (fun h : G => h * g * h⁻¹) ⁻¹' {g} := Set.eq_univ_iff_forall.mp (hclo.eq_univ ⟨1, by simp⟩) x
+  exact hx
+
+/-- **On links in a dense subgroup of a connected group, a summable gauge-invariant weight sees only the centre.**
+With link variables in a subgroup `Γ` dense in a connected group `G`, a summable weight on configurations `ι → Γ`
+that is invariant under conjugating every link by the same element of `Γ` is nonzero only on configurations whose
+links are all central in `G` (`gauge_weight_support` and `central_of_conj_finite`). -/
+theorem gauge_weight_central {G ι : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [ContinuousInv G]
+    [T1Space G] [ConnectedSpace G] {Γ : Subgroup G} (hΓ : Dense (Γ : Set G)) {W : (ι → Γ) → ℝ} (hW : Summable W)
+    (hinv : ∀ (h : Γ) (U : ι → Γ), W (fun i => h * U i * h⁻¹) = W U) {U : ι → Γ} (hU : W U ≠ 0) (i : ι) (x : G) :
+    x * (U i : G) * x⁻¹ = (U i : G) := by
+  refine central_of_conj_finite hΓ ?_ x
+  refine ((gauge_weight_support hW hinv hU i).image Subtype.val).subset ?_
+  rintro _ ⟨h, hh, rfl⟩
+  exact ⟨(⟨h, hh⟩ : Γ) * U i * (⟨h, hh⟩ : Γ)⁻¹, ⟨⟨h, hh⟩, rfl⟩, rfl⟩
 
 /-! ### Hypercharge from anomalies -/
 

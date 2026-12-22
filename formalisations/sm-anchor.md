@@ -57,13 +57,17 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   transform of a Wilson plaquette weight `exp(b cos(πk/3))` (`SMAnchor.z6Fourier`, `SMAnchor.z6Wilson`) is never a
   multiple of a Wilson weight, whatever the couplings.
 - **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
-  `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`,
-  `SMAnchor.controlled_translation_covariant`): a summable real function that is constant on an infinite set is zero
-  there. So a summable class function on a group vanishes on every infinite conjugacy class, as does a class function
-  with a summable power; and a summable weight on configurations `ι → G` that is invariant under conjugating every
-  coordinate by the same element is nonzero only on configurations whose coordinates each have finitely many
-  conjugates. An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with
-  these transformations in any group.
+  `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.central_of_conj_finite`,
+  `SMAnchor.gauge_weight_central`, `SMAnchor.controlled_translation_covariant`): a summable real function that is
+  constant on an infinite set is zero there. So a summable class function on a group vanishes on every infinite
+  conjugacy class, as does a class function with a summable power; and a summable weight on configurations `ι → G` that
+  is invariant under conjugating every coordinate by the same element is nonzero only on configurations whose
+  coordinates each have finitely many conjugates. If the conjugates of an element by a dense subset of a connected group
+  (with continuous product and inverse and closed points) are finitely many, the element is central in the group
+  (`SMAnchor.central_of_conj_finite`); so for link variables in a subgroup dense in a connected group, such a weight is
+  nonzero only on configurations whose links are all central in the connected group (`SMAnchor.gauge_weight_central`).
+  An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with these
+  transformations in any group.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -329,12 +333,14 @@ an arithmetic home and show where that home stops.
   the same element. A finite partition function is then a summable weight of the kind in
   `SMAnchor.gauge_weight_support`, so it vanishes unless every link lies in the FC-centre, the elements with finitely
   many conjugates. This is the lattice form of a fact about operator algebras: the centre of a group's von Neumann
-  algebra consists, in Banica's words, "of the functions which are constant on the finite conjugacy classes". For a
-  group whose FC-centre is its centre, the partition function sees only a gauge theory of the abelian centre, and the
-  non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links; they need a limit, a
-  finite group or a weaker invariance. Which elements of the S-integer points of the Standard Model's group have
-  finitely many conjugates is not proved here. The statement is about summable weights: deterministic updates of the
-  kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group. 't Hooft asked for
+  algebra consists, in Banica's words, "of the functions which are constant on the finite conjugacy classes". When the
+  link group is dense in a connected group, the surviving links are central in it (`SMAnchor.gauge_weight_central`). The
+  centre of the Standard Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so
+  if the S-integer points of the group are dense in it (not proved here), the partition function sees only an abelian
+  gauge theory of hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on
+  whole-number links; they need a limit, a finite group or a weaker invariance. The statement is about summable weights:
+  deterministic updates of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any
+  group. 't Hooft asked for
   "a unitary transformation group based on integers" in place of the Standard Model's local symmetry group, and
   R. A. Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
@@ -511,8 +517,10 @@ No paper here uses these results; they are formalised for their own sake.
 - **Summable weights.** A summable function tends to `0` along the cofinite filter (Mathlib's
   `Summable.tendsto_cofinite_zero`), so it takes a nonzero value only finitely often. A conjugacy class, or an orbit of
   configurations under simultaneous conjugation, on which the weight is constant is therefore finite or has weight
-  `0`; the orbit of a configuration maps onto the conjugacy class of each of its links. The covariance of `u ↦ pu` is
-  checked by `group`.
+  `0`; the orbit of a configuration maps onto the conjugacy class of each of its links. For centrality, `x ↦ x g x⁻¹`
+  is continuous, so it maps the closure of a dense set, the whole group, into the closure of a finite set, the set
+  itself; the points it sends to `g` then form a set that is open and closed and contains `1`, hence everything in a
+  connected group. The covariance of `u ↦ pu` is checked by `group`.
 
 ## What is not here
 

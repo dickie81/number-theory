@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2819 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2821 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1531 |
+| `lib/core` | 320 | 1533 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1831,6 +1831,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.summable_pow_class_eq_zero`: The same for a class function with a summable power ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.gauge_weight_support`: A summable gauge-invariant weight lives on the FC-centre ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.controlled_translation_covariant`: Controlled translations are gauge covariant in any group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.central_of_conj_finite`: In a dense subgroup of a connected group, an element with finitely many conjugates is central ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.gauge_weight_central`: On links in a dense subgroup of a connected group, a summable gauge-invariant weight sees only the centre ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_unique`: Hypercharge from anomalies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_anomaly_free`: The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_not_unique`: With a right-handed neutrino, no uniqueness ([note](../formalisations/sm-anchor.md))
