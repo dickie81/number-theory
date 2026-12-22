@@ -71,9 +71,11 @@ answer.
   imaginary quadratic field are `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, and `(2, 3)` has the largest lock
   (`trace_anomaly_spinor_lock`). Asking also for a chiral family free of perturbative gauge anomalies leaves `(1, 4)`
   with four families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
-  (`trace_anomaly_spinor_chiral`); with two or more blocks of any sizes, asking only for more than one family and a
-  lock that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two
-  (`trace_anomaly_spinor_replicated`). With two or more blocks the count alone has exactly nine solutions
+  (`trace_anomaly_spinor_chiral`). With two or more blocks of any sizes the same conditions leave five theories
+  (`trace_anomaly_spinor_five`), while asking instead for more than one family (the observed replication) and a lock
+  that needs an imaginary quadratic field other than `ℚ` (`φ(lcm) = 2`), both chosen after the answer was known, leaves
+  the same two (`trace_anomaly_spinor_replicated`), as does a cyclic lock that needs such a field
+  (`trace_anomaly_spinor_cyclic`). With two or more blocks the count alone has exactly nine solutions
   (`trace_anomaly_spinor_all`); their locks need `ℚ` for five, `ℚ(i)` only for `(1, 4)` with four families, `ℚ(√−3)`
   for `(2, 3)` with three and `(2, 2, 3)` with one, and `ℚ(ζ₈)` for `(1, 8)` with one (`trace_anomaly_spinor_fields`);
   Wang's mod-24 condition leaves only `(2, 3)` with three (`trace_anomaly_spinor_wang`). The coefficients are physics
@@ -1390,16 +1392,19 @@ private theorem subset_moments_alt {ι : Type*} [DecidableEq ι] (h : ι → ℚ
       ring
 
 /-- **Spinor families are free of perturbative gauge anomalies, except over three indices.** Take a family to be the
-even
-exterior algebra of `C^s` (the chiral spinor of `Spin(2s)`), whose weights along a diagonal direction `h` of `su(s)`
-(so `∑ h = 0`) are the sums `σ_t = ∑_{i ∈ t} h i` over the subsets `t` of even size. The cubic sum `∑ σ_t³` is the
-cubic gauge anomaly along `h`: it vanishes for every such `h` when `s ≥ 4`, while for `s = 3` it is `−∑ h³`, which is
-not zero in general (the even part of `C³` is `1 + 3̄`; for `h = (1, 1, −2)` it is `6`). The linear sum, the mixed
-gauge-gravitational anomaly, vanishes for `s ≥ 2`. Every element of `su(s)` is conjugate to a diagonal one, and mixed
-anomalies follow by polarisation, so this covers every subgroup of `SU(s)`, among them every `S(U(n₁) × ⋯ × U(n_k))`
-with `∑ nᵢ = s` (textbook, not formalised; Roepstorff's eq. (23) states the anomaly on all of `su(s)`). Global
-anomalies are not covered. Exterior-algebra families and the exceptional role of `SU(3)` are in Roepstorff (2000); the
-proof here goes through the moments of the subset sums, with and without the signs `(−1)^{|t|}`. -/
+even exterior algebra of `C^s` (the chiral spinor of `Spin(2s)`), whose weights along a diagonal direction `h` of
+`su(s)` (so `∑ h = 0`) are the sums `σ_t = ∑_{i ∈ t} h i` over the subsets `t` of even size. The cubic sum `∑ σ_t³` is
+the cubic gauge anomaly along `h`: it vanishes for every such `h` when `s ≥ 4`, while for `s = 3` it is `−∑ h³`, which
+is not zero in general (the even part of `C³` is `1 + 3̄`; for `h = (1, 1, −2)` it is `6`). The linear sum, the mixed
+gauge-gravitational anomaly, vanishes for `s ≥ 2`. The identities are polynomial in `h` with rational coefficients, so
+they hold for real `h` too. Every element of `su(s)` is conjugate to a diagonal one, and mixed anomalies follow by
+polarisation, so this covers every subgroup of `SU(s)`, among them every `S(U(n₁) × ⋯ × U(n_k))` with `∑ nᵢ = s`
+(textbook, not formalised; Roepstorff's eq. (23) states the anomaly on all of `su(s)`). For `s ≥ 4` global anomalies
+cancel too (not formalised): the family is the restriction of a representation of `SU(s)` with no perturbative anomaly,
+and `Ω₅^Spin(BSU(s)) = 0` for `s > 2` (García-Etxebarria and Montero, arXiv 1808.00009, eq. (3.25)), so it has none on
+any subgroup, as they argue for the Standard Model inside `SU(5)`. Exterior-algebra families and the exceptional role of
+`SU(3)` are in Roepstorff (2000); the proof here goes through the moments of the subset sums, with and without the signs
+`(−1)^{|t|}`. -/
 theorem spinor_family_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι)
     (h0 : ∑ i ∈ U, h i = 0) :
     (2 ≤ U.card → ∑ t ∈ U.powerset.filter (fun t => Even t.card), ∑ i ∈ t, h i = 0) ∧
@@ -1517,20 +1522,22 @@ theorem spinor_family_centre {s : ℕ} (hs : 3 ≤ s) (hodd : Odd s) :
     rw [hset, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin, Nat.choose_symm (show 1 ≤ s by omega),
       Nat.choose_one_right]
 
-/-- **Two blocks, two fields.** Add to the spinor count of `trace_anomaly_spinor` three conditions on
+/-- **Two blocks, two theories.** Add to the spinor count of `trace_anomaly_spinor` three conditions on
 `S(U(m) × U(n))`: the family is chiral, which for spinor families means `m + n` odd (`spinor_family_conjugate`,
 `spinor_family_centre`; the singlet `Λ⁰`, `ν^c` for `(2, 3)`, can still take a mass); it is free of perturbative gauge
 anomalies, which for `m, n ≥ 1` means `m + n ≠ 3` (`spinor_family_anomaly` covers `m + n ≥ 4`, for `m + n = 2` every
-weight is `0`, and for `m + n = 3` the `U(1)³` anomaly of `S(U(1) × U(2))` along `diag(−2, 1, 1)` is `6`); and its
-lock passes the test over an imaginary quadratic field (`lock_quadratic_pairs`). Exactly two theories remain: `(1, 4)`
-with four families, whose lock of order 4 is rational exactly over `ℚ(i)`, and `(2, 3)` with three, whose lock of
-order 6 is rational exactly over `ℚ(√−3)`; these are the two imaginary quadratic fields with roots of unity other than
-`±1` (`quadratic_roots_of_unity`). Chirality removes `(1, 1)`, the anomaly removes `(1, 2)`, and the lock test removes
-only `(1, 8)`: that the survivors use the two special fields follows from their lock orders, and is not evidence. The
-global `SU(2)` anomaly does not change this: an `SU(2)` block of a spinor family carries `2^{m+n−3}` doublets, even for
-`m + n ≥ 4` (a count not formalised here); other global anomalies are not examined here. Under its `SU(4)` alone the
-`(1, 4)` family is equivalent to its conjugate, so its chirality rests on the `U(1)`. Found after the answer was known;
-the count rests on Boyle and Turok's hypothesis. -/
+weight is `0`, and for `m + n = 3` the `U(1)³` anomaly of `S(U(1) × U(2))` along `diag(−2, 1, 1)` is `6`); and its lock
+passes the test over an imaginary quadratic field (`lock_quadratic_pairs`). Exactly two theories remain: `(1, 4)` with
+four families, whose lock of order 4 is rational exactly over `ℚ(i)`, and `(2, 3)` with three, whose lock of order 6 is
+rational exactly over `ℚ(√−3)`; these are the two imaginary quadratic fields with roots of unity other than `±1`
+(`quadratic_roots_of_unity`). Chirality removes `(1, 1)`, the anomaly removes `(1, 2)`, and the lock test removes only
+`(1, 8)`: that the survivors use the two special fields follows from their lock orders, and is not evidence. The
+selection is over-determined: among the five two-block solutions, `φ(lcm(m, n)) = 2` alone leaves the same two, and so
+do more than one family with chirality and anomaly freedom (checks made in this project, not formalised). Global
+anomalies do not change this: for `m + n ≥ 4` they cancel, by the argument in `spinor_family_anomaly` (not formalised);
+in particular an `SU(2)` block carries `2^{m+n−3}` doublets, an even number. Under its `SU(4)` alone the `(1, 4)` family
+is equivalent to its conjugate, so its chirality rests on the `U(1)`. Found after the answer was known; the count rests
+on Boyle and Turok's hypothesis. -/
 theorem trace_anomaly_spinor_chiral {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
     (N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ∧ Odd (m + n) ∧ m + n ≠ 3 ∧ (Nat.lcm m n).totient ≤ 2) ↔
       (m = 1 ∧ n = 4 ∧ N = 4) ∨ (m = 2 ∧ n = 3 ∧ N = 3) := by
@@ -1560,21 +1567,23 @@ private theorem list_sum_sq_le (l : List ℕ) : (l.map (fun x => x * x)).sum ≤
     simp only [List.map_cons, List.sum_cons]
     nlinarith [ih, Nat.zero_le (x * t.sum)]
 
-/-- **Any number of blocks: the same two theories.** Let the gauge group be `S(U(n₁) × ⋯ × U(n_k))` with `k ≥ 2`
+/-- **Any number of blocks, with two conditions changed.** Let the gauge group be `S(U(n₁) × ⋯ × U(n_k))` with `k ≥ 2`
 blocks, given by the list `l` of block sizes in increasing order, and let each family be the even exterior algebra of
-`C^s`, `s = ∑ nᵢ`. The lock, the kernel of the covering of the group by its central torus times `∏ SU(nᵢ)`, has
-exponent `lcm(nᵢ)` and order `∏ nᵢ / gcd(nᵢ)` (a short check, not formalised here), so it is made of points of an
-imaginary quadratic field but not of `ℚ` exactly when `φ(lcm(nᵢ)) = 2`. With the spinor count of
-`trace_anomaly_spinor`, more than one family and such a lock, exactly two theories remain, `S(U(1) × U(4))` with four
-families and `S(U(2) × U(3))` with three: those of `trace_anomaly_spinor_chiral`, now without assuming two blocks and
-without asking for chirality or the absence of perturbative gauge anomalies, which both have since `s = 5` is odd and
-not `3` (`spinor_family_conjugate`, `spinor_family_centre`, `spinor_family_anomaly`). Allowing one family adds
-`S(U(2) × U(2) × U(3))`, whose lock `ℤ/2 × ℤ/6` is not cyclic; asking for a cyclic lock instead of more than one
-family, as a finite group of points of the multiplicative group of a field must be, leaves the same two (a check made
-in this project for `s < 30`, not formalised). Allowing a lock made of points of `ℚ` adds groups with locks of order
-`1` and `2`; the chiral, anomaly-free ones among them are `S(U(1) × U(2) × U(2))` with two families and, with a single
-block and a trivial lock, `SU(5)` with six families and `SU(7)` with three. Found after the answer was known; the
-count rests on Boyle and Turok's hypothesis. -/
+`C^s`, `s = ∑ nᵢ`. The lock, the kernel of the covering of the group by its central torus times `∏ SU(nᵢ)`, has exponent
+`lcm(nᵢ)` and order `∏ nᵢ / gcd(nᵢ)` (a short check, not formalised here), so it is made of points of an imaginary
+quadratic field but not of `ℚ` exactly when `φ(lcm(nᵢ)) = 2`. With the spinor count of `trace_anomaly_spinor`, more than
+one family (the observed replication of families, used as an input) and such a lock, exactly two theories remain,
+`S(U(1) × U(4))` with four families and `S(U(2) × U(3))` with three. The conditions of `trace_anomaly_spinor_chiral`
+(chirality, no perturbative anomaly, `φ(lcm) ≤ 2`, any number of families) leave five theories with `k ≥ 2` blocks
+(`trace_anomaly_spinor_five`): the two conditions here were chosen with those alternatives in view, and chirality and
+anomaly freedom then follow from `s = 5` and select nothing (`spinor_family_conjugate`, `spinor_family_centre`,
+`spinor_family_anomaly`). Allowing one family adds `S(U(2) × U(2) × U(3))`, whose lock `ℤ/2 × ℤ/6` is not cyclic; asking
+for a cyclic lock instead of more than one family leaves the same two (`trace_anomaly_spinor_cyclic`). Cyclicity is an
+extra condition: with two blocks the central torus is a circle and the lock is cyclic, but with `k ≥ 3` blocks it lies
+in a torus of dimension `k − 1` and need not be. Allowing a lock made of points of `ℚ` adds groups whose locks consist
+of signs (that of `S(U(1) × U(2) × U(2))` is `ℤ/2 × ℤ/2`, of order 4); the chiral, anomaly-free ones among them are
+`S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock, `SU(5)` with six families and
+`SU(7)` with three. Found after the answer was known; the count rests on Boyle and Turok's hypothesis. -/
 theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
     (hpos : ∀ x ∈ l, 1 ≤ x) :
     (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ 2 ≤ N ∧ (l.foldr Nat.lcm 1).totient = 2) ↔
@@ -1828,7 +1837,9 @@ blocks (a short check, not formalised here). It is `1` for five theories, whose 
 and `4` for one. The fields of degree `2` are `ℚ(i)` for `S(U(1) × U(4))` with four families and `ℚ(√−3)` for
 `S(U(2) × U(3))` with three and `S(U(2) × U(2) × U(3))` with one; the field of degree `4` is `ℚ(ζ₈)`, for
 `S(U(1) × U(8))` with one family (the fields from the exponents `4`, `6` and `8`: textbook). Each of the two imaginary
-quadratic fields with roots of unity other than `±1` thus belongs to exactly one theory with more than one family. -/
+quadratic fields with roots of unity other than `±1` thus belongs to exactly one theory with more than one family. The
+condition "more than one family" was chosen after the answer was known; with one family `ℚ(√−3)` also belongs to
+`S(U(2) × U(2) × U(3))`, so this is a property of the list, not evidence. -/
 theorem trace_anomaly_spinor_fields {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
     (hpos : ∀ x ∈ l, 1 ≤ x) (hc : N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum) :
     ((l.foldr Nat.lcm 1).totient = 1 ↔
@@ -1875,6 +1886,24 @@ theorem trace_anomaly_spinor_cyclic {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.lengt
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
       first | exact Or.inl ⟨rfl, rfl⟩ | exact Or.inr ⟨rfl, rfl⟩ | exact absurd hf (by decide) | exact absurd hy (by decide)
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
+/-- **The two-block conditions, with any number of blocks.** The conditions of `trace_anomaly_spinor_chiral` (the
+spinor count, `s` odd, `s ≠ 3` and `φ(lcm(nᵢ)) ≤ 2`, any number of families) leave five theories once two or more blocks
+are allowed: `S(U(1) × U(4))` with four families, `S(U(2) × U(3))` with three, `S(U(1) × U(2) × U(2))` with two,
+`S(U(1)⁵)` with one and `S(U(2) × U(2) × U(3))` with one. So the two survivors of `trace_anomaly_spinor_chiral` rest on
+the two-block input, or on the changed conditions of `trace_anomaly_spinor_replicated` and
+`trace_anomaly_spinor_cyclic`. The count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_five {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) :
+    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ Odd l.sum ∧ l.sum ≠ 3 ∧ (l.foldr Nat.lcm 1).totient ≤ 2) ↔
+      (l = [1, 4] ∧ N = 4) ∨ (l = [2, 3] ∧ N = 3) ∨ (l = [1, 2, 2] ∧ N = 2) ∨ (l = [1, 1, 1, 1, 1] ∧ N = 1) ∨
+        (l = [2, 2, 3] ∧ N = 1) := by
+  constructor
+  · rintro ⟨hc, ho, h3, hf⟩
+    rcases (trace_anomaly_spinor_all hk hl hpos).mp hc with
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      first | decide | exact absurd ho (by decide) | exact absurd h3 (by decide) | exact absurd hf (by decide)
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
 
 /-! ### The Standard Model's fibre -/
 

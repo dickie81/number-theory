@@ -99,34 +99,35 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`,
   `SMAnchor.trace_anomaly_spinor_lock`, `SMAnchor.trace_anomaly_spinor_chiral`,
   `SMAnchor.trace_anomaly_spinor_replicated`, `SMAnchor.trace_anomaly_spinor_all`,
-  `SMAnchor.trace_anomaly_spinor_fields`, `SMAnchor.trace_anomaly_spinor_wang`,
-  `SMAnchor.trace_anomaly_spinor_cyclic`): for
-  `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
+  `SMAnchor.trace_anomaly_spinor_fields`, `SMAnchor.trace_anomaly_spinor_wang`, `SMAnchor.trace_anomaly_spinor_cyclic`,
+  `SMAnchor.trace_anomaly_spinor_five`): for `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
   all vanish exactly when `n₀ = 0`, `nh = 4n₁` and `n₀' = 3n₁`. For `su(2) ⊕ su(n) ⊕ u(1)` (`n² + 3` vectors) with `N`
   families `Q, u^c, d^c, L, e^c, ν^c` (`4n + 4` Weyl fermions each) this holds exactly for `n = 1, N = 2` and
   `n = 3, N = 3`, the latter with 36 dimension-zero scalars; without `ν^c` exactly for `n = N = 4`. The three forms
-  satisfy `E − a/4 + 9c/8 = (15/8) n₀`, so with `n₀ = 0` any two of the conditions imply the third. For `n = 1`
-  the anomalies force `Y_L = −Y_Q` and split the four singlets into pairs of opposite hypercharge: that solution is
-  vector-like, and three colours with three families is the only chiral one. With weight `w` for the
-  dimension-zero scalars in the vacuum energy, the conditions force `n₀ = 0` exactly when `w = 2`. With three
-  colours, `N` families of `12 + L` Weyl fermions (`L` colour singlets) meet `nh = 48` only for
-  `(L, N) = (0, 4), (4, 3), (12, 2), (36, 1)`. Counting the vectors of `su(2) ⊕ su(2) ⊕ su(n) ⊕ u(1)` instead gives
-  only `n = N = 6`, and those of `su(n + 1) ⊕ su(2) ⊕ su(2)` only `n = 4, N = 6`. If instead each family of
-  `S(U(m) × U(n))` (`m² + n² − 1` vectors) is the even exterior algebra of `C^{m+n}` (`2^{m+n−1}` Weyl fermions; for
-  `(2, 3)` one Standard Model family with `ν^c`), `nh = 4n₁` holds with `1 ≤ m ≤ n` exactly for
-  `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3), (1, 8, 1)`, so with `m, n ≥ 2` only for `(2, 3)` and three
-  families. With three blocks, all of size at least 2, it holds exactly for `S(U(2) × U(2) × U(3))` with one family.
-  Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with
-  locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8. Adding `m + n` odd and `m + n ≠ 3` leaves exactly
-  `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`. For any number of blocks, given as a list `l` of sizes in increasing order,
-  the count with `N ≥ 2` and `φ(lcm l) = 2` holds, for lists of length at least 2, exactly for `l = [1, 4]`, `N = 4`
-  and `l = [2, 3]`, `N = 3`. The count alone holds, for lists of length at least 2, exactly for the nine pairs
-  `(l, N)` = `([1, 1], 2)`, `([1, 2], 4)`, `([1, 1, 1], 2)`, `([1, 4], 4)`, `([2, 3], 3)`, `([1, 2, 2], 2)`,
-  `([1, 1, 1, 1, 1], 1)`, `([2, 2, 3], 1)` and `([1, 8], 1)`; for them `φ(lcm l)` is `1` for the five whose sizes are
-  all `1` or `2`, `2` for `[1, 4]`, `[2, 3]` and `[2, 2, 3]`, and `4` for `[1, 8]`. Adding Wang's condition
-  `96 ∣ N · 2^s` (`c₋ ≡ 0 (mod 24)` with `c₋` half the number of Weyl fermions) leaves only `l = [2, 3]`, `N = 3`.
+  satisfy `E − a/4 + 9c/8 = (15/8) n₀`, so with `n₀ = 0` any two of the conditions imply the third. For `n = 1` the
+  anomalies force `Y_L = −Y_Q` and split the four singlets into pairs of opposite hypercharge: that solution is
+  vector-like, and three colours with three families is the only chiral one. With weight `w` for the dimension-zero
+  scalars in the vacuum energy, the conditions force `n₀ = 0` exactly when `w = 2`. With three colours, `N` families of
+  `12 + L` Weyl fermions (`L` colour singlets) meet `nh = 48` only for `(L, N) = (0, 4), (4, 3), (12, 2), (36, 1)`.
+  Counting the vectors of `su(2) ⊕ su(2) ⊕ su(n) ⊕ u(1)` instead gives only `n = N = 6`, and those of
+  `su(n + 1) ⊕ su(2) ⊕ su(2)` only `n = 4, N = 6`. If instead each family of `S(U(m) × U(n))` (`m² + n² − 1` vectors) is
+  the even exterior algebra of `C^{m+n}` (`2^{m+n−1}` Weyl fermions; for `(2, 3)` one Standard Model family with `ν^c`),
+  `nh = 4n₁` holds with `1 ≤ m ≤ n` exactly for `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3), (1, 8, 1)`, so
+  with `m, n ≥ 2` only for `(2, 3)` and three families. With three blocks, all of size at least 2, it holds exactly for
+  `S(U(2) × U(2) × U(3))` with one family. Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and
+  `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8. Adding `m + n`
+  odd and `m + n ≠ 3` leaves exactly `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`. For any number of blocks, given as a list
+  `l` of sizes in increasing order, the count with `N ≥ 2` and `φ(lcm l) = 2` holds, for lists of length at least 2,
+  exactly for `l = [1, 4]`, `N = 4` and `l = [2, 3]`, `N = 3`; so does the count with `lcm l · gcd l = ∏ l` (a cyclic
+  lock) and `φ(lcm l) = 2`, while the count with `∑ l` odd, `∑ l ≠ 3` and `φ(lcm l) ≤ 2` holds exactly for
+  `([1, 4], 4)`, `([2, 3], 3)`, `([1, 2, 2], 2)`, `([1, 1, 1, 1, 1], 1)` and `([2, 2, 3], 1)`. The count alone holds,
+  for lists of length at least 2, exactly for the nine pairs `(l, N)` = `([1, 1], 2)`, `([1, 2], 4)`, `([1, 1, 1], 2)`,
+  `([1, 4], 4)`, `([2, 3], 3)`, `([1, 2, 2], 2)`, `([1, 1, 1, 1, 1], 1)`, `([2, 2, 3], 1)` and `([1, 8], 1)`; for them
+  `φ(lcm l)` is `1` for the five whose sizes are all `1` or `2`, `2` for `[1, 4]`, `[2, 3]` and `[2, 2, 3]`, and `4` for
+  `[1, 8]`. Adding Wang's condition `96 ∣ N · 2^s` (`c₋ ≡ 0 (mod 24)` with `c₋` half the number of Weyl fermions) leaves
+  only `l = [2, 3]`, `N = 3`.
 - **Spinor families: anomalies and chirality** (`SMAnchor.spinor_family_anomaly`, `SMAnchor.spinor_family_conjugate`,
   `SMAnchor.spinor_family_centre`): for a finite set `U` and `h : U → ℚ` with `∑ h = 0`, write `σ_t = ∑_{i ∈ t} h i`.
   Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
@@ -194,81 +195,83 @@ an arithmetic home and show where that home stops.
   families it allows is the order of one family's anomaly in the anomaly group (`SMAnchor.anomaly_families`). A
   three can only come from that group, and so from the symmetry imposed.
 - **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
-  scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four
-  times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
-  no elementary Higgs field. In that form the colours enter through the 12 vectors and the 16 fermions per family.
-  With the number of colours left free, for `su(2) ⊕ su(n) ⊕ u(1)` and families of the same shape, the condition
-  holds with more than one colour only for three colours and three families (`SMAnchor.trace_anomaly_families`), and
-  the one-colour solution is vector-like (`SMAnchor.trace_anomaly_one_colour`). A divisibility condition of this
-  kind has few solutions in general, so the failure of the other numbers of colours is a check of the condition
-  rather than evidence for it. The count rests on a hypothesis about physics, not on arithmetic: the weight `2` of
-  the dimension-zero scalars in the vacuum energy (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and
-  no other fermions (`SMAnchor.trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives `48/15`),
-  only the Standard Model's vectors, with no larger gauge algebra (`SMAnchor.trace_anomaly_vectors`), no elementary
-  Higgs field, and dimension-zero scalars as the only fields that cancel. Given the hypothesis, the count can also pick
-  the gauge group: with spinor families (the even exterior algebra, which leaves no choice of particles), among the
-  groups `S(U(m) × U(n))` with two non-abelian factors it holds only for `S(U(2) × U(3))`, with three families
-  (`SMAnchor.trace_anomaly_spinor_two`). That still needs the two-block class and the two non-abelian factors as
-  inputs: without the second, `(1, 1)`, `(1, 2)`, `(1, 4)` and `(1, 8)` pass, and a third block admits
-  `S(U(2) × U(2) × U(3))` with one
-  family (`SMAnchor.trace_anomaly_three_blocks`). The lock test can replace the second input: of the five two-block
-  solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
+  scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four times
+  the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is no
+  elementary Higgs field. In that form the colours enter through the 12 vectors and the 16 fermions per family. With the
+  number of colours left free, for `su(2) ⊕ su(n) ⊕ u(1)` and families of the same shape, the condition holds with more
+  than one colour only for three colours and three families (`SMAnchor.trace_anomaly_families`), and the one-colour
+  solution is vector-like (`SMAnchor.trace_anomaly_one_colour`). A divisibility condition of this kind has few solutions
+  in general, so the failure of the other numbers of colours is a check of the condition rather than evidence for it.
+  The count rests on a hypothesis about physics, not on arithmetic: the weight `2` of the dimension-zero scalars in the
+  vacuum energy (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and no other fermions
+  (`SMAnchor.trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives `48/15`), only the Standard
+  Model's vectors, with no larger gauge algebra (`SMAnchor.trace_anomaly_vectors`), no elementary Higgs field, and
+  dimension-zero scalars as the only fields that cancel. Given the hypothesis, the count can also pick the gauge group:
+  with spinor families (the even exterior algebra, which leaves no choice of particles), among the groups
+  `S(U(m) × U(n))` with two non-abelian factors it holds only for `S(U(2) × U(3))`, with three families
+  (`SMAnchor.trace_anomaly_spinor_two`). That still needs the two-block class and the two non-abelian factors as inputs:
+  without the second, `(1, 1)`, `(1, 2)`, `(1, 4)` and `(1, 8)` pass, and a third block admits `S(U(2) × U(2) × U(3))`
+  with one family (`SMAnchor.trace_anomaly_three_blocks`). The lock test can replace the second input: of the five
+  two-block solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
   `S(U(2) × U(3))` with three families; the lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four
   (`SMAnchor.trace_anomaly_spinor_lock`). Two physical conditions sharpen this. A spinor family has no perturbative
   gauge anomaly (cubic, or mixed with gravity) under any subgroup of `SU(m + n)` unless `m + n = 3`:
   `SMAnchor.spinor_family_anomaly` proves this along diagonal directions, and the extension to the whole Lie algebra is
-  Roepstorff's eq. (23), not formalised; for `m + n ≥ 4` Witten's `SU(2)` anomaly also cancels (a count not
-  formalised), and other global anomalies are not examined here. The family is chiral under `S(U(m) × U(n))` exactly
-  when `m + n` is odd (`SMAnchor.spinor_family_conjugate`, `SMAnchor.spinor_family_centre`; reading the subset sums as
-  weights is textbook). Together with the lock test these conditions leave only two theories, `S(U(1) × U(4))` with
-  four families and `S(U(2) × U(3))` with three, and their locks, of orders 4 and 6, are rational exactly over `ℚ(i)`
-  and `ℚ(√−3)`, the two imaginary quadratic fields with roots of unity other than `±1`
-  (`SMAnchor.trace_anomaly_spinor_chiral`). The two physical conditions alone also leave `S(U(1) × U(8))` with one
-  family, whose lock of order 8 fails the test; the lock test removes only that one, so that the survivors use the two
-  special fields follows from their lock orders and is not evidence. The two-block assumption can go, and so can the
-  two physical conditions: with two or more blocks of any sizes, asking for more than one family and a lock that needs
-  an imaginary quadratic field (not `ℚ`) leaves the same two, both chiral and anomaly-free
-  (`SMAnchor.trace_anomaly_spinor_replicated`). One family would also admit `S(U(2) × U(2) × U(3))`, whose lock
-  `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the same two:
-  `SMAnchor.trace_anomaly_spinor_cyclic`), and a lock over `ℚ` would admit groups whose locks are made of signs, the
-  chiral anomaly-free ones being `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock,
-  `SU(5)` with six and `SU(7)` with three. The full list for two or more blocks has nine theories, and it gives a
-  dictionary from fields to
-  theories (`SMAnchor.trace_anomaly_spinor_all`, `SMAnchor.trace_anomaly_spinor_fields`): five locks are made of signs,
-  `ℚ(i)` belongs only to `S(U(1) × U(4))` with four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and
+  Roepstorff's eq. (23), not formalised; for `m + n ≥ 4` every global anomaly cancels too (not formalised): the family
+  is the restriction of an `SU(m + n)` representation with no perturbative anomaly, and `Ω₅^Spin(BSU(s)) = 0` for
+  `s > 2` (García-Etxebarria and Montero), so it has none on any subgroup, as they argue for the Standard Model inside
+  `SU(5)`. The family is chiral under `S(U(m) × U(n))` exactly when `m + n` is odd (`SMAnchor.spinor_family_conjugate`,
+  `SMAnchor.spinor_family_centre`; reading the subset sums as weights is textbook). Together with the lock test these
+  conditions leave only two theories, `S(U(1) × U(4))` with four families and `S(U(2) × U(3))` with three, and their
+  locks, of orders 4 and 6, are rational exactly over `ℚ(i)` and `ℚ(√−3)`, the two imaginary quadratic fields with roots
+  of unity other than `±1` (`SMAnchor.trace_anomaly_spinor_chiral`). The two physical conditions alone also leave
+  `S(U(1) × U(8))` with one family, whose lock of order 8 fails the test; the lock test removes only that one, so that
+  the survivors use the two special fields follows from their lock orders and is not evidence. Among the five two-block
+  solutions the selection is over-determined: `φ(lcm(m, n)) = 2` alone leaves the same two, and so do more than one
+  family with chirality and anomaly freedom, so the arithmetic and the physical conditions are interchangeable here and
+  the selection carries little weight as evidence. With two or more blocks of any sizes the same conditions leave five
+  theories: the two, `S(U(1) × U(2) × U(2))` with two families, `S(U(1)⁵)` with one and `S(U(2) × U(2) × U(3))` with one
+  (`SMAnchor.trace_anomaly_spinor_five`). Two other conditions, chosen with these alternatives in view, leave the same
+  two, both chiral and anomaly-free: more than one family (the observed replication of families) and a lock that needs
+  an imaginary quadratic field other than `ℚ` (`SMAnchor.trace_anomaly_spinor_replicated`). One family would also admit
+  `S(U(2) × U(2) × U(3))`, whose lock `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the
+  same two: `SMAnchor.trace_anomaly_spinor_cyclic`; with three or more blocks cyclicity is an extra condition), and a
+  lock over `ℚ` would admit groups whose locks are made of signs, the chiral anomaly-free ones being
+  `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock, `SU(5)` with six and `SU(7)`
+  with three. The full list for two or more blocks has nine theories, and it gives a dictionary from fields to theories
+  (`SMAnchor.trace_anomaly_spinor_all`, `SMAnchor.trace_anomaly_spinor_fields`): five locks are made of signs, `ℚ(i)`
+  belongs only to `S(U(1) × U(4))` with four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and
   `S(U(2) × U(2) × U(3))` with one, and `ℚ(ζ₈)` to `S(U(1) × U(8))` with one (the field from the exponent of the lock:
   textbook). Wang's mod-24 condition, imposed on the nine, leaves only `S(U(2) × U(3))` with three families
-  (`SMAnchor.trace_anomaly_spinor_wang`; with a single block `SU(5)` with six and `SU(7)` with three also pass, a
-  check not formalised); it was proposed knowing the answer and its physical status is open, so this is one more
-  selection made after the fact, not evidence. The two survivors differ in kind: the `(1, 4)` family is equivalent to
-  its conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
-  `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not
-  among many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or
-  two non-abelian factors. Both survivors have `s = 5`, and they are the only ways to split five into two blocks, so
-  the same pair returns wherever a rule fixes five split in two. In grand unification an `SU(5)` adjoint Higgs field
-  with a potential even in the field leaves `S(U(2) × U(3))` or `S(U(1) × U(4))` according to the sign of one quartic
-  coupling (checked numerically in this project; the classic analysis of such breaking patterns is Li's): that moves
-  the choice to a sign and does not make it. Krasnov (2025) meets the same pair as the subgroups of `SO(10)` that
-  commute with two commuting complex structures, `U(4) × U(1)` and `U(3) × U(2)`, and picks the second by a condition
-  on pure spinors. This form of the
-  check was found by this project after the answer was known, and its prediction for three blocks (no solution)
-  failed. The proposal was made knowing the answer,
-  and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
-  weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of
-  the new fields to curvature the cancellation would be possible for any field content, and that their coupling to
-  ordinary matter gives a confining fifth force. Bateman and Turok (2026) present a four-derivative scalar theory
-  quantised on an indefinite (Krein) space of states, with perturbative unitarity in the form of the optical theorem
-  and positive tree-level probabilities; whether this answers the objections for the dimension-zero scalars is not
-  settled here: it treats one shift-symmetric scalar in flat space, which it relates to the conformal factor of the
-  metric in quadratic gravity, not 36 conformally coupled scalars on a curved background. For unitary conformal
-  matter the coefficient `c` is positive (it is proportional to the two-point function of the stress tensor;
-  textbook), so with such matter alone a cancellation of `c` needs a sector like this one; Boyle and Turok note that
-  gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok and Vaibhav (2025) give a
-  related condition, that the stress tensor and its correlators be finite in the ultraviolet; it amounts to the same
-  three linear conditions, so it is met by the same content (12 vectors, three families of 16 Weyl fermions and 36
-  four-derivative scalars) and selects nothing new. An older count of the same kind fixes the size of a gauge group:
-  the divergences and anomalies of `N = 4` conformal supergravity cancel when it is coupled to `N = 4` super
-  Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin, 2017).
+  (`SMAnchor.trace_anomaly_spinor_wang`; with a single block `SU(5)` with six and `SU(7)` with three also pass, a check
+  not formalised); it was proposed knowing the answer and its physical status is open, so this is one more selection
+  made after the fact, not evidence. The two survivors differ in kind: the `(1, 4)` family is equivalent to its
+  conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
+  `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not among
+  many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or two
+  non-abelian factors. Both survivors have `s = 5`, and they are the only ways to split five into two blocks, so the
+  same pair returns wherever a rule fixes five split in two. In grand unification an `SU(5)` adjoint Higgs field with a
+  potential even in the field leaves `S(U(2) × U(3))` or `S(U(1) × U(4))` according to the sign of one quartic coupling
+  (checked numerically in this project; the classic analysis of such breaking patterns is Li's): that moves the choice
+  to a sign and does not make it. Krasnov (2025) meets the same pair as the subgroups of `SO(10)` that commute with two
+  commuting complex structures, `U(4) × U(1)` and `U(3) × U(2)`, and picks the second by a condition on pure spinors.
+  This form of the check was found by this project after the answer was known, and its prediction for three blocks (no
+  solution) failed. The proposal was made knowing the answer, and its physics is disputed: Cline and Hell (2026) argue
+  that the theory has a ghost that violates unitarity (the weight `2` needs it), that without it the vacuum energy is
+  not cancelled, that with the allowed linear couplings of the new fields to curvature the cancellation would be
+  possible for any field content, and that their coupling to ordinary matter gives a confining fifth force. Bateman and
+  Turok (2026) present a four-derivative scalar theory quantised on an indefinite (Krein) space of states, with
+  perturbative unitarity in the form of the optical theorem and positive tree-level probabilities; whether this answers
+  the objections for the dimension-zero scalars is not settled here: it treats one shift-symmetric scalar in flat space,
+  which it relates to the conformal factor of the metric in quadratic gravity, not 36 conformally coupled scalars on a
+  curved background. For unitary conformal matter the coefficient `c` is positive (it is proportional to the two-point
+  function of the stress tensor; textbook), so with such matter alone a cancellation of `c` needs a sector like this
+  one; Boyle and Turok note that gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok
+  and Vaibhav (2025) give a related condition, that the stress tensor and its correlators be finite in the ultraviolet;
+  it amounts to the same three linear conditions, so it is met by the same content (12 vectors, three families of 16
+  Weyl fermions and 36 four-derivative scalars) and selects nothing new. An older count of the same kind fixes the size
+  of a gauge group: the divergences and anomalies of `N = 4` conformal supergravity cancel when it is coupled to `N = 4`
+  super Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin, 2017).
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -326,6 +329,11 @@ itself. What is proved is relative, as listed.
   arXiv 2607.00096 (2026).
 - Exterior-algebra families and the exceptional role of `SU(3)`: G. Roepstorff, *A class of anomaly-free gauge
   theories*, arXiv hep-th/0005079 (2000).
+- The Standard Model family as the exterior algebra of `C^5`: J. C. Baez and J. Huerta, *The algebra of grand unified
+  theories*, Bull. Amer. Math. Soc. 47 (2010), 483, arXiv 0904.1556. Families from spinors: F. Wilczek and A. Zee,
+  *Families from spinors*, Phys. Rev. D 25 (1982), 553.
+- Global anomalies of spinor families: I. García-Etxebarria and M. Montero, arXiv 1808.00009 (above), eq. (3.25) and
+  the argument after it.
 - Breaking patterns of `SU(n)` by Higgs fields up to second-rank tensors: L.-F. Li, *Group theory of the spontaneously
   broken gauge symmetries*, Phys. Rev. D 9 (1974), 1723.
 - The same two subgroups of `SO(10)`: K. Krasnov, *Octonions, complex structures and Standard Model fermions*, arXiv
@@ -427,8 +435,9 @@ No paper here uses these results; they are formalised for their own sake.
 
 ## What is not here
 
-The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
-the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory
-behind the trace-anomaly coefficients; the representation theory that reads subset sums as weights, and the count of
-`SU(2)` doublets (`2^{m+n−3}`) behind the global `SU(2)` anomaly of spinor families; the bordism groups behind the
-conditions modulo 9, 16 and 24; the gauge couplings, masses and mixing angles, on which these results say nothing.
+The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on the
+Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory
+behind the trace-anomaly coefficients; the representation theory that reads subset sums as weights, the count of `SU(2)`
+doublets (`2^{m+n−3}`) and the bordism argument behind the cancellation of global anomalies of spinor families; the
+bordism groups behind the conditions modulo 9, 16 and 24; the gauge couplings, masses and mixing angles, on which these
+results say nothing.
