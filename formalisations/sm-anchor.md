@@ -84,13 +84,17 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   or `4`, lepton families in `n`-plets, `n_t` quark families in `n`-plets and `n_a` in conjugates, each in `N_c`
   colours, the cubic `SU(n)_L` anomaly cancels when `N_g + N_c n_t = N_c n_a`; with one-loop asymptotic freedom of
   `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
-- **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_colours`,
-  `SMAnchor.trace_anomaly_families`): for `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
+- **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
+  `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`, `SMAnchor.trace_anomaly_one_colour`): for
+  `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
   all vanish exactly when `n₀ = 0`, `nh = 4n₁` and `n₀' = 3n₁`. For `su(2) ⊕ su(n) ⊕ u(1)` (`n² + 3` vectors) with `N`
   families `Q, u^c, d^c, L, e^c, ν^c` (`4n + 4` Weyl fermions each) this holds exactly for `n = 1, N = 2` and
-  `n = 3, N = 3`, the latter with 36 dimension-zero scalars; without `ν^c` exactly for `n = N = 4`.
+  `n = 3, N = 3`, the latter with 36 dimension-zero scalars; without `ν^c` exactly for `n = N = 4`. The three forms
+  satisfy `E − a/4 + 9c/8 = (15/8) n₀`, so with `n₀ = 0` any two of the conditions imply the third. For `n = 1`
+  the anomalies force `Y_L = −Y_Q` and split the four singlets into pairs of opposite hypercharge: that solution is
+  vector-like, and three colours with three families is the only chiral one.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -141,8 +145,13 @@ an arithmetic home and show where that home stops.
   times the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is
   no elementary Higgs field. For `su(2) ⊕ su(n) ⊕ u(1)` with families of the same shape the condition holds, with
   more than one colour, only for three colours and three families (`SMAnchor.trace_anomaly_families`); the colour
-  count is a direct check of their condition. The number three is not copied from another input here, but it rests on
-  a hypothesis about physics, not on arithmetic, and the proposal was made knowing the answer.
+  count is a direct check of their condition, and the one-colour solution is vector-like
+  (`SMAnchor.trace_anomaly_one_colour`). The number three is not copied from another input here, but it rests on a
+  hypothesis about physics, not on arithmetic: exactly one `ν^c` per family and no other fermions (any further
+  vector-like matter spoils the count), no elementary Higgs field, and dimension-zero scalars as the only fields
+  that cancel. The proposal was made knowing the answer, and its physics is disputed: Cline and Hell (2026) argue
+  that the theory has a ghost that violates unitarity, that without it the vacuum energy is not cancelled, and that
+  the coupling to ordinary matter gives a confining fifth force.
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -182,6 +191,7 @@ itself. What is proved is relative, as listed.
 - Families from the trace anomaly: L. Boyle and N. Turok, *Cancelling the vacuum energy and Weyl anomaly in the
   standard model with dimension-zero scalar fields*, arXiv 2110.06258 (2021, revised 2022), eqs. (13), (16a), (16b)
   and (17).
+- The critique: J. M. Cline and A. Hell, *Pathologies of dimension-zero scalar fields*, arXiv 2603.05683 (2026).
 - Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
   (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
   (1992).
@@ -240,7 +250,9 @@ No paper here uses these results; they are formalised for their own sake.
   of `n₀`, `nh − 4n₁` and `n₀' − 3n₁` is an explicit combination of them (`linear_combination`). With `n₁ = n² + 3` and
   `nh = 4N(n + 1)`, the condition `nh = 4n₁` reads `N(n + 1) = n² + 3 = (n + 1)(n − 1) + 4`; for `n ≥ 4` this puts
   `N` strictly between `n − 1` and `n`, and the cases `n ≤ 3` are checked. Without `ν^c`, `N(4n + 3) = 4n² + 12` does
-  the same for `n ≥ 5`.
+  the same for `n ≥ 5`. The relation `E − a/4 + 9c/8 = (15/8) n₀` is `ring`. For one colour, `Y_L = −Y_Q` and
+  `Y_ν = −(Y_u + Y_d + Y_e)` reduce the cubic to `Y_u³ + Y_d³ + Y_e³ − (Y_u + Y_d + Y_e)³ =
+  −3(Y_u + Y_d)(Y_d + Y_e)(Y_e + Y_u)`, and each factor gives one pairing.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 

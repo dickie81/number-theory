@@ -48,12 +48,14 @@ answer.
   families that some such `ℤ_N` requires, so anomalies single out no number of families. In models where the weak
   group is enlarged to `SU(3)_L` or `SU(4)_L` (`families_eq_colours`), the cubic anomaly and asymptotic freedom give
   as many families as colours: the three is copied from the colours, not derived.
-* **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`): if
+* **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
+  `trace_anomaly_relation`, `trace_anomaly_one_colour`): if
   dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
   propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
   with Standard Model families this holds, with more than one colour, only for three colours and three families,
-  right-handed neutrinos included. The coefficients are physics taken as given, and the proposal was made knowing the
-  answer.
+  right-handed neutrinos included; the one-colour solution is vector-like (`trace_anomaly_one_colour`), and without
+  elementary scalars two of the three conditions imply the third (`trace_anomaly_relation`). The coefficients are
+  physics taken as given, the proposal was made knowing the answer, and its physics is disputed.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -953,6 +955,14 @@ theorem trace_anomaly_ray (n₀ nh n₁ n₀' : ℚ) :
   · rintro ⟨rfl, rfl, rfl⟩
     exact ⟨by ring, by ring, by ring⟩
 
+/-- **Without elementary scalars, two of the three conditions suffice.** The three linear forms of
+`trace_anomaly_ray` satisfy `E − a/4 + 9c/8 = (15/8) n₀`; so when `n₀ = 0`, any two of the vacuum-energy and
+trace-anomaly conditions imply the third, and the vacuum-energy condition is what forces `n₀ = 0`. -/
+theorem trace_anomaly_relation (n₀ nh n₁ n₀' : ℚ) :
+    (n₀ - 2 * nh + 2 * n₁ + 2 * n₀') - (n₀ + 11 / 2 * nh + 62 * n₁ - 28 * n₀') / 4 +
+      9 / 8 * (n₀ + 3 * nh + 12 * n₁ - 8 * n₀') = 15 / 8 * n₀ := by
+  ring
+
 /-- **Colours and families from `nh = 4 n₁`.** Take the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)`, with `n * n + 3`
 vectors, and `N` copies of the family `Q, u^c, d^c, L, e^c, ν^c` with `n` colours, `4n + 4` Weyl fermions each. The
 condition `nh = 4 n₁` of `trace_anomaly_ray` holds exactly for `n = 1, N = 2` and for `n = 3, N = 3`. Without `ν^c`,
@@ -1006,6 +1016,27 @@ theorem trace_anomaly_families {n N n₀ n₀' : ℕ} (hn : 1 ≤ n) :
     · exact Or.inl ⟨rfl, rfl, by omega⟩
     · exact Or.inr ⟨rfl, rfl, by omega⟩
   · rintro ⟨rfl, ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩⟩ <;> norm_num
+
+/-- **The one-colour solution is vector-like.** For `n = 1` the family of `trace_anomaly_colours` is two doublets
+`Q, L` and four singlets `u^c, d^c, e^c, ν^c` of `su(2) ⊕ u(1)`. If the anomalies `SU(2)²U(1)`, gravitational and
+`U(1)³` vanish, then `Y_L = −Y_Q` and the singlets fall into two pairs of opposite hypercharge, so every field has a
+gauge-invariant mass partner. Hence three colours and three families is the only chiral solution of
+`trace_anomaly_families`. -/
+theorem trace_anomaly_one_colour {yQ yu yd yL ye yn : ℚ} (h2 : yQ + yL = 0)
+    (hg : 2 * yQ + yu + yd + 2 * yL + ye + yn = 0)
+    (hc : 2 * yQ ^ 3 + yu ^ 3 + yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 + yn ^ 3 = 0) :
+    yL = -yQ ∧ ((yu + yd = 0 ∧ ye + yn = 0) ∨ (yu + ye = 0 ∧ yd + yn = 0) ∨
+      (yu + yn = 0 ∧ yd + ye = 0)) := by
+  have hL : yL = -yQ := by linarith
+  have hn : yn = -(yu + yd + ye) := by linarith
+  subst hL hn
+  refine ⟨rfl, ?_⟩
+  have key : (yu + yd) * ((yd + ye) * (ye + yu)) = 0 := by linear_combination (-1 / 3 : ℚ) * hc
+  rcases mul_eq_zero.1 key with h | h
+  · exact Or.inl ⟨h, by linarith⟩
+  · rcases mul_eq_zero.1 h with h' | h'
+    · exact Or.inr (Or.inr ⟨by linarith, h'⟩)
+    · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
 
 /-! ### The Standard Model's fibre -/
 
