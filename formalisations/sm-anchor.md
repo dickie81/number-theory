@@ -122,6 +122,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `K = 2, 6, 10, 18, 30, 90`. For `N` families, `12 + 5K/8 − 5N²/(2K)` equals `12` at `N = K/2` for every `K ≠ 0`; it is
   a natural number for `K = 4` only at `N = 2`, for `K = 2` exactly at `N = 1, 3`, and for `K = 10` exactly at
   `N = 1, 3, 5, 7`.
+- **Any finite data** (`SMAnchor.data_zero_set`): every finite set `S` of points of `ℚ^k` is exactly the set of
+  rational zeros of a polynomial with rational coefficients, `∏_{s ∈ S} ∑ᵢ (Xᵢ − sᵢ)²`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -204,6 +206,12 @@ an arithmetic home and show where that home stops.
   construction; the smallest `K̄³` among the toric bases examined here, 4, admits only `N = 2`; and the sextic double
   solid, `K̄³ = 2`, admits `N = 1` and `N = 3` (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every
   other consistency condition is not checked.
+- **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
+  measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
+  a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
+  that some condition singles it out proves nothing by itself. What separates an anchor from such an encoding, that
+  the condition is canonical and takes no input from the Standard Model, is a judgement about the condition, not a
+  formal property.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -314,6 +322,8 @@ No paper here uses these results; they are formalised for their own sake.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it.
+- **Any finite data.** A product of rationals vanishes exactly when one factor does, and a sum of squares exactly
+  when each square does.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked.
 

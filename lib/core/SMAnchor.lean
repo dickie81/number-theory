@@ -82,7 +82,8 @@ itself. What is proved is relative: the lock test depends only on the lock's ord
 `lock_hypercharge_free`), it fixes no number of families (`family_number_free`, `families_eq_colours`), nor do discrete
 and topological anomalies or the D3-brane count (`triality_families`, `z16_families`, `wang_families`,
 `fibre_d3_families`), and the toric fibres of F-theory do not single out the Standard Model's by their Higgsing
-network (`fibre_twin`). The facts
+network (`fibre_twin`). Being singled out is not itself an anchor: every finite set of rational points is
+exactly the zero set of a polynomial (`data_zero_set`), so any finite data are singled out by some equation. The facts
 about compact Lie groups used to read these statements (the centres of the simple groups, and that central elements
 act on an irreducible representation by a scalar) are textbook and are not proved here.
 -/
@@ -1330,5 +1331,31 @@ theorem fibre_d3_families :
     · exact ⟨16, by norm_num⟩
     · exact ⟨12, by norm_num⟩
     · exact ⟨6, by norm_num⟩
+
+/-! ### What being singled out does not show -/
+
+/-- **Any finite data are singled out by an equation.** For every finite set `S` of points of `ℚ^k` there is a
+polynomial with rational coefficients whose rational zeros are exactly the points of `S`: the product over `S` of
+`∑ᵢ (Xᵢ − sᵢ)²`. Finite data, such as charges or parameters measured to finite precision, are a point of some `ℚ^k`,
+so the Standard Model's are always the solution set of some arithmetic condition, and a statement that no such
+condition singles them out is false. What would make a condition an anchor, that it is canonical and takes nothing
+from the Standard Model, is not a property this statement, or any other, can test. -/
+theorem data_zero_set {k : ℕ} (S : Finset (Fin k → ℚ)) :
+    ∃ p : MvPolynomial (Fin k) ℚ, ∀ x : Fin k → ℚ, MvPolynomial.eval x p = 0 ↔ x ∈ S := by
+  refine ⟨∏ s ∈ S, ∑ i, (MvPolynomial.X i - MvPolynomial.C (s i)) ^ 2, fun x => ?_⟩
+  simp only [map_prod, map_sum, map_pow, map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C]
+  rw [Finset.prod_eq_zero_iff]
+  constructor
+  · rintro ⟨s, hs, h⟩
+    rw [Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg _] at h
+    have hx : x = s := by
+      funext i
+      have hi := h i (Finset.mem_univ _)
+      rw [sq_eq_zero_iff, sub_eq_zero] at hi
+      exact hi
+    rw [hx]
+    exact hs
+  · intro hx
+    exact ⟨x, hx, by simp⟩
 
 end SMAnchor

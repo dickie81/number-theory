@@ -3333,6 +3333,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.fibre_twin
 #print axioms SMAnchor.fibre_three_families
 #print axioms SMAnchor.fibre_d3_families
+#print axioms SMAnchor.data_zero_set
 
 /-! ### What `cglDensity` uses
 
