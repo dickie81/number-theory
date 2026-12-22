@@ -3306,6 +3306,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.rat_three_sq_ne_seven
 #print axioms SMAnchor.eisenstein_su2_no_quaternion
 #print axioms SMAnchor.gaussian_su2_quaternion
+#print axioms SMAnchor.eisenstein_other_form_quaternion
+#print axioms SMAnchor.two_sq_ne_three_sq
+#print axioms SMAnchor.rat_two_sq_ne_three
+#print axioms SMAnchor.eisenstein_su2_dicyclic
+#print axioms SMAnchor.gaussian_su2_no_dicyclic
 #print axioms SMAnchor.lock_order_norms
 #print axioms SMAnchor.z6_wilson_not_selfdual
 #print axioms SMAnchor.summable_const_eq_zero
@@ -3332,6 +3337,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.eisenstein_colour_fc_scalar
 #print axioms SMAnchor.eisenstein_sm_fc_central
 #print axioms SMAnchor.eisenstein_sm_gauge_weight
+#print axioms SMAnchor.matter_average_support
 #print axioms SMAnchor.table_weight_support
 #print axioms SMAnchor.eisenstein_doublet_table
 #print axioms SMAnchor.eisenstein_triplet_table
@@ -3341,6 +3347,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exists_biinvariant_weight
 #print axioms SMAnchor.exists_ruler_weight
 #print axioms SMAnchor.summable_den_pow
+#print axioms SMAnchor.exists_local_ruler_weight
+#print axioms SMAnchor.finite_mod_centraliser
+#print axioms SMAnchor.eisenstein_stabiliser_finite
+#print axioms SMAnchor.eisenstein_site_field_finite
+#print axioms SMAnchor.holonomy_sum_diverges
+#print axioms SMAnchor.exists_invariant_lattice
+#print axioms SMAnchor.exists_equivariant_lattice
+#print axioms SMAnchor.fixed_of_dense_finite_orbit
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique

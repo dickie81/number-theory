@@ -49,14 +49,21 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `2^k ∣ α`, so the elements of norm one in `ℤ[ω, 1/2]` are the six units; and `N(1) + N(1 + 2ω) = 2²`,
   `3·N(1) = 3` and `N(8 + 5ω) = 7²` with `7 ∤ 8` give a matrix in `SU(2, ℤ[ω, 1/2])` that is not monomial, the
   discrete Fourier matrix in `U(3, ℤ[ω, 1/3])` and an element of infinite order in `U(1, ℤ[ω, 1/7])`.
--  **No quaternion group over the lock's field** (`SMAnchor.three_sq_ne_seven_sq`, `SMAnchor.rat_three_sq_ne_seven`,
-  `SMAnchor.eisenstein_su2_no_quaternion`, `SMAnchor.gaussian_su2_quaternion`): if `a² + b² + c² = 7m²` in integers then
+- **No quaternion group over the lock's field** (`SMAnchor.three_sq_ne_seven_sq`, `SMAnchor.rat_three_sq_ne_seven`,
+  `SMAnchor.eisenstein_su2_no_quaternion`, `SMAnchor.gaussian_su2_quaternion`,
+  `SMAnchor.eisenstein_other_form_quaternion`, `SMAnchor.two_sq_ne_three_sq`, `SMAnchor.rat_two_sq_ne_three`,
+  `SMAnchor.eisenstein_su2_dicyclic`, `SMAnchor.gaussian_su2_no_dicyclic`): if `a² + b² + c² = 7m²` in integers then
   `m = 0`, so `7` is not a sum of three rational squares; and there are no rationals with
   `3s² + u² + 3v² = 1 = 3s′² + u′² + 3v′²` and `3ss′ + uu′ + 3vv′ = 0`. An element of `SU(2)` with entries in `ℚ(√−3)`
   that squares to `−1` is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with `3s² + u² + 3v² = 1`, and two such elements
   anticommute exactly when `3ss′ + uu′ + 3vv′ = 0`; so `SU(2)` over `ℚ(√−3)`, with any denominators, contains no
   quaternion group `{±1, ±g, ±h, ±gh}`. Over `ℚ(i)` the same description gives `s² + u² + v² = 1` and
-  `ss′ + uu′ + vv′ = 0`, which `(1, 0, 0)` and `(0, 1, 0)` satisfy.
+  `ss′ + uu′ + vv′ = 0`, which `(1, 0, 0)` and `(0, 1, 0)` satisfy. The statement is about the standard Hermitian form:
+  for `|x|² + 2|y|²` over `ℚ(√−3)` the conditions become `3s² + (u² + 3v²)/2 = 1` for both and
+  `3ss′ + (uu′ + 3vv′)/2 = 0`, which `(1/3, 0, 2/3)` and `(1/3, 1, −1/3)` satisfy. The other way round, `SU(2)` over
+  `ℚ(√−3)` contains the dicyclic group of order 12, which is `SU(2, ℤ[ω])`, and over `ℚ(i)` it does not: it would need
+  rationals with `a² + b² + c² = 3`, `a′² + b′² + c′² = 1` and `aa′ + bb′ + cc′ = 0`, and then `3` would be a sum of two
+  rational squares.
 - **The lock and self-dual phases** (`SMAnchor.lock_order_norms`): `1, 2, 4` have the form `a² + b²` and `1, 3, 4`
   the form `a² + ab + b²`; `3` and `6` do not have the first, `2` and `6` not the second; and every integer from `1`
   to `5` has one of them. So of the lock orders the test allows, only `6` is a norm from neither `ℤ[i]` nor `ℤ[ω]`;
@@ -71,19 +78,20 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.eisHalfA_mem`, `SMAnchor.eisHalfB_mem`, `SMAnchor.eisenstein_weak_fc_scalar`,
   `SMAnchor.eisenstein_weak_fc_pm_one`, `SMAnchor.eisenstein_weak_gauge_weight`, `SMAnchor.scalar_of_commute_blocks`,
   `SMAnchor.blkUp_mem`, `SMAnchor.blkDown_mem`, `SMAnchor.eisenstein_colour_fc_scalar`,
-  `SMAnchor.eisenstein_sm_fc_central`, `SMAnchor.eisenstein_sm_gauge_weight`): a summable real function that is constant
-  on an infinite set is zero there. So a summable class function on a group vanishes on every infinite conjugacy class,
-  as does a class function with a summable power; and a summable weight on configurations `ι → G` that is invariant
-  under conjugating every coordinate by the same element is nonzero only on configurations whose coordinates each have
-  finitely many conjugates, while for finitely many coordinates every such configuration carries one
-  (`SMAnchor.gauge_weight_support_sharp`). If the conjugates of an element by a dense subset of a connected group (with
-  continuous product and inverse and closed points) are finitely many, the element is central in the group
-  (`SMAnchor.central_of_conj_finite`); so for link variables in a subgroup dense in a connected group, such a weight is
-  nonzero only on configurations whose links are all central in the connected group (`SMAnchor.gauge_weight_central`).
-  On a dense subset of a connected space with closed points and more than one point, a summable real function is
-  discontinuous at every point where it is nonzero (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where
-  `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with these transformations in any group; an update
-  `φ` of one link with `φ (a u b⁻¹) = a (φ u) b⁻¹` for all `a, b, u` is `u ↦ c u` with `c = φ 1` central
+  `SMAnchor.eisenstein_sm_fc_central`, `SMAnchor.eisenstein_sm_gauge_weight`, `SMAnchor.matter_average_support`): a
+  summable real function that is constant on an infinite set is zero there. So a summable class function on a group
+  vanishes on every infinite conjugacy class, as does a class function with a summable power; and a summable weight on
+  configurations `ι → G` that is invariant under conjugating every coordinate by the same element is nonzero only on
+  configurations whose coordinates each have finitely many conjugates, while for finitely many coordinates every such
+  configuration carries one (`SMAnchor.gauge_weight_support_sharp`). If the conjugates of an element by a dense subset
+  of a connected group (with continuous product and inverse and closed points) are finitely many, the element is central
+  in the group (`SMAnchor.central_of_conj_finite`); so for link variables in a subgroup dense in a connected group, such
+  a weight is nonzero only on configurations whose links are all central in the connected group
+  (`SMAnchor.gauge_weight_central`). On a dense subset of a connected space with closed points and more than one point,
+  a summable real function is discontinuous at every point where it is nonzero
+  (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where `u` transforms as `u ↦ g u k⁻¹` and `p` as
+  `p ↦ g p g⁻¹`, commutes with these transformations in any group; an update `φ` of one link with
+  `φ (a u b⁻¹) = a (φ u) b⁻¹` for all `a, b, u` is `u ↦ c u` with `c = φ 1` central
   (`SMAnchor.single_link_update_central`). If a group acting by 2×2 matrices over a field contains two elements whose
   matrices do not commute and have no positive power that is a multiple of `1`, every element with finitely many
   conjugates acts by a multiple of `1` (`SMAnchor.fc_scalar_fin_two`). For `ω² + ω + 1 = 0` the matrices
@@ -101,23 +109,42 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   matrices that contains these four, every element with finitely many conjugates acts by a multiple of `1`
   (`SMAnchor.eisenstein_colour_fc_scalar`); and if a group has a `U(2)` part and a `U(3)` part and contains both kinds
   of elements, both parts of such an element are scalar (`SMAnchor.eisenstein_sm_fc_central`), and a summable invariant
-  weight on its links is nonzero only where both parts of every link are (`SMAnchor.eisenstein_sm_gauge_weight`).
+  weight on its links is nonzero only where both parts of every link are (`SMAnchor.eisenstein_sm_gauge_weight`). The
+  same holds for a weight that also depends on matter fields, transformed together with the links, once it is averaged
+  over them by any functional that gauge transformations preserve (`SMAnchor.matter_average_support`).
 - **Tables and site fields on whole-number links** (`SMAnchor.table_weight_support`,
   `SMAnchor.eisenstein_weak_adjoint_table`, `SMAnchor.eisenstein_colour_adjoint_table`,
   `SMAnchor.eisenstein_doublet_table`, `SMAnchor.eisenstein_triplet_table`, `SMAnchor.infinite_dist_of_compact`,
   `SMAnchor.gauge_class_sum_diverges`, `SMAnchor.summable_prod_links`, `SMAnchor.exists_biinvariant_weight`,
-  `SMAnchor.exists_ruler_weight`, `SMAnchor.summable_den_pow`): a summable weight on tables that is invariant under a
-  group is nonzero only on tables with finitely many images. For the groups above, a table `T` with a doublet index
-  (images `ρ(h) T`) or a triplet index and finitely many images is `0`, and one with an adjoint pair of indices (images
-  `ρ(h) T ρ(h)⁻¹`) is a multiple of `1`. Let loops at one site take values in a group that sits in a compact metric
-  space whose distances conjugation preserves, let the site carry a field with values in any set the group acts on, and
-  give two loops `a, b` and a site value `s` the weight `φ(a, s) ψ(b, s)`, each factor gauge invariant. If infinitely
-  many loops are images of one loop `u`, with `φ(u, s) ψ(u, s) ≠ 0`, under elements that fix `s`, the sum of the weight
-  diverges even when each gauge class is counted once (`SMAnchor.gauge_class_sum_diverges`). For a countable group `Γ`
-  and a finite subgroup `K`, a finite graph has a positive weight on link variables in `Γ` and site fields in `Γ/K`, a
-  product of one factor per link, that is gauge invariant and, for every choice of the site fields, summable over the
-  links (`SMAnchor.exists_ruler_weight`). If `m` integers, each at most a constant times a positive integer `n(u)`,
-  determine the link `u`, then `n(u)^(−2m)` is summable (`SMAnchor.summable_den_pow`).
+  `SMAnchor.exists_ruler_weight`, `SMAnchor.summable_den_pow`, `SMAnchor.exists_local_ruler_weight`,
+  `SMAnchor.finite_mod_centraliser`, `SMAnchor.eisenstein_stabiliser_finite`, `SMAnchor.eisenstein_site_field_finite`,
+  `SMAnchor.holonomy_sum_diverges`, `SMAnchor.exists_invariant_lattice`, `SMAnchor.exists_equivariant_lattice`,
+  `SMAnchor.fixed_of_dense_finite_orbit`): a summable weight on tables that is invariant under a group is nonzero only
+  on tables with finitely many images. For the groups above, a table `T` with a doublet index (images `ρ(h) T`) or a
+  triplet index and finitely many images is `0`, and one with an adjoint pair of indices (images `ρ(h) T ρ(h)⁻¹`) is a
+  multiple of `1`. Let loops at one site take values in a group that sits in a compact metric space whose distances
+  conjugation preserves, let the site carry a field with values in any set the group acts on, and give two loops `a, b`
+  and a site value `s` the weight `φ(a, s) ψ(b, s)`, each factor gauge invariant. If infinitely many loops are images of
+  one loop `u`, with `φ(u, s) ψ(u, s) ≠ 0`, under elements that fix `s`, the sum of the weight diverges even when each
+  gauge class is counted once (`SMAnchor.gauge_class_sum_diverges`). For a countable group `Γ` and a finite subgroup
+  `K`, a finite graph has a positive weight on link variables in `Γ` and site fields in `Γ/K`, a product of one factor
+  per link, that is gauge invariant and, for every choice of the site fields, summable over the links
+  (`SMAnchor.exists_ruler_weight`). If `m` integers, each at most a constant times a positive integer `n(u)`, determine
+  the link `u`, then `n(u)^(−2m)` is summable (`SMAnchor.summable_den_pow`). The weight can be taken summable with each
+  gauge class counted once: there is a positive function `φ` of one link for which `∏ φ(x⁻¹ U x′)`, over the links `U`
+  with site values `x`, `x′` at their ends, is a summable function of the gauge class
+  (`SMAnchor.exists_local_ruler_weight`). For a converse, in the setting of the divergence above let the group contain
+  elements whose `U(2)` parts are `eisHalfA ω` and `eisHalfB ω` and elements whose `U(3)` parts are `blkUp` and
+  `blkDown` of these, and let neither factor vanish on them at `s`. If the total over gauge classes is finite, the
+  elements that fix `s` are finitely many up to elements with both parts scalar
+  (`SMAnchor.eisenstein_site_field_finite`, from `SMAnchor.finite_mod_centraliser` and
+  `SMAnchor.eisenstein_stabiliser_finite`). If instead infinitely many `h` fix `s`, and the configurations with holonomy
+  `h` around a periodic lattice all have the same nonzero weight, the total over gauge classes diverges
+  (`SMAnchor.holonomy_sum_diverges`). A finite group acting linearly on a module maps some finitely generated submodule
+  containing any given one to itself (`SMAnchor.exists_invariant_lattice`); so if `s` has a finite stabiliser, each
+  point of its orbit can be given a finitely generated submodule so that the group carries the submodule at a point to
+  the one at its image (`SMAnchor.exists_equivariant_lattice`). A point with finitely many images under a dense part of
+  a connected group acting continuously is fixed by the whole group (`SMAnchor.fixed_of_dense_finite_orbit`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -405,6 +432,20 @@ an arithmetic home and show where that home stops.
   place of the Standard Model's local symmetry group, and R. A. Wilson proposed a finite group, isomorphic to the binary
   icosahedral group of order 120, as the answer. Of finite groups, `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
   (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has one (`SMAnchor.gaussian_su2_quaternion`).
+- **Whole-number forces need a ruler at the sites.** The previous item says that the links alone are not enough; an
+  ordinary Higgs field, integrated against a gauge-invariant measure, does not help (`SMAnchor.matter_average_support`),
+  nor do tables of numbers in the representations of the group. What helps is a field at the sites that only finitely
+  many gauge transformations fix. With it there is a positive, exactly gauge-invariant weight, one factor for each link,
+  whose total is finite with each gauge class counted once (`SMAnchor.exists_local_ruler_weight`). For a weight that is
+  one factor for each of two loops, on links in `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, `S ∋ 2`,
+  nothing less will do up to the centre (`SMAnchor.eisenstein_site_field_finite`). Such a field is a choice of
+  whole-number grid at each site: with a finite stabiliser it gives every site a `ℤ[ω]`-lattice in `K² ⊕ K³`,
+  `K = ℚ(ω)`, that gauge transformations move along with it (`SMAnchor.exists_equivariant_lattice`). In one dimension
+  the construction is that of Hartnoll and Yang (2026, §5.3): link variables between successive times in the rational
+  points of a quaternion group, a site field with a point of the sphere and a vertex of every Bruhat–Tits tree, a
+  gauge-invariant link weight that falls off with the distance in the trees, and gauge fixing that leaves a finite group
+  of order 12. None of this selects the Standard Model: the sufficiency holds for every countable group. Whether such a
+  theory has the forces of the ordinary one at long distance is not addressed here.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -485,9 +526,10 @@ itself. What is proved is relative, as listed.
   *Arithmetic of duality defects in 4d Maxwell theory*, arXiv 2610.18959 (2026), abstract; S. Chen, A. Cherman and
   M. Neuzil, *Symmetry theta angles and topological Witten effects*, arXiv 2507.00220 (2025), §8, eq. (8.3).
 - Whole-number gauge fields: T. Banica, *Principles of operator algebras*, arXiv 2208.03600 (v5, 2024), p. 260 and
-  Definition 11.18 (the centre of `L(Γ)` and the FC subgroup); G. 't Hooft, *Projecting local and global symmetries
-  to the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*,
-  arXiv 2202.08263 (2022), abstract and §2.1.
+  Definition 11.18 (the centre of `L(Γ)` and the FC subgroup); G. 't Hooft, *Projecting local and global symmetries to
+  the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*, arXiv
+  2202.08263 (2022), abstract and §2.1; S. A. Hartnoll and M. Yang, *Adelic sigma models and L-functions*, arXiv
+  2612.30019 (2026), §5.3, eqs. (110)–(120).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -602,12 +644,18 @@ No paper here uses these results; they are formalised for their own sake.
   infinitely many distances, so infinitely many gauge classes have the same nonzero weight. For the convergence, a
   positive summable function on `Γ`, `2^{−j(u)}` for an injection `j` into the natural numbers, is averaged over `K` on
   both sides, and evaluated at `x⁻¹ U y` for a link `U` from a site with field `xK` to one with field `yK`; a product of
-  summable functions of separate variables is summable.
+  summable functions of separate variables is summable. Every gauge class has a configuration with site fields `K`, and
+  different classes have different ones, so the sum over classes is part of the sum over links. For the converse, the
+  stabiliser takes each of the six loops to finitely many loops, so finitely many of its elements represent every
+  combination of images, and the quotient of two elements with the same images commutes with the six, hence is scalar in
+  both parts. For the lattice, a finite group's images of `L₀` have a finitely generated sum that the group permutes,
+  and `g · s ↦ g L` is well defined because the stabiliser of `s` keeps `L`.
 - **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
   `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
   `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives
   `a² + b² + c² = 7m²`; for odd `m` it fails modulo `8`, and for even `m` reading it modulo `4` makes `a, b, c` even,
-  and the equation descends.
+  and the equation descends. For the dicyclic group over `ℚ(i)`, `a² + (bc′ − cb′)² = 3(b′² + c′²)`, checked by
+  `linear_combination`, and a product of sums of two squares is one; `a² + b² = 3m²` descends modulo `3`.
 
 ## What is not here
 

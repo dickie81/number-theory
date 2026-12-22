@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2851 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2865 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1563 |
+| `lib/core` | 320 | 1577 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1828,6 +1828,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.rat_three_sq_ne_seven`: Seven is not a sum of three rational squares ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_su2_no_quaternion`: `SU(2)` over the lock's field contains no quaternion group ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.gaussian_su2_quaternion`: Over the Gaussian field the quaternion group is there ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_other_form_quaternion`: Another Hermitian form over the same field does have a quaternion group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_sq_ne_three_sq`: Three times a nonzero square is not a sum of two squares ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rat_two_sq_ne_three`: Three is not a sum of two rational squares ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_su2_dicyclic`: Over the lock's field `SU(2)` contains the dicyclic group of order 12 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.gaussian_su2_no_dicyclic`: Over the Gaussian field it does not ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_order_norms`: Which lock orders are norms from `ℤ[i]` and from `ℤ[ω]` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.z6_wilson_not_selfdual`: The Wilson action of `ℤ₆` gauge theory has no self-dual coupling ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.summable_const_eq_zero`: A summable function is constant on an infinite set only with value `0` ([note](../formalisations/sm-anchor.md))
@@ -1854,6 +1859,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eisenstein_colour_fc_scalar`: Over `ℤ[ω, 1/2]` the colour group has no non-scalar element with finitely many conjugates ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_sm_fc_central`: In the whole-number Standard Model group only the centre has finitely many conjugates ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_sm_gauge_weight`: Whole-number Standard Model links: a summable gauge-invariant weight sees only the centre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.matter_average_support`: Matter that can be averaged over does not help ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.table_weight_support`: A summable weight on tables that is invariant under a family of transformations is nonzero only on tables with finitely many images ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_doublet_table`: Whole-number weak tables: a doublet index leaves only the zero table ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_triplet_table`: Whole-number colour tables: a triplet index leaves only the zero table ([note](../formalisations/sm-anchor.md))
@@ -1863,6 +1869,14 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.exists_biinvariant_weight`: A countable group has a positive summable function invariant on both sides under a finite subgroup ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.exists_ruler_weight`: Site fields with a finite stabiliser make whole-number links summable ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.summable_den_pow`: Denominators make links summable ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_local_ruler_weight`: Rulers give a local weight whose total is finite when each gauge class is counted once ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.finite_mod_centraliser`: Finitely many conjugates of finitely many elements: finite up to their common centraliser ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_stabiliser_finite`: Finitely many conjugates of six matrices: finite up to the centre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_site_field_finite`: The site field that frees the whole-number links has a stabiliser that is finite up to the centre ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.holonomy_sum_diverges`: On a periodic lattice the stabiliser has to be finite outright ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_invariant_lattice`: A finite group of symmetries keeps a lattice ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_equivariant_lattice`: A site field with a finite stabiliser carries a ruler ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fixed_of_dense_finite_orbit`: A point with finitely many images under a dense part of a connected group is fixed by the whole group ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_unique`: Hypercharge from anomalies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_anomaly_free`: The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_not_unique`: With a right-handed neutrino, no uniqueness ([note](../formalisations/sm-anchor.md))

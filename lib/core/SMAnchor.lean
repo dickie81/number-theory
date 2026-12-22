@@ -32,11 +32,14 @@ answer.
   the groups that become infinite are dense in the real groups, is the local theory of Hermitian forms and is not
   proved here.
 * **No quaternion group over the lock's field** (`three_sq_ne_seven_sq`, `rat_three_sq_ne_seven`,
-  `eisenstein_su2_no_quaternion`, `gaussian_su2_quaternion`): an element of `SU(2)` with entries in `ℚ(√−3)` that
-  squares to `−1` is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with `3s² + u² + 3v² = 1`, and two of them anticommute
-  exactly when `3ss′ + uu′ + 3vv′ = 0`. No such pair exists, so `SU(2)` over `ℚ(√−3)`, with any denominators,
-  contains no quaternion group: a pair would write `7 = 3·1² + 2²` as a sum of three rational squares. Over `ℚ(i)`
-  the form is `s² + u² + v²` and the pair exists.
+  `eisenstein_su2_no_quaternion`, `gaussian_su2_quaternion`, `eisenstein_other_form_quaternion`, `two_sq_ne_three_sq`,
+  `rat_two_sq_ne_three`, `eisenstein_su2_dicyclic`, `gaussian_su2_no_dicyclic`): an element of `SU(2)` with entries in
+  `ℚ(√−3)` that squares to `−1` is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with `3s² + u² + 3v² = 1`, and two of them
+  anticommute exactly when `3ss′ + uu′ + 3vv′ = 0`. No such pair exists, so `SU(2)` over `ℚ(√−3)`, with any
+  denominators, contains no quaternion group: a pair would write `7 = 3·1² + 2²` as a sum of three rational squares.
+  Over `ℚ(i)` the form is `s² + u² + v²` and the pair exists. This is about the standard Hermitian form: for
+  `|x|² + 2|y|²` over `ℚ(√−3)` a quaternion group exists. The other way round, `SU(2)` over `ℚ(√−3)` contains the
+  dicyclic group of order 12, and `SU(2)` over `ℚ(i)` does not, because `3` is not a sum of two rational squares.
 * **The lock and self-dual phases** (`lock_order_norms`): of the lock orders the test allows, `1` and `4` are norms
   from both `ℤ[i]` and `ℤ[ω]`, `2` only from `ℤ[i]`, `3` only from `ℤ[ω]`, and `6` from neither, the least positive
   integer that is neither. By a criterion of Córdova, Hsin and Zhang, a theory with a `ℤ₆` one-form symmetry and a
@@ -48,16 +51,16 @@ answer.
   `summable_discontinuous_dense`, `controlled_translation_covariant`, `single_link_update_central`, `fc_scalar_fin_two`,
   `eisHalfA_mem`, `eisHalfB_mem`, `eisenstein_weak_fc_scalar`, `eisenstein_weak_fc_pm_one`,
   `eisenstein_weak_gauge_weight`, `scalar_of_commute_blocks`, `blkUp_mem`, `blkDown_mem`, `eisenstein_colour_fc_scalar`,
-  `eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`): a summable real function constant on an infinite set is
-  zero there, so a summable class function on a group vanishes on every infinite conjugacy class, and a summable weight
-  on configurations `ι → G` invariant under conjugating every coordinate by the same element is nonzero only where every
-  coordinate has finitely many conjugates; with finitely many coordinates, every such configuration carries one
-  (`gauge_weight_support_sharp`). In a lattice gauge theory with link variables in a countable group, counting measure
-  and the links of a maximal tree fixed, a finite partition function therefore sees only links in the FC-centre, the
-  elements with finitely many conjugates. In a subgroup dense in a connected group such an element is central in the
-  whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's
-  group are dense in it is not proved here (see above). For the weak factor at `S = {2}` no density is needed: two
-  non-commuting elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω`
+  `eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`, `matter_average_support`): a summable real function constant
+  on an infinite set is zero there, so a summable class function on a group vanishes on every infinite conjugacy class,
+  and a summable weight on configurations `ι → G` invariant under conjugating every coordinate by the same element is
+  nonzero only where every coordinate has finitely many conjugates; with finitely many coordinates, every such
+  configuration carries one (`gauge_weight_support_sharp`). In a lattice gauge theory with link variables in a countable
+  group, counting measure and the links of a maximal tree fixed, a finite partition function therefore sees only links
+  in the FC-centre, the elements with finitely many conjugates. In a subgroup dense in a connected group such an element
+  is central in the whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the
+  Standard Model's group are dense in it is not proved here (see above). For the weak factor at `S = {2}` no density is
+  needed: two non-commuting elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω`
   (`eisHalfA_mem`, `eisHalfB_mem`), leave only `±1` with finitely many conjugates in any group of determinant-one 2×2
   matrices over a field of characteristic zero that contains them (`fc_scalar_fin_two`, `eisenstein_weak_fc_scalar`,
   `eisenstein_weak_fc_pm_one`), so a summable gauge-invariant weight on such links sees only `±1`
@@ -65,24 +68,33 @@ answer.
   lie in `SU(3, ℤ[ω, 1/2])` (`blkUp_mem`, `blkDown_mem`), and a 3×3 matrix that commutes with powers of all four is
   scalar (`scalar_of_commute_blocks`, `eisenstein_colour_fc_scalar`). So for `S(U(2) × U(3))` with entries in
   `ℤ[ω, 1/2]` a summable gauge-invariant weight sees only links whose `U(2)` and `U(3)` parts are both scalar, which is
-  the centre (`eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`). On a dense subset of a connected space with
-  closed points and more than one point, a summable real function is discontinuous at every point where it is nonzero
-  (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous function of
-  the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic dynamics are not
-  restricted this way; an update that looks only at the link itself is covariant only if it is a central translation
-  (`single_link_update_central`).
+  the centre (`eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`). Averaging over matter fields in a way that
+  gauge transformations preserve, as with an ordinary Higgs field, changes nothing (`matter_average_support`). On a
+  dense subset of a connected space with closed points and more than one point, a summable real function is
+  discontinuous at every point where it is nonzero (`summable_discontinuous_dense`), so a summable one-link weight on a
+  dense link group is not a continuous function of the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant
+  in any group, so deterministic dynamics are not restricted this way; an update that looks only at the link itself is
+  covariant only if it is a central translation (`single_link_update_central`).
 * **Tables and site fields on whole-number links** (`table_weight_support`, `eisenstein_weak_adjoint_table`,
   `eisenstein_colour_adjoint_table`, `eisenstein_doublet_table`, `eisenstein_triplet_table`, `infinite_dist_of_compact`,
   `gauge_class_sum_diverges`, `summable_prod_links`, `exists_biinvariant_weight`, `exists_ruler_weight`,
-  `summable_den_pow`): tables of numbers on which the gauge group acts are no better than links. A summable invariant
-  weight sees only tables with finitely many images, and over `ℤ[ω, 1/2]` these are the zero table when there is a
-  doublet or a triplet index, and the multiples of `1` for an adjoint pair of indices. A field at each site helps only
-  if few gauge transformations fix it. Take loops in a group that sits in a compact metric space, with conjugation
+  `summable_den_pow`, `exists_local_ruler_weight`, `finite_mod_centraliser`, `eisenstein_stabiliser_finite`,
+  `eisenstein_site_field_finite`, `holonomy_sum_diverges`, `exists_invariant_lattice`, `exists_equivariant_lattice`,
+  `fixed_of_dense_finite_orbit`): tables of numbers on which the gauge group acts are no better than links. A summable
+  invariant weight sees only tables with finitely many images, and over `ℤ[ω, 1/2]` these are the zero table when there
+  is a doublet or a triplet index, and the multiples of `1` for an adjoint pair of indices. A field at each site helps
+  only if few gauge transformations fix it. Take loops in a group that sits in a compact metric space, with conjugation
   preserving distances: if infinitely many loops are images of one loop under transformations that fix the site field,
   the sum of a product of gauge-invariant one-loop weights, nonzero there, diverges even when each gauge class is
   counted once (`gauge_class_sum_diverges`). A site field in `Γ/K` with `K` finite is enough: there is then a positive
-  gauge-invariant weight, a product over the links, that is summable over the links (`exists_ruler_weight`). A power of
-  the denominator is an explicit summable one-link weight (`summable_den_pow`).
+  gauge-invariant weight, a product over the links, that is summable over the links (`exists_ruler_weight`) and over the
+  gauge classes (`exists_local_ruler_weight`). For the whole-number group of the Standard Model with `2` inverted it is
+  also needed, up to the centre: if the total over gauge classes is finite and the weight does not vanish on six
+  explicit loops, the transformations that fix the site field are finitely many up to elements that are scalar in both
+  parts (`eisenstein_site_field_finite`); on a periodic lattice they are finitely many outright
+  (`holonomy_sum_diverges`). A site field with a finite stabiliser carries a lattice at each site that gauge
+  transformations move along with it (`exists_equivariant_lattice`), a ruler. A power of the denominator is an explicit
+  summable one-link weight (`summable_den_pow`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -638,6 +650,90 @@ theorem eisenstein_su2_no_quaternion (s u v s' u' v' : ℚ) (h₁ : 3 * s ^ 2 + 
 theorem gaussian_su2_quaternion :
     ∃ s u v s' u' v' : ℚ, s ^ 2 + u ^ 2 + v ^ 2 = 1 ∧ s' ^ 2 + u' ^ 2 + v' ^ 2 = 1 ∧ s * s' + u * u' + v * v' = 0 :=
   ⟨1, 0, 0, 0, 1, 0, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Another Hermitian form over the same field does have a quaternion group.** For the form `|x|² + 2|y|²` over
+`ℚ(√−3)` the elements of determinant `1` that square to `−1` are `[[s√−3, −u + v√−3], [(u + v√−3)/2, −s√−3]]` with
+rational `s, u, v` and `3s² + (u² + 3v²)/2 = 1`, two of them satisfy `gh + hg = −2(3ss′ + (uu′ + 3vv′)/2)`, and the
+rationals below are an anticommuting pair. So `eisenstein_su2_no_quaternion` is a statement about the standard form
+`|x|² + |y|²`, not about the field alone. -/
+theorem eisenstein_other_form_quaternion :
+    ∃ s u v s' u' v' : ℚ, 3 * s ^ 2 + (u ^ 2 + 3 * v ^ 2) / 2 = 1 ∧ 3 * s' ^ 2 + (u' ^ 2 + 3 * v' ^ 2) / 2 = 1 ∧
+      3 * s * s' + (u * u' + 3 * v * v') / 2 = 0 :=
+  ⟨1 / 3, 0, 2 / 3, 1 / 3, 1, -1 / 3, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Three times a nonzero square is not a sum of two squares.** If `a² + b² = 3m²` in integers then `m = 0`: modulo
+`3` a sum of two squares vanishes only if both do, so `3` divides `a`, `b` and then `m`, and the equation descends to
+`m/3`. -/
+theorem two_sq_ne_three_sq : ∀ m : ℕ, ∀ a b : ℤ, a ^ 2 + b ^ 2 = 3 * (m : ℤ) ^ 2 → m = 0 := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro a b h
+    by_contra hm
+    have hd : (3 : ℤ) ∣ a ^ 2 + b ^ 2 := ⟨(m : ℤ) ^ 2, h⟩
+    have h3 := (ZMod.intCast_zmod_eq_zero_iff_dvd (a ^ 2 + b ^ 2) 3).2 (by exact_mod_cast hd)
+    push_cast at h3
+    have key : ∀ x y : ZMod 3, x ^ 2 + y ^ 2 = 0 → x = 0 ∧ y = 0 := by decide
+    obtain ⟨ha, hb⟩ := key _ _ h3
+    obtain ⟨a', ha'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd a 3).1 ha
+    obtain ⟨b', hb'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd b 3).1 hb
+    push_cast at ha' hb'
+    have h1 : (m : ℤ) ^ 2 = 3 * (a' ^ 2 + b' ^ 2) := by
+      refine mul_left_cancel₀ (by norm_num : (3 : ℤ) ≠ 0) ?_
+      rw [ha', hb'] at h
+      linear_combination (-1 : ℤ) * h
+    have hm3 : 3 ∣ m ^ 2 := by
+      have hz : (3 : ℤ) ∣ (m : ℤ) ^ 2 := ⟨_, h1⟩
+      exact_mod_cast hz
+    obtain ⟨k, hk⟩ := Nat.prime_three.dvd_of_dvd_pow hm3
+    have hk' : (m : ℤ) = 3 * k := by exact_mod_cast hk
+    have h2 : a' ^ 2 + b' ^ 2 = 3 * (k : ℤ) ^ 2 := by
+      refine mul_left_cancel₀ (by norm_num : (3 : ℤ) ≠ 0) ?_
+      rw [hk'] at h1
+      linear_combination (-1 : ℤ) * h1
+    have hk0 := ih k (by omega) a' b' h2
+    omega
+
+/-- **Three is not a sum of two rational squares** (`two_sq_ne_three_sq` after clearing denominators). -/
+theorem rat_two_sq_ne_three (x y : ℚ) (h : x ^ 2 + y ^ 2 = 3) : False := by
+  have hq : ((x.num * y.den) ^ 2 + (y.num * x.den) ^ 2 : ℚ) = 3 * ((x.den : ℚ) * y.den) ^ 2 := by
+    rw [← Rat.mul_den_eq_num x, ← Rat.mul_den_eq_num y]
+    linear_combination ((x.den : ℚ) * y.den) ^ 2 * h
+  have hz : (x.num * y.den) ^ 2 + (y.num * x.den) ^ 2 = 3 * ((x.den * y.den : ℕ) : ℤ) ^ 2 := by
+    have h' : (((x.num * y.den) ^ 2 + (y.num * x.den) ^ 2 : ℤ) : ℚ) =
+        ((3 * ((x.den * y.den : ℕ) : ℤ) ^ 2 : ℤ) : ℚ) := by
+      push_cast
+      linear_combination hq
+    exact_mod_cast h'
+  exact Nat.mul_ne_zero x.den_nz y.den_nz (two_sq_ne_three_sq _ _ _ hz)
+
+/-- **Over the lock's field `SU(2)` contains the dicyclic group of order 12.** It is generated by an element `x` of
+order 6, which has trace `1`, and an element `y` of order 4, which has trace `0` and satisfies `yxy⁻¹ = x⁻¹`. In the
+description of `eisenstein_su2_no_quaternion` the matrix `2x − 1` is given by rationals with `3a² + b² + 3c² = 3`, `y`
+by rationals with `3a′² + b′² + 3c′² = 1`, and `yxy⁻¹ = x⁻¹` says `3aa′ + bb′ + 3cc′ = 0`. The solution below is `x =
+diag(−ω², −ω)`, `y = [[0, 1], [−1, 0]]`, and the group is `SU(2, ℤ[ω])`. -/
+theorem eisenstein_su2_dicyclic :
+    ∃ a b c a' b' c' : ℚ, 3 * a ^ 2 + b ^ 2 + 3 * c ^ 2 = 3 ∧ 3 * a' ^ 2 + b' ^ 2 + 3 * c' ^ 2 = 1 ∧
+      3 * a * a' + b * b' + 3 * c * c' = 0 :=
+  ⟨1, 0, 0, 0, 1, 0, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Over the Gaussian field it does not.** With entries in `ℚ(i)` (standard Hermitian form) the same description
+asks for rationals with `a² + b² + c² = 3`, `a′² + b′² + c′² = 1` and `aa′ + bb′ + cc′ = 0`. Then `a² + (bc′ − cb′)² =
+3(b′² + c′²)`, so `3` would be a sum of two rational squares (`rat_two_sq_ne_three`), as a product of two sums of two
+squares is one. So each of the two fields has in its `SU(2)` a finite non-abelian group that the other lacks: the
+quaternion group over `ℚ(i)` (`gaussian_su2_quaternion`), the dicyclic group of order 12 over `ℚ(√−3)`. -/
+theorem gaussian_su2_no_dicyclic (a b c a' b' c' : ℚ) (h₁ : a ^ 2 + b ^ 2 + c ^ 2 = 3)
+    (h₂ : a' ^ 2 + b' ^ 2 + c' ^ 2 = 1) (h₃ : a * a' + b * b' + c * c' = 0) : False := by
+  have key : a ^ 2 + (b * c' - c * b') ^ 2 = 3 * (b' ^ 2 + c' ^ 2) := by
+    linear_combination (b' ^ 2 + c' ^ 2) * h₁ - a ^ 2 * h₂ + (2 * a * a' - (a * a' + b * b' + c * c')) * h₃
+  by_cases hd : b' ^ 2 + c' ^ 2 = 0
+  · rw [hd, mul_zero] at key
+    have ha : a ^ 2 = 0 := le_antisymm (by linarith [sq_nonneg (b * c' - c * b')]) (sq_nonneg a)
+    exact rat_two_sq_ne_three b c (by linarith)
+  · refine rat_two_sq_ne_three ((a * b' + (b * c' - c * b') * c') / (b' ^ 2 + c' ^ 2))
+      ((a * c' - (b * c' - c * b') * b') / (b' ^ 2 + c' ^ 2)) ?_
+    rw [div_pow, div_pow, ← add_div, div_eq_iff (pow_ne_zero 2 hd)]
+    linear_combination (b' ^ 2 + c' ^ 2) * key
 
 /-! ### The lock and self-dual phases -/
 
@@ -1692,6 +1788,21 @@ theorem eisenstein_sm_gauge_weight {F G ι : Type*} [Field F] [CharZero F] [Grou
       ∃ w : F, ρ₃ (U i) = w • (1 : Matrix (Fin 3) (Fin 3) F) :=
   eisenstein_sm_fc_central hω ρ₂ ρ₃ hw₁ hw₂ hc₁ hc₂ hc₃ hc₄ (gauge_weight_support hW hinv hU i)
 
+/-- **Matter that can be averaged over does not help.** Let the links carry a weight that also depends on matter
+fields `φ`, invariant when links and matter are transformed together, and let `I` be an average over the matter fields
+that gauge transformations preserve, such as the integral of an ordinary Higgs field against an invariant measure. If
+the averaged weight is summable over the links, it is again invariant, so it is nonzero only where every link has
+finitely many conjugates (`gauge_weight_support`). -/
+theorem matter_average_support {G ι Φ : Type*} [Group G] [SMul G Φ] {I : (Φ → ℝ) → ℝ}
+    (hI : ∀ (h : G) (f : Φ → ℝ), I (fun φ => f (h • φ)) = I f) {W : (ι → G) → Φ → ℝ}
+    (hinv : ∀ (h : G) (U : ι → G) (φ : Φ), W (fun i => h * U i * h⁻¹) (h • φ) = W U φ)
+    (hW : Summable fun U => I (W U)) {U : ι → G} (hU : I (W U) ≠ 0) (i : ι) :
+    (Set.range fun h : G => h * U i * h⁻¹).Finite := by
+  refine gauge_weight_support (W := fun V => I (W V)) hW (fun h V => ?_) hU i
+  calc I (W fun j => h * V j * h⁻¹) = I (fun φ => W (fun j => h * V j * h⁻¹) (h • φ)) :=
+        (hI h (W fun j => h * V j * h⁻¹)).symm
+    _ = I (W V) := congrArg I (funext fun φ => hinv h V φ)
+
 /-! ### Tables on whole-number links -/
 
 /-- **A summable weight on tables that is invariant under a family of transformations is nonzero only on tables with
@@ -1973,6 +2084,259 @@ theorem summable_den_pow {Γ ι : Type*} [Fintype ι] {c : Γ → ι → ℤ} (h
         Finset.prod_le_prod₀ (fun _ _ => inv_nonneg.mpr (sq_nonneg _)) fun i _ => hi i
     _ = ((1 + C) ^ 2) ^ Fintype.card ι * ∏ i, ((1 + |(c u i : ℝ)|) ^ 2)⁻¹ := by
         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
+
+/-! ### Site fields with a finite stabiliser are forced -/
+
+/-- **Rulers give a local weight whose total is finite when each gauge class is counted once.** The setting is that of
+`exists_ruler_weight`: links `U l` from site `s l` to site `t l` with values in a countable group `Γ`, and a site
+field with values in `Γ / K` for a finite subgroup `K`, written as `x v ∈ Γ` up to right multiplication by `K`. Let
+`cls` be a labelling of the configurations by gauge classes: every label is taken, gauge-equivalent configurations
+have the same label, and only configurations equivalent up to `K` do. There is a positive function `φ` of one link,
+invariant under `K` on both sides, for which the product over the links of `φ (x(s l)⁻¹ U_l x(t l))` is a summable
+function of the gauge class: every class has a configuration with `x = 1`, and different classes have different ones.
+Multiplying by bounded gauge-invariant factors, such as plaquette weights, keeps it summable. -/
+theorem exists_local_ruler_weight {Γ ι V Q : Type*} [Group Γ] [Countable Γ] [Fintype ι] (K : Subgroup Γ) [Finite K]
+    (s t : ι → V) {cls : (ι → Γ) → (V → Γ) → Q} (hsurj : ∀ q, ∃ U x, cls U x = q)
+    (hcls : ∀ (g : V → Γ) (U : ι → Γ) (x : V → Γ),
+      cls (fun l => g (s l) * U l * (g (t l))⁻¹) (fun v => g v * x v) = cls U x)
+    (hcls' : ∀ {U U' : ι → Γ} {x x' : V → Γ}, cls U x = cls U' x' →
+      ∃ (g : V → Γ) (k : V → K), (∀ l, g (s l) * U l * (g (t l))⁻¹ = U' l) ∧ ∀ v, g v * x v * (k v : Γ) = x' v) :
+    ∃ φ : Γ → ℝ, (∀ u, 0 < φ u) ∧ (∀ (c d : K) (u : Γ), φ ((c : Γ) * u * (d : Γ)) = φ u) ∧
+      ∃ f : Q → ℝ, Summable f ∧ ∀ (U : ι → Γ) (x : V → Γ), f (cls U x) = ∏ l, φ ((x (s l))⁻¹ * U l * x (t l)) := by
+  obtain ⟨φ, hφ, h0, hK⟩ := exists_biinvariant_weight K
+  have hrep : ∀ q, ∃ U : ι → Γ, cls U (fun _ => 1) = q := by
+    intro q
+    obtain ⟨U, x, rfl⟩ := hsurj q
+    refine ⟨fun l => (x (s l))⁻¹ * U l * ((x (t l))⁻¹)⁻¹, ?_⟩
+    rw [← hcls (fun v => (x v)⁻¹) U x]
+    exact congrArg (cls _) (funext fun v => (inv_mul_cancel (x v)).symm)
+  choose U₀ hU₀ using hrep
+  have hinj : Function.Injective U₀ := fun p q h => by rw [← hU₀ p, ← hU₀ q, h]
+  refine ⟨φ, h0, hK, fun q => ∏ l, φ (U₀ q l), ?_, fun U x => ?_⟩
+  · exact (summable_prod_links (φ := fun (_ : ι) (u : Γ) => φ u) (fun _ u => (h0 u).le) fun _ => hφ).comp_injective hinj
+  · obtain ⟨g, k, hg, hk⟩ := hcls' (hU₀ (cls U x))
+    refine Finset.prod_congr rfl fun l _ => ?_
+    have h : (x (s l))⁻¹ * U l * x (t l) = (((k (s l))⁻¹ : K) : Γ) * U₀ (cls U x) l * (k (t l) : Γ) := by
+      rw [← hk (s l), ← hk (t l), ← hg l, Subgroup.coe_inv]
+      group
+    rw [h, hK]
+
+/-- **Finitely many conjugates of finitely many elements: finite up to their common centraliser.** If conjugation by
+the elements of a subgroup `H` takes each of finitely many elements `w i` to only finitely many elements, then `H` is
+covered by finitely many translates `t C`, `t ∈ H`, of the part `C` of `H` that commutes with every `w i`. -/
+theorem finite_mod_centraliser {Γ ι : Type*} [Group Γ] [Finite ι] (H : Subgroup Γ) (w : ι → Γ)
+    (hfin : ∀ i, (Set.range fun h : H => (h : Γ) * w i * (h : Γ)⁻¹).Finite) :
+    ∃ T : Set Γ, T.Finite ∧ T ⊆ (H : Set Γ) ∧ ∀ h ∈ H, ∃ t ∈ T, ∀ i, t⁻¹ * h * w i = w i * (t⁻¹ * h) := by
+  have key : ∀ t h w : Γ, t * w * t⁻¹ = h * w * h⁻¹ → t⁻¹ * h * w = w * (t⁻¹ * h) := by
+    intro t h w e
+    calc t⁻¹ * h * w = t⁻¹ * (h * w * h⁻¹) * h := by group
+      _ = t⁻¹ * (t * w * t⁻¹) * h := by rw [e]
+      _ = w * (t⁻¹ * h) := by group
+  have hR : (Set.range fun (h : H) (i : ι) => (h : Γ) * w i * (h : Γ)⁻¹).Finite := by
+    refine (Set.Finite.pi hfin).subset ?_
+    rintro _ ⟨h, rfl⟩
+    exact Set.mem_univ_pi.mpr fun i => ⟨h, rfl⟩
+  have hc : ∀ y ∈ Set.range (fun (h : H) (i : ι) => (h : Γ) * w i * (h : Γ)⁻¹),
+      ∃ t : Γ, t ∈ H ∧ ∀ i, t * w i * t⁻¹ = y i := by
+    rintro _ ⟨h, rfl⟩
+    exact ⟨h, h.2, fun _ => rfl⟩
+  choose! t ht hty using hc
+  refine ⟨t '' Set.range (fun (h : H) (i : ι) => (h : Γ) * w i * (h : Γ)⁻¹), hR.image t, ?_, ?_⟩
+  · rintro _ ⟨y, hy, rfl⟩
+    exact ht y hy
+  · intro h hh
+    have hy : (fun i => h * w i * h⁻¹) ∈ Set.range (fun (h : H) (i : ι) => (h : Γ) * w i * (h : Γ)⁻¹) :=
+      ⟨⟨h, hh⟩, rfl⟩
+    exact ⟨_, Set.mem_image_of_mem t hy, fun i => key _ h (w i) (hty _ hy i)⟩
+
+/-- **Finitely many conjugates of six matrices: finite up to the centre.** Let a group act through a `U(2)` part `ρ₂`
+and a `U(3)` part `ρ₃`, and let `w 0, …, w 5` be elements whose `U(2)` parts are `eisHalfA ω` and `eisHalfB ω` and
+whose `U(3)` parts are `blkUp` and `blkDown` of these, as in `eisenstein_sm_fc_central`. If a subgroup `H` takes each
+of the six to finitely many elements by conjugation, then `H` is covered by finitely many translates of its elements
+that act by multiples of `1` in both parts: what commutes with the six is scalar in both (`scalar_of_commute_two`,
+`scalar_of_commute_blocks`). -/
+theorem eisenstein_stabiliser_finite {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ₂ : G →* Matrix (Fin 2) (Fin 2) F) (ρ₃ : G →* Matrix (Fin 3) (Fin 3) F) {w : Fin 6 → G}
+    (h0 : ρ₂ (w 0) = eisHalfA ω) (h1 : ρ₂ (w 1) = eisHalfB ω) (h2 : ρ₃ (w 2) = blkUp (eisHalfA ω))
+    (h3 : ρ₃ (w 3) = blkUp (eisHalfB ω)) (h4 : ρ₃ (w 4) = blkDown (eisHalfA ω))
+    (h5 : ρ₃ (w 5) = blkDown (eisHalfB ω)) (H : Subgroup G)
+    (hfin : ∀ i, (Set.range fun h : H => (h : G) * w i * (h : G)⁻¹).Finite) :
+    ∃ T : Set G, T.Finite ∧ T ⊆ (H : Set G) ∧ ∀ h ∈ H, ∃ t ∈ T,
+      (∃ z : F, ρ₂ (t⁻¹ * h) = z • (1 : Matrix (Fin 2) (Fin 2) F)) ∧
+        ∃ z : F, ρ₃ (t⁻¹ * h) = z • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  obtain ⟨T, hT, hTH, hcov⟩ := finite_mod_centraliser H w hfin
+  refine ⟨T, hT, hTH, fun h hh => ?_⟩
+  obtain ⟨t, ht, hcomm⟩ := hcov h hh
+  have c2 : ∀ i, ρ₂ (t⁻¹ * h) * ρ₂ (w i) = ρ₂ (w i) * ρ₂ (t⁻¹ * h) := fun i => by
+    rw [← map_mul ρ₂, ← map_mul ρ₂, hcomm i]
+  have c3 : ∀ i, ρ₃ (w i) ^ (0 + 1) * ρ₃ (t⁻¹ * h) = ρ₃ (t⁻¹ * h) * ρ₃ (w i) ^ (0 + 1) := fun i => by
+    rw [zero_add, pow_one, ← map_mul ρ₃, ← map_mul ρ₃, hcomm i]
+  have e0 := c2 0
+  have e1 := c2 1
+  have e2 := c3 2
+  have e3 := c3 3
+  have e4 := c3 4
+  have e5 := c3 5
+  rw [h0] at e0
+  rw [h1] at e1
+  rw [h2] at e2
+  rw [h3] at e3
+  rw [h4] at e4
+  rw [h5] at e5
+  exact ⟨t, ht, scalar_of_commute_two (eisHalf_mul_ne hω) e0 e1,
+    scalar_of_commute_blocks (eisHalf_mul_ne hω) (eisHalfA_pow hω) (eisHalfB_pow hω) e2 e3 e4 e5⟩
+
+/-- **The site field that frees the whole-number links has a stabiliser that is finite up to the centre.** Take the
+setting of `gauge_class_sum_diverges`: two loops at one site with values in a group whose elements sit in a compact
+metric space with distances that conjugation preserves, a site field with values in any set on which the group acts
+(it may collect the values of several fields near the loops), a weight that is a product of one gauge-invariant factor
+for each loop, and each gauge class counted once. Let the group contain six elements as in
+`eisenstein_stabiliser_finite`, as `S(U(2) × U(3))` with entries in `ℤ[ω, 1/2]` does, and let neither factor vanish on
+them for the site field `s`. If the total is finite, the gauge transformations that fix `s` are finitely many up to
+elements that act by multiples of `1` in the weak and in the colour part. No density statement is used. -/
+theorem eisenstein_site_field_finite {F G S X Q : Type*} [Field F] [CharZero F] [Group G] [MulAction G S]
+    [MetricSpace X] [CompactSpace X] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (ρ₂ : G →* Matrix (Fin 2) (Fin 2) F)
+    (ρ₃ : G →* Matrix (Fin 3) (Fin 3) F) {w : Fin 6 → G} (h0 : ρ₂ (w 0) = eisHalfA ω) (h1 : ρ₂ (w 1) = eisHalfB ω)
+    (h2 : ρ₃ (w 2) = blkUp (eisHalfA ω)) (h3 : ρ₃ (w 3) = blkUp (eisHalfB ω)) (h4 : ρ₃ (w 4) = blkDown (eisHalfA ω))
+    (h5 : ρ₃ (w 5) = blkDown (eisHalfB ω)) {e : G → X} (he : Function.Injective e)
+    (hiso : ∀ g a b : G, dist (e (g * a * g⁻¹)) (e (g * b * g⁻¹)) = dist (e a) (e b))
+    {φ ψ : G → S → ℝ} (hφ : ∀ (g a : G) (s : S), φ (g * a * g⁻¹) (g • s) = φ a s)
+    (hψ : ∀ (g a : G) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S} (hφw : ∀ i, φ (w i) s ≠ 0)
+    (hψw : ∀ i, ψ (w i) s ≠ 0) {cls : G → G → S → Q}
+    (hcls : ∀ {a b a' b' : G} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : G, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : G) (r : S), f (cls a b r) = φ a r * ψ b r) (hsum : Summable f) :
+    ∃ T : Set G, T.Finite ∧ (∀ t ∈ T, t • s = s) ∧ ∀ g : G, g • s = s → ∃ t ∈ T,
+      (∃ z : F, ρ₂ (t⁻¹ * g) = z • (1 : Matrix (Fin 2) (Fin 2) F)) ∧
+        ∃ z : F, ρ₃ (t⁻¹ * g) = z • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  have hfin : ∀ i, (Set.range fun h : MulAction.stabilizer G s => (h : G) * w i * (h : G)⁻¹).Finite := by
+    intro i
+    by_contra hinf
+    refine gauge_class_sum_diverges he hiso hφ hψ (hφw i) (hψw i)
+      (O := Set.range fun h : MulAction.stabilizer G s => (h : G) * w i * (h : G)⁻¹) hinf ?_ hcls hf hsum
+    rintro _ ⟨h, rfl⟩
+    exact ⟨h, MulAction.mem_stabilizer_iff.mp h.2, rfl⟩
+  obtain ⟨T, hT, hTH, hcov⟩ := eisenstein_stabiliser_finite hω ρ₂ ρ₃ h0 h1 h2 h3 h4 h5 (MulAction.stabilizer G s) hfin
+  exact ⟨T, hT, fun t ht => MulAction.mem_stabilizer_iff.mp (SetLike.mem_coe.mp (hTH ht)),
+    fun g hg => hcov g (MulAction.mem_stabilizer_iff.mpr hg)⟩
+
+/-- **On a periodic lattice the stabiliser has to be finite outright.** Give every site of a periodic lattice the same
+value of a site field, with stabiliser `H`, and set every link to `1` except those that cross one cut around the
+lattice, which are all `h ∈ H`. No plaquette and no factor of one link and its two site fields can tell this from the
+configuration with `h = 1`, so all these configurations have the same weight `c`, and two of them are gauge equivalent
+only if their `h` are conjugate. If the group sits in a compact metric space whose distances multiplication on either
+side preserves, and `H` is infinite, then the distance from `h` to `1` takes infinitely many values
+(`infinite_dist_of_compact`) and depends only on the class of `h`, so the sum over gauge classes diverges, the centre
+included, unless `c = 0`. -/
+theorem holonomy_sum_diverges {Γ X Q : Type*} [Group Γ] [MetricSpace X] [CompactSpace X] {e : Γ → X}
+    (he : Function.Injective e) (hl : ∀ g a b : Γ, dist (e (g * a)) (e (g * b)) = dist (e a) (e b))
+    (hr : ∀ g a b : Γ, dist (e (a * g)) (e (b * g)) = dist (e a) (e b)) {H : Subgroup Γ} (hH : (H : Set Γ).Infinite)
+    {cls : Γ → Q} (hcls : ∀ {a b : Γ}, cls a = cls b → ∃ g : Γ, g * a * g⁻¹ = b) {f : Q → ℝ} {c : ℝ} (hc : c ≠ 0)
+    (hf : ∀ h ∈ H, f (cls h) = c) : ¬ Summable f := by
+  intro hsum
+  have hconj : ∀ g a : Γ, dist (e (g * a * g⁻¹)) (e 1) = dist (e a) (e 1) := fun g a => by
+    calc dist (e (g * a * g⁻¹)) (e 1) = dist (e (g * a * g⁻¹)) (e (g * 1 * g⁻¹)) := by rw [mul_one, mul_inv_cancel]
+      _ = dist (e (g * a)) (e (g * 1)) := hr g⁻¹ (g * a) (g * 1)
+      _ = dist (e a) (e 1) := hl g a 1
+  obtain ⟨D, hD, hpick⟩ : ∃ D : Set ℝ, D.Infinite ∧ ∀ r ∈ D, ∃ h ∈ H, dist (e h) (e 1) = r := by
+    refine ⟨_, infinite_dist_of_compact he hH, ?_⟩
+    rintro _ ⟨a, ha, b, hb, rfl⟩
+    refine ⟨b⁻¹ * a, H.mul_mem (H.inv_mem (SetLike.mem_coe.mp hb)) (SetLike.mem_coe.mp ha), ?_⟩
+    calc dist (e (b⁻¹ * a)) (e 1) = dist (e (b⁻¹ * a)) (e (b⁻¹ * b)) := by rw [inv_mul_cancel]
+      _ = dist (e a) (e b) := hl b⁻¹ a b
+  choose! h hh hd using hpick
+  have hinj : Set.InjOn (fun r => cls (h r)) D := by
+    intro r hr₁ r' hr₂ hEq
+    obtain ⟨g, hg⟩ := hcls hEq
+    calc r = dist (e (h r)) (e 1) := (hd r hr₁).symm
+      _ = dist (e (g * h r * g⁻¹)) (e 1) := (hconj g (h r)).symm
+      _ = dist (e (h r')) (e 1) := by rw [hg]
+      _ = r' := hd r' hr₂
+  refine hc (summable_const_eq_zero hsum (s := (fun r => cls (h r)) '' D) ?_ ?_)
+  · intro hfin
+    exact hD (Set.Finite.of_finite_image hfin hinj)
+  · rintro _ ⟨r, hr₁, rfl⟩
+    exact hf _ (hh r hr₁)
+
+/-- **A finite group of symmetries keeps a lattice.** If a group acts linearly on a module over a ring `R` and `H` is
+a finite subgroup, every finitely generated `R`-submodule `L₀` lies in one that `H` preserves: the sum of the images
+of `L₀` under `H`. -/
+theorem exists_invariant_lattice {Γ R V : Type*} [Group Γ] [Ring R] [AddCommGroup V] [Module R V]
+    (ρ : Γ →* Module.End R V) (H : Subgroup Γ) [Finite H] (L₀ : Submodule R V) (hL₀ : L₀.FG) :
+    ∃ L : Submodule R V, L₀ ≤ L ∧ L.FG ∧ ∀ h ∈ H, L.map (ρ h) = L := by
+  have hstep : ∀ h ∈ H, (⨆ k : H, L₀.map (ρ (k : Γ))).map (ρ h) ≤ ⨆ k : H, L₀.map (ρ (k : Γ)) := by
+    intro h hh
+    refine Submodule.map_le_iff_le_comap.mpr (iSup_le fun k => ?_)
+    rintro _ ⟨y, hy, rfl⟩
+    have e : ρ h (ρ (k : Γ) y) = ρ (h * (k : Γ)) y := by rw [map_mul ρ, Module.End.mul_apply]
+    rw [Submodule.mem_comap, e]
+    exact Submodule.mem_iSup_of_mem ((⟨h, hh⟩ : H) * k) ⟨y, hy, rfl⟩
+  refine ⟨⨆ k : H, L₀.map (ρ (k : Γ)), ?_, Submodule.fg_iSup _ fun k => hL₀.map _,
+    fun h hh => le_antisymm (hstep h hh) ?_⟩
+  · intro x hx
+    have e : ρ ((1 : H) : Γ) x = x := by simp
+    exact Submodule.mem_iSup_of_mem (1 : H) ⟨x, hx, e⟩
+  · intro x hx
+    have e : ρ h (ρ h⁻¹ x) = x := by
+      rw [← Module.End.mul_apply, ← map_mul ρ, mul_inv_cancel, map_one ρ, Module.End.one_apply]
+    have hmem : ρ h⁻¹ x ∈ ⨆ k : H, L₀.map (ρ (k : Γ)) := hstep h⁻¹ (H.inv_mem hh) ⟨x, hx, rfl⟩
+    exact ⟨ρ h⁻¹ x, hmem, e⟩
+
+/-- **A site field with a finite stabiliser carries a ruler.** Let a group act on a set and linearly on a module over
+`R`, and let `s` be a point with a finite stabiliser. Then every point of the orbit of `s` can be given a finitely
+generated `R`-submodule, containing a given one at `s`, so that gauge transformations carry the submodule at a point
+to the submodule at its image. With `R = ℤ[ω]` and the action of the whole-number group on `K² ⊕ K³` this is a lattice
+at each site that moves with the site field. Together with `eisenstein_site_field_finite`, a site field that frees the
+whole-number links determines such a lattice whenever its stabiliser is finite, and by `exists_local_ruler_weight` a
+finite stabiliser is enough. -/
+theorem exists_equivariant_lattice {Γ R V S : Type*} [Group Γ] [MulAction Γ S] [Ring R] [AddCommGroup V] [Module R V]
+    (ρ : Γ →* Module.End R V) (s : S) [Finite (MulAction.stabilizer Γ s)] (L₀ : Submodule R V) (hL₀ : L₀.FG) :
+    ∃ L : S → Submodule R V, L₀ ≤ L s ∧ (∀ g : Γ, (L (g • s)).FG) ∧
+      ∀ g h : Γ, L (g • h • s) = (L (h • s)).map (ρ g) := by
+  obtain ⟨L₁, hle, hfg, hinv⟩ := exists_invariant_lattice ρ (MulAction.stabilizer Γ s) L₀ hL₀
+  obtain ⟨c, hc⟩ : ∃ c : S → Γ, ∀ g : Γ, c (g • s) • s = g • s := by
+    have h : ∀ r : S, (∃ g : Γ, g • s = r) → ∃ g : Γ, g • s = r := fun _ h => h
+    choose! c hc using h
+    exact ⟨c, fun g => hc _ ⟨g, rfl⟩⟩
+  have hL : ∀ g : Γ, L₁.map (ρ (c (g • s))) = L₁.map (ρ g) := by
+    intro g
+    have hstab : g⁻¹ * c (g • s) ∈ MulAction.stabilizer Γ s := by
+      rw [MulAction.mem_stabilizer_iff, mul_smul, hc g, inv_smul_smul]
+    have e : ρ (c (g • s)) = ρ g * ρ (g⁻¹ * c (g • s)) := by rw [← map_mul ρ, mul_inv_cancel_left]
+    rw [e, Module.End.mul_eq_comp, Submodule.map_comp, hinv _ hstab]
+  refine ⟨fun r => L₁.map (ρ (c r)), ?_, fun g => ?_, fun g h => ?_⟩
+  · have h1 := hL 1
+    rw [one_smul, map_one ρ, Module.End.one_eq_id, Submodule.map_id] at h1
+    show L₀ ≤ L₁.map (ρ (c s))
+    rw [h1]
+    exact hle
+  · show (L₁.map (ρ (c (g • s)))).FG
+    rw [hL g]
+    exact hfg.map _
+  · show L₁.map (ρ (c (g • h • s))) = (L₁.map (ρ (c (h • s)))).map (ρ g)
+    rw [hL h, ← mul_smul, hL (g * h), map_mul ρ, Module.End.mul_eq_comp, Submodule.map_comp]
+
+/-- **A point with finitely many images under a dense part of a connected group is fixed by the whole group.** By
+continuity the whole orbit lies in the finite set, and the elements that fix the point form a set that is open and
+closed and contains `1`. For a table on which the group acts continuously: with links in a subgroup dense in a
+connected group, a summable invariant weight sees only tables that the whole group fixes (`table_weight_support`).
+This is `central_of_conj_finite` for an arbitrary action. -/
+theorem fixed_of_dense_finite_orbit {G X : Type*} [Group G] [TopologicalSpace G] [ConnectedSpace G]
+    [TopologicalSpace X] [T1Space X] [MulAction G X] {S : Set G} (hS : Dense S) {x : X}
+    (hcont : Continuous fun g : G => g • x) (hfin : ((fun g : G => g • x) '' S).Finite) (g : G) : g • x = x := by
+  have hall : ∀ y : G, y • x ∈ (fun g : G => g • x) '' S := fun y =>
+    hfin.isClosed.closure_subset (image_closure_subset_closure_image hcont ⟨y, hS y, rfl⟩)
+  have hrest : ((fun g : G => g • x) '' S \ {x}).Finite := hfin.subset Set.sdiff_subset
+  have hcl : IsClosed ((fun g : G => g • x) ⁻¹' {x}) := isClosed_singleton.preimage hcont
+  have hop : IsOpen ((fun g : G => g • x) ⁻¹' {x}) := by
+    have he : ((fun g : G => g • x) ⁻¹' {x})ᶜ = (fun g : G => g • x) ⁻¹' ((fun g : G => g • x) '' S \ {x}) :=
+      Set.ext fun y => ⟨fun hy => ⟨hall y, hy⟩, fun hy => hy.2⟩
+    rw [← isClosed_compl_iff, he]
+    exact hrest.isClosed.preimage hcont
+  have hclo : IsClopen ((fun g : G => g • x) ⁻¹' {x}) := by
+    refine ⟨?_, ?_⟩ <;> assumption
+  have hg : g ∈ (fun g : G => g • x) ⁻¹' {x} := Set.eq_univ_iff_forall.mp (hclo.eq_univ ⟨1, by simp⟩) g
+  exact hg
 
 /-! ### Hypercharge from anomalies -/
 
