@@ -49,6 +49,14 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `2^k ∣ α`, so the elements of norm one in `ℤ[ω, 1/2]` are the six units; and `N(1) + N(1 + 2ω) = 2²`,
   `3·N(1) = 3` and `N(8 + 5ω) = 7²` with `7 ∤ 8` give a matrix in `SU(2, ℤ[ω, 1/2])` that is not monomial, the
   discrete Fourier matrix in `U(3, ℤ[ω, 1/3])` and an element of infinite order in `U(1, ℤ[ω, 1/7])`.
+-  **No quaternion group over the lock's field** (`SMAnchor.three_sq_ne_seven_sq`, `SMAnchor.rat_three_sq_ne_seven`,
+  `SMAnchor.eisenstein_su2_no_quaternion`, `SMAnchor.gaussian_su2_quaternion`): if `a² + b² + c² = 7m²` in integers then
+  `m = 0`, so `7` is not a sum of three rational squares; and there are no rationals with
+  `3s² + u² + 3v² = 1 = 3s′² + u′² + 3v′²` and `3ss′ + uu′ + 3vv′ = 0`. An element of `SU(2)` with entries in `ℚ(√−3)`
+  that squares to `−1` is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with `3s² + u² + 3v² = 1`, and two such elements
+  anticommute exactly when `3ss′ + uu′ + 3vv′ = 0`; so `SU(2)` over `ℚ(√−3)`, with any denominators, contains no
+  quaternion group `{±1, ±g, ±h, ±gh}`. Over `ℚ(i)` the same description gives `s² + u² + v² = 1` and
+  `ss′ + uu′ + vv′ = 0`, which `(1, 0, 0)` and `(0, 1, 0)` satisfy.
 - **The lock and self-dual phases** (`SMAnchor.lock_order_norms`): `1, 2, 4` have the form `a² + b²` and `1, 3, 4`
   the form `a² + ab + b²`; `3` and `6` do not have the first, `2` and `6` not the second; and every integer from `1`
   to `5` has one of them. So of the lock orders the test allows, only `6` is a norm from neither `ℤ[i]` nor `ℤ[ω]`;
@@ -326,23 +334,24 @@ an arithmetic home and show where that home stops.
   terms of complex multiplication for two-tori, and Chen, Cherman and Neuzil note that the topological manipulations
   of a `ℤ₆` one-form symmetry in a fermionic theory such as the Standard Model form a group of order 72,
   `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories are equivalent.
-- **Whole-number forces: a partition function sees only the FC-centre.** In a lattice gauge theory whose link
-  variables lie in a countable group, such as the S-integer points of the Standard Model's group, a measure on the
-  links invariant under gauge transformations is a multiple of counting measure (a standard fact, not formalised
-  here), and once the links of a maximal tree are fixed the remaining gauge transformations conjugate every link by
-  the same element. A finite partition function is then a summable weight of the kind in
-  `SMAnchor.gauge_weight_support`, so it vanishes unless every link lies in the FC-centre, the elements with finitely
-  many conjugates. This is the lattice form of a fact about operator algebras: the centre of a group's von Neumann
-  algebra consists, in Banica's words, "of the functions which are constant on the finite conjugacy classes". When the
-  link group is dense in a connected group, the surviving links are central in it (`SMAnchor.gauge_weight_central`). The
-  centre of the Standard Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so
-  if the S-integer points of the group are dense in it (not proved here), the partition function sees only an abelian
-  gauge theory of hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on
-  whole-number links; they need a limit, a finite group or a weaker invariance. The statement is about summable weights:
-  deterministic updates of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any
-  group. 't Hooft asked for
-  "a unitary transformation group based on integers" in place of the Standard Model's local symmetry group, and
-  R. A. Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer.
+- **Whole-number forces: a partition function sees only the FC-centre.** In a lattice gauge theory whose link variables
+  lie in a countable group, such as the S-integer points of the Standard Model's group, a measure on the links invariant
+  under gauge transformations is a multiple of counting measure (a standard fact, not formalised here), and once the
+  links of a maximal tree are fixed the remaining gauge transformations conjugate every link by the same element. A
+  finite partition function is then a summable weight of the kind in `SMAnchor.gauge_weight_support`, so it vanishes
+  unless every link lies in the FC-centre, the elements with finitely many conjugates. This is the lattice form of a
+  fact about operator algebras: the centre of a group's von Neumann algebra consists, in Banica's words, "of the
+  functions which are constant on the finite conjugacy classes". When the link group is dense in a connected group, the
+  surviving links are central in it (`SMAnchor.gauge_weight_central`). The centre of the Standard Model's group is a
+  circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so if the S-integer points of the group are
+  dense in it (not proved here), the partition function sees only an abelian gauge theory of hypercharge, and the
+  non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links; they need a limit, a
+  finite group or a weaker invariance. The statement is about summable weights: deterministic updates of the kind in
+  `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group. 't Hooft asked for "a unitary
+  transformation group based on integers" in place of the Standard Model's local symmetry group, and R. A. Wilson
+  proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. Of finite groups,
+  `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has
+  one (`SMAnchor.gaussian_su2_quaternion`).
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -521,6 +530,11 @@ No paper here uses these results; they are formalised for their own sake.
   is continuous, so it maps the closure of a dense set, the whole group, into the closure of a finite set, the set
   itself; the points it sends to `g` then form a set that is open and closed and contains `1`, hence everything in a
   connected group. The covariance of `u ↦ pu` is checked by `group`.
+- **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
+  `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
+  `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives
+  `a² + b² + c² = 7m²`; for odd `m` it fails modulo `8`, and for even `m` reading it modulo `4` makes `a, b, c` even,
+  and the equation descends.
 
 ## What is not here
 

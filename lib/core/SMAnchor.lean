@@ -31,6 +31,12 @@ answer.
   lock's `μ₆`; allowing `7 = N(3 + ω)` gives `U(1)` an element of infinite order. What other primes do, and whether
   the groups that become infinite are dense in the real groups, is the local theory of Hermitian forms and is not
   proved here.
+* **No quaternion group over the lock's field** (`three_sq_ne_seven_sq`, `rat_three_sq_ne_seven`,
+  `eisenstein_su2_no_quaternion`, `gaussian_su2_quaternion`): an element of `SU(2)` with entries in `ℚ(√−3)` that
+  squares to `−1` is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with `3s² + u² + 3v² = 1`, and two of them anticommute
+  exactly when `3ss′ + uu′ + 3vv′ = 0`. No such pair exists, so `SU(2)` over `ℚ(√−3)`, with any denominators,
+  contains no quaternion group: a pair would write `7 = 3·1² + 2²` as a sum of three rational squares. Over `ℚ(i)`
+  the form is `s² + u² + v²` and the pair exists.
 * **The lock and self-dual phases** (`lock_order_norms`): of the lock orders the test allows, `1` and `4` are norms
   from both `ℤ[i]` and `ℤ[ω]`, `2` only from `ℤ[i]`, `3` only from `ℤ[ω]`, and `6` from neither, the least positive
   integer that is neither. By a criterion of Córdova, Hsin and Zhang, a theory with a `ℤ₆` one-form symmetry and a
@@ -528,6 +534,81 @@ theorem eisenstein_prime_witnesses :
     (1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2 + (1 ^ 2 - 1 * 2 + 2 ^ 2) = 2 ^ 2 ∧ 3 * ((1 : ℤ) ^ 2 - 1 * 0 + 0 ^ 2) = 3 ∧
       (8 : ℤ) ^ 2 - 8 * 5 + 5 ^ 2 = 7 ^ 2 ∧ ¬ (7 : ℤ) ∣ 8 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by omega⟩
+
+/-! ### No quaternion group over the lock's field -/
+
+/-- **Seven times a nonzero square is not a sum of three squares.** If `a² + b² + c² = 7m²` in integers then
+`m = 0`: for odd `m` the right side is `7` modulo `8`, which no sum of three squares is, and for even `m` the left
+side is divisible by `4`, so `a`, `b`, `c` are even and the equation descends to `m/2`. -/
+theorem three_sq_ne_seven_sq : ∀ m : ℕ, ∀ a b c : ℤ, a ^ 2 + b ^ 2 + c ^ 2 = 7 * (m : ℤ) ^ 2 → m = 0 := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro a b c h
+    rcases Nat.even_or_odd m with ⟨k, hk⟩ | ⟨k, hk⟩
+    · by_contra hm
+      have hd : (4 : ℤ) ∣ a ^ 2 + b ^ 2 + c ^ 2 := ⟨7 * (k : ℤ) ^ 2, by rw [h, hk]; push_cast; ring⟩
+      have h4 := (ZMod.intCast_zmod_eq_zero_iff_dvd (a ^ 2 + b ^ 2 + c ^ 2) 4).2 (by exact_mod_cast hd)
+      push_cast at h4
+      have key : ∀ x y z : ZMod 4, x ^ 2 + y ^ 2 + z ^ 2 = 0 → 2 * x = 0 ∧ 2 * y = 0 ∧ 2 * z = 0 := by decide
+      obtain ⟨ha, hb, hc⟩ := key _ _ _ h4
+      obtain ⟨a', ha'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (2 * a) 4).1 (by push_cast; exact ha)
+      obtain ⟨b', hb'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (2 * b) 4).1 (by push_cast; exact hb)
+      obtain ⟨c', hc'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (2 * c) 4).1 (by push_cast; exact hc)
+      push_cast at ha' hb' hc'
+      have hk' : (m : ℤ) = 2 * k := by rw [hk]; push_cast; ring
+      have h4' : 4 * (a' ^ 2 + b' ^ 2 + c' ^ 2) = 4 * (7 * (k : ℤ) ^ 2) := by
+        have ea : a = 2 * a' := by linarith
+        have eb : b = 2 * b' := by linarith
+        have ec : c = 2 * c' := by linarith
+        rw [ea, eb, ec, hk'] at h
+        linear_combination h
+      have hk0 := ih k (by omega) a' b' c' (mul_left_cancel₀ (by norm_num) h4')
+      omega
+    · exfalso
+      subst hk
+      have h8 := congrArg (Int.cast : ℤ → ZMod 8) h
+      push_cast at h8
+      have odd8 : ∀ w : ZMod 8, (2 * w + 1) ^ 2 = 1 := by decide
+      rw [odd8, mul_one] at h8
+      have key : ∀ x y z : ZMod 8, x ^ 2 + y ^ 2 + z ^ 2 ≠ 7 := by decide
+      exact key _ _ _ h8
+
+/-- **Seven is not a sum of three rational squares** (`three_sq_ne_seven_sq` after clearing denominators). -/
+theorem rat_three_sq_ne_seven (p q r : ℚ) (h : p ^ 2 + q ^ 2 + r ^ 2 = 7) : False := by
+  have hq : ((p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + (r.num * p.den * q.den) ^ 2 : ℚ) =
+      7 * ((p.den : ℚ) * q.den * r.den) ^ 2 := by
+    rw [← Rat.mul_den_eq_num p, ← Rat.mul_den_eq_num q, ← Rat.mul_den_eq_num r]
+    linear_combination ((p.den : ℚ) * q.den * r.den) ^ 2 * h
+  have hz : (p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + (r.num * p.den * q.den) ^ 2 =
+      7 * ((p.den * q.den * r.den : ℕ) : ℤ) ^ 2 := by
+    have h' : (((p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + (r.num * p.den * q.den) ^ 2 : ℤ) : ℚ) =
+        ((7 * ((p.den * q.den * r.den : ℕ) : ℤ) ^ 2 : ℤ) : ℚ) := by
+      push_cast
+      linear_combination hq
+    exact_mod_cast h'
+  exact Nat.mul_ne_zero (Nat.mul_ne_zero p.den_nz q.den_nz) r.den_nz (three_sq_ne_seven_sq _ _ _ _ hz)
+
+/-- **`SU(2)` over the lock's field contains no quaternion group.** An element of `SU(2)` (standard Hermitian form)
+with entries in `ℚ(√−3)` that squares to `−1` has trace `0`, so it is `[[s√−3, u + v√−3], [−u + v√−3, −s√−3]]` with
+rational `s, u, v` and `3s² + u² + 3v² = 1`; two such elements `g, h` satisfy `gh + hg = −2(3ss′ + uu′ + 3vv′)`. A
+quaternion group `Q₈ = {±1, ±g, ±h, ±gh}` would therefore give the rationals below, and there are none, whatever
+denominators are allowed. The proof: for an orthonormal pair `x, y` of the form `3s² + u² + 3v²`, the Gram determinant
+of `x, y, w` equals `9` times the square of the determinant of `x, y, w`, which for `w = (1, 2, 0)`, of value
+`3 + 4 = 7`, writes `7` as a sum of three rational squares (`rat_three_sq_ne_seven`). -/
+theorem eisenstein_su2_no_quaternion (s u v s' u' v' : ℚ) (h₁ : 3 * s ^ 2 + u ^ 2 + 3 * v ^ 2 = 1)
+    (h₂ : 3 * s' ^ 2 + u' ^ 2 + 3 * v' ^ 2 = 1) (h₃ : 3 * s * s' + u * u' + 3 * v * v' = 0) : False :=
+  rat_three_sq_ne_seven (3 * s + 2 * u) (3 * s' + 2 * u') (3 * (u * v' - v * u' - 2 * (s * v' - v * s'))) (by
+    linear_combination (7 * (3 * s' ^ 2 + u' ^ 2 + 3 * v' ^ 2) - (3 * s' + 2 * u') ^ 2) * h₁ +
+      (7 - (3 * s + 2 * u) ^ 2) * h₂ +
+      (2 * (3 * s + 2 * u) * (3 * s' + 2 * u') - 7 * (3 * s * s' + u * u' + 3 * v * v')) * h₃)
+
+/-- **Over the Gaussian field the quaternion group is there.** With entries in `ℚ(i)` the same description gives
+`[[si, u + vi], [−u + vi, −si]]` with `s² + u² + v² = 1` and the anticommutator `−2(ss′ + uu′ + vv′)`, and
+`diag(i, −i)` and `[[0, 1], [−1, 0]]` are such a pair. -/
+theorem gaussian_su2_quaternion :
+    ∃ s u v s' u' v' : ℚ, s ^ 2 + u ^ 2 + v ^ 2 = 1 ∧ s' ^ 2 + u' ^ 2 + v' ^ 2 = 1 ∧ s * s' + u * u' + v * v' = 0 :=
+  ⟨1, 0, 0, 0, 1, 0, by norm_num, by norm_num, by norm_num⟩
 
 /-! ### The lock and self-dual phases -/
 

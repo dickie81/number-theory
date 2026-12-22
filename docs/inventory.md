@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2821 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2825 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1533 |
+| `lib/core` | 320 | 1537 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1824,6 +1824,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eisenstein_two_norms_three_pow`: Inverting `√−3` leaves `U(2)` monomial ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_norm_four_pow`: Inverting `2` adds no element of norm one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_prime_witnesses`: Which prime frees which factor ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_sq_ne_seven_sq`: Seven times a nonzero square is not a sum of three squares ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rat_three_sq_ne_seven`: Seven is not a sum of three rational squares ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_su2_no_quaternion`: `SU(2)` over the lock's field contains no quaternion group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.gaussian_su2_quaternion`: Over the Gaussian field the quaternion group is there ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_order_norms`: Which lock orders are norms from `ℤ[i]` and from `ℤ[ω]` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.z6_wilson_not_selfdual`: The Wilson action of `ℤ₆` gauge theory has no self-dual coupling ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.summable_const_eq_zero`: A summable function is constant on an infinite set only with value `0` ([note](../formalisations/sm-anchor.md))

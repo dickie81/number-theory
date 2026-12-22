@@ -3302,6 +3302,10 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.eisenstein_two_norms_three_pow
 #print axioms SMAnchor.eisenstein_norm_four_pow
 #print axioms SMAnchor.eisenstein_prime_witnesses
+#print axioms SMAnchor.three_sq_ne_seven_sq
+#print axioms SMAnchor.rat_three_sq_ne_seven
+#print axioms SMAnchor.eisenstein_su2_no_quaternion
+#print axioms SMAnchor.gaussian_su2_quaternion
 #print axioms SMAnchor.lock_order_norms
 #print axioms SMAnchor.z6_wilson_not_selfdual
 #print axioms SMAnchor.summable_const_eq_zero
