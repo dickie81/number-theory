@@ -119,8 +119,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   Of the five two-block solutions, exactly `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)` have `φ(lcm(m, n)) ≤ 2`, with
   locks of order 1, 2, 4 and 6; `(1, 8)` has a lock of order 8. Adding `m + n` odd and `m + n ≠ 3` leaves exactly
   `(m, n, N) = (1, 4, 4)` and `(2, 3, 3)`. For any number of blocks, given as a list `l` of sizes in increasing order,
-  the count with `N ≥ 2`, `s = ∑ l` odd and not 3, and `φ(lcm l) = 2` holds, for lists of length at least 2, exactly
-  for `l = [1, 4]`, `N = 4` and `l = [2, 3]`, `N = 3`.
+  the count with `N ≥ 2` and `φ(lcm l) = 2` holds, for lists of length at least 2, exactly for `l = [1, 4]`, `N = 4`
+  and `l = [2, 3]`, `N = 3`.
 - **Spinor families: anomalies and chirality** (`SMAnchor.spinor_family_anomaly`, `SMAnchor.spinor_family_conjugate`,
   `SMAnchor.spinor_family_centre`): for a finite set `U` and `h : U → ℚ` with `∑ h = 0`, write `σ_t = ∑_{i ∈ t} h i`.
   Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
@@ -219,11 +219,14 @@ an arithmetic home and show where that home stops.
   and `ℚ(√−3)`, the two imaginary quadratic fields with roots of unity other than `±1`
   (`SMAnchor.trace_anomaly_spinor_chiral`). The two physical conditions alone also leave `S(U(1) × U(8))` with one
   family, whose lock of order 8 fails the test; the lock test removes only that one, so that the survivors use the two
-  special fields follows from their lock orders and is not evidence. The two-block assumption can go: with two or more
-  blocks of any sizes, asking for more than one family and a lock that needs an imaginary quadratic field leaves the
-  same two (`SMAnchor.trace_anomaly_spinor_replicated`), while one family would admit `S(U(2) × U(2) × U(3))`, and a
-  lock over `ℚ` would admit `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock,
-  `SU(5)` with six and `SU(7)` with three. The two survivors differ in kind: the `(1, 4)` family is equivalent to its
+  special fields follows from their lock orders and is not evidence. The two-block assumption can go, and so can the
+  two physical conditions: with two or more blocks of any sizes, asking for more than one family and a lock that needs
+  an imaginary quadratic field (not `ℚ`) leaves the same two, both chiral and anomaly-free
+  (`SMAnchor.trace_anomaly_spinor_replicated`). One family would also admit `S(U(2) × U(2) × U(3))`, whose lock
+  `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the same two; a check, not
+  formalised), and a lock over `ℚ` would admit groups with locks of order 1 and 2, the chiral anomaly-free ones being
+  `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock, `SU(5)` with six and `SU(7)`
+  with three. The two survivors differ in kind: the `(1, 4)` family is equivalent to its
   conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
   `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not
   among many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or
@@ -381,8 +384,8 @@ No paper here uses these results; they are formalised for their own sake.
   alternating sums of `σ_t^j` vanish when `|U| > j` and equal `(−1)^j j! ∏ h` when `|U| = j`. For `|U| = 3` and
   `h_a + h_b + h_c = 0`, `h_a³ + h_b³ + h_c³ = 3 h_a h_b h_c`. Self-conjugacy for even `|U|` is the bijection
   `t ↦ U \ t`, and the count for odd `s` is `C(s, s − 1) = s`. For two or more blocks, `∑ nᵢ² ≤ s²` and
-  `4s² ≤ 2^s` for `s ≥ 8` bound `s` by 7 once `N ≥ 2`; parity and `s ≠ 1, 3` leave `s = 5, 7`, and the lists of
-  positive sizes with these sums are checked one by one (`interval_cases`, with `decide` for the order and the lock).
+  `4s² ≤ 2^s` for `s ≥ 8` bound `s` by 7 once `N ≥ 2`, and the lists of positive sizes with sum at most 7 are checked
+  one by one (`interval_cases`, with `decide` for the order and the lock).
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is

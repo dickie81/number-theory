@@ -71,10 +71,11 @@ answer.
   imaginary quadratic field are `(1, 1)`, `(1, 2)`, `(1, 4)` and `(2, 3)`, and `(2, 3)` has the largest lock
   (`trace_anomaly_spinor_lock`). Asking also for a chiral family free of perturbative gauge anomalies leaves `(1, 4)`
   with four families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
-  (`trace_anomaly_spinor_chiral`); with two or more blocks of any sizes, asking for more than one family and a lock
-  that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two (`trace_anomaly_spinor_replicated`). The
-  coefficients are physics taken as given. These selections were found by this project after the answer was known;
-  Boyle and Turok's proposal was made knowing the answer, and its physics is disputed.
+  (`trace_anomaly_spinor_chiral`); with two or more blocks of any sizes, asking only for more than one family and a
+  lock that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two
+  (`trace_anomaly_spinor_replicated`). The coefficients are physics taken as given. These selections were found by
+  this project after the answer was known; Boyle and Turok's proposal was made knowing the answer, and its physics is
+  disputed.
 * **Spinor families: anomalies and chirality** (`spinor_family_anomaly`, `spinor_family_conjugate`,
   `spinor_family_centre`): the even exterior algebra of `C^s` has no cubic gauge anomaly and no mixed
   gauge-gravitational anomaly under any subgroup of `SU(s)` when `s ≥ 4`, while for `s = 3` its cubic anomaly is
@@ -1559,55 +1560,49 @@ private theorem list_sum_sq_le (l : List ℕ) : (l.map (fun x => x * x)).sum ≤
 /-- **Any number of blocks: the same two theories.** Let the gauge group be `S(U(n₁) × ⋯ × U(n_k))` with `k ≥ 2`
 blocks, given by the list `l` of block sizes in increasing order, and let each family be the even exterior algebra of
 `C^s`, `s = ∑ nᵢ`. The lock, the kernel of the covering of the group by its central torus times `∏ SU(nᵢ)`, has
-exponent `lcm(nᵢ)` (a short check, not formalised here), so it is made of points of an imaginary quadratic field but
-not of `ℚ` exactly when `φ(lcm(nᵢ)) = 2`. With the spinor count of `trace_anomaly_spinor`, more than one family, a
-chiral family (`s` odd: `spinor_family_conjugate`, `spinor_family_centre`), no perturbative gauge anomaly (`s ≠ 3`:
-`spinor_family_anomaly`) and such a lock, exactly two theories remain, `S(U(1) × U(4))` with four families and
-`S(U(2) × U(3))` with three: those of `trace_anomaly_spinor_chiral`, now without assuming two blocks. Allowing one
-family adds `S(U(2) × U(2) × U(3))`. Allowing a lock made of points of `ℚ` adds `S(U(1) × U(2) × U(2))` with two
-families, and, with a single block, `SU(5)` with six families and `SU(7)` with three, whose lock is trivial. Found
-after the answer was known; the count rests on Boyle and Turok's hypothesis. -/
+exponent `lcm(nᵢ)` and order `∏ nᵢ / gcd(nᵢ)` (a short check, not formalised here), so it is made of points of an
+imaginary quadratic field but not of `ℚ` exactly when `φ(lcm(nᵢ)) = 2`. With the spinor count of
+`trace_anomaly_spinor`, more than one family and such a lock, exactly two theories remain, `S(U(1) × U(4))` with four
+families and `S(U(2) × U(3))` with three: those of `trace_anomaly_spinor_chiral`, now without assuming two blocks and
+without asking for chirality or the absence of perturbative gauge anomalies, which both have since `s = 5` is odd and
+not `3` (`spinor_family_conjugate`, `spinor_family_centre`, `spinor_family_anomaly`). Allowing one family adds
+`S(U(2) × U(2) × U(3))`, whose lock `ℤ/2 × ℤ/6` is not cyclic; asking for a cyclic lock instead of more than one
+family, as a finite group of points of the multiplicative group of a field must be, leaves the same two (a check made
+in this project for `s < 30`, not formalised). Allowing a lock made of points of `ℚ` adds groups with locks of order
+`1` and `2`; the chiral, anomaly-free ones among them are `S(U(1) × U(2) × U(2))` with two families and, with a single
+block and a trivial lock, `SU(5)` with six families and `SU(7)` with three. Found after the answer was known; the
+count rests on Boyle and Turok's hypothesis. -/
 theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
     (hpos : ∀ x ∈ l, 1 ≤ x) :
-    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ 2 ≤ N ∧ Odd l.sum ∧ l.sum ≠ 3 ∧
-        (l.foldr Nat.lcm 1).totient = 2) ↔
+    (N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ∧ 2 ≤ N ∧ (l.foldr Nat.lcm 1).totient = 2) ↔
       (l = [1, 4] ∧ N = 4) ∨ (l = [2, 3] ∧ N = 3) := by
   constructor
-  · rintro ⟨hc, hN, hodd, h3, hphi⟩
-    have hq := list_sum_sq_le l
+  · rintro ⟨hc, hN, hphi⟩
     have hs7 : l.sum ≤ 7 := by
       by_contra hcon
+      have hq := list_sum_sq_le l
       have h1 := four_sq_le_two_pow (s := l.sum) (by omega)
       have h2 : 2 * 2 ^ l.sum ≤ N * 2 ^ l.sum := Nat.mul_le_mul_right (2 ^ l.sum) hN
       linarith
-    have hodd' : l.sum % 2 = 1 := Nat.odd_iff.1 hodd
-    have h57 : l.sum = 5 ∨ l.sum = 7 := by
-      have h1 : l.sum ≠ 1 := by
-        intro h1
-        rw [h1, pow_one] at hc
-        rw [h1] at hq
-        omega
-      omega
-    clear hodd hodd' h3 hs7 hq
     rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨i, t⟩⟩⟩⟩⟩⟩⟩⟩
     · simp at hk
     · simp at hk
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb⟩ := hpos
       have ha' : a ≤ 6 := by omega
       have hb' : b ≤ 6 := by omega
       interval_cases a <;> interval_cases b <;>
-        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb, hc'⟩ := hpos
       have ha' : a ≤ 5 := by omega
       have hb' : b ≤ 5 := by omega
       have hc'' : c ≤ 5 := by omega
       interval_cases a <;> interval_cases b <;> interval_cases c <;>
-        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb, hc', hd⟩ := hpos
       have ha' : a ≤ 4 := by omega
@@ -1615,8 +1610,8 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       have hc'' : c ≤ 4 := by omega
       have hd' : d ≤ 4 := by omega
       interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
-        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb, hc', hd, he⟩ := hpos
       have ha' : a ≤ 3 := by omega
@@ -1625,8 +1620,8 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       have hd' : d ≤ 3 := by omega
       have he' : e ≤ 3 := by omega
       interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> interval_cases e <;>
-        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢ <;> omega)
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+        first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide) | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb, hc', hd, he, hf⟩ := hpos
       have ha' : a ≤ 2 := by omega
@@ -1638,7 +1633,7 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> interval_cases e <;>
         interval_cases f <;>
         first | omega | exact absurd hl (by decide) | exact absurd hphi (by decide)
-    · simp only [List.sum_cons, List.sum_nil, add_zero] at h57
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs7
       simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
       obtain ⟨ha, hb, hc', hd, he, hf, hg⟩ := hpos
       have ha' : a = 1 := by omega
@@ -1650,7 +1645,7 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       have hg' : g = 1 := by omega
       subst ha' hb' hc'' hd' he' hf' hg'
       exact absurd hphi (by decide)
-    · simp only [List.sum_cons] at h57
+    · simp only [List.sum_cons] at hs7
       simp only [List.forall_mem_cons] at hpos
       obtain ⟨ha, hb, hc', hd, he, hf, hg, hi, -⟩ := hpos
       omega
