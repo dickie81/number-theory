@@ -45,20 +45,26 @@ answer.
   expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Whole-number gauge fields** (`summable_const_eq_zero`, `summable_class_eq_zero`, `summable_pow_class_eq_zero`,
   `gauge_weight_support`, `gauge_weight_support_sharp`, `central_of_conj_finite`, `gauge_weight_central`,
-  `summable_discontinuous_dense`, `controlled_translation_covariant`, `single_link_update_central`): a summable real
-  function constant on an infinite set is zero there, so a summable class function on a group vanishes on every infinite
-  conjugacy class, and a summable weight on configurations `ι → G` invariant under conjugating every coordinate by the
-  same element is nonzero only where every coordinate has finitely many conjugates; with finitely many coordinates,
-  every such configuration carries one (`gauge_weight_support_sharp`). In a lattice gauge theory with link variables in
-  a countable group, counting measure and the links of a maximal tree fixed, a finite partition function therefore sees
-  only links in the FC-centre, the elements with finitely many conjugates. In a subgroup dense in a connected group such
-  an element is central in the whole group (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer
-  points of the Standard Model's group are dense in it is not proved here (see above). On a dense subset of a connected
-  space with closed points and more than one point, a summable real function is discontinuous at every point where it is
-  nonzero (`summable_discontinuous_dense`), so a summable one-link weight on a dense link group is not a continuous
-  function of the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant in any group, so deterministic
-  dynamics are not restricted this way; an update that looks only at the link itself is covariant only if it is a
-  central translation (`single_link_update_central`).
+  `summable_discontinuous_dense`, `controlled_translation_covariant`, `single_link_update_central`, `fc_scalar_fin_two`,
+  `eisHalfA_mem`, `eisHalfB_mem`, `eisenstein_weak_fc_scalar`, `eisenstein_weak_fc_pm_one`,
+  `eisenstein_weak_gauge_weight`): a summable real function constant on an infinite set is zero there, so a summable
+  class function on a group vanishes on every infinite conjugacy class, and a summable weight on configurations `ι → G`
+  invariant under conjugating every coordinate by the same element is nonzero only where every coordinate has finitely
+  many conjugates; with finitely many coordinates, every such configuration carries one (`gauge_weight_support_sharp`).
+  In a lattice gauge theory with link variables in a countable group, counting measure and the links of a maximal tree
+  fixed, a finite partition function therefore sees only links in the FC-centre, the elements with finitely many
+  conjugates. In a subgroup dense in a connected group such an element is central in the whole group
+  (`central_of_conj_finite`, `gauge_weight_central`); whether the S-integer points of the Standard Model's group are
+  dense in it is not proved here (see above). For the weak factor at `S = {2}` no density is needed: two non-commuting
+  elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω` (`eisHalfA_mem`,
+  `eisHalfB_mem`), leave only `±1` with finitely many conjugates in any group of determinant-one 2×2 matrices over a
+  field of characteristic zero that contains them (`fc_scalar_fin_two`, `eisenstein_weak_fc_scalar`,
+  `eisenstein_weak_fc_pm_one`), so a summable gauge-invariant weight on such links sees only `±1`
+  (`eisenstein_weak_gauge_weight`). On a dense subset of a connected space with closed points and more than one point, a
+  summable real function is discontinuous at every point where it is nonzero (`summable_discontinuous_dense`), so a
+  summable one-link weight on a dense link group is not a continuous function of the link. Updates `u ↦ pu`, with `p` a
+  holonomy, are gauge covariant in any group, so deterministic dynamics are not restricted this way; an update that
+  looks only at the link itself is covariant only if it is a central translation (`single_link_update_central`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -969,6 +975,324 @@ theorem summable_discontinuous_dense {X : Type*} [TopologicalSpace X] [T1Space X
     rw [hclo.eq_univ ⟨_, Set.mem_singleton _⟩]
     exact Set.mem_univ y
   exact hy hys
+
+/-- **A 2×2 matrix commuting with a non-scalar one is a polynomial in it.** If `A` is not a multiple of `1` and
+`AB = BA`, then `B = a • 1 + b • A`. -/
+theorem fin_two_commute_eq {F : Type*} [Field F] {A B : Matrix (Fin 2) (Fin 2) F}
+    (hA : ∀ c : F, A ≠ c • (1 : Matrix (Fin 2) (Fin 2) F)) (hAB : A * B = B * A) :
+    ∃ a b : F, B = a • (1 : Matrix (Fin 2) (Fin 2) F) + b • A := by
+  have e : ∀ i j, (A * B) i j = (B * A) i j := fun i j => by rw [hAB]
+  have e00 := e 0 0
+  have e01 := e 0 1
+  have e10 := e 1 0
+  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10
+  by_cases hb : A 0 1 = 0
+  · by_cases hc : A 1 0 = 0
+    · have hd : A 0 0 - A 1 1 ≠ 0 := by
+        intro hd
+        apply hA (A 0 0)
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp [hb, hc] <;> first | linear_combination -hd | linear_combination hd
+      have h01 : B 0 1 = 0 := by
+        have h : B 0 1 * (A 0 0 - A 1 1) = 0 := by linear_combination e01 + (B 0 0 - B 1 1) * hb
+        exact (mul_eq_zero.mp h).resolve_right hd
+      have h10 : B 1 0 = 0 := by
+        have h : B 1 0 * (A 0 0 - A 1 1) = 0 := by linear_combination -e10 + (B 0 0 - B 1 1) * hc
+        exact (mul_eq_zero.mp h).resolve_right hd
+      have hs : (A 0 0 - A 1 1) • B = ((A 0 0 - A 1 1) * B 0 0 - (B 0 0 - B 1 1) * A 0 0) •
+          (1 : Matrix (Fin 2) (Fin 2) F) + (B 0 0 - B 1 1) • A := by
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp [hb, hc, h01, h10] <;> ring1
+      refine ⟨(A 0 0 - A 1 1)⁻¹ * ((A 0 0 - A 1 1) * B 0 0 - (B 0 0 - B 1 1) * A 0 0),
+        (A 0 0 - A 1 1)⁻¹ * (B 0 0 - B 1 1), ?_⟩
+      rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hd, one_smul]
+    · have hs : A 1 0 • B = (A 1 0 * B 0 0 - B 1 0 * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) F) + B 1 0 • A := by
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp <;>
+          first | ring1 | linear_combination -e00 | linear_combination -e10 | linear_combination e00 |
+            linear_combination e10
+      refine ⟨(A 1 0)⁻¹ * (A 1 0 * B 0 0 - B 1 0 * A 0 0), (A 1 0)⁻¹ * B 1 0, ?_⟩
+      rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  · have hs : A 0 1 • B = (A 0 1 * B 0 0 - B 0 1 * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) F) + B 0 1 • A := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp <;>
+        first | ring1 | linear_combination e00 | linear_combination e01 | linear_combination -e00 |
+          linear_combination -e01
+    refine ⟨(A 0 1)⁻¹ * (A 0 1 * B 0 0 - B 0 1 * A 0 0), (A 0 1)⁻¹ * B 0 1, ?_⟩
+    rw [mul_smul, mul_smul, ← smul_add, ← hs, smul_smul, inv_mul_cancel₀ hb, one_smul]
+
+/-- **An element with finitely many conjugates commutes with a positive power of every element.** The conjugates of
+`g` by the powers `x ^ k` cannot all differ. -/
+theorem exists_pow_commute_of_conj_finite {G : Type*} [Group G] (x g : G)
+    (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) : ∃ n : ℕ, x ^ (n + 1) * g = g * x ^ (n + 1) := by
+  have := hg.to_subtype
+  obtain ⟨i, j, hij, hf⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun k : ℕ => (⟨x ^ k * g * (x ^ k)⁻¹, ⟨x ^ k, rfl⟩⟩ : Set.range fun h : G => h * g * h⁻¹))
+  have hf' : x ^ i * g * (x ^ i)⁻¹ = x ^ j * g * (x ^ j)⁻¹ := congrArg Subtype.val hf
+  have aux : ∀ a b : ℕ, a < b → x ^ a * g * (x ^ a)⁻¹ = x ^ b * g * (x ^ b)⁻¹ →
+      ∃ n : ℕ, x ^ (n + 1) * g = g * x ^ (n + 1) := by
+    intro a b hab h
+    obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hab
+    refine ⟨n, ?_⟩
+    have h3 : g = x ^ (n + 1) * g * (x ^ (n + 1))⁻¹ := by
+      calc g = (x ^ a)⁻¹ * (x ^ a * g * (x ^ a)⁻¹) * x ^ a := by group
+        _ = (x ^ a)⁻¹ * (x ^ (a + n + 1) * g * (x ^ (a + n + 1))⁻¹) * x ^ a := by rw [h]
+        _ = x ^ (n + 1) * g * (x ^ (n + 1))⁻¹ := by
+          rw [add_assoc a n 1, pow_add x a (n + 1)]
+          group
+    calc x ^ (n + 1) * g = x ^ (n + 1) * g * (x ^ (n + 1))⁻¹ * x ^ (n + 1) := by group
+      _ = g * x ^ (n + 1) := by rw [← h3]
+  rcases lt_or_gt_of_ne hij with hlt | hlt
+  · exact aux i j hlt hf'
+  · exact aux j i hlt hf'.symm
+
+/-- **Two non-commuting matrices without scalar powers leave only scalars with finitely many conjugates.** Let a
+group act by 2×2 matrices over a field, and let it contain two elements whose matrices do not commute and have no
+positive power that is a multiple of `1`. Then every element with finitely many conjugates acts by a multiple of `1`:
+it commutes with a power of each of the two, hence with each of them (`fin_two_commute_eq`), and two matrices that
+commute with the same non-scalar matrix commute with each other. No topology is used. -/
+theorem fc_scalar_fin_two {F G : Type*} [Field F] [Group G] (ρ : G →* Matrix (Fin 2) (Fin 2) F) {g₁ g₂ : G}
+    (hc : ρ g₁ * ρ g₂ ≠ ρ g₂ * ρ g₁)
+    (h₁ : ∀ (n : ℕ) (c : F), ρ g₁ ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F))
+    (h₂ : ∀ (n : ℕ) (c : F), ρ g₂ ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F))
+    {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) :
+    ∃ c : F, ρ g = c • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  by_contra hns
+  push_neg at hns
+  have key : ∀ x : G, (∀ (n : ℕ) (c : F), ρ x ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F)) →
+      ρ x * ρ g = ρ g * ρ x := by
+    intro x hx
+    obtain ⟨n, hn⟩ := exists_pow_commute_of_conj_finite x g hg
+    have hρ : ρ x ^ (n + 1) * ρ g = ρ g * ρ x ^ (n + 1) := by
+      rw [← map_pow ρ, ← map_mul ρ, ← map_mul ρ, hn]
+    obtain ⟨a, b, hab⟩ := fin_two_commute_eq (hx n) hρ
+    rw [hab]
+    exact (((Commute.one_right (ρ x)).smul_right a).add_right
+      (((Commute.refl (ρ x)).pow_right (n + 1)).smul_right b)).eq
+  obtain ⟨a₁, b₁, e₁⟩ := fin_two_commute_eq hns (key g₁ h₁).symm
+  obtain ⟨a₂, b₂, e₂⟩ := fin_two_commute_eq hns (key g₂ h₂).symm
+  apply hc
+  rw [e₁, e₂]
+  have hX : Commute (a₁ • (1 : Matrix (Fin 2) (Fin 2) F) + b₁ • ρ g) (ρ g) :=
+    ((Commute.one_left (ρ g)).smul_left a₁).add_left ((Commute.refl (ρ g)).smul_left b₁)
+  exact (((Commute.one_right _).smul_right a₂).add_right (hX.smul_right b₂)).eq
+
+/-- **Cayley–Hamilton for 2×2 matrices:** `M² = (tr M) M − (det M) 1`. -/
+theorem fin_two_mul_self {F : Type*} [CommRing F] (M : Matrix (Fin 2) (Fin 2) F) :
+    M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring1
+
+/-- **Traces of powers of a 2×2 matrix of determinant `1`** satisfy `t_{n+2} = t₁ t_{n+1} − t_n`. -/
+theorem fin_two_trace_pow_succ_succ {F : Type*} [CommRing F] (M : Matrix (Fin 2) (Fin 2) F) (hM : M.det = 1)
+    (n : ℕ) : (M ^ (n + 1 + 1)).trace = M.trace * (M ^ (n + 1)).trace - (M ^ n).trace := by
+  have h : M ^ (n + 1 + 1) = M.trace • M ^ (n + 1) - M ^ n := by
+    rw [pow_succ M (n + 1), pow_succ M n, mul_assoc, fin_two_mul_self M, hM, one_smul, mul_sub, Matrix.mul_smul,
+      mul_one]
+  rw [h, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
+
+/-- The integer recursion `(u_n, u_{n+1}) ↦ (u_{n+1}, t u_{n+1} − q² u_n)` from `(2, t)`: for a 2×2 matrix `M` of
+determinant `1` with `q · tr M = t`, `u_n = qⁿ tr(Mⁿ)` (`traceSeqPair_cast`). -/
+def traceSeqPair (q t : ℤ) : ℕ → ℤ × ℤ
+  | 0 => (2, t)
+  | n + 1 => ((traceSeqPair q t n).2, t * (traceSeqPair q t n).2 - q ^ 2 * (traceSeqPair q t n).1)
+
+/-- **`qⁿ tr(Mⁿ)` is the integer sequence `traceSeqPair q t`** for a 2×2 matrix of determinant `1` with
+`q · tr M = t`. -/
+theorem traceSeqPair_cast {F : Type*} [Field F] {M : Matrix (Fin 2) (Fin 2) F} (hM : M.det = 1) {q t : ℤ}
+    (htr : (q : F) * M.trace = t) (n : ℕ) :
+    (q : F) ^ n * (M ^ n).trace = (traceSeqPair q t n).1 ∧
+      (q : F) ^ (n + 1) * (M ^ (n + 1)).trace = (traceSeqPair q t n).2 := by
+  induction n with
+  | zero =>
+    refine ⟨?_, ?_⟩
+    · simp [traceSeqPair]
+    · simpa [traceSeqPair] using htr
+  | succ n ih =>
+    refine ⟨ih.2, ?_⟩
+    rw [fin_two_trace_pow_succ_succ M hM n]
+    simp only [traceSeqPair]
+    push_cast
+    linear_combination (q : F) ^ (n + 1) * (M ^ (n + 1)).trace * htr + (t : F) * ih.2 - (q : F) ^ 2 * ih.1
+
+/-- **With `q` even and `t` odd, `u_{n+1}` is odd for every `n`:** `u_{n+2} = t u_{n+1} − q² u_n` with `q²`
+even. -/
+theorem traceSeqPair_odd {q t : ℤ} (hq : Even q) (ht : Odd t) (n : ℕ) : Odd (traceSeqPair q t n).2 := by
+  obtain ⟨d, hd⟩ := hq
+  obtain ⟨c, hc⟩ := ht
+  induction n with
+  | zero =>
+    show Odd t
+    exact ⟨c, hc⟩
+  | succ n ih =>
+    obtain ⟨a, ha⟩ := ih
+    refine ⟨2 * c * a + c + a - 2 * d ^ 2 * (traceSeqPair q t n).1, ?_⟩
+    show t * (traceSeqPair q t n).2 - q ^ 2 * (traceSeqPair q t n).1 = _
+    rw [ha, hd, hc]
+    ring
+
+/-- **No positive power is scalar** for a 2×2 matrix of determinant `1` with `q · tr M = t`, `q` even and `t` odd:
+`qⁿ tr(Mⁿ)` is then odd for `n ≥ 1`, while `Mⁿ = c • 1` would force `c² = 1` and make its square `4 q²ⁿ`. -/
+theorem pow_ne_smul_one_of_odd {F : Type*} [Field F] [CharZero F] {M : Matrix (Fin 2) (Fin 2) F} (hM : M.det = 1)
+    {q t : ℤ} (hq : Even q) (ht : Odd t) (htr : (q : F) * M.trace = t) (n : ℕ) (c : F) :
+    M ^ (n + 1) ≠ c • (1 : Matrix (Fin 2) (Fin 2) F) := by
+  intro h
+  have hc2 : c ^ 2 = 1 := by
+    have hd := congrArg Matrix.det h
+    rw [Matrix.det_pow, hM, one_pow, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin] at hd
+    exact hd.symm
+  have htr' := (traceSeqPair_cast hM htr n).2
+  simp only [h, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul, Nat.cast_ofNat] at htr'
+  obtain ⟨a, ha⟩ := traceSeqPair_odd hq ht n
+  have hsq : (((2 * a + 1) ^ 2 : ℤ) : F) = (((2 * q ^ (n + 1)) ^ 2 : ℤ) : F) := by
+    rw [← ha]
+    push_cast
+    rw [← htr']
+    linear_combination 4 * (q : F) ^ (2 * (n + 1)) * hc2
+  have hint := Int.cast_injective hsq
+  have h4 : (4 : ℤ) ∣ 1 := ⟨q ^ (2 * (n + 1)) - a ^ 2 - a, by linear_combination hint⟩
+  omega
+
+/-- `(1/4)·[[3 − ω, −(1 − ω²)], [1 − ω, 3 − ω²]]`, of determinant `1` and trace `7/4` when `ω² + ω + 1 = 0`. For
+`ω = e^{2πi/3}` it is `(1/4)·[[a, −b̄], [b, ā]]` with `a = 3 − ω`, `b = 1 − ω`, `|a|² + |b|² = 13 + 3 = 16`: an element
+of `SU(2)` with entries in `ℤ[ω, 1/2]` (`eisHalfA_mem`). -/
+def eisHalfA {F : Type*} [Field F] (ω : F) : Matrix (Fin 2) (Fin 2) F :=
+  !![(3 - ω) / 4, -((1 - ω ^ 2) / 4); (1 - ω) / 4, (3 - ω ^ 2) / 4]
+
+/-- `(1/4)·[[3, −(2 − ω²)], [2 − ω, 3]]`, of determinant `1` and trace `3/2` when `ω² + ω + 1 = 0`. For
+`ω = e^{2πi/3}` it is `(1/4)·[[a, −b̄], [b, ā]]` with `a = 3`, `b = 2 − ω`, `|a|² + |b|² = 9 + 7 = 16`: an element of
+`SU(2)` with entries in `ℤ[ω, 1/2]` (`eisHalfB_mem`). -/
+def eisHalfB {F : Type*} [Field F] (ω : F) : Matrix (Fin 2) (Fin 2) F :=
+  !![3 / 4, -((2 - ω ^ 2) / 4); (2 - ω) / 4, 3 / 4]
+
+/-- **`eisHalfA ω` has determinant `1`.** -/
+theorem eisHalfA_det {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (eisHalfA ω).det = 1 := by
+  rw [eisHalfA, Matrix.det_fin_two_of]
+  linear_combination (2 * ω - 6) / 16 * hω
+
+/-- **`eisHalfB ω` has determinant `1`.** -/
+theorem eisHalfB_det {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (eisHalfB ω).det = 1 := by
+  rw [eisHalfB, Matrix.det_fin_two_of]
+  linear_combination (ω - 3) / 16 * hω
+
+/-- **`4 · tr(eisHalfA ω) = 7`.** -/
+theorem eisHalfA_trace {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    ((4 : ℤ) : F) * (eisHalfA ω).trace = ((7 : ℤ) : F) := by
+  rw [Matrix.trace_fin_two]
+  change ((4 : ℤ) : F) * ((3 - ω) / 4 + (3 - ω ^ 2) / 4) = ((7 : ℤ) : F)
+  push_cast
+  linear_combination (-1 : F) * hω
+
+/-- **`2 · tr(eisHalfB ω) = 3`.** -/
+theorem eisHalfB_trace {F : Type*} [Field F] [CharZero F] (ω : F) :
+    ((2 : ℤ) : F) * (eisHalfB ω).trace = ((3 : ℤ) : F) := by
+  rw [Matrix.trace_fin_two]
+  change ((2 : ℤ) : F) * ((3 : F) / 4 + 3 / 4) = ((3 : ℤ) : F)
+  push_cast
+  ring1
+
+/-- **`eisHalfA ω` and `eisHalfB ω` do not commute:** equal `(0, 1)` entries of the two products would force
+`5ω + 1 = 0`, and `ω = −1/5` is not a root of `ω² + ω + 1`. -/
+theorem eisHalf_mul_ne {F : Type*} [Field F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    eisHalfA ω * eisHalfB ω ≠ eisHalfB ω * eisHalfA ω := by
+  intro h
+  have h01 : (eisHalfA ω * eisHalfB ω) 0 1 = (eisHalfB ω * eisHalfA ω) 0 1 := by rw [h]
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two] at h01
+  change (3 - ω) / 4 * -((2 - ω ^ 2) / 4) + -((1 - ω ^ 2) / 4) * (3 / 4) =
+      3 / 4 * -((1 - ω ^ 2) / 4) + -((2 - ω ^ 2) / 4) * ((3 - ω ^ 2) / 4) at h01
+  have h5 : 5 * ω + 1 = 0 := by linear_combination 16 * h01 - (ω ^ 2 - 2 * ω - 1) * hω
+  have hω' : ω = -1 / 5 := by linear_combination h5 / 5
+  rw [hω'] at hω
+  norm_num at hω
+
+/-- **A matrix `[[a, −b̄], [b, ā]]` with `āa + b̄b = 1` is special unitary.** -/
+theorem su2_form_mem {F : Type*} [Field F] [StarRing F] {a b : F} (h : star a * a + star b * b = 1) :
+    !![a, -star b; b, star a] ∈ Matrix.specialUnitaryGroup (Fin 2) F := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  refine ⟨?_, by rw [Matrix.det_fin_two_of]; linear_combination h⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination h
+
+/-- **`eisHalfA ω` is special unitary** over any field with an involution taking `ω` to `ω²`, such as `ℂ` with
+complex conjugation and `ω = e^{2πi/3}`. -/
+theorem eisHalfA_mem {F : Type*} [Field F] [StarRing F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : eisHalfA ω ∈ Matrix.specialUnitaryGroup (Fin 2) F := by
+  have ha : star ((3 - ω) / 4) = (3 - ω ^ 2) / 4 := by
+    rw [← starRingEnd_apply, map_div₀, map_sub, map_ofNat, map_ofNat, starRingEnd_apply, hstar]
+  have hb : star ((1 - ω) / 4) = (1 - ω ^ 2) / 4 := by
+    rw [← starRingEnd_apply, map_div₀, map_sub, map_one, map_ofNat, starRingEnd_apply, hstar]
+  have e : eisHalfA ω = !![(3 - ω) / 4, -star ((1 - ω) / 4); (1 - ω) / 4, star ((3 - ω) / 4)] := by
+    rw [ha, hb, eisHalfA]
+  rw [e]
+  refine su2_form_mem ?_
+  rw [ha, hb]
+  linear_combination (2 * ω - 6) / 16 * hω
+
+/-- **`eisHalfB ω` is special unitary** over any field with an involution taking `ω` to `ω²`. -/
+theorem eisHalfB_mem {F : Type*} [Field F] [StarRing F] [CharZero F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : eisHalfB ω ∈ Matrix.specialUnitaryGroup (Fin 2) F := by
+  have ha : star ((3 : F) / 4) = 3 / 4 := by
+    rw [← starRingEnd_apply, map_div₀, map_ofNat, map_ofNat]
+  have hb : star ((2 - ω) / 4) = (2 - ω ^ 2) / 4 := by
+    rw [← starRingEnd_apply, map_div₀, map_sub, map_ofNat, map_ofNat, starRingEnd_apply, hstar]
+  have e : eisHalfB ω = !![3 / 4, -star ((2 - ω) / 4); (2 - ω) / 4, star ((3 : F) / 4)] := by
+    rw [ha, hb, eisHalfB]
+  rw [e]
+  refine su2_form_mem ?_
+  rw [ha, hb]
+  linear_combination (ω - 3) / 16 * hω
+
+/-- **Over `ℤ[ω, 1/2]` the weak group has no non-scalar element with finitely many conjugates.** Any group acting by
+2×2 matrices over a field of characteristic zero, containing elements that act by `eisHalfA ω` and `eisHalfB ω`
+(`ω² + ω + 1 = 0`), has every element with finitely many conjugates acting by a multiple of `1`. The two matrices do
+not commute, and their traces `7/4` and `3/2` make `4ⁿ tr(Aⁿ)` and `2ⁿ tr(Bⁿ)` odd, so no positive power of either
+is scalar. Both lie in `SU(2)` with entries in `ℤ[ω, 1/2]` (`eisHalfA_mem`, `eisHalfB_mem`), so this applies to
+`SU(2, ℤ[ω, 1/2])` and to every group of matrices containing it, with no density statement. -/
+theorem eisenstein_weak_fc_scalar {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 2) (Fin 2) F) {g₁ g₂ : G} (h₁ : ρ g₁ = eisHalfA ω)
+    (h₂ : ρ g₂ = eisHalfB ω) {g : G} (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) :
+    ∃ c : F, ρ g = c • (1 : Matrix (Fin 2) (Fin 2) F) :=
+  fc_scalar_fin_two ρ (g₁ := g₁) (g₂ := g₂) (by rw [h₁, h₂]; exact eisHalf_mul_ne hω)
+    (fun n c => by
+      rw [h₁]
+      exact pow_ne_smul_one_of_odd (q := 4) (t := 7) (eisHalfA_det hω) ⟨2, by norm_num⟩
+        ⟨3, by norm_num⟩ (eisHalfA_trace hω) n c)
+    (fun n c => by
+      rw [h₂]
+      exact pow_ne_smul_one_of_odd (q := 2) (t := 3) (eisHalfB_det hω) ⟨1, by norm_num⟩
+        ⟨1, by norm_num⟩ (eisHalfB_trace ω) n c)
+    hg
+
+/-- **The FC-centre of the whole-number weak group is `{±1}`.** In `eisenstein_weak_fc_scalar`, if every element
+acts with determinant `1`, as in `SU(2, ℤ[ω, 1/2])`, an element with finitely many conjugates acts by `1` or `−1`. -/
+theorem eisenstein_weak_fc_pm_one {F G : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 2) (Fin 2) F) (hdet : ∀ x : G, (ρ x).det = 1) {g₁ g₂ : G}
+    (h₁ : ρ g₁ = eisHalfA ω) (h₂ : ρ g₂ = eisHalfB ω) {g : G}
+    (hg : (Set.range fun h : G => h * g * h⁻¹).Finite) : ρ g = 1 ∨ ρ g = -1 := by
+  obtain ⟨c, hc⟩ := eisenstein_weak_fc_scalar hω ρ h₁ h₂ hg
+  have hc2 : (c - 1) * (c + 1) = 0 := by
+    have hd := hdet g
+    rw [hc, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin] at hd
+    linear_combination hd
+  rcases mul_eq_zero.mp hc2 with h | h
+  · left
+    rw [hc, show c = 1 by linear_combination h, one_smul]
+  · right
+    rw [hc, show c = -1 by linear_combination h, neg_smul, one_smul]
+
+/-- **Whole-number weak links: a summable gauge-invariant weight sees only `±1`.** With link variables in a group of
+determinant-one 2×2 matrices containing `eisHalfA ω` and `eisHalfB ω`, such as `SU(2, ℤ[ω, 1/2])`, counting measure
+and the links of a maximal tree fixed, a summable weight invariant under the remaining gauge transformations is nonzero
+only where every other link acts by `1` or `−1` (`gauge_weight_support`, `eisenstein_weak_fc_pm_one`). -/
+theorem eisenstein_weak_gauge_weight {F G ι : Type*} [Field F] [CharZero F] [Group G] {ω : F}
+    (hω : ω ^ 2 + ω + 1 = 0) (ρ : G →* Matrix (Fin 2) (Fin 2) F) (hdet : ∀ x : G, (ρ x).det = 1) {g₁ g₂ : G}
+    (h₁ : ρ g₁ = eisHalfA ω) (h₂ : ρ g₂ = eisHalfB ω) {W : (ι → G) → ℝ} (hW : Summable W)
+    (hinv : ∀ (h : G) (U : ι → G), W (fun i => h * U i * h⁻¹) = W U) {U : ι → G} (hU : W U ≠ 0) (i : ι) :
+    ρ (U i) = 1 ∨ ρ (U i) = -1 :=
+  eisenstein_weak_fc_pm_one hω ρ hdet h₁ h₂ (gauge_weight_support hW hinv hU i)
 
 /-! ### Hypercharge from anomalies -/
 

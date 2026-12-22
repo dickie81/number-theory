@@ -3318,6 +3318,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.central_of_conj_finite
 #print axioms SMAnchor.gauge_weight_central
 #print axioms SMAnchor.summable_discontinuous_dense
+#print axioms SMAnchor.fc_scalar_fin_two
+#print axioms SMAnchor.eisHalfA_mem
+#print axioms SMAnchor.eisHalfB_mem
+#print axioms SMAnchor.eisenstein_weak_fc_scalar
+#print axioms SMAnchor.eisenstein_weak_fc_pm_one
+#print axioms SMAnchor.eisenstein_weak_gauge_weight
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique

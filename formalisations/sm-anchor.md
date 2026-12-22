@@ -67,7 +67,9 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
 - **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
   `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.gauge_weight_support_sharp`,
   `SMAnchor.central_of_conj_finite`, `SMAnchor.gauge_weight_central`, `SMAnchor.summable_discontinuous_dense`,
-  `SMAnchor.controlled_translation_covariant`, `SMAnchor.single_link_update_central`): a summable real function that is
+  `SMAnchor.controlled_translation_covariant`, `SMAnchor.single_link_update_central`, `SMAnchor.fc_scalar_fin_two`,
+  `SMAnchor.eisHalfA_mem`, `SMAnchor.eisHalfB_mem`, `SMAnchor.eisenstein_weak_fc_scalar`,
+  `SMAnchor.eisenstein_weak_fc_pm_one`, `SMAnchor.eisenstein_weak_gauge_weight`): a summable real function that is
   constant on an infinite set is zero there. So a summable class function on a group vanishes on every infinite
   conjugacy class, as does a class function with a summable power; and a summable weight on configurations `ι → G` that
   is invariant under conjugating every coordinate by the same element is nonzero only on configurations whose
@@ -80,7 +82,15 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   discontinuous at every point where it is nonzero (`SMAnchor.summable_discontinuous_dense`). An update `u ↦ pu`, where
   `u` transforms as `u ↦ g u k⁻¹` and `p` as `p ↦ g p g⁻¹`, commutes with these transformations in any group; an update
   `φ` of one link with `φ (a u b⁻¹) = a (φ u) b⁻¹` for all `a, b, u` is `u ↦ c u` with `c = φ 1` central
-  (`SMAnchor.single_link_update_central`).
+  (`SMAnchor.single_link_update_central`). If a group acting by 2×2 matrices over a field contains two elements whose
+  matrices do not commute and have no positive power that is a multiple of `1`, every element with finitely many
+  conjugates acts by a multiple of `1` (`SMAnchor.fc_scalar_fin_two`). For `ω² + ω + 1 = 0` the matrices
+  `eisHalfA ω = ¼[[3 − ω, −(1 − ω²)], [1 − ω, 3 − ω²]]` and `eisHalfB ω = ¼[[3, −(2 − ω²)], [2 − ω, 3]]` are such a pair
+  over any field of characteristic zero, and they are special unitary when an involution takes `ω` to `ω²`
+  (`SMAnchor.eisHalfA_mem`, `SMAnchor.eisHalfB_mem`). So in a group containing them every element with finitely many
+  conjugates acts by a multiple of `1` (`SMAnchor.eisenstein_weak_fc_scalar`), by `±1` if every element acts with
+  determinant `1` (`SMAnchor.eisenstein_weak_fc_pm_one`), and a summable invariant weight on its links is nonzero only
+  where every link acts by `±1` (`SMAnchor.eisenstein_weak_gauge_weight`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -352,16 +362,23 @@ an arithmetic home and show where that home stops.
   Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge; so if the S-integer points
   of the group are dense in it (not proved here), the partition function sees only an abelian gauge theory of
   hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links;
-  they need a limit, a finite group or a weaker invariance. Nor can a summable weight on links in a dense group be a
-  continuous function of the link near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's
-  weight and every other continuous weight are excluded, so a normalisable weight on such links has to depend on
-  something the group's topology does not see, such as the denominators of the entries. The statement is about summable
-  weights: deterministic updates of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant
-  in any group, while an update that looks only at the link itself is covariant only if it is a central translation
-  (`SMAnchor.single_link_update_central`). 't Hooft asked for "a unitary transformation group based on integers" in
-  place of the Standard Model's local symmetry group, and R. A. Wilson proposed a finite group, isomorphic to the binary
-  icosahedral group of order 120, as the answer. Of finite groups, `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
-  (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has one (`SMAnchor.gaussian_su2_quaternion`).
+  they need a limit, a finite group or a weaker invariance. For the weak force over `ℤ[ω, 1/2]`, the S-integers of
+  `S = {2}`, no density is needed: with `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in `SU(2, ℤ[ω, 1/2])`, so a
+  summable gauge-invariant weight on links in it, or in any group of determinant-one matrices containing it, sees only
+  `±1` (`SMAnchor.eisenstein_weak_gauge_weight`). Applied to the `U(2)` block of the Standard Model's S-integer group
+  for any `S` containing `2`, which contains `(eisHalfA ω, 1)` and `(eisHalfB ω, 1)`, `SMAnchor.gauge_weight_support`
+  and `SMAnchor.eisenstein_weak_fc_scalar` together say that such a weight sees only links whose weak block is a
+  multiple of `1`. For colour, and for sets `S` without `2`, density remains unproved here. Nor can a summable weight on
+  links in a dense group be a continuous function of the link near any link it does not suppress
+  (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other continuous weight are excluded, so a
+  normalisable weight on such links has to depend on something the group's topology does not see, such as the
+  denominators of the entries. The statement is about summable weights: deterministic updates of the kind in
+  `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update that looks only
+  at the link itself is covariant only if it is a central translation (`SMAnchor.single_link_update_central`). 't Hooft
+  asked for "a unitary transformation group based on integers" in place of the Standard Model's local symmetry group,
+  and R. A. Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. Of
+  finite groups, `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over
+  `ℚ(i)` it has one (`SMAnchor.gaussian_su2_quaternion`).
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -545,7 +562,12 @@ No paper here uses these results; they are formalised for their own sake.
   out by an open set of the whole space, which density makes finite, and a finite nonempty open set in a space with
   closed points has an isolated point, open and closed, which connectedness and a second point forbid. The covariance of
   `u ↦ pu` is checked by `group`; for a single-link update, `a = u, b = 1` and `a = 1, b = u⁻¹` at the identity give
-  `φ u = u (φ 1) = (φ 1) u`.
+  `φ u = u (φ 1) = (φ 1) u`. For the weak links, a matrix commuting with a non-scalar 2×2 matrix `A` is `a + bA`, solved
+  entry by entry; an element with finitely many conjugates has `xⁱ g x⁻ⁱ = xʲ g x⁻ʲ` for some `i < j`, so it commutes
+  with `x^{j−i}`. Cayley–Hamilton gives `tr(M^{n+2}) = tr M · tr(M^{n+1}) − tr(Mⁿ)` for determinant `1`, so
+  `uₙ = 4ⁿ tr(Aⁿ)` and `vₙ = 2ⁿ tr(Bⁿ)` satisfy `u_{n+2} = 7u_{n+1} − 16uₙ` and `v_{n+2} = 3v_{n+1} − 4vₙ` and are odd
+  for `n ≥ 1`; a power `c • 1` would have `c² = 1`, and `(2qⁿ)²` would equal the square of that odd number, which is `1`
+  modulo `4`.
 - **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
   `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
   `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives
