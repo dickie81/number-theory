@@ -53,6 +53,9 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   the form `a² + ab + b²`; `3` and `6` do not have the first, `2` and `6` not the second; and every integer from `1`
   to `5` has one of them. So of the lock orders the test allows, only `6` is a norm from neither `ℤ[i]` nor `ℤ[ω]`;
   the integers of neither form are OEIS A383785 (`6, 11, 14, 15, 22, …`).
+- **The Wilson action has no self-dual coupling** (`SMAnchor.z6_wilson_not_selfdual`): for `ℤ₆`, the Fourier
+  transform of a Wilson plaquette weight `exp(b cos(πk/3))` (`SMAnchor.z6Fourier`, `SMAnchor.z6Wilson`) is never a
+  multiple of a Wilson weight, whatever the couplings.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -302,10 +305,15 @@ an arithmetic home and show where that home stops.
   excluded for both. This was found after the answer was known, and it selects no behaviour. The conditions are those
   found on spin manifolds; gapped phases without topological order are excluded for both already at `N = 4`; in the
   phase diagram that Apte, Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5`
-  and `N = 6` alike flow to the photon (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality; in the
+  and `N = 6` alike flow to the photon (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality, and the
+  ordinary Wilson action of `ℤ₆` has no self-dual coupling at all (`SMAnchor.z6_wilson_not_selfdual`); in the
   Cardy–Rabinovici model, where the triality is realised on the lattice, a mixed anomaly with gravity excludes
   triality-invariant gapped phases for every `N`; and in the whole-number Standard Model only the abelian sector, at
-  zero non-abelian coupling, has an exact one-form symmetry.
+  zero non-abelian coupling, has an exact one-form symmetry. The link between these defects and complex
+  multiplication is itself published: van de Heisteeg, Lin and Maggiorotti recast duality defects of Maxwell theory in
+  terms of complex multiplication for two-tori, and Chen, Cherman and Neuzil note that the topological manipulations
+  of a `ℤ₆` one-form symmetry in a fermionic theory such as the Standard Model form a group of order 72,
+  `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories are equivalent.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -382,7 +390,9 @@ itself. What is proved is relative, as listed.
 - Self-dual phases: C. Córdova, P.-S. Hsin and C. Zhang, *Anomalies of non-invertible symmetries in (3+1)d*, arXiv
   2308.11706 (2023), eqs. (2.17)–(2.21); A. Apte, C. Córdova and H. T. Lam, *Obstructions to gapped phases from
   non-invertible symmetries*, arXiv 2212.14605 (2022), Theorems 5 and 6, Table I and §IV; OEIS A383785, *Numbers not
-  occurring as norms of vectors in any regular planar lattice*.
+  occurring as norms of vectors in any regular planar lattice*; D. van de Heisteeg, L. Lin and G. Maggiorotti,
+  *Arithmetic of duality defects in 4d Maxwell theory*, arXiv 2610.18959 (2026), abstract; S. Chen, A. Cherman and
+  M. Neuzil, *Symmetry theta angles and topological Witten effects*, arXiv 2507.00220 (2025), §8, eq. (8.3).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -467,6 +477,10 @@ No paper here uses these results; they are formalised for their own sake.
 - **Norm forms.** Modulo 9, `a² + b²` takes only the values `0, 1, 2, 4, 5, 7, 8`, and modulo 8, `a² + ab + b²` only
   `0, 1, 3, 4, 5, 7` (`decide` in `ZMod`); the representations are explicit, and `interval_cases` runs through `1` to
   `5`.
+- **Wilson weights.** `cos(πn/3)` depends only on `n mod 6`, which gives the four Fourier coefficients of a Wilson
+  weight. A Wilson weight has `w(0)w(3) = w(1)w(2)`, while with `x = e^{b/2}` the transform has
+  `ŵ(0)ŵ(3) − ŵ(1)ŵ(2) = −3(x − 1/x)(x + 1/x − 2)`; this vanishes only at `x = 1`, where `ŵ(1) = 0` while `ŵ(0) = 6`,
+  so no multiple of a Wilson weight matches.
 
 ## What is not here
 

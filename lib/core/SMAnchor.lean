@@ -36,7 +36,7 @@ answer.
   integer that is neither. By a criterion of Córdova, Hsin and Zhang, a theory with a `ℤ₆` one-form symmetry and a
   non-invertible duality or triality is therefore gapless or breaks it. The description was found knowing the answer,
   and it selects no behaviour: at the self-dual coupling of the Villain lattice theory `ℤ₅` and `ℤ₆` are both
-  expected to be gapless.
+  expected to be gapless, and the Wilson action of `ℤ₆` has no self-dual coupling at all (`z6_wilson_not_selfdual`).
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -574,6 +574,119 @@ theorem lock_order_norms :
     · exact Or.inr ⟨1, 1, by norm_num⟩
     · exact Or.inl ⟨2, 0, by norm_num⟩
     · exact Or.inl ⟨1, 2, by norm_num⟩
+
+/-- The Wilson weight `exp(b cos(πk/3))` of a plaquette carrying `ℤ₆` flux `k`. -/
+def z6Wilson (b : ℝ) (k : ℕ) : ℝ := Real.exp (b * Real.cos (Real.pi * k / 3))
+
+/-- The Fourier transform over `ℤ₆` of an even weight `w`, `m ↦ ∑ₖ w(k) cos(πkm/3)`. In four dimensions the duality of
+a `ℤ₆` lattice gauge theory replaces the weight of a plaquette by its transform. -/
+def z6Fourier (w : ℕ → ℝ) (m : ℕ) : ℝ := ∑ k ∈ Finset.range 6, w k * Real.cos (Real.pi * ((k * m : ℕ) : ℝ) / 3)
+
+/-- `cos(πr/3)` for `r < 6`. -/
+private def cosSixth : ℕ → ℝ
+  | 0 => 1
+  | 1 => 1 / 2
+  | 2 => -(1 / 2)
+  | 3 => -1
+  | 4 => -(1 / 2)
+  | 5 => 1 / 2
+  | _ => 0
+
+private theorem cos_pi_div_three_add_six (r q : ℕ) :
+    Real.cos (Real.pi * ((r + 6 * q : ℕ) : ℝ) / 3) = Real.cos (Real.pi * (r : ℝ) / 3) := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [show Real.pi * ((r + 6 * (q + 1) : ℕ) : ℝ) / 3 = Real.pi * ((r + 6 * q : ℕ) : ℝ) / 3 + Real.pi + Real.pi by
+        push_cast; ring, Real.cos_add_pi, Real.cos_add_pi, neg_neg, ih]
+
+private theorem cos_pi_nat_div_three (n : ℕ) : Real.cos (Real.pi * (n : ℝ) / 3) = cosSixth (n % 6) := by
+  have h := cos_pi_div_three_add_six (n % 6) (n / 6)
+  rw [Nat.mod_add_div] at h
+  rw [h]
+  have h6 : n % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  generalize n % 6 = r at h6 ⊢
+  interval_cases r
+  · simp [cosSixth]
+  · rw [show Real.pi * ((1 : ℕ) : ℝ) / 3 = Real.pi / 3 by push_cast; ring, Real.cos_pi_div_three]
+    simp [cosSixth]
+  · rw [show Real.pi * ((2 : ℕ) : ℝ) / 3 = Real.pi - Real.pi / 3 by push_cast; ring, Real.cos_pi_sub,
+      Real.cos_pi_div_three]
+    simp [cosSixth]
+  · rw [show Real.pi * ((3 : ℕ) : ℝ) / 3 = Real.pi by push_cast; ring, Real.cos_pi]
+    simp [cosSixth]
+  · rw [show Real.pi * ((4 : ℕ) : ℝ) / 3 = Real.pi / 3 + Real.pi by push_cast; ring, Real.cos_add_pi,
+      Real.cos_pi_div_three]
+    simp [cosSixth]
+  · rw [show Real.pi * ((5 : ℕ) : ℝ) / 3 = -(Real.pi / 3) + Real.pi + Real.pi by push_cast; ring, Real.cos_add_pi,
+      Real.cos_add_pi, neg_neg, Real.cos_neg, Real.cos_pi_div_three]
+    simp [cosSixth]
+
+private theorem z6Wilson_vals (b : ℝ) :
+    z6Wilson b 0 = Real.exp b ∧ z6Wilson b 1 = Real.exp (b / 2) ∧ z6Wilson b 2 = Real.exp (-(b / 2)) ∧
+      z6Wilson b 3 = Real.exp (-b) ∧ z6Wilson b 4 = Real.exp (-(b / 2)) ∧ z6Wilson b 5 = Real.exp (b / 2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    (simp only [z6Wilson, cos_pi_nat_div_three, Nat.reduceMod, cosSixth]; congr 1; ring)
+
+private theorem z6Fourier_wilson (b : ℝ) :
+    z6Fourier (z6Wilson b) 0 = Real.exp b + 2 * Real.exp (b / 2) + 2 * Real.exp (-(b / 2)) + Real.exp (-b) ∧
+      z6Fourier (z6Wilson b) 1 = Real.exp b + Real.exp (b / 2) - Real.exp (-(b / 2)) - Real.exp (-b) ∧
+      z6Fourier (z6Wilson b) 2 = Real.exp b - Real.exp (b / 2) - Real.exp (-(b / 2)) + Real.exp (-b) ∧
+      z6Fourier (z6Wilson b) 3 = Real.exp b - 2 * Real.exp (b / 2) + 2 * Real.exp (-(b / 2)) - Real.exp (-b) := by
+  obtain ⟨w0, w1, w2, w3, w4, w5⟩ := z6Wilson_vals b
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    (simp only [z6Fourier, Finset.sum_range_succ, Finset.sum_range_zero, w0, w1, w2, w3, w4, w5, Nat.reduceMul,
+      cos_pi_nat_div_three, Nat.reduceMod, cosSixth]; ring)
+
+/-- The algebra behind `z6_wilson_not_selfdual`, with `A, B, C, D` for `e^b, e^{b/2}, e^{−b/2}, e^{−b}` and
+`E₀, …, E₃` for the four values of a Wilson weight with coupling `b'`. -/
+private theorem z6_wilson_alg {A B C D c E0 E1 E2 E3 : ℝ} (hA : A = B * B) (hD : D = C * C) (hBC : B * C = 1)
+    (hB : 0 < B) (hE : 0 < E1) (k1 : E0 * E3 = 1) (k2 : E1 * E2 = 1) (h0 : A + 2 * B + 2 * C + D = c * E0)
+    (h1 : A + B - C - D = c * E1) (h2 : A - B - C + D = c * E2) (h3 : A - 2 * B + 2 * C - D = c * E3) : False := by
+  subst hA hD
+  have hzero : (B - C) * (B + C - 2) = 0 := by
+    linear_combination (-1 / 3 : ℝ) * ((B * B - 2 * B + 2 * C - C * C) * h0 + c * E0 * h3 -
+      (B * B - B - C + C * C) * h1 - c * E1 * h2 + c ^ 2 * k1 - c ^ 2 * k2) + 2 * (B - C) * hBC
+  have hsq : (B - C) ^ 2 = 0 := by
+    rcases mul_eq_zero.mp hzero with h | h
+    · linear_combination (B - C) * h
+    · linear_combination (B + C + 2) * h - 4 * hBC
+  rw [sq_eq_zero_iff, sub_eq_zero] at hsq
+  subst hsq
+  have hc : c * E1 = 0 := by linear_combination -h1
+  rw [(mul_eq_zero.mp hc).resolve_right hE.ne', zero_mul] at h0
+  linarith [mul_pos hB hB]
+
+/-- **The Wilson action of `ℤ₆` gauge theory has no self-dual coupling.** In four dimensions the duality of a `ℤ_N`
+lattice gauge theory replaces the weight of a plaquette by its Fourier transform over `ℤ_N` (`z6Fourier`). For `ℤ₆`
+the transform of a Wilson weight `exp(b cos(πk/3))` (`z6Wilson`) is never a multiple of a Wilson weight, whatever the
+couplings `b` and `b'`: a Wilson weight has `w(0)w(3) = w(1)w(2)`, while with `x = e^{b/2}` the transform has
+`ŵ(0)ŵ(3) − ŵ(1)ŵ(2) = −3(x − 1/x)(x + 1/x − 2)`, which vanishes only at `b = 0`, where `ŵ(1) = 0`. So the self-dual
+coupling used for the self-dual phases of `lock_order_norms` belongs to the Villain action, not to the Wilson action.
+-/
+theorem z6_wilson_not_selfdual (b : ℝ) : ¬ ∃ c b' : ℝ, ∀ m < 6, z6Fourier (z6Wilson b) m = c * z6Wilson b' m := by
+  rintro ⟨c, b', h⟩
+  obtain ⟨f0, f1, f2, f3⟩ := z6Fourier_wilson b
+  obtain ⟨v0, v1, v2, v3, -, -⟩ := z6Wilson_vals b'
+  have h0 := h 0 (by norm_num)
+  have h1 := h 1 (by norm_num)
+  have h2 := h 2 (by norm_num)
+  have h3 := h 3 (by norm_num)
+  rw [f0, v0] at h0
+  rw [f1, v1] at h1
+  rw [f2, v2] at h2
+  rw [f3, v3] at h3
+  have e : ∀ x : ℝ, Real.exp x * Real.exp (-x) = 1 := fun x => by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  refine z6_wilson_alg ?_ ?_ ?_ ?_ ?_ ?_ ?_ h0 h1 h2 h3
+  · rw [← Real.exp_add, add_halves]
+  · rw [← Real.exp_add]
+    congr 1
+    ring
+  · exact e _
+  · exact Real.exp_pos _
+  · exact Real.exp_pos _
+  · exact e _
+  · exact e _
 
 /-! ### Hypercharge from anomalies -/
 
