@@ -3324,6 +3324,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.trace_anomaly_singlets
 #print axioms SMAnchor.trace_anomaly_vectors
 #print axioms SMAnchor.trace_anomaly_one_colour
+#print axioms SMAnchor.trace_anomaly_spinor
+#print axioms SMAnchor.trace_anomaly_spinor_two
+#print axioms SMAnchor.trace_anomaly_three_blocks
 #print axioms SMAnchor.fibre_twin
 
 /-! ### What `cglDensity` uses

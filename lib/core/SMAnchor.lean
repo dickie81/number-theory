@@ -50,7 +50,7 @@ answer.
   as many families as colours: the three is copied from the colours, not derived.
 * **Families from the trace anomaly** (`trace_anomaly_ray`, `trace_anomaly_colours`, `trace_anomaly_families`,
   `trace_anomaly_relation`, `trace_anomaly_one_colour`, `trace_anomaly_weight`, `trace_anomaly_singlets`,
-  `trace_anomaly_vectors`): if
+  `trace_anomaly_vectors`, `trace_anomaly_spinor`, `trace_anomaly_spinor_two`, `trace_anomaly_three_blocks`): if
   dimension-zero scalars cancel the vacuum energy and both coefficients of the trace anomaly, as Boyle and Turok
   propose, there are four times as many Weyl fermions as vectors and no elementary scalars. For `su(2) ⊕ su(n) ⊕ u(1)`
   with Standard Model families this holds, with more than one colour, only for three colours and three families,
@@ -58,7 +58,10 @@ answer.
   elementary scalars two of the three conditions imply the third (`trace_anomaly_relation`). The count needs the
   vacuum-energy weight `2` of the dimension-zero scalars (`trace_anomaly_weight`), exactly one `ν^c` per family
   (`trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives no solution) and only the Standard
-  Model's vectors (`trace_anomaly_vectors`). The coefficients are physics taken as given, the proposal was made
+  Model's vectors (`trace_anomaly_vectors`). With spinor families (the even exterior algebra of `C^{m+n}`) for
+  `S(U(m) × U(n))`, the condition also picks the gauge group: with `m, n ≥ 2` only `(2, 3)` with three families
+  (`trace_anomaly_spinor`, `trace_anomaly_spinor_two`), though a third block admits `S(U(2) × U(2) × U(3))` with one
+  family (`trace_anomaly_three_blocks`). The coefficients are physics taken as given, the proposal was made
   knowing the answer, and its physics is disputed.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
@@ -1108,6 +1111,81 @@ theorem trace_anomaly_one_colour {yQ yu yd yL ye yn : ℚ} (h2 : yQ + yL = 0)
   · rcases mul_eq_zero.1 h with h' | h'
     · exact Or.inr (Or.inr ⟨by linarith, h'⟩)
     · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
+
+/-- `8 s² < 2 ^ s` from `s = 10` on: the bound behind `trace_anomaly_spinor` and `trace_anomaly_three_blocks`. -/
+private theorem eight_sq_lt_two_pow {s : ℕ} (hs : 10 ≤ s) : 8 * (s * s) < 2 ^ s := by
+  induction s, hs using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    rw [pow_succ]
+    nlinarith
+
+/-- **Spinor families: the count fixes the gauge group too.** Give `S(U(m) × U(n))`, which has `m² + n² − 1`
+vectors, families equal to the even exterior algebra of `C^{m+n}`, the chiral spinor of `Spin(2(m + n))`:
+`2^{m+n−1}` Weyl fermions, with no choice of particles. For `(2, 3)` this is one Standard Model family with `ν^c`,
+hypercharges included. The condition `nh = 4 n₁` of `trace_anomaly_ray`, `N · 2^{m+n−1} = 4(m² + n² − 1)`, written
+here without subtraction, holds with `1 ≤ m ≤ n` exactly for `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3)`
+and `(1, 8, 1)`. A direct check (this project), made after the answer was known. -/
+theorem trace_anomaly_spinor {m n N : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ↔
+      (m = 1 ∧ n = 1 ∧ N = 2) ∨ (m = 1 ∧ n = 2 ∧ N = 4) ∨ (m = 1 ∧ n = 4 ∧ N = 4) ∨
+        (m = 2 ∧ n = 3 ∧ N = 3) ∨ (m = 1 ∧ n = 8 ∧ N = 1) := by
+  constructor
+  · intro h
+    have hN1 : 1 ≤ N := by
+      rcases Nat.eq_zero_or_pos N with h0 | h0
+      · subst h0
+        nlinarith
+      · omega
+    have hs : m + n ≤ 9 := by
+      by_contra hc
+      have h1 := eight_sq_lt_two_pow (s := m + n) (by omega)
+      have h2 : 1 * 2 ^ (m + n) ≤ N * 2 ^ (m + n) := Nat.mul_le_mul_right (2 ^ (m + n)) hN1
+      have h3 : m * m + n * n ≤ (m + n) * (m + n) := by nlinarith
+      linarith
+    have hm4 : m ≤ 4 := by omega
+    have hn8 : n ≤ 8 := by omega
+    interval_cases m <;> interval_cases n <;> norm_num at h ⊢ <;> omega
+  · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) <;> norm_num
+
+/-- **With two non-abelian factors only the Standard Model remains.** In `trace_anomaly_spinor`, asking for
+`m, n ≥ 2` leaves only `S(U(2) × U(3))` with three families: one condition gives the gauge group and the number of
+families together. The inputs are the two-block class, the spinor family, `m, n ≥ 2` and Boyle and Turok's
+physical hypothesis. -/
+theorem trace_anomaly_spinor_two {m n N : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) :
+    N * 2 ^ (m + n) + 8 = 8 * (m * m + n * n) ↔ m = 2 ∧ n = 3 ∧ N = 3 := by
+  rw [trace_anomaly_spinor (by omega) hmn]
+  constructor
+  · rintro (⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | h | ⟨rfl, -, -⟩)
+    all_goals first | omega | exact h
+  · intro h
+    exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+
+/-- **A third block lets in a one-family model.** For `S(U(a) × U(b) × U(c))` (`a² + b² + c² − 1` vectors) with the
+even exterior algebra of `C^{a+b+c}` per family and every block of size at least `2`, the condition holds exactly for
+`(a, b, c, N) = (2, 2, 3, 1)`: one family of 64 Weyl fermions, the chiral spinor of `Spin(14)`, which is chiral and
+anomaly-free. So `trace_anomaly_spinor_two` also needs the restriction to two blocks. -/
+theorem trace_anomaly_three_blocks {a b c N : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b ≤ c) :
+    N * 2 ^ (a + b + c) + 8 = 8 * (a * a + b * b + c * c) ↔ a = 2 ∧ b = 2 ∧ c = 3 ∧ N = 1 := by
+  constructor
+  · intro h
+    have hN1 : 1 ≤ N := by
+      rcases Nat.eq_zero_or_pos N with h0 | h0
+      · subst h0
+        nlinarith
+      · omega
+    have hs : a + b + c ≤ 9 := by
+      by_contra hc
+      have h1 := eight_sq_lt_two_pow (s := a + b + c) (by omega)
+      have h2 : 1 * 2 ^ (a + b + c) ≤ N * 2 ^ (a + b + c) := Nat.mul_le_mul_right (2 ^ (a + b + c)) hN1
+      have h3 : a * a + b * b + c * c ≤ (a + b + c) * (a + b + c) := by nlinarith
+      linarith
+    have ha3 : a ≤ 3 := by omega
+    have hb3 : b ≤ 3 := by omega
+    have hc5 : c ≤ 5 := by omega
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> norm_num at h ⊢ <;> omega
+  · rintro ⟨rfl, rfl, rfl, rfl⟩
+    norm_num
 
 /-! ### The Standard Model's fibre -/
 

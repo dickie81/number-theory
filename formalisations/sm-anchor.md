@@ -86,7 +86,8 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
-  `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`): for
+  `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
+  `SMAnchor.trace_anomaly_spinor`, `SMAnchor.trace_anomaly_spinor_two`, `SMAnchor.trace_anomaly_three_blocks`): for
   `n₀` conformally coupled real scalars, `nh` Weyl fermions, `n₁` vectors and
   `n₀'` dimension-zero scalars, the vacuum energy per mode, `∝ n₀ − 2nh + 2n₁ + 2n₀'`, and the trace-anomaly
   coefficients `a ∝ n₀ + (11/2)nh + 62n₁ − 28n₀'` and `c ∝ n₀ + 3nh + 12n₁ − 8n₀'` (Boyle and Turok's one-loop values)
@@ -99,7 +100,11 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   dimension-zero scalars in the vacuum energy, the conditions force `n₀ = 0` exactly when `w = 2`. With three
   colours, `N` families of `12 + L` Weyl fermions (`L` colour singlets) meet `nh = 48` only for
   `(L, N) = (0, 4), (4, 3), (12, 2), (36, 1)`. Counting the vectors of `su(2) ⊕ su(2) ⊕ su(n) ⊕ u(1)` instead gives
-  only `n = N = 6`, and those of `su(n + 1) ⊕ su(2) ⊕ su(2)` only `n = 4, N = 6`.
+  only `n = N = 6`, and those of `su(n + 1) ⊕ su(2) ⊕ su(2)` only `n = 4, N = 6`. If instead each family of
+  `S(U(m) × U(n))` (`m² + n² − 1` vectors) is the even exterior algebra of `C^{m+n}` (`2^{m+n−1}` Weyl fermions; for
+  `(2, 3)` one Standard Model family with `ν^c`), `nh = 4n₁` holds with `1 ≤ m ≤ n` exactly for
+  `(m, n, N) = (1, 1, 2), (1, 2, 4), (1, 4, 4), (2, 3, 3), (1, 8, 1)`, so with `m, n ≥ 2` only for `(2, 3)` and three
+  families. With three blocks, all of size at least 2, it holds exactly for `S(U(2) × U(2) × U(3))` with one family.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
   are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
   `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
@@ -157,7 +162,13 @@ an arithmetic home and show where that home stops.
   the dimension-zero scalars in the vacuum energy (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and
   no other fermions (`SMAnchor.trace_anomaly_singlets`; the smallest consistent family, without `ν^c`, gives `48/15`),
   only the Standard Model's vectors, with no larger gauge algebra (`SMAnchor.trace_anomaly_vectors`), no elementary
-  Higgs field, and dimension-zero scalars as the only fields that cancel. The proposal was made knowing the answer,
+  Higgs field, and dimension-zero scalars as the only fields that cancel. Given the hypothesis, the count can also pick
+  the gauge group: with spinor families (the even exterior algebra, which leaves no choice of particles), among the
+  groups `S(U(m) × U(n))` with two non-abelian factors it holds only for `S(U(2) × U(3))`, with three families
+  (`SMAnchor.trace_anomaly_spinor_two`). That still needs the two-block class and the two non-abelian factors as
+  inputs: without the second, `(1, 4)` and `(1, 8)` pass, and a third block admits `S(U(2) × U(2) × U(3))` with one
+  family (`SMAnchor.trace_anomaly_three_blocks`). This form of the check was found by this project after the answer
+  was known, and its prediction for three blocks (no solution) failed. The proposal was made knowing the answer,
   and its physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the
   weight `2` needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of
   the new fields to curvature the cancellation would be possible for any field content, and that their coupling to
@@ -264,7 +275,8 @@ No paper here uses these results; they are formalised for their own sake.
   `Y_ν = −(Y_u + Y_d + Y_e)` reduce the cubic to `Y_u³ + Y_d³ + Y_e³ − (Y_u + Y_d + Y_e)³ =
   −3(Y_u + Y_d)(Y_d + Y_e)(Y_e + Y_u)`, and each factor gives one pairing. For the weight, the witness
   `(48(2 − w), 80 + 20w, 32 − w, 90)` solves the three conditions for every `w`. The singlet and vector counts are
-  bounded as for the colours and then checked case by case.
+  bounded as for the colours and then checked case by case. For the spinor families, `8s² < 2^s` for `s ≥ 10`
+  (induction from `s = 10`) bounds `m + n` (or `a + b + c`) by 9, and the remaining cases are checked one by one.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 
