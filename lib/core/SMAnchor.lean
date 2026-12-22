@@ -850,11 +850,11 @@ theorem gauge_weight_support_sharp {G ι : Type*} [Group G] [Finite ι] (U : ι 
     · rintro ⟨k, rfl⟩
       exact ⟨h * k, funext fun i => by group⟩
   refine ⟨fun V => if V ∈ (Set.range fun h : G => fun i => h * U i * h⁻¹) then 1 else 0, ?_, ?_, ?_⟩
-  · exact summable_of_ne_finset_zero (s := hO.toFinset) fun V hV => if_neg (by simpa using hV)
+  · exact summable_of_ne_finset_zero (s := hO.toFinset) fun V hV => ite_eq_right (by simpa using hV)
   · intro h V
     simp only [hmem h V]
   · dsimp only
-    rw [if_pos ⟨1, funext fun i => by group⟩]
+    rw [ite_eq_left ⟨1, funext fun i => by group⟩]
     exact one_ne_zero
 
 /-- **Controlled translations are gauge covariant in any group.** A link variable `u` transforms as `u ↦ g u k⁻¹`
