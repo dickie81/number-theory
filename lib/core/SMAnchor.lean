@@ -73,9 +73,11 @@ answer.
   with four families and `(2, 3)` with three, whose locks are rational exactly over `ℚ(i)` and `ℚ(√−3)`
   (`trace_anomaly_spinor_chiral`); with two or more blocks of any sizes, asking only for more than one family and a
   lock that needs an imaginary quadratic field (`φ(lcm) = 2`) leaves the same two
-  (`trace_anomaly_spinor_replicated`). The coefficients are physics taken as given. These selections were found by
-  this project after the answer was known; Boyle and Turok's proposal was made knowing the answer, and its physics is
-  disputed.
+  (`trace_anomaly_spinor_replicated`). With two or more blocks the count alone has exactly nine solutions
+  (`trace_anomaly_spinor_all`); their locks need `ℚ` for five, `ℚ(i)` only for `(1, 4)` with four families, `ℚ(√−3)`
+  for `(2, 3)` with three and `(2, 2, 3)` with one, and `ℚ(ζ₈)` for `(1, 8)` with one (`trace_anomaly_spinor_fields`).
+  The coefficients are physics taken as given. These selections were found by this project after the answer was known;
+  Boyle and Turok's proposal was made knowing the answer, and its physics is disputed.
 * **Spinor families: anomalies and chirality** (`spinor_family_anomaly`, `spinor_family_conjugate`,
   `spinor_family_centre`): the even exterior algebra of `C^s` has no cubic gauge anomaly and no mixed
   gauge-gravitational anomaly under any subgroup of `SU(s)` when `s ≥ 4`, while for `s = 3` its cubic anomaly is
@@ -1650,6 +1652,200 @@ theorem trace_anomaly_spinor_replicated {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.l
       obtain ⟨ha, hb, hc', hd, he, hf, hg, hi, -⟩ := hpos
       omega
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
+/-- `8 s² < 2^s` from `s = 10` on. -/
+private theorem eight_sq_lt_two_pow {s : ℕ} (hs : 10 ≤ s) : 8 * (s * s) < 2 ^ s := by
+  induction s, hs using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    rw [pow_succ]
+    nlinarith
+
+/-- The sum of a list of naturals is at most the sum of their squares. -/
+private theorem list_sum_le_sum_sq (l : List ℕ) : l.sum ≤ (l.map (fun x => x * x)).sum := by
+  induction l with
+  | nil => simp
+  | cons x t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hx : x ≤ x * x := by
+      rcases Nat.eq_zero_or_pos x with h | h
+      · simp [h]
+      · have h1 : 1 ≤ x := by omega
+        have h2 := Nat.mul_le_mul_right x h1
+        linarith
+    linarith
+
+/-- The first two entries of a list in increasing order. -/
+private theorem pw_head {a b : ℕ} {t : List ℕ} (h : (a :: b :: t).Pairwise (· ≤ ·)) :
+    a ≤ b ∧ (b :: t).Pairwise (· ≤ ·) :=
+  ⟨List.rel_of_pairwise_cons h List.mem_cons_self, h.of_cons⟩
+
+/-- **Every theory that passes the spinor count with two or more blocks.** For `S(U(n₁) × ⋯ × U(n_k))` with `k ≥ 2`
+blocks, given by the list `l` of block sizes in increasing order, and `N` families, each the even exterior algebra of
+`C^s` with `s = ∑ nᵢ`, the count of `trace_anomaly_spinor` (`N · 2^(s−1)` Weyl fermions, four for each of the
+`∑ nᵢ² − 1` gauge bosons) holds for exactly nine theories: `S(U(1) × U(1))` with two families, `S(U(1) × U(2))` with
+four, `S(U(1)³)` with two, `S(U(1) × U(4))` with four, `S(U(2) × U(3))` with three, `S(U(1) × U(2) × U(2))` with two,
+`S(U(1)⁵)` with one, `S(U(2) × U(2) × U(3))` with one and `S(U(1) × U(8))` with one. Only the count is asked for, with
+no condition on chirality, anomalies or the lock. The count makes `N · 2^s` eight times `∑ nᵢ² − 1 ≤ s² − 1`, which
+bounds `s` by `9`. The count rests on Boyle and Turok's hypothesis. -/
+theorem trace_anomaly_spinor_all {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) :
+    N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum ↔
+      (l = [1, 1] ∧ N = 2) ∨ (l = [1, 2] ∧ N = 4) ∨ (l = [1, 1, 1] ∧ N = 2) ∨ (l = [1, 4] ∧ N = 4) ∨
+        (l = [2, 3] ∧ N = 3) ∨ (l = [1, 2, 2] ∧ N = 2) ∨ (l = [1, 1, 1, 1, 1] ∧ N = 1) ∨ (l = [2, 2, 3] ∧ N = 1) ∨
+        (l = [1, 8] ∧ N = 1) := by
+  constructor
+  · intro hc
+    have hs9 : l.sum ≤ 9 := by
+      by_contra hcon
+      by_cases h0 : N = 0
+      · subst h0
+        have hq' := list_sum_le_sum_sq l
+        simp only [zero_mul, zero_add] at hc
+        omega
+      · have hq := list_sum_sq_le l
+        have h1 := eight_sq_lt_two_pow (s := l.sum) (by omega)
+        have h2 : 1 * 2 ^ l.sum ≤ N * 2 ^ l.sum := Nat.mul_le_mul_right (2 ^ l.sum) (by omega)
+        linarith
+    rcases l with _ | ⟨x1, _ | ⟨x2, _ | ⟨x3, _ | ⟨x4, _ | ⟨x5, _ | ⟨x6, _ | ⟨x7, _ | ⟨x8, _ | ⟨x9, _ | ⟨x10, t⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+    · simp at hk
+    · simp at hk
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2⟩ := hpos
+      obtain ⟨o1, -⟩ := pw_head hl
+      have u1 : x1 ≤ 4 := by omega
+      have u2 : x2 ≤ 8 := by omega
+      interval_cases x1 <;> interval_cases x2 <;> first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, -⟩ := pw_head hl
+      have u1 : x1 ≤ 3 := by omega
+      have u2 : x2 ≤ 4 := by omega
+      have u3 : x3 ≤ 7 := by omega
+      interval_cases x1 <;> interval_cases x2 <;> interval_cases x3 <;> first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, hl⟩ := pw_head hl
+      obtain ⟨o3, -⟩ := pw_head hl
+      have u1 : x1 ≤ 2 := by omega
+      have u2 : x2 ≤ 2 := by omega
+      have u3 : x3 ≤ 3 := by omega
+      have u4 : x4 ≤ 6 := by omega
+      interval_cases x1 <;> interval_cases x2 <;> interval_cases x3 <;> interval_cases x4 <;>
+        first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4, p5⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, hl⟩ := pw_head hl
+      obtain ⟨o3, hl⟩ := pw_head hl
+      obtain ⟨o4, -⟩ := pw_head hl
+      have e1 : x1 = 1 := by omega
+      subst e1
+      have u2 : x2 ≤ 2 := by omega
+      have u3 : x3 ≤ 2 := by omega
+      have u4 : x4 ≤ 3 := by omega
+      have u5 : x5 ≤ 5 := by omega
+      interval_cases x2 <;> interval_cases x3 <;> interval_cases x4 <;> interval_cases x5 <;>
+        first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4, p5, p6⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, hl⟩ := pw_head hl
+      obtain ⟨o3, hl⟩ := pw_head hl
+      obtain ⟨o4, hl⟩ := pw_head hl
+      obtain ⟨o5, -⟩ := pw_head hl
+      have e1 : x1 = 1 := by omega
+      have e2 : x2 = 1 := by omega
+      have e3 : x3 = 1 := by omega
+      subst e1 e2 e3
+      have u4 : x4 ≤ 2 := by omega
+      have u5 : x5 ≤ 2 := by omega
+      have u6 : x6 ≤ 4 := by omega
+      interval_cases x4 <;> interval_cases x5 <;> interval_cases x6 <;> first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4, p5, p6, p7⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, hl⟩ := pw_head hl
+      obtain ⟨o3, hl⟩ := pw_head hl
+      obtain ⟨o4, hl⟩ := pw_head hl
+      obtain ⟨o5, hl⟩ := pw_head hl
+      obtain ⟨o6, -⟩ := pw_head hl
+      have e1 : x1 = 1 := by omega
+      have e2 : x2 = 1 := by omega
+      have e3 : x3 = 1 := by omega
+      have e4 : x4 = 1 := by omega
+      have e5 : x5 = 1 := by omega
+      subst e1 e2 e3 e4 e5
+      have u6 : x6 ≤ 2 := by omega
+      have u7 : x7 ≤ 3 := by omega
+      interval_cases x6 <;> interval_cases x7 <;> first | omega | (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4, p5, p6, p7, p8⟩ := hpos
+      obtain ⟨o1, hl⟩ := pw_head hl
+      obtain ⟨o2, hl⟩ := pw_head hl
+      obtain ⟨o3, hl⟩ := pw_head hl
+      obtain ⟨o4, hl⟩ := pw_head hl
+      obtain ⟨o5, hl⟩ := pw_head hl
+      obtain ⟨o6, hl⟩ := pw_head hl
+      obtain ⟨o7, -⟩ := pw_head hl
+      have e1 : x1 = 1 := by omega
+      have e2 : x2 = 1 := by omega
+      have e3 : x3 = 1 := by omega
+      have e4 : x4 = 1 := by omega
+      have e5 : x5 = 1 := by omega
+      have e6 : x6 = 1 := by omega
+      have e7 : x7 = 1 := by omega
+      subst e1 e2 e3 e4 e5 e6 e7
+      have u8 : x8 ≤ 2 := by omega
+      interval_cases x8 <;> (norm_num at hc ⊢; omega)
+    · simp only [List.sum_cons, List.sum_nil, add_zero] at hs9
+      simp only [List.forall_mem_cons, List.mem_nil_iff, false_implies, implies_true, and_true] at hpos
+      obtain ⟨p1, p2, p3, p4, p5, p6, p7, p8, p9⟩ := hpos
+      have e1 : x1 = 1 := by omega
+      have e2 : x2 = 1 := by omega
+      have e3 : x3 = 1 := by omega
+      have e4 : x4 = 1 := by omega
+      have e5 : x5 = 1 := by omega
+      have e6 : x6 = 1 := by omega
+      have e7 : x7 = 1 := by omega
+      have e8 : x8 = 1 := by omega
+      have e9 : x9 = 1 := by omega
+      subst e1 e2 e3 e4 e5 e6 e7 e8 e9
+      norm_num at hc ⊢
+      omega
+    · simp only [List.sum_cons] at hs9
+      simp only [List.forall_mem_cons] at hpos
+      obtain ⟨p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, -⟩ := hpos
+      omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩) <;> decide
+
+/-- **The field each theory's lock needs.** For the nine theories of `trace_anomaly_spinor_all`, `φ(lcm(nᵢ))` is the
+degree of the field generated by the roots of unity that make up the lock, whose exponent is `lcm(nᵢ)` for two or more
+blocks (a short check, not formalised here). It is `1` for five theories, whose locks consist of signs, `2` for three
+and `4` for one. The fields of degree `2` are `ℚ(i)` for `S(U(1) × U(4))` with four families and `ℚ(√−3)` for
+`S(U(2) × U(3))` with three and `S(U(2) × U(2) × U(3))` with one; the field of degree `4` is `ℚ(ζ₈)`, for
+`S(U(1) × U(8))` with one family (the fields from the exponents `4`, `6` and `8`: textbook). Each of the two imaginary
+quadratic fields with roots of unity other than `±1` thus belongs to exactly one theory with more than one family. -/
+theorem trace_anomaly_spinor_fields {l : List ℕ} {N : ℕ} (hk : 2 ≤ l.length) (hl : l.Pairwise (· ≤ ·))
+    (hpos : ∀ x ∈ l, 1 ≤ x) (hc : N * 2 ^ l.sum + 8 = 8 * (l.map (fun x => x * x)).sum) :
+    ((l.foldr Nat.lcm 1).totient = 1 ↔
+        (l = [1, 1] ∧ N = 2) ∨ (l = [1, 2] ∧ N = 4) ∨ (l = [1, 1, 1] ∧ N = 2) ∨ (l = [1, 2, 2] ∧ N = 2) ∨
+          (l = [1, 1, 1, 1, 1] ∧ N = 1)) ∧
+      ((l.foldr Nat.lcm 1).totient = 2 ↔ (l = [1, 4] ∧ N = 4) ∨ (l = [2, 3] ∧ N = 3) ∨ (l = [2, 2, 3] ∧ N = 1)) ∧
+      ((l.foldr Nat.lcm 1).totient = 4 ↔ l = [1, 8] ∧ N = 1) := by
+  rcases (trace_anomaly_spinor_all hk hl hpos).mp hc with
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+    decide
 
 /-! ### The Standard Model's fibre -/
 
