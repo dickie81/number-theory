@@ -3305,6 +3305,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.hypercharge_unique_rat
 #print axioms SMAnchor.grav_of_gauge_rat
 #print axioms SMAnchor.gauge_not_grav_real
+#print axioms SMAnchor.anomaly_planes
+#print axioms SMAnchor.lock_hypercharge_free
 #print axioms SMAnchor.smFamily_consistent
 #print axioms SMAnchor.exotic_fourteen
 #print axioms SMAnchor.weyl_ge_fourteen
@@ -3313,6 +3315,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.family_anomalies
 #print axioms SMAnchor.family_anomaly_free_iff
 #print axioms SMAnchor.family_number_free
+#print axioms SMAnchor.families_eq_colours
+#print axioms SMAnchor.fibre_twin
 
 /-! ### What `cglDensity` uses
 

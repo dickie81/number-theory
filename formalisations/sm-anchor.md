@@ -61,6 +61,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   turns the cubic into `v³ + w³ = 1`, and Fermat's last theorem for cubes (Mathlib's `fermatLastTheoremThree`, proved
   in `ℤ[ω]`) leaves `v = 0` or `w = 0`. Over `ℝ` the gravitational anomaly is not implied: `Y_e = 54^{1/3}` with
   `Y_Q = 1` solves the gauge anomalies and not it.
+- **With a right-handed neutrino** (`SMAnchor.anomaly_planes`, `SMAnchor.lock_hypercharge_free`): the solutions of
+  the four anomaly equations for `Q, u^c, d^c, L, e^c, ν^c` are exactly three planes: the charges `aY + b(B − L)`, the
+  same with `u^c ↔ d^c`, and the vector-like plane `Y_Q = Y_L = 0`, `Y_d = −Y_u`, `Y_ν = −Y_e`. With
+  `x = 2Y_u + Y_d`, `y = Y_u + 2Y_d`, `z = Y_e`, `w = Y_ν`, the linear equations give `x + y + z + w = 0`, and then
+  the cubic is `x³ + y³ + z³ + w³ = 3(x + y)(x + z)(x + w)`. On the first plane the lock acts trivially on all six
+  multiplets exactly when `6 ∣ a + 2b − 1` (with `6(aY + b(B − L))` integral): `(1, 0)`, the Standard Model, passes,
+  and so does `(6k − 1, 1)` for every integer `k`.
 - **The smallest consistent matter** (`SMAnchor.weyl_ge_fourteen`, `SMAnchor.weyl_ge_fifteen`,
   `SMAnchor.exotic_fourteen`, `SMAnchor.smFamily_consistent`): take a fermion content made of colour singlets and
   triplets and weak singlets and doublets, anomaly-free (including Witten's `SU(2)` anomaly), with no gauge-invariant
@@ -73,6 +80,15 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   charges `a, −a − h, −a + h, b, −b + h, −b − h`; every anomaly coefficient is `N(3a + b)` times a fixed polynomial in
   `h`, so a `ℤ_n` symmetry is anomaly-free exactly when `n ∣ N(3a + b)`; and every `N ≥ 2` is the number of families
   that some such `ℤ_N` needs.
+- **Families from colours** (`SMAnchor.families_eq_colours`): with the weak group enlarged to `SU(n)_L`, `n = 3`
+  or `4`, lepton families in `n`-plets, `n_t` quark families in `n`-plets and `n_a` in conjugates, each in `N_c`
+  colours, the cubic `SU(n)_L` anomaly cancels when `N_g + N_c n_t = N_c n_a`; with one-loop asymptotic freedom of
+  `SU(N_c)` with `n N_g` flavours, `2n N_g < 11 N_c`, this forces `N_g = N_c`, and `N_c` odd.
+- **The Standard Model's fibre** (`SMAnchor.fibre_twin`): the sixteen toric hypersurface fibrations of F-theory
+  are linked by 22 toric Higgsings (`SMAnchor.fibreHiggsings`). The relabelling
+  `F₂ ↔ F₄, F₅ ↔ F₆, F₇ ↔ F₁₀, F₁₁ ↔ F₁₂, F₁₃ ↔ F₁₅` (`SMAnchor.fibreSwap`) is an involution that maps this network
+  onto itself, and it sends `F₁₁`, the fibre with the Standard Model's group and matter, to `F₁₂`, whose gauge algebra
+  is `su(2)² ⊕ u(1)²`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -104,9 +120,21 @@ an arithmetic home and show where that home stops.
   statement was found knowing the answer: it characterises the group and predicts nothing else.
 - **Hypercharges need the particle content.** Anomaly cancellation fixes the hypercharges only once the content is
   chosen: without a right-handed neutrino it does (`SMAnchor.hypercharge_unique`), with one it leaves a free
-  parameter (`SMAnchor.hypercharge_not_unique`).
+  parameter (`SMAnchor.hypercharge_not_unique`), and the solutions are then three planes
+  (`SMAnchor.anomaly_planes`). The lock does not remove the freedom: it leaves the whole coset `a + 2b ≡ 1 (mod 6)`
+  (`SMAnchor.lock_hypercharge_free`). Lohitsiri and Tong state the first part: with `ν^c`, the gravitational anomaly
+  leaves the combinations of `Y` and `B − L`, besides the trivial solutions. The form with the lock is a direct check.
 - **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is singled out by some
-  `ℤ_N` (`SMAnchor.family_number_free`), so anomalies alone single out no number of families.
+  `ℤ_N` (`SMAnchor.family_number_free`), so anomalies alone single out no number of families. Where a model does
+  fix the number, it takes it from another input: from the colours in the models with `SU(3)_L`
+  (`SMAnchor.families_eq_colours`; Frampton 1992), and from the choice of flux in the F-theory models below, where
+  "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and Tian 2019, eq. (8)).
+- **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
+  gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
+  Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
+  picks `F₁₁` out of the sixteen; the Higgsing network cannot, since a symmetry of it exchanges `F₁₁` and `F₁₂`
+  (`SMAnchor.fibre_twin`), and the number of families is set by the flux. That the network has exactly four
+  symmetries, with `F₁₁` and `F₁₂` the only images of `F₁₁`, is a computer check, not in Lean.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -137,6 +165,15 @@ itself. What is proved is relative, as listed.
   F. Chadha-Day, D. Dimakou, Y. Ha and V. V. Khoze, *Dyonic lattices, θ-angles and axions in the Standard Model*, arXiv
   2606.20319 (2026).
 
+- Families from colours: P. H. Frampton, *Chiral dilepton model and the flavor question*, Phys. Rev. Lett. 69
+  (1992), 2889; F. Pisano and V. Pleitez, *SU(3) ⊗ U(1) model for electroweak interactions*, arXiv hep-ph/9206242
+  (1992).
+- The Standard Model's fibre: D. Klevers, D. K. Mayorga Peña, P.-K. Oehlmann, H. Piragua and J. Reuter, *F-theory on
+  all toric hypersurface fibrations and its Higgs branches*, arXiv 1408.4808 (2014), section 3.5.1 and appendix D
+  (tables 36–38); M. Cvetič and L. Lin, *The global gauge group structure of F-theory compactification with U(1)s*,
+  arXiv 1706.08521 (2017); M. Cvetič, J. Halverson, L. Lin, M. Liu and J. Tian, *A quadrillion Standard Models from
+  F-theory*, arXiv 1903.00009 (2019).
+
 No paper here uses these results; they are formalised for their own sake.
 
 ## How the Lean statement differs
@@ -155,6 +192,12 @@ No paper here uses these results; they are formalised for their own sake.
   search over all `SU(3) × SU(2)` multiplets of dimension at most fifteen (not in Lean, rules fixed before it ran) gives
   the same two minima. "No mass term" lists the possible invariant mass terms of these six kinds; the global anomalies
   of the quotient groups beyond Witten's are not considered.
+- **The fibres as a list.** `SMAnchor.fibre_twin` is a statement about the list `SMAnchor.fibreHiggsings`. That the
+  list is the network of toric Higgsings is taken from the source; that it is also the order "`F_i` is `F_j` with one
+  vertex cut off, up to `GL(2, ℤ)`" was checked by computer (not in Lean). The fibres, their gauge groups and the
+  Higgsings themselves are not formalised.
+- **Models with `SU(3)_L` as counts.** `SMAnchor.families_eq_colours` takes the anomaly and the asymptotic freedom
+  conditions as stated; the models are not built.
 
 ## How it was done
 
@@ -169,10 +212,15 @@ No paper here uses these results; they are formalised for their own sake.
 - **Anomalies.** With `Y_L = −3Y_Q`, `Y_d = −2Y_Q − Y_u` and `Y_e = 6Y_Q` from the linear equations, the cubic is
   `−18·Y_Q(Y_u + 4Y_Q)(Y_u − 2Y_Q)`; the rest is `ring`. Without the gravitational equation the cubic is
   `Y_e³ = (9/2)Y_Q s² + 54Y_Q³`, which N. Lohitsiri and D. Tong map to the Fermat cubic; Mathlib's
-  `fermatLastTheoremFor_iff_rat` carries Fermat's last theorem for cubes from `ℕ` to `ℚ`.
+  `fermatLastTheoremFor_iff_rat` carries Fermat's last theorem for cubes from `ℕ` to `ℚ`. With `ν^c`, after the
+  linear equations the cubic is `−18·Y_Q(Y_u − 2Y_Q + Y_e)(Y_u + 4Y_Q − Y_e)`, and each factor gives one plane.
+- **Families from colours.** The anomaly gives `N_g = N_c(n_a − n_t)`, so `n_a > n_t`; `n_a ≥ n_t + 2` would give
+  `N_g ≥ 2N_c` and `2n N_g ≥ 12 N_c`, against asymptotic freedom; so `n_a = n_t + 1` and `N_c = N_g = 2n_t + 1`.
+- **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
+  `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 
 ## What is not here
 
 The compact groups and their rational forms; a proof that `S(U(2) × U(3))` is the largest group acting faithfully on
-the Standard Model's fields; the smallest anomaly-free chiral content (15 fields per family); the gauge couplings,
-masses and mixing angles, on which these results say nothing.
+the Standard Model's fields; the F-theory geometry behind `SMAnchor.fibreHiggsings`; the gauge couplings, masses and
+mixing angles, on which these results say nothing.

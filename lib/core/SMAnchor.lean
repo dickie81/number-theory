@@ -30,6 +30,11 @@ answer.
   hypercharges the gravitational anomaly is not needed (`hypercharge_unique_rat`, `grav_of_gauge_rat`): the cubic is
   then Fermat's `v³ + w³ = 1`, and Fermat's last theorem for cubes, proved in `ℤ[ω]`, decides it; over `ℝ` it is
   needed (`gauge_not_grav_real`).
+* **With a right-handed neutrino** (`anomaly_planes`, `lock_hypercharge_free`): the solutions of the four anomaly
+  equations are exactly three planes, the charges `a·Y + b·(B − L)`, their image under `u^c ↔ d^c`, and a
+  vector-like plane; on the first, the lock acts trivially exactly when `6 ∣ a + 2b − 1`, for infinitely many
+  directions. Without `ν^c` the anomalies and the lock fix the hypercharges up to scale (`hypercharge_unique_rat`, the
+  lock excluding `Y_Q = 0`); with it they do not.
 * **The smallest consistent matter** (`weyl_ge_fourteen`, `weyl_ge_fifteen`, `exotic_fourteen`,
   `smFamily_consistent`): among contents made of colour singlets and triplets and weak singlets and doublets, an
   anomaly-free one with no gauge-invariant mass term, on which `SU(3)`, `SU(2)` and `U(1)` all act, has at least
@@ -40,16 +45,23 @@ answer.
 * **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
   on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
-  families that some such `ℤ_N` requires, so anomalies single out no number of families.
+  families that some such `ℤ_N` requires, so anomalies single out no number of families. In models where the weak
+  group is enlarged to `SU(3)_L` or `SU(4)_L` (`families_eq_colours`), the cubic anomaly and asymptotic freedom give
+  as many families as colours: the three is copied from the colours, not derived.
+* **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
+  Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
+  with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
+  fibre.
 
 What this does not prove. That no *natural* arithmetic condition singles out the Standard Model is not a
-mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description
-of itself. What is proved is relative: the lock test depends only on the lock's order and the field
+mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
+itself. What is proved is relative: the lock test depends only on the lock's order and the field
 (`lockRational_two`), anomaly cancellation fixes hypercharges only for a chosen particle content
-(`hypercharge_unique` against `hypercharge_not_unique`), and it fixes no number of families
-(`family_number_free`). The facts about compact Lie groups used to read these statements (the centres of the
-simple groups, and that central elements act on an irreducible representation by a scalar) are textbook and are
-not proved here.
+(`hypercharge_unique` against `hypercharge_not_unique`; with `ν^c` not even together with the lock,
+`lock_hypercharge_free`), it fixes no number of families (`family_number_free`, `families_eq_colours`), and the
+toric fibres of F-theory do not single out the Standard Model's by their Higgsing network (`fibre_twin`). The facts
+about compact Lie groups used to read these statements (the centres of the simple groups, and that central elements
+act on an irreducible representation by a scalar) are textbook and are not proved here.
 -/
 import Mathlib
 
@@ -487,6 +499,54 @@ theorem gauge_not_grav_real : ∃ ye : ℝ,
   rw [h6] at h
   norm_num at h
 
+/-- **With a right-handed neutrino the solutions are three planes.** For the charges `q, u, d, l, e, n` of
+`Q, u^c, d^c, L, e^c, ν^c`, the anomalies `SU(3)²U(1)`, `SU(2)²U(1)`, gravitational and `U(1)³` vanish exactly on three
+planes: the charges `a·Y + b·(B − L)` of `hypercharge_not_unique`, the same with `u^c` and `d^c` exchanged, and the
+vector-like plane `q = l = 0`, `d = −u`, `n = −e`. With `x = 2u + d`, `y = u + 2d`, `z = e`, `w = n` the linear
+equations give `x + y + z + w = 0` and the cubic becomes `x³ + y³ + z³ + w³ = 3(x + y)(x + z)(x + w)`; so, unlike the
+case without `ν^c`, no theorem of Fermat type is needed. Lohitsiri and Tong state the result. -/
+theorem anomaly_planes (q u d l e n : ℚ) :
+    (2 * q + u + d = 0 ∧ 3 * q + l = 0 ∧ 6 * q + 3 * u + 3 * d + 2 * l + e + n = 0 ∧
+      6 * q ^ 3 + 3 * u ^ 3 + 3 * d ^ 3 + 2 * l ^ 3 + e ^ 3 + n ^ 3 = 0) ↔
+      ((∃ a b : ℚ, q = a / 6 + b / 3 ∧ u = -2 * a / 3 - b / 3 ∧ d = a / 3 - b / 3 ∧ l = -a / 2 - b ∧
+          e = a + b ∧ n = b) ∨
+        (∃ a b : ℚ, q = a / 6 + b / 3 ∧ d = -2 * a / 3 - b / 3 ∧ u = a / 3 - b / 3 ∧ l = -a / 2 - b ∧
+          e = a + b ∧ n = b) ∨
+        (q = 0 ∧ l = 0 ∧ d = -u ∧ n = -e)) := by
+  constructor
+  · rintro ⟨h3, h2, hg, hc⟩
+    have hd : d = -2 * q - u := by linarith
+    have hl : l = -3 * q := by linarith
+    have hn : n = 6 * q - e := by linarith
+    subst hd hl hn
+    have key : q * ((u - 2 * q + e) * (u + 4 * q - e)) = 0 := by linear_combination (-1 / 18 : ℚ) * hc
+    rcases mul_eq_zero.1 key with h0 | h0
+    · subst h0
+      exact Or.inr (Or.inr ⟨rfl, by ring, by ring, by ring⟩)
+    · rcases mul_eq_zero.1 h0 with h1 | h1
+      · refine Or.inl ⟨2 * e - 6 * q, 6 * q - e, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+      · refine Or.inr (Or.inl ⟨2 * e - 6 * q, 6 * q - e, ?_, ?_, ?_, ?_, ?_, ?_⟩) <;> linarith
+  · rintro (⟨a, b, rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨a, b, rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩)
+    · exact ⟨by ring, by ring, by ring, by ring⟩
+    · exact ⟨by ring, by ring, by ring, by ring⟩
+    · exact ⟨by ring, by ring, by ring, by ring⟩
+
+/-- **With a right-handed neutrino the lock does not fix the hypercharges.** For integers `a, b`, the charges
+`6·(a·Y + b·(B − L))`, that is `6Y = a + 2b, −4a − 2b, 2a − 2b, −3a − 6b, 6a + 6b, 6b` on
+`Q, u^c, d^c, L, e^c, ν^c`, are anomaly-free (`hypercharge_not_unique`), and the lock acts trivially on all six
+multiplets exactly when `6 ∣ a + 2b − 1`. The Standard Model's `(a, b) = (1, 0)` passes, and so does `(6k − 1, 1)` for
+every integer `k`: infinitely many directions. -/
+theorem lock_hypercharge_free {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 6) (a b : ℤ) :
+    (lockPhase ζ (a + 2 * b) 1 1 = 1 ∧ lockPhase ζ (-4 * a - 2 * b) 0 2 = 1 ∧
+      lockPhase ζ (2 * a - 2 * b) 0 2 = 1 ∧ lockPhase ζ (-3 * a - 6 * b) 1 0 = 1 ∧
+      lockPhase ζ (6 * a + 6 * b) 0 0 = 1 ∧ lockPhase ζ (6 * b) 0 0 = 1) ↔ (6 : ℤ) ∣ a + 2 * b - 1 := by
+  simp only [lockPhase_eq_one_iff hζ]
+  constructor
+  · rintro ⟨h, -⟩
+    omega
+  · intro h
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
 /-! ### The smallest consistent matter -/
 
 /-- A fermion content made of colour singlets and triplets and weak singlets and doublets: for each of the six kinds
@@ -846,5 +906,52 @@ theorem family_number_free (N : ℤ) (hN : 2 ≤ N) :
   rw [show (1 : ℤ) * (3 * 0 + 1) = 1 by norm_num] at h1
   have := Int.le_of_dvd one_pos h1
   omega
+
+/-- **Models with `SU(3)_L` or `SU(4)_L` copy the number of colours** (Frampton; Pisano and Pleitez). Let the weak
+group be enlarged to `SU(n)_L`, `n = 3` or `4`, with the `N_g` lepton families in `n`-plets, `n_t` quark families in
+`n`-plets and `n_a` in conjugate `n`-plets, each quark family in `N_c` colours, and `n_t + n_a = N_g`. The cubic
+`SU(n)_L` anomaly cancels when `N_g + N_c·n_t = N_c·n_a`, and `SU(N_c)` with `n·N_g` quark flavours is asymptotically
+free at one loop when `2n·N_g < 11·N_c`. Then the number of families equals the number of colours, and it is odd. -/
+theorem families_eq_colours {Nc Ng nt na n : ℕ} (hn : n = 3 ∨ n = 4) (hg : 0 < Ng) (hs : nt + na = Ng)
+    (ha : Ng + Nc * nt = Nc * na) (haf : 2 * n * Ng < 11 * Nc) : Ng = Nc ∧ Odd Nc := by
+  have hlt : nt < na := by
+    by_contra hle
+    have h1 : Nc * na ≤ Nc * nt := Nat.mul_le_mul_left Nc (by omega)
+    omega
+  have h1 : na = nt + 1 := by
+    by_contra hne
+    have h3 : Nc * (nt + 2) ≤ Nc * na := Nat.mul_le_mul_left Nc (by omega)
+    have h4 : Nc * (nt + 2) = Nc * nt + 2 * Nc := by ring
+    have h5 : 6 * Ng ≤ 2 * n * Ng := Nat.mul_le_mul_right Ng (by omega)
+    omega
+  subst h1
+  have h6 : Nc * (nt + 1) = Nc * nt + Nc := by ring
+  exact ⟨by omega, ⟨nt, by omega⟩⟩
+
+/-! ### The Standard Model's fibre -/
+
+/-- The toric Higgsings between the sixteen toric hypersurface fibrations `X_{F_i}` of F-theory, as listed by Klevers,
+Mayorga Peña, Oehlmann, Piragua and Reuter (appendix D): the pair `(i, j)` stands for the Higgsing `X_{F_j} → X_{F_i}`.
+In the same pairs the reflexive polygon `F_i` is obtained from `F_j` by cutting off one vertex, up to `GL(2, ℤ)`. The
+list is taken as given; the geometry is not formalised here. -/
+def fibreHiggsings : List (ℕ × ℕ) :=
+  [(1, 3), (2, 5), (3, 5), (3, 6), (4, 6), (5, 7), (5, 8), (5, 9), (6, 8), (6, 9), (6, 10), (7, 12), (8, 11),
+    (8, 12), (9, 11), (9, 12), (10, 11), (11, 13), (11, 14), (12, 14), (12, 15), (14, 16)]
+
+/-- The relabelling `F₂ ↔ F₄`, `F₅ ↔ F₆`, `F₇ ↔ F₁₀`, `F₁₁ ↔ F₁₂`, `F₁₃ ↔ F₁₅` of the sixteen fibres. -/
+def fibreSwap (i : ℕ) : ℕ :=
+  if i = 2 then 4 else if i = 4 then 2 else if i = 5 then 6 else if i = 6 then 5 else if i = 7 then 10
+  else if i = 10 then 7 else if i = 11 then 12 else if i = 12 then 11 else if i = 13 then 15
+  else if i = 15 then 13 else i
+
+/-- **The Higgsing network does not single out the Standard Model's fibre.** The fibre `F₁₁` gives the Standard
+Model's gauge group with its matter representations (Klevers et al.; the quotient by `Z₆`, Cvetič and Lin), and `F₁₂`
+gives the gauge algebra `su(2)² ⊕ u(1)²`. The relabelling `fibreSwap` is an involution of the sixteen fibres that maps
+the network of Higgsings onto itself and `F₁₁` to `F₁₂`; so a property defined from the network alone holds for
+`F₁₁` exactly when it holds for `F₁₂`. -/
+theorem fibre_twin : (∀ i < 17, fibreSwap (fibreSwap i) = i) ∧
+    (∀ i < 17, ∀ j < 17, ((i, j) ∈ fibreHiggsings ↔ (fibreSwap i, fibreSwap j) ∈ fibreHiggsings)) ∧
+    fibreSwap 11 = 12 := by
+  decide +kernel
 
 end SMAnchor
