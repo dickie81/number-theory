@@ -3297,6 +3297,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique
+#print axioms SMAnchor.hypercharge_unique_rat
+#print axioms SMAnchor.grav_of_gauge_rat
+#print axioms SMAnchor.gauge_not_grav_real
 #print axioms SMAnchor.yukawa_charges
 #print axioms SMAnchor.family_anomalies
 #print axioms SMAnchor.family_anomaly_free_iff

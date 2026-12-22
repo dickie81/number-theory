@@ -21,7 +21,10 @@ answer.
   `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
-  solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them.
+  solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
+  hypercharges the gravitational anomaly is not needed (`hypercharge_unique_rat`, `grav_of_gauge_rat`): the cubic is
+  then Fermat's `v³ + w³ = 1`, and Fermat's last theorem for cubes, proved in `ℤ[ω]`, decides it; over `ℝ` it is
+  needed (`gauge_not_grav_real`).
 * **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
   on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
@@ -316,6 +319,86 @@ theorem hypercharge_not_unique (a b : ℚ) :
       6 * (a / 6 + b / 3) ^ 3 + 3 * (-2 * a / 3 - b / 3) ^ 3 + 3 * (a / 3 - b / 3) ^ 3 + 2 * (-a / 2 - b) ^ 3 +
         (a + b) ^ 3 + b ^ 3 = 0 :=
   ⟨by ring, by ring, by ring, by ring⟩
+
+/-- **Hypercharge from the gauge anomalies alone, for rational charges** (Lohitsiri and Tong). For rational
+hypercharges of `Q, u^c, d^c, L, e^c`, the gauge anomalies `SU(3)²U(1)`, `SU(2)²U(1)` and `U(1)³` vanish only for the
+Standard Model's hypercharges up to scale (with `u^c ↔ d^c`), or for the vector-like `Y_Q = Y_e = 0`, `Y_d = −Y_u`.
+The substitution `v = (3Y_Q − s/2)/Y_e`, `w = (3Y_Q + s/2)/Y_e`, `s = Y_u − Y_d`, turns the cubic into the Fermat
+cubic `v³ + w³ = 1`, and Fermat's last theorem for cubes (Mathlib's `fermatLastTheoremThree`) leaves `v = 0` or
+`w = 0`. -/
+theorem hypercharge_unique_rat {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0) (h2 : 3 * yQ + yL = 0)
+    (hc : 6 * yQ ^ 3 + 3 * yu ^ 3 + 3 * yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 = 0) :
+    yL = -3 * yQ ∧ ((ye = 6 * yQ ∧ ((yu = -4 * yQ ∧ yd = 2 * yQ) ∨ (yu = 2 * yQ ∧ yd = -4 * yQ))) ∨
+      (yQ = 0 ∧ ye = 0 ∧ yd = -yu)) := by
+  have hL : yL = -3 * yQ := by linarith
+  have hd : yd = -2 * yQ - yu := by linarith
+  refine ⟨hL, ?_⟩
+  have key : ye ^ 3 = 9 / 2 * yQ * (yu - yd) ^ 2 + 54 * yQ ^ 3 := by
+    rw [hL, hd] at hc
+    rw [hd]
+    linear_combination hc
+  rcases eq_or_ne yQ 0 with h0 | h0
+  · have he : ye = 0 := by
+      have h' : ye ^ 3 = 0 := by rw [key, h0]; ring
+      exact (pow_eq_zero_iff (by norm_num : (3 : ℕ) ≠ 0)).1 h'
+    exact Or.inr ⟨h0, he, by rw [hd, h0]; ring⟩
+  · have hQ : 0 < yQ ^ 2 := lt_of_le_of_ne (sq_nonneg yQ) (Ne.symm (pow_ne_zero 2 h0))
+    have hye : ye ≠ 0 := by
+      intro he
+      have h' : yQ * (9 / 2 * (yu - yd) ^ 2 + 54 * yQ ^ 2) = 0 := by
+        rw [he] at key
+        linear_combination -key
+      rcases mul_eq_zero.1 h' with h | h
+      · exact h0 h
+      · linarith [sq_nonneg (yu - yd)]
+    have hflt := fermatLastTheoremFor_iff_rat.1 fermatLastTheoremThree
+    have hvw : 3 * yQ - (yu - yd) / 2 = 0 ∨ 3 * yQ + (yu - yd) / 2 = 0 := by
+      by_contra hne
+      push_neg at hne
+      refine hflt ((3 * yQ - (yu - yd) / 2) / ye) ((3 * yQ + (yu - yd) / 2) / ye) 1
+        (div_ne_zero hne.1 hye) (div_ne_zero hne.2 hye) one_ne_zero ?_
+      rw [div_pow, div_pow, ← add_div, div_eq_iff (pow_ne_zero 3 hye)]
+      linear_combination -key
+    have hs : yu - yd = 6 * yQ ∨ yu - yd = -6 * yQ := by
+      rcases hvw with h | h
+      · left
+        linarith
+      · right
+        linarith
+    have hye6 : ye = 6 * yQ := by
+      have h216 : ye ^ 3 = (6 * yQ) ^ 3 := by
+        rcases hs with h | h <;> rw [key, h] <;> ring
+      have hf : (ye - 6 * yQ) * ((ye + 3 * yQ) ^ 2 + 27 * yQ ^ 2) = 0 := by linear_combination h216
+      have hpos : 0 < (ye + 3 * yQ) ^ 2 + 27 * yQ ^ 2 := by
+        have := sq_nonneg (ye + 3 * yQ)
+        linarith
+      linarith [(mul_eq_zero.1 hf).resolve_right hpos.ne']
+    refine Or.inl ⟨hye6, ?_⟩
+    rcases hs with h | h
+    · right
+      constructor <;> linarith
+    · left
+      constructor <;> linarith
+
+/-- **Gravity for free** (Lohitsiri and Tong): for rational hypercharges, the gauge anomalies of one family force the
+gravitational one to vanish. -/
+theorem grav_of_gauge_rat {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0) (h2 : 3 * yQ + yL = 0)
+    (hc : 6 * yQ ^ 3 + 3 * yu ^ 3 + 3 * yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 = 0) :
+    6 * yQ + 3 * yu + 3 * yd + 2 * yL + ye = 0 := by
+  rcases hypercharge_unique_rat h3 h2 hc with ⟨hL, ⟨he, ⟨hu, hd⟩ | ⟨hu, hd⟩⟩ | ⟨h0, he, hd⟩⟩ <;> linarith
+
+/-- **Over `ℝ` the rationality matters**: with `Y_Q = 1`, `Y_u = Y_d = −1`, `Y_L = −3` and `Y_e = 54^{1/3}`, the gauge
+anomalies vanish and the gravitational one does not. -/
+theorem gauge_not_grav_real : ∃ ye : ℝ,
+    6 * 1 ^ 3 + 3 * (-1) ^ 3 + 3 * (-1) ^ 3 + 2 * (-3) ^ 3 + ye ^ 3 = 0 ∧
+      6 * 1 + 3 * (-1) + 3 * (-1) + 2 * (-3) + ye ≠ 0 := by
+  have h : ((54 : ℝ) ^ ((1 : ℝ) / 3)) ^ 3 = 54 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 54)]
+    norm_num
+  refine ⟨(54 : ℝ) ^ ((1 : ℝ) / 3), by rw [h]; norm_num, fun h' => ?_⟩
+  have h6 : (54 : ℝ) ^ ((1 : ℝ) / 3) = 6 := by linarith
+  rw [h6] at h
+  norm_num at h
 
 /-! ### Families -/
 

@@ -48,6 +48,12 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `Q, u^c, d^c, L, e^c` of one family, the anomalies `SU(3)²U(1)`, `SU(2)²U(1)`, gravitational and `U(1)³` vanish
   only for the Standard Model's hypercharges up to scale (and the exchange `u^c ↔ d^c`), or for the vector-like
   `Y_Q = 0`. With a right-handed neutrino (`SMAnchor.hypercharge_not_unique`) every `aY + b(B − L)` solves them.
+- **Rational charges need no gravity** (`SMAnchor.hypercharge_unique_rat`, `SMAnchor.grav_of_gauge_rat`,
+  `SMAnchor.gauge_not_grav_real`): for rational hypercharges the three gauge anomalies alone give the same answer, and
+  the gravitational anomaly follows. The substitution `v = (3Y_Q − s/2)/Y_e`, `w = (3Y_Q + s/2)/Y_e`, `s = Y_u − Y_d`,
+  turns the cubic into `v³ + w³ = 1`, and Fermat's last theorem for cubes (Mathlib's `fermatLastTheoremThree`, proved
+  in `ℤ[ω]`) leaves `v = 0` or `w = 0`. Over `ℝ` the gravitational anomaly is not implied: `Y_e = 54^{1/3}` with
+  `Y_Q = 1` solves the gauge anomalies and not it.
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry acting alike on `N` families and respecting the four Yukawa couplings has
   charges `a, −a − h, −a + h, b, −b + h, −b − h`; every anomaly coefficient is `N(3a + b)` times a fixed polynomial in
@@ -114,7 +120,9 @@ No paper here uses these results; they are formalised for their own sake.
   `l = 1, …, 5`, are not `1`, each by an explicit combination with that relation.
 - **The lock.** `s³A = 1` gives `A = s⁻³`, and `det A = 1` gives `s⁻⁶ = 1` (Mathlib's `Matrix.det_smul`).
 - **Anomalies.** With `Y_L = −3Y_Q`, `Y_d = −2Y_Q − Y_u` and `Y_e = 6Y_Q` from the linear equations, the cubic is
-  `−18·Y_Q(Y_u + 4Y_Q)(Y_u − 2Y_Q)`; the rest is `ring`.
+  `−18·Y_Q(Y_u + 4Y_Q)(Y_u − 2Y_Q)`; the rest is `ring`. Without the gravitational equation the cubic is
+  `Y_e³ = (9/2)Y_Q s² + 54Y_Q³`, which N. Lohitsiri and D. Tong map to the Fermat cubic; Mathlib's
+  `fermatLastTheoremFor_iff_rat` carries Fermat's last theorem for cubes from `ℕ` to `ℚ`.
 
 ## What is not here
 
