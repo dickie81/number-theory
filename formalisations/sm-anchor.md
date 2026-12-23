@@ -145,6 +145,17 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   point of its orbit can be given a finitely generated submodule so that the group carries the submodule at a point to
   the one at its image (`SMAnchor.exists_equivariant_lattice`). A point with finitely many images under a dense part of
   a connected group acting continuously is fixed by the whole group (`SMAnchor.fixed_of_dense_finite_orbit`).
+- **Rulers without compactness, and at the real place** (`SMAnchor.eq_zero_of_trace_mul`,
+  `SMAnchor.scalar_of_commute_all`, `SMAnchor.finite_mod_scalars_of_finite_traces`,
+  `SMAnchor.site_field_finite_of_span`, `SMAnchor.exists_invariant_posDef`, `SMAnchor.exists_equivariant_posDef`,
+  `SMAnchor.exists_real_ruler`): let a group act on `Kⁿ`, for any field `K`, and give two loops `a, b` and a site value
+  `s` the weight `φ(a, s) ψ(b, s)`, `ψ` gauge invariant. If the loops with `φ(a, s) ≠ 0` span all `n × n` matrices, as
+  do those with `ψ(b, s) ≠ 0`, and the total with each gauge class counted once is finite, then the elements that fix
+  `s` are finitely many up to elements that act by multiples of `1` (`SMAnchor.site_field_finite_of_span`). The traces
+  of `u · h v h⁻¹`, with `h` fixing `s`, are gauge invariant, and a matrix whose products with all matrices have trace
+  `0` is `0`; nothing is asked of the group's real points. If moreover `K = ℂ` and the group preserves a nonzero form,
+  each point of the orbit of `s` can be given a positive definite Hermitian form so that the group carries the form at a
+  point to the one at its image (`SMAnchor.exists_real_ruler`), by summing the finitely many `ρ(h) ρ(h)ᴴ`.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -439,13 +450,16 @@ an arithmetic home and show where that home stops.
   whose total is finite with each gauge class counted once (`SMAnchor.exists_local_ruler_weight`). For a weight that is
   one factor for each of two loops, on links in `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, `S ∋ 2`,
   nothing less will do up to the centre (`SMAnchor.eisenstein_site_field_finite`). Such a field is a choice of
-  whole-number grid at each site: with a finite stabiliser it gives every site a `ℤ[ω]`-lattice in `K² ⊕ K³`,
-  `K = ℚ(ω)`, that gauge transformations move along with it (`SMAnchor.exists_equivariant_lattice`). In one dimension
-  the construction is that of Hartnoll and Yang (2026, §5.3): link variables between successive times in the rational
-  points of a quaternion group, a site field with a point of the sphere and a vertex of every Bruhat–Tits tree, a
-  gauge-invariant link weight that falls off with the distance in the trees, and gauge fixing that leaves a finite group
-  of order 12. None of this selects the Standard Model: the sufficiency holds for every countable group. Whether such a
-  theory has the forces of the ordinary one at long distance is not addressed here.
+  whole-number grid at each site: with a finite stabiliser it gives every site a `ℤ[ω]`-lattice in `K² ⊕ K³`, `K =
+  ℚ(ω)`, that gauge transformations move along with it (`SMAnchor.exists_equivariant_lattice`). For groups whose real
+  points are not compact, such as the rational points of a unitary group of indefinite signature, the same is true, and
+  the field then also gives every site a positive definite form that moves along with it, a ruler at the real place
+  (`SMAnchor.site_field_finite_of_span`, `SMAnchor.exists_real_ruler`). In one dimension the construction is that of
+  Hartnoll and Yang (2026, §5.3): link variables between successive times in the rational points of a quaternion group,
+  a site field with a point of the sphere and a vertex of every Bruhat–Tits tree, a gauge-invariant link weight that
+  falls off with the distance in the trees, and gauge fixing that leaves a finite group of order 12. None of this
+  selects the Standard Model: the sufficiency holds for every countable group. Whether such a theory has the forces of
+  the ordinary one at long distance is not addressed here.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing

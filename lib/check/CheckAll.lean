@@ -3355,6 +3355,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exists_invariant_lattice
 #print axioms SMAnchor.exists_equivariant_lattice
 #print axioms SMAnchor.fixed_of_dense_finite_orbit
+#print axioms SMAnchor.eq_zero_of_trace_mul
+#print axioms SMAnchor.scalar_of_commute_all
+#print axioms SMAnchor.finite_mod_scalars_of_finite_traces
+#print axioms SMAnchor.site_field_finite_of_span
+#print axioms SMAnchor.exists_invariant_posDef
+#print axioms SMAnchor.exists_equivariant_posDef
+#print axioms SMAnchor.exists_real_ruler
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique

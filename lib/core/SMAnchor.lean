@@ -95,6 +95,14 @@ answer.
   (`holonomy_sum_diverges`). A site field with a finite stabiliser carries a lattice at each site that gauge
   transformations move along with it (`exists_equivariant_lattice`), a ruler. A power of the denominator is an explicit
   summable one-link weight (`summable_den_pow`).
+* **Rulers without compactness, and at the real place** (`eq_zero_of_trace_mul`, `scalar_of_commute_all`,
+  `finite_mod_scalars_of_finite_traces`, `site_field_finite_of_span`, `exists_invariant_posDef`,
+  `exists_equivariant_posDef`, `exists_real_ruler`): for a group of `n × n` matrices over any field, if the loops that
+  each factor of a gauge-invariant weight allows span all matrices and the total over gauge classes is finite, the
+  transformations that fix the site field are finitely many up to multiples of `1` (`site_field_finite_of_span`). Only
+  traces are used, no compactness, so this covers the rational points of indefinite unitary groups. If the matrices
+  preserve a nonzero form, each site then also carries a positive definite Hermitian form that moves with the site
+  field (`exists_real_ruler`): for an indefinite form, a ruler at the real place as well.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -2337,6 +2345,304 @@ theorem fixed_of_dense_finite_orbit {G X : Type*} [Group G] [TopologicalSpace G]
     refine ⟨?_, ?_⟩ <;> assumption
   have hg : g ∈ (fun g : G => g • x) ⁻¹' {x} := Set.eq_univ_iff_forall.mp (hclo.eq_univ ⟨1, by simp⟩) g
   exact hg
+
+/-! ### Rulers without compactness, and a ruler at the real place -/
+
+/-- **A matrix whose products with all matrices have trace `0` is `0`.** -/
+theorem eq_zero_of_trace_mul {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {X : Matrix n n K}
+    (h : ∀ Y : Matrix n n K, (Y * X).trace = 0) : X = 0 := by
+  ext i j
+  have h1 : ∑ a, ∑ b, (if a = j ∧ b = i then (1 : K) else 0) * X b a = 0 :=
+    h (Matrix.of fun a b => if a = j ∧ b = i then (1 : K) else 0)
+  have h2 : ∀ a ≠ j, ∑ b, (if a = j ∧ b = i then (1 : K) else 0) * X b a = 0 := fun a ha =>
+    Finset.sum_eq_zero fun b _ => by simp [ha]
+  have h3 : ∀ b ≠ i, (if j = j ∧ b = i then (1 : K) else 0) * X b j = 0 := fun b hb => by simp [hb]
+  rw [Fintype.sum_eq_single j h2, Fintype.sum_eq_single i h3] at h1
+  simpa using h1
+
+/-- **A matrix that commutes with all matrices is a multiple of `1`.** -/
+theorem scalar_of_commute_all {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {A : Matrix n n K}
+    (h : ∀ M : Matrix n n K, A * M = M * A) : ∃ z : K, A = z • (1 : Matrix n n K) := by
+  have key : ∀ i k j : n, A i k = if i = k then A j j else 0 := by
+    intro i k j
+    have h1 : ∑ c, A i c * (if c = k ∧ j = j then (1 : K) else 0) =
+        ∑ c, (if i = k ∧ c = j then (1 : K) else 0) * A c j :=
+      congrFun (congrFun (h (Matrix.of fun a b => if a = k ∧ b = j then (1 : K) else 0)) i) j
+    have h2 : ∀ c ≠ k, A i c * (if c = k ∧ j = j then (1 : K) else 0) = 0 := fun c hc => by simp [hc]
+    have h3 : ∀ c ≠ j, (if i = k ∧ c = j then (1 : K) else 0) * A c j = 0 := fun c hc => by simp [hc]
+    rw [Fintype.sum_eq_single k h2, Fintype.sum_eq_single j h3] at h1
+    simpa using h1
+  rcases isEmpty_or_nonempty n with hn | ⟨i₀⟩
+  · exact ⟨0, Matrix.ext fun i => (hn.false i).elim⟩
+  · refine ⟨A i₀ i₀, Matrix.ext fun i k => ?_⟩
+    rw [key i k i₀, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+
+/-- **Finitely many traces leave finitely many conjugations.** Let `ρ` map a group to the `n × n` matrices over a
+field, and let `A` and `B` be sets of elements whose images span all matrices. Let `H` be a subgroup such that, for
+each `u ∈ A` and `v ∈ B`, the trace of `ρ (u · h v h⁻¹)` takes only finitely many values as `h` runs over `H`. Then
+`H` is covered by finitely many translates of its elements that act by multiples of `1`: traces against a basis
+determine the conjugates of a basis, and these determine the conjugation. -/
+theorem finite_mod_scalars_of_finite_traces {K Γ n : Type*} [Field K] [Group Γ] [Fintype n] [DecidableEq n]
+    (ρ : Γ →* Matrix n n K) {A B : Set Γ} (hA : Submodule.span K (ρ '' A) = ⊤) (hB : Submodule.span K (ρ '' B) = ⊤)
+    (H : Subgroup Γ)
+    (hfin : ∀ u ∈ A, ∀ v ∈ B, (Set.range fun h : H => (ρ (u * ((h : Γ) * v * (h : Γ)⁻¹))).trace).Finite) :
+    ∃ T : Set Γ, T.Finite ∧ T ⊆ (H : Set Γ) ∧
+      ∀ h ∈ H, ∃ t ∈ T, ∃ z : K, ρ (t⁻¹ * h) = z • (1 : Matrix n n K) := by
+  obtain ⟨s, hs, hsA, hli⟩ := exists_linearIndependent K (ρ '' A)
+  obtain ⟨r, hr, hrB, hli'⟩ := exists_linearIndependent K (ρ '' B)
+  have : Finite s := hli.finite
+  have : Finite r := hli'.finite
+  choose a haA ha using fun i : s => hs i.2
+  choose b hbB hb using fun j : r => hr j.2
+  have key : ∀ t h : Γ,
+      (∀ (i : s) (j : r), (ρ (a i * (t * b j * t⁻¹))).trace = (ρ (a i * (h * b j * h⁻¹))).trace) →
+        ∃ z : K, ρ (t⁻¹ * h) = z • (1 : Matrix n n K) := by
+    intro t h hth
+    have h1 : ∀ j : r, ρ (t * b j * t⁻¹) = ρ (h * b j * h⁻¹) := by
+      intro j
+      refine sub_eq_zero.mp (eq_zero_of_trace_mul fun Y => ?_)
+      have hY : Y ∈ Submodule.span K s := by
+        rw [hsA, hA]
+        exact Submodule.mem_top
+      induction hY using Submodule.span_induction with
+      | mem x hx =>
+        have h2 := hth ⟨x, hx⟩ j
+        rw [map_mul ρ (a ⟨x, hx⟩) (t * b j * t⁻¹), map_mul ρ (a ⟨x, hx⟩) (h * b j * h⁻¹), ha ⟨x, hx⟩] at h2
+        rw [Matrix.mul_sub, Matrix.trace_sub, sub_eq_zero]
+        exact h2
+      | zero => rw [Matrix.zero_mul, Matrix.trace_zero]
+      | add x y _ _ hx hy => rw [Matrix.add_mul, Matrix.trace_add, hx, hy, add_zero]
+      | smul c x _ hx => rw [Matrix.smul_mul, Matrix.trace_smul, hx, smul_zero]
+    have h2 : ∀ j : r, ρ (t⁻¹ * h) * ρ (b j) = ρ (b j) * ρ (t⁻¹ * h) := by
+      intro j
+      calc ρ (t⁻¹ * h) * ρ (b j) = ρ t⁻¹ * ρ (h * b j * h⁻¹) * ρ h := by
+            rw [← map_mul ρ, ← map_mul ρ, ← map_mul ρ, show t⁻¹ * h * b j = t⁻¹ * (h * b j * h⁻¹) * h by group]
+        _ = ρ t⁻¹ * ρ (t * b j * t⁻¹) * ρ h := by rw [h1 j]
+        _ = ρ (b j) * ρ (t⁻¹ * h) := by
+            rw [← map_mul ρ, ← map_mul ρ, ← map_mul ρ, show t⁻¹ * (t * b j * t⁻¹) * h = b j * (t⁻¹ * h) by group]
+    refine scalar_of_commute_all fun M => ?_
+    have hM : M ∈ Submodule.span K r := by
+      rw [hrB, hB]
+      exact Submodule.mem_top
+    induction hM using Submodule.span_induction with
+    | mem x hx =>
+      have h3 := h2 ⟨x, hx⟩
+      rw [hb ⟨x, hx⟩] at h3
+      exact h3
+    | zero => rw [Matrix.mul_zero, Matrix.zero_mul]
+    | add x y _ _ hx hy => rw [Matrix.mul_add, Matrix.add_mul, hx, hy]
+    | smul c x _ hx => rw [Matrix.mul_smul, Matrix.smul_mul, hx]
+  obtain ⟨F, hF⟩ : ∃ F : Γ → s × r → K, ∀ h p, F h p = (ρ (a p.1 * (h * b p.2 * h⁻¹))).trace :=
+    ⟨fun h p => (ρ (a p.1 * (h * b p.2 * h⁻¹))).trace, fun _ _ => rfl⟩
+  have hFfin : (F '' (H : Set Γ)).Finite := by
+    refine (Set.Finite.pi fun p : s × r => hfin (a p.1) (haA p.1) (b p.2) (hbB p.2)).subset ?_
+    rintro _ ⟨h, hh, rfl⟩
+    exact Set.mem_univ_pi.mpr fun p => ⟨⟨h, SetLike.mem_coe.mp hh⟩, (hF h p).symm⟩
+  have hc : ∀ y ∈ F '' (H : Set Γ), ∃ t : Γ, t ∈ H ∧ F t = y := by
+    rintro _ ⟨h, hh, rfl⟩
+    exact ⟨h, SetLike.mem_coe.mp hh, rfl⟩
+  choose! t ht hty using hc
+  refine ⟨t '' (F '' (H : Set Γ)), hFfin.image t, ?_, fun h hh => ?_⟩
+  · rintro _ ⟨y, hy, rfl⟩
+    exact ht y hy
+  · have hy : F h ∈ F '' (H : Set Γ) := Set.mem_image_of_mem F (SetLike.mem_coe.mpr hh)
+    refine ⟨_, Set.mem_image_of_mem t hy, key _ h fun i j => ?_⟩
+    exact (hF (t (F h)) (i, j)).symm.trans ((congrFun (hty _ hy) (i, j)).trans (hF h (i, j)))
+
+/-- **Without compactness: a finite total forces a stabiliser that is finite up to multiples of `1`.** Two loops at one
+site take values in a group that acts on `Kⁿ`, for any field `K`, and a site field takes values in any set on which
+the group acts. The weight is a product of one factor for each loop, the second unchanged by gauge transformations,
+and each gauge class is counted once. Let the loops on which each factor does not vanish, at the site field `s`, span
+all `n × n` matrices; for positive factors this says that the group acts irreducibly on `Kⁿ`, also after extending `K`.
+If the total is finite, the gauge transformations that fix `s` are finitely many up to elements that act by multiples
+of `1`. Otherwise two loops `u` and `v` would give configurations `(u, h v h⁻¹)` of equal weight whose products have
+infinitely many different traces, so lie in infinitely many gauge classes. Nothing is asked of the real points of the
+group: this covers the rational points of `SL(2)` or of a unitary group of any signature, as well as compact groups
+(`gauge_class_sum_diverges` asks for a compact metric space). -/
+theorem site_field_finite_of_span {K Γ S n Q : Type*} [Field K] [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
+    (ρ : Γ →* Matrix n n K) {φ ψ : Γ → S → ℝ} (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S}
+    (hφs : Submodule.span K (ρ '' {a | φ a s ≠ 0}) = ⊤) (hψs : Submodule.span K (ρ '' {a | ψ a s ≠ 0}) = ⊤)
+    {cls : Γ → Γ → S → Q} (hcls : ∀ {a b a' b' : Γ} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : Γ) (r : S), f (cls a b r) = φ a r * ψ b r) (hsum : Summable f) :
+    ∃ T : Set Γ, T.Finite ∧ (∀ t ∈ T, t • s = s) ∧
+      ∀ g : Γ, g • s = s → ∃ t ∈ T, ∃ z : K, ρ (t⁻¹ * g) = z • (1 : Matrix n n K) := by
+  have hconj : ∀ g x : Γ, (ρ (g * x * g⁻¹)).trace = (ρ x).trace := fun g x => by
+    rw [map_mul ρ, Matrix.trace_mul_comm, ← map_mul ρ, inv_mul_cancel_left]
+  have hfin : ∀ u ∈ {a | φ a s ≠ 0}, ∀ v ∈ {a | ψ a s ≠ 0}, (Set.range fun h : MulAction.stabilizer Γ s =>
+      (ρ (u * ((h : Γ) * v * (h : Γ)⁻¹))).trace).Finite := by
+    intro u hu v hv
+    by_contra hinf
+    have hu' : φ u s ≠ 0 := hu
+    have hv' : ψ v s ≠ 0 := hv
+    obtain ⟨D, hD, hpick⟩ : ∃ D : Set K, D.Infinite ∧ ∀ y ∈ D, ∃ h : Γ, h • s = s ∧
+        (ρ (u * (h * v * h⁻¹))).trace = y := by
+      refine ⟨Set.range fun h : MulAction.stabilizer Γ s => (ρ (u * ((h : Γ) * v * (h : Γ)⁻¹))).trace, hinf, ?_⟩
+      rintro _ ⟨h, rfl⟩
+      exact ⟨h, MulAction.mem_stabilizer_iff.mp h.2, rfl⟩
+    choose! h hh hd using hpick
+    have hinj : Set.InjOn (fun y => cls u (h y * v * (h y)⁻¹) s) D := by
+      intro y hy y' hy' hEq
+      obtain ⟨g, hg₁, hg₂, -⟩ := hcls hEq
+      calc y = (ρ (u * (h y * v * (h y)⁻¹))).trace := (hd y hy).symm
+        _ = (ρ (g * (u * (h y * v * (h y)⁻¹)) * g⁻¹)).trace := (hconj g _).symm
+        _ = (ρ (g * u * g⁻¹ * (g * (h y * v * (h y)⁻¹) * g⁻¹))).trace := by
+            rw [show g * (u * (h y * v * (h y)⁻¹)) * g⁻¹ = g * u * g⁻¹ * (g * (h y * v * (h y)⁻¹) * g⁻¹) by group]
+        _ = (ρ (u * (h y' * v * (h y')⁻¹))).trace := by rw [hg₁, hg₂]
+        _ = y' := hd y' hy'
+    refine mul_ne_zero hu' hv'
+      (summable_const_eq_zero hsum (s := (fun y => cls u (h y * v * (h y)⁻¹) s) '' D) ?_ ?_)
+    · intro hfin
+      exact hD (Set.Finite.of_finite_image hfin hinj)
+    · rintro _ ⟨y, hy, rfl⟩
+      have h1 := hψ (h y) v s
+      rw [hh y hy] at h1
+      show f (cls u (h y * v * (h y)⁻¹) s) = φ u s * ψ v s
+      rw [hf, h1]
+  obtain ⟨T, hT, hTH, hcov⟩ := finite_mod_scalars_of_finite_traces ρ hφs hψs (MulAction.stabilizer Γ s) hfin
+  exact ⟨T, hT, fun t ht => MulAction.mem_stabilizer_iff.mp (SetLike.mem_coe.mp (hTH ht)),
+    fun g hg => hcov g (MulAction.mem_stabilizer_iff.mpr hg)⟩
+
+open scoped ComplexOrder Matrix in
+/-- **A group of symmetries that is finite up to phases keeps a positive form.** Let a group act on `ℂⁿ` through `ρ`,
+and let `H` be a subgroup for which the matrices `ρ(h) ρ(h)ᴴ` are finitely many, as for a finite group, or one that is
+finite up to multiples of `1` by numbers of absolute value `1`. Their sum is positive definite, and `H` preserves it
+(Weyl's averaging): `h` permutes them. -/
+theorem exists_invariant_posDef {Γ n : Type*} [Group Γ] [Fintype n] [DecidableEq n] (ρ : Γ →* Matrix n n ℂ)
+    (H : Subgroup Γ) (hfin : (Set.range fun h : H => ρ (h : Γ) * (ρ (h : Γ))ᴴ).Finite) :
+    ∃ P : Matrix n n ℂ, P.PosDef ∧ ∀ h ∈ H, ρ h * P * (ρ h)ᴴ = P := by
+  obtain ⟨I, hI⟩ : ∃ I : Set (Matrix n n ℂ), I = Set.range fun h : H => ρ (h : Γ) * (ρ (h : Γ))ᴴ := ⟨_, rfl⟩
+  rw [← hI] at hfin
+  let _ : Fintype I := hfin.fintype
+  have hk : ∀ X : I, ∃ k : Γ, ρ k * (ρ k)ᴴ = (X : Matrix n n ℂ) := by
+    rintro ⟨X, hX⟩
+    rw [hI] at hX
+    obtain ⟨k, rfl⟩ := hX
+    exact ⟨k, rfl⟩
+  choose k hk using hk
+  have hmem : ∀ h ∈ H, ∀ X ∈ I, ρ h * X * (ρ h)ᴴ ∈ I := by
+    intro h hh X hX
+    rw [hI] at hX ⊢
+    obtain ⟨l, rfl⟩ := hX
+    refine ⟨⟨h, hh⟩ * l, ?_⟩
+    show ρ (h * (l : Γ)) * (ρ (h * (l : Γ)))ᴴ = ρ h * (ρ (l : Γ) * (ρ (l : Γ))ᴴ) * (ρ h)ᴴ
+    rw [map_mul ρ, Matrix.conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  have hcancel : ∀ (h : Γ) (X : Matrix n n ℂ), ρ h⁻¹ * (ρ h * X * (ρ h)ᴴ) * (ρ h⁻¹)ᴴ = X := by
+    intro h X
+    calc ρ h⁻¹ * (ρ h * X * (ρ h)ᴴ) * (ρ h⁻¹)ᴴ = ρ h⁻¹ * ρ h * X * ((ρ h)ᴴ * (ρ h⁻¹)ᴴ) := by
+          simp only [Matrix.mul_assoc]
+      _ = X := by
+          rw [← Matrix.conjTranspose_mul, ← map_mul ρ, inv_mul_cancel, map_one ρ, Matrix.conjTranspose_one,
+            Matrix.one_mul, Matrix.mul_one]
+  have hone : (1 : Matrix n n ℂ) ∈ I := by
+    rw [hI]
+    refine ⟨1, ?_⟩
+    show ρ 1 * (ρ 1)ᴴ = 1
+    rw [map_one ρ, Matrix.conjTranspose_one, Matrix.mul_one]
+  obtain ⟨E, hE⟩ : ∃ E : Matrix n (I × n) ℂ, ∀ (i : n) (X : I) (j : n), E i (X, j) = ρ (k X) i j :=
+    ⟨Matrix.of fun i p => ρ (k p.1) i p.2, fun _ _ _ => rfl⟩
+  have hvec : ∀ (y : n → ℂ) (j : n), Matrix.vecMul y E (⟨1, hone⟩, j) = Matrix.vecMul y (ρ (k ⟨1, hone⟩)) j := by
+    intro y j
+    show ∑ i, y i * E i (⟨1, hone⟩, j) = ∑ i, y i * ρ (k ⟨1, hone⟩) i j
+    exact Finset.sum_congr rfl fun i _ => by rw [hE]
+  have hback : ∀ y : n → ℂ,
+      Matrix.vecMul (Matrix.vecMul y (ρ (k ⟨1, hone⟩))) (ρ (k ⟨1, hone⟩)⁻¹) = y := by
+    intro y
+    rw [Matrix.vecMul_vecMul, ← map_mul ρ, mul_inv_cancel, map_one ρ, Matrix.vecMul_one]
+  have hinj : Function.Injective E.vecMul := by
+    intro y z hyz
+    have h1 : Matrix.vecMul y (ρ (k ⟨1, hone⟩)) = Matrix.vecMul z (ρ (k ⟨1, hone⟩)) := by
+      funext j
+      rw [← hvec y j, ← hvec z j]
+      exact congrFun hyz (⟨1, hone⟩, j)
+    rw [← hback y, h1, hback z]
+  have hsum : E * Eᴴ = ∑ X : I, (X : Matrix n n ℂ) := by
+    ext i j
+    rw [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.sum_apply]
+    refine Finset.sum_congr rfl fun X _ => ?_
+    rw [← hk X, Matrix.mul_apply]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [Matrix.conjTranspose_apply, Matrix.conjTranspose_apply, hE, hE]
+  refine ⟨E * Eᴴ, Matrix.PosDef.mul_conjTranspose_self E hinj, fun h hh => ?_⟩
+  rw [hsum, Matrix.mul_sum, Matrix.sum_mul]
+  let e : I ≃ I :=
+    { toFun := fun X => ⟨ρ h * X * (ρ h)ᴴ, hmem h hh X X.2⟩
+      invFun := fun X => ⟨ρ h⁻¹ * X * (ρ h⁻¹)ᴴ, hmem h⁻¹ (H.inv_mem hh) X X.2⟩
+      left_inv := fun X => Subtype.ext (hcancel h X)
+      right_inv := fun X => Subtype.ext (by
+        have h1 := hcancel h⁻¹ (X : Matrix n n ℂ)
+        rw [inv_inv] at h1
+        exact h1) }
+  exact Equiv.sum_comp e fun X : I => (X : Matrix n n ℂ)
+
+open scoped ComplexOrder Matrix in
+/-- **A positive form that moves with the site field.** Let a group act on a set and on `ℂⁿ`, and let the matrices
+`ρ(h) ρ(h)ᴴ` be finitely many for the elements `h` that fix a point `s`. Then every point of the orbit of `s` can be
+given a positive definite Hermitian form so that gauge transformations carry the form at a point to the form at its
+image. This is `exists_equivariant_lattice` for the real numbers in place of a prime. -/
+theorem exists_equivariant_posDef {Γ S n : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
+    (ρ : Γ →* Matrix n n ℂ) (s : S)
+    (hfin : (Set.range fun h : MulAction.stabilizer Γ s => ρ (h : Γ) * (ρ (h : Γ))ᴴ).Finite) :
+    ∃ P : S → Matrix n n ℂ, (∀ g : Γ, (P (g • s)).PosDef) ∧
+      ∀ g h : Γ, P (g • h • s) = ρ g * P (h • s) * (ρ g)ᴴ := by
+  obtain ⟨P₁, hpos, hinv⟩ := exists_invariant_posDef ρ (MulAction.stabilizer Γ s) hfin
+  obtain ⟨c, hc⟩ : ∃ c : S → Γ, ∀ g : Γ, c (g • s) • s = g • s := by
+    have h : ∀ r : S, (∃ g : Γ, g • s = r) → ∃ g : Γ, g • s = r := fun _ h => h
+    choose! c hc using h
+    exact ⟨c, fun g => hc _ ⟨g, rfl⟩⟩
+  have hP : ∀ g : Γ, ρ (c (g • s)) * P₁ * (ρ (c (g • s)))ᴴ = ρ g * P₁ * (ρ g)ᴴ := by
+    intro g
+    have hstab : g⁻¹ * c (g • s) ∈ MulAction.stabilizer Γ s := by
+      rw [MulAction.mem_stabilizer_iff, mul_smul, hc g, inv_smul_smul]
+    have e : ρ (c (g • s)) = ρ g * ρ (g⁻¹ * c (g • s)) := by rw [← map_mul ρ, mul_inv_cancel_left]
+    calc ρ (c (g • s)) * P₁ * (ρ (c (g • s)))ᴴ
+        = ρ g * (ρ (g⁻¹ * c (g • s)) * P₁ * (ρ (g⁻¹ * c (g • s)))ᴴ) * (ρ g)ᴴ := by
+          rw [e, Matrix.conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+      _ = ρ g * P₁ * (ρ g)ᴴ := by rw [hinv _ hstab]
+  refine ⟨fun r => ρ (c r) * P₁ * (ρ (c r))ᴴ, fun g => ?_, fun g h => ?_⟩
+  · have hone : ρ (c (g • s)) * ρ (c (g • s))⁻¹ = 1 := by rw [← map_mul ρ, mul_inv_cancel, map_one ρ]
+    exact hpos.mul_mul_conjTranspose_same (B := ρ (c (g • s))) fun x y hxy => by
+      simpa [Matrix.vecMul_vecMul, hone] using congrArg (fun v => Matrix.vecMul v (ρ (c (g • s))⁻¹)) hxy
+  · show ρ (c (g • h • s)) * P₁ * (ρ (c (g • h • s)))ᴴ = ρ g * (ρ (c (h • s)) * P₁ * (ρ (c (h • s)))ᴴ) * (ρ g)ᴴ
+    rw [hP h, ← mul_smul, hP (g * h), map_mul ρ, Matrix.conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+
+open scoped ComplexOrder Matrix in
+/-- **A finite total forces a ruler at the real place too.** Let the group act on `ℂⁿ` by matrices that preserve some
+nonzero form `J`, Hermitian or not and of any signature, and let the loops on which the two factors of a weight as in
+`site_field_finite_of_span` do not vanish, at the site field `s`, span all matrices. If the total is finite, every
+point of the orbit of `s` can be given a positive definite Hermitian form that moves with it under gauge
+transformations: the multiples of `1` that preserve `J` have absolute value `1`, so the elements that fix `s` give
+finitely many matrices `ρ(h) ρ(h)ᴴ`. When all the matrices are unitary the identity matrix is such a form at every
+point, and this says nothing new; for an indefinite `J` it says that the site field carries a choice of positive form,
+that is, of a maximal compact subgroup, at each site. -/
+theorem exists_real_ruler {Γ S n Q : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
+    (ρ : Γ →* Matrix n n ℂ) {J : Matrix n n ℂ} (hJ : J ≠ 0) (hρJ : ∀ g, ρ g * J * (ρ g)ᴴ = J)
+    {φ ψ : Γ → S → ℝ} (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S}
+    (hφs : Submodule.span ℂ (ρ '' {a | φ a s ≠ 0}) = ⊤) (hψs : Submodule.span ℂ (ρ '' {a | ψ a s ≠ 0}) = ⊤)
+    {cls : Γ → Γ → S → Q} (hcls : ∀ {a b a' b' : Γ} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : Γ) (r : S), f (cls a b r) = φ a r * ψ b r) (hsum : Summable f) :
+    ∃ P : S → Matrix n n ℂ, (∀ g : Γ, (P (g • s)).PosDef) ∧
+      ∀ g h : Γ, P (g • h • s) = ρ g * P (h • s) * (ρ g)ᴴ := by
+  obtain ⟨T, hT, -, hcov⟩ := site_field_finite_of_span ρ hψ hφs hψs hcls hf hsum
+  refine exists_equivariant_posDef ρ s ((hT.image fun t => ρ t * (ρ t)ᴴ).subset ?_)
+  rintro _ ⟨g, rfl⟩
+  obtain ⟨t, ht, z, hz⟩ := hcov g (MulAction.mem_stabilizer_iff.mp g.2)
+  have hzz : z * star z = 1 := by
+    have h1 := hρJ (t⁻¹ * (g : Γ))
+    rw [hz, Matrix.conjTranspose_smul, Matrix.conjTranspose_one, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul,
+      Matrix.mul_one, smul_smul] at h1
+    have h2 : (star z * z - 1) • J = 0 := by rw [sub_smul, one_smul, h1, sub_self]
+    linear_combination (smul_eq_zero.mp h2).resolve_right hJ
+  have h1 : ρ (g : Γ) = z • ρ t := by
+    calc ρ (g : Γ) = ρ t * ρ (t⁻¹ * (g : Γ)) := by rw [← map_mul ρ, mul_inv_cancel_left]
+      _ = z • ρ t := by rw [hz, Matrix.mul_smul, Matrix.mul_one]
+  refine ⟨t, ht, ?_⟩
+  show ρ t * (ρ t)ᴴ = ρ (g : Γ) * (ρ (g : Γ))ᴴ
+  rw [h1, Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hzz, one_smul]
 
 /-! ### Hypercharge from anomalies -/
 
