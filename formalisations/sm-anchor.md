@@ -236,13 +236,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `SMAnchor.antisymmetric_matter`, `SMAnchor.antisymmetric_matter_attained`, `SMAnchor.fewest_carriers`,
   `SMAnchor.wedge_content`): for `n ≥ 3` and `h₁ + … + hₙ = 0` the sum of `(∑_{i ∈ S} hᵢ)³` over the sets `S` of `k`
   indices is `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)` times `∑ hᵢ³` (a binomial with a negative lower entry is
-  `0`), and it changes sign under `k ↦ n − k`; this is the cubic anomaly of `Λᵏ ℂⁿ`. For `SU(n)` with any `n`, take
-  `c_k` left-handed multiplets in `Λᵏ ℂⁿ`, `1 ≤ k ≤ n − 1`, with vanishing cubic anomaly and with `c_k ≠ c_{n−k}` for
-  some `k`. Then there are at least fifteen Weyl fermions, and exactly fifteen only for `n = 5` with one `Λ²` and one
-  `Λ⁴`, or one `Λ¹` and one `Λ³` (`SMAnchor.antisymmetric_matter`). With `ℂ⁵ = ℂ³ ⊕ ℂ²` and
-  `6Y = diag(−2, −2, −2, 3, 3)` the first has exactly the weights of one Standard Model family
-  (`SMAnchor.wedge_content`). For `p + q = 5` the dimension `p² + q² − 1` of `S(U(p) × U(q))` is least, `12`, exactly
-  for `{p, q} = {2, 3}` (`SMAnchor.fewest_carriers`).
+  `0`), and it changes sign under `k ↦ n − k`, as its coefficient does (`SMAnchor.wedge_coefficient_compl`); this is the
+  cubic anomaly of `Λᵏ ℂⁿ`. For `SU(n)` with any `n`, take `c_k` left-handed multiplets in `Λᵏ ℂⁿ`, `1 ≤ k ≤ n − 1`,
+  with vanishing cubic anomaly and with `c_k ≠ c_{n−k}` for some `k`. Then there are at least fifteen Weyl fermions, and
+  exactly fifteen only for `n = 5` with one `Λ²` and one `Λ⁴`, or one `Λ¹` and one `Λ³`
+  (`SMAnchor.antisymmetric_matter`). With `ℂ⁵ = ℂ³ ⊕ ℂ²` and `6Y = diag(−2, −2, −2, 3, 3)` the first has exactly the
+  weights of one Standard Model family (`SMAnchor.wedge_content`). For `p + q = 5` the dimension `p² + q² − 1` of
+  `S(U(p) × U(q))` is least, `12`, exactly for `{p, q} = {2, 3}` (`SMAnchor.fewest_carriers`).
 - **Fifteen states from fractions** (`SMAnchor.fraction_packets`, `SMAnchor.fifteen_le_fraction_packets`,
   `SMAnchor.fraction_packets_attained`, `SMAnchor.fraction_packets_bound_needed`, `SMAnchor.cutCharges_two_blocks`): for
   coprime `0 < p ≤ q` let the integer `m(p, q)` be the number of left-handed minus right-handed packets of `q` states

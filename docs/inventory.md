@@ -1919,7 +1919,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.wedge_anomaly_succ`: The cubic anomaly of an antisymmetric power, in one formula
 - `SMAnchor.wedge_anomaly`: The cubic anomaly of antisymmetric powers ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_anomaly_compl`: The cubic anomaly changes sign from `Λ^k ℂⁿ` to `Λ^(n − k) ℂⁿ` ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.wedge_coefficient_compl`: The coefficient changes sign under `k ↦ n − k`
+- `SMAnchor.wedge_coefficient_compl`: The coefficient changes sign under `k ↦ n − k` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_gravity`: Antisymmetric powers have no mixed anomaly with gravity ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedgeAnomaly_sum_cubes`: `wedgeAnomaly n k` is the cubic anomaly of `Λ^k ℂⁿ` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.antisymmetric_matter`: The smallest chiral anomaly-free matter in antisymmetric powers has fifteen Weyl fermions ([note](../formalisations/sm-anchor.md))
