@@ -9038,7 +9038,8 @@ site (cyclic algebras, textbook), and sums and products of such matrices behave 
 loops and the determinants lie in the number field for a single family already. The multiple of three in
 `twisted_copies_dvd` rests on a demand on the components of the quark field, which nobody can measure. -/
 theorem twisted_weights_fixed {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] (r : R →+* R)
-    (T : (Matrix ι ι R)ˣ) {W : Matrix ι ι R} (h : W.map r = ↑T * W * ↑T⁻¹) :
+    (T : (Matrix ι ι R)ˣ) {W : Matrix ι ι R}
+    (h : W.map r = (T : Matrix ι ι R) * W * ((T⁻¹ : (Matrix ι ι R)ˣ) : Matrix ι ι R)) :
     r W.det = W.det ∧ r W.trace = W.trace := by
   constructor
   · rw [RingHom.map_det, RingHom.mapMatrix_apply, h, Matrix.det_units_conj]
