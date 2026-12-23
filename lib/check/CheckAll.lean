@@ -3363,6 +3363,17 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exists_equivariant_posDef
 #print axioms SMAnchor.exists_real_ruler
 #print axioms SMAnchor.ruler_invisible
+#print axioms SMAnchor.exists_split_basis
+#print axioms SMAnchor.split_of_preserves
+#print axioms SMAnchor.stabiliser_split
+#print axioms SMAnchor.unitary_ruler_stabiliser
+#print axioms SMAnchor.indefinite_ruler_stabiliser
+#print axioms SMAnchor.isotropic_subspace_iff
+#print axioms SMAnchor.isotropic_plane_iff
+#print axioms SMAnchor.isotropic_half_iff
+#print axioms SMAnchor.not_summable_of_fixed_unipotent
+#print axioms SMAnchor.unipotent_pair_indefinite
+#print axioms SMAnchor.site_field_span_needed
 #print axioms SMAnchor.hypercharge_unique
 #print axioms SMAnchor.sm_anomaly_free
 #print axioms SMAnchor.hypercharge_not_unique

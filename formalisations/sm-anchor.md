@@ -156,6 +156,30 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `0` is `0`; nothing is asked of the group's real points. If moreover `K = ℂ` and the group preserves a nonzero form,
   each point of the orbit of `s` can be given a positive definite Hermitian form so that the group carries the form at a
   point to the one at its image (`SMAnchor.exists_real_ruler`), by summing the finitely many `ρ(h) ρ(h)ᴴ`.
+- **What a ruler leaves at a site** (`SMAnchor.exists_split_basis`, `SMAnchor.split_of_preserves`,
+  `SMAnchor.stabiliser_split`, `SMAnchor.unitary_ruler_stabiliser`, `SMAnchor.indefinite_ruler_stabiliser`,
+  `SMAnchor.isotropic_subspace_iff`, `SMAnchor.isotropic_plane_iff`, `SMAnchor.isotropic_half_iff`): for a positive
+  definite matrix `P` and an invertible Hermitian matrix `J` there is an invertible `B` with `J = B diag(ε) Bᴴ`, each
+  `ε_i = ±1`, and `P = B diag(d) Bᴴ`, each `d_i > 0`. A matrix that preserves both forms is, in the basis `B`, unitary
+  and without entries between places with different `ε` (`SMAnchor.split_of_preserves`). So if in the previous item the
+  preserved form is Hermitian and invertible and the total is finite, one basis turns all elements that fix `s` into
+  pairs of unitary blocks (`SMAnchor.stabiliser_split`). For the form with `p` plus and `q` minus signs and the standard
+  ruler, over `ℂ` or any commutative domain with an involution in which `2 ≠ 0`, the matrices of determinant one that
+  preserve both are exactly the pairs `(A, B) ∈ U(p) × U(q)` with `det A · det B = 1`
+  (`SMAnchor.indefinite_ruler_stabiliser`). The form vanishes on some subspace of dimension `d` exactly when `d ≤ p` and
+  `d ≤ q` (`SMAnchor.isotropic_subspace_iff`). For `p + q = 5` it vanishes on a plane exactly for `(3, 2)` and `(2, 3)`
+  (`SMAnchor.isotropic_plane_iff`); in any number of variables it vanishes on a subspace of half the dimension, rounded
+  down, exactly when `p` and `q` differ by at most one (`SMAnchor.isotropic_half_iff`).
+- **Rulers at the primes alone, and loops that do not span** (`SMAnchor.not_summable_of_fixed_unipotent`,
+  `SMAnchor.unipotent_pair_indefinite`, `SMAnchor.site_field_span_needed`): let `T` and `T'` act on `Kⁿ`, for a field
+  `K` of characteristic zero, by `1 + N` and `1 + N'` with `N² = N'² = 0` and `tr (N'N N'N) ≠ 0`, let `T` fix the site
+  value `s`, and let neither factor of the weight vanish on `T'` at `s`. Then the total with each gauge class counted
+  once is infinite (`SMAnchor.not_summable_of_fixed_unipotent`). For `t = √−3` the matrices `N = (t, −t; t, −t)` and
+  `N' = (t, t; −t, −t)` are such a pair, and `1 + N` and `1 + N'` preserve the form `diag(1, −1)`
+  (`SMAnchor.unipotent_pair_indefinite`). The hypothesis of `SMAnchor.site_field_finite_of_span` that the loops span all
+  matrices cannot be dropped: on a group of 2×2 matrices over `ℚ` there is a gauge-invariant weight with finite total
+  for which the elements that fix the site value are not finitely many up to multiples of `1`
+  (`SMAnchor.site_field_span_needed`).
 - **A ruler hides the larger group** (`SMAnchor.ruler_invisible`): let `G` act on sets `X` and `S`, on `S` transitively,
   and let `K` fix `s₀ ∈ S`. Every `K`-invariant function `f` on `X` is `x ↦ F(x, s₀)` for exactly one `G`-invariant
   function `F` on `X × S`, namely `F(x, g s₀) = f(g⁻¹ x)`.
@@ -464,19 +488,33 @@ an arithmetic home and show where that home stops.
   ℚ(ω)`, that gauge transformations move along with it (`SMAnchor.exists_equivariant_lattice`). For groups whose real
   points are not compact, such as the rational points of a unitary group of indefinite signature, the same is true, and
   the field then also gives every site a positive definite form that moves along with it, a ruler at the real place
-  (`SMAnchor.site_field_finite_of_span`, `SMAnchor.exists_real_ruler`). In one dimension the construction is that of
+  (`SMAnchor.site_field_finite_of_span`, `SMAnchor.exists_real_ruler`). Rulers at the primes alone can leave the total
+  infinite there (`SMAnchor.not_summable_of_fixed_unipotent`): a matrix with whole-number entries whose inverse also has
+  whole-number entries moves the standard lattice at no prime. In one dimension the construction is that of
   Hartnoll and Yang (2026, §5.3): link variables between successive times in the rational points of a quaternion group,
   a site field with a point of the sphere and a vertex of every Bruhat–Tits tree, a gauge-invariant link weight that
   falls off with the distance in the trees, and gauge fixing that leaves a finite group of order 12. None of this
   selects the Standard Model: the sufficiency holds for every countable group. Whether such a theory has the forces of
   the ordinary one at long distance is not addressed here.
+- **What a ruler leaves is a pair of unitary blocks.** If the total is finite and the form that the group preserves is
+  Hermitian and invertible, there is one basis in which every gauge transformation that fixes a given site field is a
+  pair of unitary blocks, one for the plus signs of the form and one for the minus signs (`SMAnchor.stabiliser_split`).
+  For `SU(3, 2)` and the standard ruler the pairs are exactly `S(U(3) × U(2))`, the Standard Model's group
+  (`SMAnchor.indefinite_ruler_stabiliser`). This is a home for the group and not a reason for it: the signs are put in
+  by hand, and so is the condition that yields them, five variables and a plane on which the form vanishes
+  (`SMAnchor.isotropic_plane_iff`). The larger group is not new either: Morel (1980) studied `SU(p, q)` with the forces
+  `SU(p) × SU(q) × U(1)`, `SU(3, 2)` among them, and Love (1984) proposed `SU(3, 2)` as the group of a unified theory.
 - **A ruler hides the larger group.** One way to look for the Standard Model's group is to start from a larger
   whole-number group with rulers at the sites and to read the forces off from the symmetry that is left. Laws that may
   use the ruler freely then say nothing about the larger group: every law that respects the symmetry left at a site
-  comes from exactly one law of the larger group with its ruler (`SMAnchor.ruler_invisible`). Physicists know this for
-  the electroweak group: the general action that respects only electromagnetism is equivalent to the general one in
-  which the electroweak group is nonlinearly realised (Burgess and London 1992). So such a construction can give the
-  group, but a prediction beyond it needs a principle that restricts how the ruler enters the law.
+  comes from exactly one law of the larger group with its ruler (`SMAnchor.ruler_invisible`). This is well known in
+  physics: the general action that respects only electromagnetism is equivalent to the general one in which the
+  electroweak group is nonlinearly realised (Burgess and London 1992), and for `SU(5)` and `SU(3, 2)` with the Standard
+  Model's forces, Morel (1980, p. 7) notes that the effective theory keeps "no memory of the compactness" of the larger
+  group. So such a construction can give the group, but a prediction beyond it needs a principle that restricts how the
+  ruler enters the law. The statement is about site fields that are all images of one another. If the rulers at the real
+  place range over a continuum of positive definite forms, a countable group cannot carry one of them to every other,
+  and a law may also depend on where the ruler sits; what such a dependence could give is not studied here.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -570,7 +608,9 @@ itself. What is proved is relative, as listed.
   2202.08263 (2022), abstract and §2.1; S. A. Hartnoll and M. Yang, *Adelic sigma models and L-functions*, arXiv
   2612.30019 (2026), §5.3, eqs. (110)–(120).
 - A ruler hides the larger group: C. P. Burgess and D. London, *Light spin-one particles imply gauge invariance*, arXiv
-  hep-ph/9203215 (1992), abstract (the same statement for the electroweak group).
+  hep-ph/9203215 (1992), abstract (the same statement for the electroweak group); B. Morel, *Local non-linear
+  realizations and grand unified theories*, Harvard preprint HUTP-80/A025 (1980), pp. 3–7; T. R. Love, *The geometry of
+  grand unification*, Int. J. Theor. Phys. 23 (1984), 801, abstract.
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
 

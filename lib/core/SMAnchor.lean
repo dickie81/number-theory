@@ -103,6 +103,22 @@ answer.
   traces are used, no compactness, so this covers the rational points of indefinite unitary groups. If the matrices
   preserve a nonzero form, each site then also carries a positive definite Hermitian form that moves with the site
   field (`exists_real_ruler`): for an indefinite form, a ruler at the real place as well.
+* **What a ruler leaves at a site** (`exists_split_basis`, `split_of_preserves`, `stabiliser_split`,
+  `unitary_ruler_stabiliser`, `indefinite_ruler_stabiliser`, `isotropic_subspace_iff`, `isotropic_plane_iff`,
+  `isotropic_half_iff`): a positive definite matrix and an invertible Hermitian matrix are diagonal in one common basis,
+  the second with entries `±1`. So if the total over gauge classes is finite and the preserved form is Hermitian and
+  invertible, the transformations that fix a site field are, in one basis for all of them, pairs of unitary blocks, one
+  block for each sign (`stabiliser_split`). With `p` plus and `q` minus signs and determinant one, what fixes the
+  standard ruler is exactly `S(U(p) × U(q))` (`indefinite_ruler_stabiliser`). That is the Standard Model's group for the
+  signs `(3, 2)`, which are put in by hand; five variables and a plane on which the form vanishes leave only `(3, 2)`
+  and `(2, 3)` (`isotropic_plane_iff`).
+* **Rulers at the primes alone, and loops that do not span** (`not_summable_of_fixed_unipotent`,
+  `unipotent_pair_indefinite`, `site_field_span_needed`): if a site field is fixed by a transformation `1 + N` with
+  `N² = 0`, and the weight allows a second loop `1 + N'` of this kind with `tr (N'N N'N) ≠ 0`, the total over gauge
+  classes is infinite. The form `diag(1, −1)` is preserved by such a pair with whole-number entries in `ℚ(√−3)`, and
+  whole-number matrices with whole-number inverses leave the standard lattice at every prime as it is, so for an
+  indefinite form rulers at the primes alone can leave the total infinite. The hypothesis of `site_field_finite_of_span`
+  that the loops span all matrices cannot be dropped.
 * **A ruler hides the larger group** (`ruler_invisible`): if a group acts transitively on the site fields, its invariant
   functions of configurations and site fields correspond one to one to the functions of the configurations alone that
   are invariant under the stabiliser of one site field. So a law in which the site field may appear freely carries no
@@ -2677,6 +2693,750 @@ theorem ruler_invisible {G X S Y : Type*} [Group G] [MulAction G X] [MulAction G
   · funext x s
     show F x s = f ((c s)⁻¹ • x)
     rw [← hF.2, ← hF.1 (c s) ((c s)⁻¹ • x) s₀, smul_inv_smul, hc]
+
+/-! ### What a ruler leaves at a site -/
+
+open scoped ComplexOrder Matrix in
+/-- **A Hermitian matrix is diagonal in a unitary basis.** This is Mathlib's spectral theorem written as a product of
+three matrices, `A = U * diag(l) * Uᴴ` with `U` unitary and every `l i` real. If `A` is positive definite, every `l i`
+is positive. -/
+theorem exists_unitary_diagonal {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℂ} (hA : A.IsHermitian) :
+    ∃ (U : Matrix n n ℂ) (l : n → ℝ), U * Uᴴ = 1 ∧ A = U * Matrix.diagonal (fun i => (l i : ℂ)) * Uᴴ ∧
+      (A.PosDef → ∀ i, 0 < l i) := by
+  refine ⟨(hA.eigenvectorUnitary : Matrix n n ℂ), hA.eigenvalues, ?_, ?_, fun h i => h.eigenvalues_pos i⟩
+  · have h : (hA.eigenvectorUnitary : Matrix n n ℂ) * star (hA.eigenvectorUnitary : Matrix n n ℂ) = 1 :=
+      Unitary.mul_star_self_of_mem hA.eigenvectorUnitary.2
+    exact h
+  · have h := hA.spectral_theorem
+    rw [Unitary.conjStarAlgAut_apply] at h
+    exact h
+
+open scoped Matrix in
+/-- **Rescaling the columns of a matrix.** Let `W' = W * diag(s)` be the matrix `W` with its columns multiplied by real
+numbers `s i`. Then `W' * diag(e) * W'ᴴ = W * diag(s i * e i * s i) * Wᴴ`. -/
+theorem rescale_diagonal {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℂ) (s e : n → ℝ) :
+    W * Matrix.diagonal (fun i => (s i : ℂ)) * Matrix.diagonal (fun i => (e i : ℂ)) *
+        (W * Matrix.diagonal (fun i => (s i : ℂ)))ᴴ =
+      W * Matrix.diagonal (fun i => ((s i * e i * s i : ℝ) : ℂ)) * Wᴴ := by
+  have h : Matrix.diagonal (fun i => (s i : ℂ)) * Matrix.diagonal (fun i => (e i : ℂ)) *
+      (Matrix.diagonal (fun i => (s i : ℂ)))ᴴ = Matrix.diagonal (fun i => ((s i * e i * s i : ℝ) : ℂ)) := by
+    rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    rw [Pi.star_apply, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
+  rw [Matrix.conjTranspose_mul, ← h]
+  simp only [Matrix.mul_assoc]
+
+open scoped ComplexOrder Matrix in
+/-- **A positive form and an invertible Hermitian form have a common basis.** Let `P` be a positive definite matrix and
+`J` an invertible Hermitian matrix of the same size. Then one invertible matrix `B` gives `J = B * diag(ε) * Bᴴ` and
+`P = B * diag(d) * Bᴴ`, where every `ε i` is `1` or `-1` and every `d i` is positive. This is textbook: write
+`P = C * Cᴴ`, diagonalise `C⁻¹ * J * (C⁻¹)ᴴ` by a unitary matrix, and rescale the basis so that its eigenvalues, which
+are real and not zero, become `1` or `-1`. -/
+theorem exists_split_basis {n : Type*} [Fintype n] [DecidableEq n] {P J : Matrix n n ℂ} (hP : P.PosDef)
+    (hJ : J.IsHermitian) (hdet : IsUnit J.det) :
+    ∃ (B : Matrix n n ℂ) (ε d : n → ℝ), IsUnit B.det ∧ (∀ i, ε i = 1 ∨ ε i = -1) ∧ (∀ i, 0 < d i) ∧
+      J = B * Matrix.diagonal (fun i => (ε i : ℂ)) * Bᴴ ∧ P = B * Matrix.diagonal (fun i => (d i : ℂ)) * Bᴴ := by
+  obtain ⟨C, hPC⟩ : ∃ C : Matrix n n ℂ, P = C * Cᴴ := by
+    obtain ⟨V, a, -, hPV, ha⟩ := exists_unitary_diagonal hP.isHermitian
+    obtain ⟨r, hr⟩ : ∃ r : n → ℝ, ∀ i, r i * 1 * r i = a i := by
+      refine ⟨fun i => Real.sqrt (a i), fun i => ?_⟩
+      show Real.sqrt (a i) * 1 * Real.sqrt (a i) = a i
+      rw [mul_one, Real.mul_self_sqrt (ha hP i).le]
+    refine ⟨V * Matrix.diagonal (fun i => (r i : ℂ)), ?_⟩
+    calc P = V * Matrix.diagonal (fun i => (a i : ℂ)) * Vᴴ := hPV
+      _ = V * Matrix.diagonal (fun i => ((r i * 1 * r i : ℝ) : ℂ)) * Vᴴ := by simp only [hr]
+      _ = V * Matrix.diagonal (fun i => (r i : ℂ)) * Matrix.diagonal (fun _ : n => ((1 : ℝ) : ℂ)) *
+          (V * Matrix.diagonal (fun i => (r i : ℂ)))ᴴ := (rescale_diagonal V r fun _ => 1).symm
+      _ = V * Matrix.diagonal (fun i => (r i : ℂ)) * (V * Matrix.diagonal (fun i => (r i : ℂ)))ᴴ := by
+          simp only [Complex.ofReal_one, Matrix.diagonal_one, Matrix.mul_one]
+  have hC : C * C⁻¹ = 1 := by
+    have h := (Matrix.isUnit_iff_isUnit_det P).1 hP.isUnit
+    rw [hPC, Matrix.det_mul] at h
+    exact Matrix.mul_nonsing_inv C (isUnit_of_mul_isUnit_left h)
+  obtain ⟨U, l, hU, hN, -⟩ := exists_unitary_diagonal (Matrix.isHermitian_mul_mul_conjTranspose C⁻¹ hJ)
+  obtain ⟨W, hPW, hJW⟩ : ∃ W : Matrix n n ℂ, P = W * Wᴴ ∧
+      J = W * Matrix.diagonal (fun i => (l i : ℂ)) * Wᴴ := by
+    refine ⟨C * U, ?_, ?_⟩
+    · calc P = C * Cᴴ := hPC
+        _ = C * (U * Uᴴ) * Cᴴ := by rw [hU, Matrix.mul_one]
+        _ = C * U * (C * U)ᴴ := by
+            rw [Matrix.conjTranspose_mul C U]
+            simp only [Matrix.mul_assoc]
+    · calc J = C * C⁻¹ * J * (C * C⁻¹)ᴴ := by
+            rw [hC, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+        _ = C * (C⁻¹ * J * (C⁻¹)ᴴ) * Cᴴ := by
+            rw [Matrix.conjTranspose_mul C C⁻¹]
+            simp only [Matrix.mul_assoc]
+        _ = C * (U * Matrix.diagonal (fun i => (l i : ℂ)) * Uᴴ) * Cᴴ := by rw [hN]
+        _ = C * U * Matrix.diagonal (fun i => (l i : ℂ)) * (C * U)ᴴ := by
+            rw [Matrix.conjTranspose_mul C U]
+            simp only [Matrix.mul_assoc]
+  have hu := hdet
+  rw [hJW, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal] at hu
+  have hWl := isUnit_of_mul_isUnit_left hu
+  have hW : IsUnit W.det := isUnit_of_mul_isUnit_left hWl
+  have hl : ∀ i, l i ≠ 0 := fun i => Complex.ofReal_ne_zero.mp
+    (Finset.prod_ne_zero_iff.mp (isUnit_of_mul_isUnit_right hWl).ne_zero i (Finset.mem_univ i))
+  have key : ∀ b : ℝ, 0 < b → ∃ s d : ℝ, s ≠ 0 ∧ 0 < d ∧ s * s = b ∧ s * d * s = 1 := by
+    intro b hb
+    have hq : Real.sqrt b * Real.sqrt b = b := Real.mul_self_sqrt hb.le
+    refine ⟨Real.sqrt b, b⁻¹, (Real.sqrt_pos.mpr hb).ne', inv_pos.mpr hb, hq, ?_⟩
+    rw [mul_right_comm, hq, mul_inv_cancel₀ hb.ne']
+  have hreal : ∀ i, ∃ s e d : ℝ, s ≠ 0 ∧ (e = 1 ∨ e = -1) ∧ 0 < d ∧ s * e * s = l i ∧ s * d * s = 1 := by
+    intro i
+    rcases lt_or_gt_of_ne (hl i) with h | h
+    · obtain ⟨s, d, hs, hd, hss, hsd⟩ := key (-l i) (neg_pos.mpr h)
+      exact ⟨s, -1, d, hs, Or.inr rfl, hd, by linear_combination (-1 : ℝ) * hss, hsd⟩
+    · obtain ⟨s, d, hs, hd, hss, hsd⟩ := key (l i) h
+      exact ⟨s, 1, d, hs, Or.inl rfl, hd, by linear_combination hss, hsd⟩
+  choose s ε d hs hε hd hsε hsd using hreal
+  refine ⟨W * Matrix.diagonal (fun i => (s i : ℂ)), ε, d, ?_, hε, hd, ?_, ?_⟩
+  · rw [Matrix.det_mul, Matrix.det_diagonal]
+    exact hW.mul (isUnit_iff_ne_zero.mpr
+      (Finset.prod_ne_zero_iff.mpr fun i _ => Complex.ofReal_ne_zero.mpr (hs i)))
+  · calc J = W * Matrix.diagonal (fun i => (l i : ℂ)) * Wᴴ := hJW
+      _ = W * Matrix.diagonal (fun i => ((s i * ε i * s i : ℝ) : ℂ)) * Wᴴ := by simp only [hsε]
+      _ = W * Matrix.diagonal (fun i => (s i : ℂ)) * Matrix.diagonal (fun i => (ε i : ℂ)) *
+          (W * Matrix.diagonal (fun i => (s i : ℂ)))ᴴ := (rescale_diagonal W s ε).symm
+  · calc P = W * Wᴴ := hPW
+      _ = W * Matrix.diagonal (fun i => ((s i * d i * s i : ℝ) : ℂ)) * Wᴴ := by
+          simp only [hsd, Complex.ofReal_one, Matrix.diagonal_one, Matrix.mul_one]
+      _ = W * Matrix.diagonal (fun i => (s i : ℂ)) * Matrix.diagonal (fun i => (d i : ℂ)) *
+          (W * Matrix.diagonal (fun i => (s i : ℂ)))ᴴ := (rescale_diagonal W s d).symm
+
+open scoped Matrix in
+/-- **What preserves diagonal signs and a positive diagonal form is unitary and split.** Let every `ε i` be `1` or `-1`
+and every `d i` positive. If `M * diag(ε) * Mᴴ = diag(ε)` and `M * diag(d) * Mᴴ = diag(d)`, then `M` is unitary, and its
+entry at `(i, j)` is zero whenever `ε i ≠ ε j`. The first equation gives `Mᴴ * diag(ε) * M = diag(ε)`, and with the
+second one `M` commutes with the diagonal matrix with entries `d i * ε i`. These have the sign of `ε i`, so `M` commutes
+with `diag(ε)` too, and the first equation becomes `M * Mᴴ = 1`. -/
+theorem split_of_preserves_diagonal {n : Type*} [Fintype n] [DecidableEq n] {M : Matrix n n ℂ} {ε d : n → ℝ}
+    (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hd : ∀ i, 0 < d i)
+    (h1 : M * Matrix.diagonal (fun i => (ε i : ℂ)) * Mᴴ = Matrix.diagonal (fun i => (ε i : ℂ)))
+    (h2 : M * Matrix.diagonal (fun i => (d i : ℂ)) * Mᴴ = Matrix.diagonal (fun i => (d i : ℂ))) :
+    M * Mᴴ = 1 ∧ ∀ i j, ε i ≠ ε j → M i j = 0 := by
+  obtain ⟨E, hE⟩ : ∃ E : Matrix n n ℂ, E = Matrix.diagonal (fun i => (ε i : ℂ)) := ⟨_, rfl⟩
+  obtain ⟨D, hD⟩ : ∃ D : Matrix n n ℂ, D = Matrix.diagonal (fun i => (d i : ℂ)) := ⟨_, rfl⟩
+  rw [← hE] at h1
+  rw [← hD] at h2
+  have hEE : E * E = 1 := by
+    rw [hE, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    congr 1
+    funext i
+    rcases hε i with h | h
+    · rw [h, Complex.ofReal_one, mul_one]
+    · rw [h, Complex.ofReal_neg, Complex.ofReal_one, neg_mul_neg, mul_one]
+  have h3 : E * Mᴴ * E * M = 1 := by
+    have h : M * (E * Mᴴ * E) = 1 := by
+      calc M * (E * Mᴴ * E) = M * E * Mᴴ * E := by simp only [Matrix.mul_assoc]
+        _ = 1 := by rw [h1, hEE]
+    exact mul_eq_one_comm.1 h
+  have h4 : Mᴴ * E * M = E := by
+    calc Mᴴ * E * M = E * E * (Mᴴ * E * M) := by rw [hEE, Matrix.one_mul]
+      _ = E * (E * Mᴴ * E * M) := by simp only [Matrix.mul_assoc]
+      _ = E := by rw [h3, Matrix.mul_one]
+  have h5 : M * (D * E) = D * E * M := by
+    calc M * (D * E) = M * D * (Mᴴ * E * M) := by rw [h4, Matrix.mul_assoc]
+      _ = M * D * Mᴴ * (E * M) := by simp only [Matrix.mul_assoc]
+      _ = D * E * M := by rw [h2, Matrix.mul_assoc]
+  have h6 : ∀ i j, M i j * ((d j : ℂ) * (ε j : ℂ)) = (d i : ℂ) * (ε i : ℂ) * M i j := by
+    intro i j
+    have h := congrFun (congrFun h5 i) j
+    rw [hD, hE, Matrix.diagonal_mul_diagonal, Matrix.mul_diagonal, Matrix.diagonal_mul] at h
+    exact h
+  have h7 : ∀ i j, ε i ≠ ε j → M i j = 0 := by
+    intro i j hij
+    have h8 : M i j * ((d j * ε j - d i * ε i : ℝ) : ℂ) = 0 := by
+      rw [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_mul]
+      linear_combination h6 i j
+    have h9 : d j * ε j - d i * ε i ≠ 0 := by
+      rcases hε i with hi | hi
+      · have hj : ε j = -1 := (hε j).resolve_left fun h => hij (hi.trans h.symm)
+        rw [hi, hj]
+        exact (show d j * -1 - d i * 1 < 0 by linarith [hd i, hd j]).ne
+      · have hj : ε j = 1 := (hε j).resolve_right fun h => hij (hi.trans h.symm)
+        rw [hi, hj]
+        exact (show 0 < d j * 1 - d i * -1 by linarith [hd i, hd j]).ne'
+    exact (mul_eq_zero.mp h8).resolve_right (Complex.ofReal_ne_zero.mpr h9)
+  have h10 : M * E = E * M := by
+    rw [hE]
+    ext i j
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+    rcases eq_or_ne (ε i) (ε j) with h | h
+    · rw [h, mul_comm]
+    · rw [h7 i j h, zero_mul, mul_zero]
+  refine ⟨?_, h7⟩
+  calc M * Mᴴ = E * E * (M * Mᴴ) := by rw [hEE, Matrix.one_mul]
+    _ = E * (E * M * Mᴴ) := by simp only [Matrix.mul_assoc]
+    _ = E * (M * E * Mᴴ) := by rw [h10]
+    _ = 1 := by rw [h1, hEE]
+
+open scoped Matrix in
+/-- **What preserves both forms is a pair of unitary blocks.** Let `B`, `ε` and `d` describe `J` and `P` as in
+`exists_split_basis`. A matrix `A` that preserves both forms, `A * J * Aᴴ = J` and `A * P * Aᴴ = P`, is unitary in the
+basis `B`, and there it has no entry between a place with `ε = 1` and a place with `ε = -1`. -/
+theorem split_of_preserves {n : Type*} [Fintype n] [DecidableEq n] {P J B : Matrix n n ℂ} {ε d : n → ℝ}
+    (hB : IsUnit B.det) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hd : ∀ i, 0 < d i)
+    (hJ : J = B * Matrix.diagonal (fun i => (ε i : ℂ)) * Bᴴ) (hP : P = B * Matrix.diagonal (fun i => (d i : ℂ)) * Bᴴ)
+    {A : Matrix n n ℂ} (hAJ : A * J * Aᴴ = J) (hAP : A * P * Aᴴ = P) :
+    (B⁻¹ * A * B) * (B⁻¹ * A * B)ᴴ = 1 ∧ ∀ i j, ε i ≠ ε j → (B⁻¹ * A * B) i j = 0 := by
+  have hBB : B⁻¹ * B = 1 := Matrix.nonsing_inv_mul B hB
+  have key : ∀ E F : Matrix n n ℂ, F = B * E * Bᴴ → A * F * Aᴴ = F →
+      B⁻¹ * A * B * E * (B⁻¹ * A * B)ᴴ = E := by
+    intro E F hF hAF
+    calc B⁻¹ * A * B * E * (B⁻¹ * A * B)ᴴ = B⁻¹ * (A * (B * E * Bᴴ) * Aᴴ) * (B⁻¹)ᴴ := by
+          rw [Matrix.conjTranspose_mul (B⁻¹ * A) B, Matrix.conjTranspose_mul B⁻¹ A]
+          simp only [Matrix.mul_assoc]
+      _ = B⁻¹ * F * (B⁻¹)ᴴ := by rw [← hF, hAF]
+      _ = B⁻¹ * B * E * (B⁻¹ * B)ᴴ := by
+          rw [hF, Matrix.conjTranspose_mul B⁻¹ B]
+          simp only [Matrix.mul_assoc]
+      _ = E := by rw [hBB, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+  exact split_of_preserves_diagonal hε hd (key _ J hJ hAJ) (key _ P hP hAP)
+
+open scoped ComplexOrder Matrix in
+/-- **A finite total leaves only pairs of unitary blocks at a site.** In the setting of `exists_real_ruler`, let the
+form `J` that the group preserves be Hermitian and invertible. If the total is finite, there are an invertible matrix
+`B` and numbers `ε i`, each `1` or `-1`, with `J = B * diag(ε) * Bᴴ`, such that every gauge transformation that fixes
+the site field `s` is, in the basis of the columns of `B`, a unitary matrix with no entry between a place with `ε = 1`
+and a place with `ε = -1`: a pair of unitary blocks. One `B` serves for all of them. The theorem does not say how many
+signs of each kind there are, nor that every such pair of blocks occurs, and it takes the form `J` as given. -/
+theorem stabiliser_split {Γ S n Q : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
+    (ρ : Γ →* Matrix n n ℂ) {J : Matrix n n ℂ} (hJ : J.IsHermitian) (hdet : IsUnit J.det)
+    (hρJ : ∀ g, ρ g * J * (ρ g)ᴴ = J)
+    {φ ψ : Γ → S → ℝ} (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S}
+    (hφs : Submodule.span ℂ (ρ '' {a | φ a s ≠ 0}) = ⊤) (hψs : Submodule.span ℂ (ρ '' {a | ψ a s ≠ 0}) = ⊤)
+    {cls : Γ → Γ → S → Q} (hcls : ∀ {a b a' b' : Γ} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : Γ) (r : S), f (cls a b r) = φ a r * ψ b r) (hsum : Summable f) :
+    ∃ (B : Matrix n n ℂ) (ε : n → ℝ), IsUnit B.det ∧ (∀ i, ε i = 1 ∨ ε i = -1) ∧
+      J = B * Matrix.diagonal (fun i => (ε i : ℂ)) * Bᴴ ∧
+      ∀ g : Γ, g • s = s → (B⁻¹ * ρ g * B) * (B⁻¹ * ρ g * B)ᴴ = 1 ∧
+        ∀ i j, ε i ≠ ε j → (B⁻¹ * ρ g * B) i j = 0 := by
+  obtain ⟨P, hP, hinv⟩ : ∃ P : Matrix n n ℂ, P.PosDef ∧ ∀ g : Γ, g • s = s → ρ g * P * (ρ g)ᴴ = P := by
+    rcases isEmpty_or_nonempty n with hn | hn
+    · exact ⟨1, Matrix.PosDef.one, fun _ _ => Matrix.ext fun i => (hn.false i).elim⟩
+    · have hJ0 : J ≠ 0 := by
+        intro h0
+        obtain ⟨i₀⟩ := hn
+        refine hdet.ne_zero (Matrix.det_eq_zero_of_row_eq_zero i₀ fun j => ?_)
+        rw [h0, Matrix.zero_apply]
+      obtain ⟨P, hpos, hmove⟩ := exists_real_ruler ρ hJ0 hρJ hψ hφs hψs hcls hf hsum
+      refine ⟨P s, ?_, fun g hg => ?_⟩
+      · have h := hpos 1
+        rw [one_smul] at h
+        exact h
+      · have h := hmove g 1
+        rw [one_smul, hg] at h
+        exact h.symm
+  obtain ⟨B, ε, d, hB, hε, hd, hJB, hPB⟩ := exists_split_basis hP hJ hdet
+  exact ⟨B, ε, hB, hε, hJB, fun g hg => split_of_preserves hB hε hd hJB hPB (hρJ g) (hinv g hg)⟩
+
+/-- The diagonal matrix with `1` on `m` and `-1` on `n`: the Gram matrix of the standard form with `|m|` plus signs and
+`|n|` minus signs. -/
+def signMatrix (m n R : Type*) [DecidableEq m] [DecidableEq n] [CommRing R] : Matrix (m ⊕ n) (m ⊕ n) R :=
+  Matrix.fromBlocks 1 0 0 (-1)
+
+/-- **A matrix commutes with the matrix of signs exactly when it is block diagonal.** In an off-diagonal block the two
+products differ by a sign, so an entry `x` there has to satisfy `x = -x`; in a domain in which `2 ≠ 0` only `0` does. -/
+theorem signMatrix_commute_iff {R m n : Type*} [CommRing R] [IsDomain R] [NeZero (2 : R)] [Fintype m]
+    [Fintype n] [DecidableEq m] [DecidableEq n] {A : Matrix m m R} {C : Matrix m n R} {D : Matrix n m R}
+    {B : Matrix n n R} :
+    signMatrix m n R * Matrix.fromBlocks A C D B = Matrix.fromBlocks A C D B * signMatrix m n R ↔
+      C = 0 ∧ D = 0 := by
+  have hz : ∀ x : R, x = -x → x = 0 := fun x hx =>
+    (mul_eq_zero.mp (show (2 : R) * x = 0 by linear_combination hx)).resolve_left two_ne_zero
+  rw [signMatrix, Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply, Matrix.fromBlocks_inj]
+  simp only [Matrix.one_mul, Matrix.mul_one, Matrix.zero_mul, Matrix.mul_zero, Matrix.neg_mul, Matrix.mul_neg,
+    add_zero, zero_add, true_and, and_true]
+  constructor
+  · rintro ⟨h12, h21⟩
+    refine ⟨Matrix.ext fun i j => ?_, Matrix.ext fun i j => ?_⟩
+    · have h := congrFun (congrFun h12 i) j
+      rw [Matrix.neg_apply] at h
+      rw [Matrix.zero_apply]
+      exact hz (C i j) h
+    · have h := congrFun (congrFun h21 i) j
+      rw [Matrix.neg_apply] at h
+      rw [Matrix.zero_apply]
+      exact hz (D i j) h.symm
+  · rintro ⟨rfl, rfl⟩
+    simp
+
+/-- **A block diagonal matrix is unitary exactly when its two blocks are.** -/
+theorem fromBlocks_mem_unitaryGroup {R m n : Type*} [CommRing R] [StarRing R] [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] {A : Matrix m m R} {B : Matrix n n R} :
+    Matrix.fromBlocks A 0 0 B ∈ Matrix.unitaryGroup (m ⊕ n) R ↔
+      A ∈ Matrix.unitaryGroup m R ∧ B ∈ Matrix.unitaryGroup n R := by
+  rw [Matrix.mem_unitaryGroup_iff, Matrix.mem_unitaryGroup_iff, Matrix.mem_unitaryGroup_iff,
+    Matrix.star_eq_conjTranspose, Matrix.star_eq_conjTranspose, Matrix.star_eq_conjTranspose,
+    Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one, Matrix.fromBlocks_inj]
+  simp only [Matrix.conjTranspose_zero, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, true_and]
+
+/-- **What fixes the standard ruler in a unitary group with signs `(p, q)` is a pair of unitary blocks.** A matrix
+preserves both the form with `|m|` plus and `|n|` minus signs and the form with plus signs only (the standard ruler)
+exactly when it is block diagonal with unitary blocks: a unitary matrix that preserves the first form commutes with
+its matrix of signs (`signMatrix_commute_iff`). The entries may lie in any commutative domain with an involution in
+which `2 ≠ 0`, for example in `ℂ` or in `ℤ[ω]` with complex conjugation. -/
+theorem unitary_ruler_stabiliser {R m n : Type*} [CommRing R] [IsDomain R] [NeZero (2 : R)] [StarRing R]
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (g : Matrix (m ⊕ n) (m ⊕ n) R) :
+    (star g * signMatrix m n R * g = signMatrix m n R ∧ g ∈ Matrix.unitaryGroup (m ⊕ n) R) ↔
+      ∃ (A : Matrix m m R) (B : Matrix n n R), A ∈ Matrix.unitaryGroup m R ∧ B ∈ Matrix.unitaryGroup n R ∧
+        g = Matrix.fromBlocks A 0 0 B := by
+  constructor
+  · rintro ⟨hJ, hg⟩
+    have hU : g * star g = 1 := Unitary.mul_star_self_of_mem hg
+    have hcomm : signMatrix m n R * g = g * signMatrix m n R := by
+      calc signMatrix m n R * g = g * star g * (signMatrix m n R * g) := by rw [hU, Matrix.one_mul]
+        _ = g * (star g * signMatrix m n R * g) := by simp only [Matrix.mul_assoc]
+        _ = g * signMatrix m n R := by rw [hJ]
+    obtain ⟨A, C, D, B, rfl⟩ : ∃ (A : Matrix m m R) (C : Matrix m n R) (D : Matrix n m R) (B : Matrix n n R),
+        g = Matrix.fromBlocks A C D B :=
+      ⟨g.toBlocks₁₁, g.toBlocks₁₂, g.toBlocks₂₁, g.toBlocks₂₂, (Matrix.fromBlocks_toBlocks g).symm⟩
+    obtain ⟨rfl, rfl⟩ := signMatrix_commute_iff.mp hcomm
+    obtain ⟨hA, hB⟩ := fromBlocks_mem_unitaryGroup.mp hg
+    exact ⟨A, B, hA, hB, rfl⟩
+  · rintro ⟨A, B, hA, hB, rfl⟩
+    have hg : Matrix.fromBlocks A 0 0 B ∈ Matrix.unitaryGroup (m ⊕ n) R :=
+      fromBlocks_mem_unitaryGroup.mpr ⟨hA, hB⟩
+    have hU : star (Matrix.fromBlocks A 0 0 B) * Matrix.fromBlocks A 0 0 B = 1 :=
+      Unitary.star_mul_self_of_mem hg
+    have hcomm : signMatrix m n R * Matrix.fromBlocks A 0 0 B = Matrix.fromBlocks A 0 0 B * signMatrix m n R :=
+      signMatrix_commute_iff.mpr ⟨rfl, rfl⟩
+    refine ⟨?_, hg⟩
+    rw [Matrix.mul_assoc, hcomm, ← Matrix.mul_assoc, hU, Matrix.one_mul]
+
+/-- **With determinant one, what fixes the standard ruler is the group `S(U(p) × U(q))`.** For `p = 3` and `q = 2` over
+`ℂ`, the elements of `SU(3, 2)` that also preserve the standard positive form are the pairs `(A, B) ∈ U(3) × U(2)` with
+`det A · det B = 1`. That is the gauge group of the Standard Model with its lock; but the signs `(3, 2)` are put in by
+hand, so this is a statement about `SU(3, 2)` and not a reason for that group. -/
+theorem indefinite_ruler_stabiliser {R m n : Type*} [CommRing R] [IsDomain R] [NeZero (2 : R)] [StarRing R]
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (g : Matrix (m ⊕ n) (m ⊕ n) R) :
+    (star g * signMatrix m n R * g = signMatrix m n R ∧ g ∈ Matrix.specialUnitaryGroup (m ⊕ n) R) ↔
+      ∃ (A : Matrix m m R) (B : Matrix n n R), A ∈ Matrix.unitaryGroup m R ∧ B ∈ Matrix.unitaryGroup n R ∧
+        A.det * B.det = 1 ∧ g = Matrix.fromBlocks A 0 0 B := by
+  constructor
+  · rintro ⟨hJ, hg⟩
+    obtain ⟨hU, hdet⟩ := Matrix.mem_specialUnitaryGroup_iff.mp hg
+    obtain ⟨A, B, hA, hB, rfl⟩ := (unitary_ruler_stabiliser g).mp ⟨hJ, hU⟩
+    rw [Matrix.det_fromBlocks_zero₂₁] at hdet
+    exact ⟨A, B, hA, hB, hdet, rfl⟩
+  · rintro ⟨A, B, hA, hB, hdet, rfl⟩
+    obtain ⟨hJ, hU⟩ := (unitary_ruler_stabiliser (Matrix.fromBlocks A 0 0 B)).mpr ⟨A, B, hA, hB, rfl⟩
+    refine ⟨hJ, Matrix.mem_specialUnitaryGroup_iff.mpr ⟨hU, ?_⟩⟩
+    rw [Matrix.det_fromBlocks_zero₂₁]
+    exact hdet
+
+/-- **A sum of squared absolute values is `0` exactly for the zero vector.** -/
+theorem sum_norm_sq_eq_zero {𝕜 ι : Type*} [NormedField 𝕜] [Fintype ι] {x : ι → 𝕜} :
+    ∑ i, ‖x i‖ ^ 2 = 0 ↔ x = 0 := by
+  constructor
+  · intro h
+    have h0 : ∀ i ∈ (Finset.univ : Finset ι), 0 ≤ ‖x i‖ ^ 2 := fun i _ => sq_nonneg ‖x i‖
+    have h1 := (Finset.sum_eq_zero_iff_of_nonneg h0).mp h
+    exact funext fun i => norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp (h1 i (Finset.mem_univ i)))
+  · rintro rfl
+    simp
+
+/-- **A subspace on which `p` plus signs and `q` minus signs cancel has dimension at most `p` and at most `q`.** If
+`Σ |x_i|² = Σ |y_j|²` on a subspace of `𝕜ᵖ × 𝕜^q`, for `𝕜 = ℝ`, `ℂ` or any other normed field, then `x = 0` forces
+`y = 0` there and the other way round, so both projections are injective on it. -/
+theorem isotropic_finrank_le {𝕜 m n : Type*} [NormedField 𝕜] [Fintype m] [Fintype n]
+    (W : Submodule 𝕜 ((m → 𝕜) × (n → 𝕜))) (hW : ∀ w ∈ W, ∑ i, ‖w.1 i‖ ^ 2 = ∑ j, ‖w.2 j‖ ^ 2) :
+    Module.finrank 𝕜 W ≤ Fintype.card m ∧ Module.finrank 𝕜 W ≤ Fintype.card n := by
+  have h1 : Function.Injective (LinearMap.fst 𝕜 (m → 𝕜) (n → 𝕜) ∘ₗ W.subtype) := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro w hw
+    have hx : (w : (m → 𝕜) × (n → 𝕜)).1 = 0 := hw
+    have hy : (w : (m → 𝕜) × (n → 𝕜)).2 = 0 :=
+      sum_norm_sq_eq_zero.mp ((hW w w.2).symm.trans (sum_norm_sq_eq_zero.mpr hx))
+    exact Subtype.ext (Prod.ext hx hy)
+  have h2 : Function.Injective (LinearMap.snd 𝕜 (m → 𝕜) (n → 𝕜) ∘ₗ W.subtype) := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro w hw
+    have hy : (w : (m → 𝕜) × (n → 𝕜)).2 = 0 := hw
+    have hx : (w : (m → 𝕜) × (n → 𝕜)).1 = 0 :=
+      sum_norm_sq_eq_zero.mp ((hW w w.2).trans (sum_norm_sq_eq_zero.mpr hy))
+    exact Subtype.ext (Prod.ext hx hy)
+  have e1 := LinearMap.finrank_le_finrank_of_injective h1
+  have e2 := LinearMap.finrank_le_finrank_of_injective h2
+  rw [Module.finrank_fintype_fun_eq_card] at e1 e2
+  exact ⟨e1, e2⟩
+
+/-- **`p` plus signs and `q` minus signs cancel on some subspace of dimension `d` exactly when `d ≤ p` and `d ≤ q`.**
+So the largest dimension of a subspace of `𝕜ᵖ × 𝕜^q` on which `Σ |x_i|² = Σ |y_j|²` is the smaller of `p` and `q`. The
+bound is `isotropic_finrank_le`; when it holds, the pairs `((y, 0), (y, 0))` with `y ∈ 𝕜ᵈ` form such a subspace. -/
+theorem isotropic_subspace_iff {𝕜 : Type*} [NormedField 𝕜] (p q d : ℕ) :
+    (∃ W : Submodule 𝕜 ((Fin p → 𝕜) × (Fin q → 𝕜)), Module.finrank 𝕜 W = d ∧
+        ∀ w ∈ W, ∑ i, ‖w.1 i‖ ^ 2 = ∑ j, ‖w.2 j‖ ^ 2) ↔ d ≤ p ∧ d ≤ q := by
+  constructor
+  · rintro ⟨W, rfl, hW⟩
+    have h := isotropic_finrank_le W hW
+    rw [Fintype.card_fin, Fintype.card_fin] at h
+    exact h
+  · rintro ⟨hp, hq⟩
+    have key : ∀ r : ℕ, d ≤ r → ∃ P : (Fin d → 𝕜) →ₗ[𝕜] (Fin r → 𝕜), Function.Injective P ∧
+        ∀ y : Fin d → 𝕜, ∑ i, ‖P y i‖ ^ 2 = ∑ j, ‖y j‖ ^ 2 := by
+      intro r hr
+      obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le hr
+      obtain ⟨P, hP, hP'⟩ : ∃ P : (Fin d → 𝕜) →ₗ[𝕜] (Fin (d + a) → 𝕜),
+          (∀ (y : Fin d → 𝕜) (i : Fin d), P y (Fin.castAdd a i) = y i) ∧
+            ∀ (y : Fin d → 𝕜) (i : Fin a), P y (Fin.natAdd d i) = 0 := by
+        refine ⟨LinearMap.pi (Fin.append (fun i : Fin d => (LinearMap.proj i : (Fin d → 𝕜) →ₗ[𝕜] 𝕜))
+          fun _ : Fin a => (0 : (Fin d → 𝕜) →ₗ[𝕜] 𝕜)), fun y i => ?_, fun y i => ?_⟩
+        · rw [LinearMap.pi_apply, Fin.append_left, LinearMap.proj_apply]
+        · rw [LinearMap.pi_apply, Fin.append_right, LinearMap.zero_apply]
+      refine ⟨P, fun x y h => funext fun i => ?_, fun y => ?_⟩
+      · exact (hP x i).symm.trans ((congrFun h (Fin.castAdd a i)).trans (hP y i))
+      · have h1 : ∑ i : Fin d, ‖P y (Fin.castAdd a i)‖ ^ 2 = ∑ j, ‖y j‖ ^ 2 :=
+          Finset.sum_congr rfl fun i _ => by rw [hP]
+        have h2 : ∑ i : Fin a, ‖P y (Fin.natAdd d i)‖ ^ 2 = 0 :=
+          Finset.sum_eq_zero fun i _ => by rw [hP', norm_zero, zero_pow two_ne_zero]
+        rw [Fin.sum_univ_add, h1, h2, add_zero]
+    obtain ⟨P, hP, hPn⟩ := key p hp
+    obtain ⟨Q, -, hQn⟩ := key q hq
+    have hinj : Function.Injective (P.prod Q) := fun x y h => hP (congrArg Prod.fst h)
+    refine ⟨LinearMap.range (P.prod Q), ?_, ?_⟩
+    · rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+    · rintro _ ⟨y, rfl⟩
+      exact (hPn y).trans (hQn y).symm
+
+/-- **Five variables and an isotropic plane mean three signs of one kind and two of the other.** With `p` plus and `q`
+minus signs, `p + q = 5`, there is a plane on which `Σ |x_i|² = Σ |y_j|²` exactly when `(p, q)` is `(3, 2)` or `(2, 3)`
+(`isotropic_subspace_iff` with `d = 2`); for `𝕜 = ℂ` it is an isotropic plane of the standard Hermitian form with these
+signs. Two textbook facts, not proved here, say why one may ask for it: the unitary group of a Hermitian form in five
+variables is quasi-split exactly when the form has an isotropic plane, and over every non-archimedean completion (at the
+primes) that is automatic. The number five is put in by hand; see `isotropic_half_iff`. -/
+theorem isotropic_plane_iff {𝕜 : Type*} [NormedField 𝕜] {p q : ℕ} (h : p + q = 5) :
+    (∃ W : Submodule 𝕜 ((Fin p → 𝕜) × (Fin q → 𝕜)), Module.finrank 𝕜 W = 2 ∧
+        ∀ w ∈ W, ∑ i, ‖w.1 i‖ ^ 2 = ∑ j, ‖w.2 j‖ ^ 2) ↔ p = 3 ∧ q = 2 ∨ p = 2 ∧ q = 3 := by
+  refine (isotropic_subspace_iff (𝕜 := 𝕜) p q 2).trans ⟨fun h1 => ?_, fun h1 => ?_⟩
+  · omega
+  · omega
+
+/-- **In any number of variables, a cancelling subspace of half the dimension leaves one pair of signs, up to order.**
+There is a subspace of dimension `⌊(p + q)/2⌋` on which `p` plus signs and `q` minus signs cancel exactly when `p` and
+`q` differ by at most one. For `p + q = 5` this is the plane of `isotropic_plane_iff`, but the condition does not single
+out five variables: four give `(2, 2)`, six give `(3, 3)` and seven give `(4, 3)` or `(3, 4)`. -/
+theorem isotropic_half_iff {𝕜 : Type*} [NormedField 𝕜] (p q : ℕ) :
+    (∃ W : Submodule 𝕜 ((Fin p → 𝕜) × (Fin q → 𝕜)), Module.finrank 𝕜 W = (p + q) / 2 ∧
+        ∀ w ∈ W, ∑ i, ‖w.1 i‖ ^ 2 = ∑ j, ‖w.2 j‖ ^ 2) ↔ p ≤ q + 1 ∧ q ≤ p + 1 := by
+  refine (isotropic_subspace_iff (𝕜 := 𝕜) p q ((p + q) / 2)).trans ⟨fun h1 => ?_, fun h1 => ?_⟩
+  · omega
+  · omega
+
+/-! ### Rulers at the primes alone, and loops that do not span -/
+
+/-- **`(1 + X)(1 − X) = 1` when `X² = 0`.** -/
+private theorem one_add_mul_one_sub_of_sq {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {X : Matrix n n K}
+    (hX : X * X = 0) : (1 + X) * (1 - X) = 1 := by
+  rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, hX, sub_zero, sub_add_cancel]
+
+/-- **The trace of a unipotent times one of its conjugates.** If `X² = 0` and `Y² = 0`, the product of `1 + Y` with
+`(1 + X)(1 + Y)(1 − X)`, which is the conjugate of `1 + Y` by `1 + X`, has trace `tr 1 + 2 tr Y − tr (Y X Y X)`. When
+the product is multiplied out, `X Y` and `−Y X` cancel under the trace, and every other word that is not in the formula
+contains `X X` or `Y Y`, if need be after a cyclic shift. -/
+theorem trace_mul_conj_unipotent {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {X Y : Matrix n n K}
+    (hX : X * X = 0) (hY : Y * Y = 0) : ((1 + Y) * ((1 + X) * (1 + Y) * (1 - X))).trace =
+      (1 : Matrix n n K).trace + 2 * Y.trace - (Y * X * (Y * X)).trace := by
+  have h1 : (1 + X) * (1 + Y) * (1 - X) = 1 + (1 + X) * Y * (1 - X) := by
+    rw [Matrix.mul_add, Matrix.mul_one, Matrix.add_mul, one_add_mul_one_sub_of_sq hX]
+  have h2 : (1 + X) * Y * (1 - X) = Y + X * Y - (Y * X + X * Y * X) := by
+    rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, Matrix.add_mul]
+  have h3 : ∀ Z : Matrix n n K, (1 + Y) * (1 + Z) = 1 + Z + (Y + Y * Z) := fun Z => by
+    rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_add, Matrix.mul_one]
+  have h4 : Y * (Y * X) = 0 := by
+    rw [← Matrix.mul_assoc, hY, Matrix.zero_mul]
+  have h5 : Y * (X * Y * X) = Y * X * (Y * X) := by
+    rw [Matrix.mul_assoc X Y X, ← Matrix.mul_assoc Y X (Y * X)]
+  have h6 : Y * (Y + X * Y - (Y * X + X * Y * X)) = Y * (X * Y) - Y * X * (Y * X) := by
+    rw [Matrix.mul_sub, Matrix.mul_add, Matrix.mul_add, hY, h4, h5, zero_add, zero_add]
+  have t1 : (X * Y).trace = (Y * X).trace := Matrix.trace_mul_comm X Y
+  have t2 : (X * Y * X).trace = 0 := by
+    rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hX, Matrix.zero_mul, Matrix.trace_zero]
+  have t3 : (Y * (X * Y)).trace = 0 := by
+    rw [Matrix.trace_mul_comm, Matrix.mul_assoc, hY, Matrix.mul_zero, Matrix.trace_zero]
+  rw [h1, h2, h3, h6]
+  simp only [Matrix.trace_add, Matrix.trace_sub]
+  linear_combination t1 - t2 + t3
+
+/-- **Rulers at the primes alone are not enough: a site field that a unipotent fixes can give an infinite total.** Two
+loops at one site take values in a group that acts on `Kⁿ` through `ρ`, for a field `K` of characteristic zero, and a
+site field takes values in any set on which the group acts. The weight is a product of one factor for each loop, the
+second unchanged by gauge transformations, and each gauge class is counted once, `cls` being any labelling that gives
+the same label only to gauge-equivalent configurations. Let `T` and `T'` act by `1 + N` and `1 + N'` with `N² = 0`,
+`N'² = 0` and `tr (N'N N'N) ≠ 0`, let `T` fix the site field `s`, and let neither factor vanish on `T'` at `s`. Then the
+sum over labels diverges: the configurations `(T', Tᵃ T' T⁻ᵃ)`, for `a = 0, 1, …`, have equal weight, and the products
+of their two loops have the traces `c − a² tr (N'N N'N)`, which are all different, so they lie in infinitely many gauge
+classes.
+
+What this says about rulers is a reading, not part of the statement. A site field made of rulers at the primes only is
+a choice of a lattice at each prime. A matrix with whole-number entries whose inverse also has whole-number entries
+keeps the standard lattice at every prime, and `1 + N` and `1 + N'` can be such matrices and preserve an indefinite
+form (`unipotent_pair_indefinite`). So if the factors do not vanish on `T'`, a finite total needs a site field that `T`
+moves; compare `exists_real_ruler`, which finds a positive form at the real place. -/
+theorem not_summable_of_fixed_unipotent {Γ S n K Q : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
+    [Field K] [CharZero K] (ρ : Γ →* Matrix n n K) {T T' : Γ} {N N' : Matrix n n K} (hT : ρ T = 1 + N)
+    (hT' : ρ T' = 1 + N') (hN : N * N = 0) (hN' : N' * N' = 0) (htr : (N' * N * (N' * N)).trace ≠ 0)
+    {φ ψ : Γ → S → ℝ} (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S} (hs : T • s = s)
+    (h1 : φ T' s ≠ 0) (h2 : ψ T' s ≠ 0) {cls : Γ → Γ → S → Q}
+    (hcls : ∀ {a b a' b' : Γ} {r r' : S}, cls a b r = cls a' b' r' →
+      ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r')
+    {f : Q → ℝ} (hf : ∀ (a b : Γ) (r : S), f (cls a b r) = φ a r * ψ b r) : ¬ Summable f := by
+  intro hsum
+  have hconj : ∀ g x : Γ, (ρ (g * x * g⁻¹)).trace = (ρ x).trace := fun g x => by
+    rw [map_mul ρ, Matrix.trace_mul_comm, ← map_mul ρ, inv_mul_cancel_left]
+  have hfix : ∀ a : ℕ, T ^ a • s = s := by
+    intro a
+    induction a with
+    | zero => rw [pow_zero, one_smul]
+    | succ a ih => rw [pow_succ, mul_smul, hs, ih]
+  have hsq : ∀ c : K, c • N * (c • N) = 0 := fun c => by
+    rw [Matrix.smul_mul, Matrix.mul_smul, hN, smul_zero, smul_zero]
+  have hstep : ∀ c : K, (1 + c • N) * (1 + N) = 1 + (c + 1) • N := fun c => by
+    have h3 : (c + 1) • N = c • N + N := by
+      have h4 := add_smul c 1 N
+      rw [one_smul] at h4
+      exact h4
+    rw [Matrix.mul_add, Matrix.mul_one, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, hN, smul_zero, add_zero, h3,
+      add_assoc]
+  have hpow : ∀ a : ℕ, ρ (T ^ a) = 1 + (a : K) • N := by
+    intro a
+    induction a with
+    | zero => rw [pow_zero, map_one ρ, Nat.cast_zero, zero_smul, add_zero]
+    | succ a ih =>
+      have h3 : ((a + 1 : ℕ) : K) = (a : K) + 1 := by rw [Nat.cast_add, Nat.cast_one]
+      rw [pow_succ, map_mul ρ, ih, hT, hstep, h3]
+  have hinv : ∀ a : ℕ, ρ (T ^ a)⁻¹ = 1 - (a : K) • N := by
+    intro a
+    have h3 : (1 + (a : K) • N) * (1 - (a : K) • N) = 1 := one_add_mul_one_sub_of_sq (hsq (a : K))
+    have h4 : ρ (T ^ a)⁻¹ * ρ (T ^ a) = 1 := by rw [← map_mul ρ, inv_mul_cancel, map_one ρ]
+    calc ρ (T ^ a)⁻¹ = ρ (T ^ a)⁻¹ * (ρ (T ^ a) * (1 - (a : K) • N)) := by rw [hpow a, h3, Matrix.mul_one]
+      _ = 1 - (a : K) • N := by rw [← Matrix.mul_assoc, h4, Matrix.one_mul]
+  obtain ⟨u, hu⟩ : ∃ u : ℕ → Γ, ∀ a, u a = T ^ a * T' * (T ^ a)⁻¹ :=
+    ⟨fun a => T ^ a * T' * (T ^ a)⁻¹, fun _ => rfl⟩
+  have hψu : ∀ a : ℕ, ψ (u a) s = ψ T' s := fun a => by
+    have h3 := hψ (T ^ a) T' s
+    rw [hfix a, ← hu a] at h3
+    exact h3
+  have htrace : ∀ a : ℕ, (ρ (T' * u a)).trace =
+      (1 : Matrix n n K).trace + 2 * N'.trace - (a : K) ^ 2 * (N' * N * (N' * N)).trace := fun a => by
+    have h3 : N' * ((a : K) • N) * (N' * ((a : K) • N)) = (a : K) ^ 2 • (N' * N * (N' * N)) := by
+      rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, sq]
+    rw [hu a, map_mul ρ, map_mul ρ, map_mul ρ, hT', hpow a, hinv a, trace_mul_conj_unipotent (hsq (a : K)) hN', h3,
+      Matrix.trace_smul, smul_eq_mul]
+  have hinj : Function.Injective fun a : ℕ => cls T' (u a) s := by
+    intro a b hab
+    obtain ⟨g, hg₁, hg₂, -⟩ := hcls hab
+    have h3 : (ρ (T' * u a)).trace = (ρ (T' * u b)).trace := by
+      calc (ρ (T' * u a)).trace = (ρ (g * (T' * u a) * g⁻¹)).trace := (hconj g _).symm
+        _ = (ρ (g * T' * g⁻¹ * (g * u a * g⁻¹))).trace := by
+            rw [show g * (T' * u a) * g⁻¹ = g * T' * g⁻¹ * (g * u a * g⁻¹) by group]
+        _ = (ρ (T' * u b)).trace := by rw [hg₁, hg₂]
+    have h4 : (a : K) ^ 2 = (b : K) ^ 2 := by
+      refine mul_right_cancel₀ htr ?_
+      linear_combination htrace a - htrace b - h3
+    have h5 : ((a ^ 2 : ℕ) : K) = ((b ^ 2 : ℕ) : K) := by rw [Nat.cast_pow, Nat.cast_pow, h4]
+    have h6 : a ^ 2 = b ^ 2 := Nat.cast_injective h5
+    exact Nat.pow_left_injective (by norm_num : (2 : ℕ) ≠ 0) h6
+  refine mul_ne_zero h1 h2 (summable_const_eq_zero hsum (Set.infinite_range_of_injective hinj) ?_)
+  rintro _ ⟨a, rfl⟩
+  show f (cls T' (u a) s) = φ T' s * ψ T' s
+  rw [hf, hψu a]
+
+open scoped Matrix in
+/-- **A square-zero infinitesimal symmetry of a form gives an isometry.** If `N² = 0` and `J Nᴴ = −N J`, then `1 + N`
+preserves the form `J`: `(1 + N) J (1 + N)ᴴ = J`. -/
+theorem one_add_preserves_form {K n : Type*} [Field K] [StarRing K] [Fintype n] [DecidableEq n] {J N : Matrix n n K}
+    (hN : N * N = 0) (hJ : J * Nᴴ = -(N * J)) : (1 + N) * J * (1 + N)ᴴ = J := by
+  have h1 : (1 + N) * J = J + N * J := by rw [Matrix.add_mul, Matrix.one_mul]
+  have h2 : (J + N * J) * Nᴴ = -(N * J) := by
+    rw [Matrix.add_mul, Matrix.mul_assoc, hJ, Matrix.mul_neg, ← Matrix.mul_assoc, hN, Matrix.zero_mul, neg_zero,
+      add_zero]
+  rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one, h1, Matrix.mul_add, Matrix.mul_one, h2, add_neg_cancel_right]
+
+open scoped Matrix in
+/-- **A pair of unipotents that preserves the indefinite form `diag(1, −1)`.** In a field of characteristic zero with an
+involution `*` let `t* = −t ≠ 0`, and let `J = diag(1, −1)`, `N = (t, −t; t, −t)` and `N' = (t, t; −t, −t)`. Then
+`N² = 0` and `N'² = 0`, the matrices `1 + N` and `1 + N'` preserve `J`, and `tr (N'N N'N) = 16 t⁴ ≠ 0`, so `N` and `N'`
+meet the conditions that `not_summable_of_fixed_unipotent` puts on them. For `t = √−3` and complex conjugation the
+entries of `1 + N` and `1 + N'` are whole numbers of the field `ℚ(√−3)`, and so are those of their inverses `1 − N` and
+`1 − N'` (a short check, not formalised here). -/
+theorem unipotent_pair_indefinite {K : Type*} [Field K] [StarRing K] [CharZero K] {t : K} (ht : star t = -t)
+    (h0 : t ≠ 0) {J N N' : Matrix (Fin 2) (Fin 2) K} (hJ : J = Matrix.diagonal (![1, -1] : Fin 2 → K))
+    (hN : N = !![t, -t; t, -t]) (hN' : N' = !![t, t; -t, -t]) :
+    N * N = 0 ∧ N' * N' = 0 ∧ (1 + N) * J * (1 + N)ᴴ = J ∧ (1 + N') * J * (1 + N')ᴴ = J ∧
+      (N' * N * (N' * N)).trace = 16 * t ^ 4 ∧ (N' * N * (N' * N)).trace ≠ 0 := by
+  have ht' : star (-t) = t := by rw [star_neg, ht, neg_neg]
+  have e1 : N * N = 0 := by
+    rw [hN]
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply]
+    fin_cases i <;> fin_cases j
+    · change t * t + -t * t = 0
+      ring1
+    · change t * -t + -t * -t = 0
+      ring1
+    · change t * t + -t * t = 0
+      ring1
+    · change t * -t + -t * -t = 0
+      ring1
+  have e2 : N' * N' = 0 := by
+    rw [hN']
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply]
+    fin_cases i <;> fin_cases j
+    · change t * t + t * -t = 0
+      ring1
+    · change t * t + t * -t = 0
+      ring1
+    · change -t * t + -t * -t = 0
+      ring1
+    · change -t * t + -t * -t = 0
+      ring1
+  have s1 : J * Nᴴ = -(N * J) := by
+    rw [hJ, hN]
+    ext i j
+    rw [Matrix.neg_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+    fin_cases i <;> fin_cases j
+    · change 1 * star t = -(t * 1)
+      linear_combination ht
+    · change 1 * star t = -(-t * -1)
+      linear_combination ht
+    · change -1 * star (-t) = -(t * 1)
+      linear_combination -ht'
+    · change -1 * star (-t) = -(-t * -1)
+      linear_combination -ht'
+  have s2 : J * N'ᴴ = -(N' * J) := by
+    rw [hJ, hN']
+    ext i j
+    rw [Matrix.neg_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+    fin_cases i <;> fin_cases j
+    · change 1 * star t = -(t * 1)
+      linear_combination ht
+    · change 1 * star (-t) = -(t * -1)
+      linear_combination ht'
+    · change -1 * star t = -(-t * 1)
+      linear_combination -ht
+    · change -1 * star (-t) = -(-t * -1)
+      linear_combination -ht'
+  have m1 : N' * N = !![2 * t ^ 2, -(2 * t ^ 2); -(2 * t ^ 2), 2 * t ^ 2] := by
+    rw [hN, hN']
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j
+    · change t * t + t * t = 2 * t ^ 2
+      ring1
+    · change t * -t + t * -t = -(2 * t ^ 2)
+      ring1
+    · change -t * t + -t * t = -(2 * t ^ 2)
+      ring1
+    · change -t * -t + -t * -t = 2 * t ^ 2
+      ring1
+  have m2 : (N' * N * (N' * N)).trace = 16 * t ^ 4 := by
+    rw [m1, Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
+    change 2 * t ^ 2 * (2 * t ^ 2) + -(2 * t ^ 2) * -(2 * t ^ 2) +
+      (-(2 * t ^ 2) * -(2 * t ^ 2) + 2 * t ^ 2 * (2 * t ^ 2)) = 16 * t ^ 4
+    ring1
+  refine ⟨e1, e2, one_add_preserves_form e1 s1, one_add_preserves_form e2 s2, m2, ?_⟩
+  rw [m2]
+  exact mul_ne_zero (by norm_num) (pow_ne_zero 4 h0)
+
+/-- **The affine maps `x ↦ a x + b` of the rational line**, `a ≠ 0`: the group of the example in
+`site_field_span_needed`. -/
+@[ext] structure RatAffine where
+  /-- The factor. -/
+  a : ℚ
+  /-- The shift. -/
+  b : ℚ
+  ne : a ≠ 0
+
+/-- The product of two affine maps is their composition. -/
+instance ratAffineGroup : Group RatAffine where
+  mul g h := ⟨g.a * h.a, g.a * h.b + g.b, mul_ne_zero g.ne h.ne⟩
+  one := ⟨1, 0, one_ne_zero⟩
+  inv g := ⟨g.a⁻¹, -(g.a⁻¹ * g.b), inv_ne_zero g.ne⟩
+  mul_assoc g h k := RatAffine.ext (mul_assoc g.a h.a k.a)
+    (show g.a * h.a * k.b + (g.a * h.b + g.b) = g.a * (h.a * k.b + h.b) + g.b by ring)
+  one_mul g := RatAffine.ext (one_mul g.a) (show 1 * g.b + 0 = g.b by ring)
+  mul_one g := RatAffine.ext (mul_one g.a) (show g.a * 0 + g.b = g.b by ring)
+  inv_mul_cancel g := RatAffine.ext (inv_mul_cancel₀ g.ne) (show g.a⁻¹ * g.b + -(g.a⁻¹ * g.b) = 0 by ring)
+
+/-- **The spanning hypotheses of `site_field_finite_of_span` cannot be dropped.** There are a group that acts by 2×2
+matrices over `ℚ`, a single site field, and a weight with two equal factors `φ ≥ 0`, unchanged by gauge
+transformations, for which all the other hypotheses hold: two pairs of loops get the same label exactly when they are
+gauge equivalent, and the total over the labels is finite. Yet the gauge transformations that fix the site field are
+not finitely many up to elements that act by multiples of `1`. There are two loops with `φ ≠ 0` whose matrices do not
+commute, so by `scalar_of_commute_two` only multiples of `1` commute with all such loops: this weaker condition in
+place of the spanning hypotheses would not be enough either. The proof takes the maps `x ↦ a x + b` with `a ≠ 0`
+(`RatAffine`), and `φ = 1` for `a = 2`, `φ = 0` otherwise: a gauge transformation carries any two different maps with
+`a = 2` to any two others, so the pairs that count lie in only two gauge classes. -/
+theorem site_field_span_needed :
+    ∃ (Γ : Type) (_ : Group Γ) (ρ : Γ →* Matrix (Fin 2) (Fin 2) ℚ) (φ : Γ → Unit → ℝ) (Q : Type)
+      (cls : Γ → Γ → Unit → Q) (f : Q → ℝ), (∀ (a : Γ) (s : Unit), 0 ≤ φ a s) ∧
+      (∃ a b : Γ, φ a () ≠ 0 ∧ φ b () ≠ 0 ∧ ρ a * ρ b ≠ ρ b * ρ a) ∧
+      (∀ (g a : Γ) (s : Unit), φ (g * a * g⁻¹) (g • s) = φ a s) ∧
+      (∀ (a b a' b' : Γ) (r r' : Unit), cls a b r = cls a' b' r' ↔
+        ∃ g : Γ, g * a * g⁻¹ = a' ∧ g * b * g⁻¹ = b' ∧ g • r = r') ∧
+      (∀ (a b : Γ) (r : Unit), f (cls a b r) = φ a r * φ b r) ∧ Summable f ∧
+      ¬ ∃ T : Set Γ, T.Finite ∧ (∀ t ∈ T, t • () = ()) ∧
+        ∀ g : Γ, g • () = () → ∃ t ∈ T, ∃ z : ℚ, ρ (t⁻¹ * g) = z • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+  have hS {Γ : Type} [Group Γ] : Equivalence fun p q : Γ × Γ => ∃ g : Γ, g * p.1 * g⁻¹ = q.1 ∧ g * p.2 * g⁻¹ = q.2 :=
+    ⟨fun _ => ⟨1, by group, by group⟩, fun ⟨g, h1, h2⟩ => ⟨g⁻¹, by rw [← h1]; group, by rw [← h2]; group⟩,
+      fun ⟨g, h1, h2⟩ ⟨k, h3, h4⟩ => ⟨k * g, by rw [← h3, ← h1]; group, by rw [← h4, ← h2]; group⟩⟩
+  let S : Setoid (RatAffine × RatAffine) := ⟨_, hS⟩
+  let ρ : RatAffine →* Matrix (Fin 2) (Fin 2) ℚ :=
+    { toFun := fun g => !![g.a, g.b; 0, 1]
+      map_one' := (Matrix.one_fin_two.symm : !![(1 : ℚ), 0; 0, 1] = 1)
+      map_mul' := fun g h => by
+        show !![g.a * h.a, g.a * h.b + g.b; 0, 1] = !![g.a, g.b; 0, 1] * !![h.a, h.b; 0, 1]
+        simp only [Matrix.mul_fin_two, mul_zero, add_zero, mul_one, zero_mul, zero_add] }
+  let F : ℚ → ℝ := fun r => if r = 2 then 1 else 0
+  let d : ℚ → RatAffine := fun b => ⟨2, b, two_ne_zero⟩
+  have hF : ∀ r, F r ≠ 0 → r = 2 := fun r hr => (ite_ne_right_iff.1 (show (if r = 2 then (1 : ℝ) else 0) ≠ 0 from hr)).1
+  have hF2 : F 2 ≠ 0 := by show (if (2 : ℚ) = 2 then (1 : ℝ) else 0) ≠ 0; norm_num
+  have hconj : ∀ g x : RatAffine, (g * x * g⁻¹).a = x.a := fun g x =>
+    show g.a * x.a * g.a⁻¹ = x.a by rw [mul_right_comm, mul_inv_cancel₀ g.ne, one_mul]
+  let f : Quotient S → ℝ := Quotient.lift (fun p : RatAffine × RatAffine => F p.1.a * F p.2.a) (by
+    rintro p q ⟨g, h1, h2⟩
+    exact congrArg₂ (fun r s => F r * F s) ((hconj g p.1).symm.trans (congrArg RatAffine.a h1))
+      ((hconj g p.2).symm.trans (congrArg RatAffine.a h2)))
+  have hsum : Summable f := by
+    classical
+    refine summable_of_ne_finset_zero (s := {Quotient.mk S (d 0, d 0), Quotient.mk S (d 0, d 1)}) fun q hq => ?_
+    obtain ⟨⟨x, y⟩, rfl⟩ := Quotient.exists_rep q
+    show F x.a * F y.a = 0
+    refine by_contra fun (hxy : F x.a * F y.a ≠ 0) => hq (Finset.mem_insert.mpr ?_)
+    obtain ⟨b, rfl⟩ : ∃ b, x = d b := ⟨x.b, RatAffine.ext (hF x.a (left_ne_zero_of_mul hxy)) rfl⟩
+    obtain ⟨c, rfl⟩ : ∃ c, y = d c := ⟨y.b, RatAffine.ext (hF y.a (right_ne_zero_of_mul hxy)) rfl⟩
+    have key : ∀ u : ℚ, u ≠ 0 → Quotient.mk S (d b, d c) = Quotient.mk S (d 0, d (u * (c - b))) := fun u hu =>
+      Quotient.sound ⟨⟨u, u * b, hu⟩,
+        mul_inv_eq_iff_eq_mul.mpr (RatAffine.ext (mul_comm u 2) (show u * b + u * b = 2 * (u * b) + 0 by ring)),
+        mul_inv_eq_iff_eq_mul.mpr (RatAffine.ext (mul_comm u 2)
+          (show u * c + u * b = 2 * (u * b) + u * (c - b) by ring))⟩
+    rcases eq_or_ne (c - b) 0 with h | h
+    · exact Or.inl (by rw [key 1 one_ne_zero, h, mul_zero])
+    · exact Or.inr (Finset.mem_singleton.mpr (by rw [key _ (inv_ne_zero h), inv_mul_cancel₀ h]))
+  refine ⟨RatAffine, ratAffineGroup, ρ, fun x _ => F x.a, Quotient S, fun x y _ => Quotient.mk S (x, y), f,
+    fun x _ => ?_, ⟨d 0, d 1, hF2, hF2, fun h => ?_⟩, fun g x _ => congrArg F (hconj g x),
+    fun x y x' y' _ _ => ⟨fun h => ?_, fun ⟨g, h1, h2, _⟩ => Quotient.sound ⟨g, h1, h2⟩⟩, fun _ _ _ => rfl, hsum, ?_⟩
+  · show (0 : ℝ) ≤ if x.a = 2 then (1 : ℝ) else 0
+    split_ifs <;> norm_num
+  · have h1 : ρ (d 0 * d 1) = ρ (d 1 * d 0) := (map_mul ρ (d 0) (d 1)).trans (h.trans (map_mul ρ (d 1) (d 0)).symm)
+    have h2 : ∀ g : RatAffine, ρ g 0 1 = g.b := fun _ => rfl
+    have h3 : (d 0 * d 1).b = (d 1 * d 0).b := by rw [← h2, ← h2, h1]
+    exact absurd (show (2 : ℚ) * 1 + 0 = 2 * 0 + 1 from h3) (by norm_num)
+  · obtain ⟨g, h1, h2⟩ := Quotient.exact h
+    exact ⟨g, h1, h2, Subsingleton.elim _ _⟩
+  · rintro ⟨T, hT, -, hcov⟩
+    refine Set.infinite_of_injective_forall_mem (s := T) (f := d)
+      (fun b c h => (congrArg RatAffine.b h : (d b).b = (d c).b)) (fun b => ?_) hT
+    obtain ⟨t, ht, z, hz⟩ := hcov (d b) (Subsingleton.elim _ _)
+    obtain ⟨h1, h2, -, h3⟩ := fin_two_scalar_entries (F := ℚ)
+      (show !![(t⁻¹ * d b).a, (t⁻¹ * d b).b; 0, 1] = z • (1 : Matrix (Fin 2) (Fin 2) ℚ) from hz)
+    have e : t = d b := inv_mul_eq_one.mp (RatAffine.ext (h1.trans h3.symm) h2)
+    rwa [← e]
 
 /-! ### Hypercharge from anomalies -/
 
