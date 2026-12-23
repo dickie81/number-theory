@@ -294,6 +294,12 @@ singles the group out, and the facts that limit the answer.
   of `k × u` matrices do the same exactly when `k ≤ 1` or `u ≤ 1`, so two or more copies of a representation of size
   at least two never pass. Both are elementary, and they say which modules pass Kac's condition, not why nature would
   use it.
+* **One half-spinor, one net family** (`half_spinor_one_family`): if `s X^c ∏_{i < m} (X^{a_i} − 1)` equals
+  `N X^d ∏_{j < 5} (X^{b_j} − 1)` in `ℤ[X]`, with `s = ±1`, `N ≠ 0` and all exponents positive, then `m = 5` and
+  `N = ±1` (the multiplicity of the root `1` and the leading coefficient). Read through the characters of the two
+  half-spinors along a one-parameter subgroup (textbook, not formalised), a half-spinor of any size whose net content is
+  a whole number of families carries one net family or one net mirror, for every action of the Standard Model's group:
+  three never come from one half-spinor.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -10126,5 +10132,98 @@ theorem tensor_reach_iff (k u : ℕ) :
           exact absurd (Finset.mem_univ a) ha'
 
 end StrongTransitivity
+
+/-! ### One half-spinor, at most one net family
+
+Let the Standard Model's group act on `ℝ^{2m}`. The two half-spinors of `Spin(2m)` differ in character by a product of
+`m` factors `y^{1/2} − y^{−1/2}` over the weights, and one family minus its mirror by the same product over the five
+weights of `5 + 5̄` (textbook). Along a one-parameter subgroup of the torus both become, up to sign and a power of the
+variable, products of factors `X^a − 1`. If the net content of one half-spinor is `N` families, comparing the
+multiplicity of the root `1` and the leading coefficients gives `m = 5` and `N = ±1` (`half_spinor_one_family`): one
+half-spinor, of any size and for every action of the group, carries one net family or none. Only the polynomial step is
+formalised. -/
+
+section OneSpinor
+
+open Polynomial
+
+/-- `X^a − 1 ≠ 0` in `ℤ[X]` when `a ≥ 1`: its leading coefficient is `1`. -/
+private theorem spinorFactor_ne_zero {a : ℕ} (ha : 0 < a) : (X ^ a - 1 : ℤ[X]) ≠ 0 := by
+  intro h
+  have e := leadingCoeff_X_pow_sub_one (R := ℤ) ha
+  rw [h, leadingCoeff_zero] at e
+  exact zero_ne_one e
+
+/-- `X^a − 1` has the root `1` exactly once when `a ≥ 1`: it is `1 + X + ⋯ + X^{a−1}` times `X − 1`, and the first
+factor is `a` at `1`. -/
+private theorem spinorFactor_rootMultiplicity {a : ℕ} (ha : 0 < a) : rootMultiplicity 1 (X ^ a - 1 : ℤ[X]) = 1 := by
+  have hq : (∑ i ∈ Finset.range a, (X : ℤ[X]) ^ i).eval 1 = a := by
+    rw [eval_geom_sum]
+    simp
+  have ha' : (a : ℤ) ≠ 0 := by exact_mod_cast ha.ne'
+  have hq0 : (∑ i ∈ Finset.range a, (X : ℤ[X]) ^ i) ≠ 0 := fun h0 => ha' (by rw [← hq, h0, eval_zero])
+  have hr : ¬ (∑ i ∈ Finset.range a, (X : ℤ[X]) ^ i).IsRoot 1 := fun h1 => ha' (by rw [← hq]; exact h1)
+  have key : (X ^ a - 1 : ℤ[X]) = (∑ i ∈ Finset.range a, (X : ℤ[X]) ^ i) * (X - C 1) ^ 1 := by
+    rw [pow_one, C_1, geom_sum_mul]
+  rw [key, rootMultiplicity_mul_X_sub_C_pow hq0, rootMultiplicity_eq_zero hr, zero_add]
+
+/-- The root `1` of `∏ (X^{a_i} − 1)`, all `a_i ≥ 1`, has multiplicity the number of factors. -/
+private theorem spinorProduct_rootMultiplicity {m : ℕ} (a : Fin m → ℕ) (ha : ∀ i, 0 < a i) :
+    rootMultiplicity 1 (∏ i, (X ^ a i - 1 : ℤ[X])) = m := by
+  induction m with
+  | zero => rw [Fin.prod_univ_zero, ← C_1, rootMultiplicity_C]
+  | succ k ih =>
+    have h1 : rootMultiplicity 1 (∏ i : Fin k, (X ^ a i.succ - 1 : ℤ[X])) = k := ih _ fun i => ha i.succ
+    have h0 : (X ^ a 0 - 1 : ℤ[X]) * ∏ i : Fin k, (X ^ a i.succ - 1 : ℤ[X]) ≠ 0 :=
+      mul_ne_zero (spinorFactor_ne_zero (ha 0))
+        (Finset.prod_ne_zero_iff.mpr fun i _ => spinorFactor_ne_zero (ha i.succ))
+    rw [Fin.prod_univ_succ, rootMultiplicity_mul h0, spinorFactor_rootMultiplicity (ha 0), h1, add_comm]
+
+/-- **One half-spinor carries at most one net family.** In `ℤ[X]`, let `s = ±1`, `N ≠ 0`, all `a i ≥ 1`, all `b j ≥ 1`,
+and `s X^c ∏_{i < m} (X^{a_i} − 1) = N X^d ∏_{j < 5} (X^{b_j} − 1)`. Then `m = 5` and `N = ±1`: the root `1` has
+multiplicity `m` on the left and `5` on the right, and the leading coefficients are `s` and `N`. Reading (textbook, not
+formalised): let the Standard Model's group act on `ℝ^{2m}`, with weights `y_j^{±1}` on a maximal torus. The two
+half-spinors of `Spin(2m)` differ in character by `∏_j (y_j^{1/2} − y_j^{−1/2})`, and one family minus its mirror (the
+sixteen fields, the chiral spinor of `Spin(10)` on `5 + 5̄`) by the same product over the five weights `z_j` of the `5`.
+If the net content of one half-spinor is `N ≠ 0` families, no `y_j` is trivial on the group, so along a one-parameter
+subgroup that avoids the finitely many kernels every `y_j^{1/2}` and `z_j^{1/2}` becomes `u^α` with `α` a nonzero
+integer; each factor is then `± u^k (u^{2|α|} − 1)`, and clearing powers of `u` gives the identity above with `±N` in
+place of `N`. So the internal space has ten dimensions, and the half-spinor carries one net family or one net mirror,
+for every action of the group on `ℝ^{2m}`: three net families never come from one half-spinor, of any size. Copies of it
+give as many families as copies. -/
+theorem half_spinor_one_family {m c d : ℕ} (a : Fin m → ℕ) (b : Fin 5 → ℕ) (ha : ∀ i, 0 < a i)
+    (hb : ∀ j, 0 < b j) {s N : ℤ} (hs : s = 1 ∨ s = -1) (hN : N ≠ 0)
+    (h : C s * X ^ c * ∏ i, (X ^ a i - 1 : ℤ[X]) = C N * X ^ d * ∏ j, (X ^ b j - 1 : ℤ[X])) :
+    m = 5 ∧ (N = 1 ∨ N = -1) := by
+  have mult : ∀ (k e : ℕ) (t : ℤ) (f : Fin k → ℕ), t ≠ 0 → (∀ i, 0 < f i) →
+      rootMultiplicity 1 (C t * X ^ e * ∏ i, (X ^ f i - 1 : ℤ[X])) = k := by
+    intro k e t f ht hf
+    have hX : ¬ (X ^ e : ℤ[X]).IsRoot 1 := fun hr => by
+      change eval 1 (X ^ e : ℤ[X]) = 0 at hr
+      rw [eval_pow, eval_X, one_pow] at hr
+      exact one_ne_zero hr
+    have hP : (X ^ e : ℤ[X]) * ∏ i, (X ^ f i - 1 : ℤ[X]) ≠ 0 :=
+      mul_ne_zero (pow_ne_zero e X_ne_zero) (Finset.prod_ne_zero_iff.mpr fun i _ => spinorFactor_ne_zero (hf i))
+    rw [mul_assoc, rootMultiplicity_C_mul ht, rootMultiplicity_mul hP, rootMultiplicity_eq_zero hX, zero_add,
+      spinorProduct_rootMultiplicity f hf]
+  have lead : ∀ (k e : ℕ) (t : ℤ) (f : Fin k → ℕ), (∀ i, 0 < f i) →
+      (C t * X ^ e * ∏ i, (X ^ f i - 1 : ℤ[X])).leadingCoeff = t := by
+    intro k e t f hf
+    have hP : (∏ i, (X ^ f i - 1 : ℤ[X])).leadingCoeff = 1 := by
+      rw [leadingCoeff_prod]
+      exact Finset.prod_eq_one fun i _ => leadingCoeff_X_pow_sub_one (hf i)
+    rw [leadingCoeff_mul, leadingCoeff_mul, leadingCoeff_C, leadingCoeff_X_pow, hP, mul_one, mul_one]
+  have hs0 : s ≠ 0 := by rcases hs with rfl | rfl <;> norm_num
+  have hm : m = 5 := by
+    have e := mult m c s a hs0 ha
+    rw [h, mult 5 d N b hN hb] at e
+    exact e.symm
+  have hNs : N = s := by
+    have e := lead m c s a ha
+    rw [h, lead 5 d N b hb] at e
+    exact e
+  exact ⟨hm, by rw [hNs]; exact hs⟩
+
+end OneSpinor
 
 end SMAnchor

@@ -470,6 +470,16 @@ The module proves:
   number of generations of leptons (= 3), but not so accurately the number of generations of quarks (= 5)" (Kac 2002,
   p. 320). Neither theorem bears on that proposal: they say which modules pass Kac's condition, and they do not
   explain three colours, or a single family, in nature.
+- **One half-spinor, one net family** (`SMAnchor.half_spinor_one_family`): if `s X^c ∏_{i < m} (X^{a_i} − 1)` equals
+  `N X^d ∏_{j < 5} (X^{b_j} − 1)` in `ℤ[X]`, with `s = ±1`, `N ≠ 0` and all exponents positive, then `m = 5` and
+  `N = ±1`: the root `1` has multiplicity `m` on one side and `5` on the other, and the leading coefficients are `s`
+  and `N`. The reading uses textbook characters. When a group acts on `ℝ^{2m}` with weights `y_j^{±1}`, the two
+  half-spinors of `Spin(2m)` differ in character by `∏_j (y_j^{1/2} − y_j^{−1/2})`, and one family minus its mirror
+  (the chiral spinor of `Spin(10)`, restricted to the Standard Model's group) by the same product over the five
+  weights of the `5`. Along a one-parameter subgroup on which no weight is trivial, each factor becomes
+  `± u^k (u^{2|α|} − 1)`. So if one half-spinor contains `N ≠ 0` net families, for any action of the Standard Model's
+  group on `ℝ^{2m}`, then `m = 5` and it carries one net family or one net mirror; for `m > 5` the net number is zero.
+  Three net families never come from one half-spinor; they need copies, or other structure.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1176,6 +1186,10 @@ No paper here uses these results; they are formalised for their own sake.
 - **Strong transitivity as reachability.** `SMAnchor.antisymm_reach_iff` and `SMAnchor.tensor_reach_iff` state only
   the condition `g · v = V`, for all complex matrices acting as written; faithfulness, irreducibility, the grading and
   Lie superalgebras themselves are not formalised.
+- **One half-spinor as a polynomial identity.** `SMAnchor.half_spinor_one_family` is stated for polynomials with
+  integer coefficients. The characters of half-spinors, the choice of a one-parameter subgroup that avoids the kernels
+  of the weights, and the clearing of signs and powers of the variable are not formalised, nor is the further step
+  that the weights are then those of `5 + 5̄`.
 
 ## How it was done
 
@@ -1325,6 +1339,9 @@ No paper here uses these results; they are formalised for their own sake.
   `A [m] + [m] Aᵀ = [v]`, checked entry by entry with `ring1`. For `n = 2` a multiple of `1` suffices. For `k × u`
   matrices with `k, u ≥ 2`, `X E₁₁ + E₁₁ Yᵀ` is zero in row `2`, column `2`; with one row and `M_{1b} ≠ 0`, take `X = 0`
   and `Y` with `Y_{jb} = N_{1j}/M_{1b}` and other entries `0`.
+- **Counting the root `1`.** `X^a − 1 = (1 + X + ⋯ + X^{a−1})(X − 1)`, and the first factor is `a ≠ 0` at `1`, so the
+  root `1` is simple; multiplicities add over products in `ℤ[X]`, and a nonzero constant or a power of `X` adds
+  nothing. Leading coefficients multiply, and each `X^a − 1` has leading coefficient `1`.
 
 ## What is not here
 
