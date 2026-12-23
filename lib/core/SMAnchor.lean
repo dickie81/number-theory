@@ -305,6 +305,11 @@ singles the group out, and the facts that limit the answer.
   `x ∈ ℤ[ω]^n`, then every entry of `H` lies in `2ℤ[ω]` and `|det H| ≠ 1`. The first step is the argument of Lemma 1
   of Kim, Kim and Park (arXiv 0809.0799) for `ℚ(√−3)`. The statement is elementary; it says that a rule asking for an
   even unimodular Hermitian lattice over the field's own ring never holds for the lock's field, in any rank.
+* **The quaternion algebra `(2, 3)` over `ℚ` is a division algebra** (`quat_two_three_anisotropic`):
+  `x² − 2y² − 3z² + 6w²` vanishes in integers only at zero (descent by `3`). Read through the textbook rule for
+  rescaling a quadratic form (not formalised), it means that for a Hermitian form `h` of odd dimension over the
+  lock's field the rational forms `h(x, x)` and `Tr h(x, x) = 2h(x, x)` have different Hasse invariants, so a rule
+  about the Clifford algebra of "the" rational form of `h` has to say which of the two it means.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -10378,5 +10383,62 @@ theorem eisenstein_even_not_unimodular {n : ℕ} (hn : 0 < n) {ω : ℂ} (hω : 
   omega
 
 end EvenHermitian
+
+/-! ### The quaternion algebra `(2, 3)` over `ℚ` is a division algebra
+
+`x² − 2y² − 3z² + 6w²` is the reduced norm of `x + yi + zj + wij` in the quaternion algebra over `ℚ` with `i² = 2`,
+`j² = 3` and `ij = −ji` (textbook). In integers it vanishes only at zero (`quat_two_three_anisotropic`); clearing
+denominators gives the same over `ℚ` (not formalised), so that algebra is a division algebra. The proof is a descent
+by `3`: modulo `3` the form is `x² + y²`, which vanishes only when `3` divides `x` and `y`; then `3` divides `z` and
+`w`, and the zero divides by `3`. -/
+
+section QuatTwoThree
+
+/-- The descent behind `quat_two_three_anisotropic`, by strong induction on `|x| + |y| + |z| + |w|`. -/
+private theorem quat23_descent : ∀ s : ℕ, ∀ x y z w : ℤ, x.natAbs + y.natAbs + z.natAbs + w.natAbs = s →
+    x ^ 2 - 2 * y ^ 2 - 3 * z ^ 2 + 6 * w ^ 2 = 0 → x = 0 ∧ y = 0 ∧ z = 0 ∧ w = 0 := by
+  have key1 : ∀ a b c d : ZMod 3, a ^ 2 - 2 * b ^ 2 - 3 * c ^ 2 + 6 * d ^ 2 = 0 → a = 0 ∧ b = 0 := by decide
+  have key2 : ∀ a b c d : ZMod 3, 3 * a ^ 2 - 6 * b ^ 2 - c ^ 2 + 2 * d ^ 2 = 0 → c = 0 ∧ d = 0 := by decide
+  intro s
+  induction s using Nat.strong_induction_on with
+  | _ s ih =>
+    intro x y z w hs h
+    have e1 : (x : ZMod 3) ^ 2 - 2 * (y : ZMod 3) ^ 2 - 3 * (z : ZMod 3) ^ 2 + 6 * (w : ZMod 3) ^ 2 = 0 := by
+      exact_mod_cast congrArg (Int.cast : ℤ → ZMod 3) h
+    obtain ⟨hx, hy⟩ := key1 _ _ _ _ e1
+    obtain ⟨x1, rfl⟩ : (3 : ℤ) ∣ x := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd x 3).1 hx
+    obtain ⟨y1, rfl⟩ : (3 : ℤ) ∣ y := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd y 3).1 hy
+    have h' : 3 * x1 ^ 2 - 6 * y1 ^ 2 - z ^ 2 + 2 * w ^ 2 = 0 :=
+      mul_left_cancel₀ (show (3 : ℤ) ≠ 0 by norm_num) (by linear_combination h)
+    have e2 : 3 * (x1 : ZMod 3) ^ 2 - 6 * (y1 : ZMod 3) ^ 2 - (z : ZMod 3) ^ 2 + 2 * (w : ZMod 3) ^ 2 = 0 := by
+      exact_mod_cast congrArg (Int.cast : ℤ → ZMod 3) h'
+    obtain ⟨hz, hw⟩ := key2 _ _ _ _ e2
+    obtain ⟨z1, rfl⟩ : (3 : ℤ) ∣ z := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd z 3).1 hz
+    obtain ⟨w1, rfl⟩ : (3 : ℤ) ∣ w := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd w 3).1 hw
+    have h'' : x1 ^ 2 - 2 * y1 ^ 2 - 3 * z1 ^ 2 + 6 * w1 ^ 2 = 0 :=
+      mul_left_cancel₀ (show (3 : ℤ) ≠ 0 by norm_num) (by linear_combination h')
+    have h3 : (3 : ℤ).natAbs = 3 := rfl
+    rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_mul, h3] at hs
+    have hsmall : x1 = 0 ∧ y1 = 0 ∧ z1 = 0 ∧ w1 = 0 := by
+      rcases Nat.eq_zero_or_pos (x1.natAbs + y1.natAbs + z1.natAbs + w1.natAbs) with h0 | hpos
+      · exact ⟨Int.natAbs_eq_zero.mp (by omega), Int.natAbs_eq_zero.mp (by omega),
+          Int.natAbs_eq_zero.mp (by omega), Int.natAbs_eq_zero.mp (by omega)⟩
+      · exact ih _ (by omega) x1 y1 z1 w1 rfl h''
+    obtain ⟨rfl, rfl, rfl, rfl⟩ := hsmall
+    simp
+
+/-- **`x² − 2y² − 3z² + 6w²` vanishes in integers only at zero.** Modulo `3` the equation reads `x² + y² = 0`, so `3`
+divides `x` and `y`; dividing by `3` leaves `3x₁² − 6y₁² − z² + 2w² = 0`, which modulo `3` makes `3` divide `z` and
+`w`; dividing by `3` again gives a zero of the same form with entries a third of the size. So the quaternion algebra
+`(2, 3)` over `ℚ` is a division algebra; its Hilbert symbol at `3` is the Legendre symbol `(2/3) = −1` (textbook).
+Read through the textbook rule for rescaling a quadratic form (not formalised), this means that for a nondegenerate
+Hermitian form `h` of odd dimension over the lock's field the rational quadratic forms `h(x, x)` and
+`Tr h(x, x) = 2h(x, x)` have different Hasse invariants at `2` and `3`: a condition on the Clifford algebra of "the"
+rational form of `h` depends on which of the two is meant. -/
+theorem quat_two_three_anisotropic (x y z w : ℤ) (h : x ^ 2 - 2 * y ^ 2 - 3 * z ^ 2 + 6 * w ^ 2 = 0) :
+    x = 0 ∧ y = 0 ∧ z = 0 ∧ w = 0 :=
+  quat23_descent _ x y z w rfl h
+
+end QuatTwoThree
 
 end SMAnchor

@@ -3496,6 +3496,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.tensor_reach_iff
 #print axioms SMAnchor.half_spinor_one_family
 #print axioms SMAnchor.eisenstein_even_not_unimodular
+#print axioms SMAnchor.quat_two_three_anisotropic
 
 /-! ### What `cglDensity` uses
 

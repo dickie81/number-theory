@@ -488,6 +488,16 @@ The module proves:
   the same two vectors; the Lean covers `m = 3`, the lock's field, in matrix form, and adds the determinant. So a rule
   that asks for an even unimodular Hermitian lattice over the field's own ring never holds for the lock's field, in
   any rank. The statement is elementary.
+- **The quaternion algebra `(2, 3)` over `ℚ` is a division algebra** (`SMAnchor.quat_two_three_anisotropic`): if
+  `x² − 2y² − 3z² + 6w² = 0` in integers then `x = y = z = w = 0`. The form is the reduced norm of `x + yi + zj + wij`
+  in the quaternion algebra over `ℚ` with `i² = 2`, `j² = 3` and `ij = −ji`, so that algebra has no zero divisors
+  (textbook). The fact matters for one kind of rule. A Hermitian form `h` of dimension `n` over the lock's field gives
+  two natural rational quadratic forms in `2n` variables, `h(x, x)` and the trace `Tr h(x, x) = 2h(x, x)`. Scaling
+  a quadratic form of dimension `2n` and discriminant `d` by `2` multiplies its Hasse invariant by
+  `(2, 2)^{n(2n−1)} (2, d)^{2n−1}` (textbook, not formalised). Here `(2, 2)` is trivial and `d` is `3^n` up to
+  squares, so for odd `n` the two forms differ by the class of `(2, 3)`, which the theorem shows is not trivial. A
+  rule stated through the Clifford algebra of "the" rational form of `h` therefore has to fix that factor `2`. The
+  statement is elementary.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1204,6 +1214,9 @@ No paper here uses these results; they are formalised for their own sake.
   matrix whose entries have the form `a + bω` with `a, b ∈ ℤ`, with evenness asked of `x* H x` for every vector of
   that form, rather than for a lattice over the ring of integers of `ℚ(√−3)`. It concludes `|det H| ≠ 1`; that a
   unimodular Hermitian matrix over `ℤ[ω]` has determinant `±1` is not formalised.
+- **The quaternion algebra through its norm form.** `SMAnchor.quat_two_three_anisotropic` is stated for integers.
+  Clearing denominators to reach rational numbers, the step from a norm form with no nonzero zero to a division
+  algebra, and the rule for rescaling Hasse invariants are not formalised.
 
 ## How it was done
 
@@ -1360,6 +1373,10 @@ No paper here uses these results; they are formalised for their own sake.
   `x = e_i + ω e_j` are, apart from the even diagonal entries, `h + h̄ = 2a − b` and `hω + ω̄h̄ = −a − b`, using
   `ω̄ = −1 − ω`; so `a` and `b` are even. The determinant of a matrix over `ℤ[ω]` lies in `ℤ[ω]` (a subring of
   `ℂ`), so `det H = 2^n (p + qω)`, and `|p + qω|² = p² − pq + q²` makes `|det H|²` a multiple of `4`.
+- **Descent by `3`.** Squares modulo `3` are `0` and `1`, so `x² − 2y² ≡ x² + y² ≡ 0` forces `x ≡ y ≡ 0`; after
+  dividing by `3`, the equation `3x₁² − 6y₁² − z² + 2w² = 0` gives `z² + w² ≡ 0` in the same way. Each round divides
+  `|x| + |y| + |z| + |w|` by `3`, so the proof is a strong induction on that sum. The two facts modulo `3` are
+  checked by `decide` over `ZMod 3`.
 
 ## What is not here
 
