@@ -9561,25 +9561,25 @@ theorem wedgePair_decomposable (u v x y z : Fin 5 → ℂ) :
     ring
   have s2 : (Matrix.of ![v, u, x, y, z]).det = -(Matrix.of ![u, v, x, y, z]).det := by
     have hσ : (Matrix.of ![v, u, x, y, z] : Matrix (Fin 5) (Fin 5) ℂ) =
-        Matrix.of ![u, v, x, y, z] ∘ Equiv.swap (0 : Fin 5) 1 := by
+        (Matrix.of ![u, v, x, y, z]).submatrix (Equiv.swap (0 : Fin 5) 1) id := by
       ext i j
       fin_cases i <;> rfl
-    rw [hσ]
-    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![u, v, x, y, z]) (by decide)
+    rw [hσ, Matrix.det_permute, Equiv.Perm.sign_swap (by decide : (0 : Fin 5) ≠ 1)]
+    simp
   have s3 : (Matrix.of ![u, v, y, x, z]).det = -(Matrix.of ![u, v, x, y, z]).det := by
     have hσ : (Matrix.of ![u, v, y, x, z] : Matrix (Fin 5) (Fin 5) ℂ) =
-        Matrix.of ![u, v, x, y, z] ∘ Equiv.swap (2 : Fin 5) 3 := by
+        (Matrix.of ![u, v, x, y, z]).submatrix (Equiv.swap (2 : Fin 5) 3) id := by
       ext i j
       fin_cases i <;> rfl
-    rw [hσ]
-    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![u, v, x, y, z]) (by decide)
+    rw [hσ, Matrix.det_permute, Equiv.Perm.sign_swap (by decide : (2 : Fin 5) ≠ 3)]
+    simp
   have s4 : (Matrix.of ![v, u, y, x, z]).det = -(Matrix.of ![v, u, x, y, z]).det := by
     have hσ : (Matrix.of ![v, u, y, x, z] : Matrix (Fin 5) (Fin 5) ℂ) =
-        Matrix.of ![v, u, x, y, z] ∘ Equiv.swap (2 : Fin 5) 3 := by
+        (Matrix.of ![v, u, x, y, z]).submatrix (Equiv.swap (2 : Fin 5) 3) id := by
       ext i j
       fin_cases i <;> rfl
-    rw [hσ]
-    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![v, u, x, y, z]) (by decide)
+    rw [hσ, Matrix.det_permute, Equiv.Perm.sign_swap (by decide : (2 : Fin 5) ≠ 3)]
+    simp
   rw [hsum, s4, s2, s3]
   ring
 
