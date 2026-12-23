@@ -10204,8 +10204,9 @@ theorem half_spinor_one_family {m c d : ℕ} (a : Fin m → ℕ) (b : Fin 5 → 
       exact one_ne_zero hr
     have hP : (X ^ e : ℤ[X]) * ∏ i, (X ^ f i - 1 : ℤ[X]) ≠ 0 :=
       mul_ne_zero (pow_ne_zero e X_ne_zero) (Finset.prod_ne_zero_iff.mpr fun i _ => spinorFactor_ne_zero (hf i))
-    rw [mul_assoc, rootMultiplicity_C_mul ht, rootMultiplicity_mul hP, rootMultiplicity_eq_zero hX, zero_add,
-      spinorProduct_rootMultiplicity f hf]
+    have hC : (C t : ℤ[X]) ≠ 0 := fun h0 => ht (by rw [← leadingCoeff_C t, h0, leadingCoeff_zero])
+    rw [mul_assoc, rootMultiplicity_mul (mul_ne_zero hC hP), rootMultiplicity_C, zero_add, rootMultiplicity_mul hP,
+      rootMultiplicity_eq_zero hX, zero_add, spinorProduct_rootMultiplicity f hf]
   have lead : ∀ (k e : ℕ) (t : ℤ) (f : Fin k → ℕ), (∀ i, 0 < f i) →
       (C t * X ^ e * ∏ i, (X ^ f i - 1 : ℤ[X])).leadingCoeff = t := by
     intro k e t f hf
