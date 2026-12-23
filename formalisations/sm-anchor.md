@@ -432,6 +432,12 @@ The module proves:
   the multiplets `Q, u^c, d^c, L, e^c`, mirror images counted negatively, with `6Y = 1, −4, 2, −3, 6`. The colour
   anomaly `2n_Q − n_u − n_d`, the mixed ones `2n_Q − 4n_u + 2n_d` and `3n_Q − 3n_L` and the gravitational one
   `6n_Q − 12n_u + 6n_d − 6n_L + 6n_e` all vanish exactly when the five numbers are equal.
+- **Copies under twisted colour** (`SMAnchor.twisted_dim_dvd`, `SMAnchor.twisted_copies_dvd`,
+  `SMAnchor.twisted_descent_iff`, `SMAnchor.twisted_weights_fixed`): if a division algebra `D` over a field `E` acts on
+  a vector space `M` over `E`, then `dim_E D` divides `dim_E M`; so `dim_E D = n²` and `dim_E M = n N` with `n ≥ 1` give
+  `n ∣ N`. Let `σ` be an endomorphism of a field `L`, and let `a ≠ 0` with `σ(a) = a` not be of the form `b σ(b) σ²(b)`,
+  `b ∈ L`. Then `S σ(S) σ²(S) = a^k` has a solution `S` among the `N × N` matrices over `L` exactly when `3 ∣ k N`. If
+  an endomorphism `r` of a commutative ring carries a square matrix `W` to `T W T⁻¹`, it fixes `det W` and `tr W`.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -840,6 +846,23 @@ an arithmetic home and show where that home stops.
   reaches the group and one family without any arithmetic. The rule was found after the answer was known, its second
   step compares two-block groups only, and it predicts neither three families nor a mass. It is a yardstick: an
   arithmetic rule that yields only the group and one family does no better than this one.
+- **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
+  them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
+  dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
+  with components in `E`, fractions allowed, then exists only in multiples of three copies
+  (`SMAnchor.twisted_copies_dvd`). If the only other matter that tells left from right is one kind of lepton doublet and
+  one kind of charged singlet, the anomalies carry the factor over to the leptons (`SMAnchor.copies_equal`), and
+  complete families come in multiples of three. With `n` colours the same argument gives multiples of `n`, so the three
+  is that of the colours, and a multiple of three is not yet three. Nor does an observation ask for it. States without
+  net colour contain a multiple of three quarks, antiquarks counted negatively, and one copy is enough for them
+  (`SMAnchor.twisted_descent_iff` with `3 ∣ k`); and for a single family the traces of loops and the determinants that
+  come from summing over the quark field lie in `E` already (`SMAnchor.twisted_weights_fixed`). The multiple of three
+  rests on a demand on the quark field, not on anything observable. Nor does twisted colour fit into a group in five
+  variables over `E`, such as the one of the later items: a division algebra of dimension nine does not act on a space
+  of dimension five (`SMAnchor.twisted_dim_dvd`). That a twist puts matter into multiples is not new. Quark and lepton
+  fields with values in the quaternions need an even number of generations (Lim 1997, p. 2), and in a string model nine
+  shifts, `ℤ₃ × ℤ₃`, that commute only up to cube roots of unity act on a space of dimension three that counts families
+  (Liu, Nilles, Ramos-Sánchez and Ruiz-Luna 2026, pp. 17 and 28).
 - **`3 + 2` is the split that leaves light, but "there is light" is then an input.** Take one family in five directions,
   the even antisymmetric powers of `ℂ⁵`, and a group `S(U(p) × U(q))` with `p + q = 5`. When the force on the larger
   block becomes strong, its particles are expected to pair up, and a second force keeps a massless carrier only if all
@@ -941,6 +964,9 @@ itself. What is proved is relative, as listed.
   breaking*, Phys. Rev. D 79 (2009), 096002, arXiv 0901.3958, pp. 4 and 15; C. A. de S. Pires, *Remark on the vectorlike
   nature of the electromagnetism and the electric charge quantization*, Phys. Rev. D 60 (1999), 075013, arXiv
   hep-ph/9902406, §I.
+- Twists that put matter into multiples: C. S. Lim, *Quaternionic mass matrices and CP symmetry*, Mod. Phys. Lett. A 12
+  (1997), 2829–2836, arXiv hep-ph/9704294, p. 2; X.-G. Liu, H. P. Nilles, S. Ramos-Sánchez and W. Ruiz-Luna, *Matter and
+  flavor from asymmetric Narain orbifolds*, arXiv 2612.23118 (2026), pp. 17 and 28.
 - Global anomalies of spinor families: I. García-Etxebarria and M. Montero, arXiv 1808.00009 (below), eq. (3.25) and the
   argument after it.
 - Breaking patterns of `SU(n)` by Higgs fields up to second-rank tensors: L.-F. Li, *Group theory of the spontaneously
@@ -1063,6 +1089,12 @@ No paper here uses these results; they are formalised for their own sake.
   powers, the notion of equivalent representations and the fact that a representation of a compact group is determined
   by its trace are not used in Lean. That a strong force makes pairs, and that a circle which allows neutral pairs keeps
   its carrier massless, is physics and is not formalised.
+- **Twisted colour as algebra.** `SMAnchor.twisted_copies_dvd` is a statement about a division algebra that acts on a
+  vector space, and `SMAnchor.twisted_descent_iff` one about a matrix equation. That `SU(3)` has the forms described,
+  that they cannot be told apart from it over the real numbers, that `N` copies of a space of `k` quarks have components
+  in `E` exactly when the equation has a solution, up to the sign of `k`, and that the symmetry `σ` moves every link by
+  the same change of basis are textbook facts about cyclic algebras and descent; they are not formalised, and no example
+  of `E`, `L` and `a` is given in Lean.
 - **The fibres as a list.** `SMAnchor.fibre_twin` is a statement about the list `SMAnchor.fibreHiggsings`. That the
   list is the network of toric Higgsings is taken from the source; that it is also the relation "`F_i` is `F_j` with one
   vertex cut off, up to `GL(2, ℤ)`" was checked by computer (not in Lean). The fibres, their gauge groups and the
@@ -1123,6 +1155,11 @@ No paper here uses these results; they are formalised for their own sake.
   this vanishes. If none is, take for `s` a root of unity of large order `M` and for `A` the diagonal matrix with the
   entry `s^{k − pk}` once and `s^k` otherwise, `k = |a| + 1`: every eigenvalue of `g(s, A)` is then a power of `s` whose
   exponent is not `0` and is smaller than `M` in absolute value, so none is `1`.
+- **Copies under twisted colour.** Dimensions multiply along `E ⊆ D` (Mathlib's `Module.finrank_mul_finrank`). For the
+  equation let `d = det S`: then `d σ(d) σ²(d) = a^{kN}`. If `kN = 3j + 1`, the number `b = d/a^j` has
+  `b σ(b) σ²(b) = a`, and if `kN = 3j + 2`, `b = a^{j+1}/d` has. Conversely, for `k = 3j` the scalar `a^j` is a
+  solution, and for `N = 3m` the matrix with `m` blocks `(0 0 c; 1 0 0; 0 1 0)`, `c = a^k`: its cube is `c`, and `σ`
+  fixes its entries.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is

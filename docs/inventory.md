@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2941 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2945 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1653 |
+| `lib/core` | 320 | 1657 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2000,6 +2000,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.lightBeside_five`: Of the splits of five directions only `3 + 2` leaves light beside its larger force ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.light_is_unique`: The light that is left is the electric charge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.copies_equal`: The five kinds of particles come in equal numbers ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twisted_dim_dvd`: A division algebra acts only on spaces of the right size ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twisted_copies_dvd`: Under twisted colour a quark field with components in the number field comes in multiples of three copies ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twisted_descent_iff`: The mechanism and the objection in one formula ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twisted_weights_fixed`: What can be measured needs only one family ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

@@ -268,6 +268,11 @@ singles the group out, and the facts that limit the answer.
   The identity is textbook; the selection was found after the answer was known, takes "there is light" as an input and
   contains no number theory. With the Standard Model's hypercharges the five kinds of multiplets come in equal numbers,
   and the anomalies leave that number free.
+* **Twisted colour** (`twisted_dim_dvd`, `twisted_copies_dvd`, `twisted_descent_iff`, `twisted_weights_fixed`): a
+  division algebra of dimension `n²` acts only on spaces whose dimension is a multiple of `n²`. So if the colour group
+  is written over a number field with the help of a division algebra of dimension nine, a quark field with components in
+  that field comes in multiples of three copies. States without net colour, determinants and traces need one copy only:
+  the multiple of three rests on a demand on the quark field, not on anything that can be measured.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -8904,5 +8909,141 @@ theorem copies_equal (nQ nu nd nL ne : ℤ) :
     refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 end LightBesideColour
+
+/-! ### Twisted colour: copies in threes, and why nothing measurable needs them -/
+
+section TwistedColour
+
+/-- **A division algebra acts only on spaces of the right size.** If a division algebra `D` over a field `E` acts on a
+vector space `M` over `E`, the dimension of `D` divides that of `M` (where Mathlib counts an infinite dimension as `0`).
+So a division algebra of dimension nine does not act on a space of dimension five. -/
+theorem twisted_dim_dvd (E D M : Type*) [Field E] [DivisionRing D] [Algebra E D] [AddCommGroup M] [Module E M]
+    [Module D M] [IsScalarTower E D M] : Module.finrank E D ∣ Module.finrank E M :=
+  ⟨Module.finrank D M, (Module.finrank_mul_finrank E D M).symm⟩
+
+/-- **Under twisted colour a quark field with components in the number field comes in multiples of three copies.** Over
+an imaginary quadratic field `E` the group `SU(3)` has forms other than the matrices with entries in `E`: take a
+division algebra `D` of dimension nine over `E` with a suitable involution, and in it the elements that the involution
+inverts and whose reduced norm is one. Over the real numbers such forms cannot be told apart from the usual one
+(textbook). Suppose that `N` copies of a colour triplet have components in `E`, that is, that they form a space of
+dimension `3 N` over `E` on which `D` acts. Then `3 ∣ N`. For `n` colours and a division algebra of dimension `n²` the
+number of copies is a multiple of `n`, so the three is that of the colours. With the Standard Model's hypercharges the
+anomalies carry the factor over to the leptons (`copies_equal`). -/
+theorem twisted_copies_dvd (E D M : Type*) [Field E] [DivisionRing D] [Algebra E D] [AddCommGroup M] [Module E M]
+    [Module D M] [IsScalarTower E D M] {n N : ℕ} (hn : 0 < n) (hD : Module.finrank E D = n * n)
+    (hM : Module.finrank E M = n * N) : n ∣ N := by
+  have h := twisted_dim_dvd E D M
+  rw [hD, hM] at h
+  exact Nat.dvd_of_mul_dvd_mul_left hn h
+
+/-- If `a` is not of the form `b σ(b) σ²(b)`, a power `a ^ m` has this form only for `3 ∣ m`. -/
+private theorem three_dvd_of_norm_pow {L : Type*} [Field L] (σ : L →+* L) {a : L} (ha0 : a ≠ 0) (ha : σ a = a)
+    (hnorm : ∀ b : L, b * σ b * σ (σ b) ≠ a) {d : L} {m : ℕ} (h : d * σ d * σ (σ d) = a ^ m) : 3 ∣ m := by
+  by_contra h3
+  have hfix : ∀ i : ℕ, σ (a ^ i) = a ^ i := fun i => by rw [map_pow, ha]
+  obtain ⟨j, hj⟩ : ∃ j, m = 3 * j + 1 ∨ m = 3 * j + 2 := ⟨m / 3, by omega⟩
+  rcases hj with rfl | rfl
+  · refine hnorm (d * (a ^ j)⁻¹) ?_
+    have h1 : σ (a ^ j)⁻¹ = (a ^ j)⁻¹ := by rw [map_inv₀, hfix]
+    rw [map_mul, map_mul, h1, h1]
+    calc d * (a ^ j)⁻¹ * (σ d * (a ^ j)⁻¹) * (σ (σ d) * (a ^ j)⁻¹)
+        = d * σ d * σ (σ d) * (a ^ j)⁻¹ ^ 3 := by ring
+      _ = a * (a ^ j * (a ^ j)⁻¹) ^ 3 := by rw [h]; ring
+      _ = a := by rw [mul_inv_cancel₀ (pow_ne_zero j ha0), one_pow, mul_one]
+  · refine hnorm (a ^ (j + 1) * d⁻¹) ?_
+    have hd : d * σ d * σ (σ d) ≠ 0 := by rw [h]; exact pow_ne_zero _ ha0
+    rw [map_mul, map_mul, hfix, hfix, map_inv₀, map_inv₀]
+    calc a ^ (j + 1) * d⁻¹ * (a ^ (j + 1) * (σ d)⁻¹) * (a ^ (j + 1) * (σ (σ d))⁻¹)
+        = a ^ (3 * j + 2) * (d * σ d * σ (σ d))⁻¹ * a := by ring
+      _ = a := by rw [← h, mul_inv_cancel₀ hd, one_mul]
+
+/-- For a number of copies divisible by three, every scalar is the cube of a matrix with entries `0`, `1` and `c`. -/
+private theorem exists_cube_root_matrix {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (h : 3 ∣ Fintype.card ι) (c : R) :
+    ∃ S : Matrix ι ι R, S * S * S = c • (1 : Matrix ι ι R) ∧ ∀ i j, S i j = 0 ∨ S i j = 1 ∨ S i j = c := by
+  obtain ⟨m, hm⟩ := h
+  obtain ⟨e⟩ : Nonempty (ι ≃ Fin 3 × Fin m) :=
+    ⟨Fintype.equivOfCardEq (by rw [hm, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin])⟩
+  obtain ⟨P, hP, hP'⟩ : ∃ P : Matrix (Fin 3) (Fin 3) R, P * P * P = c • (1 : Matrix (Fin 3) (Fin 3) R) ∧
+      ∀ i j, P i j = 0 ∨ P i j = 1 ∨ P i j = c := by
+    refine ⟨!![0, 0, c; 1, 0, 0; 0, 1, 0], ?_, ?_⟩
+    · have hsq : (!![0, 0, c; 1, 0, 0; 0, 1, 0] : Matrix (Fin 3) (Fin 3) R) * !![0, 0, c; 1, 0, 0; 0, 1, 0] =
+          !![0, c, 0; 0, 0, c; 1, 0, 0] := by
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
+      rw [hsq]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
+    · intro i j
+      fin_cases i <;> fin_cases j <;> simp
+  have hB : (Matrix.blockDiagonal fun _ : Fin m => P) * (Matrix.blockDiagonal fun _ : Fin m => P) *
+      (Matrix.blockDiagonal fun _ : Fin m => P) = c • (1 : Matrix (Fin 3 × Fin m) (Fin 3 × Fin m) R) := by
+    rw [← Matrix.blockDiagonal_mul, ← Matrix.blockDiagonal_mul, ← Matrix.blockDiagonal_one,
+      ← Matrix.blockDiagonal_smul]
+    exact congrArg Matrix.blockDiagonal (funext fun _ => hP)
+  have h1 : (c • (1 : Matrix (Fin 3 × Fin m) (Fin 3 × Fin m) R)).submatrix e e =
+      c • (1 : Matrix (Fin 3 × Fin m) (Fin 3 × Fin m) R).submatrix e e := rfl
+  refine ⟨(Matrix.blockDiagonal fun _ : Fin m => P).submatrix e e, ?_, fun i j => ?_⟩
+  · rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv, hB, h1, Matrix.submatrix_one_equiv]
+  · rw [Matrix.submatrix_apply, Matrix.blockDiagonal_apply]
+    split_ifs
+    · exact hP' _ _
+    · exact Or.inl rfl
+
+/-- **The mechanism and the objection in one formula.** Let `σ` be an endomorphism of a field `L`; in the application it
+generates the symmetries of a cyclic extension `L` of degree three of the number field `E`. Let `a ≠ 0` with `σ a = a`
+not be of the form `b σ(b) σ²(b)`; such an `a` twists the algebra of the 3×3 matrices over `E` into a division algebra
+(cyclic algebras, textbook). For `N` copies of a space of states of `k` quarks to have components in `E`, a matrix `S`
+of size `N` over `L` is needed with `S σ(S) σ²(S) = a^k`, up to the sign of the exponent (descent, textbook). It exists
+exactly when `3 ∣ k N`. For single quarks, `k = 1`, the copies come in threes. For three quarks, `k = 3`, one copy is
+enough, and every state without net colour has a multiple of three quarks. (An example without physics: with `σ` the
+identity of `ℚ` and `a = 2`, the number `2^k` is the cube of a rational `N × N` matrix exactly when `3 ∣ k N`.) -/
+theorem twisted_descent_iff {L ι : Type*} [Field L] [Fintype ι] [DecidableEq ι] (σ : L →+* L) {a : L} (ha0 : a ≠ 0)
+    (ha : σ a = a) (hnorm : ∀ b : L, b * σ b * σ (σ b) ≠ a) (k : ℕ) :
+    (∃ S : Matrix ι ι L, S * S.map σ * (S.map σ).map σ = a ^ k • (1 : Matrix ι ι L)) ↔ 3 ∣ k * Fintype.card ι := by
+  constructor
+  · rintro ⟨S, hS⟩
+    have h := congrArg Matrix.det hS
+    have h1 : (S.map σ).det = σ S.det := by rw [RingHom.map_det, RingHom.mapMatrix_apply]
+    have h2 : ((S.map σ).map σ).det = σ (σ S.det) := by rw [← h1, RingHom.map_det, RingHom.mapMatrix_apply]
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_smul, Matrix.det_one, mul_one, ← pow_mul, h1, h2] at h
+    exact three_dvd_of_norm_pow σ ha0 ha hnorm h
+  · intro h
+    obtain ⟨S, hS, hfix⟩ : ∃ S : Matrix ι ι L, S * S * S = a ^ k • (1 : Matrix ι ι L) ∧ S.map σ = S := by
+      rcases Nat.prime_three.dvd_mul.mp h with hk | hn
+      · obtain ⟨j, rfl⟩ := hk
+        refine ⟨a ^ j • 1, ?_, ?_⟩
+        · simp only [Matrix.smul_mul, Matrix.one_mul, smul_smul]
+          exact congrArg (fun x : L => x • (1 : Matrix ι ι L)) (by ring)
+        · ext x y
+          rw [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, map_pow, ha, Matrix.one_apply]
+          split_ifs
+          · rw [map_one]
+          · rw [map_zero]
+      · obtain ⟨S, hS, hS'⟩ := exists_cube_root_matrix hn (a ^ k)
+        refine ⟨S, hS, ?_⟩
+        ext i j
+        rw [Matrix.map_apply]
+        rcases hS' i j with h' | h' | h'
+        · rw [h', map_zero]
+        · rw [h', map_one]
+        · rw [h', map_pow, ha]
+    exact ⟨S, by rw [hfix, hfix, hS]⟩
+
+/-- **What can be measured needs only one family.** Let `W` be a square matrix, for example the product of the links
+along a closed loop, or the lattice Dirac operator of one family with its indices for colour, spin, weak force and
+site. If a ring map `r` carries `W` to `T W T⁻¹`, then `r` fixes the determinant and the trace of `W`. For twisted
+colour the map `σ` turns every link into the same link after one change of basis `T` of the colours, the same at every
+site (cyclic algebras, textbook), and sums and products of such matrices behave in the same way. So the traces of closed
+loops and the determinants lie in the number field for a single family already. The multiple of three in
+`twisted_copies_dvd` rests on a demand on the components of the quark field, which nobody can measure. -/
+theorem twisted_weights_fixed {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] (r : R →+* R)
+    (T : (Matrix ι ι R)ˣ) {W : Matrix ι ι R} (h : W.map r = ↑T * W * ↑T⁻¹) :
+    r W.det = W.det ∧ r W.trace = W.trace := by
+  constructor
+  · rw [RingHom.map_det, RingHom.mapMatrix_apply, h, Matrix.det_units_conj]
+  · rw [AddMonoidHom.map_trace, h, Matrix.trace_units_conj]
+
+end TwistedColour
 
 end SMAnchor

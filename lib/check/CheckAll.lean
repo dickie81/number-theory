@@ -3478,6 +3478,10 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.lightBeside_five
 #print axioms SMAnchor.light_is_unique
 #print axioms SMAnchor.copies_equal
+#print axioms SMAnchor.twisted_dim_dvd
+#print axioms SMAnchor.twisted_copies_dvd
+#print axioms SMAnchor.twisted_descent_iff
+#print axioms SMAnchor.twisted_weights_fixed
 
 /-! ### What `cglDensity` uses
 
