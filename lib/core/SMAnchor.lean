@@ -981,12 +981,13 @@ private theorem z6_wilson_alg {A B C D c E0 E1 E2 E3 : ℝ} (hA : A = B * B) (hD
   linarith [mul_pos hB hB]
 
 /-- **The Wilson action of `ℤ₆` gauge theory has no self-dual coupling.** In four dimensions the duality of a `ℤ_N`
-lattice gauge theory replaces the weight of a plaquette by its Fourier transform over `ℤ_N` (`z6Fourier`). For `ℤ₆`
-the transform of a Wilson weight `exp(b cos(πk/3))` (`z6Wilson`) is never a multiple of a Wilson weight, whatever the
+lattice gauge theory replaces the weight of a plaquette by its Fourier transform over `ℤ_N` (`z6Fourier`). For `ℤ₆` the
+transform of a Wilson weight `exp(b cos(πk/3))` (`z6Wilson`) is never a multiple of a Wilson weight, whatever the
 couplings `b` and `b'`: a Wilson weight has `w(0)w(3) = w(1)w(2)`, while with `x = e^{b/2}` the transform has
 `ŵ(0)ŵ(3) − ŵ(1)ŵ(2) = −3(x − 1/x)(x + 1/x − 2)`, which vanishes only at `b = 0`, where `ŵ(1) = 0`. So the self-dual
 coupling used for the self-dual phases of `lock_order_norms` belongs to the Villain action, not to the Wilson action.
--/
+That only `N ≤ 4` is self-dual with the Wilson action has been known since Korthals Altes (1978), who expands at small
+coupling. -/
 theorem z6_wilson_not_selfdual (b : ℝ) : ¬ ∃ c b' : ℝ, ∀ m < 6, z6Fourier (z6Wilson b) m = c * z6Wilson b' m := by
   rintro ⟨c, b', h⟩
   obtain ⟨f0, f1, f2, f3⟩ := z6Fourier_wilson b
@@ -4020,7 +4021,8 @@ theorem hypercharge_unique_rat {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0
       constructor <;> linarith
 
 /-- **Without `ν^c` and for rational hypercharges, the gravitational anomaly of one family vanishes when the gauge
-anomalies do** (Lohitsiri and Tong). -/
+anomalies do** (Lohitsiri and Tong; formalised by Tooby-Smith in HepLean with Fermat's last theorem for cubes as an
+assumption). -/
 theorem grav_of_gauge_rat {yQ yu yd yL ye : ℚ} (h3 : 2 * yQ + yu + yd = 0) (h2 : 3 * yQ + yL = 0)
     (hc : 6 * yQ ^ 3 + 3 * yu ^ 3 + 3 * yd ^ 3 + 2 * yL ^ 3 + ye ^ 3 = 0) :
     6 * yQ + 3 * yu + 3 * yd + 2 * yL + ye = 0 := by

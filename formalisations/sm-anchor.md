@@ -103,7 +103,8 @@ The module proves:
   group `ℤ₆`, the Wilson action with coupling `b` gives each smallest square of the lattice (*plaquette*) the weight
   `exp(b cos(πk/3))`, `k ∈ ℤ₆` its holonomy (`SMAnchor.z6Wilson`). In four dimensions the dual theory has the Fourier
   transform of this weight over `ℤ₆` (`SMAnchor.z6Fourier`), which is never a multiple of a Wilson weight, whatever the
-  two couplings.
+  two couplings. That only `N ≤ 4` gives the same form again has been known since Korthals Altes (1978, p. 10), who
+  expands at small coupling; here `N = 6` is settled at every coupling.
 - **Whole-number gauge fields** (`SMAnchor.summable_const_eq_zero`, `SMAnchor.summable_class_eq_zero`,
   `SMAnchor.summable_pow_class_eq_zero`, `SMAnchor.gauge_weight_support`, `SMAnchor.gauge_weight_support_sharp`,
   `SMAnchor.central_of_conj_finite`, `SMAnchor.gauge_weight_central`, `SMAnchor.summable_discontinuous_dense`,
@@ -446,8 +447,11 @@ an arithmetic home and show where that home stops.
   scale (`SMAnchor.hypercharge_not_unique`), and the solutions are then three planes (`SMAnchor.anomaly_planes`). The
   lock does not remove the freedom: it leaves the whole coset `a + 2b ≡ 1 (mod 6)` of integers `a`, `b`
   (`SMAnchor.lock_hypercharge_free`). Lohitsiri and Tong state the first part for `Y_Q ≠ 0`: with `ν^c`, the gauge and
-  gravitational anomalies together leave only the combinations of `Y` and `B − L`; they do not mention the exchange. The
-  form with the lock is a direct check.
+  gravitational anomalies together leave only the combinations of `Y` and `B − L`; they do not mention the exchange.
+  That for rational charges without `ν^c` the gauge anomalies alone force the gravitational one is theirs too.
+  Tooby-Smith (2024, §3.3) formalised it in the Lean library HepLean, taking Fermat's last theorem for cubes as an
+  assumption because Mathlib did not contain it then; `SMAnchor.grav_of_gauge_rat` needs no assumption. The form with
+  the lock is a direct check.
 - **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is the least number of
   families that some `ℤ_N` allows (`SMAnchor.family_number_free` for the symmetry, `SMAnchor.family_anomaly_free_iff`
   for the count), so anomalies alone single out no number of families. Where a model does fix the number, it takes it
@@ -570,81 +574,88 @@ an arithmetic home and show where that home stops.
   admits only `N = 2`, and the sextic double solid, `K̄³ = 2`, admits `N = 1` and `N = 3`
   (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every other consistency condition is not checked.
 - **Self-dual phases: a description, not a selection.** Córdova, Hsin and Zhang show that a theory in 3 + 1 dimensions
-  with a `ℤ_N` one-form symmetry and a non-invertible duality `S` can have a symmetric gapped phase only when `N = a² +
-  b²`, and with a triality `ST` only when `N = a² + ab + b²`; for other `N` the duality or triality defects "can only
-  appear in gapless phases". For `S` they find no further obstruction; for `ST` a second invariant can exclude symmetric
-  gapped phases for the allowed `N` too (§3.5.1). Apte, Córdova and Lam give the same conditions in another form, and
-  their table of the duality case lists `6` among the orders for which a theory that keeps the duality is gapless. With
-  `SMAnchor.lock_order_norms`, `6` is the only lock order the test allows that is excluded for both. This was found
-  after the answer was known, and it selects no behaviour. The conditions are those found on spin manifolds; gapped
-  phases without topological order are excluded for both already at `N = 4`; in the phase diagram that Apte, Córdova and
-  Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5` and `N = 6` alike flow to the photon
-  (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality, and the ordinary Wilson action of `ℤ₆` has no
-  self-dual coupling at all (`SMAnchor.z6_wilson_not_selfdual`); with that action simulations found long ago a single
-  first-order transition for `N ≤ 4` and, for `N ≥ 5`, two transitions with a massless `U(1)` phase between them
-  (Creutz, Jacobs and Rebbi 1979; Fukugita, Kaneko and Kobayashi 1982), so what separates `ℤ₄` from `ℤ₆` there is the
-  size of `N`, not the rings `ℤ[i]` and `ℤ[ω]`; in the Cardy–Rabinovici model, a lattice model whose continuum
-  description has the triality, a mixed anomaly with gravity excludes triality-invariant gapped phases for every `N`
-  (Apte, Córdova and Lam, §IV, after Hayashi and Tanizaki 2022); and the criterion asks for a `ℤ_N` one-form symmetry,
-  while the Standard Model with the whole `ℤ₆` divided out has no electric one (Bai and Yang 2026). On links in `S(U(2,
-  ℤ[ω]) × U(3, ℤ[ω]))` without matter, the centre (a `ℤ₆`) gives an exact one at every coupling, but it does not act on
-  hypercharge: both determinants are `1` on it (a short argument, not formalised). The relation between duality defects
-  and complex multiplication is itself published: van de Heisteeg, Lin and Maggiorotti recast duality defects of Maxwell
-  theory in terms of complex multiplication for two-tori. Separately, and without complex multiplication, Chen, Cherman
-  and Neuzil note that the topological manipulations of a `ℤ₆` one-form symmetry in a fermionic theory such as the
-  Standard Model form a group of order 72, `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories
-  are equivalent.
-- **Whole-number forces: a partition function sees only the FC-centre.** In a lattice gauge theory whose link variables
-  lie in a countable group, such as the S-integer points of the Standard Model's group, a measure on one link that is
-  invariant under gauge transformations at its two ends is a multiple of counting measure (a standard fact, not
+  with a `ℤ_N` one-form symmetry and a non-invertible duality `S` can have a symmetric gapped phase only when
+  `N = a² + b²`, and with a triality `ST` only when `N = a² + ab + b²`; for other `N` the duality or triality defects
+  "can only appear in gapless phases". For `S` they find no further obstruction; for `ST` a second invariant can exclude
+  symmetric gapped phases for the allowed `N` too (§3.5.1). Apte, Córdova and Lam give the same conditions in another
+  form, and their table of the duality case lists `6` among the orders for which a theory that keeps the duality is
+  gapless. With `SMAnchor.lock_order_norms`, `6` is the only lock order the test allows that is excluded for both. This
+  was found after the answer was known, and it selects no behaviour. The conditions are those found on spin manifolds;
+  gapped phases without topological order are excluded for both already at `N = 4`; in the phase diagram that Apte,
+  Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5` and `N = 6` alike flow to
+  the photon (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality (for `N = 4` with this action an early
+  simulation saw instead two transitions close together with a `U(1)` phase between them: Fukugita, Kaneko and Kobayashi
+  1982, p. 10), and the ordinary Wilson action of `ℤ₆` has no self-dual coupling at all
+  (`SMAnchor.z6_wilson_not_selfdual`); with that action simulations found long ago a single first-order transition for
+  `N ≤ 4` and, for `N ≥ 5`, two transitions with a massless `U(1)` phase between them (Creutz, Jacobs and Rebbi 1979;
+  Fukugita, Kaneko and Kobayashi 1982), so what separates `ℤ₄` from `ℤ₆` there is the size of `N`, not the rings `ℤ[i]`
+  and `ℤ[ω]`; in the Cardy–Rabinovici model, a lattice model whose continuum description has the triality, a mixed
+  anomaly with gravity excludes triality-invariant gapped phases for every `N` (Apte, Córdova and Lam, §IV, after
+  Hayashi and Tanizaki 2022); and the criterion asks for a `ℤ_N` one-form symmetry, while the Standard Model with the
+  whole `ℤ₆` divided out has no electric one (Bai and Yang 2026). On links in `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` without
+  matter, the centre (a `ℤ₆`) gives an exact one at every coupling, but it does not act on hypercharge: both
+  determinants are `1` on it (a short argument, not formalised). The relation between duality defects and complex
+  multiplication is itself published: van de Heisteeg, Lin and Maggiorotti recast duality defects of Maxwell theory in
+  terms of complex multiplication for two-tori. Separately, and without complex multiplication, Chen, Cherman and Neuzil
+  note that the topological manipulations of a `ℤ₆` one-form symmetry in a fermionic theory such as the Standard Model
+  form a group of order 72, `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories are equivalent.
+- **Whole-number links: with a tree fixed, a finite sum sees only the FC-centre.** In a lattice gauge theory whose link
+  variables lie in a countable group, such as the S-integer points of the Standard Model's group, a measure on one link
+  that is invariant under gauge transformations at its two ends is a multiple of counting measure (a standard fact, not
   formalised here), and once the links of a maximal tree are fixed the remaining gauge transformations conjugate every
   link by the same element. The partition function is then the sum of the weight over the configurations of the other
   links. If it is finite, the weight is summable, so by `SMAnchor.gauge_weight_support` it vanishes unless every link
   lies in the FC-centre, the elements with finitely many conjugates; on a finite lattice every configuration of such
   links carries a summable invariant weight, the indicator of its orbit (`SMAnchor.gauge_weight_support_sharp`). This
   sum counts separately configurations that differ only by one of the remaining gauge transformations, that is, lie in
-  one gauge class. With each gauge class counted once, as in the next item, the conclusion does not follow: on a finite
-  lattice there are countably many classes, and the weight `2^{−j}` on the `j`-th has a finite total and vanishes
-  nowhere. But for a weight that is one gauge-invariant factor for each of two loops at a site, both nonzero at one
-  element with infinitely many conjugates, that total diverges too if the links lie in a group of unitary matrices
+  one gauge class. With each gauge class counted once, as in the item on rulers below, the conclusion does not follow:
+  on a finite lattice there are countably many classes, and the weight `2^{−j}` on the `j`-th has a finite total and
+  vanishes nowhere. For a finite gauge group a class is usually counted with the inverse of the number of gauge
+  transformations that fix it (Freed and Quinn 1991, p. 9). On that count the configurations that survive here weigh
+  nothing if the group is infinite, because infinitely many of the remaining transformations fix each of them. But for a
+  weight that is one gauge-invariant factor for each of two loops at a site, both nonzero at one element with infinitely
+  many conjugates, that total diverges too if the links lie in a group of unitary matrices
   (`SMAnchor.gauge_class_sum_diverges`). The principle behind the condition on the links is classical. On a countable
   set on which a group acts, an invariant weight with a finite total lives on finite orbits; Benoist and Quint (2011,
   Lemma 8.3) prove a more general statement and call it a classical result. In operator algebras, the centre of a
   group's von Neumann algebra consists, in Banica's words, "of the functions which are constant on the finite conjugacy
   classes"; on the infinite classes these functions vanish; and Amrutam and Jiang (2022, Lemma 2.7) have the form for
-  conjugation by the elements of a subgroup. In quantum gravity, for links in a Lie group whose elements are counted one
-  by one, Bahr, Dittrich and Geiller (2015, p. 16) note that states averaged over the gauge group "have infinite norm".
-  When the link group is dense in a connected group, the surviving links are central in it
-  (`SMAnchor.gauge_weight_central`). The centre of the Standard Model's group is a circle, the scalar pairs `(z, w)`
-  with `z²w³ = 1`, which is hypercharge. For `S = {2}` the S-integer points are not dense in the whole group, because
-  the determinant of the `U(2)` part is then one of the six units of `ℤ[ω]` (`SMAnchor.eisenstein_norm_four_pow`). But
-  it is enough that the S-integer points of `SU(2)` and of `SU(3)` are dense in these two groups. They are if `S`
-  contains `13` (`SMAnchor.eisenstein_su2_dense`, `SMAnchor.eisenstein_su3_dense`) and, by strong approximation, if `S`
-  contains any prime other than `3` (textbook, not proved here). The surviving links are then scalar in both parts
-  (`SMAnchor.fixed_of_dense_finite_orbit`, for conjugation), so the partition function sees only an abelian gauge theory
-  of hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links;
-  they need a limit, a finite group, a weaker invariance or further fields. When `2` is in `S`, no density is needed:
-  with `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in `SU(2, ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in
-  `SU(3, ℤ[ω, 1/2])`, so a summable gauge-invariant weight on links in `S(U(2) × U(3))` with entries in the S-integers
-  of `ℚ(ω)`, for any `S` containing `2`, sees only links whose two blocks are multiples of `1`
-  (`SMAnchor.eisenstein_sm_gauge_weight`): the partition function of the whole-number Standard Model's links sees only
-  links in the circle of hypercharge, and for `S = {2}` there are just six of these, `(±1, w)` with `w³ = 1`, because
-  the elements of norm one in `ℤ[ω, 1/2]` are the six units (`SMAnchor.eisenstein_norm_four_pow`). On links in
-  `SU(2, ℤ[ω, 1/2])` it sees only `±1` (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` that contain `13` the
-  same follows from density (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`). For other sets without `2` it is not
-  proved here, and for `S = ∅` and `S = {3}` it is false: the `U(2)` parts are then monomial, with one nonzero entry in
-  each row and column (`SMAnchor.eisenstein_two_norms_three_pow`), so `(diag(1, −1), −1)` has only two conjugates and is
-  not scalar. Nor can a summable weight on links in a dense group be a continuous function of the link near any link it
-  does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other continuous weight are
-  excluded, so a normalisable weight on such links has to depend on something the group's topology does not see, such as
-  the denominators of the entries. The statement is about summable weights: deterministic updates of the kind in
-  `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update that looks only
-  at the link itself is covariant only if it is a central translation (`SMAnchor.single_link_update_central`). 't Hooft
-  wrote that it "may well be that we have to replace the usual local symmetry group by a unitary transformation group
-  based on integers", and left the question open; R. A. Wilson proposed a finite group, isomorphic to the binary
-  icosahedral group of order 120, as the answer. That group contains the quaternion group `{±1, ±i, ±j, ±k}` (textbook);
-  `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has
-  one (`SMAnchor.gaussian_su2_quaternion`).
+  conjugation by the elements of a subgroup. That in a lattice in a centre-free semisimple group over the real and the
+  `p`-adic numbers every element but `1` has infinitely many conjugates is Lemma 5.4 of Bader, Gelander and Levit
+  (2024). In quantum gravity, for links in a Lie group whose elements are counted one by one, Bahr, Dittrich and Geiller
+  (2015, p. 16) note that states averaged over the gauge group "have infinite norm". When the link group is dense in a
+  connected group, the surviving links are central in it (`SMAnchor.gauge_weight_central`). The centre of the Standard
+  Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge. For `S = {2}` the
+  S-integer points are not dense in the whole group, because the determinant of the `U(2)` part is then one of the six
+  units of `ℤ[ω]` (`SMAnchor.eisenstein_norm_four_pow`). But it is enough that the S-integer points of `SU(2)` and of
+  `SU(3)` are dense in these two groups. They are if `S` contains `13` (`SMAnchor.eisenstein_su2_dense`,
+  `SMAnchor.eisenstein_su3_dense`) and, by strong approximation, if `S` contains any prime other than `3` (textbook, not
+  proved here). The surviving links are then scalar in both parts (`SMAnchor.fixed_of_dense_finite_orbit`, for
+  conjugation), so this sum sees only links in the circle of hypercharge. A weight that does not vanish on other links
+  cannot be both exactly gauge invariant and summable in this way. What is left is a limit, a finite group, a weaker
+  invariance, further fields, another way of counting, or an average that is not a sum over configurations at all, such
+  as Wilson's integral over the whole compact group. When `2` is in `S`, no density is needed: with `ω = e^{2πi/3}`,
+  `eisHalfA ω` and `eisHalfB ω` lie in `SU(2, ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in `SU(3, ℤ[ω, 1/2])`, so a
+  summable gauge-invariant weight on links in `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, for any `S`
+  containing `2`, sees only links whose two blocks are multiples of `1` (`SMAnchor.eisenstein_sm_gauge_weight`): with a
+  tree fixed, the sum over the whole-number Standard Model's links sees only links in the circle of hypercharge, and for
+  `S = {2}` there are just six of these, `(±1, w)` with `w³ = 1`, because the elements of norm one in `ℤ[ω, 1/2]` are
+  the six units (`SMAnchor.eisenstein_norm_four_pow`). On links in `SU(2, ℤ[ω, 1/2])` it sees only `±1`
+  (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` that contain `13` the same follows from density
+  (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`). For other sets with a prime different from `3` it follows from the
+  density just quoted, and for `S = ∅` and `S = {3}` it is false: the `U(2)` parts are then monomial, with one nonzero
+  entry in each row and column (`SMAnchor.eisenstein_two_norms_three_pow`), so `(diag(1, −1), −1)` has only two
+  conjugates and is not scalar. Nor can a summable weight on links in a dense group be a continuous function of the link
+  near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other
+  continuous weight are excluded, so a normalisable weight on such links has to depend on something the group's topology
+  does not see, such as the denominators of the entries. The statement is about summable weights: deterministic updates
+  of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update
+  that looks only at the link itself is covariant only if it is a central translation
+  (`SMAnchor.single_link_update_central`). 't Hooft wrote that it "may well be that we have to replace the usual local
+  symmetry group by a unitary transformation group based on integers", and left the question open; R. A. Wilson proposed
+  a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. That group contains the
+  quaternion group `{±1, ±i, ±j, ±k}` (textbook); `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
+  (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has one (`SMAnchor.gaussian_su2_quaternion`).
 - **For any finite list of measurements a few whole-number configurations are enough, for these forces as for others.**
   Take the ordinary theory on a finite lattice, without matter fields, with links in the whole of `S(U(2) × U(3))` and
   Wilson's weight, and any finite list of continuous real functions of the links, such as the real and imaginary parts
@@ -657,21 +668,27 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.exists_exact_weighted_average`), and `13` has no meaning beyond being the smallest prime for which the
   short proof below works. Nothing is said about matter fields or about a continuum limit. That finitely many points
   reproduce finitely many integrals is a classical theorem (Richter, Tchakaloff; textbook).
-- **Whole-number forces need a ruler at the sites.** The previous item says that the links alone are not enough; an
-  ordinary Higgs field, integrated against a gauge-invariant measure, does not help (`SMAnchor.matter_average_support`),
-  nor do tables of numbers in the representations of the group, if the weight has to be summable over them as well
-  (`SMAnchor.table_weight_support`). What helps is to count each gauge class once and to have a field at the sites whose
-  values form one orbit of the group, each fixed by only finitely many gauge transformations. Then a finite graph has a
-  positive, exactly gauge-invariant weight, one factor for each link, whose total is finite
-  (`SMAnchor.exists_local_ruler_weight`). To tame a gauge group with such a field is not a new idea: for the Lorentz
-  group, which is not compact, Livine (2002) attaches a point of `SO(3, 1)/SO(3)` to every vertex of a graph, so that
-  the gauge symmetry left there is the compact `SO(3)`. Finite stabilisers alone are not enough: only `1` in `SU(2)`
-  fixes a nonzero Higgs doublet, but under a countable group the doublets fall into uncountably many orbits (a short
-  argument, not formalised). For a converse, take links in `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, `S
-  ∋ 2`, and a positive weight that is one gauge-invariant factor for each of two loops at a site. If its total is
-  finite, the gauge transformations that fix the field there are finitely many up to the centre
-  (`SMAnchor.eisenstein_site_field_finite`). A field with a finite stabiliser carries a whole-number grid: it gives
-  every site a `ℤ[ω]`-lattice in `K² ⊕ K³`, `K = ℚ(ω)`, that gauge transformations move along with it
+- **Whole-number links need a ruler at the sites.** The item on sums with a tree fixed says that the links alone are not
+  enough; an ordinary Higgs field, integrated against a gauge-invariant measure, does not help
+  (`SMAnchor.matter_average_support`), nor do tables of numbers in the representations of the group, if the weight has
+  to be summable over them as well (`SMAnchor.table_weight_support`). What helps is to count each gauge class once and
+  to have a field at the sites whose values form one orbit of the group, each fixed by only finitely many gauge
+  transformations; *ruler* means such a field here. Then a finite graph has a positive, exactly gauge-invariant weight,
+  one factor for each link, whose total is finite (`SMAnchor.exists_local_ruler_weight`). To tame a gauge group with
+  such a field is not a new idea: for the Lorentz group, which is not compact, Livine (2002) attaches a point of
+  `SO(3, 1)/SO(3)` to every vertex of a graph, so that the gauge symmetry left there is the compact `SO(3)`. That totals
+  can diverge when the gauge group is not compact is well known, for example for flat `SL(2, ℝ)` connections (Dijkgraaf
+  and Witten 2018, p. 10) and for electromagnetism with real-valued links on a periodic lattice (Bonati, Pelissetto and
+  Vicari 2020, p. 7). A site field with values in the gauge group itself is called a Stueckelberg field in physics, and
+  with one "any theory can be made gauge-invariant" (Arkani-Hamed, Rodina and Trnka 2016, p. 1). A ruler leaves a little
+  more, a finite gauge group at each site, and no more than that: the links take values in the whole-number group, but
+  the symmetry left is that of a finite group (`SMAnchor.finite_gauge_in_disguise`). Finite stabilisers alone are not
+  enough: only `1` in `SU(2)` fixes a nonzero Higgs doublet, but under a countable group the doublets fall into
+  uncountably many orbits (a short argument, not formalised). For a converse, take links in `S(U(2) × U(3))` with
+  entries in the S-integers of `ℚ(ω)`, `S ∋ 2`, and a positive weight that is one gauge-invariant factor for each of two
+  loops at a site. If its total is finite, the gauge transformations that fix the field there are finitely many up to
+  the centre (`SMAnchor.eisenstein_site_field_finite`). A field with a finite stabiliser carries a whole-number grid: it
+  gives every site a `ℤ[ω]`-lattice in `K² ⊕ K³`, `K = ℚ(ω)`, that gauge transformations move along with it
   (`SMAnchor.exists_equivariant_lattice`). The converse also holds for groups of matrices whose real points are not
   compact, such as the rational points of a unitary group of indefinite signature, if for each factor the loops on which
   it does not vanish span all matrices (`SMAnchor.site_field_finite_of_span`). The proof compares traces
@@ -679,50 +696,60 @@ an arithmetic home and show where that home stops.
   conjugation; with an integral over the gauge group in place of the sum over gauge classes, de la Hamette and coauthors
   (2021, Lemma 1) state that a finite total forces a compact stabiliser. If the matrices are complex and preserve a
   nonzero form, as those of a unitary group do, the field then also gives every site a positive definite form that moves
-  along with it, a ruler at the real place (`SMAnchor.exists_real_ruler`). Rulers at the primes alone can leave the
-  total infinite for such groups (`SMAnchor.not_summable_of_fixed_unipotent`): a matrix over `ℤ[ω]` whose inverse is
-  also over `ℤ[ω]` moves the standard lattice at no prime. In one dimension the construction is that of Hartnoll and
-  Yang (2026, §5.3): link variables between successive times in the group of nonzero rational quaternions modulo
-  scalars, a site field with a vertex of every Bruhat–Tits tree (one orbit) and a point of the sphere (averaged over), a
-  gauge-invariant link weight that falls off with the distance in the trees, and gauge fixing that leaves a finite group
-  of order 12. None of this selects the Standard Model: the sufficiency holds for every countable group. Whether such a
-  theory has the forces of the ordinary one at long distance is not addressed here.
+  along with it, the counterpart of the grid at the real place (`SMAnchor.exists_real_ruler`). With a field of this kind
+  Julia and Luciani (1980, abstract) gave gauge theories of noncompact groups positive energies. Grids at the primes
+  alone can leave the total infinite for such groups (`SMAnchor.not_summable_of_fixed_unipotent`): a matrix over `ℤ[ω]`
+  whose inverse is also over `ℤ[ω]` moves the standard lattice at no prime. In one dimension the construction is that of
+  Hartnoll and Yang (2026, §5.3): link variables between successive times in the group of nonzero rational quaternions
+  modulo scalars, a site field with a vertex of every Bruhat–Tits tree (one orbit) and a point of the sphere (averaged
+  over), a gauge-invariant link weight that falls off with the distance in the trees, and gauge fixing that leaves a
+  finite group of order 12. Finite sums over lattices are familiar in number theory: in the system of Connes and
+  Marcolli (2004, Theorem 1.26) the sum over the sublattices of a plane lattice, weighted by a power `−β` of the index,
+  is `ζ(β)ζ(β − 1)`. None of this selects the Standard Model: the sufficiency holds for every countable group. Whether
+  such a theory has the forces of the ordinary one at long distance is not addressed here.
 - **What a ruler leaves is a pair of unitary blocks.** If, for a weight as in the item before, the total is finite and
   the form that the group preserves is Hermitian and invertible, there is one basis in which every gauge transformation
   that fixes a given site field is a pair of unitary blocks, one for the plus signs of the form and one for the minus
-  signs (`SMAnchor.stabiliser_split`). For `SU(3, 2)` and the standard ruler the pairs are exactly `S(U(3) × U(2))`, the
-  Standard Model's group (`SMAnchor.indefinite_ruler_stabiliser`). This is a home for the group and not a reason for it:
+  signs (`SMAnchor.stabiliser_split`). With a finite total only finitely many such pairs are left at a site, up to
+  scalars (`SMAnchor.site_field_finite_of_span`). The whole of `S(U(3) × U(2))`, the Standard Model's group, is what the
+  standard positive form alone leaves in the real Lie group `SU(3, 2)` (`SMAnchor.indefinite_ruler_stabiliser`), where
+  one integrates over the links and no whole numbers are needed. This is a home for the group and not a reason for it:
   the signs are put in by hand, and so is the condition that yields them, five variables and a plane on which the form
   vanishes (`SMAnchor.isotropic_plane_iff`). No prime can supply the signs: over `ℤ[ω]`, modulo every whole number, the
   form with three plus and two minus signs is the form with five plus signs in other coordinates
-  (`SMAnchor.signs_invisible_mod`), so the choice of `3 + 2` rests on the real numbers alone. The larger group is not
-  new either: Morel (1980) studied `SU(p, q)` with the forces `SU(p) × SU(q) × U(1)`, `SU(3, 2)` among them, and Love
-  (1984) proposed `SU(3, 2)` as the group of a unified theory.
+  (`SMAnchor.signs_invisible_mod`), so the choice of `3 + 2` rests on the real numbers alone. This is classical: at a
+  prime, Hermitian forms are told apart by their dimension and discriminant, and by a theorem of Landherr a form exists
+  for every choice of signs, tied to the discriminants at the primes only by one condition of parity (quoted by Kammeyer
+  and Kionke 2020, p. 9). The larger group is not new either: Morel (1980) studied `SU(p, q)` with the forces
+  `SU(p) × SU(q) × U(1)`, `SU(3, 2)` among them, and Love (1984) proposed `SU(3, 2)` as the group of a unified theory.
 - **A ruler hides the larger group.** One way to look for the Standard Model's group is to start from a larger
   whole-number group with rulers at the sites and to read the forces off from the symmetry that is left. Laws that may
   use the ruler freely then say nothing about the larger group: every law that respects the symmetry left at a site
-  comes from exactly one law of the larger group with its ruler (`SMAnchor.ruler_invisible`). This is well known in
-  physics: the general action that respects only electromagnetism is equivalent to the general one in which the
+  comes from exactly one law of the larger group with its ruler (`SMAnchor.ruler_invisible`). In invariant theory this
+  is the transfer principle, which goes back to Roberts (1861; quoted by Grosshans 2010, p. 16). It is well known in
+  physics too: the general action that respects only electromagnetism is equivalent to the general one in which the
   electroweak group is nonlinearly realised (Burgess and London 1992), and for `SU(5)` and `SU(3, 2)` with the Standard
   Model's forces, Morel (1980, p. 7) notes that the effective theory keeps "no memory of the compactness" of the larger
   group. So such a construction can give the group, but a prediction beyond it needs a principle that restricts how the
   ruler enters the law, or which fields there are. Hidden does not mean unreal: the statement applies to the electroweak
-  group as well, with the Higgs field as the ruler, and that group is established. Terms that break its relations are
-  suppressed by powers of the Higgs field over the energy at which other terms could enter the law (textbook), so the
-  relations hold to a good approximation and have been measured. That way is closed to `SU(3, 2)`: the group is simple
-  and not compact, so its only invariant kinetic term without a ruler has both signs (textbook), and terms that use the
-  ruler must outweigh it if the energy is to be positive. The statement is about site fields that are all images of one
-  another. If the rulers at the real place range over a continuum of positive definite forms, a countable group cannot
-  carry one of them to every other, and a law may also depend on where the ruler sits; what such a dependence could give
-  is not studied here.
+  group as well, with the Higgs field in the place of the ruler, and that group is established. Terms that break its
+  relations are suppressed by powers of the Higgs field over the energy at which other terms could enter the law
+  (textbook), so the relations hold to a good approximation and have been measured. That way is closed to `SU(3, 2)`:
+  the group is simple and not compact, so its only invariant kinetic term without a ruler has both signs (textbook), and
+  terms that use the ruler must outweigh it if the energy is to be positive. The statement is about site fields that are
+  all images of one another. If the site field includes a positive definite form that ranges over a continuum, a
+  countable group cannot carry one of them to every other, and a law may also depend on where the ruler sits; what such
+  a dependence could give is not studied here.
 - **A rule without number theory gets just as far.** Among the contents made of antisymmetric powers of `SU(n)`, `n`
   arbitrary, the smallest chiral anomaly-free one has fifteen fermions and belongs to `SU(5)`: the `10 + 5̄` of Georgi
-  and Glashow (1974, textbook), or its mirror image (`SMAnchor.antisymmetric_matter`). Among the groups `S(U(p) × U(q))`
-  in five dimensions the one with the fewest force carriers is `S(U(3) × U(2))` (`SMAnchor.fewest_carriers`), and under
-  it that content is one family of the Standard Model with its hypercharges (`SMAnchor.wedge_content`). So "smallest
-  matter, then fewest force carriers" reaches the group and one family without any arithmetic. The rule was found after
-  the answer was known, its second step compares two-block groups only, and it predicts neither three families nor a
-  mass. It is a yardstick: an arithmetic rule that yields only the group and one family does no better than this one.
+  and Glashow (1974, textbook), or its mirror image (`SMAnchor.antisymmetric_matter`). Lists of the anomaly-free
+  contents of `SU(n)`, under the further condition of asymptotic freedom, are older (Eichten, Kang and Koh 1982,
+  abstract). Among the groups `S(U(p) × U(q))` in five dimensions the one with the fewest force carriers is
+  `S(U(3) × U(2))` (`SMAnchor.fewest_carriers`), and under it that content is one family of the Standard Model with its
+  hypercharges (`SMAnchor.wedge_content`). So "smallest matter, then fewest force carriers" reaches the group and one
+  family without any arithmetic. The rule was found after the answer was known, its second step compares two-block
+  groups only, and it predicts neither three families nor a mass. It is a yardstick: an arithmetic rule that yields only
+  the group and one family does no better than this one.
 - **A family is a shortest list of fractions, which is not a reason for it.** In a representation of `G_SM` the number
   of states with hypercharge `p/q` in lowest terms is a multiple of `q` (textbook: by the lock, an even `q` needs a weak
   representation of even dimension, and a `q` divisible by `3` a colour representation whose dimension is divisible by
@@ -759,13 +786,16 @@ itself. What is proved is relative, as listed.
 
 ## Source
 
-- The global form `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and the groups allowed by the particles' charges:
-  I. Agricola, *Covering groups of the gauge group for the standard elementary particle model*, arXiv
-  hep-th/9801011 (1998), which finds them by congruences of quantum numbers and proposes the smallest one that the known
-  particles allow, `Γ = Z₆`; D. Tong, *Line operators in the Standard Model*, arXiv 1705.01853 (2017).
-- Hypercharge from anomaly cancellation in one family: C. Q. Geng and R. E. Marshak, Phys. Rev. D 39 (1989), 693;
-  J. A. Minahan, P. Ramond and R. C. Warner, Phys. Rev. D 41 (1990), 715; N. Lohitsiri and D. Tong, *Hypercharge
-  quantisation and Fermat's last theorem*, SciPost Phys. 8 (2020), 009, where the equations become `x³ + y³ = z³`.
+- The global form `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and the groups allowed by the particles' charges: J. Hucks,
+  *Global structure of the standard model, anomalies, and charge quantization*, Phys. Rev. D 43 (1991), 2709, abstract,
+  which names the four groups and calls `S(U(3) × U(2))` the most likely; I. Agricola, *Covering groups of the gauge
+  group for the standard elementary particle model*, arXiv hep-th/9801011 (1998), which finds them by congruences of
+  quantum numbers and proposes the smallest one that the known particles allow, `Γ = Z₆`; D. Tong, *Line operators in
+  the Standard Model*, arXiv 1705.01853 (2017).
+- Hypercharge from anomaly cancellation in one family: C. Q. Geng and R. E. Marshak, Phys. Rev. D 39 (1989), 693; J. A.
+  Minahan, P. Ramond and R. C. Warner, Phys. Rev. D 41 (1990), 715; N. Lohitsiri and D. Tong, *Hypercharge quantisation
+  and Fermat's last theorem*, SciPost Phys. 8 (2020), 009, where the equations become `x³ + y³ = z³`; formalised in part
+  by J. Tooby-Smith, *HepLean: digitalising high energy physics*, arXiv 2405.08863 (2024), §3.3.
 - The kernel for `S(U(m) × U(n))`: J. M. Møller, *The fundamental group and covering spaces*, arXiv 1106.5650 (2011), p.
   31; its order: M. Blau, F. Hussain and G. Thompson, *Grassmannian topological Kazama–Suzuki models and cohomology*,
   arXiv hep-th/9510194 (1996), appendix A.2. The units of `ℤ[ω]` beside the centre of `SU(3) × SU(2)`: P. Ogonowski,
@@ -773,8 +803,9 @@ itself. What is proved is relative, as listed.
   arXiv 2606.12693 (version 3, 2026), §3.5.
 - Roots of unity in quadratic fields, and `φ(n) ≤ 2`: textbook (the crystallographic restriction).
 - The smallest consistent matter: C. D. Froggatt, D. J. Smith and H. B. Nielsen, *Extending the Standard Model using
-  charge quantisation rules*, arXiv hep-ph/9605251 (1996), appendix A.3; P. H. Frampton and R. N. Mohapatra, Phys.
-  Rev. D 50 (1994), 3569, arXiv hep-ph/9312230.
+  charge quantisation rules*, arXiv hep-ph/9605251 (1996), appendix A.3; P. H. Frampton and R. N. Mohapatra, Phys. Rev.
+  D 50 (1994), 3569, arXiv hep-ph/9312230. In `SU(n)`: E. Eichten, K. Kang and I.-G. Koh, *Anomaly free complex
+  representations in SU(N)*, J. Math. Phys. 23 (1982), 2529, abstract.
 - Observing the global form: H. Gomes, *Geometry first and the global form of the Standard Model gauge group*, arXiv
   2612.29358 (2026); R. Alonso, D. Dimakou, Y. Ha and V. V. Khoze, *Charge quantisation, monopoles and emergent
   symmetry in the Standard Model and its embeddings*, JHEP 12 (2025), 121, arXiv 2507.01777; R. Alonso,
@@ -835,7 +866,8 @@ itself. What is proved is relative, as listed.
 - Phases of `ℤ_N` lattice gauge theory with the Wilson action: M. Creutz, L. Jacobs and C. Rebbi, *Monte Carlo study of
   Abelian lattice gauge theories*, preprint BNL-26307 (1979), abstract; M. Fukugita, T. Kaneko and M. Kobayashi, *Phase
   structure and duality of Z_N lattice gauge theory with generalised actions in four space-time dimensions*, preprint
-  KEK-TH 48 (1982), §1.
+  KEK-TH 48 (1982), §1 and p. 10; self-duality: C. P. Korthals Altes, *Duality for Z(N) gauge theories*, Nucl. Phys. B
+  142 (1978), 315, read as preprint 78/P.1003, pp. 9–10.
 - Whole-number gauge fields: T. Banica, *Principles of operator algebras*, arXiv 2208.03600 (v5, 2024), p. 260 and
   Definition 11.18 (the centre of `L(Γ)` and the FC subgroup); G. 't Hooft, *Projecting local and global symmetries to
   the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*, arXiv
@@ -844,14 +876,26 @@ itself. What is proved is relative, as listed.
 - Finite totals and finite orbits: Y. Benoist and J.-F. Quint, *Mesures stationnaires et fermés invariants des espaces
   homogènes*, Ann. of Math. 174 (2011), read in B. Weiss's translation, arXiv 1610.05912, Lemma 8.3; T. Amrutam and Y.
   Jiang, *On invariant von Neumann subalgebras rigidity property*, arXiv 2205.10700 (2022), Lemma 2.7; B. Bahr, B.
-  Dittrich and M. Geiller, *A new realization of quantum geometry*, arXiv 1506.08571 (2015), p. 16.
+  Dittrich and M. Geiller, *A new realization of quantum geometry*, arXiv 1506.08571 (2015), p. 16; U. Bader, T.
+  Gelander and A. Levit, *Spectral gap for products and a strong normal subgroup theorem*, arXiv 2411.07033 (2024),
+  Lemma 5.4. Counting by automorphisms: D. S. Freed and F. Quinn, *Chern–Simons theory with finite gauge group*, arXiv
+  hep-th/9111004 (1991), p. 9.
 - Site fields that leave a smaller group, and finite stabilisers: E. R. Livine, *Projected spin networks for Lorentz
   connection: linking spin foams and loop gravity*, arXiv gr-qc/0207084 (2002), eqs. (4) and (20); H. Bass, *Groups of
   integral representation type*, Pacific J. Math. 86 (1980), 15, Lemma 1.2; A.-C. de la Hamette, T. D. Galley, P. A.
   Höhn, L. Loveridge and M. P. Müller, *Perspective-neutral approach to quantum frame covariance for general symmetry
-  groups*, arXiv 2110.13824 (2021), Lemma 1.
-- A ruler hides the larger group: C. P. Burgess and D. London, *Light spin-one particles imply gauge invariance*, arXiv
-  hep-ph/9203215 (1992), abstract (the same statement for the electroweak group); B. Morel, *Local non-linear
+  groups*, arXiv 2110.13824 (2021), Lemma 1; B. Julia and J.-F. Luciani, *Non-linear realizations of compact and
+  non-compact gauge groups*, Phys. Lett. B 90 (1980), 270, abstract; N. Arkani-Hamed, L. Rodina and J. Trnka, *Locality
+  and unitarity from singularities and gauge invariance*, arXiv 1612.02797 (2016), p. 1; A. Connes and M. Marcolli,
+  *From physics to number theory via noncommutative geometry*, arXiv math/0404128 (2004), Theorem 1.26. Infinite totals
+  for noncompact groups: R. Dijkgraaf and E. Witten, *Developments in topological gravity*, arXiv 1804.03275 (2018), p.
+  10; C. Bonati, A. Pelissetto and E. Vicari, *Lattice Abelian-Higgs model with noncompact gauge fields*, arXiv
+  2010.06311 (2020), p. 7.
+- Signs that no prime can see: H. Kammeyer and S. Kionke, *On the profinite rigidity of lattices in higher rank Lie
+  groups*, arXiv 2009.13442 (2020), p. 9 (Landherr's theorem).
+- A ruler hides the larger group: F. Grosshans, *The invariant theory of unipotent groups*, lecture slides, Aachen (June
+  2010), p. 16 (the transfer principle); C. P. Burgess and D. London, *Light spin-one particles imply gauge invariance*,
+  arXiv hep-ph/9203215 (1992), abstract (the same statement for the electroweak group); B. Morel, *Local non-linear
   realizations and grand unified theories*, Harvard preprint HUTP-80/A025 (1980), pp. 3–7; T. R. Love, *The geometry of
   grand unification*, Int. J. Theor. Phys. 23 (1984), 801, abstract.
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
