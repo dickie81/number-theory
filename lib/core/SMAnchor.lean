@@ -10641,6 +10641,12 @@ private theorem det_eisMat_upper {F : Type*} [CommRing F] (ω : F) (A B : Matrix
     Fin.prod_univ_five]
   simp only [eisMat, Matrix.of_apply, h0, g0, h1, g1, h2, g2, h3, g3, h4, g4]
 
+private theorem upper_diag (d : Fin 5 → ℤ) : ∀ i j : Fin 5, j < i → Matrix.diagonal d i j = 0 :=
+  fun _ _ hij => Matrix.diagonal_apply_ne d hij.ne'
+
+private theorem upper_zero : ∀ i j : Fin 5, j < i → (0 : Matrix (Fin 5) (Fin 5) ℤ) i j = 0 :=
+  fun _ _ _ => rfl
+
 private theorem det_conj {F : Type*} [CommRing F] (P D Q : Matrix (Fin 5) (Fin 5) F) (h : P * Q = 1) :
     (P * D * Q).det = D.det := by
   rw [Matrix.det_mul, Matrix.det_mul, mul_right_comm, ← Matrix.det_mul, h, Matrix.det_one, one_mul]
@@ -10870,16 +10876,49 @@ private theorem zero_intPart : ShearData.zero.intPart = 1 := by decide +kernel
 
 private theorem zero_omegaPart : ShearData.zero.omegaPart = 0 := by decide +kernel
 
+set_option maxHeartbeats 1600000 in
+/-- The whole-number part of a product of shears. -/
+private theorem shear_mul_int (p q : ShearData) :
+    p.intPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).intPart := by
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  fin_cases i <;> fin_cases j <;> simp [ShearData.intPart, ShearData.omegaPart, ShearData.mul] <;> ring
+
+set_option maxHeartbeats 1600000 in
+/-- The `ω`-part of a product of shears. -/
+private theorem shear_mul_omega (p q : ShearData) :
+    p.intPart * q.omegaPart + p.omegaPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).omegaPart := by
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  fin_cases i <;> fin_cases j <;> simp [ShearData.intPart, ShearData.omegaPart, ShearData.mul] <;> ring
+
+set_option maxHeartbeats 1600000 in
+/-- The whole-number part of `S(p)ᴴ J = J S(p)⁻¹`. -/
+private theorem shear_flip_int (p : ShearData) :
+    (p.intPartᵀ - p.omegaPartᵀ) * antiDiag5 - -p.omegaPartᵀ * 0 = antiDiag5 * p.neg.intPart - 0 * p.neg.omegaPart := by
+  simp only [Matrix.mul_zero, Matrix.zero_mul, sub_zero]
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_five]
+  fin_cases i <;> fin_cases j <;> simp [ShearData.intPart, ShearData.omegaPart, ShearData.neg, antiDiag5] <;> ring
+
+set_option maxHeartbeats 1600000 in
+/-- The `ω`-part of `S(p)ᴴ J = J S(p)⁻¹`. -/
+private theorem shear_flip_omega (p : ShearData) :
+    (p.intPartᵀ - p.omegaPartᵀ) * 0 + -p.omegaPartᵀ * antiDiag5 - -p.omegaPartᵀ * 0 =
+      antiDiag5 * p.neg.omegaPart + 0 * p.neg.intPart - 0 * p.neg.omegaPart := by
+  simp only [Matrix.mul_zero, Matrix.zero_mul, zero_add, add_zero, sub_zero]
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.neg_apply, Matrix.transpose_apply, Fin.sum_univ_five]
+  fin_cases i <;> fin_cases j <;> simp [ShearData.omegaPart, ShearData.neg, antiDiag5] <;> ring
+
 /-- The whole-number identities behind products of shears and behind `S(p)ᴴ J = J S(p)⁻¹`. -/
 private theorem shear_identities (p q : ShearData) :
     p.intPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).intPart ∧
       p.intPart * q.omegaPart + p.omegaPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).omegaPart ∧
       (p.intPartᵀ - p.omegaPartᵀ) * antiDiag5 - -p.omegaPartᵀ * 0 = antiDiag5 * p.neg.intPart - 0 * p.neg.omegaPart ∧
       (p.intPartᵀ - p.omegaPartᵀ) * 0 + -p.omegaPartᵀ * antiDiag5 - -p.omegaPartᵀ * 0 =
-        antiDiag5 * p.neg.omegaPart + 0 * p.neg.intPart - 0 * p.neg.omegaPart := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [ShearData.intPart, ShearData.omegaPart, ShearData.mul, ShearData.neg, antiDiag5, Matrix.mul_apply,
-      Fin.sum_univ_five] <;> ring
+        antiDiag5 * p.neg.omegaPart + 0 * p.neg.intPart - 0 * p.neg.omegaPart :=
+  ⟨shear_mul_int p q, shear_mul_omega p q, shear_flip_int p, shear_flip_omega p⟩
 
 private theorem shear_mul_neg (p : ShearData) : p.mul p.neg = ShearData.zero := by
   refine ShearData.ext ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [ShearData.mul, ShearData.neg, ShearData.zero] <;>
@@ -11022,7 +11061,7 @@ private theorem mem_signOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω 
   rw [det_split hω (A := nsS1A) (B := nsS1B) (DA := Matrix.diagonal ![1, 1, 1, -1, -1])
       (DB := 0) (by decide +kernel) (by decide +kernel),
     det_eisMat_upper ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0 1 0 1 0 1 0 (-1) 0 (-1) 0
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+      (upper_diag _) upper_zero (by decide +kernel)]
   norm_num
 
 private theorem mem_signTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
@@ -11031,7 +11070,7 @@ private theorem mem_signTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω 
   rw [det_split hω (A := nsS2A) (B := nsS2B) (DA := Matrix.diagonal ![1, -1, -1, 1, 1])
       (DB := 0) (by decide +kernel) (by decide +kernel),
     det_eisMat_upper ω (Matrix.diagonal ![1, -1, -1, 1, 1]) 0 1 0 (-1) 0 (-1) 0 1 0 1 0
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+      (upper_diag _) upper_zero (by decide +kernel)]
   norm_num
 
 private theorem mem_rootOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
@@ -11040,7 +11079,7 @@ private theorem mem_rootOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω 
   rw [det_split hω (A := nsT1A) (B := nsT1B) (DA := Matrix.diagonal ![1, 1, 1, 0, -1])
       (DB := Matrix.diagonal ![0, 0, 0, 1, -1]) (by decide +kernel) (by decide +kernel),
     det_eisMat_upper ω (Matrix.diagonal ![1, 1, 1, 0, -1]) (Matrix.diagonal ![0, 0, 0, 1, -1]) 1 0 1 0 1 0 0 1 (-1) (-1)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+      (upper_diag _) (upper_diag _) (by decide +kernel)]
   push_cast
   linear_combination (-1 : F) * hω
 
@@ -11050,22 +11089,26 @@ private theorem mem_rootTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω 
   rw [det_split hω (A := nsT2A) (B := nsT2B) (DA := Matrix.diagonal ![1, -1, 0, 1, 1])
       (DB := Matrix.diagonal ![0, -1, 1, 0, 0]) (by decide +kernel) (by decide +kernel),
     det_eisMat_upper ω (Matrix.diagonal ![1, -1, 0, 1, 1]) (Matrix.diagonal ![0, -1, 1, 0, 0]) 1 0 (-1) (-1) 0 1 1 0 1 0
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+      (upper_diag _) (upper_diag _) (by decide +kernel)]
   push_cast
   linear_combination (-1 : F) * hω
+
+private theorem nsK_upper : (∀ i j : Fin 5, j < i → nsKA i j = 0) ∧ ∀ i j : Fin 5, j < i → nsKB i j = 0 := by
+  constructor <;> intro i j hij <;> fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
 
 private theorem mem_nsKu {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (hstar : star ω = ω ^ 2) : nsKu hω ∈ eisSU hω hstar := by
   refine mem_of_ids hω hstar (nsKu_val hω) (by decide +kernel) (by decide +kernel) ?_
-  rw [det_eisMat_upper ω nsKA nsKB 1 0 1 0 1 0 1 0 1 0 (by decide +kernel) (by decide +kernel)
-    (by decide +kernel)]
+  rw [det_eisMat_upper ω nsKA nsKB 1 0 1 0 1 0 1 0 1 0 nsK_upper.1 nsK_upper.2 (by decide +kernel)]
   norm_num
+
+private theorem nsW_upper : (∀ i j : Fin 5, j < i → nsWA i j = 0) ∧ ∀ i j : Fin 5, j < i → nsWB i j = 0 := by
+  constructor <;> intro i j hij <;> fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
 
 private theorem mem_nsWu {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (hstar : star ω = ω ^ 2) : nsWu hω ∈ eisSU hω hstar := by
   refine mem_of_ids hω hstar (nsWu_val hω) (by decide +kernel) (by decide +kernel) ?_
-  rw [det_eisMat_upper ω nsWA nsWB 1 0 0 1 0 1 0 1 1 0 (by decide +kernel) (by decide +kernel)
-    (by decide +kernel)]
+  rw [det_eisMat_upper ω nsWA nsWB 1 0 0 1 0 1 0 1 1 0 nsW_upper.1 nsW_upper.2 (by decide +kernel)]
   push_cast
   linear_combination (ω - 1) * hω
 
@@ -11490,7 +11533,7 @@ theorem shear_mem_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
     · exact chain_rootOne hω hstar hN h
     · exact chain_rootTwo hω hstar hN h
   obtain ⟨hE, hEw, hU, hUw, hF, hFw, hTh⟩ := chain_close hω hstar hN hM hT
-  have hb : ∀ i : Fin 6, Pi.single i (1 : ℤ) ∈ shearSet hω N := by
+  have hb : ∀ i : Fin 6, (Pi.single i 1 : Fin 6 → ℤ) ∈ shearSet hω N := by
     intro i
     fin_cases i
     · exact (mem_shearSet hω N _).2 ⟨nsE, by decide +kernel, hE⟩
@@ -11499,7 +11542,7 @@ theorem shear_mem_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
     · exact (mem_shearSet hω N _).2 ⟨nsUw, by decide +kernel, hUw⟩
     · exact (mem_shearSet hω N _).2 ⟨nsF, by decide +kernel, hF⟩
     · exact (mem_shearSet hω N _).2 ⟨nsFw, by decide +kernel, hFw⟩
-  have hn : ∀ (i : Fin 6) (n : ℤ), Pi.single i n ∈ shearSet hω N := by
+  have hn : ∀ (i : Fin 6) (n : ℤ), (Pi.single i n : Fin 6 → ℤ) ∈ shearSet hω N := by
     intro i n
     induction n using Int.induction_on with
     | zero =>
@@ -11509,9 +11552,10 @@ theorem shear_mem_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
       rw [Pi.single_add]
       exact (shearSet hω N).add_mem ih (hb i)
     | pred n ih =>
-      have e : Pi.single i (-(n : ℤ) - 1) = Pi.single i (-(n : ℤ)) + -Pi.single i (1 : ℤ) := by
+      have e : (Pi.single i (-(n : ℤ) - 1) : Fin 6 → ℤ) =
+          (Pi.single i (-(n : ℤ)) : Fin 6 → ℤ) + -(Pi.single i 1 : Fin 6 → ℤ) := by
         rw [← Pi.single_neg, ← Pi.single_add, sub_eq_add_neg]
-      show Pi.single i (-(n : ℤ) - 1) ∈ shearSet hω N
+      show (Pi.single i (-(n : ℤ) - 1) : Fin 6 → ℤ) ∈ shearSet hω N
       rw [e]
       exact (shearSet hω N).add_mem ih ((shearSet hω N).neg_mem (hb i))
   have hv : p.xVec ∈ shearSet hω N := by
