@@ -438,6 +438,14 @@ The module proves:
   `n ∣ N`. Let `σ` be an endomorphism of a field `L`, and let `a ≠ 0` with `σ(a) = a` not be of the form `b σ(b) σ²(b)`,
   `b ∈ L`. Then `S σ(S) σ²(S) = a^k` has a solution `S` among the `N × N` matrices over `L` exactly when `3 ∣ k N`. If
   an endomorphism `r` of a commutative ring carries a square matrix `W` to `T W T⁻¹`, it fixes `det W` and `tr W`.
+- **Whole-number light rays** (`SMAnchor.no_chirality_over_two_fields`, `SMAnchor.light_ray_of_odd_copies`,
+  `SMAnchor.one_copy_iff_light_ray`, `SMAnchor.light_cone_pair`): if two rational square matrices `ω` and `J` commute,
+  with `ω² = −δ` and `J² = −ε`, and `δ ε` is not the square of a rational number, then `tr(ω J) = 0`. Let `a`, `b`, `c`,
+  `d` be positive rational numbers, let `E = ℚ(r)` be a field with `r² = −a b c d`, and let `S₁`, `S₂` be linear maps of
+  a vector space over `E` with `S₁² = −b c`, `S₂² = −c a` and `S₂ S₁ = −S₁ S₂`. If the space has dimension `2 N` with
+  `N` odd, then `a x² + b y² + c z² = d t²` has a rational solution with `t ≠ 0`; and 2×2 matrices over `E` with these
+  relations exist exactly when it has one. The equation `x² + y² + z² = 3 t²` has such a solution, and
+  `x² + y² + 7 z² = 21 t²` has none.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -863,6 +871,21 @@ an arithmetic home and show where that home stops.
   fields with values in the quaternions need an even number of generations (Lim 1997, p. 2), and in a string model nine
   shifts, `ℤ₃ × ℤ₃`, that commute only up to cube roots of unity act on a space of dimension three that counts families
   (Liu, Nilles, Ramos-Sánchez and Ruiz-Luna 2026, pp. 17 and 28).
+- **Matter fields made of fractions ask for more of spacetime, but again nothing that can be measured asks for it.**
+  Give spacetime the form `a x² + b y² + c z² − d t²` with positive rational coefficients. Its spinors need the number
+  field `ℚ(√(−a b c d))`, while over the real numbers all these forms agree (textbook). First, let the matter fields
+  have rational components, and let the charges of a particle need an imaginary quadratic field, as the colours of a
+  quark do when `SU(3)` is written over `ℚ(√−3)`. If this field is not that of the spinors, the particle occurs as often
+  left-handed as right-handed (`SMAnchor.no_chirality_over_two_fields`). So such quarks do not go with the usual form
+  `x² + y² + z² − t²`, whose field is `ℚ(i)`, if left and right are to differ; they can go with `x² + y² + z² − 3 t²`.
+  Second, if no light ray passes through a point with rational coordinates, the left-handed copies of a particle come in
+  twos, and so do the right-handed ones (`SMAnchor.light_ray_of_odd_copies`); an odd number of families, such as three,
+  then needs such a light ray. The forms `x² + y² + z² − 3 t²` and `x² + y² + 7 z² − 21 t²` belong to the same number
+  field; the first has such rays and the second has none (`SMAnchor.light_cone_pair`). Both conditions rest on a demand
+  on the components of the matter fields. They disappear when the components may lie in a large enough number field; and
+  in the second case the determinants and traces of a single copy lie in the smaller field all the same
+  (`SMAnchor.twisted_weights_fixed`). So the conditions say which models with whole numbers are consistent, and explain
+  neither the difference between left and right nor the number of families.
 - **`3 + 2` is the split that leaves light, but "there is light" is then an input.** Take one family in five directions,
   the even antisymmetric powers of `ℂ⁵`, and a group `S(U(p) × U(q))` with `p + q = 5`. When the force on the larger
   block becomes strong, its particles are expected to pair up, and a second force keeps a massless carrier only if all
@@ -1095,6 +1118,12 @@ No paper here uses these results; they are formalised for their own sake.
   in `E` exactly when the equation has a solution, up to the sign of `k`, and that the symmetry `σ` moves every link by
   the same change of basis are textbook facts about cyclic algebras and descent; they are not formalised, and no example
   of `E`, `L` and `a` is given in Lean.
+- **Light rays as algebra.** The theorems on whole-number light rays speak of matrices, of linear maps and of rational
+  solutions of `a x² + b y² + c z² = d t²`. That the product of the four directions of spacetime squares to `−a b c d`
+  and tells left-handed from right-handed spinors, that `S₁` and `S₂` generate the rotations, and that on left-handed
+  spinors the boosts are rotations times multiples of `r` are textbook facts about Clifford algebras. That the charges
+  of a particle give the matrix `J` is a textbook fact about representations over number fields. None of this is
+  formalised.
 - **The fibres as a list.** `SMAnchor.fibre_twin` is a statement about the list `SMAnchor.fibreHiggsings`. That the
   list is the network of toric Higgsings is taken from the source; that it is also the relation "`F_i` is `F_j` with one
   vertex cut off, up to `GL(2, ℤ)`" was checked by computer (not in Lean). The fibres, their gauge groups and the
@@ -1160,6 +1189,16 @@ No paper here uses these results; they are formalised for their own sake.
   `b σ(b) σ²(b) = a`, and if `kN = 3j + 2`, `b = a^{j+1}/d` has. Conversely, for `k = 3j` the scalar `a^j` is a
   solution, and for `N = 3m` the matrix with `m` blocks `(0 0 c; 1 0 0; 0 1 0)`, `c = a^k`: its cube is `c`, and `σ`
   fixes its entries.
+- **Whole-number light rays.** Let `X² = D` for a rational matrix `X`, and let `s² = D` in `ℂ`. Then `(1 + X/s)/2` is a
+  projection, and its trace is its rank. So `tr X` is a whole number times `s`, and unless it is zero, `D` is the square
+  of a rational number. This is applied to `X = ω J` with `D = δ ε`. For the light rays, write a quaternion with units
+  `S₁`, `S₂` and coefficients in `E` as `q = x + r y` with rational quaternions `x`, `y`. Its norm is
+  `N(x) − a b c d N(y) + 2 r ⟨x, y⟩`. If this vanishes for some `q ≠ 0`, the imaginary part of `x ȳ`, each component
+  rescaled, together with the time `a b c N(y)` is a rational light ray. So without such a ray every `q ≠ 0` has an
+  inverse, the quaternions form a division algebra of dimension four over `E`, and `4` divides `2 N`. Conversely a light
+  ray with `b y² + c z² ≠ 0` gives a solution of `u² + b c w² = −c a` in `E`, and the matrices `S₁ = (0 −bc; 1 0)` and
+  `S₂ = (u bcw; w −u)` satisfy the relations; if `b y² + c z² = 0`, the same works with `S₁` and `S₂` interchanged. In
+  `x² + y² + 7 z² = 21 t²` the number `7` divides `x`, `y`, `z` and `t`, again and again.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is

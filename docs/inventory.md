@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2945 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2949 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1657 |
+| `lib/core` | 320 | 1661 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2004,6 +2004,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.twisted_copies_dvd`: Under twisted colour a quark field with components in the number field comes in multiples of three copies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twisted_descent_iff`: The mechanism and the objection in one formula ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twisted_weights_fixed`: What can be measured needs only one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_chirality_over_two_fields`: Left and right can differ only if spacetime and the charges share a number field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_ray_of_odd_copies`: Without whole-number light rays left-handed copies come in twos ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_copy_iff_light_ray`: One left-handed copy exists exactly when there is a whole-number light ray ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_cone_pair`: Two light cones over the same number field ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

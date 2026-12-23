@@ -273,6 +273,12 @@ singles the group out, and the facts that limit the answer.
   is written over a number field with the help of a division algebra of dimension nine, a quark field with components in
   that field comes in multiples of three copies. States without net colour, determinants and traces need one copy only:
   the multiple of three rests on a demand on the quark field, not on anything that can be measured.
+* **Whole-number light rays** (`no_chirality_over_two_fields`, `light_ray_of_odd_copies`, `one_copy_iff_light_ray`,
+  `light_cone_pair`): suppose that spacetime has a quadratic form with rational coefficients and that the matter fields
+  have components in a number field. Left and right can then differ only if the form and the charges need the same
+  imaginary quadratic field, and an odd number of left-handed copies needs a light ray through a point with rational
+  coordinates. As for twisted colour, this is a demand on the components of the fields, not on anything that can be
+  measured.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -9046,5 +9052,379 @@ theorem twisted_weights_fixed {ι R : Type*} [Fintype ι] [DecidableEq ι] [Comm
   · rw [AddMonoidHom.map_trace, h, Matrix.trace_units_conj]
 
 end TwistedColour
+
+/-! ### Whole-number light rays: families in twos without them, and one number field for spin and charge -/
+
+section LightRays
+
+/-- If `Y² = s² · 1` with `s ≠ 0`, the trace of `Y` is a whole number times `s`: the eigenvalues are `s` and `−s`. -/
+private theorem trace_of_mul_self {K ι : Type*} [Field K] [CharZero K] [Fintype ι] [DecidableEq ι] {Y : Matrix ι ι K}
+    {s : K} (hs : s ≠ 0) (hY : Y * Y = (s * s) • (1 : Matrix ι ι K)) : ∃ k : ℤ, Y.trace = k * s := by
+  have h20 : (2 : K) ≠ 0 := two_ne_zero
+  have hZZ : s⁻¹ • Y * (s⁻¹ • Y) = 1 := by
+    have e : s⁻¹ * s⁻¹ * (s * s) = 1 := by rw [mul_mul_mul_comm, inv_mul_cancel₀ hs, mul_one]
+    rw [Matrix.smul_mul, Matrix.mul_smul, hY, smul_smul, smul_smul, e, one_smul]
+  have hQQ : (1 + s⁻¹ • Y) * (1 + s⁻¹ • Y) = (2 : K) • (1 + s⁻¹ • Y) := by
+    rw [add_mul, one_mul, mul_add, mul_one, hZZ, two_smul, add_comm (s⁻¹ • Y) 1]
+  obtain ⟨P, hP⟩ : ∃ P : Matrix ι ι K, P = (2⁻¹ : K) • (1 + s⁻¹ • Y) := ⟨_, rfl⟩
+  have hPP : P * P = P := by
+    have e : (2⁻¹ : K) * 2⁻¹ * 2 = 2⁻¹ := by rw [mul_assoc, inv_mul_cancel₀ h20, mul_one]
+    rw [hP, Matrix.smul_mul, Matrix.mul_smul, hQQ, smul_smul, smul_smul, e]
+  have hQ : 1 + s⁻¹ • Y = (2 : K) • P := by rw [hP, smul_smul, mul_inv_cancel₀ h20, one_smul]
+  obtain ⟨f, hf⟩ : ∃ f : ℕ, P.trace = (f : K) := by
+    have h1 : IsIdempotentElem (Matrix.toLin' P) := by
+      change Matrix.toLin' P ∘ₗ Matrix.toLin' P = Matrix.toLin' P
+      rw [← Matrix.toLin'_mul, hPP]
+    have h2 := (LinearMap.IsIdempotentElem.isProj_range _ h1).trace
+    rw [Matrix.trace_toLin'_eq] at h2
+    exact ⟨_, h2⟩
+  have h3 := congrArg Matrix.trace hQ
+  rw [Matrix.trace_add, Matrix.trace_one, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul, hf] at h3
+  refine ⟨2 * (f : ℤ) - (Fintype.card ι : ℤ), ?_⟩
+  push_cast
+  linear_combination s * h3 - Y.trace * mul_inv_cancel₀ hs
+
+/-- A rational square matrix whose square is `D · 1` has trace zero unless `D` is a square. -/
+private theorem trace_eq_zero_of_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] {X : Matrix ι ι ℚ} {D : ℚ}
+    (hX : X * X = D • (1 : Matrix ι ι ℚ)) (hD : ¬ IsSquare D) : X.trace = 0 := by
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (Rat.castHom ℂ D) two_pos
+  rw [pow_two] at hs
+  have hs0 : s ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hs
+    have hD0 : D = 0 := (map_eq_zero (Rat.castHom ℂ)).mp hs.symm
+    exact hD ⟨0, by rw [hD0, mul_zero]⟩
+  have hY : X.map (Rat.castHom ℂ) * X.map (Rat.castHom ℂ) = (s * s) • (1 : Matrix ι ι ℂ) := by
+    rw [← Matrix.map_mul, hX, Matrix.map_smul' (Rat.castHom ℂ) D _ (map_mul (Rat.castHom ℂ)),
+      Matrix.map_one (Rat.castHom ℂ) (map_zero _) (map_one _), hs]
+  obtain ⟨k, hk⟩ := trace_of_mul_self hs0 hY
+  have hk' : Rat.castHom ℂ X.trace = k * s := by rw [AddMonoidHom.map_trace, hk]
+  have h1 : X.trace * X.trace = (k : ℚ) * k * D := by
+    apply (Rat.castHom ℂ).injective
+    rw [map_mul, map_mul, map_mul, map_intCast, hk', ← hs]
+    ring
+  by_contra h0
+  have hk0 : (k : ℚ) ≠ 0 := by
+    intro h
+    rw [h, zero_mul, zero_mul] at h1
+    exact h0 (mul_self_eq_zero.mp h1)
+  exact hD ⟨X.trace * (k : ℚ)⁻¹, by
+    linear_combination (-((k : ℚ)⁻¹ * (k : ℚ)⁻¹)) * h1 - D * ((k : ℚ) * (k : ℚ)⁻¹ + 1) * mul_inv_cancel₀ hk0⟩
+
+/-- **Left and right can differ only if spacetime and the charges share a number field.** Let spacetime have the form
+`a x² + b y² + c z² − d t²` with positive rational coefficients. The product `ω` of its four directions satisfies
+`ω² = −δ` with `δ = a b c d`; it is one square root of `−δ` on left-handed spinors and the other on right-handed ones
+(textbook). Suppose that the matter fields have rational components and that the charges of one type of particle need
+the field `ℚ(√−ε)`, as for the colours of a quark when `SU(3)` is written over `ℚ(√−ε)`. Then there is a rational matrix
+`J` with `J² = −ε` that commutes with `ω`: it is one square root of `−ε` on this type and the other on its antiparticles
+(textbook). If `δ ε` is not a square, that is, if the two fields are different, the trace of `ω J` is zero, which says
+that the type occurs as often left-handed as right-handed. For charges over `ℚ(√−3)` the usual form
+`x² + y² + z² − t²` therefore gives no difference between left and right, while `x² + y² + z² − 3 t²` allows one. This
+is a condition on models with rational components only: over the real numbers all these forms agree, so no measurement
+can tell them apart. -/
+theorem no_chirality_over_two_fields {ι : Type*} [Fintype ι] [DecidableEq ι] {ω J : Matrix ι ι ℚ} {δ ε : ℚ}
+    (hω : ω * ω = (-δ) • (1 : Matrix ι ι ℚ)) (hJ : J * J = (-ε) • (1 : Matrix ι ι ℚ)) (hc : ω * J = J * ω)
+    (hD : ¬ IsSquare (δ * ε)) : (ω * J).trace = 0 := by
+  have h : ω * J * (ω * J) = (δ * ε) • (1 : Matrix ι ι ℚ) := by
+    have h1 : ω * J * (ω * J) = ω * ω * (J * J) := by
+      rw [Matrix.mul_assoc, ← Matrix.mul_assoc J, ← hc, Matrix.mul_assoc ω J J, ← Matrix.mul_assoc]
+    rw [h1, hω, hJ, Matrix.smul_mul, Matrix.one_mul, smul_smul, neg_mul_neg]
+  exact trace_eq_zero_of_mul_self h hD
+
+/-- If all nonzero elements of an algebra `D` over a field are units, its dimension divides that of every module. -/
+private theorem dvd_finrank_of_isUnit (E D M : Type*) [Field E] [Ring D] [Nontrivial D] [Algebra E D] [AddCommGroup M]
+    [Module E M] [Module D M] [IsScalarTower E D M] {n : ℕ} (hn : Module.finrank E D = n)
+    (h : ∀ q : D, IsUnit q ∨ q = 0) : n ∣ Module.finrank E M := by
+  letI : DivisionRing D := DivisionRing.ofIsUnitOrEqZero h
+  rw [← hn]
+  exact twisted_dim_dvd E D M
+
+/-- If `r² = −m` with a rational `m > 0`, then `u + v r = 0` with rational `u`, `v` forces `u = v = 0`. -/
+private theorem rat_add_mul_eq_zero {E : Type*} [Field E] [CharZero E] {r : E} {m : ℚ} (hm : 0 < m)
+    (hr : r * r = -(m : E)) {u v : ℚ} (h : (u : E) + v * r = 0) : u = 0 ∧ v = 0 := by
+  have h1 : u * u + m * (v * v) = 0 := by
+    have h2 : ((u * u + m * (v * v) : ℚ) : E) = 0 := by
+      push_cast
+      linear_combination ((u : E) - v * r) * h + (v : E) * v * hr
+    exact_mod_cast h2
+  have hu : 0 ≤ u * u := mul_self_nonneg u
+  have hv : 0 ≤ m * (v * v) := mul_nonneg hm.le (mul_self_nonneg v)
+  have hu0 : u * u = 0 := by linarith
+  have hv0 : m * (v * v) = 0 := by linarith
+  exact ⟨mul_self_eq_zero.mp hu0, mul_self_eq_zero.mp ((mul_eq_zero.mp hv0).resolve_left hm.ne')⟩
+
+/-- A positive form with coefficients `1`, `α`, `β`, `α β` vanishes only at zero. -/
+private theorem eq_zero_of_form {α β : ℚ} (hα : 0 < α) (hβ : 0 < β) {w₀ w₁ w₂ w₃ : ℚ}
+    (h : w₀ ^ 2 + α * w₁ ^ 2 + β * w₂ ^ 2 + α * β * w₃ ^ 2 = 0) : w₀ = 0 ∧ w₁ = 0 ∧ w₂ = 0 ∧ w₃ = 0 := by
+  have h0 : 0 ≤ w₀ ^ 2 := sq_nonneg w₀
+  have h1 : 0 ≤ α * w₁ ^ 2 := mul_nonneg hα.le (sq_nonneg w₁)
+  have h2 : 0 ≤ β * w₂ ^ 2 := mul_nonneg hβ.le (sq_nonneg w₂)
+  have h3 : 0 ≤ α * β * w₃ ^ 2 := mul_nonneg (mul_pos hα hβ).le (sq_nonneg w₃)
+  have e0 : w₀ ^ 2 = 0 := by linarith
+  have e1 : α * w₁ ^ 2 = 0 := by linarith
+  have e2 : β * w₂ ^ 2 = 0 := by linarith
+  have e3 : α * β * w₃ ^ 2 = 0 := by linarith
+  exact ⟨(pow_eq_zero_iff two_ne_zero).mp e0,
+    (pow_eq_zero_iff two_ne_zero).mp ((mul_eq_zero.mp e1).resolve_left hα.ne'),
+    (pow_eq_zero_iff two_ne_zero).mp ((mul_eq_zero.mp e2).resolve_left hβ.ne'),
+    (pow_eq_zero_iff two_ne_zero).mp ((mul_eq_zero.mp e3).resolve_left (mul_pos hα hβ).ne')⟩
+
+/-- Two rational quaternions `x`, `y` with `N(x) = a b c d N(y) ≠ 0` and orthogonal to each other give a light ray: the
+imaginary part of `x ȳ`, rescaled, together with `N(y)`. -/
+private theorem light_ray_of_null {a b c d : ℚ} (h₀ : a * b * c ≠ 0) {x₀ x₁ x₂ x₃ y₀ y₁ y₂ y₃ : ℚ}
+    (hN : y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2 ≠ 0)
+    (h1 : x₀ ^ 2 + b * c * x₁ ^ 2 + c * a * x₂ ^ 2 + b * c * (c * a) * x₃ ^ 2 =
+      a * b * c * d * (y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2))
+    (h2 : x₀ * y₀ + b * c * (x₁ * y₁) + c * a * (x₂ * y₂) + b * c * (c * a) * (x₃ * y₃) = 0) :
+    ∃ x y z t : ℚ, t ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = d * t ^ 2 :=
+  ⟨b * c * (x₁ * y₀ - x₀ * y₁ - c * a * (x₂ * y₃ - x₃ * y₂)),
+    c * a * (x₂ * y₀ - x₀ * y₂ + b * c * (x₁ * y₃ - x₃ * y₁)),
+    a * b * c * (x₃ * y₀ - x₀ * y₃ - (x₁ * y₂ - x₂ * y₁)),
+    a * b * c * (y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2), mul_ne_zero h₀ hN, by
+      linear_combination
+        (a * b * c * (y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2)) * h1 -
+          (a * b * c * (x₀ * y₀ + b * c * (x₁ * y₁) + c * a * (x₂ * y₂) + b * c * (c * a) * (x₃ * y₃))) * h2⟩
+
+/-- Without a rational light ray every nonzero element of the quaternion algebra of the rotations, with coefficients in
+the field of the spinors, is a unit. -/
+private theorem isUnit_or_eq_zero_of_no_light_ray {E : Type*} [Field E] [CharZero E] {a b c d : ℚ} (ha : 0 < a)
+    (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {r : E} (hr : r * r = -((a : E) * b * c * d))
+    (hE : ∀ z : E, ∃ x y : ℚ, z = x + y * r)
+    (hno : ¬ ∃ x y z t : ℚ, t ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = d * t ^ 2)
+    (q : QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) : IsUnit q ∨ q = 0 := by
+  obtain ⟨n, hn⟩ : ∃ n : E, n = (q * star q).re := ⟨_, rfl⟩
+  by_cases h0 : n = 0
+  · right
+    obtain ⟨x₀, y₀, h₀⟩ := hE q.re
+    obtain ⟨x₁, y₁, h₁⟩ := hE q.imI
+    obtain ⟨x₂, y₂, h₂⟩ := hE q.imJ
+    obtain ⟨x₃, y₃, h₃⟩ := hE q.imK
+    have h4 : q.re ^ 2 + (b : E) * c * q.imI ^ 2 + (c : E) * a * q.imJ ^ 2 +
+        (b : E) * c * ((c : E) * a) * q.imK ^ 2 = 0 := by
+      have h := hn.symm.trans h0
+      rw [QuaternionAlgebra.re_mul, QuaternionAlgebra.re_star, QuaternionAlgebra.imI_star,
+        QuaternionAlgebra.imJ_star, QuaternionAlgebra.imK_star] at h
+      linear_combination h
+    rw [h₀, h₁, h₂, h₃] at h4
+    have h5 : ((x₀ ^ 2 + b * c * x₁ ^ 2 + c * a * x₂ ^ 2 + b * c * (c * a) * x₃ ^ 2 -
+        a * b * c * d * (y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2) : ℚ) : E) +
+        ((2 * (x₀ * y₀ + b * c * (x₁ * y₁) + c * a * (x₂ * y₂) + b * c * (c * a) * (x₃ * y₃)) : ℚ) : E) * r = 0 := by
+      push_cast
+      linear_combination h4 - ((y₀ : E) ^ 2 + (b : E) * c * (y₁ : E) ^ 2 + (c : E) * a * (y₂ : E) ^ 2 +
+        (b : E) * c * ((c : E) * a) * (y₃ : E) ^ 2) * hr
+    have hr' : r * r = -((a * b * c * d : ℚ) : E) := by
+      push_cast
+      exact hr
+    obtain ⟨h6, h7⟩ := rat_add_mul_eq_zero (mul_pos (mul_pos (mul_pos ha hb) hc) hd) hr' h5
+    have h8 := (mul_eq_zero.mp h7).resolve_left two_ne_zero
+    by_cases hN : y₀ ^ 2 + b * c * y₁ ^ 2 + c * a * y₂ ^ 2 + b * c * (c * a) * y₃ ^ 2 = 0
+    · rw [hN, mul_zero, sub_zero] at h6
+      obtain ⟨hx₀, hx₁, hx₂, hx₃⟩ := eq_zero_of_form (mul_pos hb hc) (mul_pos hc ha) h6
+      obtain ⟨hy₀, hy₁, hy₂, hy₃⟩ := eq_zero_of_form (mul_pos hb hc) (mul_pos hc ha) hN
+      have e₀ : q.re = 0 := by rw [h₀, hx₀, hy₀, Rat.cast_zero, zero_mul, add_zero]
+      have e₁ : q.imI = 0 := by rw [h₁, hx₁, hy₁, Rat.cast_zero, zero_mul, add_zero]
+      have e₂ : q.imJ = 0 := by rw [h₂, hx₂, hy₂, Rat.cast_zero, zero_mul, add_zero]
+      have e₃ : q.imK = 0 := by rw [h₃, hx₃, hy₃, Rat.cast_zero, zero_mul, add_zero]
+      exact QuaternionAlgebra.ext e₀ e₁ e₂ e₃
+    · exact absurd (light_ray_of_null (mul_pos (mul_pos ha hb) hc).ne' hN (sub_eq_zero.mp h6) h8) hno
+  · left
+    have hn' : (star q * q).re = n := by
+      rw [hn, QuaternionAlgebra.re_mul, QuaternionAlgebra.re_mul, QuaternionAlgebra.re_star,
+        QuaternionAlgebra.imI_star, QuaternionAlgebra.imJ_star, QuaternionAlgebra.imK_star]
+      ring
+    have h1 : q * (n⁻¹ • star q) = 1 := by
+      rw [mul_smul_comm, QuaternionAlgebra.mul_star_eq_coe, ← hn, QuaternionAlgebra.smul_coe, inv_mul_cancel₀ h0,
+        QuaternionAlgebra.coe_one]
+    have h2 : n⁻¹ • star q * q = 1 := by
+      rw [smul_mul_assoc, QuaternionAlgebra.star_mul_eq_coe, hn', QuaternionAlgebra.smul_coe, inv_mul_cancel₀ h0,
+        QuaternionAlgebra.coe_one]
+    exact ⟨⟨q, n⁻¹ • star q, h1, h2⟩, rfl⟩
+
+/-- **Without whole-number light rays left-handed copies come in twos.** Let spacetime have the form
+`a x² + b y² + c z² − d t²` with positive rational coefficients, and let `E = ℚ(r)` with `r² = −a b c d` be the field
+that its spinors need (`no_chirality_over_two_fields`). The rotations are generated by the products `S₁ = e₂e₃` and
+`S₂ = e₃e₁` of directions, which satisfy `S₁² = −b c`, `S₂² = −c a` and `S₂S₁ = −S₁S₂`; on left-handed spinors the
+boosts are rotations times multiples of `r` (textbook). Suppose that `N` left-handed copies of one type of particle have
+components in `E`, that is, that `S₁` and `S₂` act on a space of dimension `2 N` over `E`. If `N` is odd, some light ray
+passes through a whole-number point: `a x² + b y² + c z² = d t²` has a rational solution with `t ≠ 0`. The reason is
+that without such a ray `S₁` and `S₂` generate a division algebra of dimension four over `E`, so that `4 ∣ 2 N`
+(`twisted_dim_dvd`); the facts used are textbook. This is the counterpart of `twisted_copies_dvd` for spacetime, and the
+objection is the same: it rests on a demand on the components of the matter fields, while everything measurable lies in
+`E` for a single copy already (`twisted_weights_fixed`). The usual form `x² + y² + z² − t²` has such rays, for example
+`3² + 4² = 5²`, and puts no condition on `N`. -/
+theorem light_ray_of_odd_copies {E M : Type*} [Field E] [CharZero E] [AddCommGroup M] [Module E M] {a b c d : ℚ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {r : E} (hr : r * r = -((a : E) * b * c * d))
+    (hE : ∀ z : E, ∃ x y : ℚ, z = x + y * r) {S₁ S₂ : Module.End E M}
+    (h₁ : S₁ * S₁ = (-((b : E) * c)) • (1 : Module.End E M)) (h₂ : S₂ * S₂ = (-((c : E) * a)) • (1 : Module.End E M))
+    (h₂₁ : S₂ * S₁ = -(S₁ * S₂)) {N : ℕ} (hM : Module.finrank E M = 2 * N) (hN : Odd N) :
+    ∃ x y z t : ℚ, t ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = d * t ^ 2 := by
+  by_contra hno
+  let B : QuaternionAlgebra.Basis (Module.End E M) (-((b : E) * c)) 0 (-((c : E) * a)) :=
+    { i := S₁
+      j := S₂
+      k := S₁ * S₂
+      i_mul_i := by rw [h₁, zero_smul, add_zero]
+      j_mul_j := h₂
+      i_mul_j := rfl
+      j_mul_i := by rw [h₂₁, zero_smul, zero_sub] }
+  letI : Module (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M :=
+    Module.compHom M (B.liftHom : QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a)) →+* Module.End E M)
+  haveI : IsScalarTower E (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M := ⟨fun e q v => by
+    change B.liftHom (e • q) v = e • B.liftHom q v
+    rw [map_smul, LinearMap.smul_apply]⟩
+  have h : 4 ∣ Module.finrank E M :=
+    dvd_finrank_of_isUnit E (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M
+      (QuaternionAlgebra.finrank_eq_four _ _ _) (isUnit_or_eq_zero_of_no_light_ray ha hb hc hd hr hE hno)
+  rw [hM] at h
+  obtain ⟨k, rfl⟩ := hN
+  omega
+
+/-- The scalar 2×2 matrices written out. -/
+private theorem smul_one_fin_two {E : Type*} [Field E] (x : E) :
+    x • (1 : Matrix (Fin 2) (Fin 2) E) = !![x, 0; 0, x] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+
+/-- From `u² + α w² = −β` one gets two anticommuting 2×2 matrices with squares `−α` and `−β`. -/
+private theorem spin_pair {E : Type*} [Field E] {α β u w : E} (h : u * u + α * (w * w) = -β) :
+    ∃ S₁ S₂ : Matrix (Fin 2) (Fin 2) E, S₁ * S₁ = (-α) • (1 : Matrix (Fin 2) (Fin 2) E) ∧
+      S₂ * S₂ = (-β) • (1 : Matrix (Fin 2) (Fin 2) E) ∧ S₂ * S₁ = -(S₁ * S₂) := by
+  have hext : ∀ {p q s t p' q' s' t' : E}, p = p' → q = q' → s = s' → t = t' →
+      (!![p, q; s, t] : Matrix (Fin 2) (Fin 2) E) = !![p', q'; s', t'] := by
+    intro p q s t p' q' s' t' h1 h2 h3 h4
+    rw [h1, h2, h3, h4]
+  have hneg : ∀ p q s t : E, -(!![p, q; s, t] : Matrix (Fin 2) (Fin 2) E) = !![-p, -q; -s, -t] := by
+    intro p q s t
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  refine ⟨!![0, -α; 1, 0], !![u, α * w; w, -u], ?_, ?_, ?_⟩
+  · rw [Matrix.mul_fin_two, smul_one_fin_two]
+    exact hext (by ring) (by ring) (by ring) (by ring)
+  · rw [Matrix.mul_fin_two, smul_one_fin_two, ← h]
+    exact hext (by ring) (by ring) (by ring) (by ring)
+  · rw [Matrix.mul_fin_two, Matrix.mul_fin_two, hneg]
+    exact hext (by ring) (by ring) (by ring) (by ring)
+
+/-- Clearing a common denominator in `u² + α w² = γ`. -/
+private theorem form_of_scaled {E : Type*} [Field E] {U W m α γ : E} (hm : m ≠ 0)
+    (h : U * U + α * (W * W) = γ * (m * m)) :
+    U * m⁻¹ * (U * m⁻¹) + α * (W * m⁻¹ * (W * m⁻¹)) = γ := by
+  linear_combination (m⁻¹ * m⁻¹) * h + γ * (m * m⁻¹ + 1) * mul_inv_cancel₀ hm
+
+/-- A light ray gives the 2×2 matrices of one left-handed copy. -/
+private theorem spin_pair_of_light_ray {E : Type*} [Field E] {a b c d x y z t r : E} (ha : a ≠ 0) (hb : b ≠ 0)
+    (hr : r * r = -(a * b * c * d)) (h : a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = d * t ^ 2)
+    (hx : b * y ^ 2 + c * z ^ 2 = 0 → x ≠ 0) :
+    ∃ S₁ S₂ : Matrix (Fin 2) (Fin 2) E, S₁ * S₁ = (-(b * c)) • (1 : Matrix (Fin 2) (Fin 2) E) ∧
+      S₂ * S₂ = (-(c * a)) • (1 : Matrix (Fin 2) (Fin 2) E) ∧ S₂ * S₁ = -(S₁ * S₂) := by
+  by_cases hn : b * y ^ 2 + c * z ^ 2 = 0
+  · have key : r * t * (r * t) + c * a * (0 * 0) = -(b * c) * (a * x * (a * x)) := by
+      linear_combination t ^ 2 * hr + a * b * c * h - a * b * c * hn
+    obtain ⟨T₁, T₂, h1, h2, h3⟩ := spin_pair (form_of_scaled (mul_ne_zero ha (hx hn)) key)
+    exact ⟨T₂, T₁, h2, h1, by rw [h3, neg_neg]⟩
+  · have key : b * (r * t * y + a * c * x * z) * (b * (r * t * y + a * c * x * z)) +
+        b * c * ((a * b * x * y - r * t * z) * (a * b * x * y - r * t * z)) =
+        -(c * a) * (b * (b * y ^ 2 + c * z ^ 2) * (b * (b * y ^ 2 + c * z ^ 2))) := by
+      linear_combination b * (b * y ^ 2 + c * z ^ 2) * t ^ 2 * hr + a * b * c * (b * (b * y ^ 2 + c * z ^ 2)) * h
+    exact spin_pair (form_of_scaled (mul_ne_zero hb hn) key)
+
+/-- **One left-handed copy exists exactly when there is a whole-number light ray.** In the setting of
+`light_ray_of_odd_copies`, 2×2 matrices over `E` with the relations of `S₁` and `S₂` exist if and only if
+`a x² + b y² + c z² = d t²` has a rational solution with `t ≠ 0`. With such a ray every number of copies is possible;
+without one an odd number is not. (Textbook: the quaternion algebra of the rotations then splits over `E`.) -/
+theorem one_copy_iff_light_ray {E : Type*} [Field E] [CharZero E] {a b c d : ℚ} (ha : 0 < a) (hb : 0 < b)
+    (hc : 0 < c) (hd : 0 < d) {r : E} (hr : r * r = -((a : E) * b * c * d))
+    (hE : ∀ z : E, ∃ x y : ℚ, z = x + y * r) :
+    (∃ S₁ S₂ : Matrix (Fin 2) (Fin 2) E, S₁ * S₁ = (-((b : E) * c)) • (1 : Matrix (Fin 2) (Fin 2) E) ∧
+      S₂ * S₂ = (-((c : E) * a)) • (1 : Matrix (Fin 2) (Fin 2) E) ∧ S₂ * S₁ = -(S₁ * S₂)) ↔
+    ∃ x y z t : ℚ, t ≠ 0 ∧ a * x ^ 2 + b * y ^ 2 + c * z ^ 2 = d * t ^ 2 := by
+  constructor
+  · rintro ⟨S₁, S₂, h1, h2, h3⟩
+    let φ : Matrix (Fin 2) (Fin 2) E →ₐ[E] Module.End E (Fin 2 → E) :=
+      (Matrix.toLinAlgEquiv' : Matrix (Fin 2) (Fin 2) E ≃ₐ[E] Module.End E (Fin 2 → E)).toAlgHom
+    have e1 : φ S₁ * φ S₁ = (-((b : E) * c)) • (1 : Module.End E (Fin 2 → E)) := by
+      rw [← map_mul, h1, map_smul, map_one]
+    have e2 : φ S₂ * φ S₂ = (-((c : E) * a)) • (1 : Module.End E (Fin 2 → E)) := by
+      rw [← map_mul, h2, map_smul, map_one]
+    have e3 : φ S₂ * φ S₁ = -(φ S₁ * φ S₂) := by rw [← map_mul, h3, map_neg, map_mul]
+    exact light_ray_of_odd_copies ha hb hc hd hr hE e1 e2 e3
+      (by rw [Module.finrank_fin_fun, mul_one] : Module.finrank E (Fin 2 → E) = 2 * 1) odd_one
+  · rintro ⟨x, y, z, t, ht, h⟩
+    have h' : (a : E) * (x : E) ^ 2 + (b : E) * (y : E) ^ 2 + (c : E) * (z : E) ^ 2 = (d : E) * (t : E) ^ 2 := by
+      exact_mod_cast h
+    refine spin_pair_of_light_ray (Rat.cast_ne_zero.mpr ha.ne') (Rat.cast_ne_zero.mpr hb.ne') hr h' fun hn hx => ?_
+    have h0 : (d : E) * (t : E) ^ 2 = 0 := by linear_combination hn + (a : E) * x * hx - h'
+    exact mul_ne_zero (Rat.cast_ne_zero.mpr hd.ne') (pow_ne_zero 2 (Rat.cast_ne_zero.mpr ht)) h0
+
+/-- `−1` is not a square modulo seven. -/
+private theorem seven_dvd_of_sq_add {u v : ℤ} (h : (7 : ℤ) ∣ u ^ 2 + v ^ 2) : (7 : ℤ) ∣ u ∧ (7 : ℤ) ∣ v := by
+  have h7 := (ZMod.intCast_zmod_eq_zero_iff_dvd (u ^ 2 + v ^ 2) 7).2 (by exact_mod_cast h)
+  push_cast at h7
+  have key : ∀ x y : ZMod 7, x ^ 2 + y ^ 2 = 0 → x = 0 ∧ y = 0 := by decide
+  obtain ⟨hu, hv⟩ := key _ _ h7
+  exact ⟨by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd u 7).1 hu,
+    by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd v 7).1 hv⟩
+
+/-- `3` is not a square modulo seven. -/
+private theorem seven_dvd_of_sq_sub {u v : ℤ} (h : (7 : ℤ) ∣ u ^ 2 - 3 * v ^ 2) : (7 : ℤ) ∣ u ∧ (7 : ℤ) ∣ v := by
+  have h7 := (ZMod.intCast_zmod_eq_zero_iff_dvd (u ^ 2 - 3 * v ^ 2) 7).2 (by exact_mod_cast h)
+  push_cast at h7
+  have key : ∀ x y : ZMod 7, x ^ 2 - 3 * y ^ 2 = 0 → x = 0 ∧ y = 0 := by decide
+  obtain ⟨hu, hv⟩ := key _ _ h7
+  exact ⟨by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd u 7).1 hu,
+    by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd v 7).1 hv⟩
+
+/-- `x² + y² + 7 z² = 21 m²` in whole numbers forces `m = 0`: seven divides all four numbers, again and again. -/
+private theorem seven_descent :
+    ∀ m : ℕ, ∀ x y z : ℤ, x ^ 2 + y ^ 2 + 7 * z ^ 2 = 21 * (m : ℤ) ^ 2 → m = 0 := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro x y z h
+    by_contra hm
+    obtain ⟨⟨x', rfl⟩, ⟨y', rfl⟩⟩ :=
+      seven_dvd_of_sq_add (u := x) (v := y) ⟨3 * (m : ℤ) ^ 2 - z ^ 2, by linear_combination h⟩
+    have h1 : 7 * (x' ^ 2 + y' ^ 2) + z ^ 2 = 3 * (m : ℤ) ^ 2 := by
+      have h2 : 7 * (7 * (x' ^ 2 + y' ^ 2) + z ^ 2) = 7 * (3 * (m : ℤ) ^ 2) := by linear_combination h
+      exact mul_left_cancel₀ (by norm_num) h2
+    obtain ⟨⟨z', rfl⟩, hm7⟩ :=
+      seven_dvd_of_sq_sub (u := z) (v := (m : ℤ)) ⟨-(x' ^ 2 + y' ^ 2), by linear_combination h1⟩
+    obtain ⟨k, rfl⟩ : 7 ∣ m := by exact_mod_cast hm7
+    push_cast at h1
+    have h3 : x' ^ 2 + y' ^ 2 + 7 * z' ^ 2 = 21 * (k : ℤ) ^ 2 := by
+      have h4 : 7 * (x' ^ 2 + y' ^ 2 + 7 * z' ^ 2) = 7 * (21 * (k : ℤ) ^ 2) := by linear_combination h1
+      exact mul_left_cancel₀ (by norm_num) h4
+    have hk := ih k (by omega) x' y' z' h3
+    omega
+
+/-- `p² + q² + 7 r² = 21` has no rational solution (`seven_descent` after clearing denominators). -/
+private theorem rat_ne_twentyone (p q r : ℚ) (h : p ^ 2 + q ^ 2 + 7 * r ^ 2 = 21) : False := by
+  have hq : ((p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + 7 * (r.num * p.den * q.den) ^ 2 : ℚ) =
+      21 * ((p.den : ℚ) * q.den * r.den) ^ 2 := by
+    rw [← Rat.mul_den_eq_num p, ← Rat.mul_den_eq_num q, ← Rat.mul_den_eq_num r]
+    linear_combination ((p.den : ℚ) * q.den * r.den) ^ 2 * h
+  have hz : (p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + 7 * (r.num * p.den * q.den) ^ 2 =
+      21 * ((p.den * q.den * r.den : ℕ) : ℤ) ^ 2 := by
+    have h' : (((p.num * q.den * r.den) ^ 2 + (q.num * p.den * r.den) ^ 2 + 7 * (r.num * p.den * q.den) ^ 2 : ℤ) :
+        ℚ) = ((21 * ((p.den * q.den * r.den : ℕ) : ℤ) ^ 2 : ℤ) : ℚ) := by
+      push_cast
+      linear_combination hq
+    exact_mod_cast h'
+  exact Nat.mul_ne_zero (Nat.mul_ne_zero p.den_nz q.den_nz) r.den_nz (seven_descent _ _ _ _ hz)
+
+/-- **Two light cones over the same number field.** For `x² + y² + z² = 3 t²` and for `x² + y² + 7 z² = 21 t²` the
+product `a b c d` is three times a square, `3` and `3 · 7²`, so both spacetimes have spinors over `ℚ(√−3)`. The first
+cone contains the whole-number point `(1, 1, 1, 1)`. The second contains no rational point with `t ≠ 0`: neither `−1`
+nor `3` is a square modulo `7`, so `7` divides all four numbers, again and again. So over the first one left-handed copy
+with components in `ℚ(√−3)` is possible, and over the second such copies come in twos (`one_copy_iff_light_ray`,
+`light_ray_of_odd_copies`). Over the real numbers the two spacetimes are the same. -/
+theorem light_cone_pair : (∃ x y z t : ℚ, t ≠ 0 ∧ x ^ 2 + y ^ 2 + z ^ 2 = 3 * t ^ 2) ∧
+    ∀ x y z t : ℚ, x ^ 2 + y ^ 2 + 7 * z ^ 2 = 21 * t ^ 2 → t = 0 := by
+  refine ⟨⟨1, 1, 1, 1, one_ne_zero, by norm_num⟩, fun x y z t h => ?_⟩
+  by_contra ht
+  refine rat_ne_twentyone (x * t⁻¹) (y * t⁻¹) (z * t⁻¹) ?_
+  linear_combination (t⁻¹ * t⁻¹) * h + 21 * (t * t⁻¹ + 1) * mul_inv_cancel₀ ht
+
+end LightRays
 
 end SMAnchor
