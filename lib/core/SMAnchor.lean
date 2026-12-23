@@ -2372,9 +2372,10 @@ theorem scalar_of_commute_all {K n : Type*} [Field K] [Fintype n] [DecidableEq n
     have h3 : ∀ c ≠ j, (if i = k ∧ c = j then (1 : K) else 0) * A c j = 0 := fun c hc => by simp [hc]
     rw [Fintype.sum_eq_single k h2, Fintype.sum_eq_single j h3] at h1
     simpa using h1
-  rcases isEmpty_or_nonempty n with hn | ⟨i₀⟩
+  rcases isEmpty_or_nonempty n with hn | hn
   · exact ⟨0, Matrix.ext fun i => (hn.false i).elim⟩
-  · refine ⟨A i₀ i₀, Matrix.ext fun i k => ?_⟩
+  · obtain ⟨i₀⟩ := hn
+    refine ⟨A i₀ i₀, Matrix.ext fun i k => ?_⟩
     rw [key i k i₀, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
 /-- **Finitely many traces leave finitely many conjugations.** Let `ρ` map a group to the `n × n` matrices over a
