@@ -182,12 +182,16 @@ itself. What is proved is relative: the lock test depends only on the lock's ord
 and topological anomalies or the D3-brane count (`triality_families`, `z16_families`, `wang_families`,
 `fibre_d3_families`), and the toric fibres of F-theory do not single out the Standard Model's by their Higgsing
 network (`fibre_twin`). Being singled out is not itself an anchor: every finite set of rational points is
-exactly the zero set of a polynomial (`data_zero_set`), so any finite data are singled out by some equation. The facts
-about compact Lie groups used to read these statements (the centres of the simple groups, and that central elements
-act on an irreducible representation by a scalar) are textbook and are not proved here, as are the readings of the
-spinor-family statements: that the subset sums are the weights of the exterior algebra, that anomalies along diagonal
-directions determine them on all of `su(s)`, and that a quadratic field containing `√−1` or `√−3` is `ℚ(i)` or
-`ℚ(√−3)`.
+exactly the zero set of a polynomial (`data_zero_set`), so any finite data are singled out by some equation. Nor does
+measurement decide whether the exact constants have a rule, whatever language the rules are written in: almost no list
+of real numbers has one (`described_null`), yet, if the language can write down every list of fractions, every open
+window of values contains a list with a rule and a list without (`window_undecided`). What can speak for a rule is that
+it is short: fewer than `2 ^ (L + 1)` outcomes of a measurement are predicted by a rule of at most `L` binary letters
+(`short_rules_predict_few`). The facts about compact Lie groups used to read these statements (the centres of the
+simple groups, and that central elements act on an irreducible representation by a scalar) are textbook and are not
+proved here, as are the readings of the spinor-family statements: that the subset sums are the weights of the exterior
+algebra, that anomalies along diagonal directions determine them on all of `su(s)`, and that a quadratic field
+containing `√−1` or `√−3` is `ℚ(i)` or `ℚ(√−3)`.
 -/
 import Mathlib
 
@@ -2617,8 +2621,8 @@ nonzero form `J`, Hermitian or not and of any signature, and let the loops on wh
 point of the orbit of `s` can be given a positive definite Hermitian form that moves with it under gauge
 transformations: the multiples of `1` that preserve `J` have absolute value `1`, so the elements that fix `s` give
 finitely many matrices `ρ(h) ρ(h)ᴴ`. When all the matrices are unitary the identity matrix is such a form at every
-point, and this says nothing new; for an indefinite `J` it says that the site field carries a choice of positive form,
-that is, of a maximal compact subgroup, at each site. -/
+point, and this says nothing new; for an indefinite `J` it says that the site field carries a choice of positive form
+at each site, and the matrices that preserve both `J` and that form make up a compact group. -/
 theorem exists_real_ruler {Γ S n Q : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
     (ρ : Γ →* Matrix n n ℂ) {J : Matrix n n ℂ} (hJ : J ≠ 0) (hρJ : ∀ g, ρ g * J * (ρ g)ᴴ = J)
     {φ ψ : Γ → S → ℝ} (hψ : ∀ (g a : Γ) (s : S), ψ (g * a * g⁻¹) (g • s) = ψ a s) {s : S}
@@ -4228,7 +4232,7 @@ theorem fibre_d3_families :
     · exact ⟨12, by norm_num⟩
     · exact ⟨6, by norm_num⟩
 
-/-! ### What being singled out does not show -/
+/-! ### What being singled out shows, and what it does not -/
 
 /-- **Any finite data are singled out by an equation.** For every finite set `S` of points of `ℚ^k` there is a
 polynomial with rational coefficients whose rational zeros are exactly the points of `S`: the product over `S` of
@@ -4253,5 +4257,73 @@ theorem data_zero_set {k : ℕ} (S : Finset (Fin k → ℚ)) :
     exact hs
   · intro hx
     exact ⟨x, hx, by simp⟩
+
+/-- The points that a countable stock of rules singles out are countably many: a rule singles out at most one. -/
+theorem described_countable {R X : Type*} [Countable R] (read : R → Option X) :
+    {x : X | ∃ r, read r = some x}.Countable := by
+  refine ((Set.countable_range read).preimage (Option.some_injective X)).mono ?_
+  rintro x ⟨r, hr⟩
+  exact ⟨r, hr⟩
+
+/-- **Whatever counts as a rule, almost no exact constants have one.** Rules are finite texts, so there are countably
+many; `read` says which list of real numbers, one for each index in `ι`, a rule singles out, if it singles out any. The
+lists that have a rule form a set of volume `0`. Nothing is assumed about the language of the rules or about what makes
+a rule natural. -/
+theorem described_null {R ι : Type*} [Countable R] [Fintype ι] [Nonempty ι] (read : R → Option (ι → ℝ)) :
+    MeasureTheory.volume {x : ι → ℝ | ∃ r, read r = some x} = 0 :=
+  (described_countable read).measure_zero _
+
+/-- **No measurement decides whether the constants have a rule.** A measurement of finite precision leaves an open set
+`U` of possible values for a list of real constants. If every list of fractions has a rule, for instance the one that
+writes it down, then `U` contains a list with a rule and a list without one. So neither "some rule singles out the
+exact constants" nor its opposite follows from such a measurement. -/
+theorem window_undecided {R ι : Type*} [Countable R] [Fintype ι] [Nonempty ι] (read : R → Option (ι → ℝ))
+    (hread : ∀ q : ι → ℚ, ∃ r, read r = some fun i => (q i : ℝ)) {U : Set (ι → ℝ)} (hU : IsOpen U)
+    (hne : U.Nonempty) : (∃ x ∈ U, ∃ r, read r = some x) ∧ ∃ y ∈ U, ∀ r, read r ≠ some y := by
+  constructor
+  · have hd : DenseRange (Pi.map fun _ : ι => ((↑) : ℚ → ℝ)) := DenseRange.piMap fun _ => Rat.denseRange_cast
+    obtain ⟨q, hq⟩ := hd.exists_mem_open hU hne
+    exact ⟨_, hq, hread q⟩
+  · obtain ⟨y, hy, hyU⟩ := ((described_countable read).dense_compl ℝ).exists_mem_open hU hne
+    exact ⟨y, hyU, fun r hr => hy ⟨r, hr⟩⟩
+
+/-- **Few rules predict few outcomes.** If every outcome in the finite set `E` is predicted by some rule of a finite
+list, then `E` has at most as many elements as the list. -/
+theorem rules_predict_few {R X O : Type*} (rules : Finset R) (read : R → Option X) (outcome : X → O) (E : Finset O)
+    (hE : ∀ o ∈ E, ∃ r ∈ rules, ∃ x, read r = some x ∧ outcome x = o) : E.card ≤ rules.card := by
+  classical
+  have h : E.image some ⊆ rules.image fun r => (read r).map outcome := by
+    intro z hz
+    obtain ⟨o, ho, rfl⟩ := Finset.mem_image.1 hz
+    obtain ⟨r, hr, x, hx, rfl⟩ := hE o ho
+    exact Finset.mem_image.2 ⟨r, hr, by simp [hx]⟩
+  calc E.card = (E.image some).card := (Finset.card_image_of_injective E (Option.some_injective O)).symm
+    _ ≤ (rules.image fun r => (read r).map outcome).card := Finset.card_le_card h
+    _ ≤ rules.card := Finset.card_image_le
+
+/-- The texts of at most `L` letters in a two-letter alphabet are fewer than `2 ^ (L + 1)`. -/
+theorem exists_short_texts (L : ℕ) :
+    ∃ T : Finset (List Bool), T.card < 2 ^ (L + 1) ∧ ∀ t : List Bool, t.length ≤ L → t ∈ T := by
+  refine ⟨(Finset.range (L + 1)).biUnion fun i =>
+    (Finset.univ : Finset (List.Vector Bool i)).image List.Vector.toList, ?_, fun t ht =>
+      Finset.mem_biUnion.2 ⟨t.length, Finset.mem_range.2 (Nat.lt_succ_of_le ht),
+        Finset.mem_image.2 ⟨⟨t, rfl⟩, Finset.mem_univ _, rfl⟩⟩⟩
+  calc _ ≤ ∑ i ∈ Finset.range (L + 1),
+          ((Finset.univ : Finset (List.Vector Bool i)).image List.Vector.toList).card := Finset.card_biUnion_le
+    _ ≤ ∑ i ∈ Finset.range (L + 1), 2 ^ i := Finset.sum_le_sum fun i _ => Finset.card_image_le.trans (le_of_eq (by
+        rw [Finset.card_univ, card_vector, Fintype.card_bool]))
+    _ < 2 ^ (L + 1) := Nat.geomSum_lt le_rfl fun i hi => Finset.mem_range.1 hi
+
+/-- **What a rule is worth.** In whatever language, fewer than `2 ^ (L + 1)` outcomes of a measurement are predicted
+by a rule of at most `L` binary letters. So if a measurement has `N` equally likely outcomes, the chance that the
+observed one has such a rule is below `2 ^ (L + 1) / N`: a rule counts for something when it is much shorter than the
+`log₂ N` letters it takes to write the outcome down. -/
+theorem short_rules_predict_few {X O : Type*} (L : ℕ) (read : List Bool → Option X) (outcome : X → O)
+    (E : Finset O) (hE : ∀ o ∈ E, ∃ t : List Bool, t.length ≤ L ∧ ∃ x, read t = some x ∧ outcome x = o) :
+    E.card < 2 ^ (L + 1) := by
+  obtain ⟨T, hT, hmem⟩ := exists_short_texts L
+  refine (rules_predict_few T read outcome E fun o ho => ?_).trans_lt hT
+  obtain ⟨t, ht, hx⟩ := hE o ho
+  exact ⟨t, hmem t ht, hx⟩
 
 end SMAnchor

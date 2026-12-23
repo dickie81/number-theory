@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2872 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2878 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1584 |
+| `lib/core` | 320 | 1590 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1931,6 +1931,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.fibre_three_families`: Three families: the bases the D3 count allows ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_d3_families`: The D3 count does not fix the number of families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.data_zero_set`: Any finite data are singled out by an equation ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.described_countable`: The points that a countable stock of rules singles out are countably many ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.described_null`: Whatever counts as a rule, almost no exact constants have one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.window_undecided`: No measurement decides whether the constants have a rule ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rules_predict_few`: Few rules predict few outcomes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_short_texts`: The texts of at most `L` letters in a two-letter alphabet are fewer than `2 ^ (L + 1)`. ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.short_rules_predict_few`: What a rule is worth ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

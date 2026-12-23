@@ -258,6 +258,13 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `N = 1, 3, 5, 7`.
 - **Any finite data** (`SMAnchor.data_zero_set`): every finite set `S` of points of `ℚ^k` is exactly the set of
   rational zeros of a polynomial with rational coefficients, `∏_{s ∈ S} ∑ᵢ (Xᵢ − sᵢ)²`.
+- **Rules and measurements** (`SMAnchor.described_countable`, `SMAnchor.described_null`, `SMAnchor.window_undecided`,
+  `SMAnchor.rules_predict_few`, `SMAnchor.exists_short_texts`, `SMAnchor.short_rules_predict_few`): let `R` be a
+  countable set of rules, each of which singles out at most one point of `ℝ^k`, `k ≥ 1`. The points that some rule
+  singles out are countably many and form a set of volume `0`. If every rational point has a rule, every nonempty open
+  `U ⊆ ℝ^k` contains a point with a rule and a point without. If a measurement assigns an outcome to each point, a
+  finite set of outcomes each predicted by one of `m` rules has at most `m` elements, and a finite set of outcomes each
+  predicted by a rule of at most `L` letters in a two-letter alphabet has fewer than `2^{L+1}`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -466,6 +473,14 @@ an arithmetic home and show where that home stops.
   that some condition singles it out proves nothing by itself. What separates an anchor from such an encoding, that
   the condition is canonical and takes no input from the Standard Model, is a judgement about the condition, not a
   formal property.
+- **Measurement and proof cannot settle whether the constants have a rule.** Whatever language the rules are written
+  in, almost no list of exact real constants has one (`SMAnchor.described_null`). But if the language can at least write
+  down every list of fractions, no measurement of finite precision tells whether the actual constants are among the
+  few (`SMAnchor.window_undecided`). So neither "the constants have a rule" nor "they have none" can be established in
+  this way. A rule can only gain support, and the gain can be counted: fewer than `2^{L+1}` outcomes of a measurement
+  are predicted by a rule of at most `L` binary letters (`SMAnchor.short_rules_predict_few`), so a rule counts for
+  something when it is much shorter than the outcome it predicts. The counting is the standard argument of the
+  incompressibility method (Buhrman, Jiang, Li and Vitányi 1998, §2).
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -544,6 +559,8 @@ itself. What is proved is relative, as listed.
   the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*, arXiv
   2202.08263 (2022), abstract and §2.1; S. A. Hartnoll and M. Yang, *Adelic sigma models and L-functions*, arXiv
   2612.30019 (2026), §5.3, eqs. (110)–(120).
+- What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
+  Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
 
 No paper here uses these results; they are formalised for their own sake.
 
