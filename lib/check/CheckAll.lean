@@ -3469,6 +3469,15 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exact_weight_links
 #print axioms SMAnchor.fixed_law_sum_mean_le
 #print axioms SMAnchor.exists_exact_integrals_on_open
+#print axioms SMAnchor.familyTrace_diagonal
+#print axioms SMAnchor.familyTrace_sub_inv
+#print axioms SMAnchor.family_symmetric_iff
+#print axioms SMAnchor.family_chirality
+#print axioms SMAnchor.light_beside_iff
+#print axioms SMAnchor.lightBeside_iff
+#print axioms SMAnchor.lightBeside_five
+#print axioms SMAnchor.light_is_unique
+#print axioms SMAnchor.copies_equal
 
 /-! ### What `cglDensity` uses
 

@@ -417,6 +417,21 @@ The module proves:
   Summing over the subsets `t ⊆ U` of even size, `∑ σ_t = 0` when `|U| ≥ 2`, `∑ σ_t³ = 0` when `|U| ≥ 4`, and
   `∑ σ_t³ = −∑ h³` when `|U| = 3`. If `|U|` is even, `∑ g(σ_t) = ∑ g(−σ_t)` for every function `g`. If `s ≥ 3` is
   odd, no subset of `{1, …, s}` of even size has size `1` modulo `s`, and exactly `s` have size `−1` modulo `s`.
+- **Light beside a strong force** (`SMAnchor.familyTrace_diagonal`, `SMAnchor.familyTrace_sub_inv`,
+  `SMAnchor.family_symmetric_iff`, `SMAnchor.family_chirality`, `SMAnchor.light_beside_iff`, `SMAnchor.lightBeside_iff`,
+  `SMAnchor.lightBeside_five`, `SMAnchor.light_is_unique`): for an `n × n` matrix `g` over a field in which `2 ≠ 0` let
+  `T(g) = (det(1 + g) + det(1 − g))/2` (`SMAnchor.familyTrace`); for a diagonal `g` this is the sum of the products
+  `∏_{i ∈ S} gᵢᵢ` over the sets `S` of even size. If `det g = 1` and `n` is odd, then `T(g) − T(g⁻¹) = det(1 − g)`, so
+  `T(g) = T(g⁻¹)` exactly when `g v = v` for some `v ≠ 0`; if `det g = 1` and `n` is even, `T(g) = T(g⁻¹)`. For
+  `g ∈ SU(n)`, `n` odd, `T(g⁻¹)` is the complex conjugate of `T(g)`. Let `p ≥ 2`, let `p + q` be odd, and for integers
+  `a, b₁, …, b_q` with `p a + ∑ bⱼ = 0` let `g(s, A)` be the block diagonal matrix with the blocks `s^a A` and
+  `diag(s^{b₁}, …, s^{b_q})`. Then `T(g(s, A))` is real for all complex `s` with `|s| = 1` and all `A ∈ SU(p)` exactly
+  when some `bⱼ` is `0`. Integers with this property that are not all `0` exist exactly when `q ≥ 2`; for `p + q = 5`
+  and `q ≤ p` this means `p = 3`, `q = 2`. For `q = 2` they are those with `b = (0, −p a)` or `b = (−p a, 0)`.
+- **Equal numbers of the five multiplets** (`SMAnchor.copies_equal`): let the integers `n_Q, n_u, n_d, n_L, n_e` count
+  the multiplets `Q, u^c, d^c, L, e^c`, mirror images counted negatively, with `6Y = 1, −4, 2, −3, 6`. The colour
+  anomaly `2n_Q − n_u − n_d`, the mixed ones `2n_Q − 4n_u + 2n_d` and `3n_Q − 3n_L` and the gravitational one
+  `6n_Q − 12n_u + 6n_d − 6n_L + 6n_e` all vanish exactly when the five numbers are equal.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -487,15 +502,16 @@ an arithmetic home and show where that home stops.
   the lock is a direct check.
 - **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is the least number of
   families that some `ℤ_N` allows (`SMAnchor.family_number_free` for the symmetry, `SMAnchor.family_anomaly_free_iff`
-  for the count), so anomalies alone single out no number of families. Where a model does fix the number, it takes it
-  from another input: from the colours in models with `SU(3)_L` in which every lepton family is one triplet and every
-  quark family one triplet or its conjugate (`SMAnchor.families_eq_colours`; Frampton 1992; in other `SU(3)_L` models
-  the anomalies can cancel inside each family, Ponce, Flórez and Sánchez 2002), and from the choice of flux in the
-  F-theory models below, where "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and Tian
-  2019, eq. (8)). Discrete and topological conditions behave the same way. Baryon triality's mod-9 anomaly asks for a
-  multiple of three families because one family contributes `−3` (`SMAnchor.triality_families`; the `H_d` charge printed
-  in García-Etxebarria and Montero's table 1, `1`, would give the two Yukawa couplings of `H_d` and the `μ`-term charge
-  `2`, so the count uses `−1`). The mod-16 anomaly fixes the number of right-handed neutrinos modulo 16 given the
+  for the count), so anomalies alone single out no number of families. Those of the gauge group itself only make the
+  five kinds of multiplets come in equal numbers (`SMAnchor.copies_equal`, textbook). Where a model does fix the number,
+  it takes it from another input: from the colours in models with `SU(3)_L` in which every lepton family is one triplet
+  and every quark family one triplet or its conjugate (`SMAnchor.families_eq_colours`; Frampton 1992; in other `SU(3)_L`
+  models the anomalies can cancel inside each family, Ponce, Flórez and Sánchez 2002), and from the choice of flux in
+  the F-theory models below, where "three chiral families" is imposed as a condition (Cvetič, Halverson, Lin, Liu and
+  Tian 2019, eq. (8)). Discrete and topological conditions behave the same way. Baryon triality's mod-9 anomaly asks for
+  a multiple of three families because one family contributes `−3` (`SMAnchor.triality_families`; the `H_d` charge
+  printed in García-Etxebarria and Montero's table 1, `1`, would give the two Yukawa couplings of `H_d` and the `μ`-term
+  charge `2`, so the count uses `−1`). The mod-16 anomaly fixes the number of right-handed neutrinos modulo 16 given the
   families, not the families (`SMAnchor.z16_families`). Wang's condition `c₋ ≡ 0 (mod 24)`, on the chiral central charge
   `c₋` after a reduction to 1 + 1 dimensions, gives `3 ∣ N` from the sixteen Weyl fermions of a family, so from the
   three colours (`SMAnchor.wang_families`), and it assumes that all fermions have the same chirality after that
@@ -824,6 +840,26 @@ an arithmetic home and show where that home stops.
   reaches the group and one family without any arithmetic. The rule was found after the answer was known, its second
   step compares two-block groups only, and it predicts neither three families nor a mass. It is a yardstick: an
   arithmetic rule that yields only the group and one family does no better than this one.
+- **`3 + 2` is the split that leaves light, but "there is light" is then an input.** Take one family in five directions,
+  the even antisymmetric powers of `ℂ⁵`, and a group `S(U(p) × U(q))` with `p + q = 5`. When the force on the larger
+  block becomes strong, its particles are expected to pair up, and a second force keeps a massless carrier only if all
+  pairs can be neutral under it (the usual picture of chiral symmetry breaking, textbook, not formalised). A circle with
+  this property exists only for `3 + 2` (`SMAnchor.lightBeside_five`), where it is the electric charge
+  (`SMAnchor.light_is_unique`). For `4 + 1` the only circle beside the strong force tells left from right, and for
+  `5 + 0` there is none. The reason is one short formula: the family minus its dual has the trace `det(1 − g)`, so a
+  transformation treats left and right alike exactly when it leaves a direction alone (`SMAnchor.family_chirality`), and
+  a strong force on `p` directions leaves room for that, with something still acting on the rest, only if two directions
+  are left over. The formula also says why five is the first number of directions with a family of this kind: left and
+  right differ only for odd `n`, and the anomalies of four dimensions, which are of third order, are absent only for
+  `n > 3`. The formula is the textbook one for the two half-spinor representations. That quark pairs alone would break
+  the electroweak group down to electromagnetism is known, and so is the remark that a force of long range need not be
+  left over in general (Quigg and Shrock 2009, pp. 4 and 15); for the Standard Model's group, de Sousa Pires (1999, §I)
+  ties the pattern of the charges to an electromagnetism that is even in left and right. The selection of `3 + 2` was
+  found after the answer was known. It takes "there is light" from observation, contains no number theory, compares only
+  splits of five directions, and assumes that the pairs form: in the `4 + 1` world one massless bound state of charge
+  `2 − 3 − 3 = −4` would balance the anomalies as well (`6·2³ + 4·(−3)³ + 4·(−1)³ = (−4)³` and
+  `6·2 + 4·(−3) + 4·(−1) = −4`), and light would survive there too. So this is a description of what is special about
+  `3 + 2`, not an anchor.
 - **A family is a shortest list of fractions, which is not a reason for it.** In a representation of `G_SM` the number
   of states with hypercharge `p/q` in lowest terms is a multiple of `q` (textbook: by the lock, an even `q` needs a weak
   representation of even dimension, and a `q` divisible by `3` a colour representation whose dimension is divisible by
@@ -901,6 +937,10 @@ itself. What is proved is relative, as listed.
 - The Standard Model family as the exterior algebra of `C^5`: J. C. Baez and J. Huerta, *The algebra of grand unified
   theories*, Bull. Amer. Math. Soc. 47 (2010), 483, arXiv 0904.1556. Families from spinors: F. Wilczek and A. Zee,
   *Families from spinors*, Phys. Rev. D 25 (1982), 553.
+- Light beside a strong force: C. Quigg and R. Shrock, *Gedanken worlds without Higgs: QCD-induced electroweak symmetry
+  breaking*, Phys. Rev. D 79 (2009), 096002, arXiv 0901.3958, pp. 4 and 15; C. A. de S. Pires, *Remark on the vectorlike
+  nature of the electromagnetism and the electric charge quantization*, Phys. Rev. D 60 (1999), 075013, arXiv
+  hep-ph/9902406, §I.
 - Global anomalies of spinor families: I. García-Etxebarria and M. Montero, arXiv 1808.00009 (below), eq. (3.25) and the
   argument after it.
 - Breaking patterns of `SU(n)` by Higgs fields up to second-rank tensors: L.-F. Li, *Group theory of the spontaneously
@@ -1019,6 +1059,10 @@ No paper here uses these results; they are formalised for their own sake.
   at most fifteen (not in Lean, rules fixed before it ran) gives the same two minima. "No mass term" lists the possible
   invariant mass terms of these six kinds; the global anomalies of the quotient groups beyond Witten's are not
   considered.
+- **Light as a property of traces.** `SMAnchor.LightBeside` is a statement about the function `T` above: the exterior
+  powers, the notion of equivalent representations and the fact that a representation of a compact group is determined
+  by its trace are not used in Lean. That a strong force makes pairs, and that a circle which allows neutral pairs keeps
+  its carrier massless, is physics and is not formalised.
 - **The fibres as a list.** `SMAnchor.fibre_twin` is a statement about the list `SMAnchor.fibreHiggsings`. That the
   list is the network of toric Higgsings is taken from the source; that it is also the relation "`F_i` is `F_j` with one
   vertex cut off, up to `GL(2, ℤ)`" was checked by computer (not in Lean). The fibres, their gauge groups and the
@@ -1073,6 +1117,12 @@ No paper here uses these results; they are formalised for their own sake.
   (`interval_cases`, with `decide` for the order and the lock). For the count alone, `s ≤ ∑ nᵢ²` rules out `N = 0` and
   `8s² < 2^s` for `s ≥ 10` bounds `s` by 9; the sizes, in non-decreasing order, are bounded one by one from the sum, and
   the lists are again checked one by one.
+- **Left minus right as a determinant.** For `det g = 1`, `det(1 ± g⁻¹) = det(g ± 1)`, and
+  `det(g − 1) = (−1)ⁿ det(1 − g)`, which gives `T(g) − T(g⁻¹)`; a square matrix `1 − g` has determinant `0` exactly when
+  it kills a nonzero vector. For the circle, `det(1 − g(s, A)) = det(1 − s^a A) · ∏ⱼ (1 − s^{bⱼ})`. If some `bⱼ` is `0`,
+  this vanishes. If none is, take for `s` a root of unity of large order `M` and for `A` the diagonal matrix with the
+  entry `s^{k − pk}` once and `s^k` otherwise, `k = |a| + 1`: every eigenvalue of `g(s, A)` is then a power of `s` whose
+  exponent is not `0` and is smaller than `M` in absolute value, so none is `1`.
 - **The fibre network** is checked by `decide`: the relabelling is an involution and maps each of the 289 pairs
   `(i, j)`, `i, j < 17`, into the list exactly when the pair is in it.
 - **Discrete anomalies.** Each statement is linear with fixed moduli, and `omega` decides it. The general form is

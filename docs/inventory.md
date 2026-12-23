@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2932 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2941 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1644 |
+| `lib/core` | 320 | 1653 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1991,6 +1991,15 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.exact_weight_links`: The same for all links of a finite graph at once ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fixed_law_sum_mean_le`: A fixed law freezes ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.exists_exact_integrals_on_open`: Integrals over an open set are exact finite sums over any dense set, also for complex densities ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.familyTrace_diagonal`: The trace on one family in terms of eigenvalues ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.familyTrace_sub_inv`: Left minus right is a determinant ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_symmetric_iff`: A link treats left and right alike exactly when it leaves a direction alone ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_chirality`: The same for unitary links ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_beside_iff`: What a circle must do to survive beside a strong force ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lightBeside_iff`: Light beside a strong force needs two directions to be left over ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lightBeside_five`: Of the splits of five directions only `3 + 2` leaves light beside its larger force ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_is_unique`: The light that is left is the electric charge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.copies_equal`: The five kinds of particles come in equal numbers ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

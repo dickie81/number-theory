@@ -258,6 +258,16 @@ singles the group out, and the facts that limit the answer.
   diagonal direction `h` is `−∑ hᵢ³` (after Roepstorff); it is equivalent to its conjugate for even `s`, and for odd
   `s ≥ 3` it is chiral under `SU(s)` and under every subgroup containing the centre of `SU(s)`, such as every
   `S(U(n₁) × ⋯ × U(n_k))`, though not under every subgroup (under `SU(4) ⊂ SU(5)` it is equivalent to its conjugate).
+* **Light beside a strong force** (`familyTrace_sub_inv`, `family_symmetric_iff`, `family_chirality`,
+  `light_beside_iff`, `lightBeside_iff`, `lightBeside_five`, `light_is_unique`, `copies_equal`): for a matrix `g` of
+  determinant one on an odd number `n` of directions, the trace of `g` on the even antisymmetric powers minus that of
+  `g⁻¹` is `det (1 − g)`, so `g` treats left and right alike exactly when it fixes a vector. A circle beside an `SU(p)`
+  on `p ≥ 2` of the directions therefore sees one family as equivalent to its dual exactly when it leaves one of the
+  other directions neutral, and a nontrivial circle of this kind exists exactly when at least two directions are left
+  over. Of `5 + 0`, `4 + 1` and `3 + 2` only the last has one beside its larger force, and it is the electric charge.
+  The identity is textbook; the selection was found after the answer was known, takes "there is light" as an input and
+  contains no number theory. With the Standard Model's hypercharges the five kinds of multiplets come in equal numbers,
+  and the anomalies leave that number free.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -8584,5 +8594,315 @@ theorem exists_exact_integrals_on_open {X : Type*} [TopologicalSpace X] [Measura
             one_mul]
 
 end LocalExactAverages
+
+/-! ### Left minus right as a determinant, and light beside a strong force -/
+
+section LightBesideColour
+
+open scoped Matrix
+
+/-- **The trace of a link on one family.** For a matrix `g` on `Kⁿ` this is `(det (1 + g) + det (1 − g))/2`, the trace
+of `g` on the sum `Λ⁰ + Λ² + Λ⁴ + ⋯` of the even antisymmetric powers of `Kⁿ`: `det (1 + t g)` is the sum of the traces
+on the `Λᵏ` times `tᵏ` (textbook; `familyTrace_diagonal` proves it for diagonal matrices). For `n = 5` and `g` in
+`S(U(3) × U(2))` it is the trace on one Standard Model family with a right-handed neutrino, the `1` of `Λ⁰`
+(`wedge_content`). -/
+noncomputable def familyTrace {n K : Type*} [Fintype n] [DecidableEq n] [Field K] (g : Matrix n n K) : K :=
+  ((1 + g).det + (1 - g).det) / 2
+
+/-- **The trace on one family in terms of eigenvalues.** For the diagonal matrix with entries `z i` the family's trace
+is the sum of the products `∏_{i ∈ S} z i` over the sets `S` of even size, the trace on `Λ⁰ + Λ² + Λ⁴ + ⋯`. -/
+theorem familyTrace_diagonal {n K : Type*} [Fintype n] [DecidableEq n] [Field K] (h2 : (2 : K) ≠ 0) (z : n → K) :
+    familyTrace (Matrix.diagonal z) =
+      ∑ S ∈ (Finset.univ : Finset n).powerset.filter (fun S => Even S.card), ∏ i ∈ S, z i := by
+  have hp : (1 + Matrix.diagonal z).det = ∑ S ∈ (Finset.univ : Finset n).powerset, ∏ i ∈ S, z i := by
+    rw [← Matrix.diagonal_one, Matrix.diagonal_add, Matrix.det_diagonal]
+    exact Finset.prod_one_add _
+  have hm : (1 - Matrix.diagonal z).det =
+      ∑ S ∈ (Finset.univ : Finset n).powerset, (-1 : K) ^ S.card * ∏ i ∈ S, z i := by
+    rw [← Matrix.diagonal_one, Matrix.diagonal_sub, Matrix.det_diagonal]
+    calc ∏ i, (1 - z i) = ∏ i, (1 + -z i) := Finset.prod_congr rfl fun i _ => sub_eq_add_neg _ _
+      _ = ∑ S ∈ (Finset.univ : Finset n).powerset, ∏ i ∈ S, -z i := Finset.prod_one_add _
+      _ = ∑ S ∈ (Finset.univ : Finset n).powerset, (-1 : K) ^ S.card * ∏ i ∈ S, z i :=
+        Finset.sum_congr rfl fun S _ => Finset.prod_neg z
+  rw [familyTrace, hp, hm, ← Finset.sum_add_distrib, Finset.sum_div, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  rcases Nat.even_or_odd S.card with he | ho
+  · rw [ite_eq_left he, he.neg_one_pow, one_mul, ← two_mul, mul_div_cancel_left₀ _ h2]
+  · rw [ite_eq_right (Nat.not_even_iff_odd.2 ho), ho.neg_one_pow, neg_one_mul, add_neg_cancel, zero_div]
+
+/-- **Left minus right is a determinant.** Let `g` have determinant one. If the number `n` of directions is odd, the
+trace of `g` on one family minus the trace of `g⁻¹`, which is the trace of `g` on the dual family (the antiparticles),
+equals `det (1 − g)`. If `n` is even the two traces agree, and the even powers cannot tell left from right. The identity
+is the textbook one for the difference of the two half-spinor characters. It also shows why the family has no anomaly of
+low degree: along `g = exp (t h)` with `tr h = 0` the determinant vanishes to order `n` at `t = 0`, and an anomaly in
+four dimensions has degree three (textbook; `spinor_family_anomaly` proves it by sums). So for these contents "left
+differs from right" asks for an odd `n`, "no anomaly in four dimensions" asks for `n > 3`, and five is the first number
+that does both. -/
+theorem familyTrace_sub_inv {n K : Type*} [Fintype n] [DecidableEq n] [Field K] (h2 : (2 : K) ≠ 0)
+    {g : Matrix n n K} (hg : g.det = 1) :
+    (Odd (Fintype.card n) → familyTrace g - familyTrace g⁻¹ = (1 - g).det) ∧
+      (Even (Fintype.card n) → familyTrace g = familyTrace g⁻¹) := by
+  have hgi : g * g⁻¹ = 1 := Matrix.mul_nonsing_inv g (by rw [hg]; exact isUnit_one)
+  have hp : (1 + g⁻¹).det = (1 + g).det := by
+    calc (1 + g⁻¹).det = (g * (1 + g⁻¹)).det := by rw [Matrix.det_mul, hg, one_mul]
+      _ = (1 + g).det := by rw [mul_add, mul_one, hgi, add_comm]
+  have hm : (1 - g⁻¹).det = (-1) ^ Fintype.card n * (1 - g).det := by
+    calc (1 - g⁻¹).det = (g * (1 - g⁻¹)).det := by rw [Matrix.det_mul, hg, one_mul]
+      _ = (-(1 - g)).det := by rw [mul_sub, mul_one, hgi, neg_sub]
+      _ = (-1) ^ Fintype.card n * (1 - g).det := Matrix.det_neg _
+  constructor
+  · intro hn
+    rw [familyTrace, familyTrace, hp, hm, hn.neg_one_pow, ← sub_div, div_eq_iff h2]
+    ring
+  · intro hn
+    rw [familyTrace, familyTrace, hp, hm, hn.neg_one_pow, one_mul]
+
+/-- **A link treats left and right alike exactly when it leaves a direction alone.** For an odd number of directions
+and determinant one, the traces of `g` on one family and on its dual agree exactly when `g v = v` for some `v ≠ 0`. -/
+theorem family_symmetric_iff {n K : Type*} [Fintype n] [DecidableEq n] [Field K] (h2 : (2 : K) ≠ 0)
+    (hn : Odd (Fintype.card n)) {g : Matrix n n K} (hg : g.det = 1) :
+    familyTrace g = familyTrace g⁻¹ ↔ ∃ v : n → K, v ≠ 0 ∧ g *ᵥ v = v := by
+  have h1 : familyTrace g = familyTrace g⁻¹ ↔ (1 - g).det = 0 := by
+    rw [← (familyTrace_sub_inv h2 hg).1 hn, sub_eq_zero]
+  rw [h1, ← Matrix.exists_mulVec_eq_zero_iff]
+  refine exists_congr fun v => and_congr_right fun _ => ?_
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero]
+  exact eq_comm
+
+/-- **The same for unitary links.** For `g ∈ SU(n)`, `n` odd, the trace on the dual family is the complex conjugate of
+the trace on the family. So left minus right at `g` is `det (1 − g)`, and it vanishes exactly when `g` fixes a nonzero
+vector. A representation of a compact group is determined by its trace (textbook); so a compact subgroup of `SU(n)` sees
+one family as equivalent to its dual exactly when each of its elements fixes a nonzero vector of `ℂⁿ`. The
+transformations that fix the value of a Higgs field in `ℂ⁵`, for example a weak doublet, form such a subgroup. -/
+theorem family_chirality {n : Type*} [Fintype n] [DecidableEq n] (hn : Odd (Fintype.card n)) {g : Matrix n n ℂ}
+    (hg : g ∈ Matrix.specialUnitaryGroup n ℂ) :
+    familyTrace g - star (familyTrace g) = (1 - g).det ∧
+      (familyTrace g = star (familyTrace g) ↔ ∃ v : n → ℂ, v ≠ 0 ∧ g *ᵥ v = v) := by
+  obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp hg
+  have hinv : star (familyTrace g) = familyTrace g⁻¹ := by
+    have h1 : g⁻¹ = gᴴ := Matrix.inv_eq_right_inv (Matrix.mem_unitaryGroup_iff.mp hu)
+    rw [h1, familyTrace, familyTrace, star_div₀, star_add, ← Matrix.det_conjTranspose, ← Matrix.det_conjTranspose,
+      Matrix.conjTranspose_add, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, star_ofNat]
+  rw [hinv]
+  exact ⟨(familyTrace_sub_inv two_ne_zero hd).1 hn, family_symmetric_iff two_ne_zero hn hd⟩
+
+/-- **A strong force together with a circle.** There are `p + q` directions. A matrix `A` of the strong force acts on
+the first `p`; an element `s` of the circle acts by `s^a` on all of these and by `s^(b j)` on the others. The whole
+numbers `a` and `b j` are the charges of the directions. Every circle in `SU(p + q)` that commutes with `SU(p)`,
+`p ≥ 2`, has this shape in a suitable basis of the last `q` directions (textbook). -/
+noncomputable def strongLight {p q : ℕ} (a : ℤ) (b : Fin q → ℤ) (s : ℂ) (A : Matrix (Fin p) (Fin p) ℂ) :
+    Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  Matrix.fromBlocks (s ^ a • A) 0 0 (Matrix.diagonal fun j => s ^ b j)
+
+private theorem prod_zpow_sum {ι : Type*} {s : ℂ} (hs : s ≠ 0) (T : Finset ι) (b : ι → ℤ) :
+    ∏ j ∈ T, s ^ b j = s ^ ∑ j ∈ T, b j := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, Finset.sum_empty, zpow_zero]
+  | insert j T hj ih => rw [Finset.prod_insert hj, Finset.sum_insert hj, zpow_add₀ hs, ih]
+
+private theorem zpow_mul_star {s : ℂ} (hs : ‖s‖ = 1) (m : ℤ) : s ^ m * star (s ^ m) = 1 := by
+  have h : s ^ m * star (s ^ m) = ((‖s ^ m‖ : ℝ) : ℂ) ^ 2 := Complex.mul_conj' (s ^ m)
+  rw [h, norm_zpow, hs, one_zpow, Complex.ofReal_one, one_pow]
+
+private theorem diagonal_zpow_mem {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ℂ} (hs : ‖s‖ = 1) (b : ι → ℤ) :
+    (Matrix.diagonal fun j => s ^ b j) ∈ Matrix.unitaryGroup ι ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
+    Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  exact congrArg Matrix.diagonal (funext fun j => zpow_mul_star hs (b j))
+
+private theorem strongLight_mem {p q : ℕ} {a : ℤ} {b : Fin q → ℤ} (h0 : (p : ℤ) * a + ∑ j, b j = 0) {s : ℂ}
+    (hs : ‖s‖ = 1) {A : Matrix (Fin p) (Fin p) ℂ} (hA : A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ) :
+    strongLight a b s A ∈ Matrix.specialUnitaryGroup (Fin p ⊕ Fin q) ℂ := by
+  obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp hA
+  have hs0 : s ≠ 0 := norm_ne_zero_iff.mp (by rw [hs]; exact one_ne_zero)
+  have hX : s ^ a • A ∈ Matrix.unitaryGroup (Fin p) ℂ := by
+    rw [Matrix.mem_unitaryGroup_iff] at hu ⊢
+    rw [Matrix.star_eq_conjTranspose] at hu ⊢
+    rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, zpow_mul_star hs, one_smul, hu]
+  refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨fromBlocks_mem_unitaryGroup.mpr ⟨hX, diagonal_zpow_mem hs b⟩, ?_⟩
+  rw [strongLight, Matrix.det_fromBlocks_zero₂₁, Matrix.det_smul, hd, mul_one, Fintype.card_fin, Matrix.det_diagonal,
+    prod_zpow_sum hs0, ← zpow_natCast, ← zpow_mul, ← zpow_add₀ hs0, mul_comm a, h0, zpow_zero]
+
+private theorem det_one_sub_strongLight {p q : ℕ} (a : ℤ) (b : Fin q → ℤ) (s : ℂ) (A : Matrix (Fin p) (Fin p) ℂ) :
+    (1 - strongLight a b s A).det = (1 - s ^ a • A).det * ∏ j, (1 - s ^ b j) := by
+  have h1 : (1 : Matrix (Fin q) (Fin q) ℂ) - Matrix.diagonal (fun j => s ^ b j) =
+      Matrix.diagonal fun j => 1 - s ^ b j := by
+    rw [← Matrix.diagonal_one, Matrix.diagonal_sub]
+  have h2 : 1 - strongLight a b s A =
+      Matrix.fromBlocks (1 - s ^ a • A) 0 0 (1 - Matrix.diagonal fun j => s ^ b j) := by
+    rw [strongLight, ← Matrix.fromBlocks_one, sub_eq_add_neg, Matrix.fromBlocks_neg, Matrix.fromBlocks_add]
+    simp only [neg_zero, add_zero, sub_eq_add_neg]
+  rw [h2, Matrix.det_fromBlocks_zero₂₁, h1, Matrix.det_diagonal]
+
+private theorem zpow_ne_one_of_natAbs_lt {M : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ M) {m : ℤ} (h0 : m ≠ 0)
+    (hm : m.natAbs < M) : ζ ^ m ≠ 1 := by
+  intro h
+  obtain ⟨c, hc⟩ := (hζ.zpow_eq_one_iff_dvd m).mp h
+  have hc0 : c ≠ 0 := fun h' => h0 (by rw [hc, h', mul_zero])
+  have h1 : M ≤ m.natAbs := by
+    calc M = M * 1 := (mul_one M).symm
+      _ ≤ M * c.natAbs := Nat.mul_le_mul_left M (Int.natAbs_pos.mpr hc0)
+      _ = m.natAbs := by rw [hc, Int.natAbs_mul, Int.natAbs_natCast]
+  exact absurd hm (not_lt.mpr h1)
+
+/-- If none of the other directions is neutral, some element of the strong force times the circle moves every vector. -/
+private theorem exists_strongLight_det_ne_zero {p q : ℕ} (hp : 2 ≤ p) (a : ℤ) {b : Fin q → ℤ} (hb : ∀ j, b j ≠ 0) :
+    ∃ s : ℂ, ‖s‖ = 1 ∧ ∃ A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ, (1 - strongLight a b s A).det ≠ 0 := by
+  obtain ⟨k, hk1, hk2⟩ : ∃ k : ℤ, 0 < a + k ∧ a < k :=
+    ⟨|a| + 1, by linarith [neg_abs_le a], by linarith [le_abs_self a]⟩
+  have hpk : 2 * k ≤ (p : ℤ) * k := mul_le_mul_of_nonneg_right (by exact_mod_cast hp) (by linarith)
+  have hk3 : a + (k - p * k) < 0 := by linarith
+  have hlt : ∀ x y z : ℕ, x < x + y + z + 1 ∧ y < x + y + z + 1 ∧ ∀ w ≤ z, w < x + y + z + 1 :=
+    fun x y z => ⟨by omega, by omega, fun w hw => by omega⟩
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = (a + k).natAbs + (a + (k - p * k)).natAbs + ∑ j, (b j).natAbs + 1 := ⟨_, rfl⟩
+  have hM0 : M ≠ 0 := by rw [hM]; exact Nat.succ_ne_zero _
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ M := ⟨_, Complex.isPrimitiveRoot_exp M hM0⟩
+  have hn : ‖ζ‖ = 1 := hζ.norm'_eq_one hM0
+  have h0 : ζ ≠ 0 := norm_ne_zero_iff.mp (by rw [hn]; exact one_ne_zero)
+  obtain ⟨i₀⟩ : Nonempty (Fin p) := ⟨⟨0, by omega⟩⟩
+  obtain ⟨e, he⟩ : ∃ e : Fin p → ℤ, ∀ i, e i = k + if i = i₀ then -((p : ℤ) * k) else 0 := ⟨_, fun _ => rfl⟩
+  have hsum : ∑ i, e i = 0 := by
+    have h1 : ∑ i, e i = ∑ i, (k + if i = i₀ then -((p : ℤ) * k) else 0) := Finset.sum_congr rfl fun i _ => he i
+    rw [h1, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Finset.sum_ite_eq',
+      ite_eq_left (Finset.mem_univ i₀), nsmul_eq_mul, add_neg_cancel]
+  have hA : (Matrix.diagonal fun i => ζ ^ e i) ∈ Matrix.specialUnitaryGroup (Fin p) ℂ :=
+    Matrix.mem_specialUnitaryGroup_iff.mpr ⟨diagonal_zpow_mem hn e, by
+      rw [Matrix.det_diagonal, prod_zpow_sum h0, hsum, zpow_zero]⟩
+  have hdiag : (1 : Matrix (Fin p) (Fin p) ℂ) - ζ ^ a • Matrix.diagonal (fun i => ζ ^ e i) =
+      Matrix.diagonal fun i => 1 - ζ ^ (a + e i) := by
+    rw [← Matrix.diagonal_smul, ← Matrix.diagonal_one, Matrix.diagonal_sub]
+    simp only [Pi.smul_apply, smul_eq_mul, zpow_add₀ h0]
+  refine ⟨ζ, hn, _, hA, ?_⟩
+  rw [det_one_sub_strongLight, hdiag, Matrix.det_diagonal]
+  refine mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun i _ => sub_ne_zero.mpr (Ne.symm ?_))
+    (Finset.prod_ne_zero_iff.mpr fun j _ => sub_ne_zero.mpr (Ne.symm ?_))
+  · rcases eq_or_ne i i₀ with hi | hi
+    · have h2 : a + e i = a + (k - p * k) := by
+        rw [he, ite_eq_left hi, sub_eq_add_neg]
+      rw [h2]
+      exact zpow_ne_one_of_natAbs_lt hζ hk3.ne (by rw [hM]; exact (hlt _ _ _).2.1)
+    · have h2 : a + e i = a + k := by
+        rw [he, ite_eq_right hi, add_zero]
+      rw [h2]
+      exact zpow_ne_one_of_natAbs_lt hζ hk1.ne' (by rw [hM]; exact (hlt _ _ _).1)
+  · refine zpow_ne_one_of_natAbs_lt hζ (hb j) ?_
+    rw [hM]
+    exact (hlt _ _ _).2.2 _ (Finset.single_le_sum (f := fun j => (b j).natAbs) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ j))
+
+/-- **What a circle must do to survive beside a strong force.** Let `SU(p)`, `p ≥ 2`, act on `p` of `n = p + q`
+directions, `n` odd, and let a circle act with charge `a` on these and with charges `b j` on the others, where
+`p a + ∑ b j = 0`. The two together see one family (the even antisymmetric powers of `ℂⁿ`) as equivalent to its dual
+exactly when one of the other directions is neutral, `b j = 0`. In physics: when the force on the `p` directions gets
+strong, its particles pair up, and the circle's force carrier stays massless only if all pairs can be neutral, which is
+this condition (the usual picture of chiral symmetry breaking; not formalised). -/
+theorem light_beside_iff {p q : ℕ} (hp : 2 ≤ p) (hpq : Odd (p + q)) {a : ℤ} {b : Fin q → ℤ}
+    (h0 : (p : ℤ) * a + ∑ j, b j = 0) :
+    (∀ s : ℂ, ‖s‖ = 1 → ∀ A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ,
+      familyTrace (strongLight a b s A) = star (familyTrace (strongLight a b s A))) ↔ ∃ j, b j = 0 := by
+  have hcard : Odd (Fintype.card (Fin p ⊕ Fin q)) := by
+    rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
+    exact hpq
+  have key : ∀ s : ℂ, ‖s‖ = 1 → ∀ A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ,
+      (familyTrace (strongLight a b s A) = star (familyTrace (strongLight a b s A)) ↔
+        (1 - strongLight a b s A).det = 0) := by
+    intro s hs A hA
+    rw [← (family_chirality hcard (strongLight_mem h0 hs hA)).1, sub_eq_zero]
+  constructor
+  · intro h
+    by_contra hb
+    obtain ⟨s, hs, A, hA, hne⟩ := exists_strongLight_det_ne_zero (b := b) hp a fun j hj => hb ⟨j, hj⟩
+    exact hne ((key s hs A hA).mp (h s hs A hA))
+  · rintro ⟨j, hj⟩ s hs A hA
+    have h1 : ∏ i, (1 - s ^ b i) = 0 :=
+      Finset.prod_eq_zero (Finset.mem_univ j) (by rw [hj, zpow_zero, sub_self])
+    refine (key s hs A hA).mpr ?_
+    rw [det_one_sub_strongLight, h1, mul_zero]
+
+/-- **There is light beside the strong force on `p` directions**, with `q` directions left over: some circle that
+commutes with `SU(p)` and does not act trivially sees one family, together with `SU(p)`, as equivalent to its dual. -/
+def LightBeside (p q : ℕ) : Prop :=
+  ∃ (a : ℤ) (b : Fin q → ℤ), (a ≠ 0 ∨ ∃ j, b j ≠ 0) ∧ (p : ℤ) * a + ∑ j, b j = 0 ∧
+    ∀ s : ℂ, ‖s‖ = 1 → ∀ A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ,
+      familyTrace (strongLight a b s A) = star (familyTrace (strongLight a b s A))
+
+/-- **Light beside a strong force needs two directions to be left over.** For `p ≥ 2` and `p + q` odd there is such a
+circle exactly when `q ≥ 2`. -/
+theorem lightBeside_iff {p q : ℕ} (hp : 2 ≤ p) (hpq : Odd (p + q)) : LightBeside p q ↔ 2 ≤ q := by
+  constructor
+  · rintro ⟨a, b, hne, h0, h⟩
+    obtain ⟨j, hj⟩ := (light_beside_iff hp hpq h0).mp h
+    by_contra hq
+    have hsub : Subsingleton (Fin q) := Fin.subsingleton_iff_le_one.mpr (by omega)
+    have hb : ∀ i, b i = 0 := fun i => by rw [Subsingleton.elim i j, hj]
+    have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast (by omega : p ≠ 0)
+    have hb0 : ∑ i, b i = 0 := Finset.sum_eq_zero fun i _ => hb i
+    have ha : a = 0 := by
+      rw [hb0, add_zero] at h0
+      exact (mul_eq_zero.mp h0).resolve_left hp0
+    rcases hne with h1 | ⟨i, hi⟩
+    · exact h1 ha
+    · exact hi (hb i)
+  · intro hq
+    obtain ⟨j₀, j₁, hj⟩ : ∃ j₀ j₁ : Fin q, j₁ ≠ j₀ := by
+      refine ⟨⟨0, by omega⟩, ⟨1, by omega⟩, fun h => ?_⟩
+      have h' : (1 : ℕ) = 0 := congrArg Fin.val h
+      omega
+    obtain ⟨b, hb⟩ : ∃ b : Fin q → ℤ, ∀ j, b j = if j = j₀ then -(p : ℤ) else 0 := ⟨_, fun _ => rfl⟩
+    have h0 : (p : ℤ) * 1 + ∑ j, b j = 0 := by
+      have h1 : ∑ j, b j = ∑ j, if j = j₀ then -(p : ℤ) else 0 := Finset.sum_congr rfl fun j _ => hb j
+      rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ j₀), mul_one, add_neg_cancel]
+    exact ⟨1, b, Or.inl one_ne_zero, h0, (light_beside_iff hp hpq h0).mpr ⟨j₁, by rw [hb, ite_eq_right hj]⟩⟩
+
+/-- **Of the splits of five directions only `3 + 2` leaves light beside its larger force.** For `p + q = 5`, `q ≤ p`,
+there is light beside the strong force on `p` directions exactly for `p = 3`, `q = 2`: not for `5 + 0`, where only the
+centre commutes with `SU(5)`, and not for `4 + 1`, where the only circle there is tells left from right. By
+`lightBeside_iff` with `p = 2`, `q = 3` there is light beside the smaller force of `3 + 2` as well. This was found after
+the answer was known, takes "there is light" as an input, and contains no number theory. -/
+theorem lightBeside_five {p q : ℕ} (h5 : p + q = 5) (hqp : q ≤ p) : LightBeside p q ↔ p = 3 ∧ q = 2 := by
+  have hodd : Odd (p + q) := by
+    rw [h5]
+    exact ⟨2, rfl⟩
+  have hp : 2 ≤ p := by omega
+  rw [lightBeside_iff hp hodd]
+  constructor <;> intro h <;> omega
+
+/-- **The light that is left is the electric charge.** With two directions left over the circle is unique up to its
+speed and the order of the two: charge `a` on the `p` directions, `−p a` on one of the others and `0` on the last. For
+`p = 3` and `a = −1/3`, in units of the elementary charge, the five directions have the charges `−1/3`, `−1/3`, `−1/3`,
+`1` and `0`, and one family (`wedge_content`) then has `±1/3` and `±2/3` for its quarks, `±1` for its charged lepton and
+`0` for its neutrino. That the unbroken forces of the Standard Model treat left and right alike is textbook. -/
+theorem light_is_unique {p : ℕ} (hp : 2 ≤ p) (hodd : Odd p) {a : ℤ} {b : Fin 2 → ℤ}
+    (h0 : (p : ℤ) * a + ∑ j, b j = 0) :
+    (∀ s : ℂ, ‖s‖ = 1 → ∀ A ∈ Matrix.specialUnitaryGroup (Fin p) ℂ,
+      familyTrace (strongLight a b s A) = star (familyTrace (strongLight a b s A))) ↔
+      (b 0 = 0 ∧ b 1 = -((p : ℤ) * a)) ∨ (b 1 = 0 ∧ b 0 = -((p : ℤ) * a)) := by
+  refine (light_beside_iff hp (hodd.add_even even_two) h0).trans ?_
+  rw [Fin.exists_fin_two]
+  rw [Fin.sum_univ_two] at h0
+  constructor
+  · rintro (h | h)
+    · exact Or.inl ⟨h, by linarith⟩
+    · exact Or.inr ⟨h, by linarith⟩
+  · rintro (h | h)
+    · exact Or.inl h.1
+    · exact Or.inr h.1
+
+/-- **The five kinds of particles come in equal numbers.** Let `nQ, nu, nd, nL, ne` count the multiplets
+`Q, u^c, d^c, L, e^c`, left-handed minus mirror images, with the Standard Model's hypercharges `6Y = 1, −4, 2, −3, 6`.
+The colour anomaly, the two mixed ones of hypercharge with colour and with the weak force, and the gravitational one
+vanish exactly when the five numbers are equal; so with these charges "the number of families" is one whole number, and
+these equations leave it free (textbook). -/
+theorem copies_equal (nQ nu nd nL ne : ℤ) :
+    (2 * nQ - nu - nd = 0 ∧ 2 * nQ - 4 * nu + 2 * nd = 0 ∧ 3 * nQ - 3 * nL = 0 ∧
+      6 * nQ - 12 * nu + 6 * nd - 6 * nL + 6 * ne = 0) ↔ nu = nQ ∧ nd = nQ ∧ nL = nQ ∧ ne = nQ := by
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨h1, h2, h3, h4⟩
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+end LightBesideColour
 
 end SMAnchor
