@@ -4978,6 +4978,31 @@ private theorem sevenths_table : ∀ v₁ ∈ Finset.Icc (-2 : ℤ) 2, ∀ v₂ 
           v₁ + 2 * v₂ + 3 * v₃ + 4 * v₄ + 5 * v₅ + 6 * v₆ = -2)) := by
   decide +kernel
 
+/-- What `fifths_table` concludes: no packet at all, or exactly fifteen states whose charges do not sum to zero. -/
+private def FifthsEnd (t₁ t₃ t₇ t₉ u₁ u₂ u₃ u₄ : ℤ) : Prop :=
+  (u₁ = 0 ∧ u₂ = 0 ∧ u₃ = 0 ∧ u₄ = 0 ∧ t₁ = 0 ∧ t₃ = 0 ∧ t₇ = 0 ∧ t₉ = 0) ∨
+    (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) = 3 ∧
+      u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉) ≠ 0)
+
+private instance (t₁ t₃ t₇ t₉ u₁ u₂ u₃ u₄ : ℤ) : Decidable (FifthsEnd t₁ t₃ t₇ t₉ u₁ u₂ u₃ u₄) := by
+  unfold FifthsEnd; infer_instance
+
+/-- The part of `fifths_table` that runs over the fifths, for given tenths. -/
+private def FifthsRow (t₁ t₃ t₇ t₉ : ℤ) : Prop :=
+  ∀ u₁ ∈ Finset.Icc (-3 : ℤ) 3, ∀ u₂ ∈ Finset.Icc (-3 : ℤ) 3, |u₁| + |u₂| ≤ 3 →
+    ∀ u₃ ∈ Finset.Icc (-3 : ℤ) 3, ∀ u₄ ∈ Finset.Icc (-3 : ℤ) 3,
+    |u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) ≤ 3 →
+    (25 : ℤ) ∣ 4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉) →
+    FifthsEnd t₁ t₃ t₇ t₉ u₁ u₂ u₃ u₄
+
+private instance (t₁ t₃ t₇ t₉ : ℤ) : Decidable (FifthsRow t₁ t₃ t₇ t₉) := by
+  unfold FifthsRow; infer_instance
+
+private theorem fifths_rows : ∀ t₁ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₃ ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ t₇ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₉ ∈ Finset.Icc (-1 : ℤ) 1, |t₁| + |t₃| + |t₇| + |t₉| ≤ 1 →
+    FifthsRow t₁ t₃ t₇ t₉ := by
+  decide +kernel
+
 /-- Fifths and tenths with at most fifteen states and the divisibility by `25`: none, or exactly fifteen states whose
 charges do not sum to zero. -/
 private theorem fifths_table : ∀ t₁ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₃ ∈ Finset.Icc (-1 : ℤ) 1,
@@ -4988,8 +5013,8 @@ private theorem fifths_table : ∀ t₁ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₃ �
     (25 : ℤ) ∣ 4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉) →
     (u₁ = 0 ∧ u₂ = 0 ∧ u₃ = 0 ∧ u₄ = 0 ∧ t₁ = 0 ∧ t₃ = 0 ∧ t₇ = 0 ∧ t₉ = 0) ∨
       (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) = 3 ∧
-        u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉) ≠ 0) := by
-  decide +kernel
+        u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉) ≠ 0) :=
+  fifths_rows
 
 /-- The final list, after the numbers of packets of thirds, quarters and sixths have been reduced to four unknowns. -/
 private theorem small_table : ∀ y ∈ Finset.Icc (-7 : ℤ) 7, ∀ b ∈ Finset.Icc (-5 : ℤ) 5,
