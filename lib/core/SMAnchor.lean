@@ -9135,7 +9135,7 @@ theorem no_chirality_over_two_fields {ι : Type*} [Fintype ι] [DecidableEq ι] 
 private theorem dvd_finrank_of_isUnit (E D M : Type*) [Field E] [Ring D] [Nontrivial D] [Algebra E D] [AddCommGroup M]
     [Module E M] [Module D M] [IsScalarTower E D M] {n : ℕ} (hn : Module.finrank E D = n)
     (h : ∀ q : D, IsUnit q ∨ q = 0) : n ∣ Module.finrank E M := by
-  letI : DivisionRing D := DivisionRing.ofIsUnitOrEqZero h
+  let : DivisionRing D := DivisionRing.ofIsUnitOrEqZero h
   rw [← hn]
   exact twisted_dim_dvd E D M
 
@@ -9267,9 +9267,9 @@ theorem light_ray_of_odd_copies {E M : Type*} [Field E] [CharZero E] [AddCommGro
       j_mul_j := h₂
       i_mul_j := rfl
       j_mul_i := by rw [h₂₁, zero_smul, zero_sub] }
-  letI : Module (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M :=
+  let : Module (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M :=
     Module.compHom M (B.liftHom : QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a)) →+* Module.End E M)
-  haveI : IsScalarTower E (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M := ⟨fun e q v => by
+  have : IsScalarTower E (QuaternionAlgebra E (-((b : E) * c)) 0 (-((c : E) * a))) M := ⟨fun e q v => by
     change B.liftHom (e • q) v = e • B.liftHom q v
     rw [map_smul, LinearMap.smul_apply]⟩
   have h : 4 ∣ Module.finrank E M :=
