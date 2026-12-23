@@ -169,6 +169,37 @@ The module proves:
   `U_i` with all links in `Γ`, with positive multiplicities `m_i` of sum `1`, give `∑ m_i W(U_i) = ∫ W` and
   `∑ m_i f_j(U_i) W(U_i) = ∫ f_j W` for every `j`. By the previous item this applies to `G = S(U(2) × U(3))` and links
   with entries in `ℤ[ω, 1/13]` (`SMAnchor.sm_averages_whole_numbers`).
+- **Exact averages with a local weight, and what a fixed law can do** (`SMAnchor.exists_exact_biinvariant_weight`,
+  `SMAnchor.exact_weight_links`, `SMAnchor.fixed_law_sum_mean_le`, `SMAnchor.exists_exact_integrals_on_open`): let `Γ`
+  be a dense subgroup of a compact group `G`, `K` a finite subgroup of `Γ` and `f₁, …, f_k` continuous real functions on
+  `G`. There is a function `φ ≥ 0` on `Γ`, zero outside a finite set, with sum `1` and invariant under `K` on both
+  sides, for which `∑ φ(u) f_j(u) = ∫ f_j` for every `j`; so for site values in `Γ/K` the product of the factors
+  `φ(x⁻¹ U x′)` over the links is an exactly gauge-invariant weight. On a finite graph the product of the factors
+  `φ(U_l)` gives every product of these functions over the links its exact average. The list of functions is fixed
+  first. For one law and all couplings there is a bound: let `p ≥ 0` be a law of total at most `1` on any set of
+  configurations, `S ≥ 0` an energy with `S(x₀) = 0` and `p(x₀) > 0`, and `0 ≤ b₀ ≤ b₁ ≤ …` coupling parameters. Then
+  `∑ (b_{k+1} − b_k) ⟨S⟩_{k+1} ≤ log (1/p(x₀))`, where `⟨S⟩_k` is the mean of `S` for the law `p e^{−b_k S}` made to
+  have total `1` (`SMAnchor.fixed_law_sum_mean_le`). Last, let `A` be a nonempty open set, `μ` a finite measure that
+  gives every nonempty open set a positive measure, and `F₁, …, F_k` complex functions, continuous and integrable on
+  `A`. At most `2k + 1` points of a given dense set, all in `A`, with positive weights of sum `μ(A)`, give all the
+  integrals `∫_A F_j dμ` exactly (`SMAnchor.exists_exact_integrals_on_open`).
+- **When the total is finite** (`SMAnchor.finite_total_iff_finite_stabilisers`, `SMAnchor.finite_total_links_iff`,
+  `SMAnchor.exists_finite_total_of_finite_stabilisers`, `SMAnchor.exists_finite_joint_centraliser`): on a finite graph
+  let every link carry an element of a countable group `Γ` and every site a point of a set `S` on which `Γ` acts. A
+  gauge transformation is one element of `Γ` for each site. Given are finitely many further factors, positive, bounded
+  and gauge invariant, such as Wilson's plaquette factors. Count each gauge class once, or with one over the number of
+  transformations that fix one of its configurations, which is what dividing by the volume of the gauge group means on a
+  lattice, or with any number in between. Suppose the graph has a link `l₀` and further links, never in one factor with
+  `l₀`, without which it is still connected, and that `Γ` has elements, one for each of the further links, such that
+  only finitely many elements that fix a given site value commute with all of them. Then there are positive
+  gauge-invariant factors, one for each site value and one for each link with the values at its ends, that make the
+  total over the gauge classes finite if and only if the site values form countably many orbits and each is fixed by
+  only finitely many elements of `Γ` (`SMAnchor.finite_total_iff_finite_stabilisers`). Without a site field the total is
+  finite if and only if `Γ` is finite (`SMAnchor.finite_total_links_iff`). If the stabilisers are finite and the orbits
+  countably many, one pair of functions of a site value and of a link serves on every finite graph and with all further
+  factors (`SMAnchor.exists_finite_total_of_finite_stabilisers`). The elements asked for exist if `Γ` acts by matrices
+  over a field, through finitely many representations whose images each span all matrices, and only finitely many of the
+  elements that fix a site value act by a multiple of `1` in all of them (`SMAnchor.exists_finite_joint_centraliser`).
 - **Tables and site fields on whole-number links** (`SMAnchor.table_weight_support`,
   `SMAnchor.eisenstein_weak_adjoint_table`, `SMAnchor.eisenstein_colour_adjoint_table`,
   `SMAnchor.eisenstein_doublet_table`, `SMAnchor.eisenstein_triplet_table`, `SMAnchor.infinite_dist_of_compact`,
@@ -1033,6 +1064,19 @@ No paper here uses these results; they are formalised for their own sake.
   is nonpositive everywhere and has mean `0`, so it is `0`; hence no hyperplane separates the mean of `F` from the
   values at the points of `D`, and the mean lies in their convex hull. Carathéodory's theorem leaves at most `k + 1`
   points. The law `W` counts as one more function.
+- **When the total is finite.** Put one site value `x` at all sites, an element `y` on the link `l₀`, the chosen
+  elements on the further links and `1` on all others. A transformation between two such configurations is the same at
+  all sites, because links with value `1` connect them; it fixes `x` and commutes with the chosen elements, so there are
+  finitely many. Different `y` therefore give different classes, up to a finite number. If `h` fixes `x`, replacing `y`
+  by `h y h⁻¹` changes no factor, since the other links in a factor with `l₀` carry `1`. So a finite total leaves
+  finitely many `h y h⁻¹` for every `y`; with the chosen elements for `y`, it leaves finitely many `h` up to elements
+  that commute with all of them, and those are finitely many. In the other direction choose a point in every orbit of
+  site values and read each link in the chosen points: it is then an element of `Γ` up to two finite subgroups, and a
+  power of `1/2`, with the largest label of the elements in question as exponent, is a summable factor.
+- **Local exact averages and fixed laws.** The weight for one link is an exact finite average for all the functions
+  `x ↦ f_j(a x b)` with `a, b` in `K`, averaged over `a` and `b`. For a fixed law let `Z(b) = ∑ p e^{−bS}`. By
+  `e^t ≥ 1 + t` the step from `b_k` to `b_{k+1}` times the mean of `S` at `b_{k+1}` is at most
+  `log Z(b_k) − log Z(b_{k+1})`, and `Z` stays between `p(x₀)` and `1`.
 - **Tables and site fields.** If `T` has finitely many images, a positive power of every element fixes it, by the
   pigeonhole argument above. For the divergence, the images of `u` under elements that fix `s` all have the weight of
   `u`; the distance between two loops is gauge invariant, and an infinite set of points of a compact metric space has

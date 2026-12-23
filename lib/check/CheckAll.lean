@@ -3461,6 +3461,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.eisenstein_sm_dense
 #print axioms SMAnchor.eisenstein_sm_gauge_weight_thirteen
 #print axioms SMAnchor.sm_averages_whole_numbers
+#print axioms SMAnchor.exists_finite_total_of_finite_stabilisers
+#print axioms SMAnchor.finite_total_iff_finite_stabilisers
+#print axioms SMAnchor.finite_total_links_iff
+#print axioms SMAnchor.exists_finite_joint_centraliser
+#print axioms SMAnchor.exists_exact_biinvariant_weight
+#print axioms SMAnchor.exact_weight_links
+#print axioms SMAnchor.fixed_law_sum_mean_le
+#print axioms SMAnchor.exists_exact_integrals_on_open
 
 /-! ### What `cglDensity` uses
 

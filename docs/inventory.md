@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2924 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2932 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1636 |
+| `lib/core` | 320 | 1644 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1983,6 +1983,14 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eisenstein_sm_dense`: The Standard Model's group is filled by whole numbers over powers of `13` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_sm_gauge_weight_thirteen`: Once `13` is allowed below the line, a summable gauge-invariant weight sees only hypercharge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_averages_whole_numbers`: A few whole-number configurations reproduce the Standard Model's forces on a lattice exactly, for any finite list of measurements ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_finite_total_of_finite_stabilisers`: Finite stabilisers and countably many kinds of site values are enough ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.finite_total_iff_finite_stabilisers`: When the total is finite: exactly when no site value is fixed by infinitely many transformations ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.finite_total_links_iff`: Without a site field the total is finite only for a finite group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_finite_joint_centraliser`: Finitely many elements see every transformation that is not a multiple of `1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_exact_biinvariant_weight`: A law for one link with finite support, exact averages and exact invariance ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exact_weight_links`: The same for all links of a finite graph at once ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fixed_law_sum_mean_le`: A fixed law freezes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_exact_integrals_on_open`: Integrals over an open set are exact finite sums over any dense set, also for complex densities ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

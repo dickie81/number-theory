@@ -156,6 +156,21 @@ singles the group out, and the facts that limit the answer.
   numbers, depend on the list of functions and need not be local. None of this singles out the Standard Model: every
   compact group with a dense set of whole-number points allows the same, and `13` is only the smallest prime for which
   this short proof works.
+* **When the total is finite** (`finite_total_iff_finite_stabilisers`, `finite_total_links_iff`,
+  `exists_finite_total_of_finite_stabilisers`, `exists_finite_joint_centraliser`): take links with values in a countable
+  group and a site field on a finite graph with a few links to spare. A positive gauge-invariant weight that is a
+  product of local factors, bounded plaquette factors included, can have a finite total over the gauge classes if and
+  only if the site values form countably many orbits and each is fixed by only finitely many transformations; without a
+  site field, if and only if the group is finite. This holds whether each class is counted once or divided by the number
+  of transformations that fix one of its configurations.
+* **Exact averages with a local weight, and what a fixed law can do** (`exists_exact_biinvariant_weight`,
+  `exact_weight_links`, `fixed_law_sum_mean_le`, `exists_exact_integrals_on_open`): for links in a dense subgroup of a
+  compact group and finitely many continuous functions of one link there is a weight for one link with finite support,
+  the exact averages and exact invariance under a given finite subgroup on both sides, so a local weight that is exactly
+  gauge invariant when the sites carry rulers; and the product of these weights has the exact averages of all products
+  of the functions. One law for all couplings cannot do this: the steps of the coupling parameter times the mean
+  energies have a bounded sum. Integrals of complex functions over an open set, such as those of a chiral lattice
+  theory, are exact finite sums over any dense set as well.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family have, for rational charges, two solutions up to scale and the exchange `u^c ↔ d^c`:
   the Standard Model's hypercharges, and `Y_Q = Y_L = Y_e = 0`, `Y_d = −Y_u`, that is, the fourteen-fermion content
@@ -7661,5 +7676,913 @@ theorem sm_averages_whole_numbers {L : Type*} {ω : ℂ} (hω : ω ^ 2 + ω + 1 
   exact exists_exact_weighted_average ν (eisenstein_sm_dense hω R hωR h13) hW hf
 
 end WholeNumberLinksDense
+
+/-! ### When the total is finite: exactly when no site value is fixed by infinitely many transformations -/
+
+section FiniteTotal
+
+/-- Links and site values on a finite graph: the link `i`, from the site `s i` to the site `t i`, carries an element of
+a group `Γ`, and every site carries a point of a set `S` on which `Γ` acts. -/
+@[ext] structure LinkSite (Γ S : Type*) {ι V : Type*} (s t : ι → V) where
+  /-- the values of the links -/
+  link : ι → Γ
+  /-- the values at the sites -/
+  site : V → S
+
+/-- Gauge transformations: one group element `g v` for each site changes the link `i` to `g (s i) U_i g (t i)⁻¹` and
+the site value `x_v` to `g v • x_v`. -/
+instance LinkSite.gaugeAction {Γ S ι V : Type*} [Group Γ] [MulAction Γ S] (s t : ι → V) :
+    MulAction (V → Γ) (LinkSite Γ S s t) where
+  smul g c := ⟨fun i => g (s i) * c.link i * (g (t i))⁻¹, fun v => g v • c.site v⟩
+  one_smul c := by
+    refine LinkSite.ext (funext fun i => ?_) (funext fun v => one_smul Γ (c.site v))
+    show (1 : Γ) * c.link i * (1 : Γ)⁻¹ = c.link i
+    rw [one_mul, inv_one, mul_one]
+  mul_smul g h c := by
+    refine LinkSite.ext (funext fun i => ?_) (funext fun v => mul_smul (g v) (h v) (c.site v))
+    show g (s i) * h (s i) * c.link i * (g (t i) * h (t i))⁻¹ =
+      g (s i) * (h (s i) * c.link i * (h (t i))⁻¹) * (g (t i))⁻¹
+    group
+
+/-- A local weight: a factor `A v` for the value at each site, a factor `B i` for each link and the values at its two
+ends, and finitely many further factors `D p`, such as plaquette factors. -/
+def localWeight {Γ S ι V P : Type*} [Fintype ι] [Fintype V] [Fintype P] {s t : ι → V} (A : V → S → ℝ)
+    (B : ι → S → Γ → S → ℝ) (D : P → LinkSite Γ S s t → ℝ) (c : LinkSite Γ S s t) : ℝ :=
+  (∏ v, A v (c.site v)) * (∏ i, B i (c.site (s i)) (c.link i) (c.site (t i))) * ∏ p, D p c
+
+/-- Enlarging a relation keeps what it connects connected. -/
+private theorem eqvGen_of_le {α : Type*} {r p : α → α → Prop} {a b : α} (hab : Relation.EqvGen r a b)
+    (h : ∀ a b, r a b → p a b) : Relation.EqvGen p a b := by
+  induction hab with
+  | rel a b hab => exact Relation.EqvGen.rel a b (h a b hab)
+  | refl a => exact Relation.EqvGen.refl a
+  | symm a b _ ih => exact Relation.EqvGen.symm a b ih
+  | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans a b c ih₁ ih₂
+
+/-- The configuration `c` with the value of the link `l₀` replaced by `y`. -/
+private def setLink {Γ S ι V : Type*} [DecidableEq ι] {s t : ι → V} (c : LinkSite Γ S s t) (l₀ : ι) (y : Γ) :
+    LinkSite Γ S s t :=
+  ⟨Function.update c.link l₀ y, c.site⟩
+
+/-- The gauge transformations that relate two configurations differing from `c` only on the link `l₀`: if the other
+links on which `c` is `1` connect all sites, such a transformation is the same at all sites, fixes the site values of
+`c` and commutes with its other links. -/
+private theorem setLink_gauge {Γ S ι V : Type*} [Group Γ] [MulAction Γ S] [DecidableEq ι] {s t : ι → V}
+    {c : LinkSite Γ S s t} {l₀ : ι}
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ c.link i = 1 ∧ s i = v ∧ t i = w) v w)
+    {g : V → Γ} {y y' : Γ} (h : g • setLink c l₀ y = setLink c l₀ y') :
+    (∀ v, g v = g (s l₀)) ∧ ((∀ v, g (s l₀) • c.site v = c.site v) ∧
+      ∀ i, i ≠ l₀ → g (s l₀) * c.link i = c.link i * g (s l₀)) ∧ g (s l₀) * y * (g (s l₀))⁻¹ = y' := by
+  have hsite : ∀ v, g v • c.site v = c.site v := fun v => congrFun (congrArg LinkSite.site h) v
+  have hlink : ∀ i, g (s i) * Function.update c.link l₀ y i * (g (t i))⁻¹ = Function.update c.link l₀ y' i :=
+    fun i => congrFun (congrArg LinkSite.link h) i
+  have hlink' : ∀ i, i ≠ l₀ → g (s i) * c.link i * (g (t i))⁻¹ = c.link i := by
+    intro i hi
+    have e := hlink i
+    rwa [Function.update_of_ne hi, Function.update_of_ne hi] at e
+  have hstep : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ c.link i = 1 ∧ s i = v ∧ t i = w) v w →
+      g v = g w := by
+    intro v w hvw
+    induction hvw with
+    | rel v w h' =>
+      obtain ⟨i, hi, h1, rfl, rfl⟩ := h'
+      have e := hlink' i hi
+      rw [h1, mul_one] at e
+      exact mul_inv_eq_one.1 e
+    | refl v => rfl
+    | symm v w _ h' => exact h'.symm
+    | trans u v w _ _ h₁ h₂ => exact h₁.trans h₂
+  have hc : ∀ v, g v = g (s l₀) := fun v => hstep v (s l₀) (hconn v (s l₀))
+  refine ⟨hc, ⟨fun v => ?_, fun i hi => ?_⟩, ?_⟩
+  · have e := hsite v
+    rwa [hc v] at e
+  · have e := hlink' i hi
+    rw [hc (s i), hc (t i)] at e
+    exact mul_inv_eq_iff_eq_mul.1 e
+  · have e := hlink l₀
+    rwa [Function.update_self, Function.update_self, hc (t l₀)] at e
+
+/-- Replacing the value `U` of the link `l₀` by `h U h⁻¹` changes no factor, if `h` fixes the site values and commutes
+with the other links seen by each factor that sees `l₀`. -/
+private theorem setLink_factor {Γ S ι V P : Type*} [Group Γ] [MulAction Γ S] [DecidableEq ι] {s t : ι → V}
+    {D : P → LinkSite Γ S s t → ℝ} {L : P → Set ι}
+    (hD : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), D p (g • c) = D p c)
+    (hL : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ L p, c.link i = c'.link i) → D p c = D p c')
+    {c : LinkSite Γ S s t} {l₀ : ι} {h : Γ} (h1 : ∀ v, h • c.site v = c.site v)
+    (h2 : ∀ p, l₀ ∈ L p → ∀ i ∈ L p, i ≠ l₀ → h * c.link i = c.link i * h) (p : P) :
+    D p (setLink c l₀ (h * c.link l₀ * h⁻¹)) = D p c := by
+  by_cases hp : l₀ ∈ L p
+  · rw [← hD p (fun _ => h) c]
+    refine hL p _ _ (funext fun v => (h1 v).symm) fun i hi => ?_
+    show Function.update c.link l₀ (h * c.link l₀ * h⁻¹) i = h * c.link i * h⁻¹
+    by_cases hil : i = l₀
+    · rw [hil, Function.update_self]
+    · rw [Function.update_of_ne hil, h2 p hp i hi hil, mul_inv_cancel_right]
+  · refine hL p _ _ rfl fun i hi => ?_
+    have hil : i ≠ l₀ := fun hil => hp (hil ▸ hi)
+    show Function.update c.link l₀ (h * c.link l₀ * h⁻¹) i = c.link i
+    exact Function.update_of_ne hil _ _
+
+/-- A configuration gauge equivalent to one that differs from `c` only on `l₀` is fixed by at least one and at most as
+many gauge transformations as a finite set `C` has elements, if `C` contains all group elements that fix the site
+values of `c` and commute with its other links. -/
+private theorem card_stabilizer_setLink {Γ S ι V : Type*} [Group Γ] [MulAction Γ S] [DecidableEq ι] {s t : ι → V}
+    {c : LinkSite Γ S s t} {l₀ : ι}
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ c.link i = 1 ∧ s i = v ∧ t i = w) v w)
+    {C : Set Γ} (hC : C.Finite)
+    (hCc : ∀ g : Γ, ((∀ v, g • c.site v = c.site v) ∧ ∀ i, i ≠ l₀ → g * c.link i = c.link i * g) → g ∈ C)
+    {c' : LinkSite Γ S s t} {y : Γ} (hc' : c' ∈ MulAction.orbit (V → Γ) (setLink c l₀ y)) :
+    (Nat.card C : ℝ)⁻¹ ≤ (Nat.card (MulAction.stabilizer (V → Γ) c') : ℝ)⁻¹ := by
+  have hCf : Finite C := hC.to_subtype
+  have e : MulAction.stabilizer (V → Γ) c' ≃* MulAction.stabilizer (V → Γ) (setLink c l₀ y) :=
+    MulAction.stabilizerEquivStabilizerOfOrbitRel (MulAction.orbitRel_apply.2 hc')
+  have hg : ∀ g : MulAction.stabilizer (V → Γ) (setLink c l₀ y),
+      (g : V → Γ) • setLink c l₀ y = setLink c l₀ y := fun g => MulAction.mem_stabilizer_iff.1 g.2
+  have hinj : Function.Injective fun g : MulAction.stabilizer (V → Γ) (setLink c l₀ y) =>
+      (⟨(g : V → Γ) (s l₀), hCc _ (setLink_gauge hconn (hg g)).2.1⟩ : C) := by
+    intro g g' hgg
+    refine Subtype.ext (funext fun v => ?_)
+    rw [(setLink_gauge hconn (hg g)).1 v, (setLink_gauge hconn (hg g')).1 v]
+    exact congrArg Subtype.val hgg
+  have hfin : Finite (MulAction.stabilizer (V → Γ) (setLink c l₀ y)) := Finite.of_injective _ hinj
+  have hfin' : Finite (MulAction.stabilizer (V → Γ) c') := Finite.of_injective e e.injective
+  have h1 : Nat.card (MulAction.stabilizer (V → Γ) c') ≤ Nat.card C := by
+    rw [Nat.card_congr e.toEquiv]
+    exact Nat.card_le_card_of_injective _ hinj
+  have h0 : 0 < Nat.card (MulAction.stabilizer (V → Γ) c') := Nat.card_pos
+  exact inv_anti₀ (Nat.cast_pos.2 h0) (Nat.cast_le.2 h1)
+
+/-- **A finite total leaves every link finitely many images under what its surroundings leave free.** Links lie in a
+group `Γ`, site values in a set on which `Γ` acts, and the weight is a product of finitely many gauge-invariant factors
+`D p`, where `D p` depends on the site values and on the links in `L p` only. Add up the weights of the gauge classes,
+each class counted with a number `m q` that is at least one over the number of transformations that fix a
+configuration of the class (`0` if they are infinitely many): counting each class once is a special case, and so is
+dividing by the volume of the gauge group. Let `c` be a configuration of nonzero weight and `l₀` a link such that the
+other links on which `c` is `1` connect all sites and only finitely many elements of `Γ` both fix all site values and
+commute with all other links. If the total is finite, `h U h⁻¹` takes only finitely many values, where `U` is the value
+of `l₀` and `h` runs over the elements that fix the site values and commute with the links next to `l₀`, that is, with
+the other links seen by a factor that sees `l₀`. -/
+theorem finite_conjugates_of_finite_total {Γ S ι V P : Type*} [Group Γ] [MulAction Γ S] [Fintype P] {s t : ι → V}
+    {D : P → LinkSite Γ S s t → ℝ} {L : P → Set ι}
+    (hD : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), D p (g • c) = D p c)
+    (hL : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ L p, c.link i = c'.link i) → D p c = D p c')
+    {m : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) → ℝ}
+    (hm : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (Nat.card (MulAction.stabilizer (V → Γ) q.out) : ℝ)⁻¹ ≤ m q)
+    (hsum : Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) => m q * ∏ p, D p q.out)
+    {c : LinkSite Γ S s t} {l₀ : ι}
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ c.link i = 1 ∧ s i = v ∧ t i = w) v w)
+    (hC : {g : Γ | (∀ v, g • c.site v = c.site v) ∧ ∀ i, i ≠ l₀ → g * c.link i = c.link i * g}.Finite)
+    (hW : ∏ p, D p c ≠ 0) :
+    {y : Γ | ∃ h : Γ, (∀ v, h • c.site v = c.site v) ∧
+      (∀ p, l₀ ∈ L p → ∀ i ∈ L p, i ≠ l₀ → h * c.link i = c.link i * h) ∧ h * c.link l₀ * h⁻¹ = y}.Finite := by
+  classical
+  obtain ⟨C, hCf, hCc⟩ : ∃ C : Set Γ, C.Finite ∧
+      ∀ g : Γ, ((∀ v, g • c.site v = c.site v) ∧ ∀ i, i ≠ l₀ → g * c.link i = c.link i * g) → g ∈ C :=
+    ⟨_, hC, fun _ h => h⟩
+  obtain ⟨cl, horb, hfib⟩ : ∃ cl : Γ → MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (∀ y, (cl y).out ∈ MulAction.orbit (V → Γ) (setLink c l₀ y)) ∧
+        ∀ y y', cl y = cl y' → setLink c l₀ y ∈ MulAction.orbit (V → Γ) (setLink c l₀ y') :=
+    ⟨fun y => Quotient.mk (MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) (setLink c l₀ y),
+      fun _ => MulAction.orbitRel_apply.1 (Quotient.mk_out (s := MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) _),
+      fun _ _ h => MulAction.orbitRel_apply.1 (Quotient.exact h)⟩
+  have hpos : 0 < (Nat.card C : ℝ)⁻¹ * |∏ p, D p c| := by
+    have hCf' : Finite C := hCf.to_subtype
+    have hCn : Nonempty C := ⟨⟨1, hCc 1 ⟨fun _ => one_smul Γ _, fun _ _ => (one_mul _).trans (mul_one _).symm⟩⟩⟩
+    exact mul_pos (inv_pos.2 (Nat.cast_pos.2 Nat.card_pos)) (abs_pos.2 hW)
+  refine Set.Finite.of_finite_fibers cl ?_ ?_
+  · have hev := Metric.tendsto_nhds.1 hsum.tendsto_cofinite_zero _ hpos
+    rw [Filter.eventually_cofinite] at hev
+    refine hev.subset ?_
+    rintro _ ⟨_, ⟨h, h1, h2, rfl⟩, rfl⟩
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (horb (h * c.link l₀ * h⁻¹))
+    have hw : ∏ p, D p (cl (h * c.link l₀ * h⁻¹)).out = ∏ p, D p c := by
+      rw [← hg]
+      exact Finset.prod_congr rfl fun p _ => (hD p g _).trans (setLink_factor hD hL h1 h2 p)
+    have hcard := (card_stabilizer_setLink hconn hCf hCc (horb (h * c.link l₀ * h⁻¹))).trans (hm _)
+    show ¬ dist (m (cl (h * c.link l₀ * h⁻¹)) * ∏ p, D p (cl (h * c.link l₀ * h⁻¹)).out) 0 <
+      (Nat.card C : ℝ)⁻¹ * |∏ p, D p c|
+    rw [Real.dist_0_eq_abs, not_lt, abs_mul, hw]
+    exact mul_le_mul_of_nonneg_right (hcard.trans (le_abs_self _)) (abs_nonneg _)
+  · rintro _ ⟨y₀, _, rfl⟩
+    refine (hCf.image fun k => k * y₀ * k⁻¹).subset ?_
+    rintro y ⟨_, hy⟩
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (hfib y y₀ hy)
+    exact ⟨g (s l₀), hCc _ (setLink_gauge hconn hg).2.1, (setLink_gauge hconn hg).2.2⟩
+
+/-- All factors of a local weight in one list. -/
+private def allFactors {Γ S ι V P : Type*} {s t : ι → V} (A : V → S → ℝ) (B : ι → S → Γ → S → ℝ)
+    (D : P → LinkSite Γ S s t → ℝ) : V ⊕ (ι ⊕ P) → LinkSite Γ S s t → ℝ
+  | Sum.inl v, c => A v (c.site v)
+  | Sum.inr (Sum.inl i), c => B i (c.site (s i)) (c.link i) (c.site (t i))
+  | Sum.inr (Sum.inr p), c => D p c
+
+/-- The links that each factor of a local weight sees. -/
+private def allLinks {ι P : Type*} (V : Type*) (L : P → Set ι) : V ⊕ (ι ⊕ P) → Set ι
+  | Sum.inl _ => ∅
+  | Sum.inr (Sum.inl i) => {i}
+  | Sum.inr (Sum.inr p) => L p
+
+private theorem localWeight_eq_prod {Γ S ι V P : Type*} [Fintype ι] [Fintype V] [Fintype P] {s t : ι → V}
+    (A : V → S → ℝ) (B : ι → S → Γ → S → ℝ) (D : P → LinkSite Γ S s t → ℝ) (c : LinkSite Γ S s t) :
+    localWeight A B D c = ∏ p, allFactors A B D p c := by
+  have h1 : ∏ p, allFactors A B D p c =
+      (∏ v, A v (c.site v)) * ∏ q : ι ⊕ P, allFactors A B D (Sum.inr q) c := Fintype.prod_sum_type _
+  have h2 : ∏ q : ι ⊕ P, allFactors A B D (Sum.inr q) c =
+      (∏ i, B i (c.site (s i)) (c.link i) (c.site (t i))) * ∏ p, D p c := Fintype.prod_sum_type _
+  rw [h1, h2]
+  exact mul_assoc _ _ _
+
+/-- **A finite total forces finite stabilisers and countably many kinds of site values.** Take the links and site
+values of `LinkSite` on a finite graph and a weight that is a product of positive gauge-invariant factors: one for
+each site value, one for each link together with the values at its ends, and finitely many further ones, such as
+plaquette factors, the factor `D p` seeing only the links in `L p`. Let the gauge classes be counted as in
+`finite_conjugates_of_finite_total`. Suppose the graph has a link `l₀` and further links `l j`, never seen together
+with `l₀` by one of the further factors, such that the remaining links still connect all sites, and that `Γ` has
+elements `u j` such that only finitely many elements that fix a given site value commute with all `u j`. If the total
+is finite, every site value is fixed by only finitely many elements of `Γ`, and the site values form countably many
+orbits. The proof puts one value at all sites, `u j` on `l j`, a value `y` on `l₀` and `1` on the other links: the
+images of `y` under the stabiliser give as many classes of the same weight, up to a finite number. -/
+theorem finite_stabilisers_of_finite_total {Γ S ι V P κ : Type*} [Group Γ] [MulAction Γ S] [Fintype ι] [Fintype V]
+    [Fintype P] [Finite κ] {s t : ι → V} {u : κ → Γ} {l₀ : ι} {l : κ → ι} (hl : Function.Injective l)
+    (hl₀ : ∀ j, l j ≠ l₀)
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ (∀ j, i ≠ l j) ∧ s i = v ∧ t i = w) v w)
+    (hu : ∀ x : S, {g : Γ | g • x = x ∧ ∀ j, g * u j = u j * g}.Finite)
+    {A : V → S → ℝ} {B : ι → S → Γ → S → ℝ} {D : P → LinkSite Γ S s t → ℝ} {L : P → Set ι}
+    (hA0 : ∀ v x, 0 < A v x) (hB0 : ∀ i x w y, 0 < B i x w y) (hD0 : ∀ p c, 0 < D p c)
+    (hA : ∀ v (g : Γ) x, A v (g • x) = A v x)
+    (hB : ∀ i (g h : Γ) x w y, B i (g • x) (g * w * h⁻¹) (h • y) = B i x w y)
+    (hD : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), D p (g • c) = D p c)
+    (hDL : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ L p, c.link i = c'.link i) → D p c = D p c')
+    (hL : ∀ p, l₀ ∈ L p → ∀ j, l j ∉ L p)
+    {m : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) → ℝ}
+    (hm : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (Nat.card (MulAction.stabilizer (V → Γ) q.out) : ℝ)⁻¹ ≤ m q)
+    (hsum : Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+      m q * localWeight A B D q.out) :
+    Countable (MulAction.orbitRel.Quotient Γ S) ∧ ∀ x : S, Finite (MulAction.stabilizer Γ x) := by
+  classical
+  have hpos : ∀ p c, 0 < allFactors A B D p c := by
+    rintro (v | i | p) c
+    · exact hA0 v _
+    · exact hB0 i _ _ _
+    · exact hD0 p c
+  have hinv : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), allFactors A B D p (g • c) = allFactors A B D p c := by
+    rintro (v | i | p) g c
+    · exact hA v (g v) (c.site v)
+    · exact hB i (g (s i)) (g (t i)) (c.site (s i)) (c.link i) (c.site (t i))
+    · exact hD p g c
+  have hsee : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ allLinks V L p, c.link i = c'.link i) →
+      allFactors A B D p c = allFactors A B D p c' := by
+    rintro (v | i | p) c c' hs hlk
+    · exact congrArg (A v) (congrFun hs v)
+    · show B i (c.site (s i)) (c.link i) (c.site (t i)) = B i (c'.site (s i)) (c'.link i) (c'.site (t i))
+      have e : c.link i = c'.link i := hlk i (Set.mem_singleton i)
+      rw [hs, e]
+    · exact hDL p c c' hs hlk
+  have hsum' : Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+      m q * ∏ p, allFactors A B D p q.out :=
+    hsum.congr fun q => congrArg (m q * ·) (localWeight_eq_prod A B D q.out)
+  -- the stabiliser of a site value takes each group element to finitely many conjugates
+  have hconj : ∀ (x : S) (y : Γ),
+      (Set.range fun h : MulAction.stabilizer Γ x => (h : Γ) * y * (h : Γ)⁻¹).Finite := by
+    intro x y
+    obtain ⟨c, hc1, hcl, hc0, hcs⟩ : ∃ c : LinkSite Γ S s t, (∀ i, i ≠ l₀ → (∀ j, i ≠ l j) → c.link i = 1) ∧
+        (∀ j, c.link (l j) = u j) ∧ c.link l₀ = y ∧ ∀ v, c.site v = x := by
+      refine ⟨⟨Function.update (Function.extend l u 1) l₀ y, fun _ => x⟩, fun i hi hij => ?_, fun j => ?_, ?_,
+        fun _ => rfl⟩
+      · have hni : ¬∃ j, l j = i := fun ⟨j, hj⟩ => hij j hj.symm
+        show Function.update (Function.extend l u 1) l₀ y i = 1
+        rw [Function.update_of_ne hi, Function.extend_apply' _ _ _ hni, Pi.one_apply]
+      · show Function.update (Function.extend l u 1) l₀ y (l j) = u j
+        rw [Function.update_of_ne (hl₀ j), hl.extend_apply]
+      · exact Function.update_self _ _ _
+    have hconn' : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ c.link i = 1 ∧ s i = v ∧ t i = w) v w :=
+      fun v w => eqvGen_of_le (hconn v w) fun _ _ ⟨i, h1, h2, h3⟩ => ⟨i, h1, hc1 i h1 h2, h3⟩
+    have hC : {g : Γ | (∀ v, g • c.site v = c.site v) ∧ ∀ i, i ≠ l₀ → g * c.link i = c.link i * g}.Finite := by
+      refine (hu x).subset fun g hg => ⟨?_, fun j => ?_⟩
+      · have e := hg.1 (s l₀)
+        rwa [hcs] at e
+      · have e := hg.2 (l j) (hl₀ j)
+        rwa [hcl] at e
+    refine (finite_conjugates_of_finite_total hinv hsee hm hsum' hconn' hC
+      (Finset.prod_pos fun p _ => hpos p c).ne').subset ?_
+    rintro _ ⟨h, rfl⟩
+    refine ⟨h, fun v => ?_, ?_, ?_⟩
+    · rw [hcs]
+      exact MulAction.mem_stabilizer_iff.1 h.2
+    · rintro (v | i | p) hp i' hi' hne
+      · exact False.elim hp
+      · have e1 : l₀ = i := hp
+        have e2 : i' = i := hi'
+        exact absurd (e2.trans e1.symm) hne
+      · have hij : ∀ j, i' ≠ l j := by
+          intro j hj
+          rw [hj] at hi'
+          exact hL p hp j hi'
+        rw [hc1 i' hne hij, mul_one, one_mul]
+    · exact congrArg (fun z => (h : Γ) * z * (h : Γ)⁻¹) hc0
+  have hstab : ∀ x : S, Finite (MulAction.stabilizer Γ x) := by
+    intro x
+    obtain ⟨T, hT, hTH, hcov⟩ := finite_mod_centraliser (MulAction.stabilizer Γ x) u fun j => hconj x (u j)
+    have hfin : ((MulAction.stabilizer Γ x : Subgroup Γ) : Set Γ).Finite := by
+      refine (hT.biUnion fun a _ => (hu x).image fun b => a * b).subset fun h hh => ?_
+      obtain ⟨a, ha, hcomm⟩ := hcov h hh
+      have hah : a⁻¹ * h ∈ MulAction.stabilizer Γ x :=
+        (MulAction.stabilizer Γ x).mul_mem ((MulAction.stabilizer Γ x).inv_mem (hTH ha)) hh
+      exact Set.mem_biUnion ha
+        ⟨a⁻¹ * h, ⟨MulAction.mem_stabilizer_iff.1 hah, hcomm⟩, mul_inv_cancel_left a h⟩
+    exact hfin.to_subtype
+  refine ⟨?_, hstab⟩
+  -- one class of positive weight for each orbit of site values
+  obtain ⟨cl, horb, hinj⟩ : ∃ cl : MulAction.orbitRel.Quotient Γ S →
+      MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (∀ o, (cl o).out ∈ MulAction.orbit (V → Γ) (⟨fun _ => 1, fun _ => o.out⟩ : LinkSite Γ S s t)) ∧
+        Function.Injective cl := by
+    refine ⟨fun o => Quotient.mk (MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) ⟨fun _ => 1, fun _ => o.out⟩,
+      fun _ => MulAction.orbitRel_apply.1 (Quotient.mk_out (s := MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) _),
+      fun o o' h => ?_⟩
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 (Quotient.exact h))
+    have e : g (s l₀) • o'.out = o.out := congrFun (congrArg LinkSite.site hg) (s l₀)
+    have h1 : Quotient.mk (MulAction.orbitRel Γ S) o.out = Quotient.mk (MulAction.orbitRel Γ S) o'.out :=
+      Quotient.sound (MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2 ⟨_, e⟩))
+    exact (Quotient.out_eq o).symm.trans (h1.trans (Quotient.out_eq o'))
+  have hmpos : ∀ o, 0 < m (cl o) := by
+    intro o
+    have e := MulAction.stabilizerEquivStabilizerOfOrbitRel (MulAction.orbitRel_apply.2 (horb o))
+    have hmem : ∀ (g : MulAction.stabilizer (V → Γ) (⟨fun _ => 1, fun _ => o.out⟩ : LinkSite Γ S s t)) (v : V),
+        (g : V → Γ) v ∈ MulAction.stabilizer Γ o.out := fun g v =>
+      MulAction.mem_stabilizer_iff.2 (congrFun (congrArg LinkSite.site (MulAction.mem_stabilizer_iff.1 g.2)) v)
+    have hf : Finite (MulAction.stabilizer (V → Γ) (⟨fun _ => 1, fun _ => o.out⟩ : LinkSite Γ S s t)) :=
+      Finite.of_injective (fun g v => (⟨(g : V → Γ) v, hmem g v⟩ : MulAction.stabilizer Γ o.out))
+        fun _ _ h => Subtype.ext (funext fun v => congrArg Subtype.val (congrFun h v))
+    have hf' : Finite (MulAction.stabilizer (V → Γ) (cl o).out) := Finite.of_injective e e.injective
+    have h0 : 0 < Nat.card (MulAction.stabilizer (V → Γ) (cl o).out) := Nat.card_pos
+    have h1 : (0 : ℝ) < (Nat.card (MulAction.stabilizer (V → Γ) (cl o).out) : ℝ)⁻¹ := inv_pos.2 (Nat.cast_pos.2 h0)
+    exact h1.trans_le (hm (cl o))
+  have hsupp : ∀ o, cl o ∈ Function.support fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+      m q * ∏ p, allFactors A B D p q.out := fun o =>
+    (mul_pos (hmpos o) (Finset.prod_pos fun p _ => hpos p _)).ne'
+  have hcount : Countable (Function.support fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+      m q * ∏ p, allFactors A B D p q.out) := hsum'.countable_support.to_subtype
+  exact Function.Injective.countable (f := fun o => (⟨cl o, hsupp o⟩ : Function.support
+    fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) => m q * ∏ p, allFactors A B D p q.out))
+    fun _ _ h => hinj (congrArg Subtype.val h)
+
+/-- One positive summable function for all pairs of finite subgroups: let `K o` be finite subgroups of a countable
+group, for `o` in a countable set. A power of `1/2` whose exponent is the largest label of an element of the double
+coset `K o w K o'` is summable over all triples `(o, o', w)` and depends on `w` only through the double coset. -/
+private theorem exists_biinvariant_weight_family {Γ O : Type*} [Group Γ] [Countable Γ] [Countable O]
+    (K : O → Subgroup Γ) [∀ o, Finite (K o)] :
+    ∃ φ : O → O → Γ → ℝ, (∀ o o' w, 0 < φ o o' w) ∧ (Summable fun z : O × O × Γ => φ z.1 z.2.1 z.2.2) ∧
+      ∀ (o o' : O) (a : K o) (b : K o') (w : Γ), φ o o' ((a : Γ) * w * (b : Γ)) = φ o o' w := by
+  obtain ⟨⟨J, hJ⟩⟩ := (inferInstance : Countable (O × O × Γ))
+  have h0 : ∀ o o' w, (0 : ℝ) < (1 / 2 : ℝ) ^ (⨆ p : K o × K o', J (o, o', (p.1 : Γ) * w * (p.2 : Γ))) :=
+    fun _ _ _ => pow_pos (by norm_num) _
+  refine ⟨fun o o' w => (1 / 2 : ℝ) ^ (⨆ p : K o × K o', J (o, o', (p.1 : Γ) * w * (p.2 : Γ))), h0, ?_, ?_⟩
+  · refine Summable.of_nonneg_of_le (fun z => (h0 z.1 z.2.1 z.2.2).le) (fun z => ?_)
+      (summable_geometric_two.comp_injective hJ)
+    obtain ⟨o, o', w⟩ := z
+    show (1 / 2 : ℝ) ^ (⨆ p : K o × K o', J (o, o', (p.1 : Γ) * w * (p.2 : Γ))) ≤ (1 / 2 : ℝ) ^ J (o, o', w)
+    refine pow_le_pow_of_le_one (by norm_num) (by norm_num) ?_
+    have h := le_ciSup (f := fun p : K o × K o' => J (o, o', (p.1 : Γ) * w * (p.2 : Γ)))
+      (Set.finite_range _).bddAbove (1, 1)
+    have e : ((1 : K o) : Γ) * w * ((1 : K o') : Γ) = w := by
+      rw [Subgroup.coe_one, Subgroup.coe_one, one_mul, mul_one]
+    exact (congrArg (fun x => J (o, o', x)) e).symm.le.trans h
+  · intro o o' a b w
+    have hp : ∀ p : K o × K o', J (o, o', (p.1 : Γ) * ((a : Γ) * w * (b : Γ)) * (p.2 : Γ)) =
+        J (o, o', ((p.1 * a : K o) : Γ) * w * ((b * p.2 : K o') : Γ)) := by
+      intro p
+      have e : (p.1 : Γ) * ((a : Γ) * w * (b : Γ)) * (p.2 : Γ) =
+          ((p.1 * a : K o) : Γ) * w * ((b * p.2 : K o') : Γ) := by
+        simp only [Subgroup.coe_mul, mul_assoc]
+      rw [e]
+    have h : (⨆ p : K o × K o', J (o, o', (p.1 : Γ) * ((a : Γ) * w * (b : Γ)) * (p.2 : Γ))) =
+        ⨆ p : K o × K o', J (o, o', (p.1 : Γ) * w * (p.2 : Γ)) :=
+      Equiv.iSup_congr (Equiv.prodCongr (Equiv.mulRight a) (Equiv.mulLeft b)) fun p => (hp p).symm
+    exact congrArg (fun n : ℕ => (1 / 2 : ℝ) ^ n) h
+
+/-- **Finite stabilisers and countably many kinds of site values are enough.** Let a countable group `Γ` act on a set
+`S` with countably many orbits and finite stabilisers. There are a positive function `A` of the site value and a
+positive function `B` of a link and the values at its ends, both gauge invariant, such that on every finite graph and
+for every choice of further factors with values between `0` and a bound, such as plaquette factors, the weights of the
+gauge classes have a finite sum, each class counted once or with any number between `0` and `1`. -/
+theorem exists_finite_total_of_finite_stabilisers {Γ S : Type*} [Group Γ] [Countable Γ] [MulAction Γ S]
+    (hO : Countable (MulAction.orbitRel.Quotient Γ S)) (hS : ∀ x : S, Finite (MulAction.stabilizer Γ x)) :
+    ∃ (A : S → ℝ) (B : S → Γ → S → ℝ), (∀ x, 0 < A x) ∧ (∀ x w y, 0 < B x w y) ∧ (∀ (g : Γ) x, A (g • x) = A x) ∧
+      (∀ (g h : Γ) x w y, B (g • x) (g * w * h⁻¹) (h • y) = B x w y) ∧
+      ∀ (ι V P : Type*) (_ : Fintype ι) (_ : Fintype V) (_ : Fintype P) (s t : ι → V) (D : P → LinkSite Γ S s t → ℝ)
+        (m : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) → ℝ), (∀ p c, 0 ≤ D p c) →
+          (∃ M, ∀ p c, D p c ≤ M) → (∀ q, 0 ≤ m q) → (∀ q, m q ≤ 1) →
+            Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+              m q * localWeight (fun _ => A) (fun _ => B) D q.out := by
+  obtain ⟨⟨j, hj⟩⟩ := hO
+  have hO' : Countable (MulAction.orbitRel.Quotient Γ S) := ⟨⟨j, hj⟩⟩
+  have hK : ∀ o : MulAction.orbitRel.Quotient Γ S, Finite (MulAction.stabilizer Γ o.out) := fun o => hS o.out
+  obtain ⟨φ, hφ0, hφs, hφK⟩ :=
+    exists_biinvariant_weight_family fun o : MulAction.orbitRel.Quotient Γ S => MulAction.stabilizer Γ o.out
+  -- the orbit of a site value, and an element that takes the chosen point of the orbit to it
+  obtain ⟨cl, τ, hcl, hτ⟩ : ∃ (cl : S → MulAction.orbitRel.Quotient Γ S) (τ : S → Γ),
+      (∀ (g : Γ) (x : S), cl (g • x) = cl x) ∧ ∀ x : S, τ x • (cl x).out = x := by
+    have h : ∀ x : S, ∃ g : Γ, g • (Quotient.mk (MulAction.orbitRel Γ S) x).out = x := fun x =>
+      MulAction.mem_orbit_iff.1 (MulAction.mem_orbit_symm.1
+        (MulAction.orbitRel_apply.1 (Quotient.mk_out (s := MulAction.orbitRel Γ S) x)))
+    choose τ hτ using h
+    exact ⟨fun x => Quotient.mk (MulAction.orbitRel Γ S) x, τ,
+      fun g x => Quotient.sound (MulAction.orbitRel_apply.2 (MulAction.mem_orbit x g)), hτ⟩
+  have hτ' : ∀ x, (τ x)⁻¹ • x = (cl x).out := fun x => inv_smul_eq_iff.2 (hτ x).symm
+  have hst : ∀ (g : Γ) x, (τ (g • x))⁻¹ * g * τ x ∈ MulAction.stabilizer Γ (cl x).out := by
+    intro g x
+    rw [MulAction.mem_stabilizer_iff, mul_smul, mul_smul, hτ x, hτ' (g • x), hcl g x]
+  refine ⟨fun x => (1 / 2 : ℝ) ^ j (cl x), fun x w y => φ (cl x) (cl y) ((τ x)⁻¹ * w * τ y),
+    fun _ => pow_pos (by norm_num) _, fun _ _ _ => hφ0 _ _ _, fun g x => ?_, fun g h x w y => ?_, ?_⟩
+  · show (1 / 2 : ℝ) ^ j (cl (g • x)) = (1 / 2 : ℝ) ^ j (cl x)
+    rw [hcl g x]
+  · show φ (cl (g • x)) (cl (h • y)) ((τ (g • x))⁻¹ * (g * w * h⁻¹) * τ (h • y)) =
+      φ (cl x) (cl y) ((τ x)⁻¹ * w * τ y)
+    have e : (τ (g • x))⁻¹ * (g * w * h⁻¹) * τ (h • y) =
+        ((τ (g • x))⁻¹ * g * τ x) * ((τ x)⁻¹ * w * τ y) * ((τ (h • y))⁻¹ * h * τ y)⁻¹ := by
+      group
+    rw [hcl g x, hcl h y, e]
+    exact hφK (cl x) (cl y) ⟨_, hst g x⟩ ⟨_, (MulAction.stabilizer Γ (cl y).out).inv_mem (hst h y)⟩ _
+  · intro ι V P _ _ _ s t D m hD0 hDb hm0 hm1
+    obtain ⟨M, hM⟩ := hDb
+    have hV : Summable fun a : V → MulAction.orbitRel.Quotient Γ S => ∏ v, (1 / 2 : ℝ) ^ j (a v) :=
+      summable_prod_links (φ := fun (_ : V) (o : MulAction.orbitRel.Quotient Γ S) => (1 / 2 : ℝ) ^ j o)
+        (fun _ _ => (pow_pos (by norm_num) _).le) fun _ => summable_geometric_two.comp_injective hj
+    have hE : Summable fun b : ι → MulAction.orbitRel.Quotient Γ S × MulAction.orbitRel.Quotient Γ S × Γ =>
+        ∏ i, φ (b i).1 (b i).2.1 (b i).2.2 :=
+      summable_prod_links
+        (φ := fun (_ : ι) (z : MulAction.orbitRel.Quotient Γ S × MulAction.orbitRel.Quotient Γ S × Γ) =>
+          φ z.1 z.2.1 z.2.2) (fun _ _ => (hφ0 _ _ _).le) fun _ => hφs
+    have hV0 : ∀ a : V → MulAction.orbitRel.Quotient Γ S, 0 ≤ ∏ v, (1 / 2 : ℝ) ^ j (a v) := fun _ =>
+      Finset.prod_nonneg fun _ _ => (pow_pos (by norm_num) _).le
+    have hE0 : ∀ b : ι → MulAction.orbitRel.Quotient Γ S × MulAction.orbitRel.Quotient Γ S × Γ,
+        0 ≤ ∏ i, φ (b i).1 (b i).2.1 (b i).2.2 := fun _ => Finset.prod_nonneg fun _ _ => (hφ0 _ _ _).le
+    have hF := hV.mul_of_nonneg hE (fun a => hV0 a) fun b => hE0 b
+    -- the orbits and the links read in the chosen points determine the gauge class
+    have hinj : Function.Injective fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+        ((fun v => cl (q.out.site v), fun i => (cl (q.out.site (s i)), cl (q.out.site (t i)),
+          (τ (q.out.site (s i)))⁻¹ * q.out.link i * τ (q.out.site (t i)))) :
+          (V → MulAction.orbitRel.Quotient Γ S) ×
+            (ι → MulAction.orbitRel.Quotient Γ S × MulAction.orbitRel.Quotient Γ S × Γ)) := by
+      intro q q' h
+      have hsite : ∀ v, cl (q.out.site v) = cl (q'.out.site v) := fun v => congrFun (congrArg Prod.fst h) v
+      have hlink : ∀ i, (τ (q.out.site (s i)))⁻¹ * q.out.link i * τ (q.out.site (t i)) =
+          (τ (q'.out.site (s i)))⁻¹ * q'.out.link i * τ (q'.out.site (t i)) := fun i =>
+        congrArg (fun z : MulAction.orbitRel.Quotient Γ S × MulAction.orbitRel.Quotient Γ S × Γ => z.2.2)
+          (congrFun (congrArg Prod.snd h) i)
+      have hg : (fun v => τ (q'.out.site v) * (τ (q.out.site v))⁻¹) • q.out = q'.out := by
+        refine LinkSite.ext (funext fun i => ?_) (funext fun v => ?_)
+        · have e : τ (q'.out.site (s i)) * (τ (q.out.site (s i)))⁻¹ * q.out.link i *
+              (τ (q'.out.site (t i)) * (τ (q.out.site (t i)))⁻¹)⁻¹ =
+              τ (q'.out.site (s i)) * ((τ (q.out.site (s i)))⁻¹ * q.out.link i * τ (q.out.site (t i))) *
+                (τ (q'.out.site (t i)))⁻¹ := by
+            group
+          have e' : τ (q'.out.site (s i)) * ((τ (q'.out.site (s i)))⁻¹ * q'.out.link i * τ (q'.out.site (t i))) *
+              (τ (q'.out.site (t i)))⁻¹ = q'.out.link i := by
+            group
+          rw [hlink i, e'] at e
+          exact e
+        · show (τ (q'.out.site v) * (τ (q.out.site v))⁻¹) • q.out.site v = q'.out.site v
+          rw [mul_smul, hτ', hsite v, hτ]
+      have h1 : Quotient.mk (MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) q.out =
+          Quotient.mk (MulAction.orbitRel (V → Γ) (LinkSite Γ S s t)) q'.out :=
+        Quotient.sound (MulAction.orbitRel_apply.2 (MulAction.mem_orbit_symm.1 (MulAction.mem_orbit_iff.2 ⟨_, hg⟩)))
+      exact (Quotient.out_eq q).symm.trans (h1.trans (Quotient.out_eq q'))
+    have hG : Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+        (∏ v, (1 / 2 : ℝ) ^ j (cl (q.out.site v))) * (∏ i, φ (cl (q.out.site (s i))) (cl (q.out.site (t i)))
+          ((τ (q.out.site (s i)))⁻¹ * q.out.link i * τ (q.out.site (t i)))) * ∏ _p : P, M :=
+      (hF.comp_injective hinj).mul_right _
+    have h1 : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+        0 ≤ (∏ v, (1 / 2 : ℝ) ^ j (cl (q.out.site v))) * (∏ i, φ (cl (q.out.site (s i))) (cl (q.out.site (t i)))
+          ((τ (q.out.site (s i)))⁻¹ * q.out.link i * τ (q.out.site (t i)))) := fun q =>
+      mul_nonneg (hV0 fun v => cl (q.out.site v)) (Finset.prod_nonneg fun _ _ => (hφ0 _ _ _).le)
+    have h2 : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t), 0 ≤ ∏ p, D p q.out := fun _ =>
+      Finset.prod_nonneg fun p _ => hD0 p _
+    have h3 : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t), ∏ p, D p q.out ≤ ∏ _p : P, M := fun _ =>
+      Finset.prod_le_prod₀ (fun p _ => hD0 p _) fun p _ => hM p _
+    exact Summable.of_nonneg_of_le (fun q => mul_nonneg (hm0 q) (mul_nonneg (h1 q) (h2 q)))
+      (fun q => (mul_le_of_le_one_left (mul_nonneg (h1 q) (h2 q)) (hm1 q)).trans
+        (mul_le_mul_of_nonneg_left (h3 q) (h1 q))) hG
+
+/-- **When the total is finite: exactly when no site value is fixed by infinitely many transformations.** Links lie in
+a countable group `Γ`, site values in a set `S` on which `Γ` acts, on a finite graph. Given are finitely many positive,
+bounded, gauge-invariant factors `D p`, such as Wilson's plaquette factors, where `D p` sees only the links in `L p`,
+and a way of counting the gauge classes: each once, each with one over the number of transformations that fix a
+configuration of it (the lattice version of dividing by the volume of the gauge group), or anything in between. The
+graph has a link `l₀` and further links `l j`, never seen together with `l₀` by one factor, without which it is still
+connected, and only finitely many elements that fix a given site value commute with the group elements `u j`. Then
+there are positive gauge-invariant factors `A v` for the site values and `B i` for the links that make the total
+finite if and only if `S` has countably many orbits and all stabilisers are finite. -/
+theorem finite_total_iff_finite_stabilisers {Γ S ι V P κ : Type*} [Group Γ] [Countable Γ] [MulAction Γ S] [Fintype ι]
+    [Fintype V] [Fintype P] [Finite κ] {s t : ι → V} {u : κ → Γ} {l₀ : ι} {l : κ → ι} (hl : Function.Injective l)
+    (hl₀ : ∀ j, l j ≠ l₀)
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ (∀ j, i ≠ l j) ∧ s i = v ∧ t i = w) v w)
+    (hu : ∀ x : S, {g : Γ | g • x = x ∧ ∀ j, g * u j = u j * g}.Finite)
+    {D : P → LinkSite Γ S s t → ℝ} {L : P → Set ι} (hD0 : ∀ p c, 0 < D p c) (hDb : ∃ M, ∀ p c, D p c ≤ M)
+    (hD : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), D p (g • c) = D p c)
+    (hDL : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ L p, c.link i = c'.link i) → D p c = D p c')
+    (hL : ∀ p, l₀ ∈ L p → ∀ j, l j ∉ L p)
+    {m : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) → ℝ}
+    (hm : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (Nat.card (MulAction.stabilizer (V → Γ) q.out) : ℝ)⁻¹ ≤ m q) (hm1 : ∀ q, m q ≤ 1) :
+    (∃ (A : V → S → ℝ) (B : ι → S → Γ → S → ℝ), (∀ v x, 0 < A v x) ∧ (∀ i x w y, 0 < B i x w y) ∧
+      (∀ v (g : Γ) x, A v (g • x) = A v x) ∧
+      (∀ i (g h : Γ) x w y, B i (g • x) (g * w * h⁻¹) (h • y) = B i x w y) ∧
+      Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) => m q * localWeight A B D q.out) ↔
+    Countable (MulAction.orbitRel.Quotient Γ S) ∧ ∀ x : S, Finite (MulAction.stabilizer Γ x) := by
+  constructor
+  · rintro ⟨A, B, hA0, hB0, hA, hB, hsum⟩
+    exact finite_stabilisers_of_finite_total hl hl₀ hconn hu hA0 hB0 hD0 hA hB hD hDL hL hm hsum
+  · rintro ⟨hO, hS⟩
+    obtain ⟨A, B, hA0, hB0, hA, hB, h⟩ := exists_finite_total_of_finite_stabilisers hO hS
+    exact ⟨fun _ => A, fun _ => B, fun _ => hA0, fun _ => hB0, fun _ => hA, fun _ => hB,
+      h ι V P _ _ _ s t D m (fun p c => (hD0 p c).le) hDb
+        (fun q => (inv_nonneg.2 (Nat.cast_nonneg _)).trans (hm q)) hm1⟩
+
+/-- **Without a site field the total is finite only for a finite group.** In the setting of
+`finite_total_iff_finite_stabilisers`, let the site field have a single value, that is, let there be none. A positive
+gauge-invariant factor of one link is then a constant, and the total of the weights `∏ D p`, with the gauge classes
+counted once, with one over the number of transformations that fix a configuration, or anything in between, is finite
+if and only if `Γ` is finite. So an infinite group with elements `u j` that commute with only finitely many others
+together cannot be the link group of a theory with a positive local weight and a finite total, even after dividing by
+the volume of the gauge group. -/
+theorem finite_total_links_iff {Γ S ι V P κ : Type*} [Group Γ] [MulAction Γ S] [Subsingleton S] [Nonempty S]
+    [Fintype ι] [Fintype V] [Fintype P] [Finite κ] {s t : ι → V} {u : κ → Γ} {l₀ : ι} {l : κ → ι}
+    (hl : Function.Injective l) (hl₀ : ∀ j, l j ≠ l₀)
+    (hconn : ∀ v w, Relation.EqvGen (fun v w => ∃ i, i ≠ l₀ ∧ (∀ j, i ≠ l j) ∧ s i = v ∧ t i = w) v w)
+    (hu : {g : Γ | ∀ j, g * u j = u j * g}.Finite) {D : P → LinkSite Γ S s t → ℝ} {L : P → Set ι}
+    (hD0 : ∀ p c, 0 < D p c) (hD : ∀ p (g : V → Γ) (c : LinkSite Γ S s t), D p (g • c) = D p c)
+    (hDL : ∀ p (c c' : LinkSite Γ S s t), c.site = c'.site → (∀ i ∈ L p, c.link i = c'.link i) → D p c = D p c')
+    (hL : ∀ p, l₀ ∈ L p → ∀ j, l j ∉ L p)
+    {m : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) → ℝ}
+    (hm : ∀ q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t),
+      (Nat.card (MulAction.stabilizer (V → Γ) q.out) : ℝ)⁻¹ ≤ m q) :
+    (Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) => m q * ∏ p, D p q.out) ↔ Finite Γ := by
+  constructor
+  · intro hsum
+    obtain ⟨x⟩ := (inferInstance : Nonempty S)
+    have hsum' : Summable fun q : MulAction.orbitRel.Quotient (V → Γ) (LinkSite Γ S s t) =>
+        m q * localWeight (fun _ _ => 1) (fun _ _ _ _ => 1) D q.out := by
+      refine hsum.congr fun q => ?_
+      simp only [localWeight, Finset.prod_const_one, one_mul]
+    have h : Finite (MulAction.stabilizer Γ x) :=
+      (finite_stabilisers_of_finite_total (A := fun _ _ => 1) (B := fun _ _ _ _ => 1) hl hl₀ hconn
+        (fun _ => hu.subset fun _ hg => hg.2) (fun _ _ => one_pos) (fun _ _ _ _ => one_pos) hD0 (fun _ _ _ => rfl)
+        (fun _ _ _ _ _ _ => rfl) hD hDL hL hm hsum').2 x
+    exact Finite.of_injective
+      (fun g : Γ => (⟨g, MulAction.mem_stabilizer_iff.2 (Subsingleton.elim _ _)⟩ : MulAction.stabilizer Γ x))
+      fun _ _ h => congrArg Subtype.val h
+  · intro hΓ
+    have h : Finite (LinkSite Γ S s t) :=
+      Finite.of_injective (fun c : LinkSite Γ S s t => (c.link, c.site)) fun _ _ h =>
+        LinkSite.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
+    exact Summable.of_finite
+
+/-- **Finitely many elements see every transformation that is not a multiple of `1`.** Let a group `Γ` act by matrices
+over a field, through finitely many representations `ρ i` whose images span all matrices, such as the weak part and
+the colour part of `S(U(2) × U(3))`, and let only finitely many elements of a set `H` act by a multiple of `1` in all
+of them. Then there are finitely many elements `u j` of `Γ` such that only finitely many elements of `H` commute with
+all of them. So the group elements that `finite_total_iff_finite_stabilisers` asks for exist, with `H` the elements
+that fix a site value. -/
+theorem exists_finite_joint_centraliser {K Γ a : Type*} [Field K] [Group Γ] [Finite a] {n : a → Type*}
+    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] (ρ : ∀ i, Γ →* Matrix (n i) (n i) K)
+    (hspan : ∀ i, Submodule.span K (Set.range (ρ i)) = ⊤) {H : Set Γ}
+    (hH : {g ∈ H | ∀ i, ∃ z : K, ρ i g = z • (1 : Matrix (n i) (n i) K)}.Finite) :
+    ∃ (k : ℕ) (u : Fin k → Γ), Function.Injective u ∧ {g ∈ H | ∀ j, g * u j = u j * g}.Finite := by
+  have hT : ∀ i, ∃ T : Set Γ, T.Finite ∧ Submodule.span K (ρ i '' T) = ⊤ := by
+    intro i
+    obtain ⟨b, hb, hbs, hli⟩ := exists_linearIndependent K (Set.range (ρ i))
+    have hbf : Finite b := hli.setFinite.to_subtype
+    have hb' : ∀ X : b, ∃ g, ρ i g = X := fun X => hb X.2
+    choose r hr using hb'
+    refine ⟨Set.range r, Set.finite_range r, ?_⟩
+    have e : ρ i '' Set.range r = b := by
+      refine Set.Subset.antisymm ?_ fun X hX => ⟨r ⟨X, hX⟩, ⟨⟨X, hX⟩, rfl⟩, hr ⟨X, hX⟩⟩
+      rintro _ ⟨_, ⟨X, rfl⟩, rfl⟩
+      rw [hr X]
+      exact X.2
+    rw [e, hbs, hspan i]
+  choose T hTf hTs using hT
+  obtain ⟨k, u, hinj, hu⟩ := (Set.finite_iUnion hTf).fin_param
+  refine ⟨k, u, hinj, hH.subset fun g hg => ⟨hg.1, fun i => scalar_of_commute_all fun M => ?_⟩⟩
+  have hM : M ∈ Submodule.span K (ρ i '' T i) := by
+    rw [hTs i]
+    exact Submodule.mem_top
+  induction hM using Submodule.span_induction with
+  | mem X hX =>
+    obtain ⟨v, hv, rfl⟩ := hX
+    have hv' : v ∈ Set.range u := by
+      rw [hu]
+      exact Set.mem_iUnion.2 ⟨i, hv⟩
+    obtain ⟨j, rfl⟩ := hv'
+    rw [← map_mul (ρ i), ← map_mul (ρ i), hg.2 j]
+  | zero => rw [Matrix.mul_zero, Matrix.zero_mul]
+  | add X Y _ _ hX hY => rw [Matrix.mul_add, Matrix.add_mul, hX, hY]
+  | smul z X _ hX => rw [Matrix.mul_smul, Matrix.smul_mul, hX]
+
+end FiniteTotal
+
+/-! ### Exact averages and exact gauge invariance together, and what one fixed law can do
+
+Four additions to the exact averages of whole-number links: weights that are local and exactly gauge invariant, all
+links of a finite graph at once, complex densities on open sets, and a bound that every fixed law obeys. -/
+
+section LocalExactAverages
+
+open MeasureTheory
+
+/-- Two tests with the same answer choose the same number. -/
+private theorem ite_of_iff {p q : Prop} [Decidable p] [Decidable q] (h : p ↔ q) (x y : ℝ) :
+    (if p then x else y) = if q then x else y := by
+  by_cases hq : q
+  · rw [ite_eq_left hq, ite_eq_left (h.2 hq)]
+  · rw [ite_eq_right hq, ite_eq_right fun hp => hq (h.1 hp)]
+
+/-- **A law for one link with finite support, exact averages and exact invariance.** Let `Γ` be a dense subgroup of a
+compact group `G`, for instance the elements with entries in a ring of whole numbers over fixed denominators when these
+are dense, let `K` be a finite subgroup of `Γ`, and let `f j` be finitely many continuous functions on `G`. There is a
+function `φ ≥ 0` on `Γ` with finite support and sum `1`, invariant under `K` on both sides, with `∑ φ u f j u = ∫ f j`
+for all `j`. With site values in `Γ / K`, such a `φ` is the factor of one link in a local weight that is exactly gauge
+invariant, as in `exists_local_ruler_weight`. -/
+theorem exists_exact_biinvariant_weight {G J : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure]
+    [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] {Γ : Subgroup G} (hΓ : Dense (Γ : Set G)) (K : Subgroup Γ)
+    [Finite K] [Finite J] {f : J → G → ℝ} (hf : ∀ j, Continuous (f j)) :
+    ∃ φ : Γ → ℝ, (Function.support φ).Finite ∧ (∀ u, 0 ≤ φ u) ∧
+      (∀ (c d : K) (u : Γ), φ ((c : Γ) * u * (d : Γ)) = φ u) ∧ HasSum φ 1 ∧
+      ∀ j, HasSum (fun u : Γ => φ u * f j (u : G)) (∫ x, f j x ∂μ) := by
+  classical
+  let _ : Fintype K := Fintype.ofFinite K
+  let _ : Fintype J := Fintype.ofFinite J
+  -- exact averages of all translated functions `x ↦ f j (a x b)` with `a` and `b` in `K`
+  obtain ⟨e⟩ : Nonempty (J × K × K ≃ Fin (Fintype.card (J × K × K))) := ⟨Fintype.equivFin _⟩
+  have hcont : ∀ i, Continuous fun x : G =>
+      f (e.symm i).1 ((((e.symm i).2.1 : Γ) : G) * x * (((e.symm i).2.2 : Γ) : G)) := fun i =>
+    (hf _).comp ((continuous_const.mul continuous_id).mul continuous_const)
+  obtain ⟨n, d, w, -, hd, hw, hsum, havg⟩ := exists_exact_finite_average μ hΓ hcont fun i =>
+    (hcont i).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hd' : ∀ i, ∃ u : Γ, (u : G) = d i := fun i => ⟨⟨d i, hd i⟩, rfl⟩
+  choose v hv using hd'
+  have havg' : ∀ (j : J) (a b : K),
+      ∑ i, w i * f j (((a : Γ) * v i * (b : Γ) : Γ) : G) = ∫ x, f j x ∂μ := by
+    intro j a b
+    have h := havg (e (j, a, b))
+    simp only [Equiv.symm_apply_apply] at h
+    have hint : ∫ x, f j (((a : Γ) : G) * x * ((b : Γ) : G)) ∂μ = ∫ x, f j x ∂μ :=
+      (integral_mul_left_eq_self (μ := μ) (fun x => f j (x * ((b : Γ) : G))) ((a : Γ) : G)).trans
+        (integral_mul_right_eq_self (μ := μ) (f j) ((b : Γ) : G))
+    refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) (h.trans hint)
+    rw [Subgroup.coe_mul, Subgroup.coe_mul, hv]
+  -- average over `K` on both sides
+  obtain ⟨φ, hφdef⟩ : ∃ φ : Γ → ℝ, ∀ u, φ u = ((Fintype.card K : ℝ) ^ 2)⁻¹ *
+      ∑ a : K, ∑ b : K, ∑ i, if u = (a : Γ) * v i * (b : Γ) then w i else 0 := ⟨_, fun _ => rfl⟩
+  have hc : (Fintype.card K : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have hconst : ∀ I : ℝ, ((Fintype.card K : ℝ) ^ 2)⁻¹ * ∑ _a : K, ∑ _b : K, I = I := by
+    intro I
+    rw [Finset.sum_const, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, nsmul_eq_mul,
+      ← mul_assoc (Fintype.card K : ℝ) (Fintype.card K : ℝ) I, ← pow_two, inv_mul_cancel_left₀ (pow_ne_zero 2 hc)]
+  have hφ : ∀ F : Γ → ℝ, HasSum (fun u => φ u * F u) (((Fintype.card K : ℝ) ^ 2)⁻¹ *
+      ∑ a : K, ∑ b : K, ∑ i, w i * F ((a : Γ) * v i * (b : Γ))) := by
+    intro F
+    have h1 : ∀ (a b : K) (i : Fin n), HasSum
+        (fun u : Γ => (if u = (a : Γ) * v i * (b : Γ) then w i else 0) * F u) (w i * F ((a : Γ) * v i * (b : Γ))) := by
+      intro a b i
+      have h := hasSum_single (f := fun u : Γ => (if u = (a : Γ) * v i * (b : Γ) then w i else 0) * F u)
+        ((a : Γ) * v i * (b : Γ)) fun u hu => by
+          show (if u = (a : Γ) * v i * (b : Γ) then w i else 0) * F u = 0
+          rw [ite_eq_right hu, zero_mul]
+      have h' : (if (a : Γ) * v i * (b : Γ) = (a : Γ) * v i * (b : Γ) then w i else 0) *
+          F ((a : Γ) * v i * (b : Γ)) = w i * F ((a : Γ) * v i * (b : Γ)) :=
+        congrArg (· * F ((a : Γ) * v i * (b : Γ))) (ite_eq_left rfl)
+      rw [← h']
+      exact h
+    have h2 := (hasSum_sum (s := (Finset.univ : Finset K)) fun a _ =>
+      hasSum_sum (s := (Finset.univ : Finset K)) fun b _ =>
+        hasSum_sum (s := (Finset.univ : Finset (Fin n))) fun i _ => h1 a b i).mul_left
+          ((Fintype.card K : ℝ) ^ 2)⁻¹
+    have h3 : (fun u => φ u * F u) = fun u => ((Fintype.card K : ℝ) ^ 2)⁻¹ *
+        ∑ a : K, ∑ b : K, ∑ i, (if u = (a : Γ) * v i * (b : Γ) then w i else 0) * F u := by
+      funext u
+      rw [hφdef, mul_assoc]
+      simp only [Finset.sum_mul]
+    rw [h3]
+    exact h2
+  refine ⟨φ, ?_, fun u => ?_, fun c d u => ?_, ?_, fun j => ?_⟩
+  · refine (Set.finite_range fun t : K × K × Fin n => (t.1 : Γ) * v t.2.2 * (t.2.1 : Γ)).subset fun u hu => ?_
+    by_contra hnot
+    have hne : φ u ≠ 0 := hu
+    have hz : ∀ (a b : K) (i : Fin n), (if u = (a : Γ) * v i * (b : Γ) then w i else 0) = 0 := fun a b i =>
+      ite_eq_right fun h => hnot ⟨(a, b, i), h.symm⟩
+    refine hne ?_
+    rw [hφdef]
+    simp only [hz, Finset.sum_const_zero, mul_zero]
+  · rw [hφdef]
+    refine mul_nonneg (inv_nonneg.mpr (sq_nonneg _)) (Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ =>
+      Finset.sum_nonneg fun i _ => ?_)
+    split_ifs
+    · exact (hw i).le
+    · exact le_rfl
+  · rw [hφdef, hφdef]
+    refine congrArg _ ?_
+    calc ∑ a : K, ∑ b : K, ∑ i, (if (c : Γ) * u * (d : Γ) = (a : Γ) * v i * (b : Γ) then w i else 0)
+        = ∑ a : K, ∑ b : K, ∑ i,
+            (if u = ((c⁻¹ * a : K) : Γ) * v i * ((b * d⁻¹ : K) : Γ) then w i else 0) := by
+          refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun i _ =>
+            ite_of_iff ?_ _ _
+          rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_inv]
+          constructor
+          · intro h
+            calc u = (c : Γ)⁻¹ * ((c : Γ) * u * (d : Γ)) * (d : Γ)⁻¹ := by group
+              _ = (c : Γ)⁻¹ * (a : Γ) * v i * ((b : Γ) * (d : Γ)⁻¹) := by rw [h]; group
+          · intro h
+            rw [h]
+            group
+      _ = ∑ a : K, ∑ b : K, ∑ i, (if u = (a : Γ) * v i * ((b * d⁻¹ : K) : Γ) then w i else 0) :=
+          Fintype.sum_equiv (Equiv.mulLeft c⁻¹) _ _ fun _ => rfl
+      _ = ∑ a : K, ∑ b : K, ∑ i, (if u = (a : Γ) * v i * (b : Γ) then w i else 0) :=
+          Finset.sum_congr rfl fun a _ => Fintype.sum_equiv (Equiv.mulRight d⁻¹) _ _ fun _ => rfl
+  · have h := hφ fun _ => 1
+    simpa only [mul_one, hsum, hconst] using h
+  · have h := hφ fun u => f j (u : G)
+    simpa only [havg', hconst] using h
+
+/-- **The same for all links of a finite graph at once.** If a law `φ` for one link, with finite support, has the
+averages of the measure `μ` for the functions `f j`, then the product law has the averages of the product measure for
+every product of these functions over the links, and so, by linearity, for every polynomial in the entries of the links
+of bounded degree in each link: a polynomial plaquette weight times a polynomial in the links, for example. -/
+theorem exact_weight_links {G J ι : Type*} [Group G] [MeasurableSpace G] (μ : Measure G) [IsProbabilityMeasure μ]
+    [Fintype ι] {Γ : Subgroup G} {φ : Γ → ℝ} (hfin : (Function.support φ).Finite) {f : J → G → ℝ}
+    (h : ∀ j, HasSum (fun u : Γ => φ u * f j (u : G)) (∫ x, f j x ∂μ)) (s : ι → J) :
+    HasSum (fun U : ι → Γ => (∏ l, φ (U l)) * ∏ l, f (s l) (U l : G))
+      (∫ U, ∏ l, f (s l) (U l) ∂(Measure.pi fun _ : ι => μ)) := by
+  classical
+  have hzero : ∀ u ∉ hfin.toFinset, φ u = 0 := by
+    intro u hu
+    by_contra hne
+    exact hu (hfin.mem_toFinset.mpr hne)
+  have h1 : ∀ l, ∫ x, f (s l) x ∂μ = ∑ u ∈ hfin.toFinset, φ u * f (s l) (u : G) := fun l =>
+    (h (s l)).unique (hasSum_sum_of_ne_finset_zero fun u hu => by rw [hzero u hu, zero_mul])
+  have h2 : ∫ U, ∏ l, f (s l) (U l) ∂(Measure.pi fun _ : ι => μ) =
+      ∑ U ∈ Fintype.piFinset fun _ : ι => hfin.toFinset, (∏ l, φ (U l)) * ∏ l, f (s l) (U l : G) := by
+    rw [integral_fintype_prod_eq_prod fun l => f (s l), Finset.prod_congr rfl fun l _ => h1 l, Finset.prod_univ_sum]
+    exact Finset.sum_congr rfl fun U _ => Finset.prod_mul_distrib
+  rw [h2]
+  refine hasSum_sum_of_ne_finset_zero fun U hU => ?_
+  rw [Fintype.mem_piFinset, not_forall] at hU
+  obtain ⟨l, hl⟩ := hU
+  rw [Finset.prod_eq_zero (Finset.mem_univ l) (hzero _ hl), zero_mul]
+
+/-- **A fixed law freezes.** Let `p ≥ 0` be a law of total at most `1` on any set of configurations, `S ≥ 0` an energy
+and `x₀` a configuration with `S x₀ = 0` and `p x₀ > 0`. For an increasing sequence `b` of coupling parameters, the
+steps of `b` times the mean energies add up to at most `log (1 / p x₀)`. For `b k = 2 ^ k` the `k`-th term is
+`2 ^ k ⟨S⟩` at `2 ^ (k + 1)`; for a smooth law on a compact group it tends to a quarter of the number of directions in
+which `S` grows (textbook). So a law on whole-number links that is not adjusted follows such a theory for finitely many
+doublings of the parameter only. -/
+theorem fixed_law_sum_mean_le {X : Type*} {p S : X → ℝ} (hp : Summable p) (hp0 : ∀ x, 0 ≤ p x)
+    (hp1 : ∑' x, p x ≤ 1) (hS : ∀ x, 0 ≤ S x) {x₀ : X} (hx : 0 < p x₀) (hSx : S x₀ = 0) {b : ℕ → ℝ}
+    (hb : Monotone b) (hb0 : 0 ≤ b 0) (n : ℕ) :
+    ∑ k ∈ Finset.range n, (b (k + 1) - b k) * ((∑' x, p x * Real.exp (-(b (k + 1) * S x)) * S x) /
+      ∑' x, p x * Real.exp (-(b (k + 1) * S x))) ≤ Real.log (1 / p x₀) := by
+  obtain ⟨Z, hZ⟩ : ∃ Z : ℝ → ℝ, ∀ β, Z β = ∑' x, p x * Real.exp (-(β * S x)) := ⟨_, fun _ => rfl⟩
+  have hle : ∀ β, 0 ≤ β → ∀ x, p x * Real.exp (-(β * S x)) ≤ p x := fun β hβ x =>
+    mul_le_of_le_one_right (hp0 x) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg hβ (hS x))))
+  have hnn : ∀ β x, 0 ≤ p x * Real.exp (-(β * S x)) := fun β x => mul_nonneg (hp0 x) (Real.exp_pos _).le
+  have hsum : ∀ β, 0 ≤ β → Summable fun x => p x * Real.exp (-(β * S x)) := fun β hβ =>
+    Summable.of_nonneg_of_le (hnn β) (hle β hβ) hp
+  have hlow : ∀ β, 0 ≤ β → p x₀ ≤ Z β := by
+    intro β hβ
+    have h := (hsum β hβ).le_tsum x₀ fun x _ => hnn β x
+    rw [hSx, mul_zero, neg_zero, Real.exp_zero, mul_one] at h
+    rw [hZ β]
+    exact h
+  have hpos : ∀ β, 0 ≤ β → 0 < Z β := fun β hβ => hx.trans_le (hlow β hβ)
+  have hZ1 : ∀ β, 0 ≤ β → Z β ≤ 1 := by
+    intro β hβ
+    rw [hZ β]
+    exact ((hsum β hβ).tsum_le_tsum (hle β hβ) hp).trans hp1
+  -- one step
+  have hstep : ∀ a β, 0 ≤ a → a ≤ β →
+      (β - a) * ((∑' x, p x * Real.exp (-(β * S x)) * S x) / ∑' x, p x * Real.exp (-(β * S x))) ≤
+        Real.log (Z a) - Real.log (Z β) := by
+    intro a β ha hab
+    rcases hab.eq_or_lt with rfl | hlt
+    · rw [sub_self, sub_self, zero_mul]
+    have hβ : 0 < β := ha.trans_lt hlt
+    have hM : Summable fun x => p x * Real.exp (-(β * S x)) * S x := by
+      refine Summable.of_nonneg_of_le (fun x => mul_nonneg (hnn β x) (hS x)) (fun x => ?_) (hp.mul_left β⁻¹)
+      have h1 : S x * Real.exp (-(β * S x)) ≤ β⁻¹ := by
+        have h2 := Real.add_one_le_exp (β * S x)
+        rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _), inv_mul_eq_div, le_div_iff₀ hβ]
+        nlinarith
+      calc p x * Real.exp (-(β * S x)) * S x = p x * (S x * Real.exp (-(β * S x))) := by ring
+        _ ≤ p x * β⁻¹ := mul_le_mul_of_nonneg_left h1 (hp0 x)
+        _ = β⁻¹ * p x := mul_comm _ _
+    obtain ⟨m, hm⟩ : ∃ m, m = (∑' x, p x * Real.exp (-(β * S x)) * S x) / Z β := ⟨_, rfl⟩
+    rw [← hZ β, ← hm]
+    have h1 := (hsum β hβ.le).hasSum
+    have h2 := hM.hasSum
+    rw [← hZ β] at h1
+    have h3 := (h1.add ((h2.sub (h1.mul_left m)).mul_left (β - a))).mul_left (Real.exp ((β - a) * m))
+    have h4 := (hsum a ha).hasSum
+    rw [← hZ a] at h4
+    have hzero : (∑' x, p x * Real.exp (-(β * S x)) * S x) - m * Z β = 0 := by
+      rw [hm, div_mul_cancel₀ _ (hpos β hβ.le).ne', sub_self]
+    have hpt : ∀ x, Real.exp ((β - a) * m) * (p x * Real.exp (-(β * S x)) +
+        (β - a) * (p x * Real.exp (-(β * S x)) * S x - m * (p x * Real.exp (-(β * S x))))) ≤
+        p x * Real.exp (-(a * S x)) := by
+      intro x
+      have e : Real.exp (-(a * S x)) =
+          Real.exp (-(β * S x)) * Real.exp ((β - a) * m) * Real.exp ((β - a) * (S x - m)) := by
+        rw [← Real.exp_add, ← Real.exp_add]
+        congr 1
+        ring
+      have h5 := Real.add_one_le_exp ((β - a) * (S x - m))
+      have h6 : 0 ≤ p x * Real.exp (-(β * S x)) * Real.exp ((β - a) * m) :=
+        mul_nonneg (hnn β x) (Real.exp_pos _).le
+      calc Real.exp ((β - a) * m) * (p x * Real.exp (-(β * S x)) +
+            (β - a) * (p x * Real.exp (-(β * S x)) * S x - m * (p x * Real.exp (-(β * S x)))))
+          = p x * Real.exp (-(β * S x)) * Real.exp ((β - a) * m) * ((β - a) * (S x - m) + 1) := by ring
+        _ ≤ p x * Real.exp (-(β * S x)) * Real.exp ((β - a) * m) * Real.exp ((β - a) * (S x - m)) :=
+            mul_le_mul_of_nonneg_left h5 h6
+        _ = p x * Real.exp (-(a * S x)) := by rw [e]; ring
+    have key : Real.exp ((β - a) * m) * Z β ≤ Z a := by
+      have h := hasSum_le hpt h3 h4
+      rwa [hzero, mul_zero, add_zero] at h
+    have h := Real.log_le_log (mul_pos (Real.exp_pos _) (hpos β hβ.le)) key
+    rw [Real.log_mul (Real.exp_pos _).ne' (hpos β hβ.le).ne', Real.log_exp] at h
+    linarith
+  have hbn : ∀ k, 0 ≤ b k := fun k => hb0.trans (hb (Nat.zero_le k))
+  calc ∑ k ∈ Finset.range n, (b (k + 1) - b k) * ((∑' x, p x * Real.exp (-(b (k + 1) * S x)) * S x) /
+        ∑' x, p x * Real.exp (-(b (k + 1) * S x)))
+      ≤ ∑ k ∈ Finset.range n, (Real.log (Z (b k)) - Real.log (Z (b (k + 1)))) :=
+        Finset.sum_le_sum fun k _ => hstep _ _ (hbn k) (hb (Nat.le_succ k))
+    _ = Real.log (Z (b 0)) - Real.log (Z (b n)) := Finset.sum_range_sub' (fun k => Real.log (Z (b k))) n
+    _ ≤ 0 - Real.log (p x₀) :=
+        sub_le_sub (Real.log_nonpos (hpos _ (hbn 0)).le (hZ1 _ (hbn 0))) (Real.log_le_log hx (hlow _ (hbn n)))
+    _ = Real.log (1 / p x₀) := by rw [one_div, Real.log_inv, zero_sub]
+
+/-- **Integrals over an open set are exact finite sums over any dense set, also for complex densities.** Let `A` be open
+and not empty, `D` dense, `μ` a finite measure that charges every nonempty open set, and `F j` finitely many complex
+functions, continuous and integrable on `A`. Then at most `2 k + 1` points of `D` in `A`, with positive weights of sum
+`μ A`, give all `k` integrals over `A` exactly. With `F 0 = ρ` and `F (j + 1) = f j * ρ` this reproduces the averages
+`∫ f ρ / ∫ ρ` for a complex density `ρ`, for instance one that is defined only for links with small plaquettes, as in
+constructions of chiral lattice theories. Whole-number links are then no further obstacle for a finite list of
+averages. -/
+theorem exists_exact_integrals_on_open {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure] {D A : Set X} (hD : Dense D) (hA : IsOpen A)
+    (hne : A.Nonempty) {k : ℕ} {F : Fin k → X → ℂ} (hF : ∀ j, ContinuousOn (F j) A)
+    (hi : ∀ j, IntegrableOn (F j) A μ) :
+    ∃ (n : ℕ) (d : Fin n → X) (w : Fin n → ℝ), n ≤ 2 * k + 1 ∧ (∀ i, d i ∈ D ∧ d i ∈ A) ∧ (∀ i, 0 < w i) ∧
+      ∑ i, w i = μ.real A ∧ ∀ j, ∑ i, (w i : ℂ) * F j (d i) = ∫ x in A, F j x ∂μ := by
+  have hAm : MeasurableSet A := hA.measurableSet
+  have h0 : μ A ≠ 0 := hA.measure_ne_zero μ hne
+  have htop : μ A ≠ ⊤ := measure_ne_top μ A
+  have hr : 0 < μ.real A := ENNReal.toReal_pos h0 htop
+  have hinv : ((μ A)⁻¹).toReal = (μ.real A)⁻¹ := ENNReal.toReal_inv _
+  have hcomap : ∀ U : Set A, μ.comap (Subtype.val : A → X) U = μ (Subtype.val '' U) := fun U =>
+    (MeasurableEmbedding.subtype_coe hAm).comap_apply μ U
+  -- the normalised restriction of `μ` to `A`
+  obtain ⟨ν, hν⟩ : ∃ ν : Measure A, ν = (μ A)⁻¹ • μ.comap (Subtype.val : A → X) := ⟨_, rfl⟩
+  have hprob : IsProbabilityMeasure ν := ⟨by
+    rw [hν, Measure.smul_apply, hcomap, Set.image_univ, Subtype.range_coe, smul_eq_mul,
+      ENNReal.inv_mul_cancel h0 htop]⟩
+  have hopen : ν.IsOpenPosMeasure := ⟨fun U hU hUne => by
+    rw [hν, Measure.smul_apply, hcomap, smul_eq_mul]
+    exact mul_ne_zero (ENNReal.inv_ne_zero.mpr htop)
+      ((hA.isOpenMap_subtype_val U hU).measure_ne_zero μ (hUne.image _))⟩
+  have hFc : Continuous fun (x : A) (j : Fin k) => F j x :=
+    continuous_pi fun j => continuousOn_iff_continuous_restrict.mp (hF j)
+  have hFe : ∀ j, Integrable (fun x : A => F j x) ν := by
+    intro j
+    rw [hν]
+    exact ((integrableOn_iff_comap_subtypeVal hAm).mp (hi j)).smul_measure (ENNReal.inv_ne_top.mpr h0)
+  obtain ⟨n, d, w, hn, hd, hw, hsum, hcomb⟩ := exists_weights_of_mem_convexHull_image
+    (integral_mem_convexHull_image_of_dense ν (hD.preimage hA.isOpenMap_subtype_val) hFc (Integrable.of_eval hFe))
+  have hfr : Module.finrank ℝ (Fin k → ℂ) = 2 * k := by
+    rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Complex.finrank_real_complex,
+      smul_eq_mul, mul_comm]
+  rw [hfr] at hn
+  refine ⟨n, fun i => (d i : X), fun i => μ.real A * w i, hn, fun i => ⟨hd i, (d i).2⟩,
+    fun i => mul_pos hr (hw i), ?_, fun j => ?_⟩
+  · rw [← Finset.mul_sum, hsum, mul_one]
+  · have h1 : ∑ i, (w i : ℂ) * F j (d i) = ∫ x, F j (x : X) ∂ν := by
+      calc ∑ i, (w i : ℂ) * F j (d i) = (∑ i, w i • fun j' => F j' (d i : X)) j := by
+            simp only [Finset.sum_apply, Pi.smul_apply, Complex.real_smul]
+        _ = (∫ x, (fun j' => F j' (x : X)) ∂ν) j := congrFun hcomb j
+        _ = ∫ x, F j (x : X) ∂ν := eval_integral hFe j
+    have h2 : ∫ x, F j (x : X) ∂ν = ((μ.real A)⁻¹ : ℝ) • ∫ x in A, F j x ∂μ := by
+      rw [hν, integral_smul_measure, integral_subtype_comap hAm (F j), hinv]
+    calc ∑ i, ((μ.real A * w i : ℝ) : ℂ) * F j (d i) = (μ.real A : ℂ) * ∑ i, (w i : ℂ) * F j (d i) := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Complex.ofReal_mul, mul_assoc]
+      _ = ∫ x in A, F j x ∂μ := by
+          rw [h1, h2, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ hr.ne', Complex.ofReal_one,
+            one_mul]
+
+end LocalExactAverages
 
 end SMAnchor
