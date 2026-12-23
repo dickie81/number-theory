@@ -10002,7 +10002,7 @@ theorem antisymm_reach_iff (n : ℕ) :
   constructor
   · intro h
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
     have h02 : (⟨0, by omega⟩ : Fin n) ≠ ⟨2, by omega⟩ := Fin.ne_of_val_ne (by simp)
     have h03 : (⟨0, by omega⟩ : Fin n) ≠ ⟨3, by omega⟩ := Fin.ne_of_val_ne (by simp)
@@ -10071,7 +10071,7 @@ theorem tensor_reach_iff (k u : ℕ) :
   constructor
   · intro h
     by_contra hku
-    push_neg at hku
+    push Not at hku
     obtain ⟨hk, hu⟩ := hku
     have ha : (⟨0, by omega⟩ : Fin k) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
     have hb : (⟨0, by omega⟩ : Fin u) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
@@ -10090,7 +10090,7 @@ theorem tensor_reach_iff (k u : ℕ) :
       · intro M hM0 N
         obtain ⟨b, hb⟩ : ∃ b, M 0 b ≠ 0 := by
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           apply hM0
           ext i j
           obtain rfl : i = 0 := Subsingleton.elim _ _
@@ -10099,9 +10099,9 @@ theorem tensor_reach_iff (k u : ℕ) :
         ext i j
         obtain rfl : i = 0 := Subsingleton.elim _ _
         rw [Matrix.zero_mul, zero_add, Matrix.mul_apply, Finset.sum_eq_single b]
-        · rw [Matrix.transpose_apply, Matrix.of_apply, if_pos rfl, mul_div_assoc', mul_div_cancel_left₀ _ hb]
+        · rw [Matrix.transpose_apply, Matrix.of_apply, ite_eq_left rfl, mul_div_assoc', mul_div_cancel_left₀ _ hb]
         · intro l _ hl
-          rw [Matrix.transpose_apply, Matrix.of_apply, if_neg hl, mul_zero]
+          rw [Matrix.transpose_apply, Matrix.of_apply, ite_eq_right hl, mul_zero]
         · intro hb'
           exact absurd (Finset.mem_univ b) hb'
     · obtain rfl | rfl : u = 0 ∨ u = 1 := by omega
@@ -10110,7 +10110,7 @@ theorem tensor_reach_iff (k u : ℕ) :
       · intro M hM0 N
         obtain ⟨a, ha⟩ : ∃ a, M a 0 ≠ 0 := by
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           apply hM0
           ext i j
           obtain rfl : j = 0 := Subsingleton.elim _ _
@@ -10119,9 +10119,9 @@ theorem tensor_reach_iff (k u : ℕ) :
         ext i j
         obtain rfl : j = 0 := Subsingleton.elim _ _
         rw [Matrix.transpose_zero, Matrix.mul_zero, add_zero, Matrix.mul_apply, Finset.sum_eq_single a]
-        · rw [Matrix.of_apply, if_pos rfl, div_mul_cancel₀ _ ha]
+        · rw [Matrix.of_apply, ite_eq_left rfl, div_mul_cancel₀ _ ha]
         · intro l _ hl
-          rw [Matrix.of_apply, if_neg hl, zero_mul]
+          rw [Matrix.of_apply, ite_eq_right hl, zero_mul]
         · intro ha'
           exact absurd (Finset.mem_univ a) ha'
 
