@@ -505,6 +505,20 @@ The module proves:
   anomaly cancellation explains why the fields come in complete families and says nothing about how many: none of
   these anomalies, nor Witten's, limits `N` (for identical families, `SMAnchor.anomaly_families`). The statement is
   elementary and the argument textbook.
+- **A sign change and an element of order three give every shear along one light ray**
+  (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`): take the Hermitian form
+  `h(v, w) = Σ v_i w̄_{4−i}` on `ℤ[ω]⁵` in the basis `e₁, e₂, u, f₂, f₁`, which is `H ⊕ H ⊕ ⟨1⟩`, of signature
+  `(3, 2)`, and let `Γ` (`SMAnchor.eisSU`) be the matrices `A + Bω` with whole-number `A` and `B` that preserve it and
+  have determinant one. Over `ℤ[ω]` the form is diagonal: in the basis `−ωe₁ + f₁`, `−ωe₂ + f₂`, `u`, `−ω²e₁ − f₁`,
+  `−ω²e₂ − f₂` it is `diag(1, 1, 1, −1, −1)` (`SMAnchor.noShuffle_diagonal`). In that basis the sign changes
+  `s₁ = diag(1, 1, 1, −1, −1)` and `s₂ = diag(1, −1, −1, 1, 1)` and the elements `t₁ = diag(1, 1, 1, ω, ω²)` and
+  `t₂ = diag(1, ω², ω, 1, 1)` of order three lie in `Γ`, and so does every shear along `e₁`
+  (`SMAnchor.noShuffle_mem`). Such a shear fixes `e₁`, sends each `v` among `e₂, u, f₂` to `v − h(v, x)e₁` and sends
+  `f₁` to `f₁ + x − ze₁`, for `x` in the span of `e₂, u, f₂` and `z + z̄ = h(x, x)`. A subgroup of `GL₅` normalised by
+  `Γ` that contains `s₁` or `s₂`, and `t₁` or `t₂`, contains every shear along `e₁`; so a homomorphism from `Γ` that
+  kills `s₁` or `s₂`, and `t₁` or `t₂`, kills every shear along `e₁`. Nothing here bounds the image of such a
+  homomorphism: that would need the shears along the other isotropic vectors, a proof that the shears generate `Γ`, and
+  an argument about what is left, and none of that is formalised. The statement is elementary.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1227,6 +1241,13 @@ No paper here uses these results; they are formalised for their own sake.
 - **Anomalies as explicit sums.** `SMAnchor.sm_complete_families` takes each anomaly as a rational sum over the five
   kinds of field, with the Standard Model's hypercharges and the sizes of the colour and weak representations written
   in. That these sums are the anomalies is textbook and not formalised.
+- **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
+  involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
+  whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
+  determinant one with entries in `ℤ[ω]` that preserve the form; that step is not formalised. A shear is given by eight
+  whole numbers (`SMAnchor.ShearData`): the parts of the three coordinates of `x` and of `z` along `1` and `ω`, with
+  `z + z̄ = h(x, x)` written out. `SMAnchor.shear_mem_of_signs` asks only that `N` be normalised by `Γ`, inside all
+  invertible matrices over `F`.
 
 ## How it was done
 
@@ -1389,6 +1410,19 @@ No paper here uses these results; they are formalised for their own sake.
   checked by `decide` over `ZMod 3`.
 - **Complete families.** `SU(3)³` and `SU(3)²U(1)` give `n_u = n_d = n_Q`, and `SU(2)²U(1)` gives `n_L = n_Q`; then
   `U(1)³` reads `n_e − n_Q = 0`, because `1/36 − 8/9 + 1/9 − 1/4 = −1`. Each step is a `linear_combination`.
+- **Commutators that shorten shears.** The product of the shears with data `(x, z)` and `(y, w)` has data
+  `(x + y, z + w + h(y, x))`, and each element of `Γ` used here fixes `e₁`, so that conjugating a shear by it gives a
+  shear again, with data that the kernel checks. Let `k` be the unipotent element of `Γ` with `e₂ ↦ e₂`, `u ↦ u − e₂`
+  and `f₂ ↦ f₂ + ωe₂ + u`. The commutator `R` of `s₂` with a shear of `x = u`, and the conjugate of `R` by `k`, differ
+  by the shear of `x = −2e₂`; the same steps with `t₂` give `x = (−1 + ω)e₂`. From `s₁` or `t₁`, whose commutators
+  with `k` lie in `N`, further commutators with shears, conjugations by `k` and by `diag(1, ω, ω, ω, 1)`, and products
+  reach the same shears. Conjugating by `diag(1, ω, ω, ω, 1)` multiplies `x` by `ω`, and with it the two shears
+  combine into the shear of `x = e₂`; conjugations of that by `s₂`, `t₂`, `k` and `diag(1, ω, ω, ω, 1)`, and products,
+  give `x = ωe₂, u, ωu, f₂, ωf₂`, and the commutator of the shears of `x = e₂` and `x = ωf₂` has `x = 0` and
+  `z = 1 + 2ω`. These seven shears generate every shear along `e₁`, since the data `x` add and the shears with
+  `x = 0` are the powers of that last one. Every matrix identity is an identity between whole-number `5 × 5` matrices,
+  checked by `decide +kernel`; the identities for products and inverses of general shears are `ring` identities
+  entry by entry.
 
 ## What is not here
 
@@ -1400,4 +1434,6 @@ trace-anomaly coefficients; the lattice behind `SMAnchor.gauge_weight_support` a
 classes of the S-integer groups; the representation theory that reads subset sums as weights, the count of `SU(2)`
 doublets in a spinor family (`2^{m+n−3}`, even for `m + n ≥ 4`, so that Witten's anomaly cancels) and the bordism
 argument behind the cancellation of global anomalies of spinor families; the bordism groups behind the conditions modulo
-9, 16 and 24; the gauge couplings, masses and mixing angles, on which these results say nothing.
+9, 16 and 24; for a homomorphism from `SMAnchor.eisSU` that kills `s₁` or `s₂` and `t₁` or `t₂`, the shears along the
+other isotropic vectors, a proof that shears generate the group and any bound on its image; the gauge couplings, masses
+and mixing angles, on which these results say nothing.

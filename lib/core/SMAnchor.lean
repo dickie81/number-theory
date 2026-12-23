@@ -10487,4 +10487,1090 @@ theorem sm_complete_families (nQ nu nd nL ne : ℤ) :
 
 end CompleteFamilies
 
+/-! ### A sign change and an element of order three give every shear along `e₁`
+
+Let `F` be a commutative ring with an involution `star` and an element `ω` with `ω² + ω + 1 = 0` and `star ω = ω²`,
+for instance `ℂ` with `ω = e^{2πi/3}`. In the basis `e₁, e₂, u, f₂, f₁` (indices `0, …, 4`) take the Hermitian form
+`h(v, w) = Σ v_i star(w_{4−i})`, whose Gram matrix `antiDiag5` is antidiagonal; on `ℤ[ω]⁵` it is `H ⊕ H ⊕ ⟨1⟩`, of
+signature `(3, 2)` over `ℂ`. The group `Γ` (`eisSU`) consists of the matrices `A + Bω` with whole-number `A` and `B`
+that preserve `h` and have determinant one; over `ℂ` it is the special unitary group of the lattice `ℤ[ω]⁵` with this
+form.
+
+Over `ℤ[ω]` the form is diagonal: `b₁ = −ωe₁ + f₁`, `b₂ = −ωe₂ + f₂`, `b₃ = u`, `b₄ = −ω²e₁ − f₁`, `b₅ = −ω²e₂ − f₂`
+is a basis of `ℤ[ω]⁵` with Gram matrix `diag(1, 1, 1, −1, −1)` (`noShuffle_diagonal`). In that basis take the sign
+changes `s₁ = diag(1, 1, 1, −1, −1)` and `s₂ = diag(1, −1, −1, 1, 1)` and the elements `t₁ = diag(1, 1, 1, ω, ω²)` and
+`t₂ = diag(1, ω², ω, 1, 1)` of order three; all four lie in `Γ` (`noShuffle_mem`).
+
+A shear along `e₁` is given by `x = (a₁ + b₁ω)e₂ + (a₂ + b₂ω)u + (a₃ + b₃ω)f₂` and `z = c + dω` with
+`z + star z = h(x, x)`: it fixes `e₁`, sends each `v` among `e₂, u, f₂` to `v − h(v, x)e₁`, and sends `f₁` to
+`f₁ + x − ze₁`. A subgroup of `GL₅(F)` normalised by `Γ` that contains `s₁` or `s₂`, and `t₁` or `t₂`, contains every
+such shear (`shear_mem_of_signs`); so a homomorphism from `Γ` that kills `s₁` or `s₂`, and `t₁` or `t₂`, kills every
+shear along `e₁` (`shear_ker_of_signs`). The proof takes commutators with explicit elements of `Γ` until it reaches the
+shears with `x` one of `e₂, ωe₂, u, ωu, f₂, ωf₂` and the shear with `x = 0` and `z = 1 + 2ω`, which generate all shears
+along `e₁`. Every matrix identity used is an identity between whole-number matrices, checked by the kernel.
+
+Nothing here bounds the image of such a homomorphism: that would need the shears along the other isotropic vectors, a
+proof that shears generate `Γ`, and an argument about what is left, and none of that is formalised. -/
+
+section NoShuffle
+
+open scoped Matrix
+
+/-- The matrix `A + Bω` over `F`, for whole-number matrices `A` and `B`. -/
+def eisMat {F : Type*} [CommRing F] (ω : F) (A B : Matrix (Fin 5) (Fin 5) ℤ) : Matrix (Fin 5) (Fin 5) F :=
+  Matrix.of fun i j => (A i j : F) + (B i j : F) * ω
+
+/-- The antidiagonal Gram matrix of `h(v, w) = Σ v_i star(w_{4−i})` in the basis `e₁, e₂, u, f₂, f₁`. -/
+def antiDiag5 : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 1; 0, 0, 0, 1, 0; 0, 0, 1, 0, 0; 0, 1, 0, 0, 0; 1, 0, 0, 0, 0]
+
+/-- Products of matrices `A + Bω`, as whole-number identities: `ω² = −1 − ω`. -/
+private theorem eisMat_mul {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {A B C D : Matrix (Fin 5) (Fin 5) ℤ} :
+    eisMat ω A B * eisMat ω C D = eisMat ω (A * C - B * D) (A * D + B * C - B * D) := by
+  ext i j
+  simp only [eisMat, Matrix.mul_apply, Matrix.of_apply, Matrix.sub_apply, Matrix.add_apply, Fin.sum_univ_five]
+  push_cast
+  linear_combination ((B i 0 : F) * D 0 j + (B i 1 : F) * D 1 j + (B i 2 : F) * D 2 j + (B i 3 : F) * D 3 j +
+    (B i 4 : F) * D 4 j) * hω
+
+/-- The conjugate transpose of `A + Bω`: `star ω = ω² = −1 − ω`. -/
+private theorem eisMat_conjTranspose {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (A B : Matrix (Fin 5) (Fin 5) ℤ) :
+    (eisMat ω A B)ᴴ = eisMat ω (Aᵀ - Bᵀ) (-Bᵀ) := by
+  ext i j
+  simp only [eisMat, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.sub_apply, Matrix.neg_apply,
+    Matrix.transpose_apply, star_add, star_mul', star_intCast, hstar]
+  push_cast
+  linear_combination (B j i : F) * hω
+
+private theorem eisMat_one {F : Type*} [CommRing F] (ω : F) : eisMat ω 1 0 = 1 := by
+  ext i j
+  simp only [eisMat, Matrix.of_apply, Matrix.zero_apply, Int.cast_zero, zero_mul, add_zero, Matrix.one_apply]
+  split_ifs <;> simp
+
+private theorem eisMat_congr {F : Type*} [CommRing F] {ω : F} {A B A' B' : Matrix (Fin 5) (Fin 5) ℤ} (hA : A = A')
+    (hB : B = B') : eisMat ω A B = eisMat ω A' B' := by
+  rw [hA, hB]
+
+private theorem eisMat_eq_one {F : Type*} [CommRing F] {ω : F} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hA : A = 1)
+    (hB : B = 0) : eisMat ω A B = 1 := by
+  rw [hA, hB]
+  exact eisMat_one ω
+
+/-- **The group `Γ`.** The invertible matrices `A + Bω` with whole-number `A` and `B` that preserve the Hermitian form
+with Gram matrix `antiDiag5` and have determinant one. Over `ℂ` with `ω = e^{2πi/3}` it is the special unitary group of
+the lattice `ℤ[ω]⁵` with the form `H ⊕ H ⊕ ⟨1⟩`, of signature `(3, 2)`. -/
+def eisSU {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (hstar : star ω = ω ^ 2) :
+    Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ where
+  carrier := {g | (∃ A B, g.val = eisMat ω A B) ∧ g.valᴴ * eisMat ω antiDiag5 0 * g.val = eisMat ω antiDiag5 0 ∧
+    g.val.det = 1}
+  mul_mem' := by
+    rintro x y ⟨⟨A, B, hx⟩, hxu, hxd⟩ ⟨⟨C, D, hy⟩, hyu, hyd⟩
+    refine ⟨⟨A * C - B * D, A * D + B * C - B * D, ?_⟩, ?_, ?_⟩
+    · show x.val * y.val = eisMat ω (A * C - B * D) (A * D + B * C - B * D)
+      rw [hx, hy, eisMat_mul hω]
+    · show (x.val * y.val)ᴴ * eisMat ω antiDiag5 0 * (x.val * y.val) = eisMat ω antiDiag5 0
+      rw [Matrix.conjTranspose_mul]
+      calc y.valᴴ * x.valᴴ * eisMat ω antiDiag5 0 * (x.val * y.val)
+          = y.valᴴ * (x.valᴴ * eisMat ω antiDiag5 0 * x.val) * y.val := by simp only [Matrix.mul_assoc]
+        _ = eisMat ω antiDiag5 0 := by rw [hxu, hyu]
+    · show (x.val * y.val).det = 1
+      rw [Matrix.det_mul, hxd, hyd, mul_one]
+  one_mem' := by
+    refine ⟨⟨1, 0, (eisMat_one ω).symm⟩, ?_, ?_⟩
+    · show (1 : Matrix (Fin 5) (Fin 5) F)ᴴ * eisMat ω antiDiag5 0 * 1 = eisMat ω antiDiag5 0
+      rw [Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+    · exact Matrix.det_one
+  inv_mem' := by
+    rintro g ⟨⟨A, B, hg⟩, hgu, hgd⟩
+    have hJJ : eisMat ω antiDiag5 0 * eisMat ω antiDiag5 0 = (1 : Matrix (Fin 5) (Fin 5) F) := by
+      rw [eisMat_mul hω]
+      exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+    have hinv : (g⁻¹).val = eisMat ω antiDiag5 0 * g.valᴴ * eisMat ω antiDiag5 0 := by
+      apply Units.inv_eq_of_mul_eq_one_left
+      calc eisMat ω antiDiag5 0 * g.valᴴ * eisMat ω antiDiag5 0 * g.val
+          = eisMat ω antiDiag5 0 * (g.valᴴ * eisMat ω antiDiag5 0 * g.val) := by simp only [Matrix.mul_assoc]
+        _ = 1 := by rw [hgu, hJJ]
+    have hu1 : g.val * (g⁻¹).val = 1 := Units.mul_inv g
+    refine ⟨?_, ?_, ?_⟩
+    · rw [hinv, hg, eisMat_conjTranspose hω hstar, eisMat_mul hω, eisMat_mul hω]
+      exact ⟨_, _, rfl⟩
+    · calc (g⁻¹).valᴴ * eisMat ω antiDiag5 0 * (g⁻¹).val
+          = (g⁻¹).valᴴ * (g.valᴴ * eisMat ω antiDiag5 0 * g.val) * (g⁻¹).val := by rw [hgu]
+        _ = (g.val * (g⁻¹).val)ᴴ * eisMat ω antiDiag5 0 * (g.val * (g⁻¹).val) := by
+          rw [Matrix.conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+        _ = eisMat ω antiDiag5 0 := by rw [hu1, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+    · have h := congrArg Matrix.det hu1
+      rw [Matrix.det_mul, hgd, one_mul, Matrix.det_one] at h
+      exact h
+
+private theorem mem_eisSU {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (g : (Matrix (Fin 5) (Fin 5) F)ˣ) :
+    g ∈ eisSU hω hstar ↔ (∃ A B, g.val = eisMat ω A B) ∧
+      g.valᴴ * eisMat ω antiDiag5 0 * g.val = eisMat ω antiDiag5 0 ∧ g.val.det = 1 :=
+  Iff.rfl
+
+/-- A unit made of two matrices `A + Bω` and `A' + B'ω` whose products are one, as whole-number identities. -/
+private def mkGL {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (A B A' B' : Matrix (Fin 5) (Fin 5) ℤ)
+    (h : (A * A' - B * B' = 1 ∧ A * B' + B * A' - B * B' = 0) ∧
+      (A' * A - B' * B = 1 ∧ A' * B + B' * A - B' * B = 0)) : (Matrix (Fin 5) (Fin 5) F)ˣ where
+  val := eisMat ω A B
+  inv := eisMat ω A' B'
+  val_inv := by
+    show eisMat ω A B * eisMat ω A' B' = 1
+    rw [eisMat_mul hω, h.1.1, h.1.2]
+    exact eisMat_one ω
+  inv_val := by
+    show eisMat ω A' B' * eisMat ω A B = 1
+    rw [eisMat_mul hω, h.2.1, h.2.2]
+    exact eisMat_one ω
+
+/-- The determinant of an upper triangular `A + Bω` is the product of its diagonal entries. -/
+private theorem det_eisMat_upper {F : Type*} [CommRing F] (ω : F) (A B : Matrix (Fin 5) (Fin 5) ℤ)
+    (x₀ y₀ x₁ y₁ x₂ y₂ x₃ y₃ x₄ y₄ : ℤ) (hA : ∀ i j : Fin 5, j < i → A i j = 0)
+    (hB : ∀ i j : Fin 5, j < i → B i j = 0)
+    (hd : A 0 0 = x₀ ∧ B 0 0 = y₀ ∧ A 1 1 = x₁ ∧ B 1 1 = y₁ ∧ A 2 2 = x₂ ∧ B 2 2 = y₂ ∧ A 3 3 = x₃ ∧ B 3 3 = y₃ ∧
+      A 4 4 = x₄ ∧ B 4 4 = y₄) :
+    (eisMat ω A B).det = ((x₀ : F) + y₀ * ω) * ((x₁ : F) + y₁ * ω) * ((x₂ : F) + y₂ * ω) * ((x₃ : F) + y₃ * ω) *
+      ((x₄ : F) + y₄ * ω) := by
+  obtain ⟨h0, g0, h1, g1, h2, g2, h3, g3, h4, g4⟩ := hd
+  rw [Matrix.det_of_isUpperTriangular (M := eisMat ω A B) (fun i j hij => by
+      simp only [eisMat, Matrix.of_apply, hA i j hij, hB i j hij, Int.cast_zero, zero_mul, add_zero]),
+    Fin.prod_univ_five]
+  simp only [eisMat, Matrix.of_apply, h0, g0, h1, g1, h2, g2, h3, g3, h4, g4]
+
+private theorem det_conj {F : Type*} [CommRing F] (P D Q : Matrix (Fin 5) (Fin 5) F) (h : P * Q = 1) :
+    (P * D * Q).det = D.det := by
+  rw [Matrix.det_mul, Matrix.det_mul, mul_right_comm, ← Matrix.det_mul, h, Matrix.det_one, one_mul]
+
+/-- The whole-number part of `s₁`. -/
+private def nsS1A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-1, 0, 0, 0, 2; 0, -1, 0, 2, 0; 0, 0, 1, 0, 0; 0, 2, 0, 1, 0; 2, 0, 0, 0, 1]
+
+/-- The `ω`-part of `s₁`. -/
+private def nsS1B : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-2, 0, 0, 0, 0; 0, -2, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 2, 0; 0, 0, 0, 0, 2]
+
+/-- The whole-number part of `s₂`. -/
+private def nsS2A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, -2, 0; 0, 0, -1, 0, 0; 0, -2, 0, -1, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of `s₂`. -/
+private def nsS2B : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 2, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, -2, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of `t₁`. -/
+private def nsT1A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-1, 0, 0, 0, 1; 0, 0, 0, 2, 0; 0, 0, 1, 0, 0; 0, 2, 0, 0, 0; 1, 0, 0, 0, 2]
+
+/-- The `ω`-part of `t₁`. -/
+private def nsT1B : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-1, 0, 0, 0, -1; 0, -2, 0, 1, 0; 0, 0, 0, 0, 0; 0, 1, 0, 1, 0; -1, 0, 0, 0, 2]
+
+/-- The whole-number part of the inverse of `t₁`. -/
+private def nsT1iA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 2; 0, -1, 0, 1, 0; 0, 0, 1, 0, 0; 0, 1, 0, 2, 0; 2, 0, 0, 0, 0]
+
+/-- The `ω`-part of the inverse of `t₁`. -/
+private def nsT1iB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-2, 0, 0, 0, 1; 0, -1, 0, -1, 0; 0, 0, 0, 0, 0; 0, -1, 0, 2, 0; 1, 0, 0, 0, 1]
+
+/-- The whole-number part of `t₂`. -/
+private def nsT2A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 0, 0, -2, 0; 0, 0, 0, 0, 0; 0, -2, 0, 0, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of `t₂`. -/
+private def nsT2B : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, 0, -1, 0; 0, 0, 1, 0, 0; 0, -1, 0, -2, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of `t₂`. -/
+private def nsT2iA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 2, 0, -1, 0; 0, 0, -1, 0, 0; 0, -1, 0, -1, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of `t₂`. -/
+private def nsT2iB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 2, 0, 1, 0; 0, 0, -1, 0, 0; 0, 1, 0, -1, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the unipotent element `k`. -/
+private def nsKA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, -1, 0, 0; 0, 0, 1, 1, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the unipotent element `k`. -/
+private def nsKB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of the unipotent element `k`. -/
+private def nsKiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 1, -1, 0; 0, 0, 1, -1, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of the unipotent element `k`. -/
+private def nsKiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of `diag(1, ω, ω, ω, 1)`. -/
+private def nsWA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of `diag(1, ω, ω, ω, 1)`. -/
+private def nsWB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of `diag(1, ω, ω, ω, 1)`. -/
+private def nsWiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, -1, 0, 0, 0; 0, 0, -1, 0, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of `diag(1, ω, ω, ω, 1)`. -/
+private def nsWiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, -1, 0, 0, 0; 0, 0, -1, 0, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the commutator `s₁ k s₁⁻¹ k⁻¹`. -/
+private def nsAA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 5, 6, -4, 0; 0, 2, 3, -2, 0; 0, 0, -2, 3, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the commutator `s₁ k s₁⁻¹ k⁻¹`. -/
+private def nsAB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 2, 4, -4, 0; 0, 0, 0, 0, 0; 0, 4, 4, -2, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of the commutator `s₁ k s₁⁻¹ k⁻¹`. -/
+private def nsAiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 5, -2, 0, 0; 0, -6, 3, 2, 0; 0, -4, 2, 3, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of the commutator `s₁ k s₁⁻¹ k⁻¹`. -/
+private def nsAiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 2, 0, 4, 0; 0, -4, 0, -4, 0; 0, -4, 0, -2, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the commutator `t₁ k t₁⁻¹ k⁻¹`. -/
+private def nsBA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 5, 5, -3, 0; 0, 1, 2, -1, 0; 0, 0, -2, 2, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the commutator `t₁ k t₁⁻¹ k⁻¹`. -/
+private def nsBB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 2, 4, -3, 0; 0, -1, -1, 1, 0; 0, 3, 2, -1, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of the commutator `t₁ k t₁⁻¹ k⁻¹`. -/
+private def nsBiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 3, -2, 0, 0; 0, -4, 3, 1, 0; 0, -3, 2, 3, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of the commutator `t₁ k t₁⁻¹ k⁻¹`. -/
+private def nsBiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, -1, 3, 0; 0, -2, 1, -4, 0; 0, -3, 1, -2, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the basis change `diagBasis`. -/
+private def nsPA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 1, 0; 0, 0, 0, 0, 1; 0, 0, 1, 0, 0; 0, 1, 0, 0, -1; 1, 0, 0, -1, 0]
+
+/-- The `ω`-part of the basis change `diagBasis`. -/
+private def nsPB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![-1, 0, 0, 1, 0; 0, -1, 0, 0, 1; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of the basis change `diagBasis`. -/
+private def nsPiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 1; 0, 1, 0, 1, 0; 0, 0, 1, 0, 0; 1, 0, 0, 0, 0; 0, 1, 0, 0, 0]
+
+/-- The `ω`-part of the inverse of the basis change `diagBasis`. -/
+private def nsPiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 1; 0, 0, 0, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 1; 0, 0, 0, 1, 0]
+
+private theorem nsP_mul_inv {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    eisMat ω nsPA nsPB * eisMat ω nsPiA nsPiB = 1 := by
+  rw [eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+/-- A matrix `P D P⁻¹`, with `P` the basis change `diagBasis`, has the determinant of `D`. -/
+private theorem det_split {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {A B DA DB : Matrix (Fin 5) (Fin 5) ℤ}
+    (h1 : A = (nsPA * DA - nsPB * DB) * nsPiA - (nsPA * DB + nsPB * DA - nsPB * DB) * nsPiB)
+    (h2 : B = (nsPA * DA - nsPB * DB) * nsPiB + (nsPA * DB + nsPB * DA - nsPB * DB) * nsPiA -
+      (nsPA * DB + nsPB * DA - nsPB * DB) * nsPiB) :
+    (eisMat ω A B).det = (eisMat ω DA DB).det := by
+  have e : eisMat ω A B = eisMat ω nsPA nsPB * eisMat ω DA DB * eisMat ω nsPiA nsPiB := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr h1 h2
+  rw [e]
+  exact det_conj _ _ _ (nsP_mul_inv hω)
+
+/-- Membership in `Γ` from the whole-number identities that say `A + Bω` preserves the form. -/
+private theorem mem_of_ids {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ}
+    (hg : g.val = eisMat ω A B)
+    (h1 : ((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * A - ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B = antiDiag5)
+    (h2 : ((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * B + ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * A -
+      ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B = 0)
+    (hd : (eisMat ω A B).det = 1) : g ∈ eisSU hω hstar := by
+  refine (mem_eisSU hω hstar g).2 ⟨⟨A, B, hg⟩, ?_, ?_⟩
+  · rw [hg, eisMat_conjTranspose hω hstar, eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr h1 h2
+  · rw [hg]
+    exact hd
+
+/-- **The data of a shear along `e₁`.** The vector `x = (a₁ + b₁ω)e₂ + (a₂ + b₂ω)u + (a₃ + b₃ω)f₂` and the number
+`z = c + dω`, with `z + star z = h(x, x)` written out in whole numbers. -/
+@[ext] structure ShearData where
+  /-- The whole-number part of the coefficient of `e₂`. -/
+  a₁ : ℤ
+  /-- The `ω`-part of the coefficient of `e₂`. -/
+  b₁ : ℤ
+  /-- The whole-number part of the coefficient of `u`. -/
+  a₂ : ℤ
+  /-- The `ω`-part of the coefficient of `u`. -/
+  b₂ : ℤ
+  /-- The whole-number part of the coefficient of `f₂`. -/
+  a₃ : ℤ
+  /-- The `ω`-part of the coefficient of `f₂`. -/
+  b₃ : ℤ
+  /-- The whole-number part of `z`. -/
+  c : ℤ
+  /-- The `ω`-part of `z`. -/
+  d : ℤ
+  valid : 2 * c - d = a₂ ^ 2 - a₂ * b₂ + b₂ ^ 2 + 2 * a₁ * a₃ - a₁ * b₃ - a₃ * b₁ + 2 * b₁ * b₃
+
+/-- The whole-number part of the shear matrix. -/
+def ShearData.intPart (p : ShearData) : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, p.b₃ - p.a₃, p.b₂ - p.a₂, p.b₁ - p.a₁, -p.c; 0, 1, 0, 0, p.a₁; 0, 0, 1, 0, p.a₂; 0, 0, 0, 1, p.a₃;
+    0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the shear matrix. -/
+def ShearData.omegaPart (p : ShearData) : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, p.b₃, p.b₂, p.b₁, -p.d; 0, 0, 0, 0, p.b₁; 0, 0, 0, 0, p.b₂; 0, 0, 0, 0, p.b₃; 0, 0, 0, 0, 0]
+
+/-- The data of the product of two shears. -/
+def ShearData.mul (p q : ShearData) : ShearData where
+  a₁ := p.a₁ + q.a₁
+  b₁ := p.b₁ + q.b₁
+  a₂ := p.a₂ + q.a₂
+  b₂ := p.b₂ + q.b₂
+  a₃ := p.a₃ + q.a₃
+  b₃ := p.b₃ + q.b₃
+  c := p.c + q.c + (q.a₁ * p.a₃ - q.a₁ * p.b₃ + q.b₁ * p.b₃ + q.a₂ * p.a₂ - q.a₂ * p.b₂ + q.b₂ * p.b₂ + q.a₃ * p.a₁ -
+    q.a₃ * p.b₁ + q.b₃ * p.b₁)
+  d := p.d + q.d + (-q.a₁ * p.b₃ + q.b₁ * p.a₃ - q.a₂ * p.b₂ + q.b₂ * p.a₂ - q.a₃ * p.b₁ + q.b₃ * p.a₁)
+  valid := by linear_combination p.valid + q.valid
+
+/-- The data of the inverse shear: `x` becomes `−x` and `z` becomes `star z`. -/
+def ShearData.neg (p : ShearData) : ShearData where
+  a₁ := -p.a₁
+  b₁ := -p.b₁
+  a₂ := -p.a₂
+  b₂ := -p.b₂
+  a₃ := -p.a₃
+  b₃ := -p.b₃
+  c := p.c - p.d
+  d := -p.d
+  valid := by linear_combination p.valid
+
+/-- The data of the identity. -/
+def ShearData.zero : ShearData := ⟨0, 0, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+/-- The coordinates `(a₁, b₁, a₂, b₂, a₃, b₃)` of `x`. -/
+def ShearData.xVec (p : ShearData) : Fin 6 → ℤ := ![p.a₁, p.b₁, p.a₂, p.b₂, p.a₃, p.b₃]
+
+private theorem zero_intPart : ShearData.zero.intPart = 1 := by decide +kernel
+
+private theorem zero_omegaPart : ShearData.zero.omegaPart = 0 := by decide +kernel
+
+/-- The whole-number identities behind products of shears and behind `S(p)ᴴ J = J S(p)⁻¹`. -/
+private theorem shear_identities (p q : ShearData) :
+    p.intPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).intPart ∧
+      p.intPart * q.omegaPart + p.omegaPart * q.intPart - p.omegaPart * q.omegaPart = (p.mul q).omegaPart ∧
+      (p.intPartᵀ - p.omegaPartᵀ) * antiDiag5 - -p.omegaPartᵀ * 0 = antiDiag5 * p.neg.intPart - 0 * p.neg.omegaPart ∧
+      (p.intPartᵀ - p.omegaPartᵀ) * 0 + -p.omegaPartᵀ * antiDiag5 - -p.omegaPartᵀ * 0 =
+        antiDiag5 * p.neg.omegaPart + 0 * p.neg.intPart - 0 * p.neg.omegaPart := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [ShearData.intPart, ShearData.omegaPart, ShearData.mul, ShearData.neg, antiDiag5, Matrix.mul_apply,
+      Fin.sum_univ_five] <;> ring
+
+private theorem shear_mul_neg (p : ShearData) : p.mul p.neg = ShearData.zero := by
+  refine ShearData.ext ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [ShearData.mul, ShearData.neg, ShearData.zero] <;>
+    first | ring1 | linear_combination p.valid
+
+private theorem shear_neg_mul (p : ShearData) : p.neg.mul p = ShearData.zero := by
+  refine ShearData.ext ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [ShearData.mul, ShearData.neg, ShearData.zero] <;>
+    first | ring1 | linear_combination p.valid
+
+private theorem shear_inv_ids (p : ShearData) :
+    (p.intPart * p.neg.intPart - p.omegaPart * p.neg.omegaPart = 1 ∧
+        p.intPart * p.neg.omegaPart + p.omegaPart * p.neg.intPart - p.omegaPart * p.neg.omegaPart = 0) ∧
+      (p.neg.intPart * p.intPart - p.neg.omegaPart * p.omegaPart = 1 ∧
+        p.neg.intPart * p.omegaPart + p.neg.omegaPart * p.intPart - p.neg.omegaPart * p.omegaPart = 0) := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  · rw [(shear_identities p p.neg).1, shear_mul_neg, zero_intPart]
+  · rw [(shear_identities p p.neg).2.1, shear_mul_neg, zero_omegaPart]
+  · rw [(shear_identities p.neg p).1, shear_neg_mul, zero_intPart]
+  · rw [(shear_identities p.neg p).2.1, shear_neg_mul, zero_omegaPart]
+
+private theorem shear_lower (p : ShearData) :
+    (∀ i j : Fin 5, j < i → p.intPart i j = 0) ∧ ∀ i j : Fin 5, j < i → p.omegaPart i j = 0 := by
+  constructor <;> intro i j hij <;> fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
+
+/-- **The shear `S(p)` along `e₁`**, as a unit: the matrix `A + Bω` with `A = p.intPart` and `B = p.omegaPart`. It
+fixes `e₁`, sends each `v` among `e₂, u, f₂` to `v − h(v, x)e₁` and sends `f₁` to `f₁ + x − ze₁`; its inverse is the
+shear of `p.neg`. -/
+def shearE {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (p : ShearData) :
+    (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω p.intPart p.omegaPart p.neg.intPart p.neg.omegaPart (shear_inv_ids p)
+
+private theorem shearE_mul {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (p q : ShearData) :
+    shearE hω p * shearE hω q = shearE hω (p.mul q) := by
+  apply Units.ext
+  show eisMat ω p.intPart p.omegaPart * eisMat ω q.intPart q.omegaPart =
+    eisMat ω (p.mul q).intPart (p.mul q).omegaPart
+  rw [eisMat_mul hω]
+  exact eisMat_congr (shear_identities p q).1 (shear_identities p q).2.1
+
+private theorem shearE_inv {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (p : ShearData) :
+    (shearE hω p)⁻¹ = shearE hω p.neg := by
+  apply Units.ext
+  rfl
+
+private theorem shearE_zero {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    shearE hω ShearData.zero = 1 := by
+  apply Units.ext
+  show eisMat ω ShearData.zero.intPart ShearData.zero.omegaPart = 1
+  rw [zero_intPart, zero_omegaPart]
+  exact eisMat_one ω
+
+private theorem mem_shearE {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (p : ShearData) : shearE hω p ∈ eisSU hω hstar := by
+  have hflip : (eisMat ω p.intPart p.omegaPart)ᴴ * eisMat ω antiDiag5 0 =
+      eisMat ω antiDiag5 0 * eisMat ω p.neg.intPart p.neg.omegaPart := by
+    rw [eisMat_conjTranspose hω hstar, eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (shear_identities p p).2.2.1 (shear_identities p p).2.2.2
+  have hinv : eisMat ω p.neg.intPart p.neg.omegaPart * eisMat ω p.intPart p.omegaPart = 1 :=
+    (shearE hω p).inv_val
+  refine (mem_eisSU hω hstar _).2 ⟨⟨p.intPart, p.omegaPart, rfl⟩, ?_, ?_⟩
+  · show (eisMat ω p.intPart p.omegaPart)ᴴ * eisMat ω antiDiag5 0 * eisMat ω p.intPart p.omegaPart =
+      eisMat ω antiDiag5 0
+    rw [hflip, Matrix.mul_assoc, hinv, Matrix.mul_one]
+  · show (eisMat ω p.intPart p.omegaPart).det = 1
+    rw [det_eisMat_upper ω p.intPart p.omegaPart 1 0 1 0 1 0 1 0 1 0 (shear_lower p).1 (shear_lower p).2
+      ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩]
+    norm_num
+
+/-- **The sign change `s₁`**, `diag(1, 1, 1, −1, −1)` in the basis `diagBasis` (`noShuffle_diagonal`). -/
+def signOne {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsS1A nsS1B nsS1A nsS1B ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- **The sign change `s₂`**, `diag(1, −1, −1, 1, 1)` in the basis `diagBasis` (`noShuffle_diagonal`). -/
+def signTwo {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsS2A nsS2B nsS2A nsS2B ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- **The element `t₁` of order three**, `diag(1, 1, 1, ω, ω²)` in the basis `diagBasis` (`noShuffle_diagonal`). -/
+def rootOne {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsT1A nsT1B nsT1iA nsT1iB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- **The element `t₂` of order three**, `diag(1, ω², ω, 1, 1)` in the basis `diagBasis` (`noShuffle_diagonal`). -/
+def rootTwo {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsT2A nsT2B nsT2iA nsT2iB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The unipotent element `k` of `Γ`: `e₂ ↦ e₂`, `u ↦ u − e₂`, `f₂ ↦ f₂ + ωe₂ + u`. -/
+private def nsKu {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsKA nsKB nsKiA nsKiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The element `diag(1, ω, ω, ω, 1)` of `Γ`. -/
+private def nsWu {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsWA nsWB nsWiA nsWiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The commutator `s₁ k s₁⁻¹ k⁻¹`. -/
+private def nsAu {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsAA nsAB nsAiA nsAiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The commutator `t₁ k t₁⁻¹ k⁻¹`. -/
+private def nsBu {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsBA nsBB nsBiA nsBiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+private theorem signOne_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (signOne hω).val = eisMat ω nsS1A nsS1B :=
+  rfl
+
+private theorem signTwo_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (signTwo hω).val = eisMat ω nsS2A nsS2B :=
+  rfl
+
+private theorem rootOne_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (rootOne hω).val = eisMat ω nsT1A nsT1B :=
+  rfl
+
+private theorem rootTwo_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (rootTwo hω).val = eisMat ω nsT2A nsT2B :=
+  rfl
+
+private theorem nsKu_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (nsKu hω).val = eisMat ω nsKA nsKB :=
+  rfl
+
+private theorem nsWu_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (nsWu hω).val = eisMat ω nsWA nsWB :=
+  rfl
+
+private theorem nsAu_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (nsAu hω).val = eisMat ω nsAA nsAB :=
+  rfl
+
+private theorem nsBu_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (nsBu hω).val = eisMat ω nsBA nsBB :=
+  rfl
+
+private theorem mem_signOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : signOne hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (signOne_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_split hω (A := nsS1A) (B := nsS1B) (DA := Matrix.diagonal ![1, 1, 1, -1, -1])
+      (DB := 0) (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0 1 0 1 0 1 0 (-1) 0 (-1) 0
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  norm_num
+
+private theorem mem_signTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : signTwo hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (signTwo_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_split hω (A := nsS2A) (B := nsS2B) (DA := Matrix.diagonal ![1, -1, -1, 1, 1])
+      (DB := 0) (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω (Matrix.diagonal ![1, -1, -1, 1, 1]) 0 1 0 (-1) 0 (-1) 0 1 0 1 0
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  norm_num
+
+private theorem mem_rootOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : rootOne hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (rootOne_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_split hω (A := nsT1A) (B := nsT1B) (DA := Matrix.diagonal ![1, 1, 1, 0, -1])
+      (DB := Matrix.diagonal ![0, 0, 0, 1, -1]) (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω (Matrix.diagonal ![1, 1, 1, 0, -1]) (Matrix.diagonal ![0, 0, 0, 1, -1]) 1 0 1 0 1 0 0 1 (-1) (-1)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  push_cast
+  linear_combination (-1 : F) * hω
+
+private theorem mem_rootTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : rootTwo hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (rootTwo_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_split hω (A := nsT2A) (B := nsT2B) (DA := Matrix.diagonal ![1, -1, 0, 1, 1])
+      (DB := Matrix.diagonal ![0, -1, 1, 0, 0]) (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω (Matrix.diagonal ![1, -1, 0, 1, 1]) (Matrix.diagonal ![0, -1, 1, 0, 0]) 1 0 (-1) (-1) 0 1 1 0 1 0
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  push_cast
+  linear_combination (-1 : F) * hω
+
+private theorem mem_nsKu {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : nsKu hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (nsKu_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_eisMat_upper ω nsKA nsKB 1 0 1 0 1 0 1 0 1 0 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)]
+  norm_num
+
+private theorem mem_nsWu {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : nsWu hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (nsWu_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_eisMat_upper ω nsWA nsWB 1 0 0 1 0 1 0 1 1 0 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)]
+  push_cast
+  linear_combination (ω - 1) * hω
+
+/-- The basis `b₁, …, b₅` of `noShuffle_diagonal`, as the columns of a matrix. -/
+def diagBasis {F : Type*} [CommRing F] (ω : F) : Matrix (Fin 5) (Fin 5) F :=
+  eisMat ω nsPA nsPB
+
+/-- **Over `ℤ[ω]` the form is diagonal, and `s₁, s₂, t₁, t₂` are diagonal in the new basis.** The columns of
+`diagBasis ω` are `b₁ = −ωe₁ + f₁`, `b₂ = −ωe₂ + f₂`, `b₃ = u`, `b₄ = −ω²e₁ − f₁` and `b₅ = −ω²e₂ − f₂`. Their Gram
+matrix is `diag(1, 1, 1, −1, −1)`; the matrix has an inverse of the form `A + Bω` with whole-number `A` and `B`, so it
+is a basis of `ℤ[ω]⁵`; and in this basis `s₁ = diag(1, 1, 1, −1, −1)`, `s₂ = diag(1, −1, −1, 1, 1)`,
+`t₁ = diag(1, 1, 1, ω, −1 − ω)` and `t₂ = diag(1, −1 − ω, ω, 1, 1)`, where `−1 − ω = ω²`. -/
+theorem noShuffle_diagonal {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) :
+    (diagBasis ω)ᴴ * eisMat ω antiDiag5 0 * diagBasis ω = eisMat ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0 ∧
+      (∃ A B : Matrix (Fin 5) (Fin 5) ℤ, diagBasis ω * eisMat ω A B = 1 ∧ eisMat ω A B * diagBasis ω = 1) ∧
+      (signOne hω).val * diagBasis ω = diagBasis ω * eisMat ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0 ∧
+      (signTwo hω).val * diagBasis ω = diagBasis ω * eisMat ω (Matrix.diagonal ![1, -1, -1, 1, 1]) 0 ∧
+      (rootOne hω).val * diagBasis ω =
+        diagBasis ω * eisMat ω (Matrix.diagonal ![1, 1, 1, 0, -1]) (Matrix.diagonal ![0, 0, 0, 1, -1]) ∧
+      (rootTwo hω).val * diagBasis ω =
+        diagBasis ω * eisMat ω (Matrix.diagonal ![1, -1, 0, 1, 1]) (Matrix.diagonal ![0, -1, 1, 0, 0]) := by
+  refine ⟨?_, ⟨nsPiA, nsPiB, nsP_mul_inv hω, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · show (eisMat ω nsPA nsPB)ᴴ * eisMat ω antiDiag5 0 * eisMat ω nsPA nsPB =
+      eisMat ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0
+    rw [eisMat_conjTranspose hω hstar, eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  · show eisMat ω nsPiA nsPiB * eisMat ω nsPA nsPB = 1
+    rw [eisMat_mul hω]
+    exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+  · show eisMat ω nsS1A nsS1B * eisMat ω nsPA nsPB =
+      eisMat ω nsPA nsPB * eisMat ω (Matrix.diagonal ![1, 1, 1, -1, -1]) 0
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  · show eisMat ω nsS2A nsS2B * eisMat ω nsPA nsPB =
+      eisMat ω nsPA nsPB * eisMat ω (Matrix.diagonal ![1, -1, -1, 1, 1]) 0
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  · show eisMat ω nsT1A nsT1B * eisMat ω nsPA nsPB =
+      eisMat ω nsPA nsPB * eisMat ω (Matrix.diagonal ![1, 1, 1, 0, -1]) (Matrix.diagonal ![0, 0, 0, 1, -1])
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  · show eisMat ω nsT2A nsT2B * eisMat ω nsPA nsPB =
+      eisMat ω nsPA nsPB * eisMat ω (Matrix.diagonal ![1, -1, 0, 1, 1]) (Matrix.diagonal ![0, -1, 1, 0, 0])
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+/-- **`s₁, s₂, t₁, t₂` and every shear along `e₁` lie in `Γ`.** Each preserves the form with Gram matrix
+`antiDiag5` and has determinant one; for `s₁, s₂, t₁, t₂` the determinant is read off in the basis `diagBasis`, and a
+shear is unipotent upper triangular. -/
+theorem noShuffle_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) :
+    signOne hω ∈ eisSU hω hstar ∧ signTwo hω ∈ eisSU hω hstar ∧ rootOne hω ∈ eisSU hω hstar ∧
+      rootTwo hω ∈ eisSU hω hstar ∧ ∀ p : ShearData, shearE hω p ∈ eisSU hω hstar :=
+  ⟨mem_signOne hω hstar, mem_signTwo hω hstar, mem_rootOne hω hstar, mem_rootTwo hω hstar, mem_shearE hω hstar⟩
+
+/-- Conjugating a shear by an element of `Γ` that fixes `e₁`, from whole-number identities. -/
+private theorem conj_shear {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (g : (Matrix (Fin 5) (Fin 5) F)ˣ) {A B : Matrix (Fin 5) (Fin 5) ℤ} (hg : g.val = eisMat ω A B)
+    (p q : ShearData) (h1 : A * p.intPart - B * p.omegaPart = q.intPart * A - q.omegaPart * B)
+    (h2 : A * p.omegaPart + B * p.intPart - B * p.omegaPart = q.intPart * B + q.omegaPart * A - q.omegaPart * B) :
+    g * shearE hω p * g⁻¹ = shearE hω q := by
+  rw [mul_inv_eq_iff_eq_mul]
+  apply Units.ext
+  show g.val * eisMat ω p.intPart p.omegaPart = eisMat ω q.intPart q.omegaPart * g.val
+  rw [hg, eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr h1 h2
+
+private theorem conj_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {hstar : star ω = ω ^ 2} {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) {g : (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hg : g ∈ eisSU hω hstar) {p q : ShearData} (hp : shearE hω p ∈ N) (h : g * shearE hω p * g⁻¹ = shearE hω q) :
+    shearE hω q ∈ N := by
+  rw [← h]
+  exact hN _ hp g hg
+
+private theorem mul_mem_sh {F : Type*} [CommRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} {p q : ShearData} (hp : shearE hω p ∈ N) (hq : shearE hω q ∈ N) :
+    shearE hω (p.mul q) ∈ N := by
+  rw [← shearE_mul]
+  exact N.mul_mem hp hq
+
+private theorem neg_mem_sh {F : Type*} [CommRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} {p : ShearData} (hp : shearE hω p ∈ N) : shearE hω p.neg ∈ N := by
+  rw [← shearE_inv]
+  exact N.inv_mem hp
+
+/-- A commutator `n g n⁻¹ g⁻¹` with `n ∈ N` and `g ∈ Γ` lies in `N`. -/
+private theorem comm_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {hstar : star ω = ω ^ 2} {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) {n g c : (Matrix (Fin 5) (Fin 5) F)ˣ} (hn : n ∈ N)
+    (hg : g ∈ eisSU hω hstar) (h : n * g * n⁻¹ * g⁻¹ = c) : c ∈ N := by
+  have m : n * (g * n⁻¹ * g⁻¹) ∈ N := N.mul_mem hn (hN _ (N.inv_mem hn) g hg)
+  rw [← mul_assoc, ← mul_assoc, h] at m
+  exact m
+
+private theorem comm_left_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {hstar : star ω = ω ^ 2} {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) {n : (Matrix (Fin 5) (Fin 5) F)ˣ} (hn : n ∈ N)
+    {p q : ShearData} (h : n * shearE hω p * n⁻¹ = shearE hω q) : shearE hω (q.mul p.neg) ∈ N :=
+  comm_mem hN hn (mem_shearE hω hstar p) (by rw [h, shearE_inv, shearE_mul])
+
+/-- The shear with `x = 0` and `z = m(1 + 2ω)`. -/
+private def thetaData (m : ℤ) : ShearData := ⟨0, 0, 0, 0, 0, 0, m, 2 * m, by ring⟩
+
+/-! The data of the shears met along the way. -/
+
+private def nsU0 : ShearData := ⟨0, 0, 1, 0, 0, 0, 0, -1, by norm_num⟩
+
+private def nsE : ShearData := ⟨1, 0, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsF0 : ShearData := ⟨0, 0, 0, 0, 1, 0, 0, 0, by norm_num⟩
+
+private def nsQ1 : ShearData := ⟨0, 0, -1, 0, 0, 0, 0, -1, by norm_num⟩
+
+private def nsQ2 : ShearData := ⟨2, 0, -2, 0, 0, 0, 2, 0, by norm_num⟩
+
+private def nsQ3 : ShearData := ⟨0, 0, 0, 1, 0, 0, 0, -1, by norm_num⟩
+
+private def nsQ4 : ShearData := ⟨1, -1, -1, 1, 0, 0, 2, 1, by norm_num⟩
+
+private def nsQa1 : ShearData := ⟨5, 2, 2, 0, 0, 4, 0, 0, by norm_num⟩
+
+private def nsQa2 : ShearData := ⟨-4, -4, -2, 0, 3, -2, 0, 0, by norm_num⟩
+
+private def nsKy1 : ShearData := ⟨-2, -2, 2, 2, 2, 2, 0, 4, by norm_num⟩
+
+private def nsKy2 : ShearData := ⟨-4, -2, 2, 2, 0, 0, 0, -4, by norm_num⟩
+
+private def nsY4 : ShearData := ⟨2, 0, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsQb1 : ShearData := ⟨5, 2, 1, -1, 0, 3, 0, 0, by norm_num⟩
+
+private def nsQb2 : ShearData := ⟨-3, -3, -1, 1, 2, -1, 0, 0, by norm_num⟩
+
+private def nsKz1 : ShearData := ⟨-1, -2, 1, 2, 1, 2, 0, 3, by norm_num⟩
+
+private def nsKz2 : ShearData := ⟨-3, -3, 1, 2, 0, 0, 0, -3, by norm_num⟩
+
+private def nsWz3 : ShearData := ⟨2, 1, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsZ4 : ShearData := ⟨-1, 1, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsW1 : ShearData := ⟨-1, -2, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsW2 : ShearData := ⟨2, 1, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsEw : ShearData := ⟨0, 1, 0, 0, 0, 0, 0, 0, by norm_num⟩
+
+private def nsSE : ShearData := ⟨1, 2, 0, 0, -2, 0, 0, 0, by norm_num⟩
+
+private def nsTE : ShearData := ⟨0, 1, 0, 0, -2, -1, 0, 0, by norm_num⟩
+
+private def nsGFw : ShearData := ⟨0, 0, 0, 0, 1, -1, -1, -2, by norm_num⟩
+
+private def nsFw : ShearData := ⟨0, 0, 0, 0, 0, 1, -2, -4, by norm_num⟩
+
+private def nsKF : ShearData := ⟨0, 1, 1, 0, 1, 0, -2, -4, by norm_num⟩
+
+private def nsUw : ShearData := ⟨0, 0, 0, 1, 0, 0, 1, 1, by norm_num⟩
+
+private def nsR1 : ShearData := nsQ1.mul nsU0.neg
+
+private def nsM2 : ShearData := nsR1.mul nsQ2.neg
+
+private def nsR3 : ShearData := nsQ3.mul nsU0.neg
+
+private def nsT : ShearData := nsR3.mul nsQ4.neg
+
+private def nsCa1 : ShearData := nsQa1.mul nsE.neg
+
+private def nsCa2 : ShearData := nsQa2.mul nsF0.neg
+
+private def nsY1 : ShearData := nsCa1.mul nsCa2
+
+private def nsY2 : ShearData := nsY1.neg.mul nsKy1
+
+private def nsY3 : ShearData := nsY2.neg.mul nsKy2
+
+private def nsCb1 : ShearData := nsQb1.mul nsE.neg
+
+private def nsCb2 : ShearData := nsQb2.mul nsF0.neg
+
+private def nsZ1 : ShearData := nsCb1.mul nsCb2
+
+private def nsZ2 : ShearData := nsZ1.neg.mul nsKz1
+
+private def nsZ3 : ShearData := nsZ2.neg.mul nsKz2
+
+private def nsD3 : ShearData := nsW2.mul nsT.neg
+
+private def nsMth : ShearData := (nsE.neg.mul nsEw.neg).mul nsEw.neg
+
+private def nsM2F : ShearData := nsMth.mul nsSE
+
+private def nsGF : ShearData := nsEw.neg.mul nsTE
+
+private def nsD3F : ShearData := nsGFw.mul nsGF.neg
+
+private def nsF : ShearData := nsD3F.mul nsM2F
+
+private def nsUU : ShearData := (nsF.neg.mul nsEw.neg).mul nsKF
+
+private theorem chain_signTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (hs : signTwo hω ∈ N) :
+    shearE hω nsM2 ∈ N := by
+  have h1 : shearE hω nsR1 ∈ N :=
+    comm_left_mem hN hs (conj_shear hω _ (signTwo_val hω) nsU0 nsQ1 (by decide +kernel) (by decide +kernel))
+  have h2 : shearE hω nsQ2 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) h1
+      (conj_shear hω _ (nsKu_val hω) nsR1 nsQ2 (by decide +kernel) (by decide +kernel))
+  exact mul_mem_sh h1 (neg_mem_sh h2)
+
+private theorem chain_rootTwo {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (ht : rootTwo hω ∈ N) :
+    shearE hω nsT ∈ N := by
+  have h1 : shearE hω nsR3 ∈ N :=
+    comm_left_mem hN ht (conj_shear hω _ (rootTwo_val hω) nsU0 nsQ3 (by decide +kernel) (by decide +kernel))
+  have h2 : shearE hω nsQ4 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) h1
+      (conj_shear hω _ (nsKu_val hω) nsR3 nsQ4 (by decide +kernel) (by decide +kernel))
+  exact mul_mem_sh h1 (neg_mem_sh h2)
+
+private theorem chain_signOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (hs : signOne hω ∈ N) :
+    shearE hω nsM2 ∈ N := by
+  have ha : nsAu hω ∈ N := comm_mem hN hs (mem_nsKu hω hstar) (by
+    rw [mul_inv_eq_iff_eq_mul, mul_inv_eq_iff_eq_mul]
+    apply Units.ext
+    show eisMat ω nsS1A nsS1B * eisMat ω nsKA nsKB =
+      eisMat ω nsAA nsAB * eisMat ω nsKA nsKB * eisMat ω nsS1A nsS1B
+    rw [eisMat_mul hω, eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel))
+  have hq1 : shearE hω nsCa1 ∈ N :=
+    comm_left_mem hN ha (conj_shear hω _ (nsAu_val hω) nsE nsQa1 (by decide +kernel) (by decide +kernel))
+  have hq2 : shearE hω nsCa2 ∈ N :=
+    comm_left_mem hN ha (conj_shear hω _ (nsAu_val hω) nsF0 nsQa2 (by decide +kernel) (by decide +kernel))
+  have hy1 : shearE hω nsY1 ∈ N := mul_mem_sh hq1 hq2
+  have hk1 : shearE hω nsKy1 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) hy1
+      (conj_shear hω _ (nsKu_val hω) nsY1 nsKy1 (by decide +kernel) (by decide +kernel))
+  have hy2 : shearE hω nsY2 ∈ N := mul_mem_sh (neg_mem_sh hy1) hk1
+  have hk2 : shearE hω nsKy2 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) hy2
+      (conj_shear hω _ (nsKu_val hω) nsY2 nsKy2 (by decide +kernel) (by decide +kernel))
+  have hy3 : shearE hω nsY3 ∈ N := mul_mem_sh (neg_mem_sh hy2) hk2
+  have hy4 : shearE hω nsY4 ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hy3
+      (conj_shear hω _ (nsWu_val hω) nsY3 nsY4 (by decide +kernel) (by decide +kernel))
+  have e : nsY4.neg = nsM2 := by ext <;> decide +kernel
+  rw [← e]
+  exact neg_mem_sh hy4
+
+private theorem chain_rootOne {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (ht : rootOne hω ∈ N) :
+    shearE hω nsT ∈ N := by
+  have hb : nsBu hω ∈ N := comm_mem hN ht (mem_nsKu hω hstar) (by
+    rw [mul_inv_eq_iff_eq_mul, mul_inv_eq_iff_eq_mul]
+    apply Units.ext
+    show eisMat ω nsT1A nsT1B * eisMat ω nsKA nsKB =
+      eisMat ω nsBA nsBB * eisMat ω nsKA nsKB * eisMat ω nsT1A nsT1B
+    rw [eisMat_mul hω, eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel))
+  have hq1 : shearE hω nsCb1 ∈ N :=
+    comm_left_mem hN hb (conj_shear hω _ (nsBu_val hω) nsE nsQb1 (by decide +kernel) (by decide +kernel))
+  have hq2 : shearE hω nsCb2 ∈ N :=
+    comm_left_mem hN hb (conj_shear hω _ (nsBu_val hω) nsF0 nsQb2 (by decide +kernel) (by decide +kernel))
+  have hz1 : shearE hω nsZ1 ∈ N := mul_mem_sh hq1 hq2
+  have hk1 : shearE hω nsKz1 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) hz1
+      (conj_shear hω _ (nsKu_val hω) nsZ1 nsKz1 (by decide +kernel) (by decide +kernel))
+  have hz2 : shearE hω nsZ2 ∈ N := mul_mem_sh (neg_mem_sh hz1) hk1
+  have hk2 : shearE hω nsKz2 ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) hz2
+      (conj_shear hω _ (nsKu_val hω) nsZ2 nsKz2 (by decide +kernel) (by decide +kernel))
+  have hz3 : shearE hω nsZ3 ∈ N := mul_mem_sh (neg_mem_sh hz2) hk2
+  have hw3 : shearE hω nsWz3 ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hz3
+      (conj_shear hω _ (nsWu_val hω) nsZ3 nsWz3 (by decide +kernel) (by decide +kernel))
+  have hz4 : shearE hω nsZ4 ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hw3
+      (conj_shear hω _ (nsWu_val hω) nsWz3 nsZ4 (by decide +kernel) (by decide +kernel))
+  have e : nsZ4 = nsT := by ext <;> decide +kernel
+  rw [← e]
+  exact hz4
+
+private theorem chain_close {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (hM : shearE hω nsM2 ∈ N)
+    (hT : shearE hω nsT ∈ N) :
+    shearE hω nsE ∈ N ∧ shearE hω nsEw ∈ N ∧ shearE hω nsUU ∈ N ∧ shearE hω nsUw ∈ N ∧ shearE hω nsF ∈ N ∧
+      shearE hω nsFw ∈ N ∧ shearE hω (thetaData 1) ∈ N := by
+  have hw1 : shearE hω nsW1 ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hT
+      (conj_shear hω _ (nsWu_val hω) nsT nsW1 (by decide +kernel) (by decide +kernel))
+  have hw2 : shearE hω nsW2 ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hw1
+      (conj_shear hω _ (nsWu_val hω) nsW1 nsW2 (by decide +kernel) (by decide +kernel))
+  have hd3 : shearE hω nsD3 ∈ N := mul_mem_sh hw2 (neg_mem_sh hT)
+  have hE : shearE hω nsE ∈ N := by
+    have e : nsD3.mul nsM2 = nsE := by ext <;> decide +kernel
+    rw [← e]
+    exact mul_mem_sh hd3 hM
+  have hEw : shearE hω nsEw ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hE
+      (conj_shear hω _ (nsWu_val hω) nsE nsEw (by decide +kernel) (by decide +kernel))
+  have hSE : shearE hω nsSE ∈ N :=
+    conj_mem hN (mem_signTwo hω hstar) hE
+      (conj_shear hω _ (signTwo_val hω) nsE nsSE (by decide +kernel) (by decide +kernel))
+  have hTE : shearE hω nsTE ∈ N :=
+    conj_mem hN (mem_rootTwo hω hstar) hE
+      (conj_shear hω _ (rootTwo_val hω) nsE nsTE (by decide +kernel) (by decide +kernel))
+  have hMth : shearE hω nsMth ∈ N := mul_mem_sh (mul_mem_sh (neg_mem_sh hE) (neg_mem_sh hEw)) (neg_mem_sh hEw)
+  have hM2F : shearE hω nsM2F ∈ N := mul_mem_sh hMth hSE
+  have hGF : shearE hω nsGF ∈ N := mul_mem_sh (neg_mem_sh hEw) hTE
+  have hGFw : shearE hω nsGFw ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hGF
+      (conj_shear hω _ (nsWu_val hω) nsGF nsGFw (by decide +kernel) (by decide +kernel))
+  have hD3F : shearE hω nsD3F ∈ N := mul_mem_sh hGFw (neg_mem_sh hGF)
+  have hF : shearE hω nsF ∈ N := mul_mem_sh hD3F hM2F
+  have hFw : shearE hω nsFw ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hF
+      (conj_shear hω _ (nsWu_val hω) nsF nsFw (by decide +kernel) (by decide +kernel))
+  have hKF : shearE hω nsKF ∈ N :=
+    conj_mem hN (mem_nsKu hω hstar) hF
+      (conj_shear hω _ (nsKu_val hω) nsF nsKF (by decide +kernel) (by decide +kernel))
+  have hU : shearE hω nsUU ∈ N := mul_mem_sh (mul_mem_sh (neg_mem_sh hF) (neg_mem_sh hEw)) hKF
+  have hUw : shearE hω nsUw ∈ N :=
+    conj_mem hN (mem_nsWu hω hstar) hU
+      (conj_shear hω _ (nsWu_val hω) nsUU nsUw (by decide +kernel) (by decide +kernel))
+  have hTh : shearE hω (thetaData 1) ∈ N := by
+    have e : ((nsE.mul nsFw).mul nsE.neg).mul nsFw.neg = thetaData 1 := by ext <;> decide +kernel
+    rw [← e]
+    exact mul_mem_sh (mul_mem_sh (mul_mem_sh hE hFw) (neg_mem_sh hE)) (neg_mem_sh hFw)
+  exact ⟨hE, hEw, hU, hUw, hF, hFw, hTh⟩
+
+private theorem thetaData_mul (m n : ℤ) : (thetaData m).mul (thetaData n) = thetaData (m + n) := by
+  ext <;> simp only [thetaData, ShearData.mul] <;> ring
+
+private theorem theta_mem {F : Type*} [CommRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (h1 : shearE hω (thetaData 1) ∈ N) (m : ℤ) :
+    shearE hω (thetaData m) ∈ N := by
+  induction m using Int.induction_on with
+  | zero =>
+    have e : thetaData 0 = ShearData.zero := by ext <;> decide +kernel
+    rw [e, shearE_zero]
+    exact N.one_mem
+  | succ n ih =>
+    rw [← thetaData_mul, ← shearE_mul]
+    exact N.mul_mem ih h1
+  | pred n ih =>
+    have e : thetaData (-(n : ℤ) - 1) = (thetaData (-(n : ℤ))).mul (thetaData 1).neg := by
+      ext <;> simp only [thetaData, ShearData.mul, ShearData.neg] <;> ring
+    show shearE hω (thetaData (-(n : ℤ) - 1)) ∈ N
+    rw [e, ← shearE_mul, ← shearE_inv]
+    exact N.mul_mem ih (N.inv_mem h1)
+
+private theorem eq_theta (r : ShearData) (h1 : r.a₁ = 0) (h2 : r.b₁ = 0) (h3 : r.a₂ = 0) (h4 : r.b₂ = 0)
+    (h5 : r.a₃ = 0) (h6 : r.b₃ = 0) : r = thetaData r.c := by
+  have hv := r.valid
+  rw [h1, h2, h3, h4, h5, h6] at hv
+  ext
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact h4
+  · exact h5
+  · exact h6
+  · rfl
+  · show r.d = 2 * r.c
+    linear_combination (-1 : ℤ) * hv
+
+/-- The vectors `x` of the shears in `N`, as a group. -/
+private def shearSet {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ) : AddSubgroup (Fin 6 → ℤ) where
+  carrier := {v | ∃ p : ShearData, p.xVec = v ∧ shearE hω p ∈ N}
+  add_mem' := by
+    rintro _ _ ⟨p, rfl, hp⟩ ⟨q, rfl, hq⟩
+    refine ⟨p.mul q, ?_, ?_⟩
+    · funext i
+      fin_cases i <;> rfl
+    · rw [← shearE_mul]
+      exact N.mul_mem hp hq
+  zero_mem' := by
+    refine ⟨ShearData.zero, ?_, ?_⟩
+    · funext i
+      fin_cases i <;> rfl
+    · rw [shearE_zero]
+      exact N.one_mem
+  neg_mem' := by
+    rintro _ ⟨p, rfl, hp⟩
+    refine ⟨p.neg, ?_, ?_⟩
+    · funext i
+      fin_cases i <;> rfl
+    · rw [← shearE_inv]
+      exact N.inv_mem hp
+
+private theorem mem_shearSet {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ) (v : Fin 6 → ℤ) :
+    v ∈ shearSet hω N ↔ ∃ p : ShearData, p.xVec = v ∧ shearE hω p ∈ N :=
+  Iff.rfl
+
+/-- **A subgroup normalised by `Γ` that contains a sign change and an element of order three contains every shear
+along `e₁`.** Let `N` be a subgroup of `GL₅(F)` with `g n g⁻¹ ∈ N` for `n ∈ N` and `g ∈ Γ` (`eisSU`) that contains `s₁`
+or `s₂` (`signOne`, `signTwo`) and `t₁` or `t₂` (`rootOne`, `rootTwo`). Then `N` contains the shear `S(p)` along `e₁`
+for every `p`. The proof takes commutators with explicit elements of `Γ` until it reaches the shears with `x` one of
+`e₂, ωe₂, u, ωu, f₂, ωf₂` and the shear with `x = 0` and `z = 1 + 2ω`, which generate all shears along `e₁`. -/
+theorem shear_mem_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N) (hs : signOne hω ∈ N ∨ signTwo hω ∈ N)
+    (ht : rootOne hω ∈ N ∨ rootTwo hω ∈ N) (p : ShearData) : shearE hω p ∈ N := by
+  have hM : shearE hω nsM2 ∈ N := by
+    rcases hs with h | h
+    · exact chain_signOne hω hstar hN h
+    · exact chain_signTwo hω hstar hN h
+  have hT : shearE hω nsT ∈ N := by
+    rcases ht with h | h
+    · exact chain_rootOne hω hstar hN h
+    · exact chain_rootTwo hω hstar hN h
+  obtain ⟨hE, hEw, hU, hUw, hF, hFw, hTh⟩ := chain_close hω hstar hN hM hT
+  have hb : ∀ i : Fin 6, Pi.single i (1 : ℤ) ∈ shearSet hω N := by
+    intro i
+    fin_cases i
+    · exact (mem_shearSet hω N _).2 ⟨nsE, by decide +kernel, hE⟩
+    · exact (mem_shearSet hω N _).2 ⟨nsEw, by decide +kernel, hEw⟩
+    · exact (mem_shearSet hω N _).2 ⟨nsUU, by decide +kernel, hU⟩
+    · exact (mem_shearSet hω N _).2 ⟨nsUw, by decide +kernel, hUw⟩
+    · exact (mem_shearSet hω N _).2 ⟨nsF, by decide +kernel, hF⟩
+    · exact (mem_shearSet hω N _).2 ⟨nsFw, by decide +kernel, hFw⟩
+  have hn : ∀ (i : Fin 6) (n : ℤ), Pi.single i n ∈ shearSet hω N := by
+    intro i n
+    induction n using Int.induction_on with
+    | zero =>
+      rw [Pi.single_zero]
+      exact (shearSet hω N).zero_mem
+    | succ n ih =>
+      rw [Pi.single_add]
+      exact (shearSet hω N).add_mem ih (hb i)
+    | pred n ih =>
+      have e : Pi.single i (-(n : ℤ) - 1) = Pi.single i (-(n : ℤ)) + -Pi.single i (1 : ℤ) := by
+        rw [← Pi.single_neg, ← Pi.single_add, sub_eq_add_neg]
+      show Pi.single i (-(n : ℤ) - 1) ∈ shearSet hω N
+      rw [e]
+      exact (shearSet hω N).add_mem ih ((shearSet hω N).neg_mem (hb i))
+  have hv : p.xVec ∈ shearSet hω N := by
+    rw [← Finset.univ_sum_single p.xVec]
+    exact AddSubgroup.sum_mem _ fun i _ => hn i (p.xVec i)
+  obtain ⟨p', hp'x, hp'⟩ := (mem_shearSet hω N _).1 hv
+  have hx : ∀ k : Fin 6, p'.xVec k = p.xVec k := fun k => congrFun hp'x k
+  have e1 : p'.a₁ = p.a₁ := hx 0
+  have e2 : p'.b₁ = p.b₁ := hx 1
+  have e3 : p'.a₂ = p.a₂ := hx 2
+  have e4 : p'.b₂ = p.b₂ := hx 3
+  have e5 : p'.a₃ = p.a₃ := hx 4
+  have e6 : p'.b₃ = p.b₃ := hx 5
+  have hr : p'.neg.mul p = thetaData (p'.neg.mul p).c :=
+    eq_theta _ (show -p'.a₁ + p.a₁ = 0 by omega) (show -p'.b₁ + p.b₁ = 0 by omega)
+      (show -p'.a₂ + p.a₂ = 0 by omega) (show -p'.b₂ + p.b₂ = 0 by omega) (show -p'.a₃ + p.a₃ = 0 by omega)
+      (show -p'.b₃ + p.b₃ = 0 by omega)
+  have hth : shearE hω (p'.neg.mul p) ∈ N := by
+    rw [hr]
+    exact theta_mem hTh _
+  have key : shearE hω p' * shearE hω (p'.neg.mul p) = shearE hω p := by
+    rw [← shearE_mul, ← shearE_inv, mul_inv_cancel_left]
+  rw [← key]
+  exact N.mul_mem hp' hth
+
+/-- **A homomorphism from `Γ` that kills a sign change and an element of order three kills every shear along `e₁`.**
+If a group homomorphism `f` from `Γ` (`eisSU`) has `f(s₁) = 1` or `f(s₂) = 1`, and `f(t₁) = 1` or `f(t₂) = 1`, then
+`f(S(p)) = 1` for every shear `S(p)` along `e₁`: apply `shear_mem_of_signs` to the image of the kernel of `f`. -/
+theorem shear_ker_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) {H : Type*} [Group H] (f : eisSU hω hstar →* H)
+    (hs : f ⟨signOne hω, (noShuffle_mem hω hstar).1⟩ = 1 ∨ f ⟨signTwo hω, (noShuffle_mem hω hstar).2.1⟩ = 1)
+    (ht : f ⟨rootOne hω, (noShuffle_mem hω hstar).2.2.1⟩ = 1 ∨
+      f ⟨rootTwo hω, (noShuffle_mem hω hstar).2.2.2.1⟩ = 1)
+    (p : ShearData) : f ⟨shearE hω p, (noShuffle_mem hω hstar).2.2.2.2 p⟩ = 1 := by
+  have hN : ∀ n ∈ f.ker.map (eisSU hω hstar).subtype, ∀ g ∈ eisSU hω hstar,
+      g * n * g⁻¹ ∈ f.ker.map (eisSU hω hstar).subtype := by
+    rintro n hn g hg
+    obtain ⟨k, hk, rfl⟩ := Subgroup.mem_map.1 hn
+    have hc : (⟨g, hg⟩ : eisSU hω hstar) * k * (⟨g, hg⟩ : eisSU hω hstar)⁻¹ ∈ f.ker :=
+      (MonoidHom.normal_ker f).conj_mem k hk ⟨g, hg⟩
+    exact Subgroup.mem_map.2 ⟨_, hc, rfl⟩
+  have hmem : ∀ g : eisSU hω hstar, f g = 1 →
+      (g : (Matrix (Fin 5) (Fin 5) F)ˣ) ∈ f.ker.map (eisSU hω hstar).subtype :=
+    fun g hg => Subgroup.mem_map.2 ⟨g, MonoidHom.mem_ker.2 hg, rfl⟩
+  have hs' : signOne hω ∈ f.ker.map (eisSU hω hstar).subtype ∨
+      signTwo hω ∈ f.ker.map (eisSU hω hstar).subtype := by
+    rcases hs with h | h
+    · exact Or.inl (hmem _ h)
+    · exact Or.inr (hmem _ h)
+  have ht' : rootOne hω ∈ f.ker.map (eisSU hω hstar).subtype ∨
+      rootTwo hω ∈ f.ker.map (eisSU hω hstar).subtype := by
+    rcases ht with h | h
+    · exact Or.inl (hmem _ h)
+    · exact Or.inr (hmem _ h)
+  obtain ⟨k, hk, hk'⟩ := Subgroup.mem_map.1 (shear_mem_of_signs hω hstar hN hs' ht' p)
+  have e : k = ⟨shearE hω p, (noShuffle_mem hω hstar).2.2.2.2 p⟩ := Subtype.ext hk'
+  rw [← e]
+  exact MonoidHom.mem_ker.1 hk
+
+end NoShuffle
+
 end SMAnchor
