@@ -103,6 +103,10 @@ answer.
   traces are used, no compactness, so this covers the rational points of indefinite unitary groups. If the matrices
   preserve a nonzero form, each site then also carries a positive definite Hermitian form that moves with the site
   field (`exists_real_ruler`): for an indefinite form, a ruler at the real place as well.
+* **A ruler hides the larger group** (`ruler_invisible`): if a group acts transitively on the site fields, its invariant
+  functions of configurations and site fields correspond one to one to the functions of the configurations alone that
+  are invariant under the stabiliser of one site field. So a law in which the site field may appear freely carries no
+  trace of the larger group; only a restriction on how it appears could.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -2648,6 +2652,31 @@ theorem exists_real_ruler {Γ S n Q : Type*} [Group Γ] [MulAction Γ S] [Fintyp
   refine ⟨t, ht, ?_⟩
   show ρ t * (ρ t)ᴴ = ρ (g : Γ) * (ρ (g : Γ))ᴴ
   rw [h1, Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hzz, one_smul]
+
+/-- **A ruler hides the larger group.** Let a group `G` act on configurations `X` and, transitively, on site fields
+`S`, and let `s₀` be a site field. Every function of the configurations alone that the stabiliser of `s₀` leaves
+unchanged is the value at `s₀` of exactly one function of configurations and site fields that `G` leaves unchanged. So
+the laws allowed by the symmetry that is left at `s₀`, and the laws allowed by the whole group together with a site
+field, are the same laws: a law that uses the site field freely says nothing about the larger group. -/
+theorem ruler_invisible {G X S Y : Type*} [Group G] [MulAction G X] [MulAction G S] [MulAction.IsPretransitive G S]
+    (s₀ : S) {f : X → Y} (hf : ∀ k ∈ MulAction.stabilizer G s₀, ∀ x, f (k • x) = f x) :
+    ∃! F : X → S → Y, (∀ (g : G) (x : X) (s : S), F (g • x) (g • s) = F x s) ∧ ∀ x, F x s₀ = f x := by
+  choose c hc using fun s : S => MulAction.exists_smul_eq G s₀ s
+  have key : ∀ (g h : G) (x : X), g • s₀ = h • s₀ → f (g⁻¹ • x) = f (h⁻¹ • x) := by
+    intro g h x hgh
+    have hk : g⁻¹ * h ∈ MulAction.stabilizer G s₀ := by
+      rw [MulAction.mem_stabilizer_iff, mul_smul, ← hgh, inv_smul_smul]
+    rw [← hf _ hk (h⁻¹ • x), smul_smul, mul_inv_cancel_right]
+  refine ⟨fun x s => f ((c s)⁻¹ • x), ⟨fun g x s => ?_, fun x => ?_⟩, fun F hF => ?_⟩
+  · show f ((c (g • s))⁻¹ • g • x) = f ((c s)⁻¹ • x)
+    have h1 : c (g • s) • s₀ = (g * c s) • s₀ := by rw [hc, mul_smul, hc]
+    rw [key _ _ _ h1, mul_inv_rev, smul_smul, inv_mul_cancel_right]
+  · show f ((c s₀)⁻¹ • x) = f x
+    have h1 : c s₀ • s₀ = (1 : G) • s₀ := by rw [hc, one_smul]
+    rw [key _ _ _ h1, inv_one, one_smul]
+  · funext x s
+    show F x s = f ((c s)⁻¹ • x)
+    rw [← hF.2, ← hF.1 (c s) ((c s)⁻¹ • x) s₀, smul_inv_smul, hc]
 
 /-! ### Hypercharge from anomalies -/
 

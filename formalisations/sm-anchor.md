@@ -156,6 +156,9 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   `0` is `0`; nothing is asked of the group's real points. If moreover `K = ℂ` and the group preserves a nonzero form,
   each point of the orbit of `s` can be given a positive definite Hermitian form so that the group carries the form at a
   point to the one at its image (`SMAnchor.exists_real_ruler`), by summing the finitely many `ρ(h) ρ(h)ᴴ`.
+- **A ruler hides the larger group** (`SMAnchor.ruler_invisible`): let `G` act on sets `X` and `S`, on `S` transitively,
+  and let `K` fix `s₀ ∈ S`. Every `K`-invariant function `f` on `X` is `x ↦ F(x, s₀)` for exactly one `G`-invariant
+  function `F` on `X × S`, namely `F(x, g s₀) = f(g⁻¹ x)`.
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -467,6 +470,13 @@ an arithmetic home and show where that home stops.
   falls off with the distance in the trees, and gauge fixing that leaves a finite group of order 12. None of this
   selects the Standard Model: the sufficiency holds for every countable group. Whether such a theory has the forces of
   the ordinary one at long distance is not addressed here.
+- **A ruler hides the larger group.** One way to look for the Standard Model's group is to start from a larger
+  whole-number group with rulers at the sites and to read the forces off from the symmetry that is left. Laws that may
+  use the ruler freely then say nothing about the larger group: every law that respects the symmetry left at a site
+  comes from exactly one law of the larger group with its ruler (`SMAnchor.ruler_invisible`). Physicists know this for
+  the electroweak group: the general action that respects only electromagnetism is equivalent to the general one in
+  which the electroweak group is nonlinearly realised (Burgess and London 1992). So such a construction can give the
+  group, but a prediction beyond it needs a principle that restricts how the ruler enters the law.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
@@ -559,6 +569,8 @@ itself. What is proved is relative, as listed.
   the Planck scale*, arXiv 2202.05367 (2022), p. 10; R. A. Wilson, *Integer versions of Yang–Mills theory*, arXiv
   2202.08263 (2022), abstract and §2.1; S. A. Hartnoll and M. Yang, *Adelic sigma models and L-functions*, arXiv
   2612.30019 (2026), §5.3, eqs. (110)–(120).
+- A ruler hides the larger group: C. P. Burgess and D. London, *Light spin-one particles imply gauge invariance*, arXiv
+  hep-ph/9203215 (1992), abstract (the same statement for the electroweak group).
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
 
