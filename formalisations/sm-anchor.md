@@ -498,6 +498,13 @@ The module proves:
   squares, so for odd `n` the two forms differ by the class of `(2, 3)`, which the theorem shows is not trivial. A
   rule stated through the Clifford algebra of "the" rational form of `h` therefore has to fix that factor `2`. The
   statement is elementary.
+- **The gauge anomalies force complete families** (`SMAnchor.sm_complete_families`): let `n_Q, n_u, n_d, n_L, n_e`
+  be the net numbers (copies minus mirror copies) of the left-handed fields `Q, u^c, d^c, L, e^c`. The anomalies
+  `SU(3)³`, `SU(3)²U(1)`, `SU(2)²U(1)` and `U(1)³` are linear in these numbers and vanish exactly when all five are
+  equal; the gravitational anomaly then vanishes, and the number of weak doublets, `3n_Q + n_L = 4N`, is even. So
+  anomaly cancellation explains why the fields come in complete families and says nothing about how many: none of
+  these anomalies, nor Witten's, limits `N` (for identical families, `SMAnchor.anomaly_families`). The statement is
+  elementary and the argument textbook.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1217,6 +1224,9 @@ No paper here uses these results; they are formalised for their own sake.
 - **The quaternion algebra through its norm form.** `SMAnchor.quat_two_three_anisotropic` is stated for integers.
   Clearing denominators to reach rational numbers, the step from a norm form with no nonzero zero to a division
   algebra, and the rule for rescaling Hasse invariants are not formalised.
+- **Anomalies as explicit sums.** `SMAnchor.sm_complete_families` takes each anomaly as a rational sum over the five
+  kinds of field, with the Standard Model's hypercharges and the sizes of the colour and weak representations written
+  in. That these sums are the anomalies is textbook and not formalised.
 
 ## How it was done
 
@@ -1377,6 +1387,8 @@ No paper here uses these results; they are formalised for their own sake.
   dividing by `3`, the equation `3x₁² − 6y₁² − z² + 2w² = 0` gives `z² + w² ≡ 0` in the same way. Each round divides
   `|x| + |y| + |z| + |w|` by `3`, so the proof is a strong induction on that sum. The two facts modulo `3` are
   checked by `decide` over `ZMod 3`.
+- **Complete families.** `SU(3)³` and `SU(3)²U(1)` give `n_u = n_d = n_Q`, and `SU(2)²U(1)` gives `n_L = n_Q`; then
+  `U(1)³` reads `n_e − n_Q = 0`, because `1/36 − 8/9 + 1/9 − 1/4 = −1`. Each step is a `linear_combination`.
 
 ## What is not here
 

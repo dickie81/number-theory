@@ -310,6 +310,10 @@ singles the group out, and the facts that limit the answer.
   rescaling a quadratic form (not formalised), it means that for a Hermitian form `h` of odd dimension over the
   lock's field the rational forms `h(x, x)` and `Tr h(x, x) = 2h(x, x)` have different Hasse invariants, so a rule
   about the Clifford algebra of "the" rational form of `h` has to say which of the two it means.
+* **The gauge anomalies force complete families** (`sm_complete_families`): for net numbers (copies minus mirror
+  copies) `n_Q, n_u, n_d, n_L, n_e` of the fields `Q, u^c, d^c, L, e^c`, the four gauge anomalies vanish exactly when
+  the five numbers are equal, and the gravitational and Witten anomalies then vanish for every common value `N`.
+  The anomalies make the family a unit; they do not count families.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -10440,5 +10444,47 @@ theorem quat_two_three_anisotropic (x y z w : ℤ) (h : x ^ 2 - 2 * y ^ 2 - 3 * 
   quat23_descent _ x y z w rfl h
 
 end QuatTwoThree
+
+/-! ### The gauge anomalies force complete families
+
+Let `n_Q, n_u, n_d, n_L, n_e` be the net numbers of the left-handed fields `Q, u^c, d^c, L, e^c` of one family (copies
+minus mirror copies). The four gauge anomalies are linear in these numbers, with the coefficients of
+`hypercharge_unique` at the Standard Model's hypercharges, and they vanish exactly when the five numbers are equal
+(`sm_complete_families`). The matter is then `N` complete families for one integer `N`; the gravitational anomaly and
+Witten's anomaly then vanish too, whatever `N` is. -/
+
+section CompleteFamilies
+
+/-- **The gauge anomalies force complete families, and only that.** For net numbers `n_Q, n_u, n_d, n_L, n_e` of the
+left-handed fields `Q, u^c, d^c, L, e^c` (copies minus mirror copies), the anomalies `SU(3)³`, `SU(3)²U(1)`,
+`SU(2)²U(1)` and `U(1)³` vanish exactly when the five numbers are equal. Then the gravitational anomaly vanishes and the
+number of weak doublets `3n_Q + n_L` is even (no Witten anomaly), for every common value `N`. So the anomalies make the
+family a unit but do not count families; for identical families see `anomaly_families`. -/
+theorem sm_complete_families (nQ nu nd nL ne : ℤ) :
+    (((2 * nQ - nu - nd : ℚ) = 0 ∧ (nQ * 2 * (1 / 6) + nu * (-2 / 3) + nd * (1 / 3) : ℚ) = 0 ∧
+        (nQ * 3 * (1 / 6) + nL * (-1 / 2) : ℚ) = 0 ∧
+        (nQ * 6 * (1 / 6) ^ 3 + nu * 3 * (-2 / 3) ^ 3 + nd * 3 * (1 / 3) ^ 3 + nL * 2 * (-1 / 2) ^ 3 + ne * 1 ^ 3 : ℚ) =
+          0) ↔
+      nu = nQ ∧ nd = nQ ∧ nL = nQ ∧ ne = nQ) ∧
+    (nu = nQ ∧ nd = nQ ∧ nL = nQ ∧ ne = nQ →
+      (nQ * 6 * (1 / 6) + nu * 3 * (-2 / 3) + nd * 3 * (1 / 3) + nL * 2 * (-1 / 2) + ne * 1 : ℚ) = 0 ∧
+        Even (3 * nQ + nL)) := by
+  constructor
+  · constructor
+    · rintro ⟨h1, h2, h3, h4⟩
+      have hu : (nu : ℚ) = nQ := by linear_combination (-1 / 3 : ℚ) * h1 - h2
+      have hd : (nd : ℚ) = nQ := by linear_combination (-2 / 3 : ℚ) * h1 + h2
+      have hL : (nL : ℚ) = nQ := by linear_combination (-2 : ℚ) * h3
+      have he : (ne : ℚ) = nQ := by
+        linear_combination h4 + (8 / 9 : ℚ) * hu - (1 / 9 : ℚ) * hd + (1 / 4 : ℚ) * hL
+      exact ⟨by exact_mod_cast hu, by exact_mod_cast hd, by exact_mod_cast hL, by exact_mod_cast he⟩
+    · rintro ⟨hu, hd, hL, he⟩
+      rw [hu, hd, hL, he]
+      exact ⟨by ring, by ring, by ring, by ring⟩
+  · rintro ⟨hu, hd, hL, he⟩
+    rw [hu, hd, hL, he]
+    exact ⟨by ring, 2 * nQ, by ring⟩
+
+end CompleteFamilies
 
 end SMAnchor
