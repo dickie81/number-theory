@@ -3450,6 +3450,17 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.rules_predict_few
 #print axioms SMAnchor.exists_short_texts
 #print axioms SMAnchor.short_rules_predict_few
+#print axioms SMAnchor.exists_exact_finite_average
+#print axioms SMAnchor.exists_exact_link_average
+#print axioms SMAnchor.exists_exact_weighted_average
+#print axioms SMAnchor.circle_denseRange_zpow_of_trace
+#print axioms SMAnchor.eisenstein_su2_dense
+#print axioms SMAnchor.eisenstein_su3_dense
+#print axioms SMAnchor.smOfFactors_surjective
+#print axioms SMAnchor.smGroup_compact_connected
+#print axioms SMAnchor.eisenstein_sm_dense
+#print axioms SMAnchor.eisenstein_sm_gauge_weight_thirteen
+#print axioms SMAnchor.sm_averages_whole_numbers
 
 /-! ### What `cglDensity` uses
 

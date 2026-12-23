@@ -25,13 +25,14 @@ singles the group out, and the facts that limit the answer.
   multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of unity, so
   trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
 * **The lock's ring with a prime inverted** (`eisenstein_two_norms_three_pow`, `eisenstein_norm_four_pow`,
-  `eisenstein_prime_witnesses`): over `ℤ[ω]` every unitary matrix is monomial with sixth roots of unity as entries,
-  so `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` is finite. Allowing `√−3` in denominators leaves `U(2)` monomial but not `U(3)`;
-  allowing `2` gives `U(2)` a matrix that is not monomial but adds no element of norm one, so `U(1)` is still the
-  lock's `μ₆`; allowing `7 = N(3 + ω)` gives `U(1)` an element of infinite order. What other primes do is a question of
-  the local theory of Hermitian forms; whether the groups that become infinite are dense in the real groups is one of
-  strong approximation. Neither is proved here. With denominators that keep `U(1)` equal to `μ₆`, the groups `U(2)`,
-  `U(3)` and `S(U(2) × U(3))` are not dense, because every determinant lies in `μ₆` (a short argument, not formalised).
+  `eisenstein_prime_witnesses`): over `ℤ[ω]` every unitary matrix is monomial with sixth roots of unity as entries, so
+  `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` is finite. Allowing `√−3` in denominators leaves `U(2)` monomial but not `U(3)`; allowing
+  `2` gives `U(2)` a matrix that is not monomial but adds no element of norm one, so `U(1)` is still the lock's `μ₆`;
+  allowing `7 = N(3 + ω)` gives `U(1)` an element of infinite order. What other primes do is a question of the local
+  theory of Hermitian forms; whether the groups that become infinite are dense in the real groups is one of strong
+  approximation. Of all this only one case is proved here: with powers of `13` as denominators the points are dense in
+  `S(U(2) × U(3))` (`eisenstein_sm_dense`). With denominators that keep `U(1)` equal to `μ₆`, the groups `U(2)`, `U(3)`
+  and `S(U(2) × U(3))` are not dense, because every determinant lies in `μ₆` (a short argument, not formalised).
 * **No quaternion group over the lock's field** (`three_sq_ne_seven_sq`, `rat_three_sq_ne_seven`,
   `eisenstein_su2_no_quaternion`, `gaussian_su2_quaternion`, `eisenstein_other_form_quaternion`, `two_sq_ne_three_sq`,
   `rat_two_sq_ne_three`, `eisenstein_su2_dicyclic`, `gaussian_su2_no_dicyclic`): an element of `SU(2)` with entries in
@@ -64,23 +65,23 @@ singles the group out, and the facts that limit the answer.
   conjugates. In a subgroup dense in a connected group with closed points such an element is central in the whole group
   (`central_of_conj_finite`, `gauge_weight_central`). The S-integer points of the Standard Model's group are not dense
   in it for `S = {2}`: the determinant of their `U(2)` part is one of the six units (`eisenstein_norm_four_pow`).
-  Density of the S-integer points of `SU(2)` and `SU(3)` in these groups would be enough (`fixed_of_dense_finite_orbit`)
-  and is not proved here. For the weak factor at `S = {2}` no density is needed: two non-commuting elements of
-  `SU(2, ℤ[ω, 1/2])` with no scalar positive power, `eisHalfA ω` and `eisHalfB ω` (`eisHalfA_mem`, `eisHalfB_mem`),
-  leave only `±1` with finitely many conjugates in any group of determinant-one 2×2 matrices over a field of
-  characteristic zero that contains them (`fc_scalar_fin_two`, `eisenstein_weak_fc_scalar`,
-  `eisenstein_weak_fc_pm_one`), so a summable gauge-invariant weight on such links sees only `±1`
-  (`eisenstein_weak_gauge_weight`). Colour goes the same way: the two matrices placed in the two corners of a 3×3 matrix
-  lie in `SU(3, ℤ[ω, 1/2])` (`blkUp_mem`, `blkDown_mem`), and a 3×3 matrix that commutes with positive powers of all
-  four is scalar (`scalar_of_commute_blocks`, `eisenstein_colour_fc_scalar`). So for `S(U(2) × U(3))` with entries in
-  `ℤ[ω, 1/2]` a summable gauge-invariant weight sees only links whose `U(2)` and `U(3)` parts are both scalar, which is
-  the centre (`eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`). Averaging over matter fields in a way that
-  gauge transformations preserve, as with an ordinary Higgs field, changes nothing (`matter_average_support`). On a
-  dense subset of a connected space with closed points and more than one point, a summable real function is
-  discontinuous at every point where it is nonzero (`summable_discontinuous_dense`), so a summable one-link weight on a
-  dense link group is not a continuous function of the link. Updates `u ↦ pu`, with `p` a holonomy, are gauge covariant
-  in any group, so deterministic dynamics are not restricted this way; an update that looks only at the link itself is
-  covariant only if it is a central translation (`single_link_update_central`).
+  Density of the S-integer points of `SU(2)` and `SU(3)` in these groups is enough (`fixed_of_dense_finite_orbit`); it
+  is proved here for sets `S` that contain `13` (`eisenstein_su2_dense`, `eisenstein_su3_dense`). For the weak factor at
+  `S = {2}` no density is needed: two non-commuting elements of `SU(2, ℤ[ω, 1/2])` with no scalar positive power,
+  `eisHalfA ω` and `eisHalfB ω` (`eisHalfA_mem`, `eisHalfB_mem`), leave only `±1` with finitely many conjugates in any
+  group of determinant-one 2×2 matrices over a field of characteristic zero that contains them (`fc_scalar_fin_two`,
+  `eisenstein_weak_fc_scalar`, `eisenstein_weak_fc_pm_one`), so a summable gauge-invariant weight on such links sees
+  only `±1` (`eisenstein_weak_gauge_weight`). Colour goes the same way: the two matrices placed in the two corners of a
+  3×3 matrix lie in `SU(3, ℤ[ω, 1/2])` (`blkUp_mem`, `blkDown_mem`), and a 3×3 matrix that commutes with positive powers
+  of all four is scalar (`scalar_of_commute_blocks`, `eisenstein_colour_fc_scalar`). So for `S(U(2) × U(3))` with
+  entries in `ℤ[ω, 1/2]` a summable gauge-invariant weight sees only links whose `U(2)` and `U(3)` parts are both
+  scalar, which is the centre (`eisenstein_sm_fc_central`, `eisenstein_sm_gauge_weight`). Averaging over matter fields
+  in a way that gauge transformations preserve, as with an ordinary Higgs field, changes nothing
+  (`matter_average_support`). On a dense subset of a connected space with closed points and more than one point, a
+  summable real function is discontinuous at every point where it is nonzero (`summable_discontinuous_dense`), so a
+  summable one-link weight on a dense link group is not a continuous function of the link. Updates `u ↦ pu`, with `p` a
+  holonomy, are gauge covariant in any group, so deterministic dynamics are not restricted this way; an update that
+  looks only at the link itself is covariant only if it is a central translation (`single_link_update_central`).
 * **Tables and site fields on whole-number links** (`table_weight_support`, `eisenstein_weak_adjoint_table`,
   `eisenstein_colour_adjoint_table`, `eisenstein_doublet_table`, `eisenstein_triplet_table`, `infinite_dist_of_compact`,
   `gauge_class_sum_diverges`, `summable_prod_links`, `exists_biinvariant_weight`, `exists_ruler_weight`,
@@ -144,6 +145,17 @@ singles the group out, and the facts that limit the answer.
   the group at every site as a gauge transformation, the same holds for link variables and matter fields. If the
   stabiliser of a ruler is finite, what is left is invariance under a finite group at each site, though the links still
   take values in the larger group.
+* **Whole numbers fill the forces' group, and a few configurations are enough** (`circle_denseRange_zpow_of_trace`,
+  `eisenstein_su2_dense`, `eisenstein_su3_dense`, `eisenstein_sm_dense`, `eisenstein_sm_gauge_weight_thirteen`,
+  `exists_exact_finite_average`, `exists_exact_link_average`, `exists_exact_weighted_average`,
+  `sm_averages_whole_numbers`): the matrices with entries in `ℤ[ω, 1/13]` are dense in `SU(2)`, in `SU(3)` and in
+  `S(U(2) × U(3))`. With the links of a maximal tree fixed, a gauge-invariant weight that is summable over such links
+  still sees only hypercharge. But take a continuous law, such as Wilson's weight on a finite lattice, and any `k`
+  continuous functions of the links: at most `k + 2` configurations of such links, with suitable positive
+  multiplicities, give exactly the same `k` averages as the integral over all links. The multiplicities are real
+  numbers, depend on the list of functions and need not be local. None of this singles out the Standard Model: every
+  compact group with a dense set of whole-number points allows the same, and `13` is only the smallest prime for which
+  this short proof works.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family have, for rational charges, two solutions up to scale and the exchange `u^c ↔ d^c`:
   the Standard Model's hypercharges, and `Y_Q = Y_L = Y_e = 0`, `Y_d = −Y_u`, that is, the fourteen-fermion content
@@ -3823,9 +3835,9 @@ theorem fin_two_scaled_unitary {R : Type*} [CommRing R] [StarRing R] {x y l : R}
     linear_combination h
 
 open scoped Matrix in
-/-- **Every natural number `l` is the multiplier of such a matrix over `ℤ[ω]`.** More generally, in a commutative ring
-with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, there is a 2×2 matrix `W` with
-`Wᴴ W = l · 1` and determinant `l`: write `l` as a sum of two norms. -/
+/-- **Every natural number `l` is the multiplier of a 2×2 matrix over `ℤ[ω]`:** `Wᴴ W = l · 1` for some `W`. More
+generally, in a commutative ring with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, there is
+such a `W` with determinant `l`: write `l` as a sum of two norms. -/
 theorem exists_fin_two_scaled_unitary {R : Type*} [CommRing R] [StarRing R] {ω : R} (hω : ω ^ 2 + ω + 1 = 0)
     (hs : star ω = -1 - ω) (l : ℕ) :
     ∃ W : Matrix (Fin 2) (Fin 2) R, Wᴴ * W = (l : R) • (1 : Matrix (Fin 2) (Fin 2) R) ∧ W.det = l := by
@@ -3851,20 +3863,19 @@ private lemma exists_diagonal_copies {R k n : Type*} [CommRing R] [StarRing R] [
   · rw [Matrix.det_kronecker, Matrix.det_one, one_pow, one_mul]
 
 open scoped Matrix in
-/-- **The primes cannot see how a form splits into plus and minus signs**, as long as the minus signs come in pairs.
-Let `R` be a commutative ring with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, for
-example `ℤ[ω]` with complex conjugation. For every `n > 0` there is a matrix `P` over `R` such that `Pᴴ P` is
-`diag(1, …, 1, −1, …, −1)` up to a multiple of `n`, with `|m|` plus signs and `2|k|` minus signs, and
-`det P = (n − 1)^|k|`, which is `±1` modulo `n`. So modulo every whole number the form with these signs is the form
-with plus signs only, written in other coordinates; the next theorem says this in a ring where `n = 0`. With `|m| = 3`
-and `|k| = 1`: no congruence tells three plus and two minus signs from five plus signs. Over the complex numbers the
-matrices of determinant 1 that preserve these two forms make up groups with maximal compact subgroups `S(U(3) × U(2))`
-and `SU(5)` (textbook, not proved here), so a choice of `3 + 2` has to be made at the real place, not at a prime. The
-step from all powers of a prime to the `p`-adic integers is textbook and not proved here. An odd number of minus signs
-can be seen modulo `3`, where a norm from `ℤ[ω]` is `0` or `1` and never `−1` (not proved here); but for an odd number
-of variables the form or its negative has an even number of minus signs, and the two have the same isometries
-(`neg_form_isometry_iff`). The proof writes `n − 1` as a sum of two norms (`sum_two_eisenstein_norms`) and puts one
-block `[[x, −ȳ], [y, x̄]]` on each pair of minus signs. -/
+/-- **Over `ℤ[ω]` the primes cannot see how a form splits into plus signs and pairs of minus signs.** Let `R` be a
+commutative ring with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, for example `ℤ[ω]` with
+complex conjugation. For every `n > 0` there is a matrix `P` over `R` such that `Pᴴ P` is `diag(1, …, 1, −1, …, −1)` up
+to a multiple of `n`, with `|m|` plus signs and `2|k|` minus signs, and `det P = (n − 1)^|k|`, which is `±1` modulo `n`.
+So modulo every whole number the form with these signs is the form with plus signs only, written in other coordinates;
+the next theorem says this in a ring where `n = 0`. With `|m| = 3` and `|k| = 1`: no congruence tells three plus and two
+minus signs from five plus signs. Over the complex numbers the matrices of determinant 1 that preserve these two forms
+make up groups with maximal compact subgroups `S(U(3) × U(2))` and `SU(5)` (textbook, not proved here), so a choice of
+`3 + 2` has to be made at the real place, not at a prime. The step from all powers of a prime to the `p`-adic integers
+is textbook and not proved here. An odd number of minus signs can be seen modulo `3`, where a norm from `ℤ[ω]` is `0` or
+`1` and never `−1` (not proved here); but for an odd number of variables the form or its negative has an even number of
+minus signs, and the two have the same isometries (`neg_form_isometry_iff`). The proof writes `n − 1` as a sum of two
+norms (`sum_two_eisenstein_norms`) and puts one block `[[x, −ȳ], [y, x̄]]` on each pair of minus signs. -/
 theorem signs_invisible_mod {R m k : Type*} [CommRing R] [StarRing R] [Fintype m] [DecidableEq m] [Fintype k]
     [DecidableEq k] {ω : R} (hω : ω ^ 2 + ω + 1 = 0) (hs : star ω = -1 - ω) {n : ℕ} (hn : 0 < n) :
     ∃ P M : Matrix (m ⊕ k × Fin 2) (m ⊕ k × Fin 2) R,
@@ -3887,10 +3898,10 @@ theorem signs_invisible_mod {R m k : Type*} [CommRing R] [StarRing R] [Fintype m
   · rw [Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul, hVdet, hWdet, hc]
 
 open scoped Matrix in
-/-- **In a ring where `n = 0` the two forms are the same form in other coordinates.** This is `signs_invisible_mod` in a
-commutative ring `R` with an involution, an `ω` as there, and `n = 0` for some `n > 0`, for example `ℤ[ω]/n`: there is
-a matrix `P` with `Pᴴ P = diag(1, …, 1, −1, …, −1)`, with `|m|` plus signs and `2|k|` minus signs, and
-`det P = (−1)^|k|`. -/
+/-- **Over `ℤ[ω]/n` a form with pairs of minus signs is the form with plus signs only, in other coordinates.** This is
+`signs_invisible_mod` in a commutative ring `R` with an involution, an `ω` as there, and `n = 0` for some `n > 0`, for
+example `ℤ[ω]/n`: there is a matrix `P` with `Pᴴ P = diag(1, …, 1, −1, …, −1)`, with `|m|` plus signs and `2|k|` minus
+signs, and `det P = (−1)^|k|`. -/
 theorem signs_invisible_of_cast_eq_zero {R m k : Type*} [CommRing R] [StarRing R] [Fintype m] [DecidableEq m]
     [Fintype k] [DecidableEq k] {ω : R} (hω : ω ^ 2 + ω + 1 = 0) (hs : star ω = -1 - ω) {n : ℕ} (hn : 0 < n)
     (h0 : (n : R) = 0) :
@@ -6651,5 +6662,1002 @@ theorem short_rules_predict_few {X O : Type*} (L : ℕ) (read : List Bool → Op
   refine (rules_predict_few T read outcome E fun o ho => ?_).trans_lt hT
   obtain ⟨t, ht, hx⟩ := hE o ho
   exact ⟨t, hmem t ht, hx⟩
+
+/-! ### Exact averages from whole-number links
+
+A finite list of averages over a space is reproduced exactly by finitely many points of any dense set, for instance by
+link variables with whole-number entries over fixed denominators, as soon as those are dense. The argument uses no
+arithmetic and holds for every gauge group. That finitely many points suffice, without the dense set, is a classical
+theorem (Richter, Tchakaloff; textbook). -/
+
+section WholeNumberAverages
+
+open MeasureTheory
+
+/-- **A point in the convex hull of values is an average of few of them.** If `y` lies in the convex hull of the values
+of `F` on a set `D`, then `y` is an average, with positive weights, of at most `dim E + 1` values of `F` at points of
+`D` (Carathéodory's theorem). -/
+theorem exists_weights_of_mem_convexHull_image {X E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {D : Set X} {F : X → E} {y : E} (hy : y ∈ convexHull ℝ (F '' D)) :
+    ∃ (n : ℕ) (d : Fin n → X) (w : Fin n → ℝ), n ≤ Module.finrank ℝ E + 1 ∧ (∀ i, d i ∈ D) ∧
+      (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧ ∑ i, w i • F (d i) = y := by
+  obtain ⟨ι, _, z, w, hz, hind, hw, hsum, hcomb⟩ := eq_pos_convex_span_of_mem_convexHull hy
+  have hex : ∀ i, ∃ x ∈ D, F x = z i := by
+    intro i
+    obtain ⟨x, hx, hxz⟩ := hz (Set.mem_range_self i)
+    exact ⟨x, hx, hxz⟩
+  choose d hdD hdF using hex
+  let e := Fintype.equivFin ι
+  refine ⟨Fintype.card ι, fun i => d (e.symm i), fun i => w (e.symm i), ?_, fun i => hdD _,
+    fun i => hw _, ?_, ?_⟩
+  · exact hind.card_le_finrank_succ.trans (Nat.add_le_add_right (Submodule.finrank_le _) 1)
+  · exact (Equiv.sum_comp e.symm w).trans hsum
+  · calc ∑ i, w (e.symm i) • F (d (e.symm i)) = ∑ i, w i • F (d i) :=
+          Equiv.sum_comp e.symm fun i => w i • F (d i)
+      _ = ∑ i, w i • z i := by simp only [hdF]
+      _ = y := hcomb
+
+/-- **A centred average lies inside the hull of the values on a dense set.** Let `G` be continuous and integrable with
+mean `0` for a probability measure that charges every nonempty open set, and let no nonzero linear functional vanish on
+all values of `G`. Then `0` is an interior point of the convex hull of the values of `G` on any dense set. -/
+theorem zero_mem_interior_convexHull_image {X E : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (μ : Measure X)
+    [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] {D : Set X} (hD : Dense D) {G : X → E}
+    (hG : Continuous G) (hint : Integrable G μ) (h0 : ∫ x, G x ∂μ = 0)
+    (hspan : ∀ f : E →L[ℝ] ℝ, (∀ x, f (G x) = 0) → f = 0) :
+    (0 : E) ∈ interior (convexHull ℝ (G '' D)) := by
+  have hcomplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+  -- a functional that is nonpositive on the values at points of `D` is zero
+  have key : ∀ f : E →L[ℝ] ℝ, (∀ d ∈ D, f (G d) ≤ 0) → f = 0 := by
+    intro f hf
+    have hcont : Continuous fun x => f (G x) := f.continuous.comp hG
+    have hcl : IsClosed {x : X | f (G x) ≤ 0} := isClosed_le hcont continuous_const
+    have hsub : closure D ⊆ {x : X | f (G x) ≤ 0} := closure_minimal (fun d hd => hf d hd) hcl
+    have hle : ∀ x, 0 ≤ -(f (G x)) := fun x => neg_nonneg.mpr (hsub (hD x))
+    have hint' : Integrable (fun x => -(f (G x))) μ := (f.integrable_comp hint).neg
+    have hzero : ∫ x, -(f (G x)) ∂μ = 0 := by
+      rw [integral_neg, f.integral_comp_comm hint, h0, map_zero, neg_zero]
+    have hae : (fun x => -(f (G x))) =ᵐ[μ] fun _ => (0 : ℝ) :=
+      (integral_eq_zero_iff_of_nonneg (f := fun x => -(f (G x))) hle hint').mp hzero
+    have heq : (fun x => -(f (G x))) = fun _ => (0 : ℝ) :=
+      (Continuous.ae_eq_iff_eq μ hcont.neg continuous_const).mp hae
+    exact hspan f fun x => neg_eq_zero.mp (congrFun heq x)
+  -- the hull has interior points: otherwise some nonzero functional is constant on the values
+  have hne : (interior (convexHull ℝ (G '' D))).Nonempty := by
+    have hX : Nonempty X := nonempty_of_isProbabilityMeasure μ
+    obtain ⟨d₀, hd₀⟩ := hD.nonempty
+    have hDne : (G '' D).Nonempty := ⟨G d₀, Set.mem_image_of_mem G hd₀⟩
+    refine interior_convexHull_nonempty_iff_affineSpan_eq_top.mpr
+      ((AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ E E hDne).mpr ?_)
+    by_contra htop
+    obtain ⟨g, hg, hker⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr htop)
+    have hconst : ∀ d ∈ D, g (G d) = g (G d₀) := by
+      intro d hd
+      have h := hker (vsub_mem_vectorSpan ℝ (Set.mem_image_of_mem G hd) (Set.mem_image_of_mem G hd₀))
+      rw [LinearMap.mem_ker, vsub_eq_sub, map_sub, sub_eq_zero] at h
+      exact h
+    have hcoe : ∀ (g' : E →ₗ[ℝ] ℝ) (y : E), LinearMap.toContinuousLinearMap g' y = g' y := fun g' y =>
+      congrFun (LinearMap.coe_toContinuousLinearMap' g') y
+    apply hg
+    rcases le_total (g (G d₀)) 0 with hc | hc
+    · have h1 := key (LinearMap.toContinuousLinearMap g) fun d hd => by
+        rw [hcoe g, hconst d hd]
+        exact hc
+      exact LinearMap.ext fun y => (hcoe g y).symm.trans (DFunLike.congr_fun h1 y)
+    · have h1 := key (LinearMap.toContinuousLinearMap (-g)) fun d hd => by
+        rw [hcoe (-g), LinearMap.neg_apply, hconst d hd]
+        exact neg_nonpos.mpr hc
+      exact neg_eq_zero.mp
+        (LinearMap.ext fun y => (hcoe (-g) y).symm.trans (DFunLike.congr_fun h1 y))
+  -- separate `0` from the open interior
+  by_contra hnot
+  obtain ⟨f, hf⟩ :=
+    geometric_hahn_banach_open_point (convex_convexHull ℝ (G '' D)).interior isOpen_interior hnot
+  have hneg : ∀ y ∈ interior (convexHull ℝ (G '' D)), f y ≤ 0 := by
+    intro y hy
+    have h := hf y hy
+    rw [map_zero] at h
+    exact h.le
+  have hsub : closure (interior (convexHull ℝ (G '' D))) ⊆ {y : E | f y ≤ 0} :=
+    closure_minimal (fun y hy => hneg y hy) (isClosed_le f.continuous continuous_const)
+  have hmem : ∀ d ∈ D, G d ∈ closure (interior (convexHull ℝ (G '' D))) := by
+    intro d hd
+    rw [(convex_convexHull ℝ (G '' D)).closure_interior_eq_closure_of_nonempty_interior hne]
+    exact subset_closure (subset_convexHull ℝ (G '' D) (Set.mem_image_of_mem G hd))
+  have hf0 : f = 0 := key f fun d hd => hsub (hmem d hd)
+  obtain ⟨a, ha⟩ := hne
+  have hlt := hf a ha
+  rw [hf0] at hlt
+  exact lt_irrefl (0 : ℝ) hlt
+
+/-- **An average is an exact finite average over any dense set.** For a continuous, integrable function `F` with values
+in a finite-dimensional space and a probability measure that charges every nonempty open set, the mean of `F` lies in
+the convex hull of the values of `F` at the points of any dense set. -/
+theorem integral_mem_convexHull_image_of_dense {X E : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (μ : Measure X) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] {D : Set X} (hD : Dense D) {F : X → E}
+    (hF : Continuous F) (hint : Integrable F μ) : ∫ x, F x ∂μ ∈ convexHull ℝ (F '' D) := by
+  have hcomplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+  obtain ⟨b, hb⟩ : ∃ b, b = ∫ x, F x ∂μ := ⟨_, rfl⟩
+  have hcentre : ∫ x, (F x - b) ∂μ = 0 := by
+    rw [integral_sub hint (integrable_const b), integral_const, probReal_univ, one_smul, ← hb, sub_self]
+  rw [← hb]
+  -- work in the span `W` of the centred values
+  obtain ⟨W, hW⟩ : ∃ W : Submodule ℝ E, W = Submodule.span ℝ (Set.range fun x => F x - b) := ⟨_, rfl⟩
+  have hmemW : ∀ x, F x - b ∈ W := by
+    intro x
+    rw [hW]
+    exact Submodule.subset_span (Set.mem_range_self x)
+  obtain ⟨G, hGc, hG⟩ : ∃ G : X → W, Continuous G ∧ ∀ x, (G x : E) = F x - b :=
+    ⟨fun x => ⟨F x - b, hmemW x⟩, Continuous.subtype_mk (hF.sub continuous_const) hmemW, fun _ => rfl⟩
+  have hGi : Integrable G μ := by
+    refine (hint.sub (integrable_const b)).mono hGc.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun x => ?_)
+    change ‖(G x : E)‖ ≤ ‖F x - b‖
+    exact (congrArg norm (hG x)).le
+  have hcompleteW : CompleteSpace W := FiniteDimensional.complete ℝ W
+  have hG0 : ∫ x, G x ∂μ = 0 := by
+    have h1 : W.subtypeL (∫ x, G x ∂μ) = 0 := by
+      rw [← W.subtypeL.integral_comp_comm hGi]
+      simp only [Submodule.subtypeL_apply, hG]
+      exact hcentre
+    rw [Submodule.subtypeL_apply] at h1
+    exact Submodule.coe_eq_zero.mp h1
+  have hspan : ∀ f : W →L[ℝ] ℝ, (∀ x, f (G x) = 0) → f = 0 := by
+    intro f hf
+    subst hW
+    refine ContinuousLinearMap.coe_injective
+      (LinearMap.ext_on Submodule.span_span_coe_preimage fun w hw => ?_)
+    obtain ⟨x, hx⟩ := hw
+    have hwx : w = G x := Subtype.ext (hx.symm.trans (hG x).symm)
+    rw [hwx]
+    exact hf x
+  have hin := interior_subset (zero_mem_interior_convexHull_image μ hD hGc hGi hG0 hspan)
+  obtain ⟨ι, _, w, z, hw, hsum, hz, hcomb⟩ := mem_convexHull_iff_exists_fintype.mp hin
+  have hex : ∀ i, ∃ d ∈ D, G d = z i := by
+    intro i
+    obtain ⟨d, hd, hdz⟩ := hz i
+    exact ⟨d, hd, hdz⟩
+  choose d hdD hdG using hex
+  refine mem_convexHull_of_exists_fintype w (fun i => F (d i)) hw hsum
+    (fun i => Set.mem_image_of_mem F (hdD i)) ?_
+  have h2 : ∑ i, w i • (F (d i) - b) = 0 := by
+    calc ∑ i, w i • (F (d i) - b) = ∑ i, W.subtype (w i • z i) :=
+          Finset.sum_congr rfl fun i _ => by
+            rw [map_smul, Submodule.subtype_apply, ← hdG i, hG]
+      _ = W.subtype (∑ i, w i • z i) := (map_sum W.subtype _ _).symm
+      _ = 0 := by rw [hcomb, map_zero]
+  have h3 : ∑ i, w i • b = b := by rw [← Finset.sum_smul, hsum, one_smul]
+  simp only [smul_sub] at h2
+  rw [Finset.sum_sub_distrib, h3, sub_eq_zero] at h2
+  exact h2
+
+/-- **Any finite list of averages is reproduced exactly by few points of a dense set.** For `k` continuous integrable
+real functions and a probability measure that charges every nonempty open set, at most `k + 1` points of a given dense
+set, with positive weights of sum `1`, have exactly the same `k` averages. -/
+theorem exists_exact_finite_average {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] {D : Set X}
+    (hD : Dense D) {k : ℕ} {f : Fin k → X → ℝ} (hf : ∀ j, Continuous (f j))
+    (hint : ∀ j, Integrable (f j) μ) :
+    ∃ (n : ℕ) (d : Fin n → X) (w : Fin n → ℝ), n ≤ k + 1 ∧ (∀ i, d i ∈ D) ∧ (∀ i, 0 < w i) ∧
+      ∑ i, w i = 1 ∧ ∀ j, ∑ i, w i * f j (d i) = ∫ x, f j x ∂μ := by
+  have hF : Continuous fun (x : X) (j : Fin k) => f j x := continuous_pi hf
+  have hFi : Integrable (fun (x : X) (j : Fin k) => f j x) μ := Integrable.of_eval hint
+  obtain ⟨n, d, w, hn, hd, hw, hsum, hcomb⟩ :=
+    exists_weights_of_mem_convexHull_image (integral_mem_convexHull_image_of_dense μ hD hF hFi)
+  rw [Module.finrank_fin_fun] at hn
+  refine ⟨n, d, w, hn, hd, hw, hsum, fun j => ?_⟩
+  calc ∑ i, w i * f j (d i) = (∑ i, w i • fun j' => f j' (d i)) j := by
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    _ = (∫ x, (fun j' => f j' x) ∂μ) j := congrFun hcomb j
+    _ = ∫ x, f j x ∂μ := eval_integral hint j
+
+/-- **Averages over link variables are exact averages over links from a dense set.** Let `G` be compact and let `Γ` be
+dense in it, for instance the matrices of a compact gauge group with entries in a ring of whole numbers over fixed
+denominators, when these are dense. Take a probability measure on the configurations of links `L → G`, for finitely or
+infinitely many links, that charges every nonempty open set. Then `k` averages of continuous functions are exactly those
+of at most `k + 1` weighted configurations whose links all lie in `Γ`. The weights depend on the list and need not be
+local, and nothing is said about gauge invariance. -/
+theorem exists_exact_link_average {L G : Type*} [TopologicalSpace G] [CompactSpace G] [MeasurableSpace (L → G)]
+    [OpensMeasurableSpace (L → G)] (μ : Measure (L → G)) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure]
+    {Γ : Set G} (hΓ : Dense Γ) {k : ℕ} {f : Fin k → (L → G) → ℝ} (hf : ∀ j, Continuous (f j)) :
+    ∃ (n : ℕ) (U : Fin n → L → G) (w : Fin n → ℝ), n ≤ k + 1 ∧ (∀ i l, U i l ∈ Γ) ∧
+      (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧ ∀ j, ∑ i, w i * f j (U i) = ∫ x, f j x ∂μ := by
+  have hD : Dense (Set.univ.pi fun _ : L => Γ) := dense_pi _ fun _ _ => hΓ
+  obtain ⟨n, d, w, hn, hd, hw, hsum, hcomb⟩ := exists_exact_finite_average μ hD hf fun j =>
+    (hf j).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace (f j))
+  exact ⟨n, d, w, hn, fun i => Set.mem_univ_pi.mp (hd i), hw, hsum, hcomb⟩
+
+/-- **Averages with a law are exact averages with the same law over links from a dense set.** Let the law be a
+continuous function `W` of the links, such as Wilson's weight on a finite lattice, and let `ν` be a probability measure
+that charges every nonempty open set, such as the product of the invariant measures. Then at most `k + 2` configurations
+with links in the dense set `Γ`, counted with positive multiplicities `m` of sum `1` and weighted by the same law `W`,
+give exactly the total `∫ W` and the `k` weighted integrals `∫ f W`, so also the averages, their quotients. -/
+theorem exists_exact_weighted_average {L G : Type*} [TopologicalSpace G] [CompactSpace G] [MeasurableSpace (L → G)]
+    [OpensMeasurableSpace (L → G)] (ν : Measure (L → G)) [IsProbabilityMeasure ν] [ν.IsOpenPosMeasure]
+    {Γ : Set G} (hΓ : Dense Γ) {W : (L → G) → ℝ} (hW : Continuous W) {k : ℕ} {f : Fin k → (L → G) → ℝ}
+    (hf : ∀ j, Continuous (f j)) :
+    ∃ (n : ℕ) (U : Fin n → L → G) (m : Fin n → ℝ), n ≤ k + 2 ∧ (∀ i l, U i l ∈ Γ) ∧ (∀ i, 0 < m i) ∧
+      ∑ i, m i = 1 ∧ ∑ i, m i * W (U i) = ∫ x, W x ∂ν ∧
+      ∀ j, ∑ i, m i * (f j (U i) * W (U i)) = ∫ x, f j x * W x ∂ν := by
+  obtain ⟨F, hF0, hFs⟩ : ∃ F : Fin (k + 1) → (L → G) → ℝ, F 0 = W ∧ ∀ j : Fin k, F j.succ = fun x => f j x * W x :=
+    ⟨Fin.cons W fun j x => f j x * W x, rfl, fun _ => rfl⟩
+  have hc : ∀ j, Continuous (F j) := by
+    intro j
+    refine Fin.cases ?_ (fun j => ?_) j
+    · rw [hF0]
+      exact hW
+    · rw [hFs]
+      exact (hf j).mul hW
+  obtain ⟨n, U, m, hn, hU, hm, hsum, havg⟩ := exists_exact_link_average ν hΓ hc
+  refine ⟨n, U, m, hn, hU, hm, hsum, ?_, fun j => ?_⟩
+  · have h := havg 0
+    rw [hF0] at h
+    exact h
+  · have h := havg j.succ
+    rw [hFs] at h
+    exact h
+
+end WholeNumberAverages
+
+/-! ### Whole-number points fill the Standard Model's group once `13` is allowed below the line
+
+A phase whose trace is a rational number but not an integer has dense powers. Over `ℤ[ω]` with the denominator `13`
+there is such a phase, `(15 + 7ω)/13`, and also such a rotation with rational entries, `(5 + 12i)/13`. Phases and
+rotations make up `SU(2)`, three corners of `SU(2)` make up `SU(3)`, and these two with a phase make up
+`S(U(2) × U(3))`, so in all of these groups the matrices with entries in `ℤ[ω, 1/13]` are dense. Nothing is special
+about `13`: it is the smallest prime that gives both a phase and a rotation. By strong approximation (textbook, not used
+here) any prime other than `3` does the same for `SU(2)` and `SU(3)`, and any prime of the form `3k + 1` for
+`S(U(2) × U(3))`. -/
+
+section WholeNumberLinksDense
+
+/-- **Powers of a phase without finite order are dense in the circle.** The closed subgroups of the circle are the
+finite ones and the whole circle. -/
+theorem circle_denseRange_zpow {u : Circle} (hu : ∀ n : ℕ, 0 < n → u ^ n ≠ 1) :
+    DenseRange fun n : ℤ => u ^ n := by
+  have hp : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+  have hT : 2 * Real.pi ≠ 0 := Real.two_pi_pos.ne'
+  obtain ⟨a, ha⟩ := (AddCircle.homeomorphCircle hT).surjective u
+  rw [AddCircle.homeomorphCircle_apply] at ha
+  have hord : addOrderOf a = 0 := by
+    refine addOrderOf_eq_zero_iff'.mpr fun n hn h0 => hu n hn ?_
+    rw [← ha, ← AddCircle.toCircle_nsmul, h0, AddCircle.toCircle_zero]
+  have hdense : DenseRange fun m : ℤ => m • a := AddCircle.denseRange_zsmul_iff.mpr hord
+  have hfun : (fun n : ℤ => u ^ n) = AddCircle.homeomorphCircle hT ∘ fun m : ℤ => m • a := by
+    funext n
+    rw [Function.comp_apply, AddCircle.homeomorphCircle_apply, AddCircle.toCircle_zsmul, ha]
+  rw [hfun]
+  exact (AddCircle.homeomorphCircle hT).surjective.denseRange.comp hdense
+    (AddCircle.homeomorphCircle hT).continuous
+
+/-- **A rational trace that is not a whole number gives dense powers.** If `u + u⁻¹` is a rational number and not an
+integer, then the powers of the phase `u` are dense in the circle: `uⁿ = 1` with `n > 0` would make `u`, `u⁻¹` and their
+sum algebraic integers, and a rational algebraic integer is an integer. -/
+theorem circle_denseRange_zpow_of_trace {u : Circle} {q : ℚ} (hq : (u : ℂ) + ((u⁻¹ : Circle) : ℂ) = (q : ℂ))
+    (hnot : ∀ m : ℤ, (m : ℚ) ≠ q) : DenseRange fun n : ℤ => u ^ n := by
+  refine circle_denseRange_zpow fun n hn h => ?_
+  have hi : IsIntegral ℤ (u : ℂ) := by
+    refine IsIntegral.of_pow hn ?_
+    rw [← Circle.coe_pow, h, Circle.coe_one]
+    exact isIntegral_one
+  have hi' : IsIntegral ℤ ((u⁻¹ : Circle) : ℂ) := by
+    refine IsIntegral.of_pow hn ?_
+    rw [← Circle.coe_pow, inv_pow, h, inv_one, Circle.coe_one]
+    exact isIntegral_one
+  have hsum : IsIntegral ℤ (algebraMap ℚ ℂ q) := by
+    rw [eq_ratCast (algebraMap ℚ ℂ) q, ← hq]
+    exact hi.add hi'
+  obtain ⟨m, hm⟩ := IsIntegrallyClosed.isIntegral_iff.mp (isIntegral_algebraMap_iff.mp hsum)
+  exact hnot m ((eq_intCast (algebraMap ℤ ℚ) m).symm.trans hm)
+
+/-- **The complex conjugate of `ω` is `ω²`,** if `ω² + ω + 1 = 0`: the other root of the equation is `−1 − ω`, and `ω`
+is not real. -/
+theorem star_eisenstein {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) : star ω = ω ^ 2 := by
+  have h1 : star ω ^ 2 + star ω + 1 = 0 := by
+    have h : star (ω ^ 2 + ω + 1) = star (0 : ℂ) := congrArg star hω
+    rwa [star_add, star_add, star_pow, star_one, star_zero] at h
+  have h2 : (star ω - ω) * (star ω + ω + 1) = 0 := by linear_combination h1 - hω
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · -- `ω` would be real, but `x² + x + 1 > 0` for real `x`
+    exfalso
+    have him : ω.im = 0 := Complex.conj_eq_iff_im.mp (sub_eq_zero.mp h3)
+    have hre := congrArg Complex.re hω
+    simp only [pow_two, Complex.add_re, Complex.mul_re, him, Complex.one_re, Complex.zero_re] at hre
+    nlinarith [sq_nonneg (2 * ω.re + 1)]
+  · linear_combination h3 - hω
+
+/-- **With the denominator `13` there is a phase over `ℤ[ω]` with dense powers.** For `ω² + ω + 1 = 0` in `ℂ` there is a
+point `u` of the circle with `13u = 15 + 7ω` and `13u⁻¹ = 8 − 7ω`; its trace is `23/13`. The denominator `2`, in
+contrast, adds no phase to the six units of `ℤ[ω]` (`eisenstein_norm_four_pow`). -/
+theorem exists_circle_eisenstein_thirteen {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) :
+    ∃ u : Circle, 13 * (u : ℂ) = 15 + 7 * ω ∧ 13 * ((u⁻¹ : Circle) : ℂ) = 8 - 7 * ω ∧
+      DenseRange fun n : ℤ => u ^ n := by
+  have hconj : (starRingEnd ℂ) ω = -1 - ω := by
+    rw [starRingEnd_apply, star_eisenstein hω]
+    linear_combination hω
+  have hprod : (3 - ω) * (4 + ω) = 13 := by linear_combination (-1) * hω
+  have hne : (3 - ω : ℂ) ≠ 0 := by
+    intro h0
+    rw [h0, zero_mul] at hprod
+    norm_num at hprod
+  obtain ⟨u, hu⟩ : ∃ u : Circle, (u : ℂ) = (4 + ω) / (3 - ω) := by
+    refine ⟨Circle.ofConjDivSelf (3 - ω) hne, ?_⟩
+    rw [Circle.ofConjDivSelf_coe, map_sub, hconj, map_ofNat]
+    congr 1
+    ring
+  have hu13 : 13 * (u : ℂ) = 15 + 7 * ω := by
+    rw [hu, mul_div_assoc', div_eq_iff hne]
+    linear_combination 7 * hω
+  have hinv : ((u⁻¹ : Circle) : ℂ) = (8 - 7 * ω) / 13 := by
+    rw [Circle.coe_inv]
+    refine inv_eq_of_mul_eq_one_right ?_
+    linear_combination (8 - 7 * ω) / 169 * hu13 - 49 / 169 * hω
+  refine ⟨u, hu13, by rw [hinv]; ring, circle_denseRange_zpow_of_trace (q := 23 / 13) ?_ ?_⟩
+  · rw [hinv]
+    push_cast
+    linear_combination hu13 / 13
+  · intro m hm
+    have h1 : (13 * m : ℚ) = 23 := by
+      rw [hm]
+      norm_num
+    have h2 : 13 * m = 23 := by exact_mod_cast h1
+    omega
+
+/-- The phases `z` for which `z` and `z⁻¹` lie in a subring `R` of `ℂ`. -/
+def phasesIn (R : Subring ℂ) : Subgroup Circle where
+  carrier := {z | (z : ℂ) ∈ R ∧ ((z⁻¹ : Circle) : ℂ) ∈ R}
+  mul_mem' := by
+    intro a b ha hb
+    refine ⟨?_, ?_⟩
+    · rw [Circle.coe_mul]
+      exact R.mul_mem ha.1 hb.1
+    · rw [mul_inv, Circle.coe_mul]
+      exact R.mul_mem ha.2 hb.2
+  one_mem' := by
+    refine ⟨?_, ?_⟩
+    · rw [Circle.coe_one]
+      exact R.one_mem
+    · rw [inv_one, Circle.coe_one]
+      exact R.one_mem
+  inv_mem' := by
+    intro a ha
+    refine ⟨ha.2, ?_⟩
+    rw [inv_inv]
+    exact ha.1
+
+/-- **Membership in `phasesIn`.** -/
+theorem mem_phasesIn {R : Subring ℂ} {z : Circle} :
+    z ∈ phasesIn R ↔ (z : ℂ) ∈ R ∧ ((z⁻¹ : Circle) : ℂ) ∈ R :=
+  Iff.rfl
+
+/-- The points of the circle whose real and imaginary parts lie in a subring `R` of `ℂ`. -/
+def rotationsIn (R : Subring ℂ) : Subgroup Circle where
+  carrier := {z | (((z : ℂ).re : ℝ) : ℂ) ∈ R ∧ (((z : ℂ).im : ℝ) : ℂ) ∈ R}
+  mul_mem' := by
+    intro a b ha hb
+    refine ⟨?_, ?_⟩
+    · rw [Circle.coe_mul, Complex.mul_re, Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_mul]
+      exact R.sub_mem (R.mul_mem ha.1 hb.1) (R.mul_mem ha.2 hb.2)
+    · rw [Circle.coe_mul, Complex.mul_im, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_mul]
+      exact R.add_mem (R.mul_mem ha.1 hb.2) (R.mul_mem ha.2 hb.1)
+  one_mem' := by
+    refine ⟨?_, ?_⟩
+    · rw [Circle.coe_one, Complex.one_re, Complex.ofReal_one]
+      exact R.one_mem
+    · rw [Circle.coe_one, Complex.one_im, Complex.ofReal_zero]
+      exact R.zero_mem
+  inv_mem' := by
+    intro a ha
+    refine ⟨?_, ?_⟩
+    · rw [Circle.coe_inv_eq_conj, Complex.conj_re]
+      exact ha.1
+    · rw [Circle.coe_inv_eq_conj, Complex.conj_im, Complex.ofReal_neg]
+      exact R.neg_mem ha.2
+
+/-- **Membership in `rotationsIn`.** -/
+theorem mem_rotationsIn {R : Subring ℂ} {z : Circle} :
+    z ∈ rotationsIn R ↔ (((z : ℂ).re : ℝ) : ℂ) ∈ R ∧ (((z : ℂ).im : ℝ) : ℂ) ∈ R :=
+  Iff.rfl
+
+/-- **Two phases and a point `c + is` of the circle give a column of length one:** `|p c|² + |q s|² = 1`. -/
+theorem su2_phases_norm (p q z : Circle) :
+    star ((p : ℂ) * (((z : ℂ).re : ℝ) : ℂ)) * ((p : ℂ) * (((z : ℂ).re : ℝ) : ℂ)) +
+      star ((q : ℂ) * (((z : ℂ).im : ℝ) : ℂ)) * ((q : ℂ) * (((z : ℂ).im : ℝ) : ℂ)) = 1 := by
+  have hp : (starRingEnd ℂ) (p : ℂ) * (p : ℂ) = 1 := by
+    rw [← Circle.coe_inv_eq_conj, ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
+  have hq : (starRingEnd ℂ) (q : ℂ) * (q : ℂ) = 1 := by
+    rw [← Circle.coe_inv_eq_conj, ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
+  have hz : (((z : ℂ).re : ℝ) : ℂ) * (((z : ℂ).re : ℝ) : ℂ) +
+      (((z : ℂ).im : ℝ) : ℂ) * (((z : ℂ).im : ℝ) : ℂ) = 1 := by
+    have h := Circle.normSq_coe z
+    rw [Complex.normSq_apply] at h
+    exact_mod_cast h
+  have h1 : star ((p : ℂ) * (((z : ℂ).re : ℝ) : ℂ)) = (starRingEnd ℂ) (p : ℂ) * (((z : ℂ).re : ℝ) : ℂ) := by
+    rw [← starRingEnd_apply, map_mul, Complex.conj_ofReal]
+  have h2 : star ((q : ℂ) * (((z : ℂ).im : ℝ) : ℂ)) = (starRingEnd ℂ) (q : ℂ) * (((z : ℂ).im : ℝ) : ℂ) := by
+    rw [← starRingEnd_apply, map_mul, Complex.conj_ofReal]
+  rw [h1, h2]
+  linear_combination (((z : ℂ).re : ℝ) : ℂ) ^ 2 * hp + (((z : ℂ).im : ℝ) : ℂ) ^ 2 * hq + hz
+
+/-- The matrix `[[p c, −q̄ s], [q s, p̄ c]]` of `SU(2)` for `x = (p, q, c + is)`. -/
+noncomputable def su2OfPhases (x : Circle × Circle × Circle) : Matrix.specialUnitaryGroup (Fin 2) ℂ :=
+  ⟨!![(x.1 : ℂ) * (((x.2.2 : ℂ).re : ℝ) : ℂ), -star ((x.2.1 : ℂ) * (((x.2.2 : ℂ).im : ℝ) : ℂ));
+      (x.2.1 : ℂ) * (((x.2.2 : ℂ).im : ℝ) : ℂ), star ((x.1 : ℂ) * (((x.2.2 : ℂ).re : ℝ) : ℂ))],
+    su2_form_mem (su2_phases_norm x.1 x.2.1 x.2.2)⟩
+
+/-- **The matrix depends continuously on the two phases and the point of the circle.** -/
+theorem continuous_su2OfPhases : Continuous su2OfPhases := by
+  have hcoe : Continuous fun z : Circle => (z : ℂ) := continuous_subtype_val
+  have hz : Continuous fun x : Circle × Circle × Circle => (x.2.2 : ℂ) :=
+    hcoe.comp (continuous_snd.comp continuous_snd)
+  have hc : Continuous fun x : Circle × Circle × Circle => (x.1 : ℂ) * (((x.2.2 : ℂ).re : ℝ) : ℂ) :=
+    (hcoe.comp continuous_fst).mul (Complex.continuous_ofReal.comp (Complex.continuous_re.comp hz))
+  have hs : Continuous fun x : Circle × Circle × Circle => (x.2.1 : ℂ) * (((x.2.2 : ℂ).im : ℝ) : ℂ) :=
+    (hcoe.comp (continuous_fst.comp continuous_snd)).mul
+      (Complex.continuous_ofReal.comp (Complex.continuous_im.comp hz))
+  have hc' : Continuous fun x : Circle × Circle × Circle => star ((x.1 : ℂ) * (((x.2.2 : ℂ).re : ℝ) : ℂ)) :=
+    hc.star
+  have hs' : Continuous fun x : Circle × Circle × Circle =>
+      -star ((x.2.1 : ℂ) * (((x.2.2 : ℂ).im : ℝ) : ℂ)) := hs.star.neg
+  refine Continuous.subtype_mk (continuous_matrix ?_) _
+  exact Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨hc, hs'⟩, Fin.forall_fin_two.2 ⟨hs, hc'⟩⟩
+
+/-- **A complex number is a phase times its absolute value.** -/
+theorem exists_phase (w : ℂ) : ∃ p : Circle, (p : ℂ) * ((‖w‖ : ℝ) : ℂ) = w := by
+  refine ⟨Circle.exp (Complex.arg w), ?_⟩
+  rw [Circle.coe_exp, mul_comm]
+  exact Complex.norm_mul_exp_arg_mul_I w
+
+/-- **Two real numbers with `x² + y² = 1` are the coordinates of a point of the circle.** -/
+theorem exists_circle_re_im {x y : ℝ} (h : x ^ 2 + y ^ 2 = 1) :
+    ∃ z : Circle, (z : ℂ).re = x ∧ (z : ℂ).im = y := by
+  obtain ⟨z, hz⟩ := exists_phase ⟨x, y⟩
+  have hn : ‖(⟨x, y⟩ : ℂ)‖ = 1 := by
+    refine (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 ?_
+    rw [Complex.sq_norm, Complex.normSq_mk]
+    linear_combination h
+  rw [hn, Complex.ofReal_one, mul_one] at hz
+  exact ⟨z, congrArg Complex.re hz, congrArg Complex.im hz⟩
+
+/-- **Every matrix of `SU(2)` comes from two phases and a point of the circle.** Its inverse is both its conjugate
+transpose and its adjugate, so it is `[[a, −b̄], [b, ā]]` with `|a|² + |b|² = 1`; take the phases of `a` and `b` and the
+point `|a| + i|b|`. -/
+theorem su2OfPhases_surjective : Function.Surjective su2OfPhases := by
+  intro g
+  obtain ⟨hU, hdet⟩ := Matrix.mem_specialUnitaryGroup_iff.mp g.2
+  obtain ⟨A, hA⟩ : ∃ A : Matrix (Fin 2) (Fin 2) ℂ, A = (g : Matrix (Fin 2) (Fin 2) ℂ) := ⟨_, rfl⟩
+  rw [← hA] at hU hdet
+  have h3 : A * A.adjugate = 1 := by rw [Matrix.mul_adjugate, hdet, one_smul]
+  have h4 : star A * A = 1 := Matrix.mem_unitaryGroup_iff'.mp hU
+  have hadj : star A = A.adjugate := by
+    calc star A = star A * (A * A.adjugate) := by rw [h3, Matrix.mul_one]
+      _ = star A * A * A.adjugate := (Matrix.mul_assoc _ _ _).symm
+      _ = A.adjugate := by rw [h4, Matrix.one_mul]
+  rw [Matrix.adjugate_fin_two] at hadj
+  have h1 : star (A 0 0) = A 1 1 := congrFun (congrFun hadj 0) 0
+  have h2 : star (A 1 0) = -A 0 1 := congrFun (congrFun hadj 0) 1
+  have hdet' : A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := by
+    rw [← Matrix.det_fin_two]
+    exact hdet
+  have h5 : ((‖A 0 0‖ : ℝ) : ℂ) ^ 2 + ((‖A 1 0‖ : ℝ) : ℂ) ^ 2 = 1 := by
+    have e1 : A 0 0 * star (A 0 0) = ((‖A 0 0‖ : ℝ) : ℂ) ^ 2 := Complex.mul_conj' (A 0 0)
+    have e2 : A 1 0 * star (A 1 0) = ((‖A 1 0‖ : ℝ) : ℂ) ^ 2 := Complex.mul_conj' (A 1 0)
+    rw [← e1, ← e2, h1, h2]
+    linear_combination hdet'
+  have h6 : ‖A 0 0‖ ^ 2 + ‖A 1 0‖ ^ 2 = 1 := by exact_mod_cast h5
+  obtain ⟨p, hp⟩ := exists_phase (A 0 0)
+  obtain ⟨q, hq⟩ := exists_phase (A 1 0)
+  obtain ⟨z, hre, him⟩ := exists_circle_re_im h6
+  refine ⟨(p, q, z), Subtype.ext ?_⟩
+  change !![(p : ℂ) * (((z : ℂ).re : ℝ) : ℂ), -star ((q : ℂ) * (((z : ℂ).im : ℝ) : ℂ));
+      (q : ℂ) * (((z : ℂ).im : ℝ) : ℂ), star ((p : ℂ) * (((z : ℂ).re : ℝ) : ℂ))] =
+    (g : Matrix (Fin 2) (Fin 2) ℂ)
+  rw [hre, him, hp, hq, h1, h2, neg_neg, ← hA]
+  exact (Matrix.eta_fin_two A).symm
+
+/-- **Whole-number points of `SU(2)` are dense as soon as two phases of infinite order are available.** Let `R` be a
+subring of `ℂ`. Let `u` be a phase with `u` and `u⁻¹` in `R`, let `v` be a point of the circle with real and imaginary
+part in `R`, and let both have dense powers. Then the matrices of `SU(2)` with entries in `R` are dense in `SU(2)`. -/
+theorem su2_dense_of_phases (R : Subring ℂ) {u v : Circle} (hu : DenseRange fun n : ℤ => u ^ n)
+    (hv : DenseRange fun n : ℤ => v ^ n) (huR : u ∈ phasesIn R) (hvR : v ∈ rotationsIn R) :
+    Dense {g : Matrix.specialUnitaryGroup (Fin 2) ℂ | ∀ i j, (g : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R} := by
+  have hP : Dense (phasesIn R : Set Circle) := by
+    refine Dense.mono ?_ hu
+    rintro _ ⟨n, rfl⟩
+    exact Subgroup.zpow_mem (phasesIn R) huR n
+  have hQ : Dense (rotationsIn R : Set Circle) := by
+    refine Dense.mono ?_ hv
+    rintro _ ⟨n, rfl⟩
+    exact Subgroup.zpow_mem (rotationsIn R) hvR n
+  refine Dense.mono ?_
+    (su2OfPhases_surjective.denseRange.dense_image continuous_su2OfPhases (hP.prod (hP.prod hQ)))
+  rintro _ ⟨⟨p, q, z⟩, ⟨hp, hq, hz⟩, rfl⟩
+  have hp' : (p : ℂ) ∈ R ∧ ((p⁻¹ : Circle) : ℂ) ∈ R := hp
+  have hq' : (q : ℂ) ∈ R ∧ ((q⁻¹ : Circle) : ℂ) ∈ R := hq
+  have hz' : (((z : ℂ).re : ℝ) : ℂ) ∈ R ∧ (((z : ℂ).im : ℝ) : ℂ) ∈ R := hz
+  have hstar : ∀ (r : Circle) (t : ℝ), star ((r : ℂ) * (t : ℂ)) = ((r⁻¹ : Circle) : ℂ) * (t : ℂ) := by
+    intro r t
+    rw [Circle.coe_inv_eq_conj, ← starRingEnd_apply, map_mul, Complex.conj_ofReal]
+  have h00 : (p : ℂ) * (((z : ℂ).re : ℝ) : ℂ) ∈ R := R.mul_mem hp'.1 hz'.1
+  have h01 : -star ((q : ℂ) * (((z : ℂ).im : ℝ) : ℂ)) ∈ R := by
+    rw [hstar]
+    exact R.neg_mem (R.mul_mem hq'.2 hz'.2)
+  have h10 : (q : ℂ) * (((z : ℂ).im : ℝ) : ℂ) ∈ R := R.mul_mem hq'.1 hz'.2
+  have h11 : star ((p : ℂ) * (((z : ℂ).re : ℝ) : ℂ)) ∈ R := by
+    rw [hstar]
+    exact R.mul_mem hp'.2 hz'.1
+  change ∀ i j, ((su2OfPhases (p, q, z) : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
+    Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R
+  exact Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨h00, h01⟩, Fin.forall_fin_two.2 ⟨h10, h11⟩⟩
+
+/-- **The phases over `ℤ[ω]` with powers of `13` below the line are dense in the circle.** `R` is any subring of `ℂ`
+that contains `ω`, with `ω² + ω + 1 = 0`, and `1/13`; `phasesIn R` consists of the `z` on the circle with `z` and `z⁻¹`
+in `R`. -/
+theorem eisenstein_phases_dense {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ) (hωR : ω ∈ R)
+    (h13 : (1 / 13 : ℂ) ∈ R) : ∃ u ∈ phasesIn R, DenseRange fun n : ℤ => u ^ n := by
+  have hnat : ∀ n : ℕ, (n : ℂ) ∈ R := fun n => natCast_mem R n
+  obtain ⟨u, hu, hu', hdense⟩ := exists_circle_eisenstein_thirteen hω
+  refine ⟨u, mem_phasesIn.2 ⟨?_, ?_⟩, hdense⟩
+  · have e : (u : ℂ) = ((15 : ℕ) : ℂ) * (1 / 13) + ((7 : ℕ) : ℂ) * (ω * (1 / 13)) := by
+      push_cast
+      linear_combination hu / 13
+    rw [e]
+    exact R.add_mem (R.mul_mem (hnat 15) h13) (R.mul_mem (hnat 7) (R.mul_mem hωR h13))
+  · have e : ((u⁻¹ : Circle) : ℂ) = ((8 : ℕ) : ℂ) * (1 / 13) - ((7 : ℕ) : ℂ) * (ω * (1 / 13)) := by
+      push_cast
+      linear_combination hu' / 13
+    rw [e]
+    exact R.sub_mem (R.mul_mem (hnat 8) h13) (R.mul_mem (hnat 7) (R.mul_mem hωR h13))
+
+/-- **The weak force's group is filled by whole numbers over powers of `13`.** Let the subring `R` of `ℂ` contain `ω`,
+with `ω² + ω + 1 = 0`, and `1/13`. Then the matrices of `SU(2)` with entries in `R` are dense in `SU(2)`: the phases are
+the powers of `(15 + 7ω)/13`, the rotations those of `(5 + 12i)/13`. -/
+theorem eisenstein_su2_dense {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ) (hωR : ω ∈ R)
+    (h13 : (1 / 13 : ℂ) ∈ R) :
+    Dense {g : Matrix.specialUnitaryGroup (Fin 2) ℂ | ∀ i j, (g : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R} := by
+  have hnat : ∀ n : ℕ, (n : ℂ) ∈ R := fun n => natCast_mem R n
+  obtain ⟨u, huR, hu⟩ := eisenstein_phases_dense hω R hωR h13
+  obtain ⟨v, hre, him⟩ := exists_circle_re_im (x := 5 / 13) (y := 12 / 13) (by norm_num)
+  have hv : DenseRange fun n : ℤ => v ^ n := by
+    refine circle_denseRange_zpow_of_trace (q := 10 / 13) ?_ ?_
+    · rw [Circle.coe_inv_eq_conj, Complex.add_conj, hre]
+      push_cast
+      norm_num
+    · intro m hm
+      have h1 : (13 * m : ℚ) = 10 := by
+        rw [hm]
+        norm_num
+      have h2 : 13 * m = 10 := by exact_mod_cast h1
+      omega
+  have hvR : v ∈ rotationsIn R := by
+    refine mem_rotationsIn.2 ⟨?_, ?_⟩
+    · have e : (((v : ℂ).re : ℝ) : ℂ) = ((5 : ℕ) : ℂ) * (1 / 13) := by
+        rw [hre]
+        push_cast
+        ring
+      rw [e]
+      exact R.mul_mem (hnat 5) h13
+    · have e : (((v : ℂ).im : ℝ) : ℂ) = ((12 : ℕ) : ℂ) * (1 / 13) := by
+        rw [him]
+        push_cast
+        ring
+      rw [e]
+      exact R.mul_mem (hnat 12) h13
+  exact su2_dense_of_phases R hu hv huR hvR
+
+/-- **A pair of complex numbers is turned into `(r, 0)` with `r ≥ 0` by a matrix of `SU(2)`:** for `r > 0` by
+`[[x̄, ȳ], [−y, x]]/r`, where `r² = |x|² + |y|²`. -/
+theorem exists_su2_rotate (x y : ℂ) :
+    ∃ g ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ r : ℝ, 0 ≤ r ∧ g 0 0 * x + g 0 1 * y = (r : ℂ) ∧
+      g 1 0 * x + g 1 1 * y = 0 := by
+  obtain ⟨r, hr0, hr⟩ : ∃ r : ℝ, 0 ≤ r ∧ r ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 :=
+    ⟨Real.sqrt (‖x‖ ^ 2 + ‖y‖ ^ 2), Real.sqrt_nonneg _, Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))⟩
+  rcases hr0.eq_or_lt with h0 | hpos
+  · have hsum : ‖x‖ ^ 2 + ‖y‖ ^ 2 = 0 := by
+      rw [← hr]
+      exact (pow_eq_zero_iff two_ne_zero).2 h0.symm
+    have hx2 : ‖x‖ ^ 2 = 0 := by linarith [sq_nonneg ‖x‖, sq_nonneg ‖y‖]
+    have hy2 : ‖y‖ ^ 2 = 0 := by linarith [sq_nonneg ‖x‖, sq_nonneg ‖y‖]
+    have hx : x = 0 := norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hx2)
+    have hy : y = 0 := norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hy2)
+    refine ⟨1, one_mem _, 0, le_rfl, ?_, ?_⟩
+    · rw [hx, hy, mul_zero, mul_zero, add_zero, Complex.ofReal_zero]
+    · rw [hx, hy, mul_zero, mul_zero, add_zero]
+  · have hrC : (r : ℂ) ^ 2 = star x * x + star y * y := by
+      have hx : star x * x = ((‖x‖ : ℝ) : ℂ) ^ 2 := Complex.conj_mul' x
+      have hy : star y * y = ((‖y‖ : ℝ) : ℂ) ^ 2 := Complex.conj_mul' y
+      rw [hx, hy]
+      exact_mod_cast hr
+    obtain ⟨t, ht, hst⟩ : ∃ t : ℂ, (r : ℂ) * t = 1 ∧ star t = t := by
+      refine ⟨((r⁻¹ : ℝ) : ℂ), ?_, Complex.conj_ofReal _⟩
+      rw [← Complex.ofReal_mul, mul_inv_cancel₀ hpos.ne', Complex.ofReal_one]
+    have hsx : star (star x * t) = x * t := by rw [star_mul', star_star, hst]
+    have hsy : star (-(y * t)) = -(star y * t) := by rw [star_neg, star_mul', hst]
+    refine ⟨_, su2_form_mem (a := star x * t) (b := -(y * t)) ?_, r, hr0, ?_, ?_⟩
+    · rw [hsx, hsy]
+      linear_combination (-t ^ 2) * hrC + ((r : ℂ) * t + 1) * ht
+    · change star x * t * x + -star (-(y * t)) * y = (r : ℂ)
+      rw [hsy]
+      linear_combination (-t) * hrC + (r : ℂ) * ht
+    · change -(y * t) * x + star (star x * t) * y = 0
+      rw [hsx]
+      ring
+
+/-- **Rows of `blkUp M * A`.** The first two rows of `A` are mixed by `M`, the third stays. -/
+theorem blkUp_mul_apply {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) (A : Matrix (Fin 3) (Fin 3) F)
+    (j : Fin 3) : (blkUp M * A) 0 j = M 0 0 * A 0 j + M 0 1 * A 1 j ∧
+      (blkUp M * A) 1 j = M 1 0 * A 0 j + M 1 1 * A 1 j ∧ (blkUp M * A) 2 j = A 2 j := by
+  refine ⟨?_, ?_, ?_⟩ <;> rw [Matrix.mul_apply, Fin.sum_univ_three] <;> simp [blkUp]
+
+/-- **Rows of `blkDown M * A`.** The last two rows of `A` are mixed by `M`, the first stays. -/
+theorem blkDown_mul_apply {F : Type*} [Field F] (M : Matrix (Fin 2) (Fin 2) F) (A : Matrix (Fin 3) (Fin 3) F)
+    (j : Fin 3) : (blkDown M * A) 0 j = A 0 j ∧ (blkDown M * A) 1 j = M 0 0 * A 1 j + M 0 1 * A 2 j ∧
+      (blkDown M * A) 2 j = M 1 0 * A 1 j + M 1 1 * A 2 j := by
+  refine ⟨?_, ?_, ?_⟩ <;> rw [Matrix.mul_apply, Fin.sum_univ_three] <;> simp [blkDown]
+
+/-- **A corner of a special unitary matrix is special unitary:** if `blkDown M` lies in `SU(3)`, then `M` lies in
+`SU(2)`. -/
+theorem mem_of_blkDown_mem {F : Type*} [Field F] [StarRing F] {M : Matrix (Fin 2) (Fin 2) F}
+    (h : blkDown M ∈ Matrix.specialUnitaryGroup (Fin 3) F) : M ∈ Matrix.specialUnitaryGroup (Fin 2) F := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff] at h ⊢
+  obtain ⟨hu, hd⟩ := h
+  have hs : star (blkDown M) = blkDown (star M) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [blkDown]
+  rw [hs, ← blkDown_mul, ← blkDown_one] at hu
+  have hinj : ∀ {P Q : Matrix (Fin 2) (Fin 2) F}, blkDown P = blkDown Q → P = Q := by
+    intro P Q hPQ
+    have h00 : P 0 0 = Q 0 0 := congrFun (congrFun hPQ 1) 1
+    have h01 : P 0 1 = Q 0 1 := congrFun (congrFun hPQ 1) 2
+    have h10 : P 1 0 = Q 1 0 := congrFun (congrFun hPQ 2) 1
+    have h11 : P 1 1 = Q 1 1 := congrFun (congrFun hPQ 2) 2
+    exact Matrix.ext (Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨h00, h01⟩, Fin.forall_fin_two.2 ⟨h10, h11⟩⟩)
+  refine ⟨hinj hu, ?_⟩
+  rw [← hd]
+  simp [blkDown, Matrix.det_fin_three, Matrix.det_fin_two]
+
+/-- **The conjugate transpose of a special unitary matrix is special unitary.** -/
+theorem star_mem_specialUnitary {n : Type*} [Fintype n] [DecidableEq n] {M : Matrix n n ℂ}
+    (h : M ∈ Matrix.specialUnitaryGroup n ℂ) : star M ∈ Matrix.specialUnitaryGroup n ℂ := by
+  obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp h
+  refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨Matrix.mem_unitaryGroup_iff.mpr ?_, ?_⟩
+  · rw [star_star]
+    exact Matrix.mem_unitaryGroup_iff'.mp hu
+  · rw [Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, hd, star_one]
+
+/-- **Every matrix of `SU(3)` is a product of three corners from `SU(2)`:** lower corner, upper corner, lower corner.
+Rotate the last two rows until the first column is `(x, r, 0)`, then the first two rows until it is `(1, 0, 0)`. The
+first row is then `(1, 0, 0)` too, and a lower corner is left. -/
+theorem exists_su3_corners {A : Matrix (Fin 3) (Fin 3) ℂ} (hA : A ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ) :
+    ∃ a ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ b ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ,
+      ∃ c ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, blkDown a * blkUp b * blkDown c = A := by
+  obtain ⟨g, hg, r, -, hr1, hr2⟩ := exists_su2_rotate (A 1 0) (A 2 0)
+  obtain ⟨h, hh, s, hs, hs1, hs2⟩ := exists_su2_rotate (A 0 0) (r : ℂ)
+  obtain ⟨C, hC⟩ : ∃ C, C = blkUp h * (blkDown g * A) := ⟨_, rfl⟩
+  have hCmem : C ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ := by
+    rw [hC]
+    exact mul_mem (blkUp_mem hh) (mul_mem (blkDown_mem hg) hA)
+  have hB0 : (blkDown g * A) 0 0 = A 0 0 := (blkDown_mul_apply g A 0).1
+  have hB1 : (blkDown g * A) 1 0 = (r : ℂ) := (blkDown_mul_apply g A 0).2.1.trans hr1
+  have hB2 : (blkDown g * A) 2 0 = 0 := (blkDown_mul_apply g A 0).2.2.trans hr2
+  have hC00 : C 0 0 = (s : ℂ) := by
+    rw [hC, (blkUp_mul_apply h (blkDown g * A) 0).1, hB0, hB1]
+    exact hs1
+  have hC10 : C 1 0 = 0 := by
+    rw [hC, (blkUp_mul_apply h (blkDown g * A) 0).2.1, hB0, hB1]
+    exact hs2
+  have hC20 : C 2 0 = 0 := by
+    rw [hC, (blkUp_mul_apply h (blkDown g * A) 0).2.2]
+    exact hB2
+  have hU : star C * C = 1 := Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp hCmem).1
+  have hrow : ∀ j, star (C 0 0) * C 0 j = (1 : Matrix (Fin 3) (Fin 3) ℂ) 0 j := by
+    intro j
+    rw [← hU, Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply, Matrix.star_apply, Matrix.star_apply, hC10,
+      hC20, star_zero, zero_mul, zero_mul, add_zero, add_zero]
+  have hs' : s = 1 := by
+    have e : (s : ℂ) * (s : ℂ) = 1 := by
+      have e0 := hrow 0
+      rw [hC00, Matrix.one_apply_eq] at e0
+      have hss : star (s : ℂ) = (s : ℂ) := Complex.conj_ofReal s
+      rwa [hss] at e0
+    have e' : s * s = 1 := by exact_mod_cast e
+    have h2 : (s - 1) * (s + 1) = 0 := by linear_combination e'
+    rcases mul_eq_zero.mp h2 with h3 | h3
+    · linarith
+    · linarith
+  have h00 : C 0 0 = 1 := by rw [hC00, hs', Complex.ofReal_one]
+  have h01 : C 0 1 = 0 := by
+    have e := hrow 1
+    rwa [h00, star_one, one_mul, Matrix.one_apply_ne (show (0 : Fin 3) ≠ 1 by decide)] at e
+  have h02 : C 0 2 = 0 := by
+    have e := hrow 2
+    rwa [h00, star_one, one_mul, Matrix.one_apply_ne (show (0 : Fin 3) ≠ 2 by decide)] at e
+  obtain ⟨c, hc⟩ : ∃ c : Matrix (Fin 2) (Fin 2) ℂ, C = blkDown c := by
+    refine ⟨!![C 1 1, C 1 2; C 2 1, C 2 2], ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [blkDown, h00, h01, h02, hC10, hC20]
+  have hcmem : c ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := mem_of_blkDown_mem (by rw [← hc]; exact hCmem)
+  have hgg : star g * g = 1 := Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp hg).1
+  have hhh : star h * h = 1 := Matrix.mem_unitaryGroup_iff'.mp (Matrix.mem_specialUnitaryGroup_iff.mp hh).1
+  refine ⟨star g, star_mem_specialUnitary hg, star h, star_mem_specialUnitary hh, c, hcmem, ?_⟩
+  calc blkDown (star g) * blkUp (star h) * blkDown c
+      = blkDown (star g) * (blkUp (star h) * blkUp h * (blkDown g * A)) := by
+        rw [← hc, hC, Matrix.mul_assoc, Matrix.mul_assoc (blkUp (star h))]
+    _ = blkDown (star g) * (blkDown g * A) := by rw [← blkUp_mul, hhh, blkUp_one, Matrix.one_mul]
+    _ = A := by rw [← Matrix.mul_assoc, ← blkDown_mul, hgg, blkDown_one, Matrix.one_mul]
+
+/-- The matrix `blkDown a * blkUp b * blkDown c` of `SU(3)` for three matrices `a`, `b`, `c` of `SU(2)`. -/
+noncomputable def su3OfCorners (x : Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 2) ℂ ×
+    Matrix.specialUnitaryGroup (Fin 2) ℂ) : Matrix.specialUnitaryGroup (Fin 3) ℂ :=
+  ⟨blkDown (x.1 : Matrix (Fin 2) (Fin 2) ℂ) * blkUp (x.2.1 : Matrix (Fin 2) (Fin 2) ℂ) *
+      blkDown (x.2.2 : Matrix (Fin 2) (Fin 2) ℂ),
+    mul_mem (mul_mem (blkDown_mem x.1.2) (blkUp_mem x.2.1.2)) (blkDown_mem x.2.2.2)⟩
+
+/-- **The product of the three corners depends continuously on them.** -/
+theorem continuous_su3OfCorners : Continuous su3OfCorners := by
+  have h0 : Continuous fun _ : Matrix (Fin 2) (Fin 2) ℂ => (0 : ℂ) := continuous_const
+  have h1 : Continuous fun _ : Matrix (Fin 2) (Fin 2) ℂ => (1 : ℂ) := continuous_const
+  have he : ∀ i j, Continuous fun M : Matrix (Fin 2) (Fin 2) ℂ => M i j := fun i j => continuous_id.matrix_elem i j
+  have hd : Continuous fun M : Matrix (Fin 2) (Fin 2) ℂ => blkDown M := by
+    refine continuous_matrix fun i j => ?_
+    fin_cases i <;> fin_cases j
+    exacts [h1, h0, h0, h0, he 0 0, he 0 1, h0, he 1 0, he 1 1]
+  have hu : Continuous fun M : Matrix (Fin 2) (Fin 2) ℂ => blkUp M := by
+    refine continuous_matrix fun i j => ?_
+    fin_cases i <;> fin_cases j
+    exacts [he 0 0, he 0 1, h0, he 1 0, he 1 1, h0, h0, h0, h1]
+  have h2 : Continuous fun g : Matrix.specialUnitaryGroup (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ) :=
+    continuous_subtype_val
+  exact Continuous.subtype_mk (((hd.comp (h2.comp continuous_fst)).matrix_mul
+    (hu.comp (h2.comp (continuous_fst.comp continuous_snd)))).matrix_mul
+      (hd.comp (h2.comp (continuous_snd.comp continuous_snd)))) _
+
+/-- **The three corners reach all of `SU(3)`** (`exists_su3_corners`). -/
+theorem su3OfCorners_surjective : Function.Surjective su3OfCorners := by
+  intro A
+  obtain ⟨a, ha, b, hb, c, hc, h⟩ := exists_su3_corners A.2
+  exact ⟨(⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩), Subtype.ext h⟩
+
+/-- **If the points of `SU(2)` with entries in `R` are dense, so are those of `SU(3)`,** for every subring `R` of `ℂ`:
+products of corners have entries in `R`. -/
+theorem su3_dense_of_su2 (R : Subring ℂ)
+    (h : Dense {g : Matrix.specialUnitaryGroup (Fin 2) ℂ | ∀ i j, (g : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R}) :
+    Dense {g : Matrix.specialUnitaryGroup (Fin 3) ℂ | ∀ i j, (g : Matrix (Fin 3) (Fin 3) ℂ) i j ∈ R} := by
+  have hd : ∀ {M : Matrix (Fin 2) (Fin 2) ℂ}, (∀ i j, M i j ∈ R) → ∀ i j, blkDown M i j ∈ R := by
+    intro M hM i j
+    fin_cases i <;> fin_cases j
+    exacts [R.one_mem, R.zero_mem, R.zero_mem, R.zero_mem, hM 0 0, hM 0 1, R.zero_mem, hM 1 0, hM 1 1]
+  have hu : ∀ {M : Matrix (Fin 2) (Fin 2) ℂ}, (∀ i j, M i j ∈ R) → ∀ i j, blkUp M i j ∈ R := by
+    intro M hM i j
+    fin_cases i <;> fin_cases j
+    exacts [hM 0 0, hM 0 1, R.zero_mem, hM 1 0, hM 1 1, R.zero_mem, R.zero_mem, R.zero_mem, R.one_mem]
+  have hm : ∀ {M N : Matrix (Fin 3) (Fin 3) ℂ}, (∀ i j, M i j ∈ R) → (∀ i j, N i j ∈ R) →
+      ∀ i j, (M * N) i j ∈ R := by
+    intro M N hM hN i j
+    rw [Matrix.mul_apply]
+    exact R.sum_mem fun k _ => R.mul_mem (hM i k) (hN k j)
+  refine Dense.mono ?_ (su3OfCorners_surjective.denseRange.dense_image continuous_su3OfCorners (h.prod (h.prod h)))
+  rintro _ ⟨⟨a, b, c⟩, ⟨ha, hb, hc⟩, rfl⟩
+  have ha' : ∀ i j, (a : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R := ha
+  have hb' : ∀ i j, (b : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R := hb
+  have hc' : ∀ i j, (c : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R := hc
+  change ∀ i j, (blkDown (a : Matrix (Fin 2) (Fin 2) ℂ) * blkUp (b : Matrix (Fin 2) (Fin 2) ℂ) *
+    blkDown (c : Matrix (Fin 2) (Fin 2) ℂ)) i j ∈ R
+  exact hm (hm (hd ha') (hu hb')) (hd hc')
+
+/-- **The strong force's group is filled by whole numbers over powers of `13`.** For a subring `R` of `ℂ` that contains
+`ω`, with `ω² + ω + 1 = 0`, and `1/13`, the matrices of `SU(3)` with entries in `R` are dense in `SU(3)`. -/
+theorem eisenstein_su3_dense {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ) (hωR : ω ∈ R)
+    (h13 : (1 / 13 : ℂ) ∈ R) :
+    Dense {g : Matrix.specialUnitaryGroup (Fin 3) ℂ | ∀ i j, (g : Matrix (Fin 3) (Fin 3) ℂ) i j ∈ R} :=
+  su3_dense_of_su2 R (eisenstein_su2_dense hω R hωR h13)
+
+/-- The Standard Model's gauge group `S(U(2) × U(3))`: the pairs of a unitary 2×2 matrix and a unitary 3×3 matrix whose
+determinants multiply to `1`. -/
+def smGroup : Subgroup (Matrix.unitaryGroup (Fin 2) ℂ × Matrix.unitaryGroup (Fin 3) ℂ) where
+  carrier := {g | (g.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (g.2 : Matrix (Fin 3) (Fin 3) ℂ).det = 1}
+  mul_mem' := by
+    intro a b ha hb
+    have ha' : (a.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (a.2 : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := ha
+    have hb' : (b.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (b.2 : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := hb
+    change ((a.1 : Matrix (Fin 2) (Fin 2) ℂ) * (b.1 : Matrix (Fin 2) (Fin 2) ℂ)).det *
+      ((a.2 : Matrix (Fin 3) (Fin 3) ℂ) * (b.2 : Matrix (Fin 3) (Fin 3) ℂ)).det = 1
+    rw [Matrix.det_mul, Matrix.det_mul]
+    linear_combination (b.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (b.2 : Matrix (Fin 3) (Fin 3) ℂ).det * ha' + hb'
+  one_mem' := by
+    change (1 : Matrix (Fin 2) (Fin 2) ℂ).det * (1 : Matrix (Fin 3) (Fin 3) ℂ).det = 1
+    rw [Matrix.det_one, Matrix.det_one, one_mul]
+  inv_mem' := by
+    intro a ha
+    have ha' : (a.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (a.2 : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := ha
+    change (star (a.1 : Matrix (Fin 2) (Fin 2) ℂ)).det * (star (a.2 : Matrix (Fin 3) (Fin 3) ℂ)).det = 1
+    rw [Matrix.star_eq_conjTranspose, Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose,
+      Matrix.det_conjTranspose, ← star_mul', ha', star_one]
+
+/-- The elements of `S(U(2) × U(3))` all of whose matrix entries lie in a subring `R` of `ℂ`. -/
+def smPoints (R : Subring ℂ) : Set smGroup :=
+  {g | (∀ i j, (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R) ∧ ∀ i j, (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) i j ∈ R}
+
+/-- **A phase times a unitary matrix is unitary.** -/
+theorem circle_smul_mem_unitaryGroup {n : Type*} [Fintype n] [DecidableEq n] (z : Circle) {M : Matrix n n ℂ}
+    (hM : M ∈ Matrix.unitaryGroup n ℂ) : (z : ℂ) • M ∈ Matrix.unitaryGroup n ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff] at hM ⊢
+  have hz : (z : ℂ) * star (z : ℂ) = 1 := by
+    rw [← starRingEnd_apply, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul, mul_inv_cancel, Circle.coe_one]
+  rw [star_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hM, hz, one_smul]
+
+/-- The element `(u³ a, u⁻² b)` of `S(U(2) × U(3))` for a phase `u`, a matrix `a` of `SU(2)` and a matrix `b` of
+`SU(3)`. The six triples `(ζ, ζ³, ζ²)` with `ζ⁶ = 1` go to `1`: this is the lock. -/
+noncomputable def smOfFactors
+    (x : Circle × Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 3) ℂ) : smGroup :=
+  ⟨(⟨((x.1 ^ 3 : Circle) : ℂ) • (x.2.1 : Matrix (Fin 2) (Fin 2) ℂ),
+      circle_smul_mem_unitaryGroup _ (Matrix.mem_specialUnitaryGroup_iff.mp x.2.1.2).1⟩,
+    ⟨((x.1⁻¹ ^ 2 : Circle) : ℂ) • (x.2.2 : Matrix (Fin 3) (Fin 3) ℂ),
+      circle_smul_mem_unitaryGroup _ (Matrix.mem_specialUnitaryGroup_iff.mp x.2.2.2).1⟩), by
+    change (((x.1 ^ 3 : Circle) : ℂ) • (x.2.1 : Matrix (Fin 2) (Fin 2) ℂ)).det *
+      (((x.1⁻¹ ^ 2 : Circle) : ℂ) • (x.2.2 : Matrix (Fin 3) (Fin 3) ℂ)).det = 1
+    have e : (x.1 ^ 3) ^ 2 * (x.1⁻¹ ^ 2) ^ 3 = 1 := by group
+    rw [Matrix.det_smul, Matrix.det_smul, Fintype.card_fin, Fintype.card_fin,
+      (Matrix.mem_specialUnitaryGroup_iff.mp x.2.1.2).2, (Matrix.mem_specialUnitaryGroup_iff.mp x.2.2.2).2, mul_one,
+      mul_one, ← Circle.coe_pow, ← Circle.coe_pow, ← Circle.coe_mul, e, Circle.coe_one]⟩
+
+/-- **The element of `S(U(2) × U(3))` depends continuously on its three factors.** -/
+theorem continuous_smOfFactors : Continuous smOfFactors := by
+  have hcoe : Continuous fun z : Circle => (z : ℂ) := continuous_subtype_val
+  have h1 : Continuous fun x : Circle × Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 3) ℂ =>
+      ((x.1 ^ 3 : Circle) : ℂ) := hcoe.comp (continuous_fst.pow 3)
+  have h2 : Continuous fun x : Circle × Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 3) ℂ =>
+      ((x.1⁻¹ ^ 2 : Circle) : ℂ) := hcoe.comp (continuous_fst.inv.pow 2)
+  have h3 : Continuous fun x : Circle × Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 3) ℂ =>
+      (x.2.1 : Matrix (Fin 2) (Fin 2) ℂ) := continuous_subtype_val.comp (continuous_fst.comp continuous_snd)
+  have h4 : Continuous fun x : Circle × Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 3) ℂ =>
+      (x.2.2 : Matrix (Fin 3) (Fin 3) ℂ) := continuous_subtype_val.comp (continuous_snd.comp continuous_snd)
+  refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _
+  · exact Continuous.subtype_mk (h1.smul h3) _
+  · exact Continuous.subtype_mk (h2.smul h4) _
+
+/-- **Every element of `S(U(2) × U(3))` is `(u³ a, u⁻² b)`** with a phase `u`, `a` in `SU(2)` and `b` in `SU(3)`: take a
+sixth root `u` of the determinant of the 2×2 part. -/
+theorem smOfFactors_surjective : Function.Surjective smOfFactors := by
+  rintro ⟨⟨⟨A, hA⟩, ⟨B, hB⟩⟩, h⟩
+  have hdet : A.det * B.det = 1 := h
+  obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq A.det (show (0 : ℕ) < 6 by norm_num)
+  have hn : ‖z‖ = 1 := by
+    have e : A.det * star A.det = 1 := by
+      rw [← Matrix.det_conjTranspose, ← Matrix.star_eq_conjTranspose, ← Matrix.det_mul,
+        Matrix.mem_unitaryGroup_iff.mp hA, Matrix.det_one]
+    have e' : ((‖A.det‖ : ℝ) : ℂ) ^ 2 = 1 := (Complex.mul_conj' A.det).symm.trans e
+    have h1 : ‖A.det‖ ^ 2 = 1 := by exact_mod_cast e'
+    have h2 : ‖A.det‖ = 1 := (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h1
+    refine (pow_eq_one_iff_of_nonneg (norm_nonneg z) (show (6 : ℕ) ≠ 0 by norm_num)).1 ?_
+    rw [← norm_pow, hz, h2]
+  obtain ⟨u, hu⟩ := exists_phase z
+  rw [hn, Complex.ofReal_one, mul_one] at hu
+  have hu6 : ((u ^ 6 : Circle) : ℂ) = A.det := by rw [Circle.coe_pow, hu, hz]
+  have ha : (((u ^ 3)⁻¹ : Circle) : ℂ) • A ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+    refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨circle_smul_mem_unitaryGroup _ hA, ?_⟩
+    have e : ((u ^ 3)⁻¹) ^ 2 * u ^ 6 = 1 := by group
+    rw [Matrix.det_smul, Fintype.card_fin, ← hu6, ← Circle.coe_pow, ← Circle.coe_mul, e, Circle.coe_one]
+  have hb : ((u ^ 2 : Circle) : ℂ) • B ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ := by
+    refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨circle_smul_mem_unitaryGroup _ hB, ?_⟩
+    have e : (u ^ 2) ^ 3 = u ^ 6 := (pow_mul u 2 3).symm
+    rw [Matrix.det_smul, Fintype.card_fin, ← Circle.coe_pow, e, hu6, hdet]
+  refine ⟨(u, ⟨_, ha⟩, ⟨_, hb⟩), Subtype.ext (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))⟩
+  · change ((u ^ 3 : Circle) : ℂ) • ((((u ^ 3)⁻¹ : Circle) : ℂ) • A) = A
+    rw [smul_smul, ← Circle.coe_mul, mul_inv_cancel, Circle.coe_one, one_smul]
+  · change ((u⁻¹ ^ 2 : Circle) : ℂ) • (((u ^ 2 : Circle) : ℂ) • B) = B
+    rw [smul_smul, ← Circle.coe_mul, inv_pow, inv_mul_cancel, Circle.coe_one, one_smul]
+
+/-- **`S(U(2) × U(3))` is compact and connected.** It is a continuous image of circles, through `SU(2)` and `SU(3)`. -/
+theorem smGroup_compact_connected : CompactSpace smGroup ∧ ConnectedSpace smGroup := by
+  have c2 : CompactSpace (Matrix.specialUnitaryGroup (Fin 2) ℂ) :=
+    Function.Surjective.compactSpace continuous_su2OfPhases su2OfPhases_surjective
+  have k2 : ConnectedSpace (Matrix.specialUnitaryGroup (Fin 2) ℂ) :=
+    su2OfPhases_surjective.connectedSpace continuous_su2OfPhases
+  have c3 : CompactSpace (Matrix.specialUnitaryGroup (Fin 3) ℂ) :=
+    Function.Surjective.compactSpace continuous_su3OfCorners su3OfCorners_surjective
+  have k3 : ConnectedSpace (Matrix.specialUnitaryGroup (Fin 3) ℂ) :=
+    su3OfCorners_surjective.connectedSpace continuous_su3OfCorners
+  exact ⟨Function.Surjective.compactSpace continuous_smOfFactors smOfFactors_surjective,
+    smOfFactors_surjective.connectedSpace continuous_smOfFactors⟩
+
+/-- **The Standard Model's group is filled by whole numbers over powers of `13`.** Let the subring `R` of `ℂ` contain
+`ω`, with `ω² + ω + 1 = 0`, and `1/13`; the smallest such ring is `ℤ[ω, 1/13]`. Then the elements of `S(U(2) × U(3))`
+with entries in `R` are dense in `S(U(2) × U(3))`. With the denominator `2` alone they are not, because the determinant
+of the 2×2 part is then one of six units (`eisenstein_norm_four_pow`). -/
+theorem eisenstein_sm_dense {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ) (hωR : ω ∈ R) (h13 : (1 / 13 : ℂ) ∈ R) :
+    Dense (smPoints R) := by
+  have h1 : Dense (phasesIn R : Set Circle) := by
+    obtain ⟨u, huR, hu⟩ := eisenstein_phases_dense hω R hωR h13
+    refine Dense.mono ?_ hu
+    rintro _ ⟨n, rfl⟩
+    exact Subgroup.zpow_mem (phasesIn R) huR n
+  refine Dense.mono ?_ (smOfFactors_surjective.denseRange.dense_image continuous_smOfFactors
+    (h1.prod ((eisenstein_su2_dense hω R hωR h13).prod (eisenstein_su3_dense hω R hωR h13))))
+  rintro _ ⟨⟨u, a, b⟩, ⟨hu, ha, hb⟩, rfl⟩
+  have hu' : u ∈ phasesIn R := hu
+  have ha' : ∀ i j, (a : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R := ha
+  have hb' : ∀ i j, (b : Matrix (Fin 3) (Fin 3) ℂ) i j ∈ R := hb
+  have h3 : ((u ^ 3 : Circle) : ℂ) ∈ R := (mem_phasesIn.1 ((phasesIn R).pow_mem hu' 3)).1
+  have h2 : ((u⁻¹ ^ 2 : Circle) : ℂ) ∈ R := (mem_phasesIn.1 ((phasesIn R).pow_mem ((phasesIn R).inv_mem hu') 2)).1
+  refine ⟨fun i j => ?_, fun i j => ?_⟩
+  · change ((u ^ 3 : Circle) : ℂ) * (a : Matrix (Fin 2) (Fin 2) ℂ) i j ∈ R
+    exact R.mul_mem h3 (ha' i j)
+  · change ((u⁻¹ ^ 2 : Circle) : ℂ) * (b : Matrix (Fin 3) (Fin 3) ℂ) i j ∈ R
+    exact R.mul_mem h2 (hb' i j)
+
+/-- **Once `13` is allowed below the line, a summable gauge-invariant weight sees only hypercharge.** This is
+`eisenstein_sm_gauge_weight` for the denominator `13` instead of `2`. Let the links lie in a subgroup `Γ` of
+`S(U(2) × U(3))` that contains every element with entries in a ring `R` with `ω` and `1/13` in it. A summable weight on
+the links outside a maximal tree that does not change when all of them are conjugated by the same element of `Γ` is
+nonzero only where every link has two blocks that are multiples of `1`. By density such a link commutes with the whole
+group (`gauge_weight_central`). -/
+theorem eisenstein_sm_gauge_weight_thirteen {ι : Type*} {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ)
+    (hωR : ω ∈ R) (h13 : (1 / 13 : ℂ) ∈ R) {Γ : Subgroup smGroup} (hΓ : smPoints R ⊆ (Γ : Set smGroup))
+    {W : (ι → Γ) → ℝ} (hW : Summable W) (hinv : ∀ (h : Γ) (U : ι → Γ), W (fun i => h * U i * h⁻¹) = W U)
+    {U : ι → Γ} (hU : W U ≠ 0) (i : ι) :
+    (∃ z : ℂ, ((U i : smGroup).1.1 : Matrix (Fin 2) (Fin 2) ℂ) = z • (1 : Matrix (Fin 2) (Fin 2) ℂ)) ∧
+      ∃ w : ℂ, ((U i : smGroup).1.2 : Matrix (Fin 3) (Fin 3) ℂ) = w • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+  have hconn : ConnectedSpace smGroup := smGroup_compact_connected.2
+  have hcentral : ∀ x : smGroup, x * (U i : smGroup) * x⁻¹ = (U i : smGroup) :=
+    gauge_weight_central (Dense.mono hΓ (eisenstein_sm_dense hω R hωR h13)) hW hinv hU i
+  have hfin : (Set.range fun x : smGroup => x * (U i : smGroup) * x⁻¹).Finite := by
+    refine (Set.finite_singleton (U i : smGroup)).subset ?_
+    rintro _ ⟨x, rfl⟩
+    exact hcentral x
+  have hstar : star ω = ω ^ 2 := star_eisenstein hω
+  -- the two blocks as representations of the group
+  obtain ⟨ρ₂, hρ₂⟩ : ∃ ρ : smGroup →* Matrix (Fin 2) (Fin 2) ℂ, ∀ g, ρ g = (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) :=
+    ⟨{ toFun := fun g => (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ), map_one' := rfl, map_mul' := fun _ _ => rfl },
+      fun _ => rfl⟩
+  obtain ⟨ρ₃, hρ₃⟩ : ∃ ρ : smGroup →* Matrix (Fin 3) (Fin 3) ℂ, ∀ g, ρ g = (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) :=
+    ⟨{ toFun := fun g => (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ), map_one' := rfl, map_mul' := fun _ _ => rfl },
+      fun _ => rfl⟩
+  have hw : ∀ M ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ, ∃ g : smGroup, ρ₂ g = M := by
+    intro M hM
+    obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp hM
+    refine ⟨⟨(⟨M, hu⟩, 1), ?_⟩, hρ₂ _⟩
+    change M.det * (1 : Matrix (Fin 3) (Fin 3) ℂ).det = 1
+    rw [hd, Matrix.det_one, one_mul]
+  have hc : ∀ M ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ, ∃ g : smGroup, ρ₃ g = M := by
+    intro M hM
+    obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp hM
+    refine ⟨⟨(1, ⟨M, hu⟩), ?_⟩, hρ₃ _⟩
+    change (1 : Matrix (Fin 2) (Fin 2) ℂ).det * M.det = 1
+    rw [hd, Matrix.det_one, one_mul]
+  have hA := eisHalfA_mem hω hstar
+  have hB := eisHalfB_mem hω hstar
+  obtain ⟨w₁, hw₁⟩ := hw _ hA
+  obtain ⟨w₂, hw₂⟩ := hw _ hB
+  obtain ⟨c₁, hc₁⟩ := hc _ (blkUp_mem hA)
+  obtain ⟨c₂, hc₂⟩ := hc _ (blkUp_mem hB)
+  obtain ⟨c₃, hc₃⟩ := hc _ (blkDown_mem hA)
+  obtain ⟨c₄, hc₄⟩ := hc _ (blkDown_mem hB)
+  have h := eisenstein_sm_fc_central hω ρ₂ ρ₃ hw₁ hw₂ hc₁ hc₂ hc₃ hc₄ hfin
+  rwa [hρ₂, hρ₃] at h
+
+open MeasureTheory in
+/-- **A few whole-number configurations reproduce the Standard Model's forces on a lattice exactly, for any finite list
+of measurements.** Let the links of a lattice, finitely or infinitely many, take values in `S(U(2) × U(3))`, let the law
+be a continuous function `W` of them, for instance Wilson's weight on a finite lattice, and let `ν` be a probability
+measure that charges every nonempty open set, for instance the product of the invariant measures. Then for any `k`
+continuous functions of the links there are at most `k + 2` configurations, all of whose matrix entries lie in `R`, for
+instance in `ℤ[ω, 1/13]`, with positive multiplicities of sum `1`, that give exactly the same total weight and the same
+`k` weighted integrals, so the same `k` averages. The multiplicities are real numbers that depend on the list and need
+not be local; nothing is said about gauge invariance of the finite list, about matter fields or about the continuum.
+Every compact gauge group with a dense set of whole-number points allows the same (`exists_exact_weighted_average`), so
+this does not single out the Standard Model. -/
+theorem sm_averages_whole_numbers {L : Type*} {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subring ℂ) (hωR : ω ∈ R)
+    (h13 : (1 / 13 : ℂ) ∈ R) [MeasurableSpace (L → smGroup)] [OpensMeasurableSpace (L → smGroup)]
+    (ν : Measure (L → smGroup)) [IsProbabilityMeasure ν] [ν.IsOpenPosMeasure] {W : (L → smGroup) → ℝ}
+    (hW : Continuous W) {k : ℕ} {f : Fin k → (L → smGroup) → ℝ} (hf : ∀ j, Continuous (f j)) :
+    ∃ (n : ℕ) (U : Fin n → L → smGroup) (m : Fin n → ℝ), n ≤ k + 2 ∧ (∀ i l, U i l ∈ smPoints R) ∧ (∀ i, 0 < m i) ∧
+      ∑ i, m i = 1 ∧ ∑ i, m i * W (U i) = ∫ x, W x ∂ν ∧
+      ∀ j, ∑ i, m i * (f j (U i) * W (U i)) = ∫ x, f j x * W x ∂ν := by
+  have hcomp : CompactSpace smGroup := smGroup_compact_connected.1
+  exact exists_exact_weighted_average ν (eisenstein_sm_dense hω R hωR h13) hW hf
+
+end WholeNumberLinksDense
 
 end SMAnchor

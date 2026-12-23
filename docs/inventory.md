@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2913 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2924 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1625 |
+| `lib/core` | 320 | 1636 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1900,9 +1900,9 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.unipotent_pair_indefinite`: A pair of unipotents that preserves the indefinite form `diag(1, −1)` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.site_field_span_needed`: The spanning hypotheses of `site_field_finite_of_span` cannot be dropped ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sum_two_eisenstein_norms`: Every natural number is a sum of two norms from `ℤ[ω]` ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.exists_fin_two_scaled_unitary`: Every natural number `l` is the multiplier of such a matrix over `ℤ[ω]` ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.signs_invisible_mod`: The primes cannot see how a form splits into plus and minus signs ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.signs_invisible_of_cast_eq_zero`: In a ring where `n = 0` the two forms are the same form in other coordinates ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_fin_two_scaled_unitary`: Every natural number `l` is the multiplier of a 2×2 matrix over `ℤ[ω]` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.signs_invisible_mod`: Over `ℤ[ω]` the primes cannot see how a form splits into plus signs and pairs of minus signs ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.signs_invisible_of_cast_eq_zero`: Over `ℤ[ω]/n` a form with pairs of minus signs is the form with plus signs only, in other coordinates ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.neg_form_isometry_iff`: A form and its negative have the same isometries ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hypercharge_unique`: Hypercharge from anomalies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_anomaly_free`: The Standard Model's hypercharges `1/6, −2/3, 1/3, −1/2, 1` solve the four anomaly equations. ([note](../formalisations/sm-anchor.md))
@@ -1972,6 +1972,17 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.rules_predict_few`: Few rules predict few outcomes ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.exists_short_texts`: The texts of at most `L` letters in a two-letter alphabet are fewer than `2 ^ (L + 1)`. ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.short_rules_predict_few`: What a rule is worth ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_exact_finite_average`: Any finite list of averages is reproduced exactly by few points of a dense set ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_exact_link_average`: Averages over link variables are exact averages over links from a dense set ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.exists_exact_weighted_average`: Averages with a law are exact averages with the same law over links from a dense set ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.circle_denseRange_zpow_of_trace`: A rational trace that is not a whole number gives dense powers ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_su2_dense`: The weak force's group is filled by whole numbers over powers of `13` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_su3_dense`: The strong force's group is filled by whole numbers over powers of `13` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smOfFactors_surjective`: Every element of `S(U(2) × U(3))` is `(u³ a, u⁻² b)` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smGroup_compact_connected`: `S(U(2) × U(3))` is compact and connected ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_sm_dense`: The Standard Model's group is filled by whole numbers over powers of `13` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_sm_gauge_weight_thirteen`: Once `13` is allowed below the line, a summable gauge-invariant weight sees only hypercharge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.sm_averages_whole_numbers`: A few whole-number configurations reproduce the Standard Model's forces on a lattice exactly, for any finite list of measurements ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

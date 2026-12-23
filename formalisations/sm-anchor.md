@@ -148,6 +148,26 @@ The module proves:
   transformed together with the links, does no better: averaged over them by any functional that gauge transformations
   preserve, it is again nonzero only where every link has finitely many conjugates, if the average is summable
   (`SMAnchor.matter_average_support`).
+- **Whole-number links fill the groups of the forces** (`SMAnchor.circle_denseRange_zpow_of_trace`,
+  `SMAnchor.eisenstein_su2_dense`, `SMAnchor.eisenstein_su3_dense`, `SMAnchor.smOfFactors_surjective`,
+  `SMAnchor.smGroup_compact_connected`, `SMAnchor.eisenstein_sm_dense`, `SMAnchor.eisenstein_sm_gauge_weight_thirteen`):
+  if `u` is a point of the unit circle and `u + u⁻¹` is a rational number but not an integer, the powers of `u` are
+  dense in the circle. Let `R` be a subring of `ℂ` that contains `ω`, with `ω² + ω + 1 = 0`, and `1/13`; the smallest is
+  `ℤ[ω, 1/13]`. Then the matrices with entries in `R` are dense in `SU(2)`, in `SU(3)` and in `S(U(2) × U(3))`, the
+  group of pairs of unitary matrices whose determinants multiply to `1`; each of its elements is `(u³a, u⁻²b)` for a
+  phase `u`, an `a` in `SU(2)` and a `b` in `SU(3)`, and it is compact and connected. So the statement above for the
+  denominator `2` holds for `13` as well: for links in a subgroup of `S(U(2) × U(3))` that contains all elements with
+  entries in `R`, a summable weight that is invariant under conjugating every link by the same element is nonzero only
+  where both blocks of every link are multiples of `1` (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`).
+- **Finite lists of averages** (`SMAnchor.exists_exact_finite_average`, `SMAnchor.exists_exact_link_average`,
+  `SMAnchor.exists_exact_weighted_average`, `SMAnchor.sm_averages_whole_numbers`): let `μ` be a probability measure on a
+  topological space that gives every nonempty open set a positive measure, `D` a dense set and `f₁, …, f_k` continuous
+  integrable real functions. Then at most `k + 1` points of `D`, with positive weights of sum `1`, have exactly the
+  averages `∫ f_j dμ`. Let the links, finitely or infinitely many, lie in a compact group `G`, let `Γ` be dense in `G`,
+  and let the law `W` and `f₁, …, f_k` be continuous real functions of the links. Then at most `k + 2` configurations
+  `U_i` with all links in `Γ`, with positive multiplicities `m_i` of sum `1`, give `∑ m_i W(U_i) = ∫ W` and
+  `∑ m_i f_j(U_i) W(U_i) = ∫ f_j W` for every `j`. By the previous item this applies to `G = S(U(2) × U(3))` and links
+  with entries in `ℤ[ω, 1/13]` (`SMAnchor.sm_averages_whole_numbers`).
 - **Tables and site fields on whole-number links** (`SMAnchor.table_weight_support`,
   `SMAnchor.eisenstein_weak_adjoint_table`, `SMAnchor.eisenstein_colour_adjoint_table`,
   `SMAnchor.eisenstein_doublet_table`, `SMAnchor.eisenstein_triplet_table`, `SMAnchor.infinite_dist_of_compact`,
@@ -598,24 +618,26 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.gauge_weight_central`). The centre of the Standard Model's group is a circle, the scalar pairs `(z, w)`
   with `z²w³ = 1`, which is hypercharge. For `S = {2}` the S-integer points are not dense in the whole group, because
   the determinant of the `U(2)` part is then one of the six units of `ℤ[ω]` (`SMAnchor.eisenstein_norm_four_pow`). But
-  it is enough that the S-integer points of `SU(2)` and of `SU(3)` are dense in these two groups (not proved here): the
-  surviving links are then scalar in both parts (`SMAnchor.fixed_of_dense_finite_orbit`, for conjugation), so the
-  partition function sees only an abelian gauge theory of hypercharge, and the non-abelian forces cannot be both exactly
-  gauge invariant and summable on whole-number links; they need a limit, a finite group, a weaker invariance or further
-  fields. When `2` is in `S`, no density is needed: with `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in `SU(2,
-  ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in `SU(3, ℤ[ω, 1/2])`, so a summable gauge-invariant weight on links in
-  `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, for any `S` containing `2`, sees only links whose two
-  blocks are multiples of `1` (`SMAnchor.eisenstein_sm_gauge_weight`): the partition function of the whole-number
-  Standard Model's links sees only links in the circle of hypercharge, and for `S = {2}` there are just six of these,
-  `(±1, w)` with `w³ = 1`, because the elements of norm one in `ℤ[ω, 1/2]` are the six units
-  (`SMAnchor.eisenstein_norm_four_pow`). On links in `SU(2, ℤ[ω, 1/2])` it sees only `±1`
-  (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` without `2` no such statement is proved here, and for `S = ∅`
-  and `S = {3}` it is false: the `U(2)` parts are then monomial, with one nonzero entry in each row and column
-  (`SMAnchor.eisenstein_two_norms_three_pow`), so `(diag(1, −1), −1)` has only two conjugates and is not scalar. Nor can
-  a summable weight on links in a dense group be a continuous function of the link near any link it does not suppress
-  (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other continuous weight are excluded, so a
-  normalisable weight on such links has to depend on something the group's topology does not see, such as the
-  denominators of the entries. The statement is about summable weights: deterministic updates of the kind in
+  it is enough that the S-integer points of `SU(2)` and of `SU(3)` are dense in these two groups. They are if `S`
+  contains `13` (`SMAnchor.eisenstein_su2_dense`, `SMAnchor.eisenstein_su3_dense`) and, by strong approximation, if `S`
+  contains any prime other than `3` (textbook, not proved here). The surviving links are then scalar in both parts
+  (`SMAnchor.fixed_of_dense_finite_orbit`, for conjugation), so the partition function sees only an abelian gauge theory
+  of hypercharge, and the non-abelian forces cannot be both exactly gauge invariant and summable on whole-number links;
+  they need a limit, a finite group, a weaker invariance or further fields. When `2` is in `S`, no density is needed:
+  with `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in `SU(2, ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in
+  `SU(3, ℤ[ω, 1/2])`, so a summable gauge-invariant weight on links in `S(U(2) × U(3))` with entries in the S-integers
+  of `ℚ(ω)`, for any `S` containing `2`, sees only links whose two blocks are multiples of `1`
+  (`SMAnchor.eisenstein_sm_gauge_weight`): the partition function of the whole-number Standard Model's links sees only
+  links in the circle of hypercharge, and for `S = {2}` there are just six of these, `(±1, w)` with `w³ = 1`, because
+  the elements of norm one in `ℤ[ω, 1/2]` are the six units (`SMAnchor.eisenstein_norm_four_pow`). On links in
+  `SU(2, ℤ[ω, 1/2])` it sees only `±1` (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` that contain `13` the
+  same follows from density (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`). For other sets without `2` it is not
+  proved here, and for `S = ∅` and `S = {3}` it is false: the `U(2)` parts are then monomial, with one nonzero entry in
+  each row and column (`SMAnchor.eisenstein_two_norms_three_pow`), so `(diag(1, −1), −1)` has only two conjugates and is
+  not scalar. Nor can a summable weight on links in a dense group be a continuous function of the link near any link it
+  does not suppress (`SMAnchor.summable_discontinuous_dense`): Wilson's weight and every other continuous weight are
+  excluded, so a normalisable weight on such links has to depend on something the group's topology does not see, such as
+  the denominators of the entries. The statement is about summable weights: deterministic updates of the kind in
   `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update that looks only
   at the link itself is covariant only if it is a central translation (`SMAnchor.single_link_update_central`). 't Hooft
   wrote that it "may well be that we have to replace the usual local symmetry group by a unitary transformation group
@@ -623,6 +645,18 @@ an arithmetic home and show where that home stops.
   icosahedral group of order 120, as the answer. That group contains the quaternion group `{±1, ±i, ±j, ±k}` (textbook);
   `SU(2)` over `ℚ(√−3)` has no quaternion subgroup (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has
   one (`SMAnchor.gaussian_su2_quaternion`).
+- **For any finite list of measurements a few whole-number configurations are enough, for these forces as for others.**
+  Take the ordinary theory on a finite lattice, without matter fields, with links in the whole of `S(U(2) × U(3))` and
+  Wilson's weight, and any finite list of continuous real functions of the links, such as the real and imaginary parts
+  of all Wilson loops up to a given length. Their averages are exactly those of a few configurations whose links have
+  entries in `ℤ[ω, 1/13]`, weighted by the same law and counted with suitable positive multiplicities
+  (`SMAnchor.sm_averages_whole_numbers`). This does not contradict the item before. There the weight had to be exactly
+  gauge invariant and summable over all whole-number links; here there is a finite list of configurations, its
+  multiplicities are real numbers that depend on the functions chosen and need not be local, and no gauge invariance is
+  claimed. Nor does it favour the Standard Model: the proof needs only a compact group and a dense set of links
+  (`SMAnchor.exists_exact_weighted_average`), and `13` has no meaning beyond being the smallest prime for which the
+  short proof below works. Nothing is said about matter fields or about a continuum limit. That finitely many points
+  reproduce finitely many integrals is a classical theorem (Richter, Tchakaloff; textbook).
 - **Whole-number forces need a ruler at the sites.** The previous item says that the links alone are not enough; an
   ordinary Higgs field, integrated against a gauge-invariant measure, does not help (`SMAnchor.matter_average_support`),
   nor do tables of numbers in the representations of the group, if the weight has to be summable over them as well
@@ -827,11 +861,11 @@ No paper here uses these results; they are formalised for their own sake.
 
 ## How the Lean statement differs
 
-- **Algebra, not Lie groups.** The lock is computed in `F^× × SL₂(F) × SL₃(F)` over a field, with scalar matrices;
-  the compact groups are not used. That `S(U(m) × U(n))` is the image of `U(1) × SU(m) × SU(n)` under the map of
-  `SMAnchor.lock_order` is textbook and not proved in Lean. That central elements act on an irreducible representation
-  by a scalar, and the centres of `SU(2)` and `SU(3)`, are taken as known: the multiplets enter as `(6Y, 2j, t)`
-  (`SMAnchor.lockPhase`).
+- **Algebra, not Lie groups.** The lock is computed in `F^× × SL₂(F) × SL₃(F)` over a field, with scalar matrices; the
+  compact groups are not used there. That `S(U(m) × U(n))` is the image of `U(1) × SU(m) × SU(n)` under the map of
+  `SMAnchor.lock_order` is textbook, and proved in Lean only for `(m, n) = (2, 3)` (`SMAnchor.smOfFactors_surjective`).
+  That central elements act on an irreducible representation by a scalar, and the centres of `SU(2)` and `SU(3)`, are
+  taken as known: the multiplets enter as `(6Y, 2j, t)` (`SMAnchor.lockPhase`).
 - **The lock test** is stated as the existence of a primitive root of unity in the field, the condition for `μ_m` to
   be made of `K`-points; the compact `ℚ`-forms of the groups are not constructed. For the pairs `S(U(m) × U(n))` and the
   spinor families it is stated as `φ(lcm) ≤ 2` or `φ(lcm) = 2` instead. Lean proves that an order with `φ > 2` never
@@ -942,6 +976,19 @@ No paper here uses these results; they are formalised for their own sake.
   positive power of `A` or `B` also has trace other than `2`, since `2qⁿ` is even, so it fixes no nonzero vector; a 3×3
   matrix that commutes with it placed in one corner is therefore block diagonal, and one that commutes with powers of
   both matrices in both corners has two overlapping 2×2 blocks that are scalar by the weak argument, so it is scalar.
+- **Density and finite averages.** If `uⁿ = 1` with `n > 0`, then `u`, `u⁻¹` and their sum are algebraic integers, and a
+  rational algebraic integer is an integer; and a point of the circle without finite order has dense powers (Mathlib's
+  `AddCircle.denseRange_zsmul_iff`). The phase `(4 + ω)/(3 − ω) = (15 + 7ω)/13` and its inverse have the sum `23/13`,
+  the point `(5 + 12i)/13` and its inverse the sum `10/13`. Every matrix of `SU(2)` is `[[p c, −q̄ s], [q s, p̄ c]]`
+  with two phases `p`, `q` and a point `c + is` of the circle; every matrix of `SU(3)` is a product of three matrices of
+  `SU(2)` placed in the bottom-right, the top-left and again the bottom-right corner: the inverses of the first two turn
+  its first column into `(1, 0, 0)`, and a matrix in the bottom-right corner is left; and for `S(U(2) × U(3))` take a
+  sixth root `u` of the determinant of the 2×2 part. These maps are continuous and onto, so they carry dense sets to
+  dense sets, and compactness and connectedness come from the circle. For the averages, let `F = (f₁, …, f_k)`. In the
+  span of the values of `F` minus their mean, a linear functional that is nonpositive on the values at the points of `D`
+  is nonpositive everywhere and has mean `0`, so it is `0`; hence no hyperplane separates the mean of `F` from the
+  values at the points of `D`, and the mean lies in their convex hull. Carathéodory's theorem leaves at most `k + 1`
+  points. The law `W` counts as one more function.
 - **Tables and site fields.** If `T` has finitely many images, a positive power of every element fixes it, by the
   pigeonhole argument above. For the divergence, the images of `u` under elements that fix `s` all have the weight of
   `u`; the distance between two loops is gauge invariant, and an infinite set of points of a compact metric space has
@@ -965,8 +1012,8 @@ No paper here uses these results; they are formalised for their own sake.
 
 ## What is not here
 
-The compact groups and their rational forms; a proof that nothing in `U(1) × SU(2) × SU(3)` outside the lock acts
-trivially on the Standard Model's fields, so that of its quotients by parts of the lock only `S(U(2) × U(3))` acts
+The theory of compact groups and their rational forms; a proof that nothing in `U(1) × SU(2) × SU(3)` outside the lock
+acts trivially on the Standard Model's fields, so that of its quotients by parts of the lock only `S(U(2) × U(3))` acts
 faithfully on them; the F-theory geometry behind `SMAnchor.fibreHiggsings` and the D3 count; the field theory behind the
 trace-anomaly coefficients; the lattice behind `SMAnchor.gauge_weight_support` and `SMAnchor.holonomy_sum_diverges`
 (plaquettes, maximal trees, the cut around a periodic lattice, the uniqueness of counting measure) and the conjugacy
