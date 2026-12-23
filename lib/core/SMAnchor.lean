@@ -7205,7 +7205,7 @@ theorem eisenstein_phases_dense {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (R : Subr
     rw [e]
     exact R.add_mem (R.mul_mem (hnat 15) h13) (R.mul_mem (hnat 7) (R.mul_mem hωR h13))
   · have e : ((u⁻¹ : Circle) : ℂ) = ((8 : ℕ) : ℂ) * (1 / 13) - ((7 : ℕ) : ℂ) * (ω * (1 / 13)) := by
-      push_cast
+      push_cast at hu' ⊢
       linear_combination hu' / 13
     rw [e]
     exact R.sub_mem (R.mul_mem (hnat 8) h13) (R.mul_mem (hnat 7) (R.mul_mem hωR h13))
