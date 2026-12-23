@@ -10909,7 +10909,7 @@ private theorem shear_flip_omega (p : ShearData) :
   simp only [Matrix.mul_zero, Matrix.zero_mul, zero_add, add_zero, sub_zero]
   ext i j
   simp only [Matrix.mul_apply, Matrix.neg_apply, Matrix.transpose_apply, Fin.sum_univ_five]
-  fin_cases i <;> fin_cases j <;> simp [ShearData.omegaPart, ShearData.neg, antiDiag5] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [ShearData.omegaPart, ShearData.neg, antiDiag5]
 
 /-- The whole-number identities behind products of shears and behind `S(p)ᴴ J = J S(p)⁻¹`. -/
 private theorem shear_identities (p q : ShearData) :
