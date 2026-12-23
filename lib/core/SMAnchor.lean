@@ -300,6 +300,11 @@ singles the group out, and the facts that limit the answer.
   half-spinors along a one-parameter subgroup (textbook, not formalised), a half-spinor of any size whose net content is
   a whole number of families carries one net family or one net mirror, for every action of the Standard Model's group:
   three never come from one half-spinor.
+* **The lock's ring has no even unimodular Hermitian form** (`eisenstein_even_not_unimodular`): if `H` is an `n × n`
+  Hermitian matrix, `n ≥ 1`, with entries in `ℤ[ω]` (`ω² + ω + 1 = 0`) and `x* H x` is an even integer for every
+  `x ∈ ℤ[ω]^n`, then every entry of `H` lies in `2ℤ[ω]` and `|det H| ≠ 1`. The first step is the argument of Lemma 1
+  of Kim, Kim and Park (arXiv 0809.0799) for `ℚ(√−3)`. The statement is elementary; it says that a rule asking for an
+  even unimodular Hermitian lattice over the field's own ring never holds for the lock's field, in any rank.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -10226,5 +10231,152 @@ theorem half_spinor_one_family {m c d : ℕ} (a : Fin m → ℕ) (b : Fin 5 → 
   exact ⟨hm, by rw [hNs]; exact hs⟩
 
 end OneSpinor
+
+/-! ### The lock's ring has no even unimodular Hermitian form
+
+Let `ω ∈ ℂ` be a root of `X² + X + 1`, so that `ℤ[ω] = {a + bω : a, b ∈ ℤ}` is the lock's ring. Call a Hermitian
+matrix `H` with entries in `ℤ[ω]` *even* if `x* H x` is an even integer for every `x ∈ ℤ[ω]^n`. Testing `x = e_i`,
+`e_i + e_j` and `e_i + ω e_j` shows that every entry of an even `H` lies in `2ℤ[ω]`, so `det H` is `2^n` times an
+element of `ℤ[ω]` and `|det H| ≠ 1` (`eisenstein_even_not_unimodular`): over the lock's ring no even Hermitian form is
+unimodular, in any rank. The first step is the argument of Lemma 1 of Kim, Kim and Park (arXiv 0809.0799, p. 3), here
+for `ℚ(√−3)` and in matrix form; the determinant is added. -/
+
+section EvenHermitian
+
+open scoped Matrix
+
+/-- `ω̄ = −1 − ω` for a complex root `ω` of `X² + X + 1`: the root is not real, so its conjugate is the other root. -/
+private theorem eis_conj {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) : star ω = -1 - ω := by
+  have h2 : ω * ω + ω + 1 = 0 := by linear_combination hω
+  have hre := congrArg Complex.re h2
+  have him := congrArg Complex.im h2
+  rw [Complex.add_re, Complex.add_re, Complex.mul_re, Complex.one_re, Complex.zero_re] at hre
+  rw [Complex.add_im, Complex.add_im, Complex.mul_im, Complex.one_im, Complex.zero_im] at him
+  have hx : 2 * ω.re + 1 = 0 := by
+    have h3 : ω.im * (2 * ω.re + 1) = 0 := by linear_combination him
+    rcases mul_eq_zero.mp h3 with h | h
+    · rw [h] at hre
+      exfalso
+      nlinarith [sq_nonneg (2 * ω.re + 1)]
+    · exact h
+  rw [Complex.star_def]
+  apply Complex.ext
+  · rw [Complex.conj_re, Complex.sub_re, Complex.neg_re, Complex.one_re]
+    linarith
+  · rw [Complex.conj_im, Complex.sub_im, Complex.neg_im, Complex.one_im]
+    ring
+
+/-- The lock's ring `ℤ[ω] = {a + bω : a, b ∈ ℤ}` inside `ℂ`, for a root `ω` of `X² + X + 1`. -/
+private def eisSubring {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) : Subring ℂ where
+  carrier := {z | ∃ a b : ℤ, z = a + b * ω}
+  mul_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨a * c - b * d, a * d + b * c - b * d, by push_cast; linear_combination ((b : ℂ) * d) * hω⟩
+  one_mem' := ⟨1, 0, by simp⟩
+  add_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨a + c, b + d, by push_cast; ring⟩
+  zero_mem' := ⟨0, 0, by simp⟩
+  neg_mem' := by
+    rintro _ ⟨a, b, rfl⟩
+    exact ⟨-a, -b, by push_cast; ring⟩
+
+private theorem mem_eisSubring {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) {z : ℂ} :
+    z ∈ eisSubring hω ↔ ∃ a b : ℤ, z = a + b * ω :=
+  Iff.rfl
+
+/-- A matrix with entries in `ℤ[ω]` has its determinant in `ℤ[ω]`. -/
+private theorem eis_det_mem {n : ℕ} {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (A B : Fin n → Fin n → ℤ) :
+    ∃ p q : ℤ, (Matrix.of fun i j => (A i j : ℂ) + B i j * ω).det = p + q * ω := by
+  obtain ⟨M, hM⟩ : ∃ M : Matrix (Fin n) (Fin n) (eisSubring hω),
+      (eisSubring hω).subtype.mapMatrix M = Matrix.of fun i j => (A i j : ℂ) + B i j * ω :=
+    ⟨Matrix.of fun i j => (⟨A i j + B i j * ω, (mem_eisSubring hω).mpr ⟨A i j, B i j, rfl⟩⟩ : eisSubring hω), rfl⟩
+  obtain ⟨p, q, hpq⟩ := (mem_eisSubring hω).mp M.det.2
+  refine ⟨p, q, ?_⟩
+  rw [← hM, ← RingHom.map_det]
+  exact hpq
+
+/-- `|a + bω|² = a² − ab + b²`. -/
+private theorem eis_normSq {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0) (p q : ℤ) :
+    Complex.normSq (p + q * ω) = ((p ^ 2 - p * q + q ^ 2 : ℤ) : ℝ) := by
+  rw [← Complex.ofReal_inj, ← Complex.mul_conj, starRingEnd_apply, star_add, star_mul', star_intCast, star_intCast,
+    eis_conj hω]
+  push_cast
+  linear_combination (-((q : ℂ) ^ 2)) * hω
+
+/-- **The lock's ring has no even unimodular Hermitian form.** Let `ω ∈ ℂ` with `ω² + ω + 1 = 0`, and let `H` be an
+`n × n` Hermitian matrix, `n ≥ 1`, with entries in `ℤ[ω] = {a + bω : a, b ∈ ℤ}`. If `x* H x` is an even integer for
+every `x ∈ ℤ[ω]^n`, then every entry of `H` lies in `2ℤ[ω]` and `|det H| ≠ 1`, so `H` is not unimodular (the
+determinant of a Hermitian matrix is real, and a unimodular one over `ℤ[ω]` has determinant `±1`). The diagonal entries
+are values of the form; for an entry `a + bω`, the vectors `e_i + e_j` and `e_i + ω e_j` give `2a − b` and `−a − b`
+even, so `a` and `b` are even; then `det H = 2^n (p + qω)` with `p, q ∈ ℤ`, and `|det H|² = 4^n (p² − pq + q²)` is a
+multiple of `4`. Over `ℚ(√−m)` with `m ≡ 3 (mod 4)`, the first step is the argument of Lemma 1 of B. M. Kim, J. Y. Kim
+and P.-S. Park, *Even universal binary Hermitian lattices over imaginary quadratic fields*, arXiv 0809.0799, p. 3: "A
+primitive even Hermitian lattice exists over the field `ℚ(√−m)` only when `m ≢ 3 (mod 4)`", proved with the vectors
+`u + v` and `u + ωv`. The Lean covers `m = 3`, the lock's field, and adds the determinant. -/
+theorem eisenstein_even_not_unimodular {n : ℕ} (hn : 0 < n) {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0)
+    (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) (hO : ∀ i j, ∃ a b : ℤ, H i j = a + b * ω)
+    (heven : ∀ x : Fin n → ℂ, (∀ k, ∃ a b : ℤ, x k = a + b * ω) → ∃ m : ℤ, star x ⬝ᵥ (H *ᵥ x) = 2 * m) :
+    (∀ i j, ∃ a b : ℤ, H i j = 2 * (a + b * ω)) ∧ ‖H.det‖ ≠ 1 := by
+  have hc := eis_conj hω
+  have quad : ∀ (i j : Fin n) (c : ℂ), star (Pi.single i 1 + Pi.single j c : Fin n → ℂ) ⬝ᵥ
+      (H *ᵥ (Pi.single i 1 + Pi.single j c)) = H i i + H i j * c + star c * (H j i + H j j * c) := by
+    intro i j c
+    have row : ∀ k, (H *ᵥ (Pi.single i 1 + Pi.single j c)) k = H k i + H k j * c := by
+      intro k
+      change (fun l => H k l) ⬝ᵥ (Pi.single i 1 + Pi.single j c) = _
+      rw [dotProduct_add, dotProduct_comm, single_dotProduct, dotProduct_comm, single_dotProduct]
+      ring
+    rw [star_add, ← Pi.single_star, ← Pi.single_star, star_one, add_dotProduct, single_dotProduct,
+      single_dotProduct, row, row, one_mul]
+  have memS : ∀ (i j : Fin n) (c : ℂ), (∃ a b : ℤ, c = a + b * ω) →
+      ∀ k, ∃ a b : ℤ, (Pi.single i 1 + Pi.single j c : Fin n → ℂ) k = a + b * ω := by
+    rintro i j c ⟨a, b, rfl⟩ k
+    refine ⟨(if k = i then 1 else 0) + (if k = j then a else 0), if k = j then b else 0, ?_⟩
+    rw [Pi.add_apply, Pi.single_apply, Pi.single_apply]
+    split_ifs <;> push_cast <;> ring
+  have diag : ∀ i, ∃ m : ℤ, H i i = 2 * m := by
+    intro i
+    obtain ⟨m, hm⟩ := heven (Pi.single i 1 + Pi.single i 0) (memS i i 0 ⟨0, 0, by simp⟩)
+    rw [quad] at hm
+    exact ⟨m, by simpa using hm⟩
+  have offd : ∀ i j, ∃ a b : ℤ, H i j = 2 * (a + b * ω) := by
+    intro i j
+    obtain ⟨a, b, hab⟩ := hO i j
+    obtain ⟨mi, hmi⟩ := diag i
+    obtain ⟨mj, hmj⟩ := diag j
+    have hji : H j i = a + b * (-1 - ω) := by
+      rw [← hH.apply j i, hab, star_add, star_mul', star_intCast, star_intCast, hc]
+    obtain ⟨m1, hm1⟩ := heven (Pi.single i 1 + Pi.single j 1) (memS i j 1 ⟨1, 0, by simp⟩)
+    obtain ⟨m2, hm2⟩ := heven (Pi.single i 1 + Pi.single j ω) (memS i j ω ⟨0, 1, by simp⟩)
+    rw [quad, star_one] at hm1
+    rw [quad, hc] at hm2
+    have E1 : (2 * a - b : ℂ) = 2 * (m1 - mi - mj) := by linear_combination hm1 - hmi - hmj - hab - hji
+    have E2 : (-a - b : ℂ) = 2 * (m2 - mi - mj) := by
+      linear_combination hm2 - hmi - ω * hab - (-1 - ω) * hji - (-1 - ω) * ω * hmj - (2 * (b : ℂ) - 2 * mj) * hω
+    refine ⟨m1 - m2 - a, a - m1 + mi + mj, ?_⟩
+    push_cast
+    linear_combination hab + (1 - ω) * E1 - E2
+  choose A B hAB using offd
+  obtain ⟨p, q, hpq⟩ := eis_det_mem hω A B
+  have hH2 : H = (2 : ℂ) • Matrix.of fun i j => (A i j : ℂ) + B i j * ω := by
+    ext i j
+    rw [hAB i j]
+    rfl
+  have hdet : H.det = ((2 ^ n * p : ℤ) : ℂ) + ((2 ^ n * q : ℤ) : ℂ) * ω := by
+    rw [hH2, Matrix.det_smul, Fintype.card_fin, hpq]
+    push_cast
+    ring
+  refine ⟨fun i j => ⟨A i j, B i j, hAB i j⟩, fun h1 => ?_⟩
+  have h2 : Complex.normSq H.det = 1 := by rw [Complex.normSq_eq_norm_sq, h1, one_pow]
+  rw [hdet, eis_normSq hω] at h2
+  have h3 : (2 ^ n * p) ^ 2 - 2 ^ n * p * (2 ^ n * q) + (2 ^ n * q) ^ 2 = (1 : ℤ) := by exact_mod_cast h2
+  obtain ⟨t, ht⟩ : (2 : ℤ) ∣ 2 ^ n := dvd_pow_self 2 hn.ne'
+  have h4 : (4 : ℤ) ∣ 1 := by
+    rw [← h3, ht]
+    exact ⟨t ^ 2 * (p ^ 2 - p * q + q ^ 2), by ring⟩
+  omega
+
+end EvenHermitian
 
 end SMAnchor

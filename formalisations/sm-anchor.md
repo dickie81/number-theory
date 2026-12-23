@@ -480,6 +480,14 @@ The module proves:
   `± u^k (u^{2|α|} − 1)`. So if one half-spinor contains `N ≠ 0` net families, for any action of the Standard Model's
   group on `ℝ^{2m}`, then `m = 5` and it carries one net family or one net mirror; for `m > 5` the net number is zero.
   Three net families never come from one half-spinor; they need copies, or other structure.
+- **No even unimodular Hermitian form over the lock's ring** (`SMAnchor.eisenstein_even_not_unimodular`): let
+  `ω² + ω + 1 = 0` and let `H` be an `n × n` Hermitian matrix, `n ≥ 1`, with entries in `ℤ[ω]`. If `x* H x` is an even
+  integer for every `x ∈ ℤ[ω]^n`, then every entry of `H` lies in `2ℤ[ω]` and `|det H| ≠ 1`, so `H` is not
+  unimodular. The vectors `e_i + e_j` and `e_i + ω e_j` make both coordinates of an entry `a + bω` even. Kim, Kim
+  and Park prove "a primitive even Hermitian lattice exists over the field `ℚ(√−m)` only when `m ≢ 3 (mod 4)`" with
+  the same two vectors; the Lean covers `m = 3`, the lock's field, in matrix form, and adds the determinant. So a rule
+  that asks for an even unimodular Hermitian lattice over the field's own ring never holds for the lock's field, in
+  any rank. The statement is elementary.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1121,6 +1129,8 @@ itself. What is proved is relative, as listed.
 - Strong transitivity: V. G. Kac, *Classification of infinite-dimensional simple linearly compact Lie superalgebras*,
   ESI preprint 605 (1998), pp. 15 and 43. `E(3|6)` and the Standard Model: V. G. Kac, *Classification of
   supersymmetries*, Proceedings of the ICM 2002, Vol. I, 319–344, arXiv math-ph/0302016, p. 320.
+- Even Hermitian lattices: B. M. Kim, J. Y. Kim and P.-S. Park, *Even universal binary Hermitian lattices over
+  imaginary quadratic fields*, arXiv 0809.0799 (2008), p. 3 (Lemma 1).
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
 
@@ -1190,6 +1200,10 @@ No paper here uses these results; they are formalised for their own sake.
   integer coefficients. The characters of half-spinors, the choice of a one-parameter subgroup that avoids the kernels
   of the weights, and the clearing of signs and powers of the variable are not formalised, nor is the further step
   that the weights are then those of `5 + 5̄`.
+- **Even Hermitian forms as matrices.** `SMAnchor.eisenstein_even_not_unimodular` is stated for a Hermitian complex
+  matrix whose entries have the form `a + bω` with `a, b ∈ ℤ`, with evenness asked of `x* H x` for every vector of
+  that form, rather than for a lattice over the ring of integers of `ℚ(√−3)`. It concludes `|det H| ≠ 1`; that a
+  unimodular Hermitian matrix over `ℤ[ω]` has determinant `±1` is not formalised.
 
 ## How it was done
 
@@ -1342,6 +1356,10 @@ No paper here uses these results; they are formalised for their own sake.
 - **Counting the root `1`.** `X^a − 1 = (1 + X + ⋯ + X^{a−1})(X − 1)`, and the first factor is `a ≠ 0` at `1`, so the
   root `1` is simple; multiplicities add over products in `ℤ[X]`, and a nonzero constant or a power of `X` adds
   nothing. Leading coefficients multiply, and each `X^a − 1` has leading coefficient `1`.
+- **Two test vectors.** For an entry `h = a + bω` of an even `H`, the values of `x* H x` at `x = e_i + e_j` and
+  `x = e_i + ω e_j` are, apart from the even diagonal entries, `h + h̄ = 2a − b` and `hω + ω̄h̄ = −a − b`, using
+  `ω̄ = −1 − ω`; so `a` and `b` are even. The determinant of a matrix over `ℤ[ω]` lies in `ℤ[ω]` (a subring of
+  `ℂ`), so `det H = 2^n (p + qω)`, and `|p + qω|² = p² − pq + q²` makes `|det H|²` a multiple of `4`.
 
 ## What is not here
 

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2958 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2959 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1670 |
+| `lib/core` | 320 | 1671 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2017,6 +2017,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.antisymm_reach_iff`: Matrices carry any nonzero antisymmetric matrix to any antisymmetric one exactly in at most three variables ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.tensor_reach_iff`: Matrices on both sides carry any nonzero matrix to any matrix only when there is one row or one column ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.half_spinor_one_family`: One half-spinor carries at most one net family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eisenstein_even_not_unimodular`: The lock's ring has no even unimodular Hermitian form ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 
