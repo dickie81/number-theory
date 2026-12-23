@@ -119,10 +119,20 @@ answer.
   whole-number matrices with whole-number inverses leave the standard lattice at every prime as it is, so for an
   indefinite form rulers at the primes alone can leave the total infinite. The hypothesis of `site_field_finite_of_span`
   that the loops span all matrices cannot be dropped.
-* **A ruler hides the larger group** (`ruler_invisible`): if a group acts transitively on the site fields, its invariant
-  functions of configurations and site fields correspond one to one to the functions of the configurations alone that
-  are invariant under the stabiliser of one site field. So a law in which the site field may appear freely carries no
-  trace of the larger group; only a restriction on how it appears could.
+* **Signs that no prime can see** (`sum_two_eisenstein_norms`, `exists_fin_two_scaled_unitary`, `signs_invisible_mod`,
+  `signs_invisible_of_cast_eq_zero`, `neg_form_isometry_iff`): every natural number is a sum of two norms from `ℤ[ω]`.
+  So modulo every whole number the Hermitian form over `ℤ[ω]` with any plus signs and an even number of minus signs is
+  the form with plus signs only, written in other coordinates. In an odd number of variables the form or its negative
+  has an even number of minus signs, and the two have the same isometries. No congruence therefore tells three plus and
+  two minus signs from five plus signs: a choice of `3 + 2` has to be made at the real place.
+* **A ruler hides the larger group** (`ruler_invisible`, `gauge_ruler_invisible`, `gauge_matter_ruler_invisible`,
+  `finite_gauge_in_disguise`): if a group acts transitively on the site fields, its invariant functions of
+  configurations and site fields correspond one to one to the functions of the configurations alone that are invariant
+  under the stabiliser of one site field. So a law in which the site field may appear freely carries no trace of the
+  larger group; only a restriction on how it appears could. On a lattice, with a ruler at every site and one element of
+  the group at every site as a gauge transformation, the same holds for link variables and matter fields. If the
+  stabiliser of a ruler is finite, what is left is invariance under a finite group at each site, though the links still
+  take values in the larger group.
 * **Hypercharge from anomalies** (`hypercharge_unique`, `sm_anomaly_free`): without a right-handed neutrino the four
   anomaly equations of one family force the Standard Model's hypercharges up to scale, or the vector-like
   solution `Y_Q = 0`. With one (`hypercharge_not_unique`), every `a·Y + b·(B − L)` solves them. For rational
@@ -141,6 +151,24 @@ answer.
   (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only one with fifteen is one family of the
   Standard Model. The lock does the work of the older assumption "no fermion has `Y = 0`", as Froggatt, Smith and
   Nielsen observed for the full lock; the minimality is still an input, and it gives one family, not three.
+* **The smallest matter in antisymmetric powers, and the fewest force carriers** (`wedge_anomaly`,
+  `wedge_anomaly_compl`, `wedge_gravity`, `wedgeAnomaly_sum_cubes`, `antisymmetric_matter`,
+  `antisymmetric_matter_attained`, `fewest_carriers`, `wedge_content`): along a traceless diagonal `h` the sum of the
+  cubes of the charges of the antisymmetric power `Λᵏ ℂⁿ` is `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)` times `∑ h³`.
+  For `SU(n)` with any `n`, a chiral anomaly-free content made of antisymmetric powers has at least fifteen Weyl
+  fermions, and fifteen only for `n = 5` with `Λ² + Λ⁴` or its mirror image. Split as `3 + 2`, that is one family of the
+  Standard Model (`wedge_content`), and among the groups `S(U(p) × U(q))` with `p + q = 5` the one with the fewest force
+  carriers is `S(U(3) × U(2))`. So "smallest matter, then fewest force carriers" gives the Standard Model's group and
+  one family with no number theory at all. The rule was found after the answer was known, its second step looks at
+  two-block groups only, and it says nothing about the number of families.
+* **Fifteen states from fractions** (`fraction_packets`, `fifteen_le_fraction_packets`, `fraction_packets_attained`,
+  `fraction_packets_bound_needed`, `cutCharges_two_blocks`): let a charge `p / q` in lowest terms come only in packets
+  of `q` states, let no charge exceed `1`, and let the charges and their cubes sum to zero. A content that is not
+  left-right symmetric then has at least fifteen states, and up to exchanging left and right exactly two contents have
+  fifteen: the hypercharges of one Standard Model family, and a second list with the charges `1, 1/2, 1/4, 3/4`. They
+  are the two ways to cut five into two blocks, `3 + 2` and `4 + 1`. The bound on the charges is an assumption: with
+  charges up to `3/2` eleven states are enough. The statement was found with the family in view, so it describes a
+  family and gives no reason for it.
 * **Families** (`family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry acting alike
   on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times a fixed
   polynomial in the charges, so the conditions modulo `n` are `n ∣ N(3a + b)`; every `N ≥ 2` is the number of
@@ -2694,6 +2722,160 @@ theorem ruler_invisible {G X S Y : Type*} [Group G] [MulAction G X] [MulAction G
     show F x s = f ((c s)⁻¹ • x)
     rw [← hF.2, ← hF.1 (c s) ((c s)⁻¹ • x) s₀, smul_inv_smul, hc]
 
+/-- **On a lattice, a ruler at every site hides the larger gauge group.** The link `e` runs from the site `src e` to the
+site `tgt e` and has a value `u e` in a group `G`. The site `v` carries a site field, its ruler: a point `s v` of a set
+`S` on which `G` acts transitively. A gauge transformation `g` is one element of `G` for each site; it takes `u e` to
+`g (tgt e) * u e * (g (src e))⁻¹` and `s v` to `g v • s v`. Let `s₀` be one ruler. Every function of the links alone
+that the gauge transformations with values in the stabiliser of `s₀` leave unchanged is the value, with `s₀` at every
+site, of exactly one function of links and rulers that all gauge transformations leave unchanged. The converse is
+immediate and is not part of the statement: a function of links and rulers that all gauge transformations leave
+unchanged has, with `s₀` at every site, a value that the gauge transformations with values in the stabiliser of `s₀`
+leave unchanged. So the weights that a lattice gauge theory of `G` may have when they use the rulers freely are, in
+other words, the weights of the links alone that are gauge invariant for the stabiliser of one ruler. The links still
+take values in `G`. This is the case of `ruler_invisible` in which the group is the group of all gauge transformations.
+It does not say which of these functions is a law of nature. -/
+theorem gauge_ruler_invisible {G S V E Y : Type*} [Group G] [MulAction G S] [MulAction.IsPretransitive G S]
+    (src tgt : E → V) (s₀ : S) {f : (E → G) → Y}
+    (hf : ∀ k : V → G, (∀ v, k v ∈ MulAction.stabilizer G s₀) →
+      ∀ u : E → G, f (fun e => k (tgt e) * u e * (k (src e))⁻¹) = f u) :
+    ∃! F : (E → G) → (V → S) → Y,
+      (∀ (g : V → G) (u : E → G) (s : V → S),
+        F (fun e => g (tgt e) * u e * (g (src e))⁻¹) (fun v => g v • s v) = F u s) ∧
+      ∀ u : E → G, F u (fun _ => s₀) = f u := by
+  choose c hc using fun s : S => MulAction.exists_smul_eq G s₀ s
+  have key : ∀ (g h : V → G) (u : E → G), (∀ v, g v • s₀ = h v • s₀) →
+      f (fun e => (g (tgt e))⁻¹ * u e * g (src e)) = f (fun e => (h (tgt e))⁻¹ * u e * h (src e)) := by
+    intro g h u hgh
+    have hk : ∀ v, (g v)⁻¹ * h v ∈ MulAction.stabilizer G s₀ := by
+      intro v
+      rw [MulAction.mem_stabilizer_iff, mul_smul, ← hgh v, inv_smul_smul]
+    calc f (fun e => (g (tgt e))⁻¹ * u e * g (src e))
+        = f (fun e => (g (tgt e))⁻¹ * h (tgt e) * ((h (tgt e))⁻¹ * u e * h (src e)) *
+            ((g (src e))⁻¹ * h (src e))⁻¹) := congrArg f (funext fun e => by group)
+      _ = f (fun e => (h (tgt e))⁻¹ * u e * h (src e)) :=
+          hf (fun v => (g v)⁻¹ * h v) hk (fun e => (h (tgt e))⁻¹ * u e * h (src e))
+  refine ⟨fun u s => f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))),
+    ⟨fun g u s => ?_, fun u => ?_⟩, fun F hF => ?_⟩
+  · have h1 : ∀ v, c (g v • s v) • s₀ = (g v * c (s v)) • s₀ := fun v => by rw [hc, mul_smul, hc]
+    calc f (fun e => (c (g (tgt e) • s (tgt e)))⁻¹ * (g (tgt e) * u e * (g (src e))⁻¹) *
+            c (g (src e) • s (src e)))
+        = f (fun e => (g (tgt e) * c (s (tgt e)))⁻¹ * (g (tgt e) * u e * (g (src e))⁻¹) *
+            (g (src e) * c (s (src e)))) :=
+          key (fun v => c (g v • s v)) (fun v => g v * c (s v))
+            (fun e => g (tgt e) * u e * (g (src e))⁻¹) h1
+      _ = f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) := congrArg f (funext fun e => by group)
+  · have h1 : c s₀ • s₀ = (1 : G) • s₀ := by rw [hc, one_smul]
+    calc f (fun e => (c s₀)⁻¹ * u e * c s₀)
+        = f (fun e => (1 : G)⁻¹ * u e * 1) := key (fun _ => c s₀) (fun _ => 1) u fun _ => h1
+      _ = f u := congrArg f (funext fun e => by rw [inv_one, one_mul, mul_one])
+  · funext u s
+    calc F u s
+        = F (fun e => c (s (tgt e)) * ((c (s (tgt e)))⁻¹ * u e * c (s (src e))) * (c (s (src e)))⁻¹)
+            (fun v => c (s v) • s₀) :=
+          congrArg₂ F (funext fun e => by group) (funext fun v => (hc (s v)).symm)
+      _ = F (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun _ => s₀) :=
+          hF.1 (fun v => c (s v)) (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun _ => s₀)
+      _ = f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) := hF.2 _
+
+/-- **A finite gauge group in disguise.** In the setting of `gauge_ruler_invisible` let the stabiliser of the ruler `s₀`
+be finite. Then there is a finite subgroup `K` of `G` (the proof takes this stabiliser) such that putting `s₀` at every
+site is a one-to-one correspondence between the functions of links and rulers that all gauge transformations with values
+in `G` leave unchanged, and the functions of the links alone that all gauge transformations with values in `K` leave
+unchanged. For example `S` may be one orbit, under a group of rational matrices, of pairs of a lattice (a ruler at every
+prime) and a positive definite form (a ruler at the real place); then the stabiliser is finite, which is textbook and
+not proved here. The links still take values in `G` and not in `K`, so this is not the usual lattice gauge theory of the
+finite group `K`. -/
+theorem finite_gauge_in_disguise {G S V E Y : Type*} [Group G] [MulAction G S] [MulAction.IsPretransitive G S]
+    (src tgt : E → V) (s₀ : S) [Finite (MulAction.stabilizer G s₀)] :
+    ∃ K : Subgroup G, Finite K ∧
+      Set.BijOn (fun (F : (E → G) → (V → S) → Y) (u : E → G) => F u fun _ => s₀)
+        {F | ∀ (g : V → G) (u : E → G) (s : V → S),
+          F (fun e => g (tgt e) * u e * (g (src e))⁻¹) (fun v => g v • s v) = F u s}
+        {f | ∀ (k : V → K) (u : E → G), f (fun e => (k (tgt e) : G) * u e * (k (src e) : G)⁻¹) = f u} := by
+  have hres : ∀ F : (E → G) → (V → S) → Y,
+      (∀ (g : V → G) (u : E → G) (s : V → S),
+        F (fun e => g (tgt e) * u e * (g (src e))⁻¹) (fun v => g v • s v) = F u s) →
+      ∀ k : V → G, (∀ v, k v ∈ MulAction.stabilizer G s₀) → ∀ u : E → G,
+        F (fun e => k (tgt e) * u e * (k (src e))⁻¹) (fun _ => s₀) = F u (fun _ => s₀) := by
+    intro F hF k hk u
+    have h1 : (fun _ : V => s₀) = fun v => k v • s₀ :=
+      funext fun v => (MulAction.mem_stabilizer_iff.mp (hk v)).symm
+    calc F (fun e => k (tgt e) * u e * (k (src e))⁻¹) (fun _ => s₀)
+        = F (fun e => k (tgt e) * u e * (k (src e))⁻¹) (fun v => k v • s₀) := congrArg (F _) h1
+      _ = F u (fun _ => s₀) := hF k u (fun _ => s₀)
+  refine ⟨MulAction.stabilizer G s₀, inferInstance, ?_, ?_, ?_⟩
+  · intro F hF k u
+    exact hres F hF (fun v => (k v : G)) (fun v => (k v).2) u
+  · intro F hF F' hF' h
+    obtain ⟨_, -, huniq⟩ :=
+      gauge_ruler_invisible (G := G) src tgt s₀ (f := fun u => F u fun _ => s₀) (hres F hF)
+    exact (huniq F ⟨hF, fun _ => rfl⟩).trans (huniq F' ⟨hF', fun u => (congrFun h u).symm⟩).symm
+  · intro f hf
+    have hf' : ∀ (k : V → MulAction.stabilizer G s₀) (u : E → G),
+        f (fun e => (k (tgt e) : G) * u e * (k (src e) : G)⁻¹) = f u := hf
+    obtain ⟨F, ⟨hF, hFf⟩, -⟩ :=
+      gauge_ruler_invisible (G := G) src tgt s₀ (f := f) fun k hk u => hf' (fun v => ⟨k v, hk v⟩) u
+    exact ⟨F, hF, funext hFf⟩
+
+/-- **The same with matter fields.** As `gauge_ruler_invisible`, with one more field at each site: `φ v` lies in a set
+`X` on which `G` acts, and a gauge transformation `g` takes it to `g v • φ v`. Every function of links and matter fields
+that the gauge transformations with values in the stabiliser of `s₀` leave unchanged is the value, with `s₀` at every
+site, of exactly one function of links, matter fields and rulers that all gauge transformations leave unchanged. -/
+theorem gauge_matter_ruler_invisible {G S X V E Y : Type*} [Group G] [MulAction G S]
+    [MulAction.IsPretransitive G S] [MulAction G X] (src tgt : E → V) (s₀ : S) {f : (E → G) → (V → X) → Y}
+    (hf : ∀ k : V → G, (∀ v, k v ∈ MulAction.stabilizer G s₀) → ∀ (u : E → G) (φ : V → X),
+      f (fun e => k (tgt e) * u e * (k (src e))⁻¹) (fun v => k v • φ v) = f u φ) :
+    ∃! F : (E → G) → (V → X) → (V → S) → Y,
+      (∀ (g : V → G) (u : E → G) (φ : V → X) (s : V → S),
+        F (fun e => g (tgt e) * u e * (g (src e))⁻¹) (fun v => g v • φ v) (fun v => g v • s v) = F u φ s) ∧
+      ∀ (u : E → G) (φ : V → X), F u φ (fun _ => s₀) = f u φ := by
+  choose c hc using fun s : S => MulAction.exists_smul_eq G s₀ s
+  have key : ∀ (g h : V → G) (u : E → G) (φ : V → X), (∀ v, g v • s₀ = h v • s₀) →
+      f (fun e => (g (tgt e))⁻¹ * u e * g (src e)) (fun v => (g v)⁻¹ • φ v) =
+        f (fun e => (h (tgt e))⁻¹ * u e * h (src e)) (fun v => (h v)⁻¹ • φ v) := by
+    intro g h u φ hgh
+    have hk : ∀ v, (g v)⁻¹ * h v ∈ MulAction.stabilizer G s₀ := by
+      intro v
+      rw [MulAction.mem_stabilizer_iff, mul_smul, ← hgh v, inv_smul_smul]
+    calc f (fun e => (g (tgt e))⁻¹ * u e * g (src e)) (fun v => (g v)⁻¹ • φ v)
+        = f (fun e => (g (tgt e))⁻¹ * h (tgt e) * ((h (tgt e))⁻¹ * u e * h (src e)) *
+            ((g (src e))⁻¹ * h (src e))⁻¹) (fun v => ((g v)⁻¹ * h v) • (h v)⁻¹ • φ v) :=
+          congrArg₂ f (funext fun e => by group) (funext fun v => by rw [smul_smul, mul_inv_cancel_right])
+      _ = f (fun e => (h (tgt e))⁻¹ * u e * h (src e)) (fun v => (h v)⁻¹ • φ v) :=
+          hf (fun v => (g v)⁻¹ * h v) hk (fun e => (h (tgt e))⁻¹ * u e * h (src e)) (fun v => (h v)⁻¹ • φ v)
+  refine ⟨fun u φ s => f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun v => (c (s v))⁻¹ • φ v),
+    ⟨fun g u φ s => ?_, fun u φ => ?_⟩, fun F hF => ?_⟩
+  · have h1 : ∀ v, c (g v • s v) • s₀ = (g v * c (s v)) • s₀ := fun v => by rw [hc, mul_smul, hc]
+    calc f (fun e => (c (g (tgt e) • s (tgt e)))⁻¹ * (g (tgt e) * u e * (g (src e))⁻¹) *
+            c (g (src e) • s (src e))) (fun v => (c (g v • s v))⁻¹ • g v • φ v)
+        = f (fun e => (g (tgt e) * c (s (tgt e)))⁻¹ * (g (tgt e) * u e * (g (src e))⁻¹) *
+            (g (src e) * c (s (src e)))) (fun v => (g v * c (s v))⁻¹ • g v • φ v) :=
+          key (fun v => c (g v • s v)) (fun v => g v * c (s v))
+            (fun e => g (tgt e) * u e * (g (src e))⁻¹) (fun v => g v • φ v) h1
+      _ = f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun v => (c (s v))⁻¹ • φ v) :=
+          congrArg₂ f (funext fun e => by group)
+            (funext fun v => by rw [mul_inv_rev, smul_smul, inv_mul_cancel_right])
+  · have h1 : c s₀ • s₀ = (1 : G) • s₀ := by rw [hc, one_smul]
+    calc f (fun e => (c s₀)⁻¹ * u e * c s₀) (fun v => (c s₀)⁻¹ • φ v)
+        = f (fun e => (1 : G)⁻¹ * u e * 1) (fun v => (1 : G)⁻¹ • φ v) :=
+          key (fun _ => c s₀) (fun _ => 1) u φ fun _ => h1
+      _ = f u φ :=
+          congrArg₂ f (funext fun e => by rw [inv_one, one_mul, mul_one])
+            (funext fun v => by rw [inv_one, one_smul])
+  · funext u φ s
+    calc F u φ s
+        = F (fun e => c (s (tgt e)) * ((c (s (tgt e)))⁻¹ * u e * c (s (src e))) * (c (s (src e)))⁻¹)
+            (fun v => c (s v) • (c (s v))⁻¹ • φ v) s :=
+          congrArg₂ (fun a b => F a b s) (funext fun e => by group)
+            (funext fun v => (smul_inv_smul (c (s v)) (φ v)).symm)
+      _ = F (fun e => c (s (tgt e)) * ((c (s (tgt e)))⁻¹ * u e * c (s (src e))) * (c (s (src e)))⁻¹)
+            (fun v => c (s v) • (c (s v))⁻¹ • φ v) (fun v => c (s v) • s₀) :=
+          congrArg (F _ _) (funext fun v => (hc (s v)).symm)
+      _ = F (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun v => (c (s v))⁻¹ • φ v) (fun _ => s₀) :=
+          hF.1 (fun v => c (s v)) (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e)))
+            (fun v => (c (s v))⁻¹ • φ v) (fun _ => s₀)
+      _ = f (fun e => (c (s (tgt e)))⁻¹ * u e * c (s (src e))) (fun v => (c (s v))⁻¹ • φ v) := hF.2 _ _
+
 /-! ### What a ruler leaves at a site -/
 
 open scoped ComplexOrder Matrix in
@@ -2713,7 +2895,7 @@ theorem exists_unitary_diagonal {n : Type*} [Fintype n] [DecidableEq n] {A : Mat
 
 open scoped Matrix in
 /-- **Rescaling the columns of a matrix.** Let `W' = W * diag(s)` be the matrix `W` with its columns multiplied by real
-numbers `s i`. Then `W' * diag(e) * W'ᴴ = W * diag(s i * e i * s i) * Wᴴ`. -/
+numbers `s i`. Then, for real numbers `e i`, `W' * diag(e) * W'ᴴ = W * diag(s i * e i * s i) * Wᴴ`. -/
 theorem rescale_diagonal {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℂ) (s e : n → ℝ) :
     W * Matrix.diagonal (fun i => (s i : ℂ)) * Matrix.diagonal (fun i => (e i : ℂ)) *
         (W * Matrix.diagonal (fun i => (s i : ℂ)))ᴴ =
@@ -2874,8 +3056,9 @@ theorem split_of_preserves_diagonal {n : Type*} [Fintype n] [DecidableEq n] {M :
 
 open scoped Matrix in
 /-- **What preserves both forms is a pair of unitary blocks.** Let `B`, `ε` and `d` describe `J` and `P` as in
-`exists_split_basis`. A matrix `A` that preserves both forms, `A * J * Aᴴ = J` and `A * P * Aᴴ = P`, is unitary in the
-basis `B`, and there it has no entry between a place with `ε = 1` and a place with `ε = -1`. -/
+`exists_split_basis`. If a matrix `A` preserves both forms, `A * J * Aᴴ = J` and `A * P * Aᴴ = P`, then `B⁻¹ * A * B`,
+which is `A` in the basis of the columns of `B`, is unitary, and its entries between a place with `ε = 1` and a place
+with `ε = -1` are zero. -/
 theorem split_of_preserves {n : Type*} [Fintype n] [DecidableEq n] {P J B : Matrix n n ℂ} {ε d : n → ℝ}
     (hB : IsUnit B.det) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hd : ∀ i, 0 < d i)
     (hJ : J = B * Matrix.diagonal (fun i => (ε i : ℂ)) * Bᴴ) (hP : P = B * Matrix.diagonal (fun i => (d i : ℂ)) * Bᴴ)
@@ -2898,10 +3081,11 @@ theorem split_of_preserves {n : Type*} [Fintype n] [DecidableEq n] {P J B : Matr
 open scoped ComplexOrder Matrix in
 /-- **A finite total leaves only pairs of unitary blocks at a site.** In the setting of `exists_real_ruler`, let the
 form `J` that the group preserves be Hermitian and invertible. If the total is finite, there are an invertible matrix
-`B` and numbers `ε i`, each `1` or `-1`, with `J = B * diag(ε) * Bᴴ`, such that every gauge transformation that fixes
-the site field `s` is, in the basis of the columns of `B`, a unitary matrix with no entry between a place with `ε = 1`
-and a place with `ε = -1`: a pair of unitary blocks. One `B` serves for all of them. The theorem does not say how many
-signs of each kind there are, nor that every such pair of blocks occurs, and it takes the form `J` as given. -/
+`B` and numbers `ε i`, each `1` or `-1`, with `J = B * diag(ε) * Bᴴ`, such that for every gauge transformation `g` that
+fixes the site field `s` the matrix `B⁻¹ * ρ g * B`, which is `ρ g` in the basis of the columns of `B`, is unitary and
+its entries between a place with `ε = 1` and a place with `ε = -1` are zero: a pair of unitary blocks. One `B` serves
+for all these `g`. The theorem does not say how many signs of each kind there are, nor that every such pair of blocks
+occurs, and it takes the form `J` as given. -/
 theorem stabiliser_split {Γ S n Q : Type*} [Group Γ] [MulAction Γ S] [Fintype n] [DecidableEq n]
     (ρ : Γ →* Matrix n n ℂ) {J : Matrix n n ℂ} (hJ : J.IsHermitian) (hdet : IsUnit J.det)
     (hρJ : ∀ g, ρ g * J * (ρ g)ᴴ = J)
@@ -2974,8 +3158,8 @@ theorem fromBlocks_mem_unitaryGroup {R m n : Type*} [CommRing R] [StarRing R] [F
     Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one, Matrix.fromBlocks_inj]
   simp only [Matrix.conjTranspose_zero, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, true_and]
 
-/-- **What fixes the standard ruler in a unitary group with signs `(p, q)` is a pair of unitary blocks.** A matrix
-preserves both the form with `|m|` plus and `|n|` minus signs and the form with plus signs only (the standard ruler)
+/-- **What fixes the standard ruler in a unitary group with `|m|` plus and `|n|` minus signs is a pair of unitary
+blocks.** A matrix preserves both the form with these signs and the form with plus signs only (the standard ruler)
 exactly when it is block diagonal with unitary blocks: a unitary matrix that preserves the first form commutes with
 its matrix of signs (`signMatrix_commute_iff`). The entries may lie in any commutative domain with an involution in
 which `2 ≠ 0`, for example in `ℂ` or in `ℤ[ω]` with complex conjugation. -/
@@ -3007,10 +3191,11 @@ theorem unitary_ruler_stabiliser {R m n : Type*} [CommRing R] [IsDomain R] [NeZe
     refine ⟨?_, hg⟩
     rw [Matrix.mul_assoc, hcomm, ← Matrix.mul_assoc, hU, Matrix.one_mul]
 
-/-- **With determinant one, what fixes the standard ruler is the group `S(U(p) × U(q))`.** For `p = 3` and `q = 2` over
-`ℂ`, the elements of `SU(3, 2)` that also preserve the standard positive form are the pairs `(A, B) ∈ U(3) × U(2)` with
-`det A · det B = 1`. That is the gauge group of the Standard Model with its lock; but the signs `(3, 2)` are put in by
-hand, so this is a statement about `SU(3, 2)` and not a reason for that group. -/
+/-- **With determinant one, what fixes the standard ruler is the group `S(U(p) × U(q))`.** Here `p = |m|` and `q = |n|`.
+For `p = 3` and `q = 2` over `ℂ`, the elements of `SU(3, 2)` that also preserve the standard positive form are the pairs
+`(A, B) ∈ U(3) × U(2)` with `det A · det B = 1`. That is the gauge group of the Standard Model with its lock divided
+out; but the signs `(3, 2)` are put in by hand, so this is a statement about `SU(3, 2)` and not a reason for that
+group. -/
 theorem indefinite_ruler_stabiliser {R m n : Type*} [CommRing R] [IsDomain R] [NeZero (2 : R)] [StarRing R]
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (g : Matrix (m ⊕ n) (m ⊕ n) R) :
     (star g * signMatrix m n R * g = signMatrix m n R ∧ g ∈ Matrix.specialUnitaryGroup (m ⊕ n) R) ↔
@@ -3035,13 +3220,15 @@ theorem sum_norm_sq_eq_zero {𝕜 ι : Type*} [NormedField 𝕜] [Fintype ι] {x
   · intro h
     have h0 : ∀ i ∈ (Finset.univ : Finset ι), 0 ≤ ‖x i‖ ^ 2 := fun i _ => sq_nonneg ‖x i‖
     have h1 := (Finset.sum_eq_zero_iff_of_nonneg h0).mp h
-    exact funext fun i => norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp (h1 i (Finset.mem_univ i)))
+    funext i
+    rw [Pi.zero_apply]
+    exact norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp (h1 i (Finset.mem_univ i)))
   · rintro rfl
     simp
 
-/-- **A subspace on which `p` plus signs and `q` minus signs cancel has dimension at most `p` and at most `q`.** If
-`Σ |x_i|² = Σ |y_j|²` on a subspace of `𝕜ᵖ × 𝕜^q`, for `𝕜 = ℝ`, `ℂ` or any other normed field, then `x = 0` forces
-`y = 0` there and the other way round, so both projections are injective on it. -/
+/-- **A subspace on which `p` plus signs and `q` minus signs cancel has dimension at most `p` and at most `q`.** Here
+`p = |m|` and `q = |n|`. If `Σ |x_i|² = Σ |y_j|²` on a subspace of `𝕜ᵖ × 𝕜^q`, for `𝕜 = ℝ`, `ℂ` or any other normed
+field, then `x = 0` forces `y = 0` there and the other way round, so both projections are injective on it. -/
 theorem isotropic_finrank_le {𝕜 m n : Type*} [NormedField 𝕜] [Fintype m] [Fintype n]
     (W : Submodule 𝕜 ((m → 𝕜) × (n → 𝕜))) (hW : ∀ w ∈ W, ∑ i, ‖w.1 i‖ ^ 2 = ∑ j, ‖w.2 j‖ ^ 2) :
     Module.finrank 𝕜 W ≤ Fintype.card m ∧ Module.finrank 𝕜 W ≤ Fintype.card n := by
@@ -3051,14 +3238,16 @@ theorem isotropic_finrank_le {𝕜 m n : Type*} [NormedField 𝕜] [Fintype m] [
     have hx : (w : (m → 𝕜) × (n → 𝕜)).1 = 0 := hw
     have hy : (w : (m → 𝕜) × (n → 𝕜)).2 = 0 :=
       sum_norm_sq_eq_zero.mp ((hW w w.2).symm.trans (sum_norm_sq_eq_zero.mpr hx))
-    exact Subtype.ext (Prod.ext hx hy)
+    have h0 : (w : (m → 𝕜) × (n → 𝕜)) = 0 := Prod.ext hx hy
+    exact Subtype.ext h0
   have h2 : Function.Injective (LinearMap.snd 𝕜 (m → 𝕜) (n → 𝕜) ∘ₗ W.subtype) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro w hw
     have hy : (w : (m → 𝕜) × (n → 𝕜)).2 = 0 := hw
     have hx : (w : (m → 𝕜) × (n → 𝕜)).1 = 0 :=
       sum_norm_sq_eq_zero.mp ((hW w w.2).trans (sum_norm_sq_eq_zero.mpr hy))
-    exact Subtype.ext (Prod.ext hx hy)
+    have h0 : (w : (m → 𝕜) × (n → 𝕜)) = 0 := Prod.ext hx hy
+    exact Subtype.ext h0
   have e1 := LinearMap.finrank_le_finrank_of_injective h1
   have e2 := LinearMap.finrank_le_finrank_of_injective h2
   rw [Module.finrank_fintype_fun_eq_card] at e1 e2
@@ -3100,6 +3289,7 @@ theorem isotropic_subspace_iff {𝕜 : Type*} [NormedField 𝕜] (p q d : ℕ) :
     refine ⟨LinearMap.range (P.prod Q), ?_, ?_⟩
     · rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
     · rintro _ ⟨y, rfl⟩
+      show ∑ i, ‖P y i‖ ^ 2 = ∑ j, ‖Q y j‖ ^ 2
       exact (hPn y).trans (hQn y).symm
 
 /-- **Five variables and an isotropic plane mean three signs of one kind and two of the other.** With `p` plus and `q`
@@ -3437,6 +3627,233 @@ theorem site_field_span_needed :
       (show !![(t⁻¹ * d b).a, (t⁻¹ * d b).b; 0, 1] = z • (1 : Matrix (Fin 2) (Fin 2) ℚ) from hz)
     have e : t = d b := inv_mul_eq_one.mp (RatAffine.ext (h1.trans h3.symm) h2)
     rwa [← e]
+
+/-! ### Signs of a form that no prime can see -/
+
+/-- The norm form `x² − xy + y²` of `ℤ[ω]` is never negative. -/
+private lemma eis_norm_nonneg (x y : ℤ) : 0 ≤ x ^ 2 - x * y + y ^ 2 := by
+  nlinarith [sq_nonneg (2 * x - y), sq_nonneg y]
+
+/-- For `m > 0`, every integer is at most `m` away from an even multiple of `m`. -/
+private lemma exists_near_even_multiple (t : ℤ) {m : ℤ} (hm : 0 < m) :
+    ∃ k : ℤ, -m ≤ t - 2 * m * k ∧ t - 2 * m * k ≤ m := by
+  obtain ⟨q, r, hr0, hr, h⟩ : ∃ q r : ℤ, 0 ≤ r ∧ r < 2 * m ∧ t + m = 2 * m * q + r :=
+    ⟨(t + m) / (2 * m), (t + m) % (2 * m), Int.emod_nonneg (t + m) (by omega),
+      Int.emod_lt_of_pos (t + m) (by omega), (Int.mul_ediv_add_emod (t + m) (2 * m)).symm⟩
+  exact ⟨q, by linarith, by linarith⟩
+
+/-- **Division with remainder in `ℤ[ω]`.** For `m > 0`, subtracting a suitable multiple of `m` from `a + bω` leaves
+`A + Bω` with `N(A + Bω) ≤ (7/16)m²`: choose `B` with `|2B| ≤ m`, then `A` with `|2A − B| ≤ m`, and use
+`16(A² − AB + B²) = 4(2A − B)² + 3(2B)²`. -/
+private lemma exists_eis_norm_reduce (a b : ℤ) {m : ℤ} (hm : 0 < m) :
+    ∃ s t : ℤ, 16 * ((a - m * s) ^ 2 - (a - m * s) * (b - m * t) + (b - m * t) ^ 2) ≤ 7 * m ^ 2 := by
+  obtain ⟨t, ht1, ht2⟩ := exists_near_even_multiple (2 * b) hm
+  obtain ⟨s, hs1, hs2⟩ := exists_near_even_multiple (2 * a - (b - m * t)) hm
+  have h1 : (2 * b - 2 * m * t) ^ 2 ≤ m ^ 2 := sq_le_sq' ht1 ht2
+  have h2 : (2 * a - (b - m * t) - 2 * m * s) ^ 2 ≤ m ^ 2 := sq_le_sq' hs1 hs2
+  refine ⟨s, t, ?_⟩
+  calc 16 * ((a - m * s) ^ 2 - (a - m * s) * (b - m * t) + (b - m * t) ^ 2)
+      = 4 * (2 * a - (b - m * t) - 2 * m * s) ^ 2 + 3 * (2 * b - 2 * m * t) ^ 2 := by ring
+    _ ≤ 7 * m ^ 2 := by linarith only [h1, h2]
+
+/-- **One step of the descent.** Let `m > 0`. If `mp` is a sum of two norms from `ℤ[ω]`, then so is `rp` for some `r`
+with `0 ≤ r < m`, and `r = 0` only if `m` divides `p`. If `α`, `β` are the two numbers and `α − mσ`, `β − mτ` their
+remainders, then `mr = N(α − mσ) + N(β − mτ)` and `rp = N(p − ασ̄ − βτ̄) + N(ατ − βσ)`. -/
+private lemma two_eis_norms_step {a b c d m p : ℤ} (hm : 0 < m)
+    (h : a ^ 2 - a * b + b ^ 2 + (c ^ 2 - c * d + d ^ 2) = m * p) :
+    ∃ r a' b' c' d' : ℤ, 0 ≤ r ∧ r < m ∧ (r = 0 → m ∣ p) ∧
+      a' ^ 2 - a' * b' + b' ^ 2 + (c' ^ 2 - c' * d' + d' ^ 2) = r * p := by
+  obtain ⟨s, t, h1⟩ := exists_eis_norm_reduce a b hm
+  obtain ⟨u, v, h2⟩ := exists_eis_norm_reduce c d hm
+  have n1 := eis_norm_nonneg (a - m * s) (b - m * t)
+  have n2 := eis_norm_nonneg (c - m * u) (d - m * v)
+  obtain ⟨r, hr⟩ : ∃ r : ℤ, r = p - (2 * a * s - a * t - b * s + 2 * b * t +
+      (2 * c * u - c * v - d * u + 2 * d * v)) + m * (s ^ 2 - s * t + t ^ 2 + (u ^ 2 - u * v + v ^ 2)) := ⟨_, rfl⟩
+  have hmr : (a - m * s) ^ 2 - (a - m * s) * (b - m * t) + (b - m * t) ^ 2 +
+      ((c - m * u) ^ 2 - (c - m * u) * (d - m * v) + (d - m * v) ^ 2) = m * r := by
+    rw [hr]
+    linear_combination h
+  have hr0 : m * 0 ≤ m * r := by rw [mul_zero]; linarith only [hmr, n1, n2]
+  have hrm : m * r < m * m := by linarith only [hmr, h1, h2, mul_pos hm hm]
+  refine ⟨r, p - (a * s - a * t + b * t) - (c * u - c * v + d * v), -(b * s - a * t) - (d * u - c * v),
+    a * u - b * v - (c * s - d * t), a * v + b * u - b * v - (c * t + d * s - d * t),
+    le_of_mul_le_mul_left hr0 hm, lt_of_mul_lt_mul_left hrm hm.le, fun h0 => ?_, ?_⟩
+  · rw [h0, mul_zero] at hmr
+    obtain ⟨e1, e2⟩ := eis_norm_eq_zero (x := a - m * s) (y := b - m * t) (by linarith only [hmr, n1, n2])
+    obtain ⟨e3, e4⟩ := eis_norm_eq_zero (x := c - m * u) (y := d - m * v) (by linarith only [hmr, n1, n2])
+    have ea : a = m * s := by linarith only [e1]
+    have eb : b = m * t := by linarith only [e2]
+    have ec : c = m * u := by linarith only [e3]
+    have ed : d = m * v := by linarith only [e4]
+    rw [ea, eb, ec, ed] at h
+    refine ⟨s ^ 2 - s * t + t ^ 2 + (u ^ 2 - u * v + v ^ 2), mul_left_cancel₀ hm.ne' ?_⟩
+    linear_combination (-1 : ℤ) * h
+  · rw [hr]
+    linear_combination (s ^ 2 - s * t + t ^ 2 + (u ^ 2 - u * v + v ^ 2)) * h
+
+/-- **The descent.** If `mp` with `0 < m < p` is a sum of two norms from `ℤ[ω]`, then so is the prime `p`. -/
+private lemma two_eis_norms_descent {p : ℕ} (hp : p.Prime) : ∀ m : ℕ, 0 < m → m < p → ∀ a b c d : ℤ,
+    a ^ 2 - a * b + b ^ 2 + (c ^ 2 - c * d + d ^ 2) = m * p →
+    ∃ a b c d : ℤ, a ^ 2 - a * b + b ^ 2 + (c ^ 2 - c * d + d ^ 2) = p := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    intro hm hmp a b c d h
+    rcases eq_or_ne m 1 with rfl | hm1
+    · exact ⟨a, b, c, d, by rw [h, Nat.cast_one, one_mul]⟩
+    · have hm' : (0 : ℤ) < m := by exact_mod_cast hm
+      obtain ⟨r, a', b', c', d', hr0, hrm, hdvd, h'⟩ := two_eis_norms_step hm' h
+      have hr : r ≠ 0 := by
+        intro h0
+        rcases (Nat.dvd_prime hp).1 (Int.natCast_dvd_natCast.1 (hdvd h0)) with h1 | h1
+        · exact hm1 h1
+        · exact hmp.ne h1
+      lift r to ℕ using hr0
+      have hrm' : r < m := by exact_mod_cast hrm
+      have hr' : r ≠ 0 := by exact_mod_cast hr
+      exact ih r hrm' (Nat.pos_of_ne_zero hr') (hrm'.trans hmp) a' b' c' d' h'
+
+/-- **Every prime is a sum of two norms from `ℤ[ω]`.** For an odd prime `p` there are `u, v ≤ p/2` with
+`u² + v² ≡ −3` modulo `p`, so `u² + v² + 3 = N((u + 1) + 2ω) + N(v)` is `kp` with `0 < k < p`, and the descent
+applies. -/
+private lemma prime_two_eis_norms {p : ℕ} (hp : p.Prime) :
+    ∃ a b c d : ℤ, a ^ 2 - a * b + b ^ 2 + (c ^ 2 - c * d + d ^ 2) = p := by
+  rcases eq_or_ne p 2 with rfl | hp2
+  · exact ⟨1, 0, 1, 0, by norm_num⟩
+  · have h2 := hp.two_le
+    have hp3 : (3 : ℤ) ≤ p := by omega
+    have := Fact.mk hp
+    obtain ⟨u, v, hu, hv, huv⟩ := Nat.sq_add_sq_zmodEq p (-3)
+    have hu2 : 2 * (u : ℤ) ≤ p := by omega
+    have hv2 : 2 * (v : ℤ) ≤ p := by omega
+    obtain ⟨k, hk⟩ := Int.modEq_iff_dvd.1 huv.symm
+    have hp0 : (0 : ℤ) < p := by linarith only [hp3]
+    have hp9 : (3 : ℤ) ^ 2 ≤ (p : ℤ) ^ 2 := pow_le_pow_left₀ (by norm_num) hp3 2
+    have hu4 : (2 * (u : ℤ)) ^ 2 ≤ (p : ℤ) ^ 2 := pow_le_pow_left₀ (by positivity) hu2 2
+    have hv4 : (2 * (v : ℤ)) ^ 2 ≤ (p : ℤ) ^ 2 := pow_le_pow_left₀ (by positivity) hv2 2
+    have h1 : (p : ℤ) * 0 < p * k := by rw [mul_zero]; linarith only [hk, sq_nonneg (u : ℤ), sq_nonneg (v : ℤ)]
+    have h3 : (p : ℤ) * k < p * p := by linarith only [hk, hp9, hu4, hv4]
+    have hk0 : 0 < k := lt_of_mul_lt_mul_left h1 hp0.le
+    have hkp : k < p := lt_of_mul_lt_mul_left h3 hp0.le
+    lift k to ℕ using hk0.le
+    exact two_eis_norms_descent hp k (by exact_mod_cast hk0) (by exact_mod_cast hkp) ((u : ℤ) + 1) 2 v 0
+      (by linear_combination hk)
+
+/-- **Every natural number is a sum of two norms from `ℤ[ω]`.** Here `a² − ab + b²` is the norm of `a + bω`, where
+`ω² + ω + 1 = 0`. This is Lagrange's argument for four squares, carried out in the quaternion ring `ℤ[ω] + ℤ[ω]j` with
+`j² = −1` and `jz = z̄j`, where `x + yj` has norm `N(x) + N(y)`: norms multiply, so primes suffice; an odd prime `p` has
+a multiple `kp` with `0 < k < p` that is such a sum; division with remainder makes `k` smaller until it is `1`. -/
+theorem sum_two_eisenstein_norms (n : ℕ) :
+    ∃ a b c d : ℤ, (a ^ 2 - a * b + b ^ 2) + (c ^ 2 - c * d + d ^ 2) = n := by
+  induction n using Nat.recOnMul with
+  | zero => exact ⟨0, 0, 0, 0, by norm_num⟩
+  | one => exact ⟨1, 0, 0, 0, by norm_num⟩
+  | prime p hp => exact prime_two_eis_norms hp
+  | mul m n hm hn =>
+    obtain ⟨a, b, c, d, h1⟩ := hm
+    obtain ⟨e, f, g, h, h2⟩ := hn
+    refine ⟨a * e - b * f - (c * g - c * h + d * h), a * f + b * e - b * f - (d * g - c * h),
+      a * g - b * h + (c * e - c * f + d * f), a * h + b * g - b * h + (d * e - c * f), ?_⟩
+    rw [Nat.cast_mul, ← h1, ← h2]
+    ring
+
+open scoped Matrix in
+/-- **A 2×2 matrix that multiplies the plus form by `l`.** If `x̄x + ȳy = l`, then `W = [[x, −ȳ], [y, x̄]]` satisfies
+`Wᴴ W = l · 1` and has determinant `l`. -/
+theorem fin_two_scaled_unitary {R : Type*} [CommRing R] [StarRing R] {x y l : R} (h : star x * x + star y * y = l) :
+    (!![x, -star y; y, star x] : Matrix (Fin 2) (Fin 2) R)ᴴ * !![x, -star y; y, star x] =
+        l • (1 : Matrix (Fin 2) (Fin 2) R) ∧
+      (!![x, -star y; y, star x] : Matrix (Fin 2) (Fin 2) R).det = l := by
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination h
+  · rw [Matrix.det_fin_two_of]
+    linear_combination h
+
+open scoped Matrix in
+/-- **Every natural number `l` is the multiplier of such a matrix over `ℤ[ω]`.** More generally, in a commutative ring
+with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, there is a 2×2 matrix `W` with
+`Wᴴ W = l · 1` and determinant `l`: write `l` as a sum of two norms. -/
+theorem exists_fin_two_scaled_unitary {R : Type*} [CommRing R] [StarRing R] {ω : R} (hω : ω ^ 2 + ω + 1 = 0)
+    (hs : star ω = -1 - ω) (l : ℕ) :
+    ∃ W : Matrix (Fin 2) (Fin 2) R, Wᴴ * W = (l : R) • (1 : Matrix (Fin 2) (Fin 2) R) ∧ W.det = l := by
+  obtain ⟨a, b, c, d, h⟩ := sum_two_eisenstein_norms l
+  have hl := congrArg (Int.cast : ℤ → R) h
+  push_cast at hl
+  have key : star ((a : R) + b * ω) * ((a : R) + b * ω) + star ((c : R) + d * ω) * ((c : R) + d * ω) = l := by
+    simp only [star_add, star_mul', star_intCast, hs]
+    linear_combination hl - ((b : R) ^ 2 + (d : R) ^ 2) * hω
+  exact ⟨_, fin_two_scaled_unitary key⟩
+
+open scoped Matrix in
+/-- **Copies of a matrix along the diagonal.** If `Wᴴ W = c · 1`, then some matrix `V`, with rows and columns indexed by
+`k × n`, satisfies `Vᴴ V = c · 1` and `det V = (det W)^|k|`: put one copy of `W` on the diagonal for each element of
+`k`, that is, take the Kronecker product of the identity matrix with `W`. -/
+private lemma exists_diagonal_copies {R k n : Type*} [CommRing R] [StarRing R] [Fintype k] [DecidableEq k] [Fintype n]
+    [DecidableEq n] {W : Matrix n n R} {c : R} (hW : Wᴴ * W = c • (1 : Matrix n n R)) :
+    ∃ V : Matrix (k × n) (k × n) R,
+      Vᴴ * V = c • (1 : Matrix (k × n) (k × n) R) ∧ V.det = W.det ^ Fintype.card k := by
+  refine ⟨Matrix.kroneckerMap (· * ·) (1 : Matrix k k R) W, ?_, ?_⟩
+  · rw [Matrix.conjTranspose_kronecker, ← Matrix.mul_kronecker_mul, Matrix.conjTranspose_one, Matrix.one_mul, hW,
+      Matrix.kronecker_smul, Matrix.one_kronecker_one]
+  · rw [Matrix.det_kronecker, Matrix.det_one, one_pow, one_mul]
+
+open scoped Matrix in
+/-- **The primes cannot see how a form splits into plus and minus signs**, as long as the minus signs come in pairs.
+Let `R` be a commutative ring with an involution that contains `ω` with `ω² + ω + 1 = 0` and `ω̄ = −1 − ω`, for
+example `ℤ[ω]` with complex conjugation. For every `n > 0` there is a matrix `P` over `R` such that `Pᴴ P` is
+`diag(1, …, 1, −1, …, −1)` up to a multiple of `n`, with `|m|` plus signs and `2|k|` minus signs, and
+`det P = (n − 1)^|k|`, which is `±1` modulo `n`. So modulo every whole number the form with these signs is the form
+with plus signs only, written in other coordinates; the next theorem says this in a ring where `n = 0`. With `|m| = 3`
+and `|k| = 1`: no congruence tells three plus and two minus signs from five plus signs. Over the complex numbers the
+matrices of determinant 1 that preserve these two forms make up groups with maximal compact subgroups `S(U(3) × U(2))`
+and `SU(5)` (textbook, not proved here), so a choice of `3 + 2` has to be made at the real place, not at a prime. The
+step from all powers of a prime to the `p`-adic integers is textbook and not proved here. An odd number of minus signs
+can be seen modulo `3`, where a norm from `ℤ[ω]` is `0` or `1` and never `−1` (not proved here); but for an odd number
+of variables the form or its negative has an even number of minus signs, and the two have the same isometries
+(`neg_form_isometry_iff`). The proof writes `n − 1` as a sum of two norms (`sum_two_eisenstein_norms`) and puts one
+block `[[x, −ȳ], [y, x̄]]` on each pair of minus signs. -/
+theorem signs_invisible_mod {R m k : Type*} [CommRing R] [StarRing R] [Fintype m] [DecidableEq m] [Fintype k]
+    [DecidableEq k] {ω : R} (hω : ω ^ 2 + ω + 1 = 0) (hs : star ω = -1 - ω) {n : ℕ} (hn : 0 < n) :
+    ∃ P M : Matrix (m ⊕ k × Fin 2) (m ⊕ k × Fin 2) R,
+      Pᴴ * P = Matrix.fromBlocks (1 : Matrix m m R) 0 0 (-1 : Matrix (k × Fin 2) (k × Fin 2) R) + (n : R) • M ∧
+        P.det = ((n : R) - 1) ^ Fintype.card k := by
+  obtain ⟨W, hW, hWdet⟩ := exists_fin_two_scaled_unitary hω hs (n - 1)
+  obtain ⟨V, hV, hVdet⟩ := exists_diagonal_copies (k := k) hW
+  have h1 : 1 ≤ n := hn
+  have hc : ((n - 1 : ℕ) : R) = (n : R) - 1 := by rw [Nat.cast_sub h1, Nat.cast_one]
+  have hV' : Vᴴ * V = (-1 : Matrix (k × Fin 2) (k × Fin 2) R) + (n : R) • (1 : Matrix (k × Fin 2) (k × Fin 2) R) := by
+    rw [hV, hc]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  refine ⟨Matrix.fromBlocks 1 0 0 V, Matrix.fromBlocks 0 0 0 1, ?_, ?_⟩
+  · rw [Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, Matrix.fromBlocks_smul, Matrix.fromBlocks_add,
+      hV']
+    simp only [Matrix.conjTranspose_one, Matrix.conjTranspose_zero, Matrix.one_mul, Matrix.mul_zero, Matrix.zero_mul,
+      add_zero, zero_add, smul_zero]
+  · rw [Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul, hVdet, hWdet, hc]
+
+open scoped Matrix in
+/-- **In a ring where `n = 0` the two forms are the same form in other coordinates.** This is `signs_invisible_mod` in a
+commutative ring `R` with an involution, an `ω` as there, and `n = 0` for some `n > 0`, for example `ℤ[ω]/n`: there is
+a matrix `P` with `Pᴴ P = diag(1, …, 1, −1, …, −1)`, with `|m|` plus signs and `2|k|` minus signs, and
+`det P = (−1)^|k|`. -/
+theorem signs_invisible_of_cast_eq_zero {R m k : Type*} [CommRing R] [StarRing R] [Fintype m] [DecidableEq m]
+    [Fintype k] [DecidableEq k] {ω : R} (hω : ω ^ 2 + ω + 1 = 0) (hs : star ω = -1 - ω) {n : ℕ} (hn : 0 < n)
+    (h0 : (n : R) = 0) :
+    ∃ P : Matrix (m ⊕ k × Fin 2) (m ⊕ k × Fin 2) R,
+      Pᴴ * P = Matrix.fromBlocks (1 : Matrix m m R) 0 0 (-1 : Matrix (k × Fin 2) (k × Fin 2) R) ∧
+        P.det = (-1) ^ Fintype.card k := by
+  obtain ⟨P, M, hP, hdet⟩ := signs_invisible_mod (m := m) (k := k) hω hs hn
+  exact ⟨P, by rw [hP, h0, zero_smul, add_zero], by rw [hdet, h0, zero_sub]⟩
+
+open scoped Matrix in
+/-- **A form and its negative have the same isometries**: `gᴴ(−J)g = −J` exactly when `gᴴJg = J`. -/
+theorem neg_form_isometry_iff {R n : Type*} [CommRing R] [StarRing R] [Fintype n] (J g : Matrix n n R) :
+    gᴴ * -J * g = -J ↔ gᴴ * J * g = J := by
+  rw [Matrix.mul_neg, Matrix.neg_mul]
+  exact neg_inj
 
 /-! ### Hypercharge from anomalies -/
 
@@ -3897,6 +4314,1033 @@ theorem weyl_ge_fifteen {c : Content} {m : ℤ} (hm : m = 2 ∨ m = 3 ∨ m = 6)
       rcases hyz' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact Or.inl hyz
       · exact Or.inr hyz
+
+/-! ### The cubic anomaly of antisymmetric powers -/
+
+/-- **Weighing subsets one element at a time.** Write `σ_S = ∑_{i ∈ S} h i`. The sum of `σ_S · g S` over the subsets
+`S` of `U` with `k` elements can be taken element by element: the subsets with `k` elements that contain `i` are all
+of them except the subsets with `k` elements of `U` without `i`. -/
+private theorem sum_powersetCard_mul {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (g : Finset ι → ℚ) (U : Finset ι)
+    (k : ℕ) :
+    ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) * g S =
+      ∑ i ∈ U, h i * (∑ S ∈ U.powersetCard k, g S - ∑ S ∈ (U.erase i).powersetCard k, g S) := by
+  have hsplit : ∀ i : ι, (U.powersetCard k).filter (fun S => ¬ i ∈ S) = (U.erase i).powersetCard k := by
+    intro i
+    ext S
+    simp only [Finset.mem_filter, Finset.mem_powersetCard]
+    constructor
+    · rintro ⟨⟨hSU, hSk⟩, hiS⟩
+      exact ⟨fun x hx => Finset.mem_erase.2 ⟨fun e => hiS (e ▸ hx), hSU hx⟩, hSk⟩
+    · rintro ⟨hSU, hSk⟩
+      exact ⟨⟨fun x hx => (Finset.mem_erase.1 (hSU hx)).2, hSk⟩, fun hiS => (Finset.mem_erase.1 (hSU hiS)).1 rfl⟩
+  calc ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) * g S
+      = ∑ S ∈ U.powersetCard k, ∑ i ∈ S, h i * g S :=
+        Finset.sum_congr rfl fun S _ => Finset.sum_mul _ _ _
+    _ = ∑ i ∈ U, ∑ S ∈ (U.powersetCard k).filter (fun S => i ∈ S), h i * g S := by
+        refine Finset.sum_comm' fun S i => ?_
+        constructor
+        · rintro ⟨hS, hiS⟩
+          exact ⟨Finset.mem_filter.2 ⟨hS, hiS⟩, (Finset.mem_powersetCard.1 hS).1 hiS⟩
+        · rintro ⟨hS, -⟩
+          exact Finset.mem_filter.1 hS
+    _ = ∑ i ∈ U, h i * (∑ S ∈ U.powersetCard k, g S - ∑ S ∈ (U.erase i).powersetCard k, g S) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        have e1 : ∑ S ∈ (U.powersetCard k).filter (fun S => i ∈ S), h i * g S =
+            h i * ∑ S ∈ (U.powersetCard k).filter (fun S => i ∈ S), g S := (Finset.mul_sum _ _ _).symm
+        have e2 : ∑ S ∈ (U.powersetCard k).filter (fun S => i ∈ S), g S +
+            ∑ S ∈ (U.erase i).powersetCard k, g S = ∑ S ∈ U.powersetCard k, g S := by
+          rw [← hsplit i]
+          exact Finset.sum_filter_add_sum_filter_not (U.powersetCard k) (fun S => i ∈ S) g
+        linear_combination e1 + h i * e2
+
+/-- The sum of two weighted functions is the weighted sum of their two sums. -/
+private theorem sum_two_weighted {ι : Type*} (U : Finset ι) (a b : ℚ) (f g : ι → ℚ) :
+    ∑ i ∈ U, (a * f i + b * g i) = a * ∑ i ∈ U, f i + b * ∑ i ∈ U, g i := by
+  have e1 : ∑ i ∈ U, a * f i = a * ∑ i ∈ U, f i := (Finset.mul_sum _ _ _).symm
+  have e2 : ∑ i ∈ U, b * g i = b * ∑ i ∈ U, g i := (Finset.mul_sum _ _ _).symm
+  rw [Finset.sum_add_distrib]
+  linear_combination e1 + e2
+
+/-- First moment of the subset sums `σ_S` over the subsets of `U` with `k` elements. With `n = |U|` and `p₁ = ∑ h` it
+is `(C(n, k) − C(n − 1, k)) p₁`, for every `n` and `k`. Here and below `n − 1`, `n − 2` and `n − 3` are differences of
+natural numbers, so `0 − 1 = 0`. -/
+private theorem wedge_moment_one {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) (k : ℕ) :
+    ∑ S ∈ U.powersetCard k, ∑ i ∈ S, h i =
+      ((U.card.choose k : ℚ) - (U.card - 1).choose k) * ∑ i ∈ U, h i := by
+  have hc : ∀ V : Finset ι, ∑ _S ∈ V.powersetCard k, (1 : ℚ) = (V.card.choose k : ℚ) := by
+    intro V
+    rw [Finset.sum_const, Finset.card_powersetCard]
+    exact nsmul_one _
+  calc ∑ S ∈ U.powersetCard k, ∑ i ∈ S, h i
+      = ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) * 1 :=
+        Finset.sum_congr rfl fun S _ => by ring
+    _ = ∑ i ∈ U, h i * (∑ _S ∈ U.powersetCard k, (1 : ℚ) - ∑ _S ∈ (U.erase i).powersetCard k, (1 : ℚ)) :=
+        sum_powersetCard_mul h (fun _ => 1) U k
+    _ = ∑ i ∈ U, ((U.card.choose k : ℚ) - (U.card - 1).choose k) * h i := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        rw [hc U, hc (U.erase i), Finset.card_erase_of_mem hi]
+        ring
+    _ = ((U.card.choose k : ℚ) - (U.card - 1).choose k) * ∑ i ∈ U, h i :=
+        (Finset.mul_sum _ _ _).symm
+
+/-- Second moment of the same subset sums: with `p₂ = ∑ h²` it is
+`(C(n, k) − 2 C(n − 1, k) + C(n − 2, k)) p₁² + (C(n − 1, k) − C(n − 2, k)) p₂`, for every `n` and `k`. -/
+private theorem wedge_moment_two {ι : Type*} [DecidableEq ι] (h : ι → ℚ) (U : Finset ι) (k : ℕ) :
+    ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 2 =
+      ((U.card.choose k : ℚ) - 2 * (U.card - 1).choose k + (U.card - 2).choose k) * (∑ i ∈ U, h i) ^ 2 +
+        (((U.card - 1).choose k : ℚ) - (U.card - 2).choose k) * ∑ i ∈ U, h i ^ 2 := by
+  calc ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 2
+      = ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) * ∑ i ∈ S, h i :=
+        Finset.sum_congr rfl fun S _ => by ring
+    _ = ∑ i ∈ U, h i * (∑ S ∈ U.powersetCard k, ∑ j ∈ S, h j -
+          ∑ S ∈ (U.erase i).powersetCard k, ∑ j ∈ S, h j) :=
+        sum_powersetCard_mul h (fun S => ∑ j ∈ S, h j) U k
+    _ = ∑ i ∈ U, (((U.card.choose k : ℚ) - 2 * (U.card - 1).choose k + (U.card - 2).choose k) *
+          (∑ j ∈ U, h j) * h i + (((U.card - 1).choose k : ℚ) - (U.card - 2).choose k) * h i ^ 2) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have c1 : (U.erase i).card = U.card - 1 := Finset.card_erase_of_mem hi
+        have c2 : (U.erase i).card - 1 = U.card - 2 := by omega
+        have s1 : ∑ j ∈ U.erase i, h j = ∑ j ∈ U, h j - h i := by
+          have e : h i + ∑ j ∈ U.erase i, h j = ∑ j ∈ U, h j := Finset.add_sum_erase U h hi
+          linear_combination e
+        rw [wedge_moment_one h U k, wedge_moment_one h (U.erase i) k, c2, c1, s1]
+        ring
+    _ = ((U.card.choose k : ℚ) - 2 * (U.card - 1).choose k + (U.card - 2).choose k) * (∑ j ∈ U, h j) *
+          ∑ i ∈ U, h i + (((U.card - 1).choose k : ℚ) - (U.card - 2).choose k) * ∑ i ∈ U, h i ^ 2 :=
+        sum_two_weighted U _ _ h (fun i => h i ^ 2)
+    _ = ((U.card.choose k : ℚ) - 2 * (U.card - 1).choose k + (U.card - 2).choose k) * (∑ i ∈ U, h i) ^ 2 +
+          (((U.card - 1).choose k : ℚ) - (U.card - 2).choose k) * ∑ i ∈ U, h i ^ 2 := by
+        ring
+
+/-- Third moment of the same subset sums when `∑ h = 0`: with `p₃ = ∑ h³` it is
+`(3 C(n − 2, k) − C(n − 1, k) − 2 C(n − 3, k)) p₃`, for every `n` and `k`. -/
+private theorem wedge_moment_three {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι}
+    (h0 : ∑ i ∈ U, h i = 0) (k : ℕ) :
+    ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 3 =
+      (3 * ((U.card - 2).choose k : ℚ) - (U.card - 1).choose k - 2 * (U.card - 3).choose k) *
+        ∑ i ∈ U, h i ^ 3 := by
+  calc ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 3
+      = ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) * (∑ i ∈ S, h i) ^ 2 :=
+        Finset.sum_congr rfl fun S _ => by ring
+    _ = ∑ i ∈ U, h i * (∑ S ∈ U.powersetCard k, (∑ j ∈ S, h j) ^ 2 -
+          ∑ S ∈ (U.erase i).powersetCard k, (∑ j ∈ S, h j) ^ 2) :=
+        sum_powersetCard_mul h (fun S => (∑ j ∈ S, h j) ^ 2) U k
+    _ = ∑ i ∈ U, ((((U.card - 1).choose k : ℚ) - 2 * (U.card - 2).choose k + (U.card - 3).choose k) *
+          (∑ j ∈ U, h j ^ 2) * h i +
+          (3 * ((U.card - 2).choose k : ℚ) - (U.card - 1).choose k - 2 * (U.card - 3).choose k) * h i ^ 3) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have c1 : (U.erase i).card = U.card - 1 := Finset.card_erase_of_mem hi
+        have c2 : (U.erase i).card - 1 = U.card - 2 := by omega
+        have c3 : (U.erase i).card - 2 = U.card - 3 := by omega
+        have s1 : ∑ j ∈ U.erase i, h j = -h i := by
+          have e : h i + ∑ j ∈ U.erase i, h j = ∑ j ∈ U, h j := Finset.add_sum_erase U h hi
+          linear_combination e + h0
+        have s2 : ∑ j ∈ U.erase i, h j ^ 2 = ∑ j ∈ U, h j ^ 2 - h i ^ 2 := by
+          have e : h i ^ 2 + ∑ j ∈ U.erase i, h j ^ 2 = ∑ j ∈ U, h j ^ 2 :=
+            Finset.add_sum_erase U (fun j => h j ^ 2) hi
+          linear_combination e
+        rw [wedge_moment_two h U k, wedge_moment_two h (U.erase i) k, c2, c3, c1, s1, s2, h0]
+        ring
+    _ = (((U.card - 1).choose k : ℚ) - 2 * (U.card - 2).choose k + (U.card - 3).choose k) * (∑ j ∈ U, h j ^ 2) *
+          ∑ i ∈ U, h i + (3 * ((U.card - 2).choose k : ℚ) - (U.card - 1).choose k - 2 * (U.card - 3).choose k) *
+            ∑ i ∈ U, h i ^ 3 :=
+        sum_two_weighted U _ _ h (fun i => h i ^ 3)
+    _ = (3 * ((U.card - 2).choose k : ℚ) - (U.card - 1).choose k - 2 * (U.card - 3).choose k) *
+          ∑ i ∈ U, h i ^ 3 := by
+        rw [h0]
+        ring
+
+/-- **The cubic anomaly of an antisymmetric power, in one formula.** For `n = |U| = m + 3`, `∑ h = 0` and `k = j + 1`,
+the sum of the cubes of the subset sums `σ_S = ∑_{i ∈ S} h i` over the subsets `S` of `U` with `k` elements is
+`2 C(n − 3, k − 1) − C(n − 2, k − 1)` times `∑ h³`. This is the coefficient of `wedge_anomaly`, written so that it holds
+for every `k ≥ 1` without separate small cases. -/
+theorem wedge_anomaly_succ {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι} {m : ℕ} (hU : U.card = m + 3)
+    (h0 : ∑ i ∈ U, h i = 0) (j : ℕ) :
+    ∑ S ∈ U.powersetCard (j + 1), (∑ i ∈ S, h i) ^ 3 =
+      (2 * (m.choose j : ℚ) - (m + 1).choose j) * ∑ i ∈ U, h i ^ 3 := by
+  have c1 : U.card - 1 = m + 2 := by omega
+  have c2 : U.card - 2 = m + 1 := by omega
+  have c3 : U.card - 3 = m := by omega
+  have q1 : (m + 1).choose (j + 1) = m.choose j + m.choose (j + 1) := Nat.choose_succ_succ' m j
+  have q2 : (m + 2).choose (j + 1) = (m + 1).choose j + (m + 1).choose (j + 1) :=
+    Nat.choose_succ_succ' (m + 1) j
+  rw [wedge_moment_three h h0 (j + 1), c1, c2, c3, q2, q1]
+  push_cast
+  ring
+
+/-- **The cubic anomaly of antisymmetric powers.** Let `h` be a charge matrix of `SU(n)` in diagonal form with
+rational entries, so `∑ h = 0`, with `n = |U| = m + 3 ≥ 3`. The weights of the `k`-th antisymmetric power `Λ^k ℂⁿ`
+along `h` are the sums `σ_S = ∑_{i ∈ S} h i` over the subsets `S` with `k` elements, and the sum of their cubes is the
+cubic anomaly of one left-handed multiplet in `Λ^k ℂⁿ` along `h` (textbook, not formalised). It is the cubic anomaly
+`∑ h³` of `ℂⁿ` itself times `C(n − 1, k − 1) − 3 C(n − 2, k − 2) + 2 C(n − 3, k − 3)`, where a binomial with a negative
+lower entry counts as `0`: the coefficient is `1` for `k = 1`, `n − 4` for `k = 2`, and the full expression for
+`k = j + 3`. -/
+theorem wedge_anomaly {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι} {m : ℕ} (hU : U.card = m + 3)
+    (h0 : ∑ i ∈ U, h i = 0) :
+    ∑ S ∈ U.powersetCard 1, (∑ i ∈ S, h i) ^ 3 = ∑ i ∈ U, h i ^ 3 ∧
+      ∑ S ∈ U.powersetCard 2, (∑ i ∈ S, h i) ^ 3 = ((U.card : ℚ) - 4) * ∑ i ∈ U, h i ^ 3 ∧
+      ∀ j : ℕ, ∑ S ∈ U.powersetCard (j + 3), (∑ i ∈ S, h i) ^ 3 =
+        (((m + 2).choose (j + 2) : ℚ) - 3 * (m + 1).choose (j + 1) + 2 * m.choose j) * ∑ i ∈ U, h i ^ 3 := by
+  refine ⟨?_, ?_, fun j => ?_⟩
+  · have e : ∑ S ∈ U.powersetCard 1, (∑ i ∈ S, h i) ^ 3 =
+        (2 * (m.choose 0 : ℚ) - (m + 1).choose 0) * ∑ i ∈ U, h i ^ 3 := wedge_anomaly_succ h hU h0 0
+    rw [Nat.choose_zero_right, Nat.choose_zero_right, Nat.cast_one] at e
+    linear_combination e
+  · have e : ∑ S ∈ U.powersetCard 2, (∑ i ∈ S, h i) ^ 3 =
+        (2 * (m.choose 1 : ℚ) - (m + 1).choose 1) * ∑ i ∈ U, h i ^ 3 := wedge_anomaly_succ h hU h0 1
+    rw [e, Nat.choose_one_right, Nat.choose_one_right, hU]
+    push_cast
+    ring
+  · have e : ∑ S ∈ U.powersetCard (j + 3), (∑ i ∈ S, h i) ^ 3 =
+        (2 * (m.choose (j + 2) : ℚ) - (m + 1).choose (j + 2)) * ∑ i ∈ U, h i ^ 3 :=
+      wedge_anomaly_succ h hU h0 (j + 2)
+    have q1 : (m + 1).choose (j + 1) = m.choose j + m.choose (j + 1) := Nat.choose_succ_succ' m j
+    have q2 : (m + 1).choose (j + 2) = m.choose (j + 1) + m.choose (j + 2) := Nat.choose_succ_succ' m (j + 1)
+    have q3 : (m + 2).choose (j + 2) = (m + 1).choose (j + 1) + (m + 1).choose (j + 2) :=
+      Nat.choose_succ_succ' (m + 1) (j + 1)
+    rw [e, q3, q2, q1]
+    push_cast
+    ring
+
+/-- **The cubic anomaly changes sign from `Λ^k ℂⁿ` to `Λ^(n − k) ℂⁿ`.** If `∑ h = 0`, the sum of `h` over a subset is
+minus the sum over the remaining elements, so for `j + k = n = |U|` the sums of the cubes over the subsets with `j` and
+with `k` elements are opposite. No lower bound on `n` is needed. -/
+theorem wedge_anomaly_compl {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι} (h0 : ∑ i ∈ U, h i = 0)
+    {j k : ℕ} (hjk : j + k = U.card) :
+    ∑ S ∈ U.powersetCard j, (∑ i ∈ S, h i) ^ 3 = -∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 3 := by
+  have hmem : ∀ a b : ℕ, a + b = U.card → ∀ S ∈ U.powersetCard a, U \ S ∈ U.powersetCard b := by
+    intro a b hab S hS
+    obtain ⟨hSU, hSa⟩ := Finset.mem_powersetCard.1 hS
+    refine Finset.mem_powersetCard.2 ⟨Finset.sdiff_subset, ?_⟩
+    have h1 := Finset.card_sdiff_of_subset hSU
+    omega
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_nbij' (fun S => U \ S) (fun S => U \ S) (hmem j k hjk) (hmem k j (by omega)) ?_ ?_ ?_
+  · intro S hS
+    exact Finset.sdiff_sdiff_eq_self (Finset.mem_powersetCard.1 hS).1
+  · intro S hS
+    exact Finset.sdiff_sdiff_eq_self (Finset.mem_powersetCard.1 hS).1
+  · intro S hS
+    have hs := Finset.sum_sdiff (Finset.mem_powersetCard.1 hS).1 (f := h)
+    have e : ∑ i ∈ U \ S, h i = -∑ i ∈ S, h i := by linear_combination hs + h0
+    show (∑ i ∈ S, h i) ^ 3 = -(∑ i ∈ U \ S, h i) ^ 3
+    rw [e]
+    ring
+
+/-- **The coefficient changes sign under `k ↦ n − k`.** Take `n = m + 3`, `k = j + 1` and `n − k = l + 1`, so
+`j + l = m + 1`. Then the coefficients `2 C(n − 3, k − 1) − C(n − 2, k − 1)` of `wedge_anomaly_succ` for `Λ^k ℂⁿ` and
+for `Λ^(n − k) ℂⁿ` are opposite. -/
+theorem wedge_coefficient_compl {m j l : ℕ} (hjl : j + l = m + 1) :
+    2 * (m.choose j : ℚ) - (m + 1).choose j = -(2 * (m.choose l : ℚ) - (m + 1).choose l) := by
+  have key : ∀ a b : ℕ, a + b = m + 1 → (m + 1).choose a = m.choose a + m.choose b := by
+    intro a b hab
+    by_cases ha : a = 0
+    · subst ha
+      have p1 : (m + 1).choose 0 = 1 := Nat.choose_zero_right (m + 1)
+      have p2 : m.choose 0 = 1 := Nat.choose_zero_right m
+      have p3 : m.choose b = 0 := Nat.choose_eq_zero_of_lt (by omega)
+      omega
+    · obtain ⟨i, rfl⟩ : ∃ i, a = i + 1 := ⟨a - 1, by omega⟩
+      have p1 : (m + 1).choose (i + 1) = m.choose i + m.choose (i + 1) := Nat.choose_succ_succ' m i
+      have p2 : m.choose (m - i) = m.choose i := Nat.choose_symm (by omega)
+      have p3 : m - i = b := by omega
+      rw [p3] at p2
+      omega
+  rw [key j l hjl, key l j (by omega)]
+  push_cast
+  ring
+
+/-- **Antisymmetric powers have no mixed anomaly with gravity.** That anomaly is the sum of the charges (textbook, not
+formalised). If `∑ h = 0`, the sums of `h` over the subsets of `U` with `k` elements, the charges of `Λ^k ℂⁿ` along a
+traceless diagonal `h`, add up to `0`, for every `k`. -/
+theorem wedge_gravity {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι} (h0 : ∑ i ∈ U, h i = 0) (k : ℕ) :
+    ∑ S ∈ U.powersetCard k, ∑ i ∈ S, h i = 0 := by
+  rw [wedge_moment_one h U k, h0, mul_zero]
+
+/-! ### The smallest chiral matter in antisymmetric powers, and the fewest force carriers -/
+
+/-- The cubic anomaly coefficient of the `k`-th antisymmetric power `Λᵏ` of `ℂⁿ`, `1 ≤ k ≤ n − 1`, by the textbook
+formula `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)`, where a binomial with a negative lower entry is `0`: it is `1`
+for `k = 1` and `n − 4` for `k = 2`. For numbers `h₁, …, hₙ` with sum `0`, the sum of `(∑_{i ∈ S} hᵢ)³` over all sets
+`S` of `k` indices is this number times `∑ hᵢ³` (`wedgeAnomaly_sum_cubes`). The value `0` at `k = 0` is not used. -/
+def wedgeAnomaly (n : ℕ) : ℕ → ℤ
+  | 0 => 0
+  | 1 => 1
+  | 2 => (n : ℤ) - 4
+  | k + 3 => ((n - 1).choose (k + 2) : ℤ) - 3 * ((n - 2).choose (k + 1) : ℤ) + 2 * ((n - 3).choose k : ℤ)
+
+/-- **`wedgeAnomaly n k` is the cubic anomaly of `Λ^k ℂⁿ`.** For `n = |U| ≥ 3`, `∑ h = 0` and `k ≥ 1`, the sum of the
+cubes of the subset sums `∑_{i ∈ S} h i` over the subsets `S` of `U` with `k` elements is `wedgeAnomaly n k` times
+`∑ h³`. So the formula in the definition of `wedgeAnomaly` is proved here and not only cited. -/
+theorem wedgeAnomaly_sum_cubes {ι : Type*} [DecidableEq ι] (h : ι → ℚ) {U : Finset ι} (hU : 3 ≤ U.card)
+    (h0 : ∑ i ∈ U, h i = 0) {k : ℕ} (hk : 1 ≤ k) :
+    ∑ S ∈ U.powersetCard k, (∑ i ∈ S, h i) ^ 3 = (wedgeAnomaly U.card k : ℚ) * ∑ i ∈ U, h i ^ 3 := by
+  obtain ⟨m, hm⟩ : ∃ m, U.card = m + 3 := ⟨U.card - 3, by omega⟩
+  obtain ⟨e1, e2, e3⟩ := wedge_anomaly h hm h0
+  rcases (by omega : k = 1 ∨ k = 2 ∨ 3 ≤ k) with rfl | rfl | hk3
+  · have e : wedgeAnomaly U.card 1 = 1 := rfl
+    rw [e1, e, Int.cast_one, one_mul]
+  · have e : wedgeAnomaly U.card 2 = (U.card : ℤ) - 4 := rfl
+    have e' := congrArg (Int.cast : ℤ → ℚ) e
+    push_cast at e'
+    rw [e2]
+    linear_combination -(∑ i ∈ U, h i ^ 3) * e'
+  · obtain ⟨j, rfl⟩ : ∃ j, k = j + 3 := ⟨k - 3, by omega⟩
+    have c1 : U.card - 1 = m + 2 := by omega
+    have c2 : U.card - 2 = m + 1 := by omega
+    have c3 : U.card - 3 = m := by omega
+    have e : wedgeAnomaly U.card (j + 3) = ((U.card - 1).choose (j + 2) : ℤ) -
+        3 * ((U.card - 2).choose (j + 1) : ℤ) + 2 * ((U.card - 3).choose j : ℤ) := rfl
+    rw [c1, c2, c3] at e
+    have e' := congrArg (Int.cast : ℤ → ℚ) e
+    push_cast at e'
+    rw [e3 j]
+    linear_combination -(∑ i ∈ U, h i ^ 3) * e'
+
+/-- For `n = m + 4` the last power `Λⁿ⁻¹` has the anomaly coefficient `−1`. -/
+private theorem wedgeAnomaly_top (m : ℕ) : wedgeAnomaly (m + 4) (m + 3) = -1 := by
+  have e : wedgeAnomaly (m + 4) (m + 3) = ((m + 4 - 1).choose (m + 2) : ℤ) -
+      3 * ((m + 4 - 2).choose (m + 1) : ℤ) + 2 * ((m + 4 - 3).choose m : ℤ) := rfl
+  rw [e, show m + 4 - 1 = m + 2 + 1 by omega, show m + 4 - 2 = m + 1 + 1 by omega, show m + 4 - 3 = m + 1 by omega,
+    Nat.choose_succ_self_right (m + 2), Nat.choose_succ_self_right (m + 1), Nat.choose_succ_self_right m]
+  push_cast
+  ring
+
+/-- The sum over `1 ≤ k < 3`, written out; the next three theorems do the same for `4`, `5` and `6`. -/
+private theorem sum_Ico_one_three {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ k ∈ Finset.Ico 1 3, f k = f 1 + f 2 := by
+  have h1 : ∑ k ∈ Finset.Ico 1 1, f k = 0 := by simp
+  have h2 : ∑ k ∈ Finset.Ico 1 2, f k = (∑ k ∈ Finset.Ico 1 1, f k) + f 1 := Finset.sum_Ico_succ_top (by omega) f
+  have h3 : ∑ k ∈ Finset.Ico 1 3, f k = (∑ k ∈ Finset.Ico 1 2, f k) + f 2 := Finset.sum_Ico_succ_top (by omega) f
+  rw [h3, h2, h1, zero_add]
+
+private theorem sum_Ico_one_four {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ k ∈ Finset.Ico 1 4, f k = f 1 + f 2 + f 3 := by
+  have h : ∑ k ∈ Finset.Ico 1 4, f k = (∑ k ∈ Finset.Ico 1 3, f k) + f 3 := Finset.sum_Ico_succ_top (by omega) f
+  rw [h, sum_Ico_one_three f]
+
+private theorem sum_Ico_one_five {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ k ∈ Finset.Ico 1 5, f k = f 1 + f 2 + f 3 + f 4 := by
+  have h : ∑ k ∈ Finset.Ico 1 5, f k = (∑ k ∈ Finset.Ico 1 4, f k) + f 4 := Finset.sum_Ico_succ_top (by omega) f
+  rw [h, sum_Ico_one_four f]
+
+private theorem sum_Ico_one_six {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ k ∈ Finset.Ico 1 6, f k = f 1 + f 2 + f 3 + f 4 + f 5 := by
+  have h : ∑ k ∈ Finset.Ico 1 6, f k = (∑ k ∈ Finset.Ico 1 5, f k) + f 5 := Finset.sum_Ico_succ_top (by omega) f
+  rw [h, sum_Ico_one_five f]
+
+/-- For `n ≥ 7` every `Λᵏ` with `2 ≤ k ≤ n − 2` has dimension at least `21 = C(7, 2)`. -/
+private theorem twentyone_le_choose {n : ℕ} (hn : 7 ≤ n) : ∀ k : ℕ, 2 ≤ k → k + 2 ≤ n → 21 ≤ n.choose k := by
+  induction n, hn using Nat.le_induction with
+  | base =>
+    intro k h1 h2
+    rcases (by omega : k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5) with rfl | rfl | rfl | rfl <;> decide
+  | succ n hn ih =>
+    intro k h1 h2
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    rw [Nat.choose_succ_succ']
+    rcases Nat.lt_or_ge (j + 2) n with h | h
+    · have h3 := ih (j + 1) h1 (by omega)
+      omega
+    · have h3 := ih j (by omega) (by omega)
+      omega
+
+/-- For `n ≥ 4` a chiral anomaly-free content holds some `Λᵏ` with `2 ≤ k ≤ n − 2`: without one the anomaly equation
+reads `c 1 = c (n − 1)`, and the content is not chiral. -/
+private theorem exists_middle {n : ℕ} (hn : 4 ≤ n) {c : ℕ → ℕ} (hc : ∃ k ∈ Finset.Ico 1 n, c k ≠ c (n - k))
+    (ha : ∑ k ∈ Finset.Ico 1 n, (c k : ℤ) * wedgeAnomaly n k = 0) : ∃ k, 2 ≤ k ∧ k + 2 ≤ n ∧ c k ≠ 0 := by
+  by_contra hcon
+  have h0 : ∀ k : ℕ, 2 ≤ k → k + 2 ≤ n → c k = 0 := by
+    intro k h1 h2
+    by_contra h3
+    exact hcon ⟨k, h1, h2, h3⟩
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 4 := ⟨n - 4, by omega⟩
+  have hs : ∑ k ∈ Finset.Ico 1 (m + 4), (c k : ℤ) * wedgeAnomaly (m + 4) k =
+      (c 1 : ℤ) * wedgeAnomaly (m + 4) 1 + (c (m + 3) : ℤ) * wedgeAnomaly (m + 4) (m + 3) := by
+    refine Finset.sum_eq_add 1 (m + 3) (by omega) ?_ ?_ ?_
+    · intro k hk hk'
+      rw [Finset.mem_Ico] at hk
+      rw [h0 k (by omega) (by omega), Nat.cast_zero, zero_mul]
+    · intro h
+      exact (h (Finset.mem_Ico.2 ⟨by omega, by omega⟩)).elim
+    · intro h
+      exact (h (Finset.mem_Ico.2 ⟨by omega, by omega⟩)).elim
+  rw [hs, wedgeAnomaly_top m, show wedgeAnomaly (m + 4) 1 = 1 from rfl] at ha
+  have h1 : c 1 = c (m + 3) := by omega
+  obtain ⟨k, hk, hne⟩ := hc
+  rw [Finset.mem_Ico] at hk
+  rcases (by omega : k = 1 ∨ k = m + 3 ∨ (2 ≤ k ∧ k + 2 ≤ m + 4)) with rfl | rfl | ⟨h2, h3⟩
+  · rw [show m + 4 - 1 = m + 3 by omega] at hne
+    exact hne h1
+  · rw [show m + 4 - (m + 3) = 1 by omega] at hne
+    exact hne h1.symm
+  · exact hne ((h0 k h2 h3).trans (h0 (m + 4 - k) (by omega) (by omega)).symm)
+
+/-- **The smallest chiral anomaly-free matter in antisymmetric powers has fifteen Weyl fermions.** For the group `SU(n)`
+let `c k` be the number of left-handed multiplets in `Λᵏ` of `ℂⁿ`, `1 ≤ k ≤ n − 1`. The dual of `Λᵏ` is `Λⁿ⁻ᵏ`, so the
+content is chiral, not equivalent to its conjugate, when `c k ≠ c (n − k)` for some `k`; its cubic anomaly vanishes
+when `∑ c k · wedgeAnomaly n k = 0`; it has `∑ c k · C(n, k)` Weyl fermions. For every `n` a chiral anomaly-free
+content has at least fifteen, and it has fifteen exactly for `n = 5` with one `Λ²` and one `Λ⁴` (`10 + 5̄`, one
+Standard Model family by `wedge_content`) or with one `Λ¹` and one `Λ³`, the mirror image. That such a content exists
+is `antisymmetric_matter_attained`. Other simple groups and other representations are not treated here. -/
+theorem antisymmetric_matter {n : ℕ} {c : ℕ → ℕ} (hc : ∃ k ∈ Finset.Ico 1 n, c k ≠ c (n - k))
+    (ha : ∑ k ∈ Finset.Ico 1 n, (c k : ℤ) * wedgeAnomaly n k = 0) :
+    15 ≤ ∑ k ∈ Finset.Ico 1 n, c k * n.choose k ∧
+      (∑ k ∈ Finset.Ico 1 n, c k * n.choose k = 15 ↔
+        n = 5 ∧ ((c 1 = 0 ∧ c 2 = 1 ∧ c 3 = 0 ∧ c 4 = 1) ∨ (c 1 = 1 ∧ c 2 = 0 ∧ c 3 = 1 ∧ c 4 = 0))) := by
+  rcases Nat.lt_or_ge n 7 with h7 | h7
+  · obtain ⟨k, hk, hne⟩ := hc
+    rw [Finset.mem_Ico] at hk
+    rcases (by omega : n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6) with rfl | rfl | rfl | rfl | rfl
+    · obtain rfl : k = 1 := by omega
+      exact (hne rfl).elim
+    · have h : c 1 ≠ c 2 := by
+        rcases (by omega : k = 1 ∨ k = 2) with rfl | rfl
+        · exact hne
+        · exact Ne.symm hne
+      rw [sum_Ico_one_three, show wedgeAnomaly 3 1 = 1 by decide, show wedgeAnomaly 3 2 = -1 by decide] at ha
+      exact (h (by omega)).elim
+    · have h : c 1 ≠ c 3 := by
+        rcases (by omega : k = 1 ∨ k = 2 ∨ k = 3) with rfl | rfl | rfl
+        · exact hne
+        · exact (hne rfl).elim
+        · exact Ne.symm hne
+      rw [sum_Ico_one_four, show wedgeAnomaly 4 1 = 1 by decide, show wedgeAnomaly 4 2 = 0 by decide,
+        show wedgeAnomaly 4 3 = -1 by decide] at ha
+      exact (h (by omega)).elim
+    · have h : c 1 ≠ c 4 ∨ c 2 ≠ c 3 := by
+        rcases (by omega : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) with rfl | rfl | rfl | rfl
+        · exact Or.inl hne
+        · exact Or.inr hne
+        · exact Or.inr (Ne.symm hne)
+        · exact Or.inl (Ne.symm hne)
+      rw [sum_Ico_one_five, show wedgeAnomaly 5 1 = 1 by decide, show wedgeAnomaly 5 2 = 1 by decide,
+        show wedgeAnomaly 5 3 = -1 by decide, show wedgeAnomaly 5 4 = -1 by decide] at ha
+      rw [sum_Ico_one_five, show Nat.choose 5 1 = 5 by decide, show Nat.choose 5 2 = 10 by decide,
+        show Nat.choose 5 3 = 10 by decide, show Nat.choose 5 4 = 5 by decide]
+      refine ⟨by omega, ⟨fun h15 => ⟨rfl, ?_⟩, fun h5 => by omega⟩⟩
+      rcases Nat.lt_or_ge (c 1) (c 4) with h14 | h14
+      · exact Or.inl ⟨by omega, by omega, by omega, by omega⟩
+      · exact Or.inr ⟨by omega, by omega, by omega, by omega⟩
+    · have h : c 1 ≠ c 5 ∨ c 2 ≠ c 4 := by
+        rcases (by omega : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5) with rfl | rfl | rfl | rfl | rfl
+        · exact Or.inl hne
+        · exact Or.inr hne
+        · exact (hne rfl).elim
+        · exact Or.inr (Ne.symm hne)
+        · exact Or.inl (Ne.symm hne)
+      rw [sum_Ico_one_six, show wedgeAnomaly 6 1 = 1 by decide, show wedgeAnomaly 6 2 = 2 by decide,
+        show wedgeAnomaly 6 3 = 0 by decide, show wedgeAnomaly 6 4 = -2 by decide,
+        show wedgeAnomaly 6 5 = -1 by decide] at ha
+      rw [sum_Ico_one_six, show Nat.choose 6 1 = 6 by decide, show Nat.choose 6 2 = 15 by decide,
+        show Nat.choose 6 3 = 20 by decide, show Nat.choose 6 4 = 15 by decide, show Nat.choose 6 5 = 6 by decide]
+      have h27 : 27 ≤ c 1 * 6 + c 2 * 15 + c 3 * 20 + c 4 * 15 + c 5 * 6 := by omega
+      exact ⟨by omega, ⟨fun h15 => absurd h15 (by omega), fun h5 => absurd h5.1 (by decide)⟩⟩
+  · obtain ⟨k, h2, h3, h0⟩ := exists_middle (by omega) hc ha
+    have h1 : c k * n.choose k ≤ ∑ j ∈ Finset.Ico 1 n, c j * n.choose j :=
+      Finset.single_le_sum (f := fun j => c j * n.choose j) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_Ico.2 ⟨by omega, by omega⟩)
+    have h21 : 21 ≤ ∑ j ∈ Finset.Ico 1 n, c j * n.choose j :=
+      calc 21 ≤ n.choose k := twentyone_le_choose h7 k h2 h3
+        _ ≤ c k * n.choose k := Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero h0)
+        _ ≤ ∑ j ∈ Finset.Ico 1 n, c j * n.choose j := h1
+    exact ⟨by omega, ⟨fun h15 => absurd h15 (by omega), fun h5 => absurd h5.1 (by omega)⟩⟩
+
+/-- **The bound is attained.** For `n = 5` there is a chiral anomaly-free content with fifteen Weyl fermions; the proof
+takes one `Λ²` and one `Λ⁴`. So fifteen is the least number in `antisymmetric_matter`. -/
+theorem antisymmetric_matter_attained : ∃ c : ℕ → ℕ, (∃ k ∈ Finset.Ico 1 5, c k ≠ c (5 - k)) ∧
+    ∑ k ∈ Finset.Ico 1 5, (c k : ℤ) * wedgeAnomaly 5 k = 0 ∧
+      ∑ k ∈ Finset.Ico 1 5, c k * Nat.choose 5 k = 15 := by
+  refine ⟨fun k => if k = 2 ∨ k = 4 then 1 else 0, ⟨2, Finset.mem_Ico.2 ⟨by omega, by omega⟩, by decide⟩, ?_, ?_⟩
+  · rewrite [sum_Ico_one_five]
+    decide
+  · rewrite [sum_Ico_one_five]
+    decide
+
+/-- Of two pairs of numbers with the same sum, the outer pair has at least the sum of squares of the inner one. -/
+private theorem sq_add_sq_le_of_outer {a b p q : ℕ} (hs : a + b = p + q) (hp : a ≤ p) (hq : a ≤ q) :
+    p ^ 2 + q ^ 2 ≤ a ^ 2 + b ^ 2 := by
+  obtain ⟨x, rfl⟩ := Nat.exists_eq_add_of_le hp
+  obtain ⟨y, rfl⟩ := Nat.exists_eq_add_of_le hq
+  obtain rfl : b = a + x + y := by omega
+  calc (a + x) ^ 2 + (a + y) ^ 2 ≤ (a + x) ^ 2 + (a + y) ^ 2 + 2 * (x * y) := Nat.le_add_right _ _
+    _ = a ^ 2 + (a + x + y) ^ 2 := by ring
+
+/-- **The fewest force carriers.** The group `S(U(p) × U(q))` has dimension `p² + q² − 1`, the number of its force
+carriers. For `p + q = 5` this is at least `12`, and `12` exactly for `{p, q} = {2, 3}`. In general, for a given sum
+`p + q`, the number `p² + q²` is least exactly when `p` and `q` differ by at most one; and `p² + q² = 2pq + 1` exactly
+when they differ by one. So the rule "smallest matter first, then fewest force carriers" gives, among the contents of
+`antisymmetric_matter` and then among the groups `S(U(p) × U(q))` with `p + q = 5`, the group `S(U(3) × U(2))` with one
+family (`wedge_content`) or its mirror image. The rule contains no number theory, and it was found after the answer was
+known. Its second step compares two-block groups only: `S(U(2) × U(2) × U(1))` has `8` carriers. -/
+theorem fewest_carriers (p q : ℕ) :
+    (p + q = 5 → 12 ≤ p ^ 2 + q ^ 2 - 1 ∧ (p ^ 2 + q ^ 2 - 1 = 12 ↔ (p = 2 ∧ q = 3) ∨ (p = 3 ∧ q = 2))) ∧
+      ((∀ a b : ℕ, a + b = p + q → p ^ 2 + q ^ 2 ≤ a ^ 2 + b ^ 2) ↔ p ≤ q + 1 ∧ q ≤ p + 1) ∧
+      (p ^ 2 + q ^ 2 = 2 * p * q + 1 ↔ p = q + 1 ∨ q = p + 1) := by
+  refine ⟨fun h => ?_, ⟨fun h => ⟨?_, ?_⟩, ?_⟩, ⟨fun h => ?_, ?_⟩⟩
+  · have hp : p ≤ 5 := by omega
+    obtain rfl : q = 5 - p := by omega
+    interval_cases p <;> decide
+  · by_contra hlt
+    obtain ⟨d, rfl⟩ : ∃ d, p = q + 2 + d := ⟨p - (q + 2), by omega⟩
+    have h1 := h (q + 1 + d) (q + 1) (by omega)
+    have h2 : (q + 2 + d) ^ 2 + q ^ 2 = (q + 1 + d) ^ 2 + (q + 1) ^ 2 + (2 * d + 2) := by ring
+    rw [h2] at h1
+    exact absurd h1 (Nat.not_le.2 (Nat.lt_add_of_pos_right (by omega)))
+  · by_contra hlt
+    obtain ⟨d, rfl⟩ : ∃ d, q = p + 2 + d := ⟨q - (p + 2), by omega⟩
+    have h1 := h (p + 1) (p + 1 + d) (by omega)
+    have h2 : p ^ 2 + (p + 2 + d) ^ 2 = (p + 1) ^ 2 + (p + 1 + d) ^ 2 + (2 * d + 2) := by ring
+    rw [h2] at h1
+    exact absurd h1 (Nat.not_le.2 (Nat.lt_add_of_pos_right (by omega)))
+  · rintro ⟨h1, h2⟩ a b hab
+    rcases Nat.le_total a b with h | h
+    · exact sq_add_sq_le_of_outer hab (by omega) (by omega)
+    · calc p ^ 2 + q ^ 2 ≤ b ^ 2 + a ^ 2 := sq_add_sq_le_of_outer (by omega) (by omega) (by omega)
+        _ = a ^ 2 + b ^ 2 := Nat.add_comm _ _
+  · have hz : (p : ℤ) ^ 2 + (q : ℤ) ^ 2 = 2 * (p : ℤ) * (q : ℤ) + 1 := by exact_mod_cast h
+    have key : ((p : ℤ) - q - 1) * ((p : ℤ) - q + 1) = 0 := by linear_combination hz
+    rcases mul_eq_zero.1 key with h1 | h1
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  · rintro (rfl | rfl) <;> ring
+
+/-- The weights of all multiplets of one kind of `SU(3) × SU(2)`: `w` lists the weights of the kind, each given by two
+Dynkin labels of `SU(3)` and one of `SU(2)`, and `l` lists the values `6Y` of the multiplets. Each Weyl fermion gives
+one entry, with its `6Y` in the last place. -/
+def multipletWeights (w : List (ℤ × ℤ × ℤ)) (l : List ℤ) : List (ℤ × ℤ × ℤ × ℤ) :=
+  l.flatMap fun y => w.map fun x => (x.1, x.2.1, x.2.2, y)
+
+/-- The weights of a content, one for each Weyl fermion. The colour triplet has the weights `(1, 0), (−1, 1), (0, −1)`,
+the antitriplet their negatives, and the weak doublet has `1, −1`. -/
+def Content.weights (c : Content) : List (ℤ × ℤ × ℤ × ℤ) :=
+  multipletWeights [(0, 0, 0)] c.s ++ multipletWeights [(0, 0, 1), (0, 0, -1)] c.d ++
+    multipletWeights [(1, 0, 0), (-1, 1, 0), (0, -1, 0)] c.t ++
+    multipletWeights [(-1, 0, 0), (1, -1, 0), (0, 1, 0)] c.tb ++
+    multipletWeights [(1, 0, 1), (1, 0, -1), (-1, 1, 1), (-1, 1, -1), (0, -1, 1), (0, -1, -1)] c.q ++
+    multipletWeights [(-1, 0, 1), (-1, 0, -1), (1, -1, 1), (1, -1, -1), (0, 1, 1), (0, 1, -1)] c.qb
+
+/-- The five weights `e₀, …, e₄` of `ℂ⁵ = ℂ³ ⊕ ℂ²`, a colour triplet and a weak doublet, with the charge
+`6Y = diag(−2, −2, −2, 3, 3)`, the powers of `s` in the map `(s, A, B) ↦ (s³A, s⁻²B)` of `lock_kernel`. -/
+def fiveWeights : Fin 5 → ℤ × ℤ × ℤ × ℤ :=
+  ![(1, 0, 0, -2), (-1, 1, 0, -2), (0, -1, 0, -2), (0, 0, 1, 3), (0, 0, -1, 3)]
+
+/-- **The content `Λ² + Λ⁴` of `ℂ⁵` is one Standard Model family.** Split `ℂ⁵ = ℂ³ ⊕ ℂ²` with the charge
+`6Y = diag(−2, −2, −2, 3, 3)` (`fiveWeights`). The ten sums `eᵢ + eⱼ`, `i < j`, are the weights of `Λ²`, and the five
+negatives `−eᵢ` those of the dual of `ℂ⁵`, which has the weights of `Λ⁴` because the five `eᵢ` add up to `0`. Together
+they are, with multiplicity, the weights of `smFamily`; by the charges, `u^c`, `Q` and `e^c` lie in `Λ²`, and `d^c` and
+`L` in the dual. That weights with multiplicity determine a representation is textbook. -/
+theorem wedge_content :
+    (∑ i, fiveWeights i) = 0 ∧
+      ((Finset.univ : Finset (Fin 5 × Fin 5)).filter fun x => x.1 < x.2).val.map
+          (fun x => fiveWeights x.1 + fiveWeights x.2) +
+        (Finset.univ : Finset (Fin 5)).val.map (fun i => -fiveWeights i) =
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+/-! ### Fifteen states from fractions -/
+
+/-- Two finite index sets that both contain the support of `f` give the same sum. -/
+private theorem sum_eq_of_support {β : Type*} [AddCommMonoid β] {s t : Finset (ℕ × ℕ)} {f : ℕ × ℕ → β}
+    (hs : ∀ i, f i ≠ 0 → i ∈ s) (ht : ∀ i, f i ≠ 0 → i ∈ t) : ∑ i ∈ s, f i = ∑ i ∈ t, f i := by
+  have h1 : ∑ i ∈ s, f i = ∑ i ∈ s ∪ t, f i :=
+    Finset.sum_subset Finset.subset_union_left fun i _ hi => by
+      by_contra h
+      exact hi (hs i h)
+  have h2 : ∑ i ∈ t, f i = ∑ i ∈ s ∪ t, f i :=
+    Finset.sum_subset Finset.subset_union_right fun i _ hi => by
+      by_contra h
+      exact hi (ht i h)
+  rw [h1, h2]
+
+/-- The square of a common multiple of the denominators clears the sum of `m p³ / q²`. -/
+private theorem cubes_cleared {t : Finset (ℕ × ℕ)} {m : ℕ × ℕ → ℤ} (L : ℕ)
+    (h : ∀ i ∈ t, m i ≠ 0 → i.2 ≠ 0 ∧ i.2 ∣ L) :
+    ∃ z : ℤ, (L : ℚ) ^ 2 * ∑ i ∈ t, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = z := by
+  have hterm : ∀ i ∈ t, ∃ z : ℤ, (L : ℚ) ^ 2 * ((m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2) = z := by
+    intro i hi
+    by_cases hm : m i = 0
+    · exact ⟨0, by simp [hm]⟩
+    · obtain ⟨h0, k, hk⟩ := h i hi hm
+      have hq : (i.2 : ℚ) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_ne_zero.mpr h0)
+      refine ⟨m i * (i.1 : ℤ) ^ 3 * (k : ℤ) ^ 2, ?_⟩
+      rw [hk]
+      push_cast
+      rw [← mul_div_assoc, div_eq_iff hq]
+      ring
+  choose! f hf using hterm
+  refine ⟨∑ i ∈ t, f i, ?_⟩
+  rw [Finset.mul_sum, Int.cast_sum]
+  exact Finset.sum_congr rfl hf
+
+/-- If one packet has denominator `q` and `L` is a common multiple of all the other denominators, then `q ∣ L`. -/
+private theorem dvd_of_single {s : Finset (ℕ × ℕ)} {m : ℕ × ℕ → ℤ} {j : ℕ × ℕ} (L : ℕ) (hjs : j ∈ s)
+    (hq : j.2 ≠ 0) (hco : j.1.Coprime j.2) (hj : m j = 1 ∨ m j = -1)
+    (h3 : ∑ i ∈ s, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = 0)
+    (h : ∀ i ∈ s.erase j, m i ≠ 0 → i.2 ≠ 0 ∧ i.2 ∣ L) : j.2 ∣ L := by
+  obtain ⟨z, hz⟩ := cubes_cleared L h
+  have e : (m j : ℚ) * (j.1 : ℚ) ^ 3 / (j.2 : ℚ) ^ 2 +
+      ∑ i ∈ s.erase j, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = 0 := by
+    refine Eq.trans ?_ h3
+    exact Finset.add_sum_erase s (fun i => (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2) hjs
+  have hq' : (j.2 : ℚ) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_ne_zero.mpr hq)
+  have e1 : (m j : ℚ) * (j.1 : ℚ) ^ 3 =
+      -(∑ i ∈ s.erase j, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2) * (j.2 : ℚ) ^ 2 :=
+    (div_eq_iff hq').mp (eq_neg_of_add_eq_zero_left e)
+  have e2 : (m j : ℚ) * (j.1 : ℚ) ^ 3 * (L : ℚ) ^ 2 = -(z : ℚ) * (j.2 : ℚ) ^ 2 := by
+    rw [← hz]
+    linear_combination (L : ℚ) ^ 2 * e1
+  have e3 : m j * (j.1 : ℤ) ^ 3 * (L : ℤ) ^ 2 = -z * (j.2 : ℤ) ^ 2 := by exact_mod_cast e2
+  have hd : (j.2 : ℤ) ^ 2 ∣ (j.1 : ℤ) ^ 3 * (L : ℤ) ^ 2 := by
+    rcases hj with hj | hj
+    · rw [hj] at e3
+      exact ⟨-z, by linear_combination e3⟩
+    · rw [hj] at e3
+      exact ⟨z, by linear_combination (-1 : ℤ) * e3⟩
+  have hd' : j.2 ^ 2 ∣ j.1 ^ 3 * L ^ 2 := by exact_mod_cast hd
+  have hc2 : Nat.Coprime (j.2 ^ 2) (j.1 ^ 3) := hco.symm.pow 2 3
+  exact (Nat.pow_dvd_pow_iff two_ne_zero).1 (hc2.dvd_of_dvd_mul_left hd')
+
+/-- For `8 ≤ q ≤ 15`, `q ≠ 10`, some common multiple of the numbers up to `15 - q` is not a multiple of `q`. -/
+private theorem clearing {q : ℕ} (h8 : 8 ≤ q) (h15 : q ≤ 15) (h10 : q ≠ 10) :
+    ∃ L : ℕ, (∀ r : ℕ, 0 < r → r + q ≤ 15 → r ∣ L) ∧ ¬q ∣ L := by
+  have key : ∀ q ∈ Finset.Icc (8 : ℕ) 15, q ≠ 10 → ∃ L ∈ ({420, 60, 12, 6, 2, 1} : Finset ℕ),
+      (∀ r ∈ Finset.Icc (1 : ℕ) 7, r + q ≤ 15 → r ∣ L) ∧ ¬q ∣ L := by
+    decide +kernel
+  obtain ⟨L, -, h1, h2⟩ := key q (Finset.mem_Icc.mpr ⟨h8, h15⟩) h10
+  exact ⟨L, fun r h0 hr => h1 r (Finset.mem_Icc.mpr ⟨h0, by omega⟩) hr, h2⟩
+
+/-- With at most fifteen states no packet has a denominator above seven, except possibly ten. -/
+private theorem denominator_low {s : Finset (ℕ × ℕ)} {m : ℕ × ℕ → ℤ}
+    (hs : ∀ i, m i ≠ 0 → i ∈ s ∧ 0 < i.1 ∧ i.1 ≤ i.2 ∧ i.1.Coprime i.2)
+    (h3 : ∑ i ∈ s, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = 0)
+    (hc : ∑ i ∈ s, (i.2 : ℤ) * |m i| ≤ 15) {j : ℕ × ℕ} (hj : m j ≠ 0) : j.2 ≤ 7 ∨ j.2 = 10 := by
+  obtain ⟨hjs, -, -, hco⟩ := hs j hj
+  have hsum : (j.2 : ℤ) * |m j| + ∑ i ∈ s.erase j, (i.2 : ℤ) * |m i| = ∑ i ∈ s, (i.2 : ℤ) * |m i| :=
+    Finset.add_sum_erase s (fun i => (i.2 : ℤ) * |m i|) hjs
+  have hjm : 1 ≤ |m j| := Int.one_le_abs hj
+  have hq : (j.2 : ℤ) ≤ (j.2 : ℤ) * |m j| := le_mul_of_one_le_right (by positivity) hjm
+  have hrest : 0 ≤ ∑ i ∈ s.erase j, (i.2 : ℤ) * |m i| := Finset.sum_nonneg fun i _ => by positivity
+  by_contra hno
+  obtain ⟨h7, h10⟩ := not_or.mp hno
+  have h8 : (8 : ℤ) ≤ (j.2 : ℤ) := by omega
+  have hone : |m j| = 1 := by
+    by_contra hne
+    have h2 : 2 ≤ |m j| := by omega
+    have h16 : 8 * |m j| ≤ (j.2 : ℤ) * |m j| := mul_le_mul_of_nonneg_right h8 (abs_nonneg _)
+    linarith only [h2, h16, hsum, hrest, hc]
+  have hsign : m j = 1 ∨ m j = -1 := (abs_eq zero_le_one).mp hone
+  have hsmall : ∀ i ∈ s.erase j, m i ≠ 0 → i.2 + j.2 ≤ 15 := by
+    intro i hi hmi
+    have hle : (i.2 : ℤ) * |m i| ≤ ∑ k ∈ s.erase j, (k.2 : ℤ) * |m k| :=
+      Finset.single_le_sum (f := fun k => (k.2 : ℤ) * |m k|) (fun k _ => by positivity) hi
+    have hi2 : (i.2 : ℤ) ≤ (i.2 : ℤ) * |m i| := le_mul_of_one_le_right (by positivity) (Int.one_le_abs hmi)
+    have h15 : (i.2 : ℤ) + (j.2 : ℤ) ≤ 15 := by linarith only [hle, hi2, hq, hsum, hc]
+    omega
+  have hlow : ∀ i, m i ≠ 0 → 0 < i.2 := fun i hmi => lt_of_lt_of_le (hs i hmi).2.1 (hs i hmi).2.2.1
+  have hj15 : j.2 ≤ 15 := by
+    have h15 : (j.2 : ℤ) ≤ 15 := by linarith only [hq, hsum, hrest, hc]
+    omega
+  obtain ⟨L, hL, hnot⟩ := clearing (by omega) hj15 h10
+  exact hnot (dvd_of_single L hjs (by omega) hco hsign h3 fun i hi hmi =>
+    ⟨(hlow i hmi).ne', hL i.2 (hlow i hmi) (hsmall i hi hmi)⟩)
+
+/-- The reduced fractions `p / q` in `(0, 1]` with `q ≤ 7` or `q = 10`, as pairs `(p, q)`. -/
+private def lowPairs : Finset (ℕ × ℕ) :=
+  {(1, 1), (1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (1, 6), (5, 6), (1, 5), (2, 5), (3, 5), (4, 5),
+    (1, 10), (3, 10), (7, 10), (9, 10), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 7)}
+
+private theorem mem_lowPairs {i : ℕ × ℕ} (h0 : 0 < i.1) (hle : i.1 ≤ i.2) (hco : i.1.Coprime i.2)
+    (hq : i.2 ≤ 7 ∨ i.2 = 10) : i ∈ lowPairs := by
+  have key : ∀ q ∈ Finset.Icc (1 : ℕ) 10, (q ≤ 7 ∨ q = 10) → ∀ p ∈ Finset.Icc (1 : ℕ) q,
+      p.Coprime q → (p, q) ∈ lowPairs := by
+    decide +kernel
+  exact key i.2 (Finset.mem_Icc.mpr ⟨by omega, by omega⟩) hq i.1 (Finset.mem_Icc.mpr ⟨h0, hle⟩) hco
+
+private theorem sum_lowPairs {β : Type*} [AddCommMonoid β] (g : ℕ × ℕ → β) :
+    ∑ i ∈ lowPairs, g i = g (1, 1) + (g (1, 2) + (g (1, 3) + (g (2, 3) + (g (1, 4) + (g (3, 4) +
+      (g (1, 6) + (g (5, 6) + (g (1, 5) + (g (2, 5) + (g (3, 5) + (g (4, 5) + (g (1, 10) + (g (3, 10) +
+      (g (7, 10) + (g (9, 10) + (g (1, 7) + (g (2, 7) + (g (3, 7) + (g (4, 7) + (g (5, 7) +
+      g (6, 7))))))))))))))))))))) := by
+  unfold lowPairs
+  iterate 21 rw [Finset.sum_insert (by decide +kernel)]
+  rw [Finset.sum_singleton]
+
+/-- At most two packets of sevenths, with sum of `m p³` divisible by `49`: none, or two whose charges sum to `± 2`. -/
+private theorem sevenths_table : ∀ v₁ ∈ Finset.Icc (-2 : ℤ) 2, ∀ v₂ ∈ Finset.Icc (-2 : ℤ) 2,
+    ∀ v₃ ∈ Finset.Icc (-2 : ℤ) 2, |v₁| + |v₂| + |v₃| ≤ 2 → ∀ v₄ ∈ Finset.Icc (-2 : ℤ) 2,
+    ∀ v₅ ∈ Finset.Icc (-2 : ℤ) 2, ∀ v₆ ∈ Finset.Icc (-2 : ℤ) 2,
+    |v₁| + |v₂| + |v₃| + |v₄| + |v₅| + |v₆| ≤ 2 →
+    (49 : ℤ) ∣ v₁ + 8 * v₂ + 27 * v₃ + 64 * v₄ + 125 * v₅ + 216 * v₆ →
+    (v₁ = 0 ∧ v₂ = 0 ∧ v₃ = 0 ∧ v₄ = 0 ∧ v₅ = 0 ∧ v₆ = 0) ∨
+      (|v₁| + |v₂| + |v₃| + |v₄| + |v₅| + |v₆| = 2 ∧
+        (v₁ + 2 * v₂ + 3 * v₃ + 4 * v₄ + 5 * v₅ + 6 * v₆ = 2 ∨
+          v₁ + 2 * v₂ + 3 * v₃ + 4 * v₄ + 5 * v₅ + 6 * v₆ = -2)) := by
+  decide +kernel
+
+/-- Fifths and tenths with at most fifteen states and the divisibility by `25`: none, or exactly fifteen states whose
+charges do not sum to zero. -/
+private theorem fifths_table : ∀ t₁ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₃ ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ t₇ ∈ Finset.Icc (-1 : ℤ) 1, ∀ t₉ ∈ Finset.Icc (-1 : ℤ) 1, |t₁| + |t₃| + |t₇| + |t₉| ≤ 1 →
+    ∀ u₁ ∈ Finset.Icc (-3 : ℤ) 3, ∀ u₂ ∈ Finset.Icc (-3 : ℤ) 3, |u₁| + |u₂| ≤ 3 →
+    ∀ u₃ ∈ Finset.Icc (-3 : ℤ) 3, ∀ u₄ ∈ Finset.Icc (-3 : ℤ) 3,
+    |u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) ≤ 3 →
+    (25 : ℤ) ∣ 4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉) →
+    (u₁ = 0 ∧ u₂ = 0 ∧ u₃ = 0 ∧ u₄ = 0 ∧ t₁ = 0 ∧ t₃ = 0 ∧ t₇ = 0 ∧ t₉ = 0) ∨
+      (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) = 3 ∧
+        u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉) ≠ 0) := by
+  decide +kernel
+
+/-- The final list, after the numbers of packets of thirds, quarters and sixths have been reduced to four unknowns. -/
+private theorem small_table : ∀ y ∈ Finset.Icc (-7 : ℤ) 7, ∀ b ∈ Finset.Icc (-5 : ℤ) 5,
+    ∀ c ∈ Finset.Icc (-2 : ℤ) 2, ∀ e ∈ Finset.Icc (-1 : ℤ) 1,
+    |y + (b + 2 * c - 2 * (3 * y + 8 * b + 11 * c + 9 * e)) + 2 * b + 4 * e + c +
+        5 * (3 * y + 8 * b + 11 * c + 9 * e)| + 2 * |y| +
+      3 * |b + 2 * c - 2 * (3 * y + 8 * b + 11 * c + 9 * e)| + 3 * |b| + 8 * |e| + 6 * |c| +
+      6 * |3 * y + 8 * b + 11 * c + 9 * e| ≤ 15 →
+    (y = 0 ∧ b = 0 ∧ c = 0 ∧ e = 0) ∨ (y = -1 ∧ b = -1 ∧ c = 1 ∧ e = 0) ∨
+      (y = 1 ∧ b = 1 ∧ c = -1 ∧ e = 0) ∨ (y = 3 ∧ b = 0 ∧ c = 0 ∧ e = -1) ∨
+      (y = -3 ∧ b = 0 ∧ c = 0 ∧ e = 1) := by
+  decide +kernel
+
+private theorem zero_of_four {z K : ℤ} (h : z = 4 * K) (h1 : z ≤ 3) (h2 : -3 ≤ z) : z = 0 := by omega
+
+private theorem zero_of_nine {z K : ℤ} (h : z = 9 * K) (h1 : z ≤ 8) (h2 : -8 ≤ z) : z = 0 := by omega
+
+private theorem dvd_of_sevenths {W V : ℤ} (h : 49 * W + 3600 * V = 0) : (49 : ℤ) ∣ V := by omega
+
+private theorem dvd_of_fifths {W V : ℤ} (h : 25 * W + 1764 * V = 0) : (25 : ℤ) ∣ V := by omega
+
+private theorem mem_box {z k : ℤ} (h : |z| ≤ k) : z ∈ Finset.Icc (-k) k :=
+  Finset.mem_Icc.mpr (abs_le.mp h)
+
+/-- No charge exceeds one: the total charge is at most the number of states. -/
+private theorem charge_le_states (x y a b e f c d : ℤ) :
+    |x + y + a + 2 * b + e + 3 * f + c + 5 * d| ≤
+      |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| := by
+  rw [abs_le]
+  constructor <;>
+    linarith only [le_abs_self x, neg_abs_le x, abs_nonneg x, le_abs_self y, neg_abs_le y, abs_nonneg y,
+      le_abs_self a, neg_abs_le a, abs_nonneg a, le_abs_self b, neg_abs_le b, abs_nonneg b,
+      le_abs_self e, neg_abs_le e, abs_nonneg e, le_abs_self f, neg_abs_le f, abs_nonneg f,
+      le_abs_self c, neg_abs_le c, abs_nonneg c, le_abs_self d, neg_abs_le d, abs_nonneg d]
+
+private theorem charge_le_states' (u₁ u₂ u₃ u₄ t₁ t₃ t₇ t₉ : ℤ) :
+    |u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉)| ≤
+      5 * (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|)) := by
+  rw [abs_le]
+  constructor <;>
+    linarith only [le_abs_self u₁, neg_abs_le u₁, abs_nonneg u₁, le_abs_self u₂, neg_abs_le u₂, abs_nonneg u₂,
+      le_abs_self u₃, neg_abs_le u₃, abs_nonneg u₃, le_abs_self u₄, neg_abs_le u₄, abs_nonneg u₄,
+      le_abs_self t₁, neg_abs_le t₁, abs_nonneg t₁, le_abs_self t₃, neg_abs_le t₃, abs_nonneg t₃,
+      le_abs_self t₇, neg_abs_le t₇, abs_nonneg t₇, le_abs_self t₉, neg_abs_le t₉, abs_nonneg t₉]
+
+/-- With at most fifteen states there are no packets of sevenths, fifths or tenths. The unknowns are the numbers of
+packets: `x` for the charge `1`, `y` for `1/2`, `a`, `b` for thirds, `e`, `f` for quarters, `c`, `d` for sixths, `uᵢ` for
+fifths, `tᵢ` for tenths and `vᵢ` for sevenths. The square of a prime divides the part of the cube equation that carries
+it, and the tables leave no case. -/
+private theorem packets_integer {x y a b e f c d u₁ u₂ u₃ u₄ t₁ t₃ t₇ t₉ v₁ v₂ v₃ v₄ v₅ v₆ : ℤ}
+    (h1 : x + y + a + 2 * b + e + 3 * f + c + 5 * d +
+        (u₁ + 2 * u₂ + 3 * u₃ + 4 * u₄ + (t₁ + 3 * t₃ + 7 * t₇ + 9 * t₉)) +
+        (v₁ + 2 * v₂ + 3 * v₃ + 4 * v₄ + 5 * v₅ + 6 * v₆) = 0)
+    (h3 : 1225 * (144 * x + 36 * y + 16 * (a + 8 * b) + 9 * (e + 27 * f) + 4 * (c + 125 * d)) +
+        1764 * (4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉)) +
+        3600 * (v₁ + 8 * v₂ + 27 * v₃ + 64 * v₄ + 125 * v₅ + 216 * v₆) = 0)
+    (hc : |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| +
+        5 * (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|)) +
+        7 * (|v₁| + |v₂| + |v₃| + |v₄| + |v₅| + |v₆|) ≤ 15) :
+    (v₁ = 0 ∧ v₂ = 0 ∧ v₃ = 0 ∧ v₄ = 0 ∧ v₅ = 0 ∧ v₆ = 0) ∧
+      (u₁ = 0 ∧ u₂ = 0 ∧ u₃ = 0 ∧ u₄ = 0 ∧ t₁ = 0 ∧ t₃ = 0 ∧ t₇ = 0 ∧ t₉ = 0) := by
+  obtain ⟨hR1, hR2⟩ := abs_le.mp (charge_le_states x y a b e f c d)
+  obtain ⟨hU1, hU2⟩ := abs_le.mp (charge_le_states' u₁ u₂ u₃ u₄ t₁ t₃ t₇ t₉)
+  have nR : 0 ≤ |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| := by positivity
+  have nU : 0 ≤ |u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) := by positivity
+  have nV : 0 ≤ |v₁| + |v₂| + |v₃| + |v₄| + |v₅| + |v₆| := by positivity
+  have hV2 : |v₁| + |v₂| + |v₃| + |v₄| + |v₅| + |v₆| ≤ 2 := by linarith only [hc, nR, nU]
+  have w₁ := abs_nonneg v₁
+  have w₂ := abs_nonneg v₂
+  have w₃ := abs_nonneg v₃
+  have w₄ := abs_nonneg v₄
+  have w₅ := abs_nonneg v₅
+  have w₆ := abs_nonneg v₆
+  have b₁ : |v₁| ≤ 2 := by linarith only [hV2, w₂, w₃, w₄, w₅, w₆]
+  have b₂ : |v₂| ≤ 2 := by linarith only [hV2, w₁, w₃, w₄, w₅, w₆]
+  have b₃ : |v₃| ≤ 2 := by linarith only [hV2, w₁, w₂, w₄, w₅, w₆]
+  have b₄ : |v₄| ≤ 2 := by linarith only [hV2, w₁, w₂, w₃, w₅, w₆]
+  have b₅ : |v₅| ≤ 2 := by linarith only [hV2, w₁, w₂, w₃, w₄, w₆]
+  have b₆ : |v₆| ≤ 2 := by linarith only [hV2, w₁, w₂, w₃, w₄, w₅]
+  have b₀ : |v₁| + |v₂| + |v₃| ≤ 2 := by linarith only [hV2, w₄, w₅, w₆]
+  have h7 : (49 : ℤ) ∣ v₁ + 8 * v₂ + 27 * v₃ + 64 * v₄ + 125 * v₅ + 216 * v₆ :=
+    dvd_of_sevenths (W := 25 * (144 * x + 36 * y + 16 * (a + 8 * b) + 9 * (e + 27 * f) + 4 * (c + 125 * d)) +
+      36 * (4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉)))
+      (by linear_combination h3)
+  rcases sevenths_table v₁ (mem_box b₁) v₂ (mem_box b₂) v₃ (mem_box b₃) b₀ v₄ (mem_box b₄) v₅ (mem_box b₅)
+    v₆ (mem_box b₆) hV2 h7 with hv | ⟨hV, hA⟩
+  · have hU3 : |u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|) ≤ 3 := by
+      linarith only [hc, nR, nV]
+    have p₁ := abs_nonneg u₁
+    have p₂ := abs_nonneg u₂
+    have p₃ := abs_nonneg u₃
+    have p₄ := abs_nonneg u₄
+    have q₁ := abs_nonneg t₁
+    have q₃ := abs_nonneg t₃
+    have q₇ := abs_nonneg t₇
+    have q₉ := abs_nonneg t₉
+    have c₀ : |t₁| + |t₃| + |t₇| + |t₉| ≤ 1 := by linarith only [hU3, p₁, p₂, p₃, p₄]
+    have c₁ : |t₁| ≤ 1 := by linarith only [c₀, q₃, q₇, q₉]
+    have c₃ : |t₃| ≤ 1 := by linarith only [c₀, q₁, q₇, q₉]
+    have c₇ : |t₇| ≤ 1 := by linarith only [c₀, q₁, q₃, q₉]
+    have c₉ : |t₉| ≤ 1 := by linarith only [c₀, q₁, q₃, q₇]
+    have d₀ : |u₁| + |u₂| ≤ 3 := by linarith only [hU3, p₃, p₄, q₁, q₃, q₇, q₉]
+    have d₁ : |u₁| ≤ 3 := by linarith only [d₀, p₂]
+    have d₂ : |u₂| ≤ 3 := by linarith only [d₀, p₁]
+    have d₃ : |u₃| ≤ 3 := by linarith only [hU3, p₁, p₂, p₄, q₁, q₃, q₇, q₉]
+    have d₄ : |u₄| ≤ 3 := by linarith only [hU3, p₁, p₂, p₃, q₁, q₃, q₇, q₉]
+    have h5 : (25 : ℤ) ∣ 4 * (u₁ + 8 * u₂ + 27 * u₃ + 64 * u₄) + (t₁ + 27 * t₃ + 343 * t₇ + 729 * t₉) :=
+      dvd_of_fifths (W := 49 * (144 * x + 36 * y + 16 * (a + 8 * b) + 9 * (e + 27 * f) + 4 * (c + 125 * d)) +
+        144 * (v₁ + 8 * v₂ + 27 * v₃ + 64 * v₄ + 125 * v₅ + 216 * v₆)) (by linear_combination h3)
+    rcases fifths_table t₁ (mem_box c₁) t₃ (mem_box c₃) t₇ (mem_box c₇) t₉ (mem_box c₉) c₀ u₁ (mem_box d₁)
+      u₂ (mem_box d₂) d₀ u₃ (mem_box d₃) u₄ (mem_box d₄) hU3 h5 with hu | ⟨hU, hA⟩
+    · exact ⟨hv, hu⟩
+    · exfalso
+      obtain ⟨z₁, z₂, z₃, z₄, z₅, z₆⟩ := hv
+      have hR0 : |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| ≤ 0 := by
+        linarith only [hc, hU, nV]
+      exact hA (by linarith only [h1, hR1, hR2, hR0, z₁, z₂, z₃, z₄, z₅, z₆])
+  · exfalso
+    have hrest : |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| +
+        5 * (|u₁| + |u₂| + |u₃| + |u₄| + 2 * (|t₁| + |t₃| + |t₇| + |t₉|)) ≤ 1 := by
+      linarith only [hc, hV]
+    rcases hA with hA | hA
+    · linarith only [h1, hA, hR1, hU1, hrest]
+    · linarith only [h1, hA, hR2, hU2, hrest]
+
+/-- **Denominators one, two, three, four and six**: nothing, or one of the two lists, up to an overall sign. The two
+equations modulo `4` and `9` give `e = f` and `a + 2d = b + 2c`, so four unknowns are left. -/
+private theorem packets_core {x y a b e f c d : ℤ}
+    (h1 : x + y + a + 2 * b + e + 3 * f + c + 5 * d = 0)
+    (h3 : 144 * x + 36 * y + 16 * (a + 8 * b) + 9 * (e + 27 * f) + 4 * (c + 125 * d) = 0)
+    (hc : |x| + 2 * |y| + 3 * |a| + 3 * |b| + 4 * |e| + 4 * |f| + 6 * |c| + 6 * |d| ≤ 15) :
+    (x = 0 ∧ y = 0 ∧ a = 0 ∧ b = 0 ∧ e = 0 ∧ f = 0 ∧ c = 0 ∧ d = 0) ∨
+      ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+        ((x = ε ∧ y = -ε ∧ a = ε ∧ b = -ε ∧ e = 0 ∧ f = 0 ∧ c = ε ∧ d = 0) ∨
+          (x = ε ∧ y = 3 * ε ∧ a = 0 ∧ b = 0 ∧ e = -ε ∧ f = -ε ∧ c = 0 ∧ d = 0)) := by
+  have n₁ := abs_nonneg x
+  have n₂ := abs_nonneg y
+  have n₃ := abs_nonneg a
+  have n₄ := abs_nonneg b
+  have n₅ := abs_nonneg e
+  have n₆ := abs_nonneg f
+  have n₇ := abs_nonneg c
+  have n₈ := abs_nonneg d
+  have hef : e - f = 0 := by
+    refine zero_of_four (K := 34 * e + 47 * f + 27 * y + 32 * a + 40 * b + 35 * c + 55 * d) ?_ ?_ ?_
+    · linear_combination (-144 : ℤ) * h1 + h3
+    · linarith only [hc, n₁, n₂, n₃, n₄, n₇, n₈, le_abs_self e, neg_abs_le f]
+    · linarith only [hc, n₁, n₂, n₃, n₄, n₇, n₈, neg_abs_le e, le_abs_self f]
+  have hE : 27 * y + 32 * a + 40 * b + 81 * e + 35 * c + 55 * d = 0 := by linarith only [h1, h3, hef]
+  have hD : a - b - 2 * c + 2 * d = 0 := by
+    refine zero_of_nine (K := -(6 * y + 7 * a + 9 * b + 8 * c + 12 * d + 18 * e)) ?_ ?_ ?_
+    · linear_combination (2 : ℤ) * hE
+    · linarith only [hc, n₁, n₂, n₅, n₆, le_abs_self a, neg_abs_le b, neg_abs_le c, le_abs_self d]
+    · linarith only [hc, n₁, n₂, n₅, n₆, neg_abs_le a, le_abs_self b, le_abs_self c, neg_abs_le d]
+  have ha : a = b + 2 * c - 2 * d := by linarith only [hD]
+  have hd : d = 3 * y + 8 * b + 11 * c + 9 * e := by linarith only [hE, ha]
+  have hx : x = -(y + a + 2 * b + 4 * e + c + 5 * d) := by linarith only [h1, hef]
+  have hfe : f = e := by linarith only [hef]
+  have hf : |f| = |e| := by rw [hfe]
+  have hxa : |y + a + 2 * b + 4 * e + c + 5 * d| = |x| := by rw [hx, abs_neg]
+  have hy7 : |y| ≤ 7 := by linarith only [hc, n₁, n₃, n₄, n₅, n₆, n₇, n₈]
+  have hb5 : |b| ≤ 5 := by linarith only [hc, n₁, n₂, n₃, n₅, n₆, n₇, n₈]
+  have hc2 : |c| ≤ 2 := by linarith only [hc, n₁, n₂, n₃, n₄, n₅, n₆, n₈]
+  have he1 : |e| ≤ 1 := by linarith only [hc, hf, n₁, n₂, n₃, n₄, n₇, n₈]
+  have hcost : |y + (b + 2 * c - 2 * (3 * y + 8 * b + 11 * c + 9 * e)) + 2 * b + 4 * e + c +
+        5 * (3 * y + 8 * b + 11 * c + 9 * e)| + 2 * |y| +
+      3 * |b + 2 * c - 2 * (3 * y + 8 * b + 11 * c + 9 * e)| + 3 * |b| + 8 * |e| + 6 * |c| +
+      6 * |3 * y + 8 * b + 11 * c + 9 * e| ≤ 15 := by
+    rw [← hd, ← ha, hxa]
+    linarith only [hc, hf]
+  rcases small_table y (mem_box hy7) b (mem_box hb5) c (mem_box hc2) e (mem_box he1) hcost with
+    ⟨k₁, k₂, k₃, k₄⟩ | ⟨k₁, k₂, k₃, k₄⟩ | ⟨k₁, k₂, k₃, k₄⟩ | ⟨k₁, k₂, k₃, k₄⟩ | ⟨k₁, k₂, k₃, k₄⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [hx, ha, hd, hef, k₁, k₂, k₃, k₄]
+  · refine Or.inr ⟨1, Or.inl rfl, Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+      linarith only [hx, ha, hd, hef, k₁, k₂, k₃, k₄]
+  · refine Or.inr ⟨-1, Or.inr rfl, Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+      linarith only [hx, ha, hd, hef, k₁, k₂, k₃, k₄]
+  · refine Or.inr ⟨1, Or.inl rfl, Or.inr ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+      linarith only [hx, ha, hd, hef, k₁, k₂, k₃, k₄]
+  · refine Or.inr ⟨-1, Or.inr rfl, Or.inr ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+      linarith only [hx, ha, hd, hef, k₁, k₂, k₃, k₄]
+
+/-- **Fifteen states from fractions.** Let the charge `p / q`, in lowest terms with `0 < p / q ≤ 1`, come only in
+packets of `q` states, and let `m (p, q)` be the number of left-handed minus right-handed packets. If the charges sum to
+zero, the cubes of the charges sum to zero, and there are at most fifteen states, then there are none at all, or exactly
+fifteen, and up to exchanging left and right they are one of two lists: charges `1, 1/2, 1/3, 2/3, 1/6` with
+`1, -1, 1, -1, 1` packets, which are the hypercharges of one Standard Model family with their multiplicities, or charges
+`1, 1/2, 1/4, 3/4` with `1, 3, -1, -1` packets. The packets and the bound on the charges are hypotheses; without the
+bound eleven states are enough (`fraction_packets_bound_needed`). -/
+theorem fraction_packets {s : Finset (ℕ × ℕ)} {m : ℕ × ℕ → ℤ}
+    (hs : ∀ i, m i ≠ 0 → i ∈ s ∧ 0 < i.1 ∧ i.1 ≤ i.2 ∧ i.1.Coprime i.2)
+    (h1 : ∑ i ∈ s, (i.2 : ℚ) * (m i : ℚ) * ((i.1 : ℚ) / (i.2 : ℚ)) = 0)
+    (h3 : ∑ i ∈ s, (i.2 : ℚ) * (m i : ℚ) * ((i.1 : ℚ) / (i.2 : ℚ)) ^ 3 = 0)
+    (hc : ∑ i ∈ s, (i.2 : ℤ) * |m i| ≤ 15) :
+    (∀ i, m i = 0) ∨
+      (∑ i ∈ s, (i.2 : ℤ) * |m i| = 15 ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+        ((m (1, 1) = ε ∧ m (1, 2) = -ε ∧ m (1, 3) = ε ∧ m (2, 3) = -ε ∧ m (1, 6) = ε ∧
+            ∀ i ∉ ({(1, 1), (1, 2), (1, 3), (2, 3), (1, 6)} : Finset (ℕ × ℕ)), m i = 0) ∨
+          (m (1, 1) = ε ∧ m (1, 2) = 3 * ε ∧ m (1, 4) = -ε ∧ m (3, 4) = -ε ∧
+            ∀ i ∉ ({(1, 1), (1, 2), (1, 4), (3, 4)} : Finset (ℕ × ℕ)), m i = 0))) := by
+  have hq : ∀ i, m i ≠ 0 → (i.2 : ℚ) ≠ 0 := fun i hi =>
+    Nat.cast_ne_zero.mpr (lt_of_lt_of_le (hs i hi).2.1 (hs i hi).2.2.1).ne'
+  have g1 : ∑ i ∈ s, m i * (i.1 : ℤ) = 0 := by
+    refine (Int.cast_eq_zero (α := ℚ)).mp ?_
+    rw [Int.cast_sum]
+    refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) h1
+    by_cases hi : m i = 0
+    · simp [hi]
+    · push_cast
+      rw [← mul_div_assoc, eq_div_iff (hq i hi)]
+      ring
+  have g3 : ∑ i ∈ s, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = 0 := by
+    refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) h3
+    by_cases hi : m i = 0
+    · simp [hi]
+    · rw [div_pow, ← mul_div_assoc, div_eq_div_iff (pow_ne_zero 2 (hq i hi)) (pow_ne_zero 3 (hq i hi))]
+      ring
+  have hlow : ∀ i, m i ≠ 0 → i ∈ lowPairs := fun i hi =>
+    mem_lowPairs (hs i hi).2.1 (hs i hi).2.2.1 (hs i hi).2.2.2 (denominator_low hs g3 hc hi)
+  have r1 : ∑ i ∈ lowPairs, m i * (i.1 : ℤ) = 0 := by
+    have hne : ∀ i, m i * (i.1 : ℤ) ≠ 0 → m i ≠ 0 := fun i hi hm => hi (by simp [hm])
+    have h := sum_eq_of_support (s := lowPairs) (t := s) (f := fun i => m i * (i.1 : ℤ))
+      (fun i hi => hlow i (hne i hi)) (fun i hi => (hs i (hne i hi)).1)
+    exact h.trans g1
+  have r3 : ∑ i ∈ lowPairs, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 = 0 := by
+    have hne : ∀ i, (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2 ≠ 0 → m i ≠ 0 := fun i hi hm => hi (by simp [hm])
+    have h := sum_eq_of_support (s := lowPairs) (t := s)
+      (f := fun i => (m i : ℚ) * (i.1 : ℚ) ^ 3 / (i.2 : ℚ) ^ 2)
+      (fun i hi => hlow i (hne i hi)) (fun i hi => (hs i (hne i hi)).1)
+    exact h.trans g3
+  have rc : ∑ i ∈ lowPairs, (i.2 : ℤ) * |m i| = ∑ i ∈ s, (i.2 : ℤ) * |m i| := by
+    have hne : ∀ i, (i.2 : ℤ) * |m i| ≠ 0 → m i ≠ 0 := fun i hi hm => hi (by simp [hm])
+    exact sum_eq_of_support (s := lowPairs) (t := s) (f := fun i => (i.2 : ℤ) * |m i|)
+      (fun i hi => hlow i (hne i hi)) (fun i hi => (hs i (hne i hi)).1)
+  have k1 : m (1, 1) + m (1, 2) + m (1, 3) + 2 * m (2, 3) + m (1, 4) + 3 * m (3, 4) + m (1, 6) + 5 * m (5, 6) +
+      (m (1, 5) + 2 * m (2, 5) + 3 * m (3, 5) + 4 * m (4, 5) +
+        (m (1, 10) + 3 * m (3, 10) + 7 * m (7, 10) + 9 * m (9, 10))) +
+      (m (1, 7) + 2 * m (2, 7) + 3 * m (3, 7) + 4 * m (4, 7) + 5 * m (5, 7) + 6 * m (6, 7)) = 0 := by
+    simp only [sum_lowPairs] at r1
+    push_cast at r1
+    linarith only [r1]
+  have k3 : 1225 * (144 * m (1, 1) + 36 * m (1, 2) + 16 * (m (1, 3) + 8 * m (2, 3)) +
+        9 * (m (1, 4) + 27 * m (3, 4)) + 4 * (m (1, 6) + 125 * m (5, 6))) +
+      1764 * (4 * (m (1, 5) + 8 * m (2, 5) + 27 * m (3, 5) + 64 * m (4, 5)) +
+        (m (1, 10) + 27 * m (3, 10) + 343 * m (7, 10) + 729 * m (9, 10))) +
+      3600 * (m (1, 7) + 8 * m (2, 7) + 27 * m (3, 7) + 64 * m (4, 7) + 125 * m (5, 7) + 216 * m (6, 7)) = 0 := by
+    simp only [sum_lowPairs] at r3
+    push_cast at r3
+    refine (Int.cast_eq_zero (α := ℚ)).mp ?_
+    push_cast
+    linear_combination (176400 : ℚ) * r3
+  have kc : ∑ i ∈ s, (i.2 : ℤ) * |m i| = |m (1, 1)| + 2 * |m (1, 2)| + 3 * |m (1, 3)| + 3 * |m (2, 3)| +
+      4 * |m (1, 4)| + 4 * |m (3, 4)| + 6 * |m (1, 6)| + 6 * |m (5, 6)| +
+      5 * (|m (1, 5)| + |m (2, 5)| + |m (3, 5)| + |m (4, 5)| +
+        2 * (|m (1, 10)| + |m (3, 10)| + |m (7, 10)| + |m (9, 10)|)) +
+      7 * (|m (1, 7)| + |m (2, 7)| + |m (3, 7)| + |m (4, 7)| + |m (5, 7)| + |m (6, 7)|) := by
+    rw [← rc]
+    simp only [sum_lowPairs]
+    push_cast
+    ring
+  have hc' := hc
+  rw [kc] at hc'
+  obtain ⟨⟨v₁, v₂, v₃, v₄, v₅, v₆⟩, u₁, u₂, u₃, u₄, t₁, t₃, t₇, t₉⟩ := packets_integer k1 k3 hc'
+  have c1 : m (1, 1) + m (1, 2) + m (1, 3) + 2 * m (2, 3) + m (1, 4) + 3 * m (3, 4) + m (1, 6) +
+      5 * m (5, 6) = 0 := by
+    linarith only [k1, v₁, v₂, v₃, v₄, v₅, v₆, u₁, u₂, u₃, u₄, t₁, t₃, t₇, t₉]
+  have c3 : 144 * m (1, 1) + 36 * m (1, 2) + 16 * (m (1, 3) + 8 * m (2, 3)) + 9 * (m (1, 4) + 27 * m (3, 4)) +
+      4 * (m (1, 6) + 125 * m (5, 6)) = 0 := by
+    linarith only [k3, v₁, v₂, v₃, v₄, v₅, v₆, u₁, u₂, u₃, u₄, t₁, t₃, t₇, t₉]
+  have cc : |m (1, 1)| + 2 * |m (1, 2)| + 3 * |m (1, 3)| + 3 * |m (2, 3)| + 4 * |m (1, 4)| + 4 * |m (3, 4)| +
+      6 * |m (1, 6)| + 6 * |m (5, 6)| ≤ 15 := by
+    have nU : 0 ≤ |m (1, 5)| + |m (2, 5)| + |m (3, 5)| + |m (4, 5)| +
+        2 * (|m (1, 10)| + |m (3, 10)| + |m (7, 10)| + |m (9, 10)|) := by positivity
+    have nV : 0 ≤ |m (1, 7)| + |m (2, 7)| + |m (3, 7)| + |m (4, 7)| + |m (5, 7)| + |m (6, 7)| := by positivity
+    linarith only [hc', nU, nV]
+  rcases packets_core c1 c3 cc with ⟨a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈⟩ | ⟨ε, hε, hlist⟩
+  · refine Or.inl fun i => ?_
+    by_contra hi
+    have hl := hlow i hi
+    simp only [lowPairs, Finset.mem_insert, Finset.mem_singleton] at hl
+    rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl <;> exact hi (by assumption)
+  · refine Or.inr ?_
+    rcases hlist with ⟨a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈⟩ | ⟨a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈⟩
+    · refine ⟨?_, ε, hε, Or.inl ⟨a₁, a₂, a₃, a₄, a₇, fun i hi => ?_⟩⟩
+      · rw [kc, a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈, u₁, u₂, u₃, u₄, t₁, t₃, t₇, t₉, v₁, v₂, v₃, v₄, v₅, v₆]
+        rcases hε with rfl | rfl <;> norm_num
+      · by_contra hne
+        have hl := hlow i hne
+        simp only [lowPairs, Finset.mem_insert, Finset.mem_singleton] at hl
+        rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+          rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+          first
+          | exact hne (by assumption)
+          | exact hi (by simp)
+    · refine ⟨?_, ε, hε, Or.inr ⟨a₁, a₂, a₅, a₆, fun i hi => ?_⟩⟩
+      · rw [kc, a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈, u₁, u₂, u₃, u₄, t₁, t₃, t₇, t₉, v₁, v₂, v₃, v₄, v₅, v₆]
+        rcases hε with rfl | rfl <;> norm_num
+      · by_contra hne
+        have hl := hlow i hne
+        simp only [lowPairs, Finset.mem_insert, Finset.mem_singleton] at hl
+        rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+          rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+          first
+          | exact hne (by assumption)
+          | exact hi (by simp)
+
+/-- **Fewer than fifteen states are impossible.** In the setting of `fraction_packets`, if the numbers `m (p, q)` are not
+all zero there are at least fifteen states. -/
+theorem fifteen_le_fraction_packets {s : Finset (ℕ × ℕ)} {m : ℕ × ℕ → ℤ}
+    (hs : ∀ i, m i ≠ 0 → i ∈ s ∧ 0 < i.1 ∧ i.1 ≤ i.2 ∧ i.1.Coprime i.2)
+    (h1 : ∑ i ∈ s, (i.2 : ℚ) * (m i : ℚ) * ((i.1 : ℚ) / (i.2 : ℚ)) = 0)
+    (h3 : ∑ i ∈ s, (i.2 : ℚ) * (m i : ℚ) * ((i.1 : ℚ) / (i.2 : ℚ)) ^ 3 = 0)
+    (hne : ∃ i, m i ≠ 0) : 15 ≤ ∑ i ∈ s, (i.2 : ℤ) * |m i| := by
+  by_contra hlt
+  obtain ⟨i, hi⟩ := hne
+  rcases fraction_packets hs h1 h3 (not_le.mp hlt).le with h0 | ⟨h15, -⟩
+  · exact hi (h0 i)
+  · exact hlt h15.ge
+
+/-- **Both lists are solutions.** The charges and their cubes sum to zero for `1` state of charge `1`, `2` of charge
+`-1/2`, `3` of charge `1/3`, `3` of charge `-2/3` and `6` of charge `1/6`, and for `1` of charge `1`, `6` of charge
+`1/2`, `4` of charge `-1/4` and `4` of charge `-3/4`. -/
+theorem fraction_packets_attained :
+    ((1 : ℚ) * 1 + 2 * (-1 / 2) + 3 * (1 / 3) + 3 * (-2 / 3) + 6 * (1 / 6) = 0 ∧
+        (1 : ℚ) * 1 ^ 3 + 2 * (-1 / 2) ^ 3 + 3 * (1 / 3) ^ 3 + 3 * (-2 / 3) ^ 3 + 6 * (1 / 6) ^ 3 = 0) ∧
+      (1 : ℚ) * 1 + 6 * (1 / 2) + 4 * (-1 / 4) + 4 * (-3 / 4) = 0 ∧
+        (1 : ℚ) * 1 ^ 3 + 6 * (1 / 2) ^ 3 + 4 * (-1 / 4) ^ 3 + 4 * (-3 / 4) ^ 3 = 0 := by
+  norm_num
+
+/-- **The bound on the charges is needed.** With charges up to `3/2` eleven states are enough: `4` of charge `5/4`,
+`4` of charge `-1/4`, `2` of charge `-3/2` and `1` of charge `-1`. -/
+theorem fraction_packets_bound_needed :
+    (4 : ℚ) * (5 / 4) + 4 * (-1 / 4) + 2 * (-3 / 2) + 1 * (-1) = 0 ∧
+      (4 : ℚ) * (5 / 4) ^ 3 + 4 * (-1 / 4) ^ 3 + 2 * (-3 / 2) ^ 3 + 1 * (-1) ^ 3 = 0 := by
+  norm_num
+
+/-- The fifteen charges made from five numbers `h`: the ten sums `h i + h j` with `i < j`, and the five `-h i`. -/
+def cutCharges (h : Fin 5 → ℤ) : Multiset ℤ :=
+  ((Finset.univ : Finset (Fin 5 × Fin 5)).filter fun p => p.1 < p.2).val.map (fun p => h p.1 + h p.2) +
+    (Finset.univ : Finset (Fin 5)).val.map fun i => -h i
+
+/-- **The two lists are the two ways to cut five into two blocks.** With the five numbers `-1/3, -1/3, -1/3, 1/2, 1/2`
+(three and two; here in sixths) the ten sums and the five negatives are the first list of `fraction_packets_attained`;
+with `1/4, 1/4, 1/4, 1/4, -1` (four and one; here in quarters) they are the second. -/
+theorem cutCharges_two_blocks :
+    cutCharges ![-2, -2, -2, 3, 3] = Multiset.replicate 1 6 + Multiset.replicate 2 (-3) + Multiset.replicate 3 2 +
+        Multiset.replicate 3 (-4) + Multiset.replicate 6 1 ∧
+      cutCharges ![1, 1, 1, 1, -4] = Multiset.replicate 1 4 + Multiset.replicate 6 2 + Multiset.replicate 4 (-1) +
+        Multiset.replicate 4 (-3) := by
+  decide +kernel
 
 /-! ### Families -/
 

@@ -180,9 +180,25 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   matrices cannot be dropped: on a group of 2×2 matrices over `ℚ` there is a gauge-invariant weight with finite total
   for which the elements that fix the site value are not finitely many up to multiples of `1`
   (`SMAnchor.site_field_span_needed`).
-- **A ruler hides the larger group** (`SMAnchor.ruler_invisible`): let `G` act on sets `X` and `S`, on `S` transitively,
-  and let `K` fix `s₀ ∈ S`. Every `K`-invariant function `f` on `X` is `x ↦ F(x, s₀)` for exactly one `G`-invariant
-  function `F` on `X × S`, namely `F(x, g s₀) = f(g⁻¹ x)`.
+- **Signs that no prime can see** (`SMAnchor.sum_two_eisenstein_norms`, `SMAnchor.exists_fin_two_scaled_unitary`,
+  `SMAnchor.signs_invisible_mod`, `SMAnchor.signs_invisible_of_cast_eq_zero`, `SMAnchor.neg_form_isometry_iff`): every
+  natural number is `(a² − ab + b²) + (c² − cd + d²)`, a sum of two norms from `ℤ[ω]`
+  (`SMAnchor.sum_two_eisenstein_norms`). So for every `n > 0`, every `p` and every `k` there is a matrix `P` over `ℤ[ω]`
+  with `Pᴴ P ≡ diag(1, …, 1, −1, …, −1)` modulo `n`, with `p` plus and `2k` minus signs, and `det P = (n − 1)^k`
+  (`SMAnchor.signs_invisible_mod`). In a ring where `n = 0`, such as `ℤ[ω]/n`, the two forms are then the same form in
+  other coordinates (`SMAnchor.signs_invisible_of_cast_eq_zero`). A form and its negative have the same isometries
+  (`SMAnchor.neg_form_isometry_iff`), and in an odd number of variables one of the two has an even number of minus
+  signs.
+- **A ruler hides the larger group** (`SMAnchor.ruler_invisible`, `SMAnchor.gauge_ruler_invisible`,
+  `SMAnchor.gauge_matter_ruler_invisible`, `SMAnchor.finite_gauge_in_disguise`): let `G` act on sets `X` and `S`, on `S`
+  transitively, and let `K` fix `s₀ ∈ S`. Every `K`-invariant function `f` on `X` is `x ↦ F(x, s₀)` for exactly one
+  `G`-invariant function `F` on `X × S`, namely `F(x, g s₀) = f(g⁻¹ x)`. The same on a lattice, where the links take
+  values in `G`, every site carries a point of `S`, and a gauge transformation is one element of `G` for each site:
+  every function of the links that is gauge invariant for the stabiliser of `s₀` is, with `s₀` at every site, the value
+  of exactly one gauge-invariant function of links and site values (`SMAnchor.gauge_ruler_invisible`; with matter
+  fields, `SMAnchor.gauge_matter_ruler_invisible`). If that stabiliser is finite, this is a one-to-one correspondence
+  between the gauge-invariant functions of links and site values for `G` and the functions of the links alone that are
+  gauge invariant for a finite group (`SMAnchor.finite_gauge_in_disguise`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -215,6 +231,27 @@ divided out, the *lock* `{(s, s⁻³, s²) : s⁶ = 1}`, acts trivially on every
   content with fourteen is `(3,2)₀ + (3̄,1)_y + (3̄,1)_{−y} + (1,2)₀` (or its colour mirror). If a part of the lock
   (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only content with fifteen is one family of the
   Standard Model, `Q + u^c + d^c + L + e^c` with the hypercharges up to scale.
+- **The smallest matter in antisymmetric powers, and the fewest force carriers** (`SMAnchor.wedge_anomaly`,
+  `SMAnchor.wedge_anomaly_compl`, `SMAnchor.wedge_gravity`, `SMAnchor.wedgeAnomaly_sum_cubes`,
+  `SMAnchor.antisymmetric_matter`, `SMAnchor.antisymmetric_matter_attained`, `SMAnchor.fewest_carriers`,
+  `SMAnchor.wedge_content`): for `n ≥ 3` and `h₁ + … + hₙ = 0` the sum of `(∑_{i ∈ S} hᵢ)³` over the sets `S` of `k`
+  indices is `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)` times `∑ hᵢ³` (a binomial with a negative lower entry is
+  `0`), and it changes sign under `k ↦ n − k`; this is the cubic anomaly of `Λᵏ ℂⁿ`. For `SU(n)` with any `n`, take
+  `c_k` left-handed multiplets in `Λᵏ ℂⁿ`, `1 ≤ k ≤ n − 1`, with vanishing cubic anomaly and with `c_k ≠ c_{n−k}` for
+  some `k`. Then there are at least fifteen Weyl fermions, and exactly fifteen only for `n = 5` with one `Λ²` and one
+  `Λ⁴`, or one `Λ¹` and one `Λ³` (`SMAnchor.antisymmetric_matter`). With `ℂ⁵ = ℂ³ ⊕ ℂ²` and
+  `6Y = diag(−2, −2, −2, 3, 3)` the first has exactly the weights of one Standard Model family
+  (`SMAnchor.wedge_content`). For `p + q = 5` the dimension `p² + q² − 1` of `S(U(p) × U(q))` is least, `12`, exactly
+  for `{p, q} = {2, 3}` (`SMAnchor.fewest_carriers`).
+- **Fifteen states from fractions** (`SMAnchor.fraction_packets`, `SMAnchor.fifteen_le_fraction_packets`,
+  `SMAnchor.fraction_packets_attained`, `SMAnchor.fraction_packets_bound_needed`, `SMAnchor.cutCharges_two_blocks`): for
+  coprime `0 < p ≤ q` let the integer `m(p, q)` be the number of left-handed minus right-handed packets of `q` states
+  with charge `p/q`. If `∑ q m · (p/q) = 0` and `∑ q m · (p/q)³ = 0` and `m` is not zero everywhere, then
+  `∑ q |m| ≥ 15`. Up to an overall sign there are exactly two solutions with `15`: `m = 1, −1, 1, −1, 1` at the charges
+  `1, 1/2, 1/3, 2/3, 1/6`, the hypercharges of one Standard Model family, and `m = 1, 3, −1, −1` at `1, 1/2, 1/4, 3/4`
+  (`SMAnchor.fraction_packets`). They are the numbers `hᵢ + hⱼ` (`i < j`) and `−hᵢ` for
+  `h = (−1/3, −1/3, −1/3, 1/2, 1/2)` and for `h = (1/4, 1/4, 1/4, 1/4, −1)` (`SMAnchor.cutCharges_two_blocks`). With
+  charges up to `3/2` eleven states are enough (`SMAnchor.fraction_packets_bound_needed`).
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry acting alike on `N` families and respecting the four Yukawa couplings has
   charges `a, −a − h, −a + h, b, −b + h, −b − h`; every anomaly coefficient is `N(3a + b)` times a fixed polynomial in
@@ -502,8 +539,11 @@ an arithmetic home and show where that home stops.
   For `SU(3, 2)` and the standard ruler the pairs are exactly `S(U(3) × U(2))`, the Standard Model's group
   (`SMAnchor.indefinite_ruler_stabiliser`). This is a home for the group and not a reason for it: the signs are put in
   by hand, and so is the condition that yields them, five variables and a plane on which the form vanishes
-  (`SMAnchor.isotropic_plane_iff`). The larger group is not new either: Morel (1980) studied `SU(p, q)` with the forces
-  `SU(p) × SU(q) × U(1)`, `SU(3, 2)` among them, and Love (1984) proposed `SU(3, 2)` as the group of a unified theory.
+  (`SMAnchor.isotropic_plane_iff`). No prime can supply the signs: over `ℤ[ω]`, modulo every whole number, the form with
+  three plus and two minus signs is the form with five plus signs in other coordinates (`SMAnchor.signs_invisible_mod`),
+  so the choice of `3 + 2` rests on the real numbers alone. The larger group is not new either: Morel (1980) studied
+  `SU(p, q)` with the forces `SU(p) × SU(q) × U(1)`, `SU(3, 2)` among them, and Love (1984) proposed `SU(3, 2)` as the
+  group of a unified theory.
 - **A ruler hides the larger group.** One way to look for the Standard Model's group is to start from a larger
   whole-number group with rulers at the sites and to read the forces off from the symmetry that is left. Laws that may
   use the ruler freely then say nothing about the larger group: every law that respects the symmetry left at a site
@@ -515,6 +555,21 @@ an arithmetic home and show where that home stops.
   ruler enters the law. The statement is about site fields that are all images of one another. If the rulers at the real
   place range over a continuum of positive definite forms, a countable group cannot carry one of them to every other,
   and a law may also depend on where the ruler sits; what such a dependence could give is not studied here.
+- **A rule without number theory gets just as far.** Among the contents made of antisymmetric powers of `SU(n)`, `n`
+  arbitrary, the smallest chiral anomaly-free one has fifteen fermions and belongs to `SU(5)`: the `10 + 5̄` of Georgi
+  and Glashow (1974, textbook), or its mirror image (`SMAnchor.antisymmetric_matter`). Among the groups `S(U(p) × U(q))`
+  in five dimensions the one with the fewest force carriers is `S(U(3) × U(2))` (`SMAnchor.fewest_carriers`), and under
+  it that content is one family of the Standard Model with its hypercharges (`SMAnchor.wedge_content`). So "smallest
+  matter, then fewest force carriers" reaches the group and one family without any arithmetic. The rule was found after
+  the answer was known, its second step compares two-block groups only, and it predicts neither three families nor a
+  mass. It is a yardstick: an arithmetic rule that yields only the group and one family does no better than this one.
+- **A family is a shortest list of fractions, which is not a reason for it.** In a representation of `G_SM` the number
+  of states with hypercharge `p/q` in lowest terms is a multiple of `q` (textbook: by the lock, an even `q` needs a weak
+  representation of even dimension, and a `q` divisible by `3` a colour representation whose dimension is divisible by
+  `3`). If charges come in such packets and none exceeds `1`, one Standard Model family is one of the two shortest
+  lists, other than the empty one, for which the charges and their cubes sum to zero (`SMAnchor.fraction_packets`). That
+  the list be shortest and that no charge exceed `1` are assumptions, the second list is not excluded, and the statement
+  was found with the family in view.
 - **Being singled out is not an anchor.** Any finite data, such as the Standard Model's charges or its parameters
   measured to finite precision, are exactly the solutions of some polynomial equation (`SMAnchor.data_zero_set`). So
   a statement that no arithmetic condition singles out the Standard Model is false, and cannot be proved; and showing
