@@ -8554,7 +8554,7 @@ theorem exists_exact_integrals_on_open {X : Type*} [TopologicalSpace X] [Measura
     exact mul_ne_zero (ENNReal.inv_ne_zero.mpr htop)
       ((hA.isOpenMap_subtype_val U hU).measure_ne_zero μ (hUne.image _))⟩
   have hFc : Continuous fun (x : A) (j : Fin k) => F j x :=
-    continuous_pi fun j => continuousOn_iff_continuous_restrict.mp (hF j)
+    continuous_pi fun j => continuousOn_iff_continuous_domRestrict.mp (hF j)
   have hFe : ∀ j, Integrable (fun x : A => F j x) ν := by
     intro j
     rw [hν]
