@@ -287,6 +287,13 @@ singles the group out, and the facts that limit the answer.
   where every trilinear form qualifies, a coupling of three vectors exists exactly in three: the determinant, the colour
   singlet of three quarks. Both are textbook. The five and the three come from the kinds of fields chosen, and nothing
   here bears on the split `3 + 2` or on the number of families.
+* **Turning any direction into any other: at most three variables, and one copy** (`antisymm_reach_iff`,
+  `tensor_reach_iff`): all matrices acting on the antisymmetric `n × n` matrices by `M ↦ A M + M Aᵀ` carry every
+  nonzero one to every one exactly when `n ≤ 3`, the step "`Λ²sl_n` is strongly transitive only for `n = 2` and `3`"
+  in Kac's classification of the simple linearly compact Lie superalgebras (Kac 1998). Matrices acting on both sides
+  of `k × u` matrices do the same exactly when `k ≤ 1` or `u ≤ 1`, so two or more copies of a representation of size
+  at least two never pass. Both are elementary, and they say which modules pass Kac's condition, not why nature would
+  use it.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -9707,7 +9714,7 @@ private theorem unitRows_det : (Matrix.of ![unitRow 0, unitRow 1, unitRow 2, uni
     fin_cases i <;> rfl
   rw [h, Matrix.det_one]
 
-private theorem antisymm_vecMulVec (u v : Fin 5 → ℂ) :
+private theorem antisymm_vecMulVec {n : ℕ} (u v : Fin n → ℂ) :
     (Matrix.vecMulVec u v - Matrix.vecMulVec v u)ᵀ = -(Matrix.vecMulVec u v - Matrix.vecMulVec v u) := by
   ext i j
   simp only [Matrix.transpose_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.vecMulVec_apply]
@@ -9777,5 +9784,347 @@ theorem coupling_three_vectors_iff {n : ℕ} (hn1 : n ≠ 1) :
     exact one_ne_zero
 
 end Couplings
+
+/-! ### Turning any direction into any other: at most three variables, and one copy
+
+Kac (1998) calls a module `V` of a Lie superalgebra `g` *strongly transitive* if it is faithful and irreducible and
+`g · v = V` for every nonzero even `v`. One step of his classification of the simple linearly compact Lie superalgebras
+uses that `Λ²sl_n`, with the centre of the even part acting by scalars, is strongly transitive only for `n = 2` and `3`.
+The condition `g · v = V` is proved here for all matrices acting on the antisymmetric `n × n` matrices by
+`M ↦ A M + M Aᵀ`: it holds exactly when `n ≤ 3` (`antisymm_reach_iff`). For two matrices acting on `k × u` matrices by
+`M ↦ X M + M Yᵀ` it holds exactly when `k ≤ 1` or `u ≤ 1` (`tensor_reach_iff`), so `u ≥ 2` copies of a representation
+of size `k ≥ 2` never satisfy it, even when matrices act on the copies too. Both facts are elementary. They say which
+modules pass the condition, not why nature would use it. -/
+
+section StrongTransitivity
+
+open scoped Matrix
+
+/-- At an entry `(i, j)` where `u` and `v` both vanish, `A (u vᵀ − v uᵀ) + (u vᵀ − v uᵀ) Aᵀ` is zero. -/
+private theorem wedge_action_entry {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (u v : Fin n → ℂ) (i j : Fin n)
+    (hui : u i = 0) (hvi : v i = 0) (huj : u j = 0) (hvj : v j = 0) :
+    (A * (Matrix.vecMulVec u v - Matrix.vecMulVec v u) + (Matrix.vecMulVec u v - Matrix.vecMulVec v u) * Aᵀ) i j =
+      0 := by
+  simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.sub_apply, Matrix.vecMulVec_apply, hui, hvi, huj, hvj,
+    mul_zero, zero_mul, sub_self, Finset.sum_const_zero, add_zero]
+
+/-- At an entry `(i, j)` where `p i = 0` and `q j = 0`, `X (p qᵀ) + (p qᵀ) Yᵀ` is zero. -/
+private theorem tensor_action_entry {k u : ℕ} (X : Matrix (Fin k) (Fin k) ℂ) (Y : Matrix (Fin u) (Fin u) ℂ)
+    (p : Fin k → ℂ) (q : Fin u → ℂ) (i : Fin k) (j : Fin u) (hp : p i = 0) (hq : q j = 0) :
+    (X * Matrix.vecMulVec p q + Matrix.vecMulVec p q * Yᵀ) i j = 0 := by
+  simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.vecMulVec_apply, hp, hq, mul_zero, zero_mul,
+    Finset.sum_const_zero, add_zero]
+
+/-- The antisymmetric matrix `E_{ab} − E_{ba}`. -/
+private noncomputable def wedgeUnit {n : ℕ} (a b : Fin n) : Matrix (Fin n) (Fin n) ℂ :=
+  Matrix.vecMulVec ((1 : Matrix (Fin n) (Fin n) ℂ) a) ((1 : Matrix (Fin n) (Fin n) ℂ) b) -
+    Matrix.vecMulVec ((1 : Matrix (Fin n) (Fin n) ℂ) b) ((1 : Matrix (Fin n) (Fin n) ℂ) a)
+
+private theorem wedgeUnit_antisymm {n : ℕ} (a b : Fin n) : (wedgeUnit a b)ᵀ = -wedgeUnit a b := by
+  rw [wedgeUnit]
+  exact antisymm_vecMulVec _ _
+
+private theorem wedgeUnit_self {n : ℕ} {a b : Fin n} (hab : a ≠ b) : wedgeUnit a b a b = 1 := by
+  rw [wedgeUnit, Matrix.sub_apply, Matrix.vecMulVec_apply, Matrix.vecMulVec_apply, Matrix.one_apply_eq,
+    Matrix.one_apply_eq, Matrix.one_apply_ne hab.symm, mul_one, zero_mul, sub_zero]
+
+private theorem wedgeUnit_entry {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) {a b c d : Fin n} (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) : (A * wedgeUnit a b + wedgeUnit a b * Aᵀ) c d = 0 := by
+  rw [wedgeUnit]
+  exact wedge_action_entry A ((1 : Matrix (Fin n) (Fin n) ℂ) a) ((1 : Matrix (Fin n) (Fin n) ℂ) b) c d
+    (Matrix.one_apply_ne hac) (Matrix.one_apply_ne hbc) (Matrix.one_apply_ne had) (Matrix.one_apply_ne hbd)
+
+/-- The antisymmetric `2 × 2` matrix with entry `x` above the diagonal. -/
+private noncomputable def skewTwo (x : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, x; -x, 0]
+
+private theorem skewTwo_zero : skewTwo 0 = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [skewTwo]
+
+private theorem skewTwo_eq (M : Matrix (Fin 2) (Fin 2) ℂ) (hM : Mᵀ = -M) : skewTwo (M 0 1) = M := by
+  have h : ∀ i j, M j i = -M i j := fun i j => by
+    have e := congrFun (congrFun hM i) j
+    rwa [Matrix.transpose_apply, Matrix.neg_apply] at e
+  have d0 : M 0 0 = 0 := by linear_combination h 0 0 / 2
+  have d1 : M 1 1 = 0 := by linear_combination h 1 1 / 2
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [skewTwo, d0, d1, h 0 1]
+
+private theorem skewTwo_action (c x : ℂ) :
+    c • (1 : Matrix (Fin 2) (Fin 2) ℂ) * skewTwo x + skewTwo x * (c • (1 : Matrix (Fin 2) (Fin 2) ℂ))ᵀ =
+      skewTwo (2 * c * x) := by
+  rw [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.mul_one]
+  ext i j
+  rw [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  fin_cases i <;> fin_cases j
+  · change c * 0 + c * 0 = 0
+    ring1
+  · change c * x + c * x = 2 * c * x
+    ring1
+  · change c * -x + c * -x = -(2 * c * x)
+    ring1
+  · change c * 0 + c * 0 = 0
+    ring1
+
+/-- The antisymmetric `3 × 3` matrix of a vector `m`. -/
+private noncomputable def crossMat (m : Fin 3 → ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![0, m 2, -m 1; -m 2, 0, m 0; m 1, -m 0, 0]
+
+/-- The matrix `c · 1 − w vᵀ` with `2 c = w · v`; it carries `crossMat m` to `crossMat v` when `w · m = 1`. -/
+private noncomputable def crossAct (w v : Fin 3 → ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![(w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0, -(w 0 * v 1), -(w 0 * v 2);
+    -(w 1 * v 0), (w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1, -(w 1 * v 2);
+    -(w 2 * v 0), -(w 2 * v 1), (w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2]
+
+private theorem crossMat_zero : crossMat 0 = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [crossMat]
+
+private theorem crossMat_eq (M : Matrix (Fin 3) (Fin 3) ℂ) (hM : Mᵀ = -M) :
+    crossMat ![M 1 2, M 2 0, M 0 1] = M := by
+  have h : ∀ i j, M j i = -M i j := fun i j => by
+    have e := congrFun (congrFun hM i) j
+    rwa [Matrix.transpose_apply, Matrix.neg_apply] at e
+  have d0 : M 0 0 = 0 := by linear_combination h 0 0 / 2
+  have d1 : M 1 1 = 0 := by linear_combination h 1 1 / 2
+  have d2 : M 2 2 = 0 := by linear_combination h 2 2 / 2
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [crossMat, d0, d1, d2, h 2 0, h 0 1, h 1 2]
+
+private theorem crossMat_action (m v w : Fin 3 → ℂ) :
+    crossAct w v * crossMat m + crossMat m * (crossAct w v)ᵀ =
+      crossMat v + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) • crossMat v := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_three, Matrix.smul_apply, smul_eq_mul,
+    Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j
+  · change ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) * (0) +
+        (-(w 0 * v 1)) * (-m 2) +
+        (-(w 0 * v 2)) * (m 1) +
+        ((0) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) +
+        (m 2) * (-(w 0 * v 1)) +
+        (-m 1) * (-(w 0 * v 2))) =
+        (0) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (0)
+    ring1
+  · change ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) * (m 2) +
+        (-(w 0 * v 1)) * (0) +
+        (-(w 0 * v 2)) * (-m 0) +
+        ((0) * (-(w 1 * v 0)) +
+        (m 2) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) +
+        (-m 1) * (-(w 1 * v 2))) =
+        (v 2) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (v 2)
+    ring1
+  · change ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) * (-m 1) +
+        (-(w 0 * v 1)) * (m 0) +
+        (-(w 0 * v 2)) * (0) +
+        ((0) * (-(w 2 * v 0)) +
+        (m 2) * (-(w 2 * v 1)) +
+        (-m 1) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2)) =
+        (-v 1) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (-v 1)
+    ring1
+  · change (-(w 1 * v 0)) * (0) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) * (-m 2) +
+        (-(w 1 * v 2)) * (m 1) +
+        ((-m 2) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) +
+        (0) * (-(w 0 * v 1)) +
+        (m 0) * (-(w 0 * v 2))) =
+        (-v 2) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (-v 2)
+    ring1
+  · change (-(w 1 * v 0)) * (m 2) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) * (0) +
+        (-(w 1 * v 2)) * (-m 0) +
+        ((-m 2) * (-(w 1 * v 0)) +
+        (0) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) +
+        (m 0) * (-(w 1 * v 2))) =
+        (0) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (0)
+    ring1
+  · change (-(w 1 * v 0)) * (-m 1) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) * (m 0) +
+        (-(w 1 * v 2)) * (0) +
+        ((-m 2) * (-(w 2 * v 0)) +
+        (0) * (-(w 2 * v 1)) +
+        (m 0) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2)) =
+        (v 0) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (v 0)
+    ring1
+  · change (-(w 2 * v 0)) * (0) +
+        (-(w 2 * v 1)) * (-m 2) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2) * (m 1) +
+        ((m 1) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 0 * v 0) +
+        (-m 0) * (-(w 0 * v 1)) +
+        (0) * (-(w 0 * v 2))) =
+        (v 1) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (v 1)
+    ring1
+  · change (-(w 2 * v 0)) * (m 2) +
+        (-(w 2 * v 1)) * (0) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2) * (-m 0) +
+        ((m 1) * (-(w 1 * v 0)) +
+        (-m 0) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 1 * v 1) +
+        (0) * (-(w 1 * v 2))) =
+        (-v 0) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (-v 0)
+    ring1
+  · change (-(w 2 * v 0)) * (-m 1) +
+        (-(w 2 * v 1)) * (m 0) +
+        ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2) * (0) +
+        ((m 1) * (-(w 2 * v 0)) +
+        (-m 0) * (-(w 2 * v 1)) +
+        (0) * ((w 0 * v 0 + w 1 * v 1 + w 2 * v 2) / 2 - w 2 * v 2)) =
+        (0) + (w 0 * m 0 + w 1 * m 1 + w 2 * m 2 - 1) * (0)
+    ring1
+
+private theorem exists_dual_one (m : Fin 3 → ℂ) (hm : m ≠ 0) :
+    ∃ w : Fin 3 → ℂ, w 0 * m 0 + w 1 * m 1 + w 2 * m 2 = 1 := by
+  by_cases h0 : m 0 = 0
+  · by_cases h1 : m 1 = 0
+    · have h2 : m 2 ≠ 0 := fun h2 => hm (by
+        ext k
+        fin_cases k <;> simp [h0, h1, h2])
+      refine ⟨![0, 0, (m 2)⁻¹], ?_⟩
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+      linear_combination inv_mul_cancel₀ h2
+    · refine ⟨![0, (m 1)⁻¹, 0], ?_⟩
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+      linear_combination inv_mul_cancel₀ h1
+  · refine ⟨![(m 0)⁻¹, 0, 0], ?_⟩
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination inv_mul_cancel₀ h0
+
+/-- **Matrices carry any nonzero antisymmetric matrix to any antisymmetric one exactly in at most three variables.**
+For `n × n` complex matrices, every antisymmetric `N` is `A M + M Aᵀ` for some `A`, whichever nonzero antisymmetric
+`M` is given, exactly when `n ≤ 3`. This is the condition `g · v = V` of strong transitivity for all matrices acting on
+the antisymmetric ones. For `n ≥ 4` and `M = E₁₂ − E₂₁`, `A M + M Aᵀ` vanishes outside the first two rows and columns,
+so it is never `E₃₄ − E₄₃`. For `n = 3` an antisymmetric matrix is a vector of `ℂ³` written as a matrix, and for
+`n = 2` a multiple of one matrix; for `n ≤ 1` there is no nonzero antisymmetric matrix. Kac uses the fact in his
+classification (V. G. Kac, ESI preprint 605, 1998, p. 43: "`Λ²sl_n` is strongly transitive only for `n = 2` and
+`3`"). -/
+theorem antisymm_reach_iff (n : ℕ) :
+    (∀ M : Matrix (Fin n) (Fin n) ℂ, Mᵀ = -M → M ≠ 0 → ∀ N : Matrix (Fin n) (Fin n) ℂ, Nᵀ = -N →
+      ∃ A : Matrix (Fin n) (Fin n) ℂ, A * M + M * Aᵀ = N) ↔ n ≤ 3 := by
+  constructor
+  · intro h
+    by_contra hn
+    push_neg at hn
+    have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have h02 : (⟨0, by omega⟩ : Fin n) ≠ ⟨2, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have h03 : (⟨0, by omega⟩ : Fin n) ≠ ⟨3, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have h12 : (⟨1, by omega⟩ : Fin n) ≠ ⟨2, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have h13 : (⟨1, by omega⟩ : Fin n) ≠ ⟨3, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have h23 : (⟨2, by omega⟩ : Fin n) ≠ ⟨3, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have hM0 : wedgeUnit (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ ≠ 0 := fun h0 => by
+      have e := congrFun (congrFun h0 (⟨0, by omega⟩ : Fin n)) (⟨1, by omega⟩ : Fin n)
+      rw [wedgeUnit_self h01, Matrix.zero_apply] at e
+      exact one_ne_zero e
+    obtain ⟨A, hA⟩ := h (wedgeUnit ⟨0, by omega⟩ ⟨1, by omega⟩) (wedgeUnit_antisymm _ _) hM0
+      (wedgeUnit ⟨2, by omega⟩ ⟨3, by omega⟩) (wedgeUnit_antisymm _ _)
+    have e := congrFun (congrFun hA (⟨2, by omega⟩ : Fin n)) (⟨3, by omega⟩ : Fin n)
+    rw [wedgeUnit_entry A h02 h03 h12 h13, wedgeUnit_self h23] at e
+    exact zero_ne_one e
+  · intro hn
+    interval_cases n
+    · intro M _ hM0
+      exact (hM0 (Matrix.ext fun i _ => Fin.elim0 i)).elim
+    · intro M hM hM0
+      exfalso
+      apply hM0
+      ext i j
+      obtain rfl : i = 0 := Subsingleton.elim _ _
+      obtain rfl : j = 0 := Subsingleton.elim _ _
+      have e := congrFun (congrFun hM 0) 0
+      rw [Matrix.transpose_apply, Matrix.neg_apply] at e
+      show M 0 0 = 0
+      linear_combination e / 2
+    · intro M hM hM0 N hN
+      have hm : M 0 1 ≠ 0 := fun h0 => hM0 (by rw [← skewTwo_eq M hM, h0, skewTwo_zero])
+      have key := skewTwo_action (N 0 1 / (2 * M 0 1)) (M 0 1)
+      have h2 : 2 * (N 0 1 / (2 * M 0 1)) * M 0 1 = N 0 1 := by
+        linear_combination div_mul_cancel₀ (N 0 1) (mul_ne_zero two_ne_zero hm)
+      rw [h2, skewTwo_eq M hM, skewTwo_eq N hN] at key
+      exact ⟨_, key⟩
+    · intro M hM hM0 N hN
+      have hm : (![M 1 2, M 2 0, M 0 1] : Fin 3 → ℂ) ≠ 0 :=
+        fun h0 => hM0 (by rw [← crossMat_eq M hM, h0, crossMat_zero])
+      obtain ⟨w, hw⟩ := exists_dual_one _ hm
+      have key := crossMat_action ![M 1 2, M 2 0, M 0 1] ![N 1 2, N 2 0, N 0 1] w
+      rw [hw, sub_self, zero_smul, add_zero, crossMat_eq M hM, crossMat_eq N hN] at key
+      exact ⟨_, key⟩
+
+/-- The matrix with one entry `1`, in row `a` and column `b`. -/
+private noncomputable def unitMat {k u : ℕ} (a : Fin k) (b : Fin u) : Matrix (Fin k) (Fin u) ℂ :=
+  Matrix.vecMulVec ((1 : Matrix (Fin k) (Fin k) ℂ) a) ((1 : Matrix (Fin u) (Fin u) ℂ) b)
+
+private theorem unitMat_self {k u : ℕ} (a : Fin k) (b : Fin u) : unitMat a b a b = 1 := by
+  rw [unitMat, Matrix.vecMulVec_apply, Matrix.one_apply_eq, Matrix.one_apply_eq, mul_one]
+
+private theorem unitMat_entry {k u : ℕ} (X : Matrix (Fin k) (Fin k) ℂ) (Y : Matrix (Fin u) (Fin u) ℂ) {a a' : Fin k}
+    {b b' : Fin u} (ha : a ≠ a') (hb : b ≠ b') : (X * unitMat a b + unitMat a b * Yᵀ) a' b' = 0 := by
+  rw [unitMat]
+  exact tensor_action_entry X Y ((1 : Matrix (Fin k) (Fin k) ℂ) a) ((1 : Matrix (Fin u) (Fin u) ℂ) b) a' b'
+    (Matrix.one_apply_ne ha) (Matrix.one_apply_ne hb)
+
+/-- **Matrices on both sides carry any nonzero matrix to any matrix only when there is one row or one column.** For
+`k × u` complex matrices, every `N` is `X M + M Yᵀ` for some `X` and `Y`, whichever nonzero `M` is given, exactly when
+`k ≤ 1` or `u ≤ 1`. This is the condition `g · v = V` for the matrices in `k` and in `u` variables acting on
+`ℂᵏ ⊗ ℂᵘ`. For `k, u ≥ 2`, `X E₁₁ + E₁₁ Yᵀ` vanishes outside the first row and column, so it is never `E₂₂`: `u ≥ 2`
+copies of a representation of size `k ≥ 2` never satisfy the condition, even when matrices act on the copies too. -/
+theorem tensor_reach_iff (k u : ℕ) :
+    (∀ M : Matrix (Fin k) (Fin u) ℂ, M ≠ 0 → ∀ N : Matrix (Fin k) (Fin u) ℂ,
+      ∃ (X : Matrix (Fin k) (Fin k) ℂ) (Y : Matrix (Fin u) (Fin u) ℂ), X * M + M * Yᵀ = N) ↔ k ≤ 1 ∨ u ≤ 1 := by
+  constructor
+  · intro h
+    by_contra hku
+    push_neg at hku
+    obtain ⟨hk, hu⟩ := hku
+    have ha : (⟨0, by omega⟩ : Fin k) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have hb : (⟨0, by omega⟩ : Fin u) ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp)
+    have hM0 : unitMat (⟨0, by omega⟩ : Fin k) (⟨0, by omega⟩ : Fin u) ≠ 0 := fun h0 => by
+      have e := congrFun (congrFun h0 (⟨0, by omega⟩ : Fin k)) (⟨0, by omega⟩ : Fin u)
+      rw [unitMat_self, Matrix.zero_apply] at e
+      exact one_ne_zero e
+    obtain ⟨X, Y, hXY⟩ := h _ hM0 (unitMat (⟨1, by omega⟩ : Fin k) (⟨1, by omega⟩ : Fin u))
+    have e := congrFun (congrFun hXY (⟨1, by omega⟩ : Fin k)) (⟨1, by omega⟩ : Fin u)
+    rw [unitMat_entry X Y ha hb, unitMat_self] at e
+    exact zero_ne_one e
+  · rintro (hk | hu)
+    · obtain rfl | rfl : k = 0 ∨ k = 1 := by omega
+      · intro M hM0
+        exact (hM0 (Matrix.ext fun i _ => Fin.elim0 i)).elim
+      · intro M hM0 N
+        obtain ⟨b, hb⟩ : ∃ b, M 0 b ≠ 0 := by
+          by_contra hcon
+          push_neg at hcon
+          apply hM0
+          ext i j
+          obtain rfl : i = 0 := Subsingleton.elim _ _
+          rw [hcon j, Matrix.zero_apply]
+        refine ⟨0, Matrix.of fun j l => if l = b then N 0 j / M 0 b else 0, ?_⟩
+        ext i j
+        obtain rfl : i = 0 := Subsingleton.elim _ _
+        rw [Matrix.zero_mul, zero_add, Matrix.mul_apply, Finset.sum_eq_single b]
+        · rw [Matrix.transpose_apply, Matrix.of_apply, if_pos rfl, mul_div_assoc', mul_div_cancel_left₀ _ hb]
+        · intro l _ hl
+          rw [Matrix.transpose_apply, Matrix.of_apply, if_neg hl, mul_zero]
+        · intro hb'
+          exact absurd (Finset.mem_univ b) hb'
+    · obtain rfl | rfl : u = 0 ∨ u = 1 := by omega
+      · intro M hM0
+        exact (hM0 (Matrix.ext fun _ j => Fin.elim0 j)).elim
+      · intro M hM0 N
+        obtain ⟨a, ha⟩ : ∃ a, M a 0 ≠ 0 := by
+          by_contra hcon
+          push_neg at hcon
+          apply hM0
+          ext i j
+          obtain rfl : j = 0 := Subsingleton.elim _ _
+          rw [hcon i, Matrix.zero_apply]
+        refine ⟨Matrix.of fun i l => if l = a then N i 0 / M a 0 else 0, 0, ?_⟩
+        ext i j
+        obtain rfl : j = 0 := Subsingleton.elim _ _
+        rw [Matrix.transpose_zero, Matrix.mul_zero, add_zero, Matrix.mul_apply, Finset.sum_eq_single a]
+        · rw [Matrix.of_apply, if_pos rfl, div_mul_cancel₀ _ ha]
+        · intro l _ hl
+          rw [Matrix.of_apply, if_neg hl, zero_mul]
+        · intro ha'
+          exact absurd (Finset.mem_univ a) ha'
+
+end StrongTransitivity
 
 end SMAnchor

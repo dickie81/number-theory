@@ -455,6 +455,21 @@ The module proves:
   replacements whenever `det g = 1` and `A`, `B` are antisymmetric, and is not zero at some antisymmetric `A`, `B`,
   exists exactly when `n = 5`. For `n ≠ 1`, a trilinear form on `ℂⁿ` that no `g` of determinant one changes and that is
   not zero exists exactly when `n = 3`.
+- **Turning any direction into any other** (`SMAnchor.antisymm_reach_iff`, `SMAnchor.tensor_reach_iff`): for `n × n`
+  complex matrices, every antisymmetric `N` is `A M + M Aᵀ` for some `A`, whichever nonzero antisymmetric `M` is given,
+  exactly when `n ≤ 3`. For `k × u` complex matrices, every `N` is `X M + M Yᵀ` for some square `X` and `Y`, whichever
+  nonzero `M` is given, exactly when `k ≤ 1` or `u ≤ 1`. Kac calls a module `V` of a Lie superalgebra `g` *strongly
+  transitive* if it is faithful, irreducible and `g · v = V` for every nonzero even `v` (Kac 1998, p. 15), and one step
+  of his classification of the simple linearly compact Lie superalgebras uses that "`Λ²sl_n` is strongly transitive
+  only for `n = 2` and `3`" (p. 43), where the centre of the even part acts by scalars. The first theorem is the
+  condition `g · v = V` in that statement, for all matrices; the proof is elementary. Read `k × u` matrices as `u`
+  copies of a representation of size `k`: by the second theorem, two or more copies of a representation of size at
+  least two never satisfy the condition, even when matrices act on the copies too. The classification's list contains
+  `E(3|6)`, "whose maximal compact group of automorphisms is the gauge group of the Standard Model (= a quotient of
+  SU3 × SU2 × U1 by a cyclic group of order 6)", and Kac adds that its representation theory "accurately predicts the
+  number of generations of leptons (= 3), but not so accurately the number of generations of quarks (= 5)" (Kac 2002,
+  p. 320). Neither theorem bears on that proposal: they say which modules pass Kac's condition, and they do not
+  explain three colours, or a single family, in nature.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1093,6 +1108,9 @@ itself. What is proved is relative, as listed.
   realizations and grand unified theories*, Harvard preprint HUTP-80/A025 (1980), pp. 3–7; T. R. Love, *The geometry of
   grand unification*, Int. J. Theor. Phys. 23 (1984), 801, abstract; S. G. Rajeev, *Gauge theories with infinite
   multiplets of fermions*, arXiv 2403.19528 (2024), p. 11.
+- Strong transitivity: V. G. Kac, *Classification of infinite-dimensional simple linearly compact Lie superalgebras*,
+  ESI preprint 605 (1998), pp. 15 and 43. `E(3|6)` and the Standard Model: V. G. Kac, *Classification of
+  supersymmetries*, Proceedings of the ICM 2002, Vol. I, 319–344, arXiv math-ph/0302016, p. 320.
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
 
@@ -1155,6 +1173,9 @@ No paper here uses these results; they are formalised for their own sake.
 - **The D3 count as a formula.** `SMAnchor.fibre_three_families` takes `n_{D3}` from the source. The `N`-family form in
   `SMAnchor.fibre_d3_families` is our generalisation; the elliptic fibration, the flux and its quantisation are not
   formalised.
+- **Strong transitivity as reachability.** `SMAnchor.antisymm_reach_iff` and `SMAnchor.tensor_reach_iff` state only
+  the condition `g · v = V`, for all complex matrices acting as written; faithfulness, irreducibility, the grading and
+  Lie superalgebras themselves are not formalised.
 
 ## How it was done
 
@@ -1298,6 +1319,12 @@ No paper here uses these results; they are formalised for their own sake.
   `a² + b² + c² = 7m²`; for odd `m` it fails modulo `8`, and for even `m` reading it modulo `4` makes `a, b, c` even,
   and the equation descends. For the dicyclic group over `ℚ(i)`, `a² + (bc′ − cb′)² = 3(b′² + c′²)`, checked by
   `linear_combination`, and a product of sums of two squares is one; `a² + b² = 3m²` descends modulo `3`.
+- **Reaching every direction.** For `n ≥ 4`, `A (E₁₂ − E₂₁) + (E₁₂ − E₂₁) Aᵀ` is zero at every entry outside the
+  first two rows and the first two columns, while `E₃₄ − E₄₃` has a `1` in row `3`, column `4`. For `n = 3`, write an
+  antisymmetric matrix as `[m]` for a vector `m`; if `w · m = 1`, the matrix `A = ((w · v)/2) 1 − w vᵀ` gives
+  `A [m] + [m] Aᵀ = [v]`, checked entry by entry with `ring1`. For `n = 2` a multiple of `1` suffices. For `k × u`
+  matrices with `k, u ≥ 2`, `X E₁₁ + E₁₁ Yᵀ` is zero in row `2`, column `2`; with one row and `M_{1b} ≠ 0`, take `X = 0`
+  and `Y` with `Y_{jb} = N_{1j}/M_{1b}` and other entries `0`.
 
 ## What is not here
 

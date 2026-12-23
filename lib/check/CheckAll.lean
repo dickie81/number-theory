@@ -3492,6 +3492,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.coupling_two_tens_iff
 #print axioms SMAnchor.coupling_three_vectors_three
 #print axioms SMAnchor.coupling_three_vectors_iff
+#print axioms SMAnchor.antisymm_reach_iff
+#print axioms SMAnchor.tensor_reach_iff
 
 /-! ### What `cglDensity` uses
 
