@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2949 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2955 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1661 |
+| `lib/core` | 320 | 1667 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2008,6 +2008,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.light_ray_of_odd_copies`: Without whole-number light rays left-handed copies come in twos ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_copy_iff_light_ray`: One left-handed copy exists exactly when there is a whole-number light ray ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.light_cone_pair`: Two light cones over the same number field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.wedgePair_conj`: The coupling of two tens and a five changes by the determinant ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.wedgePair_decomposable`: The coupling of two tens and a five is not zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coupling_two_tens_five`: Two antisymmetric tensors and a vector have an invariant coupling only in five variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coupling_two_tens_iff`: A coupling of two antisymmetric tensors and a vector exists exactly in five variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coupling_three_vectors_three`: Three vectors have an invariant coupling only in three variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coupling_three_vectors_iff`: A coupling of three vectors exists exactly in three variables ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

@@ -279,6 +279,14 @@ singles the group out, and the facts that limit the answer.
   imaginary quadratic field, and an odd number of left-handed copies needs a light ray through a point with rational
   coordinates. As for twisted colour, this is a demand on the components of the fields, not on anything that can be
   measured.
+* **Couplings that need five variables, and three** (`wedgePair_conj`, `wedgePair_decomposable`,
+  `coupling_two_tens_five`, `coupling_two_tens_iff`, `coupling_three_vectors_three`, `coupling_three_vectors_iff`): a
+  coupling of two antisymmetric tensors and a vector, linear in each, not zero, and unchanged by every matrix of
+  determinant one, exists exactly in five variables. There it is `∑ ε_{ijklm} A_{ij} B_{kl} w_m`, the coupling
+  `10 · 10 · 5` that gives the up-type quarks their masses in the model of Georgi and Glashow. Apart from one variable,
+  where every trilinear form qualifies, a coupling of three vectors exists exactly in three: the determinant, the colour
+  singlet of three quarks. Both are textbook. The five and the three come from the kinds of fields chosen, and nothing
+  here bears on the split `3 + 2` or on the number of families.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -9426,5 +9434,348 @@ theorem light_cone_pair : (∃ x y z t : ℚ, t ≠ 0 ∧ x ^ 2 + y ^ 2 + z ^ 2 
   linear_combination (t⁻¹ * t⁻¹) * h + 21 * (t * t⁻¹ + 1) * mul_inv_cancel₀ ht
 
 end LightRays
+
+/-! ### Couplings that need five variables, and three
+
+A coupling of two antisymmetric tensors and a vector that no matrix of determinant one changes exists only in five
+variables, and a coupling of three vectors only in three (`coupling_two_tens_iff`, `coupling_three_vectors_iff`). The
+argument is textbook: the matrix `ζ · 1`, `ζ` a primitive `n`-th root of unity, has determinant one and multiplies the
+first coupling by `ζ⁵` and the second by `ζ³`. For five variables the coupling is `∑ ε_{ijklm} A_{ij} B_{kl} w_m`, the
+coupling `10 · 10 · 5` through which the up-type quarks get their masses in the model of Georgi and Glashow; for three
+it is the determinant, the colour singlet of three quarks. The number of variables comes out only after the kinds of
+fields are chosen, and nothing here bears on the split `3 + 2` or on the number of families. -/
+
+section Couplings
+
+open scoped Matrix
+
+/-- The determinant of the matrix whose rows are the rows `f 0, …, f (n − 1)` of the identity matrix: the sign of `f`
+if `f` is a permutation, and `0` otherwise. In five variables `rowSign` is the symbol `ε_{ijklm}`. -/
+noncomputable def rowSign {n : ℕ} (f : Fin n → Fin n) : ℂ :=
+  ((1 : Matrix (Fin n) (Fin n) ℂ).submatrix f id).det
+
+/-- The determinant as a sum over all maps, not only over permutations: `det v = ∑_f ∏_r v r (f r) · rowSign f`. -/
+private theorem det_eq_sum_rowSign {n : ℕ} (v : Matrix (Fin n) (Fin n) ℂ) :
+    v.det = ∑ f : Fin n → Fin n, (∏ r, v r (f r)) * rowSign f := by
+  have hrow : v = fun r => ∑ c, v r c • (1 : Matrix (Fin n) (Fin n) ℂ) c := by
+    ext r j
+    simp [Finset.sum_apply, Matrix.one_apply]
+  conv_lhs => rw [hrow]
+  unfold Matrix.det
+  rw [← AlternatingMap.coe_multilinearMap, MultilinearMap.map_sum]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  rw [MultilinearMap.map_smul_univ, AlternatingMap.coe_multilinearMap, smul_eq_mul]
+  rfl
+
+/-- How the signs change under a matrix: `∑_f ∏_r M (f r) (h r) · rowSign f = rowSign h · det M`. -/
+private theorem sum_rowSign_mul {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (h : Fin n → Fin n) :
+    ∑ f : Fin n → Fin n, (∏ r, M (f r) (h r)) * rowSign f = rowSign h * M.det := by
+  have h1 : Mᵀ.submatrix h id = (1 : Matrix (Fin n) (Fin n) ℂ).submatrix h id * Mᵀ := by
+    ext i j
+    simp [Matrix.mul_apply, Matrix.one_apply]
+  have h2 := det_eq_sum_rowSign (Mᵀ.submatrix h id)
+  simp only [Matrix.submatrix_apply, Matrix.transpose_apply, id_eq] at h2
+  rw [← h2, h1, Matrix.det_mul, Matrix.det_transpose, rowSign]
+
+/-- The maps `Fin 5 → Fin 5` and the quintuples. -/
+private def finFiveFunEquiv : (Fin 5 → Fin 5) ≃ Fin 5 × Fin 5 × Fin 5 × Fin 5 × Fin 5 where
+  toFun f := (f 0, f 1, f 2, f 3, f 4)
+  invFun x := ![x.1, x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2]
+  left_inv f := by
+    funext i
+    fin_cases i <;> rfl
+  right_inv x := rfl
+
+/-- A sum over the maps `Fin 5 → Fin 5` as five nested sums. -/
+private theorem sum_fin_five_fun (F : (Fin 5 → Fin 5) → ℂ) :
+    ∑ f, F f = ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F ![a, b, c, d, e] := by
+  rw [← finFiveFunEquiv.symm.sum_comp F]
+  simp only [Fintype.sum_prod_type]
+  rfl
+
+private theorem sum_mul_sum_mul_sum {ι : Type*} [Fintype ι] (X Y : ι → ι → ℂ) (Z : ι → ℂ) :
+    (∑ a, ∑ b, X a b) * (∑ c, ∑ d, Y c d) * (∑ e, Z e) =
+      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, X a b * (Y c d * Z e) := by
+  rw [mul_assoc]
+  simp_rw [Finset.sum_mul]
+  simp_rw [Finset.mul_sum]
+
+private theorem conjEntry (g A : Matrix (Fin 5) (Fin 5) ℂ) (i j : Fin 5) :
+    (g * A * gᵀ) i j = ∑ a, ∑ b, g i a * g j b * A a b := by
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+
+/-- `g` acts on a product of two antisymmetric entries and a vector entry through `∏_r g (f r) (h r)`. -/
+private theorem conj_tensor (g A B : Matrix (Fin 5) (Fin 5) ℂ) (w : Fin 5 → ℂ) (f : Fin 5 → Fin 5) :
+    (g * A * gᵀ) (f 0) (f 1) * (g * B * gᵀ) (f 2) (f 3) * (g *ᵥ w) (f 4) =
+      ∑ h : Fin 5 → Fin 5, (∏ r, g (f r) (h r)) * (A (h 0) (h 1) * B (h 2) (h 3) * w (h 4)) := by
+  have hv : (g *ᵥ w) (f 4) = ∑ e, g (f 4) e * w e := rfl
+  rw [conjEntry, conjEntry, hv, sum_mul_sum_mul_sum, sum_fin_five_fun]
+  simp only [Fin.prod_univ_five, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ =>
+    Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun e _ => by ring
+
+/-- The coupling of two `5 × 5` matrices `A`, `B` and a vector `w`: `∑ ε_{ijklm} A_{ij} B_{kl} w_m`, with
+`ε = rowSign`. For antisymmetric `A` and `B` it is the coupling `10 · 10 · 5` of `SU(5)`. -/
+noncomputable def wedgePair (A B : Matrix (Fin 5) (Fin 5) ℂ) (w : Fin 5 → ℂ) : ℂ :=
+  ∑ f : Fin 5 → Fin 5, A (f 0) (f 1) * B (f 2) (f 3) * w (f 4) * rowSign f
+
+/-- **The coupling of two tens and a five changes by the determinant.** For every `5 × 5` matrix `g`, replacing `A`
+and `B` by `g A gᵀ` and `g B gᵀ` and `w` by `g w` multiplies `wedgePair A B w` by `det g`, so no `g` of determinant
+one changes it. -/
+theorem wedgePair_conj (g A B : Matrix (Fin 5) (Fin 5) ℂ) (w : Fin 5 → ℂ) :
+    wedgePair (g * A * gᵀ) (g * B * gᵀ) (g *ᵥ w) = g.det * wedgePair A B w := by
+  have step : ∀ f : Fin 5 → Fin 5,
+      (g * A * gᵀ) (f 0) (f 1) * (g * B * gᵀ) (f 2) (f 3) * (g *ᵥ w) (f 4) * rowSign f =
+        ∑ h : Fin 5 → Fin 5, A (h 0) (h 1) * B (h 2) (h 3) * w (h 4) * ((∏ r, g (f r) (h r)) * rowSign f) := by
+    intro f
+    rw [conj_tensor g A B w f, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun h _ => by ring
+  unfold wedgePair
+  rw [Finset.sum_congr rfl fun f _ => step f, Finset.sum_comm, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun h _ => ?_
+  rw [← Finset.mul_sum, sum_rowSign_mul g h]
+  ring
+
+/-- **The coupling of two tens and a five is not zero.** For `A = u vᵀ − v uᵀ` and `B = x yᵀ − y xᵀ`,
+`wedgePair A B z = 4 det(u, v, x, y, z)`, the determinant of the matrix with rows `u, v, x, y, z`. -/
+theorem wedgePair_decomposable (u v x y z : Fin 5 → ℂ) :
+    wedgePair (Matrix.vecMulVec u v - Matrix.vecMulVec v u) (Matrix.vecMulVec x y - Matrix.vecMulVec y x) z =
+      4 * (Matrix.of ![u, v, x, y, z]).det := by
+  have e1 := det_eq_sum_rowSign (Matrix.of ![u, v, x, y, z])
+  have e2 := det_eq_sum_rowSign (Matrix.of ![v, u, x, y, z])
+  have e3 := det_eq_sum_rowSign (Matrix.of ![u, v, y, x, z])
+  have e4 := det_eq_sum_rowSign (Matrix.of ![v, u, y, x, z])
+  simp only [Fin.prod_univ_five, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons] at e1 e2 e3 e4
+  have hsum : wedgePair (Matrix.vecMulVec u v - Matrix.vecMulVec v u)
+      (Matrix.vecMulVec x y - Matrix.vecMulVec y x) z =
+      (Matrix.of ![u, v, x, y, z]).det - (Matrix.of ![v, u, x, y, z]).det -
+        (Matrix.of ![u, v, y, x, z]).det + (Matrix.of ![v, u, y, x, z]).det := by
+    rw [e1, e2, e3, e4, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    unfold wedgePair
+    refine Finset.sum_congr rfl fun f _ => ?_
+    simp only [Matrix.sub_apply, Matrix.vecMulVec_apply]
+    ring
+  have s2 : (Matrix.of ![v, u, x, y, z]).det = -(Matrix.of ![u, v, x, y, z]).det := by
+    have hσ : (Matrix.of ![v, u, x, y, z] : Matrix (Fin 5) (Fin 5) ℂ) =
+        Matrix.of ![u, v, x, y, z] ∘ Equiv.swap (0 : Fin 5) 1 := by
+      ext i j
+      fin_cases i <;> rfl
+    rw [hσ]
+    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![u, v, x, y, z]) (by decide)
+  have s3 : (Matrix.of ![u, v, y, x, z]).det = -(Matrix.of ![u, v, x, y, z]).det := by
+    have hσ : (Matrix.of ![u, v, y, x, z] : Matrix (Fin 5) (Fin 5) ℂ) =
+        Matrix.of ![u, v, x, y, z] ∘ Equiv.swap (2 : Fin 5) 3 := by
+      ext i j
+      fin_cases i <;> rfl
+    rw [hσ]
+    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![u, v, x, y, z]) (by decide)
+  have s4 : (Matrix.of ![v, u, y, x, z]).det = -(Matrix.of ![v, u, x, y, z]).det := by
+    have hσ : (Matrix.of ![v, u, y, x, z] : Matrix (Fin 5) (Fin 5) ℂ) =
+        Matrix.of ![v, u, x, y, z] ∘ Equiv.swap (2 : Fin 5) 3 := by
+      ext i j
+      fin_cases i <;> rfl
+    rw [hσ]
+    exact AlternatingMap.map_swap Matrix.detRowAlternating (Matrix.of ![v, u, x, y, z]) (by decide)
+  rw [hsum, s4, s2, s3]
+  ring
+
+/-- A function of three variables that is linear in each, as a trilinear map. -/
+private noncomputable def trilin {M N P : Type*} [AddCommMonoid M] [Module ℂ M] [AddCommMonoid N] [Module ℂ N]
+    [AddCommMonoid P] [Module ℂ P] (f : M → N → P → ℂ)
+    (h1 : ∀ a a' b c, f (a + a') b c = f a b c + f a' b c) (h2 : ∀ (s : ℂ) a b c, f (s • a) b c = s * f a b c)
+    (h3 : ∀ a b b' c, f a (b + b') c = f a b c + f a b' c) (h4 : ∀ (s : ℂ) a b c, f a (s • b) c = s * f a b c)
+    (h5 : ∀ a b c c', f a b (c + c') = f a b c + f a b c') (h6 : ∀ (s : ℂ) a b c, f a b (s • c) = s * f a b c) :
+    M →ₗ[ℂ] N →ₗ[ℂ] P →ₗ[ℂ] ℂ :=
+  LinearMap.mk₂ ℂ
+    (fun a b => ({ toFun := f a b, map_add' := h5 a b, map_smul' := fun s c => by simp [h6] } : P →ₗ[ℂ] ℂ))
+    (fun a a' b => LinearMap.ext fun c => by simp [h1]) (fun s a b => LinearMap.ext fun c => by simp [h2])
+    (fun a b b' => LinearMap.ext fun c => by simp [h3]) (fun s a b => LinearMap.ext fun c => by simp [h4])
+
+/-- `wedgePair` as a trilinear map. -/
+private noncomputable def wedgeCoupling :
+    Matrix (Fin 5) (Fin 5) ℂ →ₗ[ℂ] Matrix (Fin 5) (Fin 5) ℂ →ₗ[ℂ] (Fin 5 → ℂ) →ₗ[ℂ] ℂ :=
+  trilin wedgePair
+    (fun A A' B w => by simp only [wedgePair, Matrix.add_apply, add_mul, Finset.sum_add_distrib])
+    (fun s A B w => by
+      simp only [wedgePair, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+    (fun A B B' w => by simp only [wedgePair, Matrix.add_apply, mul_add, add_mul, Finset.sum_add_distrib])
+    (fun s A B w => by
+      simp only [wedgePair, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+    (fun A B w w' => by simp only [wedgePair, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib])
+    (fun s A B w => by
+      simp only [wedgePair, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+
+private theorem wedgeCoupling_apply (A B : Matrix (Fin 5) (Fin 5) ℂ) (w : Fin 5 → ℂ) :
+    wedgeCoupling A B w = wedgePair A B w := rfl
+
+/-- The determinant of three vectors in three variables, as a trilinear map. -/
+private noncomputable def colourCoupling : (Fin 3 → ℂ) →ₗ[ℂ] (Fin 3 → ℂ) →ₗ[ℂ] (Fin 3 → ℂ) →ₗ[ℂ] ℂ :=
+  trilin (fun x y z : Fin 3 → ℂ => (Matrix.of ![x, y, z]).det)
+    (fun x x' y z => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.add_apply]
+      ring)
+    (fun s x y z => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.smul_apply, smul_eq_mul]
+      ring)
+    (fun x y y' z => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.add_apply]
+      ring)
+    (fun s x y z => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.smul_apply, smul_eq_mul]
+      ring)
+    (fun x y z z' => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.add_apply]
+      ring)
+    (fun s x y z => by
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Pi.smul_apply, smul_eq_mul]
+      ring)
+
+private theorem colourCoupling_apply (x y z : Fin 3 → ℂ) :
+    colourCoupling x y z = (Matrix.of ![x, y, z]).det := rfl
+
+/-- The determinant of three vectors changes by `det g` when each is replaced by `g` times it. -/
+private theorem colourDet_conj (g : Matrix (Fin 3) (Fin 3) ℂ) (x y z : Fin 3 → ℂ) :
+    (Matrix.of ![g *ᵥ x, g *ᵥ y, g *ᵥ z]).det = g.det * (Matrix.of ![x, y, z]).det := by
+  simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+  ring
+
+private theorem scalar_det {n : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ n) :
+    (ζ • (1 : Matrix (Fin n) (Fin n) ℂ)).det = 1 := by
+  rw [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin, hζ.pow_eq_one]
+
+private theorem scalar_conj {n : ℕ} (ζ : ℂ) (A : Matrix (Fin n) (Fin n) ℂ) :
+    ζ • (1 : Matrix (Fin n) (Fin n) ℂ) * A * (ζ • (1 : Matrix (Fin n) (Fin n) ℂ))ᵀ = (ζ * ζ) • A := by
+  simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+    Matrix.mul_one, smul_smul]
+
+private theorem scalar_mulVec {n : ℕ} (ζ : ℂ) (w : Fin n → ℂ) :
+    (ζ • (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ w = ζ • w := by
+  rw [Matrix.smul_mulVec, Matrix.one_mulVec]
+
+/-- **Two antisymmetric tensors and a vector have an invariant coupling only in five variables.** Let `t` be linear in
+each of two `n × n` matrices `A`, `B` and a vector `w`, and unchanged when `A`, `B`, `w` are replaced by `g A gᵀ`,
+`g B gᵀ`, `g w`, for every `g` of determinant one and all antisymmetric `A`, `B`. If `t A B w ≠ 0` for some
+antisymmetric `A` and `B`, then `n = 5`. Proof: `ζ · 1`, `ζ` a primitive `n`-th root of unity, has determinant one and
+multiplies `t A B w` by `ζ⁵`, so `n` divides `5`; and for `n = 1` an antisymmetric matrix is `0`. -/
+theorem coupling_two_tens_five {n : ℕ}
+    (t : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] ℂ)
+    (ht : ∀ g : Matrix (Fin n) (Fin n) ℂ, g.det = 1 → ∀ (A B : Matrix (Fin n) (Fin n) ℂ) (w : Fin n → ℂ),
+      Aᵀ = -A → Bᵀ = -B → t (g * A * gᵀ) (g * B * gᵀ) (g *ᵥ w) = t A B w)
+    {A B : Matrix (Fin n) (Fin n) ℂ} {w : Fin n → ℂ} (hA : Aᵀ = -A) (hB : Bᵀ = -B) (h0 : t A B w ≠ 0) :
+    n = 5 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact absurd (by rw [show w = 0 from funext fun i => Fin.elim0 i, map_zero]) h0
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ n := ⟨_, Complex.isPrimitiveRoot_exp n hn.ne'⟩
+  have key := ht _ (scalar_det hζ) A B w hA hB
+  simp only [scalar_conj, scalar_mulVec, map_smul, LinearMap.smul_apply, smul_eq_mul] at key
+  have h5 : ζ ^ 5 = 1 := by
+    have h : (ζ ^ 5 - 1) * t A B w = 0 := by linear_combination key
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right h0)
+  rcases (Nat.dvd_prime (by norm_num : Nat.Prime 5)).mp ((hζ.pow_eq_one_iff_dvd 5).mp h5) with h1 | h1
+  · subst h1
+    have hA0 : A = 0 := by
+      ext i j
+      obtain rfl : i = 0 := Subsingleton.elim _ _
+      obtain rfl : j = 0 := Subsingleton.elim _ _
+      have h := congrFun (congrFun hA 0) 0
+      simp only [Matrix.transpose_apply, Matrix.neg_apply] at h
+      have h2 : (2 : ℂ) * A 0 0 = 0 := by linear_combination h
+      exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+    exact absurd (by simp [hA0]) h0
+  · exact h1
+
+/-- The rows of the identity matrix in five variables. -/
+private noncomputable def unitRow (i : Fin 5) : Fin 5 → ℂ := (1 : Matrix (Fin 5) (Fin 5) ℂ) i
+
+private theorem unitRows_det : (Matrix.of ![unitRow 0, unitRow 1, unitRow 2, unitRow 3, unitRow 4]).det = 1 := by
+  have h : Matrix.of ![unitRow 0, unitRow 1, unitRow 2, unitRow 3, unitRow 4] = 1 := by
+    ext i j
+    fin_cases i <;> rfl
+  rw [h, Matrix.det_one]
+
+private theorem antisymm_vecMulVec (u v : Fin 5 → ℂ) :
+    (Matrix.vecMulVec u v - Matrix.vecMulVec v u)ᵀ = -(Matrix.vecMulVec u v - Matrix.vecMulVec v u) := by
+  ext i j
+  simp only [Matrix.transpose_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.vecMulVec_apply]
+  ring
+
+/-- **A coupling of two antisymmetric tensors and a vector exists exactly in five variables.** There is a trilinear
+`t(A, B, w)` of two `n × n` matrices and a vector, unchanged by `A ↦ g A gᵀ`, `B ↦ g B gᵀ`, `w ↦ g w` for every `g`
+of determinant one when `A` and `B` are antisymmetric, and not zero at some antisymmetric `A` and `B`, exactly when
+`n = 5`. For `n = 5` it is `wedgePair`, `∑ ε_{ijklm} A_{ij} B_{kl} w_m`: with the antisymmetric matrices as the `10` of
+`wedge_content`, the coupling `10 · 10 · 5` through which the up-type quarks get their masses in the model of Georgi and
+Glashow (textbook). The five comes from the choice of the fields, two antisymmetric tensors and a vector. -/
+theorem coupling_two_tens_iff (n : ℕ) :
+    (∃ t : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] ℂ,
+      (∀ g : Matrix (Fin n) (Fin n) ℂ, g.det = 1 → ∀ (A B : Matrix (Fin n) (Fin n) ℂ) (w : Fin n → ℂ),
+        Aᵀ = -A → Bᵀ = -B → t (g * A * gᵀ) (g * B * gᵀ) (g *ᵥ w) = t A B w) ∧
+      ∃ (A B : Matrix (Fin n) (Fin n) ℂ) (w : Fin n → ℂ), Aᵀ = -A ∧ Bᵀ = -B ∧ t A B w ≠ 0) ↔ n = 5 := by
+  refine ⟨fun ⟨t, ht, A, B, w, hA, hB, h0⟩ => coupling_two_tens_five t ht hA hB h0, ?_⟩
+  rintro rfl
+  refine ⟨wedgeCoupling, fun g hg A B w _ _ => ?_,
+    Matrix.vecMulVec (unitRow 0) (unitRow 1) - Matrix.vecMulVec (unitRow 1) (unitRow 0),
+    Matrix.vecMulVec (unitRow 2) (unitRow 3) - Matrix.vecMulVec (unitRow 3) (unitRow 2), unitRow 4,
+    antisymm_vecMulVec _ _, antisymm_vecMulVec _ _, ?_⟩
+  · rw [wedgeCoupling_apply, wedgeCoupling_apply, wedgePair_conj, hg, one_mul]
+  · rw [wedgeCoupling_apply, wedgePair_decomposable, unitRows_det]
+    norm_num
+
+/-- **Three vectors have an invariant coupling only in three variables.** Let `n ≠ 1` and let `t` be linear in each of
+three vectors and unchanged when they are replaced by `g x`, `g y`, `g z`, for every `g` of determinant one. If
+`t x y z ≠ 0` for some `x`, `y`, `z`, then `n = 3`: the matrix `ζ · 1` multiplies `t` by `ζ³`. For `n = 1` every
+trilinear form qualifies, since only `g = 1` has determinant one. -/
+theorem coupling_three_vectors_three {n : ℕ} (hn1 : n ≠ 1)
+    (t : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] ℂ)
+    (ht : ∀ g : Matrix (Fin n) (Fin n) ℂ, g.det = 1 → ∀ x y z : Fin n → ℂ,
+      t (g *ᵥ x) (g *ᵥ y) (g *ᵥ z) = t x y z)
+    {x y z : Fin n → ℂ} (h0 : t x y z ≠ 0) : n = 3 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact absurd (by rw [show z = 0 from funext fun i => Fin.elim0 i, map_zero]) h0
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ n := ⟨_, Complex.isPrimitiveRoot_exp n hn.ne'⟩
+  have key := ht _ (scalar_det hζ) x y z
+  simp only [scalar_mulVec, map_smul, LinearMap.smul_apply, smul_eq_mul] at key
+  have h3 : ζ ^ 3 = 1 := by
+    have h : (ζ ^ 3 - 1) * t x y z = 0 := by linear_combination key
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right h0)
+  rcases (Nat.dvd_prime Nat.prime_three).mp ((hζ.pow_eq_one_iff_dvd 3).mp h3) with h | h
+  · exact absurd h hn1
+  · exact h
+
+/-- **A coupling of three vectors exists exactly in three variables.** For `n ≠ 1` there is a trilinear form on `ℂⁿ`
+that no `g` of determinant one changes and that is not zero, exactly when `n = 3`; for `n = 3` it is the determinant,
+which makes the colour singlet of three quarks (textbook). -/
+theorem coupling_three_vectors_iff {n : ℕ} (hn1 : n ≠ 1) :
+    (∃ t : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] ℂ,
+      (∀ g : Matrix (Fin n) (Fin n) ℂ, g.det = 1 → ∀ x y z : Fin n → ℂ,
+        t (g *ᵥ x) (g *ᵥ y) (g *ᵥ z) = t x y z) ∧
+      ∃ x y z : Fin n → ℂ, t x y z ≠ 0) ↔ n = 3 := by
+  refine ⟨fun ⟨t, ht, x, y, z, h0⟩ => coupling_three_vectors_three hn1 t ht h0, ?_⟩
+  rintro rfl
+  refine ⟨colourCoupling, fun g hg x y z => ?_, (1 : Matrix (Fin 3) (Fin 3) ℂ) 0, (1 : Matrix (Fin 3) (Fin 3) ℂ) 1,
+    (1 : Matrix (Fin 3) (Fin 3) ℂ) 2, ?_⟩
+  · rw [colourCoupling_apply, colourCoupling_apply, colourDet_conj, hg, one_mul]
+  · rw [colourCoupling_apply]
+    have h1 : Matrix.of ![(1 : Matrix (Fin 3) (Fin 3) ℂ) 0, (1 : Matrix (Fin 3) (Fin 3) ℂ) 1,
+        (1 : Matrix (Fin 3) (Fin 3) ℂ) 2] = 1 := by
+      ext i j
+      fin_cases i <;> rfl
+    rw [h1, Matrix.det_one]
+    exact one_ne_zero
+
+end Couplings
 
 end SMAnchor

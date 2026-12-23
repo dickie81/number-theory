@@ -446,6 +446,15 @@ The module proves:
   `N` odd, then `a x² + b y² + c z² = d t²` has a rational solution with `t ≠ 0`; and 2×2 matrices over `E` with these
   relations exist exactly when it has one. The equation `x² + y² + z² = 3 t²` has such a solution, and
   `x² + y² + 7 z² = 21 t²` has none.
+- **Couplings that need five variables, and three** (`SMAnchor.wedgePair_conj`, `SMAnchor.wedgePair_decomposable`,
+  `SMAnchor.coupling_two_tens_five`, `SMAnchor.coupling_two_tens_iff`, `SMAnchor.coupling_three_vectors_three`,
+  `SMAnchor.coupling_three_vectors_iff`): with `ε_{ijklm}` the sign symbol (`SMAnchor.rowSign`), the coupling
+  `t(A, B, w) = ∑ ε_{ijklm} A_{ij} B_{kl} w_m` of two `5 × 5` matrices and a vector is multiplied by `det g` when `A`,
+  `B`, `w` are replaced by `g A gᵀ`, `g B gᵀ`, `g w`, and for `A = u vᵀ − v uᵀ` and `B = x yᵀ − y xᵀ` it is
+  `4 det(u, v, x, y, z)`. A trilinear `t` of two `n × n` matrices and a vector of `ℂⁿ` that is unchanged by these
+  replacements whenever `det g = 1` and `A`, `B` are antisymmetric, and is not zero at some antisymmetric `A`, `B`,
+  exists exactly when `n = 5`. For `n ≠ 1`, a trilinear form on `ℂⁿ` that no `g` of determinant one changes and that is
+  not zero exists exactly when `n = 3`.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -853,7 +862,14 @@ an arithmetic home and show where that home stops.
   Standard Model with its hypercharges (`SMAnchor.wedge_content`). So "smallest matter, then fewest force carriers"
   reaches the group and one family without any arithmetic. The rule was found after the answer was known, its second
   step compares two-block groups only, and it predicts neither three families nor a mass. It is a yardstick: an
-  arithmetic rule that yields only the group and one family does no better than this one.
+  arithmetic rule that yields only the group and one family does no better than this one. The couplings point the same
+  way. A coupling of two antisymmetric tensors and a vector that every matrix of determinant one leaves alone exists
+  only in five variables (`SMAnchor.coupling_two_tens_iff`); it is the coupling `10 · 10 · 5` that gives the up-type
+  quarks their masses in the model of Georgi and Glashow (textbook). The same argument puts the coupling of three quarks
+  without net colour in three variables (`SMAnchor.coupling_three_vectors_iff`). The argument is textbook: the scalar
+  matrices of determinant one multiply the couplings by `ζ⁵` and `ζ³`, `ζ` a root of unity of order `n`. The five and
+  the three come from the kinds of fields chosen, and nothing here bears on the split `3 + 2` or on the number of
+  families.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
