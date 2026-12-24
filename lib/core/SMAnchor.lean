@@ -11617,4 +11617,382 @@ theorem shear_ker_of_signs {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
 
 end NoShuffle
 
+section NoShuffleGen
+
+open scoped Matrix
+
+/-! ### Generation by shears: norms, rounding and the entries of the form -/
+
+/-- The norm `a² − ab + b²` of `a + bω`. -/
+private def eisN (a b : ℤ) : ℤ := a * a - a * b + b * b
+
+private theorem eisN_four (a b : ℤ) : 4 * eisN a b = (2 * a - b) * (2 * a - b) + 3 * (b * b) := by
+  unfold eisN
+  ring
+
+private theorem eisN_nonneg (a b : ℤ) : 0 ≤ eisN a b := by
+  have h := eisN_four a b
+  nlinarith [mul_self_nonneg (2 * a - b), mul_self_nonneg b]
+
+private theorem eisN_eq_zero {a b : ℤ} (h : eisN a b = 0) : a = 0 ∧ b = 0 := by
+  have h4 := eisN_four a b
+  rw [h] at h4
+  have hb : b * b = 0 := by nlinarith [mul_self_nonneg (2 * a - b), mul_self_nonneg b]
+  have hb' : b = 0 := mul_self_eq_zero.1 hb
+  rw [hb'] at h4
+  have ha : (2 * a - 0) * (2 * a - 0) = 0 := by linarith
+  have ha' := mul_self_eq_zero.1 ha
+  exact ⟨by linarith, hb'⟩
+
+private theorem eisN_pos {a b : ℤ} (h : ¬(a = 0 ∧ b = 0)) : 0 < eisN a b :=
+  lt_of_le_of_ne (eisN_nonneg a b) fun h0 => h (eisN_eq_zero h0.symm)
+
+/-- Equal matrices `A + Bω` have equal whole-number parts, when `1` and `ω` are independent over `ℤ`. -/
+private theorem eisMat_inj {F : Type*} [CommRing F] {ω : F}
+    (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {A B C D : Matrix (Fin 5) (Fin 5) ℤ}
+    (h : eisMat ω A B = eisMat ω C D) : A = C ∧ B = D := by
+  have key : ∀ i j, A i j = C i j ∧ B i j = D i j := by
+    intro i j
+    have hij := congrFun (congrFun h i) j
+    simp only [eisMat, Matrix.of_apply] at hij
+    have h0 := hind (A i j - C i j) (B i j - D i j) (by push_cast; linear_combination hij)
+    exact ⟨sub_eq_zero.1 h0.1, sub_eq_zero.1 h0.2⟩
+  exact ⟨Matrix.ext fun i j => (key i j).1, Matrix.ext fun i j => (key i j).2⟩
+
+/-- The whole-number part of `h(gₐ, g_b)` for the columns `gₐ` and `g_b` of `A + Bω`. -/
+private def hermRe (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) : ℤ :=
+  (A 0 a - B 0 a) * A 4 b + B 0 a * B 4 b + ((A 1 a - B 1 a) * A 3 b + B 1 a * B 3 b) +
+    ((A 2 a - B 2 a) * A 2 b + B 2 a * B 2 b) + ((A 3 a - B 3 a) * A 1 b + B 3 a * B 1 b) +
+    ((A 4 a - B 4 a) * A 0 b + B 4 a * B 0 b)
+
+/-- The `ω`-part of `h(gₐ, g_b)` for the columns `gₐ` and `g_b` of `A + Bω`. -/
+private def hermIm (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) : ℤ :=
+  A 0 a * B 4 b - B 0 a * A 4 b + (A 1 a * B 3 b - B 1 a * A 3 b) + (A 2 a * B 2 b - B 2 a * A 2 b) +
+    (A 3 a * B 1 b - B 3 a * A 1 b) + (A 4 a * B 0 b - B 4 a * A 0 b)
+
+private theorem antiDiag5_mul (M : Matrix (Fin 5) (Fin 5) ℤ) :
+    antiDiag5 * M = Matrix.of ![M 4, M 3, M 2, M 1, M 0] := by
+  ext i j
+  fin_cases i <;> simp [antiDiag5, Matrix.mul_apply, Fin.sum_univ_five]
+
+private theorem herm_expand (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) :
+    (((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * A - ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B) a b =
+      hermRe A B a b := by
+  simp only [Matrix.mul_zero, sub_zero, zero_add, Matrix.mul_assoc, antiDiag5_mul]
+  simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_five, Matrix.transpose_apply, Matrix.neg_apply,
+    Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
+  unfold hermRe
+  ring
+
+private theorem himg_expand (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) :
+    (((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * B + ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * A -
+      ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B) a b = hermIm A B a b := by
+  simp only [Matrix.mul_zero, sub_zero, zero_add, Matrix.mul_assoc, antiDiag5_mul]
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_five, Matrix.transpose_apply,
+    Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
+  unfold hermIm
+  ring
+
+/-- The entries of `gᴴ J g = J` for `g = A + Bω` in `Γ`, as whole-number identities. -/
+private theorem uni_ids {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) {A B : Matrix (Fin 5) (Fin 5) ℤ}
+    (hAB : g.val = eisMat ω A B) (a b : Fin 5) : hermRe A B a b = antiDiag5 a b ∧ hermIm A B a b = 0 := by
+  have hu := ((mem_eisSU hω hstar g).1 hg).2.1
+  rw [hAB, eisMat_conjTranspose hω hstar, eisMat_mul hω, eisMat_mul hω] at hu
+  obtain ⟨h1, h2⟩ := eisMat_inj hind hu
+  exact ⟨(herm_expand A B a b).symm.trans (congrFun (congrFun h1 a) b),
+    (himg_expand A B a b).symm.trans (congrFun (congrFun h2 a) b)⟩
+
+private theorem shear_mul_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (p : ShearData)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) :
+    (shearE hω p * g).val =
+      eisMat ω (p.intPart * A - p.omegaPart * B) (p.intPart * B + p.omegaPart * A - p.omegaPart * B) := by
+  rw [Units.val_mul, hAB]
+  show eisMat ω p.intPart p.omegaPart * eisMat ω A B = _
+  exact eisMat_mul hω
+/-- Column `c` of `S(p)(A + Bω)`, whole-number part: rows `1, 2, 3` gain `xᵢ` times row `4`. -/
+private theorem shear_colA (p : ShearData) (A B : Matrix (Fin 5) (Fin 5) ℤ) (c : Fin 5) :
+    (p.intPart * A - p.omegaPart * B) 4 c =
+      A 4 c ∧
+      (p.intPart * A - p.omegaPart * B) 1 c =
+        A 1 c + p.a₁ * A 4 c - p.b₁ * B 4 c ∧
+      (p.intPart * A - p.omegaPart * B) 2 c =
+        A 2 c + p.a₂ * A 4 c - p.b₂ * B 4 c ∧
+      (p.intPart * A - p.omegaPart * B) 3 c =
+        A 3 c + p.a₃ * A 4 c - p.b₃ * B 4 c ∧
+      (p.intPart * A - p.omegaPart * B) 0 c =
+        A 0 c + (p.b₃ - p.a₃) * A 1 c + (p.b₂ - p.a₂) * A 2 c + (p.b₁ - p.a₁) * A 3 c -
+          p.c * A 4 c - (p.b₃ * B 1 c + p.b₂ * B 2 c + p.b₁ * B 3 c - p.d * B 4 c) := by
+  simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · show 0 * A 0 c + 0 * A 1 c + 0 * A 2 c + 0 * A 3 c + 1 * A 4 c - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c +
+      0 * B 4 c) = _
+    ring
+  · show 0 * A 0 c + 1 * A 1 c + 0 * A 2 c + 0 * A 3 c + p.a₁ * A 4 c - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c +
+      0 * B 3 c + p.b₁ * B 4 c) = _
+    ring
+  · show 0 * A 0 c + 0 * A 1 c + 1 * A 2 c + 0 * A 3 c + p.a₂ * A 4 c - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c +
+      0 * B 3 c + p.b₂ * B 4 c) = _
+    ring
+  · show 0 * A 0 c + 0 * A 1 c + 0 * A 2 c + 1 * A 3 c + p.a₃ * A 4 c - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c +
+      0 * B 3 c + p.b₃ * B 4 c) = _
+    ring
+  · show 1 * A 0 c + (p.b₃ - p.a₃) * A 1 c + (p.b₂ - p.a₂) * A 2 c + (p.b₁ - p.a₁) * A 3 c + (-p.c) * A 4 c -
+      (0 * B 0 c + p.b₃ * B 1 c + p.b₂ * B 2 c + p.b₁ * B 3 c + (-p.d) * B 4 c) = _
+    ring
+
+/-- Column `c` of `S(p)(A + Bω)`, `ω`-part. -/
+private theorem shear_colB (p : ShearData) (A B : Matrix (Fin 5) (Fin 5) ℤ) (c : Fin 5) :
+    (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 4 c =
+      B 4 c ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 1 c =
+        B 1 c + p.a₁ * B 4 c + p.b₁ * A 4 c - p.b₁ * B 4 c ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 2 c =
+        B 2 c + p.a₂ * B 4 c + p.b₂ * A 4 c - p.b₂ * B 4 c ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 3 c =
+        B 3 c + p.a₃ * B 4 c + p.b₃ * A 4 c - p.b₃ * B 4 c ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 0 c =
+        B 0 c + (p.b₃ - p.a₃) * B 1 c + (p.b₂ - p.a₂) * B 2 c + (p.b₁ - p.a₁) * B 3 c -
+          p.c * B 4 c + (p.b₃ * A 1 c + p.b₂ * A 2 c + p.b₁ * A 3 c - p.d * A 4 c) -
+          (p.b₃ * B 1 c + p.b₂ * B 2 c + p.b₁ * B 3 c - p.d * B 4 c) := by
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · show 0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c + 1 * B 4 c + (0 * A 0 c + 0 * A 1 c + 0 * A 2 c + 0 * A 3 c +
+      0 * A 4 c) - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c + 0 * B 4 c) = _
+    ring
+  · show 0 * B 0 c + 1 * B 1 c + 0 * B 2 c + 0 * B 3 c + p.a₁ * B 4 c + (0 * A 0 c + 0 * A 1 c + 0 * A 2 c +
+      0 * A 3 c + p.b₁ * A 4 c) - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c + p.b₁ * B 4 c) = _
+    ring
+  · show 0 * B 0 c + 0 * B 1 c + 1 * B 2 c + 0 * B 3 c + p.a₂ * B 4 c + (0 * A 0 c + 0 * A 1 c + 0 * A 2 c +
+      0 * A 3 c + p.b₂ * A 4 c) - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c + p.b₂ * B 4 c) = _
+    ring
+  · show 0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 1 * B 3 c + p.a₃ * B 4 c + (0 * A 0 c + 0 * A 1 c + 0 * A 2 c +
+      0 * A 3 c + p.b₃ * A 4 c) - (0 * B 0 c + 0 * B 1 c + 0 * B 2 c + 0 * B 3 c + p.b₃ * B 4 c) = _
+    ring
+  · show 1 * B 0 c + (p.b₃ - p.a₃) * B 1 c + (p.b₂ - p.a₂) * B 2 c + (p.b₁ - p.a₁) * B 3 c + (-p.c) * B 4 c +
+      (0 * A 0 c + p.b₃ * A 1 c + p.b₂ * A 2 c + p.b₁ * A 3 c + (-p.d) * A 4 c) - (0 * B 0 c + p.b₃ * B 1 c +
+      p.b₂ * B 2 c + p.b₁ * B 3 c + (-p.d) * B 4 c) = _
+    ring
+
+/-- The nearest whole number to `α / N`, halves rounded up. -/
+private def rnd (α N : ℤ) : ℤ := (2 * α + N) / (2 * N)
+
+private theorem rnd_spec (α N : ℤ) (hN : 0 < N) :
+    -N ≤ 2 * (α - rnd α N * N) ∧ 2 * (α - rnd α N * N) < N := by
+  unfold rnd
+  have h1 := Int.mul_ediv_add_emod (2 * α + N) (2 * N)
+  have h2 := Int.emod_nonneg (2 * α + N) (show (2 * N : ℤ) ≠ 0 by omega)
+  have h3 := Int.emod_lt_of_pos (2 * α + N) (show (0 : ℤ) < 2 * N by omega)
+  constructor <;> linarith
+
+private theorem rnd_zero (N : ℤ) (hN : 0 < N) : rnd 0 N = 0 := by
+  unfold rnd
+  exact Int.ediv_eq_zero_of_lt (by omega) (by omega)
+
+private theorem theta_spec (β N : ℤ) (hN : 0 < N) :
+    -N ≤ β - 2 * N * ((β + N) / (2 * N)) ∧ β - 2 * N * ((β + N) / (2 * N)) < N := by
+  have h1 := Int.mul_ediv_add_emod (β + N) (2 * N)
+  have h2 := Int.emod_nonneg (β + N) (show (2 * N : ℤ) ≠ 0 by omega)
+  have h3 := Int.emod_lt_of_pos (β + N) (show (0 : ℤ) < 2 * N by omega)
+  constructor <;> linarith
+
+/-- In the box `|s|, |t| ≤ N/2` the norm of `s + tω` is at most `3N²/4`. -/
+private theorem quad_bound {s t N : ℤ} (hs : -N ≤ 2 * s ∧ 2 * s < N) (ht : -N ≤ 2 * t ∧ 2 * t < N) :
+    4 * eisN s t ≤ 3 * (N * N) := by
+  obtain ⟨hs1, hs2⟩ := hs
+  obtain ⟨ht1, ht2⟩ := ht
+  unfold eisN
+  have a1 : 0 ≤ (N - 2 * s) * (N + 2 * s) := mul_nonneg (by linarith) (by linarith)
+  have a2 : 0 ≤ (N - 2 * t) * (N + 2 * t) := mul_nonneg (by linarith) (by linarith)
+  have a3 : 0 ≤ (N + 2 * s) * (N + 2 * t) := mul_nonneg (by linarith) (by linarith)
+  have a4 : 0 ≤ (N - 2 * s) * (N - 2 * t) := mul_nonneg (by linarith) (by linarith)
+  linarith
+
+private theorem row_bound {x y s t N : ℤ} (hN : 0 < N) (key : eisN x y * N = eisN s t)
+    (hq : 4 * eisN s t ≤ 3 * (N * N)) : 4 * eisN x y ≤ 3 * N := by
+  have h : 4 * eisN x y * N ≤ 3 * N * N := by linarith
+  exact le_of_mul_le_mul_right h hN
+
+/-- **Division with remainder in `ℤ[ω]`.** For a pivot `z = P₁ + P₂ω ≠ 0` and any `v = x + yω` there is `q = u + vω`
+with `N(v − qz) ≤ 3N(z)/4`, and `q = 0` when `v = 0`. -/
+private theorem round_exists (x y P1 P2 : ℤ) (hN : 0 < eisN P1 P2) :
+    ∃ u v : ℤ, 4 * eisN (x + -u * P1 - -v * P2) (y + -u * P2 + -v * P1 - -v * P2) ≤ 3 * eisN P1 P2 ∧
+      (x = 0 ∧ y = 0 → u = 0 ∧ v = 0) := by
+  refine ⟨rnd ((P1 - P2) * x + P2 * y) (eisN P1 P2), rnd (P1 * y - P2 * x) (eisN P1 P2), ?_, ?_⟩
+  · obtain ⟨s1, s2⟩ := rnd_spec ((P1 - P2) * x + P2 * y) (eisN P1 P2) hN
+    obtain ⟨t1, t2⟩ := rnd_spec (P1 * y - P2 * x) (eisN P1 P2) hN
+    refine row_bound hN ?_ (quad_bound ⟨s1, s2⟩ ⟨t1, t2⟩)
+    unfold eisN
+    ring
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨?_, ?_⟩
+    · rw [mul_zero, mul_zero, add_zero]
+      exact rnd_zero _ hN
+    · rw [mul_zero, mul_zero, sub_zero]
+      exact rnd_zero _ hN
+
+/-- The shear with the given `x` and `c = 0`. -/
+private def shearOf (a₁ b₁ a₂ b₂ a₃ b₃ : ℤ) : ShearData :=
+  ⟨a₁, b₁, a₂, b₂, a₃, b₃, 0, -(a₂ ^ 2 - a₂ * b₂ + b₂ ^ 2 + 2 * a₁ * a₃ - a₁ * b₃ - a₃ * b₁ + 2 * b₁ * b₃), by ring⟩
+
+/-- **Rounding against the pivot.** A shear leaves row `4` of column `c` alone and makes rows `1, 2, 3` of it at most
+`3/4` of the pivot's norm; it has no `e₂` or `f₂` part where rows `1` and `3` vanish. -/
+private theorem round_step {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) (c : Fin 5)
+    (hz : 0 < eisN (A 4 c) (B 4 c)) :
+    ∃ p : ShearData, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (shearE hω p * g).val = eisMat ω A' B' ∧
+      A' 4 c = A 4 c ∧ B' 4 c = B 4 c ∧ 4 * eisN (A' 1 c) (B' 1 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
+      4 * eisN (A' 2 c) (B' 2 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
+      4 * eisN (A' 3 c) (B' 3 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
+      (A 1 c = 0 ∧ B 1 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0) ∧ (A 3 c = 0 ∧ B 3 c = 0 → p.a₃ = 0 ∧ p.b₃ = 0) := by
+  obtain ⟨u1, v1, hu1, hz1⟩ := round_exists (A 1 c) (B 1 c) (A 4 c) (B 4 c) hz
+  obtain ⟨u2, v2, hu2, -⟩ := round_exists (A 2 c) (B 2 c) (A 4 c) (B 4 c) hz
+  obtain ⟨u3, v3, hu3, hz3⟩ := round_exists (A 3 c) (B 3 c) (A 4 c) (B 4 c) hz
+  have hcA := shear_colA (shearOf (-u1) (-v1) (-u2) (-v2) (-u3) (-v3)) A B c
+  have hcB := shear_colB (shearOf (-u1) (-v1) (-u2) (-v2) (-u3) (-v3)) A B c
+  refine ⟨shearOf (-u1) (-v1) (-u2) (-v2) (-u3) (-v3), _, _, shear_mul_val hω _ hAB, hcA.1, hcB.1, ?_, ?_, ?_,
+    fun h => ?_, fun h => ?_⟩
+  · rw [hcA.2.1, hcB.2.1]
+    exact hu1
+  · rw [hcA.2.2.1, hcB.2.2.1]
+    exact hu2
+  · rw [hcA.2.2.2.1, hcB.2.2.2.1]
+    exact hu3
+  · obtain ⟨e1, e2⟩ := hz1 h
+    exact ⟨show -u1 = 0 by rw [e1, neg_zero], show -v1 = 0 by rw [e2, neg_zero]⟩
+  · obtain ⟨e1, e2⟩ := hz3 h
+    exact ⟨show -u3 = 0 by rw [e1, neg_zero], show -v3 = 0 by rw [e2, neg_zero]⟩
+
+/-- **The `θ`-shear.** A shear with `x = 0` moves the `ω`-part `β` of `v₀ z̄` into `[−N(z), N(z))` and leaves rows
+`1` to `4` of column `c` alone. -/
+private theorem theta_step {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) (c : Fin 5)
+    (hz : 0 < eisN (A 4 c) (B 4 c)) :
+    ∃ m : ℤ, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (shearE hω (thetaData m) * g).val = eisMat ω A' B' ∧
+      A' 1 c = A 1 c ∧ B' 1 c = B 1 c ∧ A' 2 c = A 2 c ∧ B' 2 c = B 2 c ∧ A' 3 c = A 3 c ∧ B' 3 c = B 3 c ∧
+      A' 4 c = A 4 c ∧ B' 4 c = B 4 c ∧ -eisN (A 4 c) (B 4 c) ≤ B' 0 c * A 4 c - A' 0 c * B 4 c ∧
+      B' 0 c * A 4 c - A' 0 c * B 4 c < eisN (A 4 c) (B 4 c) := by
+  obtain ⟨m, hm⟩ : ∃ m : ℤ,
+      m = (B 0 c * A 4 c - A 0 c * B 4 c + eisN (A 4 c) (B 4 c)) / (2 * eisN (A 4 c) (B 4 c)) := ⟨_, rfl⟩
+  obtain ⟨t1, t2⟩ := theta_spec (B 0 c * A 4 c - A 0 c * B 4 c) (eisN (A 4 c) (B 4 c)) hz
+  rw [← hm] at t1 t2
+  have hcA := shear_colA (thetaData m) A B c
+  have hcB := shear_colB (thetaData m) A B c
+  have e : ((thetaData m).intPart * B + (thetaData m).omegaPart * A - (thetaData m).omegaPart * B) 0 c * A 4 c -
+      ((thetaData m).intPart * A - (thetaData m).omegaPart * B) 0 c * B 4 c =
+      B 0 c * A 4 c - A 0 c * B 4 c - 2 * eisN (A 4 c) (B 4 c) * m := by
+    rw [hcA.2.2.2.2, hcB.2.2.2.2]
+    simp only [thetaData]
+    unfold eisN
+    ring
+  refine ⟨m, _, _, shear_mul_val hω _ hAB, ?_, ?_, ?_, ?_, ?_, ?_, hcA.1, hcB.1, by rw [e]; linarith,
+    by rw [e]; linarith⟩
+  · rw [hcA.2.1]
+    simp only [thetaData]
+    ring
+  · rw [hcB.2.1]
+    simp only [thetaData]
+    ring
+  · rw [hcA.2.2.1]
+    simp only [thetaData]
+    ring
+  · rw [hcB.2.2.1]
+    simp only [thetaData]
+    ring
+  · rw [hcA.2.2.2.1]
+    simp only [thetaData]
+    ring
+  · rw [hcB.2.2.2.1]
+    simp only [thetaData]
+    ring
+
+/-- **The cases after one pivot step.** If rows `1, 2, 3` of an isotropic column are at most `3/4` of the pivot's
+norm and the `ω`-part of `v₀ z̄` lies in `[−N(z), N(z))`, then rows `0` to `3` vanish, or one of rows `0, 1, 3` is a
+nonzero entry of smaller norm than the pivot. -/
+private theorem pivot_cases (A B : Matrix (Fin 5) (Fin 5) ℤ) (c : Fin 5) (hN : 0 < eisN (A 4 c) (B 4 c))
+    (h1 : 4 * eisN (A 1 c) (B 1 c) ≤ 3 * eisN (A 4 c) (B 4 c))
+    (h2 : 4 * eisN (A 2 c) (B 2 c) ≤ 3 * eisN (A 4 c) (B 4 c))
+    (h3 : 4 * eisN (A 3 c) (B 3 c) ≤ 3 * eisN (A 4 c) (B 4 c))
+    (hb1 : -eisN (A 4 c) (B 4 c) ≤ B 0 c * A 4 c - A 0 c * B 4 c)
+    (hb2 : B 0 c * A 4 c - A 0 c * B 4 c < eisN (A 4 c) (B 4 c)) (hiso : hermRe A B c c = 0) :
+    (∀ i : Fin 5, i ≠ 4 → A i c = 0 ∧ B i c = 0) ∨ ∃ k : Fin 5, (k = 0 ∨ k = 1 ∨ k = 3) ∧
+      ¬(A k c = 0 ∧ B k c = 0) ∧ eisN (A k c) (B k c) < eisN (A 4 c) (B 4 c) := by
+  unfold hermRe at hiso
+  by_cases hv1 : A 1 c = 0 ∧ B 1 c = 0
+  · by_cases hv3 : A 3 c = 0 ∧ B 3 c = 0
+    · rw [hv1.1, hv1.2, hv3.1, hv3.2] at hiso
+      by_cases hv0 : A 0 c = 0 ∧ B 0 c = 0
+      · rw [hv0.1, hv0.2] at hiso
+        have hz2 : eisN (A 2 c) (B 2 c) = 0 := by
+          unfold eisN
+          linarith
+        have hv2 := eisN_eq_zero hz2
+        left
+        intro i hi
+        fin_cases i
+        exacts [hv0, hv1, hv2, hv3, (hi rfl).elim]
+      · right
+        refine ⟨0, Or.inl rfl, hv0, ?_⟩
+        have key : 4 * (eisN (A 0 c) (B 0 c) * eisN (A 4 c) (B 4 c)) = eisN (A 2 c) (B 2 c) * eisN (A 2 c) (B 2 c) +
+            3 * ((B 0 c * A 4 c - A 0 c * B 4 c) * (B 0 c * A 4 c - A 0 c * B 4 c)) := by
+          simp only [eisN]
+          linear_combination (2 * (A 0 c * A 4 c - A 0 c * B 4 c + B 0 c * B 4 c) - (B 0 c * A 4 c - A 0 c * B 4 c) -
+            (A 2 c * A 2 c - A 2 c * B 2 c + B 2 c * B 2 c)) * hiso
+        have hE := eisN_nonneg (A 2 c) (B 2 c)
+        have hE2 := mul_self_le_mul_self (by linarith : (0 : ℤ) ≤ 4 * eisN (A 2 c) (B 2 c)) h2
+        have hB2 : 0 ≤ (eisN (A 4 c) (B 4 c) - (B 0 c * A 4 c - A 0 c * B 4 c)) *
+            (eisN (A 4 c) (B 4 c) + (B 0 c * A 4 c - A 0 c * B 4 c)) :=
+          mul_nonneg (by linarith) (by linarith)
+        have h64 : 64 * eisN (A 0 c) (B 0 c) * eisN (A 4 c) (B 4 c) ≤
+            57 * eisN (A 4 c) (B 4 c) * eisN (A 4 c) (B 4 c) := by
+          linarith
+        have h64' : 64 * eisN (A 0 c) (B 0 c) ≤ 57 * eisN (A 4 c) (B 4 c) := le_of_mul_le_mul_right h64 hN
+        linarith
+    · right
+      exact ⟨3, Or.inr (Or.inr rfl), hv3, by linarith⟩
+  · right
+    exact ⟨1, Or.inr (Or.inl rfl), hv1, by linarith⟩
+
+/-- **One pivot step.** For `g` in `Γ` with an isotropic column `c` whose row `4` is `z ≠ 0`, a shear `S(p)` keeps
+`z` and either clears rows `0` to `3` of column `c` or leaves a nonzero entry of norm below `N(z)` in row `0, 1` or
+`3`. The shear has no `e₂` or `f₂` part when rows `1` and `3` of column `c` vanish. -/
+private theorem pivot_step {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) {A B : Matrix (Fin 5) (Fin 5) ℤ}
+    (hAB : g.val = eisMat ω A B) (c : Fin 5) (hc : antiDiag5 c c = 0) (hz : 0 < eisN (A 4 c) (B 4 c)) :
+    ∃ p : ShearData, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (shearE hω p * g).val = eisMat ω A' B' ∧
+      A' 4 c = A 4 c ∧ B' 4 c = B 4 c ∧
+      ((∀ i : Fin 5, i ≠ 4 → A' i c = 0 ∧ B' i c = 0) ∨ ∃ k : Fin 5, (k = 0 ∨ k = 1 ∨ k = 3) ∧
+        ¬(A' k c = 0 ∧ B' k c = 0) ∧ eisN (A' k c) (B' k c) < eisN (A 4 c) (B 4 c)) ∧
+      (A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0 ∧ p.a₃ = 0 ∧ p.b₃ = 0) := by
+  obtain ⟨p1, A1, B1, h1, h14a, h14b, hb1, hb2, hb3, ht1, ht3⟩ := round_step hω hAB c hz
+  have hz1 : 0 < eisN (A1 4 c) (B1 4 c) := by
+    rw [h14a, h14b]
+    exact hz
+  obtain ⟨m, A2, B2, h2, e1a, e1b, e2a, e2b, e3a, e3b, e4a, e4b, hβ1, hβ2⟩ := theta_step hω h1 c hz1
+  have hmem : shearE hω (thetaData m) * (shearE hω p1 * g) ∈ eisSU hω hstar :=
+    (eisSU hω hstar).mul_mem (mem_shearE hω hstar _) ((eisSU hω hstar).mul_mem (mem_shearE hω hstar _) hg)
+  have hiso := (uni_ids hω hstar hind hmem h2 c c).1
+  rw [hc] at hiso
+  have hz2 : 0 < eisN (A2 4 c) (B2 4 c) := by
+    rw [e4a, e4b]
+    exact hz1
+  have hcase := pivot_cases A2 B2 c hz2 (by rw [e1a, e1b, e4a, e4b, h14a, h14b]; exact hb1)
+    (by rw [e2a, e2b, e4a, e4b, h14a, h14b]; exact hb2) (by rw [e3a, e3b, e4a, e4b, h14a, h14b]; exact hb3)
+    (by rw [e4a, e4b]; exact hβ1) (by rw [e4a, e4b]; exact hβ2) hiso
+  rw [e4a, e4b, h14a, h14b] at hcase
+  refine ⟨(thetaData m).mul p1, A2, B2, ?_, e4a.trans h14a, e4b.trans h14b, hcase, ?_⟩
+  · rw [← shearE_mul, mul_assoc]
+    exact h2
+  · rintro ⟨ha1, hb1', ha3, hb3'⟩
+    obtain ⟨u1, u2⟩ := ht1 ⟨ha1, hb1'⟩
+    obtain ⟨u3, u4⟩ := ht3 ⟨ha3, hb3'⟩
+    exact ⟨show 0 + p1.a₁ = 0 by omega, show 0 + p1.b₁ = 0 by omega, show 0 + p1.a₃ = 0 by omega,
+      show 0 + p1.b₃ = 0 by omega⟩
+
+end NoShuffleGen
+
 end SMAnchor
