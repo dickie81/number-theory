@@ -505,8 +505,9 @@ The module proves:
   anomaly cancellation explains why the fields come in complete families and says nothing about how many: none of
   these anomalies, nor Witten's, limits `N` (for identical families, `SMAnchor.anomaly_families`). The statement is
   elementary and the argument textbook.
-- **A sign change and an element of order three give every shear along one light ray**
-  (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`): take the Hermitian form
+- **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
+  two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
+  Hermitian form
   `h(v, w) = Σ v_i w̄_{4−i}` on `ℤ[ω]⁵` in the basis `e₁, e₂, u, f₂, f₁`, which is `H ⊕ H ⊕ ⟨1⟩`, of signature
   `(3, 2)`, and let `Γ` (`SMAnchor.eisSU`) be the matrices `A + Bω` with whole-number `A` and `B` that preserve it and
   have determinant one. Over `ℤ[ω]` the form is diagonal: in the basis `−ωe₁ + f₁`, `−ωe₂ + f₂`, `u`, `−ω²e₁ − f₁`,
@@ -516,9 +517,13 @@ The module proves:
   (`SMAnchor.noShuffle_mem`). Such a shear fixes `e₁`, sends each `v` among `e₂, u, f₂` to `v − h(v, x)e₁` and sends
   `f₁` to `f₁ + x − ze₁`, for `x` in the span of `e₂, u, f₂` and `z + z̄ = h(x, x)`. A subgroup of `GL₅` normalised by
   `Γ` that contains `s₁` or `s₂`, and `t₁` or `t₂`, contains every shear along `e₁`; so a homomorphism from `Γ` that
-  kills `s₁` or `s₂`, and `t₁` or `t₂`, kills every shear along `e₁`. Nothing here bounds the image of such a
-  homomorphism: that would need the shears along the other isotropic vectors, a proof that the shears generate `Γ`, and
-  an argument about what is left, and none of that is formalised. The statement is elementary.
+  kills `s₁` or `s₂`, and `t₁` or `t₂`, kills every shear along `e₁`. The shears along `e₁` generate `Γ` up to one sign
+  change: if `1` and `ω` are independent over `ℤ`, as in `ℂ`, a subgroup of `GL₅` normalised by `Γ` that contains every
+  shear along `e₁` contains `g` or `gδ` for each `g` in `Γ`, where `δ = diag(−1, 1, 1, 1, −1)` in the basis
+  `e₁, e₂, u, f₂, f₁` lies in `Γ` (`SMAnchor.mem_or_flip_of_shears`, `SMAnchor.mem_signFlip`). So a homomorphism `f`
+  from `Γ` that kills every shear along `e₁` takes only the values `1` and `f(δ)` (`SMAnchor.hom_eq_of_shears`), and
+  one that kills `s₁` or `s₂`, and `t₁` or `t₂`, has an image with at most two elements (`SMAnchor.hom_image_two`).
+  The statement is elementary.
 - **The Standard Model's fibre** (`SMAnchor.fibre_twin`): F-theory attaches a gauge theory to a space fibred in curves
   of genus one. Curves that are hypersurfaces in the toric surface of one of the sixteen reflexive polygons `F₁, …, F₁₆`
   give sixteen such constructions, linked by 22 toric Higgsings, steps to a smaller gauge group
@@ -1247,7 +1252,9 @@ No paper here uses these results; they are formalised for their own sake.
   determinant one with entries in `ℤ[ω]` that preserve the form; that step is not formalised. A shear is given by eight
   whole numbers (`SMAnchor.ShearData`): the parts of the three coordinates of `x` and of `z` along `1` and `ω`, with
   `z + z̄ = h(x, x)` written out. `SMAnchor.shear_mem_of_signs` asks only that `N` be normalised by `Γ`, inside all
-  invertible matrices over `F`.
+  invertible matrices over `F`. `SMAnchor.mem_or_flip_of_shears`, `SMAnchor.hom_eq_of_shears` and
+  `SMAnchor.hom_image_two` also ask that `a + bω = 0` for whole numbers `a` and `b` only when `a = b = 0`, which holds
+  in `ℂ`, and `SMAnchor.hom_image_two` states its bound as `f(g) = 1` or `f(g) = f(δ)` for every `g`.
 
 ## How it was done
 
@@ -1423,6 +1430,21 @@ No paper here uses these results; they are formalised for their own sake.
   `x = 0` are the powers of that last one. Every matrix identity is an identity between whole-number `5 × 5` matrices,
   checked by `decide +kernel`; the identities for products and inverses of general shears are `ring` identities
   entry by entry.
+- **Generation by shears.** Two elements of `Γ` lie in every subgroup `N` normalised by `Γ` that contains the shears
+  along `e₁`, since each is a product of shears and conjugates of shears by elements of `Γ`: `w`, with `e₁ ↦ ωf₁`,
+  `f₁ ↦ ωe₁` and `u ↦ −ωu`, and `v`, with `e₁ ↦ e₂ ↦ −e₁` and `f₁ ↦ f₂ ↦ −f₁`. Take a column of `g` in `Γ` that belongs
+  to an isotropic basis vector and has a nonzero entry `z` in row `4`. A shear keeps `z`, replaces the entries in rows
+  `1`, `2` and `3` by their remainders on division by `z` in `ℤ[ω]`, each of norm at most `3N(z)/4`, and moves the entry
+  in row `0` into a fixed window; since the column is isotropic, rows `0` to `3` then vanish, or one of rows `0`, `1`
+  and `3` holds a nonzero entry of norm below `N(z)`. Then `w` or `v` moves that entry to row `4`, up to a unit, and the
+  step repeats; the norm of the entry in row `4` falls each time, so the column ends with its only nonzero entry in row
+  `4`. Doing this for the column of `f₁` and its partner `e₁`, moving their entries to rows `3` and `1` with `v`, and
+  doing it again for the columns of `f₂` and `e₂` without touching rows `1` and `3`, leaves a matrix that one more `v`
+  makes diagonal, by `gᴴJg = J`. The diagonal entries `d₀, …, d₄` are units of `ℤ[ω]` with `d̄₄d₀ = d̄₃d₁ = 1`, found by
+  `interval_cases` from `a² − ab + b² = 1`. Multiplying on the right by `w² = diag(ω², 1, ω², 1, ω²)`,
+  `vw²v⁻¹ = diag(1, ω², ω², ω², 1)`, `v²δ = diag(1, −1, 1, −1, 1)` and `δ` makes `d₀ = d₁ = 1`, and then the matrix is
+  `1`; since `w` and `v` lie in `N`, `g` or `gδ` does. Every matrix identity is again checked by `decide +kernel` or
+  entry by entry by `ring`.
 
 ## What is not here
 
@@ -1434,6 +1456,6 @@ trace-anomaly coefficients; the lattice behind `SMAnchor.gauge_weight_support` a
 classes of the S-integer groups; the representation theory that reads subset sums as weights, the count of `SU(2)`
 doublets in a spinor family (`2^{m+n−3}`, even for `m + n ≥ 4`, so that Witten's anomaly cancels) and the bordism
 argument behind the cancellation of global anomalies of spinor families; the bordism groups behind the conditions modulo
-9, 16 and 24; for a homomorphism from `SMAnchor.eisSU` that kills `s₁` or `s₂` and `t₁` or `t₂`, the shears along the
-other isotropic vectors, a proof that shears generate the group and any bound on its image; the gauge couplings, masses
-and mixing angles, on which these results say nothing.
+9, 16 and 24; whether the sign change `δ` lies in the normal subgroup of `SMAnchor.eisSU` generated by the shears along
+`e₁`, which would make a homomorphism that kills them trivial; the gauge couplings, masses and mixing angles, on which
+these results say nothing.

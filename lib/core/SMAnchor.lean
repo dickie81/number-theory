@@ -10509,8 +10509,10 @@ shear along `e₁` (`shear_ker_of_signs`). The proof takes commutators with expl
 shears with `x` one of `e₂, ωe₂, u, ωu, f₂, ωf₂` and the shear with `x = 0` and `z = 1 + 2ω`, which generate all shears
 along `e₁`. Every matrix identity used is an identity between whole-number matrices, checked by the kernel.
 
-Nothing here bounds the image of such a homomorphism: that would need the shears along the other isotropic vectors, a
-proof that shears generate `Γ`, and an argument about what is left, and none of that is formalised. -/
+The sections on generation by shears below show, when `1` and `ω` are independent over `ℤ` (as in `ℂ`), that the
+shears along `e₁` generate `Γ` up to the sign change `δ = diag(−1, 1, 1, 1, −1)`: a subgroup of `GL₅(F)` normalised by
+`Γ` that contains them contains `g` or `gδ` for each `g ∈ Γ` (`mem_or_flip_of_shears`). So such a homomorphism takes at
+most two values, `1` and `f(δ)` (`hom_image_two`). -/
 
 section NoShuffle
 
