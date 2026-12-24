@@ -12011,6 +12011,1157 @@ private theorem pivot_step {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
     exact ⟨show 0 + p1.a₁ = 0 by omega, show 0 + p1.b₁ = 0 by omega, show 0 + p1.a₃ = 0 by omega,
       show 0 + p1.b₃ = 0 by omega, e1a.trans w1, e1b.trans w2, e3a.trans w3, e3b.trans w4⟩
 
+/-! ### Generation by shears: moving entries, clearing columns, and the diagonal -/
+
+/-- Column `c` of `A + Bω` is zero outside row `r`. -/
+private def ColAt (A B : Matrix (Fin 5) (Fin 5) ℤ) (c r : Fin 5) : Prop :=
+  ∀ i : Fin 5, i ≠ r → A i c = 0 ∧ B i c = 0
+
+/-- `A' + B'ω` has the rows `1` and `3` of `A + Bω`. -/
+private def Same13 (A B A' B' : Matrix (Fin 5) (Fin 5) ℤ) : Prop :=
+  ∀ j : Fin 5, A' 1 j = A 1 j ∧ B' 1 j = B 1 j ∧ A' 3 j = A 3 j ∧ B' 3 j = B 3 j
+
+private theorem same13_trans {A B A' B' A'' B'' : Matrix (Fin 5) (Fin 5) ℤ} (h : Same13 A B A' B')
+    (h' : Same13 A' B' A'' B'') : Same13 A B A'' B'' := fun j =>
+  ⟨(h' j).1.trans (h j).1, (h' j).2.1.trans (h j).2.1, (h' j).2.2.1.trans (h j).2.2.1,
+    (h' j).2.2.2.trans (h j).2.2.2⟩
+
+/-- The whole-number part of the element `w`: `e₁ ↦ ωf₁`, `u ↦ −ωu`, `f₁ ↦ ωe₁`, fixing `e₂` and `f₂`. -/
+private def nwA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 0]
+
+/-- The `ω`-part of `w`. -/
+private def nwB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 1; 0, 0, 0, 0, 0; 0, 0, -1, 0, 0; 0, 0, 0, 0, 0; 1, 0, 0, 0, 0]
+
+/-- The whole-number part of `w⁻¹`. -/
+private def nwiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, -1; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; -1, 0, 0, 0, 0]
+
+/-- The `ω`-part of `w⁻¹`. -/
+private def nwiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, -1; 0, 0, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 0, 0; -1, 0, 0, 0, 0]
+
+/-- The element `v`: `e₁ ↦ e₂ ↦ −e₁` and `f₁ ↦ f₂ ↦ −f₁`, fixing `u`. -/
+private def nvA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, -1, 0, 0, 0; 1, 0, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 0, 1; 0, 0, 0, -1, 0]
+
+/-- The inverse of `v`. -/
+private def nviA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 1, 0, 0, 0; -1, 0, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 0, -1; 0, 0, 0, 1, 0]
+
+/-- The permutation matrix that swaps `e₁ ↔ e₂` and `f₁ ↔ f₂`. -/
+private def frP : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 1, 0, 0, 0; 1, 0, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 0, 1; 0, 0, 0, 1, 0]
+
+/-! Frames for the determinants of `antiDiag5` and `frP`: each is `X T Y` with `X Y = 1` and `T` upper triangular. -/
+
+private def frJX : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 1, 0, 1, 0; 1, 0, 0, 0, 1]
+
+private def frJT : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 1; 0, 1, 0, 1, 0; 0, 0, 1, 0, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, -1]
+
+private def frJY : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, -1, 0, 1, 0; -1, 0, 0, 0, 1]
+
+private def frPX : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 1, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 1, 1]
+
+private def frPT : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 1, 0, 0, 0; 0, -1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 1; 0, 0, 0, 0, -1]
+
+private def frPY : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; -1, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, -1, 1]
+
+/-- The whole-number part of `J S J` for the shear `S` of `nsG1`. -/
+private def nT1A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, -1, 0, 1]
+
+/-- The `ω`-part of `J S J` for the shear `S` of `nsG1`. -/
+private def nT1B : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; -1, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, -1, 0, 0]
+
+/-- `P S P` for the permutation `P = frP` and the shear `S` of `nsG3`, a whole-number matrix. -/
+private def nT2A : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 1, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, -1, 1]
+
+private def nsG1 : ShearData := ⟨0, 0, 0, -1, 0, 0, 0, -1, by norm_num⟩
+
+private def nsG2 : ShearData := ⟨0, 0, -1, -1, 0, 0, 0, -1, by norm_num⟩
+
+private def nsG3 : ShearData := ⟨0, 0, 0, 0, -1, 0, 0, 0, by norm_num⟩
+
+/-- `J` as a unit: it swaps `e₁ ↔ f₁` and `e₂ ↔ f₂`. -/
+private def genJ {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω antiDiag5 0 antiDiag5 0 ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- `frP` as a unit. -/
+private def genP {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω frP 0 frP 0 ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The element `w` as a unit. -/
+private def genW {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nwA nwB nwiA nwiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- The element `v` as a unit. -/
+private def genV {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nvA 0 nviA 0 ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- **The sign change `δ`**, `diag(−1, 1, 1, 1, −1)` in the basis `e₁, e₂, u, f₂, f₁`: it negates `e₁` and `f₁`. -/
+def signFlip {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0
+    ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+private theorem signFlip_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (signFlip hω).val = eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 :=
+  rfl
+
+/-- A matrix `X T Y` with `X Y = 1` has the determinant of `T`. -/
+private theorem det_frame {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {M X T Y : Matrix (Fin 5) (Fin 5) ℤ} (hXY : X * Y - 0 * 0 = 1 ∧ X * 0 + 0 * Y - 0 * 0 = 0)
+    (h1 : M = (X * T - 0 * 0) * Y - (X * 0 + 0 * T - 0 * 0) * 0)
+    (h2 : (0 : Matrix (Fin 5) (Fin 5) ℤ) = (X * T - 0 * 0) * 0 + (X * 0 + 0 * T - 0 * 0) * Y -
+      (X * 0 + 0 * T - 0 * 0) * 0) :
+    (eisMat ω M 0).det = (eisMat ω T 0).det := by
+  have e : eisMat ω M 0 = eisMat ω X 0 * eisMat ω T 0 * eisMat ω Y 0 := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr h1 h2
+  rw [e]
+  refine det_conj _ _ _ ?_
+  rw [eisMat_mul hω]
+  exact eisMat_eq_one hXY.1 hXY.2
+
+private theorem mem_genJ {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : genJ hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (show (genJ hω).val = eisMat ω antiDiag5 0 from rfl) (by decide +kernel)
+    (by decide +kernel) ?_
+  rw [det_frame hω (M := antiDiag5) (X := frJX) (T := frJT) (Y := frJY) ⟨by decide +kernel, by decide +kernel⟩
+      (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω frJT 0 1 0 1 0 1 0 (-1) 0 (-1) 0 (by decide +kernel) upper_zero (by decide +kernel)]
+  norm_num
+
+private theorem mem_genP {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : genP hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (show (genP hω).val = eisMat ω frP 0 from rfl) (by decide +kernel)
+    (by decide +kernel) ?_
+  rw [det_frame hω (M := frP) (X := frPX) (T := frPT) (Y := frPY) ⟨by decide +kernel, by decide +kernel⟩
+      (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω frPT 0 1 0 (-1) 0 1 0 1 0 (-1) 0 (by decide +kernel) upper_zero (by decide +kernel)]
+  norm_num
+
+/-- **The sign change `δ` lies in `Γ`.** -/
+theorem mem_signFlip {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : signFlip hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (signFlip_val hω) (by decide +kernel) (by decide +kernel) ?_
+  rw [det_eisMat_upper ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 (-1) 0 1 0 1 0 1 0 (-1) 0 (upper_diag _) upper_zero
+    (by decide +kernel)]
+  norm_num
+
+/-- `w = S(nsU0) · J S(nsG1) J⁻¹ · S(nsG2)`. -/
+private theorem genW_word {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    genW hω = shearE hω nsU0 * (genJ hω * shearE hω nsG1 * (genJ hω)⁻¹) * shearE hω nsG2 := by
+  have e1 : eisMat ω antiDiag5 0 * eisMat ω nsG1.intPart nsG1.omegaPart * eisMat ω antiDiag5 0 =
+      eisMat ω nT1A nT1B := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  have e2 : eisMat ω nsU0.intPart nsU0.omegaPart * eisMat ω nT1A nT1B * eisMat ω nsG2.intPart nsG2.omegaPart =
+      eisMat ω nwA nwB := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  apply Units.ext
+  show eisMat ω nwA nwB = eisMat ω nsU0.intPart nsU0.omegaPart *
+    (eisMat ω antiDiag5 0 * eisMat ω nsG1.intPart nsG1.omegaPart * eisMat ω antiDiag5 0) *
+    eisMat ω nsG2.intPart nsG2.omegaPart
+  rw [e1, e2]
+
+/-- `v = S(nsF0) · P S(nsG3) P⁻¹ · S(nsF0)`. -/
+private theorem genV_word {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    genV hω = shearE hω nsF0 * (genP hω * shearE hω nsG3 * (genP hω)⁻¹) * shearE hω nsF0 := by
+  have e1 : eisMat ω frP 0 * eisMat ω nsG3.intPart nsG3.omegaPart * eisMat ω frP 0 = eisMat ω nT2A 0 := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  have e2 : eisMat ω nsF0.intPart nsF0.omegaPart * eisMat ω nT2A 0 * eisMat ω nsF0.intPart nsF0.omegaPart =
+      eisMat ω nvA 0 := by
+    rw [eisMat_mul hω, eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  apply Units.ext
+  show eisMat ω nvA 0 = eisMat ω nsF0.intPart nsF0.omegaPart *
+    (eisMat ω frP 0 * eisMat ω nsG3.intPart nsG3.omegaPart * eisMat ω frP 0) * eisMat ω nsF0.intPart nsF0.omegaPart
+  rw [e1, e2]
+
+private theorem genW_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {hstar : star ω = ω ^ 2} {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hM : ∀ n ∈ M, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ M) (hsh : ∀ p : ShearData, shearE hω p ∈ M) :
+    genW hω ∈ M := by
+  rw [genW_word hω]
+  exact M.mul_mem (M.mul_mem (hsh _) (hM _ (hsh _) _ (mem_genJ hω hstar))) (hsh _)
+
+private theorem genV_mem {F : Type*} [CommRing F] [StarRing F] {ω : F} {hω : ω ^ 2 + ω + 1 = 0}
+    {hstar : star ω = ω ^ 2} {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hM : ∀ n ∈ M, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ M) (hsh : ∀ p : ShearData, shearE hω p ∈ M) :
+    genV hω ∈ M := by
+  rw [genV_word hω]
+  exact M.mul_mem (M.mul_mem (hsh _) (hM _ (hsh _) _ (mem_genP hω hstar))) (hsh _)
+
+private theorem genW_mul_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) :
+    (genW hω * g).val = eisMat ω (nwA * A - nwB * B) (nwA * B + nwB * A - nwB * B) := by
+  rw [Units.val_mul, hAB]
+  show eisMat ω nwA nwB * eisMat ω A B = _
+  exact eisMat_mul hω
+
+private theorem genV_mul_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) :
+    (genV hω * g).val = eisMat ω (nvA * A) (nvA * B) := by
+  rw [Units.val_mul, hAB]
+  show eisMat ω nvA 0 * eisMat ω A B = _
+  rw [eisMat_mul hω]
+  simp only [Matrix.zero_mul, sub_zero, add_zero]
+
+/-- The rows of `w(A + Bω)`, whole-number part: `−B₄, A₁, B₂, A₃, −B₀`. -/
+private theorem genW_rowA (A B : Matrix (Fin 5) (Fin 5) ℤ) (j : Fin 5) :
+    (nwA * A - nwB * B) 0 j = -B 4 j ∧ (nwA * A - nwB * B) 1 j = A 1 j ∧
+      (nwA * A - nwB * B) 2 j = B 2 j ∧ (nwA * A - nwB * B) 3 j = A 3 j ∧
+      (nwA * A - nwB * B) 4 j = -B 0 j := by
+  simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · show 0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 1 * B 4 j) = _
+    ring
+  · show 0 * A 0 j + 1 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j -
+      (0 * B 0 j + 0 * B 1 j + -1 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 1 * A 3 j + 0 * A 4 j -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j -
+      (1 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+
+/-- The rows of `w(A + Bω)`, `ω`-part: `A₄ − B₄, B₁, B₂ − A₂, B₃, A₀ − B₀`. -/
+private theorem genW_rowB (A B : Matrix (Fin 5) (Fin 5) ℤ) (j : Fin 5) :
+    (nwA * B + nwB * A - nwB * B) 0 j = A 4 j - B 4 j ∧ (nwA * B + nwB * A - nwB * B) 1 j = B 1 j ∧
+      (nwA * B + nwB * A - nwB * B) 2 j = B 2 j - A 2 j ∧ (nwA * B + nwB * A - nwB * B) 3 j = B 3 j ∧
+      (nwA * B + nwB * A - nwB * B) 4 j = A 0 j - B 0 j := by
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_five]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · show 0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j +
+      (0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 1 * A 4 j) -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 1 * B 4 j) = _
+    ring
+  · show 0 * B 0 j + 1 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j +
+      (0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j) -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j +
+      (0 * A 0 j + 0 * A 1 j + -1 * A 2 j + 0 * A 3 j + 0 * A 4 j) -
+      (0 * B 0 j + 0 * B 1 j + -1 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 1 * B 3 j + 0 * B 4 j +
+      (0 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j) -
+      (0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+  · show 0 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j +
+      (1 * A 0 j + 0 * A 1 j + 0 * A 2 j + 0 * A 3 j + 0 * A 4 j) -
+      (1 * B 0 j + 0 * B 1 j + 0 * B 2 j + 0 * B 3 j + 0 * B 4 j) = _
+    ring
+
+/-- The rows of `v X`: `−X₁, X₀, X₂, X₄, −X₃`. -/
+private theorem genV_row (X : Matrix (Fin 5) (Fin 5) ℤ) (j : Fin 5) :
+    (nvA * X) 0 j = -X 1 j ∧ (nvA * X) 1 j = X 0 j ∧ (nvA * X) 2 j = X 2 j ∧ (nvA * X) 3 j = X 4 j ∧
+      (nvA * X) 4 j = -X 3 j := by
+  simp only [Matrix.mul_apply, Fin.sum_univ_five]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · show 0 * X 0 j + -1 * X 1 j + 0 * X 2 j + 0 * X 3 j + 0 * X 4 j = _
+    ring
+  · show 1 * X 0 j + 0 * X 1 j + 0 * X 2 j + 0 * X 3 j + 0 * X 4 j = _
+    ring
+  · show 0 * X 0 j + 0 * X 1 j + 1 * X 2 j + 0 * X 3 j + 0 * X 4 j = _
+    ring
+  · show 0 * X 0 j + 0 * X 1 j + 0 * X 2 j + 0 * X 3 j + 1 * X 4 j = _
+    ring
+  · show 0 * X 0 j + 0 * X 1 j + 0 * X 2 j + -1 * X 3 j + 0 * X 4 j = _
+    ring
+
+private theorem genW_same13 (A B : Matrix (Fin 5) (Fin 5) ℤ) :
+    Same13 A B (nwA * A - nwB * B) (nwA * B + nwB * A - nwB * B) := fun j =>
+  ⟨(genW_rowA A B j).2.1, (genW_rowB A B j).2.1, (genW_rowA A B j).2.2.2.1, (genW_rowB A B j).2.2.2.1⟩
+
+/-- `w` moves a column that lives in row `4` to row `0`. -/
+private theorem genW_col40 {A B : Matrix (Fin 5) (Fin 5) ℤ} {c : Fin 5} (h : ColAt A B c 4) :
+    ColAt (nwA * A - nwB * B) (nwA * B + nwB * A - nwB * B) c 0 := by
+  obtain ⟨a0, b0⟩ := h 0 (by decide)
+  obtain ⟨a1, b1⟩ := h 1 (by decide)
+  obtain ⟨a2, b2⟩ := h 2 (by decide)
+  obtain ⟨a3, b3⟩ := h 3 (by decide)
+  have rA := genW_rowA A B c
+  have rB := genW_rowB A B c
+  have e1 : (nwA * A - nwB * B) 1 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 1 c = 0 :=
+    ⟨rA.2.1.trans a1, rB.2.1.trans b1⟩
+  have e2 : (nwA * A - nwB * B) 2 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 2 c = 0 :=
+    ⟨rA.2.2.1.trans b2, by linear_combination rB.2.2.1 + b2 - a2⟩
+  have e3 : (nwA * A - nwB * B) 3 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 3 c = 0 :=
+    ⟨rA.2.2.2.1.trans a3, rB.2.2.2.1.trans b3⟩
+  have e4 : (nwA * A - nwB * B) 4 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 4 c = 0 :=
+    ⟨by linear_combination rA.2.2.2.2 - b0, by linear_combination rB.2.2.2.2 + a0 - b0⟩
+  intro i hi
+  fin_cases i
+  exacts [(hi rfl).elim, e1, e2, e3, e4]
+
+/-- `w` moves a column that lives in row `0` to row `4`. -/
+private theorem genW_col04 {A B : Matrix (Fin 5) (Fin 5) ℤ} {c : Fin 5} (h : ColAt A B c 0) :
+    ColAt (nwA * A - nwB * B) (nwA * B + nwB * A - nwB * B) c 4 := by
+  obtain ⟨a1, b1⟩ := h 1 (by decide)
+  obtain ⟨a2, b2⟩ := h 2 (by decide)
+  obtain ⟨a3, b3⟩ := h 3 (by decide)
+  obtain ⟨a4, b4⟩ := h 4 (by decide)
+  have rA := genW_rowA A B c
+  have rB := genW_rowB A B c
+  have e0 : (nwA * A - nwB * B) 0 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 0 c = 0 :=
+    ⟨by linear_combination rA.1 - b4, by linear_combination rB.1 + a4 - b4⟩
+  have e1 : (nwA * A - nwB * B) 1 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 1 c = 0 :=
+    ⟨rA.2.1.trans a1, rB.2.1.trans b1⟩
+  have e2 : (nwA * A - nwB * B) 2 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 2 c = 0 :=
+    ⟨rA.2.2.1.trans b2, by linear_combination rB.2.2.1 + b2 - a2⟩
+  have e3 : (nwA * A - nwB * B) 3 c = 0 ∧ (nwA * B + nwB * A - nwB * B) 3 c = 0 :=
+    ⟨rA.2.2.2.1.trans a3, rB.2.2.2.1.trans b3⟩
+  intro i hi
+  fin_cases i
+  exacts [e0, e1, e2, e3, (hi rfl).elim]
+
+/-- A shear with no `e₂` or `f₂` part keeps rows `1` and `3`. -/
+private theorem shear_same13 {p : ShearData} (hp : p.a₁ = 0 ∧ p.b₁ = 0 ∧ p.a₃ = 0 ∧ p.b₃ = 0)
+    (A B : Matrix (Fin 5) (Fin 5) ℤ) :
+    Same13 A B (p.intPart * A - p.omegaPart * B) (p.intPart * B + p.omegaPart * A - p.omegaPart * B) := by
+  intro j
+  obtain ⟨h1, h2, h3, h4⟩ := hp
+  have cA := shear_colA p A B j
+  have cB := shear_colB p A B j
+  exact ⟨by linear_combination cA.2.1 + A 4 j * h1 - B 4 j * h2,
+    by linear_combination cB.2.1 + B 4 j * h1 + (A 4 j - B 4 j) * h2,
+    by linear_combination cA.2.2.2.1 + A 4 j * h3 - B 4 j * h4,
+    by linear_combination cB.2.2.2.1 + B 4 j * h3 + (A 4 j - B 4 j) * h4⟩
+
+/-- A shear keeps a column that lives in row `0`. -/
+private theorem shear_col0 (p : ShearData) {A B : Matrix (Fin 5) (Fin 5) ℤ} {c : Fin 5} (h : ColAt A B c 0) :
+    ColAt (p.intPart * A - p.omegaPart * B) (p.intPart * B + p.omegaPart * A - p.omegaPart * B) c 0 := by
+  obtain ⟨a1, b1⟩ := h 1 (by decide)
+  obtain ⟨a2, b2⟩ := h 2 (by decide)
+  obtain ⟨a3, b3⟩ := h 3 (by decide)
+  obtain ⟨a4, b4⟩ := h 4 (by decide)
+  have cA := shear_colA p A B c
+  have cB := shear_colB p A B c
+  have e1 : (p.intPart * A - p.omegaPart * B) 1 c = 0 ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 1 c = 0 :=
+    ⟨by linear_combination cA.2.1 + a1 + p.a₁ * a4 - p.b₁ * b4,
+      by linear_combination cB.2.1 + b1 + p.a₁ * b4 + p.b₁ * a4 - p.b₁ * b4⟩
+  have e2 : (p.intPart * A - p.omegaPart * B) 2 c = 0 ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 2 c = 0 :=
+    ⟨by linear_combination cA.2.2.1 + a2 + p.a₂ * a4 - p.b₂ * b4,
+      by linear_combination cB.2.2.1 + b2 + p.a₂ * b4 + p.b₂ * a4 - p.b₂ * b4⟩
+  have e3 : (p.intPart * A - p.omegaPart * B) 3 c = 0 ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 3 c = 0 :=
+    ⟨by linear_combination cA.2.2.2.1 + a3 + p.a₃ * a4 - p.b₃ * b4,
+      by linear_combination cB.2.2.2.1 + b3 + p.a₃ * b4 + p.b₃ * a4 - p.b₃ * b4⟩
+  have e4 : (p.intPart * A - p.omegaPart * B) 4 c = 0 ∧
+      (p.intPart * B + p.omegaPart * A - p.omegaPart * B) 4 c = 0 :=
+    ⟨cA.1.trans a4, cB.1.trans b4⟩
+  intro i hi
+  fin_cases i
+  exacts [(hi rfl).elim, e1, e2, e3, e4]
+
+/-- `h(gₐ, g_b)` when column `b` lives in row `4`. -/
+private theorem herm_r4 {A B : Matrix (Fin 5) (Fin 5) ℤ} {b : Fin 5} (h : ColAt A B b 4) (a : Fin 5) :
+    hermRe A B a b = (A 0 a - B 0 a) * A 4 b + B 0 a * B 4 b ∧
+      hermIm A B a b = A 0 a * B 4 b - B 0 a * A 4 b := by
+  obtain ⟨z0, w0⟩ := h 0 (by decide)
+  obtain ⟨z1, w1⟩ := h 1 (by decide)
+  obtain ⟨z2, w2⟩ := h 2 (by decide)
+  obtain ⟨z3, w3⟩ := h 3 (by decide)
+  unfold hermRe hermIm
+  rw [z0, w0, z1, w1, z2, w2, z3, w3]
+  constructor <;> ring
+
+/-- `h(gₐ, g_b)` when column `b` lives in row `0`. -/
+private theorem herm_r0 {A B : Matrix (Fin 5) (Fin 5) ℤ} {b : Fin 5} (h : ColAt A B b 0) (a : Fin 5) :
+    hermRe A B a b = (A 4 a - B 4 a) * A 0 b + B 4 a * B 0 b ∧
+      hermIm A B a b = A 4 a * B 0 b - B 4 a * A 0 b := by
+  obtain ⟨z1, w1⟩ := h 1 (by decide)
+  obtain ⟨z2, w2⟩ := h 2 (by decide)
+  obtain ⟨z3, w3⟩ := h 3 (by decide)
+  obtain ⟨z4, w4⟩ := h 4 (by decide)
+  unfold hermRe hermIm
+  rw [z1, w1, z2, w2, z3, w3, z4, w4]
+  constructor <;> ring
+
+/-- `h(gₐ, g_b)` when column `b` lives in row `1`. -/
+private theorem herm_r1 {A B : Matrix (Fin 5) (Fin 5) ℤ} {b : Fin 5} (h : ColAt A B b 1) (a : Fin 5) :
+    hermRe A B a b = (A 3 a - B 3 a) * A 1 b + B 3 a * B 1 b ∧
+      hermIm A B a b = A 3 a * B 1 b - B 3 a * A 1 b := by
+  obtain ⟨z0, w0⟩ := h 0 (by decide)
+  obtain ⟨z2, w2⟩ := h 2 (by decide)
+  obtain ⟨z3, w3⟩ := h 3 (by decide)
+  obtain ⟨z4, w4⟩ := h 4 (by decide)
+  unfold hermRe hermIm
+  rw [z0, w0, z2, w2, z3, w3, z4, w4]
+  constructor <;> ring
+
+/-- An isotropic column whose rows `0` and `4`, and row `1` or row `3`, vanish has row `2` zero. -/
+private theorem iso_mid {A B : Matrix (Fin 5) (Fin 5) ℤ} {c : Fin 5} (hiso : hermRe A B c c = 0)
+    (h0 : A 0 c = 0 ∧ B 0 c = 0) (h4 : A 4 c = 0 ∧ B 4 c = 0)
+    (h13 : (A 1 c = 0 ∧ B 1 c = 0) ∨ (A 3 c = 0 ∧ B 3 c = 0)) : A 2 c = 0 ∧ B 2 c = 0 := by
+  unfold hermRe at hiso
+  rw [h0.1, h0.2, h4.1, h4.2] at hiso
+  refine eisN_eq_zero ?_
+  unfold eisN
+  rcases h13 with h | h
+  · rw [h.1, h.2] at hiso
+    linear_combination hiso
+  · rw [h.1, h.2] at hiso
+    linear_combination hiso
+
+/-- If `x̄z = 0` with `z ≠ 0` in `ℤ[ω]`, then `x = 0`. -/
+private theorem pair_zero {x1 x2 z1 z2 : ℤ} (hP : (x1 - x2) * z1 + x2 * z2 = 0) (hQ : x1 * z2 - x2 * z1 = 0)
+    (hN : 0 < eisN z1 z2) : x1 = 0 ∧ x2 = 0 := by
+  have e2 : eisN z1 z2 * x2 = 0 := by
+    unfold eisN
+    linear_combination z2 * hP - z1 * hQ
+  have e1 : eisN z1 z2 * x1 = 0 := by
+    unfold eisN
+    linear_combination z1 * hP + (z2 - z1) * hQ
+  exact ⟨(mul_eq_zero.1 e1).resolve_left hN.ne', (mul_eq_zero.1 e2).resolve_left hN.ne'⟩
+
+/-- If `x̄z = 1` in `ℤ[ω]`, then `x` and `z` have norm one. -/
+private theorem unit_of_conj {x1 x2 z1 z2 : ℤ} (hP : (x1 - x2) * z1 + x2 * z2 = 1) (hQ : x1 * z2 - x2 * z1 = 0) :
+    eisN x1 x2 = 1 ∧ eisN z1 z2 = 1 := by
+  have key : eisN x1 x2 * eisN z1 z2 = eisN ((x1 - x2) * z1 + x2 * z2) (x1 * z2 - x2 * z1) := by
+    unfold eisN
+    ring
+  rw [hP, hQ] at key
+  have k1 : eisN x1 x2 * eisN z1 z2 = 1 := key.trans (by unfold eisN; norm_num)
+  have hm := eisN_nonneg x1 x2
+  have hn := eisN_nonneg z1 z2
+  have hm0 : eisN x1 x2 ≠ 0 := fun h0 => by
+    rw [h0, zero_mul] at k1
+    exact absurd k1 zero_ne_one
+  have hn0 : eisN z1 z2 ≠ 0 := fun h0 => by
+    rw [h0, mul_zero] at k1
+    exact absurd k1 zero_ne_one
+  have hm1 : 1 ≤ eisN x1 x2 := by omega
+  have hn1 : 1 ≤ eisN z1 z2 := by omega
+  constructor <;> nlinarith [mul_nonneg (sub_nonneg.2 hm1) (sub_nonneg.2 hn1)]
+
+/-- The six units of `ℤ[ω]`: `±1, ±ω, ±(1 + ω)`. -/
+private theorem eisN_one_cases {x y : ℤ} (h : eisN x y = 1) :
+    (x = 1 ∧ y = 0) ∨ (x = -1 ∧ y = 0) ∨ (x = 0 ∧ y = 1) ∨ (x = 0 ∧ y = -1) ∨ (x = 1 ∧ y = 1) ∨
+      (x = -1 ∧ y = -1) := by
+  have h4 := eisN_four x y
+  rw [h] at h4
+  have hy : y * y ≤ 1 := by nlinarith [mul_self_nonneg (2 * x - y)]
+  have hx : x * x ≤ 1 := by nlinarith [mul_self_nonneg (2 * y - x)]
+  have hy1 : -1 ≤ y := by nlinarith
+  have hy2 : y ≤ 1 := by nlinarith
+  have hx1 : -1 ≤ x := by nlinarith
+  have hx2 : x ≤ 1 := by nlinarith
+  unfold eisN at h
+  interval_cases x <;> interval_cases y <;> omega
+
+/-- A column `c` of `g ∈ Γ` with `antiDiag5 c c = 0` has a nonzero entry in row `0, 1, 3` or `4`. -/
+private theorem col_entry {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) {A B : Matrix (Fin 5) (Fin 5) ℤ}
+    (hAB : g.val = eisMat ω A B) (c : Fin 5) (hc : antiDiag5 c c = 0) :
+    ∃ k : Fin 5, (k = 0 ∨ k = 1 ∨ k = 3 ∨ k = 4) ∧ ¬(A k c = 0 ∧ B k c = 0) := by
+  by_cases h0 : A 0 c = 0 ∧ B 0 c = 0
+  · by_cases h1 : A 1 c = 0 ∧ B 1 c = 0
+    · by_cases h3 : A 3 c = 0 ∧ B 3 c = 0
+      · by_cases h4 : A 4 c = 0 ∧ B 4 c = 0
+        · exfalso
+          have hiso : hermRe A B c c = 0 := (uni_ids hω hstar hind hg hAB c c).1.trans hc
+          have h2 := iso_mid hiso h0 h4 (Or.inl h1)
+          have hcol : ∀ i : Fin 5, eisMat ω A B i c = 0 := by
+            intro i
+            have hz : A i c = 0 ∧ B i c = 0 := by
+              fin_cases i
+              exacts [h0, h1, h2, h3, h4]
+            simp only [eisMat, Matrix.of_apply, hz.1, hz.2, Int.cast_zero, zero_mul, add_zero]
+          have hdet := ((mem_eisSU hω hstar g).1 hg).2.2
+          rw [hAB, Matrix.det_eq_zero_of_column_eq_zero c hcol] at hdet
+          have h10 := hind 1 0 (by rw [Int.cast_one, Int.cast_zero, zero_mul, add_zero]; exact hdet.symm)
+          exact absurd h10.1 one_ne_zero
+        · exact ⟨4, Or.inr (Or.inr (Or.inr rfl)), h4⟩
+      · exact ⟨3, Or.inr (Or.inr (Or.inl rfl)), h3⟩
+    · exact ⟨1, Or.inr (Or.inl rfl), h1⟩
+  · exact ⟨0, Or.inl rfl, h0⟩
+
+/-- **Moving an entry to row `4`.** For `k = 0, 1, 3` an element of `M` moves row `k` of `g` to row `4`, up to a
+unit, so the norm of the entry in column `c` is kept; for `k = 0` rows `1` and `3` are kept. -/
+private theorem move_row {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hW : genW hω ∈ M) (hV : genV hω ∈ M)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B)
+    (c k : Fin 5) (hk : k = 0 ∨ k = 1 ∨ k = 3) :
+    ∃ n ∈ M, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (n * g).val = eisMat ω A' B' ∧
+      eisN (A' 4 c) (B' 4 c) = eisN (A k c) (B k c) ∧ (k = 0 → Same13 A B A' B') := by
+  rcases hk with rfl | rfl | rfl
+  · refine ⟨genW hω, hW, nwA * A - nwB * B, nwA * B + nwB * A - nwB * B, genW_mul_val hω hAB, ?_,
+      fun _ => genW_same13 A B⟩
+    rw [(genW_rowA A B c).2.2.2.2, (genW_rowB A B c).2.2.2.2]
+    unfold eisN
+    ring
+  · have h := genW_mul_val hω (genV_mul_val hω hAB)
+    rw [← mul_assoc] at h
+    refine ⟨genW hω * genV hω, M.mul_mem hW hV, _, _, h, ?_, fun h1 => absurd h1 (by decide)⟩
+    rw [(genW_rowA (nvA * A) (nvA * B) c).2.2.2.2, (genW_rowB (nvA * A) (nvA * B) c).2.2.2.2,
+      (genV_row A c).1, (genV_row B c).1]
+    unfold eisN
+    ring
+  · refine ⟨genV hω, hV, nvA * A, nvA * B, genV_mul_val hω hAB, ?_, fun h1 => absurd h1 (by decide)⟩
+    rw [(genV_row A c).2.2.2.2, (genV_row B c).2.2.2.2]
+    unfold eisN
+    ring
+
+/-- **Descent on the pivot's norm.** If row `4` of an isotropic column `c` of `g ∈ Γ` is nonzero, an element of `M`
+clears rows `0` to `3` of column `c`; where rows `1` and `3` of column `c` vanish, it keeps rows `1` and `3`. -/
+private theorem descent {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar)
+    (hsh : ∀ p : ShearData, shearE hω p ∈ M) (hW : genW hω ∈ M) (hV : genV hω ∈ M) (c : Fin 5)
+    (hc : antiDiag5 c c = 0) (b : ℕ) :
+    ∀ g ∈ eisSU hω hstar, ∀ A B : Matrix (Fin 5) (Fin 5) ℤ, g.val = eisMat ω A B →
+      0 < eisN (A 4 c) (B 4 c) → eisN (A 4 c) (B 4 c) ≤ b →
+      ∃ n ∈ M, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (n * g).val = eisMat ω A' B' ∧ ColAt A' B' c 4 ∧
+        (A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → Same13 A B A' B') := by
+  induction b using Nat.strong_induction_on with
+  | _ b ih =>
+    intro g hg A B hAB hz hb
+    obtain ⟨p, A1, B1, h1, -, -, hcase, htr⟩ := pivot_step hω hstar hind hg hAB c hc hz
+    have hrel := eisMat_inj hind (h1.symm.trans (shear_mul_val hω p hAB))
+    have hs1 : A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → Same13 A B A1 B1 := by
+      intro ht
+      obtain ⟨q1, q2, q3, q4, -⟩ := htr ht
+      rw [hrel.1, hrel.2]
+      exact shear_same13 ⟨q1, q2, q3, q4⟩ A B
+    rcases hcase with hdone | ⟨k, hk, hnz, hlt⟩
+    · exact ⟨shearE hω p, hsh p, A1, B1, h1, hdone, hs1⟩
+    · have hg1 : shearE hω p * g ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ (hsh p)) hg
+      obtain ⟨n2, hn2M, A2, B2, h2, hn2, hs2⟩ := move_row hω hW hV h1 c k hk
+      have hg2 : n2 * (shearE hω p * g) ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn2M) hg1
+      have hpos : 0 < eisN (A2 4 c) (B2 4 c) := by
+        rw [hn2]
+        exact eisN_pos hnz
+      obtain ⟨n3, hn3M, A3, B3, h3, hcol3, hs3⟩ := ih (b - 1) (by omega) _ hg2 A2 B2 h2 hpos (by omega)
+      refine ⟨n3 * n2 * shearE hω p, M.mul_mem (M.mul_mem hn3M hn2M) (hsh p), A3, B3, ?_, hcol3, ?_⟩
+      · rw [mul_assoc, mul_assoc]
+        exact h3
+      · intro ht
+        obtain ⟨-, -, -, -, r1, r2, r3, r4⟩ := htr ht
+        have hk0 : k = 0 := by
+          rcases hk with hk | hk | hk
+          · exact hk
+          · rw [hk] at hnz
+            exact (hnz ⟨r1, r2⟩).elim
+          · rw [hk] at hnz
+            exact (hnz ⟨r3, r4⟩).elim
+        have s2 := hs2 hk0
+        have s3 := hs3 ⟨(s2 c).1.trans r1, (s2 c).2.1.trans r2, (s2 c).2.2.1.trans r3, (s2 c).2.2.2.trans r4⟩
+        exact same13_trans (same13_trans (hs1 ht) s2) s3
+
+/-- **Clearing a column.** For an isotropic column `c` of `g ∈ Γ`, an element of `M` makes column `c` zero outside
+row `4`; where rows `1` and `3` of column `c` vanish, it keeps rows `1` and `3`. -/
+private theorem clear_col {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar)
+    (hsh : ∀ p : ShearData, shearE hω p ∈ M) (hW : genW hω ∈ M) (hV : genV hω ∈ M) (c : Fin 5)
+    (hc : antiDiag5 c c = 0) {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar)
+    {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) :
+    ∃ n ∈ M, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (n * g).val = eisMat ω A' B' ∧ ColAt A' B' c 4 ∧
+      (A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → Same13 A B A' B') := by
+  obtain ⟨k, hk, hnz⟩ := col_entry hω hstar hind hg hAB c hc
+  by_cases h4 : k = 4
+  · rw [h4] at hnz
+    exact descent hω hstar hind hMG hsh hW hV c hc (eisN (A 4 c) (B 4 c)).toNat g hg A B hAB (eisN_pos hnz)
+      (Int.self_le_toNat _)
+  · have hk' : k = 0 ∨ k = 1 ∨ k = 3 := by
+      rcases hk with hk | hk | hk | hk
+      · exact Or.inl hk
+      · exact Or.inr (Or.inl hk)
+      · exact Or.inr (Or.inr hk)
+      · exact absurd hk h4
+    obtain ⟨n1, hn1M, A1, B1, h1, hn1, hs1⟩ := move_row hω hW hV hAB c k hk'
+    have hg1 : n1 * g ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn1M) hg
+    have hpos : 0 < eisN (A1 4 c) (B1 4 c) := by
+      rw [hn1]
+      exact eisN_pos hnz
+    obtain ⟨n2, hn2M, A2, B2, h2, hcol, hs2⟩ := descent hω hstar hind hMG hsh hW hV c hc
+      (eisN (A1 4 c) (B1 4 c)).toNat _ hg1 A1 B1 h1 hpos (Int.self_le_toNat _)
+    refine ⟨n2 * n1, M.mul_mem hn2M hn1M, A2, B2, ?_, hcol, ?_⟩
+    · rw [mul_assoc]
+      exact h2
+    · intro ht
+      have hk0 : k = 0 := by
+        rcases hk' with hk | hk | hk
+        · exact hk
+        · rw [hk] at hnz
+          exact (hnz ⟨ht.1, ht.2.1⟩).elim
+        · rw [hk] at hnz
+          exact (hnz ⟨ht.2.2.1, ht.2.2.2⟩).elim
+      have s1 := hs1 hk0
+      exact same13_trans s1 (hs2 ⟨(s1 c).1.trans ht.1, (s1 c).2.1.trans ht.2.1, (s1 c).2.2.1.trans ht.2.2.1,
+        (s1 c).2.2.2.trans ht.2.2.2⟩)
+
+/-- **Clearing the partner column.** If column `c` of `g ∈ Γ` lives in row `4` and `h(e_{c'}, e_c) = 1` with `c'`
+isotropic, an element of `M` keeps column `c` in row `4` and makes column `c'` zero outside row `0`; where rows `1`
+and `3` of column `c'` vanish, it keeps rows `1` and `3`. -/
+private theorem clean_partner {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar)
+    (hsh : ∀ p : ShearData, shearE hω p ∈ M) (hW : genW hω ∈ M) {g : (Matrix (Fin 5) (Fin 5) F)ˣ}
+    (hg : g ∈ eisSU hω hstar) {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) (c c' : Fin 5)
+    (hcc : antiDiag5 c' c = 1) (hc' : antiDiag5 c' c' = 0) (hcol : ColAt A B c 4) :
+    ∃ n ∈ M, ∃ A' B' : Matrix (Fin 5) (Fin 5) ℤ, (n * g).val = eisMat ω A' B' ∧ ColAt A' B' c 4 ∧
+      ColAt A' B' c' 0 ∧ (A 1 c' = 0 ∧ B 1 c' = 0 ∧ A 3 c' = 0 ∧ B 3 c' = 0 → Same13 A B A' B') := by
+  have hu := uni_ids hω hstar hind hg hAB c' c
+  have hr := herm_r4 hcol c'
+  have hunit := (unit_of_conj (hr.1.symm.trans (hu.1.trans hcc)) (hr.2.symm.trans hu.2)).1
+  have h1 := genW_mul_val hω hAB
+  have hg1 : genW hω * g ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hW) hg
+  have hN1 : eisN ((nwA * A - nwB * B) 4 c') ((nwA * B + nwB * A - nwB * B) 4 c') = 1 := by
+    rw [(genW_rowA A B c').2.2.2.2, (genW_rowB A B c').2.2.2.2]
+    refine Eq.trans ?_ hunit
+    unfold eisN
+    ring
+  have hz1 : 0 < eisN ((nwA * A - nwB * B) 4 c') ((nwA * B + nwB * A - nwB * B) 4 c') := by
+    rw [hN1]
+    exact one_pos
+  obtain ⟨p, A2, B2, h2, -, -, hcase, htr⟩ := pivot_step hω hstar hind hg1 h1 c' hc' hz1
+  have hrel := eisMat_inj hind (h2.symm.trans (shear_mul_val hω p h1))
+  have hdone : ColAt A2 B2 c' 4 := by
+    rcases hcase with hd | ⟨k, -, hnz, hlt⟩
+    · exact hd
+    · exfalso
+      have hpos := eisN_pos hnz
+      rw [hN1] at hlt
+      omega
+  have hcol2 : ColAt A2 B2 c 0 := by
+    rw [hrel.1, hrel.2]
+    exact shear_col0 p (genW_col40 hcol)
+  have h3 := genW_mul_val hω h2
+  refine ⟨genW hω * shearE hω p * genW hω, M.mul_mem (M.mul_mem hW (hsh p)) hW, nwA * A2 - nwB * B2,
+    nwA * B2 + nwB * A2 - nwB * B2, ?_, genW_col04 hcol2, genW_col40 hdone, ?_⟩
+  · rw [mul_assoc, mul_assoc]
+    exact h3
+  · intro ht
+    have s1 := genW_same13 A B
+    obtain ⟨q1, q2, q3, q4, -⟩ := htr ⟨(s1 c').1.trans ht.1, (s1 c').2.1.trans ht.2.1,
+      (s1 c').2.2.1.trans ht.2.2.1, (s1 c').2.2.2.trans ht.2.2.2⟩
+    have s2 : Same13 (nwA * A - nwB * B) (nwA * B + nwB * A - nwB * B) A2 B2 := by
+      rw [hrel.1, hrel.2]
+      exact shear_same13 ⟨q1, q2, q3, q4⟩ _ _
+    exact same13_trans (same13_trans s1 s2) (genW_same13 A2 B2)
+
+/-- **Reduction to a diagonal matrix.** For `g ∈ Γ` an element `n` of `M` makes `n g` diagonal: clear column `f₁`
+and its partner `e₁`, move them to `e₂` and `f₂`, clear column `f₂` and its partner `e₂` without touching rows `1` and
+`3`, and read off the remaining zeros from `gᴴ J g = J`. -/
+private theorem reduce_diag {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar)
+    (hsh : ∀ p : ShearData, shearE hω p ∈ M) (hW : genW hω ∈ M) (hV : genV hω ∈ M)
+    {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) :
+    ∃ n ∈ M, ∃ a b : Fin 5 → ℤ, (n * g).val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) := by
+  have ad0 : ∀ j : Fin 5, j ≠ 4 → antiDiag5 j 0 = 0 := by decide +kernel
+  have ad1 : ∀ j : Fin 5, j ≠ 3 → antiDiag5 j 1 = 0 := by decide +kernel
+  have ad3 : ∀ j : Fin 5, j ≠ 1 → antiDiag5 j 3 = 0 := by decide +kernel
+  have ad4 : ∀ j : Fin 5, j ≠ 0 → antiDiag5 j 4 = 0 := by decide +kernel
+  obtain ⟨A, B, hAB⟩ := ((mem_eisSU hω hstar g).1 hg).1
+  -- the first pass: columns `4` and `0`
+  obtain ⟨n1, hn1, A1, B1, h1, hc1, -⟩ := clear_col hω hstar hind hMG hsh hW hV 4 (by decide +kernel) hg hAB
+  have hg1 : n1 * g ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn1) hg
+  obtain ⟨n2, hn2, A2, B2, h2, hc24, hc20, -⟩ :=
+    clean_partner hω hstar hind hMG hsh hW hg1 h1 4 0 (by decide +kernel) (by decide +kernel) hc1
+  have hg2 : n2 * (n1 * g) ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn2) hg1
+  have hu2 := uni_ids hω hstar hind hg2 h2
+  have hN2 := unit_of_conj ((herm_r4 hc24 0).1.symm.trans ((hu2 0 4).1.trans (by decide +kernel)))
+    ((herm_r4 hc24 0).2.symm.trans (hu2 0 4).2)
+  have hrow0 : ∀ j : Fin 5, j ≠ 0 → A2 0 j = 0 ∧ B2 0 j = 0 := fun j hj =>
+    pair_zero ((herm_r4 hc24 j).1.symm.trans ((hu2 j 4).1.trans (ad4 j hj)))
+      ((herm_r4 hc24 j).2.symm.trans (hu2 j 4).2) (lt_of_lt_of_eq one_pos hN2.2.symm)
+  have hrow4 : ∀ j : Fin 5, j ≠ 4 → A2 4 j = 0 ∧ B2 4 j = 0 := fun j hj =>
+    pair_zero ((herm_r0 hc20 j).1.symm.trans ((hu2 j 0).1.trans (ad0 j hj)))
+      ((herm_r0 hc20 j).2.symm.trans (hu2 j 0).2) (lt_of_lt_of_eq one_pos hN2.1.symm)
+  -- move rows `0` and `4` to rows `1` and `3`
+  have h3 := genV_mul_val hω h2
+  have hg3 : genV hω * (n2 * (n1 * g)) ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hV) hg2
+  -- the second pass: columns `3` and `1`, keeping rows `1` and `3`
+  obtain ⟨n4, hn4, A4, B4, h4, hc43, hs4⟩ := clear_col hω hstar hind hMG hsh hW hV 3 (by decide +kernel) hg3 h3
+  have s4 := hs4 ⟨(genV_row A2 3).2.1.trans (hrow0 3 (by decide)).1,
+    (genV_row B2 3).2.1.trans (hrow0 3 (by decide)).2, (genV_row A2 3).2.2.2.1.trans (hrow4 3 (by decide)).1,
+    (genV_row B2 3).2.2.2.1.trans (hrow4 3 (by decide)).2⟩
+  have hg4 : n4 * (genV hω * (n2 * (n1 * g))) ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn4) hg3
+  obtain ⟨n5, hn5, A5, B5, h5, hc53, hc51, hs5⟩ :=
+    clean_partner hω hstar hind hMG hsh hW hg4 h4 3 1 (by decide +kernel) (by decide +kernel) hc43
+  have s5 := hs5 ⟨(s4 1).1.trans ((genV_row A2 1).2.1.trans (hrow0 1 (by decide)).1),
+    (s4 1).2.1.trans ((genV_row B2 1).2.1.trans (hrow0 1 (by decide)).2),
+    (s4 1).2.2.1.trans ((genV_row A2 1).2.2.2.1.trans (hrow4 1 (by decide)).1),
+    (s4 1).2.2.2.trans ((genV_row B2 1).2.2.2.1.trans (hrow4 1 (by decide)).2)⟩
+  have s45 := same13_trans s4 s5
+  have hg5 : n5 * (n4 * (genV hω * (n2 * (n1 * g)))) ∈ eisSU hω hstar :=
+    (eisSU hω hstar).mul_mem (hMG _ hn5) hg4
+  -- the zeros of the last matrix
+  have hu5 := uni_ids hω hstar hind hg5 h5
+  have hN5 := unit_of_conj ((herm_r4 hc53 1).1.symm.trans ((hu5 1 3).1.trans (by decide +kernel)))
+    ((herm_r4 hc53 1).2.symm.trans (hu5 1 3).2)
+  have R0 : ∀ j : Fin 5, j ≠ 1 → A5 0 j = 0 ∧ B5 0 j = 0 := fun j hj =>
+    pair_zero ((herm_r4 hc53 j).1.symm.trans ((hu5 j 3).1.trans (ad3 j hj)))
+      ((herm_r4 hc53 j).2.symm.trans (hu5 j 3).2) (lt_of_lt_of_eq one_pos hN5.2.symm)
+  have R4 : ∀ j : Fin 5, j ≠ 3 → A5 4 j = 0 ∧ B5 4 j = 0 := fun j hj =>
+    pair_zero ((herm_r0 hc51 j).1.symm.trans ((hu5 j 1).1.trans (ad1 j hj)))
+      ((herm_r0 hc51 j).2.symm.trans (hu5 j 1).2) (lt_of_lt_of_eq one_pos hN5.1.symm)
+  have R1 : ∀ j : Fin 5, j ≠ 0 → A5 1 j = 0 ∧ B5 1 j = 0 := fun j hj =>
+    ⟨(s45 j).1.trans ((genV_row A2 j).2.1.trans (hrow0 j hj).1),
+      (s45 j).2.1.trans ((genV_row B2 j).2.1.trans (hrow0 j hj).2)⟩
+  have R3 : ∀ j : Fin 5, j ≠ 4 → A5 3 j = 0 ∧ B5 3 j = 0 := fun j hj =>
+    ⟨(s45 j).2.2.1.trans ((genV_row A2 j).2.2.2.1.trans (hrow4 j hj).1),
+      (s45 j).2.2.2.trans ((genV_row B2 j).2.2.2.1.trans (hrow4 j hj).2)⟩
+  have r20 : A5 2 0 = 0 ∧ B5 2 0 = 0 :=
+    iso_mid ((hu5 0 0).1.trans (by decide +kernel)) (R0 0 (by decide)) (R4 0 (by decide))
+      (Or.inr (R3 0 (by decide)))
+  have r24 : A5 2 4 = 0 ∧ B5 2 4 = 0 :=
+    iso_mid ((hu5 4 4).1.trans (by decide +kernel)) (R0 4 (by decide)) (R4 4 (by decide))
+      (Or.inl (R1 4 (by decide)))
+  have R2 : ∀ j : Fin 5, j ≠ 2 → A5 2 j = 0 ∧ B5 2 j = 0 := by
+    intro j hj
+    have r21 : A5 2 1 = 0 ∧ B5 2 1 = 0 := hc51 2 (by decide)
+    have r23 : A5 2 3 = 0 ∧ B5 2 3 = 0 := hc53 2 (by decide)
+    fin_cases j
+    exacts [r20, r21, (hj rfl).elim, r23, r24]
+  -- `v` makes it diagonal
+  have o0 : ∀ j : Fin 5, (0 : Fin 5) ≠ j → (nvA * A5) 0 j = 0 ∧ (nvA * B5) 0 j = 0 := fun j hj =>
+    ⟨by linear_combination (genV_row A5 j).1 - (R1 j (Ne.symm hj)).1,
+      by linear_combination (genV_row B5 j).1 - (R1 j (Ne.symm hj)).2⟩
+  have o1 : ∀ j : Fin 5, (1 : Fin 5) ≠ j → (nvA * A5) 1 j = 0 ∧ (nvA * B5) 1 j = 0 := fun j hj =>
+    ⟨(genV_row A5 j).2.1.trans (R0 j (Ne.symm hj)).1, (genV_row B5 j).2.1.trans (R0 j (Ne.symm hj)).2⟩
+  have o2 : ∀ j : Fin 5, (2 : Fin 5) ≠ j → (nvA * A5) 2 j = 0 ∧ (nvA * B5) 2 j = 0 := fun j hj =>
+    ⟨(genV_row A5 j).2.2.1.trans (R2 j (Ne.symm hj)).1, (genV_row B5 j).2.2.1.trans (R2 j (Ne.symm hj)).2⟩
+  have o3 : ∀ j : Fin 5, (3 : Fin 5) ≠ j → (nvA * A5) 3 j = 0 ∧ (nvA * B5) 3 j = 0 := fun j hj =>
+    ⟨(genV_row A5 j).2.2.2.1.trans (R4 j (Ne.symm hj)).1,
+      (genV_row B5 j).2.2.2.1.trans (R4 j (Ne.symm hj)).2⟩
+  have o4 : ∀ j : Fin 5, (4 : Fin 5) ≠ j → (nvA * A5) 4 j = 0 ∧ (nvA * B5) 4 j = 0 := fun j hj =>
+    ⟨by linear_combination (genV_row A5 j).2.2.2.2 - (R3 j (Ne.symm hj)).1,
+      by linear_combination (genV_row B5 j).2.2.2.2 - (R3 j (Ne.symm hj)).2⟩
+  have hoff : ∀ i j : Fin 5, i ≠ j → (nvA * A5) i j = 0 ∧ (nvA * B5) i j = 0 := by
+    intro i
+    fin_cases i
+    exacts [o0, o1, o2, o3, o4]
+  have eA : nvA * A5 = Matrix.diagonal fun i => (nvA * A5) i i := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      rw [Matrix.diagonal_apply_eq]
+    · rw [Matrix.diagonal_apply_ne _ hij]
+      exact (hoff i j hij).1
+  have eB : nvA * B5 = Matrix.diagonal fun i => (nvA * B5) i i := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      rw [Matrix.diagonal_apply_eq]
+    · rw [Matrix.diagonal_apply_ne _ hij]
+      exact (hoff i j hij).2
+  have hD := genV_mul_val hω h5
+  refine ⟨genV hω * n5 * n4 * genV hω * n2 * n1,
+    M.mul_mem (M.mul_mem (M.mul_mem (M.mul_mem (M.mul_mem hV hn5) hn4) hV) hn2) hn1,
+    fun i => (nvA * A5) i i, fun i => (nvA * B5) i i, ?_⟩
+  rw [← eA, ← eB]
+  simp only [mul_assoc]
+  exact hD
+
+/-! ### Generation by shears: the diagonal elements -/
+
+private theorem good_of_mul_left {G : Type*} [Group G] {M : Subgroup G} {d n X : G} (hn : n ∈ M)
+    (h : n * X ∈ M ∨ n * X * d ∈ M) : X ∈ M ∨ X * d ∈ M := by
+  rcases h with h | h
+  · left
+    have h' := M.mul_mem (M.inv_mem hn) h
+    rwa [inv_mul_cancel_left] at h'
+  · right
+    have h' := M.mul_mem (M.inv_mem hn) h
+    rwa [mul_assoc n X d, inv_mul_cancel_left] at h'
+
+private theorem good_of_mul_right {G : Type*} [Group G] {M : Subgroup G} {d X T : G} (hT : T ∈ M)
+    (hc : d⁻¹ * T⁻¹ * d ∈ M) (h : X * T ∈ M ∨ X * T * d ∈ M) : X ∈ M ∨ X * d ∈ M := by
+  rcases h with h | h
+  · left
+    have h' := M.mul_mem h (M.inv_mem hT)
+    rwa [mul_inv_cancel_right] at h'
+  · right
+    have h' := M.mul_mem h hc
+    rwa [show X * T * d * (d⁻¹ * T⁻¹ * d) = X * d by group] at h'
+
+private theorem good_of_mul_delta {G : Type*} [Group G] {M : Subgroup G} {d X : G} (hd : d * d = 1)
+    (h : X * d ∈ M ∨ X * d * d ∈ M) : X ∈ M ∨ X * d ∈ M := by
+  rcases h with h | h
+  · exact Or.inr h
+  · left
+    rwa [mul_assoc, hd, mul_one] at h
+
+/-- The product of two diagonal matrices `a + bω` and `a' + b'ω`. -/
+private theorem diag_mul_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    {X T : (Matrix (Fin 5) (Fin 5) F)ˣ} {a b a' b' : Fin 5 → ℤ}
+    (hX : X.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b))
+    (hT : T.val = eisMat ω (Matrix.diagonal a') (Matrix.diagonal b')) :
+    (X * T).val = eisMat ω (Matrix.diagonal fun i => a i * a' i - b i * b' i)
+      (Matrix.diagonal fun i => a i * b' i + b i * a' i - b i * b' i) := by
+  rw [Units.val_mul, hX, hT, eisMat_mul hω]
+  simp only [Matrix.diagonal_mul_diagonal, Matrix.diagonal_sub, Matrix.diagonal_add]
+
+/-- `w² = diag(ω², 1, ω², 1, ω²)`. -/
+private theorem tA_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (genW hω * genW hω).val =
+      eisMat ω (Matrix.diagonal ![-1, 1, -1, 1, -1]) (Matrix.diagonal ![-1, 0, -1, 0, -1]) := by
+  show eisMat ω nwA nwB * eisMat ω nwA nwB = _
+  rw [eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+/-- `v w² v⁻¹ = diag(1, ω², ω², ω², 1)`. -/
+private theorem tB_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (genV hω * (genW hω * genW hω) * (genV hω)⁻¹).val =
+      eisMat ω (Matrix.diagonal ![1, -1, -1, -1, 1]) (Matrix.diagonal ![0, -1, -1, -1, 0]) := by
+  show eisMat ω nvA 0 * (genW hω * genW hω).val * eisMat ω nviA 0 = _
+  rw [tA_val hω, eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+/-- `v² δ = diag(1, −1, 1, −1, 1)`. -/
+private theorem flipV_val {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (genV hω * genV hω * signFlip hω).val =
+      eisMat ω (Matrix.diagonal ![1, -1, 1, -1, 1]) (Matrix.diagonal ![0, 0, 0, 0, 0]) := by
+  show eisMat ω nvA 0 * eisMat ω nvA 0 * eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 = _
+  rw [eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+private theorem signFlip_diag {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    (signFlip hω).val = eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) (Matrix.diagonal ![0, 0, 0, 0, 0]) := by
+  show eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 = _
+  exact eisMat_congr rfl (by decide +kernel)
+
+private theorem signFlip_sq {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    signFlip hω * signFlip hω = 1 := by
+  apply Units.ext
+  show eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 * eisMat ω (Matrix.diagonal ![-1, 1, 1, 1, -1]) 0 = 1
+  rw [eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+private theorem diag_col (a b : Fin 5 → ℤ) (c : Fin 5) : ColAt (Matrix.diagonal a) (Matrix.diagonal b) c c :=
+  fun _ hi => ⟨Matrix.diagonal_apply_ne a hi, Matrix.diagonal_apply_ne b hi⟩
+
+/-- The entries `d₀ = a₀ + b₀ω` and `d₁ = a₁ + b₁ω` of a diagonal element of `Γ` satisfy `d̄₄d₀ = 1` and
+`d̄₃d₁ = 1`, written out. -/
+private theorem diag_herm {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {X : (Matrix (Fin 5) (Fin 5) F)ˣ} (hX : X ∈ eisSU hω hstar) {a b : Fin 5 → ℤ}
+    (hXv : X.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b)) :
+    ((a 4 - b 4) * a 0 + b 4 * b 0 = 1 ∧ a 4 * b 0 - b 4 * a 0 = 0) ∧
+      ((a 3 - b 3) * a 1 + b 3 * b 1 = 1 ∧ a 3 * b 1 - b 3 * a 1 = 0) := by
+  have hu := uni_ids hω hstar hind hX hXv
+  have r0 := herm_r0 (diag_col a b 0) 4
+  have r1 := herm_r1 (diag_col a b 1) 3
+  simp only [Matrix.diagonal_apply_eq] at r0 r1
+  exact ⟨⟨r0.1.symm.trans ((hu 4 0).1.trans (by decide +kernel)), r0.2.symm.trans (hu 4 0).2⟩,
+    ⟨r1.1.symm.trans ((hu 3 1).1.trans (by decide +kernel)), r1.2.symm.trans (hu 3 1).2⟩⟩
+
+/-- A diagonal element of `Γ` with `d₀ = d₁ = 1` is the identity. -/
+private theorem diag_one {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {X : (Matrix (Fin 5) (Fin 5) F)ˣ} (hX : X ∈ eisSU hω hstar) {a b : Fin 5 → ℤ}
+    (hXv : X.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b)) (ha0 : a 0 = 1) (hb0 : b 0 = 0)
+    (ha1 : a 1 = 1) (hb1 : b 1 = 0) : X = 1 := by
+  obtain ⟨⟨hP0, hQ0⟩, ⟨hP1, hQ1⟩⟩ := diag_herm hω hstar hind hX hXv
+  rw [ha0, hb0] at hP0 hQ0
+  rw [ha1, hb1] at hP1 hQ1
+  have hb4 : b 4 = 0 := by linear_combination -hQ0
+  have ha4 : a 4 = 1 := by linear_combination hP0 - hQ0
+  have hb3 : b 3 = 0 := by linear_combination -hQ1
+  have ha3 : a 3 = 1 := by linear_combination hP1 - hQ1
+  have hd := ((mem_eisSU hω hstar X).1 hX).2.2
+  rw [hXv, det_eisMat_upper ω (Matrix.diagonal a) (Matrix.diagonal b) (a 0) (b 0) (a 1) (b 1) (a 2) (b 2) (a 3)
+    (b 3) (a 4) (b 4) (upper_diag a) (upper_diag b) ⟨Matrix.diagonal_apply_eq a 0, Matrix.diagonal_apply_eq b 0,
+    Matrix.diagonal_apply_eq a 1, Matrix.diagonal_apply_eq b 1, Matrix.diagonal_apply_eq a 2,
+    Matrix.diagonal_apply_eq b 2, Matrix.diagonal_apply_eq a 3, Matrix.diagonal_apply_eq b 3,
+    Matrix.diagonal_apply_eq a 4, Matrix.diagonal_apply_eq b 4⟩, ha0, hb0, ha1, hb1, ha3, hb3, ha4, hb4] at hd
+  push_cast at hd
+  have h2 := hind (a 2 - 1) (b 2) (by push_cast; linear_combination hd)
+  have ha2 : a 2 = 1 := by linear_combination h2.1
+  have ea : a = fun _ => 1 := by
+    funext i
+    fin_cases i
+    exacts [ha0, ha1, ha2, ha3, ha4]
+  have eb : b = fun _ => 0 := by
+    funext i
+    fin_cases i
+    exacts [hb0, hb1, h2.2, hb3, hb4]
+  apply Units.ext
+  rw [hXv, ea, eb, Matrix.diagonal_one, Matrix.diagonal_zero, Units.val_one]
+  exact eisMat_one ω
+
+/-- **A diagonal element with `d₀ = 1`.** It lies in `M` or does after a sign change: multiply on the right by `v w²
+v⁻¹` and `v² δ` until `d₁ = 1`. -/
+private theorem diag_d1 {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hM : ∀ n ∈ M, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ M)
+    (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar) (hW : genW hω ∈ M) (hV : genV hω ∈ M)
+    {X : (Matrix (Fin 5) (Fin 5) F)ˣ} (hX : X ∈ eisSU hω hstar) {a b : Fin 5 → ℤ}
+    (hXv : X.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b)) (ha0 : a 0 = 1) (hb0 : b 0 = 0) :
+    X ∈ M ∨ X * signFlip hω ∈ M := by
+  have hδ := mem_signFlip hω hstar
+  have hconj : ∀ T ∈ M, (signFlip hω)⁻¹ * T⁻¹ * signFlip hω ∈ M := by
+    intro T hT
+    have h := hM _ (M.inv_mem hT) _ ((eisSU hω hstar).inv_mem hδ)
+    rwa [inv_inv] at h
+  have htB : genV hω * (genW hω * genW hω) * (genV hω)⁻¹ ∈ M :=
+    M.mul_mem (M.mul_mem hV (M.mul_mem hW hW)) (M.inv_mem hV)
+  have hVV : genV hω * genV hω ∈ M := M.mul_mem hV hV
+  have S1 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = 1 → b 1 = 0 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    left
+    rw [diag_one hω hstar hind hY hYv ha0 hb0 ha1 hb1]
+    exact M.one_mem
+  have S2 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = 0 → b 1 = 1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    refine good_of_mul_right htB (hconj _ htB) (S1 _ ((eisSU hω hstar).mul_mem hY (hMG _ htB)) _ _
+      (diag_mul_val hω hYv (tB_val hω)) ?_ ?_ ?_ ?_)
+    · show a 0 * 1 - b 0 * 0 = 1
+      linear_combination ha0
+    · show a 0 * 0 + b 0 * 1 - b 0 * 0 = 0
+      linear_combination hb0
+    · show a 1 * -1 - b 1 * -1 = 1
+      linear_combination hb1 - ha1
+    · show a 1 * -1 + b 1 * -1 - b 1 * -1 = 0
+      linear_combination (-1 : ℤ) * ha1
+  have S3 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = -1 → b 1 = -1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    refine good_of_mul_right htB (hconj _ htB) (S2 _ ((eisSU hω hstar).mul_mem hY (hMG _ htB)) _ _
+      (diag_mul_val hω hYv (tB_val hω)) ?_ ?_ ?_ ?_)
+    · show a 0 * 1 - b 0 * 0 = 1
+      linear_combination ha0
+    · show a 0 * 0 + b 0 * 1 - b 0 * 0 = 0
+      linear_combination hb0
+    · show a 1 * -1 - b 1 * -1 = 0
+      linear_combination hb1 - ha1
+    · show a 1 * -1 + b 1 * -1 - b 1 * -1 = 1
+      linear_combination (-1 : ℤ) * ha1
+  have hYV : ∀ Y ∈ eisSU hω hstar, Y * (genV hω * genV hω * signFlip hω) ∈ eisSU hω hstar := fun Y hY =>
+    (eisSU hω hstar).mul_mem hY ((eisSU hω hstar).mul_mem (hMG _ hVV) hδ)
+  have hflip : ∀ Y : (Matrix (Fin 5) (Fin 5) F)ˣ, Y * (genV hω * genV hω * signFlip hω) ∈ M ∨
+      Y * (genV hω * genV hω * signFlip hω) * signFlip hω ∈ M → Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y h
+    rw [← mul_assoc Y (genV hω * genV hω) (signFlip hω)] at h
+    exact good_of_mul_right hVV (hconj _ hVV) (good_of_mul_delta (signFlip_sq hω) h)
+  have S4 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = -1 → b 1 = 0 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    refine hflip Y (S1 _ (hYV Y hY) _ _ (diag_mul_val hω hYv (flipV_val hω)) ?_ ?_ ?_ ?_)
+    · show a 0 * 1 - b 0 * 0 = 1
+      linear_combination ha0
+    · show a 0 * 0 + b 0 * 1 - b 0 * 0 = 0
+      linear_combination hb0
+    · show a 1 * -1 - b 1 * 0 = 1
+      linear_combination (-1 : ℤ) * ha1
+    · show a 1 * 0 + b 1 * -1 - b 1 * 0 = 0
+      linear_combination (-1 : ℤ) * hb1
+  have S5 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = 0 → b 1 = -1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    refine hflip Y (S2 _ (hYV Y hY) _ _ (diag_mul_val hω hYv (flipV_val hω)) ?_ ?_ ?_ ?_)
+    · show a 0 * 1 - b 0 * 0 = 1
+      linear_combination ha0
+    · show a 0 * 0 + b 0 * 1 - b 0 * 0 = 0
+      linear_combination hb0
+    · show a 1 * -1 - b 1 * 0 = 0
+      linear_combination (-1 : ℤ) * ha1
+    · show a 1 * 0 + b 1 * -1 - b 1 * 0 = 1
+      linear_combination (-1 : ℤ) * hb1
+  have S6 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 → a 1 = 1 → b 1 = 1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0 ha1 hb1
+    refine hflip Y (S3 _ (hYV Y hY) _ _ (diag_mul_val hω hYv (flipV_val hω)) ?_ ?_ ?_ ?_)
+    · show a 0 * 1 - b 0 * 0 = 1
+      linear_combination ha0
+    · show a 0 * 0 + b 0 * 1 - b 0 * 0 = 0
+      linear_combination hb0
+    · show a 1 * -1 - b 1 * 0 = -1
+      linear_combination (-1 : ℤ) * ha1
+    · show a 1 * 0 + b 1 * -1 - b 1 * 0 = -1
+      linear_combination (-1 : ℤ) * hb1
+  obtain ⟨-, ⟨hP1, hQ1⟩⟩ := diag_herm hω hstar hind hX hXv
+  rcases eisN_one_cases (unit_of_conj hP1 hQ1).2 with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ |
+    ⟨h1, h2⟩
+  · exact S1 X hX a b hXv ha0 hb0 h1 h2
+  · exact S4 X hX a b hXv ha0 hb0 h1 h2
+  · exact S2 X hX a b hXv ha0 hb0 h1 h2
+  · exact S5 X hX a b hXv ha0 hb0 h1 h2
+  · exact S6 X hX a b hXv ha0 hb0 h1 h2
+  · exact S3 X hX a b hXv ha0 hb0 h1 h2
+
+/-- **The diagonal elements of `Γ`.** Each lies in `M` or does after the sign change `δ`: multiply on the right by
+`w²` and `δ` until `d₀ = 1`, then use `diag_d1`. -/
+private theorem diag_good {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {M : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hM : ∀ n ∈ M, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ M)
+    (hMG : ∀ n ∈ M, n ∈ eisSU hω hstar) (hW : genW hω ∈ M) (hV : genV hω ∈ M)
+    {X : (Matrix (Fin 5) (Fin 5) F)ˣ} (hX : X ∈ eisSU hω hstar) {a b : Fin 5 → ℤ}
+    (hXv : X.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b)) :
+    X ∈ M ∨ X * signFlip hω ∈ M := by
+  have hδ := mem_signFlip hω hstar
+  have hconj : ∀ T ∈ M, (signFlip hω)⁻¹ * T⁻¹ * signFlip hω ∈ M := by
+    intro T hT
+    have h := hM _ (M.inv_mem hT) _ ((eisSU hω hstar).inv_mem hδ)
+    rwa [inv_inv] at h
+  have htA : genW hω * genW hω ∈ M := M.mul_mem hW hW
+  have C1 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 0 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := fun Y hY a b hYv ha0 hb0 =>
+    diag_d1 hω hstar hind hM hMG hW hV hY hYv ha0 hb0
+  have C2 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 0 → b 0 = 1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0
+    refine good_of_mul_right htA (hconj _ htA) (C1 _ ((eisSU hω hstar).mul_mem hY (hMG _ htA)) _ _
+      (diag_mul_val hω hYv (tA_val hω)) ?_ ?_)
+    · show a 0 * -1 - b 0 * -1 = 1
+      linear_combination hb0 - ha0
+    · show a 0 * -1 + b 0 * -1 - b 0 * -1 = 0
+      linear_combination (-1 : ℤ) * ha0
+  have C3 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = -1 → b 0 = -1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0
+    refine good_of_mul_right htA (hconj _ htA) (C2 _ ((eisSU hω hstar).mul_mem hY (hMG _ htA)) _ _
+      (diag_mul_val hω hYv (tA_val hω)) ?_ ?_)
+    · show a 0 * -1 - b 0 * -1 = 0
+      linear_combination hb0 - ha0
+    · show a 0 * -1 + b 0 * -1 - b 0 * -1 = 1
+      linear_combination (-1 : ℤ) * ha0
+  have hYd : ∀ Y ∈ eisSU hω hstar, Y * signFlip hω ∈ eisSU hω hstar := fun Y hY =>
+    (eisSU hω hstar).mul_mem hY hδ
+  have C4 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = -1 → b 0 = 0 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0
+    refine good_of_mul_delta (signFlip_sq hω) (C1 _ (hYd Y hY) _ _ (diag_mul_val hω hYv (signFlip_diag hω)) ?_ ?_)
+    · show a 0 * -1 - b 0 * 0 = 1
+      linear_combination (-1 : ℤ) * ha0
+    · show a 0 * 0 + b 0 * -1 - b 0 * 0 = 0
+      linear_combination (-1 : ℤ) * hb0
+  have C5 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 0 → b 0 = -1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0
+    refine good_of_mul_delta (signFlip_sq hω) (C2 _ (hYd Y hY) _ _ (diag_mul_val hω hYv (signFlip_diag hω)) ?_ ?_)
+    · show a 0 * -1 - b 0 * 0 = 0
+      linear_combination (-1 : ℤ) * ha0
+    · show a 0 * 0 + b 0 * -1 - b 0 * 0 = 1
+      linear_combination (-1 : ℤ) * hb0
+  have C6 : ∀ Y ∈ eisSU hω hstar, ∀ a b : Fin 5 → ℤ,
+      Y.val = eisMat ω (Matrix.diagonal a) (Matrix.diagonal b) → a 0 = 1 → b 0 = 1 →
+      Y ∈ M ∨ Y * signFlip hω ∈ M := by
+    intro Y hY a b hYv ha0 hb0
+    refine good_of_mul_delta (signFlip_sq hω) (C3 _ (hYd Y hY) _ _ (diag_mul_val hω hYv (signFlip_diag hω)) ?_ ?_)
+    · show a 0 * -1 - b 0 * 0 = -1
+      linear_combination (-1 : ℤ) * ha0
+    · show a 0 * 0 + b 0 * -1 - b 0 * 0 = -1
+      linear_combination (-1 : ℤ) * hb0
+  obtain ⟨⟨hP0, hQ0⟩, -⟩ := diag_herm hω hstar hind hX hXv
+  rcases eisN_one_cases (unit_of_conj hP0 hQ0).2 with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ |
+    ⟨h1, h2⟩
+  · exact C1 X hX a b hXv h1 h2
+  · exact C4 X hX a b hXv h1 h2
+  · exact C2 X hX a b hXv h1 h2
+  · exact C5 X hX a b hXv h1 h2
+  · exact C6 X hX a b hXv h1 h2
+  · exact C3 X hX a b hXv h1 h2
+
+/-- **Shears along `e₁` generate `Γ` up to one sign change.** Let `N` be a subgroup of `GL₅(F)` with `g n g⁻¹ ∈ N`
+for `n ∈ N` and `g ∈ Γ` (`eisSU`) that contains every shear `S(p)` along `e₁` (`shearE`), and let `1` and `ω` be
+independent over `ℤ`. Then every `g ∈ Γ` lies in `N` or has `g δ ∈ N` for the sign change `δ = diag(−1, 1, 1, 1, −1)`
+(`signFlip`). The proof makes `g` diagonal by left multiplication with shears and the elements `w` and `v` of `N`,
+clearing each column by repeated division with remainder in `ℤ[ω]`, and then multiplies the diagonal on the right by
+`w²`, `v w² v⁻¹`, `v²` and `δ`. -/
+theorem mem_or_flip_of_shears {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    {N : Subgroup (Matrix (Fin 5) (Fin 5) F)ˣ} (hN : ∀ n ∈ N, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N)
+    (hsh : ∀ p : ShearData, shearE hω p ∈ N) {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) :
+    g ∈ N ∨ g * signFlip hω ∈ N := by
+  have hMG : ∀ n ∈ N ⊓ eisSU hω hstar, n ∈ eisSU hω hstar := fun n hn => (Subgroup.mem_inf.1 hn).2
+  have hM : ∀ n ∈ N ⊓ eisSU hω hstar, ∀ g ∈ eisSU hω hstar, g * n * g⁻¹ ∈ N ⊓ eisSU hω hstar :=
+    fun n hn g hg => Subgroup.mem_inf.2 ⟨hN n (Subgroup.mem_inf.1 hn).1 g hg,
+      (eisSU hω hstar).mul_mem ((eisSU hω hstar).mul_mem hg (Subgroup.mem_inf.1 hn).2) ((eisSU hω hstar).inv_mem hg)⟩
+  have hshM : ∀ p : ShearData, shearE hω p ∈ N ⊓ eisSU hω hstar := fun p =>
+    Subgroup.mem_inf.2 ⟨hsh p, mem_shearE hω hstar p⟩
+  have hW := genW_mem hM hshM
+  have hV := genV_mem hM hshM
+  obtain ⟨n, hn, a, b, hD⟩ := reduce_diag hω hstar hind hMG hshM hW hV hg
+  have hDg : n * g ∈ eisSU hω hstar := (eisSU hω hstar).mul_mem (hMG _ hn) hg
+  rcases good_of_mul_left hn (diag_good hω hstar hind hM hMG hW hV hDg hD) with h | h
+  · exact Or.inl (Subgroup.mem_inf.1 h).1
+  · exact Or.inr (Subgroup.mem_inf.1 h).1
+
+/-- **A homomorphism from `Γ` that kills every shear along `e₁` takes at most two values.** If a group homomorphism
+`f` from `Γ` (`eisSU`) has `f(S(p)) = 1` for every shear `S(p)` along `e₁`, and `1` and `ω` are independent over `ℤ`,
+then `f(g)` is `1` or `f(δ)` for every `g`, where `δ` is the sign change `signFlip`. -/
+theorem hom_eq_of_shears {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {H : Type*} [Group H]
+    (f : eisSU hω hstar →* H) (hf : ∀ p : ShearData, f ⟨shearE hω p, (noShuffle_mem hω hstar).2.2.2.2 p⟩ = 1)
+    (g : eisSU hω hstar) : f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ := by
+  have hN : ∀ n ∈ f.ker.map (eisSU hω hstar).subtype, ∀ g ∈ eisSU hω hstar,
+      g * n * g⁻¹ ∈ f.ker.map (eisSU hω hstar).subtype := by
+    rintro n hn g hg
+    obtain ⟨k, hk, rfl⟩ := Subgroup.mem_map.1 hn
+    have hc : (⟨g, hg⟩ : eisSU hω hstar) * k * (⟨g, hg⟩ : eisSU hω hstar)⁻¹ ∈ f.ker :=
+      (MonoidHom.normal_ker f).conj_mem k hk ⟨g, hg⟩
+    exact Subgroup.mem_map.2 ⟨_, hc, rfl⟩
+  have hsh : ∀ p : ShearData, shearE hω p ∈ f.ker.map (eisSU hω hstar).subtype := fun p =>
+    Subgroup.mem_map.2 ⟨⟨shearE hω p, (noShuffle_mem hω hstar).2.2.2.2 p⟩, MonoidHom.mem_ker.2 (hf p), rfl⟩
+  have hsq : f ⟨signFlip hω, mem_signFlip hω hstar⟩ * f ⟨signFlip hω, mem_signFlip hω hstar⟩ = 1 := by
+    rw [← map_mul]
+    have e : (⟨signFlip hω, mem_signFlip hω hstar⟩ : eisSU hω hstar) * ⟨signFlip hω, mem_signFlip hω hstar⟩ = 1 :=
+      Subtype.ext (signFlip_sq hω)
+    rw [e, map_one]
+  rcases mem_or_flip_of_shears hω hstar hind hN hsh g.2 with h | h
+  · left
+    obtain ⟨k, hk, hk'⟩ := Subgroup.mem_map.1 h
+    have e : k = g := Subtype.ext hk'
+    rw [← e]
+    exact MonoidHom.mem_ker.1 hk
+  · right
+    obtain ⟨k, hk, hk'⟩ := Subgroup.mem_map.1 h
+    have e : k = g * ⟨signFlip hω, mem_signFlip hω hstar⟩ := Subtype.ext hk'
+    have h1 : f k = 1 := MonoidHom.mem_ker.1 hk
+    rw [e, map_mul] at h1
+    exact (eq_inv_of_mul_eq_one_left h1).trans (inv_eq_of_mul_eq_one_right hsq)
+
+/-- **The image of a homomorphism from `Γ` that kills a sign change and an element of order three has at most two
+elements.** If `f(s₁) = 1` or `f(s₂) = 1`, and `f(t₁) = 1` or `f(t₂) = 1`, then `f(g)` is `1` or `f(δ)` for every
+`g ∈ Γ`: `shear_ker_of_signs` kills every shear along `e₁`, and `hom_eq_of_shears` does the rest. -/
+theorem hom_image_two {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {H : Type*} [Group H]
+    (f : eisSU hω hstar →* H)
+    (hs : f ⟨signOne hω, (noShuffle_mem hω hstar).1⟩ = 1 ∨ f ⟨signTwo hω, (noShuffle_mem hω hstar).2.1⟩ = 1)
+    (ht : f ⟨rootOne hω, (noShuffle_mem hω hstar).2.2.1⟩ = 1 ∨
+      f ⟨rootTwo hω, (noShuffle_mem hω hstar).2.2.2.1⟩ = 1)
+    (g : eisSU hω hstar) : f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ :=
+  hom_eq_of_shears hω hstar hind f (shear_ker_of_signs hω hstar f hs ht) g
+
 end NoShuffleGen
 
 end SMAnchor
