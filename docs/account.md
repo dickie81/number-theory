@@ -2,7 +2,7 @@
 
 The library on one page: what it proves, what that rests on, how much of number theory it covers, and where the next
 results are. Every result here names the Lean theorem that proves it; a check file prints its axioms, or those of a
-theorem that uses it. [`inventory.md`](inventory.md) lists all 2746 printed theorems, marking *opt-in* the 14 that
+theorem that uses it. [`inventory.md`](inventory.md) lists all 2965 printed theorems, marking *opt-in* the 14 that
 rest on the Linnik paper's certificates, whose build is opt-in (`lib/check/CheckLinnik.lean`), and
 [`formalisations/`](../formalisations/README.md) gives the sources. `scripts/check_account.py`, which CI runs, checks
 that every Lean name and path on this page exists.
@@ -14,8 +14,8 @@ In that slice the library reaches current research (Guth and Maynard's large val
 density estimate, OpenAI's zero-free half-plane, Alpöge and Furman's two thirds of the zeros on the critical line) and
 proves Linnik exponents of its own: `21/10` and `43/20` with no hypothesis, on certificates whose build is opt-in, and
 `2 + η` under GRH, which L. Alpöge's Lean archive proves (an input, below). Outside it the library has what its proofs
-needed and nothing more. By the
-sections of MSC 2020's Number theory (11):
+needed, and results formalised for their own sake, the arithmetic of the Standard Model's gauge group among them
+([note](../formalisations/sm-anchor.md)). By the sections of MSC 2020's Number theory (11):
 
 | Section | Here |
 |---|---|
@@ -28,11 +28,11 @@ sections of MSC 2020's Number theory (11):
 | 11G Arithmetic algebraic geometry | Hasse's bound for every elliptic curve over a finite field of odd characteristic, by Manin's proof, and the Riemann hypothesis for it in every degree from the lattice of Manin's twist; for `y² = x³ + D`, the Frobenius as an Eisenstein integer of norm `q`; Gauss's count `p − 2 + L` of `x³ + y³ = 1` modulo `p` and the `p + 1 + L` points of the Fermat cubic, within `2√p` of `p + 1` (`FermatCubicCount.card_eq`, `FermatCubicCount.abs_sub_le`) |
 | 11E Forms | Jacobi's four-square theorem `r₄(n) = 8Σ_{d ∣ n, 4 ∤ d} d` (`JacobiFourSquares.r4_eq`), by Hirschhorn's proof from the triple product identity (`JacobiFourSquares.jtp`), and what it gives: `r₄` prime by prime (`FourSquareTeeth.r4_pow_mul`), the alternating lattice sum of `ℤ⁴` (`FourSquareTeeth.lseries_alt`), `ζ(2) = π²/6` from the points of `ℤ⁴` in balls (`FourSquareResidue.riemannZeta_two_of_lattice`), Siegel's formula `r₄(n) = π²n∏_p δ_p(n)` (`SiegelFour.siegel`), Jacobi's eight-square theorem (`JacobiEightSquares.r8_eq`) with `ζ(4) = π⁴/90` from the points of `ℤ⁸` in balls (`EightSquareResidue.riemannZeta_four_of_lattice`), the two-variable zeta function of Lagarias and Rains at `w = 4` (`TwoVariableZeta.Z_four`), and the lattices `x² + xy + y²` (hexagonal), `x² + 2y²` and `x² + xy + 2y²`, whose Epstein zeta functions are those of `ℚ(√−3)`, `ℚ(√−2)` and `ℚ(√−7)` and whose RH is `RH ∧ GRH(χ_d)` for `d = −3, −8, −7` (`EpsteinHexagonal.rh_hex_iff`, `EpsteinTwo.rh_iff`, `EpsteinSeven.rh_iff`); the flat rectangular lattices, whose Epstein zeta functions have a real zero in `(½, 1)` once `y > e²`, `x² + 58y²` among them (`EpsteinFlat.not_rh`, `EpsteinFlat.not_rh_fiftyEight`); and Weng's rank-2 zeta function of `ℚ`, which satisfies RH with no hypothesis (`WengRankTwo.rh_weng`); and congruences: the theta series of `x² + xy + y²`, `x² + xy + 2y²` and `x² + y²` agree with Eisenstein series modulo `3`, `7` and `4` (`SquaresCongruences.hex_modEq`, `SquaresCongruences.seven_modEq`, `SquaresCongruences.two_modEq`), and `r₈(n) ≡ 2r₄(n) (mod 64)` (`SquaresCongruences.r8_modEq`) |
 | 11P Additive number theory; partitions | Ramanujan's congruences `p(5n + 4) ≡ 0 (mod 5)` and `p(7n + 5) ≡ 0 (mod 7)`, and their analogues for coloured partitions, `p₋₃(3n + 2) ≡ 0 (mod 9)` among them, from Jacobi's cube identity and Mathlib's pentagonal number theorem (`RamanujanCongruences.ramanujan_five`, `RamanujanCongruences.ramanujan_seven`, `RamanujanCongruences.coloured_three_nine`), and they are the first members of four infinite families, uniform in the prime `ℓ`, from `η`, `η³`, `η⁴` and `η⁶` (`RamanujanFamilies.family_one`, `RamanujanFamilies.family_three`, `RamanujanFamilies.family_four`, `RamanujanFamilies.family_six`). No additive problems beyond the sums of four and eight squares of 11E |
-| 11B, 11C, 11D, 11H, 11J, 11K, 11S, 11U, 11Z | Nothing beyond Mathlib: no Diophantine equations, elliptic curves over global fields, modular forms in general, Diophantine approximation or local fields |
+| 11B, 11C, 11D, 11H, 11J, 11K, 11S, 11U, 11Z | No theory beyond Mathlib's: three small Diophantine equations (`SMAnchor.three_sq_ne_seven_sq`, `SMAnchor.two_sq_ne_three_sq`, `SMAnchor.hypercharge_unique_rat`), but no elliptic curves over global fields, modular forms in general, Diophantine approximation or local fields |
 
-Two of the twenty sections in depth, seven in part, eleven not at all. Mathlib supplies the floor: `ζ` and Dirichlet
-`L`-functions with their functional equations and their non-vanishing on `Re s = 1`, Dirichlet's theorem, and number
-fields with their class groups and the class number formula.
+Two of the twenty sections in depth, nine in part, nine hardly or not at all. Mathlib supplies the floor: `ζ` and
+Dirichlet `L`-functions with their functional equations and their non-vanishing on `Re s = 1`, Dirichlet's theorem, and
+number fields with their class groups and the class number formula.
 
 ## What it rests on
 
@@ -355,7 +355,7 @@ In order of what is in reach.
 6. **Tools that are missing.** The large sieve over all moduli `q ≤ Q` (the library has one modulus at a time), so no
    Bombieri–Vinogradov; bounds for Kloosterman sums, which the bilinear Type I estimate avoids; exponent pairs (the
    Weyl bound is only a hypothesis, or a consequence of the rebuild's top, `HalfPlaneGRH.RHandGRH.weylBound`);
-   Selberg's and Rosser's sieves; anything in the twelve sections the library does not touch.
+   Selberg's and Rosser's sieves; anything in the nine sections of the table's last row.
 
 ## Debts
 
