@@ -13405,6 +13405,123 @@ theorem hom_perm_three_sq {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : 
       Subtype.ext (signFlip_sq hω)
     rw [h, ← map_mul, e, map_one]
 
+/-! ### A homomorphism from `Γ` to a commutative group takes at most two values
+
+A second quarter turn `y` (`sideTurn`), which in the basis `b₁, …, b₅` fixes `b₃`, `b₄` and `b₅` and sends `b₁ ↦ b₂` and
+`b₂ ↦ −b₁`, lies in `Γ`. With the quarter turn `z` it satisfies two relations that hold among the rotations of a cube:
+`y z y⁻¹ = z y⁻¹ z⁻¹` and `(z y⁻¹)³ = 1`. For a homomorphism `f` to a commutative group the first says `f(y) = f(z)⁻¹`,
+the second then `f(z)⁶ = 1`, and `z⁴ = 1` leaves `f(s₂) = f(z)² = 1`. Since `z` inverts `t₂`, which has order three,
+`f(t₂) = 1` as well. So `hom_image_two` applies: `f` takes only the values `1` and `f(δ)` (`hom_comm_image_two`), and
+since `δ² = 1` the square of every value is `1` (`hom_comm_sq`). -/
+
+/-- The whole-number part of the quarter turn `y`. -/
+private def nsYA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, -1, -1; 0, 1, 0, -1, 1; 0, 0, 1, 0, 0; 1, -1, 0, 0, 1; -1, -1, 0, -1, 0]
+
+/-- The `ω`-part of the quarter turn `y`. -/
+private def nsYB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 1, 0, 0, 0; -1, 1, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, -1, 1; 0, 0, 0, -1, -1]
+
+/-- The whole-number part of the inverse of `y`. -/
+private def nsYiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 1, -1; 0, 1, 0, -1, -1; 0, 0, 1, 0, 0; -1, -1, 0, 0, -1; -1, 1, 0, 1, 0]
+
+/-- The `ω`-part of the inverse of `y`. -/
+private def nsYiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, -1, 0, 0, 0; 1, 1, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, -1, -1; 0, 0, 0, 1, -1]
+
+/-- **The quarter turn `y`**: in the basis `diagBasis` (`noShuffle_diagonal`) it fixes the last three vectors, sends the
+first to the second and the second to minus the first. -/
+def sideTurn {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsYA nsYB nsYiA nsYiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+private theorem sideTurn_quarterTurn {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    sideTurn hω * quarterTurn hω * (sideTurn hω)⁻¹ = quarterTurn hω * (sideTurn hω)⁻¹ * (quarterTurn hω)⁻¹ := by
+  apply Units.ext
+  show eisMat ω nsYA nsYB * eisMat ω nsZA nsZB * eisMat ω nsYiA nsYiB =
+    eisMat ω nsZA nsZB * eisMat ω nsYiA nsYiB * eisMat ω nsZiA nsZiB
+  rw [eisMat_mul hω, eisMat_mul hω, eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+private theorem quarterTurn_sideTurn_cube {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    quarterTurn hω * (sideTurn hω)⁻¹ * (quarterTurn hω * (sideTurn hω)⁻¹) * (quarterTurn hω * (sideTurn hω)⁻¹) =
+      1 := by
+  apply Units.ext
+  show eisMat ω nsZA nsZB * eisMat ω nsYiA nsYiB * (eisMat ω nsZA nsZB * eisMat ω nsYiA nsYiB) *
+    (eisMat ω nsZA nsZB * eisMat ω nsYiA nsYiB) = 1
+  rw [eisMat_mul hω, eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+/-- If `y z y⁻¹ = z y⁻¹ z⁻¹`, a homomorphism to a commutative group sends `y` to the inverse of the image of `z`. -/
+private theorem comm_turn {G A : Type*} [Group G] [CommGroup A] (f : G →* A) {y z : G}
+    (h : y * z * y⁻¹ = z * y⁻¹ * z⁻¹) : f y = (f z)⁻¹ := by
+  have e := congrArg f h
+  simp only [map_mul, map_inv] at e
+  rw [mul_right_comm (f y), mul_inv_cancel, one_mul, mul_right_comm (f z), mul_inv_cancel, one_mul] at e
+  rw [e, inv_inv]
+
+/-- The quarter turn `y` lies in `Γ`: by its relation with `z`, its determinant is the inverse of that of `z`. -/
+private theorem mem_sideTurn {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : sideTurn hω ∈ eisSU hω hstar := by
+  have hz : Units.map (Matrix.detMonoidHom (n := Fin 5) (R := F)) (quarterTurn hω) = 1 :=
+    Units.ext ((mem_eisSU hω hstar _).1 (mem_quarterTurn hω hstar)).2.2
+  have hy : Units.map (Matrix.detMonoidHom (n := Fin 5) (R := F)) (sideTurn hω) = 1 :=
+    (comm_turn (Units.map (Matrix.detMonoidHom (n := Fin 5) (R := F))) (sideTurn_quarterTurn hω)).trans
+      ((congrArg Inv.inv hz).trans inv_one)
+  exact mem_of_ids hω hstar (show (sideTurn hω).val = eisMat ω nsYA nsYB from rfl) (by decide +kernel)
+    (by decide +kernel) (congrArg Units.val hy)
+
+private theorem eq_one_of_cube_sq {A : Type*} [Group A] {u : A} (h3 : u * u * u = 1) (h2 : u * u = 1) : u = 1 := by
+  rw [h2, one_mul] at h3
+  exact h3
+
+/-- A homomorphism to a commutative group kills `s = z²` when `z⁴ = 1`, `y z y⁻¹ = z y⁻¹ z⁻¹` and `(z y⁻¹)³ = 1`. -/
+private theorem comm_kill_of_turns {G A : Type*} [Group G] [CommGroup A] (f : G →* A) {y z s : G} (hzz : z * z = s)
+    (hss : s * s = 1) (hyz : y * z * y⁻¹ = z * y⁻¹ * z⁻¹) (h3 : z * y⁻¹ * (z * y⁻¹) * (z * y⁻¹) = 1) : f s = 1 := by
+  have e3 := congrArg f h3
+  have e4 := congrArg f hss
+  rw [← hzz] at e4 ⊢
+  simp only [map_mul, map_inv, map_one, comm_turn f hyz, inv_inv] at e3 e4 ⊢
+  exact eq_one_of_cube_sq e3 e4
+
+/-- A homomorphism to a commutative group kills `t` when `z t = t⁻¹ z` and `t³ = 1`. -/
+private theorem comm_kill_of_inv {G A : Type*} [Group G] [CommGroup A] (f : G →* A) {z t : G} (hzt : z * t = t⁻¹ * z)
+    (h3 : t * t * t = 1) : f t = 1 := by
+  have e3 := congrArg f h3
+  have e := congrArg f hzt
+  simp only [map_mul, map_inv, map_one] at e3 e
+  rw [mul_comm (f z)] at e
+  exact eq_one_of_cube_sq e3 (mul_eq_one_iff_eq_inv.2 (mul_right_cancel e))
+
+/-- **A homomorphism from `Γ` to a commutative group takes at most two values.** If `1` and `ω` are independent over
+`ℤ`, every homomorphism `f` from `Γ` (`eisSU`) to a commutative group has `f(g) = 1` or `f(g) = f(δ)` for every `g`,
+where `δ` is the sign change `signFlip`. The relations between the quarter turns `sideTurn` and `quarterTurn` of `Γ`
+make `f` kill `s₂`, the order-three element `t₂` is inverted by `quarterTurn` and so killed too, and `hom_image_two`
+applies. -/
+theorem hom_comm_image_two {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {A : Type*} [CommGroup A]
+    (f : eisSU hω hstar →* A) (g : eisSU hω hstar) : f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ := by
+  have hs := comm_kill_of_turns f (y := ⟨sideTurn hω, mem_sideTurn hω hstar⟩)
+    (z := ⟨quarterTurn hω, mem_quarterTurn hω hstar⟩) (s := ⟨signTwo hω, (noShuffle_mem hω hstar).2.1⟩)
+    (Subtype.ext (quarterTurn_sq hω)) (Subtype.ext (signTwo_sq hω)) (Subtype.ext (sideTurn_quarterTurn hω))
+    (Subtype.ext (quarterTurn_sideTurn_cube hω))
+  have ht := comm_kill_of_inv f (z := ⟨quarterTurn hω, mem_quarterTurn hω hstar⟩)
+    (t := ⟨rootTwo hω, (noShuffle_mem hω hstar).2.2.2.1⟩) (Subtype.ext (quarterTurn_rootTwo hω))
+    (Subtype.ext (rootTwo_cube hω))
+  exact hom_image_two hω hstar hind f (Or.inr hs) (Or.inr ht) g
+
+/-- **Every value of a homomorphism from `Γ` to a commutative group has square one.** If `1` and `ω` are independent
+over `ℤ`, a homomorphism `f` from `Γ` (`eisSU`) to a commutative group has `f(g)² = 1` for every `g`; so a homomorphism
+to the nonzero complex numbers takes only the values `1` and `−1`. -/
+theorem hom_comm_sq {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) (hstar : star ω = ω ^ 2)
+    (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {A : Type*} [CommGroup A] (f : eisSU hω hstar →* A)
+    (g : eisSU hω hstar) : f g * f g = 1 := by
+  rcases hom_comm_image_two hω hstar hind f g with h | h
+  · rw [h, one_mul]
+  · have e : (⟨signFlip hω, mem_signFlip hω hstar⟩ : eisSU hω hstar) * ⟨signFlip hω, mem_signFlip hω hstar⟩ = 1 :=
+      Subtype.ext (signFlip_sq hω)
+    rw [h, ← map_mul, e, map_one]
+
 end NoShuffleGen
 
 end SMAnchor
