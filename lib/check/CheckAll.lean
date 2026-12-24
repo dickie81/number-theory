@@ -3506,6 +3506,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.mem_or_flip_of_shears
 #print axioms SMAnchor.hom_eq_of_shears
 #print axioms SMAnchor.hom_image_two
+#print axioms SMAnchor.hom_image_two_of_facts
+#print axioms SMAnchor.hom_perm_three_image_two
+#print axioms SMAnchor.hom_perm_three_sq
 
 /-! ### What `cglDensity` uses
 

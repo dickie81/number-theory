@@ -13172,6 +13172,238 @@ theorem hom_image_two {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^
     (g : eisSU hω hstar) : f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ :=
   hom_eq_of_shears hω hstar hind f (shear_ker_of_signs hω hstar f hs ht) g
 
+/-! ### No homomorphism from `Γ` cycles three things
+
+The quarter turn `z` (`quarterTurn`), which in the basis `b₁, …, b₅` fixes `b₁`, `b₄` and `b₅` and sends `b₂ ↦ b₃` and
+`b₃ ↦ −b₂`, lies in `Γ`; it squares to `s₂`, commutes with `t₁` and inverts `t₂`. In a group where every element whose
+fourth power is `1` has square `1`, and where no element inverts one element of order three while commuting with
+another, a homomorphism from `Γ` therefore kills `s₂`, and `t₁` or `t₂`, and takes at most two values by `hom_image_two`
+(`hom_image_two_of_facts`). Both facts hold in the dihedral group of order six, checked element by element, and that
+group is the group of permutations of three things; so every homomorphism `f` from `Γ` to the permutations of `Fin 3`
+takes only the values `1` and `f(δ)` (`hom_perm_three_image_two`), and sends every element to the identity or a swap,
+never to a cycle of all three (`hom_perm_three_sq`). -/
+
+/-- The whole-number part of the quarter turn `z`. -/
+private def nsZA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, -1, 0; 0, 1, 0, 1, 0; 0, -1, -1, 0, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the quarter turn `z`. -/
+private def nsZB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, 0]
+
+/-- The whole-number part of the inverse of `z`. -/
+private def nsZiA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, -1, 0; 0, -1, 0, -1, 0; 0, -1, 1, 0, 0; 0, 0, 0, 0, 1]
+
+/-- The `ω`-part of the inverse of `z`. -/
+private def nsZiB : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![0, 0, 0, 0, 0; 0, 1, -1, 0, 0; 0, 0, 0, -1, 0; 0, 0, 0, -1, 0; 0, 0, 0, 0, 0]
+
+/-- **The quarter turn `z`**: in the basis `diagBasis` (`noShuffle_diagonal`) it fixes the first, fourth and fifth
+vectors, sends the second to the third and the third to minus the second. -/
+def quarterTurn {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) : (Matrix (Fin 5) (Fin 5) F)ˣ :=
+  mkGL hω nsZA nsZB nsZiA nsZiB ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+
+/-- `z` in the basis `diagBasis`. -/
+private def nsZdA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 0, -1, 0, 0; 0, 1, 0, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- The swap of the second and third basis vectors. -/
+private def nsSwA : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 0, 1, 0, 0; 0, 1, 0, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- A whole-number change of basis in which the swap is upper triangular. -/
+private def nsSwX : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 1, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- The inverse of `nsSwX`. -/
+private def nsSwY : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, -1, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+/-- The swap in the basis `nsSwX`: upper triangular, with diagonal `1, 1, −1, 1, 1`. -/
+private def nsSwT : Matrix (Fin 5) (Fin 5) ℤ :=
+  !![1, 0, 0, 0, 0; 0, 1, 1, 0, 0; 0, 0, -1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
+
+private theorem nsSwT_upper : ∀ i j : Fin 5, j < i → nsSwT i j = 0 := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
+
+/-- The quarter turn lies in `Γ`: its determinant is that of `nsZdA`, the product of a sign change and a swap. -/
+private theorem mem_quarterTurn {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) : quarterTurn hω ∈ eisSU hω hstar := by
+  refine mem_of_ids hω hstar (show (quarterTurn hω).val = eisMat ω nsZA nsZB from rfl) (by decide +kernel)
+    (by decide +kernel) ?_
+  have e : eisMat ω nsZdA 0 = eisMat ω (Matrix.diagonal ![1, -1, 1, 1, 1]) 0 * eisMat ω nsSwA 0 := by
+    rw [eisMat_mul hω]
+    exact eisMat_congr (by decide +kernel) (by decide +kernel)
+  rw [det_split hω (A := nsZA) (B := nsZB) (DA := nsZdA) (DB := 0) (by decide +kernel) (by decide +kernel), e,
+    Matrix.det_mul,
+    det_eisMat_upper ω (Matrix.diagonal ![1, -1, 1, 1, 1]) 0 1 0 (-1) 0 1 0 1 0 1 0 (upper_diag _) upper_zero
+      (by decide +kernel),
+    det_frame hω (M := nsSwA) (X := nsSwX) (T := nsSwT) (Y := nsSwY) ⟨by decide +kernel, by decide +kernel⟩
+      (by decide +kernel) (by decide +kernel),
+    det_eisMat_upper ω nsSwT 0 1 0 1 0 (-1) 0 1 0 1 0 nsSwT_upper upper_zero (by decide +kernel)]
+  norm_num
+
+private theorem quarterTurn_sq {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    quarterTurn hω * quarterTurn hω = signTwo hω := by
+  apply Units.ext
+  show eisMat ω nsZA nsZB * eisMat ω nsZA nsZB = eisMat ω nsS2A nsS2B
+  rw [eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+private theorem signTwo_sq {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    signTwo hω * signTwo hω = 1 := by
+  apply Units.ext
+  show eisMat ω nsS2A nsS2B * eisMat ω nsS2A nsS2B = 1
+  rw [eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+private theorem rootOne_cube {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    rootOne hω * rootOne hω * rootOne hω = 1 := by
+  apply Units.ext
+  show eisMat ω nsT1A nsT1B * eisMat ω nsT1A nsT1B * eisMat ω nsT1A nsT1B = 1
+  rw [eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+private theorem rootTwo_cube {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    rootTwo hω * rootTwo hω * rootTwo hω = 1 := by
+  apply Units.ext
+  show eisMat ω nsT2A nsT2B * eisMat ω nsT2A nsT2B * eisMat ω nsT2A nsT2B = 1
+  rw [eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_eq_one (by decide +kernel) (by decide +kernel)
+
+private theorem quarterTurn_rootOne {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    quarterTurn hω * rootOne hω = rootOne hω * quarterTurn hω := by
+  apply Units.ext
+  show eisMat ω nsZA nsZB * eisMat ω nsT1A nsT1B = eisMat ω nsT1A nsT1B * eisMat ω nsZA nsZB
+  rw [eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+private theorem quarterTurn_rootTwo {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
+    quarterTurn hω * rootTwo hω = (rootTwo hω)⁻¹ * quarterTurn hω := by
+  apply Units.ext
+  show eisMat ω nsZA nsZB * eisMat ω nsT2A nsT2B = eisMat ω nsT2iA nsT2iB * eisMat ω nsZA nsZB
+  rw [eisMat_mul hω, eisMat_mul hω]
+  exact eisMat_congr (by decide +kernel) (by decide +kernel)
+
+/-- Four elements of a group with the relations of `z`, `s₂`, `t₁` and `t₂`: in a group `H` with the two facts below,
+a homomorphism to `H` kills `s`, and `t₁` or `t₂`. -/
+private theorem kill_of_rels {G H : Type*} [Group G] [Group H]
+    (h4 : ∀ p : H, p * p * (p * p) = 1 → p * p = 1)
+    (h3 : ∀ a b p : H, a * a * a = 1 → b * b * b = 1 → p * a = a⁻¹ * p → p * b = b * p → a = 1 ∨ b = 1)
+    (f : G →* H) {z s t₁ t₂ : G} (hzz : z * z = s) (hss : s * s = 1) (h1 : t₁ * t₁ * t₁ = 1)
+    (h2 : t₂ * t₂ * t₂ = 1) (hz1 : z * t₁ = t₁ * z) (hz2 : z * t₂ = t₂⁻¹ * z) :
+    f s = 1 ∧ (f t₁ = 1 ∨ f t₂ = 1) := by
+  have hp : f z * f z * (f z * f z) = 1 := by rw [← map_mul, hzz, ← map_mul, hss, map_one]
+  have hs : f s = 1 := by
+    rw [← hzz, map_mul]
+    exact h4 _ hp
+  refine ⟨hs, ?_⟩
+  have ha : f t₂ * f t₂ * f t₂ = 1 := by rw [← map_mul, ← map_mul, h2, map_one]
+  have hb : f t₁ * f t₁ * f t₁ = 1 := by rw [← map_mul, ← map_mul, h1, map_one]
+  have hpa : f z * f t₂ = (f t₂)⁻¹ * f z := by rw [← map_mul, hz2, map_mul, map_inv]
+  have hpb : f z * f t₁ = f t₁ * f z := by rw [← map_mul, hz1, map_mul]
+  exact (h3 _ _ _ ha hb hpa hpb).symm
+
+/-- **A homomorphism from `Γ` to a group with two facts about elements of order two and three takes at most two
+values.** Let `H` be a group in which every element whose fourth power is `1` has square `1`, and in which, of two
+elements `a` and `b` with `a³ = b³ = 1`, one is `1` whenever some `p` has `pa = a⁻¹p` and `pb = bp`. If `1` and `ω` are
+independent over `ℤ`, every homomorphism `f` from `Γ` (`eisSU`) to `H` has `f(g) = 1` or `f(g) = f(δ)` for every `g`,
+where `δ` is the sign change `signFlip`. The quarter turn `quarterTurn` lies in `Γ`, squares to `s₂`, commutes with `t₁`
+and inverts `t₂`; so `f` kills `s₂`, and `t₁` or `t₂`, and `hom_image_two` applies. -/
+theorem hom_image_two_of_facts {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0) {H : Type*} [Group H]
+    (h4 : ∀ p : H, p * p * (p * p) = 1 → p * p = 1)
+    (h3 : ∀ a b p : H, a * a * a = 1 → b * b * b = 1 → p * a = a⁻¹ * p → p * b = b * p → a = 1 ∨ b = 1)
+    (f : eisSU hω hstar →* H) (g : eisSU hω hstar) : f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ := by
+  obtain ⟨hs, ht⟩ := kill_of_rels h4 h3 f (z := ⟨quarterTurn hω, mem_quarterTurn hω hstar⟩)
+    (s := ⟨signTwo hω, (noShuffle_mem hω hstar).2.1⟩) (t₁ := ⟨rootOne hω, (noShuffle_mem hω hstar).2.2.1⟩)
+    (t₂ := ⟨rootTwo hω, (noShuffle_mem hω hstar).2.2.2.1⟩) (Subtype.ext (quarterTurn_sq hω))
+    (Subtype.ext (signTwo_sq hω)) (Subtype.ext (rootOne_cube hω)) (Subtype.ext (rootTwo_cube hω))
+    (Subtype.ext (quarterTurn_rootOne hω)) (Subtype.ext (quarterTurn_rootTwo hω))
+  exact hom_image_two hω hstar hind f (Or.inr hs) ht g
+
+/-- The two facts of `hom_image_two_of_facts` in the dihedral group of order six, checked element by element. -/
+private theorem dihedral_three_facts :
+    (∀ p : DihedralGroup 3, p * p * (p * p) = 1 → p * p = 1) ∧
+      ∀ a b p : DihedralGroup 3, a * a * a = 1 → b * b * b = 1 → p * a = a⁻¹ * p → p * b = b * p → a = 1 ∨ b = 1 := by
+  decide +kernel
+
+/-- The two facts of `hom_image_two_of_facts` carry over along an isomorphism. -/
+private theorem facts_of_mulEquiv {H K : Type*} [Group H] [Group K] (e : K ≃* H)
+    (h : (∀ p : K, p * p * (p * p) = 1 → p * p = 1) ∧
+      ∀ a b p : K, a * a * a = 1 → b * b * b = 1 → p * a = a⁻¹ * p → p * b = b * p → a = 1 ∨ b = 1) :
+    (∀ p : H, p * p * (p * p) = 1 → p * p = 1) ∧
+      ∀ a b p : H, a * a * a = 1 → b * b * b = 1 → p * a = a⁻¹ * p → p * b = b * p → a = 1 ∨ b = 1 := by
+  have one : ∀ x : H, e.symm x = 1 → x = 1 := fun x hx => e.symm.injective (hx.trans (map_one e.symm).symm)
+  refine ⟨fun p hp => one _ ?_, fun a b p ha hb hpa hpb => ?_⟩
+  · have hp' := congrArg e.symm hp
+    simp only [map_mul, map_one] at hp' ⊢
+    exact h.1 _ hp'
+  · have ha' := congrArg e.symm ha
+    have hb' := congrArg e.symm hb
+    have hpa' := congrArg e.symm hpa
+    have hpb' := congrArg e.symm hpb
+    simp only [map_mul, map_inv, map_one] at ha' hb' hpa' hpb'
+    exact (h.2 _ _ _ ha' hb' hpa' hpb').imp (one a) (one b)
+
+/-- The corner `i` of a triangle with corners `0`, `1` and `2`. -/
+private def triCorner (i : ZMod 3) : Fin 3 :=
+  ⟨i.val % 3, Nat.mod_lt _ (by decide)⟩
+
+/-- The permutation of the corners of a triangle that an element of the dihedral group of order six gives: the rotation
+`r i` sends `v ↦ v − i` and the reflection `sr i` sends `v ↦ i − v`. -/
+private def trianglePerm : DihedralGroup 3 → Equiv.Perm (Fin 3)
+  | .r i => Equiv.subRight (triCorner i)
+  | .sr i => Equiv.subLeft (triCorner i)
+
+private theorem trianglePerm_one : ∀ v : Fin 3, trianglePerm 1 v = (1 : Equiv.Perm (Fin 3)) v := by
+  decide +kernel
+
+private theorem trianglePerm_mul : ∀ (x y : DihedralGroup 3) (v : Fin 3),
+    trianglePerm (x * y) v = (trianglePerm x * trianglePerm y) v := by
+  decide +kernel
+
+private theorem trianglePerm_inj : ∀ x y : DihedralGroup 3, trianglePerm x 0 = trianglePerm y 0 →
+    trianglePerm x 1 = trianglePerm y 1 → x = y := by
+  decide +kernel
+
+/-- `trianglePerm` as a homomorphism. -/
+private def triangleHom : DihedralGroup 3 →* Equiv.Perm (Fin 3) where
+  toFun := trianglePerm
+  map_one' := Equiv.ext trianglePerm_one
+  map_mul' x y := Equiv.ext (trianglePerm_mul x y)
+
+/-- The dihedral group of order six is the group of permutations of three things. -/
+private theorem triangleHom_bijective : Function.Bijective triangleHom := by
+  refine (Fintype.bijective_iff_injective_and_card _).2 ⟨fun x y h => trianglePerm_inj x y (DFunLike.congr_fun h 0)
+    (DFunLike.congr_fun h 1), ?_⟩
+  rw [DihedralGroup.card, Fintype.card_perm, Fintype.card_fin] <;> decide
+
+/-- **No homomorphism from `Γ` to the permutations of three things cycles them.** If `1` and `ω` are independent over
+`ℤ`, every homomorphism `f` from `Γ` (`eisSU`) to the permutations of `Fin 3` has `f(g) = 1` or `f(g) = f(δ)` for every
+`g`, where `δ` is the sign change `signFlip`: the two facts of `hom_image_two_of_facts` hold in the dihedral group of
+order six, element by element, and that group is isomorphic to the permutations of `Fin 3`. -/
+theorem hom_perm_three_image_two {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    (f : eisSU hω hstar →* Equiv.Perm (Fin 3)) (g : eisSU hω hstar) :
+    f g = 1 ∨ f g = f ⟨signFlip hω, mem_signFlip hω hstar⟩ :=
+  have h := facts_of_mulEquiv (MulEquiv.ofBijective triangleHom triangleHom_bijective) dihedral_three_facts
+  hom_image_two_of_facts hω hstar hind h.1 h.2 f g
+
+/-- **Every element of `Γ` acts on three things as the identity or as a swap.** If `1` and `ω` are independent over
+`ℤ`, a homomorphism `f` from `Γ` (`eisSU`) to the permutations of `Fin 3` has `f(g)² = 1` for every `g`: no element is
+sent to a cycle of all three. -/
+theorem hom_perm_three_sq {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
+    (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
+    (f : eisSU hω hstar →* Equiv.Perm (Fin 3)) (g : eisSU hω hstar) : f g * f g = 1 := by
+  rcases hom_perm_three_image_two hω hstar hind f g with h | h
+  · rw [h, one_mul]
+  · have e : (⟨signFlip hω, mem_signFlip hω hstar⟩ : eisSU hω hstar) * ⟨signFlip hω, mem_signFlip hω hstar⟩ = 1 :=
+      Subtype.ext (signFlip_sq hω)
+    rw [h, ← map_mul, e, map_one]
+
 end NoShuffleGen
 
 end SMAnchor
