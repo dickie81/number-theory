@@ -11676,8 +11676,8 @@ private theorem antiDiag5_mul (M : Matrix (Fin 5) (Fin 5) ℤ) :
   fin_cases i <;> simp [antiDiag5, Matrix.mul_apply, Fin.sum_univ_five]
 
 private theorem herm_expand (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) :
-    (((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * A - ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B) a b =
-      hermRe A B a b := by
+    ((((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * A - ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B :
+      Matrix (Fin 5) (Fin 5) ℤ)) a b = hermRe A B a b := by
   simp only [Matrix.mul_zero, sub_zero, zero_add, Matrix.mul_assoc, antiDiag5_mul]
   simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_five, Matrix.transpose_apply, Matrix.neg_apply,
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
@@ -11686,8 +11686,8 @@ private theorem herm_expand (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) :
   ring
 
 private theorem himg_expand (A B : Matrix (Fin 5) (Fin 5) ℤ) (a b : Fin 5) :
-    (((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * B + ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * A -
-      ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B) a b = hermIm A B a b := by
+    ((((Aᵀ - Bᵀ) * antiDiag5 - -Bᵀ * 0) * B + ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * A -
+      ((Aᵀ - Bᵀ) * 0 + -Bᵀ * antiDiag5 - -Bᵀ * 0) * B : Matrix (Fin 5) (Fin 5) ℤ)) a b = hermIm A B a b := by
   simp only [Matrix.mul_zero, sub_zero, zero_add, Matrix.mul_assoc, antiDiag5_mul]
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_five, Matrix.transpose_apply,
     Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
@@ -11839,7 +11839,7 @@ private def shearOf (a₁ b₁ a₂ b₂ a₃ b₃ : ℤ) : ShearData :=
   ⟨a₁, b₁, a₂, b₂, a₃, b₃, 0, -(a₂ ^ 2 - a₂ * b₂ + b₂ ^ 2 + 2 * a₁ * a₃ - a₁ * b₃ - a₃ * b₁ + 2 * b₁ * b₃), by ring⟩
 
 /-- **Rounding against the pivot.** A shear leaves row `4` of column `c` alone and makes rows `1, 2, 3` of it at most
-`3/4` of the pivot's norm; it has no `e₂` or `f₂` part where rows `1` and `3` vanish. -/
+`3/4` of the pivot's norm; where rows `1` and `3` vanish, it has no `e₂` or `f₂` part and they stay zero. -/
 private theorem round_step {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     {g : (Matrix (Fin 5) (Fin 5) F)ˣ} {A B : Matrix (Fin 5) (Fin 5) ℤ} (hAB : g.val = eisMat ω A B) (c : Fin 5)
     (hz : 0 < eisN (A 4 c) (B 4 c)) :
@@ -11847,7 +11847,8 @@ private theorem round_step {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω 
       A' 4 c = A 4 c ∧ B' 4 c = B 4 c ∧ 4 * eisN (A' 1 c) (B' 1 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
       4 * eisN (A' 2 c) (B' 2 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
       4 * eisN (A' 3 c) (B' 3 c) ≤ 3 * eisN (A 4 c) (B 4 c) ∧
-      (A 1 c = 0 ∧ B 1 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0) ∧ (A 3 c = 0 ∧ B 3 c = 0 → p.a₃ = 0 ∧ p.b₃ = 0) := by
+      (A 1 c = 0 ∧ B 1 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0 ∧ A' 1 c = 0 ∧ B' 1 c = 0) ∧
+      (A 3 c = 0 ∧ B 3 c = 0 → p.a₃ = 0 ∧ p.b₃ = 0 ∧ A' 3 c = 0 ∧ B' 3 c = 0) := by
   obtain ⟨u1, v1, hu1, hz1⟩ := round_exists (A 1 c) (B 1 c) (A 4 c) (B 4 c) hz
   obtain ⟨u2, v2, hu2, -⟩ := round_exists (A 2 c) (B 2 c) (A 4 c) (B 4 c) hz
   obtain ⟨u3, v3, hu3, hz3⟩ := round_exists (A 3 c) (B 3 c) (A 4 c) (B 4 c) hz
@@ -11862,9 +11863,25 @@ private theorem round_step {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω 
   · rw [hcA.2.2.2.1, hcB.2.2.2.1]
     exact hu3
   · obtain ⟨e1, e2⟩ := hz1 h
-    exact ⟨show -u1 = 0 by rw [e1, neg_zero], show -v1 = 0 by rw [e2, neg_zero]⟩
+    refine ⟨show -u1 = 0 by rw [e1, neg_zero], show -v1 = 0 by rw [e2, neg_zero], ?_, ?_⟩
+    · rw [hcA.2.1]
+      show A 1 c + -u1 * A 4 c - -v1 * B 4 c = 0
+      rw [h.1, e1, e2]
+      ring
+    · rw [hcB.2.1]
+      show B 1 c + -u1 * B 4 c + -v1 * A 4 c - -v1 * B 4 c = 0
+      rw [h.2, e1, e2]
+      ring
   · obtain ⟨e1, e2⟩ := hz3 h
-    exact ⟨show -u3 = 0 by rw [e1, neg_zero], show -v3 = 0 by rw [e2, neg_zero]⟩
+    refine ⟨show -u3 = 0 by rw [e1, neg_zero], show -v3 = 0 by rw [e2, neg_zero], ?_, ?_⟩
+    · rw [hcA.2.2.2.1]
+      show A 3 c + -u3 * A 4 c - -v3 * B 4 c = 0
+      rw [h.1, e1, e2]
+      ring
+    · rw [hcB.2.2.2.1]
+      show B 3 c + -u3 * B 4 c + -v3 * A 4 c - -v3 * B 4 c = 0
+      rw [h.2, e1, e2]
+      ring
 
 /-- **The `θ`-shear.** A shear with `x = 0` moves the `ω`-part `β` of `v₀ z̄` into `[−N(z), N(z))` and leaves rows
 `1` to `4` of column `c` alone. -/
@@ -11958,7 +11975,7 @@ private theorem pivot_cases (A B : Matrix (Fin 5) (Fin 5) ℤ) (c : Fin 5) (hN :
 
 /-- **One pivot step.** For `g` in `Γ` with an isotropic column `c` whose row `4` is `z ≠ 0`, a shear `S(p)` keeps
 `z` and either clears rows `0` to `3` of column `c` or leaves a nonzero entry of norm below `N(z)` in row `0, 1` or
-`3`. The shear has no `e₂` or `f₂` part when rows `1` and `3` of column `c` vanish. -/
+`3`. The shear has no `e₂` or `f₂` part, and rows `1` and `3` stay zero, when rows `1` and `3` of column `c` vanish. -/
 private theorem pivot_step {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (hstar : star ω = ω ^ 2) (hind : ∀ a b : ℤ, (a : F) + b * ω = 0 → a = 0 ∧ b = 0)
     {g : (Matrix (Fin 5) (Fin 5) F)ˣ} (hg : g ∈ eisSU hω hstar) {A B : Matrix (Fin 5) (Fin 5) ℤ}
@@ -11967,7 +11984,8 @@ private theorem pivot_step {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
       A' 4 c = A 4 c ∧ B' 4 c = B 4 c ∧
       ((∀ i : Fin 5, i ≠ 4 → A' i c = 0 ∧ B' i c = 0) ∨ ∃ k : Fin 5, (k = 0 ∨ k = 1 ∨ k = 3) ∧
         ¬(A' k c = 0 ∧ B' k c = 0) ∧ eisN (A' k c) (B' k c) < eisN (A 4 c) (B 4 c)) ∧
-      (A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0 ∧ p.a₃ = 0 ∧ p.b₃ = 0) := by
+      (A 1 c = 0 ∧ B 1 c = 0 ∧ A 3 c = 0 ∧ B 3 c = 0 → p.a₁ = 0 ∧ p.b₁ = 0 ∧ p.a₃ = 0 ∧ p.b₃ = 0 ∧
+        A' 1 c = 0 ∧ B' 1 c = 0 ∧ A' 3 c = 0 ∧ B' 3 c = 0) := by
   obtain ⟨p1, A1, B1, h1, h14a, h14b, hb1, hb2, hb3, ht1, ht3⟩ := round_step hω hAB c hz
   have hz1 : 0 < eisN (A1 4 c) (B1 4 c) := by
     rw [h14a, h14b]
@@ -11988,10 +12006,10 @@ private theorem pivot_step {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω :
   · rw [← shearE_mul, mul_assoc]
     exact h2
   · rintro ⟨ha1, hb1', ha3, hb3'⟩
-    obtain ⟨u1, u2⟩ := ht1 ⟨ha1, hb1'⟩
-    obtain ⟨u3, u4⟩ := ht3 ⟨ha3, hb3'⟩
+    obtain ⟨u1, u2, w1, w2⟩ := ht1 ⟨ha1, hb1'⟩
+    obtain ⟨u3, u4, w3, w4⟩ := ht3 ⟨ha3, hb3'⟩
     exact ⟨show 0 + p1.a₁ = 0 by omega, show 0 + p1.b₁ = 0 by omega, show 0 + p1.a₃ = 0 by omega,
-      show 0 + p1.b₃ = 0 by omega⟩
+      show 0 + p1.b₃ = 0 by omega, e1a.trans w1, e1b.trans w2, e3a.trans w3, e3b.trans w4⟩
 
 end NoShuffleGen
 
