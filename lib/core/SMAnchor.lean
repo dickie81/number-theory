@@ -10725,14 +10725,23 @@ theorem short_charges_two_halves (s₁ s₂ s₃ s₄ s₅ t₁₂ t₁₃ t₁�
   · rintro ⟨⟨-, -, -, -, -, h12, -, -, -, -, -, -, -, -, -⟩, hb⟩
     obtain ⟨N, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩ := hbal.1 hb
     rcases h12 with h | h
-    · refine Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
-    · refine Or.inr ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+    · have hN : N = 1 := e6.symm.trans h
+      subst hN
+      exact Or.inl ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩
+    · have hN : N = -1 := e6.symm.trans h
+      subst hN
+      exact Or.inr ⟨e1.trans (neg_neg (1 : ℤ)), e2.trans (neg_neg (1 : ℤ)), e3.trans (neg_neg (1 : ℤ)),
+        e4.trans (neg_neg (1 : ℤ)), e5.trans (neg_neg (1 : ℤ)), e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩
   · rintro (⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ |
       ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩)
-    · refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
-        hbal.2 ⟨1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;> omega
-    · refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
-        hbal.2 ⟨-1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;> omega
+    · exact ⟨⟨Or.inr h1, Or.inr h2, Or.inr h3, Or.inr h4, Or.inr h5, Or.inl h6, Or.inl h7, Or.inl h8, Or.inl h9,
+        Or.inl h10, Or.inl h11, Or.inl h12, Or.inl h13, Or.inl h14, Or.inl h15⟩,
+        hbal.2 ⟨1, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩⟩
+    · exact ⟨⟨Or.inl h1, Or.inl h2, Or.inl h3, Or.inl h4, Or.inl h5, Or.inr h6, Or.inr h7, Or.inr h8, Or.inr h9,
+        Or.inr h10, Or.inr h11, Or.inr h12, Or.inr h13, Or.inr h14, Or.inr h15⟩,
+        hbal.2 ⟨-1, h1.trans (neg_neg (1 : ℤ)).symm, h2.trans (neg_neg (1 : ℤ)).symm,
+          h3.trans (neg_neg (1 : ℤ)).symm, h4.trans (neg_neg (1 : ℤ)).symm, h5.trans (neg_neg (1 : ℤ)).symm, h6, h7,
+          h8, h9, h10, h11, h12, h13, h14, h15⟩⟩
 
 end ShortCharges
 
