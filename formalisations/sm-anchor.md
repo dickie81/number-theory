@@ -505,6 +505,23 @@ The module proves:
   anomaly cancellation explains why the fields come in complete families and says nothing about how many: none of
   these anomalies, nor Witten's, limits `N` (for identical families, `SMAnchor.anomaly_families`). The statement is
   elementary and the argument textbook.
+- **Thirty short charges of `SU(5)`, and their two balanced halves** (`SMAnchor.short_charges`,
+  `SMAnchor.short_charges_balanced`, `SMAnchor.short_charges_two_halves`, `SMAnchor.balanced_three`,
+  `SMAnchor.balanced_four`): a charge of the diagonal matrices of `SU(5)` is a vector of five whole numbers, read modulo
+  `(1, 1, 1, 1, 1)`. Five times its squared length in the trace form is the sum of the ten squares `(xᵢ − xⱼ)²`, which
+  is `10` for a root, the charge of a force carrier, and is less than `10` exactly when the entries take at most two
+  neighbouring values (`SMAnchor.short_charges`). That leaves the zero charge and thirty others, `±eᵢ` and `±(eᵢ + eⱼ)`,
+  in fifteen opposite pairs: the weights of `5`, `10` and their duals (textbook). Let `mᵢ` and `nᵢⱼ` be the net numbers,
+  copies minus mirror copies among left-handed fields, of `eᵢ` and `eᵢ + eⱼ`. The cubic anomaly along a traceless
+  diagonal direction `y` with whole-number entries is `∑ mᵢ yᵢ³ + ∑ nᵢⱼ (yᵢ + yⱼ)³`, and it vanishes for every `y`
+  exactly when `mᵢ = −N` and `nᵢⱼ = N` for one whole number `N`; the anomaly with gravity then vanishes too
+  (`SMAnchor.short_charges_balanced`). These are `N` copies of the `10 + 5̄` of `SMAnchor.wedge_content`, one Standard
+  Model family each. No symmetry between the fifteen numbers is assumed: the diagonal directions alone make the two
+  multiplets whole and tie their numbers together. Of the `2¹⁵` ways to take one charge from each pair, exactly two
+  balance, the family and its mirror image (`SMAnchor.short_charges_two_halves`). The same condition with three
+  variables (the weights of `3` and `3̄`) or with four (those of `4`, `4̄` and `6`) is met only by zero
+  (`SMAnchor.balanced_three`, `SMAnchor.balanced_four`). That `10 + 5̄` is anomaly-free is textbook, and the statement
+  is elementary. It was found after the answer was known, and it leaves `N` free.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -946,7 +963,12 @@ an arithmetic home and show where that home stops.
   Standard Model with its hypercharges (`SMAnchor.wedge_content`). So "smallest matter, then fewest force carriers"
   reaches the group and one family without any arithmetic. The rule was found after the answer was known, its second
   step compares two-block groups only, and it predicts neither three families nor a mass. It is a yardstick: an
-  arithmetic rule that yields only the group and one family does no better than this one. The couplings point the same
+  arithmetic rule that yields only the group and one family does no better than this one. The same family appears when
+  single charges are counted. Among the thirty charges of `SU(5)` shorter than a root, the cubic anomaly along the
+  diagonal directions vanishes only for whole copies of `10 + 5̄`, and one charge from each opposite pair leaves that
+  family or its mirror image (`SMAnchor.short_charges_balanced`, `SMAnchor.short_charges_two_halves`); with three or
+  four variables nothing balances (`SMAnchor.balanced_three`, `SMAnchor.balanced_four`). This is the same textbook
+  cancellation read charge by charge: it uses no arithmetic, and it counts no families. The couplings point the same
   way. A coupling of two antisymmetric tensors and a vector that every matrix of determinant one leaves alone exists
   only in five variables (`SMAnchor.coupling_two_tens_iff`); it is the coupling `10 · 10 · 5` that gives the up-type
   quarks their masses in the model of Georgi and Glashow (textbook). The same argument puts the coupling of three quarks
@@ -1261,6 +1283,17 @@ No paper here uses these results; they are formalised for their own sake.
 - **Anomalies as explicit sums.** `SMAnchor.sm_complete_families` takes each anomaly as a rational sum over the five
   kinds of field, with the Standard Model's hypercharges and the sizes of the colour and weak representations written
   in. That these sums are the anomalies is textbook and not formalised.
+- **Charges as five whole numbers.** `SMAnchor.short_charges` takes a charge as five integers and measures it by the sum
+  of the ten squared differences, which it shows equal to `5 ∑ xᵢ² − (∑ xᵢ)²`. That this is five times the squared
+  length of the class modulo `(1, 1, 1, 1, 1)` in the trace form, that a root has squared length `2`, and the list of
+  thirty classes read off from "every entry is `c` or `c + 1`" are not formalised. `SMAnchor.short_charges_balanced`
+  takes the fifteen net numbers as integers and the cubic anomaly along `y` as the explicit sum over the fifteen pairs,
+  for integers `y₁, …, y₅` with sum zero; it writes the solutions as `mᵢ = −N` and `nᵢⱼ = N`, and states the anomaly
+  with gravity for these. `SMAnchor.short_charges_two_halves` puts the condition that each of the fifteen numbers is `1`
+  or `−1` on the left of its equivalence. `SMAnchor.balanced_four` takes one charge of each opposite pair among the sums
+  `eᵢ + eⱼ`: `e₁ + e₂`, `e₁ + e₃` and `e₁ + e₄`. That these sums are the anomalies, and that their vanishing along every
+  whole-number direction is the vanishing of the cubic anomaly of the group of diagonal matrices, is textbook and not
+  formalised.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1479,6 +1512,15 @@ No paper here uses these results; they are formalised for their own sake.
   gives `det y = 1`, as `det z = 1`; applied to `f` it turns `(z y⁻¹)³ = 1` into `f(z)⁶ = 1`, and with `f(z)⁴ = 1` into
   `f(s₂) = f(z)² = 1`. Since `z t₂ = t₂⁻¹ z`, the square and the cube of `f(t₂)` are both `1`, so `f(t₂) = 1`, and
   `SMAnchor.hom_image_two` applies.
+- **The short charges and their balance.** Twice the sum of the ten squared differences exceeds five times any one of
+  them by a sum of squares, so a sum below `10` leaves every difference at most `1` in size, and every entry is then the
+  least entry or one more; conversely the thirty-two cases of entries `0` and `1` are checked by `decide +kernel`. For
+  the balance, put `y = (u, v, −u − v)` on three coordinates `a, b, c` and zero on the other two, `k` and `l`: the cubic
+  sum becomes `c₁ u³ + c₂ v³ + c₃ (−u − v)³` with `c₁ = m_a + n_{ak} + n_{al} − n_{bc}` and the like. Such a form
+  vanishes for all whole `u` and `v` only when `c₁ = c₂ = c₃ = 0`, since its values at `(1, 0)`, `(0, 1)` and `(1, 1)`
+  give `6c₃ = 0`. The ten triples give thirty linear equations, and `omega` solves them: all `nᵢⱼ` are equal and each
+  `mᵢ` is their negative. Conversely `∑_{i<j} (yᵢ + yⱼ)³ − ∑ yᵢ³ = 3 (∑ yᵢ²)(∑ yᵢ)`, which vanishes when `∑ yᵢ = 0`.
+  With three and with four variables the same restriction leaves only zero.
 
 ## What is not here
 
@@ -1491,6 +1533,6 @@ classes of the S-integer groups; the representation theory that reads subset sum
 doublets in a spinor family (`2^{m+n−3}`, even for `m + n ≥ 4`, so that Witten's anomaly cancels) and the bordism
 argument behind the cancellation of global anomalies of spinor families; the bordism groups behind the conditions modulo
 9, 16 and 24; whether the sign change `δ` lies in the normal subgroup of `SMAnchor.eisSU` generated by the shears along
-`e₁`, which would make a homomorphism that kills them trivial, and with it every homomorphism from `SMAnchor.eisSU`
-to the permutations of three things or to a commutative group; the gauge couplings, masses and mixing angles, on which
-these results say nothing.
+`e₁`, which would make a homomorphism that kills them trivial, and with it every homomorphism from `SMAnchor.eisSU` to
+the permutations of three things or to a commutative group; the net numbers that balance the short charges of `SU(n)`
+for `n ≥ 6`; the gauge couplings, masses and mixing angles, on which these results say nothing.

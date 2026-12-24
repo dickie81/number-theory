@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2974 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2979 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1686 |
+| `lib/core` | 320 | 1691 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2020,6 +2020,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eisenstein_even_not_unimodular`: The lock's ring has no even unimodular Hermitian form ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.quat_two_three_anisotropic`: `x² − 2y² − 3z² + 6w²` vanishes in integers only at zero ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_complete_families`: The gauge anomalies force complete families, and only that ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.short_charges`: The charges of `SU(5)` shorter than a root ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balanced_three`: With three variables nothing balances ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balanced_four`: With four variables nothing balances ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.short_charges_balanced`: The cubic anomaly of the short charges vanishes only for whole families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.short_charges_two_halves`: Two balanced halves ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.noShuffle_diagonal`: Over `ℤ[ω]` the form is diagonal, and `s₁, s₂, t₁, t₂` are diagonal in the new basis ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.noShuffle_mem`: `s₁, s₂, t₁, t₂` and every shear along `e₁` lie in `Γ` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.shear_mem_of_signs`: A subgroup normalised by `Γ` that contains a sign change and an element of order three contains every shear along `e₁` ([note](../formalisations/sm-anchor.md))

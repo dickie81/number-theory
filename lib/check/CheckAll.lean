@@ -3498,6 +3498,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.eisenstein_even_not_unimodular
 #print axioms SMAnchor.quat_two_three_anisotropic
 #print axioms SMAnchor.sm_complete_families
+#print axioms SMAnchor.short_charges
+#print axioms SMAnchor.balanced_three
+#print axioms SMAnchor.balanced_four
+#print axioms SMAnchor.short_charges_balanced
+#print axioms SMAnchor.short_charges_two_halves
 #print axioms SMAnchor.noShuffle_diagonal
 #print axioms SMAnchor.noShuffle_mem
 #print axioms SMAnchor.shear_mem_of_signs

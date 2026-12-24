@@ -314,6 +314,15 @@ singles the group out, and the facts that limit the answer.
   copies) `n_Q, n_u, n_d, n_L, n_e` of the fields `Q, u^c, d^c, L, e^c`, the four gauge anomalies vanish exactly when
   the five numbers are equal, and the gravitational and Witten anomalies then vanish for every common value `N`.
   The anomalies make the family a unit; they do not count families.
+* **Thirty short charges, and their two balanced halves** (`short_charges`, `short_charges_balanced`,
+  `short_charges_two_halves`, `balanced_three`, `balanced_four`): a charge of the diagonal matrices of `SU(5)` is a
+  vector of five whole numbers modulo `(1, 1, 1, 1, 1)`. It is shorter than a root, the charge of a force carrier,
+  exactly when its entries take at most two neighbouring values: the zero charge and thirty others, `±eᵢ` and
+  `±(eᵢ + eⱼ)`. For net numbers on the fifteen opposite pairs, the cubic anomaly vanishes along every traceless diagonal
+  direction exactly for `N` copies of the ten `eᵢ + eⱼ` with the five `−eᵢ`, the family of `wedge_content`; so of the
+  `2¹⁵` ways to take one charge from each pair exactly two balance, the family and its mirror image. With three or
+  four variables only zero balances. No symmetry between the fifteen numbers is assumed; that `10 + 5̄` is anomaly-free
+  is textbook. The statement was found after the answer was known, and `N` is free: one family, not three.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -10486,6 +10495,246 @@ theorem sm_complete_families (nQ nu nd nL ne : ℤ) :
     exact ⟨by ring, 2 * nQ, by ring⟩
 
 end CompleteFamilies
+
+/-! ### Thirty short charges of `SU(5)`, and their two balanced halves
+
+A charge of the diagonal matrices of `SU(5)` is a vector `x = (x₁, …, x₅)` of whole numbers, read modulo
+`(1, 1, 1, 1, 1)` because the determinant is one. In the trace form the squared length of its class is
+`∑ xᵢ² − (∑ xᵢ)²/5`, a fifth of the sum of the ten squares `(xᵢ − xⱼ)²`, and a root `eᵢ − eⱼ`, the charge of a force
+carrier, has squared length `2` (textbook). The class of `x` is shorter than a root exactly when the entries of `x` take
+at most two neighbouring values (`short_charges`): the zero charge and thirty others, the five `eᵢ`, the ten `eᵢ + eⱼ`
+and their negatives, in fifteen opposite pairs. They are the weights of `ℂ⁵`, of `Λ²ℂ⁵` and of their duals (textbook).
+
+Give each pair a net number, the copies of the charge minus the copies of its opposite among left-handed fields: `mᵢ`
+for `eᵢ` and `nᵢⱼ` for `eᵢ + eⱼ`. A traceless diagonal direction `y` with whole-number entries gives the charge `yᵢ` to
+`eᵢ` and `yᵢ + yⱼ` to `eᵢ + eⱼ`, and the cubic anomaly along `y` is `∑ mᵢ yᵢ³ + ∑ nᵢⱼ (yᵢ + yⱼ)³` (textbook, not
+formalised). It vanishes along every `y` exactly when `mᵢ = −N` and `nᵢⱼ = N` for one whole number `N`
+(`short_charges_balanced`): `N` copies of the ten `eᵢ + eⱼ` with the five `−eᵢ`, the family of `wedge_content`. Taking
+one charge from each pair, in one of `2¹⁵` ways, the anomaly vanishes for exactly two, the family and its mirror image
+(`short_charges_two_halves`). With three variables, or with four, only zero balances (`balanced_three`,
+`balanced_four`). -/
+
+section ShortCharges
+
+/-- Twice the sum of the ten squared differences of five whole numbers is at least five times any one of them. -/
+private theorem five_sq_le (a b c d e : ℤ) :
+    5 * (a - b) ^ 2 ≤ 2 * ((a - b) ^ 2 + (a - c) ^ 2 + (a - d) ^ 2 + (a - e) ^ 2 + (b - c) ^ 2 + (b - d) ^ 2 +
+      (b - e) ^ 2 + (c - d) ^ 2 + (c - e) ^ 2 + (d - e) ^ 2) := by
+  linarith [sq_nonneg (a + b - 2 * c), sq_nonneg (a + b - 2 * d), sq_nonneg (a + b - 2 * e), sq_nonneg (c - d),
+    sq_nonneg (c - e), sq_nonneg (d - e)]
+
+/-- A whole number whose square is less than `4` lies between `−1` and `1`. -/
+private theorem sq_lt_four {t : ℤ} (h : t ^ 2 < 4) : -1 ≤ t ∧ t ≤ 1 := by
+  constructor
+  · by_contra hlt
+    have h2 : t ≤ -2 := by omega
+    linarith [sq_nonneg (t + 2)]
+  · by_contra hgt
+    have h2 : 2 ≤ t := by omega
+    linarith [sq_nonneg (t - 2)]
+
+/-- If the ten squared differences of five whole numbers add up to less than `10`, any two of the numbers differ by
+at most one. -/
+private theorem diff_le_one {a b c d e : ℤ}
+    (h : (a - b) ^ 2 + (a - c) ^ 2 + (a - d) ^ 2 + (a - e) ^ 2 + (b - c) ^ 2 + (b - d) ^ 2 + (b - e) ^ 2 +
+      (c - d) ^ 2 + (c - e) ^ 2 + (d - e) ^ 2 < 10) : -1 ≤ a - b ∧ a - b ≤ 1 :=
+  sq_lt_four (by linarith [five_sq_le a b c d e])
+
+/-- Five numbers that are each `0` or `1`: their ten squared differences add up to less than `10`. -/
+private theorem short_table : ∀ d₁ ∈ Finset.Icc (0 : ℤ) 1, ∀ d₂ ∈ Finset.Icc (0 : ℤ) 1,
+    ∀ d₃ ∈ Finset.Icc (0 : ℤ) 1, ∀ d₄ ∈ Finset.Icc (0 : ℤ) 1, ∀ d₅ ∈ Finset.Icc (0 : ℤ) 1,
+    (d₁ - d₂) * (d₁ - d₂) + (d₁ - d₃) * (d₁ - d₃) + (d₁ - d₄) * (d₁ - d₄) + (d₁ - d₅) * (d₁ - d₅) +
+      (d₂ - d₃) * (d₂ - d₃) + (d₂ - d₄) * (d₂ - d₄) + (d₂ - d₅) * (d₂ - d₅) + (d₃ - d₄) * (d₃ - d₄) +
+      (d₃ - d₅) * (d₃ - d₅) + (d₄ - d₅) * (d₄ - d₅) < 10 := by
+  decide +kernel
+
+/-- A number that is `c` or `c + 1` exceeds `c` by `0` or `1`. -/
+private theorem mem_zero_one {x c : ℤ} (h : x = c ∨ x = c + 1) : x - c ∈ Finset.Icc (0 : ℤ) 1 :=
+  Finset.mem_Icc.2 ⟨by omega, by omega⟩
+
+/-- **The charges of `SU(5)` shorter than a root.** For whole numbers `x₁, …, x₅` the sum of the ten squares
+`(xᵢ − xⱼ)²` is `5 ∑ xᵢ² − (∑ xᵢ)²`, five times the squared length of the class of `x` modulo `(1, 1, 1, 1, 1)` in the
+trace form; for a root `eᵢ − eⱼ` it is `10`. It is less than `10` exactly when every entry is `c` or `c + 1` for one
+whole number `c`. With `c` the least entry, subtracting it leaves entries `0` and `1`, not all `1`: the zero charge,
+the five `eᵢ`, the ten `eᵢ + eⱼ`, and the sums of three and of four of the `eᵢ`, which are the negatives `−(eᵢ + eⱼ)`
+and `−eᵢ` modulo `(1, 1, 1, 1, 1)`. So thirty non-zero charges are shorter than a root, in fifteen opposite pairs. -/
+theorem short_charges (x₁ x₂ x₃ x₄ x₅ : ℤ) :
+    (x₁ - x₂) ^ 2 + (x₁ - x₃) ^ 2 + (x₁ - x₄) ^ 2 + (x₁ - x₅) ^ 2 + (x₂ - x₃) ^ 2 + (x₂ - x₄) ^ 2 + (x₂ - x₅) ^ 2 +
+        (x₃ - x₄) ^ 2 + (x₃ - x₅) ^ 2 + (x₄ - x₅) ^ 2 =
+      5 * (x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2 + x₄ ^ 2 + x₅ ^ 2) - (x₁ + x₂ + x₃ + x₄ + x₅) ^ 2 ∧
+    ((x₁ - x₂) ^ 2 + (x₁ - x₃) ^ 2 + (x₁ - x₄) ^ 2 + (x₁ - x₅) ^ 2 + (x₂ - x₃) ^ 2 + (x₂ - x₄) ^ 2 + (x₂ - x₅) ^ 2 +
+        (x₃ - x₄) ^ 2 + (x₃ - x₅) ^ 2 + (x₄ - x₅) ^ 2 < 10 ↔
+      ∃ c : ℤ, (x₁ = c ∨ x₁ = c + 1) ∧ (x₂ = c ∨ x₂ = c + 1) ∧ (x₃ = c ∨ x₃ = c + 1) ∧ (x₄ = c ∨ x₄ = c + 1) ∧
+        (x₅ = c ∨ x₅ = c + 1)) := by
+  refine ⟨by ring, fun h => ?_, ?_⟩
+  · have h12 := diff_le_one (a := x₁) (b := x₂) (c := x₃) (d := x₄) (e := x₅) (by linarith)
+    have h13 := diff_le_one (a := x₁) (b := x₃) (c := x₂) (d := x₄) (e := x₅) (by linarith)
+    have h14 := diff_le_one (a := x₁) (b := x₄) (c := x₂) (d := x₃) (e := x₅) (by linarith)
+    have h15 := diff_le_one (a := x₁) (b := x₅) (c := x₂) (d := x₃) (e := x₄) (by linarith)
+    have h23 := diff_le_one (a := x₂) (b := x₃) (c := x₁) (d := x₄) (e := x₅) (by linarith)
+    have h24 := diff_le_one (a := x₂) (b := x₄) (c := x₁) (d := x₃) (e := x₅) (by linarith)
+    have h25 := diff_le_one (a := x₂) (b := x₅) (c := x₁) (d := x₃) (e := x₄) (by linarith)
+    have h34 := diff_le_one (a := x₃) (b := x₄) (c := x₁) (d := x₂) (e := x₅) (by linarith)
+    have h35 := diff_le_one (a := x₃) (b := x₅) (c := x₁) (d := x₂) (e := x₄) (by linarith)
+    have h45 := diff_le_one (a := x₄) (b := x₅) (c := x₁) (d := x₂) (e := x₃) (by linarith)
+    rcases (by omega : (x₂ < x₁ ∨ x₃ < x₁ ∨ x₄ < x₁ ∨ x₅ < x₁) ∨ (x₁ ≤ x₂ ∧ x₁ ≤ x₃ ∧ x₁ ≤ x₄ ∧ x₁ ≤ x₅)) with
+      hlt | hge
+    · exact ⟨x₁ - 1, by omega, by omega, by omega, by omega, by omega⟩
+    · exact ⟨x₁, by omega, by omega, by omega, by omega, by omega⟩
+  · rintro ⟨c, h1, h2, h3, h4, h5⟩
+    have e := short_table _ (mem_zero_one h1) _ (mem_zero_one h2) _ (mem_zero_one h3) _ (mem_zero_one h4) _
+      (mem_zero_one h5)
+    linarith
+
+/-- Three whole numbers `c₁, c₂, c₃` with `c₁ u³ + c₂ v³ + c₃ w³ = 0` whenever `u + v + w = 0` are all zero. -/
+private theorem cubes_three {c₁ c₂ c₃ : ℤ}
+    (h : ∀ u v : ℤ, c₁ * u ^ 3 + c₂ * v ^ 3 + c₃ * (-u - v) ^ 3 = 0) : c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 := by
+  have k : 6 * c₃ = 0 := by linear_combination h 1 0 + h 0 1 - h 1 1
+  have h3 : c₃ = 0 := by omega
+  exact ⟨by linear_combination h 1 0 + h3, by linear_combination h 0 1 + h3, h3⟩
+
+/-- **With three variables nothing balances.** For net numbers `m₁, m₂, m₃` of the three charges `eᵢ` of the diagonal
+matrices of `SU(3)`, the weights of `ℂ³`, the sum `∑ mᵢ yᵢ³` of the cubes of the charges along `y` vanishes for every
+whole-number `y` with `y₁ + y₂ + y₃ = 0` only when all three numbers are zero. -/
+theorem balanced_three (m₁ m₂ m₃ : ℤ) :
+    (∀ y₁ y₂ y₃ : ℤ, y₁ + y₂ + y₃ = 0 → m₁ * y₁ ^ 3 + m₂ * y₂ ^ 3 + m₃ * y₃ ^ 3 = 0) ↔
+      m₁ = 0 ∧ m₂ = 0 ∧ m₃ = 0 := by
+  constructor
+  · intro hb
+    exact cubes_three (c₁ := m₁) (c₂ := m₂) (c₃ := m₃) fun u v => hb u v (-u - v) (by ring)
+  · rintro ⟨rfl, rfl, rfl⟩ y₁ y₂ y₃ -
+    ring
+
+/-- **With four variables nothing balances.** For the diagonal matrices of `SU(4)` take net numbers `mᵢ` of the four
+charges `eᵢ` and `n₁₂, n₁₃, n₁₄` of `e₁ + e₂`, `e₁ + e₃` and `e₁ + e₄`; the other three sums `eᵢ + eⱼ` are the negatives
+of these modulo `(1, 1, 1, 1)`. The sum of the cubes of the charges along `y` vanishes for every whole-number `y` with
+`y₁ + y₂ + y₃ + y₄ = 0` only when all seven numbers are zero. -/
+theorem balanced_four (m₁ m₂ m₃ m₄ n₁₂ n₁₃ n₁₄ : ℤ) :
+    (∀ y₁ y₂ y₃ y₄ : ℤ, y₁ + y₂ + y₃ + y₄ = 0 →
+        m₁ * y₁ ^ 3 + m₂ * y₂ ^ 3 + m₃ * y₃ ^ 3 + m₄ * y₄ ^ 3 + n₁₂ * (y₁ + y₂) ^ 3 + n₁₃ * (y₁ + y₃) ^ 3 +
+          n₁₄ * (y₁ + y₄) ^ 3 = 0) ↔
+      m₁ = 0 ∧ m₂ = 0 ∧ m₃ = 0 ∧ m₄ = 0 ∧ n₁₂ = 0 ∧ n₁₃ = 0 ∧ n₁₄ = 0 := by
+  constructor
+  · intro hb
+    have t123 := cubes_three (c₁ := m₁ + n₁₄) (c₂ := m₂ - n₁₃) (c₃ := m₃ - n₁₂) fun u v => by
+      have e := hb u v (-u - v) 0 (by ring)
+      linear_combination e
+    have t124 := cubes_three (c₁ := m₁ + n₁₃) (c₂ := m₂ - n₁₄) (c₃ := m₄ - n₁₂) fun u v => by
+      have e := hb u v 0 (-u - v) (by ring)
+      linear_combination e
+    have t134 := cubes_three (c₁ := m₁ + n₁₂) (c₂ := m₃ - n₁₄) (c₃ := m₄ - n₁₃) fun u v => by
+      have e := hb u 0 v (-u - v) (by ring)
+      linear_combination e
+    have t234 := cubes_three (c₁ := m₂ + n₁₂) (c₂ := m₃ + n₁₃) (c₃ := m₄ + n₁₄) fun u v => by
+      have e := hb 0 u v (-u - v) (by ring)
+      linear_combination e
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ y₁ y₂ y₃ y₄ -
+    ring
+
+/-- **The cubic anomaly of the short charges vanishes only for whole families.** Let `mᵢ` and `nᵢⱼ` be the net numbers
+(copies minus mirror copies, among left-handed fields) of the charges `eᵢ` and `eᵢ + eⱼ` of `short_charges`. The sum
+`∑ mᵢ yᵢ³ + ∑ nᵢⱼ (yᵢ + yⱼ)³` of the cubes of the charges along `y` vanishes for every whole-number `y` with
+`y₁ + … + y₅ = 0` exactly when `mᵢ = −N` and `nᵢⱼ = N` for one whole number `N`: `N` copies of the ten `eᵢ + eⱼ` with
+the five `−eᵢ`, each copy one Standard Model family by `wedge_content`, or mirror families when `N < 0`. No symmetry
+between the fifteen numbers is assumed: the anomaly along the diagonal directions makes each of the two multiplets
+whole and ties their numbers together. The sum of the charges along `y`, the anomaly with gravity, then vanishes too.
+The proof restricts `y` to three coordinates, where the sum is `c₁ u³ + c₂ v³ + c₃ w³` with `u + v + w = 0`, and such a
+form vanishes only for `c₁ = c₂ = c₃ = 0`; the ten triples of coordinates give thirty linear equations. That `10 + 5̄`
+is anomaly-free is textbook. The statement was found after the answer was known, and it leaves `N` free. -/
+theorem short_charges_balanced (m₁ m₂ m₃ m₄ m₅ n₁₂ n₁₃ n₁₄ n₁₅ n₂₃ n₂₄ n₂₅ n₃₄ n₃₅ n₄₅ : ℤ) :
+    ((∀ y₁ y₂ y₃ y₄ y₅ : ℤ, y₁ + y₂ + y₃ + y₄ + y₅ = 0 →
+          m₁ * y₁ ^ 3 + m₂ * y₂ ^ 3 + m₃ * y₃ ^ 3 + m₄ * y₄ ^ 3 + m₅ * y₅ ^ 3 + n₁₂ * (y₁ + y₂) ^ 3 +
+            n₁₃ * (y₁ + y₃) ^ 3 + n₁₄ * (y₁ + y₄) ^ 3 + n₁₅ * (y₁ + y₅) ^ 3 + n₂₃ * (y₂ + y₃) ^ 3 +
+            n₂₄ * (y₂ + y₄) ^ 3 + n₂₅ * (y₂ + y₅) ^ 3 + n₃₄ * (y₃ + y₄) ^ 3 + n₃₅ * (y₃ + y₅) ^ 3 +
+            n₄₅ * (y₄ + y₅) ^ 3 = 0) ↔
+        ∃ N : ℤ, m₁ = -N ∧ m₂ = -N ∧ m₃ = -N ∧ m₄ = -N ∧ m₅ = -N ∧ n₁₂ = N ∧ n₁₃ = N ∧ n₁₄ = N ∧ n₁₅ = N ∧
+          n₂₃ = N ∧ n₂₄ = N ∧ n₂₅ = N ∧ n₃₄ = N ∧ n₃₅ = N ∧ n₄₅ = N) ∧
+      ∀ N y₁ y₂ y₃ y₄ y₅ : ℤ, y₁ + y₂ + y₃ + y₄ + y₅ = 0 →
+        -N * y₁ + -N * y₂ + -N * y₃ + -N * y₄ + -N * y₅ + N * (y₁ + y₂) + N * (y₁ + y₃) + N * (y₁ + y₄) +
+          N * (y₁ + y₅) + N * (y₂ + y₃) + N * (y₂ + y₄) + N * (y₂ + y₅) + N * (y₃ + y₄) + N * (y₃ + y₅) +
+          N * (y₄ + y₅) = 0 := by
+  refine ⟨⟨fun hb => ?_, ?_⟩, ?_⟩
+  · have t123 := cubes_three (c₁ := m₁ + n₁₄ + n₁₅ - n₂₃) (c₂ := m₂ + n₂₄ + n₂₅ - n₁₃)
+      (c₃ := m₃ + n₃₄ + n₃₅ - n₁₂) fun u v => by
+      have e := hb u v (-u - v) 0 0 (by ring)
+      linear_combination e
+    have t124 := cubes_three (c₁ := m₁ + n₁₃ + n₁₅ - n₂₄) (c₂ := m₂ + n₂₃ + n₂₅ - n₁₄)
+      (c₃ := m₄ + n₃₄ + n₄₅ - n₁₂) fun u v => by
+      have e := hb u v 0 (-u - v) 0 (by ring)
+      linear_combination e
+    have t125 := cubes_three (c₁ := m₁ + n₁₃ + n₁₄ - n₂₅) (c₂ := m₂ + n₂₃ + n₂₄ - n₁₅)
+      (c₃ := m₅ + n₃₅ + n₄₅ - n₁₂) fun u v => by
+      have e := hb u v 0 0 (-u - v) (by ring)
+      linear_combination e
+    have t134 := cubes_three (c₁ := m₁ + n₁₂ + n₁₅ - n₃₄) (c₂ := m₃ + n₂₃ + n₃₅ - n₁₄)
+      (c₃ := m₄ + n₂₄ + n₄₅ - n₁₃) fun u v => by
+      have e := hb u 0 v (-u - v) 0 (by ring)
+      linear_combination e
+    have t135 := cubes_three (c₁ := m₁ + n₁₂ + n₁₄ - n₃₅) (c₂ := m₃ + n₂₃ + n₃₄ - n₁₅)
+      (c₃ := m₅ + n₂₅ + n₄₅ - n₁₃) fun u v => by
+      have e := hb u 0 v 0 (-u - v) (by ring)
+      linear_combination e
+    have t145 := cubes_three (c₁ := m₁ + n₁₂ + n₁₃ - n₄₅) (c₂ := m₄ + n₂₄ + n₃₄ - n₁₅)
+      (c₃ := m₅ + n₂₅ + n₃₅ - n₁₄) fun u v => by
+      have e := hb u 0 0 v (-u - v) (by ring)
+      linear_combination e
+    have t234 := cubes_three (c₁ := m₂ + n₁₂ + n₂₅ - n₃₄) (c₂ := m₃ + n₁₃ + n₃₅ - n₂₄)
+      (c₃ := m₄ + n₁₄ + n₄₅ - n₂₃) fun u v => by
+      have e := hb 0 u v (-u - v) 0 (by ring)
+      linear_combination e
+    have t235 := cubes_three (c₁ := m₂ + n₁₂ + n₂₄ - n₃₅) (c₂ := m₃ + n₁₃ + n₃₄ - n₂₅)
+      (c₃ := m₅ + n₁₅ + n₄₅ - n₂₃) fun u v => by
+      have e := hb 0 u v 0 (-u - v) (by ring)
+      linear_combination e
+    have t245 := cubes_three (c₁ := m₂ + n₁₂ + n₂₃ - n₄₅) (c₂ := m₄ + n₁₄ + n₃₄ - n₂₅)
+      (c₃ := m₅ + n₁₅ + n₃₅ - n₂₄) fun u v => by
+      have e := hb 0 u 0 v (-u - v) (by ring)
+      linear_combination e
+    have t345 := cubes_three (c₁ := m₃ + n₁₃ + n₂₃ - n₄₅) (c₂ := m₄ + n₁₄ + n₂₄ - n₃₅)
+      (c₃ := m₅ + n₁₅ + n₂₅ - n₃₄) fun u v => by
+      have e := hb 0 0 u v (-u - v) (by ring)
+      linear_combination e
+    refine ⟨n₁₂, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨N, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ y₁ y₂ y₃ y₄ y₅ hy
+    rw [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+    linear_combination 3 * N * (y₁ ^ 2 + y₂ ^ 2 + y₃ ^ 2 + y₄ ^ 2 + y₅ ^ 2) * hy
+  · intro N y₁ y₂ y₃ y₄ y₅ hy
+    linear_combination 3 * N * hy
+
+/-- **Two balanced halves.** Take one charge from each of the fifteen opposite pairs of `short_charges`: `sᵢ = 1` for
+`eᵢ` and `sᵢ = −1` for `−eᵢ`, and `tᵢⱼ = 1` for `eᵢ + eⱼ` and `tᵢⱼ = −1` for `−(eᵢ + eⱼ)`. Of the `2¹⁵` choices, the sum
+of the cubes of the charges vanishes along every traceless whole-number `y` for exactly two: the five `−eᵢ` with the
+ten `eᵢ + eⱼ`, one Standard Model family by `wedge_content`, and the opposite choice, its mirror image. -/
+theorem short_charges_two_halves (s₁ s₂ s₃ s₄ s₅ t₁₂ t₁₃ t₁₄ t₁₅ t₂₃ t₂₄ t₂₅ t₃₄ t₃₅ t₄₅ : ℤ) :
+    (((s₁ = 1 ∨ s₁ = -1) ∧ (s₂ = 1 ∨ s₂ = -1) ∧ (s₃ = 1 ∨ s₃ = -1) ∧ (s₄ = 1 ∨ s₄ = -1) ∧ (s₅ = 1 ∨ s₅ = -1) ∧
+          (t₁₂ = 1 ∨ t₁₂ = -1) ∧ (t₁₃ = 1 ∨ t₁₃ = -1) ∧ (t₁₄ = 1 ∨ t₁₄ = -1) ∧ (t₁₅ = 1 ∨ t₁₅ = -1) ∧
+          (t₂₃ = 1 ∨ t₂₃ = -1) ∧ (t₂₄ = 1 ∨ t₂₄ = -1) ∧ (t₂₅ = 1 ∨ t₂₅ = -1) ∧ (t₃₄ = 1 ∨ t₃₄ = -1) ∧
+          (t₃₅ = 1 ∨ t₃₅ = -1) ∧ (t₄₅ = 1 ∨ t₄₅ = -1)) ∧
+        ∀ y₁ y₂ y₃ y₄ y₅ : ℤ, y₁ + y₂ + y₃ + y₄ + y₅ = 0 →
+          s₁ * y₁ ^ 3 + s₂ * y₂ ^ 3 + s₃ * y₃ ^ 3 + s₄ * y₄ ^ 3 + s₅ * y₅ ^ 3 + t₁₂ * (y₁ + y₂) ^ 3 +
+            t₁₃ * (y₁ + y₃) ^ 3 + t₁₄ * (y₁ + y₄) ^ 3 + t₁₅ * (y₁ + y₅) ^ 3 + t₂₃ * (y₂ + y₃) ^ 3 +
+            t₂₄ * (y₂ + y₄) ^ 3 + t₂₅ * (y₂ + y₅) ^ 3 + t₃₄ * (y₃ + y₄) ^ 3 + t₃₅ * (y₃ + y₅) ^ 3 +
+            t₄₅ * (y₄ + y₅) ^ 3 = 0) ↔
+      (s₁ = -1 ∧ s₂ = -1 ∧ s₃ = -1 ∧ s₄ = -1 ∧ s₅ = -1 ∧ t₁₂ = 1 ∧ t₁₃ = 1 ∧ t₁₄ = 1 ∧ t₁₅ = 1 ∧ t₂₃ = 1 ∧
+          t₂₄ = 1 ∧ t₂₅ = 1 ∧ t₃₄ = 1 ∧ t₃₅ = 1 ∧ t₄₅ = 1) ∨
+        (s₁ = 1 ∧ s₂ = 1 ∧ s₃ = 1 ∧ s₄ = 1 ∧ s₅ = 1 ∧ t₁₂ = -1 ∧ t₁₃ = -1 ∧ t₁₄ = -1 ∧ t₁₅ = -1 ∧ t₂₃ = -1 ∧
+          t₂₄ = -1 ∧ t₂₅ = -1 ∧ t₃₄ = -1 ∧ t₃₅ = -1 ∧ t₄₅ = -1) := by
+  have hbal := (short_charges_balanced s₁ s₂ s₃ s₄ s₅ t₁₂ t₁₃ t₁₄ t₁₅ t₂₃ t₂₄ t₂₅ t₃₄ t₃₅ t₄₅).1
+  constructor
+  · rintro ⟨⟨-, -, -, -, -, h12, -, -, -, -, -, -, -, -, -⟩, hb⟩
+    obtain ⟨N, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15⟩ := hbal.1 hb
+    rcases h12 with h | h
+    · refine Or.inl ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+    · refine Or.inr ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro (⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ |
+      ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩)
+    · refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+        hbal.2 ⟨1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;> omega
+    · refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+        hbal.2 ⟨-1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;> omega
+
+end ShortCharges
 
 /-! ### A sign change and an element of order three give every shear along `e₁`
 
