@@ -13379,7 +13379,8 @@ private def triangleHom : DihedralGroup 3 →* Equiv.Perm (Fin 3) where
 private theorem triangleHom_bijective : Function.Bijective triangleHom := by
   refine (Fintype.bijective_iff_injective_and_card _).2 ⟨fun x y h => trianglePerm_inj x y (DFunLike.congr_fun h 0)
     (DFunLike.congr_fun h 1), ?_⟩
-  rw [DihedralGroup.card, Fintype.card_perm, Fintype.card_fin] <;> decide
+  rw [DihedralGroup.card, Fintype.card_perm, Fintype.card_fin]
+  decide
 
 /-- **No homomorphism from `Γ` to the permutations of three things cycles them.** If `1` and `ω` are independent over
 `ℤ`, every homomorphism `f` from `Γ` (`eisSU`) to the permutations of `Fin 3` has `f(g) = 1` or `f(g) = f(δ)` for every
