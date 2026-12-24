@@ -13468,8 +13468,10 @@ private theorem mem_sideTurn {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω
   have hy : Units.map (Matrix.detMonoidHom (n := Fin 5) (R := F)) (sideTurn hω) = 1 :=
     (comm_turn (Units.map (Matrix.detMonoidHom (n := Fin 5) (R := F))) (sideTurn_quarterTurn hω)).trans
       ((congrArg Inv.inv hz).trans inv_one)
-  exact mem_of_ids hω hstar (show (sideTurn hω).val = eisMat ω nsYA nsYB from rfl) (by decide +kernel)
-    (by decide +kernel) (congrArg Units.val hy)
+  have hd := congrArg Units.val hy
+  have e : (sideTurn hω).val = eisMat ω nsYA nsYB := rfl
+  rw [Units.coe_map, Units.val_one, Matrix.coe_detMonoidHom, e] at hd
+  exact mem_of_ids hω hstar e (by decide +kernel) (by decide +kernel) hd
 
 private theorem eq_one_of_cube_sq {A : Type*} [Group A] {u : A} (h3 : u * u * u = 1) (h2 : u * u = 1) : u = 1 := by
   rw [h2, one_mul] at h3
