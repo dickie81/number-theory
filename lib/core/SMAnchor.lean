@@ -12132,14 +12132,22 @@ private theorem det_frame {F : Type*} [CommRing F] {ω : F} (hω : ω ^ 2 + ω +
   rw [eisMat_mul hω]
   exact eisMat_eq_one hXY.1 hXY.2
 
+private theorem frJT_upper : ∀ i j : Fin 5, j < i → frJT i j = 0 := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
+
 private theorem mem_genJ {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (hstar : star ω = ω ^ 2) : genJ hω ∈ eisSU hω hstar := by
   refine mem_of_ids hω hstar (show (genJ hω).val = eisMat ω antiDiag5 0 from rfl) (by decide +kernel)
     (by decide +kernel) ?_
   rw [det_frame hω (M := antiDiag5) (X := frJX) (T := frJT) (Y := frJY) ⟨by decide +kernel, by decide +kernel⟩
       (by decide +kernel) (by decide +kernel),
-    det_eisMat_upper ω frJT 0 1 0 1 0 1 0 (-1) 0 (-1) 0 (by decide +kernel) upper_zero (by decide +kernel)]
+    det_eisMat_upper ω frJT 0 1 0 1 0 1 0 (-1) 0 (-1) 0 frJT_upper upper_zero (by decide +kernel)]
   norm_num
+
+private theorem frPT_upper : ∀ i j : Fin 5, j < i → frPT i j = 0 := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> first | rfl | exact absurd hij (by decide)
 
 private theorem mem_genP {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (hstar : star ω = ω ^ 2) : genP hω ∈ eisSU hω hstar := by
@@ -12147,7 +12155,7 @@ private theorem mem_genP {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : �
     (by decide +kernel) ?_
   rw [det_frame hω (M := frP) (X := frPX) (T := frPT) (Y := frPY) ⟨by decide +kernel, by decide +kernel⟩
       (by decide +kernel) (by decide +kernel),
-    det_eisMat_upper ω frPT 0 1 0 (-1) 0 1 0 1 0 (-1) 0 (by decide +kernel) upper_zero (by decide +kernel)]
+    det_eisMat_upper ω frPT 0 1 0 (-1) 0 1 0 1 0 (-1) 0 frPT_upper upper_zero (by decide +kernel)]
   norm_num
 
 /-- **The sign change `δ` lies in `Γ`.** -/
