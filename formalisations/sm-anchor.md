@@ -526,9 +526,10 @@ The module proves:
   `SMAnchor.higgs_home_fields`, `SMAnchor.mirrors_keep_iff`, `SMAnchor.mirrors_flip_iff`, `SMAnchor.higgs_home_unique`,
   `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`, `SMAnchor.higgs_hexagon`,
   `SMAnchor.tilt_alone_keeps_directions`, `SMAnchor.tilt_into_mirror`, `SMAnchor.tilt_keeps_iff`,
-  `SMAnchor.tilt_keeps_charge`, `SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`): the Higgs field is a weak
-  doublet without colour. Among the entries of a matrix in five variables, the blocks `3 + 2` are the Standard Model's
-  forces, and every entry outside them joins a colour to a weak variable, so none has the Higgs field's charges.
+  `SMAnchor.tilt_keeps_charge`, `SMAnchor.tilt_keeps_fields`, `SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`):
+  the Higgs field is a weak doublet without colour. Among the entries of a matrix in five variables, the blocks `3 + 2`
+  are the Standard Model's forces, and every entry outside them joins a colour to a weak variable, so none has the
+  Higgs field's charges.
   Published gauge-Higgs unification adds a sixth variable and one hidden direction, an interval whose two ends act as
   mirrors (see Source). A mirror reverses some of the variables: it is a diagonal matrix `P` of signs. A component `A`
   of the force field survives at low energy when both mirrors keep it, `P A P = A`, and a component along the hidden
@@ -556,10 +557,14 @@ The module proves:
   it commutes with `W` (`SMAnchor.tilt_into_mirror`). For the turn of the plane of the fifth and sixth variables by an
   angle whose sine is not zero, a diagonal matrix commutes with the turned mirror exactly when its fifth and sixth
   entries agree (`SMAnchor.tilt_keeps_iff`); of weak isospin and hypercharge only the multiples of their sum, the
-  electric charge, do (`SMAnchor.tilt_keeps_charge`). With no turn the second mirror is unchanged, and at a half turn
-  it is `diag(−, −, −, +, −, +)` (`SMAnchor.tilt_ends`), for which the forces are the 12 entries of a block of four
-  variables (`SMAnchor.higgs_home_full_tilt`). The statements are elementary. The construction is the sources',
-  nothing in it comes from arithmetic, and it was formalised after the answer was known.
+  electric charge, do (`SMAnchor.tilt_keeps_charge`). In full, a matrix is kept by the first mirror and commutes with
+  the turned second mirror exactly when its only entries off the diagonal lie in the colour block and its fifth and
+  sixth diagonal entries agree (`SMAnchor.tilt_keeps_fields`): of what the two mirrors kept, the two entries that join
+  the weak pair, the charged weak forces, and one diagonal direction are gone, and the colour block stays. With no
+  turn the second mirror is unchanged, and at a half turn it is `diag(−, −, −, +, −, +)` (`SMAnchor.tilt_ends`), for
+  which the forces are the 12 entries of a block of four variables (`SMAnchor.higgs_home_full_tilt`). The statements
+  are elementary. The construction is the sources', nothing in it comes from arithmetic, and it was formalised after
+  the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1023,8 +1028,9 @@ an arithmetic home and show where that home stops.
   diagonal matrices of signs, on any number of variables, the Standard Model's forces, no coloured scalar and at least
   one scalar leave only this shape: one further variable, joined to the weak block (`SMAnchor.higgs_home_unique`,
   `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`). A value of the field then acts as the Higgs field
-  does. Alone it would remove no direction (`SMAnchor.tilt_alone_keeps_directions`); with the mirrors it removes one
-  of the diagonal directions and leaves, of isospin and hypercharge, the electric charge (`SMAnchor.tilt_into_mirror`,
+  does. Alone it would remove no direction (`SMAnchor.tilt_alone_keeps_directions`); with the mirrors it removes the
+  two charged weak forces and one of the diagonal directions, keeps the colour forces and leaves, of isospin and
+  hypercharge, the electric charge (`SMAnchor.tilt_into_mirror`, `SMAnchor.tilt_keeps_fields`,
   `SMAnchor.tilt_keeps_iff`, `SMAnchor.tilt_keeps_charge`). None of this is derived. The sixth variable, the hidden
   direction, the mirrors, the rule for what survives and the replacement of a tilt by a turned mirror are taken from
   the sources, and no arithmetic enters. The uniqueness covers one kind of mirror in one family of groups, it was
@@ -1388,7 +1394,10 @@ No paper here uses these results; they are formalised for their own sake.
   the matrix that turns the plane of the fifth and sixth variables with cosine `c` and sine `s`, for any two complex
   numbers. That it is the exponential of a tilt along the neutral member of the doublet, and that a tilt is equivalent
   to this turn of the second mirror, are not formalised. `SMAnchor.tilt_keeps_iff` and `SMAnchor.tilt_keeps_charge`
-  are about diagonal matrices only: which other matrices the two mirrors and the tilt keep is not formalised.
+  are about diagonal matrices only. `SMAnchor.tilt_keeps_fields` is about all matrices: it asks that the first mirror
+  keep the matrix and that the matrix commute with the turned second mirror, it does not ask that the matrix be
+  Hermitian or traceless, and it uses nothing about `c` and `s` beyond `s ≠ 0`. That what commutes with the two
+  mirrors so obtained is the symmetry that a tilt leaves is the sources' rule and is not formalised.
   `SMAnchor.tilt_alone_keeps_directions` gives a matrix `U` with `U Uᴴ = 1` and states that every `U diag(d) Uᴴ`
   commutes with the tilt; it does not count dimensions.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
@@ -1630,8 +1639,16 @@ No paper here uses these results; they are formalised for their own sake.
   of `A` times the signs of `i` and of `j`, which gives both equivalences. If `P² = 1` and `A P = P A`, then
   `A W P = W P A` multiplied on the right by `P` is `A W = W A`, and conversely. A diagonal matrix commutes with a
   matrix `M` exactly when it takes equal values on the two variables of each nonzero entry of `M`, and off the diagonal
-  the turn has entries only between the fifth and the sixth variable. The half turn is the mirror that reverses those
-  two variables, and the product of two mirrors is the mirror that reverses a variable when exactly one of them does.
+  the turn has entries only between the fifth and the sixth variable. For all matrices, the turned mirror `M` has
+  the same shape: off the diagonal its only entries are the sine, between the fifth and the sixth variable, and on the
+  other four variables its diagonal carries the second mirror's signs. So an entry of `A M` or of `M A` is a sum of one
+  or two terms. The first mirror removes the entries of `A` between the sixth variable and the others. The equation
+  `A M = M A` at an entry in the sixth row or column then says that the sine times an entry of `A` in the fifth column
+  or row is zero; at the entry between the fifth and the sixth variable, that the sine times the difference of the two
+  diagonal entries is zero; and at an entry between two of the first four variables, that the entry times the
+  difference of their signs is zero. The converse is the same computation in nine cases. The half turn is the mirror
+  that reverses those two variables, and the product of two mirrors is the mirror that reverses a variable when exactly
+  one of them does.
   For a tilt alone, `SMAnchor.exists_unitary_diagonal` writes it as `U D Uᴴ` with `D` diagonal, and diagonal matrices
   commute.
 
@@ -1650,6 +1667,5 @@ argument behind the cancellation of global anomalies of spinor families; the bor
 the permutations of three things or to a commutative group; the net numbers that balance the short charges of `SU(n)`
 for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, the rule for the fields that survive on it,
 the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
-mirrors that are not diagonal matrices of signs, groups other than those of matrices in `n` variables, and the full
-list of the matrices that the two mirrors and a tilt keep; the gauge couplings, masses and mixing angles, on which
-these results say nothing.
+mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; the gauge
+couplings, masses and mixing angles, on which these results say nothing.

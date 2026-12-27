@@ -325,19 +325,20 @@ singles the group out, and the facts that limit the answer.
   is textbook. The statement was found after the answer was known, and `N` is free: one family, not three.
 * **A home for the Higgs field** (`higgs_home`, `higgs_home_charges`, `higgs_home_unique`, `higgs_home_six`,
   `higgs_home_conditions`, `mirrors_keep_iff`, `mirrors_flip_iff`, `higgs_home_fields`, `higgs_hexagon`,
-  `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_ends`,
-  `higgs_home_full_tilt`): published gauge-Higgs unification adds a sixth variable and a hidden direction whose two ends
-  act as mirrors, diagonal matrices of signs; a component of the force field survives when both mirrors keep it, and a
-  scalar when both flip it. For Lim and Maru's pair the 30 off-diagonal entries of six variables sort into the 8 of the
-  Standard Model's forces, 4 scalars with the charges of one Higgs doublet and its conjugate, and 18 removed. For any
-  number of variables and any pair of such mirrors, forces in exactly a colour block and a weak block, no coloured
-  scalar and at least one scalar force exactly one further variable, with the scalars joining it to the weak block: six
-  variables for three colours and a weak pair. A nonzero scalar, a tilt, alone keeps a full set of commuting
-  directions; moved into the second mirror it keeps a diagonal direction exactly when its fifth and sixth entries
-  agree, so of isospin and hypercharge only their sum, the electric charge, survives; at full tilt the forces are those
-  of a block of four variables. The construction, the survival rule and the sixth variable are taken from the sources
-  and put in by hand, only mirrors that are diagonal matrices of signs are covered, and nothing here derives the Higgs
-  field from arithmetic or fixes a mass. The statements were written after the answer was known.
+  `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_keeps_fields`,
+  `tilt_ends`, `higgs_home_full_tilt`): published gauge-Higgs unification adds a sixth variable and a hidden direction
+  whose two ends act as mirrors, diagonal matrices of signs; a component of the force field survives when both mirrors
+  keep it, and a scalar when both flip it. For Lim and Maru's pair the 30 off-diagonal entries of six variables sort
+  into the 8 of the Standard Model's forces, 4 scalars with the charges of one Higgs doublet and its conjugate, and 18
+  removed. For any number of variables and any pair of such mirrors, forces in exactly a colour block and a weak block,
+  no coloured scalar and at least one scalar force exactly one further variable, with the scalars joining it to the
+  weak block: six variables for three colours and a weak pair. A nonzero scalar, a tilt, alone keeps a full set of
+  commuting directions; moved into the second mirror it keeps a diagonal direction exactly when its fifth and sixth
+  entries agree, so of isospin and hypercharge only their sum, the electric charge, survives, and the matrices kept are
+  exactly the colour block and those diagonal directions: the two entries of the charged weak forces go. At full tilt
+  the forces are those of a block of four variables. The construction, the survival rule and the sixth variable are
+  taken from the sources and put in by hand, only mirrors that are diagonal matrices of signs are covered, and nothing
+  here derives the Higgs field from arithmetic or fixes a mass. The statements were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -14304,8 +14305,8 @@ private theorem mirrorMat_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (a b : 
 tilt turn the plane of the fifth and sixth variables by an angle with cosine `c` and sine `s ≠ 0`, and move it into the
 second mirror of the home, which becomes `tiltTurn c s * mirrorMat homeSecond`. A diagonal matrix, which the first
 mirror and the untilted second mirror always keep, commutes with the tilted second mirror exactly when its fifth and
-sixth entries are equal. So the tilt removes one of the diagonal directions and no more. That the matrices kept by the
-mirrors and the tilt together are these and the colour block was computed, not proved here. -/
+sixth entries are equal. So the tilt removes one of the diagonal directions and no more. The matrices kept by the
+mirrors and the tilt together are these and the colour block: `tilt_keeps_fields`. -/
 theorem tilt_keeps_iff {c s : ℂ} (hs : s ≠ 0) (d : Fin 6 → ℂ) :
     Matrix.diagonal d * (tiltTurn c s * mirrorMat homeSecond) =
         tiltTurn c s * mirrorMat homeSecond * Matrix.diagonal d ↔ d 4 = d 5 := by
@@ -14353,6 +14354,230 @@ theorem tilt_keeps_charge {c s : ℂ} (hs : s ≠ 0) (a b : ℂ) :
       rw [h]
       ring
   exact (tilt_keeps_iff hs fun i => a * homeIsospin i + b * homeHyper i).trans key
+
+/-- A number that two different signs multiply to the same result is zero. -/
+private theorem mirrorSign_cancel :
+    ∀ x y : Bool, x ≠ y → ∀ a : ℂ, a * mirrorSign y = mirrorSign x * a → a = 0
+  | false, false, h, _, _ => absurd rfl h
+  | false, true, _, a, e => by
+    change a * (-1 : ℂ) = (1 : ℂ) * a at e
+    linear_combination (-1 / 2 : ℂ) * e
+  | true, false, _, a, e => by
+    change a * (1 : ℂ) = (-1 : ℂ) * a at e
+    linear_combination (1 / 2 : ℂ) * e
+  | true, true, h, _, _ => absurd rfl h
+
+/-- An entry of the tilted second mirror: the turn's entry times the second mirror's sign on the column. -/
+private theorem tiltMirror_apply (c s : ℂ) (i j : Fin 6) :
+    (tiltTurn c s * mirrorMat homeSecond) i j = tiltTurn c s i j * mirrorSign (homeSecond j) := by
+  rw [mirrorMat, Matrix.mul_diagonal]
+
+/-- Off the diagonal, the tilted second mirror has entries only between the fifth and the sixth variable. -/
+private theorem tiltMirror_support {c s : ℂ} {i j : Fin 6} (hij : i ≠ j)
+    (h : (tiltTurn c s * mirrorMat homeSecond) i j ≠ 0) : (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 4) := by
+  rw [tiltMirror_apply] at h
+  exact tiltTurn_support hij (left_ne_zero_of_mul h)
+
+/-- The tilted second mirror's entry from the fifth variable to the sixth is the sine. -/
+private theorem tiltMirror_four_five (c s : ℂ) : (tiltTurn c s * mirrorMat homeSecond) 4 5 = s := by
+  have b : homeSecond 5 = true := by
+    decide +kernel
+  have e : mirrorSign (homeSecond 5) = -1 := congrArg mirrorSign b
+  rw [tiltMirror_apply, tiltTurn_four_five, e]
+  ring
+
+/-- The tilted second mirror's entry from the sixth variable to the fifth is the sine. -/
+private theorem tiltMirror_five_four (c s : ℂ) : (tiltTurn c s * mirrorMat homeSecond) 5 4 = s := by
+  have b : homeSecond 4 = false := by
+    decide +kernel
+  have e : mirrorSign (homeSecond 4) = 1 := congrArg mirrorSign b
+  have t : tiltTurn c s 5 4 = s := by
+    rw [tiltTurn, Matrix.of_apply, ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left (by decide)]
+  rw [tiltMirror_apply, t, e, mul_one]
+
+/-- Away from the fifth and sixth variables, the tilted second mirror's diagonal entry is the second mirror's sign. -/
+private theorem tiltMirror_diag (c s : ℂ) {i : Fin 6} (h4 : i ≠ 4) (h5 : i ≠ 5) :
+    (tiltTurn c s * mirrorMat homeSecond) i i = mirrorSign (homeSecond i) := by
+  have h : ¬(i = 4 ∨ i = 5) := fun e => e.elim h4 h5
+  rw [tiltMirror_apply, tiltTurn, Matrix.of_apply, ite_eq_left (rfl : i = i), ite_eq_right h, one_mul]
+
+/-- A column of a matrix times the tilted second mirror, away from the fifth and sixth variables: the column times one
+diagonal entry of the mirror. -/
+private theorem tilt_col_single (c s : ℂ) (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) (h4 : j ≠ 4) (h5 : j ≠ 5) :
+    (A * (tiltTurn c s * mirrorMat homeSecond)) i j = A i j * (tiltTurn c s * mirrorMat homeSecond) j j := by
+  have h2 : ∀ k ≠ j, A i k * (tiltTurn c s * mirrorMat homeSecond) k j = 0 := fun k hk => by
+    have h0 : (tiltTurn c s * mirrorMat homeSecond) k j = 0 := by
+      by_contra h
+      rcases tiltMirror_support hk h with ⟨-, e⟩ | ⟨-, e⟩
+      · exact h5 e
+      · exact h4 e
+    rw [h0, mul_zero]
+  rw [Matrix.mul_apply, Fintype.sum_eq_single j h2]
+
+/-- A row of the tilted second mirror times a matrix, away from the fifth and sixth variables: one diagonal entry of
+the mirror times the row. -/
+private theorem tilt_row_single (c s : ℂ) (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) (h4 : i ≠ 4) (h5 : i ≠ 5) :
+    (tiltTurn c s * mirrorMat homeSecond * A) i j = (tiltTurn c s * mirrorMat homeSecond) i i * A i j := by
+  have h2 : ∀ k ≠ i, (tiltTurn c s * mirrorMat homeSecond) i k * A k j = 0 := fun k hk => by
+    have h0 : (tiltTurn c s * mirrorMat homeSecond) i k = 0 := by
+      by_contra h
+      rcases tiltMirror_support (Ne.symm hk) h with ⟨e, -⟩ | ⟨e, -⟩
+      · exact h4 e
+      · exact h5 e
+    rw [h0, zero_mul]
+  rw [Matrix.mul_apply, Fintype.sum_eq_single i h2]
+
+/-- A column of a matrix times the tilted second mirror, at the fifth or the sixth variable: two terms. -/
+private theorem tilt_col_pair (c s : ℂ) (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) (hj : j = 4 ∨ j = 5) :
+    (A * (tiltTurn c s * mirrorMat homeSecond)) i j =
+      A i 4 * (tiltTurn c s * mirrorMat homeSecond) 4 j + A i 5 * (tiltTurn c s * mirrorMat homeSecond) 5 j := by
+  have h2 : ∀ k : Fin 6, k ≠ 4 ∧ k ≠ 5 → A i k * (tiltTurn c s * mirrorMat homeSecond) k j = 0 := fun k hk => by
+    have h0 : (tiltTurn c s * mirrorMat homeSecond) k j = 0 := by
+      by_contra h
+      have hkj : k ≠ j := fun e => hj.elim (fun e4 => hk.1 (e.trans e4)) fun e5 => hk.2 (e.trans e5)
+      rcases tiltMirror_support hkj h with ⟨e, -⟩ | ⟨e, -⟩
+      · exact hk.1 e
+      · exact hk.2 e
+    rw [h0, mul_zero]
+  rw [Matrix.mul_apply, Fintype.sum_eq_add (4 : Fin 6) 5 (by decide) h2]
+
+/-- A row of the tilted second mirror times a matrix, at the fifth or the sixth variable: two terms. -/
+private theorem tilt_row_pair (c s : ℂ) (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) (hi : i = 4 ∨ i = 5) :
+    (tiltTurn c s * mirrorMat homeSecond * A) i j =
+      (tiltTurn c s * mirrorMat homeSecond) i 4 * A 4 j + (tiltTurn c s * mirrorMat homeSecond) i 5 * A 5 j := by
+  have h2 : ∀ k : Fin 6, k ≠ 4 ∧ k ≠ 5 → (tiltTurn c s * mirrorMat homeSecond) i k * A k j = 0 := fun k hk => by
+    have h0 : (tiltTurn c s * mirrorMat homeSecond) i k = 0 := by
+      by_contra h
+      have hik : i ≠ k := fun e => hi.elim (fun e4 => hk.1 (e.symm.trans e4)) fun e5 => hk.2 (e.symm.trans e5)
+      rcases tiltMirror_support hik h with ⟨-, e⟩ | ⟨-, e⟩
+      · exact hk.2 e
+      · exact hk.1 e
+    rw [h0, zero_mul]
+  rw [Matrix.mul_apply, Fintype.sum_eq_add (4 : Fin 6) 5 (by decide) h2]
+
+/-- **What the mirrors and a tilt keep, in full.** Let the tilt turn the plane of the fifth and sixth variables by an
+angle with cosine `c` and sine `s ≠ 0`. A matrix in six variables is kept by the first mirror and commutes with the
+tilted second mirror exactly when its only entries off the diagonal lie in the colour block and its fifth and sixth
+diagonal entries are equal. Against `higgs_home_fields`, the tilt removes the two entries that join the weak pair, the
+charged weak forces, and one diagonal direction; it keeps the colour block and the diagonal directions of
+`tilt_keeps_iff`, among them the electric charge of `tilt_keeps_charge`. No relation between `c` and `s` is used. That
+the matrices so kept are the symmetry a tilt leaves is the rule quoted at `tilt_into_mirror`, not proved here. -/
+theorem tilt_keeps_fields {c s : ℂ} (hs : s ≠ 0) (A : Matrix (Fin 6) (Fin 6) ℂ) :
+    (mirrorMat homeFirst * A * mirrorMat homeFirst = A ∧
+        A * (tiltTurn c s * mirrorMat homeSecond) = tiltTurn c s * mirrorMat homeSecond * A) ↔
+      (∀ i j : Fin 6, i ≠ j → A i j ≠ 0 → i ∈ homeColour ∧ j ∈ homeColour) ∧ A 4 4 = A 5 5 := by
+  have h45 : (tiltTurn c s * mirrorMat homeSecond) 4 5 = s := tiltMirror_four_five c s
+  have h54 : (tiltTurn c s * mirrorMat homeSecond) 5 4 = s := tiltMirror_five_four c s
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hF : ∀ i : Fin 6, i ≠ 5 → homeFirst i ≠ homeFirst 5 := by
+      decide +kernel
+    have hD : ∀ i j : Fin 6, i ≠ j → i ≠ 4 → i ≠ 5 → j ≠ 4 → j ≠ 5 → homeSecond i = homeSecond j →
+        i ∈ homeColour ∧ j ∈ homeColour := by
+      decide +kernel
+    have h0 : ∀ i j : Fin 6, homeFirst i ≠ homeFirst j → A i j = 0 := (mirror_fixes_iff homeFirst A).mp h1
+    have hr : ∀ i : Fin 6, i ≠ 5 → A i 5 = 0 := fun i hi => h0 i 5 (hF i hi)
+    have hc : ∀ j : Fin 6, j ≠ 5 → A 5 j = 0 := fun j hj => h0 5 j (Ne.symm (hF j hj))
+    have hE : ∀ i j : Fin 6, (A * (tiltTurn c s * mirrorMat homeSecond)) i j =
+        (tiltTurn c s * mirrorMat homeSecond * A) i j := fun i j => congrFun (congrFun h2 i) j
+    refine ⟨fun i j hij hA => ?_, ?_⟩
+    · by_cases hj5 : j = 5
+      · rw [hj5] at hij hA
+        exact absurd (hr i hij) hA
+      by_cases hi5 : i = 5
+      · rw [hi5] at hA
+        exact absurd (hc j hj5) hA
+      by_cases hj4 : j = 4
+      · rw [hj4] at hij hA
+        have e := hE i 5
+        rw [tilt_col_pair c s A i 5 (Or.inr rfl), tilt_row_single c s A i 5 hij hi5, hr i hi5, h45] at e
+        have z : A i 4 * s = 0 := by linear_combination e
+        exact absurd ((mul_eq_zero.mp z).resolve_right hs) hA
+      by_cases hi4 : i = 4
+      · rw [hi4] at hA
+        have e := hE 5 j
+        rw [tilt_col_single c s A 5 j hj4 hj5, tilt_row_pair c s A 5 j (Or.inr rfl), hc j hj5, h54] at e
+        have z : s * A 4 j = 0 := by linear_combination (-1 : ℂ) * e
+        exact absurd ((mul_eq_zero.mp z).resolve_left hs) hA
+      have e := hE i j
+      rw [tilt_col_single c s A i j hj4 hj5, tilt_row_single c s A i j hi4 hi5, tiltMirror_diag c s hi4 hi5,
+        tiltMirror_diag c s hj4 hj5] at e
+      by_cases hb : homeSecond i = homeSecond j
+      · exact hD i j hij hi4 hi5 hj4 hj5 hb
+      · exact absurd (mirrorSign_cancel (homeSecond i) (homeSecond j) hb (A i j) e) hA
+    · have e := hE 4 5
+      rw [tilt_col_pair c s A 4 5 (Or.inr rfl), tilt_row_pair c s A 4 5 (Or.inl rfl), hr 4 (by decide), h45] at e
+      have z : s * A 4 4 = s * A 5 5 := by linear_combination e
+      exact mul_left_cancel₀ hs z
+  · rintro ⟨hS, h44⟩
+    have hG : ∀ i j : Fin 6, i ∈ homeColour → j ∈ homeColour →
+        homeFirst i = homeFirst j ∧ homeSecond i = homeSecond j := by
+      decide +kernel
+    have h4C : (4 : Fin 6) ∉ homeColour := by
+      decide +kernel
+    have h5C : (5 : Fin 6) ∉ homeColour := by
+      decide +kernel
+    have r4 : ∀ i : Fin 6, i ≠ 4 → A i 4 = 0 := fun i hi => by
+      by_contra h
+      exact h4C (hS i 4 hi h).2
+    have r5 : ∀ i : Fin 6, i ≠ 5 → A i 5 = 0 := fun i hi => by
+      by_contra h
+      exact h5C (hS i 5 hi h).2
+    have c4 : ∀ j : Fin 6, j ≠ 4 → A 4 j = 0 := fun j hj => by
+      by_contra h
+      exact h4C (hS 4 j (Ne.symm hj) h).1
+    have c5 : ∀ j : Fin 6, j ≠ 5 → A 5 j = 0 := fun j hj => by
+      by_contra h
+      exact h5C (hS 5 j (Ne.symm hj) h).1
+    refine ⟨(mirror_fixes_iff homeFirst A).mpr fun i j hne => ?_, ?_⟩
+    · by_contra hA
+      have hij : i ≠ j := fun e => hne (congrArg homeFirst e)
+      exact hne (hG i j (hS i j hij hA).1 (hS i j hij hA).2).1
+    · ext i j
+      by_cases hi4 : i = 4
+      · subst hi4
+        by_cases hj4 : j = 4
+        · subst hj4
+          rw [tilt_col_pair c s A 4 4 (Or.inl rfl), tilt_row_pair c s A 4 4 (Or.inl rfl), r5 4 (by decide),
+            c5 4 (by decide)]
+          ring
+        by_cases hj5 : j = 5
+        · subst hj5
+          rw [tilt_col_pair c s A 4 5 (Or.inr rfl), tilt_row_pair c s A 4 5 (Or.inl rfl), r5 4 (by decide), h44]
+          ring
+        rw [tilt_col_single c s A 4 j hj4 hj5, tilt_row_pair c s A 4 j (Or.inl rfl), c4 j hj4, c5 j hj5]
+        ring
+      by_cases hi5 : i = 5
+      · subst hi5
+        by_cases hj4 : j = 4
+        · subst hj4
+          rw [tilt_col_pair c s A 5 4 (Or.inl rfl), tilt_row_pair c s A 5 4 (Or.inr rfl), c5 4 (by decide), h44]
+          ring
+        by_cases hj5 : j = 5
+        · subst hj5
+          rw [tilt_col_pair c s A 5 5 (Or.inr rfl), tilt_row_pair c s A 5 5 (Or.inr rfl), c5 4 (by decide),
+            r5 4 (by decide)]
+          ring
+        rw [tilt_col_single c s A 5 j hj4 hj5, tilt_row_pair c s A 5 j (Or.inr rfl), c5 j hj5, c4 j hj4]
+        ring
+      by_cases hj4 : j = 4
+      · subst hj4
+        rw [tilt_col_pair c s A i 4 (Or.inl rfl), tilt_row_single c s A i 4 hi4 hi5, r4 i hi4, r5 i hi5]
+        ring
+      by_cases hj5 : j = 5
+      · subst hj5
+        rw [tilt_col_pair c s A i 5 (Or.inr rfl), tilt_row_single c s A i 5 hi4 hi5, r4 i hi4, r5 i hi5]
+        ring
+      rw [tilt_col_single c s A i j hj4 hj5, tilt_row_single c s A i j hi4 hi5, tiltMirror_diag c s hi4 hi5,
+        tiltMirror_diag c s hj4 hj5]
+      by_cases hA : A i j = 0
+      · rw [hA, zero_mul, mul_zero]
+      · have hb : homeSecond i = homeSecond j := by
+          by_cases hij : i = j
+          · rw [hij]
+          · exact (hG i j (hS i j hij hA).1 (hS i j hij hA).2).2
+        rw [hb]
+        exact mul_comm _ _
 
 /-- With no tilt the turn is the identity. -/
 private theorem tiltTurn_one : tiltTurn 1 0 = 1 := by

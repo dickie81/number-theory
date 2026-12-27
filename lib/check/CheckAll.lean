@@ -3529,6 +3529,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.tilt_into_mirror
 #print axioms SMAnchor.tilt_keeps_iff
 #print axioms SMAnchor.tilt_keeps_charge
+#print axioms SMAnchor.tilt_keeps_fields
 #print axioms SMAnchor.tilt_ends
 #print axioms SMAnchor.higgs_home_full_tilt
 
