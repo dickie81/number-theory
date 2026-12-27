@@ -3552,6 +3552,22 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.hill_fourth_step_landing
 #print axioms SMAnchor.hill_fourth_step_hypercharge
 #print axioms SMAnchor.hill_fourth_step_six
+#print axioms SMAnchor.spacetime_ruler_mirrors
+#print axioms SMAnchor.spacetime_ruler_forced
+#print axioms SMAnchor.spacetime_ruler_overlaps
+#print axioms SMAnchor.spacetime_ruler_gap_free
+#print axioms SMAnchor.spacetime_frame
+#print axioms SMAnchor.spacetime_frame_ruler
+#print axioms SMAnchor.spacetime_basic_mirrors
+#print axioms SMAnchor.spacetime_mirror
+#print axioms SMAnchor.spacetime_corners
+#print axioms SMAnchor.spacetime_corner_mirrors
+#print axioms SMAnchor.spacetime_corner_six
+#print axioms SMAnchor.spacetime_cell
+#print axioms SMAnchor.spacetime_cell_symmetry
+#print axioms SMAnchor.spacetime_cell_family
+#print axioms SMAnchor.spacetime_cell_balanced
+#print axioms SMAnchor.spacetime_cell_two_orientations
 
 /-! ### What `cglDensity` uses
 

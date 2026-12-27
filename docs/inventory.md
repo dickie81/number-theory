@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3015 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3031 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1727 |
+| `lib/core` | 320 | 1743 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2074,6 +2074,22 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.hill_fourth_step_landing`: The lowest cell with no shorter vector ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hill_fourth_step_hypercharge`: At a corner the part left standing is the hypercharge direction ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hill_fourth_step_six`: Six copies of the standing part close ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_ruler_mirrors`: A family of rulers that treat three coordinates alike and two alike ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_ruler_forced`: Treating three coordinates alike and two alike leaves one number free ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_ruler_overlaps`: The overlaps of a combination with the steps ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_ruler_gap_free`: Only one of the rulers has no gaps ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_frame`: With the gap-free ruler the grid is that of whole-number spacetime points ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_frame_ruler`: In the frame the gap-free ruler is that of spacetime ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_basic_mirrors`: The four steps as lists of spacetime, and four corners ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_mirror`: Which mirrors keep the whole-number points ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corners`: The four corners ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_mirrors`: At the corner `(1, 1, 1, 3)` the mirrors are a hexagon's and one more ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_six`: A lock of six at the corner ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_cell`: A cell around the corner `(1, 1, 1, 3)` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_cell_symmetry`: The mirrors through the corner take each kind of list to itself ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_cell_family`: The cell carries the charges of one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_cell_balanced`: Balance fixes the family up to a whole multiple ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_cell_two_orientations`: Two orientations ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

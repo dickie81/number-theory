@@ -617,6 +617,60 @@ The module proves:
   (`SMAnchor.hill_fourth_step_six`). The table of overlaps at the corner is that of the root lattice `A₄`, of `SU(5)`,
   which contains `SU(3) × SU(2) × U(1)` (textbook; Ramond). All of this is textbook lattice geometry. The five
   coordinates are put in by hand, nothing in it comes from arithmetic, and it was formalised after the answer was known.
+- **A grid of spacetime points: the ruler with no gaps, its mirrors and one family**
+  (`SMAnchor.spacetime_ruler_mirrors`, `SMAnchor.spacetime_ruler_forced`, `SMAnchor.spacetime_ruler_overlaps`,
+  `SMAnchor.spacetime_ruler_gap_free`, `SMAnchor.spacetime_frame`, `SMAnchor.spacetime_frame_ruler`,
+  `SMAnchor.spacetime_basic_mirrors`, `SMAnchor.spacetime_mirror`, `SMAnchor.spacetime_corners`,
+  `SMAnchor.spacetime_corner_mirrors`, `SMAnchor.spacetime_corner_six`, `SMAnchor.spacetime_cell`,
+  `SMAnchor.spacetime_cell_symmetry`, `SMAnchor.spacetime_cell_family`, `SMAnchor.spacetime_cell_balanced`,
+  `SMAnchor.spacetime_cell_two_orientations`): take the four steps `SMAnchor.fiveSteps` of the last item, lists of five
+  whole numbers, and measure them with other rulers. A ruler here, unlike the rulers of site fields above, gives a whole
+  number, the overlap, to two lists, the same in either order and additive in each; the value of a list is its overlap
+  with itself, two lists are at right angles when their overlap is `0`, and the grid is the set of whole-number
+  combinations of the four steps. The rulers `SMAnchor.fiveRuler f`, the plain overlap `∑ xᵢyᵢ` plus `f` times the
+  product of the sums of the first three entries of the two lists, are unchanged when the first two coordinates of both
+  lists are exchanged, or the second and third, or the last two, and on the four steps their table is the plain one with
+  `f` added to the value of the fourth step (`SMAnchor.spacetime_ruler_mirrors`). Conversely, a ruler that is unchanged
+  by those exchanges and gives the value `2` to the first step and to the third has that table, with only the value of
+  the fourth step left free (`SMAnchor.spacetime_ruler_forced`). The overlaps of the combination `m₀s₀ + m₁s₁ + m₂s₂ +
+  m₃s₃` with the four steps are `2m₀ − m₁`, `−m₀ + 2m₁ − m₃`, `2m₂ − m₃` and `−m₁ − m₂ + (2 + f)m₃`
+  (`SMAnchor.spacetime_ruler_overlaps`), and every list of four whole numbers arises in this way exactly when `f = −1`:
+  only that ruler has no gaps (`SMAnchor.spacetime_ruler_gap_free`). For `f = −1` the four lists `(1, 0, 0, −1, 0)`,
+  `(0, 1, 0, −1, 0)`, `(0, 0, 1, −1, 0)` and `(−1, −1, −1, 2, 1)` are at right angles to one another, the first three of
+  value `1` and the fourth of value `−1`; each is a whole-number combination of the steps and each step of them; and on
+  combinations of these four lists the ruler is `x₀y₀ + x₁y₁ + x₂y₂ − x₃y₃`, that of the whole-number points of a
+  spacetime with three directions of space and one of time (`SMAnchor.spacetime_frame`,
+  `SMAnchor.spacetime_frame_ruler`). In these coordinates the four steps are `(1, −1, 0, 0)`, `(0, 1, −1, 0)`, `(−1, −1,
+  −1, −1)` and `(0, 0, 1, 0)`, of values `2, 2, 2, 1`, and the charges `6Y = (−2, −2, −2, 3, 3)` of
+  `SMAnchor.fiveWeights` are the list `(1, 1, 1, 3)`, of value `−6` (`SMAnchor.spacetime_frame`,
+  `SMAnchor.spacetime_basic_mirrors`). The mirror in a list `v` is the map `x ↦ x − 2(x·v)/(v·v) v`, which reverses `v`
+  and fixes the lists at right angles to it. For a whole-number list `v` that has overlap `1` with some whole-number
+  list, it takes whole-number lists to whole-number lists exactly when the value of `v` is `1`, `−1`, `2` or `−2`
+  (`SMAnchor.spacetime_mirror`). The lists at right angles to three of the four steps are the multiples of one list, a
+  corner: `(0, 0, 0, 1)`, `(1, 1, 1, 3)`, `(1, 1, 0, 2)` and `(1, 0, 0, 1)` (`SMAnchor.spacetime_corners`), of values
+  `−1`, `−6`, `−2` and `0` (`SMAnchor.spacetime_basic_mirrors`). A list at right angles to the corner `(1, 1, 1, 3)` has
+  value at least `0` and never `1`, and it has value `2` exactly when it is one of `±(1, −1, 0, 0)`, `±(1, 0, −1, 0)`,
+  `±(0, 1, −1, 0)` and `±(1, 1, 1, 1)` (`SMAnchor.spacetime_corner_mirrors`): the six roots of `A₂` and the two of `A₁`,
+  the root systems of the colour force and of the weak force (textbook). A whole-number list is a whole-number
+  combination of the three steps through that corner and of the corner itself exactly when `6` divides its overlap with
+  the corner (`SMAnchor.spacetime_corner_six`). Around the corner there are six lists of value `1`, each with overlap
+  `1` with the corner; three of value `0`, each at right angles to four of the six; two of value `−1`, each at right
+  angles to three; and three of value `−2`, each at right angles to two (`SMAnchor.spacetime_cell`). The mirrors in the
+  three steps through the corner take each of these four kinds to itself and reach every list of a kind from the first
+  (`SMAnchor.spacetime_cell_symmetry`). The overlaps of a list with the three steps through the corner and with the
+  corner are four whole numbers, its charges. For the six lists of value `1`, the three of value `−2`, the three of
+  value `0` reversed, the two of value `−1` and the corner reversed, they are together exactly the fifteen charges of
+  one family `SMAnchor.smFamily` (`SMAnchor.spacetime_cell_family`); read off kind by kind (by hand), they are the
+  charges of the quark doublet, the anti-up quark, the anti-down quark, the lepton doublet and the anti-electron. With
+  whole numbers of copies of the five kinds, the sums of all products of three entries of the lists vanish exactly for
+  whole multiples of that family (`SMAnchor.spacetime_cell_balanced`), and with each kind taken once, forwards or
+  reversed, exactly for the family and for the family reversed (`SMAnchor.spacetime_cell_two_orientations`). This is the
+  cubic balance of the four charges (by hand), which forces complete families by `SMAnchor.sm_complete_families`. The
+  lattice geometry is published: the whole-number points of this spacetime are the odd lattice `I₃,₁`, that four mirrors
+  generate all its symmetries that keep the direction of time is a theorem of Wall (1964), quoted by Lee together with
+  the finite groups of such symmetries, and the lists at right angles to the corner are the case `E₃ = A₁ × A₂` of a
+  series of Friedman and Morgan; none of the sources mentions the charges of a family. The five coordinates are put in
+  by hand, nothing in it comes from arithmetic, and it was formalised after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1121,6 +1175,32 @@ an arithmetic home and show where that home stops.
   The results do not say that a grid moves, by which rule, or towards a corner, and they do not bear on the strengths of
   the forces or on the cosmological constant. The statements are textbook, they were written after the answer was known,
   and they say nothing on the number of families or on any mass.
+- **The charges of one family sit around one corner of the mirrors of whole-number spacetime, and nothing here says
+  why.** With the one ruler of its kind that leaves no gaps, the grid of the colour, weak and hypercharge steps has the
+  whole-number geometry of the points of a spacetime with three directions of space and one of time
+  (`SMAnchor.spacetime_ruler_gap_free`, `SMAnchor.spacetime_frame`, `SMAnchor.spacetime_frame_ruler`). There the
+  hypercharge is a corner where three mirrors meet, the mirrors through it are those of the colour and weak forces, and
+  lists around it carry the fifteen charges of one family (`SMAnchor.spacetime_corners`,
+  `SMAnchor.spacetime_corner_mirrors`, `SMAnchor.spacetime_cell_family`). A grid of charges and a grid of spacetime
+  points are different spaces. That the two have the same whole-number geometry is a statement about two tables of whole
+  numbers, and the results give it no physical meaning; they do not say that the three colours are the three directions
+  of space. The ruler is the one without gaps among rulers of one kind, those that treat the three colour coordinates
+  alike and the two weak coordinates alike (`SMAnchor.spacetime_ruler_forced`); that kind, the five coordinates, the
+  four steps and the value `2` asked of the colour and weak steps are put in by hand. Because the ruler has no gaps,
+  four charges `q₀, q₁, q₂, q₃` are carried by some list of the grid exactly when `6` divides `q₃ + 2q₀ + 4q₁ + 3q₂` (by
+  hand), and the charges of every field of the Standard Model meet that condition, which says that the lock acts
+  trivially (textbook). So that a family's charges are carried by lists of the grid is no result; what the statements
+  add is where the fifteen lists sit, and that description was found after the charges were known. The balance of
+  `SMAnchor.spacetime_cell_balanced` is the cubic balance of the four charges taken over whole kinds (by hand). That it
+  forces complete families is `SMAnchor.sm_complete_families`, and `SMAnchor.short_charges_balanced` shows the same for
+  the fifteen charges taken one by one; it is not a new condition. The result is one family: the three and the six in it
+  count colours, corners and faces, and the six of `SMAnchor.spacetime_corner_six` counts classes of charges, the lock
+  of the Standard Model's group; none is a number of families. The lattice geometry is published without any mention of
+  a family's charges, which is not a claim that this reading is new; in string theory the same corner and the same
+  mirrors are duality symmetries of a theory in eight dimensions (Iqbal, Neitzke and Vafa; Hohm and Wang), with no
+  relation to the colour and weak forces. The results give no mass, do not bear on the strengths of the forces or on the
+  cosmological constant, and make no prediction that can be checked. The statements were written after the answer was
+  known.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1378,6 +1458,28 @@ itself. What is proved is relative, as listed.
   quarks and leptons fit into `SU(5) ⊃ SU(3) × SU(2) × U(1)`, and that the Dynkin diagram of the Standard Model's `SU(3)
   × SU(2)` is reached from those of the larger groups by removing one node at a time, is in P. Ramond, *Exceptional
   groups and physics*, arXiv hep-th/0301050 (2003), section 3, eq. (4) and the diagrams after eq. (7).
+- The grid of spacetime points: the whole-number points of a spacetime with three directions of space and one of time,
+  with the ruler `x₀y₀ + x₁y₁ + x₂y₂ − x₃y₃`, are the odd unimodular lattice `I₃,₁` (textbook). That the mirrors in four
+  lists generate all the symmetries of this lattice that keep the direction of time is C. T. C. Wall, *On the orthogonal
+  groups of unimodular quadratic forms. II*, J. Reine Angew. Math. 213 (1964), 122–136, as quoted in S. E. B. Lee, *The
+  Nielsen realization problem for high degree del Pezzo surfaces*, arXiv 2112.13500 (2021), Theorem 2.5. Section 2.3
+  there has the mirrors in lists of value `±1` and `±2`, and Lemma 2.7 says that every finite group of these symmetries
+  that lies in no larger finite one is, up to the symmetries themselves, generated by three of the four mirrors, for one
+  of three of the four choices. Up to sign, which does not change a mirror, the steps `SMAnchor.stSteps` are Wall's four
+  lists with the three directions of space reversed, and they are the four lists of L. Boyle and S. Mygdalas, *Spacetime
+  quasicrystals*, arXiv 2601.07769 (2026), Table I (by hand); M. Lorente, *Discrete reflection groups and induced
+  representations of Poincaré group on the lattice*, arXiv hep-lat/0401006 (2004), the section *Reflection groups*,
+  gives the same four mirrors up to the signs of the coordinates. That the lists at right angles to `3h − e₁ − e₂ − e₃`,
+  which is the corner `(1, 1, 1, 3)` with the three directions of space reversed, form the root lattice of `E₃ = A₁ ×
+  A₂`, the first member of a series that continues with `E₄ = A₄` and `E₅ = D₅`, and that the symmetries that fix that
+  list are those generated by the mirrors in the roots, is in R. Friedman and J. W. Morgan, *Exceptional groups and del
+  Pezzo surfaces*, arXiv math/0009155 (2000), the introduction, the example before Lemma 1.1 and Lemma 1.1. The same
+  list and the same roots appear in physics in another role: in the dictionary between del Pezzo surfaces and M-theory
+  on a torus of A. Iqbal, A. Neitzke and C. Vafa, *A mysterious duality*, arXiv hep-th/0111068 (2001), eqs. (6), (11)
+  and (12), they are, up to sign, the canonical class and the roots of `E₃`, and the mirrors in the roots are duality
+  symmetries of the theory in eight dimensions, whose duality group is `SL(3) × SL(2)` (O. Hohm and Y.-N. Wang, *Tensor
+  hierarchy and generalized Cartan calculus in SL(3) × SL(2) exceptional field theory*, arXiv 1501.01600 (2015), eq.
+  (1.1)). None of these papers mentions the charges of a family.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1527,6 +1629,32 @@ No paper here uses these results; they are formalised for their own sake.
   that of the root lattice `A₄`, that this is the root lattice of `SU(5)`, and that the direction `(2, 2, 2, −3, −3)` is
   the hypercharge of `SU(3) × SU(2) × U(1)` inside `SU(5)` is textbook and not formalised; the Lean statement compares
   the list with the charges of `SMAnchor.fiveWeights` only.
+- **The grid through lists of whole numbers.** `SMAnchor.fiveRuler`, `SMAnchor.stForm` and the statements around them
+  are about lists of whole numbers and sums of their products; no lattice, no quadratic form over the real numbers and
+  no hyperbolic space is formed. A ruler in `SMAnchor.spacetime_ruler_forced` is any function of two lists of five whole
+  numbers that is the same in either order, additive in the second list and unchanged by the three exchanges of
+  coordinates; the statement gives its values on the four steps and does not say that these fix it on the grid, which is
+  by hand. `SMAnchor.spacetime_ruler_gap_free` states that there are no gaps as: every list of four whole numbers is the
+  list of overlaps of some whole-number combination of the steps with the four steps. That this happens exactly when the
+  determinant `5 + 6f` of the table of `SMAnchor.spacetime_ruler_mirrors` is `1` or `−1` is by hand and not formalised.
+  `SMAnchor.spacetime_frame` and `SMAnchor.spacetime_frame_ruler` give the frame and the ruler in it; that the grid is
+  therefore the lattice `I₃,₁` is the reading of these two statements. `SMAnchor.spacetime_mirror` avoids division: it
+  asks that for every whole-number list `x` there are four whole numbers `y` with `(v·v) y = (v·v) x − 2(x·v) v`, and it
+  assumes a whole-number list that has overlap `1` with `v`. `SMAnchor.spacetime_corners` describes the lists at right
+  angles to three of the steps by equations between their entries, which say that the list is a whole multiple of the
+  corner; that these are the corners of the region that the four mirrors cut out in hyperbolic space, one of them at
+  infinity, is not stated. `SMAnchor.spacetime_corner_mirrors` names the lists of value `2` at right angles to the
+  corner; that they are the roots of `A₂` and `A₁`, that these are the root systems of the colour and weak forces, and
+  that the mirrors through the corner form a group of twelve elements is textbook and not formalised.
+  `SMAnchor.spacetime_cell` and `SMAnchor.spacetime_cell_symmetry` are finite checks on fourteen lists and the corner;
+  that the six lists of value `1` are the faces of a double pyramid whose base corners, tips and edge middles are the
+  other lists is the hyperbolic picture, by hand. In `SMAnchor.spacetime_cell_family` the charges of a list are its
+  overlaps with the three steps through the corner and with the corner, and they are compared, as a collection with
+  repeats, with the weights of `SMAnchor.smFamily`; which kinds are reversed is chosen to match.
+  `SMAnchor.spacetime_cell_balanced` and `SMAnchor.spacetime_cell_two_orientations` state the balance as the vanishing
+  of the sums of all products of three entries of the lists, with one whole number of copies for each of the five kinds,
+  a negative number standing for reversed lists; that this is the cubic balance of the four charges, and so the
+  condition of `SMAnchor.sm_complete_families`, is by hand.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1803,6 +1931,22 @@ No paper here uses these results; they are formalised for their own sake.
   a product that is not negative. If `|k₄| ≥ 2`, then `6Q = 3(2k₁ − k₂ + ak₄)² + (3k₂ + (a + 2b)k₄)² + 3(2k₃ + ck₄)² +
   k₄²(12 − 4(a² + ab + b²) − 3c²) ≥ 4 · 5`. The statements in five coordinates are finite checks by the kernel, and for
   the six copies the first and the last coordinate give `2k = 6m₁` and `3k = 6m₃`.
+- **The grid of spacetime points.** The statements about fixed lists are finite checks by the kernel. For the forced
+  table, the exchange of the first two coordinates takes the second step to the sum of the first two and fixes the third
+  and the fourth; the exchange of the second and third takes the first step to that sum, fixes the third and takes the
+  fourth to the sum of the second and the fourth; and the exchange of the last two takes the fourth step to the sum of
+  the third and the fourth. Expanding the ruler on these sums gives seven equations for the seven overlaps. For the
+  gaps, the overlaps of a combination are four expressions `E₀, …, E₃` in its coefficients, and `(4 + 4f)E₀ + (3 + 2f)E₁
+  + E₂ + 2E₃ = (5 + 6f)m₀`; so the list `(0, 0, 0, 1)` needs `(5 + 6f)m₀ = 2`, which leaves `f = −1`, and for `f = −1`
+  the coefficients are written down. For the mirrors, if the mirror in `v` keeps the whole-number points and `u·v = 1`,
+  the image of `u` gives a whole number `k` with `(v·v)k = 2`, so `v·v` divides `2`; conversely the four mirrors are
+  written down. For a list at right angles to `(1, 1, 1, 3)`, `9x₃² = (x₀ + x₁ + x₂)²`, so nine times the value is
+  `6(x₀² + x₁² + x₂²) + (x₀ − x₁)² + (x₁ − x₂)² + (x₀ − x₂)²`, which is not negative; a value of at most `2` forces
+  every entry between `−1` and `1`, and the `81` lists that remain are checked by the kernel. For the lock of six, the
+  overlap of a combination with the corner is `−6` times the coefficient of the corner, and in the other direction the
+  coefficients are written down. For the balance, the sums of products at the four triples of places `(0, 1, 2)`, `(0,
+  0, 1)`, `(0, 1, 3)` and `(0, 0, 0)` give four linear equations that leave the multiples of the family, and for the
+  family all sixty-four sums vanish by a check by the kernel.
 
 ## What is not here
 
@@ -1824,4 +1968,8 @@ a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hil
 touch, and that the cell is the covolume of the lattice that the steps generate; grids with more than four steps, the
 corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in coordinates, the root lattice
 `A₄` beyond its table of overlaps, and whether the cell at a corner is lowest among grids in which the first three steps
-change as well; the gauge couplings, masses and mixing angles, on which these results say nothing.
+change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that
+keep the direction of time, the finite groups of those symmetries, the determinant `5 + 6f` of the rulers of
+`SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of `SMAnchor.spacetime_cell`, and any physical
+meaning of a grid of charges that has the geometry of a grid of spacetime points; the gauge couplings, masses and mixing
+angles, on which these results say nothing.

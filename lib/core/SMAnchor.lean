@@ -369,6 +369,35 @@ singles the group out, and the facts that limit the answer.
   steps exactly when the multiple is divisible by six. This is textbook lattice geometry. The five coordinates are put
   in by hand, nothing here says that a grid moves, twelve and six count corners and copies of a vector and not
   families, and the statements were written after the answer was known.
+* **A grid of spacetime points** (`spacetime_ruler_mirrors`, `spacetime_ruler_forced`, `spacetime_ruler_overlaps`,
+  `spacetime_ruler_gap_free`, `spacetime_frame`, `spacetime_frame_ruler`, `spacetime_basic_mirrors`,
+  `spacetime_mirror`, `spacetime_corners`, `spacetime_corner_mirrors`, `spacetime_corner_six`, `spacetime_cell`,
+  `spacetime_cell_symmetry`, `spacetime_cell_family`, `spacetime_cell_balanced`, `spacetime_cell_two_orientations`):
+  measure the four steps of the last item with another ruler, a rule that gives a whole number, the overlap, to two
+  lists of five whole numbers; the value of a list is its overlap with itself. A ruler that is unchanged when the
+  first two coordinates of both lists are exchanged, or the second and third, or the last two, and that gives the
+  first and third steps the value `2`, has on the four steps the plain table except for the value of the fourth step;
+  the rulers `fiveRuler f`, the plain overlap plus `f` times the product of the sums of the first three entries, are
+  such rulers, with that value `2 + f`. Every list of four whole numbers is the list of overlaps of some whole-number
+  combination of the steps with the four steps exactly when `f = −1`: only that ruler has no gaps. With it the grid
+  has a frame of four lists at right angles, three of value `1` and one of value `−1`, so it is the grid of
+  whole-number points of a spacetime with three directions of space and one of time, and in the frame the charges `6Y`
+  are the list `(1, 1, 1, 3)`. The mirror in a list that has overlap `1` with some whole-number list keeps the
+  whole-number points exactly when the value of the list is `±1` or `±2`; the four steps have values `2, 2, 2, 1`, and
+  the lists at right angles to three of them are the multiples of one of four corners, `(1, 1, 1, 3)` among them. The
+  lists of value `2` at right angles to that corner are the six roots of `A₂` and the two of `A₁`, the root systems of
+  the colour and weak forces (textbook), and a whole-number list is a whole-number combination of the three steps
+  through the corner and of the corner exactly when six divides its overlap with the corner. Around the corner sit six
+  lists of value `1`, three of value `0`, two of value `−1` and three of value `−2`, each kind taken to itself by the
+  mirrors through the corner. The overlaps of the six, of the three of value `−2`, of the three of value `0` reversed,
+  of the two of value `−1` and of the corner reversed with the three steps through the corner and with the corner are
+  exactly the fifteen charges of one family, and with whole numbers of copies of the five kinds the sums of all
+  products of three entries vanish exactly for whole multiples of that family, the cubic balance of
+  `sm_complete_families` in other coordinates (by hand). The lattice geometry is published (Wall 1964, quoted by Lee,
+  arXiv:2112.13500) with no mention of the charges of a family. Nothing here gives the grid a physical meaning: a grid
+  of charges and a grid of spacetime points are different spaces. The five coordinates are put in by hand, the result
+  is one family and not three, three and six count colours, corners and faces and not families, and the statements
+  were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -15413,5 +15442,618 @@ theorem hill_fourth_step_six (k : ℤ) :
     ring
 
 end Hill
+
+/-! ### A grid of spacetime points: the ruler with no gaps, its mirrors and one family
+
+The four steps `fiveSteps` of the last section were measured with the plain overlap `∑ xᵢ yᵢ` of two lists of five
+whole numbers. This section measures them with other rulers. A ruler here gives a whole number, the overlap, to two
+lists, the same in either order and additive in each. The value of a list is its overlap with itself, and two lists
+are at right angles when their overlap is `0`. The grid is the set of whole-number combinations of the four steps.
+The mirror in a list `v` is the map `x ↦ x − 2 (x·v)/(v·v) v`, which reverses `v` and fixes every list at right
+angles to `v`.
+
+* `spacetime_ruler_mirrors`, `spacetime_ruler_forced`: the rulers `fiveRuler f`, the plain overlap plus `f` times the
+  product of the sums of the first three entries of the two lists, are unchanged when the first two coordinates of
+  both lists are exchanged, or the second and third, or the last two. On the four steps their table is the plain one
+  with `f` added to the value of the fourth step. Conversely, a ruler unchanged by those exchanges that gives the
+  value `2` to the first step and to the third has that table, with only the value of the fourth step left free.
+* `spacetime_ruler_overlaps`, `spacetime_ruler_gap_free`: the overlaps of a combination of the steps with the four
+  steps are four whole numbers. Every list of four whole numbers arises in this way exactly when `f = −1`: only that
+  ruler has no gaps.
+* `spacetime_frame`, `spacetime_frame_ruler`: for `f = −1` the grid has a frame `fiveFrame`, four lists at right
+  angles to one another, three of value `1` and one of value `−1`, and the steps are whole-number combinations of
+  them. So the grid is that of the whole-number points of a spacetime with three directions of space and one of time,
+  with the ruler `stForm x y = x₀y₀ + x₁y₁ + x₂y₂ − x₃y₃`. In the frame the four steps are `stSteps`, and the charges
+  `6Y` of `fiveWeights` are `stCorner = (1, 1, 1, 3)`.
+* `spacetime_mirror`, `spacetime_basic_mirrors`: the mirror in a whole-number list that has overlap `1` with some
+  whole-number list takes whole-number lists to whole-number lists exactly when the value of the list is `±1` or
+  `±2`. The four steps have values `2, 2, 2, 1`.
+* `spacetime_corners`: the lists at right angles to three of the four steps are the multiples of one list, a corner:
+  `(0, 0, 0, 1)`, `(1, 1, 1, 3)`, `(1, 1, 0, 2)` and `(1, 0, 0, 1)`, of values `−1`, `−6`, `−2` and `0`.
+* `spacetime_corner_mirrors`, `spacetime_corner_six`: a list at right angles to the corner `(1, 1, 1, 3)` has value at
+  least `0` and never `1`, and it has value `2` exactly when it is one of the six lists `±(eᵢ − eⱼ)` in the three
+  directions of space or `±(1, 1, 1, 1)`. These are the roots of `A₂` and of `A₁`, the root systems of the colour
+  force and the weak force (textbook). A whole-number list is a whole-number combination of the three steps through
+  the corner and of the corner itself exactly when `6` divides its overlap with the corner.
+* `spacetime_cell`, `spacetime_cell_symmetry`: six lists of value `1`, the faces, with overlap `1` with that corner;
+  three lists of value `0`, each at right angles to four faces; two lists of value `−1`, each at right angles to three
+  faces; and three lists of value `−2`, each at right angles to two faces. The mirrors in the three steps through the
+  corner take each of these four kinds to itself, and they take the first list of a kind to every other.
+* `spacetime_cell_family`: the overlaps of a list with the three steps through the corner and with the corner are
+  four charges. The six faces, the three lists of value `−2`, the three lists of value `0` reversed, the two lists of
+  value `−1` and the corner reversed carry together exactly the fifteen charges of one family `smFamily`.
+* `spacetime_cell_balanced`, `spacetime_cell_two_orientations`: with whole numbers of copies of the five kinds, the
+  sums of all products of three entries vanish exactly for whole multiples of that family; with each kind taken once,
+  forwards or reversed, they vanish exactly for the family and for the family reversed.
+
+The lattice geometry is published and is not formalised beyond the statements above. The grid of whole-number points
+of this spacetime is the odd lattice `I₃,₁`. That the mirrors in four lists generate all its symmetries that keep the
+direction of time is a theorem of Wall (1964), quoted by Lee (arXiv:2112.13500, Theorem 2.5). Up to sign, which does
+not change a mirror, the four steps `stSteps` are those four lists with the three directions of space reversed, and
+they are the four lists of Boyle and Mygdalas (arXiv:2601.07769, Table I); Lorente (arXiv:hep-lat/0401006) gives the
+same four mirrors up to the signs of the coordinates. The finite groups of these symmetries that lie in no larger
+finite one are, up to the symmetries themselves, the groups of the mirrors through the three corners of negative
+value (Lee, Lemma 2.7). None of these papers mentions the charges of a family.
+
+Nothing here gives the grid a physical meaning. A grid of charges and a grid of spacetime points are different
+spaces; that their whole-number geometry is the same says nothing about why. The five coordinates are put in by hand.
+The result is one family, not three, and no masses; the counts of three and six count colours, corners and faces, not
+families of particles; and the statements were written after the answer was known. -/
+
+section SpacetimeGrid
+
+/-- The ruler `fiveRuler f` on lists of five whole numbers: the plain overlap `∑ xᵢ yᵢ` plus `f` times the product of
+the sums of the first three entries of the two lists. For `f = 0` it is the plain overlap of
+`hill_fourth_step_hypercharge`. -/
+def fiveRuler (f : ℤ) (x y : Fin 5 → ℤ) : ℤ :=
+  (∑ i, x i * y i) + f * ((x 0 + x 1 + x 2) * (y 0 + y 1 + y 2))
+
+/-- The whole-number combination `m₀ s₀ + m₁ s₁ + m₂ s₂ + m₃ s₃` of the four steps `sₖ = fiveSteps k`. -/
+def fiveComb (m₀ m₁ m₂ m₃ : ℤ) (x : Fin 5) : ℤ :=
+  m₀ * fiveSteps 0 x + m₁ * fiveSteps 1 x + m₂ * fiveSteps 2 x + m₃ * fiveSteps 3 x
+
+/-- **A family of rulers that treat three coordinates alike and two alike.** For every whole number `f` the ruler
+`fiveRuler f` gives the same overlap in either order, is additive, and is unchanged when the first two coordinates of
+both lists are exchanged, or the second and third, or the last two. On the four steps `fiveSteps` its table is the
+table of the plain overlap, that of `hill_fourth_step_hypercharge`, with `f` added to the value of the fourth
+step. -/
+theorem spacetime_ruler_mirrors (f : ℤ) :
+    (∀ x y : Fin 5 → ℤ, fiveRuler f x y = fiveRuler f y x) ∧
+      (∀ x y z : Fin 5 → ℤ, fiveRuler f x (y + z) = fiveRuler f x y + fiveRuler f x z) ∧
+      (∀ x y : Fin 5 → ℤ, fiveRuler f (x ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) (y ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) =
+        fiveRuler f x y) ∧
+      (∀ x y : Fin 5 → ℤ, fiveRuler f (x ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) (y ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) =
+        fiveRuler f x y) ∧
+      (∀ x y : Fin 5 → ℤ, fiveRuler f (x ∘ ⇑(Equiv.swap (3 : Fin 5) 4)) (y ∘ ⇑(Equiv.swap (3 : Fin 5) 4)) =
+        fiveRuler f x y) ∧
+      ∀ i j : Fin 4, fiveRuler f (fiveSteps i) (fiveSteps j) =
+        (![![2, -1, 0, 0], ![-1, 2, 0, -1], ![0, 0, 2, -1], ![0, -1, -1, 2]] : Fin 4 → Fin 4 → ℤ) i j +
+          f * ((![0, 0, 0, 1] : Fin 4 → ℤ) i * (![0, 0, 0, 1] : Fin 4 → ℤ) j) := by
+  refine ⟨fun x y => ?_, fun x y z => ?_, fun x y => ?_, fun x y => ?_, fun x y => ?_, fun i j => ?_⟩
+  · simp only [fiveRuler, Fin.sum_univ_five]
+    ring
+  · simp only [fiveRuler, Fin.sum_univ_five, Pi.add_apply]
+    ring
+  · have s : (Equiv.swap (0 : Fin 5) 1) 0 = 1 ∧ (Equiv.swap (0 : Fin 5) 1) 1 = 0 ∧
+        (Equiv.swap (0 : Fin 5) 1) 2 = 2 ∧ (Equiv.swap (0 : Fin 5) 1) 3 = 3 ∧
+        (Equiv.swap (0 : Fin 5) 1) 4 = 4 := by decide +kernel
+    simp only [fiveRuler, Fin.sum_univ_five, Function.comp_apply, s.1, s.2.1, s.2.2.1, s.2.2.2.1, s.2.2.2.2]
+    ring
+  · have s : (Equiv.swap (1 : Fin 5) 2) 0 = 0 ∧ (Equiv.swap (1 : Fin 5) 2) 1 = 2 ∧
+        (Equiv.swap (1 : Fin 5) 2) 2 = 1 ∧ (Equiv.swap (1 : Fin 5) 2) 3 = 3 ∧
+        (Equiv.swap (1 : Fin 5) 2) 4 = 4 := by decide +kernel
+    simp only [fiveRuler, Fin.sum_univ_five, Function.comp_apply, s.1, s.2.1, s.2.2.1, s.2.2.2.1, s.2.2.2.2]
+    ring
+  · have s : (Equiv.swap (3 : Fin 5) 4) 0 = 0 ∧ (Equiv.swap (3 : Fin 5) 4) 1 = 1 ∧
+        (Equiv.swap (3 : Fin 5) 4) 2 = 2 ∧ (Equiv.swap (3 : Fin 5) 4) 3 = 4 ∧
+        (Equiv.swap (3 : Fin 5) 4) 4 = 3 := by decide +kernel
+    simp only [fiveRuler, Fin.sum_univ_five, Function.comp_apply, s.1, s.2.1, s.2.2.1, s.2.2.2.1, s.2.2.2.2]
+    ring
+  · have hsum : ∀ k : Fin 4, fiveSteps k 0 + fiveSteps k 1 + fiveSteps k 2 = (![0, 0, 0, 1] : Fin 4 → ℤ) k := by
+      decide +kernel
+    unfold fiveRuler
+    rw [hsum i, hsum j]
+    linear_combination hill_fourth_step_hypercharge.1 i j
+
+/-- **Treating three coordinates alike and two alike leaves one number free.** Let `B` be a ruler on lists of five
+whole numbers: the same in either order, additive, and unchanged when the first two coordinates of both lists are
+exchanged, or the second and third, or the last two. If it gives the value `2` to the first step of `fiveSteps` and
+to the third, then on the four steps it has the table of `fiveRuler f` in `spacetime_ruler_mirrors`, except that the
+value of the fourth step is not fixed. Such a ruler is fixed on the grid by its table on the steps (by hand, not
+formalised), so there it is `fiveRuler f`, with `f` the value of the fourth step minus `2`. -/
+theorem spacetime_ruler_forced (B : (Fin 5 → ℤ) → (Fin 5 → ℤ) → ℤ) (hsym : ∀ x y : Fin 5 → ℤ, B x y = B y x)
+    (hadd : ∀ x y z : Fin 5 → ℤ, B x (y + z) = B x y + B x z)
+    (h01 : ∀ x y : Fin 5 → ℤ, B (x ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) (y ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) = B x y)
+    (h12 : ∀ x y : Fin 5 → ℤ, B (x ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) (y ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) = B x y)
+    (h34 : ∀ x y : Fin 5 → ℤ, B (x ∘ ⇑(Equiv.swap (3 : Fin 5) 4)) (y ∘ ⇑(Equiv.swap (3 : Fin 5) 4)) = B x y)
+    (h0 : B (fiveSteps 0) (fiveSteps 0) = 2) (h2 : B (fiveSteps 2) (fiveSteps 2) = 2) :
+    B (fiveSteps 0) (fiveSteps 1) = -1 ∧ B (fiveSteps 0) (fiveSteps 2) = 0 ∧ B (fiveSteps 0) (fiveSteps 3) = 0 ∧
+      B (fiveSteps 1) (fiveSteps 1) = 2 ∧ B (fiveSteps 1) (fiveSteps 2) = 0 ∧
+      B (fiveSteps 1) (fiveSteps 3) = -1 ∧ B (fiveSteps 2) (fiveSteps 3) = -1 := by
+  have hl : ∀ x y z : Fin 5 → ℤ, B (x + y) z = B x z + B y z := fun x y z => by
+    rw [hsym (x + y) z, hadd z x y, hsym z x, hsym z y]
+  have hexp : ∀ x y : Fin 5 → ℤ, B (x + y) (x + y) = B x x + 2 * B x y + B y y := fun x y => by
+    rw [hl x y (x + y), hadd x x y, hadd y x y, hsym y x]
+    ring
+  have hv : ∀ x : Fin 5,
+      (fiveSteps 1 ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) x = (fiveSteps 0 + fiveSteps 1) x ∧
+        (fiveSteps 2 ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) x = fiveSteps 2 x ∧
+        (fiveSteps 3 ∘ ⇑(Equiv.swap (0 : Fin 5) 1)) x = fiveSteps 3 x ∧
+        (fiveSteps 0 ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) x = (fiveSteps 0 + fiveSteps 1) x ∧
+        (fiveSteps 2 ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) x = fiveSteps 2 x ∧
+        (fiveSteps 3 ∘ ⇑(Equiv.swap (1 : Fin 5) 2)) x = (fiveSteps 1 + fiveSteps 3) x ∧
+        (fiveSteps 3 ∘ ⇑(Equiv.swap (3 : Fin 5) 4)) x = (fiveSteps 2 + fiveSteps 3) x := by decide +kernel
+  have a1 : fiveSteps 1 ∘ ⇑(Equiv.swap (0 : Fin 5) 1) = fiveSteps 0 + fiveSteps 1 := funext fun x => (hv x).1
+  have a2 : fiveSteps 2 ∘ ⇑(Equiv.swap (0 : Fin 5) 1) = fiveSteps 2 := funext fun x => (hv x).2.1
+  have a3 : fiveSteps 3 ∘ ⇑(Equiv.swap (0 : Fin 5) 1) = fiveSteps 3 := funext fun x => (hv x).2.2.1
+  have b0 : fiveSteps 0 ∘ ⇑(Equiv.swap (1 : Fin 5) 2) = fiveSteps 0 + fiveSteps 1 :=
+    funext fun x => (hv x).2.2.2.1
+  have b2 : fiveSteps 2 ∘ ⇑(Equiv.swap (1 : Fin 5) 2) = fiveSteps 2 := funext fun x => (hv x).2.2.2.2.1
+  have b3 : fiveSteps 3 ∘ ⇑(Equiv.swap (1 : Fin 5) 2) = fiveSteps 1 + fiveSteps 3 :=
+    funext fun x => (hv x).2.2.2.2.2.1
+  have c3 : fiveSteps 3 ∘ ⇑(Equiv.swap (3 : Fin 5) 4) = fiveSteps 2 + fiveSteps 3 :=
+    funext fun x => (hv x).2.2.2.2.2.2
+  have e1 := h01 (fiveSteps 1) (fiveSteps 1)
+  have e2 := h01 (fiveSteps 1) (fiveSteps 2)
+  have e3 := h01 (fiveSteps 1) (fiveSteps 3)
+  have e4 := h12 (fiveSteps 0) (fiveSteps 2)
+  have e5 := h12 (fiveSteps 3) (fiveSteps 3)
+  have e6 := h34 (fiveSteps 3) (fiveSteps 3)
+  have e7 := h12 (fiveSteps 0) (fiveSteps 0)
+  rw [a1, hexp] at e1
+  rw [a1, a2, hl] at e2
+  rw [a1, a3, hl] at e3
+  rw [b0, b2, hl] at e4
+  rw [b3, hexp] at e5
+  rw [c3, hexp] at e6
+  rw [b0, hexp] at e7
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **The overlaps of a combination with the steps.** Under the ruler `fiveRuler f` the combination
+`m₀ s₀ + m₁ s₁ + m₂ s₂ + m₃ s₃` of the four steps `fiveSteps` has overlaps `2m₀ − m₁`, `−m₀ + 2m₁ − m₃`, `2m₂ − m₃`
+and `−m₁ − m₂ + (2 + f) m₃` with the four steps. -/
+theorem spacetime_ruler_overlaps (f m₀ m₁ m₂ m₃ : ℤ) :
+    fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 0) = 2 * m₀ - m₁ ∧
+      fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 1) = -m₀ + 2 * m₁ - m₃ ∧
+      fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 2) = 2 * m₂ - m₃ ∧
+      fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 3) = -m₁ - m₂ + (2 + f) * m₃ := by
+  have hs : fiveSteps 0 0 = 1 ∧ fiveSteps 0 1 = -1 ∧ fiveSteps 0 2 = 0 ∧ fiveSteps 0 3 = 0 ∧ fiveSteps 0 4 = 0 ∧
+      fiveSteps 1 0 = 0 ∧ fiveSteps 1 1 = 1 ∧ fiveSteps 1 2 = -1 ∧ fiveSteps 1 3 = 0 ∧ fiveSteps 1 4 = 0 ∧
+      fiveSteps 2 0 = 0 ∧ fiveSteps 2 1 = 0 ∧ fiveSteps 2 2 = 0 ∧ fiveSteps 2 3 = 1 ∧ fiveSteps 2 4 = -1 ∧
+      fiveSteps 3 0 = 0 ∧ fiveSteps 3 1 = 0 ∧ fiveSteps 3 2 = 1 ∧ fiveSteps 3 3 = -1 ∧ fiveSteps 3 4 = 0 := by
+    decide +kernel
+  obtain ⟨s00, s01, s02, s03, s04, s10, s11, s12, s13, s14, s20, s21, s22, s23, s24, s30, s31, s32, s33, s34⟩ := hs
+  simp only [fiveRuler, fiveComb, Fin.sum_univ_five]
+  rw [s00, s01, s02, s03, s04, s10, s11, s12, s13, s14, s20, s21, s22, s23, s24, s30, s31, s32, s33, s34]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- **Only one of the rulers has no gaps.** Under the ruler `fiveRuler f`, every list of four whole numbers is the
+list of overlaps of some whole-number combination of the four steps `fiveSteps` with the four steps exactly when
+`f = −1`. For any other `f` the list `(0, 0, 0, 1)` is missed: it would need a whole number `m₀` with
+`m₀ (5 + 6f) = 2`. -/
+theorem spacetime_ruler_gap_free (f : ℤ) :
+    (∀ r₀ r₁ r₂ r₃ : ℤ, ∃ m₀ m₁ m₂ m₃ : ℤ,
+        fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 0) = r₀ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 1) = r₁ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 2) = r₂ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 3) = r₃) ↔
+      f = -1 := by
+  constructor
+  · intro h
+    obtain ⟨m₀, m₁, m₂, m₃, e0, e1, e2, e3⟩ := h 0 0 0 1
+    obtain ⟨o0, o1, o2, o3⟩ := spacetime_ruler_overlaps f m₀ m₁ m₂ m₃
+    rw [o0] at e0
+    rw [o1] at e1
+    rw [o2] at e2
+    rw [o3] at e3
+    have key : m₀ * (5 + 6 * f) = 2 := by
+      linear_combination (4 + 4 * f) * e0 + (3 + 2 * f) * e1 + e2 + 2 * e3
+    have d1 : 5 + 6 * f ∣ 2 := Dvd.intro_left m₀ key
+    have d2 : -(5 + 6 * f) ∣ 2 := Dvd.intro_left (-m₀) (by linear_combination key)
+    have h1 := Int.le_of_dvd two_pos d1
+    have h2 := Int.le_of_dvd two_pos d2
+    omega
+  · rintro rfl r₀ r₁ r₂ r₃
+    obtain ⟨o0, o1, o2, o3⟩ := spacetime_ruler_overlaps (-1) (-r₁ - r₂ - 2 * r₃)
+      (-r₀ - 2 * r₁ - 2 * r₂ - 4 * r₃) (-r₀ - 2 * r₁ - r₂ - 3 * r₃) (-2 * r₀ - 4 * r₁ - 3 * r₂ - 6 * r₃)
+    exact ⟨-r₁ - r₂ - 2 * r₃, -r₀ - 2 * r₁ - 2 * r₂ - 4 * r₃, -r₀ - 2 * r₁ - r₂ - 3 * r₃,
+      -2 * r₀ - 4 * r₁ - 3 * r₂ - 6 * r₃, o0.trans (by ring), o1.trans (by ring), o2.trans (by ring),
+      o3.trans (by ring)⟩
+
+/-- Four lists of five whole numbers, `(1, 0, 0, −1, 0)`, `(0, 1, 0, −1, 0)`, `(0, 0, 1, −1, 0)` and
+`(−1, −1, −1, 2, 1)`: by `spacetime_frame`, a frame of the grid of `fiveSteps` for the ruler `fiveRuler (−1)`. -/
+def fiveFrame : Fin 4 → Fin 5 → ℤ :=
+  ![![1, 0, 0, -1, 0], ![0, 1, 0, -1, 0], ![0, 0, 1, -1, 0], ![-1, -1, -1, 2, 1]]
+
+/-- The list of five whole numbers with coordinates `n` in the frame `fiveFrame`: `n₀ F₀ + n₁ F₁ + n₂ F₂ + n₃ F₃`. -/
+def fromFrame (n : Fin 4 → ℤ) (x : Fin 5) : ℤ :=
+  n 0 * fiveFrame 0 x + n 1 * fiveFrame 1 x + n 2 * fiveFrame 2 x + n 3 * fiveFrame 3 x
+
+/-- The ruler of a spacetime with three directions of space and one of time, on lists of four whole numbers:
+`x₀y₀ + x₁y₁ + x₂y₂ − x₃y₃`. -/
+def stForm (x y : Fin 4 → ℤ) : ℤ := x 0 * y 0 + x 1 * y 1 + x 2 * y 2 - x 3 * y 3
+
+/-- The four steps `fiveSteps` in the coordinates of the frame `fiveFrame` (`spacetime_frame`): `(1, −1, 0, 0)`,
+`(0, 1, −1, 0)`, `(−1, −1, −1, −1)` and `(0, 0, 1, 0)`. -/
+def stSteps : Fin 4 → Fin 4 → ℤ := ![![1, -1, 0, 0], ![0, 1, -1, 0], ![-1, -1, -1, -1], ![0, 0, 1, 0]]
+
+/-- The list `(1, 1, 1, 3)`: by `spacetime_frame` the charges `6Y` of `fiveWeights` in the coordinates of the frame
+`fiveFrame`, and by `spacetime_corners` the corner at right angles to the first three of `stSteps`. -/
+def stCorner : Fin 4 → ℤ := ![1, 1, 1, 3]
+
+/-- **With the gap-free ruler the grid is that of whole-number spacetime points.** Under `fiveRuler (−1)` the four
+lists `fiveFrame` are at right angles to one another, the first three of value `1` and the fourth of value `−1`. Each
+is a whole-number combination of the four steps `fiveSteps`, and each step is a whole-number combination of them,
+with the coordinates `stSteps`. The combination with coordinates `stCorner = (1, 1, 1, 3)` is the list of the charges
+`6Y` of `fiveWeights`, `(−2, −2, −2, 3, 3)`. -/
+theorem spacetime_frame :
+    (∀ i j : Fin 4, fiveRuler (-1) (fiveFrame i) (fiveFrame j) =
+        (![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, -1]] : Fin 4 → Fin 4 → ℤ) i j) ∧
+      (∀ x : Fin 5, fiveFrame 0 x = fiveComb 1 1 0 1 x ∧ fiveFrame 1 x = fiveComb 0 1 0 1 x ∧
+        fiveFrame 2 x = fiveComb 0 0 0 1 x ∧ fiveFrame 3 x = fiveComb (-1) (-2) (-1) (-3) x) ∧
+      (∀ (i : Fin 4) (x : Fin 5), fiveSteps i x = fromFrame (stSteps i) x) ∧
+      ∀ x : Fin 5, fromFrame stCorner x = (fiveWeights x).2.2.2 :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **In the frame the gap-free ruler is that of spacetime.** For two lists with coordinates `n` and `n'` in the frame
+`fiveFrame`, the overlap under `fiveRuler (−1)` is `stForm n n' = n₀n'₀ + n₁n'₁ + n₂n'₂ − n₃n'₃`. -/
+theorem spacetime_frame_ruler (n n' : Fin 4 → ℤ) :
+    fiveRuler (-1) (fromFrame n) (fromFrame n') = stForm n n' := by
+  have hg : fiveFrame 0 0 = 1 ∧ fiveFrame 0 1 = 0 ∧ fiveFrame 0 2 = 0 ∧ fiveFrame 0 3 = -1 ∧ fiveFrame 0 4 = 0 ∧
+      fiveFrame 1 0 = 0 ∧ fiveFrame 1 1 = 1 ∧ fiveFrame 1 2 = 0 ∧ fiveFrame 1 3 = -1 ∧ fiveFrame 1 4 = 0 ∧
+      fiveFrame 2 0 = 0 ∧ fiveFrame 2 1 = 0 ∧ fiveFrame 2 2 = 1 ∧ fiveFrame 2 3 = -1 ∧ fiveFrame 2 4 = 0 ∧
+      fiveFrame 3 0 = -1 ∧ fiveFrame 3 1 = -1 ∧ fiveFrame 3 2 = -1 ∧ fiveFrame 3 3 = 2 ∧ fiveFrame 3 4 = 1 := by
+    decide +kernel
+  obtain ⟨g00, g01, g02, g03, g04, g10, g11, g12, g13, g14, g20, g21, g22, g23, g24, g30, g31, g32, g33, g34⟩ := hg
+  simp only [fiveRuler, fromFrame, stForm, Fin.sum_univ_five]
+  rw [g00, g01, g02, g03, g04, g10, g11, g12, g13, g14, g20, g21, g22, g23, g24, g30, g31, g32, g33, g34]
+  ring
+
+/-- The overlap of a list with a list whose four entries are known. -/
+private theorem stForm_eval (x v : Fin 4 → ℤ) (a b c d : ℤ) (h : v 0 = a ∧ v 1 = b ∧ v 2 = c ∧ v 3 = d) :
+    stForm x v = x 0 * a + x 1 * b + x 2 * c - x 3 * d := by
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := h
+  rfl
+
+/-- **The four steps as lists of spacetime, and four corners.** Under `stForm` the steps `stSteps` have values
+`2, 2, 2, 1`; the first two overlap by `−1`, the third is at right angles to both, and the fourth has overlaps
+`0, −1, −1` with them. The lists `(0, 0, 0, 1)`, `(1, 1, 1, 3)`, `(1, 1, 0, 2)` and `(1, 0, 0, 1)`, the corners of
+`spacetime_corners`, have values `−1`, `−6`, `−2` and `0`. The list `(1, 0, 0, 0)` of value `1` is at right angles to
+the first of them and the list `(0, 0, 1, 0)` of value `1` to the third; by `spacetime_corner_mirrors` no list of
+value `1` is at right angles to the second. -/
+theorem spacetime_basic_mirrors :
+    (∀ i j : Fin 4, stForm (stSteps i) (stSteps j) =
+        (![![2, -1, 0, 0], ![-1, 2, 0, -1], ![0, 0, 2, -1], ![0, -1, -1, 1]] : Fin 4 → Fin 4 → ℤ) i j) ∧
+      (stForm ![0, 0, 0, 1] ![0, 0, 0, 1] = -1 ∧ stForm stCorner stCorner = -6 ∧
+        stForm ![1, 1, 0, 2] ![1, 1, 0, 2] = -2 ∧ stForm ![1, 0, 0, 1] ![1, 0, 0, 1] = 0) ∧
+      (stForm ![1, 0, 0, 0] ![1, 0, 0, 0] = 1 ∧ stForm ![1, 0, 0, 0] ![0, 0, 0, 1] = 0) ∧
+      stForm ![0, 0, 1, 0] ![0, 0, 1, 0] = 1 ∧ stForm ![0, 0, 1, 0] ![1, 1, 0, 2] = 0 :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **Which mirrors keep the whole-number points.** Let `v` be a list of four whole numbers that has overlap `1`
+under `stForm` with some whole-number list `u`. The mirror `x ↦ x − 2 (x·v)/(v·v) v` takes every whole-number list to
+a whole-number list exactly when the value `v·v` is `1`, `−1`, `2` or `−2`. The statement avoids division: for every
+whole-number list `x` there is a whole-number list `y` with `(v·v) y = (v·v) x − 2 (x·v) v`. That lists of these four
+values give mirrors is in Lee (arXiv:2112.13500, §2.3). -/
+theorem spacetime_mirror (v u : Fin 4 → ℤ) (hu : stForm u v = 1) :
+    (∀ x : Fin 4 → ℤ, ∃ y₀ y₁ y₂ y₃ : ℤ,
+        stForm v v * y₀ = stForm v v * x 0 - 2 * stForm x v * v 0 ∧
+          stForm v v * y₁ = stForm v v * x 1 - 2 * stForm x v * v 1 ∧
+          stForm v v * y₂ = stForm v v * x 2 - 2 * stForm x v * v 2 ∧
+          stForm v v * y₃ = stForm v v * x 3 - 2 * stForm x v * v 3) ↔
+      stForm v v = 1 ∨ stForm v v = -1 ∨ stForm v v = 2 ∨ stForm v v = -2 := by
+  constructor
+  · intro h
+    obtain ⟨y₀, y₁, y₂, y₃, H0, H1, H2, H3⟩ := h u
+    rw [hu] at H0 H1 H2 H3
+    have hu' : u 0 * v 0 + u 1 * v 1 + u 2 * v 2 - u 3 * v 3 = 1 := hu
+    obtain ⟨k, hk⟩ : ∃ k : ℤ, stForm v v * k = 2 :=
+      ⟨u 0 * (u 0 - y₀) + u 1 * (u 1 - y₁) + u 2 * (u 2 - y₂) - u 3 * (u 3 - y₃), by
+        linear_combination (-(u 0)) * H0 + (-(u 1)) * H1 + (-(u 2)) * H2 + u 3 * H3 + 2 * hu'⟩
+    have d1 : stForm v v ∣ 2 := Dvd.intro k hk
+    have d2 : -stForm v v ∣ 2 := Dvd.intro (-k) (by linear_combination hk)
+    have h1 := Int.le_of_dvd two_pos d1
+    have h2 := Int.le_of_dvd two_pos d2
+    have hne : stForm v v ≠ 0 := by
+      intro hz
+      rw [hz, zero_mul] at hk
+      omega
+    omega
+  · rintro (h | h | h | h) x
+    · rw [h]
+      exact ⟨x 0 - 2 * stForm x v * v 0, x 1 - 2 * stForm x v * v 1, x 2 - 2 * stForm x v * v 2,
+        x 3 - 2 * stForm x v * v 3, by ring, by ring, by ring, by ring⟩
+    · rw [h]
+      exact ⟨x 0 + 2 * stForm x v * v 0, x 1 + 2 * stForm x v * v 1, x 2 + 2 * stForm x v * v 2,
+        x 3 + 2 * stForm x v * v 3, by ring, by ring, by ring, by ring⟩
+    · rw [h]
+      exact ⟨x 0 - stForm x v * v 0, x 1 - stForm x v * v 1, x 2 - stForm x v * v 2,
+        x 3 - stForm x v * v 3, by ring, by ring, by ring, by ring⟩
+    · rw [h]
+      exact ⟨x 0 + stForm x v * v 0, x 1 + stForm x v * v 1, x 2 + stForm x v * v 2,
+        x 3 + stForm x v * v 3, by ring, by ring, by ring, by ring⟩
+
+/-- **The four corners.** Under `stForm`, a list `x` of four whole numbers is at right angles to the first, second and
+fourth of the steps `stSteps` exactly when its first three entries are `0`, a multiple of `(0, 0, 0, 1)`; to the first
+three steps exactly when it is `x₀` times `(1, 1, 1, 3)`; to the first, fourth and third exactly when it is `x₀` times
+`(1, 1, 0, 2)`; and to the second, fourth and third exactly when it is `x₀` times `(1, 0, 0, 1)`. -/
+theorem spacetime_corners (x : Fin 4 → ℤ) :
+    ((stForm x (stSteps 0) = 0 ∧ stForm x (stSteps 1) = 0 ∧ stForm x (stSteps 3) = 0) ↔
+        x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 0) ∧
+      ((stForm x (stSteps 0) = 0 ∧ stForm x (stSteps 1) = 0 ∧ stForm x (stSteps 2) = 0) ↔
+        x 1 = x 0 ∧ x 2 = x 0 ∧ x 3 = 3 * x 0) ∧
+      ((stForm x (stSteps 0) = 0 ∧ stForm x (stSteps 3) = 0 ∧ stForm x (stSteps 2) = 0) ↔
+        x 1 = x 0 ∧ x 2 = 0 ∧ x 3 = 2 * x 0) ∧
+      ((stForm x (stSteps 1) = 0 ∧ stForm x (stSteps 3) = 0 ∧ stForm x (stSteps 2) = 0) ↔
+        x 1 = 0 ∧ x 2 = 0 ∧ x 3 = x 0) := by
+  rw [stForm_eval x (stSteps 0) 1 (-1) 0 0 (by decide +kernel),
+    stForm_eval x (stSteps 1) 0 1 (-1) 0 (by decide +kernel),
+    stForm_eval x (stSteps 2) (-1) (-1) (-1) (-1) (by decide +kernel),
+    stForm_eval x (stSteps 3) 0 0 1 0 (by decide +kernel)]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> intro h <;> refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- Four whole numbers between `−1` and `1` with `a + b + c = 3d`: the value `a² + b² + c² − d²` is never `1`, and
+it is `2` exactly for eight of the lists. -/
+private theorem corner_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + b + c - 3 * d = 0 →
+      a * a + b * b + c * c - d * d ≠ 1 ∧ (a * a + b * b + c * c - d * d = 2 ↔
+        (a = 1 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨
+          (a = -1 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 1 ∧ c = -1 ∧ d = 0) ∨ (a = 0 ∧ b = -1 ∧ c = 1 ∧ d = 0) ∨
+          (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1)) := by
+  decide +kernel
+
+/-- **At the corner `(1, 1, 1, 3)` the mirrors are a hexagon's and one more.** Under `stForm`, a list of four whole
+numbers at right angles to `stCorner` has value at least `0`, its value is never `1`, and its value is `2` exactly
+when it is one of eight lists: `±(1, −1, 0, 0)`, `±(1, 0, −1, 0)`, `±(0, 1, −1, 0)` and `±(1, 1, 1, 1)`. The first
+six are the roots of `A₂`, a hexagon, and the last two those of `A₁`: the root systems of the colour force and of the
+weak force (textbook). So the mirrors through this corner that keep the whole-number points (`spacetime_mirror`) are
+the four mirrors in these eight lists (by hand, not formalised). -/
+theorem spacetime_corner_mirrors (x : Fin 4 → ℤ) (hx : stForm x stCorner = 0) :
+    0 ≤ stForm x x ∧ stForm x x ≠ 1 ∧
+      (stForm x x = 2 ↔
+        (x 0 = 1 ∧ x 1 = -1 ∧ x 2 = 0 ∧ x 3 = 0) ∨ (x 0 = -1 ∧ x 1 = 1 ∧ x 2 = 0 ∧ x 3 = 0) ∨
+          (x 0 = 1 ∧ x 1 = 0 ∧ x 2 = -1 ∧ x 3 = 0) ∨ (x 0 = -1 ∧ x 1 = 0 ∧ x 2 = 1 ∧ x 3 = 0) ∨
+          (x 0 = 0 ∧ x 1 = 1 ∧ x 2 = -1 ∧ x 3 = 0) ∨ (x 0 = 0 ∧ x 1 = -1 ∧ x 2 = 1 ∧ x 3 = 0) ∨
+          (x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 1 ∧ x 3 = 1) ∨ (x 0 = -1 ∧ x 1 = -1 ∧ x 2 = -1 ∧ x 3 = -1)) := by
+  have hN : stForm x x = x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 := rfl
+  rw [stForm_eval x stCorner 1 1 1 3 (by decide +kernel)] at hx
+  rw [hN]
+  have h9 : 9 * (x 3 * x 3) = (x 0 + x 1 + x 2) ^ 2 := by
+    linear_combination (-(x 0 + x 1 + x 2 + 3 * x 3)) * hx
+  have hs : x 0 + x 1 + x 2 - 3 * x 3 = 0 := by omega
+  have key : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 ≤ 2 →
+      x 0 ∈ Finset.Icc (-1 : ℤ) 1 ∧ x 1 ∈ Finset.Icc (-1 : ℤ) 1 ∧ x 2 ∈ Finset.Icc (-1 : ℤ) 1 ∧
+        x 3 ∈ Finset.Icc (-1 : ℤ) 1 := by
+    intro hle
+    have hb : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 ≤ 3 := by
+      linarith [sq_nonneg (x 0 - x 1), sq_nonneg (x 1 - x 2), sq_nonneg (x 0 - x 2)]
+    have b0 := sq_lt_four (t := x 0) (by linarith [sq_nonneg (x 1), sq_nonneg (x 2)])
+    have b1 := sq_lt_four (t := x 1) (by linarith [sq_nonneg (x 0), sq_nonneg (x 2)])
+    have b2 := sq_lt_four (t := x 2) (by linarith [sq_nonneg (x 0), sq_nonneg (x 1)])
+    have b3 := sq_lt_four (t := x 3) (by
+      linarith [sq_nonneg (x 0 - x 1), sq_nonneg (x 1 - x 2), sq_nonneg (x 0 - x 2)])
+    exact ⟨Finset.mem_Icc.2 b0, Finset.mem_Icc.2 b1, Finset.mem_Icc.2 b2, Finset.mem_Icc.2 b3⟩
+  refine ⟨?_, fun h1 => ?_, fun h2 => ?_, fun hc => ?_⟩
+  · linarith [sq_nonneg (x 0 - x 1), sq_nonneg (x 1 - x 2), sq_nonneg (x 0 - x 2), sq_nonneg (x 0),
+      sq_nonneg (x 1), sq_nonneg (x 2)]
+  · obtain ⟨m0, m1, m2, m3⟩ := key (by omega)
+    exact (corner_table (x 0) m0 (x 1) m1 (x 2) m2 (x 3) m3 hs).1 h1
+  · obtain ⟨m0, m1, m2, m3⟩ := key (by omega)
+    exact (corner_table (x 0) m0 (x 1) m1 (x 2) m2 (x 3) m3 hs).2.1 h2
+  · have hr : (-1 ≤ x 0 ∧ x 0 ≤ 1) ∧ (-1 ≤ x 1 ∧ x 1 ≤ 1) ∧ (-1 ≤ x 2 ∧ x 2 ≤ 1) ∧ -1 ≤ x 3 ∧ x 3 ≤ 1 := by
+      omega
+    exact (corner_table (x 0) (Finset.mem_Icc.2 hr.1) (x 1) (Finset.mem_Icc.2 hr.2.1) (x 2)
+      (Finset.mem_Icc.2 hr.2.2.1) (x 3) (Finset.mem_Icc.2 hr.2.2.2) hs).2.2 hc
+
+/-- **A lock of six at the corner.** A list of four whole numbers is a whole-number combination of the first three
+steps of `stSteps`, the steps at right angles to the corner `stCorner`, and of the corner itself exactly when `6`
+divides its overlap with the corner under `stForm`. That overlap is the charge `6Y` of `spacetime_cell_family`; six
+counts classes of charges, the lock `ℤ₆` of the Standard Model's group (textbook), and not families. -/
+theorem spacetime_corner_six (x : Fin 4 → ℤ) :
+    (∃ m₀ m₁ m₂ m₃ : ℤ, ∀ i : Fin 4,
+        x i = m₀ * stSteps 0 i + m₁ * stSteps 1 i + m₂ * stSteps 2 i + m₃ * stCorner i) ↔
+      (6 : ℤ) ∣ stForm x stCorner := by
+  have hv : (stSteps 0 0 = 1 ∧ stSteps 1 0 = 0 ∧ stSteps 2 0 = -1 ∧ stCorner 0 = 1) ∧
+      (stSteps 0 1 = -1 ∧ stSteps 1 1 = 1 ∧ stSteps 2 1 = -1 ∧ stCorner 1 = 1) ∧
+      (stSteps 0 2 = 0 ∧ stSteps 1 2 = -1 ∧ stSteps 2 2 = -1 ∧ stCorner 2 = 1) ∧
+      stSteps 0 3 = 0 ∧ stSteps 1 3 = 0 ∧ stSteps 2 3 = -1 ∧ stCorner 3 = 3 := by decide +kernel
+  obtain ⟨⟨a0, a1, a2, a3⟩, ⟨b0, b1, b2, b3⟩, ⟨c0, c1, c2, c3⟩, d0, d1, d2, d3⟩ := hv
+  rw [stForm_eval x stCorner 1 1 1 3 ⟨a3, b3, c3, d3⟩]
+  constructor
+  · rintro ⟨m₀, m₁, m₂, m₃, hm⟩
+    have h0 := hm 0
+    have h1 := hm 1
+    have h2 := hm 2
+    have h3 := hm 3
+    rw [a0, a1, a2, a3] at h0
+    rw [b0, b1, b2, b3] at h1
+    rw [c0, c1, c2, c3] at h2
+    rw [d0, d1, d2, d3] at h3
+    omega
+  · rintro ⟨t, ht⟩
+    have e0 : x 0 = (x 0 - x 3 - 2 * t) * stSteps 0 0 + (-x 2 + x 3 + 2 * t) * stSteps 1 0 +
+        (-3 * t - x 3) * stSteps 2 0 + -t * stCorner 0 := by
+      rw [a0, a1, a2, a3]
+      omega
+    have e1 : x 1 = (x 0 - x 3 - 2 * t) * stSteps 0 1 + (-x 2 + x 3 + 2 * t) * stSteps 1 1 +
+        (-3 * t - x 3) * stSteps 2 1 + -t * stCorner 1 := by
+      rw [b0, b1, b2, b3]
+      omega
+    have e2 : x 2 = (x 0 - x 3 - 2 * t) * stSteps 0 2 + (-x 2 + x 3 + 2 * t) * stSteps 1 2 +
+        (-3 * t - x 3) * stSteps 2 2 + -t * stCorner 2 := by
+      rw [c0, c1, c2, c3]
+      omega
+    have e3 : x 3 = (x 0 - x 3 - 2 * t) * stSteps 0 3 + (-x 2 + x 3 + 2 * t) * stSteps 1 3 +
+        (-3 * t - x 3) * stSteps 2 3 + -t * stCorner 3 := by
+      rw [d0, d1, d2, d3]
+      omega
+    refine ⟨x 0 - x 3 - 2 * t, -x 2 + x 3 + 2 * t, -3 * t - x 3, -t, fun i => ?_⟩
+    fin_cases i
+    · exact e0
+    · exact e1
+    · exact e2
+    · exact e3
+
+/-- Six lists of four whole numbers of value `1` under `stForm`, the faces of the cell of `spacetime_cell`:
+`(1, 0, 0, 0)`, `(0, 1, 0, 0)`, `(0, 0, 1, 0)`, `(0, −1, −1, −1)`, `(−1, 0, −1, −1)` and `(−1, −1, 0, −1)`. -/
+def cellFaces : Fin 6 → Fin 4 → ℤ :=
+  ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, -1, -1, -1], ![-1, 0, -1, -1], ![-1, -1, 0, -1]]
+
+/-- Three lists of value `0` under `stForm`: `(1, 0, 0, 1)`, `(0, 1, 0, 1)` and `(0, 0, 1, 1)`. -/
+def cellBase : Fin 3 → Fin 4 → ℤ := ![![1, 0, 0, 1], ![0, 1, 0, 1], ![0, 0, 1, 1]]
+
+/-- Two lists of value `−1` under `stForm`: `(0, 0, 0, 1)` and `(1, 1, 1, 2)`. -/
+def cellTips : Fin 2 → Fin 4 → ℤ := ![![0, 0, 0, 1], ![1, 1, 1, 2]]
+
+/-- Three lists of value `−2` under `stForm`: `(0, 1, 1, 2)`, `(1, 0, 1, 2)` and `(1, 1, 0, 2)`. -/
+def cellMiddles : Fin 3 → Fin 4 → ℤ := ![![0, 1, 1, 2], ![1, 0, 1, 2], ![1, 1, 0, 2]]
+
+/-- **A cell around the corner `(1, 1, 1, 3)`.** Under `stForm`: the six lists `cellFaces` have value `1` and overlap
+`1` with the corner `stCorner`; the three lists `cellBase` have value `0` and overlap `−2` with the corner, and each
+is at right angles to four of the six faces; the two lists `cellTips` have value `−1` and overlap `−3` with the
+corner, and each is at right angles to three faces; the three lists `cellMiddles` have value `−2` and overlap `−4`
+with the corner, and each is at right angles to two faces. Their overlaps with the faces are all at least `0`. Each
+list of `cellMiddles` is the sum of two of `cellBase`, and the corner is the sum of the three lists of `cellBase` and
+the sum of the two of `cellTips`. In the hyperbolic picture, where a list of negative value is a point and a list of
+value `0` a point at infinity (textbook), the six faces bound a double pyramid: the lists of value `0` are the corners
+of its base, those of value `−1` its two tips, those of value `−2` the middles of the edges of the base, and the
+corner `(1, 1, 1, 3)` its centre (by hand, not formalised). Three and six count corners and faces, not families. -/
+theorem spacetime_cell :
+    (∀ k : Fin 6, stForm (cellFaces k) (cellFaces k) = 1 ∧ stForm (cellFaces k) stCorner = 1) ∧
+      (∀ k : Fin 3, stForm (cellBase k) (cellBase k) = 0 ∧ stForm (cellBase k) stCorner = -2 ∧
+        ((Finset.univ : Finset (Fin 6)).filter fun j => stForm (cellBase k) (cellFaces j) = 0).card = 4) ∧
+      (∀ k : Fin 2, stForm (cellTips k) (cellTips k) = -1 ∧ stForm (cellTips k) stCorner = -3 ∧
+        ((Finset.univ : Finset (Fin 6)).filter fun j => stForm (cellTips k) (cellFaces j) = 0).card = 3) ∧
+      (∀ k : Fin 3, stForm (cellMiddles k) (cellMiddles k) = -2 ∧ stForm (cellMiddles k) stCorner = -4 ∧
+        ((Finset.univ : Finset (Fin 6)).filter fun j => stForm (cellMiddles k) (cellFaces j) = 0).card = 2) ∧
+      (∀ j : Fin 6, (∀ k : Fin 3, 0 ≤ stForm (cellBase k) (cellFaces j)) ∧
+        (∀ k : Fin 2, 0 ≤ stForm (cellTips k) (cellFaces j)) ∧
+        ∀ k : Fin 3, 0 ≤ stForm (cellMiddles k) (cellFaces j)) ∧
+      ∀ i : Fin 4, cellMiddles 0 i = cellBase 1 i + cellBase 2 i ∧
+        cellMiddles 1 i = cellBase 0 i + cellBase 2 i ∧ cellMiddles 2 i = cellBase 0 i + cellBase 1 i ∧
+        stCorner i = cellBase 0 i + cellBase 1 i + cellBase 2 i ∧ stCorner i = cellTips 0 i + cellTips 1 i :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel⟩
+
+/-- **The mirrors through the corner take each kind of list to itself.** For each `m` of the first three steps of
+`stSteps`, the steps at right angles to the corner, the mirror `x ↦ x − (x·m) m` takes every list of `cellFaces` to a
+list of `cellFaces`, and likewise for `cellBase`, `cellTips` and `cellMiddles`; it fixes the corner `stCorner`. Within
+each kind these mirrors reach every list from the first: the second and third faces from the first by the first and
+then the second mirror, the other three faces from the first three by the third mirror, the base lists and the middle
+lists as the first three faces, and the second tip from the first by the third mirror. -/
+theorem spacetime_cell_symmetry :
+    (∀ j : Fin 4, j ≠ 3 →
+        (∀ k : Fin 6, ∃ k' : Fin 6, ∀ i : Fin 4,
+          cellFaces k i - stForm (cellFaces k) (stSteps j) * stSteps j i = cellFaces k' i) ∧
+        (∀ k : Fin 3, ∃ k' : Fin 3, ∀ i : Fin 4,
+          cellBase k i - stForm (cellBase k) (stSteps j) * stSteps j i = cellBase k' i) ∧
+        (∀ k : Fin 2, ∃ k' : Fin 2, ∀ i : Fin 4,
+          cellTips k i - stForm (cellTips k) (stSteps j) * stSteps j i = cellTips k' i) ∧
+        (∀ k : Fin 3, ∃ k' : Fin 3, ∀ i : Fin 4,
+          cellMiddles k i - stForm (cellMiddles k) (stSteps j) * stSteps j i = cellMiddles k' i) ∧
+        ∀ i : Fin 4, stCorner i - stForm stCorner (stSteps j) * stSteps j i = stCorner i) ∧
+      ∀ i : Fin 4,
+        (cellFaces 1 i = cellFaces 0 i - stForm (cellFaces 0) (stSteps 0) * stSteps 0 i ∧
+          cellFaces 2 i = cellFaces 1 i - stForm (cellFaces 1) (stSteps 1) * stSteps 1 i ∧
+          cellFaces 3 i = cellFaces 0 i - stForm (cellFaces 0) (stSteps 2) * stSteps 2 i ∧
+          cellFaces 4 i = cellFaces 1 i - stForm (cellFaces 1) (stSteps 2) * stSteps 2 i ∧
+          cellFaces 5 i = cellFaces 2 i - stForm (cellFaces 2) (stSteps 2) * stSteps 2 i) ∧
+        (cellBase 1 i = cellBase 0 i - stForm (cellBase 0) (stSteps 0) * stSteps 0 i ∧
+          cellBase 2 i = cellBase 1 i - stForm (cellBase 1) (stSteps 1) * stSteps 1 i) ∧
+        cellTips 1 i = cellTips 0 i - stForm (cellTips 0) (stSteps 2) * stSteps 2 i ∧
+        cellMiddles 1 i = cellMiddles 0 i - stForm (cellMiddles 0) (stSteps 0) * stSteps 0 i ∧
+        cellMiddles 2 i = cellMiddles 1 i - stForm (cellMiddles 1) (stSteps 1) * stSteps 1 i :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+/-- The four charges of a list of four whole numbers: its overlaps under `stForm` with the first three steps of
+`stSteps`, two charges of the colour force and one of the weak force, and with the corner `stCorner`, the charge
+`6Y`. -/
+def stCharges (v : Fin 4 → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+  (stForm v (stSteps 0), stForm v (stSteps 1), stForm v (stSteps 2), stForm v stCorner)
+
+/-- **The cell carries the charges of one family.** With the four charges `stCharges`, the six lists `cellFaces`, the
+three lists `cellMiddles`, the three lists `cellBase` reversed, the two lists `cellTips` and the corner `stCorner`
+reversed have together exactly the fifteen charges of one family `smFamily`. Read off the charges (by hand), these
+are in turn the quark doublet, the anti-up quark, the anti-down quark, the lepton doublet and the anti-electron. This
+is one family, not three: three and six here count colours, corners and faces. -/
+theorem spacetime_cell_family :
+    (Finset.univ : Finset (Fin 6)).val.map (fun k => stCharges (cellFaces k)) +
+        (Finset.univ : Finset (Fin 3)).val.map (fun k => stCharges (cellMiddles k)) +
+        (Finset.univ : Finset (Fin 3)).val.map (fun k => stCharges (-cellBase k)) +
+        (Finset.univ : Finset (Fin 2)).val.map (fun k => stCharges (cellTips k)) +
+        ({stCharges (-stCorner)} : Multiset (ℤ × ℤ × ℤ × ℤ)) =
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  decide +kernel
+
+/-- The sum over the lists `v k` of the products `(v k)ᵢ (v k)ⱼ (v k)ₗ` of three of their entries. -/
+def stCubes {n : ℕ} (v : Fin n → Fin 4 → ℤ) (i j l : Fin 4) : ℤ := ∑ k, v k i * v k j * v k l
+
+/-- The sum over the lists `v k` of their `i`-th entries. -/
+def stLines {n : ℕ} (v : Fin n → Fin 4 → ℤ) (i : Fin 4) : ℤ := ∑ k, v k i
+
+/-- **Balance fixes the family up to a whole multiple.** Take `mF` copies of the six lists `cellFaces`, `mM` of
+`cellMiddles`, `mB` of `cellBase`, `mT` of `cellTips` and `mC` of the corner `stCorner`, a negative number of copies
+standing for copies of the reversed lists. The sums over all these lists of the products `vᵢ vⱼ vₗ` of three entries
+vanish for all `i, j, l` exactly when `mM = mF`, `mB = −mF`, `mT = mF` and `mC = −mF`: `mF` copies of the family of
+`spacetime_cell_family`. For that family the sums of the entries vanish too. The sums of products vanish exactly when
+the sum of the cubes of every combination of the four charges `stCharges` does, the cubic balance that physics asks
+of the charges (the anomaly condition; by hand and textbook, not formalised). Here each kind is taken whole, as in
+`sm_complete_families`; `short_charges_balanced` treats the fifteen charges one by one. The statement leaves `mF`
+free. -/
+theorem spacetime_cell_balanced (mF mM mB mT mC : ℤ) :
+    ((∀ i j l : Fin 4, mF * stCubes cellFaces i j l + mM * stCubes cellMiddles i j l +
+          mB * stCubes cellBase i j l + mT * stCubes cellTips i j l +
+          mC * (stCorner i * stCorner j * stCorner l) = 0) ↔
+        mM = mF ∧ mB = -mF ∧ mT = mF ∧ mC = -mF) ∧
+      ∀ i : Fin 4, stLines cellFaces i + stLines cellMiddles i - stLines cellBase i + stLines cellTips i -
+        stCorner i = 0 := by
+  have hT : ∀ i j l : Fin 4, stCubes cellFaces i j l + stCubes cellMiddles i j l - stCubes cellBase i j l +
+      stCubes cellTips i j l - stCorner i * stCorner j * stCorner l = 0 := by decide +kernel
+  have hc : (stCubes cellFaces 0 1 2 = 0 ∧ stCubes cellMiddles 0 1 2 = 0 ∧ stCubes cellBase 0 1 2 = 0 ∧
+        stCubes cellTips 0 1 2 = 1 ∧ stCorner 0 * stCorner 1 * stCorner 2 = 1) ∧
+      (stCubes cellFaces 0 0 1 = -1 ∧ stCubes cellMiddles 0 0 1 = 1 ∧ stCubes cellBase 0 0 1 = 0 ∧
+        stCubes cellTips 0 0 1 = 1 ∧ stCorner 0 * stCorner 0 * stCorner 1 = 1) ∧
+      (stCubes cellFaces 0 1 3 = -1 ∧ stCubes cellMiddles 0 1 3 = 2 ∧ stCubes cellBase 0 1 3 = 0 ∧
+        stCubes cellTips 0 1 3 = 2 ∧ stCorner 0 * stCorner 1 * stCorner 3 = 3) ∧
+      stCubes cellFaces 0 0 0 = -1 ∧ stCubes cellMiddles 0 0 0 = 2 ∧ stCubes cellBase 0 0 0 = 1 ∧
+        stCubes cellTips 0 0 0 = 1 ∧ stCorner 0 * stCorner 0 * stCorner 0 = 1 := by decide +kernel
+  obtain ⟨⟨p1, p2, p3, p4, p5⟩, ⟨q1, q2, q3, q4, q5⟩, ⟨r1, r2, r3, r4, r5⟩, t1, t2, t3, t4, t5⟩ := hc
+  refine ⟨⟨fun h => ?_, ?_⟩, by decide +kernel⟩
+  · have e1 := h 0 1 2
+    have e2 := h 0 0 1
+    have e3 := h 0 1 3
+    have e4 := h 0 0 0
+    rw [p1, p2, p3, p4, p5] at e1
+    rw [q1, q2, q3, q4, q5] at e2
+    rw [r1, r2, r3, r4, r5] at e3
+    rw [t1, t2, t3, t4, t5] at e4
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨h1, h2, h3, h4⟩ i j l
+    rw [h1, h2, h3, h4]
+    linear_combination mF * hT i j l
+
+/-- **Two orientations.** Take each of the five kinds of `spacetime_cell_balanced` once, forwards or reversed: signs
+`sF, sM, sB, sT, sC`, each `1` or `−1`. The sums of the products of three entries vanish for all `i, j, l` for
+exactly two of the thirty-two choices of signs: `(1, 1, −1, 1, −1)`, the family of `spacetime_cell_family`, and
+`(−1, −1, 1, −1, 1)`, the same family reversed. -/
+theorem spacetime_cell_two_orientations (sF sM sB sT sC : ℤ) :
+    ((sF = 1 ∨ sF = -1) ∧ (sM = 1 ∨ sM = -1) ∧ (sB = 1 ∨ sB = -1) ∧ (sT = 1 ∨ sT = -1) ∧ (sC = 1 ∨ sC = -1)) ∧
+        (∀ i j l : Fin 4, sF * stCubes cellFaces i j l + sM * stCubes cellMiddles i j l +
+          sB * stCubes cellBase i j l + sT * stCubes cellTips i j l +
+          sC * (stCorner i * stCorner j * stCorner l) = 0) ↔
+      (sF = 1 ∧ sM = 1 ∧ sB = -1 ∧ sT = 1 ∧ sC = -1) ∨ (sF = -1 ∧ sM = -1 ∧ sB = 1 ∧ sT = -1 ∧ sC = 1) := by
+  constructor
+  · rintro ⟨⟨hF, -, -, -, -⟩, hb⟩
+    obtain ⟨h1, h2, h3, h4⟩ := (spacetime_cell_balanced sF sM sB sT sC).1.1 hb
+    rcases hF with hF | hF
+    · exact Or.inl ⟨hF, by omega, by omega, by omega, by omega⟩
+    · exact Or.inr ⟨hF, by omega, by omega, by omega, by omega⟩
+  · rintro (⟨hF, hM, hB, hT, hC⟩ | ⟨hF, hM, hB, hT, hC⟩)
+    · exact ⟨⟨Or.inl hF, Or.inl hM, Or.inr hB, Or.inl hT, Or.inr hC⟩,
+        (spacetime_cell_balanced sF sM sB sT sC).1.2 ⟨by omega, by omega, by omega, by omega⟩⟩
+    · exact ⟨⟨Or.inr hF, Or.inr hM, Or.inl hB, Or.inr hT, Or.inl hC⟩,
+        (spacetime_cell_balanced sF sM sB sT sC).1.2 ⟨by omega, by omega, by omega, by omega⟩⟩
+
+end SpacetimeGrid
 
 end SMAnchor
