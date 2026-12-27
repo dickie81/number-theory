@@ -565,6 +565,34 @@ The module proves:
   which the forces are the 12 entries of a block of four variables (`SMAnchor.higgs_home_full_tilt`). The statements
   are elementary. The construction is the sources', nothing in it comes from arithmetic, and it was formalised after
   the answer was known.
+- **The hill: the cell of a grid as one of its steps leans** (`SMAnchor.hill_base_height`, `SMAnchor.hill_dome`,
+  `SMAnchor.hill_top`, `SMAnchor.hill_top_iff`, `SMAnchor.hill_height_only`, `SMAnchor.hill_mirror`,
+  `SMAnchor.hill_cos`, `SMAnchor.hill_free_lean`, `SMAnchor.hill_first_touch`, `SMAnchor.hill_summit`,
+  `SMAnchor.hill_summit_cube`, `SMAnchor.hill_standard_model`, `SMAnchor.hill_standard_model_cell`): a grid is the set
+  of whole-number combinations of finitely many vectors, its steps, and its cell is the volume of the box that the steps
+  span, the square root of the determinant of their table of overlaps (the library's `GramVolume.vol`). Add one step `w`
+  to steps `u`. Its shadow is its part in the space spanned by `u`, its height is the length of the rest, which is at
+  right angles to that space, and its lean is the angle between `w` and that rest. The new cell is the old cell times
+  the height (`SMAnchor.hill_base_height`), so its square is the square of the old cell times `‖w‖²` minus the squared
+  length of the shadow (`SMAnchor.hill_dome`). It is at most the old cell times `‖w‖` (`SMAnchor.hill_top`), and for
+  independent `u` it is equal to that exactly when `w` is at right angles to the old steps (`SMAnchor.hill_top_iff`):
+  among steps of one length the cell has a single top. The cell depends on the step only through its height
+  (`SMAnchor.hill_height_only`), so reversing the shadow leaves it unchanged (`SMAnchor.hill_mirror`), and a step of
+  length `|m|` that leans by the angle `θ` gives the old cell times `|m cos θ|` (`SMAnchor.hill_cos`). A small lean
+  brings no shorter vector. Let the new step have length `m` and a shadow at most half as long, a lean of at most 30
+  degrees, and add whole multiples of it to a vector of the old space that is zero or at least as long as `m`: no
+  nonzero vector shorter than `m` results (`SMAnchor.hill_free_lean`). The bound is where a new vector of that length
+  appears: if the shadow is `t` times a vector `x` of the old space of length `m`, the step minus `x` has squared length
+  `2(1 − t)m²`, which is `m²` at `t = 1/2` (`SMAnchor.hill_first_touch`). `n` steps of length `m` span a cell of at most
+  `mⁿ` (`SMAnchor.hill_summit`), and steps at right angles to one another span exactly that
+  (`SMAnchor.hill_summit_cube`). For two steps of squared length `2` with overlap `−1`, the pair of a hexagon, and a
+  third step of squared length `2` with overlaps `a` and `b` with them, the square of the cell is `6 − 2(a² + ab + b²)`:
+  at most `6`, equal to `6` only for `a = b = 0`, and `4` at `(a, b) = (−1, 0)` (`SMAnchor.hill_standard_model`,
+  `SMAnchor.hill_standard_model_cell`). The table at `a = b = 0` is that of the root lattices `A₂` and `A₁`, of the
+  colour force and the weak force, side by side, and the table at `(−1, 0)` is that of the root lattice `A₃`, of `SU(4)`
+  (textbook). All of this is textbook Euclidean geometry: base times height, Pythagoras, and the inequalities of
+  Hadamard and Fischer, here from the library's `GramVolume.vol_sumElim` and `GramVolume.vol_sumElim_le`. Nothing in it
+  comes from arithmetic, and it was formalised after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1042,6 +1070,19 @@ an arithmetic home and show where that home stops.
   both models add further fields to hold the tilt small. Hypercharge has the strength, relative to the weak force, of
   the five-variable picture (Lim and Maru), and the comparison with measurement is left open there. The results fix no
   mass, and they say nothing on the number of families.
+- **The cell of a grid has a single top, and nothing here says that a grid sits on it or leaves it.** If one step of a
+  grid turns while it keeps its length, the cell is largest when the step is at right angles to the others, it falls off
+  as the cosine of the lean, the same on both sides, and a lean of up to 30 degrees brings no vector shorter than the
+  step (`SMAnchor.hill_top_iff`, `SMAnchor.hill_cos`, `SMAnchor.hill_mirror`, `SMAnchor.hill_free_lean`,
+  `SMAnchor.hill_first_touch`). Among grids with steps of one length the cube's has the largest cell
+  (`SMAnchor.hill_summit`, `SMAnchor.hill_summit_cube`). The root lattices of the colour force and the weak force side
+  by side are at such a top: the weak step is at right angles to the colour hexagon and the square of the cell is `6`,
+  while at the overlaps `(−1, 0)`, the table of the root lattice `A₃`, it is `4` (`SMAnchor.hill_standard_model`). This
+  is geometry and no more. The results do not say that a grid moves, by which rule, or whether a larger cell costs
+  energy or releases it, and they do not bear on the cosmological constant. In a gauge theory the roots of two different
+  forces are at right angles by construction (textbook), so a lean of one force's step towards another's has no
+  established physical meaning. The statements are textbook, they were written after the answer was known, and they say
+  nothing on the number of families or on any mass.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1288,6 +1329,12 @@ itself. What is proved is relative, as listed.
   `U(1)`; the fields added for the tilt); N. Haba, M. Harada, Y. Hosotani and Y. Kawamura, *Dynamical rearrangement of
   gauge symmetry on the orbifold `S¹/Z₂`*, arXiv hep-ph/0212035 (2002), eqs. (2.23)–(2.25) (a tilt is equivalent to a
   turn of the second mirror, and the surviving symmetry is what commutes with both mirrors).
+- The cell of a grid: textbook Euclidean geometry (the volume of a box as base times height, Pythagoras, and the
+  inequalities of Hadamard and Fischer for the determinant of a table of overlaps). The library proves the projection
+  formula and Fischer's inequality (`GramVolume.vol_sumElim` and `GramVolume.vol_sumElim_le`,
+  `lib/core/GramVolume.lean`) and the inequality for any grouping of the steps (`GramVolume.vol_le_prod_fiber`,
+  `lib/core/KLatticeVolume.lean`). The tables of the root lattices `A₂`, `A₁` and `A₃` are their Cartan matrices
+  (textbook).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1400,6 +1447,25 @@ No paper here uses these results; they are formalised for their own sake.
   mirrors so obtained is the symmetry that a tilt leaves is the sources' rule and is not formalised.
   `SMAnchor.tilt_alone_keeps_directions` gives a matrix `U` with `U Uᴴ = 1` and states that every `U diag(d) Uᴴ`
   commutes with the tilt; it does not count dimensions.
+- **Grids as families of vectors.** In `SMAnchor.hill_base_height` and the statements around it the old steps are a
+  finite family `u` of vectors of a finite-dimensional real inner product space, the family with the new step is
+  `Sum.elim u (fun _ : Fin 1 => w)`, and the cell is `GramVolume.vol`. No lattice is formed: that the cell is the
+  covolume of the lattice that the steps generate, and so does not depend on the choice of steps, is not stated. The
+  family `u` need not be independent, except in `SMAnchor.hill_top_iff`. The shadow is the orthogonal projection onto
+  the span of `u`, and "at right angles to the old steps" is membership of the orthogonal complement of that span. In
+  `SMAnchor.hill_cos` the lean is the parameter `θ` of the step `m sin θ · e + m cos θ · f`, for unit vectors `e` in the
+  span and `f` at right angles to it, and `m` may be negative, whence the absolute value. `SMAnchor.hill_free_lean` and
+  `SMAnchor.hill_first_touch` are about a subspace `K` and single vectors: `p` and `x` in `K` and `q` at right angles to
+  it, with `‖p‖² + ‖q‖² = m²`, `4‖p‖² ≤ m²`, and `x` zero or with `m² ≤ ‖x‖²`. That `x` runs over a grid whose shortest
+  nonzero vectors have length `m` is the reading and is not formalised, and neither is the angle of 30 degrees, which
+  stands for `‖p‖ ≤ |m|/2`. `SMAnchor.hill_summit` is about a family indexed by `Fin n` in a finite-dimensional space,
+  and `SMAnchor.hill_summit_cube` asks that `m ≥ 0`. That only steps at right angles to one another reach `mⁿ` is not
+  formalised for `n` steps at once; it follows from `SMAnchor.hill_top_iff`, one step at a time. `SMAnchor.hexStep a b`
+  is the 3 × 3 table with `2` on the diagonal and `−1`, `a`, `b` off it. `SMAnchor.hill_standard_model` is about its
+  determinant for all real `a` and `b`, including those for which no three vectors have that table, and
+  `SMAnchor.hill_standard_model_cell` is about three vectors that have it. That the tables at `(0, 0)` and `(−1, 0)` are
+  those of the root lattices `A₂ ⊕ A₁` and `A₃`, and that these belong to the colour and weak forces and to `SU(4)`, is
+  textbook and not formalised.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1651,6 +1717,17 @@ No paper here uses these results; they are formalised for their own sake.
   one of them does.
   For a tilt alone, `SMAnchor.exists_unitary_diagonal` writes it as `U D Uᴴ` with `D` diagonal, and diagonal matrices
   commute.
+- **The hill.** The library's projection formula `GramVolume.vol_sumElim` gives the cell of `u` with further vectors as
+  the cell of `u` times the cell of their parts at right angles to the span of `u`, and for one further vector the
+  second factor is a length. Pythagoras for the shadow and the rest gives the dome and the bound. The cell of
+  independent `u` is positive (`GramVolume.vol_pos_iff`), so equality in the bound makes the shadow vanish. For the free
+  lean write the vector as `(kp + x) + kq`, two parts at right angles. If `x = 0` its squared length is `k²m² ≥ m²`.
+  Otherwise the parallelogram law for `kp + x` and `kp` gives `2‖kp + x‖² = ‖2kp + x‖² + ‖x‖² − 2k²‖p‖² ≥ m² − 2k²‖p‖²`,
+  and with `‖q‖² = m² − ‖p‖²` and `4‖p‖² ≤ m²` twice the squared length is at least `m² + 2k²m² − 4k²‖p‖² ≥ m² + k²m² ≥
+  2m²`. The summit bound is an induction on the number of steps, which splits off the last step by the library's Fischer
+  inequality `GramVolume.vol_sumElim_le`. For steps at right angles to one another the table of overlaps is `m²` times
+  the identity. The determinant of the 3 × 3 table is expanded, and `4(a² + ab + b²) = (2a + b)² + 3b² = (a + 2b)² +
+  3a²` gives the bound and the case of equality.
 
 ## What is not here
 
@@ -1667,5 +1744,7 @@ argument behind the cancellation of global anomalies of spinor families; the bor
 the permutations of three things or to a commutative group; the net numbers that balance the short charges of `SU(n)`
 for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, the rule for the fields that survive on it,
 the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
-mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; the gauge
-couplings, masses and mixing angles, on which these results say nothing.
+mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; any motion of
+a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff` and those around it) do not
+touch, and that the cell is the covolume of the lattice that the steps generate; the gauge couplings, masses and mixing
+angles, on which these results say nothing.

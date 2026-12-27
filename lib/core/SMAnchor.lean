@@ -339,6 +339,23 @@ singles the group out, and the facts that limit the answer.
   the forces are those of a block of four variables. The construction, the survival rule and the sixth variable are
   taken from the sources and put in by hand, only mirrors that are diagonal matrices of signs are covered, and nothing
   here derives the Higgs field from arithmetic or fixes a mass. The statements were written after the answer was known.
+* **The hill** (`hill_base_height`, `hill_dome`, `hill_top`, `hill_top_iff`, `hill_height_only`, `hill_mirror`,
+  `hill_cos`, `hill_free_lean`, `hill_first_touch`, `hill_summit`, `hill_summit_cube`, `hill_standard_model`,
+  `hill_standard_model_cell`): add one step `w` to a grid with steps `u`. The cell of the new grid, the volume of the
+  box that its steps span, is the old cell times the height of `w` above the space of the old steps. It is at most the
+  old cell times the length of `w`, with equality, for independent `u`, exactly when `w` is at right angles to them.
+  It depends on `w` only through the height, so reversing the shadow of `w`, its part in the space of the old steps,
+  changes nothing, and a step of length `|m|` that leans by the angle `θ` gives the old cell times `|m cos θ|`. If
+  the new step has length `m` and a shadow at most half as long, a lean of at most 30 degrees, then added to a vector
+  of the old space that is zero or at least as long as `m`, no whole multiple of it gives a nonzero vector shorter
+  than `m`; if the shadow is `t` times a vector `x` of the old space of length `m`, the step minus `x` has squared
+  length `2(1 − t)m²`, which is `m²` at `t = 1/2`. `n` steps of length `m` span a cell of at most `mⁿ`, and steps at
+  right angles to one another span exactly that. For a hexagon's pair of steps and a third of the same length with
+  overlaps `a, b`, the square of the cell is `6 − 2(a² + ab + b²)`: `6` only at `a = b = 0`, the root lattices `A₂`
+  and `A₁` of the colour and weak forces side by side, and `4` at `(−1, 0)`, the root lattice `A₃`. This is textbook
+  geometry, built on the library's `GramVolume`. That a grid moves, the rule of motion, the direction in which an
+  energy changes with the cell and any link with the cosmological constant are not formalised, and the statements
+  were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -379,6 +396,7 @@ matrices and groups, which the docstrings explain; that an element of norm one i
 the lock of `S(U(n₁) × ⋯ × U(n_k))` has exponent `lcm(nᵢ)` for `k ≥ 3`; and the remark on `SU(4) ⊂ SU(5)`.
 -/
 import Mathlib
+import GramVolume
 
 namespace SMAnchor
 
@@ -14635,5 +14653,307 @@ theorem higgs_home_full_tilt :
   decide +kernel
 
 end HiggsHome
+
+/-! ### The hill: the cell of a grid as one of its steps leans
+
+A grid here is the set of whole-number combinations of finitely many vectors, its steps, and its cell is the volume
+of the box that the steps span (`GramVolume.vol`, the library's `√det` of the table of overlaps). Add one new step `w`
+to steps `u`. The shadow of `w` is its part in the space spanned by `u`, its height is the length of the rest, which
+is at right angles to that space, and its lean is the angle between `w` and that rest. This section records how the
+cell depends on the new step while the step keeps its length. All of it is textbook Euclidean geometry (base times
+height, Pythagoras, the inequalities of Hadamard and Fischer), built on the library's projection formula
+`GramVolume.vol_sumElim` and its Fischer inequality `GramVolume.vol_sumElim_le`.
+
+* `hill_base_height`, `hill_dome`: the new cell is the old cell times the height, and its square is the square of the
+  old cell times `‖w‖²` minus the squared length of the shadow.
+* `hill_top`, `hill_top_iff`: the new cell is at most the old cell times `‖w‖`, and for independent `u` it is equal
+  to it exactly when `w` is at right angles to the old steps, the top of the hill.
+* `hill_height_only`, `hill_mirror`, `hill_cos`: the cell depends on the new step only through its height, so
+  reversing the shadow leaves it unchanged, and a step of length `|m|` that leans by the angle `θ` gives the old cell
+  times `|m cos θ|`.
+* `hill_free_lean`, `hill_first_touch`: let the new step have length `m` and a shadow at most half as long, a lean of
+  at most 30 degrees. Added to a vector of the old space that is zero or at least as long as `m`, no whole multiple
+  of the step gives a nonzero vector shorter than `m`. If the shadow is `t` times a vector `x` of the old space of
+  length `m`, the step minus `x` has squared length `2(1 − t)m²`, which is `m²` at `t = 1/2`.
+* `hill_summit`, `hill_summit_cube`: `n` steps of length `m` span a cell of at most `mⁿ`, and steps at right angles
+  to one another span exactly that.
+* `hill_standard_model`, `hill_standard_model_cell`: for two steps of squared length `2` with overlap `−1`, a
+  hexagon's pair, and a third step of squared length `2` with overlaps `a` and `b` with them, the square of the cell
+  is `6 − 2(a² + ab + b²)`: at most `6`, equal to `6` only for `a = b = 0`, and `4` at `(a, b) = (−1, 0)`. The table
+  at `a = b = 0` is that of the root lattices `A₂` and `A₁`, of the colour force and the weak force, side by side,
+  and the table at `(−1, 0)` is that of the root lattice `A₃` (textbook).
+
+Nothing here says that a grid moves, by which rule, or in which direction. That an energy grows with the cell, the
+rule of motion and any link with the cosmological constant are not formalised; the statements were written after the
+answer was known. -/
+
+section Hill
+
+/-- The cell of a single step is its length. -/
+private theorem hill_vol_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : Fin 1 → E) :
+    GramVolume.vol v = ‖v 0‖ := by
+  rw [GramVolume.vol, Matrix.det_unique, Matrix.gram, Matrix.of_apply, real_inner_self_eq_norm_sq,
+    Real.sqrt_sq (norm_nonneg _)]
+  rfl
+
+/-- Pythagoras for a vector, its part in a subspace and the rest. -/
+private theorem hill_split {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (K : Submodule ℝ E)
+    [K.HasOrthogonalProjection] (w : E) :
+    ‖w‖ ^ 2 = ‖K.starProjection w‖ ^ 2 + ‖Kᗮ.starProjection w‖ ^ 2 := by
+  have h := norm_add_sq_eq_norm_sq_add_norm_sq_real
+    (Submodule.inner_right_of_mem_orthogonal (Submodule.starProjection_apply_mem K w)
+      (Submodule.starProjection_apply_mem Kᗮ w))
+  rw [Submodule.starProjection_add_starProjection_orthogonal] at h
+  linear_combination h
+
+/-- The squared length of a multiple of a vector. -/
+private theorem hill_norm_smul_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (c : ℝ) (v : E) :
+    ‖c • v‖ * ‖c • v‖ = c ^ 2 * ‖v‖ ^ 2 := by
+  rw [norm_smul, Real.norm_eq_abs]
+  linear_combination ‖v‖ ^ 2 * abs_mul_abs_self c
+
+/-- **Base times height.** Add one step `w` to a finite family of steps `u`. The cell of the larger family is the
+cell of `u` times the height of `w`: the length of the part of `w` at right angles to the space spanned by `u`. This
+is the library's projection formula `GramVolume.vol_sumElim` for a single new step. -/
+theorem hill_base_height {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) (w : E) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) =
+      GramVolume.vol u * ‖(Submodule.span ℝ (Set.range u))ᗮ.starProjection w‖ := by
+  have h := GramVolume.vol_sumElim u fun _ : Fin 1 => w
+  rw [hill_vol_one] at h
+  exact h
+
+/-- **The dome.** The square of the new cell is the square of the old cell times `‖w‖²` minus the squared length of
+the shadow of `w`, its part in the space spanned by the old steps. -/
+theorem hill_dome {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) (w : E) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) ^ 2 =
+      GramVolume.vol u ^ 2 * (‖w‖ ^ 2 - ‖(Submodule.span ℝ (Set.range u)).starProjection w‖ ^ 2) := by
+  rw [hill_base_height, mul_pow]
+  linear_combination (-(GramVolume.vol u ^ 2)) * hill_split (Submodule.span ℝ (Set.range u)) w
+
+/-- **The top bounds the cell.** The new cell is at most the old cell times the length of the new step. -/
+theorem hill_top {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) (w : E) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) ≤ GramVolume.vol u * ‖w‖ := by
+  rw [hill_base_height]
+  exact mul_le_mul_of_nonneg_left (Submodule.norm_starProjection_apply_le _ w) (GramVolume.vol_nonneg u)
+
+/-- **The top is the step at right angles.** For independent steps `u`, the new cell is the old cell times the
+length of the new step exactly when the new step is at right angles to the space spanned by `u`. -/
+theorem hill_top_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) (hu : LinearIndependent ℝ u) (w : E) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) = GramVolume.vol u * ‖w‖ ↔
+      w ∈ (Submodule.span ℝ (Set.range u))ᗮ := by
+  have hpos : 0 < GramVolume.vol u := GramVolume.vol_pos_iff.2 hu
+  rw [hill_base_height]
+  constructor
+  · intro h
+    have h1 := mul_left_cancel₀ hpos.ne' h
+    have h2 := hill_split (Submodule.span ℝ (Set.range u)) w
+    have h3 : ‖(Submodule.span ℝ (Set.range u)).starProjection w‖ ^ 2 = 0 := by
+      rw [h1] at h2
+      linarith
+    exact (Submodule.starProjection_apply_eq_zero_iff _).1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h3))
+  · intro h
+    rw [Submodule.starProjection_eq_self_iff.2 h]
+
+/-- **Only the height counts.** If the new step is `p + q`, with `p` in the space spanned by the old steps and `q`
+at right angles to it, the new cell is the old cell times the length of `q`, whatever `p` is. -/
+theorem hill_height_only {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) {p q : E} (hp : p ∈ Submodule.span ℝ (Set.range u))
+    (hq : q ∈ (Submodule.span ℝ (Set.range u))ᗮ) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => p + q) = GramVolume.vol u * ‖q‖ := by
+  rw [hill_base_height, map_add, Submodule.starProjection_orthogonal_apply_eq_zero hp, zero_add,
+    Submodule.starProjection_eq_self_iff.2 hq]
+
+/-- **The two sides of the hill are mirror images.** Reversing the shadow `p` of the new step `p + q` leaves the
+cell unchanged. -/
+theorem hill_mirror {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) {p q : E} (hp : p ∈ Submodule.span ℝ (Set.range u))
+    (hq : q ∈ (Submodule.span ℝ (Set.range u))ᗮ) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => -p + q) = GramVolume.vol (Sum.elim u fun _ : Fin 1 => p + q) := by
+  rw [hill_height_only u (neg_mem hp) hq, hill_height_only u hp hq]
+
+/-- **The cell as the step leans.** Let `e` be a unit vector in the space spanned by the old steps and `f` a unit
+vector at right angles to it. For every angle `θ` the step `m sin θ · e + m cos θ · f` has squared length `m²`, and
+the new cell is the old cell times `|m cos θ|`. -/
+theorem hill_cos {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) {e f : E} (he : e ∈ Submodule.span ℝ (Set.range u))
+    (hf : f ∈ (Submodule.span ℝ (Set.range u))ᗮ) (he1 : ‖e‖ = 1) (hf1 : ‖f‖ = 1) (m θ : ℝ) :
+    ‖(m * Real.sin θ) • e + (m * Real.cos θ) • f‖ ^ 2 = m ^ 2 ∧
+      GramVolume.vol (Sum.elim u fun _ : Fin 1 => (m * Real.sin θ) • e + (m * Real.cos θ) • f) =
+        GramVolume.vol u * |m * Real.cos θ| := by
+  have h1 : (m * Real.sin θ) • e ∈ Submodule.span ℝ (Set.range u) := Submodule.smul_mem _ _ he
+  have h2 : (m * Real.cos θ) • f ∈ (Submodule.span ℝ (Set.range u))ᗮ := Submodule.smul_mem _ _ hf
+  refine ⟨?_, ?_⟩
+  · have h3 := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal h1 h2)
+    have n1 := hill_norm_smul_sq (m * Real.sin θ) e
+    have n2 := hill_norm_smul_sq (m * Real.cos θ) f
+    rw [he1] at n1
+    rw [hf1] at n2
+    linear_combination h3 + n1 + n2 + m ^ 2 * Real.sin_sq_add_cos_sq θ
+  · rw [hill_height_only u h1 h2, norm_smul, hf1, mul_one, Real.norm_eq_abs]
+
+/-- **A lean of up to 30 degrees brings no shorter vector.** Let `K` be a subspace, `p` a vector of `K` and `q` a
+vector at right angles to `K` with `‖p‖² + ‖q‖² = m²` and `4‖p‖² ≤ m²`: the step `p + q` has length `|m|` and its
+shadow `p` is at most half as long. Let `x` be a vector of `K` that is zero or of length at least `|m|`. Then for
+every whole number `k`, unless `k = 0` and `x = 0`, the vector `k(p + q) + x` has length at least `|m|`. -/
+theorem hill_free_lean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (K : Submodule ℝ E)
+    {p q x : E} (hp : p ∈ K) (hq : q ∈ Kᗮ) (hx : x ∈ K) (m : ℝ) (k : ℤ)
+    (htouch : ‖p‖ ^ 2 + ‖q‖ ^ 2 = m ^ 2) (hlean : 4 * ‖p‖ ^ 2 ≤ m ^ 2)
+    (hold : x ≠ 0 → m ^ 2 ≤ ‖x‖ ^ 2) (hne : k ≠ 0 ∨ x ≠ 0) :
+    m ^ 2 ≤ ‖(k : ℝ) • (p + q) + x‖ ^ 2 := by
+  rcases eq_or_ne k 0 with hk | hk
+  · rw [hk, Int.cast_zero, zero_smul, zero_add]
+    exact hold (hne.resolve_left fun h => h hk)
+  · have hk1 : (1 : ℝ) ≤ (k : ℝ) ^ 2 := by
+      have h : (1 : ℤ) ≤ k ^ 2 := by
+        rcases lt_trichotomy k 0 with h | h | h
+        · nlinarith [mul_self_nonneg (k + 1)]
+        · exact absurd h hk
+        · nlinarith [mul_self_nonneg (k - 1)]
+      exact_mod_cast h
+    have t3 : m ^ 2 ≤ (k : ℝ) ^ 2 * m ^ 2 := le_mul_of_one_le_left (sq_nonneg m) hk1
+    rcases eq_or_ne x 0 with hx0 | hx0
+    · have hpq := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal hp hq)
+      have nk := hill_norm_smul_sq (k : ℝ) (p + q)
+      have e : ‖(k : ℝ) • (p + q) + x‖ ^ 2 = (k : ℝ) ^ 2 * m ^ 2 := by
+        rw [hx0, add_zero]
+        linear_combination nk + (k : ℝ) ^ 2 * hpq + (k : ℝ) ^ 2 * htouch
+      exact t3.trans_eq e.symm
+    · have hX := hold hx0
+      have hpyth := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal
+        (K.add_mem (K.smul_mem (k : ℝ) hp) hx) (Kᗮ.smul_mem (k : ℝ) hq))
+      have hpar := parallelogram_law_with_norm ℝ ((k : ℝ) • p + x) ((k : ℝ) • p)
+      rw [add_sub_cancel_left] at hpar
+      have np := hill_norm_smul_sq (k : ℝ) p
+      have nq := hill_norm_smul_sq (k : ℝ) q
+      have hsplit : (k : ℝ) • (p + q) + x = (k : ℝ) • p + x + (k : ℝ) • q := by
+        rw [smul_add]
+        abel
+      have e1 : ‖(k : ℝ) • (p + q) + x‖ ^ 2 = ‖(k : ℝ) • p + x‖ ^ 2 + (k : ℝ) ^ 2 * ‖q‖ ^ 2 := by
+        rw [hsplit]
+        linear_combination hpyth + nq
+      have e2 : ‖(k : ℝ) • p + x + (k : ℝ) • p‖ ^ 2 + ‖x‖ ^ 2 =
+          2 * ‖(k : ℝ) • p + x‖ ^ 2 + 2 * ((k : ℝ) ^ 2 * ‖p‖ ^ 2) := by
+        linear_combination hpar + 2 * np
+      have t1 : (k : ℝ) ^ 2 * ‖p‖ ^ 2 + (k : ℝ) ^ 2 * ‖q‖ ^ 2 = (k : ℝ) ^ 2 * m ^ 2 := by
+        linear_combination (k : ℝ) ^ 2 * htouch
+      have t2 : (k : ℝ) ^ 2 * (4 * ‖p‖ ^ 2) ≤ (k : ℝ) ^ 2 * m ^ 2 :=
+        mul_le_mul_of_nonneg_left hlean (sq_nonneg _)
+      linarith [sq_nonneg ‖(k : ℝ) • p + x + (k : ℝ) • p‖, e1, e2, t1, t2, t3, hX]
+
+/-- **Where the free lean ends.** Let `x` be a vector of the subspace `K` with `‖x‖² = m²`, and let the step
+`t·x + q`, with `q` at right angles to `K`, have squared length `m²` as well. Then the step minus `x` has squared
+length `2(1 − t)m²`, which is `m²` at `t = 1/2`. -/
+theorem hill_first_touch {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (K : Submodule ℝ E)
+    {x q : E} (hx : x ∈ K) (hq : q ∈ Kᗮ) (m t : ℝ) (hxm : ‖x‖ ^ 2 = m ^ 2)
+    (htouch : ‖t • x + q‖ ^ 2 = m ^ 2) : ‖t • x + q - x‖ ^ 2 = 2 * (1 - t) * m ^ 2 := by
+  have e : t • x + q - x = (t - 1) • x + q := by
+    rw [sub_smul, one_smul]
+    abel
+  have h1 := norm_add_sq_eq_norm_sq_add_norm_sq_real
+    (Submodule.inner_right_of_mem_orthogonal (K.smul_mem t hx) hq)
+  have h2 := norm_add_sq_eq_norm_sq_add_norm_sq_real
+    (Submodule.inner_right_of_mem_orthogonal (K.smul_mem (t - 1) hx) hq)
+  have n1 := hill_norm_smul_sq t x
+  have n2 := hill_norm_smul_sq (t - 1) x
+  rw [e]
+  linear_combination h2 + n2 - h1 - n1 + htouch + (1 - 2 * t) * hxm
+
+/-- **The summit bound.** In a finite-dimensional space, `n` steps of length `m` span a cell of at most `mⁿ`
+(Hadamard's inequality for steps of one length), by induction from the library's Fischer inequality
+`GramVolume.vol_sumElim_le`. -/
+theorem hill_summit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    (v : Fin n → E) (m : ℝ) (hv : ∀ i, ‖v i‖ = m) : GramVolume.vol v ≤ m ^ n := by
+  revert v
+  induction n with
+  | zero =>
+    intro v _
+    exact ((GramVolume.vol_of_isEmpty v).trans (pow_zero m).symm).le
+  | succ n ih =>
+    intro v hv
+    have hm : 0 ≤ m := (norm_nonneg (v 0)).trans_eq (hv 0)
+    have hc : v ∘ (finSumFinEquiv (m := n) (n := 1)) =
+        Sum.elim (fun i : Fin n => v (Fin.castAdd 1 i)) fun j : Fin 1 => v (Fin.natAdd n j) := by
+      funext x
+      cases x <;> rfl
+    have h1 : GramVolume.vol v = GramVolume.vol (Sum.elim (fun i : Fin n => v (Fin.castAdd 1 i))
+        fun j : Fin 1 => v (Fin.natAdd n j)) :=
+      (GramVolume.vol_comp_equiv v (finSumFinEquiv (m := n) (n := 1))).symm.trans
+        (congrArg (fun f : Fin n ⊕ Fin 1 → E => GramVolume.vol f) hc)
+    have h2 := GramVolume.vol_sumElim_le (fun i : Fin n => v (Fin.castAdd 1 i))
+      fun j : Fin 1 => v (Fin.natAdd n j)
+    have h3 := ih (fun i : Fin n => v (Fin.castAdd 1 i)) fun i => hv _
+    have h4 : GramVolume.vol (fun j : Fin 1 => v (Fin.natAdd n j)) = m :=
+      (hill_vol_one fun j : Fin 1 => v (Fin.natAdd n j)).trans (hv _)
+    calc GramVolume.vol v = GramVolume.vol (Sum.elim (fun i : Fin n => v (Fin.castAdd 1 i))
+          fun j : Fin 1 => v (Fin.natAdd n j)) := h1
+      _ ≤ GramVolume.vol (fun i : Fin n => v (Fin.castAdd 1 i)) *
+          GramVolume.vol (fun j : Fin 1 => v (Fin.natAdd n j)) := h2
+      _ = GramVolume.vol (fun i : Fin n => v (Fin.castAdd 1 i)) * m := by rw [h4]
+      _ ≤ m ^ n * m := mul_le_mul_of_nonneg_right h3 hm
+      _ = m ^ (n + 1) := by ring
+
+/-- **The summit is reached by steps at right angles.** `n` steps of length `m` that are at right angles to one
+another span a cell of exactly `mⁿ`. -/
+theorem hill_summit_cube {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ} (v : Fin n → E)
+    (m : ℝ) (hm : 0 ≤ m) (hv : ∀ i, ‖v i‖ = m) (hperp : ∀ i j, i ≠ j → inner ℝ (v i) (v j) = 0) :
+    GramVolume.vol v = m ^ n := by
+  have hg : Matrix.gram ℝ v = Matrix.diagonal fun _ => m ^ 2 := by
+    ext i j
+    rw [Matrix.gram, Matrix.of_apply]
+    by_cases h : i = j
+    · subst h
+      rw [Matrix.diagonal_apply_eq, real_inner_self_eq_norm_sq, hv]
+    · rw [Matrix.diagonal_apply_ne _ h]
+      exact hperp i j h
+  have e : (m ^ 2) ^ n = (m ^ n) ^ 2 := by ring
+  rw [GramVolume.vol, hg, Matrix.det_diagonal, Finset.prod_const, Finset.card_univ, Fintype.card_fin, e]
+  exact Real.sqrt_sq (pow_nonneg hm n)
+
+/-- The table of overlaps of three steps of squared length `2`: the first two with overlap `−1`, a hexagon's pair,
+and a third with overlaps `a` and `b` with them. -/
+noncomputable def hexStep (a b : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  Matrix.of ![![2, -1, a], ![-1, 2, b], ![a, b, 2]]
+
+/-- **The hill over a hexagon and one more step.** The determinant of the table `hexStep a b` is
+`6 − 2(a² + ab + b²)`. It is at most `6`, it is `6` only for `a = b = 0`, the third step at right angles to the
+first two, and it is `4` at `(a, b) = (−1, 0)`. The table at `a = b = 0` is that of the root lattices `A₂` and `A₁`,
+of the colour force and the weak force, side by side, and the table at `(−1, 0)` is that of the root lattice `A₃`
+(textbook). -/
+theorem hill_standard_model (a b : ℝ) :
+    (hexStep a b).det = 6 - 2 * (a ^ 2 + a * b + b ^ 2) ∧ (hexStep a b).det ≤ 6 ∧
+      ((hexStep a b).det = 6 ↔ a = 0 ∧ b = 0) ∧ (hexStep (-1) 0).det = 4 := by
+  have hd : ∀ x y : ℝ, (hexStep x y).det = 6 - 2 * (x ^ 2 + x * y + y ^ 2) := by
+    intro x y
+    simp only [hexStep, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    ring
+  refine ⟨hd a b, ?_, ?_, ?_⟩
+  · rw [hd]
+    nlinarith [sq_nonneg (2 * a + b), sq_nonneg b]
+  · rw [hd]
+    constructor
+    · intro h
+      have hb : b = 0 :=
+        mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (2 * a + b)]) (mul_self_nonneg b))
+      have ha : a = 0 :=
+        mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (a + 2 * b)]) (mul_self_nonneg a))
+      exact ⟨ha, hb⟩
+    · rintro ⟨rfl, rfl⟩
+      norm_num
+  · rw [hd]
+    norm_num
+
+/-- **The cell over a hexagon and one more step.** Three vectors whose table of overlaps is `hexStep a b` span a
+cell whose square is `6 − 2(a² + ab + b²)`. -/
+theorem hill_standard_model_cell {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : Fin 3 → E)
+    (a b : ℝ) (hv : Matrix.gram ℝ v = hexStep a b) :
+    GramVolume.vol v ^ 2 = 6 - 2 * (a ^ 2 + a * b + b ^ 2) := by
+  rw [GramVolume.vol_sq, hv, (hill_standard_model a b).1]
+
+end Hill
 
 end SMAnchor

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2995 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3008 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1707 |
+| `lib/core` | 320 | 1720 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2054,6 +2054,19 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.tilt_keeps_fields`: What the mirrors and a tilt keep, in full ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.tilt_ends`: The two ends of the tilt ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.higgs_home_full_tilt`: At full tilt the forces are those of four variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_base_height`: Base times height ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_dome`: The dome ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_top`: The top bounds the cell ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_top_iff`: The top is the step at right angles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_height_only`: Only the height counts ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_mirror`: The two sides of the hill are mirror images ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_cos`: The cell as the step leans ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_free_lean`: A lean of up to 30 degrees brings no shorter vector ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_first_touch`: Where the free lean ends ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_summit`: The summit bound ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_summit_cube`: The summit is reached by steps at right angles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_standard_model`: The hill over a hexagon and one more step ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_standard_model_cell`: The cell over a hexagon and one more step ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 
