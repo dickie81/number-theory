@@ -413,6 +413,19 @@ singles the group out, and the facts that limit the answer.
   the value `−2` there are rulers with no gaps whenever the sizes differ by one, and with three blocks there are
   more (by hand). Nothing here says why a physical theory should ask for a ruler with no gaps, and the statements
   were written after the answer was known.
+* **The corner spreads the grid of spacetime points widest** (`spacetime_mirror_keeps`, `spacetime_corner_spacing`,
+  `spacetime_corner_shortest`, `spacetime_corner_widest`, `spacetime_spacing_bound`, `spacetime_spacing_unique`): in
+  the grid of whole-number spacetime points above, a list `t` of negative value is a direction of time, and an
+  observer who moves along it measures a list `p` by the square of its ordinary length, `p·p + 2 (p·t)² / (−t·t)`
+  (textbook). The spacing of the grid for `t` is the smallest squared length of a nonzero whole-number list. For the
+  corner `(1, 1, 1, 3)`, the list of the charges `6Y`, the spacing is `4/3`, and the shortest lists are eighteen: the
+  six lists of value `1` and the three of value `0` around the corner, and their negatives. No whole-number direction
+  of time has a larger spacing, and one with spacing `4/3` is carried by finitely many mirrors in lists of value `2`,
+  which keep the ruler and the squared lengths, to a positive multiple of the corner up to the signs of its entries.
+  Not formalised: directions of time that are not whole-number lists up to scale; for all real directions the
+  statement is a published theorem (Bavard, Comment. Math. Helv. 82 (2007), Théorème 1), with no mention of the
+  Standard Model. Eighteen counts lists of charges and not families, nothing here says why a physical theory should
+  ask for the widest spacing, and the statements were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -16355,5 +16368,568 @@ theorem split_gap_free_five (f : ℤ) :
       ⟨Or.inr ⟨rfl, rfl⟩, (spacetime_ruler_gap_free f).mp h⟩⟩
 
 end SplitRuler
+
+/-! ### The corner `(1, 1, 1, 3)` is the direction of time for which the grid is spread widest
+
+In the grid of whole-number spacetime points of `spacetime_frame_ruler`, a list `t` of negative value under `stForm`
+is a direction of time. An observer who moves along `t` measures a list `p` by the square of its ordinary length:
+the value of the part of `p` at right angles to `t` minus the value of the part along `t`, which is
+`p·p + 2 (p·t)² / (−t·t)` with `·` the overlap `stForm` (textbook). The spacing of the grid for `t` is the smallest
+squared length of a nonzero whole-number list, and it depends on `t`. This section finds the whole-number direction
+of time with the largest spacing:
+
+* `spacetime_mirror_keeps`: the mirror in a list of value `2` keeps the ruler and the squared lengths, and applied
+  twice it changes nothing.
+* `spacetime_corner_spacing`, `spacetime_corner_shortest`: for the corner `(1, 1, 1, 3)` the spacing is `4/3`, and
+  exactly eighteen lists have that squared length: the six faces and the three lists of value `0` of the cell of
+  `spacetime_cell`, and their negatives.
+* `spacetime_corner_widest`, `spacetime_spacing_bound`: for the corner every nonzero list has squared length at
+  least `4/3`, and for every whole-number direction of time some nonzero list has squared length at most `4/3`.
+* `spacetime_spacing_unique`: a whole-number direction of time with spacing `4/3` is carried by finitely many mirrors
+  in lists of value `2` to a positive multiple of the corner, up to the signs of its entries.
+
+The lengths are cleared of the division: `stLength t p` is `−t·t` times the squared length. The last two results are
+proved by a descent on `t₃²`. If `|t₃| < |t₀| + |t₁| + |t₂|`, the mirror in the list of the signs of the entries of
+`t` makes `|t₃|` smaller. Otherwise one of the unit lists `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and `(0, 0, 1, 0)`, the one
+at the smallest of `|t₀|`, `|t₁|` and `|t₂|`, has squared length at most `4/3`, with equality only if
+`|t₀| = |t₁| = |t₂|` and `|t₃| = 3 |t₀|`.
+
+What is not formalised. The statements are about whole-number directions of time and so, by scaling, about
+directions with fractional entries. For every real direction of time the result is a published theorem: the largest
+spacing is `4/3`, and it is reached at one point up to the symmetries of the grid, the corner `(1, 1, 1, 3)`
+(C. Bavard, Comment. Math. Helv. 82 (2007), 39–60, Théorème 1 and its proof; with the squared lengths of the corner
+the grid is the lattice `Λ₄` of his arXiv:1411.2142, §4.7). Neither paper mentions the Standard Model. That the
+squared length is positive for nonzero lists, and that a change of sign of one entry is a mirror too, are not
+formalised. The corner is the list of the charges `6Y` (`spacetime_frame`); eighteen counts lists of charges and not
+families. Nothing here says why a physical theory should ask for the widest spacing, and the statements were written
+after the answer was known. -/
+
+section WidestSpacing
+
+/-- `−t·t` times the squared length of the list `p` for an observer who moves along the direction of time `t`:
+`(p·p)(−t·t) + 2 (t·p)²`, with `·` the overlap `stForm`. The squared length `p·p + 2 (t·p)² / (−t·t)` is the value
+of the part of `p` at right angles to `t` minus the value of the part along `t` (textbook). -/
+def stLength (t p : Fin 4 → ℤ) : ℤ := stForm p p * (-(stForm t t)) + 2 * (stForm t p * stForm t p)
+
+/-- The mirror in a list `v` of value `2` under `stForm`: it takes `x` to `x − (x·v) v`. This is the mirror
+`x ↦ x − 2 (x·v)/(v·v) v` of `spacetime_mirror`. -/
+def stMirror (v x : Fin 4 → ℤ) (i : Fin 4) : ℤ := x i - stForm x v * v i
+
+/-- The mirrors in the lists of `vs`, applied to `t` one after another, the first of the lists first. -/
+def stMirrors (vs : List (Fin 4 → ℤ)) (t : Fin 4 → ℤ) : Fin 4 → ℤ :=
+  vs.foldl (fun (x v : Fin 4 → ℤ) => stMirror v x) t
+
+/-- The direction of time `t` spreads the grid at least as wide as the corner `(1, 1, 1, 3)` does
+(`spacetime_corner_widest`): every nonzero whole-number list has squared length at least `4/3` for `t`. Without
+division: `4 (−t·t) ≤ 3 stLength t p`. -/
+def StWidest (t : Fin 4 → ℤ) : Prop := ∀ p : Fin 4 → ℤ, p ≠ 0 → 4 * (-(stForm t t)) ≤ 3 * stLength t p
+
+/-- The overlap is the same in either order. -/
+private theorem stForm_comm (x y : Fin 4 → ℤ) : stForm x y = stForm y x := by
+  simp only [stForm]
+  ring
+
+/-- A mirror in a list of value `2` keeps the overlap. -/
+private theorem stMirror_form (v x y : Fin 4 → ℤ) (hv : stForm v v = 2) :
+    stForm (stMirror v x) (stMirror v y) = stForm x y := by
+  have hv' : v 0 * v 0 + v 1 * v 1 + v 2 * v 2 - v 3 * v 3 = 2 := hv
+  simp only [stMirror, stForm]
+  linear_combination ((x 0 * v 0 + x 1 * v 1 + x 2 * v 2 - x 3 * v 3) *
+    (y 0 * v 0 + y 1 * v 1 + y 2 * v 2 - y 3 * v 3)) * hv'
+
+/-- A mirror in a list of value `2`, applied twice, changes nothing. -/
+private theorem stMirror_invol (v x : Fin 4 → ℤ) (hv : stForm v v = 2) : stMirror v (stMirror v x) = x := by
+  have hv' : v 0 * v 0 + v 1 * v 1 + v 2 * v 2 - v 3 * v 3 = 2 := hv
+  funext i
+  simp only [stMirror, stForm]
+  linear_combination ((x 0 * v 0 + x 1 * v 1 + x 2 * v 2 - x 3 * v 3) * v i) * hv'
+
+/-- A mirror keeps the list of zeros. -/
+private theorem stMirror_zero (v : Fin 4 → ℤ) : stMirror v 0 = 0 := by
+  funext i
+  simp only [stMirror, stForm, Pi.zero_apply]
+  ring
+
+/-- A mirror in a list of value `2` takes a nonzero list to a nonzero list. -/
+private theorem stMirror_ne_zero (v p : Fin 4 → ℤ) (hv : stForm v v = 2) (hp : p ≠ 0) : stMirror v p ≠ 0 := by
+  intro h
+  apply hp
+  have h2 := stMirror_invol v p hv
+  rw [h, stMirror_zero] at h2
+  exact h2.symm
+
+/-- A mirror in a list of value `2` keeps the cleared lengths. -/
+private theorem stLength_mirror (v t p : Fin 4 → ℤ) (hv : stForm v v = 2) :
+    stLength (stMirror v t) (stMirror v p) = stLength t p := by
+  simp only [stLength]
+  rw [stMirror_form v p p hv, stMirror_form v t t hv, stMirror_form v t p hv]
+
+/-- A mirror in a list of value `2` keeps the property `StWidest`. -/
+private theorem widest_mirror (v t : Fin 4 → ℤ) (hv : stForm v v = 2) (hw : StWidest t) :
+    StWidest (stMirror v t) := by
+  intro p hp
+  have h := hw (stMirror v p) (stMirror_ne_zero v p hv hp)
+  have e1 := stLength_mirror v (stMirror v t) p hv
+  rw [stMirror_invol v t hv] at e1
+  rw [stMirror_form v t t hv, ← e1]
+  exact h
+
+/-- **A mirror in a list of value `2` keeps the ruler and the lengths.** Let `v` be a list of four whole numbers of
+value `2` under `stForm`, and `stMirror v` the mirror `x ↦ x − (x·v) v`. It keeps the overlap of two lists; applied
+twice it changes nothing; it keeps the cleared length `stLength t p` when the direction of time `t` and the list `p`
+are both moved; and a direction of time spreads the grid as wide as the corner does (`StWidest`) exactly when its
+image does. By `spacetime_mirror` the mirror takes whole-number lists to whole-number lists. -/
+theorem spacetime_mirror_keeps (v : Fin 4 → ℤ) (hv : stForm v v = 2) :
+    (∀ x y : Fin 4 → ℤ, stForm (stMirror v x) (stMirror v y) = stForm x y) ∧
+      (∀ x : Fin 4 → ℤ, stMirror v (stMirror v x) = x) ∧
+      (∀ t p : Fin 4 → ℤ, stLength (stMirror v t) (stMirror v p) = stLength t p) ∧
+      ∀ t : Fin 4 → ℤ, StWidest (stMirror v t) ↔ StWidest t := by
+  refine ⟨fun x y => stMirror_form v x y hv, fun x => stMirror_invol v x hv,
+    fun t p => stLength_mirror v t p hv, fun t => ⟨fun h => ?_, widest_mirror v t hv⟩⟩
+  have h2 := widest_mirror v (stMirror v t) hv h
+  rw [stMirror_invol v t hv] at h2
+  exact h2
+
+/-- Half the cleared length of the list `(a, b, c, d)` for the corner `(1, 1, 1, 3)` (`stLength_corner`):
+`3 (a² + b² + c² − d²) + (a + b + c − 3d)²`. -/
+private def wideVal (a b c d : ℤ) : ℤ :=
+  3 * (a * a + b * b + c * c - d * d) + (a + b + c - 3 * d) * (a + b + c - 3 * d)
+
+/-- The last two of the eighteen lists of `wide_table`. -/
+private def WideLast (a b c d : ℤ) : Prop :=
+  (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 1) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = -1)
+
+private instance (a b c d : ℤ) : Decidable (WideLast a b c d) := by
+  unfold WideLast; infer_instance
+
+/-- The last six of the eighteen lists of `wide_table`. -/
+private def WideFourth (a b c d : ℤ) : Prop :=
+  (a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 1) ∨ (a = -1 ∧ b = 0 ∧ c = 0 ∧ d = -1) ∨ (a = 0 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨
+    (a = 0 ∧ b = -1 ∧ c = 0 ∧ d = -1) ∨ WideLast a b c d
+
+private instance (a b c d : ℤ) : Decidable (WideFourth a b c d) := by
+  unfold WideFourth; infer_instance
+
+/-- The last ten of the eighteen lists of `wide_table`. -/
+private def WideThird (a b c d : ℤ) : Prop :=
+  (a = -1 ∧ b = 0 ∧ c = -1 ∧ d = -1) ∨ (a = 1 ∧ b = 0 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = 0 ∧ d = -1) ∨
+    (a = 1 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨ WideFourth a b c d
+
+private instance (a b c d : ℤ) : Decidable (WideThird a b c d) := by
+  unfold WideThird; infer_instance
+
+/-- The last fourteen of the eighteen lists of `wide_table`. -/
+private def WideSecond (a b c d : ℤ) : Prop :=
+  (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨ (a = 0 ∧ b = -1 ∧ c = -1 ∧ d = -1) ∨
+    (a = 0 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ WideThird a b c d
+
+private instance (a b c d : ℤ) : Decidable (WideSecond a b c d) := by
+  unfold WideSecond; infer_instance
+
+/-- The eighteen lists of `wide_table`. -/
+private def WideLists (a b c d : ℤ) : Prop :=
+  (a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 0 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨
+    (a = 0 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ WideSecond a b c d
+
+private instance (a b c d : ℤ) : Decidable (WideLists a b c d) := by
+  unfold WideLists; infer_instance
+
+/-- What `wide_table` concludes. -/
+private def WideEnd (a b c d : ℤ) : Prop :=
+  (wideVal a b c d ≤ 3 → a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∧ (wideVal a b c d = 4 ↔ WideLists a b c d)
+
+private instance (a b c d : ℤ) : Decidable (WideEnd a b c d) := by
+  unfold WideEnd; infer_instance
+
+private theorem wide_rows : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1, WideEnd a b c d := by
+  decide +kernel
+
+/-- Four whole numbers between `−1` and `1`: the value `wideVal` is at most `3` only for the list of zeros, and it is
+`4` exactly for eighteen of the lists. -/
+private theorem wide_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1,
+      (wideVal a b c d ≤ 3 → a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∧ (wideVal a b c d = 4 ↔
+        (a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 0 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨
+          (a = 0 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨
+          (a = 0 ∧ b = -1 ∧ c = -1 ∧ d = -1) ∨ (a = 0 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨
+          (a = -1 ∧ b = 0 ∧ c = -1 ∧ d = -1) ∨ (a = 1 ∧ b = 0 ∧ c = 1 ∧ d = 1) ∨
+          (a = -1 ∧ b = -1 ∧ c = 0 ∧ d = -1) ∨ (a = 1 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨ (a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 1) ∨
+          (a = -1 ∧ b = 0 ∧ c = 0 ∧ d = -1) ∨ (a = 0 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨ (a = 0 ∧ b = -1 ∧ c = 0 ∧ d = -1) ∨
+          (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 1) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = -1)) :=
+  wide_rows
+
+/-- A list whose value `wideVal` is at most `4` has all its entries between `−1` and `1`. -/
+private theorem wide_box (a b c d : ℤ) (h : wideVal a b c d ≤ 4) :
+    a ∈ Finset.Icc (-1 : ℤ) 1 ∧ b ∈ Finset.Icc (-1 : ℤ) 1 ∧ c ∈ Finset.Icc (-1 : ℤ) 1 ∧
+      d ∈ Finset.Icc (-1 : ℤ) 1 := by
+  have h' : 3 * (a * a + b * b + c * c - d * d) + (a + b + c - 3 * d) * (a + b + c - 3 * d) ≤ 4 := h
+  have b0 := sq_lt_four (t := a) (by
+    linarith [sq_nonneg (2 * d - a - b - c), sq_nonneg (5 * b - a - c), sq_nonneg (4 * c - a)])
+  have b1 := sq_lt_four (t := b) (by
+    linarith [sq_nonneg (2 * d - a - b - c), sq_nonneg (5 * a - b - c), sq_nonneg (4 * c - b)])
+  have b2 := sq_lt_four (t := c) (by
+    linarith [sq_nonneg (2 * d - a - b - c), sq_nonneg (5 * b - a - c), sq_nonneg (4 * a - c)])
+  have b3 := sq_lt_four (t := d) (by
+    linarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c), sq_nonneg (2 * (a + b + c) - 3 * d)])
+  exact ⟨Finset.mem_Icc.2 b0, Finset.mem_Icc.2 b1, Finset.mem_Icc.2 b2, Finset.mem_Icc.2 b3⟩
+
+/-- The cleared length for the corner `(1, 1, 1, 3)` is twice `wideVal`. -/
+private theorem stLength_corner (p : Fin 4 → ℤ) :
+    stLength stCorner p = 2 * wideVal (p 0) (p 1) (p 2) (p 3) := by
+  have hcc : stForm stCorner stCorner = -6 := by decide +kernel
+  have hpp : stForm p p = p 0 * p 0 + p 1 * p 1 + p 2 * p 2 - p 3 * p 3 := rfl
+  have hcp : stForm stCorner p = p 0 + p 1 + p 2 - 3 * p 3 := by
+    rw [stForm_comm stCorner p, stForm_eval p stCorner 1 1 1 3 (by decide +kernel)]
+    ring
+  simp only [stLength, wideVal]
+  rw [hcc, hpp, hcp]
+  ring
+
+/-- A list with a nonzero entry is not the list of zeros. -/
+private theorem ne_zero_of_entry (p : Fin 4 → ℤ) (i : Fin 4) (h : p i ≠ 0) : p ≠ 0 :=
+  fun hp => h (congrFun hp i)
+
+/-- A list whose four entries are zero is the list of zeros. -/
+private theorem eq_zero_of_entries (p : Fin 4 → ℤ) (h0 : p 0 = 0) (h1 : p 1 = 0) (h2 : p 2 = 0)
+    (h3 : p 3 = 0) : p = 0 := by
+  funext i
+  fin_cases i
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact h3
+
+/-- **For the corner `(1, 1, 1, 3)` the grid has spacing `4/3`.** Let `p` be a list of four whole numbers. If `p` is
+not the list of zeros, its cleared length `stLength stCorner p` for the corner is at least `8`; the corner has value
+`−6`, so the squared length of `p` is at least `8/6 = 4/3`. The cleared length is `8` exactly for eighteen lists:
+`±(1, 0, 0, 0)`, `±(0, 1, 0, 0)`, `±(0, 0, 1, 0)`, `±(0, 1, 1, 1)`, `±(1, 0, 1, 1)`, `±(1, 1, 0, 1)`,
+`±(1, 0, 0, 1)`, `±(0, 1, 0, 1)` and `±(0, 0, 1, 1)`. Eighteen counts lists, not families. -/
+theorem spacetime_corner_spacing (p : Fin 4 → ℤ) :
+    (p ≠ 0 → 8 ≤ stLength stCorner p) ∧
+      (stLength stCorner p = 8 ↔
+        (p 0 = 1 ∧ p 1 = 0 ∧ p 2 = 0 ∧ p 3 = 0) ∨ (p 0 = -1 ∧ p 1 = 0 ∧ p 2 = 0 ∧ p 3 = 0) ∨
+          (p 0 = 0 ∧ p 1 = 1 ∧ p 2 = 0 ∧ p 3 = 0) ∨ (p 0 = 0 ∧ p 1 = -1 ∧ p 2 = 0 ∧ p 3 = 0) ∨
+          (p 0 = 0 ∧ p 1 = 0 ∧ p 2 = 1 ∧ p 3 = 0) ∨ (p 0 = 0 ∧ p 1 = 0 ∧ p 2 = -1 ∧ p 3 = 0) ∨
+          (p 0 = 0 ∧ p 1 = -1 ∧ p 2 = -1 ∧ p 3 = -1) ∨ (p 0 = 0 ∧ p 1 = 1 ∧ p 2 = 1 ∧ p 3 = 1) ∨
+          (p 0 = -1 ∧ p 1 = 0 ∧ p 2 = -1 ∧ p 3 = -1) ∨ (p 0 = 1 ∧ p 1 = 0 ∧ p 2 = 1 ∧ p 3 = 1) ∨
+          (p 0 = -1 ∧ p 1 = -1 ∧ p 2 = 0 ∧ p 3 = -1) ∨ (p 0 = 1 ∧ p 1 = 1 ∧ p 2 = 0 ∧ p 3 = 1) ∨
+          (p 0 = 1 ∧ p 1 = 0 ∧ p 2 = 0 ∧ p 3 = 1) ∨ (p 0 = -1 ∧ p 1 = 0 ∧ p 2 = 0 ∧ p 3 = -1) ∨
+          (p 0 = 0 ∧ p 1 = 1 ∧ p 2 = 0 ∧ p 3 = 1) ∨ (p 0 = 0 ∧ p 1 = -1 ∧ p 2 = 0 ∧ p 3 = -1) ∨
+          (p 0 = 0 ∧ p 1 = 0 ∧ p 2 = 1 ∧ p 3 = 1) ∨ (p 0 = 0 ∧ p 1 = 0 ∧ p 2 = -1 ∧ p 3 = -1)) := by
+  rw [stLength_corner p]
+  refine ⟨fun hp => ?_, fun h8 => ?_, fun hc => ?_⟩
+  · by_contra hlt
+    obtain ⟨m0, m1, m2, m3⟩ := wide_box (p 0) (p 1) (p 2) (p 3) (by omega)
+    obtain ⟨z0, z1, z2, z3⟩ := (wide_table (p 0) m0 (p 1) m1 (p 2) m2 (p 3) m3).1 (by omega)
+    exact hp (eq_zero_of_entries p z0 z1 z2 z3)
+  · obtain ⟨m0, m1, m2, m3⟩ := wide_box (p 0) (p 1) (p 2) (p 3) (by omega)
+    exact (wide_table (p 0) m0 (p 1) m1 (p 2) m2 (p 3) m3).2.1 (by omega)
+  · have hr : (-1 ≤ p 0 ∧ p 0 ≤ 1) ∧ (-1 ≤ p 1 ∧ p 1 ≤ 1) ∧ (-1 ≤ p 2 ∧ p 2 ≤ 1) ∧ -1 ≤ p 3 ∧ p 3 ≤ 1 := by
+      omega
+    have h4 := (wide_table (p 0) (Finset.mem_Icc.2 hr.1) (p 1) (Finset.mem_Icc.2 hr.2.1) (p 2)
+      (Finset.mem_Icc.2 hr.2.2.1) (p 3) (Finset.mem_Icc.2 hr.2.2.2)).2.2 hc
+    linarith
+
+/-- **The shortest lists at the corner are the faces and the lists of value `0` of the cell.** Each of the six lists
+`cellFaces` and of the three lists `cellBase` of `spacetime_cell`, and each of their negatives, has cleared length
+`8` for the corner `stCorner`, the smallest value of `spacetime_corner_spacing`; these are its eighteen lists. In the
+reading of `spacetime_cell_family` the six faces are the lists of the quark doublet and the three reversed lists of
+value `0` those of the anti-down quark (by hand). Eighteen counts lists of charges, not families. -/
+theorem spacetime_corner_shortest :
+    (∀ k : Fin 6, stLength stCorner (cellFaces k) = 8 ∧ stLength stCorner (-cellFaces k) = 8) ∧
+      ∀ k : Fin 3, stLength stCorner (cellBase k) = 8 ∧ stLength stCorner (-cellBase k) = 8 := by
+  decide +kernel
+
+/-- **For the corner every nonzero list has squared length at least `4/3`.** The corner `stCorner = (1, 1, 1, 3)`
+has the property `StWidest`: for every nonzero list `p` of four whole numbers, `4 (−t·t) ≤ 3 stLength t p` with `t`
+the corner. By `spacetime_spacing_bound` no whole-number direction of time does better. -/
+theorem spacetime_corner_widest : StWidest stCorner := by
+  intro p hp
+  have hcc : stForm stCorner stCorner = -6 := by decide +kernel
+  have h8 := (spacetime_corner_spacing p).1 hp
+  linarith
+
+/-- If `x² + y² + z² < w²` with `x` and `w` at least `0`, then `x < w`. -/
+private theorem lt_of_sq_sum_lt {x y z w : ℤ} (hx : 0 ≤ x) (hw : 0 ≤ w)
+    (h : x * x + y * y + z * z < w * w) : x < w := by
+  by_contra hc
+  have hle : w ≤ x := not_lt.mp hc
+  have h5 : 0 ≤ (x - w) * (x + w) := mul_nonneg (by linarith) (by linarith)
+  linarith [mul_self_nonneg y, mul_self_nonneg z]
+
+/-- The absolute value of a whole number is the number times a sign. -/
+private theorem abs_as_sign (x : ℤ) : ∃ e : ℤ, e * e = 1 ∧ |x| = e * x := by
+  rcases le_total 0 x with h | h
+  · exact ⟨1, by norm_num, by rw [abs_of_nonneg h, one_mul]⟩
+  · exact ⟨-1, by norm_num, by rw [abs_of_nonpos h]; ring⟩
+
+/-- Inside the tent the smallest entry of space is small: if `0 ≤ c ≤ a`, `c ≤ b` and `a + b + c ≤ d`, then
+`6c² ≤ d² − a² − b² − c²`. -/
+private theorem tent_scalar (a b c d : ℤ) (hc : 0 ≤ c) (hca : c ≤ a) (hcb : c ≤ b) (hd : a + b + c ≤ d) :
+    6 * (c * c) ≤ d * d - a * a - b * b - c * c := by
+  have h1 : 0 ≤ (d - a - b - c) * (d + a + b + c) := mul_nonneg (by linarith) (by linarith)
+  have h2 : 0 ≤ (a - c) * (b - c) := mul_nonneg (by linarith) (by linarith)
+  have h3 : 0 ≤ c * (a - c) := mul_nonneg hc (by linarith)
+  have h4 : 0 ≤ c * (b - c) := mul_nonneg hc (by linarith)
+  linarith
+
+/-- The case of equality in `tent_scalar`: if moreover `0 < d² − a² − b² − c² ≤ 6c²`, then `c` is positive,
+`a = b = c` and `d = 3c`. -/
+private theorem tent_equal (a b c d : ℤ) (hc : 0 ≤ c) (hca : c ≤ a) (hcb : c ≤ b) (hd : a + b + c ≤ d)
+    (hM : 0 < d * d - a * a - b * b - c * c) (h6 : d * d - a * a - b * b - c * c ≤ 6 * (c * c)) :
+    0 < c ∧ a = c ∧ b = c ∧ d = 3 * c := by
+  have h1 : 0 ≤ (d - a - b - c) * (d + a + b + c) := mul_nonneg (by linarith) (by linarith)
+  have h2 : 0 ≤ (a - c) * (b - c) := mul_nonneg (by linarith) (by linarith)
+  have h3 : 0 ≤ c * (a - c) := mul_nonneg hc (by linarith)
+  have h4 : 0 ≤ c * (b - c) := mul_nonneg hc (by linarith)
+  have hcpos : 0 < c := by
+    by_contra hn
+    have hle : c ≤ 0 := not_lt.mp hn
+    have h5 : 0 ≤ (0 - c) * c := mul_nonneg (by linarith) hc
+    linarith
+  have h1' : (d - a - b - c) * (d + a + b + c) = 0 := le_antisymm (by linarith) h1
+  have h3' : c * (a - c) = 0 := le_antisymm (by linarith) h3
+  have h4' : c * (b - c) = 0 := le_antisymm (by linarith) h4
+  have ha : a = c := by
+    rcases mul_eq_zero.mp h3' with h | h
+    · omega
+    · omega
+  have hb : b = c := by
+    rcases mul_eq_zero.mp h4' with h | h
+    · omega
+    · omega
+  have hd' : d = 3 * c := by
+    rcases mul_eq_zero.mp h1' with h | h
+    · omega
+    · omega
+  exact ⟨hcpos, ha, hb, hd'⟩
+
+/-- The cleared lengths of the three unit lists of space `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and `(0, 0, 1, 0)`. -/
+private theorem unit_lengths (t : Fin 4 → ℤ) :
+    stLength t (cellFaces 0) = -(stForm t t) + 2 * (t 0 * t 0) ∧
+      stLength t (cellFaces 1) = -(stForm t t) + 2 * (t 1 * t 1) ∧
+      stLength t (cellFaces 2) = -(stForm t t) + 2 * (t 2 * t 2) := by
+  have d0 : stForm (cellFaces 0) (cellFaces 0) = 1 := by decide +kernel
+  have d1 : stForm (cellFaces 1) (cellFaces 1) = 1 := by decide +kernel
+  have d2 : stForm (cellFaces 2) (cellFaces 2) = 1 := by decide +kernel
+  have e0 := stForm_eval t (cellFaces 0) 1 0 0 0 (by decide +kernel)
+  have e1 := stForm_eval t (cellFaces 1) 0 1 0 0 (by decide +kernel)
+  have e2 := stForm_eval t (cellFaces 2) 0 0 1 0 (by decide +kernel)
+  simp only [stLength]
+  rw [d0, d1, d2, e0, e1, e2]
+  refine ⟨?_, ?_, ?_⟩ <;> ring
+
+/-- Inside the tent `|t₀| + |t₁| + |t₂| ≤ |t₃|`, one of the three unit lists of space has squared length at most
+`4/3`: the one at the smallest of `|t₀|`, `|t₁|` and `|t₂|`. -/
+private theorem tent_bound (t : Fin 4 → ℤ) (h : |t 0| + |t 1| + |t 2| ≤ |t 3|) :
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+  have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+  have a0 := abs_nonneg (t 0)
+  have a1 := abs_nonneg (t 1)
+  have a2 := abs_nonneg (t 2)
+  have s0 := abs_mul_abs_self (t 0)
+  have s1 := abs_mul_abs_self (t 1)
+  have s2 := abs_mul_abs_self (t 2)
+  have s3 := abs_mul_abs_self (t 3)
+  obtain ⟨u0, u1, u2⟩ := unit_lengths t
+  have c0 : |t 0| ≤ |t 1| → |t 0| ≤ |t 2| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := tent_scalar (|t 1|) (|t 2|) (|t 0|) (|t 3|) a0 h1 h2 (by linarith)
+    refine ⟨cellFaces 0, ne_zero_of_entry (cellFaces 0) 0 (by decide +kernel), ?_⟩
+    rw [u0, hN]
+    linarith
+  have c1 : |t 1| ≤ |t 0| → |t 1| ≤ |t 2| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := tent_scalar (|t 0|) (|t 2|) (|t 1|) (|t 3|) a1 h1 h2 (by linarith)
+    refine ⟨cellFaces 1, ne_zero_of_entry (cellFaces 1) 1 (by decide +kernel), ?_⟩
+    rw [u1, hN]
+    linarith
+  have c2 : |t 2| ≤ |t 0| → |t 2| ≤ |t 1| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := tent_scalar (|t 0|) (|t 1|) (|t 2|) (|t 3|) a2 h1 h2 (by linarith)
+    refine ⟨cellFaces 2, ne_zero_of_entry (cellFaces 2) 2 (by decide +kernel), ?_⟩
+    rw [u2, hN]
+    linarith
+  rcases le_total (|t 0|) (|t 1|) with h01 | h10
+  · rcases le_total (|t 0|) (|t 2|) with h02 | h20
+    · exact c0 h01 h02
+    · exact c2 h20 (le_trans h20 h01)
+  · rcases le_total (|t 1|) (|t 2|) with h12 | h21
+    · exact c1 h10 h12
+    · exact c2 (le_trans h21 h10) h21
+
+/-- Inside the tent `|t₀| + |t₁| + |t₂| ≤ |t₃|`, a direction of time with the property `StWidest` has
+`|t₀| = |t₁| = |t₂|` and `|t₃| = 3 |t₀|`. -/
+private theorem tent_unique (t : Fin 4 → ℤ) (ht : stForm t t < 0) (h : |t 0| + |t 1| + |t 2| ≤ |t 3|)
+    (hw : StWidest t) : ∃ c : ℤ, 0 < c ∧ |t 0| = c ∧ |t 1| = c ∧ |t 2| = c ∧ |t 3| = 3 * c := by
+  have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+  have a0 := abs_nonneg (t 0)
+  have a1 := abs_nonneg (t 1)
+  have a2 := abs_nonneg (t 2)
+  have s0 := abs_mul_abs_self (t 0)
+  have s1 := abs_mul_abs_self (t 1)
+  have s2 := abs_mul_abs_self (t 2)
+  have s3 := abs_mul_abs_self (t 3)
+  obtain ⟨u0, u1, u2⟩ := unit_lengths t
+  have w0 := hw (cellFaces 0) (ne_zero_of_entry (cellFaces 0) 0 (by decide +kernel))
+  have w1 := hw (cellFaces 1) (ne_zero_of_entry (cellFaces 1) 1 (by decide +kernel))
+  have w2 := hw (cellFaces 2) (ne_zero_of_entry (cellFaces 2) 2 (by decide +kernel))
+  rw [u0] at w0
+  rw [u1] at w1
+  rw [u2] at w2
+  rw [hN] at ht w0 w1 w2
+  have c0 : |t 0| ≤ |t 1| → |t 0| ≤ |t 2| →
+      ∃ c : ℤ, 0 < c ∧ |t 0| = c ∧ |t 1| = c ∧ |t 2| = c ∧ |t 3| = 3 * c := by
+    intro h1 h2
+    obtain ⟨hc, e1, e2, e3⟩ :=
+      tent_equal (|t 1|) (|t 2|) (|t 0|) (|t 3|) a0 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨|t 0|, hc, rfl, e1, e2, e3⟩
+  have c1 : |t 1| ≤ |t 0| → |t 1| ≤ |t 2| →
+      ∃ c : ℤ, 0 < c ∧ |t 0| = c ∧ |t 1| = c ∧ |t 2| = c ∧ |t 3| = 3 * c := by
+    intro h1 h2
+    obtain ⟨hc, e0, e2, e3⟩ :=
+      tent_equal (|t 0|) (|t 2|) (|t 1|) (|t 3|) a1 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨|t 1|, hc, e0, rfl, e2, e3⟩
+  have c2 : |t 2| ≤ |t 0| → |t 2| ≤ |t 1| →
+      ∃ c : ℤ, 0 < c ∧ |t 0| = c ∧ |t 1| = c ∧ |t 2| = c ∧ |t 3| = 3 * c := by
+    intro h1 h2
+    obtain ⟨hc, e0, e1, e3⟩ :=
+      tent_equal (|t 0|) (|t 1|) (|t 2|) (|t 3|) a2 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨|t 2|, hc, e0, e1, rfl, e3⟩
+  rcases le_total (|t 0|) (|t 1|) with h01 | h10
+  · rcases le_total (|t 0|) (|t 2|) with h02 | h20
+    · exact c0 h01 h02
+    · exact c2 h20 (le_trans h20 h01)
+  · rcases le_total (|t 1|) (|t 2|) with h12 | h21
+    · exact c1 h10 h12
+    · exact c2 (le_trans h21 h10) h21
+
+/-- Outside the tent, `|t₃| < |t₀| + |t₁| + |t₂|`, the mirror in the list of the signs of the entries of a direction
+of time `t` makes `t₃²` smaller. -/
+private theorem tent_step (t : Fin 4 → ℤ) (ht : stForm t t < 0) (h : |t 3| < |t 0| + |t 1| + |t 2|) :
+    ∃ v : Fin 4 → ℤ, stForm v v = 2 ∧ stMirror v t 3 * stMirror v t 3 < t 3 * t 3 := by
+  have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+  rw [hN] at ht
+  choose v hv hu using fun i : Fin 4 => abs_as_sign (t i)
+  have a0 := abs_nonneg (t 0)
+  have a1 := abs_nonneg (t 1)
+  have a2 := abs_nonneg (t 2)
+  have a3 := abs_nonneg (t 3)
+  have s0 := abs_mul_abs_self (t 0)
+  have s1 := abs_mul_abs_self (t 1)
+  have s2 := abs_mul_abs_self (t 2)
+  have s3 := abs_mul_abs_self (t 3)
+  have l0 : |t 0| < |t 3| := lt_of_sq_sum_lt (y := |t 1|) (z := |t 2|) a0 a3 (by linarith)
+  have l1 : |t 1| < |t 3| := lt_of_sq_sum_lt (y := |t 0|) (z := |t 2|) a1 a3 (by linarith)
+  have l2 : |t 2| < |t 3| := lt_of_sq_sum_lt (y := |t 0|) (z := |t 1|) a2 a3 (by linarith)
+  have hvv : stForm v v = 2 := by
+    have e : stForm v v = v 0 * v 0 + v 1 * v 1 + v 2 * v 2 - v 3 * v 3 := rfl
+    rw [e]
+    linarith [hv 0, hv 1, hv 2, hv 3]
+  have hm : stForm t v = |t 0| + |t 1| + |t 2| - |t 3| := by
+    have e : stForm t v = t 0 * v 0 + t 1 * v 1 + t 2 * v 2 - t 3 * v 3 := rfl
+    rw [e]
+    linear_combination -hu 0 - hu 1 - hu 2 + hu 3
+  have h3 : stMirror v t 3 = t 3 - stForm t v * v 3 := rfl
+  have e : stMirror v t 3 * stMirror v t 3 = t 3 * t 3 - stForm t v * (2 * |t 3| - stForm t v) := by
+    rw [h3]
+    linear_combination (2 * stForm t v) * hu 3 + (stForm t v * stForm t v) * hv 3
+  have hpos : 0 < stForm t v * (2 * |t 3| - stForm t v) := mul_pos (by linarith) (by linarith)
+  refine ⟨v, hvv, ?_⟩
+  rw [e]
+  linarith
+
+/-- The descent behind `spacetime_spacing_bound`, on a bound `n` for `t₃²`. -/
+private theorem spacing_descent : ∀ (n : ℕ) (t : Fin 4 → ℤ), t 3 * t 3 ≤ (n : ℤ) → stForm t t < 0 →
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro t hn ht
+    exfalso
+    have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+    have q0 := mul_self_nonneg (t 0)
+    have q1 := mul_self_nonneg (t 1)
+    have q2 := mul_self_nonneg (t 2)
+    omega
+  | succ n ih =>
+    intro t hn ht
+    by_cases h : |t 0| + |t 1| + |t 2| ≤ |t 3|
+    · exact tent_bound t h
+    · obtain ⟨v, hv, hlt⟩ := tent_step t ht (not_le.mp h)
+      have ht' : stForm (stMirror v t) (stMirror v t) < 0 := by
+        rw [stMirror_form v t t hv]
+        exact ht
+      obtain ⟨p, hp, hpl⟩ := ih (stMirror v t) (by omega) ht'
+      refine ⟨stMirror v p, stMirror_ne_zero v p hv hp, ?_⟩
+      have e1 := stLength_mirror v (stMirror v t) p hv
+      rw [stMirror_invol v t hv] at e1
+      rw [stMirror_form v t t hv] at hpl
+      rw [e1]
+      exact hpl
+
+/-- The descent behind `spacetime_spacing_unique`, on a bound `n` for `t₃²`. -/
+private theorem unique_descent : ∀ (n : ℕ) (t : Fin 4 → ℤ), t 3 * t 3 ≤ (n : ℤ) → stForm t t < 0 → StWidest t →
+    ∃ vs : List (Fin 4 → ℤ), (∀ v ∈ vs, stForm v v = 2) ∧
+      ∃ c : ℤ, 0 < c ∧ |stMirrors vs t 0| = c ∧ |stMirrors vs t 1| = c ∧ |stMirrors vs t 2| = c ∧
+        |stMirrors vs t 3| = 3 * c := by
+  intro n
+  induction n with
+  | zero =>
+    intro t hn ht _
+    exfalso
+    have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+    have q0 := mul_self_nonneg (t 0)
+    have q1 := mul_self_nonneg (t 1)
+    have q2 := mul_self_nonneg (t 2)
+    omega
+  | succ n ih =>
+    intro t hn ht hw
+    by_cases h : |t 0| + |t 1| + |t 2| ≤ |t 3|
+    · obtain ⟨c, hc, e0, e1, e2, e3⟩ := tent_unique t ht h hw
+      exact ⟨[], fun w hw' => absurd hw' List.not_mem_nil, c, hc, e0, e1, e2, e3⟩
+    · obtain ⟨v, hv, hlt⟩ := tent_step t ht (not_le.mp h)
+      have ht' : stForm (stMirror v t) (stMirror v t) < 0 := by
+        rw [stMirror_form v t t hv]
+        exact ht
+      obtain ⟨vs, hvs, c, hc, e0, e1, e2, e3⟩ :=
+        ih (stMirror v t) (by omega) ht' (widest_mirror v t hv hw)
+      refine ⟨v :: vs, ?_, c, hc, e0, e1, e2, e3⟩
+      intro w hw'
+      rcases List.mem_cons.1 hw' with h' | h'
+      · rw [h']
+        exact hv
+      · exact hvs w h'
+
+/-- **No whole-number direction of time spreads the grid wider than the corner.** Let `t` be a list of four whole
+numbers of negative value under `stForm`. Then some nonzero list `p` of whole numbers has squared length at most
+`4/3` for `t`: `3 stLength t p ≤ 4 (−t·t)`. With `spacetime_corner_widest`, the largest spacing of the grid over the
+whole-number directions of time is `4/3`, that of the corner `(1, 1, 1, 3)`. For all real directions of time this is
+a theorem of Bavard (Comment. Math. Helv. 82 (2007), Théorème 1), which is not formalised here. -/
+theorem spacetime_spacing_bound (t : Fin 4 → ℤ) (ht : stForm t t < 0) :
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ 3 * stLength t p ≤ 4 * (-(stForm t t)) := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = t 3 * t 3 :=
+    ⟨(t 3 * t 3).toNat, Int.toNat_of_nonneg (mul_self_nonneg (t 3))⟩
+  exact spacing_descent n t (le_of_eq hn.symm) ht
+
+/-- **Only the corner spreads the grid that wide.** Let `t` be a list of four whole numbers of negative value under
+`stForm` for which every nonzero list has squared length at least `4/3` (`StWidest`). Then there are finitely many
+lists of value `2` whose mirrors `stMirror`, applied one after another, take `t` to a list `(±c, ±c, ±c, ±3c)` with
+`c` a positive whole number: a positive multiple of the corner `(1, 1, 1, 3)`, up to the signs of its entries. By
+`spacetime_mirror_keeps` the mirrors keep the ruler and the lengths. A change of sign of one entry is a mirror too,
+in a list of value `1` or `−1` (by hand, not formalised). -/
+theorem spacetime_spacing_unique (t : Fin 4 → ℤ) (ht : stForm t t < 0) (hw : StWidest t) :
+    ∃ vs : List (Fin 4 → ℤ), (∀ v ∈ vs, stForm v v = 2) ∧
+      ∃ c : ℤ, 0 < c ∧ |stMirrors vs t 0| = c ∧ |stMirrors vs t 1| = c ∧ |stMirrors vs t 2| = c ∧
+        |stMirrors vs t 3| = 3 * c := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = t 3 * t 3 :=
+    ⟨(t 3 * t 3).toNat, Int.toNat_of_nonneg (mul_self_nonneg (t 3))⟩
+  exact unique_descent n t (le_of_eq hn.symm) ht hw
+
+end WidestSpacing
 
 end SMAnchor

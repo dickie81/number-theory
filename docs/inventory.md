@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3039 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3045 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1751 |
+| `lib/core` | 320 | 1757 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2098,6 +2098,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.split_gap_free_two_three`: Among the splits into two blocks of at least two places, only `2 + 3` has a ruler with no gaps ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.split_gap_free_one`: A block of one place always has a ruler with no gaps ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.split_gap_free_five`: For the split `3 + 2` the two senses of no gaps agree ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_mirror_keeps`: A mirror in a list of value `2` keeps the ruler and the lengths ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_spacing`: For the corner `(1, 1, 1, 3)` the grid has spacing `4/3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_shortest`: The shortest lists at the corner are the faces and the lists of value `0` of the cell ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_widest`: For the corner every nonzero list has squared length at least `4/3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_spacing_bound`: No whole-number direction of time spreads the grid wider than the corner ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_spacing_unique`: Only the corner spreads the grid that wide ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

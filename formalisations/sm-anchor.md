@@ -699,6 +699,32 @@ The module proves:
   gaps whatever the size of the second block (`SMAnchor.split_gap_free_one`), so the condition on the sizes cannot be
   dropped. The family of rulers is put in by hand, the statements are about two blocks only, and they were formalised
   after the answer was known.
+- **The corner `(1, 1, 1, 3)` is the direction of time that spreads the grid of spacetime points widest**
+  (`SMAnchor.spacetime_mirror_keeps`, `SMAnchor.spacetime_corner_spacing`, `SMAnchor.spacetime_corner_shortest`,
+  `SMAnchor.spacetime_corner_widest`, `SMAnchor.spacetime_spacing_bound`, `SMAnchor.spacetime_spacing_unique`): take the
+  grid of whole-number spacetime points of the item before the last, with the ruler `x·y = x₀y₀ + x₁y₁ + x₂y₂ − x₃y₃`. A
+  list `t` of negative value is a direction of time. An observer who moves along `t` measures a list `p` by the square
+  of its ordinary length, which is the value of the part of `p` at right angles to `t` minus the value of the part along
+  `t`: `p·p + 2(p·t)²/(−t·t)` (textbook). It is positive for every nonzero list (by hand). The spacing of the grid for
+  `t` is the smallest squared length of a nonzero whole-number list; it does not change when `t` is multiplied by a
+  number, and it depends on `t`. The Lean statements avoid the division: `SMAnchor.stLength t p` is `(p·p)(−t·t) +
+  2(t·p)²`, which is `−t·t` times the squared length. For the corner `(1, 1, 1, 3)`, the list of the charges `6Y`, of
+  value `−6`, every nonzero whole-number list has `stLength` at least `8`, so squared length at least `8/6 = 4/3`, and
+  `stLength` is `8` exactly for eighteen lists: `±(1, 0, 0, 0)`, `±(0, 1, 0, 0)`, `±(0, 0, 1, 0)`, `±(0, 1, 1, 1)`,
+  `±(1, 0, 1, 1)`, `±(1, 1, 0, 1)`, `±(1, 0, 0, 1)`, `±(0, 1, 0, 1)` and `±(0, 0, 1, 1)`
+  (`SMAnchor.spacetime_corner_spacing`). These are the six lists of value `1` and the three of value `0` around the
+  corner, and their negatives (`SMAnchor.spacetime_corner_shortest`). So the spacing for the corner is `4/3`;
+  `SMAnchor.spacetime_corner_widest` states the bound in the form used below. For every whole-number direction of time
+  some nonzero whole-number list has squared length at most `4/3` (`SMAnchor.spacetime_spacing_bound`), so no
+  whole-number direction of time has a larger spacing. The mirror in a list `v` of value `2`, the map `x ↦ x − (x·v)v`,
+  keeps the ruler, undoes itself, and keeps `stLength` when the direction of time and the list are both moved
+  (`SMAnchor.spacetime_mirror_keeps`). A whole-number direction of time with spacing `4/3` is taken by finitely many
+  such mirrors, one after another, to a list `(±c, ±c, ±c, ±3c)` with `c` a positive whole number: a positive multiple
+  of the corner, up to the signs of its entries (`SMAnchor.spacetime_spacing_unique`). For all real directions of time
+  the result is published: the largest spacing is `4/3`, and it is reached at one point up to the symmetries of the
+  grid, the corner `(1, 1, 1, 3)` (Bavard 2007). The Lean statements cover the directions of time with whole-number
+  entries, their proof follows his in elementary form, and they were formalised after the answer was known. Eighteen
+  counts lists of charges, not families.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1257,6 +1283,26 @@ an arithmetic home and show where that home stops.
   the comparison is new. Nothing here says why a physical theory should ask for a ruler with no gaps or for a group that
   is its own dual. The statement gives no number of families and no mass, it makes no prediction that can be checked,
   and it was written after the answer was known.
+- **Among the directions of time with whole-number entries, the corner of the charges `6Y` spreads the grid widest, and
+  nothing here says why a theory should ask for that.** `SMAnchor.spacetime_corner_widest`,
+  `SMAnchor.spacetime_spacing_bound` and `SMAnchor.spacetime_spacing_unique` are statements about the table of
+  whole-number spacetime points of the item before the last: for the direction of time `(1, 1, 1, 3)` no nonzero
+  whole-number list has squared length below `4/3`; no whole-number direction of time does better; and one that does as
+  well is the corner again, up to mirrors that keep the ruler, a positive factor and the signs of the entries. The
+  mathematics is published and is not new here. For the whole-number points of a spacetime with one direction of time,
+  Bavard (2007) studies the positive forms that the directions of time give the grid, finds the largest spacing in up to
+  twelve dimensions, `4/3` in four, and shows that it is reached at one point up to the symmetries of the grid, which in
+  four dimensions is the point `(1, 1, 1, 3)`; the lattice there is the one he calls `Λ₄` (Bavard 2014). The Lean
+  statements formalise his argument for four dimensions and directions of time with whole-number entries. What is added
+  by hand is only the identification: his point is the list of the charges `6Y` in the coordinates of
+  `SMAnchor.spacetime_frame`, the corner of the item before the last, and the eighteen shortest lists are, in the
+  reading of `SMAnchor.spacetime_cell_family`, the lists of the quark doublet and of the anti-down quark and their
+  negatives. Neither paper mentions the Standard Model. The limits. A grid of charges and a grid of spacetime points are
+  different spaces, and the results give the direction of time of a grid of charges no physical meaning. The squared
+  lengths are not shown to be strengths of forces or masses, and the results say nothing about either. Eighteen counts
+  lists of charges, not families. Nothing here says why a physical theory should ask for the widest spacing; the
+  statement gives no number of families and no mass, it makes no prediction that can be checked, and it was written
+  after the answer was known.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1564,6 +1610,22 @@ itself. What is proved is relative, as listed.
   their introduction that the dual group of the Standard Model's group is locally isomorphic to it, quoting M. Daniel,
   G. Lazarides and Q. Shafi, Nucl. Phys. B 170 (1980), 156. Neither paper compares the groups `S(U(m) × U(n))` with one
   another.
+- The widest spacing: C. Bavard, *Invariant d'Hermite isotrope et densité des réseaux orthogonaux lorentziens*, Comment.
+  Math. Helv. 82 (2007), 39–60. A direction of time gives the whole-number points of a spacetime with `n` directions of
+  space and one of time a positive form, the squared length used here, and so makes them a lattice; the smallest squared
+  length of a nonzero whole-number list is its Hermite invariant, and `μ_{n,1}` is the largest value over the directions
+  of time. His Table 1 gives `μ_{3,1} = 4/3`. His Théorème 1 says that for `n` from `1` to `11` the largest value is
+  reached at one point up to the whole-number symmetries of the ruler that do not exchange future and past. Its proof
+  takes the region that the mirrors cut out, for `n = 3` the region `0 ≤ X₃ ≤ X₂ ≤ X₁`, `X₁ + X₂ + X₃ ≤ X₄`, bounds
+  there the single length of the unit list at the smallest coordinate, which grows with the distance to the face `X₃ =
+  0`, and finds for `n` from `3` to `7` the largest value at the opposite corner `(1, …, 1, 3)`, and only there.
+  `SMAnchor.spacetime_spacing_bound` and `SMAnchor.spacetime_spacing_unique` are this argument for `n = 3` and
+  directions of time with whole-number entries, with the mirrors applied one at a time in a descent and with no
+  hyperbolic geometry. C. Bavard, *Isodualité des réseaux euclidiens en petite dimension*, arXiv 1411.2142 (2014), §4.7
+  and Table 9, prints the table of overlaps of a lattice `Λ₄` with smallest squared length `4/3` and says that it gives
+  the largest value among the lattices of this kind, quoting the 2007 paper. With the squared lengths of the corner, the
+  lists `(0, 0, 0, −1)`, `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and `(0, 0, 1, 0)` have exactly that table of overlaps (by
+  hand). Neither paper mentions the Standard Model or the charges of a family.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1757,6 +1819,20 @@ No paper here uses these results; they are formalised for their own sake.
   which treats the places of each block alike and gives the steps inside the blocks the value `2` is one of the family
   on the grid, the variant with steps of value `−2`, the splits into three blocks and the reading through the dual group
   are by hand and not formalised.
+- **The spacing through cleared lengths and whole-number directions.** A direction of time is a list `t` of four whole
+  numbers with `stForm t t < 0`; real directions of time, and the hyperbolic space of all directions, are not formed.
+  `SMAnchor.stLength t p` is `(p·p)(−t·t) + 2(t·p)²`, the squared length multiplied by `−t·t`, so
+  `SMAnchor.spacetime_corner_spacing` says `8 ≤ stLength` where the spacing `4/3` is meant, `SMAnchor.StWidest t` says
+  `4(−t·t) ≤ 3 stLength t p` for every nonzero whole-number list `p`, and `SMAnchor.spacetime_spacing_bound` gives a
+  nonzero list with `3 stLength t p ≤ 4(−t·t)`. The spacing itself, a smallest value, is not defined, and that the
+  squared length is positive is not stated. `SMAnchor.stMirror v` is the map `x ↦ x − (x·v)v`, which is the mirror in
+  `v` when `v` has value `2`, and `SMAnchor.stMirrors` applies a finite list of such maps in turn.
+  `SMAnchor.spacetime_spacing_unique` concludes with the absolute values of the entries, `c, c, c, 3c`: the mirrors that
+  change the sign of one entry, in lists of value `1` and `−1`, are not applied, and that `(c, c, c, 3c)` has the
+  spacing of the corner is by scaling, by hand. The map `SMAnchor.stMirror v` takes whole-number lists to whole-number
+  lists by its formula; the group that the mirrors generate is not formed. `SMAnchor.spacetime_corner_shortest` checks
+  the eighteen lists as the lists `SMAnchor.cellFaces` and `SMAnchor.cellBase` and their negatives; the reading of these
+  lists as charges is that of `SMAnchor.spacetime_cell_family`, by hand.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -2059,6 +2135,19 @@ No paper here uses these results; they are formalised for their own sake.
   blocks of at least two places `mn ≥ 2m + 2n − 4`. So `f ≤ −2` gives `D ≤ 8 − 3(m + n) ≤ −4` and `f ≥ 0` gives `D ≥ m +
   n ≥ 4`; for `f = −1`, `D = m + n − mn ≤ 4 − m − n ≤ 0`, so `D = 1` is impossible and `D = −1` forces `m + n ≤ 5`,
   which leaves four cases, two of which hold.
+- **The widest spacing.** For the corner, `stLength` of the list `(a, b, c, d)` is `2w` with `w = 3(a² + b² + c² − d²) +
+  (a + b + c − 3d)²`. Four ways of writing `w` as a sum of squares, such as `w = (3/2)(2d − a − b − c)² + (1/10)(5b − a
+  − c)² + (3/20)(4c − a)² + (9/4)a²`, show that `w ≤ 4` forces every entry between `−1` and `1`, and the `81` lists that
+  remain are checked by the kernel: `w ≤ 3` only for the list of zeros, and `w = 4` for the eighteen. For the bound, let
+  `t` be a direction of time. If `|t₃| < |t₀| + |t₁| + |t₂|`, let `v` be the list of the signs of the entries of `t`; it
+  has value `2`, its overlap with `t` is `m = |t₀| + |t₁| + |t₂| − |t₃| > 0`, and the mirror in `v` changes `t₃²` by
+  `−m(2|t₃| − m)`, which is negative because each of `|t₀|`, `|t₁|`, `|t₂|` is below `|t₃|`. So `t₃²` goes down, the
+  value of `t` is kept, and after finitely many mirrors `|t₀| + |t₁| + |t₂| ≤ |t₃|`. There, let `c` be the smallest of
+  `|t₀|`, `|t₁|`, `|t₂|`, let `a` and `b` be the other two, and write `M = −t·t`. The unit list at the place of `c` has
+  `stLength` equal to `M + 2c²`, and `M − 6c² = (|t₃| − a − b − c)(|t₃| + a + b + c) + 2(a − c)(b − c) + 4c(a − c) +
+  4c(b − c) ≥ 0`, so `3(M + 2c²) ≤ 4M`: its squared length is at most `4/3`. The mirrors keep `stLength`, so the list is
+  carried back to the direction of time one started from. If no list is shorter than `4/3`, the four products vanish,
+  and since `c > 0` this gives `a = b = c` and `|t₃| = 3c`.
 
 ## What is not here
 
@@ -2085,4 +2174,7 @@ keep the direction of time, the finite groups of those symmetries, the determina
 `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of `SMAnchor.spacetime_cell`, and any physical
 meaning of a grid of charges that has the geometry of a grid of spacetime points; rulers on the grids of the splits
 other than those of `SMAnchor.splitRuler`, the determinants of their tables, splits into three or more blocks, and the
-dual group of a group; the gauge couplings, masses and mixing angles, on which these results say nothing.
+dual group of a group; in the statements on the widest spacing, directions of time that are not whole-number lists up to
+a factor, the positivity of the squared lengths, the mirrors that change the sign of one entry, and that the grid with
+the squared lengths of the corner is Bavard's lattice `Λ₄`; the gauge couplings, masses and mixing angles, on which
+these results say nothing.
