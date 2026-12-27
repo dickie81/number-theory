@@ -398,6 +398,21 @@ singles the group out, and the facts that limit the answer.
   of charges and a grid of spacetime points are different spaces. The five coordinates are put in by hand, the result
   is one family and not three, three and six count colours, corners and faces and not families, and the statements
   were written after the answer was known.
+* **The ruler with no gaps exists only for `2 + 3`** (`split_ruler_symm`, `split_ruler_inside`, `split_ruler_five`,
+  `split_gap_free_iff`, `split_gap_free_arith`, `split_gap_free_two_three`, `split_gap_free_one`,
+  `split_gap_free_five`): ask the question of the last item for every split into two blocks. On `m + n` places, `m`
+  in a first block and `n` in a second, the grid is the set of lists of whole numbers that add up to `0`, and the
+  ruler `splitRuler f` gives two lists the plain overlap plus `f` times the product of the sums of their first
+  blocks; for `3 + 2` it is `fiveRuler f`. It has no gaps when every list `c` of whole numbers is matched by a list
+  `x` of the grid, the overlap of `x` with each list `y` of the grid being `∑ cᵢ yᵢ`. With at least one place in each
+  block that holds exactly when `m + n + f m n` is `1` or `−1`, and with at least two places in each block that
+  happens only for the sizes `2` and `3`, in either order, and `f = −1`: the ruler of the last item. With a first
+  block of one place `f = −1` always works, so the condition on the sizes is needed. Not formalised: that a ruler
+  treating the places of each block alike and giving the steps inside the blocks the value `2` is of this family on
+  the grid (shown on the steps for `3 + 2` in the last item, otherwise by hand); with the steps of one block given
+  the value `−2` there are rulers with no gaps whenever the sizes differ by one, and with three blocks there are
+  more (by hand). Nothing here says why a physical theory should ask for a ruler with no gaps, and the statements
+  were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -16082,5 +16097,263 @@ theorem spacetime_cell_two_orientations (sF sM sB sT sC : ℤ) :
         (spacetime_cell_balanced sF sM sB sT sC).1.2 ⟨by omega, by omega, by omega, by omega⟩⟩
 
 end SpacetimeGrid
+
+/-! ### The ruler with no gaps exists only for the split `2 + 3`
+
+The last section found, on the grid of five places split as `3 + 2`, one ruler with no gaps among the rulers
+`fiveRuler f`. This section asks the same question for every split into two blocks. Take `m + n` places, `m` in a
+first block and `n` in a second. A list gives a whole number to each place, and the grid is the set of lists whose
+entries add up to `0`. The ruler `splitRuler f` gives two lists the plain overlap `∑ xᵢ yᵢ` plus `f` times the product
+of the sums of their first blocks. It has no gaps on the grid, `SplitGapFree`, when every list `c` of whole numbers is
+matched by a list `x` of the grid: the overlap of `x` with each list `y` of the grid is `∑ cᵢ yᵢ`.
+
+* `split_ruler_symm`, `split_ruler_inside`, `split_ruler_five`: the overlap is the same in either order. It is the
+  plain overlap whenever the first block of the second list adds up to `0`; a step inside a block, with one entry `1`
+  and one entry `−1` in the same block and `0` elsewhere, is such a list. For the split `3 + 2` the ruler is
+  `fiveRuler f`.
+* `split_gap_free_iff`: when both blocks have at least one place, `splitRuler f` has no gaps exactly when
+  `m + n + f m n` is `1` or `−1`.
+* `split_gap_free_arith`, `split_gap_free_two_three`: when both blocks have at least two places, that happens only
+  for the sizes `2` and `3`, in either order, and `f = −1`. So among these rulers on these grids exactly one has no
+  gaps, up to the order of the blocks.
+* `split_gap_free_one`, `split_gap_free_five`: with a first block of one place the ruler with `f = −1` has no gaps
+  whatever the size of the second block, so the condition on the sizes is needed. For the split `3 + 2`, no gaps in
+  the sense of this section and in the sense of `spacetime_ruler_gap_free` hold for the same `f`.
+
+What is not formalised. The family `splitRuler f` is put in. A ruler that treats the places of each block alike and
+gives every step inside a block the value `2` agrees with one of the family on the grid: `spacetime_ruler_forced`
+shows this on the steps for the split `3 + 2`, and for the other splits it is by hand. If the steps of one block are
+given the value `−2` in place of `2`, the same calculation gives, for blocks of at least two places, no gaps exactly
+when `f = 0` and the sizes differ by one (by hand), so the result needs the steps of both blocks to have the same
+sign. With three blocks there are more rulers with no gaps, for instance for the sizes `k`, `2` and `3` with any `k`
+(by hand).
+
+Nothing here says why a physical theory should ask for a ruler with no gaps, and the statements were written after
+the answer was known. -/
+
+section SplitRuler
+
+/-- The ruler `splitRuler f` on lists of whole numbers on `m + n` places, `m` in a first block and `n` in a second. A
+list is given by its two blocks `a` and `b`. The overlap of the lists `(a, b)` and `(a', b')` is the plain overlap
+`∑ aᵢ a'ᵢ + ∑ bⱼ b'ⱼ` plus `f` times the product of the sums of the two first blocks. -/
+def splitRuler {m n : ℕ} (f : ℤ) (a : Fin m → ℤ) (b : Fin n → ℤ) (a' : Fin m → ℤ) (b' : Fin n → ℤ) : ℤ :=
+  (∑ i, a i * a' i) + (∑ j, b j * b' j) + f * ((∑ i, a i) * ∑ i, a' i)
+
+/-- The ruler `splitRuler f` has no gaps on the grid of the lists whose entries add up to `0`: for every list
+`(c, d)` of whole numbers there is a list `(a, b)` of the grid whose overlap with each list `(a', b')` of the grid is
+`∑ cᵢ a'ᵢ + ∑ dⱼ b'ⱼ`. -/
+def SplitGapFree (m n : ℕ) (f : ℤ) : Prop :=
+  ∀ (c : Fin m → ℤ) (d : Fin n → ℤ), ∃ (a : Fin m → ℤ) (b : Fin n → ℤ),
+    (∑ i, a i) + ∑ j, b j = 0 ∧
+      ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+        splitRuler f a b a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j
+
+/-- The first three of five places: the first block of the split `3 + 2`. -/
+def fiveFirst : Fin 3 → Fin 5 := ![0, 1, 2]
+
+/-- The last two of five places: the second block of the split `3 + 2`. -/
+def fiveLast : Fin 2 → Fin 5 := ![3, 4]
+
+/-- **The overlap is the same in either order.** For every `f` the ruler `splitRuler f` gives two lists the same
+overlap in either order. -/
+theorem split_ruler_symm {m n : ℕ} (f : ℤ) (a a' : Fin m → ℤ) (b b' : Fin n → ℤ) :
+    splitRuler f a b a' b' = splitRuler f a' b' a b := by
+  have e1 : ∑ i, a i * a' i = ∑ i, a' i * a i := Finset.sum_congr rfl fun i _ => mul_comm _ _
+  have e2 : ∑ j, b j * b' j = ∑ j, b' j * b j := Finset.sum_congr rfl fun j _ => mul_comm _ _
+  unfold splitRuler
+  linear_combination e1 + e2
+
+/-- **Inside the blocks every ruler of the family is the plain one.** If the first block of the second list adds up
+to `0`, the overlap under `splitRuler f` is the plain overlap `∑ aᵢ a'ᵢ + ∑ bⱼ b'ⱼ`, whatever `f`. A step inside a
+block is such a second list: it has one entry `1` and one entry `−1` in the same block and `0` elsewhere. -/
+theorem split_ruler_inside {m n : ℕ} (f : ℤ) (a a' : Fin m → ℤ) (b b' : Fin n → ℤ) (h : ∑ i, a' i = 0) :
+    splitRuler f a b a' b' = (∑ i, a i * a' i) + ∑ j, b j * b' j := by
+  unfold splitRuler
+  linear_combination f * (∑ i, a i) * h
+
+/-- **For the split `3 + 2` the ruler is the one of the last section.** For two lists `x`, `y` of five whole numbers,
+`splitRuler f` on their first three entries and their last two is `fiveRuler f x y`. -/
+theorem split_ruler_five (f : ℤ) (x y : Fin 5 → ℤ) :
+    splitRuler f (fun i => x (fiveFirst i)) (fun j => x (fiveLast j)) (fun i => y (fiveFirst i))
+      (fun j => y (fiveLast j)) = fiveRuler f x y := by
+  have hs : fiveFirst 0 = 0 ∧ fiveFirst 1 = 1 ∧ fiveFirst 2 = 2 ∧ fiveLast 0 = 3 ∧ fiveLast 1 = 4 := by
+    decide +kernel
+  obtain ⟨s0, s1, s2, s3, s4⟩ := hs
+  simp only [splitRuler, fiveRuler, Fin.sum_univ_five, Fin.sum_univ_three, Fin.sum_univ_two]
+  rw [s0, s1, s2, s3, s4]
+  ring
+
+/-- If `a i = c i + s` at each of `k` places, then `∑ a = ∑ c + k s`. -/
+private theorem sum_shifted {k : ℕ} (c a : Fin k → ℤ) (s : ℤ) (ha : ∀ i, a i = c i + s) :
+    ∑ i, a i = (∑ i, c i) + k * s := by
+  have h1 : ∑ i, a i = ∑ i, (c i + s) := Finset.sum_congr rfl fun i _ => ha i
+  rw [h1, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+/-- If `a i = c i + s` at each place, then the plain overlap of `a` with a list `x` is that of `c` with `x` plus `s`
+times the sum of `x`. -/
+private theorem sum_shifted_mul {k : ℕ} (c a x : Fin k → ℤ) (s : ℤ) (ha : ∀ i, a i = c i + s) :
+    ∑ i, a i * x i = (∑ i, c i * x i) + s * ∑ i, x i := by
+  have e1 : ∑ i, s * x i = s * ∑ i, x i := (Finset.mul_sum _ _ _).symm
+  have e2 : ∑ i, a i * x i = ∑ i, (c i * x i + s * x i) :=
+    Finset.sum_congr rfl fun i _ => by rw [ha i, add_mul]
+  rw [e2, Finset.sum_add_distrib, e1]
+
+/-- A list with the whole number `r` at one of `k` places and `0` at the others: its entries add up to `r`, and its
+plain overlap with a list `x` is the entry of `x` at that place times `r`. -/
+private theorem unit_list {k : ℕ} (i : Fin k) (r : ℤ) :
+    ∃ u : Fin k → ℤ, (∑ l, u l) = r ∧ ∀ x : Fin k → ℤ, (∑ l, x l * u l) = x i * r := by
+  obtain ⟨u, hu⟩ : ∃ u : Fin k → ℤ, ∀ l, u l = if l = i then r else 0 := ⟨_, fun _ => rfl⟩
+  refine ⟨u, ?_, fun x => ?_⟩
+  · have h1 : ∑ l, u l = ∑ l, if l = i then r else 0 := Finset.sum_congr rfl fun l _ => hu l
+    rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ i)]
+  · have h1 : ∑ l, x l * u l = ∑ l, if l = i then x l * r else 0 := Finset.sum_congr rfl fun l _ => by
+      rw [hu l]
+      by_cases h : l = i
+      · rw [ite_eq_left h, ite_eq_left h]
+      · rw [ite_eq_right h, ite_eq_right h, mul_zero]
+    rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ i)]
+
+/-- **No gaps exactly when `m + n + f m n` is `1` or `−1`.** Let both blocks have at least one place. The ruler
+`splitRuler f` has no gaps on the grid of the lists of `m + n` whole numbers that add up to `0` exactly when
+`m + n + f m n` is `1` or `−1`. In the proof, with `D = m + n + f m n`, a list `(c, d)` is matched by the list with
+entries `cᵢ + T − f S` and `dⱼ + T`, where `S = D (n ∑c − m ∑d)` and `T = −D (∑c + (1 + m f) ∑d)`; and a match for
+the list with `1` at one place of the first block and `0` elsewhere gives a whole number `β` with `−β D = 1`. -/
+theorem split_gap_free_iff {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (f : ℤ) :
+    SplitGapFree m n f ↔ ((m : ℤ) + n + f * m * n = 1 ∨ (m : ℤ) + n + f * m * n = -1) := by
+  constructor
+  · intro hG
+    obtain ⟨i₀⟩ : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    obtain ⟨j₀⟩ : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+    obtain ⟨c, hc1, -⟩ := unit_list i₀ 1
+    obtain ⟨d, hd⟩ : ∃ d : Fin n → ℤ, ∀ j, d j = 0 := ⟨_, fun _ => rfl⟩
+    have hd0 : ∀ y : Fin n → ℤ, ∑ j, d j * y j = 0 := fun y =>
+      Finset.sum_eq_zero fun j _ => by rw [hd j, zero_mul]
+    obtain ⟨a, b, h0, hov⟩ := hG c d
+    obtain ⟨w, hw1, hwx⟩ := unit_list j₀ (-1)
+    have key1 : ∀ i, a i = c i + (b j₀ - f * ∑ k, a k) := by
+      intro i
+      obtain ⟨u, hu1, hux⟩ := unit_list i 1
+      have h := hov u w (by linear_combination hu1 + hw1)
+      unfold splitRuler at h
+      rw [hux a, hwx b, hu1, hux c, hd0 w] at h
+      linear_combination h
+    have key2 : ∀ j, b j = b j₀ := by
+      intro j
+      obtain ⟨u, hu1, hux⟩ := unit_list i₀ 1
+      obtain ⟨w', hw1', hwx'⟩ := unit_list j (-1)
+      have h := hov u w' (by linear_combination hu1 + hw1')
+      unfold splitRuler at h
+      rw [hux a, hwx' b, hu1, hux c, hd0 w'] at h
+      linear_combination key1 i₀ - h
+    have hA := sum_shifted c a (b j₀ - f * ∑ k, a k) key1
+    have hB : ∑ j, b j = n * b j₀ := by
+      have h1 : ∑ j, b j = ∑ _j : Fin n, b j₀ := Finset.sum_congr rfl fun j _ => key2 j
+      rw [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    obtain ⟨D, hD⟩ : ∃ D : ℤ, D = (m : ℤ) + n + f * m * n := ⟨_, rfl⟩
+    rw [← hD]
+    have hkey : -(b j₀) * D = 1 := by
+      linear_combination hA + hc1 - (1 + (m : ℤ) * f) * h0 + (1 + (m : ℤ) * f) * hB - b j₀ * hD
+    have hne : D ≠ 0 := fun hz => by
+      rw [hz, mul_zero] at hkey
+      omega
+    have h1 := Int.le_of_dvd one_pos (Dvd.intro_left (-(b j₀)) hkey)
+    have h2 := Int.le_of_dvd one_pos (Dvd.intro_left (b j₀) (show b j₀ * -D = 1 by linear_combination hkey))
+    omega
+  · intro hD c d
+    have hsq : ((m : ℤ) + n + f * m * n) * ((m : ℤ) + n + f * m * n) = 1 := by
+      rcases hD with h | h
+      · linear_combination ((m : ℤ) + n + f * m * n + 1) * h
+      · linear_combination ((m : ℤ) + n + f * m * n - 1) * h
+    obtain ⟨S, hS⟩ : ∃ S : ℤ, S = ((m : ℤ) + n + f * m * n) * (n * ∑ i, c i - m * ∑ j, d j) := ⟨_, rfl⟩
+    obtain ⟨T, hT⟩ : ∃ T : ℤ,
+        T = -(((m : ℤ) + n + f * m * n) * ((∑ i, c i) + (1 + m * f) * ∑ j, d j)) := ⟨_, rfl⟩
+    obtain ⟨a, ha⟩ : ∃ a : Fin m → ℤ, ∀ i, a i = c i + (T - f * S) := ⟨_, fun _ => rfl⟩
+    obtain ⟨b, hb⟩ : ∃ b : Fin n → ℤ, ∀ j, b j = d j + T := ⟨_, fun _ => rfl⟩
+    have hA : ∑ i, a i = S := by
+      rw [sum_shifted c a (T - f * S) ha]
+      linear_combination (m : ℤ) * hT - (1 + (m : ℤ) * f) * hS - (∑ i, c i) * hsq
+    have hB : (∑ i, a i) + ∑ j, b j = 0 := by
+      rw [sum_shifted c a (T - f * S) ha, sum_shifted d b T hb]
+      linear_combination ((m : ℤ) + n) * hT - (m : ℤ) * f * hS - ((∑ i, c i) + ∑ j, d j) * hsq
+    refine ⟨a, b, hB, fun a' b' h' => ?_⟩
+    unfold splitRuler
+    rw [sum_shifted_mul c a a' (T - f * S) ha, sum_shifted_mul d b b' T hb, hA]
+    linear_combination T * h'
+
+/-- **With both blocks of at least two places, `m + n + f m n = ±1` only for `2 + 3` and `f = −1`.** For whole
+numbers `m, n ≥ 2` and a whole number `f`, the number `m + n + f m n` is `1` or `−1` exactly when the sizes are `2`
+and `3`, in either order, and `f = −1`. -/
+theorem split_gap_free_arith {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) (f : ℤ) :
+    ((m : ℤ) + n + f * m * n = 1 ∨ (m : ℤ) + n + f * m * n = -1) ↔
+      ((m = 2 ∧ n = 3) ∨ (m = 3 ∧ n = 2)) ∧ f = -1 := by
+  constructor
+  · intro h
+    have hM : (2 : ℤ) ≤ m := by exact_mod_cast hm
+    have hN : (2 : ℤ) ≤ n := by exact_mod_cast hn
+    have hP : 0 ≤ (m : ℤ) * n := mul_nonneg (by linarith) (by linarith)
+    have hQ : 0 ≤ (m : ℤ) * n - 2 * m - 2 * n + 4 :=
+      (mul_nonneg (by linarith : (0 : ℤ) ≤ (m : ℤ) - 2) (by linarith : (0 : ℤ) ≤ (n : ℤ) - 2)).trans_eq (by ring)
+    rcases lt_trichotomy f (-1) with hf | rfl | hf
+    · exfalso
+      have h2 : 0 ≤ -2 * ((m : ℤ) * n) - f * m * n :=
+        (mul_nonneg (by omega : (0 : ℤ) ≤ -2 - f) hP).trans_eq (by ring)
+      rcases h with h | h
+      · linarith
+      · linarith
+    · rcases h with h | h
+      · exfalso
+        have h' : (m : ℤ) * n = m + n - 1 := by linear_combination -h
+        linarith
+      · have h' : (m : ℤ) * n = m + n + 1 := by linear_combination -h
+        have hs : (m : ℤ) + n ≤ 5 := by linarith
+        have hm' : m = 2 ∨ m = 3 := by omega
+        have hn' : n = 2 ∨ n = 3 := by omega
+        rcases hm' with rfl | rfl <;> rcases hn' with rfl | rfl
+        · norm_num at h
+        · exact ⟨Or.inl ⟨rfl, rfl⟩, rfl⟩
+        · exact ⟨Or.inr ⟨rfl, rfl⟩, rfl⟩
+        · norm_num at h
+    · exfalso
+      have h2 : 0 ≤ f * (m : ℤ) * n := mul_nonneg (mul_nonneg (by omega) (by linarith)) (by linarith)
+      rcases h with h | h
+      · linarith
+      · linarith
+  · rintro ⟨⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, rfl⟩
+    · right
+      norm_num
+    · right
+      norm_num
+
+/-- **Among the splits into two blocks of at least two places, only `2 + 3` has a ruler with no gaps.** Let
+`m, n ≥ 2`. The ruler `splitRuler f` has no gaps on the grid of the lists of `m + n` whole numbers that add up to `0`
+exactly when the sizes are `2` and `3`, in either order, and `f = −1`. By `split_ruler_five`, for `3 + 2` this is the
+ruler `fiveRuler (−1)` of `spacetime_frame_ruler`. -/
+theorem split_gap_free_two_three {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) (f : ℤ) :
+    SplitGapFree m n f ↔ ((m = 2 ∧ n = 3) ∨ (m = 3 ∧ n = 2)) ∧ f = -1 :=
+  (split_gap_free_iff (by omega) (by omega) f).trans (split_gap_free_arith hm hn f)
+
+/-- **A block of one place always has a ruler with no gaps.** If the first block has one place and the second at
+least one, the ruler `splitRuler (−1)` has no gaps. So the condition in `split_gap_free_two_three` that both blocks
+have at least two places cannot be dropped. -/
+theorem split_gap_free_one {n : ℕ} (hn : 0 < n) : SplitGapFree 1 n (-1) :=
+  (split_gap_free_iff (m := 1) Nat.one_pos hn (-1)).mpr (Or.inl (by push_cast; ring))
+
+/-- **For the split `3 + 2` the two senses of no gaps agree.** The ruler `splitRuler f` has no gaps on the grid of
+the split `3 + 2`, in the sense of `SplitGapFree`, exactly when every list of four whole numbers is the list of
+overlaps under `fiveRuler f` of some whole-number combination of the four steps `fiveSteps` with the four steps, the
+sense of `spacetime_ruler_gap_free`. Both hold exactly for `f = −1`. -/
+theorem split_gap_free_five (f : ℤ) :
+    SplitGapFree 3 2 f ↔
+      (∀ r₀ r₁ r₂ r₃ : ℤ, ∃ m₀ m₁ m₂ m₃ : ℤ,
+        fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 0) = r₀ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 1) = r₁ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 2) = r₂ ∧
+          fiveRuler f (fiveComb m₀ m₁ m₂ m₃) (fiveSteps 3) = r₃) :=
+  ⟨fun h => (spacetime_ruler_gap_free f).mpr
+      ((split_gap_free_two_three (m := 3) (n := 2) (by norm_num) (by norm_num) f).mp h).2,
+    fun h => (split_gap_free_two_three (m := 3) (n := 2) (by norm_num) (by norm_num) f).mpr
+      ⟨Or.inr ⟨rfl, rfl⟩, (spacetime_ruler_gap_free f).mp h⟩⟩
+
+end SplitRuler
 
 end SMAnchor

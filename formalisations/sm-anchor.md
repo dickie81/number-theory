@@ -669,8 +669,36 @@ The module proves:
   lattice geometry is published: the whole-number points of this spacetime are the odd lattice `I₃,₁`, that four mirrors
   generate all its symmetries that keep the direction of time is a theorem of Wall (1964), quoted by Lee together with
   the finite groups of such symmetries, and the lists at right angles to the corner are the case `E₃ = A₁ × A₂` of a
-  series of Friedman and Morgan; none of the sources mentions the charges of a family. The five coordinates are put in
-  by hand, nothing in it comes from arithmetic, and it was formalised after the answer was known.
+  series of Friedman and Morgan, who attach to this lattice the group `E₃ ×_{Z/6} ℂ*`, whose compact form is the
+  Standard Model's group with its lock of six (by hand); none of these sources mentions the charges of a family. Papers
+  on magnetic monopoles do: written in the five coordinates of the grid, the five kinds of lists around the corner are,
+  up to sign, the charges of the stable magnetic monopoles of a theory with the group `SU(5)` broken to the Standard
+  Model's group, as printed by Liu and Vachaspati (by hand), and the match of those monopoles with one family is
+  Vachaspati's (1995). The five coordinates are put in by hand, nothing in it comes from arithmetic, and it was
+  formalised after the answer was known.
+- **The ruler with no gaps exists only for the split `2 + 3`** (`SMAnchor.split_ruler_symm`,
+  `SMAnchor.split_ruler_inside`, `SMAnchor.split_ruler_five`, `SMAnchor.split_gap_free_iff`,
+  `SMAnchor.split_gap_free_arith`, `SMAnchor.split_gap_free_two_three`, `SMAnchor.split_gap_free_one`,
+  `SMAnchor.split_gap_free_five`): ask the question of the last item for every split into two blocks. Take `m + n`
+  places, `m` in a first block and `n` in a second. A list gives a whole number to each place, and the grid is the set
+  of lists whose entries add up to `0`; for the split `3 + 2` these are the whole-number combinations of the four steps
+  of the last item (by hand). The ruler `SMAnchor.splitRuler f` gives two lists the plain overlap `∑ xᵢyᵢ` plus `f`
+  times the product of the sums of their first blocks. It gives the same overlap in either order
+  (`SMAnchor.split_ruler_symm`). It is the plain overlap whenever the first block of the second list adds up to `0`
+  (`SMAnchor.split_ruler_inside`). A step inside a block, a list with one entry `1` and one entry `−1` in the same block
+  and `0` elsewhere, is such a list, so every `f` gives these steps the value `2` and the plain overlaps with one
+  another (by hand). For the split `3 + 2` the ruler is `SMAnchor.fiveRuler f` of the last item
+  (`SMAnchor.split_ruler_five`). The ruler has no gaps on the grid, `SMAnchor.SplitGapFree`, when every list `c` of
+  whole numbers is matched by a list `x` of the grid: the overlap of `x` with each list `y` of the grid is `∑ cᵢyᵢ`.
+  When both blocks have at least one place, that holds exactly when `m + n + fmn` is `1` or `−1`
+  (`SMAnchor.split_gap_free_iff`). When both blocks have at least two places, `m + n + fmn` is `1` or `−1` only for the
+  sizes `2` and `3`, in either order, and `f = −1` (`SMAnchor.split_gap_free_arith`). So among these rulers on these
+  grids exactly one has no gaps, up to the order of the blocks (`SMAnchor.split_gap_free_two_three`). It is the ruler of
+  the last item: for the split `3 + 2`, no gaps in this sense and in the sense of `SMAnchor.spacetime_ruler_gap_free`
+  hold for the same `f` (`SMAnchor.split_gap_free_five`). With a first block of one place the ruler with `f = −1` has no
+  gaps whatever the size of the second block (`SMAnchor.split_gap_free_one`), so the condition on the sizes cannot be
+  dropped. The family of rulers is put in by hand, the statements are about two blocks only, and they were formalised
+  after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1196,11 +1224,39 @@ an arithmetic home and show where that home stops.
   the fifteen charges taken one by one; it is not a new condition. The result is one family: the three and the six in it
   count colours, corners and faces, and the six of `SMAnchor.spacetime_corner_six` counts classes of charges, the lock
   of the Standard Model's group; none is a number of families. The lattice geometry is published without any mention of
-  a family's charges, which is not a claim that this reading is new; in string theory the same corner and the same
-  mirrors are duality symmetries of a theory in eight dimensions (Iqbal, Neitzke and Vafa; Hohm and Wang), with no
-  relation to the colour and weak forces. The results give no mass, do not bear on the strengths of the forces or on the
-  cosmological constant, and make no prediction that can be checked. The statements were written after the answer was
-  known.
+  a family's charges. The lists themselves are published together with a family: in the five coordinates of the grid
+  they are, up to sign, the charges of the stable magnetic monopoles of `SU(5)` broken to the Standard Model's group,
+  which Vachaspati (1995) matched with the fermions of one family and Liu and Vachaspati (1997) worked out. The family
+  around the corner is that match, kind by kind, written in the coordinates of the spacetime grid (by hand), and it is
+  not new. Their papers state what is open: at this level there are three more stable monopoles with no fermion to
+  match, and the masses of the monopoles, their spin and statistics, their handedness and the three families are left
+  open. In string theory the same corner and the same mirrors are duality symmetries of a theory in eight dimensions
+  (Iqbal, Neitzke and Vafa; Hohm and Wang), with no relation to the colour and weak forces. The results give no mass, do
+  not bear on the strengths of the forces or on the cosmological constant, and make no prediction that can be checked.
+  The statements were written after the answer was known.
+- **Among the splits into two blocks of at least two places, only `2 + 3` has a ruler of this family with no gaps, and
+  nothing here says why a theory should ask for one.** `SMAnchor.split_gap_free_two_three` is a statement about the
+  rulers `SMAnchor.splitRuler f` on the grids of the splits `m + n`: with both blocks of at least two places, exactly
+  one of them has no gaps, up to the order of the blocks, and by `SMAnchor.split_ruler_five` and
+  `SMAnchor.split_gap_free_five` it is the ruler of the spacetime grid of the last item. The reading in terms of groups
+  is by hand and not formalised. The grid of the split `m + n` is the lattice of the cocharacters of the diagonal
+  matrices in `S(U(m) × U(n))`; the lists of whole numbers, taken up to adding one number to every entry, are their
+  characters; and the steps inside the blocks are the coroots. A ruler on the grid that treats the places of each block
+  alike and gives those steps the value `2` agrees on the grid with one of the family. If it has no gaps it matches the
+  cocharacters with the characters so that every coroot goes to its own root, and so it identifies the group with its
+  dual group, the group whose roots are the coroots of the first. In this reading, among the groups `S(U(m) × U(n))`
+  with both blocks of size at least two, only `S(U(2) × U(3))`, the Standard Model's group with its lock of six, has
+  such an identification. The limits. The result is relative to the family and to two blocks. With a block of one place
+  there is always such a ruler (`SMAnchor.split_gap_free_one`); these are the groups `U(n)` (textbook). The other groups
+  are not shown to differ from their dual groups: if the steps of one block are given the value `−2`, the ruler with `f
+  = 0` has no gaps whenever the sizes differ by one, and in the same reading it identifies `S(U(m) × U(m + 1))` with its
+  dual group for every `m`, the coroots of one block going to minus their roots (by hand). With three blocks there are
+  more rulers with no gaps, for instance for the sizes `k`, `2` and `3` with any `k` (by hand). That the dual group of
+  the Standard Model's group is locally isomorphic to it is quoted by Liu and Vachaspati from Daniel, Lazarides and
+  Shafi; what is added here is the comparison with the other splits, which is elementary, and this is not a claim that
+  the comparison is new. Nothing here says why a physical theory should ask for a ruler with no gaps or for a group that
+  is its own dual. The statement gives no number of families and no mass, it makes no prediction that can be checked,
+  and it was written after the answer was known.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1479,7 +1535,35 @@ itself. What is proved is relative, as listed.
   and (12), they are, up to sign, the canonical class and the roots of `E₃`, and the mirrors in the roots are duality
   symmetries of the theory in eight dimensions, whose duality group is `SL(3) × SL(2)` (O. Hohm and Y.-N. Wang, *Tensor
   hierarchy and generalized Cartan calculus in SL(3) × SL(2) exceptional field theory*, arXiv 1501.01600 (2015), eq.
-  (1.1)). None of these papers mentions the charges of a family.
+  (1.1)). None of these papers mentions the charges of a family. Friedman and Morgan attach to the lattice with basis
+  `h, e₁, e₂, e₃` the group `E₃ ×_{Z/6} ℂ*`, where `E₃` is the simply connected group of type `A₁ × A₂` (their section
+  2, with `9 − r = 6`); its compact form is `[SU(2) × SU(3) × U(1)]/Z₆`, the Standard Model's group with its lock of six
+  (by hand), and their paper does not mention the Standard Model. The lists around the corner are published as charges
+  of magnetic monopoles. For a theory with the group `SU(5)` broken to `[SU(3) × SU(2) × U(1)]/Z₆`, T. Vachaspati, *An
+  attempt to construct the Standard Model with monopoles*, arXiv hep-ph/9509271 (1995), Table 1 and eq. (4), matches the
+  monopoles of winding `+1, −2, −3, +4, −6` with the left-handed quark doublet, the right-handed down quark, the
+  left-handed lepton doublet, the right-handed up quark and the right-handed electron of one family; the monopoles of
+  winding `±5` are unstable, by an argument of C. L. Gardner and J. A. Harvey (1984) quoted there. H. Liu and T.
+  Vachaspati, *SU(5) monopoles and the dual Standard Model*, arXiv hep-th/9604138 (1997), section II and Table II, print
+  the charges `M₁ = diag(0, 0, 1, 0, −1)`, `M₂ = diag(1, 1, 0, −1, −1)`, `M₃ = diag(1, 1, 1, −1, −2)`, `M₄ = diag(1, 1,
+  2, −2, −2)` and `M₆ = diag(2, 2, 2, −3, −3)`, for `6, 3, 2, 3, 1` monopoles. Written in the five coordinates of the
+  grid, the six lists of value `1` of `SMAnchor.spacetime_cell` are `M₁` and its rearrangements inside the first three
+  places and inside the last two, and the three of value `0`, the two of value `−1`, the three of value `−2` and the
+  corner are minus `M₂`, `M₃`, `M₄` and `M₆` and their rearrangements (by hand); with the reversals of
+  `SMAnchor.spacetime_cell_family` the windings are those of Vachaspati's eq. (4), the right-handed fields being
+  replaced by their left-handed antiparticles (by hand). The papers state what is open. Liu and Vachaspati find at this
+  level three more stable monopoles, of winding `2` and charge `diag(0, 0, 2, −1, −1)` and its rearrangements, with no
+  fermion to match, and their section VIII lists the masses of the monopoles, their spin and statistics, their
+  handedness and the family structure as open; Vachaspati calls the link with handedness a vexing problem and says that
+  the three families are not addressed.
+- The rulers with no gaps on the splits: the statements are elementary and no source is used for them. For the reading
+  through the dual group: that the magnetic monopoles of a theory with unbroken group `K` form representations of a dual
+  group `K^v` is P. Goddard, J. Nuyts and D. I. Olive, Nucl. Phys. B 125 (1977), 1, as quoted in the introduction of Liu
+  and Vachaspati (above, under the grid of spacetime points); D. Tong, *Line operators in the Standard Model*, arXiv
+  1705.01853 (2017), section 2, quotes the same paper for the lattice of magnetic weights. Liu and Vachaspati say in
+  their introduction that the dual group of the Standard Model's group is locally isomorphic to it, quoting M. Daniel,
+  G. Lazarides and Q. Shafi, Nucl. Phys. B 170 (1980), 156. Neither paper compares the groups `S(U(m) × U(n))` with one
+  another.
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1635,8 +1719,9 @@ No paper here uses these results; they are formalised for their own sake.
   numbers that is the same in either order, additive in the second list and unchanged by the three exchanges of
   coordinates; the statement gives its values on the four steps and does not say that these fix it on the grid, which is
   by hand. `SMAnchor.spacetime_ruler_gap_free` states that there are no gaps as: every list of four whole numbers is the
-  list of overlaps of some whole-number combination of the steps with the four steps. That this happens exactly when the
-  determinant `5 + 6f` of the table of `SMAnchor.spacetime_ruler_mirrors` is `1` or `−1` is by hand and not formalised.
+  list of overlaps of some whole-number combination of the steps with the four steps. That this happens exactly when `5
+  + 6f` is `1` or `−1` follows from `SMAnchor.split_gap_free_five` and `SMAnchor.split_gap_free_iff`; that `5 + 6f` is
+  the determinant of the table of `SMAnchor.spacetime_ruler_mirrors` is by hand and not formalised.
   `SMAnchor.spacetime_frame` and `SMAnchor.spacetime_frame_ruler` give the frame and the ruler in it; that the grid is
   therefore the lattice `I₃,₁` is the reading of these two statements. `SMAnchor.spacetime_mirror` avoids division: it
   asks that for every whole-number list `x` there are four whole numbers `y` with `(v·v) y = (v·v) x − 2(x·v) v`, and it
@@ -1655,6 +1740,23 @@ No paper here uses these results; they are formalised for their own sake.
   of the sums of all products of three entries of the lists, with one whole number of copies for each of the five kinds,
   a negative number standing for reversed lists; that this is the cubic balance of the four charges, and so the
   condition of `SMAnchor.sm_complete_families`, is by hand.
+- **The splits through lists on two blocks.** In `SMAnchor.splitRuler` and `SMAnchor.SplitGapFree` a list on `m + n`
+  places is given by its two blocks, a function on `Fin m` and a function on `Fin n`, and the grid is the condition that
+  the two sums add up to `0`; no lattice, no torus and no group is formed. `SMAnchor.SplitGapFree` states that there are
+  no gaps as: for every list `(c, d)` of whole numbers there is a list of the grid whose overlap with each list `(a',
+  b')` of the grid is `∑ cᵢa'ᵢ + ∑ dⱼb'ⱼ`. That this is the same as the determinant of the table of the ruler on a basis
+  of the grid being `1` or `−1`, and that this determinant is `m + n + fmn`, is by hand and not formalised.
+  `SMAnchor.split_gap_free_five` shows that for the split `3 + 2` this condition and that of
+  `SMAnchor.spacetime_ruler_gap_free` hold for the same `f`; it does so through the common answer `f = −1` and not by
+  comparing the two definitions. `SMAnchor.split_ruler_inside` is stated for any second list whose first block adds up
+  to `0`; steps are not defined, and that a step inside a block is such a list is immediate. `SMAnchor.split_ruler_five`
+  cuts a list of five whole numbers into its first three entries and its last two by the maps `SMAnchor.fiveFirst` and
+  `SMAnchor.fiveLast`. `SMAnchor.split_gap_free_arith` is a statement about whole numbers only, and
+  `SMAnchor.split_gap_free_one` is the case `m = 1`, `f = −1` of `SMAnchor.split_gap_free_iff`, in which `m + n + fmn =
+  1`; `SMAnchor.split_ruler_symm` says that the overlap does not depend on the order of the two lists. That a ruler
+  which treats the places of each block alike and gives the steps inside the blocks the value `2` is one of the family
+  on the grid, the variant with steps of value `−2`, the splits into three blocks and the reading through the dual group
+  are by hand and not formalised.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1947,6 +2049,16 @@ No paper here uses these results; they are formalised for their own sake.
   coefficients are written down. For the balance, the sums of products at the four triples of places `(0, 1, 2)`, `(0,
   0, 1)`, `(0, 1, 3)` and `(0, 0, 0)` give four linear equations that leave the multiples of the family, and for the
   family all sixty-four sums vanish by a check by the kernel.
+- **The splits into two blocks.** Write `D = m + n + fmn`, `C = ∑ cᵢ` and `C' = ∑ dⱼ`. If `D` is `1` or `−1`, put `S =
+  D(nC − mC')` and `T = −D(C + (1 + mf)C')`. The list with entries `cᵢ + T − fS` in the first block and `dⱼ + T` in the
+  second has a first block that adds up to `S` and lies in the grid, and its overlap with a list of the grid differs
+  from `∑ cᵢa'ᵢ + ∑ dⱼb'ⱼ` by `T` times the sum of the entries of that list, which is `0`. Conversely, take a match `(a,
+  b)` for the list with `1` at one place of the first block and `0` elsewhere, and test it against the lists with `1` at
+  a place of the first block and `−1` at a place of the second. The entries of the second block are then all equal to
+  one number `β`, the entries of the first are `cᵢ + β − f ∑ aᵢ`, and adding up gives `−βD = 1`, so `D` divides `1`. For
+  blocks of at least two places `mn ≥ 2m + 2n − 4`. So `f ≤ −2` gives `D ≤ 8 − 3(m + n) ≤ −4` and `f ≥ 0` gives `D ≥ m +
+  n ≥ 4`; for `f = −1`, `D = m + n − mn ≤ 4 − m − n ≤ 0`, so `D = 1` is impossible and `D = −1` forces `m + n ≤ 5`,
+  which leaves four cases, two of which hold.
 
 ## What is not here
 
@@ -1971,5 +2083,6 @@ corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one writ
 change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that
 keep the direction of time, the finite groups of those symmetries, the determinant `5 + 6f` of the rulers of
 `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of `SMAnchor.spacetime_cell`, and any physical
-meaning of a grid of charges that has the geometry of a grid of spacetime points; the gauge couplings, masses and mixing
-angles, on which these results say nothing.
+meaning of a grid of charges that has the geometry of a grid of spacetime points; rulers on the grids of the splits
+other than those of `SMAnchor.splitRuler`, the determinants of their tables, splits into three or more blocks, and the
+dual group of a group; the gauge couplings, masses and mixing angles, on which these results say nothing.

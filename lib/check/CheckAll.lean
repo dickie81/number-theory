@@ -3568,6 +3568,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.spacetime_cell_family
 #print axioms SMAnchor.spacetime_cell_balanced
 #print axioms SMAnchor.spacetime_cell_two_orientations
+#print axioms SMAnchor.split_ruler_symm
+#print axioms SMAnchor.split_ruler_inside
+#print axioms SMAnchor.split_ruler_five
+#print axioms SMAnchor.split_gap_free_iff
+#print axioms SMAnchor.split_gap_free_arith
+#print axioms SMAnchor.split_gap_free_two_three
+#print axioms SMAnchor.split_gap_free_one
+#print axioms SMAnchor.split_gap_free_five
 
 /-! ### What `cglDensity` uses
 
