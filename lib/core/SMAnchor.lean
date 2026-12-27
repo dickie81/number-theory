@@ -15792,6 +15792,33 @@ theorem spacetime_corners (x : Fin 4 → ℤ) :
     stForm_eval x (stSteps 3) 0 0 1 0 (by decide +kernel)]
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> intro h <;> refine ⟨?_, ?_, ?_⟩ <;> omega
 
+/-- The last four of the eight lists of `corner_table`. -/
+private def CornerLast (a b c d : ℤ) : Prop :=
+  (a = 0 ∧ b = 1 ∧ c = -1 ∧ d = 0) ∨ (a = 0 ∧ b = -1 ∧ c = 1 ∧ d = 0) ∨
+    (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1)
+
+private instance (a b c d : ℤ) : Decidable (CornerLast a b c d) := by
+  unfold CornerLast; infer_instance
+
+/-- The eight lists of `corner_table`. -/
+private def CornerLists (a b c d : ℤ) : Prop :=
+  (a = 1 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨
+    (a = -1 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ CornerLast a b c d
+
+private instance (a b c d : ℤ) : Decidable (CornerLists a b c d) := by
+  unfold CornerLists; infer_instance
+
+/-- What `corner_table` concludes. -/
+private def CornerEnd (a b c d : ℤ) : Prop :=
+  a * a + b * b + c * c - d * d ≠ 1 ∧ (a * a + b * b + c * c - d * d = 2 ↔ CornerLists a b c d)
+
+private instance (a b c d : ℤ) : Decidable (CornerEnd a b c d) := by
+  unfold CornerEnd; infer_instance
+
+private theorem corner_rows : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + b + c - 3 * d = 0 → CornerEnd a b c d := by
+  decide +kernel
+
 /-- Four whole numbers between `−1` and `1` with `a + b + c = 3d`: the value `a² + b² + c² − d²` is never `1`, and
 it is `2` exactly for eight of the lists. -/
 private theorem corner_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
@@ -15799,8 +15826,8 @@ private theorem corner_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Fins
       a * a + b * b + c * c - d * d ≠ 1 ∧ (a * a + b * b + c * c - d * d = 2 ↔
         (a = 1 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨
           (a = -1 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 1 ∧ c = -1 ∧ d = 0) ∨ (a = 0 ∧ b = -1 ∧ c = 1 ∧ d = 0) ∨
-          (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1)) := by
-  decide +kernel
+          (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1)) :=
+  corner_rows
 
 /-- **At the corner `(1, 1, 1, 3)` the mirrors are a hexagon's and one more.** Under `stForm`, a list of four whole
 numbers at right angles to `stCorner` has value at least `0`, its value is never `1`, and its value is `2` exactly
