@@ -323,6 +323,21 @@ singles the group out, and the facts that limit the answer.
   `2¹⁵` ways to take one charge from each pair exactly two balance, the family and its mirror image. With three or
   four variables only zero balances. No symmetry between the fifteen numbers is assumed; that `10 + 5̄` is anomaly-free
   is textbook. The statement was found after the answer was known, and `N` is free: one family, not three.
+* **A home for the Higgs field** (`higgs_home`, `higgs_home_charges`, `higgs_home_unique`, `higgs_home_six`,
+  `higgs_home_conditions`, `mirrors_keep_iff`, `mirrors_flip_iff`, `higgs_home_fields`, `higgs_hexagon`,
+  `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_ends`,
+  `higgs_home_full_tilt`): published gauge-Higgs unification adds a sixth variable and a hidden direction whose two ends
+  act as mirrors, diagonal matrices of signs; a component of the force field survives when both mirrors keep it, and a
+  scalar when both flip it. For Lim and Maru's pair the 30 off-diagonal entries of six variables sort into the 8 of the
+  Standard Model's forces, 4 scalars with the charges of one Higgs doublet and its conjugate, and 18 removed. For any
+  number of variables and any pair of such mirrors, forces in exactly a colour block and a weak block, no coloured
+  scalar and at least one scalar force exactly one further variable, with the scalars joining it to the weak block: six
+  variables for three colours and a weak pair. A nonzero scalar, a tilt, alone keeps a full set of commuting
+  directions; moved into the second mirror it keeps a diagonal direction exactly when its fifth and sixth entries
+  agree, so of isospin and hypercharge only their sum, the electric charge, survives; at full tilt the forces are those
+  of a block of four variables. The construction, the survival rule and the sixth variable are taken from the sources
+  and put in by hand, only mirrors that are diagonal matrices of signs are covered, and nothing here derives the Higgs
+  field from arithmetic or fixes a mass. The statements were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -13783,5 +13798,617 @@ theorem hom_comm_sq {F : Type*} [CommRing F] [StarRing F] {ω : F} (hω : ω ^ 2
     rw [h, ← map_mul, e, map_one]
 
 end NoShuffleGen
+
+/-! ### A home for the Higgs field: two mirrors on six variables
+
+The Standard Model's forces are the blocks `3 + 2` of matrices in five variables, and its Higgs field has the charges
+of an entry that joins the weak pair to something neutral. Five variables leave no such entry: the entries that join
+colour to weak carry colour. Published work breaks a larger symmetry with one hidden direction, an interval whose two
+ends act as mirrors (Kawamura), and, with a sixth variable added, finds the Higgs field among the components of the
+force field along that direction: "gauge-Higgs unification" (Burdman and Nomura; Haba, Hosotani, Kawamura and
+Yamashita; Lim and Maru). A mirror reverses some of the variables: it is a diagonal matrix of signs. At low energy a
+component of the force field survives when both mirrors keep it, and a component along the hidden direction survives,
+as a scalar field, when both mirrors flip it. That rule, the hidden direction and the sixth variable are physics, taken
+from those sources and put in by hand; this section proves the bookkeeping that follows from them.
+
+Write a mirror as a function `s` to `Bool`, `true` for a reversed variable. For a pair of mirrors `s, t` and two
+different variables `i, j`, the entry `(i, j)` is kept as a force when `s i = s j` and `t i = t j` (`KeptForce`), kept
+as a scalar when `s i ≠ s j` and `t i ≠ t j` (`KeptScalar`), and removed otherwise.
+
+* `higgs_home`, `higgs_home_charges`: Lim and Maru's pair, with the variables ordered colour, weak, sixth, keeps as
+  forces the 8 entries inside the colour block and the weak block, keeps as scalars exactly the 4 entries that join
+  the weak pair to the sixth variable, and removes the other 18. The 4 scalars carry the charges of one Higgs doublet
+  and its conjugate.
+* `higgs_home_unique`, `higgs_home_six`, `higgs_home_conditions`: for any number of variables and any pair of mirrors,
+  if the forces are exactly the entries inside a colour block and a weak block, no scalar touches colour, and there is
+  a scalar, then there is exactly one further variable and the scalars are exactly the entries that join it to the
+  weak block. With three colours and a weak pair that is six variables; the pair above meets the conditions.
+* `mirrors_keep_iff`, `mirrors_flip_iff`, `higgs_home_fields`: the same for matrices in place of single entries.
+* `higgs_hexagon`: on three variables the mirror that reverses the third, used at both ends, keeps 2 entries as forces
+  and the other 4 as scalars (the weak half of the two-hexagon model of Haba, Hosotani, Kawamura and Yamashita).
+* `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_ends`,
+  `higgs_home_full_tilt`: what a nonzero value of the scalar, a tilt, does. Alone it keeps a full set of commuting
+  directions. With the mirrors it can be moved into the second mirror (Haba, Harada, Hosotani and Kawamura), and then
+  a diagonal direction survives exactly when its fifth and sixth entries agree: of isospin and hypercharge only their
+  sum, the electric charge. At full tilt the second mirror reverses the fifth variable in place of the sixth, and the
+  forces are those of a block of four variables.
+
+Only mirrors that are diagonal matrices of signs are covered. Nothing here derives the Higgs field from arithmetic,
+fixes a mass, or proves the physical rule; the statements were written after the answer was known. -/
+
+section HiggsHome
+
+/-- The entry `(i, j)` is kept as a force by the pair of mirrors `s, t`: the two variables differ and neither mirror
+tells them apart. -/
+abbrev KeptForce {ι : Type*} (s t : ι → Bool) (i j : ι) : Prop := i ≠ j ∧ s i = s j ∧ t i = t j
+
+/-- The entry `(i, j)` is kept as a scalar by the pair of mirrors `s, t`: both mirrors tell the two variables apart. -/
+abbrev KeptScalar {ι : Type*} (s t : ι → Bool) (i j : ι) : Prop := s i ≠ s j ∧ t i ≠ t j
+
+/-- The first mirror of the home: it reverses the sixth variable only, `diag(+, +, +, +, +, −)`. -/
+def homeFirst : Fin 6 → Bool := ![false, false, false, false, false, true]
+
+/-- The second mirror of the home: it reverses the three colours and the sixth variable, `diag(−, −, −, +, +, −)`. This
+is Lim and Maru's `diag(+, +, −, −, −, −)` with the variables ordered colour, weak, sixth. -/
+def homeSecond : Fin 6 → Bool := ![true, true, true, false, false, true]
+
+/-- The second mirror at full tilt: it reverses the fifth variable in place of the sixth, `diag(−, −, −, +, −, +)`. -/
+def homeTurned : Fin 6 → Bool := ![true, true, true, false, true, false]
+
+/-- The half turn of the plane of the fifth and sixth variables, as a mirror: `diag(+, +, +, +, −, −)`. -/
+def homeFlip : Fin 6 → Bool := ![false, false, false, false, true, true]
+
+/-- The three colour variables among the six. -/
+def homeColour : Finset (Fin 6) := {0, 1, 2}
+
+/-- The two weak variables among the six. -/
+def homeWeak : Finset (Fin 6) := {3, 4}
+
+/-- The charges of the six variables under the Standard Model's forces: the two labels of colour, the label of the weak
+force and six times the hypercharge. The first five are `fiveWeights`; the sixth variable is given no charge, as in Lim
+and Maru's model, where the hypercharge lies in the block of the first five variables. -/
+def sixWeights : Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![(1, 0, 0, -2), (-1, 1, 0, -2), (0, -1, 0, -2), (0, 0, 1, 3), (0, 0, -1, 3), (0, 0, 0, 0)]
+
+/-- The mirror on three variables that reverses the third, `diag(+, +, −)`. -/
+def hexMirror : Fin 3 → Bool := ![false, false, true]
+
+/-- **Two mirrors on six variables keep the Standard Model's forces and one Higgs doublet.** Of the 30 entries `(i, j)`,
+`i ≠ j`, the mirrors `diag(+, +, +, +, +, −)` and `diag(−, −, −, +, +, −)` keep as forces exactly the entries inside the
+colour block and inside the weak block, 8 of them; they keep as scalars exactly the entries that join a weak variable
+to the sixth, 4 of them; and they remove the other 18. The pair is that of Lim and Maru (arXiv:0706.1397); that the
+kept entries are the fields that survive at low energy is physics from that source, not proved here. -/
+theorem higgs_home :
+    (∀ i j : Fin 6, KeptForce homeFirst homeSecond i j ↔
+        i ≠ j ∧ ((i ∈ homeColour ∧ j ∈ homeColour) ∨ (i ∈ homeWeak ∧ j ∈ homeWeak))) ∧
+      (∀ i j : Fin 6, KeptScalar homeFirst homeSecond i j ↔ (i ∈ homeWeak ∧ j = 5) ∨ (i = 5 ∧ j ∈ homeWeak)) ∧
+      ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x => KeptForce homeFirst homeSecond x.1 x.2).card = 8 ∧
+      ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x => KeptScalar homeFirst homeSecond x.1 x.2).card = 4 ∧
+      ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x =>
+        x.1 ≠ x.2 ∧ ¬KeptForce homeFirst homeSecond x.1 x.2 ∧ ¬KeptScalar homeFirst homeSecond x.1 x.2).card = 18 :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **The kept scalars have the charges of the Higgs field.** With the charges `sixWeights`, an entry `(i, j)` carrying
+the charge of `i` minus that of `j`, the 4 kept scalars are a weak doublet without colour of hypercharge `1/2` and its
+conjugate, and the 8 kept forces carry the charges of the gluons and of the two charged weak bosons. The sixth variable
+is given no charge: Lim and Maru take the hypercharge inside the block of the first five variables. The mirrors keep a
+second direction of this kind (`higgs_home_fields`); which combination is the hypercharge is physics from the source,
+not proved here. -/
+theorem higgs_home_charges :
+    ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x => KeptScalar homeFirst homeSecond x.1 x.2).val.map
+          (fun x => sixWeights x.1 - sixWeights x.2) =
+        (multipletWeights [(0, 0, 1), (0, 0, -1)] [3, -3] : Multiset (ℤ × ℤ × ℤ × ℤ)) ∧
+      ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x => KeptForce homeFirst homeSecond x.1 x.2).val.map
+          (fun x => sixWeights x.1 - sixWeights x.2) =
+        (([(2, -1, 0, 0), (1, 1, 0, 0), (-1, 2, 0, 0), (-2, 1, 0, 0), (-1, -1, 0, 0), (1, -2, 0, 0),
+          (0, 0, 2, 0), (0, 0, -2, 0)] : List (ℤ × ℤ × ℤ × ℤ)) : Multiset (ℤ × ℤ × ℤ × ℤ)) :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+/-- **The home meets the conditions of the uniqueness statement.** Three colours, a weak pair that shares no variable
+with them, no scalar that touches colour, and at least one scalar: with the first part of `higgs_home` these are the
+hypotheses of `higgs_home_unique` and `higgs_home_six`, so those statements are not empty. -/
+theorem higgs_home_conditions :
+    homeColour.card = 3 ∧ homeWeak.card = 2 ∧ (∀ i : Fin 6, i ∈ homeColour → i ∉ homeWeak) ∧
+      (∀ i j : Fin 6, KeptScalar homeFirst homeSecond i j → i ∉ homeColour) ∧
+      ∃ i j : Fin 6, KeptScalar homeFirst homeSecond i j := by
+  decide +kernel
+
+/-- **One mirror on three variables keeps a weak force and a doublet.** With the mirror `diag(+, +, −)` at both ends, of
+the 6 entries of three variables the 2 between the first two variables are kept as forces and the other 4 as scalars;
+none is removed. This is the weak half of the model of Haba, Hosotani, Kawamura and Yamashita (arXiv:hep-ph/0401183),
+whose mirror `diag(1, −1, −1)` is this one up to an overall sign and the order of the variables, and whose colour half
+is a second, untouched set of three variables. -/
+theorem higgs_hexagon :
+    (∀ i j : Fin 3, KeptForce hexMirror hexMirror i j ↔ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0)) ∧
+      (∀ i j : Fin 3, KeptScalar hexMirror hexMirror i j ↔ (i ≠ 2 ∧ j = 2) ∨ (i = 2 ∧ j ≠ 2)) ∧
+      ∀ i j : Fin 3, i ≠ j → KeptForce hexMirror hexMirror i j ∨ KeptScalar hexMirror hexMirror i j := by
+  decide +kernel
+
+/-- Two truth values that both differ from a third are equal. -/
+private theorem bool_ne_ne : ∀ x y z : Bool, x ≠ y → y ≠ z → x = z := by
+  decide +kernel
+
+/-- Of the four pairs of truth values, two that are neither equal nor opposite to a third pair are equal or opposite
+to each other. -/
+private theorem bool_adjacent : ∀ sx tx sy ty sc tc : Bool, ¬(sx = sc ∧ tx = tc) → ¬(sx ≠ sc ∧ tx ≠ tc) →
+    ¬(sy = sc ∧ ty = tc) → ¬(sy ≠ sc ∧ ty ≠ tc) → (sx = sy ∧ tx = ty) ∨ (sx ≠ sy ∧ tx ≠ ty) := by
+  decide +kernel
+
+/-- Under the conditions of `higgs_home_unique`, two variables outside the colour block are told apart by neither
+mirror or by both. -/
+private theorem home_adjacent {ι : Type*} {s t : ι → Bool} {C W : Finset ι} {c : ι} (hc : c ∈ C)
+    (hCW : ∀ i, i ∈ C → i ∉ W)
+    (hF : ∀ i j, KeptForce s t i j ↔ i ≠ j ∧ ((i ∈ C ∧ j ∈ C) ∨ (i ∈ W ∧ j ∈ W)))
+    (hS : ∀ i j, KeptScalar s t i j → i ∉ C) {x y : ι} (hx : x ∉ C) (hy : y ∉ C) :
+    (s x = s y ∧ t x = t y) ∨ (s x ≠ s y ∧ t x ≠ t y) := by
+  have key : ∀ z, z ∉ C → ¬(s z = s c ∧ t z = t c) ∧ ¬(s z ≠ s c ∧ t z ≠ t c) := by
+    intro z hz
+    refine ⟨fun hsame => ?_, fun hopp => hS c z ⟨fun e => hopp.1 e.symm, fun e => hopp.2 e.symm⟩ hc⟩
+    have hne : z ≠ c := by
+      intro e
+      rw [e] at hz
+      exact hz hc
+    rcases ((hF z c).mp ⟨hne, hsame.1, hsame.2⟩).2 with h1 | h1
+    · exact hz h1.1
+    · exact hCW c hc h1.2
+  exact bool_adjacent (s x) (t x) (s y) (t y) (s c) (t c) (key x hx).1 (key x hx).2 (key y hy).1 (key y hy).2
+
+/-- Under the conditions of `higgs_home_unique`, a variable `h` outside the colour block that forms a scalar with a
+weak variable is the only variable outside both blocks, and the scalars are the entries that join it to the weak
+block. -/
+private theorem home_core {ι : Type*} {s t : ι → Bool} {C W : Finset ι} {c w h : ι} (hc : c ∈ C) (hw : w ∈ W)
+    (hCW : ∀ i, i ∈ C → i ∉ W)
+    (hF : ∀ i j, KeptForce s t i j ↔ i ≠ j ∧ ((i ∈ C ∧ j ∈ C) ∨ (i ∈ W ∧ j ∈ W)))
+    (hS : ∀ i j, KeptScalar s t i j → i ∉ C) (hh : h ∉ C) (hwh : KeptScalar s t w h) :
+    h ∉ W ∧ (∀ i, i ∈ C ∨ i ∈ W ∨ i = h) ∧
+      ∀ i j, KeptScalar s t i j ↔ (i ∈ W ∧ j = h) ∨ (i = h ∧ j ∈ W) := by
+  have hwC : w ∉ C := fun hwc => hCW w hwc hw
+  have hWcls : ∀ i, i ∈ W → s i = s w ∧ t i = t w := by
+    intro i hi
+    rcases eq_or_ne i w with e | e
+    · exact ⟨congrArg s e, congrArg t e⟩
+    · exact ((hF i w).mpr ⟨e, Or.inr ⟨hi, hw⟩⟩).2
+  have hhW : h ∉ W := fun hhw => hwh.1 (hWcls h hhw).1.symm
+  have htri : ∀ i, i ∈ C ∨ i ∈ W ∨ i = h := by
+    intro i
+    by_cases hi : i ∈ C
+    · exact Or.inl hi
+    · rcases home_adjacent hc hCW hF hS hi hwC with h1 | h1
+      · rcases eq_or_ne i w with e | e
+        · rw [e]
+          exact Or.inr (Or.inl hw)
+        · rcases ((hF i w).mp ⟨e, h1.1, h1.2⟩).2 with h3 | h3
+          · exact absurd h3.1 hi
+          · exact Or.inr (Or.inl h3.1)
+      · rcases eq_or_ne i h with e | e
+        · exact Or.inr (Or.inr e)
+        · rcases ((hF i h).mp ⟨e, bool_ne_ne (s i) (s w) (s h) h1.1 hwh.1,
+            bool_ne_ne (t i) (t w) (t h) h1.2 hwh.2⟩).2 with h3 | h3
+          · exact absurd h3.2 hh
+          · exact absurd h3.2 hhW
+  refine ⟨hhW, htri, fun i j => ⟨fun hij => ?_, ?_⟩⟩
+  · have hi : i ∉ C := hS i j hij
+    have hj : j ∉ C := hS j i ⟨fun e => hij.1 e.symm, fun e => hij.2 e.symm⟩
+    rcases htri i with h1 | h1 | h1
+    · exact absurd h1 hi
+    · rcases htri j with h2 | h2 | h2
+      · exact absurd h2 hj
+      · exact absurd ((hWcls i h1).1.trans (hWcls j h2).1.symm) hij.1
+      · exact Or.inl ⟨h1, h2⟩
+    · rcases htri j with h2 | h2 | h2
+      · exact absurd h2 hj
+      · exact Or.inr ⟨h1, h2⟩
+      · exact absurd (congrArg s (h1.trans h2.symm)) hij.1
+  · rintro (⟨hi, hj⟩ | ⟨hi, hj⟩)
+    · rw [hj]
+      exact ⟨fun e => hwh.1 ((hWcls i hi).1.symm.trans e), fun e => hwh.2 ((hWcls i hi).2.symm.trans e)⟩
+    · rw [hi]
+      exact ⟨fun e => hwh.1 (e.trans (hWcls j hj).1).symm, fun e => hwh.2 (e.trans (hWcls j hj).2).symm⟩
+
+/-- **The home is forced: one further variable, joined to the weak block.** Take any set of variables and any pair of
+mirrors `s, t`, each a choice of variables to reverse. Suppose the entries kept as forces are exactly those inside a
+colour block `C` and inside a weak block `W`, two nonempty sets with no common variable; no entry kept as a scalar
+starts at a colour; and some entry is kept as a scalar. Then there is a variable `h` outside both blocks, every
+variable is a colour, a weak variable or `h`, and the entries kept as scalars are exactly those that join `h` to the
+weak block, in either order. That every scalar touches the weak block is a conclusion, not a hypothesis. Mirrors that
+are not diagonal matrices of signs are not covered. -/
+theorem higgs_home_unique {ι : Type*} (s t : ι → Bool) (C W : Finset ι) (hC : C.Nonempty) (hW : W.Nonempty)
+    (hCW : ∀ i, i ∈ C → i ∉ W)
+    (hF : ∀ i j, KeptForce s t i j ↔ i ≠ j ∧ ((i ∈ C ∧ j ∈ C) ∨ (i ∈ W ∧ j ∈ W)))
+    (hS : ∀ i j, KeptScalar s t i j → i ∉ C) (hE : ∃ i j, KeptScalar s t i j) :
+    ∃ h, h ∉ C ∧ h ∉ W ∧ (∀ i, i ∈ C ∨ i ∈ W ∨ i = h) ∧
+      ∀ i j, KeptScalar s t i j ↔ (i ∈ W ∧ j = h) ∨ (i = h ∧ j ∈ W) := by
+  obtain ⟨c, hc⟩ := hC
+  obtain ⟨w, hw⟩ := hW
+  obtain ⟨a, b, hab⟩ := hE
+  have hwC : w ∉ C := fun hwc => hCW w hwc hw
+  have haC : a ∉ C := hS a b hab
+  have hbC : b ∉ C := hS b a ⟨fun e => hab.1 e.symm, fun e => hab.2 e.symm⟩
+  rcases home_adjacent hc hCW hF hS hwC haC with h1 | h1
+  · exact ⟨b, hbC, home_core hc hw hCW hF hS hbC
+      ⟨fun e => hab.1 (h1.1.symm.trans e), fun e => hab.2 (h1.2.symm.trans e)⟩⟩
+  · exact ⟨a, haC, home_core hc hw hCW hF hS haC h1⟩
+
+/-- **Three colours and a weak pair need exactly six variables.** Under the conditions of `higgs_home_unique`, if the
+colour block has three variables and the weak block two, the number of variables is six. So with five variables, or
+with seven or more, no pair of mirrors of this kind meets the conditions. -/
+theorem higgs_home_six {ι : Type*} [Fintype ι] (s t : ι → Bool) (C W : Finset ι)
+    (hC : C.card = 3) (hW : W.card = 2) (hCW : ∀ i, i ∈ C → i ∉ W)
+    (hF : ∀ i j, KeptForce s t i j ↔ i ≠ j ∧ ((i ∈ C ∧ j ∈ C) ∨ (i ∈ W ∧ j ∈ W)))
+    (hS : ∀ i j, KeptScalar s t i j → i ∉ C) (hE : ∃ i j, KeptScalar s t i j) : Fintype.card ι = 6 := by
+  classical
+  obtain ⟨h, hhC, hhW, htri, -⟩ := higgs_home_unique s t C W (Finset.card_pos.mp (by omega))
+    (Finset.card_pos.mp (by omega)) hCW hF hS hE
+  have hu : (Finset.univ : Finset ι) = insert h (C ∪ W) := by
+    ext i
+    refine ⟨fun _ => ?_, fun _ => Finset.mem_univ i⟩
+    rcases htri i with hi | hi | hi
+    · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_union.mpr (Or.inl hi)))
+    · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_union.mpr (Or.inr hi)))
+    · exact Finset.mem_insert.mpr (Or.inl hi)
+  have hn : h ∉ C ∪ W := fun hm => (Finset.mem_union.mp hm).elim hhC hhW
+  have h0 : (Finset.univ : Finset ι).card = (insert h (C ∪ W)).card := congrArg Finset.card hu
+  have h1 : (insert h (C ∪ W)).card = (C ∪ W).card + 1 := Finset.card_insert_of_notMem hn
+  have h2 : (C ∪ W).card = C.card + W.card :=
+    Finset.card_union_of_disjoint (Finset.disjoint_left.2 fun i hi => hCW i hi)
+  have h3 : (Finset.univ : Finset ι).card = Fintype.card ι := Finset.card_univ
+  omega
+
+/-- The sign a mirror gives a variable: `-1` if it reverses the variable, `1` if it keeps it. -/
+noncomputable def mirrorSign : Bool → ℂ
+  | true => -1
+  | false => 1
+
+/-- A mirror as a matrix: the diagonal matrix of its signs. -/
+noncomputable def mirrorMat {ι : Type*} [DecidableEq ι] (s : ι → Bool) : Matrix ι ι ℂ :=
+  Matrix.diagonal fun i => mirrorSign (s i)
+
+/-- Two equal signs leave a number as it is. -/
+private theorem mirrorSign_same : ∀ (x : Bool) (a : ℂ), mirrorSign x * a * mirrorSign x = a
+  | false, a => by
+    change (1 : ℂ) * a * 1 = a
+    ring
+  | true, a => by
+    change (-1 : ℂ) * a * -1 = a
+    ring
+
+/-- Two different signs turn a number into its negative. -/
+private theorem mirrorSign_diff : ∀ x y : Bool, x ≠ y → ∀ a : ℂ, mirrorSign x * a * mirrorSign y = -a
+  | false, false, h, _ => absurd rfl h
+  | false, true, _, a => by
+    change (1 : ℂ) * a * -1 = -a
+    ring
+  | true, false, _, a => by
+    change (-1 : ℂ) * a * 1 = -a
+    ring
+  | true, true, h, _ => absurd rfl h
+
+/-- A mirror's sign squares to one. -/
+private theorem mirrorSign_sq : ∀ x : Bool, mirrorSign x * mirrorSign x = 1
+  | false => by
+    change (1 : ℂ) * 1 = 1
+    ring
+  | true => by
+    change (-1 : ℂ) * -1 = 1
+    ring
+
+/-- The signs of two mirrors multiply to the sign of the two applied in turn. -/
+private theorem mirrorSign_mul : ∀ x y : Bool, mirrorSign x * mirrorSign y = mirrorSign (x != y)
+  | false, false => by
+    change (1 : ℂ) * 1 = 1
+    ring
+  | false, true => by
+    change (1 : ℂ) * -1 = -1
+    ring
+  | true, false => by
+    change (-1 : ℂ) * 1 = -1
+    ring
+  | true, true => by
+    change (-1 : ℂ) * -1 = 1
+    ring
+
+/-- An entry of a matrix reflected in a mirror: the entry times the signs of its row and its column. -/
+private theorem mirror_conj_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (s : ι → Bool) (A : Matrix ι ι ℂ)
+    (i j : ι) : (mirrorMat s * A * mirrorMat s) i j = mirrorSign (s i) * A i j * mirrorSign (s j) := by
+  rw [mirrorMat, Matrix.mul_diagonal, Matrix.diagonal_mul]
+
+/-- A mirror keeps a matrix exactly when the matrix has no entry between a reversed and a kept variable. -/
+private theorem mirror_fixes_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (s : ι → Bool) (A : Matrix ι ι ℂ) :
+    mirrorMat s * A * mirrorMat s = A ↔ ∀ i j, s i ≠ s j → A i j = 0 := by
+  constructor
+  · intro h i j hij
+    have e : mirrorSign (s i) * A i j * mirrorSign (s j) = A i j :=
+      (mirror_conj_apply s A i j).symm.trans (congrFun (congrFun h i) j)
+    rw [mirrorSign_diff (s i) (s j) hij] at e
+    linear_combination (-1 / 2 : ℂ) * e
+  · intro h
+    ext i j
+    rw [mirror_conj_apply]
+    rcases eq_or_ne (s i) (s j) with e | e
+    · rw [e]
+      exact mirrorSign_same (s j) (A i j)
+    · rw [h i j e, mul_zero, zero_mul]
+
+/-- A mirror flips a matrix exactly when every entry of the matrix lies between a reversed and a kept variable. -/
+private theorem mirror_flips_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (s : ι → Bool) (A : Matrix ι ι ℂ) :
+    mirrorMat s * A * mirrorMat s = -A ↔ ∀ i j, s i = s j → A i j = 0 := by
+  constructor
+  · intro h i j hij
+    have e : mirrorSign (s i) * A i j * mirrorSign (s j) = -A i j :=
+      ((mirror_conj_apply s A i j).symm.trans (congrFun (congrFun h i) j)).trans (Matrix.neg_apply A i j)
+    rw [hij, mirrorSign_same] at e
+    linear_combination (1 / 2 : ℂ) * e
+  · intro h
+    ext i j
+    rw [Matrix.neg_apply, mirror_conj_apply]
+    rcases eq_or_ne (s i) (s j) with e | e
+    · rw [h i j e, mul_zero, zero_mul, neg_zero]
+    · exact mirrorSign_diff (s i) (s j) e (A i j)
+
+/-- **What two mirrors keep.** A matrix is kept by both mirrors, `P A P = A` for each mirror matrix `P`, exactly when
+every nonzero entry `(i, j)` joins two variables that neither mirror tells apart: an entry kept as a force, or a
+diagonal entry. In the physics of a hidden interval these are the components of the force field that survive at low
+energy (Kawamura; Lim and Maru); that reading is not proved here. -/
+theorem mirrors_keep_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (s t : ι → Bool) (A : Matrix ι ι ℂ) :
+    (mirrorMat s * A * mirrorMat s = A ∧ mirrorMat t * A * mirrorMat t = A) ↔
+      ∀ i j, A i j ≠ 0 → s i = s j ∧ t i = t j := by
+  constructor
+  · rintro ⟨h1, h2⟩ i j hA
+    exact ⟨Classical.byContradiction fun e => hA ((mirror_fixes_iff s A).mp h1 i j e),
+      Classical.byContradiction fun e => hA ((mirror_fixes_iff t A).mp h2 i j e)⟩
+  · intro h
+    exact ⟨(mirror_fixes_iff s A).mpr fun i j e => Classical.byContradiction fun hA => e (h i j hA).1,
+      (mirror_fixes_iff t A).mpr fun i j e => Classical.byContradiction fun hA => e (h i j hA).2⟩
+
+/-- **What two mirrors flip.** A matrix is flipped by both mirrors, `P A P = -A` for each mirror matrix `P`, exactly
+when every nonzero entry is kept as a scalar. In the physics of a hidden interval these are the components along the
+hidden direction that survive at low energy as scalar fields; that reading is not proved here. -/
+theorem mirrors_flip_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (s t : ι → Bool) (A : Matrix ι ι ℂ) :
+    (mirrorMat s * A * mirrorMat s = -A ∧ mirrorMat t * A * mirrorMat t = -A) ↔
+      ∀ i j, A i j ≠ 0 → KeptScalar s t i j := by
+  constructor
+  · rintro ⟨h1, h2⟩ i j hA
+    exact ⟨fun e => hA ((mirror_flips_iff s A).mp h1 i j e), fun e => hA ((mirror_flips_iff t A).mp h2 i j e)⟩
+  · intro h
+    exact ⟨(mirror_flips_iff s A).mpr fun i j e => Classical.byContradiction fun hA => (h i j hA).1 e,
+      (mirror_flips_iff t A).mpr fun i j e => Classical.byContradiction fun hA => (h i j hA).2 e⟩
+
+/-- **The fields of the home.** For the pair of mirrors of `higgs_home`, a matrix in six variables is kept by both
+exactly when it has a colour block, a weak block and one entry for the sixth variable, and nothing else: the Standard
+Model's forces, one further diagonal direction (the extra `U(1)` of Lim and Maru's model) and the multiples of the
+identity. It is flipped by both exactly when its only entries join a weak variable to the sixth: for a Hermitian
+matrix, two complex numbers, one doublet. -/
+theorem higgs_home_fields (A : Matrix (Fin 6) (Fin 6) ℂ) :
+    ((mirrorMat homeFirst * A * mirrorMat homeFirst = A ∧ mirrorMat homeSecond * A * mirrorMat homeSecond = A) ↔
+        ∀ i j, A i j ≠ 0 →
+          (i ∈ homeColour ∧ j ∈ homeColour) ∨ (i ∈ homeWeak ∧ j ∈ homeWeak) ∨ (i = 5 ∧ j = 5)) ∧
+      ((mirrorMat homeFirst * A * mirrorMat homeFirst = -A ∧
+          mirrorMat homeSecond * A * mirrorMat homeSecond = -A) ↔
+        ∀ i j, A i j ≠ 0 → (i ∈ homeWeak ∧ j = 5) ∨ (i = 5 ∧ j ∈ homeWeak)) := by
+  have hk : ∀ i j : Fin 6, (homeFirst i = homeFirst j ∧ homeSecond i = homeSecond j) ↔
+      ((i ∈ homeColour ∧ j ∈ homeColour) ∨ (i ∈ homeWeak ∧ j ∈ homeWeak) ∨ (i = 5 ∧ j = 5)) := by
+    decide +kernel
+  exact ⟨(mirrors_keep_iff homeFirst homeSecond A).trans
+      ⟨fun h i j hA => (hk i j).mp (h i j hA), fun h i j hA => (hk i j).mpr (h i j hA)⟩,
+    (mirrors_flip_iff homeFirst homeSecond A).trans
+      ⟨fun h i j hA => (higgs_home.2.1 i j).mp (h i j hA), fun h i j hA => (higgs_home.2.1 i j).mpr (h i j hA)⟩⟩
+
+/-- Two diagonal matrices commute. -/
+private theorem diagonal_mul_comm {n : Type*} [Fintype n] [DecidableEq n] (a b : n → ℂ) :
+    Matrix.diagonal a * Matrix.diagonal b = Matrix.diagonal b * Matrix.diagonal a := by
+  rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+  congr 1
+  funext i
+  exact mul_comm (a i) (b i)
+
+/-- Two matrices written in the same basis multiply entry by entry in that basis. -/
+private theorem conj_mul_conj {n : Type*} [Fintype n] [DecidableEq n] {U V : Matrix n n ℂ} (h : V * U = 1)
+    (M N : Matrix n n ℂ) : U * M * V * (U * N * V) = U * (M * N) * V := by
+  have hc : ∀ X : Matrix n n ℂ, V * (U * X) = X := fun X => by rw [← Matrix.mul_assoc, h, Matrix.one_mul]
+  simp only [Matrix.mul_assoc, hc]
+
+open scoped Matrix in
+/-- **A tilt alone keeps a full set of directions.** A tilt, a constant value of a field in the hidden direction, is a
+Hermitian matrix `X`. In a unitary basis `U` that makes it diagonal, every diagonal matrix commutes with it: as many
+independent commuting directions as there are variables survive, whatever the tilt. So a tilt with no mirrors cannot
+remove a direction; in the home below it removes one, and that needs the mirrors. -/
+theorem tilt_alone_keeps_directions {n : Type*} [Fintype n] [DecidableEq n] {X : Matrix n n ℂ}
+    (hX : X.IsHermitian) :
+    ∃ U : Matrix n n ℂ, U * Uᴴ = 1 ∧
+      ∀ d : n → ℂ, X * (U * Matrix.diagonal d * Uᴴ) = U * Matrix.diagonal d * Uᴴ * X := by
+  obtain ⟨U, l, hU, hX', -⟩ := exists_unitary_diagonal hX
+  have hU' : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  refine ⟨U, hU, fun d => ?_⟩
+  rw [hX', conj_mul_conj hU', conj_mul_conj hU', diagonal_mul_comm (fun i => (l i : ℂ)) d]
+
+/-- **A tilt can be moved into a mirror.** Let `P` be a mirror, `P * P = 1`, and let `A` be kept by it, `A * P = P * A`.
+Then `A` commutes with the tilted mirror `W * P` exactly when it commutes with `W`. With `W` the turn made by a tilt,
+this is the rule of Haba, Harada, Hosotani and Kawamura (arXiv:hep-ph/0212035): a tilt is equivalent to no tilt and the
+second mirror replaced by `W * P`, and the surviving symmetry is what commutes with the two mirrors so obtained. The
+equivalence itself is physics from that source, not proved here. -/
+theorem tilt_into_mirror {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℂ) {A P : Matrix n n ℂ}
+    (hP : P * P = 1) (hA : A * P = P * A) : A * (W * P) = W * P * A ↔ A * W = W * A := by
+  constructor
+  · intro h
+    calc A * W = A * W * (P * P) := by rw [hP, Matrix.mul_one]
+      _ = A * (W * P) * P := by simp only [Matrix.mul_assoc]
+      _ = W * P * A * P := by rw [h]
+      _ = W * (P * A) * P := by simp only [Matrix.mul_assoc]
+      _ = W * (A * P) * P := by rw [hA]
+      _ = W * A * (P * P) := by simp only [Matrix.mul_assoc]
+      _ = W * A := by rw [hP, Matrix.mul_one]
+  · intro h
+    calc A * (W * P) = A * W * P := by rw [Matrix.mul_assoc]
+      _ = W * A * P := by rw [h]
+      _ = W * (A * P) := by rw [Matrix.mul_assoc]
+      _ = W * (P * A) := by rw [hA]
+      _ = W * P * A := by rw [Matrix.mul_assoc]
+
+/-- A diagonal matrix commutes with a matrix exactly when it takes equal values on the two variables of every nonzero
+entry. -/
+private theorem diagonal_commute_iff {n : Type*} [Fintype n] [DecidableEq n] (d : n → ℂ) (M : Matrix n n ℂ) :
+    Matrix.diagonal d * M = M * Matrix.diagonal d ↔ ∀ i j, M i j ≠ 0 → d i = d j := by
+  constructor
+  · intro h i j hij
+    have e := congrFun (congrFun h i) j
+    rw [Matrix.diagonal_mul, Matrix.mul_diagonal] at e
+    exact mul_right_cancel₀ hij (e.trans (mul_comm (M i j) (d j)))
+  · intro h
+    ext i j
+    rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
+    by_cases hij : M i j = 0
+    · rw [hij, mul_zero, zero_mul]
+    · rw [h i j hij]
+      exact mul_comm (d j) (M i j)
+
+/-- The turn made by a tilt of the Higgs field: the rotation of the plane of the fifth and sixth variables with cosine
+`c` and sine `s`, and the identity on the other four. The tilt is taken along the entry that joins the fifth variable,
+the neutral member of the weak pair, to the sixth. -/
+noncomputable def tiltTurn (c s : ℂ) : Matrix (Fin 6) (Fin 6) ℂ := Matrix.of fun i j =>
+  if i = j then (if i = 4 ∨ i = 5 then c else 1)
+  else if i = 4 ∧ j = 5 then -s else if i = 5 ∧ j = 4 then s else 0
+
+/-- The turn's entry from the fifth variable to the sixth is minus the sine. -/
+private theorem tiltTurn_four_five (c s : ℂ) : tiltTurn c s 4 5 = -s := by
+  rw [tiltTurn, Matrix.of_apply, ite_eq_right (by decide), ite_eq_left (by decide)]
+
+/-- Off the diagonal, the turn has entries only between the fifth and the sixth variable. -/
+private theorem tiltTurn_support {c s : ℂ} {i j : Fin 6} (hij : i ≠ j) (h : tiltTurn c s i j ≠ 0) :
+    (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 4) := by
+  rw [tiltTurn, Matrix.of_apply, ite_eq_right hij] at h
+  by_cases h1 : i = 4 ∧ j = 5
+  · exact Or.inl h1
+  · by_cases h2 : i = 5 ∧ j = 4
+    · exact Or.inr h2
+    · rw [ite_eq_right h1, ite_eq_right h2] at h
+      exact (h rfl).elim
+
+/-- A mirror applied twice is the identity. -/
+private theorem mirrorMat_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] (s : ι → Bool) :
+    mirrorMat s * mirrorMat s = 1 := by
+  rw [mirrorMat, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  congr 1
+  funext i
+  exact mirrorSign_sq (s i)
+
+/-- Two mirrors applied in turn make the mirror that reverses a variable when exactly one of them does. -/
+private theorem mirrorMat_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (a b : ι → Bool) :
+    mirrorMat a * mirrorMat b = mirrorMat fun i => a i != b i := by
+  unfold mirrorMat
+  rw [Matrix.diagonal_mul_diagonal]
+  congr 1
+  funext i
+  exact mirrorSign_mul (a i) (b i)
+
+/-- **Under a tilt a diagonal direction survives exactly when it agrees on the fifth and sixth variables.** Let the
+tilt turn the plane of the fifth and sixth variables by an angle with cosine `c` and sine `s ≠ 0`, and move it into the
+second mirror of the home, which becomes `tiltTurn c s * mirrorMat homeSecond`. A diagonal matrix, which the first
+mirror and the untilted second mirror always keep, commutes with the tilted second mirror exactly when its fifth and
+sixth entries are equal. So the tilt removes one of the diagonal directions and no more. That the matrices kept by the
+mirrors and the tilt together are these and the colour block was computed, not proved here. -/
+theorem tilt_keeps_iff {c s : ℂ} (hs : s ≠ 0) (d : Fin 6 → ℂ) :
+    Matrix.diagonal d * (tiltTurn c s * mirrorMat homeSecond) =
+        tiltTurn c s * mirrorMat homeSecond * Matrix.diagonal d ↔ d 4 = d 5 := by
+  have hP : mirrorMat homeSecond * mirrorMat homeSecond = 1 := mirrorMat_mul_self homeSecond
+  have hA : Matrix.diagonal d * mirrorMat homeSecond = mirrorMat homeSecond * Matrix.diagonal d :=
+    diagonal_mul_comm d fun i => mirrorSign (homeSecond i)
+  refine (tilt_into_mirror (tiltTurn c s) hP hA).trans
+    ((diagonal_commute_iff d (tiltTurn c s)).trans ⟨fun h => ?_, fun h i j hij => ?_⟩)
+  · refine h 4 5 ?_
+    rw [tiltTurn_four_five]
+    exact neg_ne_zero.mpr hs
+  · rcases eq_or_ne i j with e | e
+    · rw [e]
+    · rcases tiltTurn_support e hij with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rw [h1, h2]
+        exact h
+      · rw [h1, h2]
+        exact h.symm
+
+/-- Weak isospin's third component on the six variables: `1/2` and `-1/2` on the weak pair. -/
+noncomputable def homeIsospin : Fin 6 → ℂ := ![0, 0, 0, 1 / 2, -1 / 2, 0]
+
+/-- Hypercharge on the six variables: `-1/3` on the colours, `1/2` on the weak pair, none on the sixth, which is one
+sixth of the last entry of `sixWeights`. -/
+noncomputable def homeHyper : Fin 6 → ℂ := ![-1 / 3, -1 / 3, -1 / 3, 1 / 2, 1 / 2, 0]
+
+/-- **Of isospin and hypercharge, only the electric charge survives the tilt.** A combination `a` times weak isospin
+plus `b` times hypercharge commutes with the tilted second mirror exactly when `a = b`: when it is a multiple of their
+sum, the electric charge. This is the pattern of the Standard Model's Higgs mechanism; the tilt is taken along the
+neutral member of the doublet, as is conventional. -/
+theorem tilt_keeps_charge {c s : ℂ} (hs : s ≠ 0) (a b : ℂ) :
+    Matrix.diagonal (fun i => a * homeIsospin i + b * homeHyper i) * (tiltTurn c s * mirrorMat homeSecond) =
+        tiltTurn c s * mirrorMat homeSecond * Matrix.diagonal (fun i => a * homeIsospin i + b * homeHyper i) ↔
+      a = b := by
+  have e1 : homeIsospin 4 = -1 / 2 := rfl
+  have e2 : homeIsospin 5 = 0 := rfl
+  have e3 : homeHyper 4 = 1 / 2 := rfl
+  have e4 : homeHyper 5 = 0 := rfl
+  have key : a * homeIsospin 4 + b * homeHyper 4 = a * homeIsospin 5 + b * homeHyper 5 ↔ a = b := by
+    rw [e1, e2, e3, e4]
+    constructor
+    · intro h
+      linear_combination (-2 : ℂ) * h
+    · intro h
+      rw [h]
+      ring
+  exact (tilt_keeps_iff hs fun i => a * homeIsospin i + b * homeHyper i).trans key
+
+/-- With no tilt the turn is the identity. -/
+private theorem tiltTurn_one : tiltTurn 1 0 = 1 := by
+  ext i j
+  rw [tiltTurn, Matrix.of_apply]
+  by_cases h : i = j
+  · rw [ite_eq_left h, ite_self, h, Matrix.one_apply_eq]
+  · rw [ite_eq_right h, Matrix.one_apply_ne h]
+    by_cases h1 : i = 4 ∧ j = 5
+    · rw [ite_eq_left h1, neg_zero]
+    · rw [ite_eq_right h1, ite_self]
+
+/-- At full tilt, a half turn, the turn is itself a mirror: it reverses the fifth and the sixth variable. -/
+private theorem tiltTurn_half : tiltTurn (-1) 0 = mirrorMat homeFlip := by
+  have hT : ∀ i : Fin 6, i = 4 ∨ i = 5 → homeFlip i = true := by
+    decide +kernel
+  have hN : ∀ i : Fin 6, ¬(i = 4 ∨ i = 5) → homeFlip i = false := by
+    decide +kernel
+  ext i j
+  rw [tiltTurn, Matrix.of_apply, mirrorMat, Matrix.diagonal_apply]
+  by_cases h : i = j
+  · rw [ite_eq_left h, ite_eq_left h]
+    by_cases h4 : i = 4 ∨ i = 5
+    · have e : mirrorSign (homeFlip i) = -1 := congrArg mirrorSign (hT i h4)
+      rw [ite_eq_left h4, e]
+    · have e : mirrorSign (homeFlip i) = 1 := congrArg mirrorSign (hN i h4)
+      rw [ite_eq_right h4, e]
+  · rw [ite_eq_right h, ite_eq_right h]
+    by_cases h1 : i = 4 ∧ j = 5
+    · rw [ite_eq_left h1, neg_zero]
+    · rw [ite_eq_right h1, ite_self]
+
+/-- **The two ends of the tilt.** With no tilt the second mirror is unchanged. At full tilt, a half turn of the plane of
+the fifth and sixth variables, it becomes the mirror `diag(−, −, −, +, −, +)`, which reverses the fifth variable in
+place of the sixth. -/
+theorem tilt_ends :
+    tiltTurn 1 0 * mirrorMat homeSecond = mirrorMat homeSecond ∧
+      tiltTurn (-1) 0 * mirrorMat homeSecond = mirrorMat homeTurned := by
+  have h2 : ∀ i : Fin 6, (homeFlip i != homeSecond i) = homeTurned i := by
+    decide +kernel
+  have h3 : (fun i : Fin 6 => homeFlip i != homeSecond i) = homeTurned := funext h2
+  constructor
+  · rw [tiltTurn_one, Matrix.one_mul]
+  · rw [tiltTurn_half, mirrorMat_mul]
+    exact congrArg (fun m : Fin 6 → Bool => mirrorMat m) h3
+
+/-- **At full tilt the forces are those of four variables.** With the second mirror of `tilt_ends` at full tilt, the
+entries kept as forces are exactly the 12 between the three colours and the fifth variable: the forces of a block of
+four variables, not the Standard Model's. Haba, Hosotani, Kawamura and Yamashita (arXiv:hep-ph/0401183) compute that
+with the force fields alone the tilt settles at this end, and add further fields to hold it small. -/
+theorem higgs_home_full_tilt :
+    (∀ i j : Fin 6, KeptForce homeFirst homeTurned i j ↔
+        i ≠ j ∧ i ∈ ({0, 1, 2, 4} : Finset (Fin 6)) ∧ j ∈ ({0, 1, 2, 4} : Finset (Fin 6))) ∧
+      ((Finset.univ : Finset (Fin 6 × Fin 6)).filter fun x => KeptForce homeFirst homeTurned x.1 x.2).card = 12 := by
+  decide +kernel
+
+end HiggsHome
 
 end SMAnchor

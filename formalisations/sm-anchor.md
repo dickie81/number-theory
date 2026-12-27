@@ -522,6 +522,44 @@ The module proves:
   variables (the weights of `3` and `3̄`) or with four (those of `4`, `4̄` and `6`) is met only by zero
   (`SMAnchor.balanced_three`, `SMAnchor.balanced_four`). That `10 + 5̄` is anomaly-free is textbook, and the statement
   is elementary. It was found after the answer was known, and it leaves `N` free.
+- **A home for the Higgs field: two mirrors on six variables** (`SMAnchor.higgs_home`, `SMAnchor.higgs_home_charges`,
+  `SMAnchor.higgs_home_fields`, `SMAnchor.mirrors_keep_iff`, `SMAnchor.mirrors_flip_iff`, `SMAnchor.higgs_home_unique`,
+  `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`, `SMAnchor.higgs_hexagon`,
+  `SMAnchor.tilt_alone_keeps_directions`, `SMAnchor.tilt_into_mirror`, `SMAnchor.tilt_keeps_iff`,
+  `SMAnchor.tilt_keeps_charge`, `SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`): the Higgs field is a weak
+  doublet without colour. Among the entries of a matrix in five variables, the blocks `3 + 2` are the Standard Model's
+  forces, and every entry outside them joins a colour to a weak variable, so none has the Higgs field's charges.
+  Published gauge-Higgs unification adds a sixth variable and one hidden direction, an interval whose two ends act as
+  mirrors (see Source). A mirror reverses some of the variables: it is a diagonal matrix `P` of signs. A component `A`
+  of the force field survives at low energy when both mirrors keep it, `P A P = A`, and a component along the hidden
+  direction survives, as a scalar field, when both flip it, `P A P = −A`. That rule is physics from the sources and is
+  not proved here; what is proved is the bookkeeping that follows from it. For two mirrors and two different variables
+  `i` and `j`, call the entry `(i, j)` a force when neither mirror tells `i` from `j`, a scalar when both do, and
+  removed otherwise. For the pair of Lim and Maru, `diag(+, +, +, +, +, −)` and `diag(−, −, −, +, +, −)` with the
+  variables ordered colour, weak, sixth, the 30 entries are 8 forces, those inside the colour block and the weak
+  block, 4 scalars, those that join the weak pair to the sixth variable, and 18 removed (`SMAnchor.higgs_home`). With
+  the charges of the five-variable picture, and none on the sixth variable, the 4 scalars are a weak doublet without
+  colour of hypercharge `1/2` and its conjugate (`SMAnchor.higgs_home_charges`). The same holds for matrices. What
+  both mirrors keep has entries only between variables that neither tells apart, and what both flip has entries only
+  between variables that both tell apart (`SMAnchor.mirrors_keep_iff`, `SMAnchor.mirrors_flip_iff`); for the pair
+  above these are a colour block, a weak block and one entry for the sixth variable, and the entries between the weak
+  pair and the sixth variable (`SMAnchor.higgs_home_fields`). The shape is forced among mirrors of this kind. Take any
+  set of variables and any two mirrors. If the forces are exactly the entries inside a colour block and inside a weak
+  block, no scalar starts at a colour, and there is a scalar, then there is exactly one further variable, and the
+  scalars are exactly the entries that join it to the weak block (`SMAnchor.higgs_home_unique`). With three colours and
+  a weak pair the number of variables is six (`SMAnchor.higgs_home_six`), and the pair above meets the conditions
+  (`SMAnchor.higgs_home_conditions`). On three variables the mirror `diag(+, +, −)` at both ends keeps 2 entries as
+  forces and the other 4 as scalars (`SMAnchor.higgs_hexagon`), the weak half of a second published model. A nonzero
+  value of the scalar, a tilt, is a Hermitian matrix. Alone it removes no direction: in a basis that makes it diagonal
+  every diagonal matrix commutes with it (`SMAnchor.tilt_alone_keeps_directions`). With the mirrors, the sources
+  replace the tilt by a turn `W` of the second mirror `P`, and a matrix that `P` keeps commutes with `W P` exactly when
+  it commutes with `W` (`SMAnchor.tilt_into_mirror`). For the turn of the plane of the fifth and sixth variables by an
+  angle whose sine is not zero, a diagonal matrix commutes with the turned mirror exactly when its fifth and sixth
+  entries agree (`SMAnchor.tilt_keeps_iff`); of weak isospin and hypercharge only the multiples of their sum, the
+  electric charge, do (`SMAnchor.tilt_keeps_charge`). With no turn the second mirror is unchanged, and at a half turn
+  it is `diag(−, −, −, +, −, +)` (`SMAnchor.tilt_ends`), for which the forces are the 12 entries of a block of four
+  variables (`SMAnchor.higgs_home_full_tilt`). The statements are elementary. The construction is the sources',
+  nothing in it comes from arithmetic, and it was formalised after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -976,6 +1014,28 @@ an arithmetic home and show where that home stops.
   matrices of determinant one multiply the couplings by `ζ⁵` and `ζ³`, `ζ` a root of unity of order `n`. The five and
   the three come from the kinds of fields chosen, and nothing here bears on the split `3 + 2` or on the number of
   families.
+- **The Higgs field has a home one variable up, and the home is borrowed.** The five variables of these results hold
+  the Standard Model's forces and one family of its matter, but not its Higgs field. Six variables and a hidden
+  interval with a mirror at each end give the field a place among the components of the force field, with the right
+  charges (`SMAnchor.higgs_home`, `SMAnchor.higgs_home_charges`, `SMAnchor.higgs_home_fields`). This is the
+  gauge-Higgs unification of Burdman and Nomura (2002), of Haba, Hosotani, Kawamura and Yamashita (2004) and of Lim
+  and Maru (2007), on an interval with a parity at each end as in Kawamura (2000). Among pairs of mirrors that are
+  diagonal matrices of signs, on any number of variables, the Standard Model's forces, no coloured scalar and at least
+  one scalar leave only this shape: one further variable, joined to the weak block (`SMAnchor.higgs_home_unique`,
+  `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`). A value of the field then acts as the Higgs field
+  does. Alone it would remove no direction (`SMAnchor.tilt_alone_keeps_directions`); with the mirrors it removes one
+  of the diagonal directions and leaves, of isospin and hypercharge, the electric charge (`SMAnchor.tilt_into_mirror`,
+  `SMAnchor.tilt_keeps_iff`, `SMAnchor.tilt_keeps_charge`). None of this is derived. The sixth variable, the hidden
+  direction, the mirrors, the rule for what survives and the replacement of a tilt by a turned mirror are taken from
+  the sources, and no arithmetic enters. The uniqueness covers one kind of mirror in one family of groups, it was
+  stated after the answer was known, and whether it is in the literature was not checked. The sources also show what
+  the home costs. The mirrors keep a further force of `U(1)` type, which has to be removed by other means: in Lim and
+  Maru's model it is anomalous and becomes heavy, and Haba, Hosotani, Kawamura and Yamashita assume a further Higgs
+  field for it. With the force fields alone the tilt settles at a half turn (Haba, Hosotani, Kawamura and Yamashita),
+  where the forces are those of a block of four variables (`SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`), so
+  both models add further fields to hold the tilt small. Hypercharge has the strength, relative to the weak force, of
+  the five-variable picture (Lim and Maru), and the comparison with measurement is left open there. The results fix no
+  mass, and they say nothing on the number of families.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1206,6 +1266,22 @@ itself. What is proved is relative, as listed.
   imaginary quadratic fields*, arXiv 0809.0799 (2008), p. 3 (Lemma 1).
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
+- A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
+  Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
+  with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
+  hep-ph/0107331 (2001), abstract, and G. Burdman and Y. Nomura, *Unification of Higgs and gauge fields in five
+  dimensions*, arXiv hep-ph/0210257 (2002), abstract (Higgs doublets as components of the force field along hidden
+  directions, with the weak force in `SU(3)` or all forces in `SU(6)`); N. Haba, Y. Hosotani, Y. Kawamura and T.
+  Yamashita, *Dynamical symmetry breaking in gauge-Higgs unification on orbifold*, arXiv hep-ph/0401183 (2004), eq. (11)
+  and eqs. (34)–(41) with the text after them (the mirror `diag(1, −1, −1)` for the weak `SU(3)`; a pair for `SU(6)`
+  that is the pair of `SMAnchor.higgs_home` up to the order of the two ends, overall signs and the order of the
+  variables; with the force fields alone the tilt settles at a half turn, and further fields are added; the further
+  `U(1)`); C. S. Lim and N. Maru, *Towards a realistic grand gauge-Higgs unification*, arXiv 0706.1397 (2007), eqs. (1)
+  and (10)–(11) with the text after them, and pp. 5–6 (the pair of mirrors; the surviving symmetry
+  `SU(3) × SU(2) × U(1) × U(1)`, with the hypercharge inside the first five variables; one Higgs doublet; the further
+  `U(1)`; the fields added for the tilt); N. Haba, M. Harada, Y. Hosotani and Y. Kawamura, *Dynamical rearrangement of
+  gauge symmetry on the orbifold `S¹/Z₂`*, arXiv hep-ph/0212035 (2002), eqs. (2.23)–(2.25) (a tilt is equivalent to a
+  turn of the second mirror, and the surviving symmetry is what commutes with both mirrors).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1294,6 +1370,27 @@ No paper here uses these results; they are formalised for their own sake.
   `eᵢ + eⱼ`: `e₁ + e₂`, `e₁ + e₃` and `e₁ + e₄`. That these sums are the anomalies, and that their vanishing along every
   whole-number direction is the vanishing of the cubic anomaly of the group of diagonal matrices, is textbook and not
   formalised.
+- **Mirrors as choices of variables to reverse.** In `SMAnchor.higgs_home` and the statements around it a mirror is a
+  function from the variables to `Bool`, `true` for a reversed variable, and an entry `(i, j)` stands for the
+  off-diagonal direction of the matrix algebra with that entry. `SMAnchor.KeptForce` and `SMAnchor.KeptScalar` are the
+  two conditions on a pair of such functions. That the kept entries are the fields that survive at low energy on a
+  hidden interval is physics from the sources and is not formalised, and neither are the interval, its two ends or the
+  fields on it. `SMAnchor.mirrorMat` is the diagonal matrix of signs over the complex numbers.
+  `SMAnchor.mirrors_keep_iff` and `SMAnchor.mirrors_flip_iff` are stated for all complex matrices, with no condition
+  that they be Hermitian or traceless, so the kept matrices include the diagonal ones and among them the multiples of
+  the identity. `SMAnchor.higgs_home_charges` compares multisets of charges, each a list of the two labels of colour,
+  the label of the weak force and six times the hypercharge (`SMAnchor.sixWeights`). That these are the charges of the
+  fields is not formalised, and the sixth variable carries none, as in Lim and Maru's model.
+  `SMAnchor.higgs_home_unique` takes the colour block and the weak block as finite sets in an arbitrary type of
+  variables. It asks that no kept scalar start at a colour; as the condition is symmetric in the two variables, none
+  ends at one either. `SMAnchor.higgs_home_six` adds that the variables are finitely many, with three colours and a
+  weak pair. Only mirrors of this diagonal kind are covered. In the statements on the tilt, `SMAnchor.tiltTurn c s` is
+  the matrix that turns the plane of the fifth and sixth variables with cosine `c` and sine `s`, for any two complex
+  numbers. That it is the exponential of a tilt along the neutral member of the doublet, and that a tilt is equivalent
+  to this turn of the second mirror, are not formalised. `SMAnchor.tilt_keeps_iff` and `SMAnchor.tilt_keeps_charge`
+  are about diagonal matrices only: which other matrices the two mirrors and the tilt keep is not formalised.
+  `SMAnchor.tilt_alone_keeps_directions` gives a matrix `U` with `U Uᴴ = 1` and states that every `U diag(d) Uᴴ`
+  commutes with the tilt; it does not count dimensions.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1521,6 +1618,22 @@ No paper here uses these results; they are formalised for their own sake.
   give `6c₃ = 0`. The ten triples give thirty linear equations, and `omega` solves them: all `nᵢⱼ` are equal and each
   `mᵢ` is their negative. Conversely `∑_{i<j} (yᵢ + yⱼ)³ − ∑ yᵢ³ = 3 (∑ yᵢ²)(∑ yᵢ)`, which vanishes when `∑ yᵢ = 0`.
   With three and with four variables the same restriction leaves only zero.
+- **The Higgs home.** The statements about the pair of mirrors on six variables, their charges and the mirror on three
+  variables are finite and are checked by `decide +kernel`. For the uniqueness, give each variable the pair of truth
+  values that the two mirrors assign to it. There are four such pairs; an entry is a force when its two variables have
+  the same pair, and a scalar when they have opposite pairs. Fix a colour. A variable outside the colour block has
+  neither the colour's pair, or a force would join it to the colour, nor the opposite pair, or a scalar would touch
+  colour. So it has one of the two remaining pairs, and two such variables have equal or opposite pairs (sixty-four
+  cases, by `decide +kernel`). The variables with the pair of the weak block are joined to it by forces and so lie in
+  it. Two different variables with the opposite pair would be joined by a force and would lie in one block, which they
+  cannot, so there is at most one, and a scalar provides one. For matrices, the entry `(i, j)` of `P A P` is the entry
+  of `A` times the signs of `i` and of `j`, which gives both equivalences. If `P² = 1` and `A P = P A`, then
+  `A W P = W P A` multiplied on the right by `P` is `A W = W A`, and conversely. A diagonal matrix commutes with a
+  matrix `M` exactly when it takes equal values on the two variables of each nonzero entry of `M`, and off the diagonal
+  the turn has entries only between the fifth and the sixth variable. The half turn is the mirror that reverses those
+  two variables, and the product of two mirrors is the mirror that reverses a variable when exactly one of them does.
+  For a tilt alone, `SMAnchor.exists_unitary_diagonal` writes it as `U D Uᴴ` with `D` diagonal, and diagonal matrices
+  commute.
 
 ## What is not here
 
@@ -1535,4 +1648,8 @@ argument behind the cancellation of global anomalies of spinor families; the bor
 9, 16 and 24; whether the sign change `δ` lies in the normal subgroup of `SMAnchor.eisSU` generated by the shears along
 `e₁`, which would make a homomorphism that kills them trivial, and with it every homomorphism from `SMAnchor.eisSU` to
 the permutations of three things or to a commutative group; the net numbers that balance the short charges of `SU(n)`
-for `n ≥ 6`; the gauge couplings, masses and mixing angles, on which these results say nothing.
+for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, the rule for the fields that survive on it,
+the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
+mirrors that are not diagonal matrices of signs, groups other than those of matrices in `n` variables, and the full
+list of the matrices that the two mirrors and a tilt keep; the gauge couplings, masses and mixing angles, on which
+these results say nothing.

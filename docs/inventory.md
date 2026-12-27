@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 2979 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 2994 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1691 |
+| `lib/core` | 320 | 1706 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2038,6 +2038,21 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.hom_perm_three_sq`: Every element of `Γ` acts on three things as the identity or as a swap ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hom_comm_image_two`: A homomorphism from `Γ` to a commutative group takes at most two values ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hom_comm_sq`: Every value of a homomorphism from `Γ` to a commutative group has square one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home`: Two mirrors on six variables keep the Standard Model's forces and one Higgs doublet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_charges`: The kept scalars have the charges of the Higgs field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_conditions`: The home meets the conditions of the uniqueness statement ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_hexagon`: One mirror on three variables keeps a weak force and a doublet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_unique`: The home is forced: one further variable, joined to the weak block ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_six`: Three colours and a weak pair need exactly six variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrors_keep_iff`: What two mirrors keep ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrors_flip_iff`: What two mirrors flip ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_fields`: The fields of the home ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tilt_alone_keeps_directions`: A tilt alone keeps a full set of directions ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tilt_into_mirror`: A tilt can be moved into a mirror ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tilt_keeps_iff`: Under a tilt a diagonal direction survives exactly when it agrees on the fifth and sixth variables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tilt_keeps_charge`: Of isospin and hypercharge, only the electric charge survives the tilt ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tilt_ends`: The two ends of the tilt ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_home_full_tilt`: At full tilt the forces are those of four variables ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

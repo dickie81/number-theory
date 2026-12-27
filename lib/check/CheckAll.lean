@@ -3516,6 +3516,21 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.hom_perm_three_sq
 #print axioms SMAnchor.hom_comm_image_two
 #print axioms SMAnchor.hom_comm_sq
+#print axioms SMAnchor.higgs_home
+#print axioms SMAnchor.higgs_home_charges
+#print axioms SMAnchor.higgs_home_conditions
+#print axioms SMAnchor.higgs_hexagon
+#print axioms SMAnchor.higgs_home_unique
+#print axioms SMAnchor.higgs_home_six
+#print axioms SMAnchor.mirrors_keep_iff
+#print axioms SMAnchor.mirrors_flip_iff
+#print axioms SMAnchor.higgs_home_fields
+#print axioms SMAnchor.tilt_alone_keeps_directions
+#print axioms SMAnchor.tilt_into_mirror
+#print axioms SMAnchor.tilt_keeps_iff
+#print axioms SMAnchor.tilt_keeps_charge
+#print axioms SMAnchor.tilt_ends
+#print axioms SMAnchor.higgs_home_full_tilt
 
 /-! ### What `cglDensity` uses
 
