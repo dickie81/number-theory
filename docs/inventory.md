@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3008 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3015 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1720 |
+| `lib/core` | 320 | 1727 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2067,6 +2067,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.hill_summit_cube`: The summit is reached by steps at right angles ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hill_standard_model`: The hill over a hexagon and one more step ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.hill_standard_model_cell`: The cell over a hexagon and one more step ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step`: A fourth step over the hexagon and one more step ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_top`: The top of the hill over four steps ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_floor`: The lowest value on the prism is at its twelve corners ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_free`: The free region is a prism over a hexagon ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_landing`: The lowest cell with no shorter vector ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_hypercharge`: At a corner the part left standing is the hypercharge direction ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hill_fourth_step_six`: Six copies of the standing part close ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

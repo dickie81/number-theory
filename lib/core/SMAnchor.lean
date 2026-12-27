@@ -356,6 +356,19 @@ singles the group out, and the facts that limit the answer.
   geometry, built on the library's `GramVolume`. That a grid moves, the rule of motion, the direction in which an
   energy changes with the cell and any link with the cosmological constant are not formalised, and the statements
   were written after the answer was known.
+* **A fourth step** (`hill_fourth_step`, `hill_fourth_step_top`, `hill_fourth_step_free`, `hill_fourth_step_floor`,
+  `hill_fourth_step_landing`, `hill_fourth_step_hypercharge`, `hill_fourth_step_six`): add a fourth step of the same
+  length to the hexagon's pair and the step at right angles to it, the colour and weak forces side by side, with
+  overlaps `a, b` with the pair and `c` with the third step. The square of the cell is
+  `12 − 4(a² + ab + b²) − 3c²`: at most `12`, and `12` only when the new step is at right angles to the other three.
+  No whole-number combination of the four steps, with coefficients not all zero, is shorter than the steps exactly on
+  the prism `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1`, `|c| ≤ 1`; there the square of the cell is at least `5`, and it is
+  `5` exactly at the twelve corners. In five whole-number coordinates one corner has the overlaps of the root lattice
+  `A₄` of `SU(5)` (textbook); there the part of the fourth step at right angles to the other three is one sixth of
+  `(2, 2, 2, −3, −3)`, minus the hypercharges, and a whole multiple of it is a whole-number combination of the four
+  steps exactly when the multiple is divisible by six. This is textbook lattice geometry. The five coordinates are put
+  in by hand, nothing here says that a grid moves, twelve and six count corners and copies of a vector and not
+  families, and the statements were written after the answer was known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -14683,9 +14696,31 @@ height, Pythagoras, the inequalities of Hadamard and Fischer), built on the libr
   at `a = b = 0` is that of the root lattices `A₂` and `A₁`, of the colour force and the weak force, side by side,
   and the table at `(−1, 0)` is that of the root lattice `A₃` (textbook).
 
+The last statements add a fourth step to the three of `hill_standard_model` at the top of their hill: a hexagon's
+pair and a third step at right angles to both, all of squared length `2`. The fourth step has squared length `2` and
+overlaps `a` and `b` with the pair and `c` with the third step.
+
+* `hill_fourth_step`, `hill_fourth_step_top`: the square of the cell of the four steps is
+  `12 − 4(a² + ab + b²) − 3c²`, at most `12` and `12` only at `a = b = c = 0`. The shadow of the fourth step is
+  `(2a + b)/3` and `(a + 2b)/3` times the steps of the pair plus `c/2` times the third step, and the square of its
+  height is the square of the cell divided by `6`.
+* `hill_fourth_step_free`: every whole-number combination of the four steps whose coefficients are not all zero has
+  squared length at least `2` exactly when `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` and `|c| ≤ 1`, a prism over a
+  hexagon.
+* `hill_fourth_step_floor`, `hill_fourth_step_landing`: on that prism the square of the cell is at least `5`, and it
+  is `5` exactly at the twelve corners: `(a, b)` one of `(1, 0)`, `(0, 1)`, `(−1, 1)`, `(−1, 0)`, `(0, −1)`,
+  `(1, −1)`, and `c = ±1`.
+* `hill_fourth_step_hypercharge`, `hill_fourth_step_six`: in five whole-number coordinates the steps
+  `(1, −1, 0, 0, 0)`, `(0, 1, −1, 0, 0)`, `(0, 0, 0, 1, −1)` and `(0, 0, 1, −1, 0)` sit at the corner
+  `(a, b, c) = (0, −1, −1)`. Their table of overlaps is that of the root lattice `A₄`, of the group `SU(5)`
+  (textbook). Six times the part of the fourth step at right angles to the other three is `(2, 2, 2, −3, −3)`, minus
+  the charges `6Y` of `fiveWeights`, and a whole multiple of that part is a whole-number combination of the four
+  steps exactly when the multiple is divisible by `6`.
+
 Nothing here says that a grid moves, by which rule, or in which direction. That an energy grows with the cell, the
-rule of motion and any link with the cosmological constant are not formalised; the statements were written after the
-answer was known. -/
+rule of motion and any link with the cosmological constant are not formalised. The five coordinates are put in by
+hand, the twelve corners and the six copies count places and copies of a vector and not families of particles, and
+the statements were written after the answer was known. -/
 
 section Hill
 
@@ -14953,6 +14988,429 @@ theorem hill_standard_model_cell {E : Type*} [NormedAddCommGroup E] [InnerProduc
     (a b : ℝ) (hv : Matrix.gram ℝ v = hexStep a b) :
     GramVolume.vol v ^ 2 = 6 - 2 * (a ^ 2 + a * b + b ^ 2) := by
   rw [GramVolume.vol_sq, hv, (hill_standard_model a b).1]
+
+/-- The square of a number between `−1` and `1` is at most `1`. -/
+private theorem hill_sq_le_one {x : ℝ} (h : |x| ≤ 1) : x ^ 2 ≤ 1 := by
+  have h1 : 0 ≤ 1 + x := by linarith [(abs_le.1 h).1]
+  have h2 : 0 ≤ 1 - x := by linarith [(abs_le.1 h).2]
+  nlinarith [mul_nonneg h1 h2]
+
+/-- On the hexagon `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` the value `a² + ab + b²` is at most `1`, and it is `1` only
+at the six corners. -/
+private theorem hill_hexagon (a b : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hab : |a + b| ≤ 1) :
+    a ^ 2 + a * b + b ^ 2 ≤ 1 ∧
+      (a ^ 2 + a * b + b ^ 2 = 1 →
+        (a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = -1 ∧ b = 1) ∨ (a = -1 ∧ b = 0) ∨ (a = 0 ∧ b = -1) ∨
+          (a = 1 ∧ b = -1)) := by
+  have a1 : 0 ≤ 1 + a := by linarith [(abs_le.1 ha).1]
+  have a2 : 0 ≤ 1 - a := by linarith [(abs_le.1 ha).2]
+  have b1 : 0 ≤ 1 + b := by linarith [(abs_le.1 hb).1]
+  have b2 : 0 ≤ 1 - b := by linarith [(abs_le.1 hb).2]
+  have s1 : 0 ≤ 1 + (a + b) := by linarith [(abs_le.1 hab).1]
+  have s2 : 0 ≤ 1 - (a + b) := by linarith [(abs_le.1 hab).2]
+  have hP : 0 ≤ (1 + a) * (1 + b) * (1 - (a + b)) := mul_nonneg (mul_nonneg a1 b1) s2
+  have hQ : 0 ≤ (1 - a) * (1 - b) * (1 + (a + b)) := mul_nonneg (mul_nonneg a2 b2) s1
+  have hid : 2 * (1 - (a ^ 2 + a * b + b ^ 2)) =
+      (1 + a) * (1 + b) * (1 - (a + b)) + (1 - a) * (1 - b) * (1 + (a + b)) := by ring
+  refine ⟨by linarith [hP, hQ, hid], fun h => ?_⟩
+  have hP0 : (1 + a) * (1 + b) * (1 - (a + b)) = 0 := by linarith [hP, hQ, hid, h]
+  have hQ0 : (1 - a) * (1 - b) * (1 + (a + b)) = 0 := by linarith [hP, hQ, hid, h]
+  have hP' : 1 + a = 0 ∨ 1 + b = 0 ∨ 1 - (a + b) = 0 := by
+    rcases mul_eq_zero.1 hP0 with h1 | h1
+    · rcases mul_eq_zero.1 h1 with h2 | h2
+      · exact Or.inl h2
+      · exact Or.inr (Or.inl h2)
+    · exact Or.inr (Or.inr h1)
+  have hQ' : 1 - a = 0 ∨ 1 - b = 0 ∨ 1 + (a + b) = 0 := by
+    rcases mul_eq_zero.1 hQ0 with h1 | h1
+    · rcases mul_eq_zero.1 h1 with h2 | h2
+      · exact Or.inl h2
+      · exact Or.inr (Or.inl h2)
+    · exact Or.inr (Or.inr h1)
+  rcases hP' with p | p | p <;> rcases hQ' with q | q | q
+  · exfalso
+    linarith [p, q]
+  · exact Or.inr (Or.inr (Or.inl ⟨by linarith [p], by linarith [q]⟩))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith [p], by linarith [p, q]⟩)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨by linarith [q], by linarith [p]⟩))))
+  · exfalso
+    linarith [p, q]
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith [p, q], by linarith [p]⟩))))
+  · exact Or.inl ⟨by linarith [q], by linarith [p, q]⟩
+  · exact Or.inr (Or.inl ⟨by linarith [p, q], by linarith [q]⟩)
+  · exfalso
+    linarith [p, q]
+
+/-- The squared lengths and the overlaps of three steps whose table of overlaps is `hexStep 0 0`. -/
+private theorem hill_hex_overlaps {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : Fin 3 → E)
+    (hu : Matrix.gram ℝ u = hexStep 0 0) :
+    (‖u 0‖ ^ 2 = 2 ∧ ‖u 1‖ ^ 2 = 2 ∧ ‖u 2‖ ^ 2 = 2) ∧
+      inner ℝ (u 0) (u 1) = -1 ∧ inner ℝ (u 0) (u 2) = 0 ∧ inner ℝ (u 1) (u 2) = 0 := by
+  have h : ∀ i j : Fin 3, inner ℝ (u i) (u j) = hexStep 0 0 i j := by
+    intro i j
+    have e := congrFun (congrFun hu i) j
+    rw [Matrix.gram, Matrix.of_apply] at e
+    exact e
+  have t00 : hexStep 0 0 0 0 = 2 := rfl
+  have t11 : hexStep 0 0 1 1 = 2 := rfl
+  have t22 : hexStep 0 0 2 2 = 2 := rfl
+  have t01 : hexStep 0 0 0 1 = -1 := rfl
+  have t02 : hexStep 0 0 0 2 = 0 := rfl
+  have t12 : hexStep 0 0 1 2 = 0 := rfl
+  exact ⟨⟨(real_inner_self_eq_norm_sq (u 0)).symm.trans ((h 0 0).trans t00),
+    (real_inner_self_eq_norm_sq (u 1)).symm.trans ((h 1 1).trans t11),
+    (real_inner_self_eq_norm_sq (u 2)).symm.trans ((h 2 2).trans t22)⟩,
+    (h 0 1).trans t01, (h 0 2).trans t02, (h 1 2).trans t12⟩
+
+/-- The squared length of a combination of four vectors, in their squared lengths and overlaps. -/
+private theorem hill_norm_comb {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x₁ x₂ x₃ x₄ : E)
+    (r₁ r₂ r₃ r₄ : ℝ) :
+    ‖r₁ • x₁ + r₂ • x₂ + r₃ • x₃ + r₄ • x₄‖ ^ 2 =
+      r₁ ^ 2 * ‖x₁‖ ^ 2 + r₂ ^ 2 * ‖x₂‖ ^ 2 + r₃ ^ 2 * ‖x₃‖ ^ 2 + r₄ ^ 2 * ‖x₄‖ ^ 2 +
+        2 * (r₁ * r₂ * inner ℝ x₁ x₂ + r₁ * r₃ * inner ℝ x₁ x₃ + r₁ * r₄ * inner ℝ x₁ x₄ +
+          r₂ * r₃ * inner ℝ x₂ x₃ + r₂ * r₄ * inner ℝ x₂ x₄ + r₃ * r₄ * inner ℝ x₃ x₄) := by
+  rw [← real_inner_self_eq_norm_sq (r₁ • x₁ + r₂ • x₂ + r₃ • x₃ + r₄ • x₄), ← real_inner_self_eq_norm_sq x₁,
+    ← real_inner_self_eq_norm_sq x₂, ← real_inner_self_eq_norm_sq x₃, ← real_inner_self_eq_norm_sq x₄]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
+  rw [real_inner_comm x₁ x₂, real_inner_comm x₁ x₃, real_inner_comm x₁ x₄, real_inner_comm x₂ x₃,
+    real_inner_comm x₂ x₄, real_inner_comm x₃ x₄]
+  ring
+
+/-- The square of a nonzero whole number is at least `1`. -/
+private theorem hill_int_one_le_sq {k : ℤ} (hk : k ≠ 0) : 1 ≤ k ^ 2 := by
+  rcases lt_trichotomy k 0 with h | h | h
+  · nlinarith [mul_self_nonneg (k + 1), h]
+  · exact absurd h hk
+  · nlinarith [mul_self_nonneg (k - 1), h]
+
+/-- A whole number and its negative are at most its square. -/
+private theorem hill_int_le_sq (k : ℤ) : (k : ℝ) ≤ (k : ℝ) ^ 2 ∧ -(k : ℝ) ≤ (k : ℝ) ^ 2 := by
+  have h1 : k ≤ k ^ 2 := by
+    rcases lt_trichotomy k 0 with h | h | h
+    · linarith [mul_self_nonneg k, h]
+    · linarith [mul_self_nonneg k, h]
+    · linarith [mul_self_nonneg (k - 1), h]
+  have h2 : -k ≤ k ^ 2 := by
+    rcases lt_trichotomy k 0 with h | h | h
+    · linarith [mul_self_nonneg (k + 1), h]
+    · linarith [mul_self_nonneg k, h]
+    · linarith [mul_self_nonneg k, h]
+  exact ⟨by exact_mod_cast h1, by exact_mod_cast h2⟩
+
+/-- For `|c| ≤ 1` and a number `t` with `t ≤ t²` and `−t ≤ t²`, as every whole number has, `t² + ct ≥ 0`. -/
+private theorem hill_segment {c t : ℝ} (hc : |c| ≤ 1) (ht : t ≤ t ^ 2 ∧ -t ≤ t ^ 2) : 0 ≤ t ^ 2 + c * t := by
+  have c1 : 0 ≤ 1 + c := by linarith [(abs_le.1 hc).1]
+  have c2 : 0 ≤ 1 - c := by linarith [(abs_le.1 hc).2]
+  rcases le_total 0 t with h | h
+  · linarith [mul_nonneg c1 h, ht.1]
+  · linarith [mul_nonneg c2 (neg_nonneg.2 h), ht.2]
+
+/-- For `(a, b)` in the hexagon and whole numbers `x`, `y`, the value `x² − xy + y² + ax + by` is not negative. -/
+private theorem hill_hex_int {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hab : |a + b| ≤ 1) (x y : ℤ) :
+    0 ≤ (x : ℝ) ^ 2 - (x : ℝ) * (y : ℝ) + (y : ℝ) ^ 2 + (a * (x : ℝ) + b * (y : ℝ)) := by
+  have hx := hill_int_le_sq x
+  have hy := hill_int_le_sq y
+  have hxy := hill_int_le_sq (x - y)
+  have hyx := hill_int_le_sq (y - x)
+  rw [Int.cast_sub] at hxy
+  rw [Int.cast_sub] at hyx
+  rcases le_total 0 (x : ℝ) with sx | sx
+  · rcases le_total 0 (y : ℝ) with sy | sy
+    · rcases le_total (x : ℝ) (y : ℝ) with s | s
+      · linarith [hill_segment hab hx, hill_segment hb hyx, mul_nonneg sx (sub_nonneg.2 s)]
+      · linarith [hill_segment ha hxy, hill_segment hab hy, mul_nonneg (sub_nonneg.2 s) sy]
+    · linarith [hill_segment ha hx, hill_segment hb hy, mul_nonneg sx (neg_nonneg.2 sy)]
+  · rcases le_total 0 (y : ℝ) with sy | sy
+    · linarith [hill_segment ha hx, hill_segment hb hy, mul_nonneg (neg_nonneg.2 sx) sy]
+    · rcases le_total (x : ℝ) (y : ℝ) with s | s
+      · linarith [hill_segment ha hxy, hill_segment hab hy,
+          mul_nonneg (neg_nonneg.2 (sub_nonpos.2 s)) (neg_nonneg.2 sy)]
+      · linarith [hill_segment hab hx, hill_segment hb hyx,
+          mul_nonneg (neg_nonneg.2 sx) (neg_nonneg.2 (sub_nonpos.2 s))]
+
+/-- On the prism, a combination of the four steps whose fourth coefficient has square at least `4` has squared
+length at least `2`; the coefficients may be any real numbers. -/
+private theorem hill_prism_far {a b c : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hab : |a + b| ≤ 1) (hc : |c| ≤ 1)
+    (x₁ x₂ x₃ x₄ : ℝ) (h4 : 4 ≤ x₄ ^ 2) :
+    2 ≤ 2 * x₁ ^ 2 - 2 * x₁ * x₂ + 2 * x₂ ^ 2 + 2 * x₃ ^ 2 + 2 * x₄ ^ 2 +
+      2 * x₄ * (a * x₁ + b * x₂ + c * x₃) := by
+  have hfloor : (5 : ℝ) ≤ 12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 := by
+    linarith [(hill_hexagon a b ha hb hab).1, hill_sq_le_one hc]
+  have hprod : (4 : ℝ) * 5 ≤ x₄ ^ 2 * (12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2) :=
+    mul_le_mul h4 hfloor (by norm_num) (sq_nonneg x₄)
+  have hid : 6 * (2 * x₁ ^ 2 - 2 * x₁ * x₂ + 2 * x₂ ^ 2 + 2 * x₃ ^ 2 + 2 * x₄ ^ 2 +
+      2 * x₄ * (a * x₁ + b * x₂ + c * x₃)) =
+      3 * (2 * x₁ - x₂ + a * x₄) ^ 2 + (3 * x₂ + (a + 2 * b) * x₄) ^ 2 + 3 * (2 * x₃ + c * x₄) ^ 2 +
+        x₄ ^ 2 * (12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2) := by ring
+  linarith [hid, hprod, sq_nonneg (2 * x₁ - x₂ + a * x₄), sq_nonneg (3 * x₂ + (a + 2 * b) * x₄),
+    sq_nonneg (2 * x₃ + c * x₄)]
+
+/-- On the prism, a whole-number combination of the four steps with coefficients not all zero has squared length
+at least `2`, written in the coefficients. -/
+private theorem hill_prism_form {a b c : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hab : |a + b| ≤ 1) (hc : |c| ≤ 1)
+    (k₁ k₂ k₃ k₄ : ℤ) (hk : k₁ ≠ 0 ∨ k₂ ≠ 0 ∨ k₃ ≠ 0 ∨ k₄ ≠ 0) :
+    2 ≤ 2 * (k₁ : ℝ) ^ 2 - 2 * (k₁ : ℝ) * (k₂ : ℝ) + 2 * (k₂ : ℝ) ^ 2 + 2 * (k₃ : ℝ) ^ 2 + 2 * (k₄ : ℝ) ^ 2 +
+      2 * (k₄ : ℝ) * (a * (k₁ : ℝ) + b * (k₂ : ℝ) + c * (k₃ : ℝ)) := by
+  have hcases : k₄ ≤ -2 ∨ k₄ = -1 ∨ k₄ = 0 ∨ k₄ = 1 ∨ 2 ≤ k₄ := by omega
+  rcases hcases with h | h | h | h | h
+  · have h4 : (4 : ℤ) ≤ k₄ ^ 2 := by nlinarith [mul_self_nonneg (k₄ + 2), h]
+    exact hill_prism_far ha hb hab hc _ _ _ _ (by exact_mod_cast h4)
+  · have e4 : (k₄ : ℝ) = -1 := by exact_mod_cast h
+    have h1 := hill_hex_int ha hb hab (-k₁) (-k₂)
+    have h2 := hill_segment hc (hill_int_le_sq (-k₃))
+    rw [Int.cast_neg, Int.cast_neg] at h1
+    rw [Int.cast_neg] at h2
+    rw [e4]
+    linarith [h1, h2]
+  · have e4 : (k₄ : ℝ) = 0 := by exact_mod_cast h
+    have h3 : k₁ ≠ 0 ∨ k₂ ≠ 0 ∨ k₃ ≠ 0 := by
+      rcases hk with g | g | g | g
+      · exact Or.inl g
+      · exact Or.inr (Or.inl g)
+      · exact Or.inr (Or.inr g)
+      · exact absurd h g
+    have hN : (1 : ℤ) ≤ k₁ ^ 2 - k₁ * k₂ + k₂ ^ 2 + k₃ ^ 2 := by
+      rcases h3 with g | g | g
+      · nlinarith [hill_int_one_le_sq g, sq_nonneg (2 * k₂ - k₁), sq_nonneg k₃]
+      · nlinarith [hill_int_one_le_sq g, sq_nonneg (2 * k₁ - k₂), sq_nonneg k₃]
+      · nlinarith [hill_int_one_le_sq g, sq_nonneg (2 * k₁ - k₂), sq_nonneg k₂]
+    have hN' : (1 : ℝ) ≤ (k₁ : ℝ) ^ 2 - (k₁ : ℝ) * (k₂ : ℝ) + (k₂ : ℝ) ^ 2 + (k₃ : ℝ) ^ 2 := by
+      exact_mod_cast hN
+    rw [e4]
+    linarith [hN']
+  · have e4 : (k₄ : ℝ) = 1 := by exact_mod_cast h
+    rw [e4]
+    linarith [hill_hex_int ha hb hab k₁ k₂, hill_segment hc (hill_int_le_sq k₃)]
+  · have h4 : (4 : ℤ) ≤ k₄ ^ 2 := by nlinarith [mul_self_nonneg (k₄ - 2), h]
+    exact hill_prism_far ha hb hab hc _ _ _ _ (by exact_mod_cast h4)
+
+/-- **A fourth step over the hexagon and one more step.** Let three steps have the table of overlaps `hexStep 0 0`:
+a hexagon's pair and a third step at right angles to both, all of squared length `2`. Let `w` have squared length `2`
+and overlaps `a`, `b` and `c` with the three. Then the square of the cell of the four steps is
+`12 − 4(a² + ab + b²) − 3c²`; the shadow of `w`, its part in the space of the three, is `(2a + b)/3` times the first
+plus `(a + 2b)/3` times the second plus `c/2` times the third; and the square of the height of `w` is the square of
+the cell divided by `6`. -/
+theorem hill_fourth_step {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (u : Fin 3 → E) (hu : Matrix.gram ℝ u = hexStep 0 0) (w : E) (a b c : ℝ) (hw : ‖w‖ ^ 2 = 2)
+    (ha : inner ℝ (u 0) w = a) (hb : inner ℝ (u 1) w = b) (hc : inner ℝ (u 2) w = c) :
+    GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) ^ 2 = 12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 ∧
+      (Submodule.span ℝ (Set.range u)).starProjection w =
+        ((2 * a + b) / 3) • u 0 + ((a + 2 * b) / 3) • u 1 + (c / 2) • u 2 ∧
+      ‖(Submodule.span ℝ (Set.range u))ᗮ.starProjection w‖ ^ 2 =
+        (12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2) / 6 := by
+  obtain ⟨⟨n0, n1, n2⟩, h01, h02, h12⟩ := hill_hex_overlaps u hu
+  have h00 : inner ℝ (u 0) (u 0) = 2 := (real_inner_self_eq_norm_sq (u 0)).trans n0
+  have h11 : inner ℝ (u 1) (u 1) = 2 := (real_inner_self_eq_norm_sq (u 1)).trans n1
+  have h22 : inner ℝ (u 2) (u 2) = 2 := (real_inner_self_eq_norm_sq (u 2)).trans n2
+  have h10 : inner ℝ (u 1) (u 0) = -1 := (real_inner_comm _ _).trans h01
+  have h20 : inner ℝ (u 2) (u 0) = 0 := (real_inner_comm _ _).trans h02
+  have h21 : inner ℝ (u 2) (u 1) = 0 := (real_inner_comm _ _).trans h12
+  obtain ⟨p, hpdef⟩ :
+      ∃ p : E, p = ((2 * a + b) / 3) • u 0 + ((a + 2 * b) / 3) • u 1 + (c / 2) • u 2 := ⟨_, rfl⟩
+  have hmem : ∀ i, u i ∈ Submodule.span ℝ (Set.range u) := fun i =>
+    Submodule.subset_span (Set.mem_range_self i)
+  have hp : p ∈ Submodule.span ℝ (Set.range u) := by
+    rw [hpdef]
+    exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.smul_mem _ _ (hmem 0))
+      (Submodule.smul_mem _ _ (hmem 1))) (Submodule.smul_mem _ _ (hmem 2))
+  have hi : ∀ x : E, inner ℝ x p =
+      (2 * a + b) / 3 * inner ℝ x (u 0) + (a + 2 * b) / 3 * inner ℝ x (u 1) + c / 2 * inner ℝ x (u 2) := by
+    intro x
+    rw [hpdef, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+      real_inner_smul_right]
+  have e0 : inner ℝ (u 0) (w - p) = 0 := by
+    rw [inner_sub_right, ha, hi, h00, h01, h02]
+    ring
+  have e1 : inner ℝ (u 1) (w - p) = 0 := by
+    rw [inner_sub_right, hb, hi, h10, h11, h12]
+    ring
+  have e2 : inner ℝ (u 2) (w - p) = 0 := by
+    rw [inner_sub_right, hc, hi, h20, h21, h22]
+    ring
+  have horth : ∀ i : Fin 3, inner ℝ (u i) (w - p) = 0 := by
+    intro i
+    fin_cases i
+    · exact e0
+    · exact e1
+    · exact e2
+  have hq : w - p ∈ (Submodule.span ℝ (Set.range u))ᗮ := by
+    refine (Submodule.mem_orthogonal _ _).2 fun x hx => ?_
+    induction hx using Submodule.span_induction with
+    | mem y hy =>
+        obtain ⟨i, rfl⟩ := hy
+        exact horth i
+    | zero => exact inner_zero_left _
+    | add y z _ _ hy hz => rw [inner_add_left, hy, hz, add_zero]
+    | smul r y _ hy => rw [real_inner_smul_left, hy, mul_zero]
+  have ha' : inner ℝ w (u 0) = a := (real_inner_comm _ _).trans ha
+  have hb' : inner ℝ w (u 1) = b := (real_inner_comm _ _).trans hb
+  have hc' : inner ℝ w (u 2) = c := (real_inner_comm _ _).trans hc
+  have hwp : inner ℝ w p = 2 / 3 * (a ^ 2 + a * b + b ^ 2) + c ^ 2 / 2 := by
+    rw [hi, ha', hb', hc']
+    ring
+  have hnorm : ‖w - p‖ ^ 2 = 2 - (2 / 3 * (a ^ 2 + a * b + b ^ 2) + c ^ 2 / 2) := by
+    have h1 : inner ℝ p (w - p) = 0 := Submodule.inner_right_of_mem_orthogonal hp hq
+    rw [← real_inner_self_eq_norm_sq (w - p), inner_sub_left, h1, sub_zero, inner_sub_right,
+      real_inner_self_eq_norm_sq, hw, hwp]
+  have hvol : GramVolume.vol u ^ 2 = 6 := by
+    rw [hill_standard_model_cell u 0 0 hu]
+    norm_num
+  have hsplit : p + (w - p) = w := by abel
+  have hsh : (Submodule.span ℝ (Set.range u)).starProjection (p + (w - p)) = p := by
+    rw [map_add, Submodule.starProjection_eq_self_iff.2 hp,
+      (Submodule.starProjection_apply_eq_zero_iff _).2 hq, add_zero]
+  have hst : (Submodule.span ℝ (Set.range u))ᗮ.starProjection (p + (w - p)) = w - p := by
+    rw [map_add, Submodule.starProjection_orthogonal_apply_eq_zero hp, zero_add,
+      Submodule.starProjection_eq_self_iff.2 hq]
+  rw [hsplit] at hsh hst
+  refine ⟨?_, hsh.trans hpdef, ?_⟩
+  · rw [hill_base_height, hst, mul_pow, hvol, hnorm]
+    ring
+  · rw [hst, hnorm]
+    ring
+
+/-- **The top of the hill over four steps.** The value `12 − 4(a² + ab + b²) − 3c²`, the square of the cell in
+`hill_fourth_step`, is at most `12`, and it is `12` only at `a = b = c = 0`: the fourth step at right angles to the
+other three. -/
+theorem hill_fourth_step_top (a b c : ℝ) :
+    12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 ≤ 12 ∧
+      (12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 = 12 ↔ a = 0 ∧ b = 0 ∧ c = 0) := by
+  refine ⟨by nlinarith [sq_nonneg (2 * a + b), sq_nonneg b, sq_nonneg c], ⟨fun h => ?_, ?_⟩⟩
+  · have hb : b = 0 :=
+      mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (2 * a + b), sq_nonneg c]) (mul_self_nonneg b))
+    have ha : a = 0 :=
+      mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (a + 2 * b), sq_nonneg c]) (mul_self_nonneg a))
+    have hc : c = 0 :=
+      mul_self_eq_zero.mp (le_antisymm (by nlinarith [sq_nonneg (2 * a + b), sq_nonneg b]) (mul_self_nonneg c))
+    exact ⟨ha, hb, hc⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    norm_num
+
+/-- **The lowest value on the prism is at its twelve corners.** For `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` and
+`|c| ≤ 1`, a prism over a hexagon, the value `12 − 4(a² + ab + b²) − 3c²` is at least `5`, and it is `5` exactly when
+`(a, b)` is one of `(1, 0)`, `(0, 1)`, `(−1, 1)`, `(−1, 0)`, `(0, −1)`, `(1, −1)` and `c` is `1` or `−1`. -/
+theorem hill_fourth_step_floor (a b c : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hab : |a + b| ≤ 1) (hc : |c| ≤ 1) :
+    5 ≤ 12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 ∧
+      (12 - 4 * (a ^ 2 + a * b + b ^ 2) - 3 * c ^ 2 = 5 ↔
+        ((a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = -1 ∧ b = 1) ∨ (a = -1 ∧ b = 0) ∨ (a = 0 ∧ b = -1) ∨
+          (a = 1 ∧ b = -1)) ∧ (c = 1 ∨ c = -1)) := by
+  obtain ⟨hN, hcorner⟩ := hill_hexagon a b ha hb hab
+  have hc2 : c ^ 2 ≤ 1 := hill_sq_le_one hc
+  refine ⟨by linarith [hN, hc2], ⟨fun h => ?_, ?_⟩⟩
+  · have hN1 : a ^ 2 + a * b + b ^ 2 = 1 := by linarith [hN, hc2, h]
+    have hc1 : c ^ 2 = 1 := by linarith [hN, hc2, h]
+    refine ⟨hcorner hN1, ?_⟩
+    have hc0 : (c - 1) * (c + 1) = 0 := by linear_combination hc1
+    rcases mul_eq_zero.1 hc0 with h1 | h1
+    · exact Or.inl (by linarith [h1])
+    · exact Or.inr (by linarith [h1])
+  · rintro ⟨(⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩), (rfl | rfl)⟩ <;>
+      norm_num
+
+/-- **The free region is a prism over a hexagon.** With the steps and overlaps of `hill_fourth_step`: every
+whole-number combination of the four steps whose coefficients are not all zero has squared length at least `2`, the
+squared length of the steps, exactly when `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` and `|c| ≤ 1`. -/
+theorem hill_fourth_step_free {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : Fin 3 → E)
+    (hu : Matrix.gram ℝ u = hexStep 0 0) (w : E) (a b c : ℝ) (hw : ‖w‖ ^ 2 = 2) (ha : inner ℝ (u 0) w = a)
+    (hb : inner ℝ (u 1) w = b) (hc : inner ℝ (u 2) w = c) :
+    (∀ k₁ k₂ k₃ k₄ : ℤ, k₁ ≠ 0 ∨ k₂ ≠ 0 ∨ k₃ ≠ 0 ∨ k₄ ≠ 0 →
+        2 ≤ ‖(k₁ : ℝ) • u 0 + (k₂ : ℝ) • u 1 + (k₃ : ℝ) • u 2 + (k₄ : ℝ) • w‖ ^ 2) ↔
+      |a| ≤ 1 ∧ |b| ≤ 1 ∧ |a + b| ≤ 1 ∧ |c| ≤ 1 := by
+  obtain ⟨⟨n0, n1, n2⟩, h01, h02, h12⟩ := hill_hex_overlaps u hu
+  have hq : ∀ r₁ r₂ r₃ r₄ : ℝ, ‖r₁ • u 0 + r₂ • u 1 + r₃ • u 2 + r₄ • w‖ ^ 2 =
+      2 * r₁ ^ 2 - 2 * r₁ * r₂ + 2 * r₂ ^ 2 + 2 * r₃ ^ 2 + 2 * r₄ ^ 2 +
+        2 * r₄ * (a * r₁ + b * r₂ + c * r₃) := by
+    intro r₁ r₂ r₃ r₄
+    rw [hill_norm_comb, n0, n1, n2, hw, h01, h02, ha, h12, hb, hc]
+    ring
+  constructor
+  · intro h
+    have key : ∀ k₁ k₂ k₃ : ℤ, (2 : ℝ) ≤ 2 * (k₁ : ℝ) ^ 2 - 2 * (k₁ : ℝ) * (k₂ : ℝ) + 2 * (k₂ : ℝ) ^ 2 +
+        2 * (k₃ : ℝ) ^ 2 + 2 + 2 * (a * (k₁ : ℝ) + b * (k₂ : ℝ) + c * (k₃ : ℝ)) := by
+      intro k₁ k₂ k₃
+      have e := h k₁ k₂ k₃ 1 (Or.inr (Or.inr (Or.inr one_ne_zero)))
+      rw [hq, Int.cast_one] at e
+      linarith [e]
+    have e1 := key (-1) 0 0
+    have e2 := key 1 0 0
+    have e3 := key 0 (-1) 0
+    have e4 := key 0 1 0
+    have e5 := key (-1) (-1) 0
+    have e6 := key 1 1 0
+    have e7 := key 0 0 (-1)
+    have e8 := key 0 0 1
+    push_cast at e1 e2 e3 e4 e5 e6 e7 e8
+    exact ⟨abs_le.2 ⟨by linarith [e2], by linarith [e1]⟩, abs_le.2 ⟨by linarith [e4], by linarith [e3]⟩,
+      abs_le.2 ⟨by linarith [e6], by linarith [e5]⟩, abs_le.2 ⟨by linarith [e8], by linarith [e7]⟩⟩
+  · rintro ⟨h1, h2, h3, h4⟩ k₁ k₂ k₃ k₄ hk
+    rw [hq]
+    linarith [hill_prism_form h1 h2 h3 h4 k₁ k₂ k₃ k₄ hk]
+
+/-- **The lowest cell with no shorter vector.** With the steps and overlaps of `hill_fourth_step`: if every
+whole-number combination of the four steps whose coefficients are not all zero has squared length at least `2`, the
+square of the cell of the four steps is at least `5`, and it is `5` exactly when `(a, b)` is one of `(1, 0)`,
+`(0, 1)`, `(−1, 1)`, `(−1, 0)`, `(0, −1)`, `(1, −1)` and `c` is `1` or `−1`. -/
+theorem hill_fourth_step_landing {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] (u : Fin 3 → E) (hu : Matrix.gram ℝ u = hexStep 0 0) (w : E) (a b c : ℝ)
+    (hw : ‖w‖ ^ 2 = 2) (ha : inner ℝ (u 0) w = a) (hb : inner ℝ (u 1) w = b) (hc : inner ℝ (u 2) w = c)
+    (hfree : ∀ k₁ k₂ k₃ k₄ : ℤ, k₁ ≠ 0 ∨ k₂ ≠ 0 ∨ k₃ ≠ 0 ∨ k₄ ≠ 0 →
+      2 ≤ ‖(k₁ : ℝ) • u 0 + (k₂ : ℝ) • u 1 + (k₃ : ℝ) • u 2 + (k₄ : ℝ) • w‖ ^ 2) :
+    5 ≤ GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) ^ 2 ∧
+      (GramVolume.vol (Sum.elim u fun _ : Fin 1 => w) ^ 2 = 5 ↔
+        ((a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = -1 ∧ b = 1) ∨ (a = -1 ∧ b = 0) ∨ (a = 0 ∧ b = -1) ∨
+          (a = 1 ∧ b = -1)) ∧ (c = 1 ∨ c = -1)) := by
+  obtain ⟨h1, h2, h3, h4⟩ := (hill_fourth_step_free u hu w a b c hw ha hb hc).1 hfree
+  rw [(hill_fourth_step u hu w a b c hw ha hb hc).1]
+  exact hill_fourth_step_floor a b c h1 h2 h3 h4
+
+/-- Four steps in five whole-number coordinates: `(1, −1, 0, 0, 0)` and `(0, 1, −1, 0, 0)`, a hexagon's pair in the
+first three coordinates; `(0, 0, 0, 1, −1)` in the last two; and `(0, 0, 1, −1, 0)`, which joins the two groups of
+coordinates. -/
+def fiveSteps : Fin 4 → Fin 5 → ℤ :=
+  ![![1, -1, 0, 0, 0], ![0, 1, -1, 0, 0], ![0, 0, 0, 1, -1], ![0, 0, 1, -1, 0]]
+
+/-- The list `(2, 2, 2, −3, −3)`: by `hill_fourth_step_hypercharge`, six times the part of the fourth step of
+`fiveSteps` at right angles to the other three. -/
+def fiveStanding : Fin 5 → ℤ := ![2, 2, 2, -3, -3]
+
+/-- **At a corner the part left standing is the hypercharge direction.** The four steps `fiveSteps` have squared
+length `2`, and their overlaps are those of the corner `(a, b, c) = (0, −1, −1)` of `hill_fourth_step_floor`: the
+first two overlap by `−1`, the third is at right angles to both, and the fourth has overlaps `0`, `−1`, `−1` with
+them. The list `fiveStanding = (2, 2, 2, −3, −3)` is `2`, `4`, `3` and `6` times the four steps added up, it is at
+right angles to the first three steps, and its squared length is `30`. So one sixth of it is the part of the fourth
+step at right angles to the other three, of squared length `5/6`. It is minus the charges `6Y` of `fiveWeights`. -/
+theorem hill_fourth_step_hypercharge :
+    (∀ i j : Fin 4, (∑ x, fiveSteps i x * fiveSteps j x) =
+        (![![2, -1, 0, 0], ![-1, 2, 0, -1], ![0, 0, 2, -1], ![0, -1, -1, 2]] : Fin 4 → Fin 4 → ℤ) i j) ∧
+      (∀ x : Fin 5, fiveStanding x =
+        2 * fiveSteps 0 x + 4 * fiveSteps 1 x + 3 * fiveSteps 2 x + 6 * fiveSteps 3 x) ∧
+      ((∑ x, fiveSteps 0 x * fiveStanding x) = 0 ∧ (∑ x, fiveSteps 1 x * fiveStanding x) = 0 ∧
+        (∑ x, fiveSteps 2 x * fiveStanding x) = 0) ∧
+      (∑ x, fiveStanding x * fiveStanding x) = 30 ∧ ∀ x : Fin 5, fiveStanding x = -(fiveWeights x).2.2.2 :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **Six copies of the standing part close.** A whole number `k` times one sixth of `fiveStanding`, the part of the
+fourth step of `fiveSteps` at right angles to the other three, is a whole-number combination of the four steps
+exactly when `6` divides `k`. -/
+theorem hill_fourth_step_six (k : ℤ) :
+    (∃ m₁ m₂ m₃ m₄ : ℤ, ∀ x : Fin 5, k * fiveStanding x =
+        6 * (m₁ * fiveSteps 0 x + m₂ * fiveSteps 1 x + m₃ * fiveSteps 2 x + m₄ * fiveSteps 3 x)) ↔
+      (6 : ℤ) ∣ k := by
+  constructor
+  · rintro ⟨m₁, m₂, m₃, m₄, hm⟩
+    have hv : (fiveStanding 0 = 2 ∧ fiveSteps 0 0 = 1 ∧ fiveSteps 1 0 = 0 ∧ fiveSteps 2 0 = 0 ∧
+        fiveSteps 3 0 = 0) ∧ fiveStanding 4 = -3 ∧ fiveSteps 0 4 = 0 ∧ fiveSteps 1 4 = 0 ∧
+        fiveSteps 2 4 = -1 ∧ fiveSteps 3 4 = 0 := by decide +kernel
+    obtain ⟨⟨a1, a2, a3, a4, a5⟩, b1, b2, b3, b4, b5⟩ := hv
+    have h0 := hm 0
+    have h4 := hm 4
+    rw [a1, a2, a3, a4, a5] at h0
+    rw [b1, b2, b3, b4, b5] at h4
+    omega
+  · rintro ⟨t, rfl⟩
+    refine ⟨2 * t, 4 * t, 3 * t, 6 * t, fun x => ?_⟩
+    rw [hill_fourth_step_hypercharge.2.1 x]
+    ring
 
 end Hill
 

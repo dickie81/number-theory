@@ -593,6 +593,30 @@ The module proves:
   (textbook). All of this is textbook Euclidean geometry: base times height, Pythagoras, and the inequalities of
   Hadamard and Fischer, here from the library's `GramVolume.vol_sumElim` and `GramVolume.vol_sumElim_le`. Nothing in it
   comes from arithmetic, and it was formalised after the answer was known.
+- **A fourth step over the hexagon and one more step** (`SMAnchor.hill_fourth_step`, `SMAnchor.hill_fourth_step_top`,
+  `SMAnchor.hill_fourth_step_free`, `SMAnchor.hill_fourth_step_floor`, `SMAnchor.hill_fourth_step_landing`,
+  `SMAnchor.hill_fourth_step_hypercharge`, `SMAnchor.hill_fourth_step_six`): take the three steps of
+  `SMAnchor.hill_standard_model` at the top of their hill, a hexagon's pair and a third step at right angles to both,
+  all of squared length `2`, and add a fourth step of squared length `2` with overlaps `a` and `b` with the pair and `c`
+  with the third step. The square of the cell of the four steps is `12 − 4(a² + ab + b²) − 3c²`, the shadow of the
+  fourth step is `(2a + b)/3` and `(a + 2b)/3` times the steps of the pair plus `c/2` times the third step, and the
+  square of its height is the square of the cell divided by `6` (`SMAnchor.hill_fourth_step`). The square of the cell is
+  at most `12`, and it is `12` only for `a = b = c = 0`, the fourth step at right angles to the other three
+  (`SMAnchor.hill_fourth_step_top`). Every whole-number combination of the four steps whose coefficients are not all
+  zero has squared length at least `2`, that of the steps, exactly when `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` and `|c| ≤
+  1`: a prism over a hexagon (`SMAnchor.hill_fourth_step_free`). On that prism the square of the cell is at least `5`,
+  and it is `5` exactly at the twelve corners, where `(a, b)` is one of `(1, 0)`, `(0, 1)`, `(−1, 1)`, `(−1, 0)`, `(0,
+  −1)`, `(1, −1)` and `c` is `1` or `−1` (`SMAnchor.hill_fourth_step_floor`, and `SMAnchor.hill_fourth_step_landing` for
+  four vectors with no shorter combination). In five whole-number coordinates the steps `(1, −1, 0, 0, 0)`, `(0, 1, −1,
+  0, 0)`, `(0, 0, 0, 1, −1)` and `(0, 0, 1, −1, 0)` have the overlaps of the corner `(0, −1, −1)`. The list `(2, 2, 2,
+  −3, −3)` is `2`, `4`, `3` and `6` times these steps added up, it is at right angles to the first three, and its
+  squared length is `30`; so one sixth of it is the part of the fourth step at right angles to the other three, of
+  squared length `5/6`. It is minus the charges `6Y = (−2, −2, −2, 3, 3)` of `SMAnchor.fiveWeights`, the hypercharges of
+  a colour triplet and a weak doublet (`SMAnchor.hill_fourth_step_hypercharge`). A whole multiple of that part is a
+  whole-number combination of the four steps exactly when the multiple is divisible by `6`
+  (`SMAnchor.hill_fourth_step_six`). The table of overlaps at the corner is that of the root lattice `A₄`, of `SU(5)`,
+  which contains `SU(3) × SU(2) × U(1)` (textbook; Ramond). All of this is textbook lattice geometry. The five
+  coordinates are put in by hand, nothing in it comes from arithmetic, and it was formalised after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1083,6 +1107,20 @@ an arithmetic home and show where that home stops.
   forces are at right angles by construction (textbook), so a lean of one force's step towards another's has no
   established physical meaning. The statements are textbook, they were written after the answer was known, and they say
   nothing on the number of families or on any mass.
+- **With a fourth step of the same length, the lowest cell that has no shorter vector is at the grid of one larger
+  group, and nothing here says that a grid goes there.** Add a fourth step to the colour hexagon's pair and the weak
+  step. As long as no whole-number combination is shorter than the steps, the overlaps stay in a prism over a hexagon;
+  the cell is largest when the fourth step is at right angles to the others, and smallest at the twelve corners of the
+  prism (`SMAnchor.hill_fourth_step_top`, `SMAnchor.hill_fourth_step_free`, `SMAnchor.hill_fourth_step_landing`). At the
+  corner written in coordinates the table of overlaps is that of the root lattice `A₄` of `SU(5)`, and the part of the
+  fourth step at right angles to the colour and weak steps points along the hypercharge of a colour triplet and a weak
+  doublet (`SMAnchor.hill_fourth_step_hypercharge`). This is the textbook fact that `SU(5)` contains `SU(3) × SU(2) ×
+  U(1)`, with the hypercharge as the direction that is left over, read off from the lattice (Ramond). A force with the
+  group `SU(5)` has not been observed, and the results are no evidence for one. The twelve corners are places on the
+  prism, and the six of `SMAnchor.hill_fourth_step_six` counts copies of one vector; neither is a number of families.
+  The results do not say that a grid moves, by which rule, or towards a corner, and they do not bear on the strengths of
+  the forces or on the cosmological constant. The statements are textbook, they were written after the answer was known,
+  and they say nothing on the number of families or on any mass.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1335,6 +1373,11 @@ itself. What is proved is relative, as listed.
   `lib/core/GramVolume.lean`) and the inequality for any grouping of the steps (`GramVolume.vol_le_prod_fiber`,
   `lib/core/KLatticeVolume.lean`). The tables of the root lattices `A₂`, `A₁` and `A₃` are their Cartan matrices
   (textbook).
+- The fourth step: textbook lattice geometry. The root lattice `A₄` is spanned by the differences of the five coordinate
+  vectors, and the table of overlaps of the four steps used here is its Cartan matrix (textbook). That the charges of
+  quarks and leptons fit into `SU(5) ⊃ SU(3) × SU(2) × U(1)`, and that the Dynkin diagram of the Standard Model's `SU(3)
+  × SU(2)` is reached from those of the larger groups by removing one node at a time, is in P. Ramond, *Exceptional
+  groups and physics*, arXiv hep-th/0301050 (2003), section 3, eq. (4) and the diagrams after eq. (7).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1466,6 +1509,24 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.hill_standard_model_cell` is about three vectors that have it. That the tables at `(0, 0)` and `(−1, 0)` are
   those of the root lattices `A₂ ⊕ A₁` and `A₃`, and that these belong to the colour and weak forces and to `SU(4)`, is
   textbook and not formalised.
+- **The fourth step through its overlaps.** `SMAnchor.hill_fourth_step` and the statements around it are about three
+  vectors `u` whose table of overlaps is `SMAnchor.hexStep 0 0` and a fourth vector `w` with `‖w‖² = 2` and overlaps
+  `a`, `b`, `c` with them, in a real inner product space, finite-dimensional where the cell appears.
+  `SMAnchor.hill_fourth_step_top` and `SMAnchor.hill_fourth_step_floor` are about the value `12 − 4(a² + ab + b²) − 3c²`
+  for real numbers `a`, `b`, `c`, including those for which no four vectors have these overlaps. In
+  `SMAnchor.hill_fourth_step_free` and `SMAnchor.hill_fourth_step_landing`, that there is no shorter vector is the
+  statement that every combination `k₁u₀ + k₂u₁ + k₃u₂ + k₄w` with whole numbers `kᵢ` not all zero has squared length at
+  least `2`. No lattice is formed, and a combination that is the zero vector although its coefficients are not all zero
+  counts as a shorter vector. Only the fourth step varies: the first three keep the table `hexStep 0 0`, so the
+  statements do not compare the corner with grids in which those steps change as well. `SMAnchor.fiveSteps` and
+  `SMAnchor.fiveStanding` are lists of whole numbers, and `SMAnchor.hill_fourth_step_hypercharge` states sums of their
+  products; that these are overlaps of vectors of `ℝ⁵`, and that one sixth of `fiveStanding` is the part of the fourth
+  step at right angles to the other three, is the reading of those sums and is not stated with a projection. Only the
+  corner `(0, −1, −1)` is written in coordinates. `SMAnchor.hill_fourth_step_six` clears the denominator: it asks when
+  `k` times `fiveStanding` is six times a whole-number combination of the four steps. That the table at the corner is
+  that of the root lattice `A₄`, that this is the root lattice of `SU(5)`, and that the direction `(2, 2, 2, −3, −3)` is
+  the hypercharge of `SU(3) × SU(2) × U(1)` inside `SU(5)` is textbook and not formalised; the Lean statement compares
+  the list with the charges of `SMAnchor.fiveWeights` only.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -1728,6 +1789,20 @@ No paper here uses these results; they are formalised for their own sake.
   inequality `GramVolume.vol_sumElim_le`. For steps at right angles to one another the table of overlaps is `m²` times
   the identity. The determinant of the 3 × 3 table is expanded, and `4(a² + ab + b²) = (2a + b)² + 3b² = (a + 2b)² +
   3a²` gives the bound and the case of equality.
+- **The fourth step.** The shadow is checked directly: the stated combination `p` of the three steps has the same
+  overlaps with them as `w`, so `w − p` is at right angles to their span, and `‖w − p‖² = 2 − ⟨w, p⟩`. Base times height
+  (`SMAnchor.hill_base_height`), with the square `6` of the cell of the three steps, gives the square of the cell. On
+  the hexagon `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` the two products in `2(1 − (a² + ab + b²)) = (1 + a)(1 + b)(1 − a − b)
+  + (1 − a)(1 − b)(1 + a + b)` are not negative, which gives `a² + ab + b² ≤ 1`, and equality makes both vanish, which
+  leaves the six corners. For the free region, one direction evaluates the squared length at the eight combinations `w ±
+  u₀`, `w ± u₁`, `w ± (u₀ + u₁)` and `w ± u₂`. For the other, the squared length of `k₁u₀ + k₂u₁ + k₃u₂ + k₄w` is `Q =
+  2k₁² − 2k₁k₂ + 2k₂² + 2k₃² + 2k₄² + 2k₄(ak₁ + bk₂ + ck₃)`. If `k₄ = 0`, `Q` is twice the whole number `k₁² − k₁k₂ +
+  k₂² + k₃²`, which is positive because four times it is `3k₁² + (2k₂ − k₁)² + 4k₃²`. If `k₄ = ±1`, `Q = 2 + 2(x² − xy +
+  y² + ax + by) + 2(z² + cz)` with `(x, y, z) = ±(k₁, k₂, k₃)`, and for whole numbers both brackets are not negative:
+  `z² ≥ |z|`, and the first bracket is split, by the signs of `x`, `y` and `x − y`, into two terms of the same kind and
+  a product that is not negative. If `|k₄| ≥ 2`, then `6Q = 3(2k₁ − k₂ + ak₄)² + (3k₂ + (a + 2b)k₄)² + 3(2k₃ + ck₄)² +
+  k₄²(12 − 4(a² + ab + b²) − 3c²) ≥ 4 · 5`. The statements in five coordinates are finite checks by the kernel, and for
+  the six copies the first and the last coordinate give `2k = 6m₁` and `3k = 6m₃`.
 
 ## What is not here
 
@@ -1746,5 +1821,7 @@ for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, th
 the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
 mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; any motion of
 a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff` and those around it) do not
-touch, and that the cell is the covolume of the lattice that the steps generate; the gauge couplings, masses and mixing
-angles, on which these results say nothing.
+touch, and that the cell is the covolume of the lattice that the steps generate; grids with more than four steps, the
+corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in coordinates, the root lattice
+`A₄` beyond its table of overlaps, and whether the cell at a corner is lowest among grids in which the first three steps
+change as well; the gauge couplings, masses and mixing angles, on which these results say nothing.

@@ -3545,6 +3545,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.hill_summit_cube
 #print axioms SMAnchor.hill_standard_model
 #print axioms SMAnchor.hill_standard_model_cell
+#print axioms SMAnchor.hill_fourth_step
+#print axioms SMAnchor.hill_fourth_step_top
+#print axioms SMAnchor.hill_fourth_step_floor
+#print axioms SMAnchor.hill_fourth_step_free
+#print axioms SMAnchor.hill_fourth_step_landing
+#print axioms SMAnchor.hill_fourth_step_hypercharge
+#print axioms SMAnchor.hill_fourth_step_six
 
 /-! ### What `cglDensity` uses
 
