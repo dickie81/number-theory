@@ -286,16 +286,23 @@ The module proves:
   other coordinates (`SMAnchor.signs_invisible_of_cast_eq_zero`). A form and its negative have the same isometries
   (`SMAnchor.neg_form_isometry_iff`), and in an odd number of variables one of the two has an even number of minus
   signs.
-- **A ruler hides the larger group** (`SMAnchor.ruler_invisible`, `SMAnchor.gauge_ruler_invisible`,
+- **A ruler hides the larger group** (`SMAnchor.ruler_invisible`, `SMAnchor.ruler_invisible_iff`,
+  `SMAnchor.ruler_invisible_self_iff`, `SMAnchor.ruler_invisible_quotient`, `SMAnchor.gauge_ruler_invisible`,
   `SMAnchor.gauge_matter_ruler_invisible`, `SMAnchor.finite_gauge_in_disguise`): let `G` act on sets `X` and `S`, on `S`
-  transitively, and let `K` fix `s₀ ∈ S`. Every `K`-invariant function `f` on `X` is `x ↦ F(x, s₀)` for exactly one
-  `G`-invariant function `F` on `X × S`, namely `F(x, g s₀) = f(g⁻¹ x)`. The same on a lattice, where the links take
-  values in `G`, every site carries a point of `S`, and a gauge transformation is one element of `G` for each site:
-  every function of the links that is gauge invariant for the stabiliser of `s₀` is, with `s₀` at every site, the value
-  of exactly one gauge-invariant function of links and site values (`SMAnchor.gauge_ruler_invisible`; with matter
-  fields, `SMAnchor.gauge_matter_ruler_invisible`). If that stabiliser is finite, this is a one-to-one correspondence
-  between the gauge-invariant functions of links and site values for `G` and the functions of the links alone that are
-  gauge invariant for a finite group (`SMAnchor.finite_gauge_in_disguise`).
+  transitively, and let `K` be the stabiliser of `s₀ ∈ S`, all the elements of `G` that fix it. Every `K`-invariant
+  function `f` on `X` is `x ↦ F(x, s₀)` for exactly one `G`-invariant function `F` on `X × S`, namely
+  `F(x, g s₀) = f(g⁻¹ x)`. For another subgroup `K` of `G` this sentence, for functions with values in a set of at least
+  two elements, is true exactly when the stabiliser of `s₀` moves no point of `X` out of its orbit under `K`
+  (`SMAnchor.ruler_invisible_iff`). So a smaller group that fixes `s₀` will do exactly when it has the same orbits on
+  `X` as the stabiliser. On `X = G`, moved by multiplication from the left, no smaller group will do
+  (`SMAnchor.ruler_invisible_self_iff`). With a ruler of its own every subgroup `K` will do: take the cosets `gK` for
+  `S` and the coset `K` for `s₀` (`SMAnchor.ruler_invisible_quotient`). The first statement also holds on a lattice,
+  where the links take values in `G`, every site carries a point of `S`, and a gauge transformation is one element of
+  `G` for each site: every function of the links that is gauge invariant for the stabiliser of `s₀` is, with `s₀` at
+  every site, the value of exactly one gauge-invariant function of links and site values
+  (`SMAnchor.gauge_ruler_invisible`; with matter fields, `SMAnchor.gauge_matter_ruler_invisible`). If that stabiliser is
+  finite, this is a one-to-one correspondence between the gauge-invariant functions of links and site values for `G` and
+  the functions of the links alone that are gauge invariant for a finite group (`SMAnchor.finite_gauge_in_disguise`).
 - **Rotation orders** (`SMAnchor.totient_le_two_iff`, `SMAnchor.units_card_le_two_iff`): `φ(n) ≤ 2` exactly for
   `n = 1, 2, 3, 4, 6`, so `ℤ/n` has only the automorphisms `±1` exactly then.
 - **Roots of unity in a quadratic field** (`SMAnchor.order_of_primitiveRoot`, `SMAnchor.quadratic_roots_of_unity`,
@@ -1983,6 +1990,12 @@ No paper here uses these results; they are formalised for their own sake.
   For the lattice, a finite group permutes the images of a finitely generated submodule `L₀` under its elements, so it
   keeps their sum `L`, which is again finitely generated, and `g · s ↦ g L` is well defined because the stabiliser of
   `s` keeps `L`.
+- **Which subgroups can take the place of the stabiliser.** If `h` fixes `s₀` and `F` is `G`-invariant, then
+  `F(hx, s₀) = F(hx, hs₀) = F(x, s₀)`. So if `hx` lies outside the orbit of `x` under `K`, the function with one value
+  on that orbit and another elsewhere is `K`-invariant and is not `F(·, s₀)` for any such `F`. If the stabiliser moves
+  no point out of its orbit under `K`, every `K`-invariant function is invariant under the stabiliser, and
+  `SMAnchor.ruler_invisible` applies. For `X = G` the orbit of `1` under `K` is `K`, so every `h = h·1` that fixes `s₀`
+  must lie in `K`. In `G/K` the stabiliser of the coset `K` is `K` (Mathlib's `MulAction.stabilizer_quotient`).
 - **No quaternion group.** For an orthonormal pair `x, y` of `q = 3s² + u² + 3v²` and any `w`, the Gram determinant of
   `x, y, w` is `9` times the square of the determinant of `x, y, w`; with `w = (1, 2, 0)`, `q(w) = 7`, this gives
   `7 = (3s + 2u)² + (3s′ + 2u′)² + (3 det)²`, checked by `linear_combination`. Clearing denominators gives

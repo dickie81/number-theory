@@ -137,14 +137,17 @@ singles the group out, and the facts that limit the answer.
   the form with plus signs only, written in other coordinates. In an odd number of variables the form or its negative
   has an even number of minus signs, and the two have the same isometries. No congruence therefore tells three plus and
   two minus signs from five plus signs: a choice of `3 + 2` has to be made at the real place.
-* **A ruler hides the larger group** (`ruler_invisible`, `gauge_ruler_invisible`, `gauge_matter_ruler_invisible`,
-  `finite_gauge_in_disguise`): if a group acts transitively on the site fields, its invariant functions of
-  configurations and site fields correspond one to one to the functions of the configurations alone that are invariant
-  under the stabiliser of one site field. So a law in which the site field may appear freely carries no trace of the
-  larger group; only a restriction on how it appears could. On a lattice, with a ruler at every site and one element of
-  the group at every site as a gauge transformation, the same holds for link variables and matter fields. If the
-  stabiliser of a ruler is finite, what is left is invariance under a finite group at each site, though the links still
-  take values in the larger group.
+* **A ruler hides the larger group** (`ruler_invisible`, `ruler_invisible_iff`, `ruler_invisible_self_iff`,
+  `ruler_invisible_quotient`, `gauge_ruler_invisible`, `gauge_matter_ruler_invisible`, `finite_gauge_in_disguise`): if a
+  group acts transitively on the site fields, its invariant functions of configurations and site fields correspond one
+  to one to the functions of the configurations alone that are invariant under the stabiliser of one site field. For
+  functions that can take two values, another subgroup will do in the place of the stabiliser exactly when the
+  stabiliser moves no configuration out of its orbit under that subgroup; and every subgroup is the stabiliser of one
+  site field of some ruler, the set of its cosets. So a law in which the site field may appear freely carries no trace
+  of the larger group; only a restriction on how it appears could. On a lattice, with a ruler at every site and one
+  element of the group at every site as a gauge transformation, the first statement holds for link variables and matter
+  fields. If the stabiliser of a ruler is finite, what is left is invariance under a finite group at each site, though
+  the links still take values in the larger group.
 * **Whole numbers fill the forces' group, and a few configurations are enough** (`circle_denseRange_zpow_of_trace`,
   `eisenstein_su2_dense`, `eisenstein_su3_dense`, `eisenstein_sm_dense`, `eisenstein_sm_gauge_weight_thirteen`,
   `exists_exact_finite_average`, `exists_exact_link_average`, `exists_exact_weighted_average`,
@@ -2970,6 +2973,76 @@ theorem ruler_invisible {G X S Y : Type*} [Group G] [MulAction G X] [MulAction G
   · funext x s
     show F x s = f ((c s)⁻¹ • x)
     rw [← hF.2, ← hF.1 (c s) ((c s)⁻¹ • x) s₀, smul_inv_smul, hc]
+
+/-- **Which subgroups can take the place of the stabiliser.** In the setting of `ruler_invisible` take any subgroup `K`
+of `G` in the place of the stabiliser of `s₀`, and let the functions take values in a set with two different elements.
+Every function of the configurations alone that `K` leaves unchanged is the value at `s₀` of exactly one function of
+configurations and site fields that `G` leaves unchanged if and only if the stabiliser of `s₀` moves no configuration
+out of its orbit under `K`. So a subgroup that fixes `s₀` and is smaller than the stabiliser will do exactly when it has
+the same orbits on the configurations. In one direction the proof takes the function with one value on the orbit of `x`
+under `K` and another value elsewhere: if `h` fixes `s₀`, a function of configurations and site fields that `G` leaves
+unchanged has the same value at `(h • x, s₀)` as at `(x, s₀)`. -/
+theorem ruler_invisible_iff {G X S Y : Type*} [Group G] [MulAction G X] [MulAction G S] [MulAction.IsPretransitive G S]
+    (hY : ∃ a b : Y, a ≠ b) (s₀ : S) (K : Subgroup G) :
+    (∀ f : X → Y, (∀ k ∈ K, ∀ x, f (k • x) = f x) →
+        ∃! F : X → S → Y, (∀ (g : G) (x : X) (s : S), F (g • x) (g • s) = F x s) ∧ ∀ x, F x s₀ = f x) ↔
+      ∀ h ∈ MulAction.stabilizer G s₀, ∀ x : X, ∃ k ∈ K, k • x = h • x := by
+  classical
+  refine ⟨fun H h hh x => ?_, fun H f hf => ruler_invisible (G := G) s₀ (f := f) fun h hh x => ?_⟩
+  · obtain ⟨a, b, hab⟩ := hY
+    have hinv : ∀ k ∈ K, ∀ z : X,
+        (if ∃ l ∈ K, l • x = k • z then a else b) = if ∃ l ∈ K, l • x = z then a else b := by
+      intro k hk z
+      by_cases hz : ∃ l ∈ K, l • x = z
+      · have hz' : ∃ l ∈ K, l • x = k • z := by
+          obtain ⟨l, hl, e⟩ := hz
+          exact ⟨k * l, K.mul_mem hk hl, by rw [mul_smul, e]⟩
+        rw [if_pos hz, if_pos hz']
+      · have hz' : ¬∃ l ∈ K, l • x = k • z := by
+          rintro ⟨l, hl, e⟩
+          exact hz ⟨k⁻¹ * l, K.mul_mem (K.inv_mem hk) hl, by rw [mul_smul, e, inv_smul_smul]⟩
+        rw [if_neg hz, if_neg hz']
+    obtain ⟨F, ⟨hF, hFf⟩, -⟩ := H (fun z => if ∃ l ∈ K, l • x = z then a else b) hinv
+    have h1 : F (h • x) s₀ = F x s₀ := by
+      have h2 := hF h x s₀
+      rwa [MulAction.mem_stabilizer_iff.mp hh] at h2
+    have hx : ∃ l ∈ K, l • x = x := ⟨1, K.one_mem, one_smul G x⟩
+    have h3 : F x s₀ = a := (hFf x).trans (if_pos hx)
+    by_contra hn
+    have h4 : F (h • x) s₀ = b := (hFf (h • x)).trans (if_neg hn)
+    exact hab (h3.symm.trans (h1.symm.trans h4))
+  · obtain ⟨k, hk, e⟩ := H h hh x
+    rw [← e, hf k hk]
+
+/-- **On the elements of the group itself nothing smaller than the stabiliser will do.** This is the case of
+`ruler_invisible_iff` in which the configurations are the elements of `G`, moved by multiplication from the left: every
+function that `K` leaves unchanged is the value at `s₀` of exactly one function that `G` leaves unchanged if and only if
+`K` contains the stabiliser of `s₀`. So in `ruler_invisible` the stabiliser of `s₀` cannot be replaced by an arbitrary
+subgroup that fixes `s₀`. -/
+theorem ruler_invisible_self_iff {G S Y : Type*} [Group G] [MulAction G S] [MulAction.IsPretransitive G S]
+    (hY : ∃ a b : Y, a ≠ b) (s₀ : S) (K : Subgroup G) :
+    (∀ f : G → Y, (∀ k ∈ K, ∀ x, f (k * x) = f x) →
+        ∃! F : G → S → Y, (∀ (g x : G) (s : S), F (g * x) (g • s) = F x s) ∧ ∀ x, F x s₀ = f x) ↔
+      MulAction.stabilizer G s₀ ≤ K := by
+  refine (ruler_invisible_iff (G := G) (X := G) hY s₀ K).trans
+    ⟨fun H h hh => ?_, fun H h hh _ => ⟨h, H hh, rfl⟩⟩
+  obtain ⟨k, hk, e⟩ := H h hh 1
+  have e' : k * 1 = h * 1 := e
+  rw [mul_one, mul_one] at e'
+  rwa [← e']
+
+/-- **For every subgroup there is a ruler that hides the larger group.** Let `K` be any subgroup of `G`, and let the
+site fields be the cosets `gK`, moved by multiplication from the left. Every function of the configurations alone that
+`K` leaves unchanged is the value at the coset `K` of exactly one function of configurations and cosets that `G` leaves
+unchanged. This is `ruler_invisible` for the set `G ⧸ K`, on which `K` is the stabiliser of the coset `K`. If `K` fixes
+a site field `s₀` of another ruler, then `gK ↦ g • s₀` takes the cosets to the site fields of that ruler, so the cosets
+are the finer ruler of the two; this remark is not part of the statement. -/
+theorem ruler_invisible_quotient {G X Y : Type*} [Group G] [MulAction G X] (K : Subgroup G) {f : X → Y}
+    (hf : ∀ k ∈ K, ∀ x, f (k • x) = f x) :
+    ∃! F : X → G ⧸ K → Y, (∀ (g : G) (x : X) (t : G ⧸ K), F (g • x) (g • t) = F x t) ∧
+      ∀ x, F x ((1 : G) : G ⧸ K) = f x :=
+  ruler_invisible (G := G) ((1 : G) : G ⧸ K) (f := f) fun k hk x =>
+    hf k (by rwa [MulAction.stabilizer_quotient] at hk) x
 
 /-- **On a lattice, a ruler at every site hides the larger gauge group.** The link `e` runs from the site `src e` to the
 site `tgt e` and has a value `u e` in a group `G`. The site `v` carries a site field, its ruler: a point `s v` of a set

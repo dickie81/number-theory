@@ -3363,6 +3363,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exists_equivariant_posDef
 #print axioms SMAnchor.exists_real_ruler
 #print axioms SMAnchor.ruler_invisible
+#print axioms SMAnchor.ruler_invisible_iff
+#print axioms SMAnchor.ruler_invisible_self_iff
+#print axioms SMAnchor.ruler_invisible_quotient
 #print axioms SMAnchor.gauge_ruler_invisible
 #print axioms SMAnchor.finite_gauge_in_disguise
 #print axioms SMAnchor.gauge_matter_ruler_invisible
