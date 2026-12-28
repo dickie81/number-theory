@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3048 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3090 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1760 |
+| `lib/core` | 320 | 1802 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2107,6 +2107,48 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.spacetime_corner_widest`: For the corner every nonzero list has squared length at least `4/3` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.spacetime_spacing_bound`: No whole-number direction of time spreads the grid wider than the corner ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.spacetime_spacing_unique`: Only the corner spreads the grid that wide ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.known_particles_no_meeting`: With the known particles alone the three strengths do not meet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strength_gap_measured`: The measured gaps satisfy the hypothesis ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.extra_slopes_no_meeting`: Which further particles could help ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.extra_field_no_meeting`: Higgs-like fields with the further charges of `SU(5)` cannot make the strengths meet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_nearest`: A unit step of time is nearest the corner at the two tips ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_mirrors`: Without mass means at right angles to the tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_charge`: Electric charge is read off the first three entries ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_family_lists`: The fifteen lists are those of the cell ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_masses`: Every mass term carries exactly one tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_pairs`: No other pair of the family adds up to a tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_five`: Five lists that add up to nothing carry the family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_ruler_one_first`: With a first block of one place the ruler with `f = −1` is a sum of squares ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_ruler_one_last`: The same with a second block of one place ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_ruler_one_two`: For the split `1 + 2` every value is even ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_ruler_two_one`: For the split `2 + 1` every value is even ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_gap_free_time`: A ruler with no gaps and directions of time and of space: only `1 + 2` and `2 + 3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_gap_free_spacetime`: An odd ruler with no gaps and directions of time and of space: only `2 + 3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.split_time_lists`: Lists of negative, positive and odd value ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_tick_corner`: At the corner `(0, 0, 0, 1)` there are eighteen mirror lists ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_middle_corner`: At the corner `(1, 1, 0, 2)` there are ten mirror lists ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_triples`: Three mirror lists at right angles to one another: at two corners, not at the third ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_cubic`: The mirrors at the corner `(1, 1, 1, 3)` keep a cubic ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_corner_cubic_odd`: Reversing a list changes the sign of the cubic ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_ruler_split`: With equal factors `1` it is the ruler of the splits ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_ruler_symm`: The overlap is the same in either order ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_split`: With equal factors `1` the two senses of no gaps agree ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_rule_iff`: The published rule is the rule of a ruler ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_ruler_parts`: The ruler splits into a colour part, a weak part and a hypercharge part ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_iff`: When a ruler with three factors has no gaps ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_swap`: Exchanging the two blocks changes nothing ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_one`: A first block of one place leaves the second free ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_two_scales`: No gaps before and after one place is taken away happens only for `3 + 2` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_charge`: When no gaps stay no gaps ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_gap_free_any_charge`: No gaps before and after happens only for `3 + 2`, whatever the charges of the Higgs field ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_gap_free_above`: Before the weak force breaks there are two rulers with no gaps, up to an overall sign ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_gap_free_six`: They are the couplings of sizes `1`, `1` and `6` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_ruler_one_place`: With one place in the second block the ruler has two parts ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_gap_free_below`: After the weak force breaks the ruler with no gaps is the plain one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_higgs_list`: The list that matches the Higgs field is a whole step of time ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_light_number`: The number `E/N` in terms of the ruler ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_light_below`: No gaps after the weak force breaks gives `E/N = 2/3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_light_above`: No gaps before the weak force breaks gives `E/N = 2/3` or `−4/3` ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

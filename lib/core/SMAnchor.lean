@@ -429,6 +429,51 @@ singles the group out, and the facts that limit the answer.
   statement is a published theorem (Bavard, Comment. Math. Helv. 82 (2007), Théorème 1), with no mention of the
   Standard Model. Eighteen counts lists of charges and not families, nothing here says why a physical theory should
   ask for the widest spacing, and the statements were written after the answer was known.
+* **The three force strengths do not meet** (`known_particles_no_meeting`, `strength_gap_measured`,
+  `extra_slopes_no_meeting`, `extra_field_no_meeting`): to first order the inverse strengths of hypercharge, the weak
+  force and colour move along straight lines in the logarithm of the energy, with slopes that the known particles fix
+  (textbook, quoted). If the weak-to-colour gap is more than `115/218` of the hypercharge-to-weak gap, the three lines
+  have no common point, and the measured gaps satisfy this (Particle Data Group, 2026). A further particle can change
+  this only if it closes the weak-to-colour gap more than `115/218` times as fast as the hypercharge-to-weak gap.
+  Higgs-like fields with the charges of the force carriers that `SU(5)` adds to the known ones close it half as fast, so
+  no number of them makes the strengths meet. Not formalised: the lines themselves and the next order.
+* **Mass along time** (`spacetime_tick_nearest`, `spacetime_tick_mirrors`, `spacetime_tick_charge`,
+  `spacetime_family_lists`, `spacetime_tick_masses`, `spacetime_tick_pairs`, `spacetime_five`): in the grid of
+  whole-number spacetime points above, the list of the Higgs field is, up to its sign, one whole step of time,
+  `(0, 0, 0, 1)`. It and `(1, 1, 1, 2)` are the lists of value `−1` nearest the corner. Of the eight mirror lists
+  through the corner, the six of the colour force are at right angles to it and the two of the weak force are not.
+  Electric charge is read off the first three entries. Exactly seven pairs of lists of one family add up to it or to its
+  reverse, the pairs that a mass term joins. Not formalised: the Higgs mechanism, which is textbook, and any link
+  between this grid and time itself. No mass follows, and the statements were written after the answer was known.
+* **A direction of time in place of the sizes** (`split_ruler_one_first`, `split_ruler_one_last`, `split_ruler_one_two`,
+  `split_ruler_two_one`, `split_gap_free_time`, `split_gap_free_spacetime`, `split_time_lists`): the item on the splits
+  needed at least two places in each block. For blocks of any sizes, if `splitRuler f` has no gaps and the grid has a
+  list of negative value, one of positive value and one of odd value, then the sizes are `2` and `3` and `f = −1`: the
+  ruler of whole-number spacetime points. With a block of one place and `f = −1` the ruler is a sum of squares, and for
+  the sizes `1` and `2` with `f = −2` it takes only even values. Nothing here says why a physical theory should ask for
+  these properties, and the statements were written after the answer was known.
+* **The three corners compared** (`spacetime_tick_corner`, `spacetime_middle_corner`, `spacetime_corner_triples`,
+  `spacetime_corner_cubic`, `spacetime_corner_cubic_odd`): at right angles to the corner `(0, 0, 0, 1)` of the mirror
+  pattern there are eighteen mirror lists, at right angles to `(1, 1, 0, 2)` ten, and at right angles to `(1, 1, 1, 3)`
+  the eight above. At the first two corners three of the mirror lists are at right angles to one another; at the third
+  no three are, and there the mirrors keep a cubic expression that changes sign when a list is reversed. So only at
+  `(1, 1, 1, 3)` is the reversal of lists not a product of the mirrors of the corner (by hand). These numbers count
+  lists and mirrors, not families, and the statements were written after the answer was known.
+* **An axion's couplings as a ruler, and three colours** (`block_ruler_split`, `block_ruler_symm`,
+  `block_gap_free_split`, `axion_rule_iff`, `axion_ruler_parts`, `block_gap_free_iff`, `block_gap_free_swap`,
+  `block_gap_free_one`, `block_gap_free_two_scales`, `block_gap_free_charge`, `block_gap_free_any_charge`,
+  `axion_gap_free_above`, `axion_gap_free_six`, `block_ruler_one_place`, `axion_gap_free_below`, `axion_higgs_list`,
+  `axion_light_number`, `axion_light_below`, `axion_light_above`): an axion, a hypothetical light particle that has not
+  been seen, would couple to the three forces through three whole numbers that obey a published rule (Choi, Forslund,
+  Lam and Shao, arXiv:2309.03937). The rule says that the numbers are a ruler on the grid of `3 + 2` places, with one
+  factor for each block and one for the product of the sums. On `m + n` places such a ruler has no gaps exactly when
+  each block of at least two places has the factor `±1` and `n p + m q + m n r = ±1`. Among the splits into two blocks
+  of at least two places, only `3 + 2` has a ruler with no gaps both before and after a Higgs field with one list of
+  charges takes its value, whatever the charges, and it is the ruler of whole-number spacetime points. An axion whose
+  ruler has no gaps after the weak force breaks couples to light with `E/N = 2/3`. Not formalised: that an axion exists,
+  and any reason why its ruler should have no gaps. The two blocks are put in, the value `2/3` is not special to these
+  rulers, no mass follows, three counts colours and not families, and the statements were written after the answer was
+  known.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -17004,5 +17049,1477 @@ theorem spacetime_spacing_unique (t : Fin 4 → ℤ) (ht : stForm t t < 0) (hw :
   exact unique_descent n t (le_of_eq hn.symm) ht hw
 
 end WidestSpacing
+
+/-! ### The three force strengths do not meet, with the known particles or with the further ones of `SU(5)`
+
+Follow the three inverse force strengths upward in energy: hypercharge in the units of unification, the weak force
+and colour. To first order each moves along a straight line in the logarithm of the energy. With the known particles
+the three slopes are `−41/10`, `19/6` and `7` (textbook; the logarithm is scaled so that the factor `2π` is absorbed).
+Above its mass a further particle changes the three slopes by amounts `d₁`, `d₂`, `d₃` that its charges fix. The
+hypercharge-to-weak gap closes at the rate `109/15` and the weak-to-colour gap at the rate `23/6`; their ratio is
+`115/218`, about `0.53`. This section proves, for these straight lines:
+
+* `known_particles_no_meeting`: if the weak-to-colour gap is more than `115/218` of the hypercharge-to-weak gap, the
+  three lines never pass through one point.
+* `strength_gap_measured`: the measured gaps satisfy this hypothesis; their ratio is about `0.72`.
+* `extra_slopes_no_meeting`: a further particle can change this only if it closes the weak-to-colour gap more than
+  `115/218` times as fast as the hypercharge-to-weak gap.
+* `extra_field_no_meeting`: Higgs-like fields with the charges of the force carriers that a unified group `SU(5)` adds
+  to the known ones (colour triplet, weak pair, hypercharge `5/6`; textbook) close it exactly half as fast, so no
+  number of them and no mass makes the three strengths meet.
+
+What is not formalised. That the strengths move along these lines is physics, and the slopes are quoted, not derived.
+The lines are the first-order ones; with the next order included, a computation for one to five such fields at four
+masses gives the same answer. If the same charges enter as force carriers the change of the slopes has the opposite
+sign and `extra_slopes_no_meeting` does not apply; a computation then finds no meeting below the Planck mass. The
+statements were written after the answer was known. -/
+
+section StrengthGap
+
+/-- **With the known particles alone the three strengths do not meet.** Let `a₁`, `a₂`, `a₃` be the inverse strengths
+of hypercharge, the weak force and colour at one energy, and let the weak-to-colour gap be more than `115/218` of the
+hypercharge-to-weak gap. After any amount `s` of running along the three lines, where hypercharge and the weak force
+agree, colour differs. -/
+theorem known_particles_no_meeting (a₁ a₂ a₃ s : ℚ) (hgap : 115 / 218 * (a₁ - a₂) < a₂ - a₃)
+    (h₁₂ : a₁ - 41 / 10 * s = a₂ + 19 / 6 * s) : a₂ + 19 / 6 * s ≠ a₃ + 7 * s := by
+  intro h₂₃
+  linarith
+
+/-- **The measured gaps satisfy the hypothesis.** With the values measured at the Z mass (the squared sine of the weak
+mixing angle `0.23122`, the inverse electromagnetic strength `127.930`, the strong strength `0.1180`; Particle Data
+Group, 2026) the inverse strengths are `(3/5)(1 − 0.23122) · 127.930`, `0.23122 · 127.930` and `1/0.1180`, and the
+weak-to-colour gap is more than `115/218` of the hypercharge-to-weak gap. -/
+theorem strength_gap_measured :
+    (115 : ℚ) / 218 * (3 / 5 * (1 - 23122 / 100000) * (127930 / 1000) - 23122 / 100000 * (127930 / 1000)) <
+      23122 / 100000 * (127930 / 1000) - 10000 / 1180 := by
+  norm_num
+
+/-- **Which further particles could help.** Above its mass a further particle changes the three slopes by `d₁`, `d₂`
+and `d₃`. Suppose that it closes the weak-to-colour gap at most `115/218` times as fast as the hypercharge-to-weak
+gap: `d₂ − d₃ ≤ 115/218 (d₁ − d₂)`. Then, with the gaps as in `known_particles_no_meeting`, the three strengths still
+do not meet: after running `s` with the known particles alone and then `t ≥ 0` with the further particle, where
+hypercharge and the weak force agree, colour differs. -/
+theorem extra_slopes_no_meeting (a₁ a₂ a₃ d₁ d₂ d₃ s t : ℚ) (ht : 0 ≤ t)
+    (hd : d₂ - d₃ ≤ 115 / 218 * (d₁ - d₂)) (hgap : 115 / 218 * (a₁ - a₂) < a₂ - a₃)
+    (h₁₂ : a₁ - 41 / 10 * (s + t) - d₁ * t = a₂ + 19 / 6 * (s + t) - d₂ * t) :
+    a₂ + 19 / 6 * (s + t) - d₂ * t ≠ a₃ + 7 * (s + t) - d₃ * t := by
+  intro h₂₃
+  have hpos : 0 ≤ (115 / 218 * (d₁ - d₂) - (d₂ - d₃)) * t := mul_nonneg (by linarith) ht
+  have key : a₂ - a₃ - 115 / 218 * (a₁ - a₂) = -((115 / 218 * (d₁ - d₂) - (d₂ - d₃)) * t) := by
+    linear_combination h₂₃ - 115 / 218 * h₁₂
+  linarith
+
+/-- **Higgs-like fields with the further charges of `SU(5)` cannot make the strengths meet.** A unified group `SU(5)`
+adds to the known force carriers one set of charges: colour triplet, weak pair, hypercharge `5/6` (textbook). `k`
+Higgs-like fields with these charges change the three slopes by `k (5/6, 1/2, 1/3)` (textbook). For every `k ≥ 0`, and
+whatever their mass, the three strengths do not meet, by `extra_slopes_no_meeting`: such fields close the
+weak-to-colour gap half as fast as the hypercharge-to-weak gap, and `1/2 < 115/218`. -/
+theorem extra_field_no_meeting (a₁ a₂ a₃ s t k : ℚ) (hk : 0 ≤ k) (ht : 0 ≤ t)
+    (hgap : 115 / 218 * (a₁ - a₂) < a₂ - a₃)
+    (h₁₂ : a₁ - 41 / 10 * (s + t) - 5 / 6 * k * t = a₂ + 19 / 6 * (s + t) - 1 / 2 * k * t) :
+    a₂ + 19 / 6 * (s + t) - 1 / 2 * k * t ≠ a₃ + 7 * (s + t) - 1 / 3 * k * t :=
+  extra_slopes_no_meeting a₁ a₂ a₃ (5 / 6 * k) (1 / 2 * k) (1 / 3 * k) s t ht (by linarith) hgap h₁₂
+
+end StrengthGap
+
+/-! ### Mass along time: the Higgs field's list is one whole step of time
+
+In the grid of whole-number spacetime points of `spacetime_frame_ruler`, the two lists `cellTips` carry the charges of
+the lepton doublet (`spacetime_cell_family`). The Higgs field has the charges of the lepton doublet reversed
+(textbook). So the list of its part without electric charge is, up to its sign, the first tip `(0, 0, 0, 1)`: one
+whole step of time. This section calls that list the tick and records what follows when the fourth entry is read as
+time:
+
+* `spacetime_tick_nearest`: a list of value `−1` has overlap at least `3` in size with the corner, and overlap `−3`
+  exactly for the two tips. Values are whole numbers, so no list of negative value is shorter.
+* `spacetime_tick_mirrors`: of the eight mirror lists through the corner, the six of the hexagon are at right angles
+  to the tick and the weak pair is not; the list `(1, 1, 1, 0)` is at right angles to the tick and to the hexagon.
+* `spacetime_tick_charge`: for every list, three times the weak charge plus the charge `6Y` is `−2` times the sum of
+  the first three entries.
+* `spacetime_tick_masses`, `spacetime_tick_pairs`: the pairs of lists of one family that add up to the tick or to its
+  reverse are exactly seven, the pairs that a mass term joins.
+* `spacetime_five`: three lists of value `0` and the two tips reversed add up to nothing, and the fifteen lists of
+  one family are the sums of two of the five and the reverses of single ones.
+
+What is not formalised. That a force carrier stays without mass exactly when its list is at right angles to the list
+of the field that gives mass, that a mass term joins two lists whose sum is that list or its reverse, and that
+electric charge is half the weak charge plus `Y`, are textbook (the Higgs mechanism). Read that way, the second
+statement says that the eight gluons and the photon stay without mass and the two W particles and the Z do not, and
+the third that electric charge is minus a third of the sum of the first three entries. The five lists are the
+bookkeeping of the unified group `SU(5)` in these coordinates (textbook). Nothing here fixes the size of any mass:
+every mass term carries exactly one tick. The statements were written after the answer was known, and no link between
+this grid and space and time themselves is established. -/
+
+section MassAlongTime
+
+/-- The tick: one whole step of time, the list `(0, 0, 0, 1)`. It is the first of the two lists `cellTips`. -/
+def stTick : Fin 4 → ℤ := ![0, 0, 0, 1]
+
+/-- The eight lists of value `2` at right angles to the corner `stCorner` (`spacetime_corner_mirrors`): first the six
+of the hexagon, then the weak pair `(1, 1, 1, 1)` and its reverse. -/
+def stCornerMirrors : Fin 8 → Fin 4 → ℤ :=
+  ![![1, -1, 0, 0], ![-1, 1, 0, 0], ![1, 0, -1, 0], ![-1, 0, 1, 0], ![0, 1, -1, 0], ![0, -1, 1, 0],
+    ![1, 1, 1, 1], ![-1, -1, -1, -1]]
+
+/-- The list `(1, 1, 1, 0)`: the direction of electric charge. -/
+def stCharge : Fin 4 → ℤ := ![1, 1, 1, 0]
+
+/-- The fifteen lists of one family: the six lists `cellFaces`, the three lists `cellMiddles`, the three lists
+`cellBase` reversed, the two lists `cellTips` and the corner `stCorner` reversed, in this order. -/
+def stFamilyLists : Fin 15 → Fin 4 → ℤ :=
+  ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, -1, -1, -1], ![-1, 0, -1, -1], ![-1, -1, 0, -1],
+    ![0, 1, 1, 2], ![1, 0, 1, 2], ![1, 1, 0, 2], ![-1, 0, 0, -1], ![0, -1, 0, -1], ![0, 0, -1, -1],
+    ![0, 0, 0, 1], ![1, 1, 1, 2], ![-1, -1, -1, -3]]
+
+/-- Three lists of value `0`, the lists `cellBase`, and the two lists `cellTips` reversed. -/
+def stFive : Fin 5 → Fin 4 → ℤ :=
+  ![![1, 0, 0, 1], ![0, 1, 0, 1], ![0, 0, 1, 1], ![0, 0, 0, -1], ![-1, -1, -1, -2]]
+
+/-- The end of `tick_rows`: whole numbers with `a² + b² + c² − d² = −1` and `a + b + c − 3d = −3` form the list
+`(0, 0, 0, 1)` or the list `(1, 1, 1, 2)`. -/
+private def TickEnd (a b c d : ℤ) : Prop :=
+  a * a + b * b + c * c - d * d = -1 → a + b + c - 3 * d = -3 →
+    (a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 1) ∨ (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 2)
+
+private instance (a b c d : ℤ) : Decidable (TickEnd a b c d) := by
+  unfold TickEnd; infer_instance
+
+private theorem tick_rows : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (1 : ℤ) 2, TickEnd a b c d := by
+  decide +kernel
+
+/-- Three whole numbers between `−1` and `1` and a fourth that is `1` or `2`, with `a² + b² + c² − d² = −1` and
+`a + b + c − 3d = −3`: the list is `(0, 0, 0, 1)` or `(1, 1, 1, 2)`. -/
+private theorem tick_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (1 : ℤ) 2, a * a + b * b + c * c - d * d = -1 →
+      a + b + c - 3 * d = -3 → (a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 1) ∨ (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 2) :=
+  tick_rows
+
+/-- **A unit step of time is nearest the corner at the two tips.** Let `x` be a list of four whole numbers of value
+`−1` under `stForm`. Its overlap with the corner `stCorner` is at least `3` or at most `−3`, and it is `−3` exactly
+when `x` is `(0, 0, 0, 1)` or `(1, 1, 1, 2)`, the two lists `cellTips`. In the proof, with `w` the overlap, the
+inequality `(x₀ + x₁ + x₂)² ≤ 3 (x₀² + x₁² + x₂²)` gives `3 (2 x₃ + w)² + 6 ≤ w²`. -/
+theorem spacetime_tick_nearest (x : Fin 4 → ℤ) (hx : stForm x x = -1) :
+    (3 ≤ stForm x stCorner ∨ stForm x stCorner ≤ -3) ∧
+      (stForm x stCorner = -3 ↔
+        (x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 0 ∧ x 3 = 1) ∨ (x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 1 ∧ x 3 = 2)) := by
+  have hN : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 = -1 := hx
+  rw [stForm_eval x stCorner 1 1 1 3 (by decide +kernel)]
+  have hc : (x 0 + x 1 + x 2) ^ 2 ≤ 3 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2) := by
+    linarith [sq_nonneg (x 0 - x 1), sq_nonneg (x 1 - x 2), sq_nonneg (x 0 - x 2)]
+  obtain ⟨w, hw⟩ : ∃ w : ℤ, w = x 0 * 1 + x 1 * 1 + x 2 * 1 - x 3 * 3 := ⟨_, rfl⟩
+  rw [← hw]
+  have h6 : 3 * (2 * x 3 + w) ^ 2 + 6 ≤ w ^ 2 := by
+    rw [hw]
+    linarith [hc, hN]
+  refine ⟨?_, fun h3 => ?_, ?_⟩
+  · by_contra hcon
+    have hlt : -2 ≤ w ∧ w ≤ 2 := by omega
+    linarith [h6, sq_nonneg (2 * x 3 + w),
+      mul_nonneg (show (0 : ℤ) ≤ w + 2 by linarith [hlt.1]) (show (0 : ℤ) ≤ 2 - w by linarith [hlt.2])]
+  · have hs : x 0 + x 1 + x 2 = 3 * x 3 - 3 := by linarith [hw, h3]
+    have hc' : (3 * x 3 - 3) ^ 2 ≤ 3 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2) := by
+      rw [← hs]
+      exact hc
+    have hd : (x 3 - 1) * (x 3 - 2) ≤ 0 := by linarith [hc', hN]
+    have hd1 : 1 ≤ x 3 := by
+      by_contra hlt
+      linarith [hd, mul_nonneg (show (0 : ℤ) ≤ -x 3 by omega) (show (0 : ℤ) ≤ 1 - x 3 by omega)]
+    have hd2 : x 3 ≤ 2 := by
+      by_contra hgt
+      linarith [hd, mul_nonneg (show (0 : ℤ) ≤ x 3 - 3 by omega) (show (0 : ℤ) ≤ x 3 - 2 by omega)]
+    have hq : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 ≤ 3 := by linarith [hd, hd2, hN]
+    have b0 := sq_lt_four (t := x 0) (by linarith [hq, mul_self_nonneg (x 1), mul_self_nonneg (x 2)])
+    have b1 := sq_lt_four (t := x 1) (by linarith [hq, mul_self_nonneg (x 0), mul_self_nonneg (x 2)])
+    have b2 := sq_lt_four (t := x 2) (by linarith [hq, mul_self_nonneg (x 0), mul_self_nonneg (x 1)])
+    exact tick_table (x 0) (Finset.mem_Icc.2 b0) (x 1) (Finset.mem_Icc.2 b1) (x 2) (Finset.mem_Icc.2 b2) (x 3)
+      (Finset.mem_Icc.2 ⟨hd1, hd2⟩) hN (by linarith [hs])
+  · rintro (⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩) <;> linarith [hw, h0, h1, h2, h3]
+
+/-- **Without mass means at right angles to the tick.** The eight lists `stCornerMirrors` have value `2` and are at
+right angles to the corner. The six of the hexagon are at right angles to the tick `stTick`, and the weak pair is
+not. The list `stCharge` is at right angles to the tick and to the six of the hexagon, and twice it is three times
+the weak list `(1, 1, 1, 1)` minus the corner; the corner and the weak list are not at right angles to the tick.
+Read with the Higgs mechanism (textbook, not formalised): the eight gluons and the photon stay without mass, and the
+two W particles and the Z do not. -/
+theorem spacetime_tick_mirrors :
+    (∀ k : Fin 8, stForm (stCornerMirrors k) (stCornerMirrors k) = 2 ∧ stForm (stCornerMirrors k) stCorner = 0) ∧
+      (∀ k : Fin 8, stForm (stCornerMirrors k) stTick = 0 ↔ k.val < 6) ∧
+      (stForm stCharge stTick = 0 ∧ ∀ k : Fin 8, k.val < 6 → stForm stCharge (stCornerMirrors k) = 0) ∧
+      (∀ i : Fin 4, 2 * stCharge i = 3 * stCornerMirrors 6 i - stCorner i) ∧
+      stForm stCorner stTick = -3 ∧ stForm (stCornerMirrors 6) stTick = -1 :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **Electric charge is read off the first three entries.** For every list `v` of four whole numbers, three times
+its weak charge, the overlap with the third step of `stSteps`, plus its charge `6Y`, the overlap with the corner, is
+`−2` times the sum of its first three entries. With electric charge half the weak charge plus `Y` (textbook), the
+electric charge is minus a third of that sum. -/
+theorem spacetime_tick_charge (v : Fin 4 → ℤ) :
+    3 * stForm v (stSteps 2) + stForm v stCorner = -2 * (v 0 + v 1 + v 2) := by
+  rw [stForm_eval v (stSteps 2) (-1) (-1) (-1) (-1) (by decide +kernel),
+    stForm_eval v stCorner 1 1 1 3 (by decide +kernel)]
+  ring
+
+/-- **The fifteen lists are those of the cell.** With the four charges `stCharges`, the lists `stFamilyLists` have
+exactly the fifteen charges of one family `smFamily`, as the lists of the cell in `spacetime_cell_family`. -/
+theorem spacetime_family_lists :
+    (Finset.univ : Finset (Fin 15)).val.map (fun k => stCharges (stFamilyLists k)) =
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  decide +kernel
+
+/-- **Every mass term carries exactly one tick.** Each of the first three lists `cellFaces` minus the matching list
+`cellBase` is the tick reversed; each of the last three lists `cellFaces` plus the matching list `cellMiddles` is the
+tick; the second tip minus the corner is the tick reversed; and the first tip is the tick. Read off the charges (by
+hand): the three colours of the down quark with the anti-down quark, the three of the up quark with the anti-up
+quark, the electron with the anti-electron, and the neutrino, whose partner would be the list of zeros. -/
+theorem spacetime_tick_masses :
+    (∀ i : Fin 4, cellFaces 0 i - cellBase 0 i = -stTick i ∧ cellFaces 1 i - cellBase 1 i = -stTick i ∧
+        cellFaces 2 i - cellBase 2 i = -stTick i) ∧
+      (∀ i : Fin 4, cellFaces 3 i + cellMiddles 0 i = stTick i ∧ cellFaces 4 i + cellMiddles 1 i = stTick i ∧
+        cellFaces 5 i + cellMiddles 2 i = stTick i) ∧
+      (∀ i : Fin 4, cellTips 1 i - stCorner i = -stTick i) ∧ ∀ i : Fin 4, cellTips 0 i = stTick i :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **No other pair of the family adds up to a tick.** Among the fifteen lists `stFamilyLists`, exactly seven pairs
+add up to the tick or to its reverse: the seven of `spacetime_tick_masses`. -/
+theorem spacetime_tick_pairs :
+    ((Finset.univ : Finset (Fin 15 × Fin 15)).filter fun p =>
+        p.1 < p.2 ∧ ((∀ i : Fin 4, stFamilyLists p.1 i + stFamilyLists p.2 i = stTick i) ∨
+          ∀ i : Fin 4, stFamilyLists p.1 i + stFamilyLists p.2 i = -stTick i)).card = 7 := by
+  decide +kernel
+
+/-- **Five lists that add up to nothing carry the family.** The five lists `stFive` add up to the list of zeros; the
+first three have value `0` under `stForm` and the last two value `−1`. The sum of any two of them, and the reverse of
+any one, is one of the fifteen lists `stFamilyLists`, and each of the fifteen arises so. This is the bookkeeping of
+the unified group `SU(5)` (textbook) in the coordinates of the grid: three of its five basic charges are lists of
+value `0` and two are unit steps of time. Five, three and two count charges, not families. -/
+theorem spacetime_five :
+    (∀ i : Fin 4, stFive 0 i + stFive 1 i + stFive 2 i + stFive 3 i + stFive 4 i = 0) ∧
+      (∀ k : Fin 5, (stForm (stFive k) (stFive k) = 0 ↔ k.val < 3) ∧
+        (stForm (stFive k) (stFive k) = -1 ↔ 3 ≤ k.val)) ∧
+      (∀ a b : Fin 5, a < b → ∃ k : Fin 15, ∀ i : Fin 4, stFamilyLists k i = stFive a i + stFive b i) ∧
+      (∀ a : Fin 5, ∃ k : Fin 15, ∀ i : Fin 4, stFamilyLists k i = -stFive a i) ∧
+      ∀ k : Fin 15, (∃ a b : Fin 5, a < b ∧ ∀ i : Fin 4, stFamilyLists k i = stFive a i + stFive b i) ∨
+        ∃ a : Fin 5, ∀ i : Fin 4, stFamilyLists k i = -stFive a i :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+end MassAlongTime
+
+/-! ### An odd ruler with no gaps and a direction of time exists only for the split `2 + 3`
+
+The section on the ruler with no gaps (`split_gap_free_two_three`) needed both blocks to have at least two places,
+because a block of one place always has a ruler with no gaps (`split_gap_free_one`). This section replaces that
+condition by properties of the ruler itself. Call a list of the grid whose value under the ruler is negative a
+direction of time, and one whose value is positive a direction of space.
+
+* `split_ruler_one_first`, `split_ruler_one_last`: with a block of one place and `f = −1`, the value of a list of the
+  grid is a sum of squares. So the ruler of `split_gap_free_one` has no direction of time: it is the plain overlap on
+  the other block.
+* `split_ruler_one_two`, `split_ruler_two_one`: for the sizes `1` and `2` and `f = −2`, the value of a list of the
+  grid is `−2` times the product of the two entries of the block of two places. So every value is even.
+* `split_gap_free_time`: if `splitRuler f` has no gaps and the grid has a direction of time and a direction of space,
+  then the sizes are `2` and `3` with `f = −1`, or `1` and `2` with `f = −2`, in either order.
+* `split_gap_free_spacetime`: if moreover some list of the grid has an odd value, then the sizes are `2` and `3` and
+  `f = −1`. This is the grid of whole-number spacetime points of `spacetime_frame_ruler`, with three directions of
+  space and one of time.
+* `split_time_lists`: lists with these values exist in the cases named.
+
+On five places this reads: the split `4 + 1` has a ruler with no gaps but no direction of time, and the split `3 + 2`
+has both.
+
+What is not formalised. The family `splitRuler f` gives the steps inside both blocks the value `2`. If the steps of
+the two blocks may have any whole-number values, `block_gap_free_iff` of a later section says which rulers have no
+gaps. Besides the rulers of the family and their negatives they are, for consecutive sizes `k` and `k + 1`, a ruler
+with `k` directions of each kind, all of whose values are even, and its negative; for the sizes `1` and `2` it is the
+ruler above (by hand from that statement; checked by machine for sizes up to `12`). So in the wider family too, an odd
+ruler with no gaps and directions of both kinds exists only for `2 + 3`. A single block of `n ≥ 2` places has no ruler
+with no gaps (by hand). A ruler that treats the places of each block alike does so for every finer grouping of the
+places, so on five places every grouping finer than `3 + 2` inherits its ruler (by hand). With three blocks there are
+further odd rulers with no gaps and one direction of time, for other numbers of places (machine search). Nothing here
+says why a physical theory should ask for a ruler with no gaps, and these statements were written after the answer was
+known. -/
+
+section SplitTime
+
+/-- **With a first block of one place the ruler with `f = −1` is a sum of squares.** For a list with one entry in
+the first block, the value under `splitRuler (−1)` is the sum of the squares of the entries of the second block. So
+no list has a negative value: the ruler of `split_gap_free_one` has no direction of time. -/
+theorem split_ruler_one_first {n : ℕ} (a : Fin 1 → ℤ) (b : Fin n → ℤ) :
+    splitRuler (-1) a b a b = ∑ j, b j * b j := by
+  unfold splitRuler
+  simp only [Fin.sum_univ_one]
+  ring
+
+/-- **The same with a second block of one place.** For a list of the grid, with entries adding up to `0`, whose
+second block has one entry, the value under `splitRuler (−1)` is the sum of the squares of the entries of the first
+block. -/
+theorem split_ruler_one_last {m : ℕ} (a : Fin m → ℤ) (b : Fin 1 → ℤ) (h : (∑ i, a i) + ∑ j, b j = 0) :
+    splitRuler (-1) a b a b = ∑ i, a i * a i := by
+  unfold splitRuler
+  simp only [Fin.sum_univ_one] at h ⊢
+  linear_combination (b 0 - ∑ i, a i) * h
+
+/-- **For the split `1 + 2` every value is even.** For a list of the grid with one entry in the first block and two
+in the second, the value under `splitRuler (−2)` is `−2` times the product of the two entries of the second block. -/
+theorem split_ruler_one_two (a : Fin 1 → ℤ) (b : Fin 2 → ℤ) (h : (∑ i, a i) + ∑ j, b j = 0) :
+    splitRuler (-2) a b a b = -2 * (b 0 * b 1) := by
+  unfold splitRuler
+  simp only [Fin.sum_univ_one, Fin.sum_univ_two] at h ⊢
+  linear_combination (b 0 + b 1 - a 0) * h
+
+/-- **For the split `2 + 1` every value is even.** For a list of the grid with two entries in the first block and
+one in the second, the value under `splitRuler (−2)` is `−2` times the product of the two entries of the first
+block. -/
+theorem split_ruler_two_one (a : Fin 2 → ℤ) (b : Fin 1 → ℤ) (h : (∑ i, a i) + ∑ j, b j = 0) :
+    splitRuler (-2) a b a b = -2 * (a 0 * a 1) := by
+  unfold splitRuler
+  simp only [Fin.sum_univ_one, Fin.sum_univ_two] at h ⊢
+  linear_combination (b 0 - a 0 - a 1) * h
+
+/-- **A ruler with no gaps and directions of time and of space: only `1 + 2` and `2 + 3`.** Let both blocks have at
+least one place. If `splitRuler f` has no gaps on the grid, some list of the grid has a negative value and some list
+of the grid has a positive value, then the sizes are `2` and `3` and `f = −1`, or the sizes are `1` and `2` and
+`f = −2`, in either order. Compared with `split_gap_free_two_three`, the condition that both blocks have at least
+two places is replaced by a direction of time. -/
+theorem split_gap_free_time {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (f : ℤ) (h : SplitGapFree m n f)
+    (hneg : ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ splitRuler f a b a b < 0)
+    (hpos : ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ 0 < splitRuler f a b a b) :
+    (((m = 2 ∧ n = 3) ∨ (m = 3 ∧ n = 2)) ∧ f = -1) ∨ (((m = 1 ∧ n = 2) ∨ (m = 2 ∧ n = 1)) ∧ f = -2) := by
+  have h' := (split_gap_free_iff hm hn f).mp h
+  by_cases hm2 : 2 ≤ m
+  · by_cases hn2 : 2 ≤ n
+    · exact Or.inl ((split_gap_free_arith hm2 hn2 f).mp h')
+    · obtain rfl : n = 1 := by omega
+      push_cast at h'
+      rcases h' with h1 | h1
+      · exfalso
+        have hz : (m : ℤ) * (1 + f) = 0 := by linear_combination h1
+        have hm0 : (m : ℤ) ≠ 0 := by exact_mod_cast hm.ne'
+        have hf : f = -1 := by
+          rcases mul_eq_zero.mp hz with h0 | h0
+          · exact absurd h0 hm0
+          · linarith
+        subst hf
+        obtain ⟨a, b, hab, hv⟩ := hneg
+        rw [split_ruler_one_last a b hab] at hv
+        have ha : 0 ≤ ∑ i, a i * a i := Finset.sum_nonneg fun i _ => mul_self_nonneg (a i)
+        linarith
+      · have hz : (m : ℤ) * (-(1 + f)) = 2 := by linear_combination -h1
+        have hle : (m : ℤ) ≤ 2 := Int.le_of_dvd two_pos (Dvd.intro _ hz)
+        obtain rfl : m = 2 := by omega
+        push_cast at hz
+        have hf : f = -2 := by linarith
+        exact Or.inr ⟨Or.inr ⟨rfl, rfl⟩, hf⟩
+  · obtain rfl : m = 1 := by omega
+    push_cast at h'
+    rcases h' with h1 | h1
+    · exfalso
+      have hz : (n : ℤ) * (1 + f) = 0 := by linear_combination h1
+      have hn0 : (n : ℤ) ≠ 0 := by exact_mod_cast hn.ne'
+      have hf : f = -1 := by
+        rcases mul_eq_zero.mp hz with h0 | h0
+        · exact absurd h0 hn0
+        · linarith
+      subst hf
+      obtain ⟨a, b, -, hv⟩ := hneg
+      rw [split_ruler_one_first a b] at hv
+      have hb : 0 ≤ ∑ j, b j * b j := Finset.sum_nonneg fun j _ => mul_self_nonneg (b j)
+      linarith
+    · have hz : (n : ℤ) * (-(1 + f)) = 2 := by linear_combination -h1
+      have hle : (n : ℤ) ≤ 2 := Int.le_of_dvd two_pos (Dvd.intro _ hz)
+      have hn' : n = 1 ∨ n = 2 := by omega
+      rcases hn' with rfl | rfl
+      · exfalso
+        push_cast at hz
+        have hf : f = -3 := by linarith
+        subst hf
+        obtain ⟨a, b, hab, hv⟩ := hpos
+        unfold splitRuler at hv
+        simp only [Fin.sum_univ_one] at hab hv
+        have hb : b 0 * b 0 = a 0 * a 0 := by linear_combination (b 0 - a 0) * hab
+        linarith [mul_self_nonneg (a 0)]
+      · push_cast at hz
+        have hf : f = -2 := by linarith
+        exact Or.inr ⟨Or.inl ⟨rfl, rfl⟩, hf⟩
+
+/-- **An odd ruler with no gaps and directions of time and of space: only `2 + 3`.** Let both blocks have at least
+one place. If `splitRuler f` has no gaps on the grid, and the grid has a list of negative value, a list of positive
+value and a list of odd value, then the sizes are `2` and `3`, in either order, and `f = −1`. By
+`split_ruler_five` and `spacetime_frame_ruler` the grid is then the grid of whole-number spacetime points, with
+three directions of space and one of time. No condition on the sizes of the blocks is needed. -/
+theorem split_gap_free_spacetime {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (f : ℤ) (h : SplitGapFree m n f)
+    (hneg : ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ splitRuler f a b a b < 0)
+    (hpos : ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ 0 < splitRuler f a b a b)
+    (hodd : ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ ¬ (2 : ℤ) ∣ splitRuler f a b a b) :
+    ((m = 2 ∧ n = 3) ∨ (m = 3 ∧ n = 2)) ∧ f = -1 := by
+  rcases split_gap_free_time hm hn f h hneg hpos with h1 | ⟨⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, rfl⟩
+  · exact h1
+  · exfalso
+    obtain ⟨a, b, hab, hv⟩ := hodd
+    rw [split_ruler_one_two a b hab] at hv
+    exact hv (Dvd.intro (-(b 0 * b 1)) (by ring))
+  · exfalso
+    obtain ⟨a, b, hab, hv⟩ := hodd
+    rw [split_ruler_two_one a b hab] at hv
+    exact hv (Dvd.intro (-(a 0 * a 1)) (by ring))
+
+/-- **Lists of negative, positive and odd value.** Under `splitRuler (−1)` on the split `2 + 3`, the list
+`(3, 3 | −2, −2, −2)` has value `−6`, the list `(1, −1 | 0, 0, 0)` value `2` and the list `(1, 0 | −1, 0, 0)` value
+`1`. Under `splitRuler (−2)` on the split `1 + 2`, the list `(−2 | 1, 1)` has value `−2` and the list `(0 | 1, −1)`
+value `2`. The entries of each list add up to `0`. So the cases of `split_gap_free_time` and
+`split_gap_free_spacetime` do occur. -/
+theorem split_time_lists :
+    splitRuler (m := 2) (n := 3) (-1) ![3, 3] ![-2, -2, -2] ![3, 3] ![-2, -2, -2] = -6 ∧
+      splitRuler (m := 2) (n := 3) (-1) ![1, -1] ![0, 0, 0] ![1, -1] ![0, 0, 0] = 2 ∧
+      splitRuler (m := 2) (n := 3) (-1) ![1, 0] ![-1, 0, 0] ![1, 0] ![-1, 0, 0] = 1 ∧
+      splitRuler (m := 1) (n := 2) (-2) ![-2] ![1, 1] ![-2] ![1, 1] = -2 ∧
+      splitRuler (m := 1) (n := 2) (-2) ![0] ![1, -1] ![0] ![1, -1] = 2 := by
+  decide +kernel
+
+end SplitTime
+
+/-! ### The mirror lists at the three corners
+
+`spacetime_corners` names three corners of negative value in the mirror pattern of the grid of whole-number spacetime
+points: `(0, 0, 0, 1)` of value `−1`, `(1, 1, 1, 3)` of value `−6` and `(1, 1, 0, 2)` of value `−2`. Call a list of
+value `1` or `2` a mirror list: the mirror in it keeps the whole-number points (`spacetime_mirror`).
+`spacetime_corner_mirrors` found the mirror lists at right angles to the second corner: none of value `1` and eight
+of value `2`. This section finds them at the other two corners and compares the three.
+
+* `spacetime_tick_corner`: at right angles to `(0, 0, 0, 1)` there are six lists of value `1` and twelve of value `2`.
+* `spacetime_middle_corner`: at right angles to `(1, 1, 0, 2)` there are four lists of value `1` and six of value `2`.
+* `spacetime_corner_triples`: at each of these two corners three of the mirror lists are at right angles to one
+  another; among the eight at `(1, 1, 1, 3)` no three are.
+* `spacetime_corner_cubic`, `spacetime_corner_cubic_odd`: the mirrors in the eight lists at `(1, 1, 1, 3)` keep a
+  cubic expression that changes sign when a list is reversed.
+
+What is not formalised. Three mirrors in lists at right angles to one another, applied one after the other, reverse
+every list at right angles to the corner (by hand). So at the first and the third corner the reversal is a product of
+the mirrors of the corner. At `(1, 1, 1, 3)` it is not: no product of those mirrors sends the list `(1, 1, −2, 0)` to
+its reverse (by hand from the last two statements, one mirror at a time). Read with the textbook dictionary between
+mirror lists and groups of forces, the first corner carries a group with `24` force carriers and the third one with
+`16`, and in both every kind of matter is its own mirror image. These numbers count the corner's own list, of value
+`−1` or `−2`, as a mirror list too, since its mirror keeps the whole-number points as well: `21 + 3` and
+`10 + 3 + 3` (by hand). The second corner, of value `−6`, is not such a list; it carries the colour force, the weak
+force and the hypercharge, with `12` force carriers, and is the only one of the three where matter can differ from
+its mirror image. That the pattern has no further corners of negative value is taken from the literature and is not
+stated here. Nothing says why a physical theory should ask for this grid, and these statements were written after
+the answer was known. Six, twelve, four, eight and three count lists and mirrors, not families. -/
+
+section ThreeCorners
+
+/-- The corner `(1, 1, 0, 2)` of `spacetime_corners`, of value `−2`. It is the third of the lists `cellMiddles`. -/
+def stMiddle : Fin 4 → ℤ := ![1, 1, 0, 2]
+
+/-- Three lists of value `1` at right angles to the tick `stTick` and to one another: `(1, 0, 0, 0)`, `(0, 1, 0, 0)`
+and `(0, 0, 1, 0)`, the first three of the lists `cellFaces`. -/
+def stTickTriple : Fin 3 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0]]
+
+/-- Three lists at right angles to the corner `stMiddle` and to one another: `(0, 0, 1, 0)` and `(1, 1, 0, 1)` of
+value `1`, and `(1, −1, 0, 0)` of value `2`. -/
+def stMiddleTriple : Fin 3 → Fin 4 → ℤ := ![![0, 0, 1, 0], ![1, 1, 0, 1], ![1, -1, 0, 0]]
+
+/-- The cubic `(2x₀ − x₁ − x₂)(2x₁ − x₀ − x₂)(2x₂ − x₀ − x₁)` of a list `x` of four whole numbers. -/
+def stCubic (x : Fin 4 → ℤ) : ℤ :=
+  (2 * x 0 - x 1 - x 2) * (2 * x 1 - x 0 - x 2) * (2 * x 2 - x 0 - x 1)
+
+/-- The six lists of `tick_corner_table`: two of three whole numbers are `0` and the third is `1` or `−1`. -/
+private def TickShort (a b c : ℤ) : Prop :=
+  (b = 0 ∧ c = 0 ∧ (a = 1 ∨ a = -1)) ∨ (a = 0 ∧ c = 0 ∧ (b = 1 ∨ b = -1)) ∨ (a = 0 ∧ b = 0 ∧ (c = 1 ∨ c = -1))
+
+private instance (a b c : ℤ) : Decidable (TickShort a b c) := by
+  unfold TickShort; infer_instance
+
+/-- The twelve lists of `tick_corner_table`: one of three whole numbers is `0` and the other two are `1` or `−1`. -/
+private def TickLong (a b c : ℤ) : Prop :=
+  (a = 0 ∧ (b = 1 ∨ b = -1) ∧ (c = 1 ∨ c = -1)) ∨ (b = 0 ∧ (a = 1 ∨ a = -1) ∧ (c = 1 ∨ c = -1)) ∨
+    (c = 0 ∧ (a = 1 ∨ a = -1) ∧ (b = 1 ∨ b = -1))
+
+private instance (a b c : ℤ) : Decidable (TickLong a b c) := by
+  unfold TickLong; infer_instance
+
+/-- What `tick_corner_table` concludes. -/
+private def TickCornerEnd (a b c : ℤ) : Prop :=
+  (a * a + b * b + c * c = 1 ↔ TickShort a b c) ∧ (a * a + b * b + c * c = 2 ↔ TickLong a b c)
+
+private instance (a b c : ℤ) : Decidable (TickCornerEnd a b c) := by
+  unfold TickCornerEnd; infer_instance
+
+private theorem tick_corner_rows : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, TickCornerEnd a b c := by
+  decide +kernel
+
+/-- Three whole numbers between `−1` and `1`: the sum of their squares is `1` exactly when two of them are `0`, and
+`2` exactly when one of them is `0`. -/
+private theorem tick_corner_table : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1,
+      (a * a + b * b + c * c = 1 ↔
+        (b = 0 ∧ c = 0 ∧ (a = 1 ∨ a = -1)) ∨ (a = 0 ∧ c = 0 ∧ (b = 1 ∨ b = -1)) ∨
+          (a = 0 ∧ b = 0 ∧ (c = 1 ∨ c = -1))) ∧
+      (a * a + b * b + c * c = 2 ↔
+        (a = 0 ∧ (b = 1 ∨ b = -1) ∧ (c = 1 ∨ c = -1)) ∨ (b = 0 ∧ (a = 1 ∨ a = -1) ∧ (c = 1 ∨ c = -1)) ∨
+          (c = 0 ∧ (a = 1 ∨ a = -1) ∧ (b = 1 ∨ b = -1))) :=
+  tick_corner_rows
+
+/-- **At the corner `(0, 0, 0, 1)` there are eighteen mirror lists.** Under `stForm`, a list `x` of four whole numbers
+at right angles to the tick `stTick` has fourth entry `0` and value at least `0`. Its value is `1` exactly when two of
+its first three entries are `0` and the third is `1` or `−1`: six lists. Its value is `2` exactly when one of its
+first three entries is `0` and the other two are `1` or `−1`: twelve lists. The tick itself has value `−1`, so the
+mirror in it also keeps the whole-number points (`spacetime_mirror`). Six, twelve and eighteen count lists, not
+families. -/
+theorem spacetime_tick_corner (x : Fin 4 → ℤ) (hx : stForm x stTick = 0) :
+    x 3 = 0 ∧ 0 ≤ stForm x x ∧
+      (stForm x x = 1 ↔
+        (x 1 = 0 ∧ x 2 = 0 ∧ (x 0 = 1 ∨ x 0 = -1)) ∨ (x 0 = 0 ∧ x 2 = 0 ∧ (x 1 = 1 ∨ x 1 = -1)) ∨
+          (x 0 = 0 ∧ x 1 = 0 ∧ (x 2 = 1 ∨ x 2 = -1))) ∧
+      (stForm x x = 2 ↔
+        (x 0 = 0 ∧ (x 1 = 1 ∨ x 1 = -1) ∧ (x 2 = 1 ∨ x 2 = -1)) ∨
+          (x 1 = 0 ∧ (x 0 = 1 ∨ x 0 = -1) ∧ (x 2 = 1 ∨ x 2 = -1)) ∨
+          (x 2 = 0 ∧ (x 0 = 1 ∨ x 0 = -1) ∧ (x 1 = 1 ∨ x 1 = -1))) := by
+  have hN : stForm x x = x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 := rfl
+  rw [stForm_eval x stTick 0 0 0 1 (by decide +kernel)] at hx
+  have h3 : x 3 = 0 := by omega
+  have hv : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 = x 0 * x 0 + x 1 * x 1 + x 2 * x 2 := by
+    linear_combination (-x 3) * h3
+  rw [hN, hv]
+  have key : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 ≤ 2 →
+      x 0 ∈ Finset.Icc (-1 : ℤ) 1 ∧ x 1 ∈ Finset.Icc (-1 : ℤ) 1 ∧ x 2 ∈ Finset.Icc (-1 : ℤ) 1 := by
+    intro hle
+    have b0 := sq_lt_four (t := x 0) (by linarith [mul_self_nonneg (x 1), mul_self_nonneg (x 2)])
+    have b1 := sq_lt_four (t := x 1) (by linarith [mul_self_nonneg (x 0), mul_self_nonneg (x 2)])
+    have b2 := sq_lt_four (t := x 2) (by linarith [mul_self_nonneg (x 0), mul_self_nonneg (x 1)])
+    exact ⟨Finset.mem_Icc.2 b0, Finset.mem_Icc.2 b1, Finset.mem_Icc.2 b2⟩
+  refine ⟨h3, ?_, ⟨fun h1 => ?_, fun hc => ?_⟩, fun h2 => ?_, fun hc => ?_⟩
+  · linarith [mul_self_nonneg (x 0), mul_self_nonneg (x 1), mul_self_nonneg (x 2)]
+  · obtain ⟨m0, m1, m2⟩ := key (by omega)
+    exact (tick_corner_table (x 0) m0 (x 1) m1 (x 2) m2).1.1 h1
+  · have hr : (-1 ≤ x 0 ∧ x 0 ≤ 1) ∧ (-1 ≤ x 1 ∧ x 1 ≤ 1) ∧ -1 ≤ x 2 ∧ x 2 ≤ 1 := by omega
+    exact (tick_corner_table (x 0) (Finset.mem_Icc.2 hr.1) (x 1) (Finset.mem_Icc.2 hr.2.1) (x 2)
+      (Finset.mem_Icc.2 hr.2.2)).1.2 hc
+  · obtain ⟨m0, m1, m2⟩ := key (by omega)
+    exact (tick_corner_table (x 0) m0 (x 1) m1 (x 2) m2).2.1 h2
+  · have hr : (-1 ≤ x 0 ∧ x 0 ≤ 1) ∧ (-1 ≤ x 1 ∧ x 1 ≤ 1) ∧ -1 ≤ x 2 ∧ x 2 ≤ 1 := by omega
+    exact (tick_corner_table (x 0) (Finset.mem_Icc.2 hr.1) (x 1) (Finset.mem_Icc.2 hr.2.1) (x 2)
+      (Finset.mem_Icc.2 hr.2.2)).2.2 hc
+
+/-- The four lists of value `1` of `middle_corner_table`. -/
+private def MiddleShort (a b c d : ℤ) : Prop :=
+  (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨
+    (a = -1 ∧ b = -1 ∧ c = 0 ∧ d = -1)
+
+private instance (a b c d : ℤ) : Decidable (MiddleShort a b c d) := by
+  unfold MiddleShort; infer_instance
+
+/-- The last four of the six lists of value `2` of `middle_corner_table`. -/
+private def MiddleLast (a b c d : ℤ) : Prop :=
+  (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1) ∨ (a = 1 ∧ b = 1 ∧ c = -1 ∧ d = 1) ∨
+    (a = -1 ∧ b = -1 ∧ c = 1 ∧ d = -1)
+
+private instance (a b c d : ℤ) : Decidable (MiddleLast a b c d) := by
+  unfold MiddleLast; infer_instance
+
+/-- The six lists of value `2` of `middle_corner_table`. -/
+private def MiddleLong (a b c d : ℤ) : Prop :=
+  (a = 1 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨ MiddleLast a b c d
+
+private instance (a b c d : ℤ) : Decidable (MiddleLong a b c d) := by
+  unfold MiddleLong; infer_instance
+
+/-- What `middle_corner_table` concludes. -/
+private def MiddleEnd (a b c d : ℤ) : Prop :=
+  (a * a + b * b + c * c - d * d = 1 ↔ MiddleShort a b c d) ∧
+    (a * a + b * b + c * c - d * d = 2 ↔ MiddleLong a b c d)
+
+private instance (a b c d : ℤ) : Decidable (MiddleEnd a b c d) := by
+  unfold MiddleEnd; infer_instance
+
+private theorem middle_corner_rows : ∀ a ∈ Finset.Icc (-2 : ℤ) 2, ∀ b ∈ Finset.Icc (-2 : ℤ) 2,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + b - 2 * d = 0 → MiddleEnd a b c d := by
+  decide +kernel
+
+/-- Whole numbers `a`, `b` between `−2` and `2` and `c`, `d` between `−1` and `1` with `a + b = 2d`: the value
+`a² + b² + c² − d²` is `1` exactly for four of the lists and `2` exactly for six. -/
+private theorem middle_corner_table : ∀ a ∈ Finset.Icc (-2 : ℤ) 2, ∀ b ∈ Finset.Icc (-2 : ℤ) 2,
+    ∀ c ∈ Finset.Icc (-1 : ℤ) 1, ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + b - 2 * d = 0 →
+      (a * a + b * b + c * c - d * d = 1 ↔
+        (a = 0 ∧ b = 0 ∧ c = 1 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ c = -1 ∧ d = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 0 ∧ d = 1) ∨
+          (a = -1 ∧ b = -1 ∧ c = 0 ∧ d = -1)) ∧
+      (a * a + b * b + c * c - d * d = 2 ↔
+        (a = 1 ∧ b = -1 ∧ c = 0 ∧ d = 0) ∨ (a = -1 ∧ b = 1 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨
+          (a = -1 ∧ b = -1 ∧ c = -1 ∧ d = -1) ∨ (a = 1 ∧ b = 1 ∧ c = -1 ∧ d = 1) ∨
+          (a = -1 ∧ b = -1 ∧ c = 1 ∧ d = -1)) :=
+  middle_corner_rows
+
+/-- **At the corner `(1, 1, 0, 2)` there are ten mirror lists.** Under `stForm`, a list of four whole numbers at
+right angles to the corner `stMiddle` has value at least `0`. Its value is `1` exactly for four lists,
+`±(0, 0, 1, 0)` and `±(1, 1, 0, 1)`, and `2` exactly for six, `±(1, −1, 0, 0)`, `±(1, 1, 1, 1)` and
+`±(1, 1, −1, 1)`. The corner itself has value `−2`, so the mirror in it also keeps the whole-number points
+(`spacetime_mirror`). In the proof, with `x₀ + x₁ = 2 x₃` the value is `x₃² + 2 (x₀ − x₃)² + x₂²`. Four, six and ten
+count lists, not families. -/
+theorem spacetime_middle_corner (x : Fin 4 → ℤ) (hx : stForm x stMiddle = 0) :
+    0 ≤ stForm x x ∧
+      (stForm x x = 1 ↔
+        (x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 1 ∧ x 3 = 0) ∨ (x 0 = 0 ∧ x 1 = 0 ∧ x 2 = -1 ∧ x 3 = 0) ∨
+          (x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 0 ∧ x 3 = 1) ∨ (x 0 = -1 ∧ x 1 = -1 ∧ x 2 = 0 ∧ x 3 = -1)) ∧
+      (stForm x x = 2 ↔
+        (x 0 = 1 ∧ x 1 = -1 ∧ x 2 = 0 ∧ x 3 = 0) ∨ (x 0 = -1 ∧ x 1 = 1 ∧ x 2 = 0 ∧ x 3 = 0) ∨
+          (x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 1 ∧ x 3 = 1) ∨ (x 0 = -1 ∧ x 1 = -1 ∧ x 2 = -1 ∧ x 3 = -1) ∨
+          (x 0 = 1 ∧ x 1 = 1 ∧ x 2 = -1 ∧ x 3 = 1) ∨ (x 0 = -1 ∧ x 1 = -1 ∧ x 2 = 1 ∧ x 3 = -1)) := by
+  have hN : stForm x x = x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 := rfl
+  rw [stForm_eval x stMiddle 1 1 0 2 (by decide +kernel)] at hx
+  rw [hN]
+  have hs : x 0 + x 1 - 2 * x 3 = 0 := by omega
+  have hv : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 = x 3 ^ 2 + 2 * (x 0 - x 3) ^ 2 + x 2 ^ 2 := by
+    linear_combination (x 1 - x 0 + 2 * x 3) * hs
+  have key : x 0 * x 0 + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 ≤ 2 →
+      x 0 ∈ Finset.Icc (-2 : ℤ) 2 ∧ x 1 ∈ Finset.Icc (-2 : ℤ) 2 ∧ x 2 ∈ Finset.Icc (-1 : ℤ) 1 ∧
+        x 3 ∈ Finset.Icc (-1 : ℤ) 1 := by
+    intro hle
+    have b3 := sq_lt_four (t := x 3) (by linarith [sq_nonneg (x 0 - x 3), sq_nonneg (x 2)])
+    have b2 := sq_lt_four (t := x 2) (by linarith [sq_nonneg (x 0 - x 3), sq_nonneg (x 3)])
+    have be := sq_lt_four (t := x 0 - x 3) (by linarith [sq_nonneg (x 2), sq_nonneg (x 3)])
+    have r0 : -2 ≤ x 0 ∧ x 0 ≤ 2 := by omega
+    have r1 : -2 ≤ x 1 ∧ x 1 ≤ 2 := by omega
+    exact ⟨Finset.mem_Icc.2 r0, Finset.mem_Icc.2 r1, Finset.mem_Icc.2 b2, Finset.mem_Icc.2 b3⟩
+  refine ⟨?_, ⟨fun h1 => ?_, fun hc => ?_⟩, fun h2 => ?_, fun hc => ?_⟩
+  · linarith [sq_nonneg (x 0 - x 3), sq_nonneg (x 2), sq_nonneg (x 3)]
+  · obtain ⟨m0, m1, m2, m3⟩ := key (by omega)
+    exact (middle_corner_table (x 0) m0 (x 1) m1 (x 2) m2 (x 3) m3 hs).1.1 h1
+  · have hr : (-2 ≤ x 0 ∧ x 0 ≤ 2) ∧ (-2 ≤ x 1 ∧ x 1 ≤ 2) ∧ (-1 ≤ x 2 ∧ x 2 ≤ 1) ∧ -1 ≤ x 3 ∧ x 3 ≤ 1 := by
+      omega
+    exact (middle_corner_table (x 0) (Finset.mem_Icc.2 hr.1) (x 1) (Finset.mem_Icc.2 hr.2.1) (x 2)
+      (Finset.mem_Icc.2 hr.2.2.1) (x 3) (Finset.mem_Icc.2 hr.2.2.2) hs).1.2 hc
+  · obtain ⟨m0, m1, m2, m3⟩ := key (by omega)
+    exact (middle_corner_table (x 0) m0 (x 1) m1 (x 2) m2 (x 3) m3 hs).2.1 h2
+  · have hr : (-2 ≤ x 0 ∧ x 0 ≤ 2) ∧ (-2 ≤ x 1 ∧ x 1 ≤ 2) ∧ (-1 ≤ x 2 ∧ x 2 ≤ 1) ∧ -1 ≤ x 3 ∧ x 3 ≤ 1 := by
+      omega
+    exact (middle_corner_table (x 0) (Finset.mem_Icc.2 hr.1) (x 1) (Finset.mem_Icc.2 hr.2.1) (x 2)
+      (Finset.mem_Icc.2 hr.2.2.1) (x 3) (Finset.mem_Icc.2 hr.2.2.2) hs).2.2 hc
+
+/-- **Three mirror lists at right angles to one another: at two corners, not at the third.** The three lists
+`stTickTriple` have value `1` and are at right angles to the tick `stTick` and to one another. The three lists
+`stMiddleTriple` have values `1`, `1` and `2` and are at right angles to the corner `stMiddle` and to one another.
+Among the eight lists `stCornerMirrors` at right angles to the corner `stCorner` no three are at right angles to one
+another. Three mirrors in lists at right angles to one another, applied one after the other, reverse every list at
+right angles to the corner (by hand, not formalised). Three counts mirrors, not families. -/
+theorem spacetime_corner_triples :
+    ((∀ k : Fin 3, stForm (stTickTriple k) stTick = 0 ∧ stForm (stTickTriple k) (stTickTriple k) = 1) ∧
+        ∀ k l : Fin 3, k ≠ l → stForm (stTickTriple k) (stTickTriple l) = 0) ∧
+      ((∀ k : Fin 3, stForm (stMiddleTriple k) stMiddle = 0) ∧
+        (stForm (stMiddleTriple 0) (stMiddleTriple 0) = 1 ∧ stForm (stMiddleTriple 1) (stMiddleTriple 1) = 1 ∧
+          stForm (stMiddleTriple 2) (stMiddleTriple 2) = 2) ∧
+        ∀ k l : Fin 3, k ≠ l → stForm (stMiddleTriple k) (stMiddleTriple l) = 0) ∧
+      ∀ i j k : Fin 8, ¬(stForm (stCornerMirrors i) (stCornerMirrors j) = 0 ∧
+        stForm (stCornerMirrors i) (stCornerMirrors k) = 0 ∧ stForm (stCornerMirrors j) (stCornerMirrors k) = 0) :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- **The mirrors at the corner `(1, 1, 1, 3)` keep a cubic.** Let `v` be a list of value `2` at right angles to the
+corner `stCorner`, one of the eight of `spacetime_corner_mirrors`, and let `y` be the image of a list `x` under the
+mirror in `v`: `y = x − (x · v) v`, with `x · v` the overlap under `stForm`. Then `stCubic y = stCubic x`. In the
+proof, the mirrors in the six lists of the hexagon exchange two of the first three entries, and the mirror in the
+weak pair changes the first three entries by the same amount. -/
+theorem spacetime_corner_cubic (x y v : Fin 4 → ℤ) (hv : stForm v stCorner = 0) (hval : stForm v v = 2)
+    (hy : ∀ i, y i = x i - stForm x v * v i) : stCubic y = stCubic x := by
+  have hc : stCubic y = (2 * y 0 - y 1 - y 2) * (2 * y 1 - y 0 - y 2) * (2 * y 2 - y 0 - y 1) := rfl
+  have hd : stCubic x = (2 * x 0 - x 1 - x 2) * (2 * x 1 - x 0 - x 2) * (2 * x 2 - x 0 - x 1) := rfl
+  rw [hc, hd, hy 0, hy 1, hy 2]
+  rcases (spacetime_corner_mirrors v hv).2.2.1 hval with
+    ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ |
+      ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩
+  · rw [stForm_eval x v 1 (-1) 0 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v (-1) 1 0 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v 1 0 (-1) 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v (-1) 0 1 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v 0 1 (-1) 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v 0 (-1) 1 0 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v 1 1 1 1 ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+  · rw [stForm_eval x v (-1) (-1) (-1) (-1) ⟨h0, h1, h2, h3⟩, h0, h1, h2]
+    ring
+
+/-- **Reversing a list changes the sign of the cubic.** If `y` is the list `x` reversed, then
+`stCubic y = −stCubic x`. The list `(1, 1, −2, 0)` is at right angles to the corner `stCorner` and its cubic is
+`−54`, not `0`. With `spacetime_corner_cubic`: no product of the mirrors at this corner sends that list to its
+reverse (by hand, one mirror at a time). So here, unlike at the other two corners (`spacetime_corner_triples`), the
+reversal of the lists at right angles to the corner is not a product of the mirrors of the corner. -/
+theorem spacetime_corner_cubic_odd :
+    (∀ x y : Fin 4 → ℤ, (∀ i, y i = -x i) → stCubic y = -stCubic x) ∧
+      stForm ![1, 1, -2, 0] stCorner = 0 ∧ stCubic ![1, 1, -2, 0] = -54 := by
+  refine ⟨fun x y hy => ?_, by decide +kernel, by decide +kernel⟩
+  have hc : stCubic y = (2 * y 0 - y 1 - y 2) * (2 * y 1 - y 0 - y 2) * (2 * y 2 - y 0 - y 1) := rfl
+  have hd : stCubic x = (2 * x 0 - x 1 - x 2) * (2 * x 1 - x 0 - x 2) * (2 * x 2 - x 0 - x 1) := rfl
+  rw [hc, hd, hy 0, hy 1, hy 2]
+  ring
+
+end ThreeCorners
+
+/-! ### An axion's couplings as a ruler, and three colours
+
+An axion is a hypothetical light particle, looked for as a possible form of dark matter; none has been seen. It
+would couple to the three forces of the Standard Model through three whole numbers: `K₃` for colour, `K₂` for the weak
+force and `K₁` for hypercharge, with the charges counted as `6Y`. When the group is the one of one family, with its
+lock of order six, the three numbers obey a published rule (Choi, Forslund, Lam and Shao, arXiv:2309.03937,
+eq. (2.21); see also Reece, arXiv:2309.03939): `K₁` is a multiple of `6` and `24 K₃ + 18 K₂ + K₁` is a multiple of
+`36`. This section reads the rule as a ruler on the grid of the section `SplitRuler` for `3 + 2` places, the lists of
+five whole numbers that add up to `0`, which are the magnetic charges the group allows (textbook), and asks when that
+ruler has no gaps.
+
+* `axion_rule_iff`, `axion_ruler_parts`: the rule holds exactly when `K₁ = 12 K₃ + 18 K₂ + 36 r` for a whole number
+  `r`. Then `36` times the value of a list under the ruler with the three numbers `K₃`, `K₂`, `r` is a colour part
+  with factor `K₃`, a weak part with factor `K₂` and a hypercharge part with factor `K₁`. The ruler `blockRuler p q r`
+  gives two lists `p` times the plain overlap of their first blocks, plus `q` times that of their second blocks, plus
+  `r` times the product of the sums of their first blocks, and the same in either order (`block_ruler_symm`). For
+  `p = q = 1` it is `splitRuler r`, with the same sense of no gaps (`block_ruler_split`, `block_gap_free_split`).
+* `block_gap_free_iff`: on `m + n` places, with at least one place in each block, `blockRuler p q r` has no gaps
+  exactly when `p = ±1` or `m = 1`, `q = ±1` or `n = 1`, and `n p + m q + m n r = ±1`.
+* `axion_gap_free_above`, `axion_gap_free_six`: for `3 + 2` there are two such rulers up to an overall sign,
+  `(K₃, K₂, r) = (1, 1, −1)`, the ruler of whole-number spacetime points of `spacetime_frame_ruler`, and
+  `(1, −1, 0)`. They are the choices with `|K₃| = |K₂| = 1` and `|K₁| = 6`.
+* `block_ruler_one_place`, `axion_gap_free_below`: when the Higgs field takes its value the weak force breaks, and the
+  magnetic charges that stay free are the lists whose last entry is `0` (textbook): lists on `3 + 1` places. There
+  the ruler has no gaps exactly when `K₃ = ±1` and `K₂ + r = 0`, and it is then the plain overlap of three whole
+  numbers, up to the sign.
+* `block_gap_free_two_scales`: ask for no gaps both before and after one place is taken from the second block. With at
+  least two places in the first block and at least one left in the second, that happens only for `3 + 2` places and
+  `(p, q, r) = ±(1, 1, −1)`. `block_gap_free_swap`: exchanging the two blocks changes nothing. `block_gap_free_one`:
+  when the first block has one place, every size of the second is possible, so the condition on the first block is
+  needed.
+* `block_gap_free_charge`, `block_gap_free_any_charge`: the same for a Higgs field with any list of charges. A ruler
+  with no gaps keeps none on the lists of charge `0` exactly when the list that matches the charges of the field has
+  value `1` or `−1`. With at least two places in each block, that can happen only for `3 + 2` or `2 + 3` places and
+  `(p, q, r) = ±(1, 1, −1)`, whatever the charges of the field. `axion_higgs_list`: for `3 + 2` and the Higgs field of
+  the Standard Model the matching list is `(1, 1, 1 | −2, −1)`, of value `−1`.
+* `axion_light_number`, `axion_light_below`, `axion_light_above`: the axion couples to light through the number
+  `E/N`, where `E = (K₁ + 18 K₂)/36` and `N = K₃/2` (the same paper, eqs. (2.3) and (2.4)). It is
+  `2/3 + 2 (K₂ + r)/K₃`. No gaps after the weak force breaks gives `E/N = 2/3`; no gaps before it breaks gives `2/3`
+  or `−4/3`; the couplings of SU(5), `(1, 1, 0)`, whose ruler has gaps, give `8/3`.
+
+What is not formalised. That an axion exists, and that its couplings are such numbers, is physics and is taken from
+the papers. That a ruler with no gaps means that one turn of the axion hands each allowed electric charge to exactly
+one magnetic charge is a reading, by hand. The two blocks are put in, and so is a Higgs field whose value sits at one
+list of charges: a field that takes two places at once allows every size `m ≥ 2` of the first block, since
+`blockRuler 1 (−1) 0` has no gaps on `m + (m + 1)` and on `m + (m − 1)` places (`block_gap_free_iff`). Nothing here
+says why an axion should have a ruler with no gaps. The value `2/3` is not special to these rulers: a single heavy
+quark with the charge of the down quark gives it too. No mass follows, neither for the axion nor for any known
+particle. Three is the number of places of the first block, which is the number of colours, and not a number of
+families. The statements were written after the answer was known. -/
+
+section AxionRuler
+
+/-- The ruler `blockRuler p q r` on lists of whole numbers on `m + n` places, `m` in a first block and `n` in a
+second. The overlap of the lists `(a, b)` and `(a', b')` is `p` times `∑ aᵢ a'ᵢ`, plus `q` times `∑ bⱼ b'ⱼ`, plus `r`
+times the product of the sums of the two first blocks. -/
+def blockRuler {m n : ℕ} (p q r : ℤ) (a : Fin m → ℤ) (b : Fin n → ℤ) (a' : Fin m → ℤ) (b' : Fin n → ℤ) : ℤ :=
+  p * (∑ i, a i * a' i) + q * (∑ j, b j * b' j) + r * ((∑ i, a i) * ∑ i, a' i)
+
+/-- The ruler `blockRuler p q r` has no gaps on the grid of the lists whose entries add up to `0`: for every list
+`(c, d)` of whole numbers there is a list `(a, b)` of the grid whose overlap with each list `(a', b')` of the grid is
+`∑ cᵢ a'ᵢ + ∑ dⱼ b'ⱼ`. -/
+def BlockGapFree (m n : ℕ) (p q r : ℤ) : Prop :=
+  ∀ (c : Fin m → ℤ) (d : Fin n → ℤ), ∃ (a : Fin m → ℤ) (b : Fin n → ℤ),
+    (∑ i, a i) + ∑ j, b j = 0 ∧
+      ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+        blockRuler p q r a b a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j
+
+/-- The number `E/N` that fixes how strongly an axion of a given mass couples to light, from its couplings `K₃`, `K₂`
+and `K₁` to colour, to the weak force and to hypercharge: `E = (K₁ + 18 K₂)/36` and `N = K₃/2` (Choi, Forslund, Lam
+and Shao, arXiv:2309.03937, eqs. (2.3) and (2.4)). -/
+def axionLight (K₃ K₂ K₁ : ℤ) : ℚ :=
+  (((K₁ : ℚ) + 18 * K₂) / 36) / ((K₃ : ℚ) / 2)
+
+/-- **With equal factors `1` it is the ruler of the splits.** `blockRuler 1 1 r` is `splitRuler r`. So for `3 + 2`
+places `blockRuler 1 1 (−1)` is the ruler `fiveRuler (−1)` of `spacetime_frame_ruler`, by `split_ruler_five`. -/
+theorem block_ruler_split {m n : ℕ} (r : ℤ) (a a' : Fin m → ℤ) (b b' : Fin n → ℤ) :
+    blockRuler 1 1 r a b a' b' = splitRuler r a b a' b' := by
+  unfold blockRuler splitRuler
+  ring
+
+/-- **The overlap is the same in either order.** The ruler `blockRuler p q r` gives two lists the same overlap in
+either order. -/
+theorem block_ruler_symm {m n : ℕ} (p q r : ℤ) (a a' : Fin m → ℤ) (b b' : Fin n → ℤ) :
+    blockRuler p q r a b a' b' = blockRuler p q r a' b' a b := by
+  have e1 : ∑ i, a i * a' i = ∑ i, a' i * a i := Finset.sum_congr rfl fun i _ => mul_comm _ _
+  have e2 : ∑ j, b j * b' j = ∑ j, b' j * b j := Finset.sum_congr rfl fun j _ => mul_comm _ _
+  unfold blockRuler
+  linear_combination p * e1 + q * e2
+
+/-- **With equal factors `1` the two senses of no gaps agree.** `BlockGapFree m n 1 1 r` and `SplitGapFree m n r` are
+the same condition, by `block_ruler_split`. -/
+theorem block_gap_free_split (m n : ℕ) (r : ℤ) : BlockGapFree m n 1 1 r ↔ SplitGapFree m n r := by
+  unfold BlockGapFree SplitGapFree
+  simp only [block_ruler_split]
+
+/-- **The published rule is the rule of a ruler.** For whole numbers `K₃`, `K₂` and `K₁`, the number `K₁` is a
+multiple of `6` and `24 K₃ + 18 K₂ + K₁` is a multiple of `36` exactly when `K₁ = 12 K₃ + 18 K₂ + 36 r` for a whole
+number `r`. The rule is the one an axion's couplings obey when the group is that of one family (Choi, Forslund, Lam
+and Shao, arXiv:2309.03937, eq. (2.21)). -/
+theorem axion_rule_iff (K₃ K₂ K₁ : ℤ) :
+    ((6 : ℤ) ∣ K₁ ∧ (36 : ℤ) ∣ 24 * K₃ + 18 * K₂ + K₁) ↔ ∃ r : ℤ, K₁ = 12 * K₃ + 18 * K₂ + 36 * r := by
+  constructor
+  · rintro ⟨-, t, ht⟩
+    exact ⟨t - K₃ - K₂, by linear_combination ht⟩
+  · rintro ⟨r, hr⟩
+    exact ⟨⟨2 * K₃ + 3 * K₂ + 6 * r, by linear_combination hr⟩, ⟨K₃ + K₂ + r, by linear_combination hr⟩⟩
+
+/-- **The ruler splits into a colour part, a weak part and a hypercharge part.** Let `(a, b)` be a list on `3 + 2`
+places that adds up to `0`, and let `K₁ = 12 K₃ + 18 K₂ + 36 r`. Then `36` times the value of the list under
+`blockRuler K₃ K₂ r` is `12 K₃` times the sum of the squares of the three differences in the first block, plus
+`18 K₂` times the square of the difference in the second block, plus `K₁` times the square of the sum of the first
+block. The first part is `0` when the first block has equal entries, and the second when the second block has. -/
+theorem axion_ruler_parts (K₃ K₂ K₁ r : ℤ) (hK : K₁ = 12 * K₃ + 18 * K₂ + 36 * r) (a : Fin 3 → ℤ) (b : Fin 2 → ℤ)
+    (h : (∑ i, a i) + ∑ j, b j = 0) :
+    36 * blockRuler K₃ K₂ r a b a b =
+      12 * K₃ * ((a 0 - a 1) ^ 2 + (a 0 - a 2) ^ 2 + (a 1 - a 2) ^ 2) + 18 * K₂ * (b 0 - b 1) ^ 2 +
+        K₁ * (a 0 + a 1 + a 2) ^ 2 := by
+  rw [Fin.sum_univ_three, Fin.sum_univ_two] at h
+  simp only [blockRuler, Fin.sum_univ_three, Fin.sum_univ_two]
+  linear_combination 18 * K₂ * (b 0 + b 1 - (a 0 + a 1 + a 2)) * h - (a 0 + a 1 + a 2) ^ 2 * hK
+
+/-- A whole number with a whole-number multiple equal to `1` is `1` or `−1`. -/
+private theorem unit_of_mul_one {p x : ℤ} (h : p * x = 1) : p = 1 ∨ p = -1 := by
+  have hne : p ≠ 0 := fun hz => by
+    rw [hz, zero_mul] at h
+    omega
+  have h1 := Int.le_of_dvd one_pos (Dvd.intro_left x (show x * p = 1 by linear_combination h))
+  have h2 := Int.le_of_dvd one_pos (Dvd.intro_left (-x) (show -x * -p = 1 by linear_combination h))
+  omega
+
+/-- The square of `1` and of `−1` is `1`. -/
+private theorem unit_sq {D : ℤ} (h : D = 1 ∨ D = -1) : D * D = 1 := by
+  rcases h with h | h
+  · linear_combination (D + 1) * h
+  · linear_combination (D - 1) * h
+
+/-- The list with `1` at one of `k` places and `0` at the others: its sum and its entries. -/
+private theorem unit_values {k : ℕ} (i : Fin k) :
+    ∃ u : Fin k → ℤ, (∑ l, u l) = 1 ∧ u i = 1 ∧ ∀ l, l ≠ i → u l = 0 := by
+  obtain ⟨u, hu⟩ : ∃ u : Fin k → ℤ, ∀ l, u l = if l = i then (1 : ℤ) else 0 := ⟨_, fun _ => rfl⟩
+  refine ⟨u, ?_, ?_, fun l hl => ?_⟩
+  · have h1 : ∑ l, u l = ∑ l, if l = i then (1 : ℤ) else 0 := Finset.sum_congr rfl fun l _ => hu l
+    rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ i)]
+  · rw [hu i, ite_eq_left rfl]
+  · rw [hu l, ite_eq_right hl]
+
+/-- A block of more than one place has two different places. -/
+private theorem two_places {k : ℕ} (hk : 1 < k) : ∃ i i' : Fin k, i' ≠ i := by
+  refine ⟨⟨0, by omega⟩, ⟨1, hk⟩, fun h => ?_⟩
+  have h' : (1 : ℕ) = 0 := congrArg Fin.val h
+  omega
+
+/-- If `p aᵢ = cᵢ + s` at each of `k` places, then `p` times the plain overlap of `a` with a list `x` is the plain
+overlap of `c` with `x` plus `s` times the sum of `x`. -/
+private theorem scaled_mul {k : ℕ} (p s : ℤ) (c a x : Fin k → ℤ) (h : ∀ i, p * a i = c i + s) :
+    p * ∑ i, a i * x i = (∑ i, c i * x i) + s * ∑ i, x i := by
+  obtain ⟨g, hg⟩ : ∃ g : Fin k → ℤ, ∀ i, g i = p * a i := ⟨_, fun _ => rfl⟩
+  have e1 : ∑ i, g i * x i = ∑ i, p * (a i * x i) :=
+    Finset.sum_congr rfl fun i _ => by rw [hg i, mul_assoc]
+  have e2 : ∑ i, p * (a i * x i) = p * ∑ i, a i * x i := (Finset.mul_sum _ _ _).symm
+  have e3 := sum_shifted_mul c g x s fun i => (hg i).trans (h i)
+  linear_combination e3 - e1 - e2
+
+/-- If `p aᵢ = cᵢ + s` at each of `k` places, then `p ∑ a = ∑ c + k s`. -/
+private theorem scaled_sum {k : ℕ} (p s : ℤ) (c a : Fin k → ℤ) (h : ∀ i, p * a i = c i + s) :
+    p * ∑ i, a i = (∑ i, c i) + k * s := by
+  obtain ⟨g, hg⟩ : ∃ g : Fin k → ℤ, ∀ i, g i = p * a i := ⟨_, fun _ => rfl⟩
+  have e1 : ∑ i, g i = ∑ i, p * a i := Finset.sum_congr rfl fun i _ => hg i
+  have e2 : ∑ i, p * a i = p * ∑ i, a i := (Finset.mul_sum _ _ _).symm
+  have e3 := sum_shifted c g s fun i => (hg i).trans (h i)
+  linear_combination e3 - e1 - e2
+
+/-- Let `p` be `1` or `−1`, or any whole number if there is only one place. If `p X = ∑ c + k s`, then some list `a`
+on the `k` places adds up to `X` and has `p aᵢ = cᵢ + s` at each place. -/
+private theorem scaled_block {k : ℕ} (p s X : ℤ) (c : Fin k → ℤ) (hp : k = 1 ∨ p = 1 ∨ p = -1)
+    (hX : p * X = (∑ i, c i) + k * s) :
+    ∃ a : Fin k → ℤ, (∑ i, a i) = X ∧ ∀ i, p * a i = c i + s := by
+  rcases hp with rfl | hp
+  · obtain ⟨a, ha⟩ : ∃ a : Fin 1 → ℤ, ∀ i, a i = X := ⟨_, fun _ => rfl⟩
+    rw [Fin.sum_univ_one, Nat.cast_one] at hX
+    refine ⟨a, ?_, fun i => ?_⟩
+    · rw [Fin.sum_univ_one, ha 0]
+    · rw [Subsingleton.elim i 0, ha 0]
+      linear_combination hX
+  · have hsq := unit_sq hp
+    obtain ⟨g, hg⟩ : ∃ g : Fin k → ℤ, ∀ i, g i = c i + s := ⟨_, fun _ => rfl⟩
+    obtain ⟨a, ha⟩ : ∃ a : Fin k → ℤ, ∀ i, a i = p * g i := ⟨_, fun _ => rfl⟩
+    refine ⟨a, ?_, fun i => ?_⟩
+    · have e1 : ∑ i, a i = ∑ i, p * g i := Finset.sum_congr rfl fun i _ => ha i
+      have e2 : ∑ i, p * g i = p * ∑ i, g i := (Finset.mul_sum _ _ _).symm
+      have e3 := sum_shifted c g s hg
+      linear_combination e1 + e2 + p * e3 - p * hX + X * hsq
+    · rw [ha i, hg i]
+      linear_combination (c i + s) * hsq
+
+/-- What a match `(a, b)` of the list `(c, d)` means on the step from place `j` of the second block to place `i` of the
+first, the list with `1` at `i`, `−1` at `j` and `0` elsewhere. -/
+private theorem match_step {m n : ℕ} (p q r : ℤ) (a c : Fin m → ℤ) (b d : Fin n → ℤ)
+    (hov : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+      blockRuler p q r a b a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j) (i : Fin m) (j : Fin n) :
+    p * a i + r * (∑ k, a k) - q * b j = c i - d j := by
+  obtain ⟨u, hu1, hux⟩ := unit_list i 1
+  obtain ⟨w, hw1, hwx⟩ := unit_list j (-1)
+  have h := hov u w (by linear_combination hu1 + hw1)
+  unfold blockRuler at h
+  rw [hux a, hwx b, hu1, hux c, hwx d] at h
+  linear_combination h
+
+/-- **When a ruler with three factors has no gaps.** Let both blocks have at least one place. The ruler
+`blockRuler p q r` has no gaps on the grid of the lists of `m + n` whole numbers that add up to `0` exactly when three
+conditions hold: `p` is `1` or `−1`, unless the first block has only one place; `q` is `1` or `−1`, unless the second
+block has only one place; and `n p + m q + m n r` is `1` or `−1`. In the proof, a match for a list that is `1` at one
+place and `0` elsewhere gives each condition; and with `D = n p + m q + m n r` a list `(c, d)` is matched by the list
+`(a, b)` with `p aᵢ = cᵢ + s − r X` and `q bⱼ = dⱼ + s`, where `X = D (n ∑c − m ∑d)` is the sum of its first block
+and `s = −D (q ∑c + (p + m r) ∑d)`. -/
+theorem block_gap_free_iff {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (p q r : ℤ) :
+    BlockGapFree m n p q r ↔
+      (m = 1 ∨ p = 1 ∨ p = -1) ∧ (n = 1 ∨ q = 1 ∨ q = -1) ∧
+        ((n : ℤ) * p + m * q + m * n * r = 1 ∨ (n : ℤ) * p + m * q + m * n * r = -1) := by
+  constructor
+  · intro hG
+    obtain ⟨i₀⟩ : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    obtain ⟨j₀⟩ : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+    have hp : m = 1 ∨ p = 1 ∨ p = -1 := by
+      rcases (show m = 1 ∨ 1 < m by omega) with h | h
+      · exact Or.inl h
+      · obtain ⟨i, i', hi⟩ := two_places h
+        obtain ⟨c, -, hc1, hc0⟩ := unit_values i
+        obtain ⟨d⟩ : Nonempty (Fin n → ℤ) := ⟨fun _ => 0⟩
+        obtain ⟨a, b, -, hov⟩ := hG c d
+        have e1 := match_step p q r a c b d hov i j₀
+        have e2 := match_step p q r a c b d hov i' j₀
+        exact Or.inr (unit_of_mul_one
+          (show p * (a i - a i') = 1 by linear_combination e1 - e2 + hc1 - hc0 i' hi))
+    have hq : n = 1 ∨ q = 1 ∨ q = -1 := by
+      rcases (show n = 1 ∨ 1 < n by omega) with h | h
+      · exact Or.inl h
+      · obtain ⟨j, j', hj⟩ := two_places h
+        obtain ⟨d, -, hd1, hd0⟩ := unit_values j
+        obtain ⟨c⟩ : Nonempty (Fin m → ℤ) := ⟨fun _ => 0⟩
+        obtain ⟨a, b, -, hov⟩ := hG c d
+        have e1 := match_step p q r a c b d hov i₀ j
+        have e2 := match_step p q r a c b d hov i₀ j'
+        exact Or.inr (unit_of_mul_one
+          (show q * (b j - b j') = 1 by linear_combination e2 - e1 + hd1 - hd0 j' hj))
+    refine ⟨hp, hq, ?_⟩
+    obtain ⟨c, hc1, -, -⟩ := unit_values i₀
+    obtain ⟨d, hd⟩ : ∃ d : Fin n → ℤ, ∀ j, d j = 0 := ⟨_, fun _ => rfl⟩
+    obtain ⟨a, b, h0, hov⟩ := hG c d
+    have key := match_step p q r a c b d hov
+    have hb : ∀ j, b j = b j₀ := by
+      intro j
+      rcases hq with h | h
+      · have h1 := j.isLt
+        have h2 := j₀.isLt
+        rw [show j = j₀ from Fin.ext (by omega)]
+      · have hsq := unit_sq h
+        have h1 : q * (b j - b j₀) = 0 := by
+          linear_combination key i₀ j₀ - key i₀ j + hd j - hd j₀
+        linear_combination q * h1 - (b j - b j₀) * hsq
+    have hB : ∑ j, b j = n * b j₀ := by
+      have h1 : ∑ j, b j = ∑ _j : Fin n, b j₀ := Finset.sum_congr rfl fun j _ => hb j
+      rw [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    have hS := scaled_sum p (q * b j₀ - r * ∑ k, a k) c a fun i => by
+      linear_combination key i j₀ - hd j₀
+    exact unit_of_mul_one (show ((n : ℤ) * p + m * q + m * n * r) * -(b j₀) = 1 by
+      linear_combination hS + hc1 - (p + (m : ℤ) * r) * h0 + (p + (m : ℤ) * r) * hB)
+  · rintro ⟨hp, hq, hD⟩
+    intro c d
+    obtain ⟨D, hDe⟩ : ∃ D : ℤ, D = (n : ℤ) * p + m * q + m * n * r := ⟨_, rfl⟩
+    rw [← hDe] at hD
+    have hsq := unit_sq hD
+    obtain ⟨X, hX⟩ : ∃ X : ℤ, X = D * (n * ∑ i, c i - m * ∑ j, d j) := ⟨_, rfl⟩
+    obtain ⟨s, hs⟩ : ∃ s : ℤ, s = -(D * (q * ∑ i, c i + (p + m * r) * ∑ j, d j)) := ⟨_, rfl⟩
+    obtain ⟨a, haX, ha⟩ := scaled_block p (s - r * X) X c hp (by
+      linear_combination (p + (m : ℤ) * r) * hX - (m : ℤ) * hs - D * (∑ i, c i) * hDe + (∑ i, c i) * hsq)
+    obtain ⟨b, hbX, hb⟩ := scaled_block q s (-X) d hq (by
+      linear_combination -q * hX - (n : ℤ) * hs - D * (∑ j, d j) * hDe + (∑ j, d j) * hsq)
+    refine ⟨a, b, by linear_combination haX + hbX, fun a' b' h' => ?_⟩
+    have e1 := scaled_mul p (s - r * X) c a a' ha
+    have e2 := scaled_mul q s d b b' hb
+    unfold blockRuler
+    linear_combination e1 + e2 + s * h' + r * (∑ i, a' i) * haX
+
+/-- **Exchanging the two blocks changes nothing.** With at least one place in each block, `blockRuler p q r` has no
+gaps on `m + n` places exactly when `blockRuler q p r` has none on `n + m` places. -/
+theorem block_gap_free_swap {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (p q r : ℤ) :
+    BlockGapFree m n p q r ↔ BlockGapFree n m q p r := by
+  have hs : (m : ℤ) * q + n * p + n * m * r = n * p + m * q + m * n * r := by ring
+  rw [block_gap_free_iff hm hn p q r, block_gap_free_iff hn hm q p r, hs]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨h2, h1, h3⟩
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨h2, h1, h3⟩
+
+/-- **A first block of one place leaves the second free.** For every number `n ≥ 1` of places, `blockRuler 1 1 (−1)`
+has no gaps on `1 + (n + 1)` places and none on `1 + n` places. So the condition in `block_gap_free_two_scales` that
+the first block has at least two places cannot be dropped. -/
+theorem block_gap_free_one {n : ℕ} (hn : 0 < n) :
+    BlockGapFree 1 (n + 1) 1 1 (-1) ∧ BlockGapFree 1 n 1 1 (-1) :=
+  ⟨(block_gap_free_iff (m := 1) (n := n + 1) Nat.one_pos (Nat.succ_pos n) 1 1 (-1)).mpr
+      ⟨Or.inl rfl, Or.inr (Or.inl rfl), Or.inl (by push_cast; ring)⟩,
+    (block_gap_free_iff (m := 1) (n := n) Nat.one_pos hn 1 1 (-1)).mpr
+      ⟨Or.inl rfl, Or.inr (Or.inl rfl), Or.inl (by push_cast; ring)⟩⟩
+
+/-- The arithmetic of `block_gap_free_two_scales`: subtracting the two conditions leaves `p + m r`, which is `0` or
+`±2`, so `m` divides `3`. -/
+private theorem two_scales_arith {m n p q r : ℤ} (hm : 2 ≤ m) (hn : 1 ≤ n) (hp : p = 1 ∨ p = -1)
+    (hq : q = 1 ∨ q = -1)
+    (h₁ : (n + 1) * p + m * q + m * (n + 1) * r = 1 ∨ (n + 1) * p + m * q + m * (n + 1) * r = -1)
+    (h₀ : n * p + m * q + m * n * r = 1 ∨ n * p + m * q + m * n * r = -1) :
+    m = 3 ∧ n = 1 ∧ ((p = 1 ∧ q = 1 ∧ r = -1) ∨ (p = -1 ∧ q = -1 ∧ r = 1)) := by
+  obtain ⟨E, hE⟩ : ∃ E : ℤ, E = n * p + m * q + m * n * r := ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, k = m * r := ⟨_, rfl⟩
+  have h₁' : E + p + k = 1 ∨ E + p + k = -1 := by
+    rcases h₁ with h | h
+    · left
+      linear_combination h + hE + hk
+    · right
+      linear_combination h + hE + hk
+  have h₀' : E = 1 ∨ E = -1 := by
+    rcases h₀ with h | h
+    · left
+      linear_combination h + hE
+    · right
+      linear_combination h + hE
+  clear h₁ h₀
+  have hk' : k = 1 ∨ k = -1 ∨ k = 3 ∨ k = -3 := by
+    rcases hp with h | h
+    · rcases h₁' with h1 | h1 <;> rcases h₀' with h0 | h0 <;> omega
+    · rcases h₁' with h1 | h1 <;> rcases h₀' with h0 | h0 <;> omega
+  have hd : m ∣ 3 := by
+    rcases hk' with h | h | h | h
+    · exact ⟨3 * r, by linear_combination 3 * hk - 3 * h⟩
+    · exact ⟨-(3 * r), by linear_combination -3 * hk + 3 * h⟩
+    · exact ⟨r, by linear_combination hk - h⟩
+    · exact ⟨-r, by linear_combination h - hk⟩
+  have hle := Int.le_of_dvd (by norm_num : (0 : ℤ) < 3) hd
+  have h23 : m = 2 ∨ m = 3 := by omega
+  rcases h23 with rfl | rfl
+  · exfalso
+    omega
+  · rcases hp with rfl | rfl
+    · have hr : r = -1 := by omega
+      subst hr
+      have hE' : E = 3 * q - 2 * n := by linear_combination hE
+      have hn1 : n = 1 := by omega
+      have hq1 : q = 1 := by omega
+      exact ⟨rfl, hn1, Or.inl ⟨rfl, hq1, rfl⟩⟩
+    · have hr : r = 1 := by omega
+      subst hr
+      have hE' : E = 3 * q + 2 * n := by linear_combination hE
+      have hn1 : n = 1 := by omega
+      have hq1 : q = -1 := by omega
+      exact ⟨rfl, hn1, Or.inr ⟨rfl, hq1, rfl⟩⟩
+
+/-- **No gaps before and after one place is taken away happens only for `3 + 2`.** Let the first block have at least
+two places, and let the second have `n + 1` places before and `n ≥ 1` after one of its places is taken away. The ruler
+`blockRuler p q r` has no gaps both on `m + (n + 1)` and on `m + n` places exactly when `m = 3`, `n = 1` and
+`(p, q, r)` is `(1, 1, −1)` or `(−1, −1, 1)`. Taking away one place is what a Higgs field with the charges of that
+place does to the magnetic charges (textbook); the Higgs field of the Standard Model is of this kind. Read for the
+Standard Model: the block that stays whole has three places, the colours, and the block that breaks has two. Three is
+not a number of families. -/
+theorem block_gap_free_two_scales {m n : ℕ} (hm : 2 ≤ m) (hn : 1 ≤ n) (p q r : ℤ) :
+    (BlockGapFree m (n + 1) p q r ∧ BlockGapFree m n p q r) ↔
+      m = 3 ∧ n = 1 ∧ ((p = 1 ∧ q = 1 ∧ r = -1) ∨ (p = -1 ∧ q = -1 ∧ r = 1)) := by
+  have hA := block_gap_free_iff (m := m) (n := n + 1) (by omega) (Nat.succ_pos n) p q r
+  have hB := block_gap_free_iff (m := m) (n := n) (by omega) (by omega) p q r
+  rw [hA, hB]
+  constructor
+  · rintro ⟨⟨hp, hq, h₁⟩, -, -, h₀⟩
+    have hp' : p = 1 ∨ p = -1 := hp.resolve_left (by omega)
+    have hq' : q = 1 ∨ q = -1 := hq.resolve_left (by omega)
+    have h₁' : ((n : ℤ) + 1) * p + m * q + m * (n + 1) * r = 1 ∨
+        ((n : ℤ) + 1) * p + m * q + m * (n + 1) * r = -1 := by
+      rcases h₁ with h | h
+      · left
+        push_cast at h
+        linear_combination h
+      · right
+        push_cast at h
+        linear_combination h
+    obtain ⟨e1, e2, e3⟩ := two_scales_arith (by exact_mod_cast hm) (by exact_mod_cast hn) hp' hq' h₁' h₀
+    exact ⟨by exact_mod_cast e1, by exact_mod_cast e2, e3⟩
+  · rintro ⟨rfl, rfl, ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩⟩
+    · exact ⟨⟨Or.inr (Or.inl rfl), Or.inr (Or.inl rfl), Or.inr (by norm_num)⟩,
+        Or.inr (Or.inl rfl), Or.inl rfl, Or.inl (by norm_num)⟩
+    · exact ⟨⟨Or.inr (Or.inr rfl), Or.inr (Or.inr rfl), Or.inl (by norm_num)⟩,
+        Or.inr (Or.inr rfl), Or.inl rfl, Or.inr (by norm_num)⟩
+
+/-- The ruler `blockRuler p q r` has no gaps on the lists of charge `0`: the lists `(a, b)` whose entries add up to
+`0` and for which `∑ cᵢ aᵢ + ∑ dⱼ bⱼ`, the charge under the list `(c, d)`, is `0` as well. When a Higgs field with the
+charges `(c, d)` takes its value, these are the magnetic charges that stay free (textbook). -/
+def BlockGapFreeAt {m n : ℕ} (p q r : ℤ) (c : Fin m → ℤ) (d : Fin n → ℤ) : Prop :=
+  ∀ (e : Fin m → ℤ) (f : Fin n → ℤ), ∃ (a : Fin m → ℤ) (b : Fin n → ℤ),
+    ((∑ i, a i) + ∑ j, b j = 0 ∧ (∑ i, c i * a i) + ∑ j, d j * b j = 0) ∧
+      ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+        (∑ i, c i * a' i) + ∑ j, d j * b' j = 0 →
+          blockRuler p q r a b a' b' = (∑ i, e i * a' i) + ∑ j, f j * b' j
+
+/-- The sum of the list `u − t x`. -/
+private theorem comb_sum {k : ℕ} (t : ℤ) (u x z : Fin k → ℤ) (h : ∀ i, z i = u i - t * x i) :
+    ∑ i, z i = (∑ i, u i) - t * ∑ i, x i := by
+  have e1 : ∑ i, z i = ∑ i, (u i - t * x i) := Finset.sum_congr rfl fun i _ => h i
+  rw [e1, Finset.sum_sub_distrib, Finset.mul_sum]
+
+/-- The plain overlap of a list `g` with the list `u − t x`. -/
+private theorem comb_overlap {k : ℕ} (t : ℤ) (g u x z : Fin k → ℤ) (h : ∀ i, z i = u i - t * x i) :
+    ∑ i, g i * z i = (∑ i, g i * u i) - t * ∑ i, g i * x i := by
+  have e1 : ∑ i, g i * z i = ∑ i, (g i * u i - t * (g i * x i)) :=
+    Finset.sum_congr rfl fun i _ => by linear_combination g i * h i
+  rw [e1, Finset.sum_sub_distrib, Finset.mul_sum]
+
+/-- The overlap under `blockRuler p q r` of a list with the list `u − t x`, taken in both blocks. -/
+private theorem comb_ruler {m n : ℕ} (p q r t : ℤ) (a u x z : Fin m → ℤ) (b w y z' : Fin n → ℤ)
+    (h : ∀ i, z i = u i - t * x i) (h' : ∀ j, z' j = w j - t * y j) :
+    blockRuler p q r a b z z' = blockRuler p q r a b u w - t * blockRuler p q r a b x y := by
+  unfold blockRuler
+  rw [comb_overlap t a u x z h, comb_overlap t b w y z' h', comb_sum t u x z h]
+  ring
+
+/-- Let `(v, v')` be a list of the grid that matches the charges `(c, d)`, let some list of the grid have charge `1`,
+and let the ruler have no gaps on the lists of charge `0`. Then the charge of `(v, v')` divides `1`. In the proof, a
+list `(u, w)` of charge `1` is corrected by a list of charge `0` to a list `(z, z')` at right angles to all lists of
+charge `0`; its value is the cofactor. -/
+private theorem charge_divides_one {m n : ℕ} {p q r : ℤ} {c : Fin m → ℤ} {d : Fin n → ℤ} {v : Fin m → ℤ}
+    {v' : Fin n → ℤ} (hv0 : (∑ i, v i) + ∑ j, v' j = 0)
+    (hv : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+      blockRuler p q r v v' a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j)
+    (h1 : ∃ (u : Fin m → ℤ) (w : Fin n → ℤ),
+      (∑ i, u i) + ∑ j, w j = 0 ∧ (∑ i, c i * u i) + ∑ j, d j * w j = 1)
+    (hB : BlockGapFreeAt p q r c d) :
+    ∃ N : ℤ, ((∑ i, c i * v i) + ∑ j, d j * v' j) * N = 1 := by
+  obtain ⟨u, w, hu0, hu1⟩ := h1
+  obtain ⟨e, he⟩ : ∃ e : Fin m → ℤ, ∀ i, e i = p * u i + r * ∑ k, u k := ⟨_, fun _ => rfl⟩
+  obtain ⟨f, hf⟩ : ∃ f : Fin n → ℤ, ∀ j, f j = q * w j := ⟨_, fun _ => rfl⟩
+  obtain ⟨x, y, ⟨hx0, hx1⟩, hx⟩ := hB e f
+  obtain ⟨z, hz⟩ : ∃ z : Fin m → ℤ, ∀ i, z i = u i - 1 * x i := ⟨_, fun _ => rfl⟩
+  obtain ⟨z', hz'⟩ : ∃ z' : Fin n → ℤ, ∀ j, z' j = w j - 1 * y j := ⟨_, fun _ => rfl⟩
+  have z0 : (∑ i, z i) + ∑ j, z' j = 0 := by
+    rw [comb_sum 1 u x z hz, comb_sum 1 w y z' hz']
+    linear_combination hu0 - hx0
+  have z1 : (∑ i, c i * z i) + ∑ j, d j * z' j = 1 := by
+    rw [comb_overlap 1 c u x z hz, comb_overlap 1 d w y z' hz']
+    linear_combination hu1 - hx1
+  have hzK : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+      (∑ i, c i * a' i) + ∑ j, d j * b' j = 0 → blockRuler p q r a' b' z z' = 0 := by
+    intro a' b' h0 h0'
+    have s1 := scaled_mul p (-(r * ∑ k, u k)) e u a' fun i => by linear_combination -he i
+    have s2 := scaled_mul q 0 f w b' fun j => by linear_combination -hf j
+    have s3 := hx a' b' h0 h0'
+    have s4 : blockRuler p q r u w a' b' = (∑ i, e i * a' i) + ∑ j, f j * b' j := by
+      unfold blockRuler
+      linear_combination s1 + s2
+    rw [comb_ruler p q r 1 a' u x z b' w y z' hz hz', block_ruler_symm p q r a' u b' w,
+      block_ruler_symm p q r a' x b' y]
+    linear_combination s4 - s3
+  obtain ⟨t, ht⟩ : ∃ t : ℤ, t = (∑ i, c i * v i) + ∑ j, d j * v' j := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g : Fin m → ℤ, ∀ i, g i = v i - t * z i := ⟨_, fun _ => rfl⟩
+  obtain ⟨g', hg'⟩ : ∃ g' : Fin n → ℤ, ∀ j, g' j = v' j - t * z' j := ⟨_, fun _ => rfl⟩
+  have g0 : (∑ i, g i) + ∑ j, g' j = 0 := by
+    rw [comb_sum t v z g hg, comb_sum t v' z' g' hg']
+    linear_combination hv0 - t * z0
+  have g1 : (∑ i, c i * g i) + ∑ j, d j * g' j = 0 := by
+    rw [comb_overlap t c v z g hg, comb_overlap t d v' z' g' hg']
+    linear_combination -ht - t * z1
+  have k1 := hzK g g' g0 g1
+  rw [block_ruler_symm p q r g z g' z', comb_ruler p q r t z v z g z' v' z' g' hg hg',
+    block_ruler_symm p q r z v z' v'] at k1
+  have k2 := hv z z' z0
+  refine ⟨blockRuler p q r z z' z z', ?_⟩
+  rw [← ht]
+  linear_combination k2 + z1 - k1
+
+/-- **When no gaps stay no gaps.** Let `blockRuler p q r` have no gaps on the grid, let `(c, d)` be the charges of a
+Higgs field, and let `(v, v')` be the list of the grid that matches them: its overlap with each list of the grid is
+the charge of that list. Then some list of the grid has charge `1` and the ruler has no gaps on the lists of charge
+`0` exactly when the value of `(v, v')` is `1` or `−1`. All other charges that are not `0` on the whole grid are
+multiples of charges for which some list has charge `1`, with the same lists of charge `0` (by hand). This is a
+standard fact about grids whose ruler has no gaps. -/
+theorem block_gap_free_charge {m n : ℕ} {p q r : ℤ} (hA : BlockGapFree m n p q r) (c : Fin m → ℤ)
+    (d : Fin n → ℤ) (v : Fin m → ℤ) (v' : Fin n → ℤ) (hv0 : (∑ i, v i) + ∑ j, v' j = 0)
+    (hv : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+      blockRuler p q r v v' a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j) :
+    ((∃ (u : Fin m → ℤ) (w : Fin n → ℤ),
+          (∑ i, u i) + ∑ j, w j = 0 ∧ (∑ i, c i * u i) + ∑ j, d j * w j = 1) ∧ BlockGapFreeAt p q r c d) ↔
+      (blockRuler p q r v v' v v' = 1 ∨ blockRuler p q r v v' v v' = -1) := by
+  have hself := hv v v' hv0
+  constructor
+  · rintro ⟨h1, hB⟩
+    obtain ⟨N, hN⟩ := charge_divides_one hv0 hv h1 hB
+    rw [hself]
+    exact unit_of_mul_one hN
+  · intro hE
+    have hsq := unit_sq hE
+    obtain ⟨E, hEe⟩ : ∃ E : ℤ, E = blockRuler p q r v v' v v' := ⟨_, rfl⟩
+    rw [← hEe] at hsq hself
+    refine ⟨?_, ?_⟩
+    · obtain ⟨u, hu⟩ : ∃ u : Fin m → ℤ, ∀ i, u i = v i - (1 - E) * v i := ⟨_, fun _ => rfl⟩
+      obtain ⟨w, hw⟩ : ∃ w : Fin n → ℤ, ∀ j, w j = v' j - (1 - E) * v' j := ⟨_, fun _ => rfl⟩
+      refine ⟨u, w, ?_, ?_⟩
+      · rw [comb_sum (1 - E) v v u hu, comb_sum (1 - E) v' v' w hw]
+        linear_combination E * hv0
+      · rw [comb_overlap (1 - E) c v v u hu, comb_overlap (1 - E) d v' v' w hw]
+        linear_combination hsq - E * hself
+    · intro e f
+      obtain ⟨x, y, hx0, hx⟩ := hA e f
+      obtain ⟨s, hs⟩ : ∃ s : ℤ, s = (∑ i, c i * x i) + ∑ j, d j * y j := ⟨_, rfl⟩
+      obtain ⟨z, hz⟩ : ∃ z : Fin m → ℤ, ∀ i, z i = x i - E * s * v i := ⟨_, fun _ => rfl⟩
+      obtain ⟨z', hz'⟩ : ∃ z' : Fin n → ℤ, ∀ j, z' j = y j - E * s * v' j := ⟨_, fun _ => rfl⟩
+      refine ⟨z, z', ⟨?_, ?_⟩, fun a' b' h0 h0' => ?_⟩
+      · rw [comb_sum (E * s) x v z hz, comb_sum (E * s) y v' z' hz']
+        linear_combination hx0 - E * s * hv0
+      · rw [comb_overlap (E * s) c x v z hz, comb_overlap (E * s) d y v' z' hz']
+        linear_combination E * s * hself - hs - s * hsq
+      · rw [block_ruler_symm p q r z a' z' b', comb_ruler p q r (E * s) a' x v z b' y v' z' hz hz',
+          block_ruler_symm p q r a' x b' y, block_ruler_symm p q r a' v b' v', hx a' b' h0, hv a' b' h0]
+        linear_combination -(E * s) * h0'
+
+/-- The sum of the squares of a list of whole numbers differs from its sum by an even number. -/
+private theorem sum_sq_parity {k : ℕ} (x : Fin k → ℤ) : ∃ A : ℤ, ∑ i, x i * x i = (∑ i, x i) + 2 * A := by
+  have h : ∀ i, ∃ y : ℤ, x i * x i = x i + 2 * y := by
+    intro i
+    obtain ⟨y, hy | hy⟩ := Int.even_or_odd' (x i)
+    · exact ⟨y * (2 * y - 1), by linear_combination (x i + 2 * y - 1) * hy⟩
+    · exact ⟨y * (2 * y + 1), by linear_combination (x i + 2 * y) * hy⟩
+  choose y hy using h
+  refine ⟨∑ i, y i, ?_⟩
+  have e1 : ∑ i, x i * x i = ∑ i, (x i + 2 * y i) := Finset.sum_congr rfl fun i _ => hy i
+  rw [e1, Finset.sum_add_distrib, Finset.mul_sum]
+
+/-- With opposite factors and `r = 0` every list of the grid has an even value. -/
+private theorem opposite_even {m n : ℕ} {p q r : ℤ} (hq : q = -p) (hr : r = 0) (a : Fin m → ℤ) (b : Fin n → ℤ)
+    (h : (∑ i, a i) + ∑ j, b j = 0) : ∃ K : ℤ, blockRuler p q r a b a b = 2 * K := by
+  obtain ⟨A, hA⟩ := sum_sq_parity a
+  obtain ⟨B, hB⟩ := sum_sq_parity b
+  refine ⟨p * ((∑ i, a i) + A - B), ?_⟩
+  unfold blockRuler
+  rw [hq, hr]
+  linear_combination p * hA - p * hB - p * h
+
+/-- With opposite factors `1` and `−1` and at least two places in each block, no gaps forces `r = 0`. -/
+private theorem opposite_zero {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) {p q r : ℤ} (hp : p = 1 ∨ p = -1) (hq : q = -p)
+    (hD : (n : ℤ) * p + m * q + m * n * r = 1 ∨ (n : ℤ) * p + m * q + m * n * r = -1) : r = 0 := by
+  have hM : (2 : ℤ) ≤ m := by exact_mod_cast hm
+  have hN : (2 : ℤ) ≤ n := by exact_mod_cast hn
+  have hP : 0 ≤ (m : ℤ) * n := mul_nonneg (by linarith) (by linarith)
+  have h1 : 0 ≤ (m : ℤ) * n - 2 * m + n - 2 :=
+    (mul_nonneg (by linarith : (0 : ℤ) ≤ (m : ℤ) + 1) (by linarith : (0 : ℤ) ≤ (n : ℤ) - 2)).trans_eq (by ring)
+  have h2 : 0 ≤ (m : ℤ) * n + m - 2 * n - 2 :=
+    (mul_nonneg (by linarith : (0 : ℤ) ≤ (n : ℤ) + 1) (by linarith : (0 : ℤ) ≤ (m : ℤ) - 2)).trans_eq (by ring)
+  have hD' : ((n : ℤ) - m + m * n * r ≤ 1 ∧ -1 ≤ (n : ℤ) - m + m * n * r) ∨
+      ((m : ℤ) - n + m * n * r ≤ 1 ∧ -1 ≤ (m : ℤ) - n + m * n * r) := by
+    rcases hp with h | h
+    · left
+      rw [hq, h] at hD
+      rcases hD with h3 | h3
+      · constructor <;> linarith
+      · constructor <;> linarith
+    · right
+      rw [hq, h] at hD
+      rcases hD with h3 | h3
+      · constructor <;> linarith
+      · constructor <;> linarith
+  rcases lt_trichotomy r 0 with hr | hr | hr
+  · exfalso
+    have h4 : 0 ≤ -((m : ℤ) * n) - m * n * r :=
+      (mul_nonneg hP (by omega : (0 : ℤ) ≤ -1 - r)).trans_eq (by ring)
+    rcases hD' with h3 | h3
+    · linarith [h3.2]
+    · linarith [h3.2]
+  · exact hr
+  · exfalso
+    have h4 : 0 ≤ (m : ℤ) * n * r - m * n := (mul_nonneg hP (by omega : (0 : ℤ) ≤ r - 1)).trans_eq (by ring)
+    rcases hD' with h3 | h3
+    · linarith [h3.1]
+    · linarith [h3.1]
+
+/-- **No gaps before and after happens only for `3 + 2`, whatever the charges of the Higgs field.** Let both blocks
+have at least two places, and let `blockRuler p q r` have no gaps on the grid. Let `(c, d)` be the charges of a Higgs
+field, any list of whole numbers for which some list of the grid has charge `1`. If the ruler has no gaps on the lists
+of charge `0` either, then the sizes are `3` and `2`, in either order, and `(p, q, r)` is `(1, 1, −1)` or
+`(−1, −1, 1)`. In the proof: for the other rulers with no gaps, `±(1, −1, 0)` on blocks whose sizes differ by one,
+every list of the grid has an even value, which contradicts `block_gap_free_charge`. Three and two count places, not
+families. -/
+theorem block_gap_free_any_charge {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) (p q r : ℤ) (hA : BlockGapFree m n p q r)
+    (c : Fin m → ℤ) (d : Fin n → ℤ)
+    (h1 : ∃ (u : Fin m → ℤ) (w : Fin n → ℤ),
+      (∑ i, u i) + ∑ j, w j = 0 ∧ (∑ i, c i * u i) + ∑ j, d j * w j = 1)
+    (hB : BlockGapFreeAt p q r c d) :
+    ((m = 2 ∧ n = 3) ∨ (m = 3 ∧ n = 2)) ∧ ((p = 1 ∧ q = 1 ∧ r = -1) ∨ (p = -1 ∧ q = -1 ∧ r = 1)) := by
+  obtain ⟨hp', hq', hD⟩ := (block_gap_free_iff (m := m) (n := n) (by omega) (by omega) p q r).mp hA
+  have hp : p = 1 ∨ p = -1 := hp'.resolve_left (by omega)
+  have hq : q = 1 ∨ q = -1 := hq'.resolve_left (by omega)
+  obtain ⟨v, v', hv0, hv⟩ := hA c d
+  have hval := (block_gap_free_charge hA c d v v' hv0 hv).mp ⟨h1, hB⟩
+  have hne : q ≠ -p := by
+    intro hop
+    obtain ⟨K, hK⟩ := opposite_even hop (opposite_zero hm hn hp hop hD) v v' hv0
+    rw [hK] at hval
+    omega
+  rcases hp with e1 | e1
+  · have e2 : q = 1 := by omega
+    rw [e1, e2] at hD
+    have h := (split_gap_free_arith hm hn r).mp (by
+      rcases hD with h | h
+      · exact Or.inl (by linear_combination h)
+      · exact Or.inr (by linear_combination h))
+    exact ⟨h.1, Or.inl ⟨e1, e2, h.2⟩⟩
+  · have e2 : q = -1 := by omega
+    rw [e1, e2] at hD
+    have h := (split_gap_free_arith hm hn (-r)).mp (by
+      rcases hD with h | h
+      · exact Or.inr (by linear_combination -h)
+      · exact Or.inl (by linear_combination -h))
+    exact ⟨h.1, Or.inr ⟨e1, e2, by linarith [h.2]⟩⟩
+
+/-- **Before the weak force breaks there are two rulers with no gaps, up to an overall sign.** For `3 + 2` places the
+ruler `blockRuler K₃ K₂ r` has no gaps exactly when `(K₃, K₂, r)` is `±(1, 1, −1)` or `±(1, −1, 0)`. The first is the
+ruler of whole-number spacetime points. -/
+theorem axion_gap_free_above (K₃ K₂ r : ℤ) :
+    BlockGapFree 3 2 K₃ K₂ r ↔
+      (K₃ = 1 ∧ K₂ = 1 ∧ r = -1) ∨ (K₃ = -1 ∧ K₂ = -1 ∧ r = 1) ∨ (K₃ = 1 ∧ K₂ = -1 ∧ r = 0) ∨
+        (K₃ = -1 ∧ K₂ = 1 ∧ r = 0) := by
+  rw [block_gap_free_iff (m := 3) (n := 2) (by norm_num) (by norm_num) K₃ K₂ r]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    push_cast at h3
+    have h1' : K₃ = 1 ∨ K₃ = -1 := h1.resolve_left (by norm_num)
+    have h2' : K₂ = 1 ∨ K₂ = -1 := h2.resolve_left (by norm_num)
+    rcases h1' with e1 | e1
+    · rcases h2' with e2 | e2
+      · exact Or.inl ⟨e1, e2, by omega⟩
+      · exact Or.inr (Or.inr (Or.inl ⟨e1, e2, by omega⟩))
+    · rcases h2' with e2 | e2
+      · exact Or.inr (Or.inr (Or.inr ⟨e1, e2, by omega⟩))
+      · exact Or.inr (Or.inl ⟨e1, e2, by omega⟩)
+  · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
+    · exact ⟨Or.inr (Or.inl rfl), Or.inr (Or.inl rfl), Or.inr (by norm_num)⟩
+    · exact ⟨Or.inr (Or.inr rfl), Or.inr (Or.inr rfl), Or.inl (by norm_num)⟩
+    · exact ⟨Or.inr (Or.inl rfl), Or.inr (Or.inr rfl), Or.inr (by norm_num)⟩
+    · exact ⟨Or.inr (Or.inr rfl), Or.inr (Or.inl rfl), Or.inl (by norm_num)⟩
+
+/-- **They are the couplings of sizes `1`, `1` and `6`.** With `K₁ = 12 K₃ + 18 K₂ + 36 r`, the ruler
+`blockRuler K₃ K₂ r` has no gaps on `3 + 2` places exactly when `K₃` and `K₂` are `1` or `−1` and `K₁` is `6` or
+`−6`. By `axion_rule_iff` these are the smallest sizes that nonzero couplings can have. -/
+theorem axion_gap_free_six (K₃ K₂ K₁ r : ℤ) (hK : K₁ = 12 * K₃ + 18 * K₂ + 36 * r) :
+    BlockGapFree 3 2 K₃ K₂ r ↔ (K₃ = 1 ∨ K₃ = -1) ∧ (K₂ = 1 ∨ K₂ = -1) ∧ (K₁ = 6 ∨ K₁ = -6) := by
+  rw [axion_gap_free_above K₃ K₂ r]
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_⟩
+    · omega
+    · omega
+    · omega
+  · rintro ⟨h1, h2, h3⟩
+    rcases h1 with e1 | e1
+    · rcases h2 with e2 | e2
+      · exact Or.inl ⟨e1, e2, by omega⟩
+      · exact Or.inr (Or.inr (Or.inl ⟨e1, e2, by omega⟩))
+    · rcases h2 with e2 | e2
+      · exact Or.inr (Or.inr (Or.inr ⟨e1, e2, by omega⟩))
+      · exact Or.inr (Or.inl ⟨e1, e2, by omega⟩)
+
+/-- **With one place in the second block the ruler has two parts.** For two lists of the grid on `m + 1` places,
+`blockRuler p q r` gives `p` times the plain overlap of the first blocks plus `q + r` times the product of their sums.
+-/
+theorem block_ruler_one_place {m : ℕ} (p q r : ℤ) (a a' : Fin m → ℤ) (b b' : Fin 1 → ℤ)
+    (h : (∑ i, a i) + ∑ j, b j = 0) (h' : (∑ i, a' i) + ∑ j, b' j = 0) :
+    blockRuler p q r a b a' b' = p * (∑ i, a i * a' i) + (q + r) * ((∑ i, a i) * ∑ i, a' i) := by
+  have e : ∑ j, b j * b' j = b 0 * b' 0 := Fin.sum_univ_one _
+  have e1 : ∑ j, b j = b 0 := Fin.sum_univ_one _
+  have e2 : ∑ j, b' j = b' 0 := Fin.sum_univ_one _
+  rw [e1] at h
+  rw [e2] at h'
+  unfold blockRuler
+  rw [e]
+  linear_combination q * b 0 * h' - q * (∑ i, a' i) * h
+
+/-- **After the weak force breaks the ruler with no gaps is the plain one.** For `3 + 1` places the ruler
+`blockRuler K₃ K₂ r` has no gaps exactly when `K₃` is `1` or `−1` and `K₂ + r = 0`. By `block_ruler_one_place` it then
+gives two lists `K₃` times the plain overlap of their first three entries. -/
+theorem axion_gap_free_below (K₃ K₂ r : ℤ) :
+    BlockGapFree 3 1 K₃ K₂ r ↔ (K₃ = 1 ∨ K₃ = -1) ∧ K₂ + r = 0 := by
+  rw [block_gap_free_iff (m := 3) (n := 1) (by norm_num) (by norm_num) K₃ K₂ r]
+  constructor
+  · rintro ⟨h1, -, h3⟩
+    push_cast at h3
+    refine ⟨?_, ?_⟩
+    · omega
+    · omega
+  · rintro ⟨h1, h2⟩
+    refine ⟨Or.inr h1, Or.inl rfl, ?_⟩
+    push_cast
+    omega
+
+/-- **The list that matches the Higgs field is a whole step of time.** On `3 + 2` places let `(v, w)` be the list
+`(1, 1, 1 | −2, −1)`. Its overlap under `blockRuler 1 1 (−1)` with each list of the grid is the last entry of that
+list, which is the charge of the Higgs field of the Standard Model up to its sign (textbook), and its value is `−1`.
+So `block_gap_free_charge` applies: the ruler of whole-number spacetime points still has no gaps after the weak force
+breaks, as in `axion_gap_free_below`. The list is the reverse of the fourth list `fiveFrame 3` of `spacetime_frame`,
+so in the coordinates of the spacetime grid it is the tick `(0, 0, 0, 1)` of `spacetime_tick_masses`, reversed. -/
+theorem axion_higgs_list (v : Fin 3 → ℤ) (w : Fin 2 → ℤ) (hv : ∀ i, v i = 1) (h0 : w 0 = -2) (h1 : w 1 = -1) :
+    (∀ (a : Fin 3 → ℤ) (b : Fin 2 → ℤ), (∑ i, a i) + ∑ j, b j = 0 → blockRuler 1 1 (-1) v w a b = b 1) ∧
+      (∑ i, v i) + ∑ j, w j = 0 ∧ blockRuler 1 1 (-1) v w v w = -1 := by
+  have key : ∀ (a : Fin 3 → ℤ) (b : Fin 2 → ℤ), (∑ i, a i) + ∑ j, b j = 0 →
+      blockRuler 1 1 (-1) v w a b = b 1 := by
+    intro a b h
+    rw [Fin.sum_univ_three, Fin.sum_univ_two] at h
+    simp only [blockRuler, Fin.sum_univ_three, Fin.sum_univ_two]
+    rw [hv 0, hv 1, hv 2, h0, h1]
+    linear_combination -2 * h
+  have hs : (∑ i, v i) + ∑ j, w j = 0 := by
+    have e1 : ∑ i, v i = v 0 + v 1 + v 2 := Fin.sum_univ_three _
+    have e2 : ∑ j, w j = w 0 + w 1 := Fin.sum_univ_two _
+    linear_combination e1 + e2 + hv 0 + hv 1 + hv 2 + h0 + h1
+  exact ⟨key, hs, (key v w hs).trans h1⟩
+
+/-- **The number `E/N` in terms of the ruler.** If `K₃` is not `0`, the couplings `K₃`, `K₂` and
+`K₁ = 12 K₃ + 18 K₂ + 36 r` have `E/N = 2/3 + 2 (K₂ + r)/K₃`. For `K₃ = ±1` it differs from `2/3` by an even whole
+number. -/
+theorem axion_light_number (K₃ K₂ r : ℤ) (h : K₃ ≠ 0) :
+    axionLight K₃ K₂ (12 * K₃ + 18 * K₂ + 36 * r) = 2 / 3 + 2 * ((K₂ : ℚ) + r) / K₃ := by
+  have h3 : (K₃ : ℚ) ≠ 0 := by exact_mod_cast h
+  have hinv : (K₃ : ℚ)⁻¹ * K₃ = 1 := inv_mul_cancel₀ h3
+  have h2 : (K₃ : ℚ) / 2 ≠ 0 := div_ne_zero h3 two_ne_zero
+  unfold axionLight
+  rw [div_eq_iff h2]
+  push_cast
+  linear_combination -((K₂ : ℚ) + r) * hinv
+
+/-- **No gaps after the weak force breaks gives `E/N = 2/3`.** If `blockRuler K₃ K₂ r` has no gaps on `3 + 1` places,
+an axion with the couplings `K₃`, `K₂` and `K₁ = 12 K₃ + 18 K₂ + 36 r` has `E/N = 2/3`. -/
+theorem axion_light_below (K₃ K₂ r : ℤ) (h : BlockGapFree 3 1 K₃ K₂ r) :
+    axionLight K₃ K₂ (12 * K₃ + 18 * K₂ + 36 * r) = 2 / 3 := by
+  obtain ⟨h1, h2⟩ := (axion_gap_free_below K₃ K₂ r).mp h
+  have h3 : (K₂ : ℚ) + r = 0 := by exact_mod_cast h2
+  rw [axion_light_number K₃ K₂ r (by omega), h3, mul_zero, zero_div, add_zero]
+
+/-- **No gaps before the weak force breaks gives `E/N = 2/3` or `−4/3`.** If `blockRuler K₃ K₂ r` has no gaps on
+`3 + 2` places, an axion with the couplings `K₃`, `K₂` and `K₁ = 12 K₃ + 18 K₂ + 36 r` has `E/N = 2/3`, when
+`K₂ = K₃`, or `E/N = −4/3`, when `K₂ = −K₃`. The couplings `(1, 1, 0)` of SU(5), with `K₁ = 30`, have `E/N = 8/3`, and
+their ruler has gaps. -/
+theorem axion_light_above :
+    (∀ K₃ K₂ r : ℤ, BlockGapFree 3 2 K₃ K₂ r →
+      (K₂ = K₃ ∧ axionLight K₃ K₂ (12 * K₃ + 18 * K₂ + 36 * r) = 2 / 3) ∨
+        (K₂ = -K₃ ∧ axionLight K₃ K₂ (12 * K₃ + 18 * K₂ + 36 * r) = -(4 / 3))) ∧
+      axionLight 1 1 30 = 8 / 3 ∧ ¬ BlockGapFree 3 2 1 1 0 := by
+  refine ⟨fun K₃ K₂ r h => ?_, ?_, fun h => ?_⟩
+  · rcases (axion_gap_free_above K₃ K₂ r).mp h with
+      ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · exact Or.inl ⟨rfl, by norm_num [axionLight]⟩
+    · exact Or.inl ⟨rfl, by norm_num [axionLight]⟩
+    · exact Or.inr ⟨rfl, by norm_num [axionLight]⟩
+    · exact Or.inr ⟨by norm_num, by norm_num [axionLight]⟩
+  · norm_num [axionLight]
+  · have h' := (axion_gap_free_above 1 1 0).mp h
+    omega
+
+end AxionRuler
 
 end SMAnchor

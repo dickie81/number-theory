@@ -732,6 +732,114 @@ The module proves:
   grid, the corner `(1, 1, 1, 3)` (Bavard 2007). The Lean statements cover the directions of time with whole-number
   entries, their proof follows his in elementary form, and they were formalised after the answer was known. Eighteen
   counts lists of charges, not families.
+- **The three force strengths do not meet, with the known particles or with the further ones of `SU(5)`**
+  (`SMAnchor.known_particles_no_meeting`, `SMAnchor.strength_gap_measured`, `SMAnchor.extra_slopes_no_meeting`,
+  `SMAnchor.extra_field_no_meeting`): followed upward in energy, the inverse strengths of hypercharge (in the units of
+  unification), of the weak force and of colour move, to first order, along straight lines in the logarithm of the
+  energy, and with the known particles the slopes are `−41/10`, `19/6` and `7` (textbook; lines and slopes are quoted,
+  not derived). So the gap between hypercharge and the weak force closes at the rate `109/15` and the gap between the
+  weak force and colour at the rate `23/6`, in the ratio `115/218`, about `0.53`. If the second gap is more than
+  `115/218` of the first, colour differs wherever hypercharge and the weak force agree
+  (`SMAnchor.known_particles_no_meeting`). The measured gaps are in the ratio `0.72` and satisfy this
+  (`SMAnchor.strength_gap_measured`). Above its mass a further particle changes the three slopes by `d₁`, `d₂` and `d₃`.
+  As long as `d₂ − d₃ ≤ (115/218)(d₁ − d₂)`, the strengths still do not meet, whatever its mass
+  (`SMAnchor.extra_slopes_no_meeting`). Higgs-like fields with the charges of the force carriers that a unified group
+  `SU(5)` adds to the known ones, a colour triplet and weak pair of hypercharge `5/6`, have `d₂ − d₃ = (d₁ − d₂)/2`, so
+  no number of them makes the strengths meet (`SMAnchor.extra_field_no_meeting`).
+- **In the grid of spacetime points the list of the Higgs field is one whole step of time**
+  (`SMAnchor.spacetime_tick_nearest`, `SMAnchor.spacetime_tick_mirrors`, `SMAnchor.spacetime_tick_charge`,
+  `SMAnchor.spacetime_family_lists`, `SMAnchor.spacetime_tick_masses`, `SMAnchor.spacetime_tick_pairs`,
+  `SMAnchor.spacetime_five`): take again the grid of whole-number spacetime points with its corner `(1, 1, 1, 3)` and
+  the lists around it that carry the charges of one family. The Higgs field has the charges of the lepton doublet
+  reversed (textbook). So the list of its part without electric charge is, up to its sign, the first of the two lists of
+  the lepton doublet, `(0, 0, 0, 1)`: one whole step of time (by hand), called the tick, `SMAnchor.stTick`. A list of
+  value `−1` has overlap at least `3` in size with the corner, and overlap `−3` exactly if it is `(0, 0, 0, 1)` or
+  `(1, 1, 1, 2)` (`SMAnchor.spacetime_tick_nearest`). Of the eight lists of value `2` at right angles to the corner, the
+  six of the colour force are at right angles to the tick and the two of the weak force are not; the list `(1, 1, 1, 0)`
+  is at right angles to the tick and to those six (`SMAnchor.spacetime_tick_mirrors`). For every list, three times the
+  weak charge plus the charge `6Y` is `−2` times the sum of the first three entries, so that these three entries fix the
+  electric charge (`SMAnchor.spacetime_tick_charge`). The fifteen lists `SMAnchor.stFamilyLists` have the fifteen
+  charges of one family (`SMAnchor.spacetime_family_lists`), and exactly seven pairs of them add up to the tick or to
+  its reverse (`SMAnchor.spacetime_tick_pairs`). Read off the charges (by hand), these are the pairs that a mass term
+  joins: the down quark and the up quark in three colours each, and the electron; the list of the neutrino is the tick
+  itself (`SMAnchor.spacetime_tick_masses`). Five lists that add up to nothing, three of value `0` and two of value
+  `−1`, give the family as the sums of two of them and the reverses of single ones (`SMAnchor.spacetime_five`), which is
+  the bookkeeping of `SU(5)` (textbook). With the textbook Higgs mechanism the statements on the eight lists and on
+  `(1, 1, 1, 0)` say that the gluons and the photon stay without mass and the W particles and the Z do not (by hand). No
+  mass follows, and the statements were written after the answer was known.
+- **With a direction of time asked for, `2 + 3` is the only split for blocks of any sizes**
+  (`SMAnchor.split_ruler_one_first`, `SMAnchor.split_ruler_one_last`, `SMAnchor.split_ruler_one_two`,
+  `SMAnchor.split_ruler_two_one`, `SMAnchor.split_gap_free_time`, `SMAnchor.split_gap_free_spacetime`,
+  `SMAnchor.split_time_lists`): the item on the splits needed at least two places in each block. Here that condition is
+  replaced by properties of the ruler. Call a list of the grid of negative value a direction of time and one of positive
+  value a direction of space. With a block of one place and `f = −1` the value of a list of the grid is a sum of
+  squares, so there is no direction of time (`SMAnchor.split_ruler_one_first`, `SMAnchor.split_ruler_one_last`); for the
+  sizes `1` and `2` and `f = −2` it is `−2` times the product of the two entries of the larger block, so it is even
+  (`SMAnchor.split_ruler_one_two`, `SMAnchor.split_ruler_two_one`). If `SMAnchor.splitRuler f` has no gaps and there are
+  directions of time and of space, the sizes are `2` and `3` with `f = −1`, or `1` and `2` with `f = −2`, in either
+  order (`SMAnchor.split_gap_free_time`). If some list has an odd value as well, the sizes are `2` and `3` and the grid
+  is that of whole-number spacetime points (`SMAnchor.split_gap_free_spacetime`). Lists with these values exist in the
+  cases named (`SMAnchor.split_time_lists`). For five places: the split `4 + 1` has a ruler with no gaps but no
+  direction of time, and the split `3 + 2` has both.
+- **The three corners of negative value differ in their mirrors** (`SMAnchor.spacetime_tick_corner`,
+  `SMAnchor.spacetime_middle_corner`, `SMAnchor.spacetime_corner_triples`, `SMAnchor.spacetime_corner_cubic`,
+  `SMAnchor.spacetime_corner_cubic_odd`): the mirror pattern of the grid of whole-number spacetime points has the
+  corners `(0, 0, 0, 1)`, `(1, 1, 1, 3)` and `(1, 1, 0, 2)` of negative value (`SMAnchor.spacetime_corners`). At right
+  angles to `(0, 0, 0, 1)` there are six lists of value `1` and twelve of value `2` (`SMAnchor.spacetime_tick_corner`),
+  at right angles to `(1, 1, 0, 2)` four of value `1` and six of value `2` (`SMAnchor.spacetime_middle_corner`), and at
+  right angles to `(1, 1, 1, 3)` none of value `1` and eight of value `2` (`SMAnchor.spacetime_corner_mirrors`). At the
+  first two of these corners three of the lists are at right angles to one another; at `(1, 1, 1, 3)` no three are
+  (`SMAnchor.spacetime_corner_triples`). The mirrors in the eight lists there keep the cubic
+  `(2x₀ − x₁ − x₂)(2x₁ − x₀ − x₂)(2x₂ − x₀ − x₁)` (`SMAnchor.spacetime_corner_cubic`), which changes sign when a list is
+  reversed and is not `0` for the list `(1, 1, −2, 0)` at right angles to the corner
+  (`SMAnchor.spacetime_corner_cubic_odd`). So at `(1, 1, 1, 3)`, and only there, the reversal of the lists at right
+  angles to the corner is not a product of the mirrors of the corner (by hand).
+- **An axion's couplings are a ruler on the grid of `3 + 2` places** (`SMAnchor.axion_rule_iff`,
+  `SMAnchor.block_ruler_symm`, `SMAnchor.block_ruler_split`, `SMAnchor.block_gap_free_split`,
+  `SMAnchor.axion_ruler_parts`, `SMAnchor.block_gap_free_iff`, `SMAnchor.axion_gap_free_above`,
+  `SMAnchor.axion_gap_free_six`, `SMAnchor.axion_gap_free_below`, `SMAnchor.block_ruler_one_place`,
+  `SMAnchor.axion_light_number`, `SMAnchor.axion_light_below`, `SMAnchor.axion_light_above`): an axion is a hypothetical
+  light particle, looked for as a possible form of dark matter; none has been seen. It would couple to colour, to the
+  weak force and to hypercharge, counted as `6Y`, through three whole numbers `K₃`, `K₂` and `K₁`. When the group is
+  that of one family, with its lock of six, they obey the published rule that `K₁` is a multiple of `6` and
+  `24K₃ + 18K₂ + K₁` a multiple of `36` (Choi, Forslund, Lam and Shao 2023). This says exactly that
+  `K₁ = 12K₃ + 18K₂ + 36r` for a whole number `r` (`SMAnchor.axion_rule_iff`), and three whole numbers `K₃`, `K₂` and
+  `r` are a ruler on the grid of the splits. On `m + n` places `SMAnchor.blockRuler p q r` gives two lists `p` times the
+  plain overlap of their first blocks, plus `q` times that of their second blocks, plus `r` times the product of the
+  sums of their first blocks; the order of the two lists does not matter (`SMAnchor.block_ruler_symm`). For `p = q = 1`
+  it is the ruler of the splits, with the same sense of no gaps (`SMAnchor.block_ruler_split`,
+  `SMAnchor.block_gap_free_split`). For `3 + 2` places and the factors `K₃`, `K₂` and `r`, `36` times the value of a
+  list of the grid is a colour part with factor `12K₃`, a weak part with factor `18K₂` and a hypercharge part with
+  factor `K₁` (`SMAnchor.axion_ruler_parts`). With at least one place in each block, `SMAnchor.blockRuler p q r` has no
+  gaps exactly when `p = ±1` or `m = 1`, `q = ±1` or `n = 1`, and `np + mq + mnr = ±1` (`SMAnchor.block_gap_free_iff`).
+  For `3 + 2` this leaves, up to an overall sign, `(1, 1, −1)`, the ruler of whole-number spacetime points, and
+  `(1, −1, 0)` (`SMAnchor.axion_gap_free_above`); they are the choices with `|K₃| = |K₂| = 1` and `|K₁| = 6`
+  (`SMAnchor.axion_gap_free_six`). When the Higgs field takes its value the weak force breaks, and the magnetic charges
+  that stay free are the lists whose last entry is `0` (textbook), a grid of `3 + 1` places. There the ruler has no gaps
+  exactly when `K₃ = ±1` and `K₂ + r = 0` (`SMAnchor.axion_gap_free_below`), and it is then the plain overlap of three
+  whole numbers up to its sign (`SMAnchor.block_ruler_one_place`); so of the two rulers only the first passes both
+  tests. An axion couples to light through a number `E/N`, here `SMAnchor.axionLight`, which is `2/3 + 2(K₂ + r)/K₃`
+  (`SMAnchor.axion_light_number`). No gaps after the weak force breaks gives `E/N = 2/3` (`SMAnchor.axion_light_below`),
+  no gaps before it breaks gives `2/3` or `−4/3`, and the couplings of `SU(5)`, whose ruler has gaps, give `8/3`
+  (`SMAnchor.axion_light_above`). That an axion exists and that its ruler has no gaps are assumptions, no mass follows,
+  and the statements were written after the answer was known.
+- **Among the splits into two blocks of at least two places, only `3 + 2` keeps such a ruler free of gaps when a Higgs
+  field with one list of charges takes its value** (`SMAnchor.block_gap_free_two_scales`,
+  `SMAnchor.block_gap_free_swap`, `SMAnchor.block_gap_free_one`, `SMAnchor.block_gap_free_charge`,
+  `SMAnchor.block_gap_free_any_charge`, `SMAnchor.axion_higgs_list`): ask for no gaps both before and after one place is
+  taken from the second block. With at least two places in the first block, and at least one left in the second, that
+  happens only for `3 + 2` places and `±(1, 1, −1)` (`SMAnchor.block_gap_free_two_scales`). Exchanging the two blocks
+  changes nothing (`SMAnchor.block_gap_free_swap`), and with a first block of one place every size of the second is
+  possible (`SMAnchor.block_gap_free_one`), so the condition on the first block is needed. The charges of the Higgs
+  field need not be chosen for this. Let a ruler have no gaps on the grid, and let a Higgs field have any list of
+  charges for which some list of the grid has charge `1`. When the field takes its value, the lists of charge `0` stay
+  free (textbook). The ruler has no gaps on them exactly when the list of the grid that matches the charges of the field
+  has value `1` or `−1` (`SMAnchor.block_gap_free_charge`), and with at least two places in each block that happens only
+  for `3 + 2` places, in either order, and `±(1, 1, −1)` (`SMAnchor.block_gap_free_any_charge`). For the Higgs field of
+  the Standard Model the matching list is `(1, 1, 1; −2, −1)`, of value `−1` (`SMAnchor.axion_higgs_list`); in the
+  coordinates of `SMAnchor.spacetime_frame` it is the tick `(0, 0, 0, 1)` reversed (by hand). The two blocks and the
+  single list of charges are put in by hand, three is the number of colours and not a number of families, and the
+  statements were written after the answer was known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -1310,6 +1418,58 @@ an arithmetic home and show where that home stops.
   lists of charges, not families. Nothing here says why a physical theory should ask for the widest spacing; the
   statement gives no number of families and no mass, it makes no prediction that can be checked, and it was written
   after the answer was known.
+- **The force strengths speak against the simplest unified reading, and nothing here repairs that.** The statements on
+  the force strengths take the straight lines, their slopes and the measured values from the literature; what is proved
+  is the arithmetic. That the strengths miss one another with the known particles alone is well known, and the review
+  quoted below says so. With the next order included, a computation for one to five of the further fields at four masses
+  gives the same answer. If the same charges enter as force carriers, the change of the slopes has the opposite sign and
+  `SMAnchor.extra_slopes_no_meeting` does not apply; a computation then finds no meeting below the Planck mass. Other
+  further particles can make the strengths meet: with the superpartners of the minimal supersymmetric model they do at
+  leading order (the same review), and nothing here speaks for or against that model. The statements give no value for
+  any strength.
+- **The Higgs field as a step of time is the textbook mechanism in the coordinates of the grid.** That a force carrier
+  stays without mass exactly when its list is at right angles to the list of the field that gives mass, that a mass term
+  joins two lists that add up to that list or to its reverse, and that electric charge is half the weak charge plus `Y`,
+  are the Higgs mechanism of the Standard Model (textbook). `SMAnchor.spacetime_tick_mirrors`,
+  `SMAnchor.spacetime_tick_pairs`, `SMAnchor.spacetime_tick_masses` and `SMAnchor.spacetime_tick_charge` write it in the
+  coordinates of the spacetime grid, where the list of the field is one step of time. The fourth entry is called time
+  because the ruler counts it with a minus sign; no link between this grid and time itself is established. Every mass
+  term carries exactly one tick, so the statements do not tell one mass from another, and they say nothing about three
+  families. The comparison of the corners is of the same kind. Read with the textbook dictionary between mirror lists
+  and groups of forces, the corner `(0, 0, 0, 1)` carries a group with `24` force carriers and the corner `(1, 1, 0, 2)`
+  one with `16`, the corner's own list being counted as a mirror list in both, and in both every kind of matter is its
+  own mirror image; the corner `(1, 1, 1, 3)` carries the `12` force carriers of the Standard Model and is the only one
+  of the three where matter can differ from its mirror image (by hand). That there are no further corners of negative
+  value rests on the published theorem on the mirrors of this grid (Wall 1964, quoted by Lee) and is not formalised.
+  Nothing says why a physical theory should ask for this grid, for a corner of it or for matter that differs from its
+  mirror image, and the statements were written after the answer was known.
+- **A direction of time can replace the condition on the sizes; the family of rulers is still put in.**
+  `SMAnchor.split_gap_free_spacetime` needs no condition on the sizes of the two blocks: a ruler of the family
+  `SMAnchor.splitRuler f` with no gaps, with values of both signs and with an odd value, exists only for `2 + 3`. For
+  five places this tells `3 + 2` from `4 + 1`, whose ruler with no gaps has no direction of time, and a single block of
+  five places has no ruler with no gaps (by hand). The limits. If the steps inside the two blocks may have any
+  whole-number values, `SMAnchor.block_gap_free_iff` describes the rulers with no gaps: besides those of the family and
+  their negatives they are, for consecutive sizes `k` and `k + 1`, a ruler with `k` directions of each kind, all of
+  whose values are even, and its negative (by hand; checked by machine for sizes up to `12`), so the answer for odd
+  rulers stays the same. With three blocks there are further odd rulers with no gaps and one direction of time (found by
+  machine). Nothing says why a physical theory should ask for these properties, and the statements were written after
+  the answer was known.
+- **A ruler with no gaps for an axion is an assumption that a measurement could refute, and that none could confirm.**
+  The rule for the couplings of an axion is published, and `SMAnchor.axion_rule_iff` restates it. That the ruler has no
+  gaps is a further assumption, and no reason for it is given here. A reading, by hand: when the axion field goes once
+  around, a magnetic charge picks up an electric charge (the Witten effect, textbook), and no gaps means that each
+  allowed electric charge arises from exactly one magnetic charge. If an axion exists and its ruler has no gaps after
+  the weak force breaks, then `|K₃| = 1` and `E/N = 2/3`. An axion with another value of `E/N` would refute the
+  assumption. An axion with `E/N = 2/3` would not confirm it, because the simplest model with one heavy quark of the
+  down quark's charge has the same numbers (by hand), and seeing no axion decides nothing. The result on three colours
+  is relative. Two blocks of places are put in, and so is a Higgs field whose value sits at one list of charges: a field
+  that takes two places at once allows every size `m ≥ 2` of the first block, since `(1, −1, 0)` has no gaps on
+  `m + (m + 1)` and on `m + (m − 1)` places by `SMAnchor.block_gap_free_iff`. The charges of the field are not put in:
+  `SMAnchor.block_gap_free_any_charge` holds for every list. That the lists at right angles to a given one, itself no
+  multiple of another, keep a ruler with no gaps exactly when its value is `1` or `−1` is a standard fact about such
+  grids (textbook); what is added is the comparison of the splits, which is elementary, and nothing here is claimed to
+  be new. The statements fix no mass, neither the axion's nor that of any known particle; three is the number of colours
+  and not a number of families; and they were written after the answer was known.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1633,6 +1793,20 @@ itself. What is proved is relative, as listed.
   the largest value among the lattices of this kind, quoting the 2007 paper. With the squared lengths of the corner, the
   lists `(0, 0, 0, −1)`, `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and `(0, 0, 1, 0)` have exactly that table of overlaps (by
   hand). Neither paper mentions the Standard Model or the charges of a family.
+- The force strengths: F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), review 92,
+  *Grand Unified Theories* (revised 2025 by N. Nagata, with A. Hebecker and J. Hisano). Its eq. (92.4) and the text
+  after it give the straight lines and the numbers `41/10`, `−19/6` and `−7` for the known particles; the text around
+  eqs. (92.5) and (92.8) gives the measured values `127.930`, `0.23122` and `0.1180` at the mass of the Z. The review
+  says that the strengths meet with the superpartners of the minimal supersymmetric model and that this fails with the
+  known particles alone.
+- The couplings of an axion: Y. Choi, M. Forslund, H. T. Lam and S.-H. Shao, *Quantization of Axion-Gauge Couplings and
+  Non-Invertible Higher Symmetries*, arXiv 2309.03937 (2023), eq. (2.21) for the rule when the group has the lock of
+  six, and eqs. (2.3) and (2.4) for the number of walls `|K₃|` and for `N` and `E`; M. Reece, *Axion-Gauge Coupling
+  Quantization with a Twist*, arXiv 2309.03939 (2023), for the same link between the couplings to colour and to light. A
+  text search finds no condition like that of a ruler with no gaps in either paper. For the θ-angles, the electric
+  charges of monopoles and axions with this group see also Alonso, Chadha-Day, Dimakou, Ha and Khoze (above). For the
+  statements on rulers with no gaps no source is used; that the lists at right angles to a list of value `1` or `−1`
+  have a ruler with no gaps again is standard (textbook).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1840,6 +2014,33 @@ No paper here uses these results; they are formalised for their own sake.
   lists by its formula; the group that the mirrors generate is not formed. `SMAnchor.spacetime_corner_shortest` checks
   the eighteen lists as the lists `SMAnchor.cellFaces` and `SMAnchor.cellBase` and their negatives; the reading of these
   lists as charges is that of `SMAnchor.spacetime_cell_family`, by hand.
+- **The force strengths as straight lines in fractions.** The inverse strengths `a₁`, `a₂`, `a₃`, the amounts of running
+  `s` and `t`, and the numbers `d₁`, `d₂`, `d₃` and `k` are rational numbers; energies, logarithms and masses are not
+  formed. The running `s` is that with the known particles alone, up to the mass of the further particle, and `t ≥ 0` is
+  the running above it. The conclusion is that colour differs from the weak force wherever hypercharge and the weak
+  force agree. `SMAnchor.strength_gap_measured` takes the central measured values as exact fractions; the inequality
+  holds with a wide margin, `21.1` against `15.5`, so the errors of the measurements do not matter (by hand).
+- **The tick, the family and the corners as tables of whole numbers.** `SMAnchor.stTick`, `SMAnchor.stCornerMirrors`,
+  `SMAnchor.stCharge`, `SMAnchor.stFamilyLists` and `SMAnchor.stFive` are tables; fields, mass terms and the electric
+  charge of a field are not formed. `SMAnchor.spacetime_tick_pairs` counts the pairs of different lists among the
+  fifteen, each pair once, whose sum is the tick or its reverse; that these are the pairs of a mass term is by hand. In
+  `SMAnchor.spacetime_tick_corner` and `SMAnchor.spacetime_middle_corner` the lists are any four whole numbers at right
+  angles to the corner, so the tables of lists are complete. `SMAnchor.spacetime_corner_cubic` is about one mirror, in
+  any list of value `2` at right angles to the corner. That a product of such mirrors keeps the cubic, and that three
+  mirrors in lists at right angles to one another reverse every list at right angles to the corner, are by hand.
+- **A direction of time in the splits** is a list of the grid with `SMAnchor.splitRuler f a b a b < 0`, and a direction
+  of space one with a positive value; `SMAnchor.split_gap_free_time` and `SMAnchor.split_gap_free_spacetime` take the
+  existence of such lists, and of one of odd value, as hypotheses. The number of directions of each kind is not formed.
+- **An axion's couplings as three whole numbers.** No axion field, no gauge field, no magnetic charge and no Higgs field
+  is formed. `SMAnchor.axion_rule_iff` is a statement about divisibility; that the couplings of an axion obey the rule
+  is taken from the paper. `SMAnchor.BlockGapFree` is the condition of `SMAnchor.SplitGapFree` for the ruler with three
+  factors. The grid after the weak force breaks is the grid of `3 + 1` places in `SMAnchor.axion_gap_free_below`, and
+  the lists of charge `0` in `SMAnchor.BlockGapFreeAt`; that these are the magnetic charges that stay free is textbook.
+  The charges of a Higgs field are a list of whole numbers for which some list of the grid has charge `1`; all other
+  charges that are not `0` on the whole grid are multiples of such ones and have the same lists of charge `0` (by hand).
+  `SMAnchor.axionLight` is a fraction with `K₃/2` below the line; for `K₃ = 0` Lean gives it the value `0`, and the
+  statements about it ask for `K₃ ≠ 0` or have `K₃ = ±1`. `SMAnchor.axion_higgs_list` is stated for the list with the
+  entries `1, 1, 1` and `−2, −1`.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -2161,6 +2362,37 @@ No paper here uses these results; they are formalised for their own sake.
   4c(b − c) ≥ 0`, so `3(M + 2c²) ≤ 4M`: its squared length is at most `4/3`. The mirrors keep `stLength`, so the list is
   carried back to the direction of time one started from. If no list is shorter than `4/3`, the four products vanish,
   and since `c > 0` this gives `a = b = c` and `|t₃| = 3c`.
+- **The force strengths.** Call the gap between hypercharge and the weak force the first and the gap between the weak
+  force and colour the second. After running `s`, hypercharge and the weak force agree when the first gap was
+  `(109/15)s`, and the weak force and colour agree when the second was `(23/6)s`; so if all three agree, the second gap
+  is `115/218` of the first. With a further particle the difference of the second gap and `115/218` of the first is
+  `−((115/218)(d₁ − d₂) − (d₂ − d₃))t`, which is not positive.
+- **The tick.** For a list of value `−1` with overlap `w` with the corner, `(x₀ + x₁ + x₂)² ≤ 3(x₀² + x₁² + x₂²)` gives
+  `3(2x₃ + w)² + 6 ≤ w²`, so `|w| ≥ 3`. For `w = −3` the same inequality leaves `x₃ = 1` or `2` and entries between `−1`
+  and `1` in the first three places, and the lists that remain are checked by the kernel. The statements about fixed
+  tables are checks by the kernel.
+- **A direction of time in the splits.** With a second block of one place the condition `m + n + fmn = ±1` reads
+  `m(1 + f) = 0` or `m(1 + f) = −2`. The first gives `f = −1` and a sum of squares. The second gives `m = 2` and
+  `f = −2`, or `m = 1` and `f = −3`, where every value is minus a square and there is no direction of space. The case of
+  a first block of one place is the same, and for larger blocks `SMAnchor.split_gap_free_arith` applies.
+- **The corners.** At right angles to `(0, 0, 0, 1)` the fourth entry is `0` and the value is a sum of three squares. At
+  right angles to `(1, 1, 0, 2)` one has `x₀ + x₁ = 2x₃`, and the value is `x₃² + 2(x₀ − x₃)² + x₂²`. A value of at most
+  `2` bounds the entries, and the lists that remain are checked by the kernel. The eight mirrors at `(1, 1, 1, 3)`
+  exchange two of the first three entries or change all three by the same amount, and neither changes the cubic.
+- **The ruler with three factors.** Write `D = np + mq + mnr`. If the ruler has no gaps, take a match for a list with
+  `1` at one place and `0` elsewhere and test it against the steps from a place of the second block to a place of the
+  first. Two places of the first block then give `p` times a whole number equal to `1`, two places of the second give
+  the same for `q`, and adding up over the grid gives `D` times a whole number equal to `1`. Conversely let `D = ±1`,
+  `X = D(n∑c − m∑d)` and `s = −D(q∑c + (p + mr)∑d)`; the list with `paᵢ = cᵢ + s − rX` and `qbⱼ = dⱼ + s` lies in the
+  grid and matches `(c, d)`. For `n + 1` and `n` places in the second block the two numbers `D` differ by `p + mr`, so
+  `mr` is `±1` or `±3` and `m` divides `3`. For a Higgs field with charges `(c, d)`, let `v` be the list that matches
+  them, `λ` its charge, which is also its value, and `u` a list of charge `1`. If there are no gaps on the lists of
+  charge `0`, some list `x` of charge `0` has the same overlaps with all of them as `u`; so `z = u − x` has charge `1`
+  and is at right angles to all of them. The list `v − λz` has charge `0`, and its overlap with `z` is `1 − λ(z·z)`, so
+  `λ(z·z) = 1` and `λ = ±1`. Conversely, if `λ = ±1`, subtracting `λ` times its charge times `v` from a match on the
+  whole grid gives a match of charge `0`. For `q = −p` and blocks of at least two places the condition on `D` leaves
+  only `r = 0`, and then the value of a list of the grid, `±(∑a² − ∑b²)`, is even, because `a² − a` is even and the
+  entries add up to `0`. So `q = p`, and `SMAnchor.split_gap_free_arith` leaves `3 + 2`.
 
 ## What is not here
 
@@ -2185,9 +2417,12 @@ corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one writ
 change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that
 keep the direction of time, the finite groups of those symmetries, the determinant `5 + 6f` of the rulers of
 `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of `SMAnchor.spacetime_cell`, and any physical
-meaning of a grid of charges that has the geometry of a grid of spacetime points; rulers on the grids of the splits
-other than those of `SMAnchor.splitRuler`, the determinants of their tables, splits into three or more blocks, and the
-dual group of a group; in the statements on the widest spacing, directions of time that are not whole-number lists up to
-a factor, the positivity of the squared lengths, the mirrors that change the sign of one entry, and that the grid with
-the squared lengths of the corner is Bavard's lattice `Λ₄`; the gauge couplings, masses and mixing angles, on which
-these results say nothing.
+meaning of a grid of charges that has the geometry of a grid of spacetime points; rulers on the grids of the splits that
+treat the places of a block differently, the determinants of the tables of the rulers, splits into three or more blocks,
+and the dual group of a group; in the statements on the widest spacing, directions of time that are not whole-number
+lists up to a factor, the positivity of the squared lengths, the mirrors that change the sign of one entry, and that the
+grid with the squared lengths of the corner is Bavard's lattice `Λ₄`; the running of the force strengths, its slopes and
+its next order; the Higgs mechanism behind the statements on the tick, the groups of forces at the corners, and that the
+mirror pattern has no further corners; the existence of an axion, the published rule for its couplings, the magnetic
+charges that stay free when a Higgs field takes its value, and any reason for a ruler with no gaps; the values of the
+gauge couplings, the masses and the mixing angles, none of which these results fix.
