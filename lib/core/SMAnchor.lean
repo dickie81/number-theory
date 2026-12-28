@@ -2997,19 +2997,19 @@ theorem ruler_invisible_iff {G X S Y : Type*} [Group G] [MulAction G X] [MulActi
       · have hz' : ∃ l ∈ K, l • x = k • z := by
           obtain ⟨l, hl, e⟩ := hz
           exact ⟨k * l, K.mul_mem hk hl, by rw [mul_smul, e]⟩
-        rw [if_pos hz, if_pos hz']
+        rw [ite_eq_left hz, ite_eq_left hz']
       · have hz' : ¬∃ l ∈ K, l • x = k • z := by
           rintro ⟨l, hl, e⟩
           exact hz ⟨k⁻¹ * l, K.mul_mem (K.inv_mem hk) hl, by rw [mul_smul, e, inv_smul_smul]⟩
-        rw [if_neg hz, if_neg hz']
+        rw [ite_eq_right hz, ite_eq_right hz']
     obtain ⟨F, ⟨hF, hFf⟩, -⟩ := H (fun z => if ∃ l ∈ K, l • x = z then a else b) hinv
     have h1 : F (h • x) s₀ = F x s₀ := by
       have h2 := hF h x s₀
       rwa [MulAction.mem_stabilizer_iff.mp hh] at h2
     have hx : ∃ l ∈ K, l • x = x := ⟨1, K.one_mem, one_smul G x⟩
-    have h3 : F x s₀ = a := (hFf x).trans (if_pos hx)
+    have h3 : F x s₀ = a := (hFf x).trans (ite_eq_left hx)
     by_contra hn
-    have h4 : F (h • x) s₀ = b := (hFf (h • x)).trans (if_neg hn)
+    have h4 : F (h • x) s₀ = b := (hFf (h • x)).trans (ite_eq_right hn)
     exact hab (h3.symm.trans (h1.symm.trans h4))
   · obtain ⟨k, hk, e⟩ := H h hh x
     rw [← e, hf k hk]
