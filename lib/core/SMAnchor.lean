@@ -283,6 +283,25 @@ singles the group out, and the facts that limit the answer.
   The identity is textbook; the selection was found after the answer was known, takes "there is light" as an input and
   contains no number theory. With the Standard Model's hypercharges the five kinds of multiplets come in equal numbers,
   and the anomalies leave that number free.
+* **Light, heavy matter and one Higgs field** (`cubic_total`, `families_complete`, `netFamilies_pairs`,
+  `mirrorPairs_iff`, `light_with_heavy_matter_iff`, `lightAlone_iff`, `three_plus_two_iff`, `two_colours_too`): let two
+  forces, `SU(p)` and `SU(q)`, act on `p` and on `q` of five places or more, and let the matter be whole numbers of
+  kinds on the sets of places, with a net number of families, counted on five places, that is not zero. Light under
+  which everything coloured or charged can be heavy exists beside `p ≥ 3` colours exactly when the cubic anomaly cancels
+  and `p = 3`, and it is then the electric charge. If one Higgs field also has to leave only light beside the strong
+  force, `p = 3` and `q = 2` follow; at least three colours are then there from the start, because five places or more
+  are put in. The demands are taken from our world, and the number of families stays open. For pairs and single places,
+  with at least three colours put in, Gato-Rivera and Schellekens reach the same split from demands of this kind (arXiv
+  1401.1782).
+* **Each kind of matter at most once** (`once_each_gives_three`, `once_each_eleven`): if every size of set is used at
+  most once and the cubic anomaly cancels, five to ten places carry at most one net family, and on eleven places a net
+  number above one is three, as in Georgi's model of 1979. The rule is a matter of taste, and "more than one family" is
+  asked for.
+* **Two hidden directions** (`hidden_three_two_iff`, `hidden_directions_iff`, `hidden_two_unlike`): for five places in
+  two blocks and families that are exactly alike, the anomaly conditions that Dobrescu and Poppitz and Borghini,
+  Gouverneur and Tytgat print for six dimensions can be met exactly for `3 + 2` and a multiple of three families. Six
+  families pass too, unlike families need neither the multiple of three nor the split, and nobody has seen hidden
+  directions.
 * **Twisted colour** (`twisted_dim_dvd`, `twisted_copies_dvd`, `twisted_descent_iff`, `twisted_weights_fixed`): a
   division algebra of dimension `n²` acts only on spaces whose dimension is a multiple of `n²`. So if the colour group
   is written over a number field with the help of a division algebra of dimension nine, a quark field with components in
@@ -9478,6 +9497,1072 @@ theorem copies_equal (nQ nu nd nL ne : ℤ) :
     refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 end LightBesideColour
+
+/-! ### Three colours, if there is light and charged matter can be heavy -/
+
+section ThreeColours
+
+/-- **What the visible places see.** The matter on a number of places is given by whole numbers `c k`: how many kinds
+of matter live on the sets of `k` places, one state for each set (the antisymmetric power `Λᵏ`), left-handed ones minus
+right-handed ones. Leave `r` of the places out of sight. Then a set of `e` visible places is met `c (e + |S|)` times for
+every set `S` of hidden places, together `netSets c r e` times. -/
+def netSets (c : ℕ → ℤ) (r e : ℕ) : ℤ := ∑ S : Finset (Fin r), c (e + S.card)
+
+/-- **The net number of families.** Of `5 + r` places look at five. There the sets of two are the `10` of `SU(5)` and
+the sets of three its mirror image, so pairs minus triples counts the families minus the mirror families. When the cubic
+anomaly cancels, the other half of a family, the `5̄`, comes in the same number (`families_complete`). -/
+def netFamilies (c : ℕ → ℤ) (r : ℕ) : ℤ := netSets c r 2 - netSets c r 3
+
+/-- **What light and a strong force see.** The strong force acts on the first `p` places, and each of these has the
+charge `a` of light. The other `q` places do not feel the strong force and have the charges `b i`. A set of places with
+`j` coloured ones, and with the set `S` of the others, belongs to a multiplet `Λʲ` of `SU(p)` with the charge
+`j a + ∑_{i ∈ S} b i`. This is the net number of such multiplets with the charge `m`. -/
+def netContent {q : ℕ} (c : ℕ → ℤ) (a : ℤ) (b : Fin q → ℤ) (j : ℕ) (m : ℤ) : ℤ :=
+  ∑ S : Finset (Fin q), if (j : ℤ) * a + ∑ i ∈ S, b i = m then c (j + S.card) else 0
+
+/-- **The condition that everything coloured or charged can be heavy.** A particle can get a mass without breaking a
+force only together with a partner of the opposite charges. The partner of `Λʲ` of `SU(p)` with the charge `m` is
+`Λᵖ⁻ʲ` with the charge `−m`; `Λ⁰` and `Λᵖ` both have no colour and are counted together. The condition says that the net
+numbers of the two agree for every colour type and every charge, so that nothing coloured or charged is left without a
+partner. -/
+def MirrorPairs {q : ℕ} (c : ℕ → ℤ) (p : ℕ) (a : ℤ) (b : Fin q → ℤ) : Prop :=
+  (∀ j, 0 < j → j < p → ∀ m, netContent c a b j m = netContent c a b (p - j) (-m)) ∧
+    ∀ m, netContent c a b 0 m + netContent c a b p m = netContent c a b 0 (-m) + netContent c a b p (-m)
+
+/-- Repeated sums of neighbours: `stepSum c r e` is the sum of the numbers `(r choose k) * c (e + k)`. -/
+private def stepSum (c : ℕ → ℤ) : ℕ → ℕ → ℤ
+  | 0, e => c e
+  | r + 1, e => stepSum c r e + stepSum c r (e + 1)
+
+private theorem stepSum_zero (c : ℕ → ℤ) (e : ℕ) : stepSum c 0 e = c e := rfl
+
+private theorem stepSum_succ (c : ℕ → ℤ) (r e : ℕ) :
+    stepSum c (r + 1) e = stepSum c r e + stepSum c r (e + 1) := rfl
+
+private theorem stepSum_add_two (c : ℕ → ℤ) (r e : ℕ) :
+    stepSum c (r + 2) e =
+      stepSum c r e + stepSum c r (e + 1) + (stepSum c r (e + 1) + stepSum c r (e + 2)) := rfl
+
+private theorem stepSum_stepSum (c : ℕ → ℤ) (m n : ℕ) :
+    ∀ e, stepSum (stepSum c m) n e = stepSum c (n + m) e := by
+  rw [Nat.add_comm n m]
+  induction n with
+  | zero =>
+    intro e
+    rw [Nat.add_zero, stepSum_zero]
+  | succ n ih =>
+    intro e
+    rw [← Nat.add_assoc m n 1, stepSum_succ, stepSum_succ, ih, ih]
+
+/-- A sequence whose sums of neighbours are `c`. -/
+private def unStep (c : ℕ → ℤ) : ℕ → ℤ
+  | 0 => 0
+  | k + 1 => c k - unStep c k
+
+private theorem stepSum_unStep (c : ℕ → ℤ) : stepSum (unStep c) 1 = c := by
+  funext k
+  change unStep c k + (c k - unStep c k) = c k
+  ring
+
+/-- Every sequence is a sequence of threefold sums of neighbours. -/
+private theorem exists_stepSum_three (c : ℕ → ℤ) : ∃ c₀, c = stepSum c₀ 3 := by
+  have h : ∀ (d : ℕ → ℤ) (n e : ℕ), stepSum (unStep d) (n + 1) e = stepSum d n e := fun d n e => by
+    rw [← stepSum_stepSum (unStep d) 1 n e, stepSum_unStep]
+  refine ⟨unStep (unStep (unStep c)), funext fun e => ?_⟩
+  exact ((h (unStep (unStep c)) 2 e).trans ((h (unStep c) 1 e).trans (h c 0 e))).symm
+
+/-- If `F x = F y` for all `x ≥ e` and `y ≥ e'` with `x + y = e + e' + n`, the repeated sums from `e` and from `e'`
+agree. -/
+private theorem stepSum_reflect (F : ℕ → ℤ) (n : ℕ) : ∀ e e' : ℕ,
+    (∀ x y, x + y = e + e' + n → e ≤ x → e' ≤ y → F x = F y) → stepSum F n e = stepSum F n e' := by
+  induction n with
+  | zero => exact fun e e' h => h e e' rfl le_rfl le_rfl
+  | succ n ih =>
+    intro e e' h
+    have h1 : stepSum F n e = stepSum F n (e' + 1) :=
+      ih e (e' + 1) fun x y hxy hx hy => h x y (by omega) hx (by omega)
+    have h2 : stepSum F n (e + 1) = stepSum F n e' :=
+      ih (e + 1) e' fun x y hxy hx hy => h x y (by omega) (by omega) hy
+    rw [stepSum_succ, stepSum_succ, h1, h2]
+    exact add_comm _ _
+
+/-- A weighted total over the subsets of `U`: the set `S` counts `c (e + |S|)` times, with the value of `P` at the
+charge `s + ∑_{i ∈ S} b i`. -/
+private def setTotal {ι : Type*} (c : ℕ → ℤ) (b : ι → ℤ) (P : ℤ → ℤ) (U : Finset ι) (e : ℕ) (s : ℤ) : ℤ :=
+  ∑ S ∈ U.powerset, c (e + S.card) * P (s + ∑ i ∈ S, b i)
+
+private theorem setTotal_empty {ι : Type*} (c : ℕ → ℤ) (b : ι → ℤ) (P : ℤ → ℤ) (e : ℕ) (s : ℤ) :
+    setTotal c b P ∅ e s = c e * P s := by
+  rw [setTotal, Finset.powerset_empty, Finset.sum_singleton, Finset.card_empty, Finset.sum_empty, add_zero, add_zero]
+
+/-- A new place `u`: the sets without it, and the sets with it. -/
+private theorem setTotal_insert {ι : Type*} [DecidableEq ι] (c : ℕ → ℤ) (b : ι → ℤ) (P : ℤ → ℤ) {U : Finset ι} {u : ι}
+    (hu : u ∉ U) (e : ℕ) (s : ℤ) :
+    setTotal c b P (insert u U) e s = setTotal c b P U e s + setTotal c b P U (e + 1) (s + b u) := by
+  have h1 : ∑ S ∈ U.powerset, c (e + (insert u S).card) * P (s + ∑ i ∈ insert u S, b i) =
+      ∑ S ∈ U.powerset, c (e + 1 + S.card) * P (s + b u + ∑ i ∈ S, b i) := by
+    refine Finset.sum_congr rfl fun S hS => ?_
+    have hS' : u ∉ S := fun h => hu (Finset.mem_powerset.1 hS h)
+    have h2 : e + (S.card + 1) = e + 1 + S.card := by omega
+    rw [Finset.card_insert_of_notMem hS', Finset.sum_insert hS', h2, add_assoc s (b u)]
+  rw [setTotal, Finset.sum_powerset_insert hu, h1, setTotal, setTotal]
+
+/-- The number of sets. -/
+private theorem setTotal_const {ι : Type*} [DecidableEq ι] (c : ℕ → ℤ) (b : ι → ℤ) (U : Finset ι) :
+    ∀ e s, setTotal c b (fun _ => 1) U e s = stepSum c U.card e := by
+  induction U using Finset.induction_on with
+  | empty =>
+    intro e s
+    rw [setTotal_empty, mul_one, Finset.card_empty, stepSum_zero]
+  | insert u U hu ih =>
+    intro e s
+    rw [setTotal_insert _ _ _ hu, ih, ih, Finset.card_insert_of_notMem hu, stepSum_succ]
+
+/-- The sum of the charges. -/
+private theorem setTotal_id {ι : Type*} [DecidableEq ι] (c₀ : ℕ → ℤ) (b : ι → ℤ) (U : Finset ι) :
+    ∀ e s, setTotal (stepSum c₀ 3) b (fun x => x) U e s =
+      s * stepSum c₀ (U.card + 3) e + (∑ i ∈ U, b i) * stepSum c₀ (U.card + 2) (e + 1) := by
+  induction U using Finset.induction_on with
+  | empty =>
+    intro e s
+    rw [setTotal_empty, Finset.sum_empty, Finset.card_empty, Nat.zero_add]
+    ring
+  | insert u U hu ih =>
+    intro e s
+    have h1 : stepSum c₀ (U.card + 1 + 3) e = stepSum c₀ (U.card + 3) e + stepSum c₀ (U.card + 3) (e + 1) :=
+      stepSum_succ c₀ (U.card + 3) e
+    have h2 : stepSum c₀ (U.card + 1 + 2) (e + 1) = stepSum c₀ (U.card + 3) (e + 1) := rfl
+    have h3 : stepSum c₀ (U.card + 3) (e + 1) =
+        stepSum c₀ (U.card + 2) (e + 1) + stepSum c₀ (U.card + 2) (e + 1 + 1) :=
+      stepSum_succ c₀ (U.card + 2) (e + 1)
+    rw [setTotal_insert _ _ _ hu, ih, ih, Finset.card_insert_of_notMem hu, Finset.sum_insert hu]
+    linear_combination (-s) * h1 - (b u + ∑ i ∈ U, b i) * h2 - (∑ i ∈ U, b i) * h3
+
+/-- The sum of the squares of the charges. -/
+private theorem setTotal_sq {ι : Type*} [DecidableEq ι] (c₀ : ℕ → ℤ) (b : ι → ℤ) (U : Finset ι) :
+    ∀ e s, setTotal (stepSum c₀ 3) b (fun x => x ^ 2) U e s =
+      s ^ 2 * stepSum c₀ (U.card + 3) e +
+        (2 * s * ∑ i ∈ U, b i + ∑ i ∈ U, b i ^ 2) * stepSum c₀ (U.card + 2) (e + 1) +
+        ((∑ i ∈ U, b i) ^ 2 - ∑ i ∈ U, b i ^ 2) * stepSum c₀ (U.card + 1) (e + 1 + 1) := by
+  induction U using Finset.induction_on with
+  | empty =>
+    intro e s
+    rw [setTotal_empty, Finset.sum_empty, Finset.sum_empty, Finset.card_empty, Nat.zero_add]
+    ring
+  | insert u U hu ih =>
+    intro e s
+    have h1 : stepSum c₀ (U.card + 1 + 3) e = stepSum c₀ (U.card + 3) e + stepSum c₀ (U.card + 3) (e + 1) :=
+      stepSum_succ c₀ (U.card + 3) e
+    have h2 : stepSum c₀ (U.card + 1 + 2) (e + 1) = stepSum c₀ (U.card + 3) (e + 1) := rfl
+    have h3 : stepSum c₀ (U.card + 3) (e + 1) =
+        stepSum c₀ (U.card + 2) (e + 1) + stepSum c₀ (U.card + 2) (e + 1 + 1) :=
+      stepSum_succ c₀ (U.card + 2) (e + 1)
+    have h4 : stepSum c₀ (U.card + 1 + 1) (e + 1 + 1) = stepSum c₀ (U.card + 2) (e + 1 + 1) := rfl
+    have h5 : stepSum c₀ (U.card + 2) (e + 1 + 1) =
+        stepSum c₀ (U.card + 1) (e + 1 + 1) + stepSum c₀ (U.card + 1) (e + 1 + 1 + 1) :=
+      stepSum_succ c₀ (U.card + 1) (e + 1 + 1)
+    rw [setTotal_insert _ _ _ hu, ih, ih, Finset.card_insert_of_notMem hu, Finset.sum_insert hu, Finset.sum_insert hu]
+    linear_combination (-s ^ 2) * h1 - (2 * s * (b u + ∑ i ∈ U, b i) + (b u ^ 2 + ∑ i ∈ U, b i ^ 2)) * h2 -
+      ((b u + ∑ i ∈ U, b i) ^ 2 - (b u ^ 2 + ∑ i ∈ U, b i ^ 2)) * h4 -
+      (2 * s * ∑ i ∈ U, b i + ∑ i ∈ U, b i ^ 2) * h3 - ((∑ i ∈ U, b i) ^ 2 - ∑ i ∈ U, b i ^ 2) * h5
+
+/-- The sum of the cubes of the charges. -/
+private theorem setTotal_cube {ι : Type*} [DecidableEq ι] (c₀ : ℕ → ℤ) (b : ι → ℤ) (U : Finset ι) :
+    ∀ e s, setTotal (stepSum c₀ 3) b (fun x => x ^ 3) U e s =
+      s ^ 3 * stepSum c₀ (U.card + 3) e +
+        (3 * s ^ 2 * ∑ i ∈ U, b i + 3 * s * ∑ i ∈ U, b i ^ 2 + ∑ i ∈ U, b i ^ 3) *
+          stepSum c₀ (U.card + 2) (e + 1) +
+        (3 * s * ((∑ i ∈ U, b i) ^ 2 - ∑ i ∈ U, b i ^ 2) +
+          3 * ((∑ i ∈ U, b i) * ∑ i ∈ U, b i ^ 2 - ∑ i ∈ U, b i ^ 3)) * stepSum c₀ (U.card + 1) (e + 1 + 1) +
+        ((∑ i ∈ U, b i) ^ 3 - 3 * (∑ i ∈ U, b i) * ∑ i ∈ U, b i ^ 2 + 2 * ∑ i ∈ U, b i ^ 3) *
+          stepSum c₀ U.card (e + 1 + 1 + 1) := by
+  induction U using Finset.induction_on with
+  | empty =>
+    intro e s
+    rw [setTotal_empty, Finset.sum_empty, Finset.sum_empty, Finset.sum_empty, Finset.card_empty, Nat.zero_add]
+    ring
+  | insert u U hu ih =>
+    intro e s
+    have h1 : stepSum c₀ (U.card + 1 + 3) e = stepSum c₀ (U.card + 3) e + stepSum c₀ (U.card + 3) (e + 1) :=
+      stepSum_succ c₀ (U.card + 3) e
+    have h2 : stepSum c₀ (U.card + 1 + 2) (e + 1) = stepSum c₀ (U.card + 3) (e + 1) := rfl
+    have h3 : stepSum c₀ (U.card + 3) (e + 1) =
+        stepSum c₀ (U.card + 2) (e + 1) + stepSum c₀ (U.card + 2) (e + 1 + 1) :=
+      stepSum_succ c₀ (U.card + 2) (e + 1)
+    have h4 : stepSum c₀ (U.card + 1 + 1) (e + 1 + 1) = stepSum c₀ (U.card + 2) (e + 1 + 1) := rfl
+    have h5 : stepSum c₀ (U.card + 2) (e + 1 + 1) =
+        stepSum c₀ (U.card + 1) (e + 1 + 1) + stepSum c₀ (U.card + 1) (e + 1 + 1 + 1) :=
+      stepSum_succ c₀ (U.card + 1) (e + 1 + 1)
+    have h7 : stepSum c₀ (U.card + 1) (e + 1 + 1 + 1) =
+        stepSum c₀ U.card (e + 1 + 1 + 1) + stepSum c₀ U.card (e + 1 + 1 + 1 + 1) :=
+      stepSum_succ c₀ U.card (e + 1 + 1 + 1)
+    rw [setTotal_insert _ _ _ hu, ih, ih, Finset.card_insert_of_notMem hu, Finset.sum_insert hu, Finset.sum_insert hu,
+      Finset.sum_insert hu]
+    linear_combination (-s ^ 3) * h1 -
+      (3 * s ^ 2 * (b u + ∑ i ∈ U, b i) + 3 * s * (b u ^ 2 + ∑ i ∈ U, b i ^ 2) + (b u ^ 3 + ∑ i ∈ U, b i ^ 3)) * h2 -
+      (3 * s * ((b u + ∑ i ∈ U, b i) ^ 2 - (b u ^ 2 + ∑ i ∈ U, b i ^ 2)) +
+        3 * ((b u + ∑ i ∈ U, b i) * (b u ^ 2 + ∑ i ∈ U, b i ^ 2) - (b u ^ 3 + ∑ i ∈ U, b i ^ 3))) * h4 -
+      (3 * s ^ 2 * ∑ i ∈ U, b i + 3 * s * ∑ i ∈ U, b i ^ 2 + ∑ i ∈ U, b i ^ 3) * h3 -
+      (3 * s * ((∑ i ∈ U, b i) ^ 2 - ∑ i ∈ U, b i ^ 2) +
+        3 * ((∑ i ∈ U, b i) * ∑ i ∈ U, b i ^ 2 - ∑ i ∈ U, b i ^ 3)) * h5 -
+      ((∑ i ∈ U, b i) ^ 3 - 3 * (∑ i ∈ U, b i) * ∑ i ∈ U, b i ^ 2 + 2 * ∑ i ∈ U, b i ^ 3) * h7
+
+/-- Places without charge only change the number of sets. -/
+private theorem setTotal_neutral {ι : Type*} [DecidableEq ι] (c : ℕ → ℤ) (b : ι → ℤ) (P : ℤ → ℤ) (s : ℤ)
+    (U : Finset ι) : (∀ i ∈ U, b i = 0) → ∀ e, setTotal c b P U e s = stepSum c U.card e * P s := by
+  induction U using Finset.induction_on with
+  | empty =>
+    intro _ e
+    rw [setTotal_empty, Finset.card_empty, stepSum_zero]
+  | insert u U hu ih =>
+    intro hb e
+    have hU : ∀ i ∈ U, b i = 0 := fun i hi => hb i (Finset.mem_insert_of_mem hi)
+    rw [setTotal_insert _ _ _ hu, hb u (Finset.mem_insert_self u U), add_zero, ih hU, ih hU,
+      Finset.card_insert_of_notMem hu, stepSum_succ, add_mul]
+
+private theorem netSets_eq (c : ℕ → ℤ) (r e : ℕ) : netSets c r e = stepSum c r e := by
+  have h := setTotal_const c (fun _ : Fin r => (0 : ℤ)) Finset.univ e 0
+  rw [Finset.card_univ, Fintype.card_fin] at h
+  rw [← h, netSets, setTotal, Finset.powerset_univ]
+  exact Finset.sum_congr rfl fun S _ => (mul_one _).symm
+
+private theorem netFamilies_eq (c₀ : ℕ → ℤ) (r : ℕ) :
+    netFamilies (stepSum c₀ 3) r = stepSum c₀ (r + 3) 2 - stepSum c₀ (r + 3) 3 := by
+  rw [netFamilies, netSets_eq, netSets_eq, stepSum_stepSum, stepSum_stepSum]
+
+/-- **The cubic anomaly of the matter.** Give the `n + 3` places charges `y i` that add up to zero. Then the sum of the
+cubes of the charges of all the matter is `∑ y i ^ 3` times a whole number, and this number is what three visible places
+see: single places minus pairs, that is colour triplets minus antitriplets. So there is no cubic anomaly exactly when
+any three places see as many triplets as antitriplets (textbook). -/
+theorem cubic_total (c : ℕ → ℤ) {n : ℕ} {y : Fin (n + 3) → ℤ} (hy : ∑ i, y i = 0) :
+    ∑ S : Finset (Fin (n + 3)), c S.card * (∑ i ∈ S, y i) ^ 3 =
+      (netSets c n 1 - netSets c n 2) * ∑ i, y i ^ 3 := by
+  obtain ⟨c₀, rfl⟩ := exists_stepSum_three c
+  have h := setTotal_cube c₀ y Finset.univ 0 0
+  rw [Finset.card_univ, Fintype.card_fin, hy, setTotal, Finset.powerset_univ] at h
+  have hl : ∑ S : Finset (Fin (n + 3)), stepSum c₀ 3 S.card * (∑ i ∈ S, y i) ^ 3 =
+      ∑ S : Finset (Fin (n + 3)), stepSum c₀ 3 (0 + S.card) * (0 + ∑ i ∈ S, y i) ^ 3 :=
+    Finset.sum_congr rfl fun S _ => by rw [Nat.zero_add, zero_add]
+  have k1 : stepSum c₀ (n + 3 + 2) (0 + 1) =
+      stepSum c₀ (n + 3) 1 + stepSum c₀ (n + 3) 2 + (stepSum c₀ (n + 3) 2 + stepSum c₀ (n + 3) 3) :=
+    stepSum_add_two c₀ (n + 3) 1
+  have k2 : stepSum c₀ (n + 3 + 1) (0 + 1 + 1) = stepSum c₀ (n + 3) 2 + stepSum c₀ (n + 3) 3 :=
+    stepSum_succ c₀ (n + 3) 2
+  have k3 : stepSum c₀ (n + 3) (0 + 1 + 1 + 1) = stepSum c₀ (n + 3) 3 := rfl
+  rw [hl, h, netSets_eq, netSets_eq, stepSum_stepSum, stepSum_stepSum, k1, k2, k3]
+  ring
+
+/-- **No cubic anomaly means complete families.** If the cubic anomaly cancels, the `5̄`s (sets of four of the five
+visible places) minus the `5`s (single places) are as many as the `10`s minus the `10̄`s, and conversely: the net matter
+that five places see consists of complete families `10 + 5̄`. -/
+theorem families_complete (c : ℕ → ℤ) (r : ℕ) :
+    netSets c (r + 2) 1 = netSets c (r + 2) 2 ↔ netSets c r 4 - netSets c r 1 = netFamilies c r := by
+  have k1 : stepSum c (r + 2) 1 = stepSum c r 1 + stepSum c r 2 + (stepSum c r 2 + stepSum c r 3) :=
+    stepSum_add_two c r 1
+  have k2 : stepSum c (r + 2) 2 = stepSum c r 2 + stepSum c r 3 + (stepSum c r 3 + stepSum c r 4) :=
+    stepSum_add_two c r 2
+  rw [netFamilies, netSets_eq, netSets_eq, netSets_eq, netSets_eq, netSets_eq, netSets_eq, k1, k2]
+  constructor <;> intro h <;> linarith
+
+/-- **With pairs and opposite singles only, the pairs count the families.** If matter lives only on sets of at most two
+places and on sets that leave out at most one, the net number of families is the number `c 2` of kinds of pairs. The
+simplest family on `n` places is of this type: one kind of pairs and `n − 4` kinds of opposite singles. -/
+theorem netFamilies_pairs {c : ℕ → ℤ} {r : ℕ} (h : ∀ k, 3 ≤ k → k ≤ r + 3 → c k = 0) : netFamilies c r = c 2 := by
+  have hS : ∀ S : Finset (Fin r), S.card ≤ r := fun S => by
+    have h1 := Finset.card_le_univ S
+    rwa [Fintype.card_fin] at h1
+  have h2 : ∑ S : Finset (Fin r), c (2 + S.card) = c (2 + (∅ : Finset (Fin r)).card) :=
+    Finset.sum_eq_single_of_mem ∅ (Finset.mem_univ _) fun S _ hne => by
+      have h4 := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hne)
+      have h5 := hS S
+      exact h _ (by omega) (by omega)
+  have h3 : ∑ S : Finset (Fin r), c (3 + S.card) = 0 := Finset.sum_eq_zero fun S _ => by
+    have h5 := hS S
+    exact h _ (by omega) (by omega)
+  rw [netFamilies, netSets, netSets, h2, h3, Finset.card_empty, Nat.add_zero, sub_zero]
+
+/-- A finite set that holds all values of two finite lists. -/
+private theorem exists_common_values {ι : Type*} [Fintype ι] (x y : ι → ℤ) :
+    ∃ t : Finset ℤ, (∀ i, x i ∈ t) ∧ ∀ i, y i ∈ t :=
+  ⟨Finset.univ.image x ∪ Finset.univ.image y,
+    fun i => Finset.mem_union_left _ (Finset.mem_image_of_mem x (Finset.mem_univ i)),
+    fun i => Finset.mem_union_right _ (Finset.mem_image_of_mem y (Finset.mem_univ i))⟩
+
+/-- A sum sorted by the values `x i`. -/
+private theorem sum_by_value {ι : Type*} [Fintype ι] (x w : ι → ℤ) (P : ℤ → ℤ) {t : Finset ℤ} (ht : ∀ i, x i ∈ t) :
+    ∑ i, w i * P (x i) = ∑ m ∈ t, (∑ i, if x i = m then w i else 0) * P m := by
+  have h1 : ∀ i, w i * P (x i) = ∑ m ∈ t, (if x i = m then w i else 0) * P m := fun i => by
+    simp only [ite_mul, zero_mul]
+    rw [Finset.sum_ite_eq, ite_eq_left (ht i)]
+  calc ∑ i, w i * P (x i) = ∑ i, ∑ m ∈ t, (if x i = m then w i else 0) * P m := Finset.sum_congr rfl fun i _ => h1 i
+    _ = ∑ m ∈ t, ∑ i, (if x i = m then w i else 0) * P m := Finset.sum_comm
+    _ = ∑ m ∈ t, (∑ i, if x i = m then w i else 0) * P m :=
+      Finset.sum_congr rfl fun m _ => (Finset.sum_mul _ _ _).symm
+
+/-- Two weighted lists that hold every value equally often have equal totals `∑ w P(x)`. -/
+private theorem sum_eq_of_values {ι : Type*} [Fintype ι] {x y w v : ι → ℤ}
+    (h : ∀ m, (∑ i, if x i = m then w i else 0) = ∑ i, if y i = m then v i else 0) (P : ℤ → ℤ) :
+    ∑ i, w i * P (x i) = ∑ i, v i * P (y i) := by
+  obtain ⟨t, hx, hy⟩ := exists_common_values x y
+  rw [sum_by_value x w P hx, sum_by_value y v P hy]
+  exact Finset.sum_congr rfl fun m _ => by rw [h m]
+
+/-- Mirror pairs compare the totals of any even or odd power of the charges. -/
+private theorem mirror_test {q : ℕ} {c : ℕ → ℤ} {a : ℤ} {b : Fin q → ℤ} {j j' : ℕ}
+    (h : ∀ m, netContent c a b j m = netContent c a b j' (-m)) (P : ℤ → ℤ) {ε : ℤ} (hP : ∀ x, P (-x) = ε * P x) :
+    setTotal c b P Finset.univ j ((j : ℤ) * a) = ε * setTotal c b P Finset.univ j' ((j' : ℤ) * a) := by
+  have h0 : ∀ m, (∑ S : Finset (Fin q), if (j : ℤ) * a + ∑ i ∈ S, b i = m then c (j + S.card) else 0) =
+      ∑ S : Finset (Fin q), if -((j' : ℤ) * a + ∑ i ∈ S, b i) = m then c (j' + S.card) else 0 := fun m => by
+    refine (h m).trans ?_
+    rw [netContent]
+    exact Finset.sum_congr rfl fun S _ => if_congr neg_eq_iff_eq_neg.symm rfl rfl
+  have h1 : ∑ S : Finset (Fin q), c (j + S.card) * P ((j : ℤ) * a + ∑ i ∈ S, b i) =
+      ∑ S : Finset (Fin q), c (j' + S.card) * P (-((j' : ℤ) * a + ∑ i ∈ S, b i)) := sum_eq_of_values h0 P
+  have h2 : ∑ S : Finset (Fin q), c (j' + S.card) * P (-((j' : ℤ) * a + ∑ i ∈ S, b i)) =
+      ε * ∑ S : Finset (Fin q), c (j' + S.card) * P ((j' : ℤ) * a + ∑ i ∈ S, b i) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun S _ => by rw [hP, mul_left_comm]
+  rw [setTotal, setTotal, Finset.powerset_univ]
+  exact h1.trans h2
+
+/-- What mirror pairs say about the number of sets and the first three powers of the charges. -/
+private theorem mirror_powers {q : ℕ} {c : ℕ → ℤ} {a : ℤ} {b : Fin q → ℤ} {j j' : ℕ}
+    (h : ∀ m, netContent c a b j m = netContent c a b j' (-m)) :
+    setTotal c b (fun _ => 1) Finset.univ j ((j : ℤ) * a) =
+        setTotal c b (fun _ => 1) Finset.univ j' ((j' : ℤ) * a) ∧
+      setTotal c b (fun x => x) Finset.univ j ((j : ℤ) * a) =
+        -setTotal c b (fun x => x) Finset.univ j' ((j' : ℤ) * a) ∧
+      setTotal c b (fun x => x ^ 2) Finset.univ j ((j : ℤ) * a) =
+        setTotal c b (fun x => x ^ 2) Finset.univ j' ((j' : ℤ) * a) ∧
+      setTotal c b (fun x => x ^ 3) Finset.univ j ((j : ℤ) * a) =
+        -setTotal c b (fun x => x ^ 3) Finset.univ j' ((j' : ℤ) * a) := by
+  have h2 : ∀ x : ℤ, (-x) ^ 2 = 1 * x ^ 2 := fun x => by ring
+  have h3 : ∀ x : ℤ, (-x) ^ 3 = -1 * x ^ 3 := fun x => by ring
+  exact ⟨(mirror_test h (fun _ => 1) (ε := 1) fun _ => (one_mul (1 : ℤ)).symm).trans (one_mul _),
+    (mirror_test h (fun x => x) (ε := -1) fun x => (neg_one_mul x).symm).trans (neg_one_mul _),
+    (mirror_test h (fun x => x ^ 2) h2).trans (one_mul _),
+    (mirror_test h (fun x => x ^ 3) h3).trans (neg_one_mul _)⟩
+
+/-- Three colours: singles against pairs. -/
+private theorem mirror_three {r : ℕ} {c₀ : ℕ → ℤ} {a : ℤ} {b : Fin (r + 2) → ℤ} (h0 : 3 * a + ∑ i, b i = 0)
+    (h : ∀ m, netContent (stepSum c₀ 3) a b 1 m = netContent (stepSum c₀ 3) a b 2 (-m)) :
+    (stepSum c₀ (r + 3) 2 - stepSum c₀ (r + 3) 3) * (∑ i, b i ^ 2 - 9 * a ^ 2) = 0 ∧
+      (stepSum c₀ (r + 3) 2 - stepSum c₀ (r + 3) 3) * (∑ i, b i ^ 3 + 3 * a * ∑ i, b i ^ 2) = 0 := by
+  obtain ⟨e0, -, e2, e3⟩ := mirror_powers h
+  have hs : ∑ i, b i = -(3 * a) := by linarith
+  rw [setTotal_const, setTotal_const, stepSum_stepSum, stepSum_stepSum, Finset.card_univ, Fintype.card_fin] at e0
+  rw [setTotal_sq, setTotal_sq, Finset.card_univ, Fintype.card_fin, hs] at e2
+  rw [setTotal_cube, setTotal_cube, Finset.card_univ, Fintype.card_fin, hs] at e3
+  push_cast at e2 e3
+  have k2 : stepSum c₀ (r + 2 + 3) 2 =
+      stepSum c₀ (r + 3) 2 + stepSum c₀ (r + 3) 3 + (stepSum c₀ (r + 3) 3 + stepSum c₀ (r + 3) 4) :=
+    stepSum_add_two c₀ (r + 3) 2
+  have k3 : stepSum c₀ (r + 2 + 2) (1 + 1) = stepSum c₀ (r + 3) 2 + stepSum c₀ (r + 3) 3 :=
+    stepSum_succ c₀ (r + 3) 2
+  have k4 : stepSum c₀ (r + 2 + 2) (2 + 1) = stepSum c₀ (r + 3) 3 + stepSum c₀ (r + 3) 4 :=
+    stepSum_succ c₀ (r + 3) 3
+  have k5 : stepSum c₀ (r + 2 + 1) (1 + 1 + 1) = stepSum c₀ (r + 3) 3 := rfl
+  have k6 : stepSum c₀ (r + 2 + 1) (2 + 1 + 1) = stepSum c₀ (r + 3) 4 := rfl
+  have k7 : stepSum c₀ (r + 3) 4 =
+      stepSum c₀ (r + 2) (1 + 1 + 1 + 1) + stepSum c₀ (r + 2) (2 + 1 + 1 + 1) := stepSum_succ c₀ (r + 2) 4
+  constructor
+  · linear_combination e2 - a ^ 2 * e0 + 3 * a ^ 2 * k2 + (6 * a ^ 2 - ∑ i, b i ^ 2) * k3 +
+      (∑ i, b i ^ 2 - 12 * a ^ 2) * k4 + (∑ i, b i ^ 2 - 9 * a ^ 2) * k5 + (9 * a ^ 2 - ∑ i, b i ^ 2) * k6
+  · linear_combination e3 - a ^ 3 * e0 - 9 * a ^ 3 * k2 +
+      (9 * a ^ 3 - 3 * a * ∑ i, b i ^ 2 - ∑ i, b i ^ 3) * k3 +
+      (36 * a ^ 3 - 6 * a * ∑ i, b i ^ 2 - ∑ i, b i ^ 3) * k4 +
+      (12 * a * ∑ i, b i ^ 2 + 3 * ∑ i, b i ^ 3 - 27 * a ^ 3) * k5 +
+      (15 * a * ∑ i, b i ^ 2 + 3 * ∑ i, b i ^ 3 - 54 * a ^ 3) * k6 +
+      (9 * a * ∑ i, b i ^ 2 + 2 * ∑ i, b i ^ 3 - 27 * a ^ 3) * k7
+
+/-- Four colours: singles against triples. -/
+private theorem mirror_four {r : ℕ} {c₀ : ℕ → ℤ} {a : ℤ} {b : Fin (r + 1) → ℤ} (h0 : 4 * a + ∑ i, b i = 0)
+    (h : ∀ m, netContent (stepSum c₀ 3) a b 1 m = netContent (stepSum c₀ 3) a b 3 (-m)) :
+    (stepSum c₀ (r + 3) 2 - stepSum c₀ (r + 3) 3) * (4 * a) = 0 ∧
+      (stepSum c₀ (r + 3) 2 - stepSum c₀ (r + 3) 3) * (∑ i, b i ^ 2 - 8 * a ^ 2) = 0 := by
+  obtain ⟨e0, e1, e2, -⟩ := mirror_powers h
+  have hs : ∑ i, b i = -(4 * a) := by linarith
+  rw [setTotal_const, setTotal_const, stepSum_stepSum, stepSum_stepSum, Finset.card_univ, Fintype.card_fin] at e0
+  rw [setTotal_id, setTotal_id, Finset.card_univ, Fintype.card_fin, hs] at e1
+  rw [setTotal_sq, setTotal_sq, Finset.card_univ, Fintype.card_fin, hs] at e2
+  push_cast at e1 e2
+  have k2 : stepSum c₀ (r + 1 + 3) 3 = stepSum c₀ (r + 3) 3 + stepSum c₀ (r + 3) 4 := stepSum_succ c₀ (r + 3) 3
+  have k3 : stepSum c₀ (r + 1 + 2) (1 + 1) = stepSum c₀ (r + 3) 2 := rfl
+  have k4 : stepSum c₀ (r + 1 + 2) (3 + 1) = stepSum c₀ (r + 3) 4 := rfl
+  have n3 : stepSum c₀ (r + 3) 3 = stepSum c₀ (r + 1 + 1) (1 + 1 + 1) + stepSum c₀ (r + 2) 4 :=
+    stepSum_succ c₀ (r + 2) 3
+  have n4 : stepSum c₀ (r + 3) 4 = stepSum c₀ (r + 2) 4 + stepSum c₀ (r + 1 + 1) (3 + 1 + 1) :=
+    stepSum_succ c₀ (r + 2) 4
+  constructor
+  · linear_combination a * e0 - e1 + 4 * a * k2 - 4 * a * k3 - 4 * a * k4
+  · linear_combination e2 - a ^ 2 * e0 + 8 * a ^ 2 * k2 + (8 * a ^ 2 - ∑ i, b i ^ 2) * k3 +
+      (∑ i, b i ^ 2 - 24 * a ^ 2) * k4 + (16 * a ^ 2 - ∑ i, b i ^ 2) * n3 + (∑ i, b i ^ 2 - 16 * a ^ 2) * n4
+
+/-- Five or more colours: the strong force alone sees the net number of families. -/
+private theorem mirror_five {n q : ℕ} {c : ℕ → ℤ} {a : ℤ} {b : Fin q → ℤ}
+    (h : ∀ j, 0 < j → j < 5 + n → ∀ m, netContent c a b j m = netContent c a b (5 + n - j) (-m)) :
+    netFamilies c (n + q) = 0 := by
+  have hF : stepSum (stepSum c q) n 2 = stepSum (stepSum c q) n 3 := by
+    refine stepSum_reflect _ n 2 3 fun x y hxy hx hy => ?_
+    have hy' : 5 + n - x = y := by omega
+    have h1 := (mirror_powers (h x (by omega) (by omega))).1
+    rw [setTotal_const, setTotal_const, Finset.card_univ, Fintype.card_fin, hy'] at h1
+    exact h1
+  rw [netFamilies, netSets_eq, netSets_eq, ← stepSum_stepSum c q n 2, ← stepSum_stepSum c q n 3, hF, sub_self]
+
+/-- If the second and third power sums are those of the single number `t`, one entry is `t` and the others vanish. -/
+private theorem one_charged {n : ℕ} {b : Fin n → ℤ} {t : ℤ} (h2 : ∑ i, b i ^ 2 = t ^ 2) (h3 : ∑ i, b i ^ 3 = t ^ 3)
+    (hb : ∃ i, b i ≠ 0) : ∃ j, b j = t ∧ ∀ i, i ≠ j → b i = 0 := by
+  obtain ⟨j, hj⟩ := hb
+  have hle : ∀ i, b i ^ 2 ≤ t ^ 2 := fun i =>
+    (Finset.single_le_sum (f := fun i => b i ^ 2) (fun i _ => sq_nonneg (b i)) (Finset.mem_univ i)).trans_eq h2
+  have h0 : ∀ i, 0 ≤ b i ^ 2 * (t ^ 2 - t * b i) := fun i => by
+    have h4 : 0 ≤ t ^ 2 - t * b i := by nlinarith [hle i, sq_nonneg (t - b i)]
+    exact mul_nonneg (sq_nonneg (b i)) h4
+  have hs : ∑ i, b i ^ 2 * (t ^ 2 - t * b i) = 0 := by
+    have h5 : ∑ i, b i ^ 2 * (t ^ 2 - t * b i) = t ^ 2 * ∑ i, b i ^ 2 - t * ∑ i, b i ^ 3 := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [h5, h2, h3]
+    ring
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => h0 i).mp hs j (Finset.mem_univ j)
+  have h6 : t ^ 2 - t * b j = 0 := (mul_eq_zero.mp hz).resolve_left (pow_ne_zero 2 hj)
+  have ht : t ≠ 0 := fun ht => by
+    have h7 := hle j
+    rw [ht, zero_pow two_ne_zero] at h7
+    exact pow_ne_zero 2 hj (le_antisymm h7 (sq_nonneg (b j)))
+  have h8 : t * (t - b j) = 0 := by linear_combination h6
+  have h9 : b j = t := (sub_eq_zero.mp ((mul_eq_zero.mp h8).resolve_left ht)).symm
+  refine ⟨j, h9, fun i hi => ?_⟩
+  have h10 : ∑ i ∈ Finset.univ.erase j, b i ^ 2 = 0 := by
+    have h11 : b j ^ 2 + ∑ i ∈ Finset.univ.erase j, b i ^ 2 = ∑ i, b i ^ 2 :=
+      Finset.add_sum_erase Finset.univ (fun i => b i ^ 2) (Finset.mem_univ j)
+    rw [h2, h9] at h11
+    linarith
+  have h12 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (b i)).mp h10 i
+    (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)
+  exact (pow_eq_zero_iff two_ne_zero).mp h12
+
+/-- What light and the strong force see when only one of the other places is charged. -/
+private theorem content_one {n : ℕ} {c : ℕ → ℤ} {a : ℤ} {b : Fin (n + 1) → ℤ} {j : Fin (n + 1)}
+    (hz : ∀ i, i ≠ j → b i = 0) (k : ℕ) (m : ℤ) :
+    netContent c a b k m = stepSum c n k * (if (k : ℤ) * a = m then 1 else 0) +
+      stepSum c n (k + 1) * (if (k : ℤ) * a + b j = m then 1 else 0) := by
+  have hP : netContent c a b k m =
+      setTotal c b (fun x => if x = m then 1 else 0) Finset.univ k ((k : ℤ) * a) := by
+    rw [netContent, setTotal, Finset.powerset_univ]
+    exact Finset.sum_congr rfl fun S _ => by rw [mul_ite, mul_one, mul_zero]
+  have hU : (Finset.univ : Finset (Fin (n + 1))) = insert j (Finset.univ.erase j) :=
+    (Finset.insert_erase (Finset.mem_univ j)).symm
+  have hcard : (Finset.univ.erase j).card = n := by
+    have h1 := Finset.card_erase_of_mem (Finset.mem_univ j)
+    rw [Finset.card_univ, Fintype.card_fin] at h1
+    omega
+  have hz' : ∀ i ∈ Finset.univ.erase j, b i = 0 := fun i hi => hz i (Finset.ne_of_mem_erase hi)
+  rw [hP, hU, setTotal_insert _ _ _ (Finset.notMem_erase j _), setTotal_neutral _ _ _ _ _ hz',
+    setTotal_neutral _ _ _ _ _ hz', hcard]
+
+/-- **For matter with a net number of families, light and heavy charged matter beside a strong force with `p ≥ 3`
+colours need `p = 3`.** Take any matter `c` on the sets of `p + q = 5 + r` places with `netFamilies c r ≠ 0`. The strong
+force acts on the first `p` places, light on all of them, with charges that add up to zero and are not all zero. Then
+everything coloured or charged can be heavy (`MirrorPairs`) exactly when the cubic anomaly cancels (`cubic_total`), the
+strong force has three colours, and light has the charge `a` on the three coloured places, `−3a` on one other place and
+`0` on the rest. This is the electric charge: with `a = −1/3`, in units of the elementary charge, the quarks have `±1/3`
+and `±2/3` and the charged leptons `±1`. With five or more colours the strong force alone sees the net families, so
+coloured matter is left without a partner; with four the charges have to vanish. That there is light, and that charged
+matter can be heavy, are facts about our world, put in as demands; that the charges of light add up to zero is put in
+too. The number of families stays open, and `p ≥ 3` is needed (`two_colours_too`). For pairs and single places, demands
+of this kind lead Gato-Rivera and Schellekens to three colours (arXiv:1401.1782, section 4.2.6), and Tosa and Okubo
+reach three colours from grand unification with other demands (Phys. Rev. D 23 (1981) 2486); no claim of novelty is
+made. -/
+theorem mirrorPairs_iff {p q r : ℕ} (hp : 3 ≤ p) (hr : p + q = 5 + r) {c : ℕ → ℤ}
+    (hN : netFamilies c r ≠ 0) {a : ℤ} {b : Fin q → ℤ} (h0 : (p : ℤ) * a + ∑ j, b j = 0)
+    (hne : a ≠ 0 ∨ ∃ j, b j ≠ 0) :
+    MirrorPairs c p a b ↔ netSets c (r + 2) 1 = netSets c (r + 2) 2 ∧ p = 3 ∧
+      ∃ j, b j = -(3 * a) ∧ ∀ i, i ≠ j → b i = 0 := by
+  constructor
+  · rintro ⟨h, -⟩
+    obtain rfl | rfl | h5 : p = 3 ∨ p = 4 ∨ 5 ≤ p := by omega
+    · obtain rfl : q = r + 2 := by omega
+      have h12 : ∀ m, netContent c a b 1 m = netContent c a b 2 (-m) := h 1 (by norm_num) (by norm_num)
+      refine ⟨?_, rfl, ?_⟩
+      · have e0 := (mirror_powers h12).1
+        rw [setTotal_const, setTotal_const, Finset.card_univ, Fintype.card_fin] at e0
+        rw [netSets_eq, netSets_eq]
+        exact e0
+      · obtain ⟨c₀, rfl⟩ := exists_stepSum_three c
+        have h0' : 3 * a + ∑ j, b j = 0 := by exact_mod_cast h0
+        obtain ⟨t2, t3⟩ := mirror_three h0' h12
+        rw [netFamilies_eq] at hN
+        have s2 := (mul_eq_zero.mp t2).resolve_left hN
+        have s3 := (mul_eq_zero.mp t3).resolve_left hN
+        have hb : ∃ i, b i ≠ 0 := by
+          by_contra hall
+          push Not at hall
+          have h1 : ∑ j, b j = 0 := Finset.sum_eq_zero fun j _ => hall j
+          have ha : a = 0 := by linarith
+          rcases hne with h2 | ⟨j, hj⟩
+          · exact h2 ha
+          · exact hj (hall j)
+        refine one_charged ?_ ?_ hb
+        · linear_combination s2
+        · linear_combination s3 - 3 * a * s2
+    · exfalso
+      obtain rfl : q = r + 1 := by omega
+      have h13 : ∀ m, netContent c a b 1 m = netContent c a b 3 (-m) := h 1 (by norm_num) (by norm_num)
+      obtain ⟨c₀, rfl⟩ := exists_stepSum_three c
+      have h0' : 4 * a + ∑ j, b j = 0 := by exact_mod_cast h0
+      obtain ⟨t1, t2⟩ := mirror_four h0' h13
+      rw [netFamilies_eq] at hN
+      have s1 := (mul_eq_zero.mp t1).resolve_left hN
+      have s2 := (mul_eq_zero.mp t2).resolve_left hN
+      have ha : a = 0 := by linarith
+      have s3 : ∑ i, b i ^ 2 = 0 := by linear_combination s2 + 8 * a * ha
+      have hb : ∀ i, b i = 0 := fun i => (pow_eq_zero_iff two_ne_zero).mp
+        ((Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (b i)).mp s3 i (Finset.mem_univ i))
+      rcases hne with h2 | ⟨j, hj⟩
+      · exact h2 ha
+      · exact hj (hb j)
+    · exfalso
+      obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le h5
+      obtain rfl : r = n + q := by omega
+      exact hN (mirror_five h)
+  · rintro ⟨hbal, rfl, j, hj, hz⟩
+    obtain rfl : q = r + 2 := by omega
+    rw [netSets_eq, netSets_eq] at hbal
+    have w1 : stepSum c (r + 2) 1 = stepSum c (r + 1) 1 + stepSum c (r + 1) 2 := stepSum_succ c (r + 1) 1
+    have w2 : stepSum c (r + 2) 2 = stepSum c (r + 1) 2 + stepSum c (r + 1) 3 := stepSum_succ c (r + 1) 2
+    have w3 : stepSum c (r + 1) 1 = stepSum c (r + 1) 3 := by linarith
+    have key : ∀ (k : ℕ) (m : ℤ), netContent c a b k m =
+        stepSum c (r + 1) k * (if (k : ℤ) * a = m then 1 else 0) +
+          stepSum c (r + 1) (k + 1) * (if (k : ℤ) * a + -(3 * a) = m then 1 else 0) := fun k m => by
+      rw [content_one hz k m, hj]
+    refine ⟨fun k hk0 hk3 m => ?_, fun m => ?_⟩
+    · obtain rfl | rfl : k = 1 ∨ k = 2 := by omega
+      · change netContent c a b 1 m = netContent c a b 2 (-m)
+        rw [key 1 m, key 2 (-m), show 1 + 1 = 2 from rfl, show 2 + 1 = 3 from rfl, ← w3]
+        push_cast
+        split_ifs <;> omega
+      · change netContent c a b 2 m = netContent c a b 1 (-m)
+        rw [key 2 m, key 1 (-m), show 1 + 1 = 2 from rfl, show 2 + 1 = 3 from rfl, ← w3]
+        push_cast
+        split_ifs <;> omega
+    · rw [key 0 m, key 3 m, key 0 (-m), key 3 (-m), show 0 + 1 = 1 from rfl, ← w3]
+      simp only [Nat.cast_zero, Nat.cast_ofNat, zero_mul, zero_add, add_neg_cancel]
+      split_ifs <;> omega
+
+/-- **For matter with a net number of families, light with heavy charged matter beside `p ≥ 3` colours exists only for
+`p = 3`.** There are charges of light, adding up to zero and not all zero, under which everything coloured or charged
+can be heavy exactly when the cubic anomaly cancels and `p = 3`. -/
+theorem light_with_heavy_matter_iff {p q r : ℕ} (hp : 3 ≤ p) (hr : p + q = 5 + r) {c : ℕ → ℤ}
+    (hN : netFamilies c r ≠ 0) :
+    (∃ (a : ℤ) (b : Fin q → ℤ), (a ≠ 0 ∨ ∃ j, b j ≠ 0) ∧ (p : ℤ) * a + ∑ j, b j = 0 ∧ MirrorPairs c p a b) ↔
+      netSets c (r + 2) 1 = netSets c (r + 2) 2 ∧ p = 3 := by
+  constructor
+  · rintro ⟨a, b, hne, h0, h⟩
+    obtain ⟨hbal, h3, -⟩ := (mirrorPairs_iff hp hr hN h0 hne).mp h
+    exact ⟨hbal, h3⟩
+  · rintro ⟨hbal, rfl⟩
+    obtain rfl : q = r + 2 := by omega
+    obtain ⟨b, hb⟩ : ∃ b : Fin (r + 2) → ℤ, ∀ j, b j = if j = 0 then -((3 : ℕ) : ℤ) else 0 :=
+      ⟨fun j => if j = 0 then -((3 : ℕ) : ℤ) else 0, fun _ => rfl⟩
+    have h0 : ((3 : ℕ) : ℤ) * 1 + ∑ j, b j = 0 := by
+      have h1 : ∑ j, b j = ∑ j : Fin (r + 2), if j = 0 then -((3 : ℕ) : ℤ) else 0 :=
+        Finset.sum_congr rfl fun j _ => hb j
+      rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ (0 : Fin (r + 2))), mul_one, add_neg_cancel]
+    have hb0 : b 0 = -(3 * 1) := by
+      rw [hb, ite_eq_left rfl]
+      norm_num
+    exact ⟨1, b, Or.inl one_ne_zero, h0, (mirrorPairs_iff hp hr hN h0 (Or.inl one_ne_zero)).mpr
+      ⟨hbal, rfl, 0, hb0, fun i hi => (hb i).trans (ite_eq_right hi)⟩⟩
+
+/-- **One Higgs field that leaves only light beside the strong force.** The second force acts on the `q` other places,
+and the Higgs field is a vector there, with its value on the place `h`. Light does not see it, `b h = 0`, and every
+other choice of charges that adds up to zero and does not see it either is a multiple of light. So beside the strong
+force light is the only force that the Higgs field leaves unbroken. -/
+def LightAlone {q : ℕ} (p : ℕ) (a : ℤ) (b : Fin q → ℤ) (h : Fin q) : Prop :=
+  b h = 0 ∧ ∀ (a' : ℤ) (b' : Fin q → ℤ), (p : ℤ) * a' + ∑ j, b' j = 0 → b' h = 0 →
+    ∀ j, a' * b j = a * b' j ∧ ∀ i, b' i * b j = b' j * b i
+
+/-- With two other places: light with the charge `−p` on the first of them, and a Higgs field on the second. -/
+private theorem lightAlone_two {p : ℕ} {b : Fin 2 → ℤ} (hb0 : b 0 = -(p : ℤ)) (hb1 : b 1 = 0) :
+    LightAlone p 1 b 1 := by
+  refine ⟨hb1, fun a' b' hs hh => ?_⟩
+  have h2 : b' 0 = -((p : ℤ) * a') := by
+    rw [Fin.sum_univ_two, hh] at hs
+    linarith
+  refine Fin.forall_fin_two.2 ⟨⟨?_, Fin.forall_fin_two.2 ⟨rfl, ?_⟩⟩, ?_, Fin.forall_fin_two.2 ⟨?_, rfl⟩⟩
+  · linear_combination a' * hb0 - h2
+  · linear_combination b 0 * hh - b' 0 * hb1
+  · linear_combination a' * hb1 - hh
+  · linear_combination b' 0 * hb1 - b 0 * hh
+
+/-- With three or more other places two test charges that do not see the Higgs field leave nothing for light. -/
+private theorem lightAlone_three {p q : ℕ} {a : ℤ} {b : Fin q → ℤ} {h : Fin q} (hL : LightAlone p a b h)
+    (hq : 2 < q) : a = 0 ∧ ∀ i, b i = 0 := by
+  obtain ⟨-, hL⟩ := hL
+  obtain ⟨j, hjh, -⟩ := Fin.exists_ne_and_ne_of_two_lt h h hq
+  obtain ⟨k, hkh, hkj⟩ := Fin.exists_ne_and_ne_of_two_lt h j hq
+  have ha : a = 0 := by
+    obtain ⟨b', hb'⟩ : ∃ b' : Fin q → ℤ, ∀ i, b' i = (if i = j then (1 : ℤ) else 0) - if i = k then (1 : ℤ) else 0 :=
+      ⟨fun i => (if i = j then (1 : ℤ) else 0) - if i = k then (1 : ℤ) else 0, fun _ => rfl⟩
+    have hs : (p : ℤ) * 0 + ∑ i, b' i = 0 := by
+      have h1 : ∑ i, b' i = ∑ i, ((if i = j then (1 : ℤ) else 0) - if i = k then (1 : ℤ) else 0) :=
+        Finset.sum_congr rfl fun i _ => hb' i
+      rw [h1, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ j),
+        ite_eq_left (Finset.mem_univ k), mul_zero, sub_self, add_zero]
+    have hh : b' h = 0 := by rw [hb', ite_eq_right hjh.symm, ite_eq_right hkh.symm, sub_zero]
+    have h5 := (hL 0 b' hs hh j).1
+    rw [hb', ite_eq_left rfl, ite_eq_right hkj.symm, sub_zero, mul_one, zero_mul] at h5
+    exact h5.symm
+  obtain ⟨b', hb'⟩ : ∃ b' : Fin q → ℤ, ∀ i, b' i = if i = j then -(p : ℤ) else 0 :=
+    ⟨fun i => if i = j then -(p : ℤ) else 0, fun _ => rfl⟩
+  have hs : (p : ℤ) * 1 + ∑ i, b' i = 0 := by
+    have h1 : ∑ i, b' i = ∑ i, if i = j then -(p : ℤ) else 0 := Finset.sum_congr rfl fun i _ => hb' i
+    rw [h1, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ j), mul_one, add_neg_cancel]
+  have hh : b' h = 0 := by rw [hb', ite_eq_right hjh.symm]
+  refine ⟨ha, fun i => ?_⟩
+  have h5 := (hL 1 b' hs hh i).1
+  rwa [one_mul, ha, zero_mul] at h5
+
+/-- **One Higgs field leaves only light beside the strong force exactly when two other places are left.** On two or more
+places in all, there are charges of light, adding up to zero and not all zero, and a Higgs field as in `LightAlone`
+exactly when `q = 2`, whatever the number `p` of places of the strong force and whatever the matter. The charges that
+add up to zero and do not see the Higgs field have `q − 1` free entries (textbook). -/
+theorem lightAlone_iff {p q : ℕ} (hpq : 1 < p + q) :
+    (∃ (a : ℤ) (b : Fin q → ℤ) (h : Fin q), (a ≠ 0 ∨ ∃ j, b j ≠ 0) ∧ (p : ℤ) * a + ∑ j, b j = 0 ∧
+      LightAlone p a b h) ↔ q = 2 := by
+  constructor
+  · rintro ⟨a, b, h, hne, h0, hL⟩
+    by_contra hq
+    obtain hq1 | hq3 : q ≤ 1 ∨ 2 < q := by omega
+    · have hsub : Subsingleton (Fin q) := Fin.subsingleton_iff_le_one.mpr hq1
+      have hz : ∀ i, b i = 0 := fun i => by rw [Subsingleton.elim i h, hL.1]
+      have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast (by omega : p ≠ 0)
+      have hb0 : ∑ i, b i = 0 := Finset.sum_eq_zero fun i _ => hz i
+      rw [hb0, add_zero] at h0
+      rcases hne with h1 | ⟨i, hi⟩
+      · exact h1 ((mul_eq_zero.mp h0).resolve_left hp0)
+      · exact hi (hz i)
+    · obtain ⟨ha, hz⟩ := lightAlone_three hL hq3
+      rcases hne with h1 | ⟨i, hi⟩
+      · exact h1 ha
+      · exact hi (hz i)
+  · rintro rfl
+    obtain ⟨b, hb0, hb1⟩ : ∃ b : Fin 2 → ℤ, b 0 = -(p : ℤ) ∧ b 1 = 0 := ⟨![-(p : ℤ), 0], rfl, rfl⟩
+    refine ⟨1, b, 1, Or.inl one_ne_zero, ?_, lightAlone_two hb0 hb1⟩
+    rw [Fin.sum_univ_two, hb0, hb1]
+    ring
+
+/-- **For matter with a net number of families, light with heavy charged matter and one Higgs field that leaves only
+light need the split `3 + 2`.** Two forces act on `p` and on `q` places, `p + q = 5 + r`, and the matter `c` on the sets
+of places has a net number of families. There are charges of light, adding up to zero and not all zero, under which
+everything coloured or charged can be heavy, together with one Higgs field that leaves only light beside the strong
+force, exactly when the cubic anomaly cancels, `p = 3` and `q = 2`: five places in all. The demand on the Higgs field
+alone gives `q = 2` (`lightAlone_iff`), so that three or more places are left for the strong force, and light with heavy
+matter then gives `p = 3` (`mirrorPairs_iff`). So the split that is put in by hand elsewhere in this file follows from
+demands about our world. The number of colours is not asked for, but at least five places are, because families are
+counted on five; with `q = 2` this leaves at least three colours, and what the demands exclude is more than three. The
+demands are inputs: matter in complete antisymmetric tensors of all places, with a net number of families, light whose
+charges add up to zero, heavy charged matter, and one Higgs field, a vector of the second force, that leaves no further
+force. This was found after the answer was known. For pairs and single places, with at least three colours put in,
+Gato-Rivera and Schellekens reach the same split from another demand on their one Higgs field, that it gives a mass to
+every charged lepton (arXiv:1401.1782, sections 4.2.4 to 4.2.6). -/
+theorem three_plus_two_iff {p q r : ℕ} (hr : p + q = 5 + r) {c : ℕ → ℤ} (hN : netFamilies c r ≠ 0) :
+    (∃ (a : ℤ) (b : Fin q → ℤ) (h : Fin q), (a ≠ 0 ∨ ∃ j, b j ≠ 0) ∧ (p : ℤ) * a + ∑ j, b j = 0 ∧
+        MirrorPairs c p a b ∧ LightAlone p a b h) ↔
+      netSets c (r + 2) 1 = netSets c (r + 2) 2 ∧ p = 3 ∧ q = 2 := by
+  constructor
+  · rintro ⟨a, b, h, hne, h0, hM, hL⟩
+    have hpq : 1 < p + q := by omega
+    have hq : q = 2 := (lightAlone_iff hpq).mp ⟨a, b, h, hne, h0, hL⟩
+    have hp : 3 ≤ p := by omega
+    obtain ⟨hbal, h3, -⟩ := (mirrorPairs_iff hp hr hN h0 hne).mp hM
+    exact ⟨hbal, h3, hq⟩
+  · rintro ⟨hbal, rfl, rfl⟩
+    obtain ⟨b, hb0, hb1⟩ : ∃ b : Fin 2 → ℤ, b 0 = -3 ∧ b 1 = 0 := ⟨![-3, 0], rfl, rfl⟩
+    have h0 : ((3 : ℕ) : ℤ) * 1 + ∑ j, b j = 0 := by
+      have h1 : ∑ j, b j = b 0 + b 1 := Fin.sum_univ_two b
+      push_cast
+      linarith
+    have hM : MirrorPairs c 3 1 b := (mirrorPairs_iff le_rfl hr hN h0 (Or.inl one_ne_zero)).mpr
+      ⟨hbal, rfl, 0, hb0.trans (by norm_num), Fin.forall_fin_two.2 ⟨fun h1 => absurd rfl h1, fun _ => hb1⟩⟩
+    exact ⟨1, b, 1, Or.inl one_ne_zero, h0, hM, lightAlone_two (hb0.trans (by norm_num)) hb1⟩
+
+/-- **Light with heavy charged matter alone does not exclude two colours.** For a strong force with two colours and
+matter without a cubic anomaly, the charges `a` on the two coloured places, `−2a` on one other place and `0` on the rest
+also leave nothing coloured or charged without a partner. So `mirrorPairs_iff` needs `p ≥ 3`. In `three_plus_two_iff`
+the demand on the Higgs field takes care of this. -/
+theorem two_colours_too {c : ℕ → ℤ} {r : ℕ} (hbal : netSets c (r + 2) 1 = netSets c (r + 2) 2) {a : ℤ}
+    {b : Fin (r + 3) → ℤ} {j : Fin (r + 3)} (hj : b j = -(2 * a)) (hz : ∀ i, i ≠ j → b i = 0) :
+    MirrorPairs c 2 a b := by
+  rw [netSets_eq, netSets_eq] at hbal
+  have key : ∀ (k : ℕ) (m : ℤ), netContent c a b k m =
+      stepSum c (r + 2) k * (if (k : ℤ) * a = m then 1 else 0) +
+        stepSum c (r + 2) (k + 1) * (if (k : ℤ) * a + -(2 * a) = m then 1 else 0) := fun k m => by
+    rw [content_one hz k m, hj]
+  refine ⟨fun k hk0 hk2 m => ?_, fun m => ?_⟩
+  · obtain rfl : k = 1 := by omega
+    change netContent c a b 1 m = netContent c a b 1 (-m)
+    rw [key 1 m, key 1 (-m), show 1 + 1 = 2 from rfl, ← hbal]
+    push_cast
+    split_ifs <;> omega
+  · rw [key 0 m, key 2 m, key 0 (-m), key 2 (-m), show 0 + 1 = 1 from rfl, ← hbal]
+    simp only [Nat.cast_zero, Nat.cast_ofNat, zero_mul, zero_add, add_neg_cancel]
+    split_ifs <;> omega
+
+end ThreeColours
+
+/-! ### Each kind of matter at most once -/
+
+section OnceEach
+
+private theorem once_step {c : ℕ → ℤ} (hc : ∀ k, c k = 0 ∨ c k = 1) (i j : ℕ) :
+    c i - c j ∈ Finset.Icc (-1 : ℤ) 1 := by
+  rw [Finset.mem_Icc]
+  rcases hc i with h | h <;> rcases hc j with h' | h' <;> rw [h, h'] <;> norm_num
+
+private theorem once_seven : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + 3 * b + 2 * d = 0 → |b + d| ≤ 1 := by
+  decide +kernel
+
+private theorem once_eight : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ d ∈ Finset.Icc (-1 : ℤ) 1, a + 4 * b + 5 * d = 0 → |b + 2 * d| ≤ 1 := by
+  decide +kernel
+
+private theorem once_nine : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ d ∈ Finset.Icc (-1 : ℤ) 1, ∀ f ∈ Finset.Icc (-1 : ℤ) 1,
+    a + 5 * b + 9 * d + 5 * f = 0 → |b + 3 * d + 2 * f| ≤ 1 := by
+  decide +kernel
+
+private theorem once_ten : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ d ∈ Finset.Icc (-1 : ℤ) 1, ∀ f ∈ Finset.Icc (-1 : ℤ) 1,
+    a + 6 * b + 14 * d + 14 * f = 0 → |b + 4 * d + 5 * f| ≤ 1 := by
+  decide +kernel
+
+private theorem once_eleven : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
+    ∀ d ∈ Finset.Icc (-1 : ℤ) 1, ∀ f ∈ Finset.Icc (-1 : ℤ) 1, ∀ g ∈ Finset.Icc (-1 : ℤ) 1,
+    a + 7 * b + 20 * d + 28 * f + 14 * g = 0 →
+      |b + 5 * d + 9 * f + 5 * g| ≤ 1 ∨ |b + 5 * d + 9 * f + 5 * g| = 3 := by
+  decide +kernel
+
+/-- **If each kind of matter may occur at most once and the cubic anomaly cancels, the first world with more than one
+family has eleven places and exactly three families.** Matter lives on sets of places and is all written as
+left-handed, and every size of set is used at most once (`c k` is `0` or `1`). Then, without a cubic anomaly, five to
+ten places carry at most one net family, and on eleven places a net number above one is three. The rule is Georgi's
+third law for unified theories of flavour (Nucl. Phys. B 156 (1979) 126; quoted in arXiv:2307.07921, section 3.1), and
+his world on eleven places is the example of `once_each_eleven`. Frampton notes, after Georgi, that the rule gives a
+unique model with two to eight families, and that it has three (Phys. Lett. B 89 (1980) 352). The rule is a matter of
+taste and not a law of nature, and "more than one family" is asked for. No claim of novelty is made. -/
+theorem once_each_gives_three {r : ℕ} (hr : r ≤ 6) {c : ℕ → ℤ} (hc : ∀ k, c k = 0 ∨ c k = 1)
+    (hbal : netSets c (r + 2) 1 = netSets c (r + 2) 2) (hN : 1 < |netFamilies c r|) :
+    r = 6 ∧ |netFamilies c r| = 3 := by
+  have he := once_step hc
+  have hb := (families_complete c r).mp hbal
+  rw [netFamilies, netSets_eq, netSets_eq, netSets_eq, netSets_eq] at hb
+  rw [netFamilies, netSets_eq, netSets_eq] at hN ⊢
+  have hr' : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 := by omega
+  rcases hr' with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · have h1 : stepSum c 0 2 - stepSum c 0 3 = c 2 - c 3 := rfl
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (abs_le.mpr (Finset.mem_Icc.mp (he 2 3))))
+  · have h1 : stepSum c 1 2 - stepSum c 1 3 = c 2 - c 4 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (abs_le.mpr (Finset.mem_Icc.mp (he 2 4))))
+  · have h1 : stepSum c 2 2 - stepSum c 2 3 = (c 2 - c 5) + (c 3 - c 4) := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    have h2 : (c 1 - c 6) + 3 * (c 2 - c 5) + 2 * (c 3 - c 4) = 0 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd] at hb
+      linear_combination (-1) * hb
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (once_seven _ (he 1 6) _ (he 2 5) _ (he 3 4) h2))
+  · have h1 : stepSum c 3 2 - stepSum c 3 3 = (c 2 - c 6) + 2 * (c 3 - c 5) := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    have h2 : (c 1 - c 7) + 4 * (c 2 - c 6) + 5 * (c 3 - c 5) = 0 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd] at hb
+      linear_combination (-1) * hb
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (once_eight _ (he 1 7) _ (he 2 6) _ (he 3 5) h2))
+  · have h1 : stepSum c 4 2 - stepSum c 4 3 = (c 2 - c 7) + 3 * (c 3 - c 6) + 2 * (c 4 - c 5) := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    have h2 : (c 1 - c 8) + 5 * (c 2 - c 7) + 9 * (c 3 - c 6) + 5 * (c 4 - c 5) = 0 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd] at hb
+      linear_combination (-1) * hb
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (once_nine _ (he 1 8) _ (he 2 7) _ (he 3 6) _ (he 4 5) h2))
+  · have h1 : stepSum c 5 2 - stepSum c 5 3 = (c 2 - c 8) + 4 * (c 3 - c 7) + 5 * (c 4 - c 6) := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    have h2 : (c 1 - c 9) + 6 * (c 2 - c 8) + 14 * (c 3 - c 7) + 14 * (c 4 - c 6) = 0 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd] at hb
+      linear_combination (-1) * hb
+    rw [h1] at hN
+    exact absurd hN (not_lt.mpr (once_ten _ (he 1 9) _ (he 2 8) _ (he 3 7) _ (he 4 6) h2))
+  · have h1 : stepSum c 6 2 - stepSum c 6 3 =
+        (c 2 - c 9) + 5 * (c 3 - c 8) + 9 * (c 4 - c 7) + 5 * (c 5 - c 6) := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd]
+      ring
+    have h2 : (c 1 - c 10) + 7 * (c 2 - c 9) + 20 * (c 3 - c 8) + 28 * (c 4 - c 7) + 14 * (c 5 - c 6) = 0 := by
+      simp only [stepSum_succ, stepSum_zero, Nat.reduceAdd] at hb
+      linear_combination (-1) * hb
+    rw [h1] at hN ⊢
+    refine ⟨rfl, ?_⟩
+    rcases once_eleven _ (he 1 10) _ (he 2 9) _ (he 3 8) _ (he 4 7) _ (he 5 6) h2 with h3 | h3
+    · exact absurd hN (not_lt.mpr h3)
+    · exact h3
+
+/-- **Georgi's world with three families.** On eleven places the sets of four, eight, nine and ten places, each used
+once (`330 + 165 + 55 + 11 = 561` states), cancel the cubic anomaly and carry three net families: the `10` of `SU(5)`
+occurs sixteen times and its mirror image thirteen times. -/
+theorem once_each_eleven : ∃ c : ℕ → ℤ, (∀ k, c k = 0 ∨ c k = 1) ∧
+    netSets c (6 + 2) 1 = netSets c (6 + 2) 2 ∧ netFamilies c 6 = 3 ∧ netSets c 6 2 = 16 ∧ netSets c 6 3 = 13 := by
+  refine ⟨fun k => if k = 4 ∨ k = 8 ∨ k = 9 ∨ k = 10 then 1 else 0, fun k => ?_, ?_, ?_, ?_, ?_⟩
+  · by_cases h : k = 4 ∨ k = 8 ∨ k = 9 ∨ k = 10
+    · exact Or.inr (ite_eq_left h)
+    · exact Or.inl (ite_eq_right h)
+  · rw [netSets_eq, netSets_eq]
+    decide +kernel
+  · rw [netFamilies, netSets_eq, netSets_eq]
+    decide +kernel
+  · rw [netSets_eq]
+    decide +kernel
+  · rw [netSets_eq]
+    decide +kernel
+
+end OnceEach
+
+/-! ### Two hidden directions: which split, and families in threes -/
+
+section HiddenDirections
+
+/-- **The fourth-power total of the charges.** The places are cut into a block of `p` places with the charges `x i` and
+a block of `q` places with the charges `y j`. In six dimensions a particle is right- or left-handed, and its
+antiparticle is alike. The whole numbers `u`, `m`, `w`, `d`, `l` count right-handed minus left-handed kinds of matter:
+pairs inside the first block, mixed pairs, pairs inside the second block, and opposite single places of the first and of
+the second block; for `3 + 2` these are `u^c`, `Q`, `e^c`, `d^c` and `L`. When the forces extend into two hidden
+directions, this total is the anomaly of the forces (textbook). -/
+def fourthTotal {p q : ℕ} (u m w d l : ℤ) (x : Fin p → ℤ) (y : Fin q → ℤ) : ℤ :=
+  u * (∑ i : Fin p, ∑ j : Fin p, if i < j then (x i + x j) ^ 4 else 0) + m * (∑ i, ∑ j, (x i + y j) ^ 4) +
+    w * (∑ i : Fin q, ∑ j : Fin q, if i < j then (y i + y j) ^ 4 else 0) + d * (∑ i, x i ^ 4) + l * ∑ j, y j ^ 4
+
+/-- **What string-like fields can cancel.** These are antisymmetric tensor fields, the kind that strings couple to.
+They can cancel an anomaly that is made of products of two quadratic totals (the mechanism of Green and Schwarz). For
+charges that add up to zero over all places the quadratic totals of the forces are `∑ x²`, `∑ y²` and `(∑ x)²`. The
+condition says that a multiple `k ≠ 0` of the fourth-power total is a combination of such products with whole-number
+factors. Both sides are polynomials, so whole-number charges are enough to test it. -/
+def FourthSplits (p q : ℕ) (u m w d l : ℤ) : Prop :=
+  ∃ k : ℤ, k ≠ 0 ∧ ∃ A B C D E F : ℤ, ∀ (x : Fin p → ℤ) (y : Fin q → ℤ), ∑ i, x i + ∑ j, y j = 0 →
+    k * fourthTotal u m w d l x y =
+      A * (∑ i, x i ^ 2) ^ 2 + B * (∑ i, x i ^ 2) * (∑ j, y j ^ 2) + C * (∑ j, y j ^ 2) ^ 2 +
+        (∑ i, x i) ^ 2 * (D * (∑ i, x i ^ 2) + E * ∑ j, y j ^ 2) + F * (∑ i, x i) ^ 4
+
+/-- **The printed conditions for two hidden directions.** String-like fields can cancel the anomaly (`FourthSplits`),
+and for a block of two or of three places the net number of doublets or of triplets is a multiple of six: in six
+dimensions `SU(2)` and `SU(3)` have gauge transformations that cannot be reached step by step, and they must not change
+the theory (arXiv:hep-ph/0102010, eq. (3); arXiv:hep-ph/0108094, eqs. (3.2a) and (3.2b)). A pair inside a block of three
+is an antitriplet and counts like a triplet. Two conditions with gravity are left out. Gravity asks for as many
+right-handed as left-handed particles, and partners that feel no force can always supply that. The mixed anomaly of
+gravity and the forces can be cancelled by the string-like fields too (arXiv:hep-ph/0108094, section III A); the first
+paper lets it cancel within a family, which asks for more: opposite handedness of `L` and `e^c`. -/
+def HiddenBalance (p q : ℕ) (u m w d l : ℤ) : Prop :=
+  FourthSplits p q u m w d l ∧ (p = 2 → (6 : ℤ) ∣ q * m + d) ∧ (q = 2 → (6 : ℤ) ∣ p * m + l) ∧
+    (p = 3 → (6 : ℤ) ∣ q * m + u + d) ∧ (q = 3 → (6 : ℤ) ∣ p * m + w + l)
+
+/-- A sum of five kinds of terms, taken apart. -/
+private theorem fourth_parts {p : ℕ} (x : Fin p → ℤ) (a b c d e : ℤ) :
+    ∑ i, (x i ^ 4 * a + 4 * x i ^ 3 * b + 6 * x i ^ 2 * c + 4 * x i * d + e) =
+      (∑ i, x i ^ 4) * a + 4 * (∑ i, x i ^ 3) * b + 6 * (∑ i, x i ^ 2) * c + 4 * (∑ i, x i) * d + p * e := by
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.sum_mul, ← Finset.sum_mul,
+    ← Finset.sum_mul, ← Finset.sum_mul, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+
+/-- The fourth powers of all sums of one charge from each list. -/
+private theorem mixed_fourth {p q : ℕ} (x : Fin p → ℤ) (y : Fin q → ℤ) :
+    ∑ i, ∑ j, (x i + y j) ^ 4 =
+      q * (∑ i, x i ^ 4) + 4 * (∑ i, x i ^ 3) * (∑ j, y j) + 6 * (∑ i, x i ^ 2) * (∑ j, y j ^ 2) +
+        4 * (∑ i, x i) * (∑ j, y j ^ 3) + p * ∑ j, y j ^ 4 := by
+  have h0 : ∑ _j : Fin q, (1 : ℤ) = q := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  have h1 : ∀ i, ∑ j, (x i + y j) ^ 4 = x i ^ 4 * ∑ _j : Fin q, (1 : ℤ) + 4 * x i ^ 3 * ∑ j, y j +
+      6 * x i ^ 2 * ∑ j, y j ^ 2 + 4 * x i * ∑ j, y j ^ 3 + ∑ j, y j ^ 4 := by
+    intro i
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [Finset.sum_congr rfl fun i _ => h1 i, fourth_parts x, h0]
+  ring
+
+/-- The fourth powers of all sums of two charges from one list. -/
+private theorem pair_fourth {n : ℕ} (x : Fin n → ℤ) :
+    ∑ i : Fin n, ∑ j : Fin n, (if i < j then (x i + x j) ^ 4 else 0) =
+      ((n : ℤ) - 8) * (∑ i, x i ^ 4) + 4 * (∑ i, x i) * (∑ i, x i ^ 3) + 3 * (∑ i, x i ^ 2) ^ 2 := by
+  have h1 : ∀ i j : Fin n, (x i + x j) ^ 4 = (if i < j then (x i + x j) ^ 4 else 0) +
+      (if j < i then (x j + x i) ^ 4 else 0) + if i = j then 16 * x i ^ 4 else 0 := by
+    intro i j
+    rcases lt_trichotomy i j with h | h | h
+    · rw [ite_eq_left h, ite_eq_right (lt_asymm h), ite_eq_right h.ne, add_zero, add_zero]
+    · rw [ite_eq_right h.not_lt, ite_eq_right h.not_gt, ite_eq_left h, h]
+      ring
+    · rw [ite_eq_right (lt_asymm h), ite_eq_left h, ite_eq_right h.ne']
+      ring
+  have h2 : ∑ i, ∑ j, (x i + x j) ^ 4 =
+      2 * (∑ i : Fin n, ∑ j : Fin n, if i < j then (x i + x j) ^ 4 else 0) + 16 * ∑ i, x i ^ 4 := by
+    have h3 : ∑ i : Fin n, ∑ j : Fin n, (if j < i then (x j + x i) ^ 4 else 0) =
+        ∑ i : Fin n, ∑ j : Fin n, if i < j then (x i + x j) ^ 4 else 0 := Finset.sum_comm
+    have h4 : ∑ i : Fin n, ∑ j : Fin n, (if i = j then 16 * x i ^ 4 else 0) = 16 * ∑ i, x i ^ 4 := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ i)]
+    have h5 : ∀ i : Fin n, ∑ j, (x i + x j) ^ 4 = ∑ j : Fin n, (if i < j then (x i + x j) ^ 4 else 0) +
+        ∑ j : Fin n, (if j < i then (x j + x i) ^ 4 else 0) +
+          ∑ j : Fin n, if i = j then 16 * x i ^ 4 else 0 := by
+      intro i
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => h1 i j
+    rw [Finset.sum_congr rfl fun i _ => h5 i, Finset.sum_add_distrib, Finset.sum_add_distrib, h3, h4]
+    ring
+  have h6 := mixed_fourth x x
+  have h7 : 2 * ∑ i : Fin n, ∑ j : Fin n, (if i < j then (x i + x j) ^ 4 else 0) =
+      2 * (((n : ℤ) - 8) * (∑ i, x i ^ 4) + 4 * (∑ i, x i) * (∑ i, x i ^ 3) + 3 * (∑ i, x i ^ 2) ^ 2) := by
+    linear_combination h6 - h2
+  exact mul_left_cancel₀ two_ne_zero h7
+
+/-- The fourth-power total in terms of the power sums of the two blocks. -/
+private theorem fourthTotal_eq {p q : ℕ} (u m w d l : ℤ) (x : Fin p → ℤ) (y : Fin q → ℤ) :
+    fourthTotal u m w d l x y =
+      (u * ((p : ℤ) - 8) + m * q + d) * (∑ i, x i ^ 4) + 4 * (u * (∑ i, x i) + m * ∑ j, y j) * (∑ i, x i ^ 3) +
+        3 * u * (∑ i, x i ^ 2) ^ 2 + 6 * m * (∑ i, x i ^ 2) * (∑ j, y j ^ 2) +
+        4 * (m * (∑ i, x i) + w * ∑ j, y j) * (∑ j, y j ^ 3) + 3 * w * (∑ j, y j ^ 2) ^ 2 +
+        (m * p + w * ((q : ℤ) - 8) + l) * ∑ j, y j ^ 4 := by
+  rw [fourthTotal, pair_fourth x, pair_fourth y, mixed_fourth x y]
+  ring
+
+/-- Two lists of charges of the first block with the square totals `2` and `4`, but the fourth-power totals `2` and `4`
+instead of `2` and `8`: no product of quadratic totals can follow this, so the number in front of the fourth-power total
+of the first block has to vanish. -/
+private theorem no_fourth {p q : ℕ} {u m w d l : ℤ} (h : FourthSplits p q u m w d l) (x x' : Fin p → ℤ)
+    (h1 : ∑ i, x i = 0) (h2 : ∑ i, x i ^ 2 = 2) (h4 : ∑ i, x i ^ 4 = 2) (k1 : ∑ i, x' i = 0)
+    (k2 : ∑ i, x' i ^ 2 = 4) (k4 : ∑ i, x' i ^ 4 = 4) : u * ((p : ℤ) - 8) + m * q + d = 0 := by
+  obtain ⟨k, hk, A, B, C, D, E, F, hT⟩ := h
+  obtain ⟨y, hy⟩ : ∃ y : Fin q → ℤ, ∀ j, y j = 0 := ⟨fun _ => 0, fun _ => rfl⟩
+  have y1 : ∑ j, y j = 0 := Finset.sum_eq_zero fun j _ => hy j
+  have y2 : ∑ j, y j ^ 2 = 0 := Finset.sum_eq_zero fun j _ => by rw [hy, zero_pow two_ne_zero]
+  have y3 : ∑ j, y j ^ 3 = 0 := Finset.sum_eq_zero fun j _ => by rw [hy, zero_pow three_ne_zero]
+  have y4 : ∑ j, y j ^ 4 = 0 := Finset.sum_eq_zero fun j _ => by rw [hy, zero_pow four_ne_zero]
+  have e1 := hT x y (by rw [h1, y1, add_zero])
+  have e2 := hT x' y (by rw [k1, y1, add_zero])
+  rw [fourthTotal_eq, h1, h2, h4, y1, y2, y3, y4] at e1
+  rw [fourthTotal_eq, k1, k2, k4, y1, y2, y3, y4] at e2
+  have h5 : 4 * (k * (u * ((p : ℤ) - 8) + m * q + d)) = 0 := by linear_combination 4 * e1 - e2
+  have h6 := (mul_eq_zero.mp h5).resolve_left (by norm_num)
+  exact (mul_eq_zero.mp h6).resolve_left hk
+
+/-- Two lists of charges for `3 + 2` with equal quadratic totals: they fix the relation between `u`, `m` and `d`. -/
+private theorem three_two_relation {u m w d l : ℤ} (h : FourthSplits 3 2 u m w d l) (x x' : Fin 3 → ℤ)
+    (y y' : Fin 2 → ℤ)
+    (hx : ∑ i, x i = 3 ∧ ∑ i, x i ^ 2 = 9 ∧ ∑ i, x i ^ 3 = 15 ∧ ∑ i, x i ^ 4 = 33)
+    (hy : ∑ j, y j = -3 ∧ ∑ j, y j ^ 2 = 9 ∧ ∑ j, y j ^ 3 = -27 ∧ ∑ j, y j ^ 4 = 81)
+    (hx' : ∑ i, x' i = -3 ∧ ∑ i, x' i ^ 2 = 9 ∧ ∑ i, x' i ^ 3 = -27 ∧ ∑ i, x' i ^ 4 = 81)
+    (hy' : ∑ j, y' j = 3 ∧ ∑ j, y' j ^ 2 = 9 ∧ ∑ j, y' j ^ 3 = 27 ∧ ∑ j, y' j ^ 4 = 81) : d = 2 * u + m := by
+  obtain ⟨k, hk, A, B, C, D, E, F, hT⟩ := h
+  obtain ⟨a1, a2, a3, a4⟩ := hx
+  obtain ⟨b1, b2, b3, b4⟩ := hy
+  obtain ⟨a1', a2', a3', a4'⟩ := hx'
+  obtain ⟨b1', b2', b3', b4'⟩ := hy'
+  have e1 := hT x y (by linarith)
+  have e2 := hT x' y' (by linarith)
+  rw [fourthTotal_eq, a1, a2, a3, a4, b1, b2, b3, b4] at e1
+  rw [fourthTotal_eq, a1', a2', a3', a4', b1', b2', b3', b4'] at e2
+  push_cast at e1 e2
+  have h5 : 48 * (k * (2 * u + m - d)) = 0 := by linear_combination e1 - e2
+  have h6 := (mul_eq_zero.mp h5).resolve_left (by norm_num)
+  have h7 := (mul_eq_zero.mp h6).resolve_left hk
+  linarith
+
+/-- Three numbers: the fourth power sum follows from the first three (Newton). -/
+private theorem newton_three (x : Fin 3 → ℤ) : 6 * ∑ i, x i ^ 4 =
+    (∑ i, x i) ^ 4 - 6 * (∑ i, x i) ^ 2 * (∑ i, x i ^ 2) + 3 * (∑ i, x i ^ 2) ^ 2 +
+      8 * (∑ i, x i) * ∑ i, x i ^ 3 := by
+  simp only [Fin.sum_univ_three]
+  ring
+
+/-- Two numbers: the third and the fourth power sum follow from the first two (Newton). -/
+private theorem newton_two (y : Fin 2 → ℤ) :
+    2 * ∑ j, y j ^ 3 = 3 * (∑ j, y j) * (∑ j, y j ^ 2) - (∑ j, y j) ^ 3 ∧
+      2 * ∑ j, y j ^ 4 = (∑ j, y j ^ 2) ^ 2 + 2 * (∑ j, y j) ^ 2 * (∑ j, y j ^ 2) - (∑ j, y j) ^ 4 := by
+  simp only [Fin.sum_univ_two]
+  constructor <;> ring
+
+/-- **For `3 + 2` the printed conditions are three relations between whole numbers.** The part of the anomaly that
+string-like fields cannot cancel is absent exactly when `d = 2 u + m`: with all quarks written as colour triplets, the
+right-handed and the left-handed ones then carry the same total hypercharge (arXiv:hep-ph/0108094, section III A). The
+net number of weak doublets, `3 m + l`, and the net number of colour triplets, `2 m + u + d`, are multiples of six. -/
+theorem hidden_three_two_iff {u m w d l : ℤ} :
+    HiddenBalance 3 2 u m w d l ↔ d = 2 * u + m ∧ (6 : ℤ) ∣ 3 * m + l ∧ (6 : ℤ) ∣ 2 * m + u + d := by
+  constructor
+  · rintro ⟨h, -, h2, h3, -⟩
+    refine ⟨three_two_relation h ![2, 2, -1] ![0, 0, -3] ![-3, 0] ![3, 0] (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel), ?_, ?_⟩
+    · exact_mod_cast h2 rfl
+    · exact_mod_cast h3 rfl
+  · rintro ⟨hd, h2, h3⟩
+    refine ⟨⟨6, by norm_num, 9 * u + 9 * m, 36 * m, 9 * m + 3 * l, 18 * u - 18 * m, 6 * l - 18 * m,
+      6 * m + 6 * w - 3 * u - 3 * l, fun x y hxy => ?_⟩, fun h => absurd h (by norm_num),
+      fun _ => by exact_mod_cast h2, fun _ => by exact_mod_cast h3, fun h => absurd h (by norm_num)⟩
+    have ht : ∑ j, y j = -∑ i, x i := by linarith
+    have n4 := newton_three x
+    obtain ⟨m3, m4⟩ := newton_two y
+    rw [ht] at m3 m4
+    rw [fourthTotal_eq, hd, ht]
+    push_cast
+    linear_combination (3 * m - 3 * u) * n4 + 12 * ((m - w) * ∑ i, x i) * m3 + 3 * (3 * m - 6 * w + l) * m4
+
+/-- **With two hidden directions, alike families on five places in two blocks need the split `3 + 2` and come in
+threes.** Take `N > 0` families that are exactly alike, each made of pairs and opposite single places, with one
+handedness (`1` or `−1`) for each of the five kinds of matter. For five places in two blocks of `p ≥ q`, the printed
+conditions can be met exactly for `3 + 2` and a multiple of three. For `5 + 0` and `4 + 1` the fourth-power total of the
+larger block is always left over. Dobrescu and Poppitz found the multiple of three and proposed it as the reason for
+three families (arXiv:hep-ph/0102010); Borghini, Gouverneur and Tytgat found that such `SU(5)` families do not pass,
+while three unlike ones do (arXiv:hep-ph/0108094, eqs. (3.6) and (3.7)). No claim of novelty is made. Much is put in:
+two hidden directions, which nobody has seen, forces and matter that extend into them, a cut into two blocks, no other
+matter that feels the forces, and families that are exactly alike (`hidden_two_unlike`). Six families pass as well, so
+this does not derive the number three. -/
+theorem hidden_directions_iff {p q N : ℕ} (h : p + q = 5) (hpq : q ≤ p) (hN : 0 < N) :
+    (∃ u m w d l : ℤ, (u = 1 ∨ u = -1) ∧ (m = 1 ∨ m = -1) ∧ (w = 1 ∨ w = -1) ∧ (d = 1 ∨ d = -1) ∧
+        (l = 1 ∨ l = -1) ∧ HiddenBalance p q (N * u) (N * m) (N * w) (N * d) (N * l)) ↔
+      p = 3 ∧ q = 2 ∧ 3 ∣ N := by
+  constructor
+  · rintro ⟨u, m, w, d, l, hu, hm, -, hd, hl, hb⟩
+    have hc : p = 5 ∧ q = 0 ∨ p = 4 ∧ q = 1 ∨ p = 3 ∧ q = 2 := by omega
+    rcases hc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exfalso
+      have e := no_fourth hb.1 ![1, -1, 0, 0, 0] ![1, 1, -1, -1, 0] (by decide +kernel) (by decide +kernel)
+        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      push_cast at e
+      rcases hu with rfl | rfl <;> rcases hd with rfl | rfl <;> omega
+    · exfalso
+      have e := no_fourth hb.1 ![1, -1, 0, 0] ![1, 1, -1, -1] (by decide +kernel) (by decide +kernel)
+        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      push_cast at e
+      rcases hu with rfl | rfl <;> rcases hm with rfl | rfl <;> rcases hd with rfl | rfl <;> omega
+    · refine ⟨rfl, rfl, ?_⟩
+      obtain ⟨-, h1, -⟩ := hidden_three_two_iff.mp hb
+      rcases hm with rfl | rfl <;> rcases hl with rfl | rfl <;> omega
+  · rintro ⟨rfl, rfl, k, rfl⟩
+    refine ⟨-1, 1, 1, -1, -1, Or.inr rfl, Or.inl rfl, Or.inl rfl, Or.inr rfl, Or.inr rfl,
+      hidden_three_two_iff.mpr ⟨?_, ⟨(k : ℤ), ?_⟩, ⟨0, ?_⟩⟩⟩ <;> push_cast <;> ring
+
+/-- **Unlike families need not come in threes.** Two families that agree in the handedness of every quark field and
+differ in that of every lepton field pass the printed conditions: `u = d = −2`, `m = 2`, and the leptons drop out. The
+example is in arXiv:hep-ph/0102010, page 5. -/
+theorem hidden_two_unlike : HiddenBalance 3 2 (-2) 2 0 (-2) 0 :=
+  hidden_three_two_iff.mpr ⟨by norm_num, by norm_num, by norm_num⟩
+
+end HiddenDirections
 
 /-! ### Twisted colour: copies in threes, and why nothing measurable needs them -/
 

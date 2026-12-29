@@ -456,6 +456,39 @@ The module proves:
   the multiplets `Q, u^c, d^c, L, e^c`, mirror images counted negatively, with `6Y = 1, −4, 2, −3, 6`. The colour
   anomaly `2n_Q − n_u − n_d`, the mixed ones `2n_Q − 4n_u + 2n_d` and `3n_Q − 3n_L` and the gravitational one
   `6n_Q − 12n_u + 6n_d − 6n_L + 6n_e` all vanish exactly when the five numbers are equal.
+- **Light, heavy matter and one Higgs field** (`SMAnchor.cubic_total`, `SMAnchor.families_complete`,
+  `SMAnchor.netFamilies_pairs`, `SMAnchor.mirrorPairs_iff`, `SMAnchor.light_with_heavy_matter_iff`,
+  `SMAnchor.lightAlone_iff`, `SMAnchor.three_plus_two_iff`, `SMAnchor.two_colours_too`): let `c` be a function from the
+  natural numbers to the integers, `C_r(e)` the sum of `c(e + |S|)` over the sets `S ⊆ {1, …, r}`
+  (`SMAnchor.netSets`) and `F = C_r(2) − C_r(3)` (`SMAnchor.netFamilies`). For integers `y_1, …, y_{n+3}` with the sum
+  `0`, the sum of `c(|S|) (∑_{i ∈ S} y_i)³` over the sets `S ⊆ {1, …, n + 3}` is `(C_n(1) − C_n(2)) ∑ y_i³`. The
+  equation (A), `C_{r+2}(1) = C_{r+2}(2)`, holds exactly when `C_r(4) − C_r(1) = F`; and if `c(k) = 0` for
+  `3 ≤ k ≤ r + 3`, then `F = c(2)`. Let now `p + q = 5 + r` and `F ≠ 0`, let the integers `a, b_1, …, b_q` be not all
+  `0`, with `p a + ∑ b_j = 0`, and let `M_j(m)` be the sum of `c(j + |S|)` over the sets `S ⊆ {1, …, q}` with
+  `j a + ∑_{i ∈ S} b_i = m` (`SMAnchor.netContent`). The *mirror condition* (`SMAnchor.MirrorPairs`) asks for all
+  integers `m` that `M_j(m) = M_{p−j}(−m)` when `0 < j < p`, and that `M_0(m) + M_p(m) = M_0(−m) + M_p(−m)`. For
+  `p ≥ 3` it holds exactly when (A) holds, `p = 3`, one `b_j` is `−3a` and the others are `0`; so for `p ≥ 3` some such
+  `a, b_1, …, b_q` satisfy it exactly when (A) holds and `p = 3`. The *Higgs condition* (`SMAnchor.LightAlone`) for an
+  index `h` asks that `b_h = 0` and that all integers `a', b'_1, …, b'_q` with `p a' + ∑ b'_j = 0` and `b'_h = 0` be
+  proportional to `a, b_1, …, b_q`. For `p + q ≥ 2`, some `h` and some `a, b_1, …, b_q`, not all `0`, with
+  `p a + ∑ b_j = 0` satisfy it exactly when `q = 2`. Both conditions together can be satisfied, for `p + q = 5 + r` and
+  `F ≠ 0`, exactly when (A) holds, `p = 3` and `q = 2`. For `p = 2` and `q = r + 3`, (A) gives the mirror condition when
+  one `b_j` is `−2a` and the others are `0`.
+- **Each kind of matter at most once** (`SMAnchor.once_each_gives_three`, `SMAnchor.once_each_eleven`): with `C_r`, `F`
+  and (A) as in the last item, if `r ≤ 6`, every `c(k)` is `0` or `1`, (A) holds and `|F| > 1`, then `r = 6` and
+  `|F| = 3`. For `r = 6` some `c` with the values `0` and `1` satisfies (A), with `C_6(2) = 16`, `C_6(3) = 13` and
+  `F = 3`; the proof takes `1` at `4, 8, 9, 10` and `0` elsewhere.
+- **Two hidden directions** (`SMAnchor.hidden_three_two_iff`, `SMAnchor.hidden_directions_iff`,
+  `SMAnchor.hidden_two_unlike`): for integers `u, m, w, d, l` and lists `x ∈ ℤ^p`, `y ∈ ℤ^q` let `T(x, y)` be
+  `u ∑_{i<j} (x_i + x_j)⁴ + m ∑_{i,j} (x_i + y_j)⁴ + w ∑_{i<j} (y_i + y_j)⁴ + d ∑ x_i⁴ + l ∑ y_j⁴`
+  (`SMAnchor.fourthTotal`), and let `X = ∑ x_i²`, `Y = ∑ y_j²`, `Z = ∑ x_i`. The *printed conditions*
+  (`SMAnchor.HiddenBalance`) ask that for some integer `k ≠ 0` the number `k T(x, y)` be one and the same integer
+  combination of `X²`, `X Y`, `Y²`, `Z² X`, `Z² Y` and `Z⁴` for all `x, y` with `∑ x_i + ∑ y_j = 0`
+  (`SMAnchor.FourthSplits`), and that `6 ∣ q m + d` if `p = 2`, `6 ∣ p m + l` if `q = 2`, `6 ∣ q m + u + d` if `p = 3`
+  and `6 ∣ p m + w + l` if `q = 3`. For `p = 3`, `q = 2` they hold exactly when `d = 2u + m`, `6 ∣ 3m + l` and
+  `6 ∣ 2m + u + d`. If `p + q = 5`, `q ≤ p` and `N ≥ 1`, the numbers `N u, N m, N w, N d, N l` satisfy them for some
+  choice of `u, m, w, d, l ∈ {1, −1}` exactly when `p = 3`, `q = 2` and `3 ∣ N`. For `p = 3`, `q = 2` the numbers
+  `−2, 2, 0, −2, 0` satisfy them as well.
 - **Copies under twisted colour** (`SMAnchor.twisted_dim_dvd`, `SMAnchor.twisted_copies_dvd`,
   `SMAnchor.twisted_descent_iff`, `SMAnchor.twisted_weights_fixed`): if a division algebra `D` over a field `E` acts on
   a vector space `M` over `E`, then `dim_E D` divides `dim_E M`; so `dim_E D = n²` and `dim_E M = n N` with `n ≥ 1` give
@@ -1679,6 +1712,40 @@ an arithmetic home and show where that home stops.
   that the pairs form: in the `4 + 1` world one massless bound state of charge `2 − 3 − 3 = −4` would balance the
   anomalies as well (`6·2³ + 4·(−3)³ + 4·(−1)³ = (−4)³` and `6·2 + 4·(−3) + 4·(−1) = −4`), and light would survive there
   too. So this is a description of what is special about `3 + 2`, not an anchor.
+- **`3 + 2` from light, heavy matter and one Higgs field, which are all inputs.** The last item compares the splits of
+  five directions. Now let there be five directions or more, and call them places. The strong force, `SU(p)`, acts on
+  `p` places and a second one, `SU(q)`, on the other `q`. Light would give every place a charge, the same one on all
+  `p`, and these charges add up to zero. For every size of set there is a whole number of kinds of matter, left minus
+  right, with one state for each set of that size, and the net number of families, counted on five of the places, is not
+  zero. Put in three facts about our world: there is light; everything coloured or charged can be heavy, that is, has a
+  partner of the opposite charges; and one Higgs field, a vector of the second force, leaves only light beside the
+  strong force. This is possible exactly when the cubic anomaly cancels, `p = 3` and `q = 2`
+  (`SMAnchor.three_plus_two_iff`). The Higgs field gives `q = 2`, whatever the matter (`SMAnchor.lightAlone_iff`). Light
+  with heavy matter then gives `p = 3`, and light is the electric charge: `a` on the three coloured places, `−3a` on one
+  other place and `0` on the rest (`SMAnchor.mirrorPairs_iff`). Without the Higgs field two colours pass as well
+  (`SMAnchor.two_colours_too`). The limits. The three facts are taken from observation, and that the Higgs field itself
+  gives the masses is not asked. The assumptions are: matter in complete antisymmetric tensors of all places, which does
+  not tell the two blocks apart; two forces on separate places; a Higgs field whose `q` parts carry the charges of the
+  `q` places; charges that add up to zero; and a net number of families that is not zero. The last one needs at least
+  five places, so that `q = 2` leaves at least three for the strong force: what the demands exclude is more than three
+  colours. The number of families stays open, and the statement was found after the answer was known. For pairs and
+  single places, with an independent number of each kind and at least three colours, Gato-Rivera and Schellekens (2014,
+  sections 4.2.4–4.2.6) reach the same split from demands of this kind, the last of them that their one Higgs field give
+  a mass to every charged lepton. Tosa and Okubo (1981, abstract) reach three colours from grand unification with other
+  demands. So this too describes our world and is not an anchor.
+- **Two known rules that count families, and what they put in.** Georgi (1979) asks that every kind of matter occur at
+  most once. On sets of places, and without a cubic anomaly, this allows at most one net family for five to ten places,
+  and three when eleven places carry more than one (`SMAnchor.once_each_gives_three`), as in his model
+  (`SMAnchor.once_each_eleven`); Frampton (1980, preprint p. 6) notes, after Georgi, that the rule gives a unique model
+  with two to eight families, and that it has three. The rule is a matter of taste, and "more than one family" is asked
+  for. Dobrescu and Poppitz (2001) let the forces and the matter extend into two hidden directions, where the anomalies
+  are of fourth order. For five places in two blocks and families that are exactly alike, the printed conditions can be
+  met exactly for `3 + 2` and a multiple of three families (`SMAnchor.hidden_directions_iff`). But nobody has seen
+  hidden directions, and six families pass as well; the authors set six aside because the forces would then soon become
+  too strong (p. 4). Families that are not alike need neither the multiple of three nor the split: two that differ in
+  the handedness of their leptons pass for `3 + 2` (`SMAnchor.hidden_two_unlike`; p. 5 of their paper), and three pass
+  for the whole of `SU(5)` (Borghini, Gouverneur and Tytgat 2002, eqs. (3.6) and (3.7)). Both rules are put in by hand,
+  so neither is an anchor.
 - **A family is a shortest list of fractions, which is not a reason for it.** In a representation of `G_SM` the number
   of states with hypercharge `p/q` in lowest terms is a multiple of `q` (textbook: by the lock, an even `q` needs a weak
   representation of even dimension, and a `q` divisible by `3` a colour representation whose dimension is divisible by
@@ -1784,6 +1851,17 @@ itself. What is proved is relative, as listed.
   breaking*, Phys. Rev. D 79 (2009), 096002, arXiv 0901.3958, pp. 4 and 15; C. A. de S. Pires, *Remark on the vectorlike
   nature of the electromagnetism and the electric charge quantization*, Phys. Rev. D 60 (1999), 075013, arXiv
   hep-ph/9902406, §I.
+- Light, heavy matter and one Higgs field: B. Gato-Rivera and A. N. Schellekens, *GUTs without guts*, Nucl. Phys. B 883
+  (2014), 529, arXiv 1401.1782, sections 4.2.4–4.2.6; Y. Tosa and S. Okubo, *How unique are SU(5) and SO(10) grand
+  unified theories?*, Phys. Rev. D 23 (1981), 2486 (abstract).
+- Each kind of matter at most once: H. Georgi, *Towards a grand unified theory of flavor*, Nucl. Phys. B 156 (1979),
+  126, as quoted by N. Chen, Y. Mao and Z. Teng, *The global `B − L` symmetry in the flavor-unified `SU(N)` theories*,
+  JHEP 04 (2024), 046, arXiv 2307.07921, section 3.1; P. H. Frampton, *Unification of flavor*, Phys. Lett. B 89 (1980),
+  352 (preprint, p. 6).
+- Two hidden directions: B. A. Dobrescu and E. Poppitz, *Number of fermion generations derived from anomaly
+  cancellation*, Phys. Rev. Lett. 87 (2001), 031801, arXiv hep-ph/0102010, eqs. (1)–(4) and pp. 2, 4 and 5;
+  N. Borghini, Y. Gouverneur and M. H. G. Tytgat, *Anomalies and fermion content of grand unified theories in extra
+  dimensions*, Phys. Rev. D 65 (2002), 025017, arXiv hep-ph/0108094, section III A with eqs. (3.6) and (3.7).
 - Twists that put matter into multiples: C. S. Lim, *Quaternionic mass matrices and CP symmetry*, Mod. Phys. Lett. A 12
   (1997), 2829–2836, arXiv hep-ph/9704294, p. 2; X.-G. Liu, H. P. Nilles, S. Ramos-Sánchez and W. Ruiz-Luna, *Matter and
   flavor from asymmetric Narain orbifolds*, arXiv 2612.23118 (2026), pp. 17 and 28.
@@ -2071,6 +2149,21 @@ No paper here uses these results; they are formalised for their own sake.
   powers, the notion of equivalent representations and the fact that a representation of a compact group is determined
   by its trace are not used in Lean. That a strong force makes pairs, and that a circle which allows neutral pairs keeps
   its carrier massless, is physics and is not formalised.
+- **Matter on sets of places as whole numbers.** In `SMAnchor.mirrorPairs_iff`, `SMAnchor.three_plus_two_iff` and
+  `SMAnchor.once_each_gives_three` the matter is a function from the sizes of sets to the integers. That the sets of `k`
+  places are the states of the `k`-th antisymmetric tensor, that `SMAnchor.netContent` counts the multiplets of the
+  strong force with a given charge, that a mass which respects the strong force and light needs a partner in the dual
+  representation with the opposite charge, and that the sum in `SMAnchor.cubic_total` is the cubic anomaly are textbook
+  facts and not formalised. `SMAnchor.LightAlone` speaks of lists of charges; the Higgs field and the group that it
+  leaves unbroken do not occur.
+- **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
+  for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
+  opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
+  can cancel them, is not formalised. Two conditions with gravity are left out: as many right-handed as left-handed
+  particles, which partners without any force can always supply, and the mixed anomaly of gravity and the forces. The
+  second can be cancelled by the same antisymmetric tensor fields (Borghini, Gouverneur and Tytgat 2002, section III A);
+  Dobrescu and Poppitz (2001, p. 2) let it cancel within a family instead, which gives `L` and `e^c` opposite
+  handedness. The theorems compare the cuts of five places into at most two blocks.
 - **Twisted colour as algebra.** `SMAnchor.twisted_copies_dvd` is a statement about a division algebra that acts on a
   vector space, and `SMAnchor.twisted_descent_iff` one about a matrix equation. That `SU(3)` has the forms described,
   that they cannot be told apart from it over the real numbers, that `N` copies of a space of `k` quarks have components
@@ -2355,6 +2448,23 @@ No paper here uses these results; they are formalised for their own sake.
   this vanishes. If none is, take for `s` a root of unity of large order `M` and for `A` the diagonal matrix with the
   entry `s^{k − pk}` once and `s^k` otherwise, `k = |a| + 1`: every eigenvalue of `g(s, A)` is then a power of `s` whose
   exponent is not `0` and is smaller than `M` in absolute value, so none is `1`.
+- **Matter on sets of places.** Every list `c` is a threefold sum of neighbours, `c(k) = ∑_i (3 choose i) c₀(k + i)`,
+  and a sum over the sets of a finite set of places is built up one place at a time. So for `n ≤ 3` the sums of
+  `c(j + |S|) (j a + ∑_{i ∈ S} b_i)ⁿ` are combinations of the power sums of the `b_i`, with repeated sums of neighbours
+  of `c₀` in front, and the mirror condition compares them. For `p = 3` it gives `F (∑ b_i² − 9a²) = 0` and
+  `F (∑ b_i³ + 3a ∑ b_i²) = 0`. So for `F ≠ 0` the `b_i` have the second and third power sums of the single number
+  `t = −3a`, and `∑ b_i² (t² − t b_i) = 0` has no negative term, which leaves one entry `t`. For `p = 4` it gives
+  `4a F = 0` and `F (∑ b_i² − 8a²) = 0`, and for `p ≥ 5` the numbers of sets alone give `F = 0`. Conversely, for `p = 3`
+  and one entry `−3a` both sides are sums of at most four terms, compared case by case. For the Higgs condition and
+  `q ≥ 3` take two places `j, k` other than `h`: the lists `(0; e_j − e_k)` and `(1; −p e_j)` leave only `a = 0`,
+  `b = 0`.
+- **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
+  are `−1`, `0` or `1`. For `r ≤ 1` the number `F` is one such difference, and for `r = 2, …, 6` the kernel goes through
+  at most `3⁵` cases.
+- **Two hidden directions.** In the power sums of `x` and `y` the factor of `∑ x_i⁴` in `T` is `(p − 8) u + q m + d`.
+  For `p = 4` and `p = 5` two lists with the sum `0`, the square sums `2` and `4` and the fourth-power sums `2` and `4`
+  show that it has to vanish, which no choice of signs allows. For `3 + 2` two pairs of lists with the same `X` and `Y`
+  and the opposite `Z` give `d = 2u + m`, and Newton's identities for three and for two numbers give the converse.
 - **Copies under twisted colour.** Dimensions multiply along `E ⊆ D` (Mathlib's `Module.finrank_mul_finrank`). For the
   equation let `d = det S`: then `d σ(d) σ²(d) = a^{kN}`. If `kN = 3j + 1`, the number `b = d/a^j` has
   `b σ(b) σ²(b) = a`, and if `kN = 3j + 2`, `b = a^{j+1}/d` has. Conversely, for `k = 3j` the scalar `a^j` is a
@@ -2687,7 +2797,10 @@ argument behind the cancellation of global anomalies of spinor families; the bor
 the permutations of three things or to a commutative group; the net numbers that balance the short charges of `SU(n)`
 for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, the rule for the fields that survive on it,
 the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
-mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; any motion of
+mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; the
+representation theory and the mass terms behind `SMAnchor.MirrorPairs`, three or more forces or blocks of places
+there, more than eleven places in `SMAnchor.once_each_gives_three`, and the anomalies of six dimensions behind
+`SMAnchor.HiddenBalance`, with their two conditions on gravity; any motion of
 a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff` and those around it) do not
 touch, and that the cell is the covolume of the lattice that the steps generate; grids with more than four steps, the
 corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in coordinates, the root lattice
