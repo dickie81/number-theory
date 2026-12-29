@@ -3418,6 +3418,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.fraction_packets_attained
 #print axioms SMAnchor.fraction_packets_bound_needed
 #print axioms SMAnchor.cutCharges_two_blocks
+#print axioms SMAnchor.smallest_pieces
+#print axioms SMAnchor.low_pieces
+#print axioms SMAnchor.pieces_charge
+#print axioms SMAnchor.pieces_charge_balanced
+#print axioms SMAnchor.upward_arrows_never_balance
 #print axioms SMAnchor.yukawa_charges
 #print axioms SMAnchor.family_anomalies
 #print axioms SMAnchor.family_anomaly_free_iff
@@ -3452,6 +3457,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.fibre_twin
 #print axioms SMAnchor.fibre_three_families
 #print axioms SMAnchor.fibre_d3_families
+#print axioms SMAnchor.fibre_forced_families
 #print axioms SMAnchor.data_zero_set
 #print axioms SMAnchor.described_countable
 #print axioms SMAnchor.described_null

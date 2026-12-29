@@ -374,6 +374,22 @@ The module proves:
   (`SMAnchor.fraction_packets`). They are the numbers `hᵢ + hⱼ` (`i < j`) and `−hᵢ` for
   `h = (−1/3, −1/3, −1/3, 1/2, 1/2)` and for `h = (1/4, 1/4, 1/4, 1/4, −1)` (`SMAnchor.cutCharges_two_blocks`). With
   charges up to `3/2` eleven states are enough (`SMAnchor.fraction_packets_bound_needed`).
+- **Fifteen states from pieces with a slope** (`SMAnchor.smallest_pieces`, `SMAnchor.low_pieces`,
+  `SMAnchor.pieces_charge`, `SMAnchor.pieces_charge_balanced`, `SMAnchor.upward_arrows_never_balance`): let finitely
+  many pieces have ranks `nⱼ ≥ 1` and degrees `0 ≤ dⱼ ≤ nⱼ`, whole numbers, with pairwise different slopes `dⱼ/nⱼ`. An
+  *arrow* from piece `j` to piece `k` stands for `nⱼ nₖ` states of charge `dₖ/nₖ − dⱼ/nⱼ`, and `m(j, k) = −m(k, j)` is
+  the number of its left-handed minus right-handed copies. Suppose that the cubic anomaly of `SU(nⱼ)` vanishes at every
+  piece with `nⱼ ≥ 3`, the mixed anomaly of `SU(nⱼ)` and the charge at every piece with `nⱼ ≥ 2`, and the sum of all
+  charges, and that some piece with `nⱼ ≥ 3` has matter. Then `∑ nⱼ ≥ 7`. For `∑ nⱼ = 7` the pieces are
+  `(n, d) = (1, 0)`, `(1, 1)`, `(2, 1)` and either `(3, 1)` or `(3, 2)`, and the matter is `|u|` copies of one Standard
+  Model family or of its mirror image, with a whole number `u ≠ 0` that nothing fixes; the doublet may be the arrow from
+  `(1, 0)` to `(2, 1)` or the one from `(2, 1)` to `(1, 1)`, and only the sum of the two numbers is fixed. Pieces of
+  ranks one and two alone carry no balanced one-handed matter (`SMAnchor.low_pieces`). On the four pieces with `(3, 1)`,
+  give each piece a rational charge and each arrow the difference of the charges at its ends. For one family the mixed
+  anomalies with `SU(3)` and `SU(2)` vanish exactly when the charges are, up to a shift and a factor, the slopes
+  (`SMAnchor.pieces_charge`), and for the slopes the sums of the charges and of their cubes vanish
+  (`SMAnchor.pieces_charge_balanced`). If every arrow that has copies leads to a larger slope and no number of copies is
+  negative, the sum of the charges vanishes only without copies (`SMAnchor.upward_arrows_never_balance`).
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry that acts alike on `N` families and respects the four Yukawa couplings
   `Q u^c H`, `Q d^c H̄`, `L e^c H̄` and `L ν^c H`, `H` the Higgs field with charge `h`, gives `Q, u^c, d^c, L, e^c, ν^c`
@@ -990,7 +1006,8 @@ The module proves:
   `n_{D3} = 12 + 5K/8 − 45/(2K)` with `K = K̄³` the triple self-intersection number, is a natural number for exactly six
   positive values of `K`: `2, 6, 10, 18, 30, 90`. For `N` families, `12 + 5K/8 − 5N²/(2K)` equals `12` at `N = K/2` for
   every `K ≠ 0`; it is a natural number for `K = 4` only at `N = 2`, for `K = 2` exactly at `N = 1, 3`, and for `K = 10`
-  exactly at `N = 1, 3, 5, 7`.
+  exactly at `N = 1, 3, 5, 7`. `N = 3` is the only positive value exactly for `K = 6`; for `K = 8` the only positive
+  value is `N = 4`, and for `K = 12` it is `N = 6` (`SMAnchor.fibre_forced_families`).
 - **What the group and its family leave open** (`SMAnchor.families_every_number`, `SMAnchor.strengths_every_three`,
   `SMAnchor.weakPair_mulVec`, `SMAnchor.massTerm_act`, `SMAnchor.massTerm_any`, `SMAnchor.group_leaves_open`): for every
   number `N ≥ 1` of families, every three positive numbers `k₁, k₂, k₃` and every four `N × N` tables of complex numbers
@@ -1207,20 +1224,24 @@ an arithmetic home and show where that home stops.
   group: the divergences and anomalies of `N = 4` conformal supergravity (`N` here counts supersymmetries, not families)
   cancel when it is coupled to `N = 4` super Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin,
   2017).
-- **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
-  gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
-  Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
-  picks `F₁₁` out of the sixteen; the Higgsing network cannot, since a symmetry of it exchanges `F₁₁` and `F₁₂`
-  (`SMAnchor.fibre_twin`), and the number of families is set by the flux. That the network has exactly four
-  symmetries, with `F₁₁` and `F₁₂` the only images of `F₁₁`, is a computer check, not in Lean. Over a base, if the two
-  divisor classes that choose the fibration are both the anticanonical class `K̄` of the base (`S₇ = S₉ = K̄`), the D3
-  count of the three-family models allows exactly six positive values of `K̄³`, those that Cvetič, Halverson, Lin, Liu
-  and Tian (2019) list (`SMAnchor.fibre_three_families`). Generalised to `N` families (our step, giving necessary
-  conditions only), it does not fix `N`: `N = K̄³/2` is allowed on every base. The source puts three families in (its
-  eq. (8)) and asks which bases allow them; by its estimate toric bases with `K̄³ = 6` dominate the count, and these
-  admit only `N = 3` (a check, not in Lean). The smallest `K̄³` among the toric bases examined in this project, 4,
-  admits only `N = 2`, and the sextic double solid, `K̄³ = 2`, admits `N = 1` and `N = 3`
-  (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every other consistency condition is not checked.
+- **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁` gives
+  exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers, Mayorga Peña,
+  Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction picks `F₁₁` out of
+  the sixteen; the Higgsing network cannot, since a symmetry of it exchanges `F₁₁` and `F₁₂` (`SMAnchor.fibre_twin`),
+  and the number of families is set by the flux. That the network has exactly four symmetries, with `F₁₁` and `F₁₂` the
+  only images of `F₁₁`, is a computer check, not in Lean. Over a base, if the two divisor classes that choose the
+  fibration are both the anticanonical class `K̄` of the base (`S₇ = S₉ = K̄`), the D3 count of the three-family models
+  allows exactly six positive values of `K̄³`, those that Cvetič, Halverson, Lin, Liu and Tian (2019) list
+  (`SMAnchor.fibre_three_families`). Generalised to `N` families (our step, giving necessary conditions only), it does
+  not fix `N`: `N = K̄³/2` is allowed on every base. The source puts three families in (its eq. (8)) and asks which
+  bases allow them; by its estimate toric bases with `K̄³ = 6` dominate the count, and these are the ones that admit
+  only `N = 3` (`SMAnchor.fibre_forced_families`). This is a condition on that one flux: with further flux switched on
+  it need not hold (Jefferson, Taylor and Turner 2022, p. 57). Nor do the common bases suit the strengths of the forces:
+  where the theory is under control, realistic strengths occur, by the estimate of Cvetič, Halverson, Lin and Long
+  (2020), only on bases with `h^{1,1} ≤ 5` (at most five independent divisor classes), a share of about `10⁻¹¹`. The
+  smallest `K̄³` among the toric bases examined in this project, 4, admits only `N = 2`, and the sextic double solid,
+  `K̄³ = 2`, admits `N = 1` and `N = 3` (`SMAnchor.fibre_d3_families`). Whether these flux choices pass every other
+  consistency condition is not checked.
 - **Self-dual phases: a description, not a selection.** Córdova, Hsin and Zhang show that a theory in 3 + 1 dimensions
   with a `ℤ_N` one-form symmetry and a non-invertible duality `S` can have a symmetric gapped phase only when
   `N = a² + b²`, and with a triality `ST` only when `N = a² + ab + b²`; for other `N` the duality or triality defects
@@ -1753,6 +1774,21 @@ an arithmetic home and show where that home stops.
   lists, other than the empty one, for which the charges and their cubes sum to zero (`SMAnchor.fraction_packets`). That
   the list be shortest and that no charge exceed `1` are assumptions, the second list is not excluded, and the statement
   was found with the family in view.
+- **The smallest pieces with a slope that carry balanced matter with colour also give copies of one family, and no prime
+  takes part in it.** Such pieces occur at every prime `p`. Over an algebraically closed field of characteristic `p` a
+  `p`-divisible group is, up to isogeny, a sum of pieces, one kind for each fraction from `0` to `1` in lowest terms
+  (Dieudonné and Manin); over the integers of a complete algebraically closed extension of `ℚ_p` the `p`-divisible
+  groups correspond to the shtukas with one leg of a certain kind (Fargues; see Scholze and Weinstein 2020, Lecture 12);
+  and the maps from one piece to another of larger slope form an object of the same kind whose slope is the difference
+  of the two slopes (Chai and Oort; Caraiani and Scholze 2015, p. 49). But the list of pieces is the same for every
+  prime, and the proof (`SMAnchor.smallest_pieces`) uses pairs of whole numbers only. Between two different slopes these
+  maps run one way, and arrows of one hand that all run towards larger slopes never balance
+  (`SMAnchor.upward_arrows_never_balance`), so the geometry does not supply the handedness. Put in are that matter
+  consists of arrows only, that some of it has colour, that the ranks add up to as little as possible, that no two
+  pieces share a slope, that each piece of rank two or more has a force of its own, and that an arrow may have either
+  hand; the balances then fix the hands, up to exchanging all of them. The number of copies stays free, and the
+  statement was found with the family in view. It describes one family, and it fixes no number of families, no strength
+  and no mass.
 - **Being singled out is not an anchor.** Call an arithmetic condition an *anchor* of the Standard Model if it singles
   the Standard Model out, is canonical, and takes no input from the Standard Model. Any finite data, such as the
   Standard Model's charges or its parameters measured to finite precision, are exactly the rational solutions of some
@@ -1854,6 +1890,10 @@ itself. What is proved is relative, as listed.
 - Light, heavy matter and one Higgs field: B. Gato-Rivera and A. N. Schellekens, *GUTs without guts*, Nucl. Phys. B 883
   (2014), 529, arXiv 1401.1782, sections 4.2.4–4.2.6; Y. Tosa and S. Okubo, *How unique are SU(5) and SO(10) grand
   unified theories?*, Phys. Rev. D 23 (1981), 2486 (abstract).
+- Pieces with a slope: P. Scholze and J. Weinstein, *Berkeley Lectures on p-adic Geometry*, Annals of Mathematics
+  Studies 207 (2020), Lecture 12 (pp. 98 and 100) and Remark 13.4.2; A. Caraiani and P. Scholze, *On the generic part of
+  the cohomology of compact unitary Shimura varieties*, arXiv 1511.02418 (2015), section 4.1, which credits the maps
+  between pieces to C.-L. Chai and F. Oort, and the proof of Proposition 4.2.11 (p. 49).
 - Each kind of matter at most once: H. Georgi, *Towards a grand unified theory of flavor*, Nucl. Phys. B 156 (1979),
   126, as quoted by N. Chen, Y. Mao and Z. Teng, *The global `B − L` symmetry in the flavor-unified `SU(N)` theories*,
   JHEP 04 (2024), 046, arXiv 2307.07921, section 3.1; P. H. Frampton, *Unification of flavor*, Phys. Lett. B 89 (1980),
@@ -1884,7 +1924,10 @@ itself. What is proved is relative, as listed.
   all toric hypersurface fibrations and its Higgs branches*, arXiv 1408.4808 (2014), section 3.5.1 and appendix D
   (tables 36–38); M. Cvetič and L. Lin, *The global gauge group structure of F-theory compactification with U(1)s*,
   arXiv 1706.08521 (2017); M. Cvetič, J. Halverson, L. Lin, M. Liu and J. Tian, *A quadrillion Standard Models from
-  F-theory*, arXiv 1903.00009 (2019), eqs. (9), (10) and (A8).
+  F-theory*, arXiv 1903.00009 (2019), eqs. (9), (10) and (A8); on the strengths of the forces, M. Cvetič, J. Halverson,
+  L. Lin and C. Long, *Constraints on Standard Model constructions in F-theory*, arXiv 2004.00630 (2020), section IV; on
+  the flux, P. Jefferson, W. Taylor and A. P. Turner, *Chiral spectrum of the universal tuned (SU(3) × SU(2) × U(1))/Z₆
+  4D F-theory model*, arXiv 2210.09473 (2022), p. 57.
 - Discrete and topological family conditions: I. García-Etxebarria and M. Montero, *Dai-Freed anomalies in particle
   physics*, arXiv 1808.00009 (v3, 2020), §4.1 (eq. (4.10)), §4.2 (table 1) and §4.3 (eq. (4.13)); J. Wang, *Family
   puzzle, framing topology, c₋ = 24 and 3(E₈)₁ conformal field theories*, arXiv 2312.14928 (2023), eqs. (6) and (17).
@@ -2156,6 +2199,11 @@ No paper here uses these results; they are formalised for their own sake.
   representation with the opposite charge, and that the sum in `SMAnchor.cubic_total` is the cubic anomaly are textbook
   facts and not formalised. `SMAnchor.LightAlone` speaks of lists of charges; the Higgs field and the group that it
   leaves unbroken do not occur.
+- **Pieces as pairs of whole numbers.** `SMAnchor.smallest_pieces` is about finitely many pairs `(n, d)` and a table of
+  whole numbers `m(j, k)`. That such pairs are the pieces of `p`-divisible groups or of vector bundles on a curve, that
+  the maps between two of them have the difference of the slopes as their slope, and that the three sums are anomalies
+  of a theory with the forces `SU(nⱼ)` and one for the slope, are not formalised. `SMAnchor.pieces_charge` and
+  `SMAnchor.pieces_charge_balanced` write the sums out for the four pieces `(1, 0)`, `(3, 1)`, `(2, 1)` and `(1, 1)`.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -2189,8 +2237,8 @@ No paper here uses these results; they are formalised for their own sake.
   take the conditions modulo 9, 16 and 24 from the sources and write the counts out; the bordism computations behind
   them are not formalised.
 - **The D3 count as a formula.** `SMAnchor.fibre_three_families` takes `n_{D3}` from the source. The `N`-family form in
-  `SMAnchor.fibre_d3_families` is our generalisation; the elliptic fibration, the flux and its quantisation are not
-  formalised.
+  `SMAnchor.fibre_d3_families` and `SMAnchor.fibre_forced_families` is our generalisation; the elliptic fibration, the
+  flux and its quantisation are not formalised.
 - **Strong transitivity as reachability.** `SMAnchor.antisymm_reach_iff` and `SMAnchor.tensor_reach_iff` state only
   the condition `g · v = V`, for all complex matrices acting as written; faithfulness, irreducibility, the grading and
   Lie superalgebras themselves are not formalised.
@@ -2458,6 +2506,12 @@ No paper here uses these results; they are formalised for their own sake.
   and one entry `−3a` both sides are sums of at most four terms, compared case by case. For the Higgs condition and
   `q ≥ 3` take two places `j, k` other than `h`: the lists `(0; e_j − e_k)` and `(1; −p e_j)` leave only `a = 0`,
   `b = 0`.
+- **Pieces with a slope.** At a piece `i` with `nᵢ ≥ 3` the cubic and the mixed condition say that the numbers `m(i, j)`
+  weight the pairs `(nⱼ, dⱼ)` to zero. No two of these pairs are proportional, so if one weight is not zero, at least
+  three are. Only the slopes `0` and `1` have pieces of rank one, so three different slopes need ranks that add up to at
+  least four. With `nᵢ ≥ 3` this makes seven, and at seven the ranks are `3, 1, 1, 2` and the degrees follow. What is
+  left is linear in the numbers of copies. For arrows of one hand that all run upwards every term of the sum of the
+  charges is positive.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
   are `−1`, `0` or `1`. For `r ≤ 1` the number `F` is one such difference, and for `r = 2, …, 6` the kernel goes through
   at most `3⁵` cases.
@@ -2487,7 +2541,8 @@ No paper here uses these results; they are formalised for their own sake.
 - **Any finite data.** A product of rationals vanishes exactly when one factor does, and a sum of squares exactly
   when each square does.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
-  cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked.
+  cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
+  the six values of `K` that allow `N = 3`, five allow a second `N` as well.
 - **Norm forms.** Modulo 9, `a² + b²` takes only the values `0, 1, 2, 4, 5, 7, 8`, and modulo 8, `a² + ab + b²` only
   `0, 1, 3, 4, 5, 7` (`decide` in `ZMod`); the representations are explicit, and `interval_cases` runs through `1` to
   `5`.
@@ -2798,23 +2853,25 @@ the permutations of three things or to a commutative group; the net numbers that
 for `n ≥ 6`; the physics behind `SMAnchor.higgs_home` (the hidden interval, the rule for the fields that survive on it,
 the equivalence of a tilt with a turned mirror, the potential that fixes the tilt and the mass of the Higgs field),
 mirrors that are not diagonal matrices of signs, and groups other than those of matrices in `n` variables; the
-representation theory and the mass terms behind `SMAnchor.MirrorPairs`, three or more forces or blocks of places
-there, more than eleven places in `SMAnchor.once_each_gives_three`, and the anomalies of six dimensions behind
-`SMAnchor.HiddenBalance`, with their two conditions on gravity; any motion of
-a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff` and those around it) do not
-touch, and that the cell is the covolume of the lattice that the steps generate; grids with more than four steps, the
-corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in coordinates, the root lattice
-`A₄` beyond its table of overlaps, and whether the cell at a corner is lowest among grids in which the first three steps
-change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that
-keep the direction of time, the finite groups of those symmetries, the determinant `5 + 6f` of the rulers of
-`SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of `SMAnchor.spacetime_cell`, and any physical
-meaning of a grid of charges that has the geometry of a grid of spacetime points; rulers on the grids of the splits that
-treat the places of a block differently, the determinants of the tables of the rulers, splits into three or more blocks,
-and the dual group of a group; in the statements on the widest spacing, directions of time that are not whole-number
-lists up to a factor, the positivity of the squared lengths, the mirrors that change the sign of one entry, and that the
-grid with the squared lengths of the corner is Bavard's lattice `Λ₄`; the running of the force strengths, its slopes and
-its next order; the Higgs mechanism behind the statements on the tick, the groups of forces at the corners, and that the
-mirror pattern has no further corners; the existence of an axion, the published rule for its couplings, their change
-with the phases of the quarks and leptons, the string of an axion and the fields on it, the magnetic charges that stay
-free when a Higgs field takes its value, and any reason for a ruler with no gaps; the values of the gauge couplings, the
-masses and the mixing angles, none of which these results fix.
+representation theory and the mass terms behind `SMAnchor.MirrorPairs`, three or more forces or blocks of places there,
+more than eleven places in `SMAnchor.once_each_gives_three`, and the anomalies of six dimensions behind
+`SMAnchor.HiddenBalance`, with their two conditions on gravity; the geometry behind the pieces of
+`SMAnchor.smallest_pieces`, pieces with equal slopes or with slopes outside `[0, 1]`, and matter other than arrows
+between them; any motion of a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff`
+and those around it) do not touch, and that the cell is the covolume of the lattice that the steps generate; grids with
+more than four steps, the corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in
+coordinates, the root lattice `A₄` beyond its table of overlaps, and whether the cell at a corner is lowest among grids
+in which the first three steps change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all
+the symmetries of the grid that keep the direction of time, the finite groups of those symmetries, the determinant
+`5 + 6f` of the rulers of `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of
+`SMAnchor.spacetime_cell`, and any physical meaning of a grid of charges that has the geometry of a grid of spacetime
+points; rulers on the grids of the splits that treat the places of a block differently, the determinants of the tables
+of the rulers, splits into three or more blocks, and the dual group of a group; in the statements on the widest spacing,
+directions of time that are not whole-number lists up to a factor, the positivity of the squared lengths, the mirrors
+that change the sign of one entry, and that the grid with the squared lengths of the corner is Bavard's lattice `Λ₄`;
+the running of the force strengths, its slopes and its next order; the Higgs mechanism behind the statements on the
+tick, the groups of forces at the corners, and that the mirror pattern has no further corners; the existence of an
+axion, the published rule for its couplings, their change with the phases of the quarks and leptons, the string of an
+axion and the fields on it, the magnetic charges that stay free when a Higgs field takes its value, and any reason for a
+ruler with no gaps; the values of the gauge couplings, the masses and the mixing angles, none of which these results
+fix.

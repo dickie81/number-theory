@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3135 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3141 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1847 |
+| `lib/core` | 320 | 1853 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1940,6 +1940,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.fraction_packets_attained`: Both lists are solutions ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fraction_packets_bound_needed`: The bound on the charges is needed ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cutCharges_two_blocks`: The two lists are the two ways to cut five into two blocks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_pieces`: The smallest pieces whose arrows carry balanced coloured matter hold copies of one family or its mirror image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.low_pieces`: Pieces of rank one and two alone carry no balanced one-handed matter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.pieces_charge`: On the four pieces of one family the slope is, up to a shift and a factor, the only charge that balances ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.pieces_charge_balanced`: The slope balances in full on one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.upward_arrows_never_balance`: Arrows of one hand that all run upwards never balance ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.family_anomalies`: The anomalies of a family symmetry ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.family_anomaly_free_iff`: Discrete family symmetries ([note](../formalisations/sm-anchor.md))
@@ -1974,6 +1979,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.fibre_twin`: The Higgsing network does not single out the Standard Model's fibre ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_three_families`: Three families: the bases the D3 count allows ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fibre_d3_families`: The D3 count does not fix the number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fibre_forced_families`: The D3 count leaves three as the only number of families exactly on the bases with `K̄³ = 6` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.data_zero_set`: Any finite data are singled out by an equation ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.described_countable`: The points that a countable stock of rules singles out are countably many ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.described_null`: Whatever counts as a rule, almost no exact constants have one ([note](../formalisations/sm-anchor.md))

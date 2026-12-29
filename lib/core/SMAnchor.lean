@@ -225,6 +225,14 @@ singles the group out, and the facts that limit the answer.
   are the two ways to cut five into two blocks, `3 + 2` and `4 + 1`. The bound on the charges is an assumption: with
   charges up to `3/2` eleven states are enough. The statement was found with the family in view, so it describes a
   family and gives no reason for it.
+* **Fifteen states from pieces with a slope** (`smallest_pieces`, `low_pieces`, `pieces_charge`,
+  `pieces_charge_balanced`, `upward_arrows_never_balance`): give every piece a rank `n` and a slope `d / n` between `0`
+  and `1`, no two slopes alike, and let matter consist of arrows from piece to piece, charged by the difference of the
+  slopes. If the arrows carry balanced matter with colour, the ranks add up to at least seven, and at seven the matter
+  is copies of one Standard Model family or of its mirror image. Pieces of this kind (`p`-divisible groups) occur at
+  every prime, but the list is the same for each, so no prime does any work here. Arrows of one hand that all lead to a
+  larger slope, as the maps between such pieces do, never balance: that an arrow may have either hand is put in. The
+  number of copies stays free, and the rule was found with the family in view.
 * **Families** (`yukawa_charges`, `family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry
   acting alike on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times
   a fixed polynomial in the charge of the Higgs field, where `a` and `b` are the charges of `Q` and `L`, so the
@@ -532,10 +540,12 @@ singles the group out, and the facts that limit the answer.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
-  fibre. Over a base (`fibre_three_families`, `fibre_d3_families`), the D3-brane count of the three-family models with
-  `S₇ = S₉ = K̄` (the two divisor classes that choose the fibration, both set to the anticanonical class of the base)
-  allows exactly six positive values, `K̄³ = 2, 6, 10, 18, 30, 90`; generalised to `N` families it does not fix `N`:
-  `N = K̄³/2` is always allowed, `K̄³ = 4` admits only `N = 2`, and `K̄³ = 2` admits `N = 1` and `N = 3`.
+  fibre. Over a base (`fibre_three_families`, `fibre_d3_families`, `fibre_forced_families`), the D3-brane count of the
+  three-family models with `S₇ = S₉ = K̄` (the two divisor classes that choose the fibration, both set to the
+  anticanonical class of the base) allows exactly six positive values, `K̄³ = 2, 6, 10, 18, 30, 90`; generalised to `N`
+  families it does not fix `N`: `N = K̄³/2` is always allowed, `K̄³ = 4` admits only `N = 2`, and `K̄³ = 2` admits
+  `N = 1` and `N = 3`. Only for `K̄³ = 6` is `N = 3` the one positive number allowed, as `N = 4` is for `K̄³ = 8` and
+  `N = 6` for `K̄³ = 12`.
 * **What the group and its family leave open** (`families_every_number`, `strengths_every_three`, `weakPair_mulVec`,
   `massTerm_act`, `massTerm_any`, `group_leaves_open`): for every number `N ≥ 1` of families, every three positive
   strengths of the forces and every table of masses and mixings there is a world with the group `S(U(2) × U(3))`, `N`
@@ -6053,6 +6063,316 @@ theorem cutCharges_two_blocks :
         Multiset.replicate 4 (-3) := by
   decide +kernel
 
+/-! ### Fifteen states from pieces with a slope -/
+
+/-- Let `m j` weight finitely many pairs `(n j, d j)`, no two of them proportional, with `∑ m j * n j = 0` and
+`∑ m j * d j = 0`. If one weight is not zero, at least three are. -/
+private theorem three_neighbours {ι : Type*} [Fintype ι] {n d m : ι → ℤ} (hn : ∀ j, 1 ≤ n j)
+    (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j) (hc : ∑ j, m j * n j = 0) (hd : ∑ j, m j * d j = 0)
+    {a : ι} (ha : m a ≠ 0) : ∃ b c, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ m b ≠ 0 ∧ m c ≠ 0 := by
+  classical
+  have hex : ∃ b, a ≠ b ∧ m b ≠ 0 := by
+    by_contra hno
+    have h0 : ∀ j, j ≠ a → m j = 0 := fun j hj => by_contra fun h => hno ⟨j, hj.symm, h⟩
+    have h1 : ∑ j, m j * n j = m a * n a :=
+      Finset.sum_eq_single a (fun j _ hj => by rw [h0 j hj, zero_mul]) fun h => absurd (Finset.mem_univ a) h
+    rw [h1] at hc
+    have h2 := hn a
+    rcases mul_eq_zero.mp hc with h | h
+    · exact ha h
+    · omega
+  obtain ⟨b, hab, hb⟩ := hex
+  have hex' : ∃ c, a ≠ c ∧ b ≠ c ∧ m c ≠ 0 := by
+    by_contra hno
+    have h0 : ∀ j, j ≠ a → j ≠ b → m j = 0 := fun j hj hj' =>
+      by_contra fun h => hno ⟨j, hj.symm, hj'.symm, h⟩
+    have two : ∀ f : ι → ℤ, ∑ j, m j * f j = m a * f a + m b * f b := by
+      intro f
+      have hs : ∑ j ∈ ({a, b} : Finset ι), m j * f j = ∑ j, m j * f j := by
+        refine Finset.sum_subset (Finset.subset_univ _) fun j _ hj => ?_
+        simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+        rw [h0 j hj.1 hj.2, zero_mul]
+      rw [← hs, Finset.sum_pair hab]
+    have e1 : m a * n a + m b * n b = 0 := (two n).symm.trans hc
+    have e2 : m a * d a + m b * d b = 0 := (two d).symm.trans hd
+    have e3 : m a * (d a * n b - d b * n a) = 0 := by linear_combination n b * e2 - d b * e1
+    rcases mul_eq_zero.mp e3 with h | h
+    · exact ha h
+    · exact hne a b hab (sub_eq_zero.mp h)
+  obtain ⟨c, hac, hbc, hc'⟩ := hex'
+  exact ⟨b, c, hab, hac, hbc, hb, hc'⟩
+
+/-- Three pairwise different slopes `d / n` in `[0, 1]` have ranks `n` that add up to at least four. -/
+private theorem four_le_rank {ι : Type*} {n d : ι → ℤ} (hn : ∀ j, 1 ≤ n j) (h0 : ∀ j, 0 ≤ d j)
+    (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c)
+    (hbc : b ≠ c) : 4 ≤ n a + n b + n c := by
+  by_contra hlt
+  have na := hn a
+  have nb := hn b
+  have nc := hn c
+  have ea : n a = 1 := by omega
+  have eb : n b = 1 := by omega
+  have ec : n c = 1 := by omega
+  have q1 := hne a b hab
+  have q2 := hne a c hac
+  have q3 := hne b c hbc
+  rw [ea, eb] at q1
+  rw [ea, ec] at q2
+  rw [eb, ec] at q3
+  have a0 := h0 a
+  have b0 := h0 b
+  have c0 := h0 c
+  have a1 := h1 a
+  have b1 := h1 b
+  have c1 := h1 c
+  omega
+
+/-- Four pieces of ranks `3, 1, 1, 2` with pairwise different slopes in `[0, 1]`: the degrees are `1` or `2` for the
+piece of rank three, `0` and `1` for the two of rank one, and `1` for the one of rank two. -/
+private theorem degrees_of_ranks {ι : Type*} {n d : ι → ℤ} (h0 : ∀ j, 0 ≤ d j) (h1 : ∀ j, d j ≤ n j)
+    (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j) {i x y z : ι} (hix : i ≠ x) (hiy : i ≠ y) (hxy : x ≠ y)
+    (hxz : x ≠ z) (hyz : y ≠ z) (ni : n i = 3) (nx : n x = 1) (ny : n y = 1) (nz : n z = 2)
+    (hall : ∀ j, j = i ∨ j = x ∨ j = y ∨ j = z) :
+    (d i = 1 ∨ d i = 2) ∧ ∃ a b c, (n a = 1 ∧ d a = 0) ∧ (n b = 1 ∧ d b = 1) ∧ (n c = 2 ∧ d c = 1) ∧
+      ∀ j, j = i ∨ j = a ∨ j = b ∨ j = c := by
+  have q1 := hne x y hxy
+  have q2 := hne x z hxz
+  have q3 := hne y z hyz
+  have q4 := hne i x hix
+  have q5 := hne i y hiy
+  rw [nx, ny] at q1
+  rw [nx, nz] at q2
+  rw [ny, nz] at q3
+  rw [ni, nx] at q4
+  rw [ni, ny] at q5
+  have i0 := h0 i
+  have i1 := h1 i
+  have x0 := h0 x
+  have x1 := h1 x
+  have y0 := h0 y
+  have y1 := h1 y
+  have z0 := h0 z
+  have z1 := h1 z
+  have hz : d z = 1 := by omega
+  have hd : d i = 1 ∨ d i = 2 := by omega
+  rcases (show d x = 0 ∧ d y = 1 ∨ d x = 1 ∧ d y = 0 by omega) with ⟨ex, ey⟩ | ⟨ex, ey⟩
+  · exact ⟨hd, x, y, z, ⟨nx, ex⟩, ⟨ny, ey⟩, ⟨nz, hz⟩, hall⟩
+  · refine ⟨hd, y, x, z, ⟨ny, ey⟩, ⟨nx, ex⟩, ⟨nz, hz⟩, fun j => ?_⟩
+    have := hall j
+    tauto
+
+/-- The rank count behind `smallest_pieces`: a piece `i` of rank at least three, weights `m j` on the other pieces, not
+all zero, with `∑ m j * n j = 0` and `∑ m j * d j = 0`. The ranks add up to at least seven, and if they add up to seven
+the pieces are four and known. -/
+private theorem pieces_of_rank_seven {ι : Type*} [Fintype ι] {n d m : ι → ℤ} (hn : ∀ j, 1 ≤ n j) (h0 : ∀ j, 0 ≤ d j)
+    (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j) {i x : ι} (h3 : 3 ≤ n i) (hi : m i = 0)
+    (hc : ∑ j, m j * n j = 0) (hd : ∑ j, m j * d j = 0) (hm : m x ≠ 0) :
+    7 ≤ ∑ j, n j ∧ (∑ j, n j = 7 → n i = 3 ∧ (d i = 1 ∨ d i = 2) ∧ ∃ a b c, (n a = 1 ∧ d a = 0) ∧
+      (n b = 1 ∧ d b = 1) ∧ (n c = 2 ∧ d c = 1) ∧ ∀ j, j = i ∨ j = a ∨ j = b ∨ j = c) := by
+  classical
+  obtain ⟨y, z, hxy, hxz, hyz, hy, hz⟩ := three_neighbours hn hne hc hd hm
+  have h4 := four_le_rank hn h0 h1 hne hxy hxz hyz
+  have hix : i ≠ x := fun h => hm (by rw [← h]; exact hi)
+  have hiy : i ≠ y := fun h => hy (by rw [← h]; exact hi)
+  have hiz : i ≠ z := fun h => hz (by rw [← h]; exact hi)
+  have n1 : i ∉ ({x, y, z} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hix, hiy, hiz⟩
+  have n2 : x ∉ ({y, z} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hxy, hxz⟩
+  have hsum : ∑ j ∈ ({i, x, y, z} : Finset ι), n j = n i + (n x + (n y + n z)) := by
+    rw [Finset.sum_insert n1, Finset.sum_insert n2, Finset.sum_pair hyz]
+  have hsub : ∑ j ∈ ({i, x, y, z} : Finset ι), n j ≤ ∑ j, n j :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun j _ _ => by
+      have := hn j
+      omega
+  refine ⟨by omega, fun h7 => ?_⟩
+  have hall : ∀ j, j = i ∨ j = x ∨ j = y ∨ j = z := by
+    intro j
+    by_contra hj
+    have n0 : j ∉ ({i, x, y, z} : Finset ι) := by
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      exact hj
+    have hsub' : ∑ k ∈ insert j ({i, x, y, z} : Finset ι), n k ≤ ∑ k, n k :=
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun k _ _ => by
+        have := hn k
+        omega
+    rw [Finset.sum_insert n0, hsum] at hsub'
+    have := hn j
+    omega
+  have ni : n i = 3 := by omega
+  have nx := hn x
+  have ny := hn y
+  have nz := hn z
+  rcases (show (n x = 1 ∧ n y = 1 ∧ n z = 2) ∨ (n x = 1 ∧ n y = 2 ∧ n z = 1) ∨ (n x = 2 ∧ n y = 1 ∧ n z = 1) by
+    omega) with ⟨ex, ey, ez⟩ | ⟨ex, ey, ez⟩ | ⟨ex, ey, ez⟩
+  · exact ⟨ni, degrees_of_ranks h0 h1 hne hix hiy hxy hxz hyz ni ex ey ez hall⟩
+  · refine ⟨ni, degrees_of_ranks h0 h1 hne hix hiz hxz hxy hyz.symm ni ex ez ey fun j => ?_⟩
+    have := hall j
+    tauto
+  · refine ⟨ni, degrees_of_ranks h0 h1 hne hiy hiz hyz hxy.symm hxz.symm ni ey ez ex fun j => ?_⟩
+    have := hall j
+    tauto
+
+/-- **The smallest pieces whose arrows carry balanced coloured matter hold copies of one family or its mirror image.**
+Finitely many pieces `j` have ranks `n j ≥ 1` and degrees `0 ≤ d j ≤ n j`, with pairwise different slopes `d j / n j`.
+For two pieces `j, k` let `m j k` be the number of left-handed minus right-handed copies of the arrows from `j` to `k`:
+`n j * n k` states of charge `d k / n k - d j / n j`, so that `m k j = -m j k`. Ask for three of the balances (anomaly
+conditions) that a theory with the forces `SU(n j)` and one for the slope needs, written without denominators: at
+every piece of rank at least three the cubic one, at every piece of rank at least two the one with the charge, and the
+one with gravity. If some piece `i` of rank at least three carries matter, the ranks add up to at least seven. If they
+add up to seven, the pieces `i`, `a`, `b`, `c` have rank and degree `(3, 1)` or `(3, 2)`, `(1, 0)`, `(1, 1)` and
+`(2, 1)`, and with `u = m i c` the matter is `|u|` copies of one Standard Model family or of its mirror image. The
+arrows `a → c` and `c → b` are the same doublet, so only the sum of their numbers counts. The number of copies stays
+free. Put in are that matter is made of arrows only, that the slopes lie between `0` and `1` and are all different, and
+that an arrow may have either hand; at seven the balances then fix the hands, up to exchanging all of them. No prime
+enters, and the statement was found with the family in view. -/
+theorem smallest_pieces {ι : Type*} [Fintype ι] {n d : ι → ℤ} {m : ι → ι → ℤ} (hn : ∀ j, 1 ≤ n j)
+    (h0 : ∀ j, 0 ≤ d j) (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j)
+    (hm : ∀ j k, m j k = -m k j) (hc : ∀ k, 3 ≤ n k → ∑ j, m k j * n j = 0)
+    (hx : ∀ k, 2 ≤ n k → n k * ∑ j, m k j * d j = d k * ∑ j, m k j * n j)
+    (hg : ∑ k, ∑ j, m k j * (n k * d j - d k * n j) = 0) {i x : ι} (h3 : 3 ≤ n i) (hix : m i x ≠ 0) :
+    7 ≤ ∑ j, n j ∧ (∑ j, n j = 7 → n i = 3 ∧ (d i = 1 ∨ d i = 2) ∧ ∃ a b c, (n a = 1 ∧ d a = 0) ∧
+      (n b = 1 ∧ d b = 1) ∧ (n c = 2 ∧ d c = 1) ∧ (∀ j, j = i ∨ j = a ∨ j = b ∨ j = c) ∧
+      m a i = m i c ∧ m i b = -m i c ∧ m a b = (3 - 2 * d i) * m i c ∧
+      m a c + m c b = (2 * d i - 3) * m i c) := by
+  classical
+  have hii : m i i = 0 := by
+    have := hm i i
+    omega
+  have hd : ∑ j, m i j * d j = 0 := by
+    have h := hx i (by omega)
+    rw [hc i h3, mul_zero] at h
+    exact (mul_eq_zero.mp h).resolve_left (by omega)
+  obtain ⟨h7, hseven⟩ := pieces_of_rank_seven (m := m i) hn h0 h1 hne h3 hii (hc i h3) hd hix
+  refine ⟨h7, fun h => ?_⟩
+  obtain ⟨ni, hdi, a, b, c, ⟨na, da⟩, ⟨nb, db⟩, ⟨nc, dc⟩, hall⟩ := hseven h
+  refine ⟨ni, hdi, a, b, c, ⟨na, da⟩, ⟨nb, db⟩, ⟨nc, dc⟩, hall, ?_⟩
+  have hia : i ≠ a := fun h => by
+    rw [h] at ni
+    omega
+  have hib : i ≠ b := fun h => by
+    rw [h] at ni
+    omega
+  have hic : i ≠ c := fun h => by
+    rw [h] at ni
+    omega
+  have hab : a ≠ b := fun h => by
+    rw [h] at da
+    omega
+  have hac : a ≠ c := fun h => by
+    rw [h] at na
+    omega
+  have hbc : b ≠ c := fun h => by
+    rw [h] at nb
+    omega
+  have k1 : i ∉ ({a, b, c} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hia, hib, hic⟩
+  have k2 : a ∉ ({b, c} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hab, hac⟩
+  have huniv : (Finset.univ : Finset ι) = {i, a, b, c} := by
+    ext j
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+    exact hall j
+  have four : ∀ f : ι → ℤ, ∑ j, f j = f i + (f a + (f b + f c)) := fun f => by
+    rw [huniv, Finset.sum_insert k1, Finset.sum_insert k2, Finset.sum_pair hbc]
+  have S : ∀ k, ∑ j, m k j * n j = m k i * 3 + (m k a * 1 + (m k b * 1 + m k c * 2)) := fun k => by
+    rw [four, ni, na, nb, nc]
+  have T : ∀ k, ∑ j, m k j * d j = m k i * d i + (m k a * 0 + (m k b * 1 + m k c * 1)) := fun k => by
+    rw [four, da, db, dc]
+  have G : ∀ k, ∑ j, m k j * (n k * d j - d k * n j) = m k i * (n k * d i - d k * 3) +
+      (m k a * (n k * 0 - d k * 1) + (m k b * (n k * 1 - d k * 1) + m k c * (n k * 1 - d k * 2))) := fun k => by
+    rw [four, ni, na, nb, nc, da, db, dc]
+  have E1 := hc i h3
+  have E2 := hd
+  have E3 := hx c (by omega)
+  have E4 := hg
+  rw [S i] at E1
+  rw [T i] at E2
+  rw [S c, T c, nc, dc] at E3
+  rw [four, G i, G a, G b, G c, ni, na, nb, nc, da, db, dc] at E4
+  have s1 := hm i a
+  have s2 := hm i b
+  have s3 := hm i c
+  have s4 := hm a b
+  have s5 := hm a c
+  have s6 := hm b c
+  rcases hdi with e | e <;> rw [e] at E2 E3 E4 ⊢ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **Pieces of rank one and two alone carry no balanced one-handed matter.** In the setting of `smallest_pieces` with
+no piece of rank three or more, the slopes can only be `0`, `1/2` and `1`. Take pieces `(n₀, 0)`, `(2, 1)` and
+`(n₁, n₁)` with `n₀` and `n₁` equal to `1` or `2`, and let `s, t, r` be the numbers of copies of the arrows between the
+first and the second, the second and the third, and the first and the third. The balances with the charge at the pieces
+of rank two, and the one with gravity, force `r = 0`, and `s = t = 0` or, for `n₀ = n₁ = 1`, `s + t = 0`, where the two
+arrows are the same doublet. -/
+theorem low_pieces {n₀ n₁ s t r : ℤ} (h₀ : n₀ = 1 ∨ n₀ = 2) (h₁ : n₁ = 1 ∨ n₁ = 2) (hh : s * n₀ + t * n₁ = 0)
+    (hg : s * n₀ + t * n₁ + r * (n₀ * n₁) = 0) (hz : n₀ = 2 → s + r * n₁ = 0) (ho : n₁ = 2 → t + r * n₀ = 0) :
+    r = 0 ∧ (s = 0 ∧ t = 0 ∨ n₀ = 1 ∧ n₁ = 1 ∧ s + t = 0) := by
+  rcases h₀ with rfl | rfl
+  · rcases h₁ with rfl | rfl
+    · exact ⟨by omega, Or.inr ⟨rfl, rfl, by omega⟩⟩
+    · have h := ho rfl
+      exact ⟨by omega, Or.inl ⟨by omega, by omega⟩⟩
+  · have h := hz rfl
+    rcases h₁ with rfl | rfl
+    · exact ⟨by omega, Or.inl ⟨by omega, by omega⟩⟩
+    · exact ⟨by omega, Or.inl ⟨by omega, by omega⟩⟩
+
+/-- **On the four pieces of one family the slope is, up to a shift and a factor, the only charge that balances.** Give
+the pieces `(1, 0)`, `(3, 1)`, `(2, 1)` and `(1, 1)` of `smallest_pieces` any rational charges `x₀, x, x₂, x₁`, let the
+matter be one family with its doublet split as `s` and `-1 - s`, and let the charge of an arrow be the difference of the
+charges at its ends. The balances of the charge with the forces of the pieces of rank three and two hold exactly when
+the charges are `x₀` plus `x₁ - x₀` times the slopes `0, 1/3, 1/2, 1`. -/
+theorem pieces_charge (s x₀ x x₂ x₁ : ℚ) :
+    (-(x₀ - x) - (x₁ - x) + 2 * (x₂ - x) = 0 ∧ -3 * (x - x₂) - s * (x₀ - x₂) - (1 + s) * (x₁ - x₂) = 0) ↔
+      x = x₀ + (x₁ - x₀) / 3 ∧ x₂ = x₀ + (x₁ - x₀) / 2 := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨by linear_combination (-1 / 3) * h2 + (2 / 3 + s / 3) * h1, by linear_combination (1 / 2) * h1⟩
+  · rintro ⟨rfl, rfl⟩
+    constructor <;> ring
+
+/-- **The slope balances in full on one family.** For the charges of `pieces_charge`, `q` times the slopes, the sum of
+the charges and the sum of their cubes over one family vanish, for any split `s` of the doublet. -/
+theorem pieces_charge_balanced (s q : ℚ) :
+    3 * (q / 3) + s * (2 * (q / 2)) + q + 6 * (q / 2 - q / 3) - 3 * (q - q / 3) - (1 + s) * (2 * (q - q / 2)) = 0 ∧
+      3 * (q / 3) ^ 3 + s * (2 * (q / 2) ^ 3) + q ^ 3 + 6 * (q / 2 - q / 3) ^ 3 - 3 * (q - q / 3) ^ 3 -
+        (1 + s) * (2 * (q - q / 2) ^ 3) = 0 := by
+  constructor <;> ring
+
+/-- **Arrows of one hand that all run upwards never balance.** Let finitely many pieces have ranks `n i` and degrees
+`d i`, and let there be `c i j ≥ 0` copies of the arrows from `i` to `j`, none unless the slope `d j / n j` is larger
+than `d i / n i` (as for maps between semistable bundles of different slope on a curve). Counted with one hand, their
+charges add up to `∑ c i j * (n i * d j - d i * n j)`, which is zero only if there are no arrows at all. So the
+direction of an arrow cannot decide its hand: that an arrow may have either hand has to be put in. -/
+theorem upward_arrows_never_balance {ι : Type*} [Fintype ι] {n d : ι → ℤ} {c : ι → ι → ℤ} (h0 : ∀ i j, 0 ≤ c i j)
+    (hup : ∀ i j, c i j ≠ 0 → d i * n j < d j * n i) :
+    ∑ i, ∑ j, c i j * (n i * d j - d i * n j) = 0 ↔ ∀ i j, c i j = 0 := by
+  have hterm : ∀ i j, 0 ≤ c i j * (n i * d j - d i * n j) := by
+    intro i j
+    by_cases h : c i j = 0
+    · simp [h]
+    · have := hup i j h
+      exact mul_nonneg (h0 i j) (by linarith [mul_comm (d j) (n i)])
+  constructor
+  · intro h i j
+    have g1 : ∀ i ∈ (Finset.univ : Finset ι), 0 ≤ ∑ j, c i j * (n i * d j - d i * n j) := fun i _ =>
+      Finset.sum_nonneg fun j _ => hterm i j
+    have h1 := (Finset.sum_eq_zero_iff_of_nonneg g1).1 h i (Finset.mem_univ i)
+    have g2 : ∀ j ∈ (Finset.univ : Finset ι), 0 ≤ c i j * (n i * d j - d i * n j) := fun j _ => hterm i j
+    have h2 := (Finset.sum_eq_zero_iff_of_nonneg g2).1 h1 j (Finset.mem_univ j)
+    by_contra hne
+    have h3 := hup i j hne
+    rcases mul_eq_zero.mp h2 with h4 | h4
+    · exact hne h4
+    · linarith [mul_comm (d j) (n i)]
+  · intro h
+    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
+    rw [h i j, zero_mul]
+
 /-! ### Families -/
 
 /-- **Families.** A symmetry acting alike on `N` families with charges `q, u, d, l, e, n` on
@@ -7188,6 +7508,60 @@ theorem fibre_d3_families :
     · exact ⟨16, by norm_num⟩
     · exact ⟨12, by norm_num⟩
     · exact ⟨6, by norm_num⟩
+
+/-- **The D3 count leaves three as the only number of families exactly on the bases with `K̄³ = 6`.** With the formula
+of `fibre_d3_families`, `n_{D3} = 12 + 5K/8 − 5N²/(2K)` is a natural number for `N = 3` and for no other positive `N`
+exactly when `K = 6`; on the other five values of `fibre_three_families` a second number is allowed as well. Three is
+not special in this: `K = 8` allows only `N = 4` and `K = 12` only `N = 6`. So the count ties the number of families to
+the base, and it does not choose the base. It is a condition on this flux alone; with further flux switched on it need
+not hold (Jefferson, Taylor and Turner, arXiv 2210.09473, p. 57). -/
+theorem fibre_forced_families :
+    (∀ K : ℕ, 0 < K →
+      ((∀ N : ℕ, 0 < N → ((∃ m : ℕ, (m : ℚ) = 12 + 5 * K / 8 - 5 * N ^ 2 / (2 * K)) ↔ N = 3)) ↔ K = 6)) ∧
+      (∀ N : ℕ, 0 < N → ((∃ m : ℕ, (m : ℚ) = 12 + 5 * 8 / 8 - 5 * N ^ 2 / (2 * 8)) ↔ N = 4)) ∧
+      (∀ N : ℕ, 0 < N → ((∃ m : ℕ, (m : ℚ) = 12 + 5 * 12 / 8 - 5 * N ^ 2 / (2 * 12)) ↔ N = 6)) := by
+  refine ⟨fun K hK => ⟨fun h => ?_, ?_⟩, fun N hN => ⟨?_, ?_⟩, fun N hN => ⟨?_, ?_⟩⟩
+  · obtain ⟨m, hm⟩ := (h 3 (by norm_num)).2 rfl
+    have h3 : ∃ m : ℕ, (m : ℚ) = 12 + 5 * K / 8 - 45 / (2 * K) := by
+      refine ⟨m, hm.trans ?_⟩
+      norm_num
+    rcases (fibre_three_families hK).1 h3 with rfl | rfl | rfl | rfl | rfl | rfl
+    · have := (h 1 (by norm_num)).1 ⟨12, by norm_num⟩
+      omega
+    · rfl
+    · have := (h 5 (by norm_num)).1 ⟨12, by norm_num⟩
+      omega
+    · have := (h 9 (by norm_num)).1 ⟨12, by norm_num⟩
+      omega
+    · have := (h 15 (by norm_num)).1 ⟨12, by norm_num⟩
+      omega
+    · have := (h 45 (by norm_num)).1 ⟨12, by norm_num⟩
+      omega
+  · rintro rfl N hN
+    constructor
+    · rintro ⟨m, hm⟩
+      have h : (12 * m + 5 * (N * N) : ℚ) = 189 := by
+        push_cast at hm
+        linear_combination 12 * hm
+      have h' : 12 * m + 5 * (N * N) = 189 := by exact_mod_cast h
+      have hN' : N ≤ 6 := by nlinarith
+      interval_cases N <;> omega
+    · rintro rfl
+      exact ⟨12, by norm_num⟩
+  · rintro ⟨m, hm⟩
+    have h : (16 * m + 5 * (N * N) : ℚ) = 272 := by linear_combination 16 * hm
+    have h' : 16 * m + 5 * (N * N) = 272 := by exact_mod_cast h
+    have hN' : N ≤ 7 := by nlinarith
+    interval_cases N <;> omega
+  · rintro rfl
+    exact ⟨12, by norm_num⟩
+  · rintro ⟨m, hm⟩
+    have h : (24 * m + 5 * (N * N) : ℚ) = 468 := by linear_combination 24 * hm
+    have h' : 24 * m + 5 * (N * N) = 468 := by exact_mod_cast h
+    have hN' : N ≤ 9 := by nlinarith
+    interval_cases N <;> omega
+  · rintro rfl
+    exact ⟨12, by norm_num⟩
 
 /-! ### What being singled out shows, and what it does not -/
 
