@@ -24,6 +24,12 @@ singles the group out, and the facts that limit the answer.
 * **The lock on the particles** (`lockPhase_eq_one_iff`, `sm_lock_trivial`): the lock's generator acts on a
   multiplet with `6Y = y`, `2j = j₂` and triality `t` by `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of unity, so
   trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for each of the seven multiplets `Q, u^c, d^c, L, e^c, ν^c, H`.
+* **What a measurement could say about the lock** (`lock_part_iff`, `lock_free_charges`, `lock_whole_charges_iff`,
+  `lock_monopole_iff`): with the part of order `k` of the lock divided out, the electric charges of states without
+  colour are the multiples of `k/6`, and the magnetic monopoles are those with a multiple of `6/k` Dirac units. So one
+  particle without colour and with a charge that is not whole would refute the lock of six, one monopole of a single
+  unit would leave only the lock of six, and no monopole can refute it. All of it is in print (Koren and Martin,
+  arXiv:2406.17850; Tong, arXiv:1705.01853), and the lock of six is that of every theory with the group `SU(5)` too.
 * **The lock's ring with a prime inverted** (`eisenstein_two_norms_three_pow`, `eisenstein_norm_four_pow`,
   `eisenstein_prime_witnesses`): over `ℤ[ω]` every unitary matrix is monomial with sixth roots of unity as entries, so
   `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` is finite. Allowing `√−3` in denominators leaves `U(2)` monomial but not `U(3)`; allowing
@@ -195,6 +201,12 @@ singles the group out, and the facts that limit the answer.
   of the Standard Model. The lock does the work of Frampton and Mohapatra's assumption "no fermion has `Y = 0`"; that
   the full lock excludes the content with fourteen was observed by Froggatt, Smith and Nielsen. The minimality is still
   an input, and it gives one family, not three.
+* **The smallest charges** (`lock_smallest_charges`, `lock_part_smaller_charges`): with the lock of six the observed
+  values of `6Y` are the smallest for which the anomalies cancel, for any number of families whose charges may differ:
+  the largest is at least `6` in size, and when it is `6` every family has the observed ones. With only the part of
+  order two or three of the lock smaller charges balance. For three families this is in print, from a search by computer
+  (Bandyopadhyay, arXiv:2612.00218, Table SI). "Smallest" is a choice, the number of families stays free, and the
+  statement was written after the answer was known.
 * **The smallest matter in antisymmetric powers, and the fewest force carriers** (`wedge_anomaly`,
   `wedge_anomaly_compl`, `wedge_gravity`, `wedgeAnomaly_sum_cubes`, `antisymmetric_matter`,
   `antisymmetric_matter_attained`, `fewest_carriers`, `wedge_content`): along a traceless diagonal `h` the sum of the
@@ -294,9 +306,9 @@ singles the group out, and the facts that limit the answer.
   `tensor_reach_iff`): all matrices acting on the antisymmetric `n × n` matrices by `M ↦ A M + M Aᵀ` carry every
   nonzero one to every one exactly when `n ≤ 3`, the step "`Λ²sl_n` is strongly transitive only for `n = 2` and `3`"
   in Kac's classification of the simple linearly compact Lie superalgebras (Kac 1998). Matrices acting on both sides
-  of `k × u` matrices do the same exactly when `k ≤ 1` or `u ≤ 1`, so two or more copies of a representation of size
-  at least two never pass. Both are elementary, and they say which modules pass Kac's condition, not why nature would
-  use it.
+  of `k × u` matrices do the same exactly when `k ≤ 1` or `u ≤ 1`, so two or more copies of a representation of size at
+  least two never pass. Both are elementary, and they say which even modules pass Kac's condition (one that is odd
+  throughout passes with nothing to check), not why nature would use it.
 * **One half-spinor, one net family** (`half_spinor_one_family`): if `s X^c ∏_{i < m} (X^{a_i} − 1)` equals
   `N X^d ∏_{j < 5} (X^{b_j} − 1)` in `ℤ[X]`, with `s = ±1`, `N ≠ 0` and all exponents positive, then `m = 5` and
   `N = ±1` (the multiplicity of the root `1` and the leading coefficient). Read through the characters of the two
@@ -459,6 +471,15 @@ singles the group out, and the facts that limit the answer.
   no three are, and there the mirrors keep a cubic expression that changes sign when a list is reversed. So only at
   `(1, 1, 1, 3)` is the reversal of lists not a product of the mirrors of the corner (by hand). These numbers count
   lists and mirrors, not families, and the statements were written after the answer was known.
+* **Counting light rays only, another direction of time wins** (`spacetime_light_tick`, `spacetime_light_corner`,
+  `spacetime_light_bound`, `spacetime_light_unique`): the item on the widest spacing counts every nonzero list. If only
+  the lists of value `0` are counted, the light rays, the largest spacing is `2`, a whole-number direction of time that
+  reaches it is carried by finitely many mirrors in lists of value `2` to a multiple of the tick `(0, 0, 0, 1)`, and the
+  corner `(1, 1, 1, 3)` has only `4/3`. At right angles to the tick the twelve lists of value `2` are the roots of
+  `SU(4)` (textbook) and not those of the Standard Model's forces. For all real directions this is a published theorem
+  (Bavard, Comment. Math. Helv. 82 (2007), Proposition 3.4). So the choice of the corner depends on which lists are
+  counted, and nothing here says which a physical theory should count. The statements were written after the answer was
+  known.
 * **An axion's couplings as a ruler, and three colours** (`block_ruler_split`, `block_ruler_symm`,
   `block_gap_free_split`, `axion_rule_iff`, `axion_ruler_parts`, `block_gap_free_iff`, `block_gap_free_swap`,
   `block_gap_free_one`, `block_gap_free_two_scales`, `block_gap_free_charge`, `block_gap_free_any_charge`,
@@ -474,6 +495,21 @@ singles the group out, and the facts that limit the answer.
   and any reason why its ruler should have no gaps. The two blocks are put in, the value `2/3` is not special to these
   rulers, no mass follows, three counts colours and not families, and the statements were written after the answer was
   known.
+* **Which part of an axion's ruler could be measured** (`axion_phase_fields`, `axion_phase_ruler`,
+  `axion_same_below_iff`, `axion_gap_free_once`, `axion_gap_free_form`, `axion_time_every_form`): the three couplings
+  are not physical one by one, because quarks and leptons can be given a phase that turns with the axion (Choi,
+  Forslund, Lam and Shao, footnote 8). Such a change adds a multiple of `(0, 1, −18)` to `(K₃, K₂, K₁)`; it keeps `E/N`,
+  and two rulers agree after the weak force breaks exactly when they differ in this way. So "no gaps" after the weak
+  force breaks is a property of the axion, and "no gaps" before it breaks is a property of the way its couplings are
+  written: of the rulers that differ in this way at most one has no gaps. Not formalised: the change of phases itself,
+  and that no measurement fixes `K₂` while only the weak force breaks baryon number.
+* **The string of an axion** (`block_seen_of_gap_free`, `block_seen_first_only`, `axion_seen_above`, `axion_seen_below`,
+  `axion_seen_light`): a ruler with no gaps has a published meaning for the string of an axion, a line around which the
+  axion makes one full turn: the string needs nothing beyond one mode for each gauge field (Heidenreich, Reece and
+  Rudelius, arXiv:2108.11383, appendix B; the reading for the diagonal gauge fields is by hand). A string may also leave
+  a force alone. Asking for no gaps only among the charges that the ruler sees adds `±(1, 0, 0)` to the rulers before
+  the weak force breaks and nothing after it, so `E/N` is `2/3` again. It is a condition of simplicity and not of
+  consistency, and no axion string is known to exist.
 * **The Standard Model's fibre** (`fibre_twin`): of the sixteen toric fibres of F-theory, `F₁₁` gives the Standard
   Model's group and matter. A relabelling of the sixteen that preserves their network of Higgsings exchanges `F₁₁`
   with `F₁₂` (gauge algebra `su(2)² ⊕ u(1)²`), so no property of the network alone singles out the Standard Model's
@@ -481,6 +517,19 @@ singles the group out, and the facts that limit the answer.
   `S₇ = S₉ = K̄` (the two divisor classes that choose the fibration, both set to the anticanonical class of the base)
   allows exactly six positive values, `K̄³ = 2, 6, 10, 18, 30, 90`; generalised to `N` families it does not fix `N`:
   `N = K̄³/2` is always allowed, `K̄³ = 4` admits only `N = 2`, and `K̄³ = 2` admits `N = 1` and `N = 3`.
+* **What the group and its family leave open** (`families_every_number`, `strengths_every_three`, `weakPair_mulVec`,
+  `massTerm_act`, `massTerm_any`, `group_leaves_open`): for every number `N ≥ 1` of families, every three positive
+  strengths of the forces and every table of masses and mixings there is a world with the group `S(U(2) × U(3))`, `N`
+  ordinary families, cancelled anomalies, no mass without the Higgs field, the lock of six acting trivially and one
+  Higgs doublet. (The neutrinos' table needs neutral partners, which are not counted here and could have a mass without
+  the Higgs field.) So none of these numbers follows from these properties, and they ask for no further particle. That
+  the singular values of the tables are the masses is textbook and not formalised.
+* **Which demands cannot single out a number of families** (`content_stack`, `content_copies_add`,
+  `demand_side_by_side`, `demands_without_a_cap`, `demands_that_count`): a demand on the matter that survives putting
+  two contents side by side, as cancelled anomalies and the lock do, holds for `2N, 3N, …` copies if it holds for `N`.
+  Such demands together with any lower limits never single out one number `N` above one: a demand has to be added that
+  holds for `N` and fails for `2N`, for example a balance against something of fixed size. Elementary, and written after
+  the answer was known.
 
 What this does not prove. That no *natural* arithmetic condition singles out the Standard Model is not a
 mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
@@ -489,29 +538,31 @@ itself. What is proved is relative: the lock test sees only the lock's order and
 content (`hypercharge_unique` against `hypercharge_not_unique`; with `ν^c` not even together with the lock,
 `lock_hypercharge_free`), it fixes no number of families by itself (`family_number_free`; in `families_eq_colours` the
 number comes from the colours), nor do discrete and topological anomalies or the D3-brane count (`triality_families`,
-`z16_families`, `wang_families`, `fibre_d3_families`), and the toric fibres of F-theory do not single out the Standard
-Model's by their Higgsing network (`fibre_twin`). Singling the Standard Model out does not by itself make a condition an
-anchor, which would also have to be canonical and take nothing from the Standard Model: every finite set of rational
-points is exactly the set of rational zeros of a polynomial (`data_zero_set`), so any finite data are singled out by
-some equation. Nor does measurement decide whether the exact constants have a rule, whatever language the rules are
-written in: almost no list of real numbers has one (`described_null`), yet, if the language can write down every list of
-fractions, every open window of values contains a list with a rule and a list without (`window_undecided`). What can
-speak for a rule is that it is short: fewer than `2 ^ (L + 1)` outcomes of a measurement are predicted by a rule of at
-most `L` binary letters (`short_rules_predict_few`). The physics is taken as given, not proved: the anomaly equations,
-the counts modulo 9, 16 and 24, the trace-anomaly coefficients, the groups and Higgsings of F-theory's fibres and the
-formula for the number of D3-branes. The form of that formula for `N` families is this project's and gives necessary
-conditions only. The facts about compact Lie groups used to read these statements (the centres of the simple groups,
-that `S(U(m) × U(n))` is the image of `U(1) × SU(m) × SU(n)` under the map in `lock_order`, and that central elements
-act on an irreducible representation by a scalar) are textbook and are not proved here, as are the readings of the
-spinor-family statements: that the subset sums are the weights of the exterior algebra, that a representation of `SU(s)`
-is determined by its weights, that anomalies along diagonal directions determine them on all of `su(s)`, and that a
-quadratic field containing `√−1` or `√−3` is `ℚ(i)` or `ℚ(√−3)`. The same goes for the lattice behind the statements on
-link variables: that fixing the links of a maximal tree to `1` leaves, of all gauge transformations, only the
-conjugation of all remaining links by one common element, and that counting measure is, up to a factor, the invariant
-measure on a link with values in a countable group. For the bullets on the lock's ring with a prime inverted and on
-quaternion groups, only statements about integers and rationals are proved. Not proved here: the step from these to
-matrices and groups, which the docstrings explain; that an element of norm one in `ℤ[ω]` is a sixth root of unity; that
-the lock of `S(U(n₁) × ⋯ × U(n_k))` has exponent `lcm(nᵢ)` for `k ≥ 3`; and the remark on `SU(4) ⊂ SU(5)`.
+`z16_families`, `wang_families`, `fibre_d3_families`), the group with its family, the lock and one Higgs doublet leaves
+the number of families, the strengths and the masses open (`group_leaves_open`), and the toric fibres of F-theory do not
+single out the Standard Model's by their Higgsing network (`fibre_twin`). Singling the Standard Model out does not by
+itself make a condition an anchor, which would also have to be canonical and take nothing from the Standard Model: every
+finite set of rational points is exactly the set of rational zeros of a polynomial (`data_zero_set`), so any finite data
+are singled out by some equation. Nor does measurement decide whether the exact constants have a rule, whatever language
+the rules are written in: almost no list of real numbers has one (`described_null`), yet, if the language can write down
+every list of fractions, every open window of values contains a list with a rule and a list without
+(`window_undecided`). What can speak for a rule is that it is short: fewer than `2 ^ (L + 1)` outcomes of a measurement
+are predicted by a rule of at most `L` binary letters (`short_rules_predict_few`), in a language fixed before the
+outcome is known. The physics is taken as given, not proved: the anomaly equations, the counts modulo 9, 16 and 24, the
+trace-anomaly coefficients, the groups and Higgsings of F-theory's fibres and the formula for the number of D3-branes.
+The form of that formula for `N` families is this project's and gives necessary conditions only. The facts about compact
+Lie groups used to read these statements (the centres of the simple groups, that `S(U(m) × U(n))` is the image of
+`U(1) × SU(m) × SU(n)` under the map in `lock_order`, and that central elements act on an irreducible representation by
+a scalar) are textbook and are not proved here, as are the readings of the spinor-family statements: that the subset
+sums are the weights of the exterior algebra, that a representation of `SU(s)` is determined by its weights, that
+anomalies along diagonal directions determine them on all of `su(s)`, and that a quadratic field containing `√−1` or
+`√−3` is `ℚ(i)` or `ℚ(√−3)`. The same goes for the lattice behind the statements on link variables: that fixing the
+links of a maximal tree to `1` leaves, of all gauge transformations, only the conjugation of all remaining links by one
+common element, and that counting measure is, up to a factor, the invariant measure on a link with values in a countable
+group. For the bullets on the lock's ring with a prime inverted and on quaternion groups, only statements about integers
+and rationals are proved. Not proved here: the step from these to matrices and groups, which the docstrings explain;
+that an element of norm one in `ℤ[ω]` is a sixth root of unity; that the lock of `S(U(n₁) × ⋯ × U(n_k))` has exponent
+`lcm(nᵢ)` for `k ≥ 3`; and the remark on `SU(4) ⊂ SU(5)`.
 -/
 import Mathlib
 import GramVolume
@@ -831,6 +882,101 @@ theorem sm_lock_trivial {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ
       lockPhase ζ 6 0 0 = 1 ∧ lockPhase ζ 0 0 0 = 1 ∧ lockPhase ζ 3 1 0 = 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [lockPhase_eq_one_iff hζ] <;> omega
 
+/-! ### What a measurement could say about the lock
+
+The known particles are compatible with each part of the lock: with the part of order `k` divided out, the group is
+`(U(1) × SU(2) × SU(3))/Z_k` for `k = 1, 2, 3, 6`. This section states what would tell the four apart. All of it is in
+print: the electric charges in Koren and Martin (arXiv:2406.17850, sections 1 and 6.3), the magnetic monopoles in Tong
+(arXiv:1705.01853, section 3.2). The statements were written after the answer was known.
+
+A state has `y = 6Y`, twice its weak isospin `j₂`, twice the third part of the isospin `m₂`, with `|m₂| ≤ j₂` and
+`j₂ − m₂` even, and its triality `t`. Its electric charge is `m₂/2 + Y`, which is `(3 m₂ + y)/6`. That `y` is a whole
+number is an assumption about particles not seen yet: a finer unit of charge than that of the known particles is
+conceivable (Koren and Martin, section 6.3). A state that can be seen alone has no colour, so `3` divides `t`; this
+holds for a bound state as well, with `y`, `m₂` and `t` added up over its parts.
+
+* `lock_part_iff`: the part of order `k` acts trivially exactly when `k ∣ 6Y − 3·2j + 2t`.
+* `lock_free_charges`: the charges of states without colour are then the multiples of `k/6`, that is of `1`, `1/2`,
+  `1/3` and `1/6` for `k = 6, 3, 2, 1`.
+* `lock_whole_charges_iff`: so only the whole lock keeps every state without colour at a whole charge. One particle
+  without colour and with another charge would refute the lock of six, and with it the group `S(U(2) × U(3))`.
+* `lock_monopole_iff`: the magnetic monopoles allowed are those with a multiple of `6/k` Dirac units. So a monopole of
+  one unit would leave only the whole lock, and no monopole can refute the whole lock.
+
+What is not formalised: that charges and monopoles obey these rules is physics, taken from the papers. A charge can also
+be shifted by a second, hidden kind of light that mixes with ours (Holdom 1986), and then it says nothing about the
+lock. Every theory with the group `SU(5)` has the whole lock as well, so no such measurement singles out the arithmetic
+of this file. -/
+
+/-- **A part of the lock on a multiplet.** Let `k l = 6`. The part of the lock of order `k` is generated by the `l`-th
+power of the lock's generator, and this acts trivially exactly when `k ∣ 6Y − 3·2j + 2t`. -/
+theorem lock_part_iff {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 6) {k l : ℕ} (hkl : k * l = 6)
+    (y j₂ t : ℤ) : lockPhase ζ y j₂ t ^ l = 1 ↔ (k : ℤ) ∣ y - 3 * j₂ + 2 * t := by
+  have h6 : (k : ℤ) * l = 6 := by exact_mod_cast hkl
+  have hl : (l : ℤ) ≠ 0 := by
+    intro h
+    rw [h] at h6
+    omega
+  have e : lockPhase ζ y j₂ t ^ l = ζ ^ ((y - 3 * j₂ + 2 * t) * l) := by
+    rw [lockPhase_eq (hζ.ne_zero (by norm_num)), zpow_mul, zpow_natCast]
+  have d : ζ ^ ((y - 3 * j₂ + 2 * t) * l) = 1 ↔ (6 : ℤ) ∣ (y - 3 * j₂ + 2 * t) * l := by
+    exact_mod_cast hζ.zpow_eq_one_iff_dvd ((y - 3 * j₂ + 2 * t) * l)
+  rw [e, d]
+  constructor
+  · rintro ⟨c, hc⟩
+    exact ⟨c, mul_right_cancel₀ hl (by linear_combination hc - c * h6)⟩
+  · rintro ⟨c, hc⟩
+    exact ⟨c, by linear_combination (l : ℤ) * hc + c * h6⟩
+
+/-- **The electric charges of states without colour.** Let `k l = 6`, and divide out the part of the lock of order `k`.
+Some state without colour has the electric charge `c/6` exactly when `k` divides `c`. So the charges of such states are
+the multiples of `1`, `1/2`, `1/3` and `1/6` for `k = 6, 3, 2, 1`. -/
+theorem lock_free_charges {k l : ℤ} (hkl : k * l = 6) (c : ℤ) :
+    (∃ y j₂ m₂ t : ℤ, |m₂| ≤ j₂ ∧ 2 ∣ j₂ - m₂ ∧ 3 ∣ t ∧ k ∣ y - 3 * j₂ + 2 * t ∧ 3 * m₂ + y = c) ↔ k ∣ c := by
+  constructor
+  · rintro ⟨y, j₂, m₂, t, -, ⟨a, ha⟩, ⟨b, hb⟩, ⟨d, hd⟩, hc⟩
+    exact ⟨d + l * (m₂ + a - b),
+      by linear_combination hd - hc - (m₂ + a - b) * hkl + 3 * ha - 2 * hb⟩
+  · intro h
+    exact ⟨c, 0, 0, 0, by simp, by simp, by simp, by simpa using h, by ring⟩
+
+/-- **Only the whole lock keeps every state without colour at a whole charge.** Let `k l = 6` with `k` positive, and
+divide out the part of the lock of order `k`. Every state without colour has a whole electric charge exactly when
+`k = 6`. -/
+theorem lock_whole_charges_iff {k l : ℤ} (hk : 0 < k) (hkl : k * l = 6) :
+    (∀ y j₂ m₂ t : ℤ, |m₂| ≤ j₂ → 2 ∣ j₂ - m₂ → 3 ∣ t → k ∣ y - 3 * j₂ + 2 * t → 6 ∣ 3 * m₂ + y) ↔ k = 6 := by
+  constructor
+  · intro h
+    have h1 : (6 : ℤ) ∣ 3 * 0 + k := h k 0 0 0 (by simp) (by simp) (by simp) (by simp)
+    have h2 : k ≤ 6 := Int.le_of_dvd (by norm_num) ⟨l, hkl.symm⟩
+    omega
+  · intro h6 y j₂ m₂ t hm ha hb hd
+    have h := (lock_free_charges hkl (3 * m₂ + y)).mp ⟨y, j₂, m₂, t, hm, ha, hb, hd, rfl⟩
+    rwa [h6] at h
+
+/-- **The magnetic monopoles of each lock.** Let `k l = 6`, and divide out the part of the lock of order `k`. Carried
+once around the invisible string of a monopole with `n` Dirac units, a state of electric charge `Q` and triality `t`
+turns `n Q + τ t/3` times, where the whole number `τ` belongs to the monopole's colour field (textbook). Some `τ` makes
+this a whole number for every allowed state exactly when `l` divides `n`. So the smallest monopole has `1`, `2`, `3`
+and `6` units for `k = 6, 3, 2, 1`. -/
+theorem lock_monopole_iff {k l : ℤ} (hkl : k * l = 6) (n : ℤ) :
+    (∃ τ : ℤ, ∀ y j₂ m₂ t : ℤ, |m₂| ≤ j₂ → 2 ∣ j₂ - m₂ → k ∣ y - 3 * j₂ + 2 * t →
+      6 ∣ n * (3 * m₂ + y) + 2 * τ * t) ↔ l ∣ n := by
+  constructor
+  · rintro ⟨τ, h⟩
+    obtain ⟨c, hc⟩ : (6 : ℤ) ∣ n * (3 * 0 + k) + 2 * τ * 0 := h k 0 0 0 (by simp) (by simp) (by simp)
+    have hk : k ≠ 0 := by
+      intro h0
+      rw [h0] at hkl
+      omega
+    exact ⟨c, mul_left_cancel₀ hk (by linear_combination hc - c * hkl)⟩
+  · rintro ⟨a, ha⟩
+    refine ⟨n, fun y j₂ m₂ t _ hb hd => ?_⟩
+    obtain ⟨b, hb⟩ := hb
+    obtain ⟨d, hd⟩ := hd
+    exact ⟨a * d + n * (m₂ + b),
+      by linear_combination n * hd + 3 * n * hb + k * d * ha + a * d * hkl⟩
+
 /-! ### The lock's ring with a prime inverted -/
 
 /-- The norm form `x² − xy + y²` of `ℤ[ω]` vanishes only at `0`. -/
@@ -1079,15 +1225,17 @@ allows, `1` and `4` have both the form `a² + b²` (a norm from `ℤ[i]`) and th
 form. The proof reads `a² + b²` modulo `9` and `a² + ab + b²` modulo `8`. Córdova, Hsin and Zhang (arXiv:2308.11706,
 eq. (2.19)) find that a theory in 3 + 1 dimensions with a `ℤ_N` one-form symmetry and a non-invertible duality `S` can
 be gapped with that symmetry kept only when `N = a² + b²`, and with a triality `ST` only when `N = a² + ab + b²`; for
-other `N` the duality or triality defects "can only appear in gapless phases". For `S` they find no further obstruction;
-for `ST` a second invariant can exclude symmetric gapped phases for the allowed `N` too (their §3.5.1). Apte, Córdova
-and Lam (arXiv:2212.14605, Theorems 5 and 6) give the same conditions in the form `N = k²ℓ` with `x² + 1`, or
-`x² + x + 1`, divisible by `ℓ` for some integer `x`. So `6` is the only allowed lock order excluded for both. This was
-found after the answer was known, and it does not single out what happens: the conditions are those found on spin
-manifolds, gapped phases without topological order are excluded for both already at `N = 4`, in the phase diagram
-that Apte, Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling the orders `5` and `6`
-behave alike (both gapless), and the conditions ask for a `ℤ_N` one-form symmetry, while the Standard Model with the
-whole `ℤ₆` divided out has no electric one (arXiv:2610.00461, eq. (2.14)). -/
+other `N` the duality or triality defects "can only appear in gapless phases". For `S` they find no further obstruction
+to such a phase, but a second invariant can exclude one without topological order (their Theorems 1 and 2); for `ST` it
+can exclude every one, for the allowed `N` too (their §3.5.1). Apte, Córdova and Lam (arXiv:2212.14605, Theorems 5 and
+6) give the same conditions in the form `N = k²ℓ` with `x² + 1`, or `x² + x + 1`, divisible by `ℓ` for some integer `x`.
+So `6` is the only allowed lock order excluded for both (the gauging `ST⁴`, of the same family, allows it:
+`6 = 1 + 1 + 4`, their (2.19)). This was found after the answer was known, and it does not single out what happens: the
+conditions are those found on spin manifolds, gapped phases without topological order are excluded for both already at
+`N = 4`, in the phase diagram that Apte, Córdova and Lam advocate for the Villain lattice theory at its self-dual
+coupling the orders `5` and `6` behave alike (both gapless), and the conditions ask for a `ℤ_N` one-form symmetry, while
+the Standard Model with the whole `ℤ₆` divided out has no electric one, only a magnetic one if there are no dynamical
+monopoles (arXiv:2610.00461, eq. (2.14)). -/
 theorem lock_order_norms :
     (∀ n ∈ ({1, 2, 4} : Finset ℤ), ∃ a b : ℤ, a ^ 2 + b ^ 2 = n) ∧
       (∀ n ∈ ({1, 3, 4} : Finset ℤ), ∃ a b : ℤ, a ^ 2 + a * b + b ^ 2 = n) ∧
@@ -4351,7 +4499,8 @@ plane `q = l = 0`, `d = −u`, `n = −e`. With `x = 2u + d`, `y = u + 2d`, `z =
 `x + y + z + w = 0`, and the `U(1)³` anomaly is then `x³ + y³ + z³ + w³ = 3(x + y)(x + z)(x + w)`, a product; so, as in
 `hypercharge_unique`, no theorem of Fermat type is needed. One is needed in `hypercharge_unique_rat`, which drops the
 gravitational equation. Lohitsiri and Tong state the case `q ≠ 0`: the solutions are the combinations of `Y` and
-`B − L`; they do not mention the exchange. -/
+`B − L`, if `ν^c` has no Majorana mass (with one it carries no hypercharge and the charges are fixed as without it,
+their p. 4); they do not mention the exchange. -/
 theorem anomaly_planes (q u d l e n : ℚ) :
     (2 * q + u + d = 0 ∧ 3 * q + l = 0 ∧ 6 * q + 3 * u + 3 * d + 2 * l + e + n = 0 ∧
       6 * q ^ 3 + 3 * u ^ 3 + 3 * d ^ 3 + 2 * l ^ 3 + e ^ 3 + n ^ 3 = 0) ↔
@@ -4684,6 +4833,154 @@ theorem weyl_ge_fifteen {c : Content} {m : ℤ} (hm : m = 2 ∨ m = 3 ∨ m = 6)
       rcases hyz' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact Or.inl hyz
       · exact Or.inr hyz
+
+/-- The sum of the cubes of a list on which the cube is `a x + b`. -/
+private theorem sum_cubes_affine {a b : ℤ} {l : List ℤ} (h : ∀ x ∈ l, x ^ 3 = a * x + b) :
+    (l.map (· ^ 3)).sum = a * l.sum + b * l.length := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    have h1 : x ^ 3 = a * x + b := h x (by simp)
+    have h2 := ih fun y hy => h y (by simp [hy])
+    simp only [List.map_cons, List.sum_cons, List.length_cons]
+    push_cast
+    linear_combination h1 + h2
+
+/-- If `a x + b` is not negative on a list, its sum is not negative, and if the sum is `0` every term is `0`. -/
+private theorem sum_affine_nonneg {a b : ℤ} {l : List ℤ} (h : ∀ x ∈ l, 0 ≤ a * x + b) :
+    0 ≤ a * l.sum + b * l.length ∧ (a * l.sum + b * l.length = 0 → ∀ x ∈ l, a * x + b = 0) := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    have h1 : 0 ≤ a * x + b := h x (by simp)
+    obtain ⟨h2, h3⟩ := ih fun y hy => h y (by simp [hy])
+    simp only [List.sum_cons, List.length_cons]
+    push_cast
+    refine ⟨by linarith, fun hs y hy => ?_⟩
+    rcases List.mem_cons.1 hy with hyx | hyl
+    · rw [hyx]
+      linarith
+    · exact h3 (by linarith) y hyl
+
+/-- The sum and the length of a list of the two numbers `−4` and `2`, by counting. -/
+private theorem sum_two_values {l : List ℤ} (h : ∀ x ∈ l, x = -4 ∨ x = 2) :
+    l.sum = -4 * l.count (-4) + 2 * l.count 2 ∧ l.length = l.count (-4) + l.count 2 := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    obtain ⟨h1, h2⟩ := ih fun y hy => h y (by simp [hy])
+    rcases h x (by simp) with hx | hx
+    · have e1 : (x :: l).count (-4) = l.count (-4) + 1 := by rw [hx, List.count_cons_self]
+      have e2 : (x :: l).count 2 = l.count 2 := List.count_cons_of_ne (by omega)
+      rw [e1, e2, List.sum_cons, List.length_cons]
+      constructor <;> omega
+    · have e1 : (x :: l).count (-4) = l.count (-4) := List.count_cons_of_ne (by omega)
+      have e2 : (x :: l).count 2 = l.count 2 + 1 := by rw [hx, List.count_cons_self]
+      rw [e1, e2, List.sum_cons, List.length_cons]
+      constructor <;> omega
+
+/-- **With the lock of six the observed charges are the smallest that balance, for any number of families.** Take a
+content without mirror quarks (no `(3,1)` and no `(3̄,2)`), in which the charges of different families may differ. If it
+is anomaly-free, the lock of six acts trivially on it and no value of `6Y` is larger than `6` in size, then every quark
+doublet has `6Y = 1`, and of the antitriplets half have `−4` and half have `2`. If there are as many lepton doublets as
+quark doublets, each of them has `−3`, and if there are as many singlets as quark doublets, each of them has `6`. So,
+with these numbers, every family has the observed charges, and no such content with a family in it has all its charges
+smaller than `6` in size. For three families this is in print, from a search by computer (T. Bandyopadhyay,
+arXiv:2612.00218, Table SI). Here the number of families is free, and the proof is short: on the few charges that are
+left the cube is a linear function. "Smallest" is a choice and not a law of physics, and the number of families is not
+fixed. The statement was written after the answer was known. -/
+theorem lock_smallest_charges {c : Content} (ha : c.AnomalyFree) (hl : c.Lock 6) (ht : c.t = []) (hqb : c.qb = [])
+    (hs : ∀ x ∈ c.s, |x| ≤ 6) (hd : ∀ x ∈ c.d, |x| ≤ 6) (htb : ∀ x ∈ c.tb, |x| ≤ 6) (hq : ∀ x ∈ c.q, |x| ≤ 6) :
+    (∀ x ∈ c.q, x = 1) ∧ (∀ x ∈ c.tb, x = -4 ∨ x = 2) ∧ c.tb.count (-4) = c.q.length ∧
+      c.tb.count 2 = c.q.length ∧ (c.d.length = c.q.length → ∀ x ∈ c.d, x = -3) ∧
+      (c.s.length = c.q.length → ∀ x ∈ c.s, x = 6) := by
+  obtain ⟨hls, hld, -, hltb, hlq, -⟩ := hl
+  obtain ⟨h33, -, h1, h2, hg, hc⟩ := ha
+  -- the lock and the size leave few values
+  have q1 : ∀ x ∈ c.q, x = 1 ∨ x = -5 := by
+    intro x hx
+    have e := hlq x hx
+    have b := abs_le.1 (hq x hx)
+    omega
+  have tb1 : ∀ x ∈ c.tb, x = -4 ∨ x = 2 := by
+    intro x hx
+    have e := hltb x hx
+    have b := abs_le.1 (htb x hx)
+    omega
+  have d1 : ∀ x ∈ c.d, x = -3 ∨ x = 3 := by
+    intro x hx
+    have e := hld x hx
+    have b := abs_le.1 (hd x hx)
+    omega
+  have s1 : ∀ x ∈ c.s, x = -6 ∨ x = 0 ∨ x = 6 := by
+    intro x hx
+    have e := hls x hx
+    have b := abs_le.1 (hs x hx)
+    omega
+  -- on them the cube is linear
+  have q3 : (c.q.map (· ^ 3)).sum = 21 * c.q.sum + -20 * c.q.length := by
+    refine sum_cubes_affine fun x hx => ?_
+    rcases q1 x hx with rfl | rfl <;> norm_num
+  have tb3 : (c.tb.map (· ^ 3)).sum = 12 * c.tb.sum + -16 * c.tb.length := by
+    refine sum_cubes_affine fun x hx => ?_
+    rcases tb1 x hx with rfl | rfl <;> norm_num
+  have d3 : (c.d.map (· ^ 3)).sum = 9 * c.d.sum + 0 * c.d.length := by
+    refine sum_cubes_affine fun x hx => ?_
+    rcases d1 x hx with rfl | rfl <;> norm_num
+  have s3 : (c.s.map (· ^ 3)).sum = 36 * c.s.sum + 0 * c.s.length := by
+    refine sum_cubes_affine fun x hx => ?_
+    rcases s1 x hx with rfl | rfl | rfl <;> norm_num
+  -- so the balance of the cubes gives the sum of the charges of the quark doublets
+  have hN : (c.tb.length : ℤ) = 2 * c.q.length := by
+    have t0 : c.t.length = 0 := by simp [ht]
+    have qb0 : c.qb.length = 0 := by simp [hqb]
+    omega
+  rw [ht, hqb] at h1 hg hc
+  rw [hqb] at h2
+  simp only [List.sum_nil, List.map_nil] at h1 h2 hg hc
+  have hS : c.q.sum = c.q.length := by linarith only [q3, tb3, d3, s3, hN, h1, h2, hg, hc]
+  have hSd : c.d.sum = -3 * c.q.length := by linarith only [h2, hS]
+  have hSs : c.s.sum = 6 * c.q.length := by linarith only [h1, h2, hg, hS]
+  obtain ⟨n1, n2⟩ := sum_two_values tb1
+  refine ⟨fun x hx => ?_, tb1, by omega, by omega, fun hn x hx => ?_, fun hn x hx => ?_⟩
+  · have key := (sum_affine_nonneg (a := -1) (b := 1) (l := c.q) fun y hy => by
+      rcases q1 y hy with h | h <;> omega).2 (by linarith only [hS]) x hx
+    linarith only [key]
+  · have hn' : (c.d.length : ℤ) = c.q.length := by rw [hn]
+    have key := (sum_affine_nonneg (a := 1) (b := 3) (l := c.d) fun y hy => by
+      rcases d1 y hy with h | h <;> omega).2 (by linarith only [hSd, hn']) x hx
+    linarith only [key]
+  · have hn' : (c.s.length : ℤ) = c.q.length := by rw [hn]
+    have key := (sum_affine_nonneg (a := -1) (b := 6) (l := c.s) fun y hy => by
+      rcases s1 y hy with h | h | h <;> omega).2 (by linarith only [hSs, hn']) x hx
+    linarith only [key]
+
+/-- **Part of the lock is not enough.** With the part of order three only, two families can have all values of `6Y` at
+most `3` in size, and with the part of order two only, three families can have them at most `2` in size: anomaly-free,
+without a gauge-invariant mass term and without mirror quarks, with as many lepton doublets and as many singlets as
+quark doublets, and different charges in different families. So that the observed charges are the smallest ones
+(`lock_smallest_charges`) is a property of the whole lock of six. -/
+theorem lock_part_smaller_charges :
+    (∃ c : Content, c.AnomalyFree ∧ c.Chiral ∧ c.Lock 3 ∧ c.t = [] ∧ c.qb = [] ∧ c.q.length = 2 ∧
+      c.d.length = 2 ∧ c.s.length = 2 ∧ ∀ x ∈ c.s ++ c.d ++ c.tb ++ c.q, -3 ≤ x ∧ x ≤ 3) ∧
+    ∃ c : Content, c.AnomalyFree ∧ c.Chiral ∧ c.Lock 2 ∧ c.t = [] ∧ c.qb = [] ∧ c.q.length = 3 ∧
+      c.d.length = 3 ∧ c.s.length = 3 ∧ ∀ x ∈ c.s ++ c.d ++ c.tb ++ c.q, -2 ≤ x ∧ x ≤ 2 := by
+  refine ⟨⟨⟨[-3, -3], [0, 3], [], [-1, -1, 2, 2], [-2, 1], []⟩, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩,
+    ⟨⟨[2, 2, 2], [-1, -1, -1], [], [-2, 0, 0, 0, 0, 0], [-1, 1, 1], []⟩, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, ?_⟩⟩
+  · unfold Content.AnomalyFree
+    decide +kernel
+  · unfold Content.Chiral
+    decide +kernel
+  · unfold Content.Lock
+    decide +kernel
+  · decide +kernel
+  · unfold Content.AnomalyFree
+    decide +kernel
+  · unfold Content.Chiral
+    decide +kernel
+  · unfold Content.Lock
+    decide +kernel
+  · decide +kernel
 
 /-! ### The cubic anomaly of antisymmetric powers -/
 
@@ -6955,10 +7252,10 @@ theorem exists_short_texts (L : ℕ) :
         rw [Finset.card_univ, card_vector, Fintype.card_bool]))
     _ < 2 ^ (L + 1) := Nat.geomSum_lt le_rfl fun i hi => Finset.mem_range.1 hi
 
-/-- **What a rule is worth.** In whatever language, fewer than `2 ^ (L + 1)` outcomes of a measurement are predicted
-by a rule of at most `L` binary letters. So if a measurement has `N` equally likely outcomes, the chance that the
-observed one has such a rule is below `2 ^ (L + 1) / N`: a rule counts for something when it is much shorter than the
-`log₂ N` letters it takes to write the outcome down. -/
+/-- **What a rule is worth.** In any one language, fewer than `2 ^ (L + 1)` outcomes of a measurement are predicted by a
+rule of at most `L` binary letters. So if a measurement has `N` equally likely outcomes, the chance that the observed
+one has such a rule is below `2 ^ (L + 1) / N`: a rule counts for something when it is much shorter than the `log₂ N`
+letters it takes to write the outcome down, in a language fixed before the outcome is known. -/
 theorem short_rules_predict_few {X O : Type*} (L : ℕ) (read : List Bool → Option X) (outcome : X → O)
     (E : Finset O) (hE : ∀ o ∈ E, ∃ t : List Bool, t.length ≤ L ∧ ∃ x, read t = some x ∧ outcome x = o) :
     E.card < 2 ^ (L + 1) := by
@@ -10043,9 +10340,10 @@ Kac (1998) calls a module `V` of a Lie superalgebra `g` *strongly transitive* if
 uses that `Λ²sl_n`, with the centre of the even part acting by scalars, is strongly transitive only for `n = 2` and `3`.
 The condition `g · v = V` is proved here for all matrices acting on the antisymmetric `n × n` matrices by
 `M ↦ A M + M Aᵀ`: it holds exactly when `n ≤ 3` (`antisymm_reach_iff`). For two matrices acting on `k × u` matrices by
-`M ↦ X M + M Yᵀ` it holds exactly when `k ≤ 1` or `u ≤ 1` (`tensor_reach_iff`), so `u ≥ 2` copies of a representation
-of size `k ≥ 2` never satisfy it, even when matrices act on the copies too. Both facts are elementary. They say which
-modules pass the condition, not why nature would use it. -/
+`M ↦ X M + M Yᵀ` it holds exactly when `k ≤ 1` or `u ≤ 1` (`tensor_reach_iff`), so `u ≥ 2` copies of a representation of
+size `k ≥ 2` never satisfy it, even when matrices act on the copies too. This is about even vectors: a module that is
+odd throughout passes with nothing to check, and those of `E(5|10)` and `E(3|6)` are odd throughout (Kac 2002,
+pp. 326–328). Both facts are elementary. They say which even modules pass the condition, not why nature would use it. -/
 
 section StrongTransitivity
 
@@ -10315,7 +10613,8 @@ private theorem unitMat_entry {k u : ℕ} (X : Matrix (Fin k) (Fin k) ℂ) (Y : 
 `k × u` complex matrices, every `N` is `X M + M Yᵀ` for some `X` and `Y`, whichever nonzero `M` is given, exactly when
 `k ≤ 1` or `u ≤ 1`. This is the condition `g · v = V` for the matrices in `k` and in `u` variables acting on
 `ℂᵏ ⊗ ℂᵘ`. For `k, u ≥ 2`, `X E₁₁ + E₁₁ Yᵀ` vanishes outside the first row and column, so it is never `E₂₂`: `u ≥ 2`
-copies of a representation of size `k ≥ 2` never satisfy the condition, even when matrices act on the copies too. -/
+copies of a representation of size `k ≥ 2` never satisfy the condition for even vectors, even when matrices act on the
+copies too. -/
 theorem tensor_reach_iff (k u : ℕ) :
     (∀ M : Matrix (Fin k) (Fin u) ℂ, M ≠ 0 → ∀ N : Matrix (Fin k) (Fin u) ℂ,
       ∃ (X : Matrix (Fin k) (Fin k) ℂ) (Y : Matrix (Fin u) (Fin u) ℂ), X * M + M * Yᵀ = N) ↔ k ≤ 1 ∨ u ≤ 1 := by
@@ -14012,11 +14311,11 @@ The Standard Model's forces are the blocks `3 + 2` of matrices in five variables
 of an entry that joins the weak pair to something neutral. Five variables leave no such entry: the entries that join
 colour to weak carry colour. Published work breaks a larger symmetry with one hidden direction, an interval whose two
 ends act as mirrors (Kawamura), and, with a sixth variable added, finds the Higgs field among the components of the
-force field along that direction: "gauge-Higgs unification" (Burdman and Nomura; Haba, Hosotani, Kawamura and
-Yamashita; Lim and Maru). A mirror reverses some of the variables: it is a diagonal matrix of signs. At low energy a
-component of the force field survives when both mirrors keep it, and a component along the hidden direction survives,
-as a scalar field, when both mirrors flip it. That rule, the hidden direction and the sixth variable are physics, taken
-from those sources and put in by hand; this section proves the bookkeeping that follows from them.
+force field along that direction: "gauge-Higgs unification" (Hall, Nomura and Smith; Burdman and Nomura; Haba, Hosotani,
+Kawamura and Yamashita; Lim and Maru). A mirror reverses some of the variables: it is a diagonal matrix of signs. At low
+energy a component of the force field survives when both mirrors keep it, and a component along the hidden direction
+survives, as a scalar field, when both mirrors flip it. That rule, the hidden direction and the sixth variable are
+physics, taken from those sources and put in by hand; this section proves the bookkeeping that follows from them.
 
 Write a mirror as a function `s` to `Bool`, `true` for a reversed variable. For a pair of mirrors `s, t` and two
 different variables `i, j`, the entry `(i, j)` is kept as a force when `s i = s j` and `t i = t j` (`KeptForce`), kept
@@ -14083,8 +14382,9 @@ def hexMirror : Fin 3 → Bool := ![false, false, true]
 /-- **Two mirrors on six variables keep the Standard Model's forces and one Higgs doublet.** Of the 30 entries `(i, j)`,
 `i ≠ j`, the mirrors `diag(+, +, +, +, +, −)` and `diag(−, −, −, +, +, −)` keep as forces exactly the entries inside the
 colour block and inside the weak block, 8 of them; they keep as scalars exactly the entries that join a weak variable
-to the sixth, 4 of them; and they remove the other 18. The pair is that of Lim and Maru (arXiv:0706.1397); that the
-kept entries are the fields that survive at low energy is physics from that source, not proved here. -/
+to the sixth, 4 of them; and they remove the other 18. The pair is that of Lim and Maru (arXiv:0706.1397) and, up to
+the overall sign of the second mirror, that of Hall, Nomura and Smith (arXiv:hep-ph/0107331, section 5); that the kept
+entries are the fields that survive at low energy is physics from those sources, not proved here. -/
 theorem higgs_home :
     (∀ i j : Fin 6, KeptForce homeFirst homeSecond i j ↔
         i ≠ j ∧ ((i ∈ homeColour ∧ j ∈ homeColour) ∨ (i ∈ homeWeak ∧ j ∈ homeWeak))) ∧
@@ -17759,6 +18059,357 @@ theorem spacetime_corner_cubic_odd :
 
 end ThreeCorners
 
+/-! ### Counting light rays only, another direction of time spreads the grid widest
+
+The section on the widest spacing asks for the direction of time whose shortest nonzero whole-number list is longest. A
+second version of that question looks only at the lists of value `0` under `stForm`, the light rays of the grid. For the
+theories of free particles on a torus these are the states without spin, and the largest gap among them is studied
+beside the largest gap among all states (A. Mehra, arXiv:2612.03720, introduction). This section answers the second
+version for the grid of `stForm`, and the answer is not the corner `(1, 1, 1, 3)`:
+
+* `spacetime_light_tick`: for the tick `(0, 0, 0, 1)` every nonzero list of value `0` has squared length at least `2`,
+  and the list `(1, 0, 0, 1)` has squared length `2`.
+* `spacetime_light_corner`: for the corner the three lists `cellBase` of value `0` have squared length `4/3`.
+* `spacetime_light_bound`: for every whole-number direction of time some nonzero list of value `0` has squared length at
+  most `2`.
+* `spacetime_light_unique`: a whole-number direction of time for which it is never below `2` is carried by finitely many
+  mirrors in lists of value `2` to a multiple of the tick.
+
+At right angles to the tick there are twelve lists of value `2` (`spacetime_tick_corner`), the pattern of the roots of
+`SU(4)` (textbook), and at right angles to the corner there are eight, those of colour and of the weak force
+(`spacetime_corner_mirrors`). So the statement that the widest spacing picks the corner depends on which lists are
+counted.
+
+What is not formalised. The statements are about whole-number directions of time. For all real ones the result is
+published in the paper already used for the widest spacing: the largest value is `2` in up to six dimensions, and in
+four it is reached at one point up to the symmetries of the grid, `(0, 0, 0, 1)` (C. Bavard, Comment. Math. Helv. 82
+(2007), 39–60, Proposition 3.4 and Table 4). The torus theories of the first paragraph have an even ruler and as many
+directions of time as of space, unlike `stForm`. Nothing here says which of the two versions, if any, a physical theory
+should ask for. The statements were written after the answer was known. Three, eight and twelve count lists, not
+families. -/
+
+section LightSpacing
+
+/-- The direction of time `t` spreads the light rays of the grid at least as wide as the tick `(0, 0, 0, 1)` does
+(`spacetime_light_tick`): every nonzero whole-number list of value `0` has squared length at least `2` for `t`. Without
+division: `2 (−t·t) ≤ stLength t p`. -/
+def StLightWidest (t : Fin 4 → ℤ) : Prop :=
+  ∀ p : Fin 4 → ℤ, p ≠ 0 → stForm p p = 0 → 2 * (-(stForm t t)) ≤ stLength t p
+
+/-- **For the tick every light ray has squared length at least `2`.** The tick `stTick = (0, 0, 0, 1)` has the
+property `StLightWidest`, and the list `(1, 0, 0, 1)`, the first of the lists `cellBase`, has value `0` and squared
+length exactly `2` for it. By `spacetime_light_bound` no whole-number direction of time does better. -/
+theorem spacetime_light_tick :
+    StLightWidest stTick ∧ stForm (cellBase 0) (cellBase 0) = 0 ∧
+      stLength stTick (cellBase 0) = 2 * (-(stForm stTick stTick)) := by
+  refine ⟨?_, by decide +kernel, by decide +kernel⟩
+  intro p hp h0
+  have hT : stForm stTick stTick = -1 := by decide +kernel
+  have e : stForm stTick p = -(p 3) := by
+    rw [stForm_comm stTick p, stForm_eval p stTick 0 0 0 1 (by decide +kernel)]
+    ring
+  have hN : p 0 * p 0 + p 1 * p 1 + p 2 * p 2 - p 3 * p 3 = 0 := h0
+  have q0 := mul_self_nonneg (p 0)
+  have q1 := mul_self_nonneg (p 1)
+  have q2 := mul_self_nonneg (p 2)
+  have h3 : p 3 ≠ 0 := by
+    intro h
+    rw [h] at hN
+    exact hp (eq_zero_of_entries p (mul_self_eq_zero.mp (by linarith)) (mul_self_eq_zero.mp (by linarith))
+      (mul_self_eq_zero.mp (by linarith)) h)
+  have h4 : 0 < p 3 * p 3 := mul_self_pos.mpr h3
+  have h5 : 1 ≤ p 3 * p 3 := by omega
+  simp only [stLength]
+  rw [hT, h0, e]
+  linarith
+
+/-- **For the corner three light rays are shorter.** The three lists `cellBase`, `(1, 0, 0, 1)`, `(0, 1, 0, 1)` and
+`(0, 0, 1, 1)`, have value `0` and squared length `4/3` for the corner `stCorner = (1, 1, 1, 3)`. So the corner does not
+have the property `StLightWidest`. -/
+theorem spacetime_light_corner :
+    (∀ k : Fin 3, stForm (cellBase k) (cellBase k) = 0 ∧
+        3 * stLength stCorner (cellBase k) = 4 * (-(stForm stCorner stCorner))) ∧
+      ¬ StLightWidest stCorner := by
+  refine ⟨by decide +kernel, fun h => ?_⟩
+  have h1 := h (cellBase 0) (ne_zero_of_entry (cellBase 0) 0 (by decide +kernel)) (by decide +kernel)
+  revert h1
+  decide +kernel
+
+/-- A mirror in a list of value `2` keeps the property `StLightWidest`. -/
+private theorem light_mirror (v t : Fin 4 → ℤ) (hv : stForm v v = 2) (hw : StLightWidest t) :
+    StLightWidest (stMirror v t) := by
+  intro p hp hp0
+  have h0 : stForm (stMirror v p) (stMirror v p) = 0 := by
+    rw [stMirror_form v p p hv]
+    exact hp0
+  have h := hw (stMirror v p) (stMirror_ne_zero v p hv hp) h0
+  have e1 := stLength_mirror v (stMirror v t) p hv
+  rw [stMirror_invol v t hv] at e1
+  rw [stMirror_form v t t hv, ← e1]
+  exact h
+
+/-- Inside the tent the light ray towards the largest entry of space is short: if `0 ≤ b ≤ a`, `0 ≤ c ≤ a` and
+`a + b + c ≤ d`, then `(d − a)² ≤ d² − a² − b² − c²`. -/
+private theorem light_scalar (a b c d : ℤ) (hb : 0 ≤ b) (hc : 0 ≤ c) (hba : b ≤ a) (hca : c ≤ a)
+    (hd : a + b + c ≤ d) : (d - a) * (d - a) ≤ d * d - a * a - b * b - c * c := by
+  have h1 : 0 ≤ a * (d - a - b - c) := mul_nonneg (by linarith) (by linarith)
+  have h2 : 0 ≤ b * (2 * a - b) := mul_nonneg hb (by linarith)
+  have h3 : 0 ≤ c * (2 * a - c) := mul_nonneg hc (by linarith)
+  linarith
+
+/-- The case of equality in `light_scalar`: if moreover `0 < d² − a² − b² − c² ≤ (d − a)²`, then `a`, `b` and `c` are
+`0`. -/
+private theorem light_equal (a b c d : ℤ) (hb : 0 ≤ b) (hc : 0 ≤ c) (hba : b ≤ a) (hca : c ≤ a)
+    (hd : a + b + c ≤ d) (hM : 0 < d * d - a * a - b * b - c * c)
+    (h : d * d - a * a - b * b - c * c ≤ (d - a) * (d - a)) : a = 0 ∧ b = 0 ∧ c = 0 := by
+  have h1 : 0 ≤ a * (d - a - b - c) := mul_nonneg (by linarith) (by linarith)
+  have h2 : 0 ≤ b * (2 * a - b) := mul_nonneg hb (by linarith)
+  have h3 : 0 ≤ c * (2 * a - c) := mul_nonneg hc (by linarith)
+  have z1 : a * (d - a - b - c) = 0 := le_antisymm (by linarith) h1
+  have z2 : b * (2 * a - b) = 0 := le_antisymm (by linarith) h2
+  have z3 : c * (2 * a - c) = 0 := le_antisymm (by linarith) h3
+  have hb0 : b = 0 := by
+    rcases mul_eq_zero.mp z2 with k | k
+    · exact k
+    · omega
+  have hc0 : c = 0 := by
+    rcases mul_eq_zero.mp z3 with k | k
+    · exact k
+    · omega
+  have ha0 : a = 0 := by
+    rcases mul_eq_zero.mp z1 with k | k
+    · exact k
+    · exfalso
+      have hda : d = a := by omega
+      rw [hda, hb0, hc0] at hM
+      linarith
+  exact ⟨ha0, hb0, hc0⟩
+
+/-- For every direction of time `t` and each of the three directions of space there is a nonzero list of value `0` with
+cleared length `2 (|t₃| − |tᵢ|)²`: the signs of `tᵢ` and of `t₃` at those two places, and `0` elsewhere. -/
+private theorem light_lists (t : Fin 4 → ℤ) :
+    (∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p = 2 * ((|t 3| - |t 0|) * (|t 3| - |t 0|))) ∧
+      (∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p = 2 * ((|t 3| - |t 1|) * (|t 3| - |t 1|))) ∧
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p = 2 * ((|t 3| - |t 2|) * (|t 3| - |t 2|)) := by
+  choose v hv hu using fun i : Fin 4 => abs_as_sign (t i)
+  have hne : v 3 ≠ 0 := by
+    intro h
+    have h1 := hv 3
+    rw [h] at h1
+    norm_num at h1
+  refine ⟨?_, ?_, ?_⟩
+  · obtain ⟨p, p0, p1, p2, p3⟩ : ∃ p : Fin 4 → ℤ, p 0 = v 0 ∧ p 1 = 0 ∧ p 2 = 0 ∧ p 3 = v 3 :=
+      ⟨![v 0, 0, 0, v 3], rfl, rfl, rfl, rfl⟩
+    have hN : stForm p p = 0 := by
+      rw [stForm_eval p p (v 0) 0 0 (v 3) ⟨p0, p1, p2, p3⟩, p0, p3]
+      linear_combination hv 0 - hv 3
+    have hT : stForm t p = |t 0| - |t 3| := by
+      rw [stForm_eval t p (v 0) 0 0 (v 3) ⟨p0, p1, p2, p3⟩]
+      linear_combination hu 3 - hu 0
+    refine ⟨p, ne_zero_of_entry p 3 (by rw [p3]; exact hne), hN, ?_⟩
+    simp only [stLength]
+    rw [hN, hT]
+    ring
+  · obtain ⟨p, p0, p1, p2, p3⟩ : ∃ p : Fin 4 → ℤ, p 0 = 0 ∧ p 1 = v 1 ∧ p 2 = 0 ∧ p 3 = v 3 :=
+      ⟨![0, v 1, 0, v 3], rfl, rfl, rfl, rfl⟩
+    have hN : stForm p p = 0 := by
+      rw [stForm_eval p p 0 (v 1) 0 (v 3) ⟨p0, p1, p2, p3⟩, p1, p3]
+      linear_combination hv 1 - hv 3
+    have hT : stForm t p = |t 1| - |t 3| := by
+      rw [stForm_eval t p 0 (v 1) 0 (v 3) ⟨p0, p1, p2, p3⟩]
+      linear_combination hu 3 - hu 1
+    refine ⟨p, ne_zero_of_entry p 3 (by rw [p3]; exact hne), hN, ?_⟩
+    simp only [stLength]
+    rw [hN, hT]
+    ring
+  · obtain ⟨p, p0, p1, p2, p3⟩ : ∃ p : Fin 4 → ℤ, p 0 = 0 ∧ p 1 = 0 ∧ p 2 = v 2 ∧ p 3 = v 3 :=
+      ⟨![0, 0, v 2, v 3], rfl, rfl, rfl, rfl⟩
+    have hN : stForm p p = 0 := by
+      rw [stForm_eval p p 0 0 (v 2) (v 3) ⟨p0, p1, p2, p3⟩, p2, p3]
+      linear_combination hv 2 - hv 3
+    have hT : stForm t p = |t 2| - |t 3| := by
+      rw [stForm_eval t p 0 0 (v 2) (v 3) ⟨p0, p1, p2, p3⟩]
+      linear_combination hu 3 - hu 2
+    refine ⟨p, ne_zero_of_entry p 3 (by rw [p3]; exact hne), hN, ?_⟩
+    simp only [stLength]
+    rw [hN, hT]
+    ring
+
+/-- Inside the tent `|t₀| + |t₁| + |t₂| ≤ |t₃|` some light ray has squared length at most `2`: the one towards the
+largest of `|t₀|`, `|t₁|` and `|t₂|`. -/
+private theorem tent_light (t : Fin 4 → ℤ) (h : |t 0| + |t 1| + |t 2| ≤ |t 3|) :
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+  have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+  have a0 := abs_nonneg (t 0)
+  have a1 := abs_nonneg (t 1)
+  have a2 := abs_nonneg (t 2)
+  have s0 := abs_mul_abs_self (t 0)
+  have s1 := abs_mul_abs_self (t 1)
+  have s2 := abs_mul_abs_self (t 2)
+  have s3 := abs_mul_abs_self (t 3)
+  obtain ⟨⟨p, hp, hp0, hpl⟩, ⟨q, hq, hq0, hql⟩, ⟨r, hr, hr0, hrl⟩⟩ := light_lists t
+  have c0 : |t 1| ≤ |t 0| → |t 2| ≤ |t 0| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := light_scalar (|t 0|) (|t 1|) (|t 2|) (|t 3|) a1 a2 h1 h2 (by linarith)
+    refine ⟨p, hp, hp0, ?_⟩
+    rw [hpl, hN]
+    linarith
+  have c1 : |t 0| ≤ |t 1| → |t 2| ≤ |t 1| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := light_scalar (|t 1|) (|t 0|) (|t 2|) (|t 3|) a0 a2 h1 h2 (by linarith)
+    refine ⟨q, hq, hq0, ?_⟩
+    rw [hql, hN]
+    linarith
+  have c2 : |t 0| ≤ |t 2| → |t 1| ≤ |t 2| →
+      ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+    intro h1 h2
+    have k := light_scalar (|t 2|) (|t 0|) (|t 1|) (|t 3|) a0 a1 h1 h2 (by linarith)
+    refine ⟨r, hr, hr0, ?_⟩
+    rw [hrl, hN]
+    linarith
+  rcases le_total (|t 0|) (|t 1|) with h01 | h10
+  · rcases le_total (|t 1|) (|t 2|) with h12 | h21
+    · exact c2 (le_trans h01 h12) h12
+    · exact c1 h01 h21
+  · rcases le_total (|t 0|) (|t 2|) with h02 | h20
+    · exact c2 h02 (le_trans h10 h02)
+    · exact c0 h10 h20
+
+/-- Inside the tent `|t₀| + |t₁| + |t₂| ≤ |t₃|`, a direction of time with the property `StLightWidest` has
+`t₀ = t₁ = t₂ = 0`. -/
+private theorem tent_light_unique (t : Fin 4 → ℤ) (ht : stForm t t < 0) (h : |t 0| + |t 1| + |t 2| ≤ |t 3|)
+    (hw : StLightWidest t) : t 0 = 0 ∧ t 1 = 0 ∧ t 2 = 0 := by
+  have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+  have a0 := abs_nonneg (t 0)
+  have a1 := abs_nonneg (t 1)
+  have a2 := abs_nonneg (t 2)
+  have s0 := abs_mul_abs_self (t 0)
+  have s1 := abs_mul_abs_self (t 1)
+  have s2 := abs_mul_abs_self (t 2)
+  have s3 := abs_mul_abs_self (t 3)
+  obtain ⟨⟨p, hp, hp0, hpl⟩, ⟨q, hq, hq0, hql⟩, ⟨r, hr, hr0, hrl⟩⟩ := light_lists t
+  have w0 := hw p hp hp0
+  have w1 := hw q hq hq0
+  have w2 := hw r hr hr0
+  rw [hpl] at w0
+  rw [hql] at w1
+  rw [hrl] at w2
+  rw [hN] at ht w0 w1 w2
+  have c0 : |t 1| ≤ |t 0| → |t 2| ≤ |t 0| → t 0 = 0 ∧ t 1 = 0 ∧ t 2 = 0 := by
+    intro h1 h2
+    obtain ⟨e0, e1, e2⟩ :=
+      light_equal (|t 0|) (|t 1|) (|t 2|) (|t 3|) a1 a2 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨abs_eq_zero.mp e0, abs_eq_zero.mp e1, abs_eq_zero.mp e2⟩
+  have c1 : |t 0| ≤ |t 1| → |t 2| ≤ |t 1| → t 0 = 0 ∧ t 1 = 0 ∧ t 2 = 0 := by
+    intro h1 h2
+    obtain ⟨e1, e0, e2⟩ :=
+      light_equal (|t 1|) (|t 0|) (|t 2|) (|t 3|) a0 a2 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨abs_eq_zero.mp e0, abs_eq_zero.mp e1, abs_eq_zero.mp e2⟩
+  have c2 : |t 0| ≤ |t 2| → |t 1| ≤ |t 2| → t 0 = 0 ∧ t 1 = 0 ∧ t 2 = 0 := by
+    intro h1 h2
+    obtain ⟨e2, e0, e1⟩ :=
+      light_equal (|t 2|) (|t 0|) (|t 1|) (|t 3|) a0 a1 h1 h2 (by linarith) (by linarith) (by linarith)
+    exact ⟨abs_eq_zero.mp e0, abs_eq_zero.mp e1, abs_eq_zero.mp e2⟩
+  rcases le_total (|t 0|) (|t 1|) with h01 | h10
+  · rcases le_total (|t 1|) (|t 2|) with h12 | h21
+    · exact c2 (le_trans h01 h12) h12
+    · exact c1 h01 h21
+  · rcases le_total (|t 0|) (|t 2|) with h02 | h20
+    · exact c2 h02 (le_trans h10 h02)
+    · exact c0 h10 h20
+
+/-- The descent behind `spacetime_light_bound`, on a bound `n` for `t₃²`. -/
+private theorem light_descent : ∀ (n : ℕ) (t : Fin 4 → ℤ), t 3 * t 3 ≤ (n : ℤ) → stForm t t < 0 →
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro t hn ht
+    exfalso
+    have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+    have q0 := mul_self_nonneg (t 0)
+    have q1 := mul_self_nonneg (t 1)
+    have q2 := mul_self_nonneg (t 2)
+    omega
+  | succ n ih =>
+    intro t hn ht
+    by_cases h : |t 0| + |t 1| + |t 2| ≤ |t 3|
+    · exact tent_light t h
+    · obtain ⟨v, hv, hlt⟩ := tent_step t ht (not_le.mp h)
+      have ht' : stForm (stMirror v t) (stMirror v t) < 0 := by
+        rw [stMirror_form v t t hv]
+        exact ht
+      obtain ⟨p, hp, hp0, hpl⟩ := ih (stMirror v t) (by omega) ht'
+      refine ⟨stMirror v p, stMirror_ne_zero v p hv hp, ?_, ?_⟩
+      · rw [stMirror_form v p p hv]
+        exact hp0
+      · have e1 := stLength_mirror v (stMirror v t) p hv
+        rw [stMirror_invol v t hv] at e1
+        rw [stMirror_form v t t hv] at hpl
+        rw [e1]
+        exact hpl
+
+/-- The descent behind `spacetime_light_unique`, on a bound `n` for `t₃²`. -/
+private theorem light_unique_descent : ∀ (n : ℕ) (t : Fin 4 → ℤ), t 3 * t 3 ≤ (n : ℤ) → stForm t t < 0 →
+    StLightWidest t → ∃ vs : List (Fin 4 → ℤ), (∀ v ∈ vs, stForm v v = 2) ∧
+      stMirrors vs t 0 = 0 ∧ stMirrors vs t 1 = 0 ∧ stMirrors vs t 2 = 0 ∧ stMirrors vs t 3 ≠ 0 := by
+  intro n
+  induction n with
+  | zero =>
+    intro t hn ht _
+    exfalso
+    have hN : stForm t t = t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 := rfl
+    have q0 := mul_self_nonneg (t 0)
+    have q1 := mul_self_nonneg (t 1)
+    have q2 := mul_self_nonneg (t 2)
+    omega
+  | succ n ih =>
+    intro t hn ht hw
+    by_cases h : |t 0| + |t 1| + |t 2| ≤ |t 3|
+    · obtain ⟨e0, e1, e2⟩ := tent_light_unique t ht h hw
+      have e3 : t 3 ≠ 0 := by
+        intro h3
+        have hN : t 0 * t 0 + t 1 * t 1 + t 2 * t 2 - t 3 * t 3 < 0 := ht
+        rw [e0, e1, e2, h3] at hN
+        norm_num at hN
+      exact ⟨[], fun w hw' => absurd hw' List.not_mem_nil, e0, e1, e2, e3⟩
+    · obtain ⟨v, hv, hlt⟩ := tent_step t ht (not_le.mp h)
+      have ht' : stForm (stMirror v t) (stMirror v t) < 0 := by
+        rw [stMirror_form v t t hv]
+        exact ht
+      obtain ⟨vs, hvs, e0, e1, e2, e3⟩ := ih (stMirror v t) (by omega) ht' (light_mirror v t hv hw)
+      refine ⟨v :: vs, ?_, e0, e1, e2, e3⟩
+      intro w hw'
+      rcases List.mem_cons.1 hw' with h' | h'
+      · rw [h']
+        exact hv
+      · exact hvs w h'
+
+/-- **No whole-number direction of time spreads the light rays wider than the tick.** Let `t` be a list of four whole
+numbers of negative value under `stForm`. Then some nonzero list `p` of value `0` has squared length at most `2` for
+`t`: `stLength t p ≤ 2 (−t·t)`. For all real directions of time this is part of a theorem of Bavard (Comment. Math.
+Helv. 82 (2007), Proposition 3.4), which is not formalised here. -/
+theorem spacetime_light_bound (t : Fin 4 → ℤ) (ht : stForm t t < 0) :
+    ∃ p : Fin 4 → ℤ, p ≠ 0 ∧ stForm p p = 0 ∧ stLength t p ≤ 2 * (-(stForm t t)) := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = t 3 * t 3 :=
+    ⟨(t 3 * t 3).toNat, Int.toNat_of_nonneg (mul_self_nonneg (t 3))⟩
+  exact light_descent n t (le_of_eq hn.symm) ht
+
+/-- **Only the tick spreads the light rays that wide.** Let `t` be a list of four whole numbers of negative value under
+`stForm` for which every nonzero list of value `0` has squared length at least `2` (`StLightWidest`). Then there are
+finitely many lists of value `2` whose mirrors `stMirror`, applied one after another, take `t` to a list `(0, 0, 0, c)`
+with `c` not `0`: a multiple of the tick. By `spacetime_mirror_keeps` the mirrors keep the ruler and the lengths. -/
+theorem spacetime_light_unique (t : Fin 4 → ℤ) (ht : stForm t t < 0) (hw : StLightWidest t) :
+    ∃ vs : List (Fin 4 → ℤ), (∀ v ∈ vs, stForm v v = 2) ∧
+      stMirrors vs t 0 = 0 ∧ stMirrors vs t 1 = 0 ∧ stMirrors vs t 2 = 0 ∧ stMirrors vs t 3 ≠ 0 := by
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = t 3 * t 3 :=
+    ⟨(t 3 * t 3).toNat, Int.toNat_of_nonneg (mul_self_nonneg (t 3))⟩
+  exact light_unique_descent n t (le_of_eq hn.symm) ht hw
+
+end LightSpacing
+
 /-! ### An axion's couplings as a ruler, and three colours
 
 An axion is a hypothetical light particle, looked for as a possible form of dark matter; none has been seen. It
@@ -17795,16 +18446,18 @@ ruler has no gaps.
   value `1` or `−1`. With at least two places in each block, that can happen only for `3 + 2` or `2 + 3` places and
   `(p, q, r) = ±(1, 1, −1)`, whatever the charges of the field. `axion_higgs_list`: for `3 + 2` and the Higgs field of
   the Standard Model the matching list is `(1, 1, 1 | −2, −1)`, of value `−1`.
-* `axion_light_number`, `axion_light_below`, `axion_light_above`: the axion couples to light through the number
-  `E/N`, where `E = (K₁ + 18 K₂)/36` and `N = K₃/2` (the same paper, eqs. (2.3) and (2.4)). It is
-  `2/3 + 2 (K₂ + r)/K₃`. No gaps after the weak force breaks gives `E/N = 2/3`; no gaps before it breaks gives `2/3`
-  or `−4/3`; the couplings of SU(5), `(1, 1, 0)`, whose ruler has gaps, give `8/3`.
+* `axion_light_number`, `axion_light_below`, `axion_light_above`: how strongly an axion of a given mass couples to
+  light goes with the size of `E/N − 1.92(4)` (the same paper, eq. (3.2)), where `E = (K₁ + 18 K₂)/36` and `N = K₃/2`
+  (eqs. (2.3) and (2.4)), so the whole numbers enter through `E/N`. It is `2/3 + 2 (K₂ + r)/K₃`. No gaps after the weak
+  force breaks gives `E/N = 2/3`; no gaps before it breaks gives `2/3` or `−4/3`; the couplings of SU(5), `(1, 1, 0)`,
+  whose ruler has gaps, give `8/3`.
 
 What is not formalised. That an axion exists, and that its couplings are such numbers, is physics and is taken from
 the papers. That a ruler with no gaps means that one turn of the axion hands each allowed electric charge to exactly
 one magnetic charge is a reading, by hand. The two blocks are put in, and so is a Higgs field whose value sits at one
 list of charges: a field that takes two places at once allows every size `m ≥ 2` of the first block, since
-`blockRuler 1 (−1) 0` has no gaps on `m + (m + 1)` and on `m + (m − 1)` places (`block_gap_free_iff`). Nothing here
+`blockRuler 1 (−1) 0` has no gaps on `m + (m + 1)` and on `m + (m − 1)` places (`block_gap_free_iff`). Before the weak
+force breaks the ruler also depends on how the phases of the quarks and leptons are chosen (next section). Nothing here
 says why an axion should have a ruler with no gaps. The value `2/3` is not special to these rulers: a single heavy
 quark with the charge of the down quark gives it too. No mass follows, neither for the axion nor for any known
 particle. Three is the number of places of the first block, which is the number of colours, and not a number of
@@ -18521,5 +19174,845 @@ theorem axion_light_above :
     omega
 
 end AxionRuler
+
+/-! ### Which part of an axion's ruler could be measured
+
+The three couplings of an axion are not physical one by one. Quarks and leptons can be given a phase that turns with
+the axion, and this moves a part of the couplings into a direct coupling of the axion to quarks and leptons (Choi,
+Forslund, Lam and Shao, arXiv:2309.03937, footnote 8; Reece, arXiv:2309.03939, section 4.2). This section asks what such
+a change can do to the ruler of the last section when the masses of the quarks and of the charged leptons stay free of
+the axion, and what it leaves alone.
+
+* `axion_phase_fields`: for one family such a change adds a multiple of `(0, 1, −18)` to `(K₃, K₂, K₁)`. The changes
+  are those by baryon number and by lepton number, and this is in print (Bonilla, Brivio, Gavela and Sanz,
+  arXiv:2107.11392, eqs. (2.10) and (2.11)). With three families of quarks and of leptons that all mix, changes of phase
+  alone reach only the multiples by `3`; the other whole numbers need a direct coupling of the axion to baryon or lepton
+  number (by hand). This `3` is the number of families put in.
+* `axion_phase_ruler`: on the ruler the change is `(K₃, K₂, r) ↦ (K₃, K₂ + n, r − n)`, and `E/N` stays the same.
+* `axion_same_below_iff`: two rulers agree after the weak force breaks exactly when they differ by such a change. So
+  what does not depend on the choice of the phases is `K₃` together with the ruler after the weak force breaks.
+* `axion_gap_free_once`, `axion_gap_free_form`: among the rulers that differ in this way at most one has no gaps
+  before the weak force breaks. For `K₃ = 1` and `E/N = 2/3` the rulers are `(1, q, −q)`, and only `q = 1` has none. So
+  before the weak force breaks "no gaps" belongs to the way the couplings are written, and not to the axion.
+* `axion_time_every_form`: for a whole number `q` each of these rulers has a list of negative value, a direction of
+  time, except `(1, 0, 0)`, the ruler of one heavy quark with the charge of the down quark (by hand).
+
+What is not formalised. That the couplings change in this way is physics and is taken from the papers. The numbers in
+`axion_phase_fields` are the sums over the fields of one family, written out by hand. A direct coupling of the axion to
+baryon number may have any real size, so no measurement can read off `K₂` as a whole number as long as nothing but the
+weak force itself breaks baryon number; a term that lets protons decay would end this (by hand). What the couplings and
+the mass can give is `E/N` and the energy scale of the axion divided by `|K₃|`, not `K₃` by itself (the paper by Reece,
+eqs. (5) and (6)). Nothing here is new, no mass follows, and the statements were written after the answer was known. -/
+
+section AxionPhase
+
+/-- **A change of phase that leaves the masses alone moves the couplings along one line.** Let the left-handed fields of
+one family, the quark doublet, the anti-up quark, the anti-down quark, the lepton doublet and the anti-electron, turn
+with the phases `cQ`, `cu`, `cd`, `cL` and `ce`, and the Higgs field with the phase `h`, so that the masses of the up
+quark, of the down quark and of the electron do not turn. Then the sum over the fields for colour, `2 cQ + cu + cd`, is
+`0`, and the sum for hypercharge, counted as `6Y`, is `−18` times the sum `3 cQ + cL` for the weak force. -/
+theorem axion_phase_fields (cQ cu cd cL ce h : ℚ) (hu : cQ + cu + h = 0) (hd : cQ + cd - h = 0)
+    (he : cL + ce - h = 0) :
+    2 * cQ + cu + cd = 0 ∧
+      6 * cQ * 1 ^ 2 + 3 * cu * (-4) ^ 2 + 3 * cd * 2 ^ 2 + 2 * cL * (-3) ^ 2 + ce * 6 ^ 2 = -18 * (3 * cQ + cL) :=
+  ⟨by linear_combination hu + hd, by linear_combination 48 * hu + 12 * hd + 36 * he⟩
+
+/-- **The change on the ruler, and the number that stays.** Let `K₁ = 12 K₃ + 18 K₂ + 36 r`. Adding `n (0, 1, −18)` to
+the couplings `(K₃, K₂, K₁)` replaces the ruler `(K₃, K₂, r)` by `(K₃, K₂ + n, r − n)`, and `E/N` stays the same. -/
+theorem axion_phase_ruler (K₃ K₂ K₁ r n : ℤ) (hK : K₁ = 12 * K₃ + 18 * K₂ + 36 * r) :
+    K₁ - 18 * n = 12 * K₃ + 18 * (K₂ + n) + 36 * (r - n) ∧
+      axionLight K₃ (K₂ + n) (K₁ - 18 * n) = axionLight K₃ K₂ K₁ := by
+  refine ⟨by linear_combination hK, ?_⟩
+  unfold axionLight
+  push_cast
+  ring
+
+/-- **What is left after the weak force breaks is exactly what does not change.** Two rulers give the same overlaps on
+the grid of `3 + 1` places exactly when they differ by a change `(K₃, K₂, r) ↦ (K₃, K₂ + n, r − n)`. -/
+theorem axion_same_below_iff (p q r p' q' r' : ℤ) :
+    (∀ (a a' : Fin 3 → ℤ) (b b' : Fin 1 → ℤ), (∑ i, a i) + ∑ j, b j = 0 → (∑ i, a' i) + ∑ j, b' j = 0 →
+        blockRuler p' q' r' a b a' b' = blockRuler p q r a b a' b') ↔
+      ∃ n : ℤ, p' = p ∧ q' = q + n ∧ r' = r - n := by
+  constructor
+  · intro h
+    obtain ⟨u, u0, u1, u2⟩ : ∃ u : Fin 3 → ℤ, u 0 = 1 ∧ u 1 = 0 ∧ u 2 = 0 := ⟨![1, 0, 0], rfl, rfl, rfl⟩
+    obtain ⟨v, v0, v1, v2⟩ : ∃ v : Fin 3 → ℤ, v 0 = 0 ∧ v 1 = 1 ∧ v 2 = 0 := ⟨![0, 1, 0], rfl, rfl, rfl⟩
+    obtain ⟨w, hw⟩ : ∃ w : Fin 1 → ℤ, ∀ j, w j = -1 := ⟨_, fun _ => rfl⟩
+    have eu : ∑ i, u i = u 0 + u 1 + u 2 := Fin.sum_univ_three _
+    have ev : ∑ i, v i = v 0 + v 1 + v 2 := Fin.sum_univ_three _
+    have ew : ∑ j, w j = w 0 := Fin.sum_univ_one _
+    have e1 : ∑ i, u i * u i = u 0 * u 0 + u 1 * u 1 + u 2 * u 2 := Fin.sum_univ_three _
+    have e2 : ∑ i, u i * v i = u 0 * v 0 + u 1 * v 1 + u 2 * v 2 := Fin.sum_univ_three _
+    have hu : (∑ i, u i) + ∑ j, w j = 0 := by linear_combination eu + ew + u0 + u1 + u2 + hw 0
+    have hv : (∑ i, v i) + ∑ j, w j = 0 := by linear_combination ev + ew + v0 + v1 + v2 + hw 0
+    have h1 := h u u w w hu hu
+    have h2 := h u v w w hu hv
+    rw [block_ruler_one_place p' q' r' u u w w hu hu, block_ruler_one_place p q r u u w w hu hu, e1, eu, u0, u1,
+      u2] at h1
+    rw [block_ruler_one_place p' q' r' u v w w hu hv, block_ruler_one_place p q r u v w w hu hv, e2, eu, ev, u0, u1,
+      u2, v0, v1, v2] at h2
+    exact ⟨q' - q, by linear_combination h1 - h2, by ring, by linear_combination h2⟩
+  · rintro ⟨n, hp, hq, hr⟩ a a' b b' h h'
+    rw [block_ruler_one_place p' q' r' a a' b b' h h', block_ruler_one_place p q r a a' b b' h h', hp, hq, hr]
+    ring
+
+/-- **Among rulers that agree after the weak force breaks at most one has no gaps before.** If `(K₃, K₂, r)` and
+`(K₃, K₂ + n, r − n)` both have no gaps on `3 + 2` places, then `n = 0`. -/
+theorem axion_gap_free_once (K₃ K₂ r n : ℤ) (h : BlockGapFree 3 2 K₃ K₂ r)
+    (h' : BlockGapFree 3 2 K₃ (K₂ + n) (r - n)) : n = 0 := by
+  have e := (axion_gap_free_above K₃ K₂ r).mp h
+  have e' := (axion_gap_free_above K₃ (K₂ + n) (r - n)).mp h'
+  omega
+
+/-- **Rulers with and without gaps that agree after the weak force breaks.** The rulers `(1, q, −q)` all belong to
+`K₃ = 1` and `E/N = 2/3` and are all the plain ruler after the weak force breaks. On `3 + 2` places only the one with
+`q = 1` has no gaps. -/
+theorem axion_gap_free_form (q : ℤ) :
+    axionLight 1 q (12 * 1 + 18 * q + 36 * -q) = 2 / 3 ∧ BlockGapFree 3 1 1 q (-q) ∧
+      (BlockGapFree 3 2 1 q (-q) ↔ q = 1) := by
+  have h1 : BlockGapFree 3 1 1 q (-q) := (axion_gap_free_below 1 q (-q)).mpr ⟨Or.inl rfl, by ring⟩
+  refine ⟨axion_light_below 1 q (-q) h1, h1, ?_⟩
+  rw [axion_gap_free_above 1 q (-q)]
+  constructor
+  · intro h
+    omega
+  · intro h
+    exact Or.inl ⟨rfl, h, by omega⟩
+
+/-- **A direction of time in every way of writing it but one.** Let `q` be a whole number. Under the ruler `(1, q, −q)`
+on `3 + 2` places some list of the grid has a negative value exactly when `q` is not `0`: the list
+`(−1, −1, −1 | 2, 1)`, of value `3 − 4q`, for `q ≥ 1`, and the list `(0, 0, 0 | 1, −1)`, of value `2q`, for
+`q ≤ −1`. -/
+theorem axion_time_every_form (q : ℤ) :
+    (∃ (a : Fin 3 → ℤ) (b : Fin 2 → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧ blockRuler 1 q (-q) a b a b < 0) ↔ q ≠ 0 := by
+  have val : ∀ (a : Fin 3 → ℤ) (b : Fin 2 → ℤ), blockRuler 1 q (-q) a b a b =
+      a 0 * a 0 + a 1 * a 1 + a 2 * a 2 + q * (b 0 * b 0 + b 1 * b 1) -
+        q * ((a 0 + a 1 + a 2) * (a 0 + a 1 + a 2)) := by
+    intro a b
+    simp only [blockRuler, Fin.sum_univ_three, Fin.sum_univ_two]
+    ring
+  constructor
+  · rintro ⟨a, b, -, h⟩ hq
+    rw [val a b, hq] at h
+    linarith [mul_self_nonneg (a 0), mul_self_nonneg (a 1), mul_self_nonneg (a 2)]
+  · intro hq
+    rcases (show q ≤ -1 ∨ 1 ≤ q by omega) with h | h
+    · obtain ⟨a, ha⟩ : ∃ a : Fin 3 → ℤ, ∀ i, a i = 0 := ⟨_, fun _ => rfl⟩
+      obtain ⟨b, b0, b1⟩ : ∃ b : Fin 2 → ℤ, b 0 = 1 ∧ b 1 = -1 := ⟨![1, -1], rfl, rfl⟩
+      have ea : ∑ i, a i = a 0 + a 1 + a 2 := Fin.sum_univ_three _
+      have eb : ∑ j, b j = b 0 + b 1 := Fin.sum_univ_two _
+      refine ⟨a, b, by linear_combination ea + eb + ha 0 + ha 1 + ha 2 + b0 + b1, ?_⟩
+      rw [val a b, ha 0, ha 1, ha 2, b0, b1]
+      linarith
+    · obtain ⟨a, ha⟩ : ∃ a : Fin 3 → ℤ, ∀ i, a i = -1 := ⟨_, fun _ => rfl⟩
+      obtain ⟨b, b0, b1⟩ : ∃ b : Fin 2 → ℤ, b 0 = 2 ∧ b 1 = 1 := ⟨![2, 1], rfl, rfl⟩
+      have ea : ∑ i, a i = a 0 + a 1 + a 2 := Fin.sum_univ_three _
+      have eb : ∑ j, b j = b 0 + b 1 := Fin.sum_univ_two _
+      refine ⟨a, b, by linear_combination ea + eb + ha 0 + ha 1 + ha 2 + b0 + b1, ?_⟩
+      rw [val a b, ha 0, ha 1, ha 2, b0, b1]
+      linarith
+
+end AxionPhase
+
+/-! ### A ruler that may leave a force alone, and what "no gaps" means for the string of an axion
+
+An axion has a string: a line around which it makes one full turn (textbook). The couplings of the axion then take
+charge out of the space around the string, and the string has to carry modes that make up for it. Heidenreich, Reece
+and Rudelius (arXiv:2108.11383, appendix B) build the case with the smallest number of new degrees of freedom, one
+periodic field for each gauge field, and note that it makes sense when the table of the axion's couplings is
+unimodular. For a table of whole numbers that is the condition of no gaps, `BlockGapFree`, read on the diagonal gauge
+fields (that reading is by hand). So a ruler with no gaps has a published meaning: the string needs nothing beyond one
+mode for each gauge field. It is a condition of simplicity and not of consistency, since the axion of an `SU(5)` theory
+with one heavy multiplet of five has a ruler with gaps (`axion_light_above`).
+
+A string can also leave a force alone. This section asks for no gaps only among the charges that the ruler sees.
+
+* `BlockGapFreeSeen`: each list `(c, d)` that gives `0` on the lists the ruler does not see has a match in the grid.
+  `block_seen_of_gap_free`: a ruler with no gaps has this property.
+* `axion_seen_above`: for `3 + 2` places and `K₃ ≠ 0` it adds `±(1, 0, 0)` to the rulers of `axion_gap_free_above`.
+  That ruler leaves the weak force alone; it belongs to one heavy quark with the charge of the down quark (by hand).
+* `axion_seen_below`, `axion_seen_light`: after the weak force breaks it adds nothing. With `K₃ ≠ 0` the ruler is the
+  plain one, and `E/N = 2/3`.
+* `block_seen_first_only`: the ruler `±(1, 0, 0)` has the property for all sizes of the two blocks. So the choice of
+  `3 + 2` in `block_gap_free_two_scales` needs a ruler that sees every force.
+
+Before the weak force breaks the ruler depends on how the phases of the quarks and leptons are chosen (last section), so
+`axion_seen_above` and `block_seen_first_only` are about a way of writing the couplings; `(1, 0, 0)` and `(1, 1, −1)`
+agree after the weak force breaks (`axion_same_below_iff`). `axion_seen_below` and `axion_seen_light` do not depend on
+that choice.
+
+The statements were written after the answer was known. No axion has been seen, and no mass follows. -/
+
+section AxionString
+
+/-- The ruler `blockRuler p q r` has no gaps among the charges that it sees. The lists of the grid that have overlap `0`
+with the whole grid are not seen. For every list `(c, d)` of whole numbers that gives `0` on each of those, there is a
+list `(a, b)` of the grid whose overlap with each list `(a', b')` of the grid is `∑ cᵢ a'ᵢ + ∑ dⱼ b'ⱼ`. -/
+def BlockGapFreeSeen (m n : ℕ) (p q r : ℤ) : Prop :=
+  ∀ (c : Fin m → ℤ) (d : Fin n → ℤ),
+    (∀ (u : Fin m → ℤ) (w : Fin n → ℤ), (∑ i, u i) + ∑ j, w j = 0 →
+      (∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 → blockRuler p q r u w a' b' = 0) →
+        (∑ i, c i * u i) + ∑ j, d j * w j = 0) →
+      ∃ (a : Fin m → ℤ) (b : Fin n → ℤ), (∑ i, a i) + ∑ j, b j = 0 ∧
+        ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 →
+          blockRuler p q r a b a' b' = (∑ i, c i * a' i) + ∑ j, d j * b' j
+
+/-- **No gaps at all gives no gaps among the charges that are seen.** -/
+theorem block_seen_of_gap_free {m n : ℕ} {p q r : ℤ} (h : BlockGapFree m n p q r) : BlockGapFreeSeen m n p q r :=
+  fun c d _ => h c d
+
+/-- **A ruler that sees only the first block has no gaps among the charges it sees, for all sizes.** Let the second
+block have at least one place and let `p` be `1` or `−1`. Then `blockRuler p 0 0` has the property
+`BlockGapFreeSeen`, whatever the two sizes are. In the proof the lists that are not seen force `d` to have equal
+entries `e`, and `(c, d)` is matched by the list with `aᵢ = p (cᵢ − e)`. -/
+theorem block_seen_first_only {m n : ℕ} (hn : 0 < n) (p : ℤ) (hp : p = 1 ∨ p = -1) : BlockGapFreeSeen m n p 0 0 := by
+  intro c d hnull
+  have hsq := unit_sq hp
+  obtain ⟨j₀, -⟩ : ∃ j : Fin n, j = j := ⟨⟨0, hn⟩, rfl⟩
+  have hd : ∀ j, d j = d j₀ := by
+    intro j
+    obtain ⟨z, hz⟩ : ∃ z : Fin m → ℤ, ∀ i, z i = 0 := ⟨_, fun _ => rfl⟩
+    obtain ⟨u, hu1, hux⟩ := unit_list j 1
+    obtain ⟨w, hw1, hwx⟩ := unit_list j₀ (-1)
+    obtain ⟨g, hg⟩ : ∃ g : Fin n → ℤ, ∀ k, g k = u k + w k := ⟨_, fun _ => rfl⟩
+    have e1 : ∑ i, z i = 0 := Finset.sum_eq_zero fun i _ => hz i
+    have e2 : ∑ k, g k = (∑ k, u k) + ∑ k, w k := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun k _ => hg k
+    have e3 : ∑ k, d k * g k = (∑ k, d k * u k) + ∑ k, d k * w k := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun k _ => by rw [hg k, mul_add]
+    have e4 : ∑ i, c i * z i = 0 := Finset.sum_eq_zero fun i _ => by rw [hz i, mul_zero]
+    have h := hnull z g (by linear_combination e1 + e2 + hu1 + hw1) (by
+      intro a' b' _
+      have e5 : ∑ i, z i * a' i = 0 := Finset.sum_eq_zero fun i _ => by rw [hz i, zero_mul]
+      unfold blockRuler
+      linear_combination p * e5)
+    have h1 := hux d
+    have h2 := hwx d
+    linear_combination h - e4 - e3 - h1 - h2
+  obtain ⟨a, ha⟩ : ∃ a : Fin m → ℤ, ∀ i, a i = p * (c i - d j₀) := ⟨_, fun _ => rfl⟩
+  obtain ⟨b, hb, -⟩ := unit_list j₀ (-∑ i, a i)
+  refine ⟨a, b, by linear_combination hb, ?_⟩
+  intro a' b' h'
+  have e1 := scaled_mul p (-(d j₀)) c a a' fun i => by
+    rw [ha i]
+    linear_combination (c i - d j₀) * hsq
+  have e2 : ∑ j, d j * b' j = d j₀ * ∑ j, b' j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by rw [hd j]
+  unfold blockRuler
+  linear_combination e1 - e2 - d j₀ * h'
+
+/-- The overlap of a list on `3 + n` places with a list that lies in the first block and adds up to `0` there. -/
+private theorem ruler_inside {n : ℕ} (p q r : ℤ) (u x : Fin 3 → ℤ) (w z : Fin n → ℤ) (hz : ∀ j, z j = 0)
+    (hx : x 0 + x 1 + x 2 = 0) :
+    blockRuler p q r u w x z = p * (u 0 * x 0 + u 1 * x 1 + u 2 * x 2) := by
+  have e1 : ∑ j, w j * z j = 0 := Finset.sum_eq_zero fun j _ => by rw [hz j, mul_zero]
+  have e2 : ∑ i, x i = 0 := (Fin.sum_univ_three x).trans hx
+  have e3 : ∑ i, u i * x i = u 0 * x 0 + u 1 * x 1 + u 2 * x 2 := Fin.sum_univ_three _
+  unfold blockRuler
+  linear_combination q * e1 + r * (∑ i, u i) * e2 + p * e3
+
+/-- With three places in the first block and `p ≠ 0`, no gaps among the charges that are seen gives `p = ±1`: match the
+list `(1, −1, 0)` of the first block and take the overlap with `(1, 0, −1)`. -/
+private theorem seen_colour {n : ℕ} {p q r : ℤ} (hp : p ≠ 0) (h : BlockGapFreeSeen 3 n p q r) : p = 1 ∨ p = -1 := by
+  obtain ⟨c, c0, c1, c2⟩ : ∃ c : Fin 3 → ℤ, c 0 = 1 ∧ c 1 = -1 ∧ c 2 = 0 := ⟨![1, -1, 0], rfl, rfl, rfl⟩
+  obtain ⟨x, x0, x1, x2⟩ : ∃ x : Fin 3 → ℤ, x 0 = 1 ∧ x 1 = 0 ∧ x 2 = -1 := ⟨![1, 0, -1], rfl, rfl, rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z : Fin n → ℤ, ∀ j, z j = 0 := ⟨_, fun _ => rfl⟩
+  have hc : c 0 + c 1 + c 2 = 0 := by linear_combination c0 + c1 + c2
+  have hx : x 0 + x 1 + x 2 = 0 := by linear_combination x0 + x1 + x2
+  have hz0 : ∑ j, z j = 0 := Finset.sum_eq_zero fun j _ => hz j
+  have hzw : ∀ w : Fin n → ℤ, ∑ j, z j * w j = 0 := fun w =>
+    Finset.sum_eq_zero fun j _ => by rw [hz j, zero_mul]
+  have ec : ∑ i, c i = c 0 + c 1 + c 2 := Fin.sum_univ_three _
+  have ex : ∑ i, x i = x 0 + x 1 + x 2 := Fin.sum_univ_three _
+  obtain ⟨a, b, -, hov⟩ := h c z (by
+    intro u w _ hnull
+    have h1 := hnull c z (by linear_combination ec + hc + hz0)
+    rw [ruler_inside p q r u c w z hz hc, c0, c1, c2] at h1
+    have h2 : u 0 - u 1 = 0 :=
+      (mul_eq_zero.mp (show p * (u 0 - u 1) = 0 by linear_combination h1)).resolve_left hp
+    have e : ∑ i, c i * u i = c 0 * u 0 + c 1 * u 1 + c 2 * u 2 := Fin.sum_univ_three _
+    rw [c0, c1, c2] at e
+    linear_combination e + hzw w + h2)
+  have h1 := hov x z (by linear_combination ex + hx + hz0)
+  have e : ∑ i, c i * x i = c 0 * x 0 + c 1 * x 1 + c 2 * x 2 := Fin.sum_univ_three _
+  rw [ruler_inside p q r a x b z hz hx, hzw z, e, x0, x1, x2, c0, c1, c2] at h1
+  exact unit_of_mul_one (show p * (a 0 - a 2) = 1 by linear_combination h1)
+
+/-- A list whose overlap with the whole grid is `0`, on the steps between the two blocks. -/
+private theorem null_step {m n : ℕ} {p q r : ℤ} (u : Fin m → ℤ) (w : Fin n → ℤ)
+    (hnull : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 → blockRuler p q r u w a' b' = 0)
+    (i : Fin m) (j : Fin n) : p * u i + r * (∑ k, u k) - q * w j = 0 := by
+  obtain ⟨y, hy⟩ : ∃ y : Fin m → ℤ, ∀ i, y i = 0 := ⟨_, fun _ => rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z : Fin n → ℤ, ∀ j, z j = 0 := ⟨_, fun _ => rfl⟩
+  have h := match_step p q r u y w z (fun a' b' h' => by
+    have e1 : ∑ i, y i * a' i = 0 := Finset.sum_eq_zero fun i _ => by rw [hy i, zero_mul]
+    have e2 : ∑ j, z j * b' j = 0 := Finset.sum_eq_zero fun j _ => by rw [hz j, zero_mul]
+    linear_combination hnull a' b' h' - e1 - e2) i j
+  linear_combination h + hy i - hz j
+
+/-- If `p` and `n p + m q + m n r` are not `0`, and `q` is not `0` either unless the second block has one place, then
+only the zero list has overlap `0` with the whole grid. -/
+private theorem null_lists {m n : ℕ} (hm : 0 < m) (hn : 0 < n) {p q r : ℤ} (hp : p ≠ 0) (hq : n = 1 ∨ q ≠ 0)
+    (hD : (n : ℤ) * p + m * q + m * n * r ≠ 0) (u : Fin m → ℤ) (w : Fin n → ℤ) (hs : (∑ i, u i) + ∑ j, w j = 0)
+    (hnull : ∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 → blockRuler p q r u w a' b' = 0) :
+    (∀ i, u i = 0) ∧ ∀ j, w j = 0 := by
+  obtain ⟨y, hy⟩ : ∃ y : Fin m → ℤ, ∀ i, y i = 0 := ⟨_, fun _ => rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z : Fin n → ℤ, ∀ j, z j = 0 := ⟨_, fun _ => rfl⟩
+  have hys : ∑ i, y i = 0 := Finset.sum_eq_zero fun i _ => hy i
+  have hzs : ∑ j, z j = 0 := Finset.sum_eq_zero fun j _ => hz j
+  have hst := null_step u w hnull
+  have h1 : ∀ j, ((m : ℤ) * q) * w j = z j + (p + m * r) * ∑ k, u k := by
+    intro j
+    have h := scaled_sum p (q * w j - r * ∑ k, u k) y u fun i => by linear_combination hst i j - hy i
+    linear_combination -h - hys - hz j
+  have h2 := scaled_sum ((m : ℤ) * q) ((p + m * r) * ∑ k, u k) z w h1
+  have h3 : ((n : ℤ) * p + m * q + m * n * r) * ∑ k, u k = 0 := by
+    linear_combination (m : ℤ) * q * hs - h2 - hzs
+  have hU : ∑ k, u k = 0 := (mul_eq_zero.mp h3).resolve_left hD
+  have hw : ∀ j, w j = 0 := by
+    rcases hq with hn1 | hq
+    · subst hn1
+      intro j
+      have e : ∑ k, w k = w 0 := Fin.sum_univ_one _
+      rw [Subsingleton.elim j 0]
+      linear_combination hs - hU - e
+    · intro j
+      have hm0 : (m : ℤ) ≠ 0 := by omega
+      have h4 : (m : ℤ) * q * w j = 0 := by linear_combination h1 j + hz j + (p + m * r) * hU
+      exact (mul_eq_zero.mp h4).resolve_left (mul_ne_zero hm0 hq)
+  refine ⟨fun i => ?_, hw⟩
+  have h5 : p * u i = 0 := by linear_combination hst i ⟨0, hn⟩ - r * hU + q * hw ⟨0, hn⟩
+  exact (mul_eq_zero.mp h5).resolve_left hp
+
+/-- When only the zero list has overlap `0` with the whole grid, every charge is seen. -/
+private theorem seen_full {m n : ℕ} {p q r : ℤ}
+    (h0 : ∀ (u : Fin m → ℤ) (w : Fin n → ℤ), (∑ i, u i) + ∑ j, w j = 0 →
+      (∀ (a' : Fin m → ℤ) (b' : Fin n → ℤ), (∑ i, a' i) + ∑ j, b' j = 0 → blockRuler p q r u w a' b' = 0) →
+        (∀ i, u i = 0) ∧ ∀ j, w j = 0)
+    (h : BlockGapFreeSeen m n p q r) : BlockGapFree m n p q r := by
+  intro c d
+  refine h c d fun u w hs hnull => ?_
+  obtain ⟨hu, hw⟩ := h0 u w hs hnull
+  have e1 : ∑ i, c i * u i = 0 := Finset.sum_eq_zero fun i _ => by rw [hu i, mul_zero]
+  have e2 : ∑ j, d j * w j = 0 := Finset.sum_eq_zero fun j _ => by rw [hw j, mul_zero]
+  linear_combination e1 + e2
+
+/-- **Before the weak force breaks, a ruler may also leave the weak force alone.** Let `K₃` not be `0`. For `3 + 2`
+places the ruler `blockRuler K₃ K₂ r` has no gaps among the charges that it sees exactly when it has no gaps at all, as
+in `axion_gap_free_above`, or `(K₃, K₂, r)` is `±(1, 0, 0)`. -/
+theorem axion_seen_above (K₃ K₂ r : ℤ) (h3 : K₃ ≠ 0) :
+    BlockGapFreeSeen 3 2 K₃ K₂ r ↔ BlockGapFree 3 2 K₃ K₂ r ∨ ((K₃ = 1 ∨ K₃ = -1) ∧ K₂ = 0 ∧ r = 0) := by
+  constructor
+  · intro h
+    have hp := seen_colour h3 h
+    by_cases hq : K₂ = 0
+    · refine Or.inr ⟨hp, hq, ?_⟩
+      obtain ⟨c, c0, c1, c2⟩ : ∃ c : Fin 3 → ℤ, c 0 = 1 ∧ c 1 = 0 ∧ c 2 = 0 := ⟨![1, 0, 0], rfl, rfl, rfl⟩
+      obtain ⟨z, hz⟩ : ∃ z : Fin 2 → ℤ, ∀ j, z j = 0 := ⟨_, fun _ => rfl⟩
+      obtain ⟨a, b, -, hov⟩ := h c z (by
+        intro u w _ hnull
+        have s0 := null_step u w hnull 0 0
+        have s1 := null_step u w hnull 1 0
+        have s2 := null_step u w hnull 2 0
+        have eU : ∑ k, u k = u 0 + u 1 + u 2 := Fin.sum_univ_three _
+        rw [hq, eU] at s0 s1 s2
+        have hU := (mul_eq_zero.mp (show (K₃ + 3 * r) * (u 0 + u 1 + u 2) = 0 by
+          linear_combination s0 + s1 + s2)).resolve_left (by omega)
+        have h0 := (mul_eq_zero.mp (show K₃ * u 0 = 0 by linear_combination s0 - r * hU)).resolve_left h3
+        have e1 : ∑ i, c i * u i = c 0 * u 0 + c 1 * u 1 + c 2 * u 2 := Fin.sum_univ_three _
+        have e2 : ∑ j, z j * w j = 0 := Finset.sum_eq_zero fun j _ => by rw [hz j, zero_mul]
+        rw [c0, c1, c2] at e1
+        linear_combination e1 + e2 + h0)
+      have s0 := match_step K₃ K₂ r a c b z hov 0 0
+      have s1 := match_step K₃ K₂ r a c b z hov 1 0
+      have s2 := match_step K₃ K₂ r a c b z hov 2 0
+      have eA : ∑ k, a k = a 0 + a 1 + a 2 := Fin.sum_univ_three _
+      rw [hq, eA, hz 0] at s0 s1 s2
+      have hA : (K₃ + 3 * r) * (a 0 + a 1 + a 2) = 1 := by linear_combination s0 + s1 + s2 + c0 + c1 + c2
+      have hu := unit_of_mul_one hA
+      omega
+    · exact Or.inl (seen_full (null_lists (by norm_num) (by norm_num) h3 (Or.inr hq) (by push_cast; omega)) h)
+  · rintro (h | ⟨hp, hq, hr⟩)
+    · exact block_seen_of_gap_free h
+    · rw [hq, hr]
+      exact block_seen_first_only (by norm_num) K₃ hp
+
+/-- **After the weak force breaks, leaving a force alone adds nothing.** Let `K₃` not be `0`. For `3 + 1` places the
+ruler `blockRuler K₃ K₂ r` has no gaps among the charges that it sees exactly when it has no gaps at all, so by
+`axion_gap_free_below` exactly when `K₃` is `1` or `−1` and `K₂ + r = 0`. -/
+theorem axion_seen_below (K₃ K₂ r : ℤ) (h3 : K₃ ≠ 0) :
+    BlockGapFreeSeen 3 1 K₃ K₂ r ↔ BlockGapFree 3 1 K₃ K₂ r := by
+  constructor
+  · intro h
+    have hp := seen_colour h3 h
+    exact seen_full (null_lists (by norm_num) (by norm_num) h3 (Or.inl rfl) (by push_cast; omega)) h
+  · exact block_seen_of_gap_free
+
+/-- **The simplest string after the weak force breaks gives `E/N = 2/3`.** If the axion couples to colour, `K₃ ≠ 0`,
+and `blockRuler K₃ K₂ r` has no gaps on `3 + 1` places among the charges that it sees, then the couplings `K₃`, `K₂`
+and `K₁ = 12 K₃ + 18 K₂ + 36 r` have `E/N = 2/3`. -/
+theorem axion_seen_light (K₃ K₂ r : ℤ) (h3 : K₃ ≠ 0) (h : BlockGapFreeSeen 3 1 K₃ K₂ r) :
+    axionLight K₃ K₂ (12 * K₃ + 18 * K₂ + 36 * r) = 2 / 3 :=
+  axion_light_below K₃ K₂ r ((axion_seen_below K₃ K₂ r h3).mp h)
+
+end AxionString
+
+/-! ### How far the group reaches
+
+`S(U(2) × U(3))`, one family of particles repeated any number of times, cancelled anomalies, the lock of six and one
+Higgs doublet: this section exhibits, for every number of families, every three positive force strengths and every
+table of masses and mixings, a world with all of these properties. So none of the three follows from the properties, nor
+does any further particle: the known content is itself such a world, with massless neutrinos. The table of neutrino
+masses below uses neutral partners `ν^c`, which feel no force and are not counted in the content. A number of families
+has to come from an added demand, and the last three theorems say which kinds of demand cannot single out one number,
+and which can. Everything here is elementary or textbook physics. It says nothing about demands of other kinds. -/
+
+section HowFar
+
+open scoped Matrix
+
+namespace Content
+
+/-- Two fermion contents side by side, under the same forces: the lists of both. -/
+def stack (c c' : Content) : Content :=
+  ⟨c.s ++ c'.s, c.d ++ c'.d, c.t ++ c'.t, c.tb ++ c'.tb, c.q ++ c'.q, c.qb ++ c'.qb⟩
+
+/-- `N` copies of a fermion content side by side. -/
+def copies (c : Content) : ℕ → Content
+  | 0 => ⟨[], [], [], [], [], []⟩
+  | N + 1 => stack c (copies c N)
+
+end Content
+
+/-- **Cancelled anomalies and the lock survive putting two worlds side by side.** If two contents are free of anomalies
+and the part of order `m` of the lock acts trivially on both, the same holds for the two together. -/
+theorem content_stack {c c' : Content} {m : ℤ} (h : c.AnomalyFree ∧ c.Lock m) (h' : c'.AnomalyFree ∧ c'.Lock m) :
+    (c.stack c').AnomalyFree ∧ (c.stack c').Lock m := by
+  obtain ⟨⟨a1, a2, a3, a4, a5, a6⟩, l1, l2, l3, l4, l5, l6⟩ := h
+  obtain ⟨⟨b1, b2, b3, b4, b5, b6⟩, k1, k2, k3, k4, k5, k6⟩ := h'
+  constructor
+  · simp only [Content.AnomalyFree, Content.stack, List.length_append, List.sum_append, List.map_append, Nat.cast_add]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · linarith
+    · omega
+    · linarith
+    · linarith
+    · linarith
+    · linarith
+  · simp only [Content.Lock, Content.stack, List.forall_mem_append]
+    exact ⟨⟨l1, k1⟩, ⟨l2, k2⟩, ⟨l3, k3⟩, ⟨l4, k4⟩, ⟨l5, k5⟩, ⟨l6, k6⟩⟩
+
+/-- **Copies add.** `m + n` copies of a content are `m` copies and `n` copies side by side. -/
+theorem content_copies_add (c : Content) (m n : ℕ) : c.copies (m + n) = (c.copies m).stack (c.copies n) := by
+  induction m with
+  | zero =>
+    rw [Nat.zero_add]
+    rfl
+  | succ m ih =>
+    have e : m + 1 + n = m + n + 1 := by omega
+    rw [e]
+    change c.stack (c.copies (m + n)) = (c.stack (c.copies m)).stack (c.copies n)
+    rw [ih]
+    simp only [Content.stack, List.append_assoc]
+
+/-- **Every number of families passes.** For every `N ≥ 1`, `N` copies of one family of the Standard Model are free of
+anomalies, have no mass term without the Higgs field, feel all three forces, have `15 N` fermions, and the lock of order
+six acts trivially on them. -/
+theorem families_every_number {N : ℕ} (hN : 1 ≤ N) :
+    (smFamily.copies N).AnomalyFree ∧ (smFamily.copies N).Chiral ∧ (smFamily.copies N).Nontrivial ∧
+      (smFamily.copies N).weyl = 15 * N ∧ (smFamily.copies N).Lock 6 := by
+  have base := smFamily_consistent
+  have hal : ∀ M : ℕ, (smFamily.copies M).AnomalyFree ∧ (smFamily.copies M).Lock 6 := by
+    intro M
+    induction M with
+    | zero =>
+      change Content.AnomalyFree ⟨[], [], [], [], [], []⟩ ∧ Content.Lock ⟨[], [], [], [], [], []⟩ 6
+      unfold Content.AnomalyFree Content.Lock
+      decide
+    | succ M ih => exact content_stack ⟨base.1, base.2.2.2.2⟩ ih
+  have hw : ∀ M : ℕ, (smFamily.copies M).weyl = 15 * M := by
+    intro M
+    induction M with
+    | zero => rfl
+    | succ M ih =>
+      have e : (smFamily.copies (M + 1)).weyl = smFamily.weyl + (smFamily.copies M).weyl := by
+        change (smFamily.stack (smFamily.copies M)).weyl = _
+        simp only [Content.weyl, Content.stack, List.length_append]
+        ring
+      rw [e, ih, base.2.2.2.1]
+      ring
+  have hm : ∀ M : ℕ, (∀ x ∈ (smFamily.copies M).s, x = 6) ∧ (∀ x ∈ (smFamily.copies M).d, x = -3) ∧
+      (∀ x ∈ (smFamily.copies M).t, False) ∧ ∀ x ∈ (smFamily.copies M).qb, False := by
+    intro M
+    induction M with
+    | zero =>
+      change (∀ x ∈ ([] : List ℤ), x = 6) ∧ (∀ x ∈ ([] : List ℤ), x = -3) ∧ (∀ x ∈ ([] : List ℤ), False) ∧
+        ∀ x ∈ ([] : List ℤ), False
+      decide
+    | succ M ih =>
+      obtain ⟨h1, h2, h3, h4⟩ := ih
+      change (∀ x ∈ ([6] : List ℤ) ++ (smFamily.copies M).s, x = 6) ∧
+        (∀ x ∈ ([-3] : List ℤ) ++ (smFamily.copies M).d, x = -3) ∧
+        (∀ x ∈ ([] : List ℤ) ++ (smFamily.copies M).t, False) ∧ ∀ x ∈ ([] : List ℤ) ++ (smFamily.copies M).qb, False
+      refine ⟨List.forall_mem_append.2 ⟨fun x hx => List.mem_singleton.1 hx, h1⟩,
+        List.forall_mem_append.2 ⟨fun x hx => List.mem_singleton.1 hx, h2⟩, ?_, ?_⟩
+      · rw [List.nil_append]
+        exact h3
+      · rw [List.nil_append]
+        exact h4
+  obtain ⟨hs, hd, ht, hqb⟩ := hm N
+  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+  have hq : (1 : ℤ) ∈ (smFamily.copies (M + 1)).q := by
+    change (1 : ℤ) ∈ ([1] : List ℤ) ++ (smFamily.copies M).q
+    exact List.mem_append_left _ (List.mem_singleton.2 rfl)
+  have hl : 0 < (smFamily.copies (M + 1)).q.length := List.length_pos_of_mem hq
+  refine ⟨(hal _).1, ?_, ?_, hw _, (hal _).2⟩
+  · unfold Content.Chiral
+    refine ⟨fun x hx => ?_, List.pairwise_of_forall_mem_list fun x hx y hy => ?_,
+      List.pairwise_of_forall_mem_list fun x hx y hy => ?_, fun x hx => (ht x hx).elim,
+      fun _ _ y hy => (hqb y hy).elim⟩
+    · rw [hs x hx]
+      norm_num
+    · rw [hs x hx, hs y hy]
+      norm_num
+    · rw [hd x hx, hd y hy]
+      norm_num
+  · unfold Content.Nontrivial
+    exact ⟨by omega, by omega, 1, List.mem_append_left _ (List.mem_append_right _ hq), one_ne_zero⟩
+
+/-! ### The mass terms -/
+
+/-- The matter fields of `N` families and one Higgs doublet at a point. The two rows of `Q i` are its two weak places,
+the three columns its colours. -/
+structure FamilyFields (N : ℕ) where
+  /-- the quark doublets -/
+  Q : Fin N → Matrix (Fin 2) (Fin 3) ℂ
+  /-- the up-type antiquarks -/
+  u : Fin N → Fin 3 → ℂ
+  /-- the down-type antiquarks -/
+  d : Fin N → Fin 3 → ℂ
+  /-- the lepton doublets -/
+  L : Fin N → Fin 2 → ℂ
+  /-- the charged antileptons -/
+  e : Fin N → ℂ
+  /-- the neutral partners -/
+  n : Fin N → ℂ
+  /-- the Higgs field -/
+  H : Fin 2 → ℂ
+
+/-- `v₀ w₁ − v₁ w₀`, the invariant of two weak doublets. -/
+noncomputable def weakPair (v w : Fin 2 → ℂ) : ℂ := v 0 * w 1 - v 1 * w 0
+
+/-- **The invariant of two doublets is multiplied by the determinant.** -/
+theorem weakPair_mulVec (A : Matrix (Fin 2) (Fin 2) ℂ) (v w : Fin 2 → ℂ) :
+    weakPair (A *ᵥ v) (A *ᵥ w) = A.det * weakPair v w := by
+  simp only [weakPair, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.det_fin_two]
+  ring
+
+namespace FamilyFields
+
+/-- An element `(A, B)` of `S(U(2) × U(3))` acts in the same way on every family: `Q ↦ A Q Bᵀ`,
+`u^c ↦ det B · conj(B) u^c`, `d^c ↦ conj(B) d^c`, `L ↦ conj(A) L`, `e^c ↦ det A · e^c`, `ν^c ↦ ν^c`, and `H ↦ A H`.
+On `(u³, u⁻²)` with a phase `u` these are the phases `u, u⁻⁴, u², u⁻³, u⁶, 1`, and `u³` for `H`. The first five
+exponents are the values of `6Y` in `smFamily`; `ν^c` has `6Y = 0` and is not in `smFamily`. -/
+noncomputable def act {N : ℕ} (g : smGroup) (f : FamilyFields N) : FamilyFields N where
+  Q i := (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) * f.Q i * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᵀ
+  u i := (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ).det • (((g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ)ᵀ *ᵥ f.u i)
+  d i := ((g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ)ᵀ *ᵥ f.d i
+  L i := ((g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ)ᵀ *ᵥ f.L i
+  e i := (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ).det * f.e i
+  n i := f.n i
+  H := (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ f.H
+
+/-- The mass terms of `N` families with one Higgs doublet, for four `N × N` tables of couplings. -/
+noncomputable def massTerm {N : ℕ} (yu yd ye yn : Matrix (Fin N) (Fin N) ℂ) (f : FamilyFields N) : ℂ :=
+  ∑ i, ∑ j, (yu i j * weakPair f.H (f.Q i *ᵥ f.u j) + yd i j * (star f.H ⬝ᵥ (f.Q i *ᵥ f.d j)) +
+    ye i j * (weakPair (star f.H) (f.L i) * f.e j) + yn i j * ((f.L i ⬝ᵥ f.H) * f.n j))
+
+end FamilyFields
+
+/-- The four kinds of mass term, one at a time, are unchanged by a pair of unitary matrices with `det A · det B = 1`. -/
+private theorem mass_pieces {A : Matrix (Fin 2) (Fin 2) ℂ} {B : Matrix (Fin 3) (Fin 3) ℂ} (hA : Aᴴ * A = 1)
+    (hB : Bᴴ * B = 1) (hdet : A.det * B.det = 1) (Q : Matrix (Fin 2) (Fin 3) ℂ) (u d : Fin 3 → ℂ)
+    (L H : Fin 2 → ℂ) (e : ℂ) :
+    weakPair (A *ᵥ H) ((A * Q * Bᵀ) *ᵥ (B.det • ((Bᴴ)ᵀ *ᵥ u))) = weakPair H (Q *ᵥ u) ∧
+      star (A *ᵥ H) ⬝ᵥ ((A * Q * Bᵀ) *ᵥ ((Bᴴ)ᵀ *ᵥ d)) = star H ⬝ᵥ (Q *ᵥ d) ∧
+      weakPair (star (A *ᵥ H)) ((Aᴴ)ᵀ *ᵥ L) * (A.det * e) = weakPair (star H) L * e ∧
+      ((Aᴴ)ᵀ *ᵥ L) ⬝ᵥ (A *ᵥ H) = L ⬝ᵥ H := by
+  have hBT : Bᵀ * (Bᴴ)ᵀ = 1 := by rw [← Matrix.transpose_mul, hB, Matrix.transpose_one]
+  have hQ : ∀ w : Fin 3 → ℂ, (A * Q * Bᵀ) *ᵥ ((Bᴴ)ᵀ *ᵥ w) = A *ᵥ (Q *ᵥ w) := by
+    intro w
+    rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mul_assoc (A * Q), hBT, Matrix.mul_one]
+  have hAd : ((Aᴴ)ᵀ).det * A.det = 1 := by
+    rw [Matrix.det_transpose, ← Matrix.det_mul, hA, Matrix.det_one]
+  have hsmul : ∀ (c : ℂ) (v w : Fin 2 → ℂ), weakPair v (c • w) = c * weakPair v w := by
+    intro c v w
+    simp only [weakPair, Pi.smul_apply, smul_eq_mul]
+    ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Matrix.mulVec_smul, hQ, hsmul, weakPair_mulVec]
+    linear_combination weakPair H (Q *ᵥ u) * hdet
+  · rw [hQ, Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, hA, Matrix.vecMul_one]
+  · rw [Matrix.star_mulVec, ← Matrix.mulVec_transpose, weakPair_mulVec]
+    linear_combination weakPair (star H) L * e * hAd
+  · rw [Matrix.mulVec_transpose, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, hA, Matrix.vecMul_one]
+
+/-- **The mass terms allow every table of couplings, for every number of families.** Whatever the four `N × N` tables
+of couplings are, the mass terms of `N` families are unchanged by every element of `S(U(2) × U(3))`, so also by every
+element with whole-number entries of any kind. -/
+theorem massTerm_act {N : ℕ} (yu yd ye yn : Matrix (Fin N) (Fin N) ℂ) (g : smGroup) (f : FamilyFields N) :
+    (f.act g).massTerm yu yd ye yn = f.massTerm yu yd ye yn := by
+  have hA : (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff'.mp g.1.1.2
+  have hB : (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff'.mp g.1.2.2
+  have hdet : (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ).det * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := g.2
+  unfold FamilyFields.massTerm
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  have h := mass_pieces hA hB hdet (f.Q i) (f.u j) (f.d j) (f.L i) f.H (f.e j)
+  have h1 : weakPair (f.act g).H ((f.act g).Q i *ᵥ (f.act g).u j) = weakPair f.H (f.Q i *ᵥ f.u j) := h.1
+  have h2 : star (f.act g).H ⬝ᵥ ((f.act g).Q i *ᵥ (f.act g).d j) = star f.H ⬝ᵥ (f.Q i *ᵥ f.d j) := h.2.1
+  have h3 : weakPair (star (f.act g).H) ((f.act g).L i) * (f.act g).e j = weakPair (star f.H) (f.L i) * f.e j :=
+    h.2.2.1
+  have h4 : (f.act g).L i ⬝ᵥ (f.act g).H = f.L i ⬝ᵥ f.H := h.2.2.2
+  have h5 : (f.act g).n j = f.n j := rfl
+  rw [h1, h2, h3, h4, h5]
+
+/-- **Any masses and any mixing.** Give the Higgs field the value `(0, v)`, `v ≠ 0`. For every four `N × N` tables
+`Mu, Md, Me, Mn` there are couplings for which the mass terms are exactly the ones with these mass tables: `Mu` between
+the upper quarks (the first row of `Q`) and `u^c`, `Md` between the lower quarks and `d^c`, `Me` between the charged
+leptons (the first place of `L`) and `e^c`, `Mn` between the neutrinos and `ν^c`. With `Mu = diag(m_u)` and
+`Md = V diag(m_d)` the quark masses and the quark mixing table (the complex conjugate of `V` in the usual convention)
+are any we like, and likewise for the leptons. -/
+theorem massTerm_any {N : ℕ} {v : ℂ} (hv : v ≠ 0) (Mu Md Me Mn : Matrix (Fin N) (Fin N) ℂ) :
+    ∃ yu yd ye yn : Matrix (Fin N) (Fin N) ℂ, ∀ f : FamilyFields N, f.H = ![0, v] →
+      f.massTerm yu yd ye yn = ∑ i, ∑ j, (Mu i j * (f.Q i 0 ⬝ᵥ f.u j) + Md i j * (f.Q i 1 ⬝ᵥ f.d j) +
+        Me i j * (f.L i 0 * f.e j) + Mn i j * (f.L i 1 * f.n j)) := by
+  have h1 : v⁻¹ * v = 1 := inv_mul_cancel₀ hv
+  have h2 : (star v)⁻¹ * star v = 1 := inv_mul_cancel₀ (star_ne_zero.2 hv)
+  refine ⟨-(v⁻¹ • Mu), (star v)⁻¹ • Md, -((star v)⁻¹ • Me), v⁻¹ • Mn, fun f hf => ?_⟩
+  unfold FamilyFields.massTerm
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  have e1 : weakPair f.H (f.Q i *ᵥ f.u j) = -(v * (f.Q i 0 ⬝ᵥ f.u j)) := by
+    rw [hf]
+    change (0 : ℂ) * (f.Q i *ᵥ f.u j) 1 - v * (f.Q i 0 ⬝ᵥ f.u j) = _
+    ring
+  have e2 : star f.H ⬝ᵥ (f.Q i *ᵥ f.d j) = star v * (f.Q i 1 ⬝ᵥ f.d j) := by
+    rw [hf, dotProduct, Fin.sum_univ_two]
+    change star (0 : ℂ) * (f.Q i *ᵥ f.d j) 0 + star v * (f.Q i 1 ⬝ᵥ f.d j) = _
+    rw [star_zero, zero_mul, zero_add]
+  have e3 : weakPair (star f.H) (f.L i) = -(star v * f.L i 0) := by
+    rw [hf]
+    change star (0 : ℂ) * f.L i 1 - star v * f.L i 0 = _
+    rw [star_zero, zero_mul, zero_sub]
+  have e4 : f.L i ⬝ᵥ f.H = v * f.L i 1 := by
+    rw [hf, dotProduct, Fin.sum_univ_two]
+    change f.L i 0 * (0 : ℂ) + f.L i 1 * v = _
+    ring
+  rw [e1, e2, e3, e4]
+  simp only [Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul]
+  linear_combination (Mu i j * (f.Q i 0 ⬝ᵥ f.u j) + Mn i j * (f.L i 1 * f.n j)) * h1 +
+    (Md i j * (f.Q i 1 ⬝ᵥ f.d j) + Me i j * (f.L i 0 * f.e j)) * h2
+
+/-! ### The three strengths -/
+
+/-- The sum of the squared sizes of the entries of a matrix. -/
+noncomputable def sizeSq {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) : ℝ := ∑ i, ∑ j, ‖M i j‖ ^ 2
+
+/-- The energy of a force field `(P, R)`, a 2×2 and a 3×3 matrix, with three numbers `k₁, k₂, k₃`: `k₁` weighs the
+trace of `P` (hypercharge), `k₂` the traceless part of `P` (the weak force) and `k₃` the traceless part of `R` (the
+strong force). Up to fixed factors the numbers are the inverse squares of the three couplings. -/
+noncomputable def fieldEnergy (k₁ k₂ k₃ : ℝ) (P : Matrix (Fin 2) (Fin 2) ℂ) (R : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=
+  k₁ * ‖P.trace‖ ^ 2 + k₂ * sizeSq (P - (P.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) +
+    k₃ * sizeSq (R - (R.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
+
+/-- The sum of squared sizes is the trace of `M Mᴴ`. -/
+private theorem sizeSq_eq_trace {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) : ((sizeSq M : ℝ) : ℂ) = (M * Mᴴ).trace := by
+  unfold sizeSq
+  change _ = ∑ i, (M * Mᴴ) i i
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Complex.ofReal_sum, Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Complex.ofReal_pow, Matrix.conjTranspose_apply]
+  exact (Complex.mul_conj' (M i j)).symm
+
+/-- The sum of squared sizes does not change when a unitary matrix turns the directions. -/
+private theorem sizeSq_conj {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : Aᴴ * A = 1)
+    (M : Matrix (Fin n) (Fin n) ℂ) : sizeSq (A * M * Aᴴ) = sizeSq M := by
+  have e : A * M * Aᴴ * (A * M * Aᴴ)ᴴ = A * (M * Mᴴ) * Aᴴ := by
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+    calc A * M * Aᴴ * (A * (Mᴴ * Aᴴ)) = A * M * (Aᴴ * A) * (Mᴴ * Aᴴ) := by simp only [Matrix.mul_assoc]
+      _ = A * (M * Mᴴ) * Aᴴ := by rw [hA, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+  have h : ((sizeSq (A * M * Aᴴ) : ℝ) : ℂ) = ((sizeSq M : ℝ) : ℂ) := by
+    rw [sizeSq_eq_trace, sizeSq_eq_trace, e, Matrix.trace_mul_cycle, hA, Matrix.one_mul]
+  exact_mod_cast h
+
+/-- Taking off the average of the diagonal commutes with turning the directions. -/
+private theorem traceless_conj {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : Aᴴ * A = 1) (hA' : A * Aᴴ = 1) (r : ℂ)
+    (M : Matrix (Fin n) (Fin n) ℂ) :
+    (A * M * Aᴴ).trace = M.trace ∧ A * M * Aᴴ - r • (1 : Matrix (Fin n) (Fin n) ℂ) = A * (M - r • 1) * Aᴴ := by
+  constructor
+  · rw [Matrix.trace_mul_cycle, hA, Matrix.one_mul]
+  · rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hA']
+
+/-- **Any three strengths.** For every three positive numbers `k₁, k₂, k₃` the energy of the force fields of
+`S(U(2) × U(3))` with these three numbers does not change under the group, and it is positive for every field that is
+not zero. So the group accepts every three positive strengths. -/
+theorem strengths_every_three {k₁ k₂ k₃ : ℝ} (h1 : 0 < k₁) (h2 : 0 < k₂) (h3 : 0 < k₃) :
+    (∀ (g : smGroup) (P : Matrix (Fin 2) (Fin 2) ℂ) (R : Matrix (Fin 3) (Fin 3) ℂ),
+      fieldEnergy k₁ k₂ k₃ ((g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) * P * (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ)
+        ((g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) * R * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ) = fieldEnergy k₁ k₂ k₃ P R) ∧
+      ∀ (P : Matrix (Fin 2) (Fin 2) ℂ) (R : Matrix (Fin 3) (Fin 3) ℂ), P.trace + R.trace = 0 → (P ≠ 0 ∨ R ≠ 0) →
+        0 < fieldEnergy k₁ k₂ k₃ P R := by
+  have hnn : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ), 0 ≤ sizeSq M := by
+    intro n M
+    unfold sizeSq
+    exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg ‖M i j‖
+  have hzero : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ), sizeSq M = 0 → M = 0 := by
+    intro n M h
+    unfold sizeSq at h
+    ext i j
+    have g1 : ∀ i ∈ (Finset.univ : Finset (Fin n)), 0 ≤ ∑ j, ‖M i j‖ ^ 2 := fun i _ =>
+      Finset.sum_nonneg fun j _ => sq_nonneg ‖M i j‖
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg g1).1 h i (Finset.mem_univ i)
+    have g2 : ∀ j ∈ (Finset.univ : Finset (Fin n)), 0 ≤ ‖M i j‖ ^ 2 := fun j _ => sq_nonneg ‖M i j‖
+    have hj := (Finset.sum_eq_zero_iff_of_nonneg g2).1 hi j (Finset.mem_univ j)
+    rw [Matrix.zero_apply]
+    exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hj)
+  constructor
+  · intro g P R
+    have hA : (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
+      Matrix.mem_unitaryGroup_iff'.mp g.1.1.2
+    have hA' : (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) * (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = 1 :=
+      Matrix.mem_unitaryGroup_iff.mp g.1.1.2
+    have hB : (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) = 1 :=
+      Matrix.mem_unitaryGroup_iff'.mp g.1.2.2
+    have hB' : (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ = 1 :=
+      Matrix.mem_unitaryGroup_iff.mp g.1.2.2
+    unfold fieldEnergy
+    rw [(traceless_conj hA hA' 0 P).1, (traceless_conj hB hB' 0 R).1, (traceless_conj hA hA' _ P).2,
+      (traceless_conj hB hB' _ R).2, sizeSq_conj hA, sizeSq_conj hB]
+  · intro P R htr hne
+    have a1 : 0 ≤ k₁ * ‖P.trace‖ ^ 2 := mul_nonneg h1.le (sq_nonneg _)
+    have a2 := mul_nonneg h2.le (hnn (P - (P.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)))
+    have a3 := mul_nonneg h3.le (hnn (R - (R.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)))
+    by_contra hneg
+    have hle := not_lt.1 hneg
+    unfold fieldEnergy at hle
+    have b1 : k₁ * ‖P.trace‖ ^ 2 = 0 := by linarith
+    have b2 : k₂ * sizeSq (P - (P.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) = 0 := by linarith
+    have b3 : k₃ * sizeSq (R - (R.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) = 0 := by linarith
+    have c1 : P.trace = 0 := norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 b1).resolve_left h1.ne'))
+    have c2 := hzero _ ((mul_eq_zero.1 b2).resolve_left h2.ne')
+    have c3 := hzero _ ((mul_eq_zero.1 b3).resolve_left h3.ne')
+    have c4 : R.trace = 0 := by rwa [c1, zero_add] at htr
+    rw [c1, zero_div, zero_smul, sub_zero] at c2
+    rw [c4, zero_div, zero_smul, sub_zero] at c3
+    exact hne.elim (fun h => h c2) fun h => h c3
+
+/-! ### What the group leaves open, and which demands cannot settle it -/
+
+/-- **The group and its family leave the number of families, the strengths and the masses open.** For every number
+`N ≥ 1` of families, every three positive strengths and every four tables of masses and mixings there is a world with
+the forces' group `S(U(2) × U(3))`, `N` ordinary families, cancelled anomalies, no mass without the Higgs field, the
+lock of six acting trivially, and one Higgs doublet that gives exactly these masses. The fourth table, `Mn`, is between
+the neutrinos and neutral partners `ν^c`. These feel no force and are not among the `15 N` fermions counted here, and
+the group would allow them a mass without the Higgs field; for `Mn = 0` they are not needed. So no statement that holds
+in all worlds with these properties fixes any of the three, and none asks for a further particle. The matching
+statement for other properties is not claimed. -/
+theorem group_leaves_open {N : ℕ} (hN : 1 ≤ N) {k₁ k₂ k₃ : ℝ} (h1 : 0 < k₁) (h2 : 0 < k₂) (h3 : 0 < k₃) {v : ℂ}
+    (hv : v ≠ 0) (Mu Md Me Mn : Matrix (Fin N) (Fin N) ℂ) :
+    ((smFamily.copies N).AnomalyFree ∧ (smFamily.copies N).Chiral ∧ (smFamily.copies N).Nontrivial ∧
+      (smFamily.copies N).weyl = 15 * N ∧ (smFamily.copies N).Lock 6) ∧
+    (∀ (g : smGroup) (P : Matrix (Fin 2) (Fin 2) ℂ) (R : Matrix (Fin 3) (Fin 3) ℂ),
+      fieldEnergy k₁ k₂ k₃ ((g.1.1 : Matrix (Fin 2) (Fin 2) ℂ) * P * (g.1.1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ)
+        ((g.1.2 : Matrix (Fin 3) (Fin 3) ℂ) * R * (g.1.2 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ) = fieldEnergy k₁ k₂ k₃ P R) ∧
+    (∀ (P : Matrix (Fin 2) (Fin 2) ℂ) (R : Matrix (Fin 3) (Fin 3) ℂ), P.trace + R.trace = 0 → (P ≠ 0 ∨ R ≠ 0) →
+      0 < fieldEnergy k₁ k₂ k₃ P R) ∧
+    ∃ yu yd ye yn : Matrix (Fin N) (Fin N) ℂ,
+      (∀ (g : smGroup) (f : FamilyFields N), (f.act g).massTerm yu yd ye yn = f.massTerm yu yd ye yn) ∧
+      ∀ f : FamilyFields N, f.H = ![0, v] →
+        f.massTerm yu yd ye yn = ∑ i, ∑ j, (Mu i j * (f.Q i 0 ⬝ᵥ f.u j) + Md i j * (f.Q i 1 ⬝ᵥ f.d j) +
+          Me i j * (f.L i 0 * f.e j) + Mn i j * (f.L i 1 * f.n j)) := by
+  obtain ⟨yu, yd, ye, yn, h⟩ := massTerm_any hv Mu Md Me Mn
+  obtain ⟨s1, s2⟩ := strengths_every_three h1 h2 h3
+  exact ⟨families_every_number hN, s1, s2, yu, yd, ye, yn, massTerm_act yu yd ye yn, h⟩
+
+/-- **A demand that survives putting worlds side by side never stops at one number of families.** If a demand on the
+matter holds for two contents together whenever it holds for each, and it holds for `N` copies of a content, then it
+holds for `2N, 3N, …` copies. Cancelled anomalies and a trivial lock are such demands (`content_stack`). By hand, so is
+every anomaly condition of the form "the total vanishes", also one counted modulo a whole number. -/
+theorem demand_side_by_side {D : Content → Prop} (hD : ∀ c c' : Content, D c → D c' → D (c.stack c')) {c : Content}
+    {N : ℕ} (h : D (c.copies N)) (k : ℕ) : D (c.copies ((k + 1) * N)) := by
+  induction k with
+  | zero =>
+    rw [zero_add, one_mul]
+    exact h
+  | succ k ih =>
+    rw [add_mul, one_mul, content_copies_add]
+    exact hD _ _ ih h
+
+/-- **Demands without a cap never single out one number above one.** Take any collection of demands on the number of
+families, each of which either survives adding two allowed numbers (as every anomaly condition of the form "the total
+over the families vanishes" does) or survives adding one family. Then the numbers that meet all of them are not a single
+number `N > 1`: with `N` they also allow `2 N`. Neither are they when every demand survives taking one family away. So a
+collection that singles out one number above one must contain a demand that stops the number from above and one that
+stops it from below, or demands of other kinds. -/
+theorem demands_without_a_cap {ι : Type*} (A : ι → ℕ → Prop) {N : ℕ} (hN : 1 < N)
+    (h : (∀ i, (∀ m n, A i m → A i n → A i (m + n)) ∨ ∀ n, A i n → A i (n + 1)) ∨
+      ∀ i n, 1 ≤ n → A i (n + 1) → A i n) :
+    ¬ ∀ n : ℕ, 1 ≤ n → ((∀ i, A i n) ↔ n = N) := by
+  intro hall
+  have hA : ∀ i, A i N := (hall N hN.le).2 rfl
+  rcases h with h | h
+  · have hup : ∀ i, A i (N + N) := by
+      intro i
+      rcases h i with h' | h'
+      · exact h' N N (hA i) (hA i)
+      · have hk : ∀ k, A i (N + k) := by
+          intro k
+          induction k with
+          | zero => exact hA i
+          | succ k ih => exact h' (N + k) ih
+        exact hk N
+    have := (hall (N + N) (by omega)).1 hup
+    omega
+  · obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+    have := (hall M (by omega)).1 fun i => h i M (by omega) (hA i)
+    omega
+
+/-- **What can single out a number.** A balance `n • x = y`, in which one family's share `x` has no multiple zero, holds
+for exactly one number `N` precisely when `y = N • x`: the number is the ratio of what the families are weighed against
+to one family's share. And a lower and an upper limit can meet, but they can meet at every number. -/
+theorem demands_that_count {A : Type*} [AddCommGroup A] {x y : A} (hx : ∀ n : ℕ, n • x = 0 → n = 0) (N : ℕ) :
+    ((∀ n : ℕ, n • x = y ↔ n = N) ↔ y = N • x) ∧
+      ∃ lower upper : ℕ → Prop, (∀ n, lower n → lower (n + 1)) ∧ (∀ n, upper (n + 1) → upper n) ∧
+        ∀ n, (lower n ∧ upper n) ↔ n = N := by
+  constructor
+  · constructor
+    · intro h
+      exact ((h N).2 rfl).symm
+    · rintro rfl n
+      constructor
+      · intro h
+        rcases le_total N n with hle | hle
+        · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hle
+          rw [add_nsmul] at h
+          have := hx k (add_eq_left.1 h)
+          omega
+        · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hle
+          rw [add_nsmul] at h
+          have := hx k (add_eq_left.1 h.symm)
+          omega
+      · rintro rfl
+        rfl
+  · exact ⟨fun n => N ≤ n, fun n => n ≤ N, fun n (h : N ≤ n) => (by omega : N ≤ n + 1),
+      fun n (h : n + 1 ≤ N) => (by omega : n ≤ N), fun n => (by omega : (N ≤ n ∧ n ≤ N) ↔ n = N)⟩
+
+end HowFar
 
 end SMAnchor

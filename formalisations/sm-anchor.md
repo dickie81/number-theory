@@ -74,6 +74,13 @@ The module proves:
   central element `e^{2πi/3}` acts by its `t`-th power (`t` is the triality). The lock's generator acts on it by
   `ζ^(y − 3j₂ + 2t)`, `ζ` a primitive sixth root of unity, so trivially exactly when `6 ∣ y − 3j₂ + 2t`; this holds for
   `Q, u^c, d^c, L, e^c, ν^c` and the Higgs field.
+- **What a measurement could say about the lock** (`SMAnchor.lock_part_iff`, `SMAnchor.lock_free_charges`,
+  `SMAnchor.lock_whole_charges_iff`, `SMAnchor.lock_monopole_iff`): let `kl = 6`, and divide out only the part of the
+  lock of order `k`, so that the group is `(U(1) × SU(2) × SU(3))/Z_k`. A multiplet is allowed exactly when
+  `k ∣ y − 3j₂ + 2t`. A state without colour then has the electric charge `c/6` for some allowed multiplet exactly when
+  `k ∣ c`, and every such state has a whole charge exactly when `k = 6`. A magnetic monopole of `n` Dirac units is
+  allowed exactly when `l ∣ n`, so the smallest has `1`, `2`, `3` and `6` units for `k = 6, 3, 2, 1`. All of this is in
+  print (Koren and Martin 2024; Tong 2017).
 - **The lock's ring with a prime inverted** (`SMAnchor.eisenstein_two_norms_three_pow`,
   `SMAnchor.eisenstein_norm_four_pow`, `SMAnchor.eisenstein_prime_witnesses`): with `N(x + yω) = x² − xy + y²`, if
   `N(α) + N(β) = 3^k` then `α = 0` or `β = 0`, so every matrix in `U(2, ℤ[ω, 1/3])` is monomial; if `N(α) = 4^k` then
@@ -337,6 +344,15 @@ The module proves:
   exchanged). If a part of the lock (`Z₂`, `Z₃` or `Z₆`) acts trivially, it has at least fifteen, and the only content
   with fifteen is one family of the Standard Model, `Q + u^c + d^c + L + e^c` with the hypercharges up to scale, or its
   colour mirror.
+- **The smallest charges, for any number of families** (`SMAnchor.lock_smallest_charges`,
+  `SMAnchor.lock_part_smaller_charges`): let the hypercharges differ from family to family, and take a content without
+  multiplets `(3,1)` and `(3̄,2)` that is anomaly-free (including Witten's `SU(2)` anomaly) and on which the lock of six
+  acts trivially. If no value of `6Y` is larger than `6` in size, every `(3,2)` has `6Y = 1`, and of the `(3̄,1)` as
+  many as there are `(3,2)` have `−4` and as many have `2`. If there are as many `(1,2)` as `(3,2)`, each of them has
+  `−3`, and if there are as many `(1,1)` as `(3,2)`, each of them has `6`. So for any number of families, each with the
+  five kinds `Q, u^c, d^c, L, e^c`, the largest `|6Y|` is at least `6`, and when it is `6` every family has the observed
+  hypercharges. With a part of the lock this fails: with the part of order three two families can have all `|6Y| ≤ 3`,
+  and with the part of order two three families can have all `|6Y| ≤ 2`, both without a gauge-invariant mass term.
 - **The smallest matter in antisymmetric powers, and the fewest force carriers** (`SMAnchor.wedge_anomaly`,
   `SMAnchor.wedge_anomaly_compl`, `SMAnchor.wedge_gravity`, `SMAnchor.wedgeAnomaly_sum_cubes`,
   `SMAnchor.antisymmetric_matter`, `SMAnchor.antisymmetric_matter_attained`, `SMAnchor.fewest_carriers`,
@@ -375,12 +391,13 @@ The module proves:
   Higgs fields, `H_u` and `H_d`, with fermionic partners, the Higgsinos. With its charges and `H_d ↦ −1`, the number of
   Weyl fermions of charge `1` minus the number of charge `2` in `N` families and the Higgsinos is `−3N`, which vanishes
   modulo 9 exactly when `3 ∣ N`; with `H_d ↦ 1`, the value printed in García-Etxebarria and Montero's table 1, it is
-  `4 − 3N` and never vanishes modulo 9. The mod-16 condition `16 ∣ 15N + n` holds exactly when the number `n` of
-  right-handed neutrinos is `≡ N (mod 16)`, and the `4(c + 1)` Weyl fermions of a family with `c` colours and `ν^c` are
-  a multiple of 16 exactly when `c ≡ 3 (mod 4)`. With `c₋ = 2(c + 1)N`, half the number of Weyl fermions, the condition
-  `c₋ ≡ 0 (mod 24)` makes three the least number of families exactly when `c ≡ 3` or `7 (mod 12)`, and for three colours
-  it reads `3 ∣ N`. In general (`SMAnchor.anomaly_families`), for `x` in any abelian group, `N • x = 0` exactly when the
-  order of `x` divides `N`; for `x ∈ ℤ` and `N > 0`, exactly when `x = 0`.
+  `4 − 3N` and never vanishes modulo 9. The mod-16 condition `16 ∣ 15N + n`, for a gauged `ℤ₄` made of hypercharge and
+  `B − L`, holds exactly when the number `n` of right-handed neutrinos is `≡ N (mod 16)`, and the `4(c + 1)` Weyl
+  fermions of a family with `c` colours and `ν^c` are a multiple of 16 exactly when `c ≡ 3 (mod 4)`. With
+  `c₋ = 2(c + 1)N`, half the number of Weyl fermions, the condition `c₋ ≡ 0 (mod 24)` makes three the least number of
+  families exactly when `c ≡ 3` or `7 (mod 12)`, and for three colours it reads `3 ∣ N`. In general
+  (`SMAnchor.anomaly_families`), for `x` in any abelian group, `N • x = 0` exactly when the order of `x` divides `N`;
+  for `x ∈ ℤ` and `N > 0`, exactly when `x = 0`.
 - **Families from the trace anomaly** (`SMAnchor.trace_anomaly_ray`, `SMAnchor.trace_anomaly_relation`,
   `SMAnchor.trace_anomaly_weight`, `SMAnchor.trace_anomaly_colours`, `SMAnchor.trace_anomaly_families`,
   `SMAnchor.trace_anomaly_singlets`, `SMAnchor.trace_anomaly_vectors`, `SMAnchor.trace_anomaly_one_colour`,
@@ -470,13 +487,15 @@ The module proves:
   of his classification of the simple linearly compact Lie superalgebras uses that "`Λ²sl_n` is strongly transitive
   only for `n = 2` and `3`" (p. 43), where the centre of the even part acts by scalars. The first theorem is the
   condition `g · v = V` in that statement, for all matrices; the proof is elementary. Read `k × u` matrices as `u`
-  copies of a representation of size `k`: by the second theorem, two or more copies of a representation of size at
-  least two never satisfy the condition, even when matrices act on the copies too. The classification's list contains
-  `E(3|6)`, "whose maximal compact group of automorphisms is the gauge group of the Standard Model (= a quotient of
-  SU3 × SU2 × U1 by a cyclic group of order 6)", and Kac adds that its representation theory "accurately predicts the
-  number of generations of leptons (= 3), but not so accurately the number of generations of quarks (= 5)" (Kac 2002,
-  p. 320). Neither theorem bears on that proposal: they say which modules pass Kac's condition, and they do not
-  explain three colours, or a single family, in nature.
+  copies of a representation of size `k`: by the second theorem, two or more copies of a representation of size at least
+  two never satisfy the condition, even when matrices act on the copies too. This is about even vectors: a module that
+  is odd throughout passes with nothing to check (Kac 2002, p. 326), and those of `E(5|10)` and `E(3|6)`, the
+  antisymmetric `5 × 5` and the `3 × 2` matrices, are odd throughout (pp. 327–328). The classification's list contains
+  `E(3|6)`, "whose maximal compact group of automorphisms is the gauge group of the Standard Model (= a quotient of SU3
+  × SU2 × U1 by a cyclic group of order 6)", and Kac adds that its representation theory "accurately predicts the number
+  of generations of leptons (= 3), but not so accurately the number of generations of quarks (= 5)" (Kac 2002, p. 320).
+  Neither theorem bears on that proposal: they say which even modules pass Kac's condition, and they do not explain
+  three colours, or a single family, in nature.
 - **One half-spinor, one net family** (`SMAnchor.half_spinor_one_family`): if `s X^c ∏_{i < m} (X^{a_i} − 1)` equals
   `N X^d ∏_{j < 5} (X^{b_j} − 1)` in `ℤ[X]`, with `s = ±1`, `N ≠ 0` and all exponents positive, then `m = 5` and
   `N = ±1`: the root `1` has multiplicity `m` on one side and `5` on the other, and the leading coefficients are `s`
@@ -679,10 +698,11 @@ The module proves:
   series of Friedman and Morgan, who attach to this lattice the group `E₃ ×_{Z/6} ℂ*`, whose compact form is the
   Standard Model's group with its lock of six (by hand); none of these sources mentions the charges of a family. Papers
   on magnetic monopoles do: written in the five coordinates of the grid, the five kinds of lists around the corner are,
-  up to sign, the charges of the stable magnetic monopoles of a theory with the group `SU(5)` broken to the Standard
-  Model's group, as printed by Liu and Vachaspati (by hand), and the match of those monopoles with one family is
-  Vachaspati's (1995). The five coordinates are put in by hand, nothing in it comes from arithmetic, and it was
-  formalised after the answer was known.
+  up to sign, the charges of the magnetic monopoles of a theory with the group `SU(5)` broken to the Standard Model's
+  group that are stable in the classical theory if one part of the Higgs field that breaks `SU(5)` is much lighter than
+  another, as printed by Liu and Vachaspati (by hand), and the match of those monopoles with one family is Vachaspati's
+  (1995). The five coordinates are put in by hand, nothing in it comes from arithmetic, and it was formalised after the
+  answer was known.
 - **The ruler with no gaps exists only for the split `2 + 3`** (`SMAnchor.split_ruler_symm`,
   `SMAnchor.split_ruler_inside`, `SMAnchor.split_ruler_five`, `SMAnchor.split_gap_free_iff`,
   `SMAnchor.split_gap_free_arith`, `SMAnchor.split_gap_free_two_three`, `SMAnchor.split_gap_free_one`,
@@ -732,6 +752,19 @@ The module proves:
   grid, the corner `(1, 1, 1, 3)` (Bavard 2007). The Lean statements cover the directions of time with whole-number
   entries, their proof follows his in elementary form, and they were formalised after the answer was known. Eighteen
   counts lists of charges, not families.
+- **If only light rays are counted, another direction of time spreads the grid widest**
+  (`SMAnchor.spacetime_light_tick`, `SMAnchor.spacetime_light_corner`, `SMAnchor.spacetime_light_bound`,
+  `SMAnchor.spacetime_light_unique`): the last item counts every nonzero list. Count only the nonzero lists of value
+  `0`, the light rays. For the direction of time `(0, 0, 0, 1)` each of them has squared length at least `2`, and
+  `(1, 0, 0, 1)` has exactly `2` (`SMAnchor.spacetime_light_tick`). For the corner `(1, 1, 1, 3)` the light rays
+  `(1, 0, 0, 1)`, `(0, 1, 0, 1)` and `(0, 0, 1, 1)` have squared length `4/3` (`SMAnchor.spacetime_light_corner`). For
+  every whole-number direction of time some light ray has squared length at most `2` (`SMAnchor.spacetime_light_bound`),
+  and a direction for which none is shorter than `2` is taken by finitely many mirrors in lists of value `2` to a
+  multiple of `(0, 0, 0, 1)` (`SMAnchor.spacetime_light_unique`). For all real directions of time this is published in
+  the paper used for the last item: with one to four directions of space the largest value is `2`, reached only at
+  `(0, …, 0, 1)` up to the symmetries of the grid, and there the grid with its squared lengths is the plain cubic grid
+  (Bavard 2007, Proposition 3.4 and Table 4). So the corner `(1, 1, 1, 3)` is singled out by the widest spacing of all
+  lists, and not by the widest spacing of the light rays. The statements were written after the answer was known.
 - **The three force strengths do not meet, with the known particles or with the further ones of `SU(5)`**
   (`SMAnchor.known_particles_no_meeting`, `SMAnchor.strength_gap_measured`, `SMAnchor.extra_slopes_no_meeting`,
   `SMAnchor.extra_field_no_meeting`): followed upward in energy, the inverse strengths of hypercharge (in the units of
@@ -800,29 +833,32 @@ The module proves:
   `SMAnchor.axion_gap_free_six`, `SMAnchor.axion_gap_free_below`, `SMAnchor.block_ruler_one_place`,
   `SMAnchor.axion_light_number`, `SMAnchor.axion_light_below`, `SMAnchor.axion_light_above`): an axion is a hypothetical
   light particle, looked for as a possible form of dark matter; none has been seen. It would couple to colour, to the
-  weak force and to hypercharge, counted as `6Y`, through three whole numbers `K₃`, `K₂` and `K₁`. When the group is
-  that of one family, with its lock of six, they obey the published rule that `K₁` is a multiple of `6` and
-  `24K₃ + 18K₂ + K₁` a multiple of `36` (Choi, Forslund, Lam and Shao 2023). This says exactly that
-  `K₁ = 12K₃ + 18K₂ + 36r` for a whole number `r` (`SMAnchor.axion_rule_iff`), and three whole numbers `K₃`, `K₂` and
-  `r` are a ruler on the grid of the splits. On `m + n` places `SMAnchor.blockRuler p q r` gives two lists `p` times the
-  plain overlap of their first blocks, plus `q` times that of their second blocks, plus `r` times the product of the
-  sums of their first blocks; the order of the two lists does not matter (`SMAnchor.block_ruler_symm`). For `p = q = 1`
-  it is the ruler of the splits, with the same sense of no gaps (`SMAnchor.block_ruler_split`,
-  `SMAnchor.block_gap_free_split`). For `3 + 2` places and the factors `K₃`, `K₂` and `r`, `36` times the value of a
-  list of the grid is a colour part with factor `12K₃`, a weak part with factor `18K₂` and a hypercharge part with
-  factor `K₁` (`SMAnchor.axion_ruler_parts`). With at least one place in each block, `SMAnchor.blockRuler p q r` has no
-  gaps exactly when `p = ±1` or `m = 1`, `q = ±1` or `n = 1`, and `np + mq + mnr = ±1` (`SMAnchor.block_gap_free_iff`).
-  For `3 + 2` this leaves, up to an overall sign, `(1, 1, −1)`, the ruler of whole-number spacetime points, and
-  `(1, −1, 0)` (`SMAnchor.axion_gap_free_above`); they are the choices with `|K₃| = |K₂| = 1` and `|K₁| = 6`
-  (`SMAnchor.axion_gap_free_six`). When the Higgs field takes its value the weak force breaks, and the magnetic charges
-  that stay free are the lists whose last entry is `0` (textbook), a grid of `3 + 1` places. There the ruler has no gaps
-  exactly when `K₃ = ±1` and `K₂ + r = 0` (`SMAnchor.axion_gap_free_below`), and it is then the plain overlap of three
-  whole numbers up to its sign (`SMAnchor.block_ruler_one_place`); so of the two rulers only the first passes both
-  tests. An axion couples to light through a number `E/N`, here `SMAnchor.axionLight`, which is `2/3 + 2(K₂ + r)/K₃`
-  (`SMAnchor.axion_light_number`). No gaps after the weak force breaks gives `E/N = 2/3` (`SMAnchor.axion_light_below`),
-  no gaps before it breaks gives `2/3` or `−4/3`, and the couplings of `SU(5)`, whose ruler has gaps, give `8/3`
-  (`SMAnchor.axion_light_above`). That an axion exists and that its ruler has no gaps are assumptions, no mass follows,
-  and the statements were written after the answer was known.
+  weak force and to hypercharge, counted as `6Y`, through three whole numbers `K₃`, `K₂` and `K₁`; for axions made
+  partly of Higgs fields, the DFSZ type, only the couplings to colour and to light after the weak force breaks have a
+  meaning (Choi, Forslund, Lam and Shao 2023, p. 6). When the group is that of one family, with its lock of six, they
+  obey the published rule that `K₁` is a multiple of `6` and `24K₃ + 18K₂ + K₁` a multiple of `36` (the same paper).
+  This says exactly that `K₁ = 12K₃ + 18K₂ + 36r` for a whole number `r` (`SMAnchor.axion_rule_iff`), and three whole
+  numbers `K₃`, `K₂` and `r` are a ruler on the grid of the splits. On `m + n` places `SMAnchor.blockRuler p q r` gives
+  two lists `p` times the plain overlap of their first blocks, plus `q` times that of their second blocks, plus `r`
+  times the product of the sums of their first blocks; the order of the two lists does not matter
+  (`SMAnchor.block_ruler_symm`). For `p = q = 1` it is the ruler of the splits, with the same sense of no gaps
+  (`SMAnchor.block_ruler_split`, `SMAnchor.block_gap_free_split`). For `3 + 2` places and the factors `K₃`, `K₂` and
+  `r`, `36` times the value of a list of the grid is a colour part with factor `12K₃`, a weak part with factor `18K₂`
+  and a hypercharge part with factor `K₁` (`SMAnchor.axion_ruler_parts`). With at least one place in each block,
+  `SMAnchor.blockRuler p q r` has no gaps exactly when `p = ±1` or `m = 1`, `q = ±1` or `n = 1`, and
+  `np + mq + mnr = ±1` (`SMAnchor.block_gap_free_iff`). For `3 + 2` this leaves, up to an overall sign, `(1, 1, −1)`,
+  the ruler of whole-number spacetime points, and `(1, −1, 0)` (`SMAnchor.axion_gap_free_above`); they are the choices
+  with `|K₃| = |K₂| = 1` and `|K₁| = 6` (`SMAnchor.axion_gap_free_six`). When the Higgs field takes its value the weak
+  force breaks, and the magnetic charges that stay free are the lists whose last entry is `0` (textbook), a grid of
+  `3 + 1` places. There the ruler has no gaps exactly when `K₃ = ±1` and `K₂ + r = 0` (`SMAnchor.axion_gap_free_below`),
+  and it is then the plain overlap of three whole numbers up to its sign (`SMAnchor.block_ruler_one_place`); so of the
+  two rulers only the first passes both tests. How strongly an axion of a given mass couples to light goes with the size
+  of `E/N − 1.92(4)`, where the `1.92` comes from mixing with the pion (the same paper, eq. (3.2)); the three whole
+  numbers fix `E/N`, here `SMAnchor.axionLight`, which is `2/3 + 2(K₂ + r)/K₃` (`SMAnchor.axion_light_number`). No gaps
+  after the weak force breaks gives `E/N = 2/3` (`SMAnchor.axion_light_below`), no gaps before it breaks gives `2/3` or
+  `−4/3`, and the couplings of `SU(5)`, whose ruler has gaps, give `8/3` (`SMAnchor.axion_light_above`); at the same
+  mass `2/3` is the stronger coupling of the two, about `1.25` against `0.75` in size. That an axion exists and that its
+  ruler has no gaps are assumptions, no mass follows, and the statements were written after the answer was known.
 - **Among the splits into two blocks of at least two places, only `3 + 2` keeps such a ruler free of gaps when a Higgs
   field with one list of charges takes its value** (`SMAnchor.block_gap_free_two_scales`,
   `SMAnchor.block_gap_free_swap`, `SMAnchor.block_gap_free_one`, `SMAnchor.block_gap_free_charge`,
@@ -840,6 +876,40 @@ The module proves:
   coordinates of `SMAnchor.spacetime_frame` it is the tick `(0, 0, 0, 1)` reversed (by hand). The two blocks and the
   single list of charges are put in by hand, three is the number of colours and not a number of families, and the
   statements were written after the answer was known.
+- **Only a part of an axion's ruler could be measured** (`SMAnchor.axion_phase_fields`, `SMAnchor.axion_phase_ruler`,
+  `SMAnchor.axion_same_below_iff`, `SMAnchor.axion_gap_free_once`, `SMAnchor.axion_gap_free_form`,
+  `SMAnchor.axion_time_every_form`): the three couplings of an axion are not physical one by one. Quarks and leptons can
+  be given a phase that turns with the axion, and this moves a part of the couplings into a direct coupling of the axion
+  to quarks and leptons (Choi, Forslund, Lam and Shao 2023, footnote 8; Reece 2023, §4.2). For one family, a change that
+  keeps the masses of the quarks and of the charged leptons free of the axion adds a multiple of `(0, 1, −18)` to
+  `(K₃, K₂, K₁)` (`SMAnchor.axion_phase_fields`; Bonilla, Brivio, Gavela and Sanz 2021, eqs. (2.10) and (2.11), for the
+  changes by baryon number and by lepton number). With three families that all mix, phases alone add only multiples of
+  `(0, 3, −54)`, where the `3` is the number of families put in, and the other multiples of `(0, 1, −18)` need a direct
+  coupling to baryon or lepton number (by hand). On the ruler the change is `(K₃, K₂, r) ↦ (K₃, K₂ + n, r − n)`, and
+  `E/N` stays the same (`SMAnchor.axion_phase_ruler`); two rulers agree after the weak force breaks exactly when they
+  differ in this way (`SMAnchor.axion_same_below_iff`). So, as long as nothing but the weak force itself breaks baryon
+  number, no gaps after the weak force breaks is a property of the axion, and no gaps before it breaks is a property of
+  the way its couplings are written: of the rulers that differ in this way at most one has no gaps on `3 + 2` places
+  (`SMAnchor.axion_gap_free_once`). With `K₃ = 1` and `E/N = 2/3` they are `(1, q, −q)`; only the one with `q = 1` has
+  no gaps (`SMAnchor.axion_gap_free_form`), and for a whole number `q` each has a list of negative value except
+  `(1, 0, 0)` (`SMAnchor.axion_time_every_form`), the ruler of one heavy quark with the charge of the down quark (by
+  hand). The statements were written after the answer was known.
+- **A ruler may leave a force alone, and no gaps has a meaning for the string of an axion**
+  (`SMAnchor.block_seen_of_gap_free`, `SMAnchor.block_seen_first_only`, `SMAnchor.axion_seen_above`,
+  `SMAnchor.axion_seen_below`, `SMAnchor.axion_seen_light`): an axion has a string, a line around which it makes one
+  full turn, and the string has to carry fields that make up for the charge that the couplings take out of the space
+  around it (textbook). Heidenreich, Reece and Rudelius (2021, appendix B) build the case with the smallest number of
+  new fields, one periodic field for each gauge field, and note that it makes sense when the table of the couplings is
+  unimodular; for the diagonal gauge fields that is the condition of no gaps (by hand). It is a condition of simplicity
+  and not of consistency. A string can also leave a force alone, so ask for no gaps only among the charges that the
+  ruler sees. `SMAnchor.BlockGapFreeSeen` asks for a match only for the lists of whole numbers that give `0` on every
+  list of the grid whose overlap with the whole grid is `0`. A ruler with no gaps has this property
+  (`SMAnchor.block_seen_of_gap_free`). For `K₃ ≠ 0` and `3 + 2` places it adds only `±(1, 0, 0)` to the rulers with no
+  gaps (`SMAnchor.axion_seen_above`); on `3 + 1` places, after the weak force breaks, it adds nothing
+  (`SMAnchor.axion_seen_below`), so `E/N` is `2/3` again (`SMAnchor.axion_seen_light`). The ruler `±(1, 0, 0)` has the
+  property for every size of the first block and at least one place in the second (`SMAnchor.block_seen_first_only`), so
+  it does not pick `3 + 2`. No string of an axion has been seen, and the statements were written after the answer was
+  known.
 - **A sign change and an element of order three give every shear along one light ray, and leave an image of at most
   two elements** (`SMAnchor.shear_mem_of_signs`, `SMAnchor.shear_ker_of_signs`, `SMAnchor.hom_image_two`): take the
   Hermitian form
@@ -888,6 +958,26 @@ The module proves:
   positive values of `K`: `2, 6, 10, 18, 30, 90`. For `N` families, `12 + 5K/8 − 5N²/(2K)` equals `12` at `N = K/2` for
   every `K ≠ 0`; it is a natural number for `K = 4` only at `N = 2`, for `K = 2` exactly at `N = 1, 3`, and for `K = 10`
   exactly at `N = 1, 3, 5, 7`.
+- **What the group and its family leave open** (`SMAnchor.families_every_number`, `SMAnchor.strengths_every_three`,
+  `SMAnchor.weakPair_mulVec`, `SMAnchor.massTerm_act`, `SMAnchor.massTerm_any`, `SMAnchor.group_leaves_open`): for every
+  number `N ≥ 1` of families, every three positive numbers `k₁, k₂, k₃` and every four `N × N` tables of complex numbers
+  there is a world with all of the following. Its matter is `N` copies of the ordinary family, `15N` fermions, whose
+  anomalies cancel; none of these fermions has a mass term without the Higgs field, all three forces act on them, and
+  the lock of six acts trivially. The energy of the force fields of `S(U(2) × U(3))`, with the weights `k₁, k₂, k₃` for
+  hypercharge, the weak force and the strong force, does not change under the group and is positive for every field that
+  is not zero. And there are couplings to one Higgs doublet whose mass terms the group leaves unchanged and which, when
+  the doublet has the value `(0, v)` with `v ≠ 0`, give exactly the four tables as the mass tables of the upper quarks,
+  the lower quarks, the charged leptons and the neutrinos. The neutrinos' table uses neutral partners `ν^c`, which are
+  not among the `15N` and could have a mass without the Higgs field.
+- **Which demands single out a number of families** (`SMAnchor.content_stack`, `SMAnchor.content_copies_add`,
+  `SMAnchor.demand_side_by_side`, `SMAnchor.demands_without_a_cap`, `SMAnchor.demands_that_count`): if two contents are
+  free of anomalies and a part of the lock acts trivially on both, the same holds for the two side by side. A demand on
+  the matter that passes in this way from two contents to the two side by side, and that holds for `N` copies of a
+  content, holds for `2N, 3N, …` copies. Take a collection of demands on the number of families, each of which passes
+  either from two numbers to their sum or from `n` to `n + 1`. Then no number `N > 1` is the only one that meets them
+  all; and the same is true of a collection in which every demand passes from `n + 1` to `n`. A balance `n · x = y` in
+  an abelian group, where `n · x = 0` only for `n = 0`, holds for `N` and for no other number precisely when
+  `y = N · x`. For every `N` there are a lower limit and an upper limit that only `N` meets.
 - **Any finite data** (`SMAnchor.data_zero_set`): every finite set `S` of points of `ℚ^k` is exactly the set of
   rational zeros of a polynomial with rational coefficients, `∏_{s ∈ S} ∑ᵢ (Xᵢ − sᵢ)²`.
 - **Rules and measurements** (`SMAnchor.described_countable`, `SMAnchor.described_null`, `SMAnchor.window_undecided`,
@@ -937,11 +1027,23 @@ an arithmetic home and show where that home stops.
   scale (`SMAnchor.hypercharge_not_unique`), and the solutions are then three planes (`SMAnchor.anomaly_planes`). The
   lock does not remove the freedom: it leaves the whole coset `a + 2b ≡ 1 (mod 6)` of integers `a`, `b`
   (`SMAnchor.lock_hypercharge_free`). Lohitsiri and Tong state the first part for `Y_Q ≠ 0`: with `ν^c`, the gauge and
-  gravitational anomalies together leave only the combinations of `Y` and `B − L`; they do not mention the exchange.
+  gravitational anomalies together leave only the combinations of `Y` and `B − L` (if `ν^c` has no Majorana mass; with
+  one it carries no hypercharge, and the charges are fixed as without it, their p. 4); they do not mention the exchange.
   That for rational charges without `ν^c` the gauge anomalies alone force the gravitational one is theirs too.
   Tooby-Smith (2024, §3.3) formalised it in the Lean library HepLean, taking Fermat's last theorem for cubes as an
   assumption because Mathlib did not contain it then; `SMAnchor.grav_of_gauge_rat` needs no assumption. The form with
   the lock is a direct check.
+- **The observed hypercharges are the smallest that balance, and nothing here says why a theory should take the
+  smallest.** When the hypercharges may differ from family to family, the anomalies and the lock of six leave infinitely
+  many choices for three families (Bandyopadhyay 2026, abstract), so something else has to choose. By
+  `SMAnchor.lock_smallest_charges` the observed choice is the one whose largest `|6Y|` is the smallest, for every number
+  of families; for three families Bandyopadhyay found this by a search with a computer, for this measure of size and for
+  three others (Table SI there). It takes the whole lock of six (`SMAnchor.lock_part_smaller_charges`). The same paper
+  puts a rule from physics in the place of "smallest": if every magnetic monopole that the lock allows exists, the
+  observed hypercharges are, for three families, the only ones whose smallest monopole binds the fewest one-handed
+  modes. The limits. The lock and the kinds of multiplets are put in, "smallest" is a choice and not a law of physics,
+  the statement holds for every number of families and so does not say why there are three, and it was written after the
+  answer was known.
 - **No number of families.** Anomalies of family symmetries scale with `N`, and every `N ≥ 2` is the least number of
   families that some `ℤ_N` allows (`SMAnchor.family_number_free` for the symmetry, `SMAnchor.family_anomaly_free_iff`
   for the count), so anomalies alone single out no number of families. Those of the gauge group itself only make the
@@ -953,14 +1055,34 @@ an arithmetic home and show where that home stops.
   Tian 2019, eq. (8)). Discrete and topological conditions behave the same way. Baryon triality's mod-9 anomaly asks for
   a multiple of three families because one family contributes `−3` (`SMAnchor.triality_families`; the `H_d` charge
   printed in García-Etxebarria and Montero's table 1, `1`, would give the two Yukawa couplings of `H_d` and the `μ`-term
-  charge `2`, so the count uses `−1`). The mod-16 anomaly fixes the number of right-handed neutrinos modulo 16 given the
-  families, not the families (`SMAnchor.z16_families`). Wang's condition `c₋ ≡ 0 (mod 24)`, on the chiral central charge
-  `c₋` after a reduction to 1 + 1 dimensions, gives `3 ∣ N` from the sixteen Weyl fermions of a family, so from the
-  three colours (`SMAnchor.wang_families`), and it assumes that all fermions have the same chirality after that
-  reduction. The first and the last are cases of one fact: an anomaly is additive over identical families, so the least
-  number of families it allows is the order of one family's anomaly in the anomaly group (`SMAnchor.anomaly_families`).
-  Whether that order is three depends on the condition imposed, which sets the group, and on the content of a family: it
-  is the order of `−3` in `ℤ₉` for baryon triality, and of `8` in `ℤ₂₄` for Wang's condition, which imposes no symmetry.
+  charge `2`, so the count uses `−1`). Coupling the symmetry to a topological field theory can remove a condition of
+  this kind, so it is not needed for consistency at low energies (same paper, p. 62). The mod-16 anomaly belongs to an
+  extra `ℤ₄` symmetry made of hypercharge and `B − L`, which the authors assume to be gauged (their §4.3); it fixes the
+  number of right-handed neutrinos modulo 16 given the families, not the families (`SMAnchor.z16_families`), and the
+  Standard Model without that symmetry has no such condition (their p. 24). Wang's condition `c₋ ≡ 0 (mod 24)`, on the
+  chiral central charge `c₋` after a reduction to 1 + 1 dimensions, gives `3 ∣ N` from the sixteen Weyl fermions of a
+  family, so from the three colours (`SMAnchor.wang_families`), and it assumes that all fermions have the same chirality
+  after that reduction. The first and the last are cases of one fact: an anomaly is additive over identical families, so
+  the least number of families it allows is the order of one family's anomaly in the anomaly group
+  (`SMAnchor.anomaly_families`). Whether that order is three depends on the condition imposed, which sets the group, and
+  on the content of a family: it is the order of `−3` in `ℤ₉` for baryon triality, and of `8` in `ℤ₂₄` for Wang's
+  condition, which imposes no symmetry.
+- **The group and its family leave the number of families, the strengths and the masses open.** By
+  `SMAnchor.group_leaves_open` every number of families, every three positive strengths and every table of masses and
+  mixings occurs in a world with the group, ordinary families, cancelled anomalies, no mass without the Higgs field, a
+  trivial lock of six and one Higgs doublet. So these properties fix none of them, and they ask for no further particle:
+  the known content, with massless neutrinos, is itself such a world. (Masses for the neutrinos need neutral partners,
+  which are not counted here and could have a mass without the Higgs field.) This is how the Standard Model is usually
+  presented, with couplings of the quarks to the Higgs field that are "3×3 complex matrices" (review 12 of the Particle
+  Data Group, eq. (12.1)); what is added here is the general `N` and a proof. Whatever fixes one of these numbers has to
+  be added. Demands that only add up, such as that the total of an anomaly vanishes, allow `2N` families whenever they
+  allow `N`, together with any lower limits, so they never single out a number above one
+  (`SMAnchor.demands_without_a_cap`). To single out `N` a demand has to be added that holds for `N` and fails for `2N`:
+  for example a cap, or a balance of the families against something that does not grow with them. In a balance the
+  number is the ratio of the two (`SMAnchor.demands_that_count`), as in the trace-anomaly count of the next item, where
+  the families are weighed against the force carriers. The limits. Only the listed properties are covered, at one
+  energy; a property that ties the matter or the strengths to the group in another way is not. The statement was written
+  after the answer was known, and it is about this group with these properties, not about the universe.
 - **Families from the trace anomaly, on a physical hypothesis.** Boyle and Turok (2021) propose that dimension-zero
   scalars cancel the vacuum energy and both coefficients of the trace anomaly. Then the Weyl fermions number four times
   the vectors, 48 for the Standard Model's 12, which is three families with right-handed neutrinos, and there is no
@@ -973,83 +1095,85 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.trace_anomaly_families`), and the one-colour solution is vector-like if each family is anomaly-free
   (`SMAnchor.trace_anomaly_one_colour`). A divisibility condition of this kind has few solutions in general, so the
   failure of the other numbers of colours is a check of the condition rather than evidence for it. The count rests on a
-  hypothesis about physics, not on arithmetic: the weight `2` of the dimension-zero scalars in the vacuum energy
-  (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and no other fermions
+  hypothesis about physics, not on arithmetic: free, massless fields at lowest order (the authors stress that
+  interactions strongly affect the vacuum energy and the trace anomaly), the weight `2` of the dimension-zero scalars in
+  the vacuum energy (`SMAnchor.trace_anomaly_weight`), exactly one `ν^c` per family and no other fermions
   (`SMAnchor.trace_anomaly_singlets`; the smallest consistent family, 15 Weyl fermions without `ν^c`, would be needed
   `48/15` times), only the Standard Model's vectors (`SMAnchor.trace_anomaly_vectors`: those of the left-right and the
   Pati-Salam algebra give no solution with three colours), no elementary Higgs field, and dimension-zero scalars as the
   only fields that cancel. Given the hypothesis, the count can also pick the gauge group: with spinor families (the even
   exterior algebra, which leaves no choice of particles), among the groups `S(U(m) × U(n))` with two non-abelian factors
   it holds only for `S(U(2) × U(3))`, with three families (`SMAnchor.trace_anomaly_spinor_two`). That still needs the
-  two-block class and the two non-abelian factors as inputs: without the second, `(1, 1)`, `(1, 2)`, `(1, 4)` and `(1,
-  8)` pass, and a third block admits `S(U(2) × U(2) × U(3))` with one family (`SMAnchor.trace_anomaly_three_blocks`).
-  Asking for the largest lock the test allows can replace the second input: of the five two-block solutions, four have a
-  lock that passes it, and the largest of their locks, of order 6, is that of `S(U(2) × U(3))` with three families; the
-  lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four (`SMAnchor.trace_anomaly_spinor_lock`). Two physical
-  conditions sharpen this. A spinor family has no perturbative gauge anomaly (cubic, or mixed with gravity) under any
-  subgroup of `SU(m + n)` unless `m + n = 3`: `SMAnchor.spinor_family_anomaly` proves this along diagonal directions for
-  `m + n ≥ 4` (for `m + n = 2` every weight is `0`), and the extension to the whole Lie algebra is Roepstorff's eq.
-  (23), not formalised. For `m + n ≥ 4` every global anomaly on manifolds with a spin structure cancels too (not
-  formalised): the family is the restriction of an `SU(m + n)` representation with no perturbative anomaly, and
-  `Ω₅^Spin(BSU(s)) = 0` for `s > 2` (García-Etxebarria and Montero), so it has none on any subgroup, as they argue for
-  the Standard Model inside `SU(5)`. The family is chiral under `S(U(m) × U(n))` exactly when `m + n` is odd
-  (`SMAnchor.spinor_family_conjugate`, `SMAnchor.spinor_family_centre`; reading the subset sums as weights is textbook).
-  Together with the lock test these conditions leave only two theories, `S(U(1) × U(4))` with four families and `S(U(2)
-  × U(3))` with three, and their locks, of orders 4 and 6, are rational exactly over `ℚ(i)` and `ℚ(√−3)`, the two
-  imaginary quadratic fields with roots of unity other than `±1` (`SMAnchor.trace_anomaly_spinor_chiral`; the fields by
-  `SMAnchor.quadratic_roots_of_unity`). The two physical conditions alone also leave `S(U(1) × U(8))` with one family,
-  whose lock of order 8 fails the test; the lock test removes only that one. That the survivors use the two special
-  fields follows from their lock orders and is not evidence. Among the five two-block solutions the selection is
-  over-determined: `φ(lcm(m, n)) = 2` alone leaves the same two (`SMAnchor.trace_anomaly_spinor_fields`), and so does
-  asking for more than one family together with chirality and anomaly freedom (read off from the five solutions), so the
-  arithmetic and the physical conditions are interchangeable here and the selection carries little weight as evidence.
-  With two or more blocks of any sizes, chirality, anomaly freedom and the lock test leave five theories: the two,
-  `S(U(1) × U(2) × U(2))` with two families, `S(U(1)⁵)` with one and `S(U(2) × U(2) × U(3))` with one
-  (`SMAnchor.trace_anomaly_spinor_five`). For two or more blocks the lock is the kernel of the map from the group's
-  central torus times `∏ SU(nᵢ)` onto the group, and its exponent is `lcm(nᵢ)` (a short check, not formalised). Two
-  other conditions, chosen with these alternatives in view, leave the same two, both chiral and anomaly-free: more than
-  one family (the observed replication of families) and a lock made of points of an imaginary quadratic field but not of
-  `ℚ` (`SMAnchor.trace_anomaly_spinor_replicated`). One family would also admit `S(U(2) × U(2) × U(3))`, whose lock `ℤ/2
-  × ℤ/6` is not cyclic (a cyclic lock instead of more than one family gives the same two:
-  `SMAnchor.trace_anomaly_spinor_cyclic`; with three or more blocks cyclicity is an extra condition), and a lock over
-  `ℚ` would admit groups whose locks are made of signs, the chiral anomaly-free ones being `S(U(1) × U(2) × U(2))` with
-  two families and, with a single block and a trivial lock, `SU(5)` with six and `SU(7)` with three (for a single block
-  a check, not formalised). The full list for two or more blocks has nine theories, and it gives a dictionary from
-  fields to theories (`SMAnchor.trace_anomaly_spinor_all`, `SMAnchor.trace_anomaly_spinor_fields`): five locks are made
-  of signs, `ℚ(i)` belongs only to `S(U(1) × U(4))` with four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and
-  `S(U(2) × U(2) × U(3))` with one, and `ℚ(ζ₈)` to `S(U(1) × U(8))` with one (the field from the exponent of the lock:
-  textbook). Wang's mod-24 condition, imposed on the nine, leaves only `S(U(2) × U(3))` with three families
-  (`SMAnchor.trace_anomaly_spinor_wang`; with a single block `SU(5)` with six and `SU(7)` with three also pass, a check
-  not formalised); it was proposed knowing the answer and its physical status is open, so this is one more selection
-  made after the fact, not evidence. The two survivors differ in kind: the `(1, 4)` family is equivalent to its
-  conjugate under its `SU(4)` alone, so its chirality rests on the `U(1)`, while the `(2, 3)` family is chiral under
-  `SU(2) × SU(3)` (checks made in this project, not formalised). What remains is a choice between two fields, not among
-  many groups, and the arithmetic does not make it: choosing `ℚ(√−3)` over `ℚ(i)` still needs the larger lock or two
-  non-abelian factors. Both survivors have `m + n = 5`, and they are the only ways to split five into two blocks, so the
-  same pair returns wherever a rule asks for two blocks of total size five. In grand unification an `SU(5)` adjoint
-  Higgs field with a potential even in the field leaves `S(U(2) × U(3))` or `S(U(1) × U(4))` according to the sign of
-  one quartic coupling (checked numerically in this project; the classic analysis of such breaking patterns is Li's):
-  that moves the choice to a sign and does not make it. Krasnov (2025) meets the same pair as the subgroups of `SO(10)`
-  that commute with two commuting complex structures, `U(4) × U(1)` and `U(3) × U(2)`, and picks the second by a
-  condition on pure spinors. The count with spinor families was found by this project after the answer was known, and
-  the project's prediction for three blocks of size at least 2 (no solution) failed
-  (`SMAnchor.trace_anomaly_three_blocks`). Boyle and Turok's proposal was made knowing the answer, and its physics is
-  disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the weight `2` needs it),
-  that without it the vacuum energy is not cancelled, that with the allowed linear couplings of the new fields to
-  curvature the cancellation would be possible for any field content, and that their coupling to ordinary matter gives a
-  confining fifth force. Bateman and Turok (2026) present a four-derivative scalar theory quantised on an indefinite
-  (Krein) space of states, with perturbative unitarity in the form of the optical theorem and positive tree-level
-  probabilities; whether this answers the objections for the dimension-zero scalars is not settled here: it treats one
-  shift-symmetric scalar in flat space, which it relates to the conformal factor of the metric in quadratic gravity, not
-  36 conformally coupled scalars on a curved background. For unitary conformal matter the coefficient `c` is positive
-  (it is proportional to the two-point function of the stress tensor; textbook), so such matter alone cannot cancel `c`,
-  and a cancellation needs fields that contribute negatively, such as the dimension-zero scalars; Boyle and Turok note
-  that gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok and Vaibhav (2025) give a
-  related condition, that the stress tensor and its correlators be finite in the ultraviolet; it amounts to the same
-  three linear conditions, so it is met by the same content (12 vectors, three families of 16 Weyl fermions and 36
-  four-derivative scalars) and selects nothing new. An older count of the same kind fixes the size of a gauge group: the
-  divergences and anomalies of `N = 4` conformal supergravity (`N` here counts supersymmetries, not families) cancel
-  when it is coupled to `N = 4` super Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin, 2017).
+  two-block class and the two non-abelian factors as inputs: without the second, `(1, 1)`, `(1, 2)`, `(1, 4)` and
+  `(1, 8)` pass, and a third block admits `S(U(2) × U(2) × U(3))` with one family
+  (`SMAnchor.trace_anomaly_three_blocks`). Asking for the largest lock the test allows can replace the second input: of
+  the five two-block solutions, four have a lock that passes it, and the largest of their locks, of order 6, is that of
+  `S(U(2) × U(3))` with three families; the lock of order 4, over `ℚ(i)`, goes with `S(U(1) × U(4))` and four
+  (`SMAnchor.trace_anomaly_spinor_lock`). Two physical conditions sharpen this. A spinor family has no perturbative
+  gauge anomaly (cubic, or mixed with gravity) under any subgroup of `SU(m + n)` unless `m + n = 3`:
+  `SMAnchor.spinor_family_anomaly` proves this along diagonal directions for `m + n ≥ 4` (for `m + n = 2` every weight
+  is `0`), and the extension to the whole Lie algebra is Roepstorff's eq. (23), not formalised. For `m + n ≥ 4` every
+  global anomaly on manifolds with a spin structure cancels too (not formalised): the family is the restriction of an
+  `SU(m + n)` representation with no perturbative anomaly, and `Ω₅^Spin(BSU(s)) = 0` for `s > 2` (García-Etxebarria and
+  Montero), so it has none on any subgroup, as they argue for the Standard Model inside `SU(5)`. The family is chiral
+  under `S(U(m) × U(n))` exactly when `m + n` is odd (`SMAnchor.spinor_family_conjugate`,
+  `SMAnchor.spinor_family_centre`; reading the subset sums as weights is textbook). Together with the lock test these
+  conditions leave only two theories, `S(U(1) × U(4))` with four families and `S(U(2) × U(3))` with three, and their
+  locks, of orders 4 and 6, are rational exactly over `ℚ(i)` and `ℚ(√−3)`, the two imaginary quadratic fields with roots
+  of unity other than `±1` (`SMAnchor.trace_anomaly_spinor_chiral`; the fields by `SMAnchor.quadratic_roots_of_unity`).
+  The two physical conditions alone also leave `S(U(1) × U(8))` with one family, whose lock of order 8 fails the test;
+  the lock test removes only that one. That the survivors use the two special fields follows from their lock orders and
+  is not evidence. Among the five two-block solutions the selection is over-determined: `φ(lcm(m, n)) = 2` alone leaves
+  the same two (`SMAnchor.trace_anomaly_spinor_fields`), and so does asking for more than one family together with
+  chirality and anomaly freedom (read off from the five solutions), so the arithmetic and the physical conditions are
+  interchangeable here and the selection carries little weight as evidence. With two or more blocks of any sizes,
+  chirality, anomaly freedom and the lock test leave five theories: the two, `S(U(1) × U(2) × U(2))` with two families,
+  `S(U(1)⁵)` with one and `S(U(2) × U(2) × U(3))` with one (`SMAnchor.trace_anomaly_spinor_five`). For two or more
+  blocks the lock is the kernel of the map from the group's central torus times `∏ SU(nᵢ)` onto the group, and its
+  exponent is `lcm(nᵢ)` (a short check, not formalised). Two other conditions, chosen with these alternatives in view,
+  leave the same two, both chiral and anomaly-free: more than one family (the observed replication of families) and a
+  lock made of points of an imaginary quadratic field but not of `ℚ` (`SMAnchor.trace_anomaly_spinor_replicated`). One
+  family would also admit `S(U(2) × U(2) × U(3))`, whose lock `ℤ/2 × ℤ/6` is not cyclic (a cyclic lock instead of more
+  than one family gives the same two: `SMAnchor.trace_anomaly_spinor_cyclic`; with three or more blocks cyclicity is an
+  extra condition), and a lock over `ℚ` would admit groups whose locks are made of signs, the chiral anomaly-free ones
+  being `S(U(1) × U(2) × U(2))` with two families and, with a single block and a trivial lock, `SU(5)` with six and
+  `SU(7)` with three (for a single block a check, not formalised). The full list for two or more blocks has nine
+  theories, and it gives a dictionary from fields to theories (`SMAnchor.trace_anomaly_spinor_all`,
+  `SMAnchor.trace_anomaly_spinor_fields`): five locks are made of signs, `ℚ(i)` belongs only to `S(U(1) × U(4))` with
+  four families, `ℚ(√−3)` to `S(U(2) × U(3))` with three and `S(U(2) × U(2) × U(3))` with one, and `ℚ(ζ₈)` to
+  `S(U(1) × U(8))` with one (the field from the exponent of the lock: textbook). Wang's mod-24 condition, imposed on the
+  nine, leaves only `S(U(2) × U(3))` with three families (`SMAnchor.trace_anomaly_spinor_wang`; with a single block
+  `SU(5)` with six and `SU(7)` with three also pass, a check not formalised); it was proposed knowing the answer and its
+  physical status is open, so this is one more selection made after the fact, not evidence. The two survivors differ in
+  kind: the `(1, 4)` family is equivalent to its conjugate under its `SU(4)` alone, so its chirality rests on the
+  `U(1)`, while the `(2, 3)` family is chiral under `SU(2) × SU(3)` (checks made in this project, not formalised). What
+  remains is a choice between two fields, not among many groups, and the arithmetic does not make it: choosing `ℚ(√−3)`
+  over `ℚ(i)` still needs the larger lock or two non-abelian factors. Both survivors have `m + n = 5`, and they are the
+  only ways to split five into two blocks, so the same pair returns wherever a rule asks for two blocks of total size
+  five. In grand unification an `SU(5)` adjoint Higgs field with a potential even in the field leaves `S(U(2) × U(3))`
+  or `S(U(1) × U(4))` according to the sign of one quartic coupling (checked numerically in this project; the classic
+  analysis of such breaking patterns is Li's): that moves the choice to a sign and does not make it. Krasnov (2025)
+  meets the same pair as the subgroups of `SO(10)` that commute with two commuting complex structures, `U(4) × U(1)` and
+  `U(3) × U(2)`, and picks the second by a condition on pure spinors. The count with spinor families was found by this
+  project after the answer was known, and the project's prediction for three blocks of size at least 2 (no solution)
+  failed (`SMAnchor.trace_anomaly_three_blocks`). Boyle and Turok's proposal was made knowing the answer, and its
+  physics is disputed: Cline and Hell (2026) argue that the theory has a ghost that violates unitarity (the weight `2`
+  needs it), that without it the vacuum energy is not cancelled, that with the allowed linear couplings of the new
+  fields to curvature the cancellation would be possible for any field content, and that their coupling to ordinary
+  matter gives a confining fifth force. Bateman and Turok (2026) present a four-derivative scalar theory quantised on an
+  indefinite (Krein) space of states, with perturbative unitarity in the form of the optical theorem and positive
+  tree-level probabilities; whether this answers the objections for the dimension-zero scalars is not settled here: it
+  treats one shift-symmetric scalar in flat space, which it relates to the conformal factor of the metric in quadratic
+  gravity, not 36 conformally coupled scalars on a curved background. For unitary conformal matter the coefficient `c`
+  is positive (it is proportional to the two-point function of the stress tensor; textbook), so such matter alone cannot
+  cancel `c`, and a cancellation needs fields that contribute negatively, such as the dimension-zero scalars; Boyle and
+  Turok note that gravitinos, which are not conformal matter, also contribute negatively. Boyle, Turok and Vaibhav
+  (2025) give a related condition, that the stress tensor and its correlators be finite in the ultraviolet; it amounts
+  to the same three linear conditions, so it is met by the same content (12 vectors, three families of 16 Weyl fermions
+  and 36 four-derivative scalars) and selects nothing new. An older count of the same kind fixes the size of a gauge
+  group: the divergences and anomalies of `N = 4` conformal supergravity (`N` here counts supersymmetries, not families)
+  cancel when it is coupled to `N = 4` super Yang–Mills theory with a gauge group of dimension 4 (reviewed by Tseytlin,
+  2017).
 - **F-theory gives the group a second home, and does not select it either.** Among the sixteen toric fibres, `F₁₁`
   gives exactly the gauge group `(SU(3) × SU(2) × U(1))/Z₆` and the five representations of one family (Klevers,
   Mayorga Peña, Oehlmann, Piragua and Reuter 2014; the `Z₆` by Cvetič and Lin 2017). Nothing in the construction
@@ -1067,29 +1191,32 @@ an arithmetic home and show where that home stops.
 - **Self-dual phases: a description, not a selection.** Córdova, Hsin and Zhang show that a theory in 3 + 1 dimensions
   with a `ℤ_N` one-form symmetry and a non-invertible duality `S` can have a symmetric gapped phase only when
   `N = a² + b²`, and with a triality `ST` only when `N = a² + ab + b²`; for other `N` the duality or triality defects
-  "can only appear in gapless phases". For `S` they find no further obstruction; for `ST` a second invariant can exclude
-  symmetric gapped phases for the allowed `N` too (§3.5.1). Apte, Córdova and Lam give the same conditions in another
+  "can only appear in gapless phases". For `S` they find no further obstruction to a symmetric gapped phase, but a
+  second invariant can exclude one without topological order (their Theorems 1 and 2); for `ST` it can exclude every
+  symmetric gapped phase, for the allowed `N` too (§3.5.1). Apte, Córdova and Lam give the same conditions in another
   form, and their table of the duality case lists `6` among the orders for which a theory that keeps the duality is
-  gapless. With `SMAnchor.lock_order_norms`, `6` is the only lock order the test allows that is excluded for both. This
-  was found after the answer was known, and it selects no behaviour. The conditions are those found on spin manifolds;
-  gapped phases without topological order are excluded for both already at `N = 4`; in the phase diagram that Apte,
-  Córdova and Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5` and `N = 6` alike flow to
-  the photon (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality (for `N = 4` with this action an early
-  simulation saw instead two transitions close together with a `U(1)` phase between them: Fukugita, Kaneko and Kobayashi
-  1982, p. 10), and the ordinary Wilson action of `ℤ₆` has no self-dual coupling at all
-  (`SMAnchor.z6_wilson_not_selfdual`); with that action simulations found long ago a single first-order transition for
-  `N ≤ 4` and, for `N ≥ 5`, two transitions with a massless `U(1)` phase between them (Creutz, Jacobs and Rebbi 1979;
-  Fukugita, Kaneko and Kobayashi 1982), so what separates `ℤ₄` from `ℤ₆` there is the size of `N`, not the rings `ℤ[i]`
-  and `ℤ[ω]`; in the Cardy–Rabinovici model, a lattice model whose continuum description has the triality, a mixed
-  anomaly with gravity excludes triality-invariant gapped phases for every `N` (Apte, Córdova and Lam, §IV, after
-  Hayashi and Tanizaki 2022); and the criterion asks for a `ℤ_N` one-form symmetry, while the Standard Model with the
-  whole `ℤ₆` divided out has no electric one (Bai and Yang 2026). On links in `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` without
-  matter, the centre (a `ℤ₆`) gives an exact one at every coupling, but it does not act on hypercharge: both
-  determinants are `1` on it (a short argument, not formalised). The relation between duality defects and complex
-  multiplication is itself published: van de Heisteeg, Lin and Maggiorotti recast duality defects of Maxwell theory in
-  terms of complex multiplication for two-tori. Separately, and without complex multiplication, Chen, Cherman and Neuzil
-  note that the topological manipulations of a `ℤ₆` one-form symmetry in a fermionic theory such as the Standard Model
-  form a group of order 72, `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting theories are equivalent.
+  gapless. With `SMAnchor.lock_order_norms`, `6` is the only lock order the test allows that is excluded for both (for
+  another self-duality of the same family, the gauging `ST⁴`, their (2.19) allows it: `6 = 1 + 1 + 4`). This was found
+  after the answer was known, and it selects no behaviour. The conditions are those found on spin manifolds; gapped
+  phases without topological order are excluded for both already at `N = 4`; in the phase diagram that Apte, Córdova and
+  Lam advocate for the Villain lattice theory at its self-dual coupling, `N = 5` and `N = 6` alike flow to the photon
+  (Maxwell) phase with `e² = 2π/N`, while `N ≤ 4` breaks the duality (for `N = 4` with this action an early simulation
+  saw instead two transitions close together with a `U(1)` phase between them: Fukugita, Kaneko and Kobayashi 1982, p.
+  10), and the ordinary Wilson action of `ℤ₆` has no self-dual coupling at all (`SMAnchor.z6_wilson_not_selfdual`); with
+  that action simulations found long ago a single first-order transition for `N ≤ 4` and, for `N ≥ 5`, two transitions
+  with a massless `U(1)` phase between them (Creutz, Jacobs and Rebbi 1979; Fukugita, Kaneko and Kobayashi 1982), so
+  what separates `ℤ₄` from `ℤ₆` there is the size of `N`, not the rings `ℤ[i]` and `ℤ[ω]`; in the Cardy–Rabinovici
+  model, a lattice model whose continuum description has the triality, a mixed anomaly with gravity excludes
+  triality-invariant gapped phases for every `N` (Apte, Córdova and Lam, §IV, after Hayashi and Tanizaki 2022); and the
+  criterion asks for a `ℤ_N` one-form symmetry, while the Standard Model with the whole `ℤ₆` divided out has no electric
+  one, only a magnetic `U(1)` one if there are no dynamical monopoles (Bai and Yang 2026). On links in
+  `S(U(2, ℤ[ω]) × U(3, ℤ[ω]))` without matter, the centre (a `ℤ₆`) gives an exact one at every coupling, but it does not
+  act on hypercharge: both determinants are `1` on it (a short argument, not formalised). The relation between duality
+  defects and complex multiplication is itself published: van de Heisteeg, Lin and Maggiorotti recast duality defects of
+  Maxwell theory in terms of complex multiplication for two-tori. Separately, and without complex multiplication, Chen,
+  Cherman and Neuzil note that the topological manipulations of a `ℤ₆` one-form symmetry in a fermionic theory such as
+  the Standard Model form a group of order 72, `PSL(2, ℤ₂) × PSL(2, ℤ₃)`, leaving open which of the 72 resulting
+  theories are equivalent.
 - **A sum over whole-number links is finite only if the sites carry a field that finitely many transformations fix.** In
   a lattice gauge theory the links could take values in a countable group, such as the S-integer points of the Standard
   Model's group, with a sum over configurations in the place of the integral. Take a finite graph with a few links to
@@ -1101,23 +1228,26 @@ an arithmetic home and show where that home stops.
   gauge group (Freed and Quinn 1991, p. 9), with the inverse of the number of gauge transformations that fix one of its
   configurations. The reason: two links that both differ from `1` and lie far apart have a relative orientation that no
   plaquette sees, and an infinite group has infinitely many of these, all with the same weight. The theorem needs a few
-  link values with which only finitely many of the elements that fix a given site value commute. For links alone and
-  `S ∋ 2` the S-integer points of `SU(2)` and of `SU(3)` have them, namely the matrices listed under "Whole-number gauge
-  fields" (a short step, not formalised). So do those of `S(U(2) × U(3))` if no prime in `S` splits in `ℚ(√−3)`; if one
-  does, infinitely many scalar pairs fix every configuration of links, and the second way of counting gives every class
-  the weight `0`. This is a statement about weights of this kind, not about forces. A weight that is not local escapes
-  it: there are countably many gauge classes, and the weight `2^{−j}` on the `j`-th has a finite total and vanishes
-  nowhere. So do Wilson's integral over the whole compact group; the dual form of the ordinary theory, an exact sum over
-  representations (Oeckl and Pfeiffer 2001, p. 18), whose terms can be negative (Cherrington, Christensen and Khavkine
-  2007, p. 8); and quantum link models, in which the entries of a link are operators (Chandrasekharan and Wiese 1996,
-  pp. 1–3). The question matters to those who want link values closed under multiplication and as fine as they like: for
-  every Lie group but `U(1)`, Hartung and coauthors (2022, p. 1) write, "there is no class of asymptotically dense
-  discrete subgroups". A countable dense group looks like a way out; by the theorem it is one only with a site field,
-  and then the gauge symmetry that is left at a site is finite. That an infinite gauge group needs care is well known.
-  Birmingham and Rakowski (1993, p. 17) ask that the group "should have an invariant measure and finite volume, or new
-  ideas are required"; for a noncompact Lie group Freidel and Livine (2002, p. 4) "divide by the infinite volume of the
-  gauge group"; for links in a Lie group whose elements are counted one by one, Bahr, Dittrich and Geiller (2015, p. 16)
-  note that states averaged over the gauge group "have infinite norm"; and Borsten and Kim (2026, p. 3) name countably
+  link values with which only finitely many of the elements that fix a given site value commute. For links alone no
+  infinite commutative group has them, and there the total can be finite: an example is the `ℤ` gauge theory dual to
+  `U(1)` theory in four dimensions, if certain cohomologies of the lattice are trivial (Oeckl and Pfeiffer 2001, pp. 3
+  and 22–25). For links alone and `S ∋ 2` the S-integer points of `SU(2)` and of `SU(3)` have them, namely the matrices
+  listed under "Whole-number gauge fields" (a short step, not formalised). So do those of `S(U(2) × U(3))` if no prime
+  in `S` splits in `ℚ(√−3)`; if one does, infinitely many scalar pairs fix every configuration of links, and the second
+  way of counting gives every class the weight `0`. This is a statement about weights of this kind, not about forces. A
+  weight that is not local escapes it: there are countably many gauge classes, and the weight `2^{−j}` on the `j`-th has
+  a finite total and vanishes nowhere. So do Wilson's integral over the whole compact group; the dual form of the
+  ordinary theory, an exact sum over representations (Oeckl and Pfeiffer 2001, p. 18), whose terms can be negative
+  (Cherrington, Christensen and Khavkine 2007, p. 8); and quantum link models, in which the entries of a link are
+  operators (Chandrasekharan and Wiese 1996, pp. 1–3). The question matters to those who want link values closed under
+  multiplication and as fine as they like: for every Lie group but `U(1)`, Hartung and coauthors (2022, p. 1) write,
+  "there is no class of asymptotically dense discrete subgroups". A countable dense group looks like a way out; by the
+  theorem it is one only with a site field, and then the gauge symmetry that is left at a site is finite. That an
+  infinite gauge group needs care is well known. Birmingham and Rakowski (1993, p. 17) ask that the group "should have
+  an invariant measure and finite volume, or new ideas are required"; for a noncompact Lie group Freidel and Livine
+  (2002, p. 4) "divide by the infinite volume of the gauge group"; for links in a Lie group whose elements are counted
+  one by one, Bahr, Dittrich and Geiller (2015, pp. 16–17) note that states averaged over the gauge group "have infinite
+  norm" and build the space of gauge-invariant states in another way; and Borsten and Kim (2026, p. 3) name countably
   infinite subgroups of `SU(2)` and set them aside, because "these are not truly discrete". The theorem for a countable
   nonabelian link group was not found in print; its proof uses only classical arguments.
 - **With a maximal tree fixed, a summable weight on the links alone sees only the FC-centre.** A cruder way of counting
@@ -1134,36 +1264,37 @@ an arithmetic home and show where that home stops.
   general statement and call it a classical result. In operator algebras, the centre of a group's von Neumann algebra
   consists, in Banica's words, "of the functions which are constant on the finite conjugacy classes"; on the infinite
   classes these functions vanish; and Amrutam and Jiang (2022, Lemma 2.7) have the form for conjugation by the elements
-  of a subgroup. That in a lattice in a centre-free semisimple group over the real and the `p`-adic numbers every
-  element but `1` has infinitely many conjugates is Lemma 5.4 of Bader, Gelander and Levit (2024). When the link group
-  is dense in a connected group, the surviving links are central in it (`SMAnchor.gauge_weight_central`). The centre of
-  the Standard Model's group is a circle, the scalar pairs `(z, w)` with `z²w³ = 1`, which is hypercharge. For `S = {2}`
-  the S-integer points are not dense in the whole group, because the determinant of the `U(2)` part is then one of the
-  six units of `ℤ[ω]` (`SMAnchor.eisenstein_norm_four_pow`). But it is enough that the S-integer points of `SU(2)` and
-  of `SU(3)` are dense in these two groups. They are if `S` contains `13` (`SMAnchor.eisenstein_su2_dense`,
-  `SMAnchor.eisenstein_su3_dense`) and, by strong approximation, if `S` contains any prime other than `3` (textbook, not
-  proved here). The surviving links are then scalar in both parts (`SMAnchor.fixed_of_dense_finite_orbit`, for
-  conjugation), so this sum sees only links in the circle of hypercharge. When `2` is in `S`, no density is needed: with
-  `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in `SU(2, ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in
-  `SU(3, ℤ[ω, 1/2])`, so a summable gauge-invariant weight on links in `S(U(2) × U(3))` with entries in the S-integers
-  of `ℚ(ω)`, for any `S` containing `2`, sees only links whose two blocks are multiples of `1`
-  (`SMAnchor.eisenstein_sm_gauge_weight`): with a tree fixed, the sum over the whole-number Standard Model's links sees
-  only links in the circle of hypercharge, and for `S = {2}` there are just six of these, `(±1, w)` with `w³ = 1`,
-  because the elements of norm one in `ℤ[ω, 1/2]` are the six units (`SMAnchor.eisenstein_norm_four_pow`). On links in
-  `SU(2, ℤ[ω, 1/2])` it sees only `±1` (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` that contain `13` the
-  same follows from density (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`). For other sets with a prime different from
-  `3` it follows from the density just quoted, and for `S = ∅` and `S = {3}` it is false: the `U(2)` parts are then
-  monomial, with one nonzero entry in each row and column (`SMAnchor.eisenstein_two_norms_three_pow`), so
-  `(diag(1, −1), −1)` has only two conjugates and is not scalar. Nor can a summable weight on links in a dense group be
-  a continuous function of the link near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): a
-  continuous weight such as Wilson's can stay as a factor on the plaquettes, but the factor of a single link has to
-  depend on something the group's topology does not see, such as the denominators of the entries. The statement is about
-  summable weights: deterministic updates of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge
-  covariant in any group, while an update that looks only at the link itself is covariant only if it is a central
-  translation (`SMAnchor.single_link_update_central`). 't Hooft wrote that it "may well be that we have to replace the
-  usual local symmetry group by a unitary transformation group based on integers", and left the question open; R. A.
-  Wilson proposed a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. That group
-  contains the quaternion group `{±1, ±i, ±j, ±k}` (textbook); `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
+  of a subgroup. That in a lattice in a centre-free semisimple group without compact factors over the real and the
+  `p`-adic numbers every element but `1` has infinitely many conjugates is Lemma 5.4 of Bader, Gelander and Levit
+  (2024). When the link group is dense in a connected group, the surviving links are central in it
+  (`SMAnchor.gauge_weight_central`). The centre of the Standard Model's group is a circle, the scalar pairs `(z, w)`
+  with `z²w³ = 1`, which is hypercharge. For `S = {2}` the S-integer points are not dense in the whole group, because
+  the determinant of the `U(2)` part is then one of the six units of `ℤ[ω]` (`SMAnchor.eisenstein_norm_four_pow`). But
+  it is enough that the S-integer points of `SU(2)` and of `SU(3)` are dense in these two groups. They are if `S`
+  contains `13` (`SMAnchor.eisenstein_su2_dense`, `SMAnchor.eisenstein_su3_dense`) and, by strong approximation, if `S`
+  contains any prime other than `3` (textbook, not proved here). The surviving links are then scalar in both parts
+  (`SMAnchor.fixed_of_dense_finite_orbit`, for conjugation), so this sum sees only links in the circle of hypercharge.
+  When `2` is in `S`, no density is needed: with `ω = e^{2πi/3}`, `eisHalfA ω` and `eisHalfB ω` lie in
+  `SU(2, ℤ[ω, 1/2])`, and `blkUp` and `blkDown` of them in `SU(3, ℤ[ω, 1/2])`, so a summable gauge-invariant weight on
+  links in `S(U(2) × U(3))` with entries in the S-integers of `ℚ(ω)`, for any `S` containing `2`, sees only links whose
+  two blocks are multiples of `1` (`SMAnchor.eisenstein_sm_gauge_weight`): with a tree fixed, the sum over the
+  whole-number Standard Model's links sees only links in the circle of hypercharge, and for `S = {2}` there are just six
+  of these, `(±1, w)` with `w³ = 1`, because the elements of norm one in `ℤ[ω, 1/2]` are the six units
+  (`SMAnchor.eisenstein_norm_four_pow`). On links in `SU(2, ℤ[ω, 1/2])` it sees only `±1`
+  (`SMAnchor.eisenstein_weak_gauge_weight`). For sets `S` that contain `13` the same follows from density
+  (`SMAnchor.eisenstein_sm_gauge_weight_thirteen`). For other sets with a prime different from `3` it follows from the
+  density just quoted, and for `S = ∅` and `S = {3}` it is false: the `U(2)` parts are then monomial, with one nonzero
+  entry in each row and column (`SMAnchor.eisenstein_two_norms_three_pow`), so `(diag(1, −1), −1)` has only two
+  conjugates and is not scalar. Nor can a summable weight on links in a dense group be a continuous function of the link
+  near any link it does not suppress (`SMAnchor.summable_discontinuous_dense`): a continuous weight such as Wilson's can
+  stay as a factor on the plaquettes, but the factor of a single link has to depend on something the group's topology
+  does not see, such as the denominators of the entries. The statement is about summable weights: deterministic updates
+  of the kind in `SMAnchor.controlled_translation_covariant` are exactly gauge covariant in any group, while an update
+  that looks only at the link itself is covariant only if it is a central translation
+  (`SMAnchor.single_link_update_central`). 't Hooft wrote that it "may well be that we have to replace the usual local
+  symmetry group by a unitary transformation group based on integers", and left the question open; R. A. Wilson proposed
+  a finite group, isomorphic to the binary icosahedral group of order 120, as the answer. That group contains the
+  quaternion group `{±1, ±i, ±j, ±k}` (textbook); `SU(2)` over `ℚ(√−3)` has no quaternion subgroup
   (`SMAnchor.eisenstein_su2_no_quaternion`), while over `ℚ(i)` it has one (`SMAnchor.gaussian_su2_quaternion`).
 - **For any finite list of measurements a few whole-number configurations are enough, for these forces as for others.**
   Take the ordinary theory on a finite lattice, without matter fields, with links in the whole of `S(U(2) × U(3))` and
@@ -1297,26 +1428,35 @@ an arithmetic home and show where that home stops.
 - **The Higgs field has a home one variable up, and the home is borrowed.** The five variables of these results hold
   the Standard Model's forces and one family of its matter, but not its Higgs field. Six variables and a hidden
   interval with a mirror at each end give the field a place among the components of the force field, with the right
-  charges (`SMAnchor.higgs_home`, `SMAnchor.higgs_home_charges`, `SMAnchor.higgs_home_fields`). This is the
-  gauge-Higgs unification of Burdman and Nomura (2002), of Haba, Hosotani, Kawamura and Yamashita (2004) and of Lim
-  and Maru (2007), on an interval with a parity at each end as in Kawamura (2000). Among pairs of mirrors that are
-  diagonal matrices of signs, on any number of variables, the Standard Model's forces, no coloured scalar and at least
-  one scalar leave only this shape: one further variable, joined to the weak block (`SMAnchor.higgs_home_unique`,
-  `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`). A value of the field then acts as the Higgs field
-  does. Alone it would remove no direction (`SMAnchor.tilt_alone_keeps_directions`); with the mirrors it removes the
-  two charged weak forces and one of the diagonal directions, keeps the colour forces and leaves, of isospin and
-  hypercharge, the electric charge (`SMAnchor.tilt_into_mirror`, `SMAnchor.tilt_keeps_fields`,
-  `SMAnchor.tilt_keeps_iff`, `SMAnchor.tilt_keeps_charge`). None of this is derived. The sixth variable, the hidden
-  direction, the mirrors, the rule for what survives and the replacement of a tilt by a turned mirror are taken from
-  the sources, and no arithmetic enters. The uniqueness covers one kind of mirror in one family of groups, it was
-  stated after the answer was known, and whether it is in the literature was not checked. The sources also show what
-  the home costs. The mirrors keep a further force of `U(1)` type, which has to be removed by other means: in Lim and
-  Maru's model it is anomalous and becomes heavy, and Haba, Hosotani, Kawamura and Yamashita assume a further Higgs
-  field for it. With the force fields alone the tilt settles at a half turn (Haba, Hosotani, Kawamura and Yamashita),
-  where the forces are those of a block of four variables (`SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`), so
-  both models add further fields to hold the tilt small. Hypercharge has the strength, relative to the weak force, of
-  the five-variable picture (Lim and Maru), and the comparison with measurement is left open there. The results fix no
-  mass, and they say nothing on the number of families.
+  charges (`SMAnchor.higgs_home`, `SMAnchor.higgs_home_charges`, `SMAnchor.higgs_home_fields`). This is the gauge-Higgs
+  unification of Hall, Nomura and Smith (2001, section 5), of Burdman and Nomura (2002), of Haba, Hosotani, Kawamura and
+  Yamashita (2004) and of Lim and Maru (2007), on an interval with a parity at each end as in Kawamura (2000). Among
+  pairs of mirrors that are diagonal matrices of signs, on any number of variables, the Standard Model's forces, no
+  coloured scalar and at least one scalar leave only this shape: one further variable, joined to the weak block
+  (`SMAnchor.higgs_home_unique`, `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`). A value of the field then
+  acts on the forces as the Higgs field does. Alone it would remove no direction
+  (`SMAnchor.tilt_alone_keeps_directions`); with the mirrors it removes the two charged weak forces and one of the
+  diagonal directions, keeps the colour forces and leaves, of isospin and hypercharge, the electric charge
+  (`SMAnchor.tilt_into_mirror`, `SMAnchor.tilt_keeps_fields`, `SMAnchor.tilt_keeps_iff`, `SMAnchor.tilt_keeps_charge`).
+  None of this is derived. The sixth variable, the hidden direction, the mirrors, the rule for what survives and the
+  replacement of a tilt by a turned mirror are taken from the sources, and no arithmetic enters. The uniqueness covers
+  one kind of mirror in one family of groups, it was stated after the answer was known, and whether it is in the
+  literature was not checked. The sources also show what the home costs. The mirrors keep a further force of `U(1)`
+  type, which has to be removed by other means: in Lim and Maru's model it is anomalous and becomes heavy, and Haba,
+  Hosotani, Kawamura and Yamashita assume a further Higgs field for it. With the force fields alone the tilt settles at
+  a half turn (Haba, Hosotani, Kawamura and Yamashita), where the forces are those of a block of four variables
+  (`SMAnchor.tilt_ends`, `SMAnchor.higgs_home_full_tilt`), so both models add further fields to hold the tilt small. In
+  Lim and Maru's example the Higgs field is heavy enough only with more than twenty of them, and the energy scale of the
+  hidden direction still comes out too low for the data; they call it an existence proof and not a realistic example
+  (their p. 7). Hypercharge has the strength, relative to the weak force, of the five-variable picture (Lim and Maru),
+  unless extra terms at the ends of the interval change it, and the comparison of this ratio with measurement is left
+  open there; Haba, Hosotani, Kawamura and Yamashita assume such terms to get the measured ratio, and a conserved baryon
+  number so that protons do not decay rapidly (their p. 1). Nor does the field by itself give quarks and leptons their
+  different masses. A direct coupling at the ends of the interval is forbidden (Hall, Nomura and Smith, p. 23), and the
+  coupling inside it is that of the force, the same for every family, which Lim and Maru call a fundamental problem
+  (their p. 8). The sources get different masses from couplings that reach across the interval (Hall, Nomura and Smith,
+  p. 23) or from masses of the matter fields inside it (Burdman and Nomura, p. 2), and the sizes of these are free. The
+  results fix no mass, and they say nothing on the number of families.
 - **The cell of a grid has a single top, and nothing here says that a grid sits on it or leaves it.** If one step of a
   grid turns while it keeps its length, the cell is largest when the step is at right angles to the others, it falls off
   as the cosine of the lean, the same on both sides, and a lean of up to 30 degrees brings no vector shorter than the
@@ -1371,10 +1511,13 @@ an arithmetic home and show where that home stops.
   around the corner is that match, kind by kind, written in the coordinates of the spacetime grid (by hand), and it is
   not new. Their papers state what is open: at this level there are three more stable monopoles with no fermion to
   match, and the masses of the monopoles, their spin and statistics, their handedness and the three families are left
-  open. In string theory the same corner and the same mirrors are duality symmetries of a theory in eight dimensions
-  (Iqbal, Neitzke and Vafa; Hohm and Wang), with no relation to the colour and weak forces. The results give no mass, do
-  not bear on the strengths of the forces or on the cosmological constant, and make no prediction that can be checked.
-  The statements were written after the answer was known.
+  open. Once a Higgs field breaks the weak force the match fails in the classical theory, where no monopole can stand
+  for the neutrino; whether strong coupling or another way of breaking the weak force saves it is left open (Liu and
+  Vachaspati 1997, pp. 17, 21 and 24). In string theory the same mirrors are duality symmetries of a theory in eight
+  dimensions, and the same corner is what they leave fixed (Iqbal, Neitzke and Vafa; Hohm and Wang), with no relation to
+  the colour and weak forces. The results give no mass, do not bear on the strengths of the forces or on the
+  cosmological constant, and make no prediction that can be checked. The statements were written after the answer was
+  known.
 - **Among the splits into two blocks of at least two places, only `2 + 3` has a ruler of this family with no gaps, and
   nothing here says why a theory should ask for one.** `SMAnchor.split_gap_free_two_three` is a statement about the
   rulers `SMAnchor.splitRuler f` on the grids of the splits `m + n`: with both blocks of at least two places, exactly
@@ -1394,10 +1537,11 @@ an arithmetic home and show where that home stops.
   dual group for every `m`, the coroots of one block going to minus their roots (by hand). With three blocks there are
   more rulers with no gaps, for instance for the sizes `k`, `2` and `3` with any `k` (by hand). That the dual group of
   the Standard Model's group is locally isomorphic to it is quoted by Liu and Vachaspati from Daniel, Lazarides and
-  Shafi; what is added here is the comparison with the other splits, which is elementary, and this is not a claim that
-  the comparison is new. Nothing here says why a physical theory should ask for a ruler with no gaps or for a group that
-  is its own dual. The statement gives no number of families and no mass, it makes no prediction that can be checked,
-  and it was written after the answer was known.
+  Shafi; what is added here is the comparison with the other splits, which is elementary and whose arithmetic is in
+  print (Brenton and Hill 1988, for singular points of surfaces), and this is not a claim that the comparison is new.
+  Nothing here says why a physical theory should ask for a ruler with no gaps or for a group that is its own dual. The
+  statement gives no number of families and no mass, it makes no prediction that can be checked, and it was written
+  after the answer was known.
 - **Among the directions of time with whole-number entries, the corner of the charges `6Y` spreads the grid widest, and
   nothing here says why a theory should ask for that.** `SMAnchor.spacetime_corner_widest`,
   `SMAnchor.spacetime_spacing_bound` and `SMAnchor.spacetime_spacing_unique` are statements about the table of
@@ -1415,9 +1559,12 @@ an arithmetic home and show where that home stops.
   negatives. Neither paper mentions the Standard Model. The limits. A grid of charges and a grid of spacetime points are
   different spaces, and the results give the direction of time of a grid of charges no physical meaning. The squared
   lengths are not shown to be strengths of forces or masses, and the results say nothing about either. Eighteen counts
-  lists of charges, not families. Nothing here says why a physical theory should ask for the widest spacing; the
-  statement gives no number of families and no mass, it makes no prediction that can be checked, and it was written
-  after the answer was known.
+  lists of charges, not families. The answer also depends on which lists are counted. If only the lists of value `0` are
+  counted, the widest direction of time is `(0, 0, 0, 1)` and not the corner (`SMAnchor.spacetime_light_bound`,
+  `SMAnchor.spacetime_light_unique`), and the twelve lists of value `2` at right angles to it are the roots of `SU(4)`,
+  not those of the colour and weak forces (textbook). Nothing here says why a physical theory should ask for the widest
+  spacing, or which lists it should count; the statement gives no number of families and no mass, it makes no prediction
+  that can be checked, and it was written after the answer was known.
 - **The force strengths speak against the simplest unified reading, and nothing here repairs that.** The statements on
   the force strengths take the straight lines, their slopes and the measured values from the literature; what is proved
   is the arithmetic. That the strengths miss one another with the known particles alone is well known, and the review
@@ -1458,18 +1605,27 @@ an arithmetic home and show where that home stops.
   The rule for the couplings of an axion is published, and `SMAnchor.axion_rule_iff` restates it. That the ruler has no
   gaps is a further assumption, and no reason for it is given here. A reading, by hand: when the axion field goes once
   around, a magnetic charge picks up an electric charge (the Witten effect, textbook), and no gaps means that each
-  allowed electric charge arises from exactly one magnetic charge. If an axion exists and its ruler has no gaps after
-  the weak force breaks, then `|K₃| = 1` and `E/N = 2/3`. An axion with another value of `E/N` would refute the
-  assumption. An axion with `E/N = 2/3` would not confirm it, because the simplest model with one heavy quark of the
-  down quark's charge has the same numbers (by hand), and seeing no axion decides nothing. The result on three colours
-  is relative. Two blocks of places are put in, and so is a Higgs field whose value sits at one list of charges: a field
-  that takes two places at once allows every size `m ≥ 2` of the first block, since `(1, −1, 0)` has no gaps on
-  `m + (m + 1)` and on `m + (m − 1)` places by `SMAnchor.block_gap_free_iff`. The charges of the field are not put in:
-  `SMAnchor.block_gap_free_any_charge` holds for every list. That the lists at right angles to a given one, itself no
-  multiple of another, keep a ruler with no gaps exactly when its value is `1` or `−1` is a standard fact about such
-  grids (textbook); what is added is the comparison of the splits, which is elementary, and nothing here is claimed to
-  be new. The statements fix no mass, neither the axion's nor that of any known particle; three is the number of colours
-  and not a number of families; and they were written after the answer was known.
+  allowed electric charge arises from exactly one magnetic charge. This can be said of the ruler after the weak force
+  breaks. Before it breaks the ruler depends on how the phases of the quarks and leptons are chosen
+  (`SMAnchor.axion_phase_ruler`), so a statement about that ruler, such as the one on three colours, says only that the
+  couplings can be written without gaps. This freedom is there as long as nothing but the weak force itself breaks
+  baryon number; a term that lets protons decay would end it (by hand). If an axion exists and its ruler has no gaps
+  after the weak force breaks, then `|K₃| = 1` and `E/N = 2/3`. An axion with another value of `E/N` would refute the
+  assumption; `E/N` has to be worked out from the coupling to light and the mass, for a single axion whose mass comes
+  from the strong force. An axion with `E/N = 2/3` would not confirm it. The coupling and the mass give `E/N` and the
+  energy scale of the axion divided by `|K₃|`, and not the number of walls `|K₃|` (Reece 2023, eqs. (5) and (6)). With
+  one wall the value `2/3` says the same as no gaps after the weak force breaks (`SMAnchor.axion_gap_free_below`,
+  `SMAnchor.axion_light_number`); with more walls there are gaps. Nor would it single out the ruler of whole-number
+  spacetime points, because the simplest model with one heavy quark of the down quark's charge has the same numbers (by
+  hand). Seeing no axion decides nothing. The result on three colours is relative. Two blocks of places are put in, and
+  so is a Higgs field whose value sits at one list of charges: a field that takes two places at once allows every size
+  `m ≥ 2` of the first block, since `(1, −1, 0)` has no gaps on `m + (m + 1)` and on `m + (m − 1)` places by
+  `SMAnchor.block_gap_free_iff`. The charges of the field are not put in: `SMAnchor.block_gap_free_any_charge` holds for
+  every list. That the lists at right angles to a given one, itself no multiple of another, keep a ruler with no gaps
+  exactly when its value is `1` or `−1` is a standard fact about such grids (textbook); what is added is the comparison
+  of the splits, which is elementary, and nothing here is claimed to be new. The statements fix no mass, neither the
+  axion's nor that of any known particle; three is the number of colours and not a number of families; and they were
+  written after the answer was known.
 - **A twisted form of the colour group asks for quark fields in threes, but nothing that can be measured asks for
   them.** The colour group can be written over an imaginary quadratic field `E` with the help of a division algebra of
   dimension nine, and over the real numbers this cannot be told apart from the usual version (textbook). A quark field
@@ -1515,13 +1671,14 @@ an arithmetic home and show where that home stops.
   right differ only for odd `n`, and the anomalies of four dimensions, which are of third order, are absent only for
   `n > 3`. The formula is the textbook one for the two half-spinor representations. That quark pairs alone would break
   the electroweak group down to electromagnetism is known, and so is the remark that a force of long range need not be
-  left over in general (Quigg and Shrock 2009, pp. 4 and 15); for the Standard Model's group, de Sousa Pires (1999, §I)
-  ties the pattern of the charges to an electromagnetism that is even in left and right. The selection of `3 + 2` was
-  found after the answer was known. It takes "there is light" from observation, contains no number theory, compares only
-  splits of five directions, and assumes that the pairs form: in the `4 + 1` world one massless bound state of charge
-  `2 − 3 − 3 = −4` would balance the anomalies as well (`6·2³ + 4·(−3)³ + 4·(−1)³ = (−4)³` and
-  `6·2 + 4·(−3) + 4·(−1) = −4`), and light would survive there too. So this is a description of what is special about
-  `3 + 2`, not an anchor.
+  left over in general (Quigg and Shrock 2009, pp. 4 and 15); for the Standard Model with three families and massless
+  neutrinos, de Sousa Pires (1999, §I) ties the pattern of the charges, given the fermion masses and the anomaly
+  conditions, to an electromagnetism that is even in left and right; with Dirac neutrinos it is even in any case, which
+  does not fix the charges (pp. 6 and 15). The selection of `3 + 2` was found after the answer was known. It takes
+  "there is light" from observation, contains no number theory, compares only splits of five directions, and assumes
+  that the pairs form: in the `4 + 1` world one massless bound state of charge `2 − 3 − 3 = −4` would balance the
+  anomalies as well (`6·2³ + 4·(−3)³ + 4·(−1)³ = (−4)³` and `6·2 + 4·(−3) + 4·(−1) = −4`), and light would survive there
+  too. So this is a description of what is special about `3 + 2`, not an anchor.
 - **A family is a shortest list of fractions, which is not a reason for it.** In a representation of `G_SM` the number
   of states with hypercharge `p/q` in lowest terms is a multiple of `q` (textbook: by the lock, an even `q` needs a weak
   representation of even dimension, and a `q` divisible by `3` a colour representation whose dimension is divisible by
@@ -1541,16 +1698,24 @@ an arithmetic home and show where that home stops.
   few (`SMAnchor.window_undecided`). So neither "the constants have a rule" nor "they have none" can be established in
   this way. A rule can only gain support, and the gain can be counted: fewer than `2^{L+1}` outcomes of a measurement
   are predicted by a rule of at most `L` binary letters (`SMAnchor.short_rules_predict_few`), so a rule counts for
-  something when it is much shorter than the outcome it predicts. The counting is the standard argument of the
-  incompressibility method (Buhrman, Jiang, Li and Vitányi 1998, §2).
+  something when it is much shorter than the outcome it predicts, in a language fixed before the outcome is known. The
+  counting is the standard argument of the incompressibility method (Buhrman, Jiang, Li and Vitányi 1998, §2).
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
-  charge, `M₁`, is allowed only when `Γ = Z₆`, and for `Γ = Z₃`, `Z₂`, `1` the smallest are `M₂`, `M₃`, `M₆`. The
-  periods of the θ-angles and the quantisation of axion couplings also depend on `Γ` (Alonso, Chadha-Day, Dimakou, Ha
-  and Khoze 2026). The arithmetic home above is the whole group of units of `ℤ[ω]`, so it is a home for `Γ = Z₆` alone;
-  but a lock of order 3, that of `Γ = Z₃`, needs the same quadratic field `ℚ(√−3)`
-  (`SMAnchor.quadratic_roots_of_unity`).
+  charge, `M₁`, is allowed only when `Γ = Z₆`, and for `Γ = Z₃`, `Z₂`, `1` the smallest are `M₂`, `M₃`, `M₆`
+  (`SMAnchor.lock_monopole_iff`). So a monopole of one Dirac unit would leave only `Γ = Z₆`, and no monopole can refute
+  it. A fractional charge works the other way round. With `Γ = Z_k` the particles without colour have the electric
+  charges that are multiples of `k/6` (Koren and Martin 2024, §1; `SMAnchor.lock_free_charges`), and only `Γ = Z₆` keeps
+  all of them whole (`SMAnchor.lock_whole_charges_iff`). So one particle without colour and with a charge that is not
+  whole would refute `Γ = Z₆`, and with it this home, unless a second electromagnetic field that mixes with ours has
+  shifted the charge (Holdom 1986); none can confirm it. Walls between regions of the hot early universe that differ in
+  their colour and electromagnetic fields would refute `Γ = Z₆` as well: they exist for the three other groups only, and
+  finding one would be hard (Bai and Yang 2026, pp. 3, 48 and 49). Neither measurement would single out the arithmetic,
+  because every theory with the group `SU(5)` has `Γ = Z₆` too. The periods of the θ-angles and the quantisation of
+  axion couplings also depend on `Γ` (Alonso, Chadha-Day, Dimakou, Ha and Khoze 2026). The arithmetic home above is the
+  whole group of units of `ℤ[ω]`, so it is a home for `Γ = Z₆` alone; but a lock of order 3, that of `Γ = Z₃`, needs the
+  same quadratic field `ℚ(√−3)` (`SMAnchor.quadratic_roots_of_unity`).
 
 The statement that *no natural* arithmetic condition singles out the Standard Model is not proved, and is not a
 mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
@@ -1567,7 +1732,10 @@ itself. What is proved is relative, as listed.
 - Hypercharge from anomaly cancellation in one family: C. Q. Geng and R. E. Marshak, Phys. Rev. D 39 (1989), 693; J. A.
   Minahan, P. Ramond and R. C. Warner, Phys. Rev. D 41 (1990), 715; N. Lohitsiri and D. Tong, *Hypercharge quantisation
   and Fermat's last theorem*, SciPost Phys. 8 (2020), 009, where the equations become `x³ + y³ = z³`; formalised in part
-  by J. Tooby-Smith, *HepLean: digitalising high energy physics*, arXiv 2405.08863 (2024), §3.3.
+  by J. Tooby-Smith, *HepLean: digitalising high energy physics*, arXiv 2405.08863 (2024), §3.3. With charges that may
+  differ among three families: T. Bandyopadhyay, *Monopole cores single out the Standard Model hypercharge*, arXiv
+  2612.00218 (2026), abstract, section S6 with Table SI (the smallest charges) and section S7 (the smallest monopole
+  with the fewest one-handed modes).
 - The kernel for `S(U(m) × U(n))`: J. M. Møller, *The fundamental group and covering spaces*, arXiv 1106.5650 (2011), p.
   31; its order: M. Blau, F. Hussain and G. Thompson, *Grassmannian topological Kazama–Suzuki models and cohomology*,
   arXiv hep-th/9510194 (1996), appendix A.2. The units of `ℤ[ω]` beside the centre of `SU(3) × SU(2)`: P. Ogonowski,
@@ -1575,16 +1743,29 @@ itself. What is proved is relative, as listed.
   arXiv 2606.12693 (version 3, 2026), §3.5.
 - Roots of unity in quadratic fields, and `φ(n) ≤ 2`: textbook (the crystallographic restriction).
 - The smallest consistent matter: C. D. Froggatt, D. J. Smith and H. B. Nielsen, *Extending the Standard Model using
-  charge quantisation rules*, arXiv hep-ph/9605251 (1996), appendix A.3; P. H. Frampton and R. N. Mohapatra, Phys. Rev.
-  D 50 (1994), 3569, arXiv hep-ph/9312230. In `SU(n)`: E. Eichten, K. Kang and I.-G. Koh, *Anomaly free complex
+  charge quantisation rules*, arXiv hep-ph/9605251 (1996), appendix A.3; with charges read only as odd or even, C. D.
+  Froggatt, H. B. Nielsen and Y. Takanishi, *Neutrino oscillations in extended Anti-GUT model*, arXiv hep-ph/0011168
+  (2000), section XIV (at least four charges, and then fifteen particles); P. H. Frampton and R. N. Mohapatra, Phys.
+  Rev. D 50 (1994), 3569, arXiv hep-ph/9312230. In `SU(n)`: E. Eichten, K. Kang and I.-G. Koh, *Anomaly free complex
   representations in SU(N)*, J. Math. Phys. 23 (1982), 2529, abstract. In all simple groups: G. Cacciapaglia, A.
   Deandrea, K. Kollias and F. Sannino, *Selection toolkit for standard and non-standard GUTs*, arXiv 2507.06368 (v3,
   2026), Table I.
+- What the group and its family leave open: F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011
+  (2026), review 12 (A. Ceccucci, Z. Ligeti and Y. Sakai, revised March 2026), eqs. (12.1) and (12.2), for the couplings
+  to the Higgs field as `3 × 3` complex matrices from which the quark masses and mixings arise; textbook for the
+  invariant products of two weak doublets, for the three separate strengths of a group with three factors, and for lower
+  limits, upper limits and balances. The statements for `N` families and for demands were not found in this form in the
+  sources read, and they are elementary.
 - Observing the global form: H. Gomes, *Geometry first and the global form of the Standard Model gauge group*, arXiv
   2612.29358 (2026); R. Alonso, D. Dimakou, Y. Ha and V. V. Khoze, *Charge quantisation, monopoles and emergent
   symmetry in the Standard Model and its embeddings*, JHEP 12 (2025), 121, arXiv 2507.01777; R. Alonso,
   F. Chadha-Day, D. Dimakou, Y. Ha and V. V. Khoze, *Dyonic lattices, θ-angles and axions in the Standard Model*, arXiv
-  2606.20319 (2026).
+  2606.20319 (2026); D. Tong, *Line operators in the Standard Model* (above), §3.2 (the smallest monopole for each `Γ`);
+  S. Koren and A. Martin, *Fractionally charged particles at the energy frontier: the SM gauge group and one-form global
+  symmetry*, arXiv 2406.17850 (2024), §1 (particles seen alone have charges that are multiples of `n/6` when `Γ = Z_n`)
+  and §6.3 (what each fractional charge would rule out, and that a finer unit of charge is conceivable); B. Holdom, *Two
+  U(1)'s and epsilon charge shifts*, Phys. Lett. B 166 (1986), 196–198, abstract (a new `U(1)` can shift the electric
+  charges of new particles).
 - Families from the trace anomaly: L. Boyle and N. Turok, *Cancelling the vacuum energy and Weyl anomaly in the
   standard model with dimension-zero scalar fields*, arXiv 2110.06258 (2021, revised 2022), eqs. (13), (16a), (16b)
   and (17).
@@ -1636,14 +1817,14 @@ itself. What is proved is relative, as listed.
   expansion in unitary groups I: golden adelic groups and cutoff*, arXiv 2509.09047 (v2, 2026), proof of Proposition
   4.11 (`U(4, ℤ[ω])` is the monomial group `⟨ζ₆⟩⁴ ⋊ S₄`, of order 31104 and class number one).
 - Self-dual phases: C. Córdova, P.-S. Hsin and C. Zhang, *Anomalies of non-invertible symmetries in (3+1)d*, arXiv
-  2308.11706 (2023), eqs. (2.17)–(2.21) and §3.5.1; A. Apte, C. Córdova and H. T. Lam, *Obstructions to gapped phases
-  from non-invertible symmetries*, arXiv 2212.14605 (2022), Theorems 5 and 6, Table I and §IV; Y. Hayashi and Y.
-  Tanizaki, *Non-invertible self-duality defects of Cardy–Rabinovici model and mixed gravitational anomaly*, arXiv
-  2204.07440 (2022); Y. Bai and Y. Yang, *The Great Wall of the Standard Model*, arXiv 2610.00461 (2026), eq. (2.14);
-  OEIS A383785, *Numbers not occurring as norms of vectors in any regular planar lattice*; D. van de Heisteeg, L. Lin
-  and G. Maggiorotti, *Arithmetic of duality defects in 4d Maxwell theory*, arXiv 2610.18959 (2026), abstract; S. Chen,
-  A. Cherman and M. Neuzil, *Symmetry theta angles and topological Witten effects*, arXiv 2507.00220 (2025), §8, eq.
-  (8.3).
+  2308.11706 (2023), eqs. (2.17)–(2.21), §3.5.1 and Theorems 1 and 2; A. Apte, C. Córdova and H. T. Lam, *Obstructions
+  to gapped phases from non-invertible symmetries*, arXiv 2212.14605 (2022), Theorems 5 and 6, Table I and §IV; Y.
+  Hayashi and Y. Tanizaki, *Non-invertible self-duality defects of Cardy–Rabinovici model and mixed gravitational
+  anomaly*, arXiv 2204.07440 (2022); Y. Bai and Y. Yang, *The Great Wall of the Standard Model*, arXiv 2610.00461
+  (2026), eq. (2.14) and pp. 3, 48 and 49; OEIS A383785, *Numbers not occurring as norms of vectors in any regular
+  planar lattice*; D. van de Heisteeg, L. Lin and G. Maggiorotti, *Arithmetic of duality defects in 4d Maxwell theory*,
+  arXiv 2610.18959 (2026), abstract; S. Chen, A. Cherman and M. Neuzil, *Symmetry theta angles and topological Witten
+  effects*, arXiv 2507.00220 (2025), §8, eq. (8.3).
 - Phases of `ℤ_N` lattice gauge theory with the Wilson action: M. Creutz, L. Jacobs and C. Rebbi, *Monte Carlo study of
   Abelian lattice gauge theories*, preprint BNL-26307 (1979), abstract; M. Fukugita, T. Kaneko and M. Kobayashi, *Phase
   structure and duality of Z_N lattice gauge theory with generalised actions in four space-time dimensions*, preprint
@@ -1666,10 +1847,10 @@ itself. What is proved is relative, as listed.
   approximations to U(1) principal bundles in abelian gauge theory*, SIGMA 22 (2026), 068, arXiv 2512.22114, p. 3; T.
   Hartung, T. Jakobs, K. Jansen, J. Ostmeyer and C. Urbach, *Digitising SU(2) gauge fields and the freezing transition*,
   arXiv 2201.09625 (2022), p. 1. Forms of the ordinary theory with discrete labels: R. Oeckl and H. Pfeiffer, *The dual
-  of pure non-Abelian lattice gauge theory as a spin foam model*, arXiv hep-th/0008095 (2001), pp. 1 and 18; J. W.
-  Cherrington, J. D. Christensen and I. Khavkine, *Dual computations of non-abelian Yang–Mills on the lattice*, arXiv
-  0705.2629 (2007), pp. 1 and 8; S. Chandrasekharan and U.-J. Wiese, *Quantum link models: a discrete approach to gauge
-  theories*, arXiv hep-lat/9609042 (1996), pp. 1–3.
+  of pure non-Abelian lattice gauge theory as a spin foam model*, arXiv hep-th/0008095 (2001), pp. 1, 3, 18 and 22–25;
+  J. W. Cherrington, J. D. Christensen and I. Khavkine, *Dual computations of non-abelian Yang–Mills on the lattice*,
+  arXiv 0705.2629 (2007), pp. 1 and 8; S. Chandrasekharan and U.-J. Wiese, *Quantum link models: a discrete approach to
+  gauge theories*, arXiv hep-lat/9609042 (1996), pp. 1–3.
 - Site fields that leave a smaller group, and finite stabilisers: E. R. Livine, *Projected spin networks for Lorentz
   connection: linking spin foams and loop gravity*, arXiv gr-qc/0207084 (2002), eqs. (4) and (20); E. Fradkin and S. H.
   Shenker, *Phase diagrams of lattice gauge theories with Higgs fields*, Phys. Rev. D 19 (1979), 3682, read as preprint
@@ -1695,7 +1876,7 @@ itself. What is proved is relative, as listed.
   multiplets of fermions*, arXiv 2403.19528 (2024), p. 11.
 - Strong transitivity: V. G. Kac, *Classification of infinite-dimensional simple linearly compact Lie superalgebras*,
   ESI preprint 605 (1998), pp. 15 and 43. `E(3|6)` and the Standard Model: V. G. Kac, *Classification of
-  supersymmetries*, Proceedings of the ICM 2002, Vol. I, 319–344, arXiv math-ph/0302016, p. 320.
+  supersymmetries*, Proceedings of the ICM 2002, Vol. I, 319–344, arXiv math-ph/0302016, pp. 320 and 326–328.
 - Even Hermitian lattices: B. M. Kim, J. Y. Kim and P.-S. Park, *Even universal binary Hermitian lattices over
   imaginary quadratic fields*, arXiv 0809.0799 (2008), p. 3 (Lemma 1).
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
@@ -1703,19 +1884,25 @@ itself. What is proved is relative, as listed.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
-  hep-ph/0107331 (2001), abstract, and G. Burdman and Y. Nomura, *Unification of Higgs and gauge fields in five
-  dimensions*, arXiv hep-ph/0210257 (2002), abstract (Higgs doublets as components of the force field along hidden
-  directions, with the weak force in `SU(3)` or all forces in `SU(6)`); N. Haba, Y. Hosotani, Y. Kawamura and T.
-  Yamashita, *Dynamical symmetry breaking in gauge-Higgs unification on orbifold*, arXiv hep-ph/0401183 (2004), eq. (11)
-  and eqs. (34)–(41) with the text after them (the mirror `diag(1, −1, −1)` for the weak `SU(3)`; a pair for `SU(6)`
-  that is the pair of `SMAnchor.higgs_home` up to the order of the two ends, overall signs and the order of the
-  variables; with the force fields alone the tilt settles at a half turn, and further fields are added; the further
-  `U(1)`); C. S. Lim and N. Maru, *Towards a realistic grand gauge-Higgs unification*, arXiv 0706.1397 (2007), eqs. (1)
-  and (10)–(11) with the text after them, and pp. 5–6 (the pair of mirrors; the surviving symmetry
-  `SU(3) × SU(2) × U(1) × U(1)`, with the hypercharge inside the first five variables; one Higgs doublet; the further
-  `U(1)`; the fields added for the tilt); N. Haba, M. Harada, Y. Hosotani and Y. Kawamura, *Dynamical rearrangement of
-  gauge symmetry on the orbifold `S¹/Z₂`*, arXiv hep-ph/0212035 (2002), eqs. (2.23)–(2.25) (a tilt is equivalent to a
-  turn of the second mirror, and the surviving symmetry is what commutes with both mirrors).
+  hep-ph/0107331 (2001), p. 3 (with two hidden directions the Higgs doublets are scalar superpartners of the force
+  field) and section 5, pp. 22–23 (an `SU(6)` model with one hidden interval and the pair of mirrors of
+  `SMAnchor.higgs_home` up to the overall sign of the second, in which some components of the Higgs doublets are
+  components of the force field along the hidden direction; a direct coupling to quarks and leptons at the ends is
+  forbidden, one through a line across the interval is not); G. Burdman and Y. Nomura, *Unification of Higgs and gauge
+  fields in five dimensions*, arXiv hep-ph/0210257 (2002), abstract and pp. 1–2 (the same with the weak force in `SU(3)`
+  or all forces in `SU(6)`; different masses from masses of the matter fields inside the interval), both with
+  supersymmetry and two Higgs doublets; N. Haba, Y. Hosotani, Y. Kawamura and T. Yamashita, *Dynamical symmetry breaking
+  in gauge-Higgs unification on orbifold*, arXiv hep-ph/0401183 (2004), p. 1 (the terms at the ends and the conserved
+  baryon number are assumed), eq. (11) and eqs. (34)–(41) with the text after them (the mirror `diag(1, −1, −1)` for the
+  weak `SU(3)`; a pair for `SU(6)` that is the pair of `SMAnchor.higgs_home` up to the order of the two ends, overall
+  signs and the order of the variables; with the force fields alone the tilt settles at a half turn, and further fields
+  are added; the further `U(1)`); C. S. Lim and N. Maru, *Towards a realistic grand gauge-Higgs unification*, arXiv
+  0706.1397 (2007), eqs. (1) and (10)–(11) with the text after them, and pp. 5–8 (the pair of mirrors; the surviving
+  symmetry `SU(3) × SU(2) × U(1) × U(1)`, with the hypercharge inside the first five variables; one Higgs doublet; the
+  further `U(1)`; the fields added for the tilt, the mass of the Higgs field and what is left open); N. Haba, M. Harada,
+  Y. Hosotani and Y. Kawamura, *Dynamical rearrangement of gauge symmetry on the orbifold `S¹/Z₂`*, arXiv hep-ph/0212035
+  (2002), eqs. (2.23)–(2.25) (a tilt is equivalent to a turn of the second mirror, and the surviving symmetry is what
+  commutes with both mirrors).
 - The cell of a grid: textbook Euclidean geometry (the volume of a box as base times height, Pythagoras, and the
   inequalities of Hadamard and Fischer for the determinant of a table of overlaps). The library proves the projection
   formula and Fischer's inequality (`GramVolume.vol_sumElim` and `GramVolume.vol_sumElim_le`,
@@ -1738,45 +1925,58 @@ itself. What is proved is relative, as listed.
   lists with the three directions of space reversed, and they are the four lists of L. Boyle and S. Mygdalas, *Spacetime
   quasicrystals*, arXiv 2601.07769 (2026), Table I (by hand); M. Lorente, *Discrete reflection groups and induced
   representations of Poincaré group on the lattice*, arXiv hep-lat/0401006 (2004), the section *Reflection groups*,
-  gives the same four mirrors up to the signs of the coordinates. That the lists at right angles to `3h − e₁ − e₂ − e₃`,
-  which is the corner `(1, 1, 1, 3)` with the three directions of space reversed, form the root lattice of `E₃ = A₁ ×
-  A₂`, the first member of a series that continues with `E₄ = A₄` and `E₅ = D₅`, and that the symmetries that fix that
-  list are those generated by the mirrors in the roots, is in R. Friedman and J. W. Morgan, *Exceptional groups and del
-  Pezzo surfaces*, arXiv math/0009155 (2000), the introduction, the example before Lemma 1.1 and Lemma 1.1. The same
-  list and the same roots appear in physics in another role: in the dictionary between del Pezzo surfaces and M-theory
-  on a torus of A. Iqbal, A. Neitzke and C. Vafa, *A mysterious duality*, arXiv hep-th/0111068 (2001), eqs. (6), (11)
-  and (12), they are, up to sign, the canonical class and the roots of `E₃`, and the mirrors in the roots are duality
-  symmetries of the theory in eight dimensions, whose duality group is `SL(3) × SL(2)` (O. Hohm and Y.-N. Wang, *Tensor
-  hierarchy and generalized Cartan calculus in SL(3) × SL(2) exceptional field theory*, arXiv 1501.01600 (2015), eq.
-  (1.1)). None of these papers mentions the charges of a family. Friedman and Morgan attach to the lattice with basis
-  `h, e₁, e₂, e₃` the group `E₃ ×_{Z/6} ℂ*`, where `E₃` is the simply connected group of type `A₁ × A₂` (their section
-  2, with `9 − r = 6`); its compact form is `[SU(2) × SU(3) × U(1)]/Z₆`, the Standard Model's group with its lock of six
-  (by hand), and their paper does not mention the Standard Model. The lists around the corner are published as charges
-  of magnetic monopoles. For a theory with the group `SU(5)` broken to `[SU(3) × SU(2) × U(1)]/Z₆`, T. Vachaspati, *An
-  attempt to construct the Standard Model with monopoles*, arXiv hep-ph/9509271 (1995), Table 1 and eq. (4), matches the
-  monopoles of winding `+1, −2, −3, +4, −6` with the left-handed quark doublet, the right-handed down quark, the
-  left-handed lepton doublet, the right-handed up quark and the right-handed electron of one family; the monopoles of
-  winding `±5` are unstable, by an argument of C. L. Gardner and J. A. Harvey (1984) quoted there. H. Liu and T.
-  Vachaspati, *SU(5) monopoles and the dual Standard Model*, arXiv hep-th/9604138 (1997), section II and Table II, print
-  the charges `M₁ = diag(0, 0, 1, 0, −1)`, `M₂ = diag(1, 1, 0, −1, −1)`, `M₃ = diag(1, 1, 1, −1, −2)`, `M₄ = diag(1, 1,
-  2, −2, −2)` and `M₆ = diag(2, 2, 2, −3, −3)`, for `6, 3, 2, 3, 1` monopoles. Written in the five coordinates of the
-  grid, the six lists of value `1` of `SMAnchor.spacetime_cell` are `M₁` and its rearrangements inside the first three
-  places and inside the last two, and the three of value `0`, the two of value `−1`, the three of value `−2` and the
-  corner are minus `M₂`, `M₃`, `M₄` and `M₆` and their rearrangements (by hand); with the reversals of
+  gives the same four mirrors up to the signs of the coordinates (and credits them, on p. 5, to Coxeter, in the appendix
+  of a paper by A. Schild). That the lists at right angles to `3h − e₁ − e₂ − e₃`, which is the corner `(1, 1, 1, 3)`
+  with the three directions of space reversed, form the root lattice of `E₃ = A₁ × A₂`, the first member of a series
+  that continues with `E₄ = A₄` and `E₅ = D₅`, and that the symmetries that fix that list are those generated by the
+  mirrors in the roots, is in R. Friedman and J. W. Morgan, *Exceptional groups and del Pezzo surfaces*, arXiv
+  math/0009155 (2000), the introduction, the example before Lemma 1.1 and Lemma 1.1. The same list and the same roots
+  appear in physics in another role: in the dictionary between del Pezzo surfaces and M-theory on a torus of A. Iqbal,
+  A. Neitzke and C. Vafa, *A mysterious duality*, arXiv hep-th/0111068 (2001), eqs. (6), (11) and (12), they are, up to
+  sign, the canonical class and the roots of `E₃`, and the mirrors in the roots are duality symmetries of the theory in
+  eight dimensions, whose duality group is `SL(3) × SL(2)` (O. Hohm and Y.-N. Wang, *Tensor hierarchy and generalized
+  Cartan calculus in SL(3) × SL(2) exceptional field theory*, arXiv 1501.01600 (2015), eq. (1.1)). C. R. Brodie and A.
+  Constantin, *Cohomology chambers on complex surfaces and elliptically fibered Calabi–Yau three-folds*, arXiv
+  2009.01275 (2020), eqs. (4.29) and (4.31), print the same ruler, the same list and the eight lists at right angles to
+  it, with the signs of the ruler reversed, to count sections on surfaces. None of these papers mentions the charges of
+  a family. That the series `E₈, E₇, …` ends with the group of the three forces is said, without a grid, by H. P.
+  Nilles, *Five golden rules for superstring phenomenology*, arXiv hep-th/0410160 (2004), p. 8. Friedman and Morgan
+  attach to the lattice with basis `h, e₁, e₂, e₃` the group `E₃ ×_{Z/6} ℂ*`, where `E₃` is the simply connected group
+  of type `A₁ × A₂` (their section 2, with `9 − r = 6`); its compact form is `[SU(2) × SU(3) × U(1)]/Z₆`, the Standard
+  Model's group with its lock of six (by hand), and their paper does not mention the Standard Model. The lists around
+  the corner are published as charges of magnetic monopoles. For a theory with the group `SU(5)` broken to
+  `[SU(3) × SU(2) × U(1)]/Z₆`, T. Vachaspati, *An attempt to construct the Standard Model with monopoles*, arXiv
+  hep-ph/9509271 (1995), Table 1 and eq. (4), matches the monopoles of winding `+1, −2, −3, +4, −6` with the left-handed
+  quark doublet, the right-handed down quark, the left-handed lepton doublet, the right-handed up quark and the
+  right-handed electron of one family; the monopoles of winding `±5` are unstable, and those of winding `2`, `3`, `4`
+  and `6` are stable only if one part of the Higgs field that breaks `SU(5)` is much lighter than another, by an
+  argument of C. L. Gardner and J. A. Harvey (1984) quoted there. H. Liu and T. Vachaspati, *SU(5) monopoles and the
+  dual Standard Model*, arXiv hep-th/9604138 (1997), section II and Table II, print the charges
+  `M₁ = diag(0, 0, 1, 0, −1)`, `M₂ = diag(1, 1, 0, −1, −1)`, `M₃ = diag(1, 1, 1, −1, −2)`, `M₄ = diag(1, 1, 2, −2, −2)`
+  and `M₆ = diag(2, 2, 2, −3, −3)`, for `6, 3, 2, 3, 1` monopoles. Written in the five coordinates of the grid, the six
+  lists of value `1` of `SMAnchor.spacetime_cell` are `M₁` and its rearrangements inside the first three places and
+  inside the last two, and the three of value `0`, the two of value `−1`, the three of value `−2` and the corner are
+  minus `M₂`, `M₃`, `M₄` and `M₆` and their rearrangements (by hand); with the reversals of
   `SMAnchor.spacetime_cell_family` the windings are those of Vachaspati's eq. (4), the right-handed fields being
   replaced by their left-handed antiparticles (by hand). The papers state what is open. Liu and Vachaspati find at this
   level three more stable monopoles, of winding `2` and charge `diag(0, 0, 2, −1, −1)` and its rearrangements, with no
   fermion to match, and their section VIII lists the masses of the monopoles, their spin and statistics, their
   handedness and the family structure as open; Vachaspati calls the link with handedness a vexing problem and says that
-  the three families are not addressed.
-- The rulers with no gaps on the splits: the statements are elementary and no source is used for them. For the reading
-  through the dual group: that the magnetic monopoles of a theory with unbroken group `K` form representations of a dual
-  group `K^v` is P. Goddard, J. Nuyts and D. I. Olive, Nucl. Phys. B 125 (1977), 1, as quoted in the introduction of Liu
-  and Vachaspati (above, under the grid of spacetime points); D. Tong, *Line operators in the Standard Model*, arXiv
-  1705.01853 (2017), section 2, quotes the same paper for the lattice of magnetic weights. Liu and Vachaspati say in
-  their introduction that the dual group of the Standard Model's group is locally isomorphic to it, quoting M. Daniel,
-  G. Lazarides and Q. Shafi, Nucl. Phys. B 170 (1980), 156. Neither paper compares the groups `S(U(m) × U(n))` with one
-  another.
+  the three families are not addressed. When a Higgs field breaks the weak force as well, Liu and Vachaspati find that a
+  classical counterpart of the neutrino cannot exist (p. 17); they add that strong coupling must be included and may
+  change this (p. 21), and otherwise ask for another way of breaking the weak force (p. 24).
+- The rulers with no gaps on the splits: the statements are elementary and no source is used for the proofs. The
+  arithmetic is in print for another purpose: L. Brenton and R. Hill, *On the Diophantine equation 1 = ∑1/nᵢ + 1/∏nᵢ and
+  a class of homologically trivial complex surface singularities*, Pacific J. Math. 133 (1988), 41–67, Theorem 5, list
+  all solutions with up to six whole numbers of at least two, and with two numbers the only one is
+  `1 = 1/2 + 1/3 + 1/6`, which is `m + n − mn = −1`. There the equation says that the table of a star-shaped graph has
+  determinant one; no group and no direction of time enters. For the reading through the dual group: that the magnetic
+  monopoles of a theory with unbroken group `K` form representations of a dual group `K^v` is a conjecture of P.
+  Goddard, J. Nuyts and D. I. Olive, Nucl. Phys. B 125 (1977), 1, as quoted in the introduction of Liu and Vachaspati
+  (above, under the grid of spacetime points); D. Tong, *Line operators in the Standard Model*, arXiv 1705.01853 (2017),
+  section 2, quotes the same paper for the lattice of magnetic weights. Liu and Vachaspati say in their introduction
+  that the dual group of the Standard Model's group is locally isomorphic to it, quoting M. Daniel, G. Lazarides and Q.
+  Shafi, Nucl. Phys. B 170 (1980), 156. Neither paper compares the groups `S(U(m) × U(n))` with one another.
 - The widest spacing: C. Bavard, *Invariant d'Hermite isotrope et densité des réseaux orthogonaux lorentziens*, Comment.
   Math. Helv. 82 (2007), 39–60. A direction of time gives the whole-number points of a spacetime with `n` directions of
   space and one of time a positive form, the squared length used here, and so makes them a lattice; the smallest squared
@@ -1788,11 +1988,17 @@ itself. What is proved is relative, as listed.
   0`, and finds for `n` from `3` to `7` the largest value at the opposite corner `(1, …, 1, 3)`, and only there.
   `SMAnchor.spacetime_spacing_bound` and `SMAnchor.spacetime_spacing_unique` are this argument for `n = 3` and
   directions of time with whole-number entries, with the mirrors applied one at a time in a descent and with no
-  hyperbolic geometry. C. Bavard, *Isodualité des réseaux euclidiens en petite dimension*, arXiv 1411.2142 (2014), §4.7
-  and Table 9, prints the table of overlaps of a lattice `Λ₄` with smallest squared length `4/3` and says that it gives
-  the largest value among the lattices of this kind, quoting the 2007 paper. With the squared lengths of the corner, the
-  lists `(0, 0, 0, −1)`, `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and `(0, 0, 1, 0)` have exactly that table of overlaps (by
-  hand). Neither paper mentions the Standard Model or the charges of a family.
+  hyperbolic geometry. His Proposition 3.4 and Table 4 give the version that counts only the lists of value `0`: for `n`
+  from `1` to `5` the largest value is `2`, reached at `(0, …, 0, 1)`, where the lattice is the plain cubic one, and for
+  `n` up to `4` only there. `SMAnchor.spacetime_light_bound` and `SMAnchor.spacetime_light_unique` are the case `n = 3`
+  for directions of time with whole-number entries, by the same descent. C. Bavard, *Isodualité des réseaux euclidiens
+  en petite dimension*, arXiv 1411.2142 (2014), §4.7 and Table 9, prints the table of overlaps of a lattice `Λ₄` with
+  smallest squared length `4/3` and says that it gives the largest value among the lattices of this kind, quoting the
+  2007 paper. With the squared lengths of the corner, the lists `(0, 0, 0, −1)`, `(1, 0, 0, 0)`, `(0, 1, 0, 0)` and
+  `(0, 0, 1, 0)` have exactly that table of overlaps (by hand). Neither paper mentions the Standard Model or the charges
+  of a family. For even rulers with as many directions of time as of space, both versions are studied as gaps of
+  two-dimensional theories of free bosons by A. Mehra, *Extremal Geometry of Narain Lattices*, arXiv 2612.03720 (2026),
+  introduction, where twice the gap of the lists of value `0` is said to be Bavard's invariant.
 - The force strengths: F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), review 92,
   *Grand Unified Theories* (revised 2025 by N. Nagata, with A. Hebecker and J. Hisano). Its eq. (92.4) and the text
   after it give the straight lines and the numbers `41/10`, `−19/6` and `−7` for the known particles; the text around
@@ -1801,12 +2007,19 @@ itself. What is proved is relative, as listed.
   known particles alone.
 - The couplings of an axion: Y. Choi, M. Forslund, H. T. Lam and S.-H. Shao, *Quantization of Axion-Gauge Couplings and
   Non-Invertible Higher Symmetries*, arXiv 2309.03937 (2023), eq. (2.21) for the rule when the group has the lock of
-  six, and eqs. (2.3) and (2.4) for the number of walls `|K₃|` and for `N` and `E`; M. Reece, *Axion-Gauge Coupling
-  Quantization with a Twist*, arXiv 2309.03939 (2023), for the same link between the couplings to colour and to light. A
-  text search finds no condition like that of a ruler with no gaps in either paper. For the θ-angles, the electric
-  charges of monopoles and axions with this group see also Alonso, Chadha-Day, Dimakou, Ha and Khoze (above). For the
-  statements on rulers with no gaps no source is used; that the lists at right angles to a list of value `1` or `−1`
-  have a ruler with no gaps again is standard (textbook).
+  six, eqs. (2.3) and (2.4) for the number of walls `|K₃|` and for `N` and `E`, eq. (3.2) for the coupling to light,
+  footnote 8 for the change of the couplings with the phases of the fermions, and p. 6 for axions of the DFSZ type; M.
+  Reece, *Axion-Gauge Coupling Quantization with a Twist*, arXiv 2309.03939 (2023), for the same link between the
+  couplings to colour and to light, eqs. (5) and (6) for what the coupling to light and the mass give, and §4.2 for the
+  change with the phases. A text search finds no condition like that of a ruler with no gaps in either paper. J.
+  Bonilla, I. Brivio, M. B. Gavela and V. Sanz, *One-loop corrections to ALP couplings*, arXiv 2107.11392 (2021), eqs.
+  (2.10) and (2.11), for the changes by baryon number and by lepton number. B. Heidenreich, M. Reece and T. Rudelius,
+  *The Weak Gravity Conjecture and Axion Strings*, arXiv 2108.11383 (2021), appendix B, for the string of an axion with
+  the smallest number of new fields and for the word unimodular there. For the θ-angles, the electric charges of
+  monopoles and axions with this group see also Alonso, Chadha-Day, Dimakou, Ha and Khoze (above), who find on pp. 17–19
+  that the change by baryon and lepton number makes one combination of the θ-angles unphysical. For the statements on
+  rulers with no gaps no source is used; that the lists at right angles to a list of value `1` or `−1` have a ruler with
+  no gaps again is standard (textbook).
 
 No paper here uses these results; they are formalised for their own sake.
 
@@ -1822,6 +2035,13 @@ No paper here uses these results; they are formalised for their own sake.
   spinor families it is stated as `φ(lcm) ≤ 2` or `φ(lcm) = 2` instead. Lean proves that an order with `φ > 2` never
   passes over a quadratic field, and that order 6 passes when the field contains `√−3`; that order 3 then passes too,
   and order 4 over `ℚ(i)`, is not formalised.
+- **Charges and monopoles as whole numbers.** In `SMAnchor.lock_free_charges` and the statements after it a state is a
+  list `y, j₂, m₂, t` with `|m₂| ≤ j₂` and `j₂ − m₂` even, where `m₂` is twice the third part of the weak isospin; no
+  representation is formed. The number `3m₂ + y` is six times the electric charge (textbook), and "without colour" is
+  `3 ∣ t`, which holds for every state without colour and also for some with colour, such as a gluon. That `y` is a
+  whole number is an assumption about particles not seen yet. In `SMAnchor.lock_monopole_iff` a monopole is the number
+  `n` of its Dirac units with a whole number `τ` for its colour field, and the condition is the one by which its string
+  cannot be seen (Tong, §3.2). The fields of a monopole, its mass and whether any exists are not formalised.
 - **Matrices as equations.** The theorems under "The lock's ring with a prime inverted" are about integers, those under
   "No quaternion group over the lock's field" about integers and rational numbers. The steps from unitary matrices and
   groups to these equations, and back, are sketched above and in the docstrings and are not formalised.
@@ -1836,6 +2056,17 @@ No paper here uses these results; they are formalised for their own sake.
   at most fifteen (not in Lean, rules fixed before it ran) gives the same two minima. "No mass term" lists the possible
   invariant mass terms of these six kinds; the global anomalies of the quotient groups beyond Witten's are not
   considered.
+- **A world as a list, three numbers and four tables.** In `SMAnchor.group_leaves_open` a world is a content, three
+  positive numbers and four tables of couplings. The mass terms are the usual four products of the Higgs doublet with
+  two matter fields, which the group leaves unchanged; that there are no others is not stated in Lean. They are written
+  at one point and with ordinary complex numbers in the place of fermion fields; the group acts on every factor by a
+  matrix, so this does not affect whether a term is unchanged. The fourth table needs neutral partners `ν^c`, which feel
+  no force and are not counted in the content; for the table `0` they are not needed. The energy of the force fields is
+  a weighted sum of squared sizes for a pair of matrices, without spacetime. Not formalised, and textbook: that the
+  masses are the singular values of the tables and the mixings the turns between them, that up to fixed factors the
+  three numbers are the inverse squares of the strengths, and how the strengths and masses change with the energy. The
+  rulers and grids of the other items do not enter, and in `SMAnchor.demands_without_a_cap` a demand is any property of
+  whole numbers.
 - **Light as a property of traces.** `SMAnchor.LightBeside` is a statement about the function `T` above: the exterior
   powers, the notion of equivalent representations and the fact that a representation of a compact group is determined
   by its trace are not used in Lean. That a strong force makes pairs, and that a circle which allows neutral pairs keeps
@@ -2013,7 +2244,10 @@ No paper here uses these results; they are formalised for their own sake.
   spacing of the corner is by scaling, by hand. The map `SMAnchor.stMirror v` takes whole-number lists to whole-number
   lists by its formula; the group that the mirrors generate is not formed. `SMAnchor.spacetime_corner_shortest` checks
   the eighteen lists as the lists `SMAnchor.cellFaces` and `SMAnchor.cellBase` and their negatives; the reading of these
-  lists as charges is that of `SMAnchor.spacetime_cell_family`, by hand.
+  lists as charges is that of `SMAnchor.spacetime_cell_family`, by hand. `SMAnchor.StLightWidest t` says
+  `2(−t·t) ≤ stLength t p` for every nonzero whole-number list `p` of value `0`. `SMAnchor.spacetime_light_unique`
+  concludes that the first three entries are `0` and the fourth is not; that such a list is a multiple of `(0, 0, 0, 1)`
+  and has the property of `SMAnchor.StLightWidest` is by scaling, by hand.
 - **The force strengths as straight lines in fractions.** The inverse strengths `a₁`, `a₂`, `a₃`, the amounts of running
   `s` and `t`, and the numbers `d₁`, `d₂`, `d₃` and `k` are rational numbers; energies, logarithms and masses are not
   formed. The running `s` is that with the known particles alone, up to the mass of the further particle, and `t ≥ 0` is
@@ -2040,7 +2274,11 @@ No paper here uses these results; they are formalised for their own sake.
   charges that are not `0` on the whole grid are multiples of such ones and have the same lists of charge `0` (by hand).
   `SMAnchor.axionLight` is a fraction with `K₃/2` below the line; for `K₃ = 0` Lean gives it the value `0`, and the
   statements about it ask for `K₃ ≠ 0` or have `K₃ = ±1`. `SMAnchor.axion_higgs_list` is stated for the list with the
-  entries `1, 1, 1` and `−2, −1`.
+  entries `1, 1, 1` and `−2, −1`. In `SMAnchor.axion_phase_fields` the phases of the five kinds of fields and of the
+  Higgs field are rational numbers and the sums over one family are written out; that these sums are the changes of the
+  couplings is taken from the papers. `SMAnchor.axion_same_below_iff` compares the overlaps of all pairs of lists on
+  `3 + 1` places. In `SMAnchor.BlockGapFreeSeen` the lists that the ruler does not see are those whose overlap with
+  every list of the grid is `0`; no string of an axion and no field on it is formed.
 - **Shears through their whole-number data.** `SMAnchor.eisSU` is defined over any commutative ring `F` with an
   involution and an element `ω` with `ω² + ω + 1 = 0` and `ω̄ = ω²`, as the invertible `5 × 5` matrices `A + Bω` with
   whole-number `A` and `B` that preserve the form and have determinant one. Over `ℂ` these are the matrices of
@@ -2065,11 +2303,29 @@ No paper here uses these results; they are formalised for their own sake.
   For `ω³ = 1 ≠ ω`, `(2ω + 1)² = −3`; conversely `ζ = (1 + √−3)/2` has `ζ² − ζ + 1 = 0`, and the powers `ζ^l`,
   `l = 1, …, 5`, are not `1`, each by an explicit combination with that relation.
 - **The lock.** `s³A = 1` gives `A = s⁻³`, and `det A = 1` gives `s⁻⁶ = 1` (Mathlib's `Matrix.det_smul`).
+- **Charges and monopoles.** With `j₂ − m₂ = 2a`, `t = 3b` and `y − 3j₂ + 2t = kd` one has
+  `3m₂ + y = k(d + l(m₂ + a − b))`, and the multiplet `y = c`, `j₂ = t = 0` has the charge `c/6`. The multiplet `y = k`,
+  `j₂ = t = 0` forces `l ∣ n` for a monopole of `n` units, and `τ = n` serves whenever `l ∣ n`.
 - **Anomalies.** With `Y_L = −3Y_Q`, `Y_d = −2Y_Q − Y_u` and `Y_e = 6Y_Q` from the linear equations, the cubic is
   `−18·Y_Q(Y_u + 4Y_Q)(Y_u − 2Y_Q)`; the rest is `ring`. Without the gravitational equation the cubic is
   `Y_e³ = (9/2)Y_Q s² + 54Y_Q³`, `s = Y_u − Y_d`, which N. Lohitsiri and D. Tong map to the Fermat cubic; Mathlib's
   `fermatLastTheoremFor_iff_rat` carries Fermat's last theorem for cubes from `ℕ` to `ℚ`. With `ν^c`, after the
   linear equations the cubic is `−18·Y_Q(Y_u − 2Y_Q + Y_e)(Y_u + 4Y_Q − Y_e)`, and each factor gives one plane.
+- **The smallest charges.** The lock and `|6Y| ≤ 6` leave the values `1, −5` on the `(3,2)`, `−4, 2` on the `(3̄,1)`,
+  `−3, 3` on the `(1,2)` and `−6, 0, 6` on the `(1,1)`, and on these the cube is linear in `x = 6Y`: it is `21x − 20`,
+  `12x − 16`, `9x` and `36x`. With the linear equations the equation for the cubes becomes `216(∑x − N) = 0`, the sum
+  taken over the `N` multiplets `(3,2)`. None of these has more than `1`, so each has `1`. The bounds `−3` and `6` give
+  the `(1,2)` and the `(1,1)` in the same way, and the numbers of values `−4` and `2` follow from their sum.
+- **What is left open.** The anomalies are sums over the multiplets and the lock is checked multiplet by multiplet, so
+  both pass to contents side by side and, by induction, to `N` copies. In the mass terms the colour matrices cancel,
+  `Bᵀ(B†)ᵀ = 1`; the product `v₀w₁ − v₁w₀` of two weak doublets is multiplied by `det A`, which the factor `det B` in
+  the action on `u^c` undoes, and for the charged leptons the factor `det A` in the action on `e^c` undoes the
+  determinant of the conjugate matrix. For the value `(0, v)` each product is `v`, or its conjugate, times one entry of
+  the doublet, so the tables divided by it, with a sign, give any masses. In the energy the trace and the traceless part
+  of each block are turned separately, and the sum of the squared sizes of a matrix `M` is the trace of `MM†`. A demand
+  that passes to sums allows `N + N`, and one that passes to `n + 1` allows every number from `N` on, so `2N` as well; a
+  demand that passes from `n + 1` to `n` allows `N − 1`. In a balance the difference of two solutions would be a
+  multiple of `x` that is zero.
 - **Families from colours.** The anomaly gives `N_g = N_c(n_a − n_t)`, so `n_a > n_t`; `n_a ≥ n_t + 2` would give
   `N_g ≥ 2N_c` and `2n N_g ≥ 12 N_c`, against asymptotic freedom; so `n_a = n_t + 1` and `N_c = N_g = 2n_t + 1`.
 - **The trace anomaly.** The three forms have rank 3, with kernel spanned by `(n₀, nh, n₁, n₀') = (0, 4, 1, 3)`; each
@@ -2362,6 +2618,14 @@ No paper here uses these results; they are formalised for their own sake.
   4c(b − c) ≥ 0`, so `3(M + 2c²) ≤ 4M`: its squared length is at most `4/3`. The mirrors keep `stLength`, so the list is
   carried back to the direction of time one started from. If no list is shorter than `4/3`, the four products vanish,
   and since `c > 0` this gives `a = b = c` and `|t₃| = 3c`.
+- **The light rays.** For a direction of time `t` and a direction of space `i`, take the list with the sign of `tᵢ` at
+  the place `i`, the sign of `t₃` at the last place and `0` elsewhere. It has value `0`, and its `stLength` is
+  `2(|t₃| − |tᵢ|)²`. The mirrors of the last item bring `t` to `|t₀| + |t₁| + |t₂| ≤ |t₃|`. There, let `a` be the
+  largest of `|t₀|`, `|t₁|`, `|t₂|`, let `b` and `c` be the other two, and write `d = |t₃|`. Then
+  `(d² − a² − b² − c²) − (d − a)² = 2a(d − a − b − c) + b(2a − b) + c(2a − c) ≥ 0`, so the list for `a` has squared
+  length at most `2`. If none is shorter than `2`, the three terms vanish, and because the value of `t` is negative this
+  gives `a = b = c = 0`. For `(0, 0, 0, 1)` a nonzero list of value `0` has a fourth entry that is not `0`, and its
+  squared length is twice the square of that entry.
 - **The force strengths.** Call the gap between hypercharge and the weak force the first and the gap between the weak
   force and colour the second. After running `s`, hypercharge and the weak force agree when the first gap was
   `(109/15)s`, and the weak force and colour agree when the second was `(23/6)s`; so if all three agree, the second gap
@@ -2393,6 +2657,20 @@ No paper here uses these results; they are formalised for their own sake.
   whole grid gives a match of charge `0`. For `q = −p` and blocks of at least two places the condition on `D` leaves
   only `r = 0`, and then the value of a list of the grid, `±(∑a² − ∑b²)`, is even, because `a² − a` is even and the
   entries add up to `0`. So `q = p`, and `SMAnchor.split_gap_free_arith` leaves `3 + 2`.
+- **The phases.** The two sums in `SMAnchor.axion_phase_fields` are linear combinations of the three conditions that the
+  masses do not turn. On `3 + 1` places the last entry of a list is fixed by the others, and the overlap of two lists is
+  `p` times the plain overlap of their first blocks plus `q + r` times the product of the sums of these; so the overlaps
+  of `(1, 0, 0)` with itself and with `(0, 1, 0)` give `p` and `q + r`, and nothing else enters. On `3 + 2` places the
+  rulers with no gaps are the four of `SMAnchor.axion_gap_free_above`, and no two of them with the same `p` have the
+  same `q + r`. For `(1, q, −q)` the list with first block `−1, −1, −1` and second block `2, 1` has value `3 − 4q`, and
+  the list with second block `1, −1` and `0` elsewhere has value `2q`.
+- **The charges that are seen.** For the ruler `±(1, 0, 0)` the lists with first block `0` have overlap `0` with the
+  whole grid. So a list `(c, d)` that gives `0` on them has equal entries `dⱼ = e`, and it is matched by the list with
+  `aᵢ = ±(cᵢ − e)`. Now let `p` not be `0` and the first block have three places. The match of `(1, −1, 0)`, tested
+  against `(1, 0, −1)`, gives `p` times a whole number equal to `1`, so `p = ±1`. Then `np + 3q + 3nr` is not `0` for
+  `n = 1` or `2`, because `3` does not divide `np`; and if it is not `0`, and `q` is not `0` or `n = 1`, only the list
+  of zeros has overlap `0` with the whole grid, so every charge is seen. What is left is `n = 2` and `q = 0`, where the
+  match of `(1, 0, 0)` gives `p + 3r` times a whole number equal to `1`, so `r = 0`.
 
 ## What is not here
 
@@ -2423,6 +2701,7 @@ and the dual group of a group; in the statements on the widest spacing, directio
 lists up to a factor, the positivity of the squared lengths, the mirrors that change the sign of one entry, and that the
 grid with the squared lengths of the corner is Bavard's lattice `Λ₄`; the running of the force strengths, its slopes and
 its next order; the Higgs mechanism behind the statements on the tick, the groups of forces at the corners, and that the
-mirror pattern has no further corners; the existence of an axion, the published rule for its couplings, the magnetic
-charges that stay free when a Higgs field takes its value, and any reason for a ruler with no gaps; the values of the
-gauge couplings, the masses and the mixing angles, none of which these results fix.
+mirror pattern has no further corners; the existence of an axion, the published rule for its couplings, their change
+with the phases of the quarks and leptons, the string of an axion and the fields on it, the magnetic charges that stay
+free when a Higgs field takes its value, and any reason for a ruler with no gaps; the values of the gauge couplings, the
+masses and the mixing angles, none of which these results fix.

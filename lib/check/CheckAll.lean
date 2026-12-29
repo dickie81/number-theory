@@ -3299,6 +3299,10 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.sm_smallest
 #print axioms SMAnchor.lockPhase_eq_one_iff
 #print axioms SMAnchor.sm_lock_trivial
+#print axioms SMAnchor.lock_part_iff
+#print axioms SMAnchor.lock_free_charges
+#print axioms SMAnchor.lock_whole_charges_iff
+#print axioms SMAnchor.lock_monopole_iff
 #print axioms SMAnchor.eisenstein_two_norms_three_pow
 #print axioms SMAnchor.eisenstein_norm_four_pow
 #print axioms SMAnchor.eisenstein_prime_witnesses
@@ -3397,6 +3401,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.exotic_fourteen
 #print axioms SMAnchor.weyl_ge_fourteen
 #print axioms SMAnchor.weyl_ge_fifteen
+#print axioms SMAnchor.lock_smallest_charges
+#print axioms SMAnchor.lock_part_smaller_charges
 #print axioms SMAnchor.wedge_anomaly_succ
 #print axioms SMAnchor.wedge_anomaly
 #print axioms SMAnchor.wedge_anomaly_compl
@@ -3608,6 +3614,10 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.spacetime_corner_triples
 #print axioms SMAnchor.spacetime_corner_cubic
 #print axioms SMAnchor.spacetime_corner_cubic_odd
+#print axioms SMAnchor.spacetime_light_tick
+#print axioms SMAnchor.spacetime_light_corner
+#print axioms SMAnchor.spacetime_light_bound
+#print axioms SMAnchor.spacetime_light_unique
 #print axioms SMAnchor.block_ruler_split
 #print axioms SMAnchor.block_ruler_symm
 #print axioms SMAnchor.block_gap_free_split
@@ -3627,6 +3637,28 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.axion_light_number
 #print axioms SMAnchor.axion_light_below
 #print axioms SMAnchor.axion_light_above
+#print axioms SMAnchor.axion_phase_fields
+#print axioms SMAnchor.axion_phase_ruler
+#print axioms SMAnchor.axion_same_below_iff
+#print axioms SMAnchor.axion_gap_free_once
+#print axioms SMAnchor.axion_gap_free_form
+#print axioms SMAnchor.axion_time_every_form
+#print axioms SMAnchor.block_seen_of_gap_free
+#print axioms SMAnchor.block_seen_first_only
+#print axioms SMAnchor.axion_seen_above
+#print axioms SMAnchor.axion_seen_below
+#print axioms SMAnchor.axion_seen_light
+#print axioms SMAnchor.content_stack
+#print axioms SMAnchor.content_copies_add
+#print axioms SMAnchor.families_every_number
+#print axioms SMAnchor.weakPair_mulVec
+#print axioms SMAnchor.massTerm_act
+#print axioms SMAnchor.massTerm_any
+#print axioms SMAnchor.strengths_every_three
+#print axioms SMAnchor.group_leaves_open
+#print axioms SMAnchor.demand_side_by_side
+#print axioms SMAnchor.demands_without_a_cap
+#print axioms SMAnchor.demands_that_count
 
 /-! ### What `cglDensity` uses
 

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3090 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3122 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1802 |
+| `lib/core` | 320 | 1834 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1821,6 +1821,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.sm_smallest`: Of the groups `S(U(m) × U(n))` whose lock has order 6, the Standard Model's is the smallest ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lockPhase_eq_one_iff`: The lock on a multiplet ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sm_lock_trivial`: The lock on the particles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_part_iff`: A part of the lock on a multiplet ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_free_charges`: The electric charges of states without colour ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_whole_charges_iff`: Only the whole lock keeps every state without colour at a whole charge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_monopole_iff`: The magnetic monopoles of each lock ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_two_norms_three_pow`: Inverting `√−3` leaves `U(2)` monomial ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_norm_four_pow`: Inverting `2` adds no element of norm one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_prime_witnesses`: Inverting `2`, `√−3` or `7`: an example of what each allows ([note](../formalisations/sm-anchor.md))
@@ -1919,6 +1923,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.exotic_fourteen`: `exotic` is consistent and chiral, with fourteen Weyl fermions; no part of the lock acts trivially on it, since its `(3,2)` has `Y = 0`. ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.weyl_ge_fourteen`: Fourteen without a lock ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.weyl_ge_fifteen`: Fifteen with a lock: one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_smallest_charges`: With the lock of six the observed charges are the smallest that balance, for any number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_part_smaller_charges`: Part of the lock is not enough ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_anomaly_succ`: The cubic anomaly of an antisymmetric power, in one formula
 - `SMAnchor.wedge_anomaly`: The cubic anomaly of antisymmetric powers ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_anomaly_compl`: The cubic anomaly changes sign from `Λ^k ℂⁿ` to `Λ^(n − k) ℂⁿ` ([note](../formalisations/sm-anchor.md))
@@ -2130,6 +2136,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.spacetime_corner_triples`: Three mirror lists at right angles to one another: at two corners, not at the third ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.spacetime_corner_cubic`: The mirrors at the corner `(1, 1, 1, 3)` keep a cubic ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.spacetime_corner_cubic_odd`: Reversing a list changes the sign of the cubic ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_light_tick`: For the tick every light ray has squared length at least `2` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_light_corner`: For the corner three light rays are shorter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_light_bound`: No whole-number direction of time spreads the light rays wider than the tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.spacetime_light_unique`: Only the tick spreads the light rays that wide ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.block_ruler_split`: With equal factors `1` it is the ruler of the splits ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.block_ruler_symm`: The overlap is the same in either order ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.block_gap_free_split`: With equal factors `1` the two senses of no gaps agree ([note](../formalisations/sm-anchor.md))
@@ -2149,6 +2159,28 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.axion_light_number`: The number `E/N` in terms of the ruler ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.axion_light_below`: No gaps after the weak force breaks gives `E/N = 2/3` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.axion_light_above`: No gaps before the weak force breaks gives `E/N = 2/3` or `−4/3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_phase_fields`: A change of phase that leaves the masses alone moves the couplings along one line ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_phase_ruler`: The change on the ruler, and the number that stays ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_same_below_iff`: What is left after the weak force breaks is exactly what does not change ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_gap_free_once`: Among rulers that agree after the weak force breaks at most one has no gaps before ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_gap_free_form`: Rulers with and without gaps that agree after the weak force breaks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_time_every_form`: A direction of time in every way of writing it but one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_seen_of_gap_free`: No gaps at all gives no gaps among the charges that are seen ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.block_seen_first_only`: A ruler that sees only the first block has no gaps among the charges it sees, for all sizes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_seen_above`: Before the weak force breaks, a ruler may also leave the weak force alone ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_seen_below`: After the weak force breaks, leaving a force alone adds nothing ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.axion_seen_light`: The simplest string after the weak force breaks gives `E/N = 2/3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.content_stack`: Cancelled anomalies and the lock survive putting two worlds side by side ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.content_copies_add`: Copies add ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_every_number`: Every number of families passes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.weakPair_mulVec`: The invariant of two doublets is multiplied by the determinant ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.massTerm_act`: The mass terms allow every table of couplings, for every number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.massTerm_any`: Any masses and any mixing ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strengths_every_three`: Any three strengths ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.group_leaves_open`: The group and its family leave the number of families, the strengths and the masses open ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.demand_side_by_side`: A demand that survives putting worlds side by side never stops at one number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.demands_without_a_cap`: Demands without a cap never single out one number above one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.demands_that_count`: What can single out a number ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 
