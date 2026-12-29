@@ -390,6 +390,68 @@ The module proves:
   (`SMAnchor.pieces_charge`), and for the slopes the sums of the charges and of their cubes vanish
   (`SMAnchor.pieces_charge_balanced`). If every arrow that has copies leads to a larger slope and no number of copies is
   negative, the sum of the charges vanishes only without copies (`SMAnchor.upward_arrows_never_balance`).
+- **Pieces that balance in full** (`SMAnchor.balanced_pieces`): take the pieces and arrows of the item before, and ask
+  that they *balance in full*: `∑ⱼ m(k, j) nⱼ = 0` and `∑ⱼ m(k, j) dⱼ = 0` at every piece `k`, whatever its rank. If
+  there is any arrow, that is, if some `m(j, k)` is not zero, then `∑ nⱼ ≥ 7`. For `∑ nⱼ = 7` the pieces are the ones of
+  the item before, and one whole number `u ≠ 0`, which nothing fixes, gives all the numbers of copies: `|u|` copies of
+  one Standard Model family without a right-handed neutrino, or of its mirror image, each with one pair of Higgs-like
+  doublets, `(1,2)_{1/2}` and `(1,2)_{−1/2}`.
+- **The fewest pieces that close up** (`SMAnchor.markov_factor_le`, `SMAnchor.fewest_pieces_close`,
+  `SMAnchor.closed_pieces_threefold`, `SMAnchor.family_closes_with_three`, `SMAnchor.neutrino_family_closes_with_two`,
+  `SMAnchor.copies_from_closing`, `SMAnchor.six_pieces_one_copy`): give every piece `j` a pair of whole numbers
+  `(pⱼ, qⱼ)`, its *charge* (not to be mixed up with the charge of an arrow), and let the numbers of arrows be
+  `m(j, k) = pⱼ qₖ − qⱼ pₖ`. A charge `v = (p, q)` *shears* the plane by `x ↦ x + (p x₁ − q x₀) v`; with a factor `s`
+  before the bracket it is a shear of *strength* `s`. Pieces, taken in some order, *close up exactly* if their shears,
+  one after the other, bring every point back to its place. If pieces close up exactly and there is an arrow, there are
+  at least four of them; if there are four, `3` divides every number of arrows, and no larger number does
+  (`SMAnchor.fewest_pieces_close`). Suppose now that the pieces also balance in full, as in the item before, and that
+  each is taken once. If there is an arrow, then `∑ nⱼ ≥ 7`, and for `∑ nⱼ = 7` the pieces carry one Standard Model
+  family without a right-handed neutrino, or its mirror image, three times over, each copy with one pair of Higgs-like
+  doublets (`SMAnchor.closed_pieces_threefold`). The charges `(−2, −3)`, `(1, 0)`, `(0, 3)`, `(−1, −3)` on the pieces
+  `(1, 0)`, `(3, 1)`, `(2, 1)`, `(1, 1)` do this (`SMAnchor.family_closes_with_three`). The answer depends on the
+  pieces. Take the piece `(1, 0)` twice, so that a right-handed neutrino can be an arrow between the two; two pieces
+  then have the same slope, which the items before exclude. In this case two copies close up in a weaker sense, with one
+  single shear left over, of strength `−4` (`SMAnchor.neutrino_family_closes_with_two`). The same holds for any number
+  of copies `u`. The charges `(1, 0)`, `(0, u)`, `(−1, −u)`, `(−2, −u)` on the pieces `(3, 1)`, `(2, 1)`, `(1, 1)`,
+  `(1, 0)`, in this order, give `u` copies of one family, and `(1, 0)`, `(0, u)`, `(−1, −u)`, `(−1, −u)`, `(−1, 0)` on
+  `(3, 1)`, `(2, 1)`, `(1, 1)`, `(1, 0)`, `(1, 0)` give `u` copies with a right-handed neutrino. The product of the
+  shears in this order, in which the last one acts first, has trace two, so that one single shear is left or nothing,
+  only for `u = 0` and `u = 3` in the first case and only for `u = 0` and `u = 2` in the second
+  (`SMAnchor.copies_from_closing`). The four pieces of one family and two more of slope `0`, with opposite charges, can
+  close up exactly with a single copy; the arrows of the two come in mirror pairs (`SMAnchor.six_pieces_one_copy`). That
+  three divides every number of arrows follows from remainders modulo three. That no larger number does comes from an
+  old equation: `x² + y² + z² = u x y z` has solutions in positive whole numbers only for `u ≤ 3`
+  (`SMAnchor.markov_factor_le`).
+- **One kind of light** (`SMAnchor.light_count`, `SMAnchor.light_is_slope`, `SMAnchor.one_light_threefold`): let the
+  numbers of arrows be `m(j, k) = pⱼ qₖ − qⱼ pₖ` as before. A force of the kind of light gives every piece `j` a
+  rational number `xⱼ` and every arrow from `j` to `k` the charge `xₖ − xⱼ`. Where the arrows balance in number, these
+  charges balance at the piece `k` exactly when `∑ⱼ m(k, j) nⱼ xⱼ = 0`. If there is an arrow, the lists `x` that meet
+  this at every piece form a space with two dimensions less than there are pieces (`SMAnchor.light_count`). If the
+  pieces balance in number, the constant lists are among them, and they give every arrow the charge `0`. The dimensions
+  that remain without them are the *kinds of light*: as many as there are pieces, less three, so one for four pieces and
+  two for five. For four pieces that balance in full, with an arrow and with at least two different slopes, the lists
+  are `xⱼ = α + β dⱼ/nⱼ` with rational `α` and `β`: the only light is the slope, which for the pieces of one family is
+  the hypercharge (`SMAnchor.light_is_slope`). If pieces, each taken once, close up exactly and there is an arrow, the
+  space has at least two dimensions, and if it has exactly two, `3` divides every number of arrows, and no larger number
+  does (`SMAnchor.one_light_threefold`).
+- **The pieces of one family as directions modulo three** (`SMAnchor.family_directions`, `SMAnchor.family_shears_close`,
+  `SMAnchor.three_le_copies`): call two pairs of whole numbers the same direction modulo `u` if they agree modulo `u` up
+  to sign. The pieces `(1, 0)`, `(3, 1)`, `(2, 1)`, `(1, 1)` are pairwise different modulo `u`, and every pair of
+  coprime numbers is the same direction as one of them, for `u = 3` and for no other `u > 0`
+  (`SMAnchor.family_directions`). Shears of strength `u` along these four directions themselves, the maps
+  `x ↦ x + u (p x₁ − q x₀) v`, first along `(1, 0)`, then along `(3, 1)`, `(2, 1)` and `(1, 1)`, bring every point back
+  to its place exactly for `u = 0` and `u = 3`; the same holds for `(1, 0)`, `(2, 1)`, `(3, 2)`, `(1, 1)`, the pieces of
+  the mirror image (`SMAnchor.family_shears_close`). If finitely many pieces `(nⱼ, dⱼ)` with `nⱼ ≥ 1` and coprime
+  entries are pairwise different modulo `u > 0`, balance in full and have at least one arrow, then `u ≥ 3`
+  (`SMAnchor.three_le_copies`).
+- **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
+  `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
+  which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
+  representations, the two kinds of brane (branes are the objects of string theory on which forces live); and `m` is the
+  number of like arrows, those that run from the first kind to the second. Let the cyclic group `ℤ_N` turn three complex
+  directions by the angles `2π aᵣ/N`, where `a₀ + a₁ + a₂ = 0` in `ℤ_N` and the `aᵣ` generate `ℤ_N`. Then the number of
+  `r` with `aᵣ = j` minus the number with `aᵣ = −j`, the left-handed minus the right-handed arrows from the branes of
+  kind `i` to those of kind `i + j`, is at most three, and it is three exactly when `N = 3` and `aᵣ = j` for every `r`.
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry that acts alike on `N` families and respects the four Yukawa couplings
   `Q u^c H`, `Q d^c H̄`, `L e^c H̄` and `L ν^c H`, `H` the Higgs field with charge `h`, gives `Q, u^c, d^c, L, e^c, ν^c`
@@ -1789,6 +1851,50 @@ an arithmetic home and show where that home stops.
   hand; the balances then fix the hands, up to exchanging all of them. The number of copies stays free, and the
   statement was found with the family in view. It describes one family, and it fixes no number of families, no strength
   and no mass.
+- **The smallest pieces with an arrow that balance in full and close up exactly carry three copies of one family or of
+  its mirror image, and this does not derive the three families of our world.** Four is the least number of pieces that
+  can close up exactly with an arrow between them, and with four every kind of matter comes in threes, whatever the
+  forces are (`SMAnchor.fewest_pieces_close`). So nobody has to put the four or the three in. The demand can also be put
+  without counting pieces: close up exactly, and leave exactly one kind of light (`SMAnchor.one_light_threefold`). But
+  that pieces close up is an extra demand. Both wordings were chosen here after the three had been seen, nothing says
+  that nature meets them, and the answer depends on the wording and on the pieces. Branes on a del Pezzo surface meet a
+  weaker condition, where a single shear may be left over; two copies of a family with a right-handed neutrino meet that
+  one (`SMAnchor.neutrino_family_closes_with_two`), and they leave a second kind of light. Six pieces can close up
+  exactly with a single copy and further arrows in mirror pairs (`SMAnchor.six_pieces_one_copy`). In string models there
+  can be further forces of the kind of light that are heavy, and that hypercharge should be the only light one is a
+  known demand there (Buican, Malyshev, Morrison, Verlinde and Wijnholt 2006, who also count, at a del Pezzo point, two
+  forces that fail the balances and one that acts on nothing). Nothing here fixes the strength of a force or a mass, and
+  each copy brings a pair of Higgs-like doublets of its own, while one Higgs boson has been seen.
+- **The mathematics of closing up is known, and so is the step that gives the three.** An elliptic surface over the
+  projective line that has singular fibres, all of them multiplicative, has at least four, and Beauville (1982) listed
+  the rational ones with exactly four (Schütt and Shioda 2009, sections 9.4, 9.5 and 10, who credit the study of at most
+  three singular fibres to Schmickler-Hirzebruch, 1985). In string theory the shears are those that seven-branes cause
+  when one goes round them; a charge that is `g` times a coprime one shears like `g²` single seven-branes of that one.
+  Fukae, Yamada and Yang (1999) give an arrangement of twelve seven-branes that closes up exactly for each of the 74
+  cases of Oguiso and Shioda (1991). In other coordinates, up to signs and the starting point, the one of
+  `SMAnchor.family_closes_with_three`, a stack of nine and three single ones, is their number 63, and the one of
+  `SMAnchor.family_shears_close`, four stacks of three, is their number 68; its four directions are the cusps of the
+  modular curve `X(3)`. The surface of number 63 also belongs to the point `ℂ³/ℤ₃` of the next item, where its three
+  single seven-branes give the three kinds of brane (Closset and Magureanu 2022, Table 7 and p. 97). So its three is the
+  three of that point. The step that gives the three is in print as well: Feng, Hanany, He and Iqbal (2002) count arrows
+  by the pairing of two charges and ask for trace two, get `x² + y² + z² + x y z = 0` for three kinds of brane, and
+  conclude modulo three that every number of arrows is a multiple of three (eqs. (4.2) to (4.4) and section 6.2). If
+  four pieces close up exactly, any three neighbours meet this equation. For four kinds of brane on a surface the
+  equation of trace two is in the same paper (eq. (4.5)) and in Herzog (2003), and de Thanhoffer de Volcsey and Van den
+  Bergh (2016) classify the solutions; there the numbers of arrows need not be multiples of three. The table of arrows
+  with three copies is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (2006), who put the three in.
+- **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
+  and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
+  finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
+  of the group; other descriptions of the same point can have more like arrows. If the group keeps a supersymmetry, at
+  most three like arrows run from one kind to another (`SMAnchor.like_arrows_le`), and among cyclic groups three occur
+  only for the one of order three that turns all three directions alike (`SMAnchor.orbifold_families`; Aldazabal,
+  Ibáñez, Quevedo and Uranga 2000); without a supersymmetry there can be four. This is an upper limit, not a reason for
+  three. At these points it comes from the number of complex hidden directions, which string theory supplies and which
+  nobody has seen, and the forces are chosen by hand, as the numbers of branes of each kind. The toric points, a much
+  larger class that contains those of the cyclic groups, obey the same limit in their toric descriptions, except for one
+  point that has four families in one description and two in another (Krippendorf, Dolan, Maharana and Quevedo 2010, who
+  take this as a sign that the three is not due to the three complex directions).
 - **Being singled out is not an anchor.** Call an arithmetic condition an *anchor* of the Standard Model if it singles
   the Standard Model out, is canonical, and takes no input from the Standard Model. Any finite data, such as the
   Standard Model's charges or its parameters measured to finite precision, are exactly the rational solutions of some
@@ -1894,6 +2000,32 @@ itself. What is proved is relative, as listed.
   Studies 207 (2020), Lecture 12 (pp. 98 and 100) and Remark 13.4.2; A. Caraiani and P. Scholze, *On the generic part of
   the cohomology of compact unitary Shimura varieties*, arXiv 1511.02418 (2015), section 4.1, which credits the maps
   between pieces to C.-L. Chai and F. Oort, and the proof of Proposition 4.2.11 (p. 49).
+- Pieces that balance and close up: H. Verlinde and M. Wijnholt, *Building the standard model on a D3-brane*, JHEP 01
+  (2007), 106, arXiv hep-th/0508089, p. 4 (rule (c), the balance in number); P. Anastasopoulos, T. P. T. Dijkstra, E.
+  Kiritsis and A. N. Schellekens, *Orientifolds, hypercharge embeddings and the Standard Model*, Nucl. Phys. B 759
+  (2006), 83, arXiv hep-th/0605226, p. 17 (the table of arrows for three copies); M. Fukae, Y. Yamada and S.-K. Yang,
+  *Mordell–Weil lattice via string junctions*, Nucl. Phys. B 572 (2000), 71, arXiv hep-th/9909122, section 3 (the exact
+  return, `K = 1`) and Table 2, numbers 63 and 68, for the cases of K. Oguiso and T. Shioda, Comment. Math. Univ. St.
+  Pauli 40 (1991), 83; M. Schütt and T. Shioda, *Elliptic surfaces*, arXiv 0907.0298 (2009), sections 9.4, 9.5 and 10,
+  which credits the list to A. Beauville, C. R. Acad. Sci. Paris 294 (1982), 657, and the case of at most three singular
+  fibres to U. Schmickler-Hirzebruch (Münster, 1985); for arrows as pairings of charges, for trace two and for the
+  multiples of three with three kinds of brane, B. Feng, A. Hanany, Y.-H. He and A. Iqbal, *Quiver theories, soliton
+  spectra and Picard–Lefschetz transformations*, JHEP 02 (2003), 056, arXiv hep-th/0206152, p. 15 (eqs. (4.2) to (4.5))
+  and pp. 28 to 30 (section 6.2), who credit the equation to F. Cachazo, B. Fiol, K. Intriligator, S. Katz and C. Vafa,
+  arXiv hep-th/0110028 (2001); for four kinds of brane, C. P. Herzog, *Exceptional collections and del Pezzo gauge
+  theories*, JHEP 04 (2004), 069, arXiv hep-th/0310262, eqs. (33) and (34), and L. de Thanhoffer de Volcsey and M. Van
+  den Bergh, *On an analogue of the Markov equation for exceptional collections of length 4*, arXiv 1607.04246 (2016),
+  eq. (1.3) and Theorem A; on the balance in number with the ranks as weights and on hypercharge as the only light force
+  of its kind, M. Buican, D. Malyshev, D. R. Morrison, H. Verlinde and M. Wijnholt, *D-branes at singularities,
+  compactification, and hypercharge*, JHEP 01 (2007), 107, arXiv hep-th/0610007, abstract, eq. (5) and pp. 7, 14 and 23;
+  on the modular curve `X(3)` and on the point `ℂ³/ℤ₃`, C. Closset and H. Magureanu, *The U-plane of rank-one 4d N = 2
+  KK theories*, SciPost Phys. 12 (2022), 065, arXiv 2107.03509, Table 7, p. 55 and pp. 96 and 97; the equation
+  `x² + y² + z² = u x y z` goes back to A. Markov (1879) and A. Hurwitz (1907).
+- Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
+  a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
+  section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
+  M. J. Dolan, A. Maharana and F. Quevedo, *D-branes at toric singularities: model building, Yukawa couplings and
+  flavour physics*, JHEP 06 (2010), 092, arXiv 1002.1790, p. 4.
 - Each kind of matter at most once: H. Georgi, *Towards a grand unified theory of flavor*, Nucl. Phys. B 156 (1979),
   126, as quoted by N. Chen, Y. Mao and Z. Teng, *The global `B − L` symmetry in the flavor-unified `SU(N)` theories*,
   JHEP 04 (2024), 046, arXiv 2307.07921, section 3.1; P. H. Frampton, *Unification of flavor*, Phys. Lett. B 89 (1980),
@@ -2204,6 +2336,17 @@ No paper here uses these results; they are formalised for their own sake.
   the maps between two of them have the difference of the slopes as their slope, and that the three sums are anomalies
   of a theory with the forces `SU(nⱼ)` and one for the slope, are not formalised. `SMAnchor.pieces_charge` and
   `SMAnchor.pieces_charge_balanced` write the sums out for the four pieces `(1, 0)`, `(3, 1)`, `(2, 1)` and `(1, 1)`.
+- **Charges, shears and light as whole numbers.** `SMAnchor.planeShear` is a 2×2 table of whole numbers, and
+  `SMAnchor.roundTrip` is a product of such tables along a list. That a stack of seven-branes causes such a shear when
+  one goes round it, that branes on a surface may leave a single shear, and that arrangements which close up exactly
+  belong to elliptic surfaces, are not formalised. That the numbers of arrows are pairings of charges is a hypothesis.
+  `SMAnchor.lightCharges` is a space of lists of rational numbers; that its members are the forces of the kind of light
+  that quantum effects leave massless is physics and not formalised. That the classes of `SMAnchor.SameDirection` modulo
+  three are the cusps of `X(3)` is not formalised either. The strength in `SMAnchor.family_shears_close` is any whole
+  number and the modulus in `SMAnchor.three_le_copies` any positive one; to read them as the number of copies is a
+  choice, made after the answer was known, and no theorem ties the two. In `SMAnchor.like_arrows_le` the two
+  inequalities are the hypotheses, and in `SMAnchor.orbifold_families` the arrows are counted by the rule of the source:
+  branes, representations and the hidden directions do not occur.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -2512,6 +2655,26 @@ No paper here uses these results; they are formalised for their own sake.
   least four. With `nᵢ ≥ 3` this makes seven, and at seven the ranks are `3, 1, 1, 2` and the degrees follow. What is
   left is linear in the numbers of copies. For arrows of one hand that all run upwards every term of the sum of the
   charges is positive.
+- **Pieces that balance in full.** Ranks one and two allow only the slopes `0`, `1/2` and `1`, and an arrow needs four
+  different pieces, so some piece has rank at least three and `SMAnchor.smallest_pieces` applies.
+- **Pieces that close up.** Going round can start at any piece, and if four shears compose to the identity, the first
+  three compose to the inverse of the fourth. Comparing traces gives `x² + y² + z² + x y z = 0` for the pairings `x`,
+  `y`, `z` of the first three charges, and the same for any three neighbours. Modulo three this makes each pairing a
+  multiple of three; for three kinds of brane this equation and this step are in Feng, Hanany, He and Iqbal (2002, eq.
+  (4.4) and section 6.2). If a number `g > 3` divided all of them and they did not all vanish, dividing it out would
+  leave `a² + b² + c² = g a b c` in positive whole numbers. For `g ≥ 4` there is no such solution: `g a b − c` in place
+  of the largest number `c` would give a smaller one, and so on. Fewer than four pieces are filled up with the charge
+  `(0, 0)`, whose shear moves nothing; then every pairing vanishes. The examples are checked by the kernel, and for `u`
+  copies the traces are `2 − u²(u − 3)²` and `2 + 4u²(u − 2)`.
+- **One kind of light.** With `A(x) = ∑ nⱼ pⱼ xⱼ` and `B(x) = ∑ nⱼ qⱼ xⱼ` the sum at the piece `k` is
+  `pₖ B(x) − qₖ A(x)`. If there is an arrow, all these sums vanish only for `A(x) = B(x) = 0`, two independent
+  conditions. For four pieces the constant lists and the slopes fill the two dimensions that are left. By that count one
+  kind of light means four pieces, and `SMAnchor.fewest_pieces_close` applies.
+- **Directions modulo `u`.** From `u = 4` on the direction `(1, 2)` is not met, and modulo one and two `(3, 1)` and
+  `(1, 1)` agree. An arrow needs four different pieces, and modulo two there are only three directions. For the shears
+  along the pieces themselves the entries of the product are compared with those of the identity.
+- **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
+  and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
   are `−1`, `0` or `1`. For `r ≤ 1` the number `F` is one such difference, and for `r = 2, …, 6` the kernel goes through
   at most `3⁵` cases.
@@ -2856,22 +3019,24 @@ mirrors that are not diagonal matrices of signs, and groups other than those of 
 representation theory and the mass terms behind `SMAnchor.MirrorPairs`, three or more forces or blocks of places there,
 more than eleven places in `SMAnchor.once_each_gives_three`, and the anomalies of six dimensions behind
 `SMAnchor.HiddenBalance`, with their two conditions on gravity; the geometry behind the pieces of
-`SMAnchor.smallest_pieces`, pieces with equal slopes or with slopes outside `[0, 1]`, and matter other than arrows
-between them; any motion of a grid, its rule and its energy, which the statements on the cell (`SMAnchor.hill_top_iff`
-and those around it) do not touch, and that the cell is the covolume of the lattice that the steps generate; grids with
-more than four steps, the corners of the prism of `SMAnchor.hill_fourth_step_free` other than the one written in
-coordinates, the root lattice `A₄` beyond its table of overlaps, and whether the cell at a corner is lowest among grids
-in which the first three steps change as well; that the four mirrors of `SMAnchor.spacetime_basic_mirrors` generate all
-the symmetries of the grid that keep the direction of time, the finite groups of those symmetries, the determinant
-`5 + 6f` of the rulers of `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic picture of the cell of
-`SMAnchor.spacetime_cell`, and any physical meaning of a grid of charges that has the geometry of a grid of spacetime
-points; rulers on the grids of the splits that treat the places of a block differently, the determinants of the tables
-of the rulers, splits into three or more blocks, and the dual group of a group; in the statements on the widest spacing,
-directions of time that are not whole-number lists up to a factor, the positivity of the squared lengths, the mirrors
-that change the sign of one entry, and that the grid with the squared lengths of the corner is Bavard's lattice `Λ₄`;
-the running of the force strengths, its slopes and its next order; the Higgs mechanism behind the statements on the
-tick, the groups of forces at the corners, and that the mirror pattern has no further corners; the existence of an
-axion, the published rule for its couplings, their change with the phases of the quarks and leptons, the string of an
-axion and the fields on it, the magnetic charges that stay free when a Higgs field takes its value, and any reason for a
-ruler with no gaps; the values of the gauge couplings, the masses and the mixing angles, none of which these results
-fix.
+`SMAnchor.smallest_pieces`, pieces with equal slopes beyond the two examples with five and six pieces, pieces with
+slopes outside `[0, 1]`, and matter other than arrows between them; the seven-branes and elliptic surfaces behind
+`SMAnchor.roundTrip`, for which numbers of copies five or more pieces can close up, and the branes and representations
+behind `SMAnchor.orbifold_families`; any motion of a grid, its rule and its energy, which the statements on the cell
+(`SMAnchor.hill_top_iff` and those around it) do not touch, and that the cell is the covolume of the lattice that the
+steps generate; grids with more than four steps, the corners of the prism of `SMAnchor.hill_fourth_step_free` other than
+the one written in coordinates, the root lattice `A₄` beyond its table of overlaps, and whether the cell at a corner is
+lowest among grids in which the first three steps change as well; that the four mirrors of
+`SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that keep the direction of time, the finite
+groups of those symmetries, the determinant `5 + 6f` of the rulers of `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic
+picture of the cell of `SMAnchor.spacetime_cell`, and any physical meaning of a grid of charges that has the geometry of
+a grid of spacetime points; rulers on the grids of the splits that treat the places of a block differently, the
+determinants of the tables of the rulers, splits into three or more blocks, and the dual group of a group; in the
+statements on the widest spacing, directions of time that are not whole-number lists up to a factor, the positivity of
+the squared lengths, the mirrors that change the sign of one entry, and that the grid with the squared lengths of the
+corner is Bavard's lattice `Λ₄`; the running of the force strengths, its slopes and its next order; the Higgs mechanism
+behind the statements on the tick, the groups of forces at the corners, and that the mirror pattern has no further
+corners; the existence of an axion, the published rule for its couplings, their change with the phases of the quarks and
+leptons, the string of an axion and the fields on it, the magnetic charges that stay free when a Higgs field takes its
+value, and any reason for a ruler with no gaps; the values of the gauge couplings, the masses and the mixing angles,
+none of which these results fix.

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3141 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3157 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1853 |
+| `lib/core` | 320 | 1869 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1945,6 +1945,22 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.pieces_charge`: On the four pieces of one family the slope is, up to a shift and a factor, the only charge that balances ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.pieces_charge_balanced`: The slope balances in full on one family ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.upward_arrows_never_balance`: Arrows of one hand that all run upwards never balance ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balanced_pieces`: The smallest pieces with an arrow that balance in full hold copies of one family or its mirror image; colour need not be put in ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.markov_factor_le`: Markov's equation `x² + y² + z² = u x y z` has solutions in positive whole numbers only for `u ≤ 3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fewest_pieces_close`: To close up exactly, pieces with an arrow must be at least four, and with four all arrows come in threes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closed_pieces_threefold`: The smallest pieces with an arrow that balance in full and close up exactly carry three copies of one family or its mirror image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_closes_with_three`: Three copies of one family do close up exactly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.neutrino_family_closes_with_two`: With a right-handed neutrino two copies close up, in the weaker sense asked of branes on a surface ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.copies_from_closing`: Up to one single shear, one family closes up only with three copies, and a family with a right-handed neutrino only with two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.six_pieces_one_copy`: Six pieces can close up exactly with a single copy of one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_count`: With an arrow, and arrows counted by pairs of whole numbers, the charges that the balances allow fill two dimensions less than there are pieces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_is_slope`: With four pieces that balance in full, an arrow and two different slopes, the only light is the slope ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_light_threefold`: If pieces close up exactly and leave exactly one kind of light, every kind of matter comes in threes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_directions`: The four pieces of one family meet every direction exactly once modulo three, and modulo no other number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_shears_close`: Sheared along their own directions, the four pieces of one family close up exactly at the strengths zero and three and at no other ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_le_copies`: Pieces with coprime rank and degree that are all different modulo `u` hold balanced matter only for `u ≥ 3` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.like_arrows_le`: At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane as there are complex directions ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.orbifold_families`: At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur only for the group of order three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.family_anomalies`: The anomalies of a family symmetry ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.family_anomaly_free_iff`: Discrete family symmetries ([note](../formalisations/sm-anchor.md))

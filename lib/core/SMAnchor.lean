@@ -233,6 +233,46 @@ singles the group out, and the facts that limit the answer.
   every prime, but the list is the same for each, so no prime does any work here. Arrows of one hand that all lead to a
   larger slope, as the maps between such pieces do, never balance: that an arrow may have either hand is put in. The
   number of copies stays free, and the rule was found with the family in view.
+* **Pieces that balance in full** (`balanced_pieces`): let the arrows in and out cancel at every piece both in number
+  and in slope, each arrow counted with the rank, and with the degree, of the piece at its other end. Then colour need
+  not be asked for. The smallest pieces with an arrow between them carry copies of one family without a right-handed
+  neutrino, or of its mirror image, each with one pair of Higgs-like doublets, of hypercharge `1/2` and `−1/2`. The
+  number of copies stays free.
+* **The fewest pieces that close up** (`markov_factor_le`, `fewest_pieces_close`, `closed_pieces_threefold`,
+  `family_closes_with_three`, `neutrino_family_closes_with_two`, `copies_from_closing`, `six_pieces_one_copy`): give
+  every piece a pair `(p, q)` of whole numbers, let `p q′ − q p′` count the arrows from `(p, q)` to `(p′, q′)`, and let
+  every pair shear the plane along its own direction. If the shears of all the pieces, one after the other, bring every
+  point back to its place, the pieces *close up exactly*. As soon as there is an arrow, that takes at least four pieces,
+  and with four every number of arrows is a multiple of three. For three pieces that step to the three is in print
+  (Feng, Hanany, He and Iqbal 2002). So the smallest pieces with an arrow that balance in full and close up exactly
+  carry three copies of one family or of its mirror image, and neither the four nor the three is put in. This does not
+  derive the three families of our world. Closing up is an old condition for elliptic surfaces and for seven-branes in
+  string theory. To ask it of all the pieces that carry matter is a choice, made here after the three had been seen, and
+  nothing says that nature meets it. The answer depends on its wording and on the pieces: two copies of a family with a
+  right-handed neutrino close up in the weaker sense asked of branes on a surface, where one shear may be left over, and
+  with six pieces a single copy can close up exactly. No strength and no mass follows, and each copy brings a pair of
+  Higgs-like doublets of its own, while one Higgs boson has been seen.
+* **One kind of light** (`lightCharges`, `light_count`, `light_is_slope`, `one_light_threefold`): a force of the kind of
+  light gives every piece a number, and every arrow the difference of the numbers at its ends. Let the arrows be counted
+  as above, let there be one, and let them balance in number at every piece. Then the forces that these balances allow
+  fill two dimensions less than there are pieces, and one of the dimensions acts on nothing. So four pieces leave
+  exactly one kind of light, and five leave two. If the four balance in full and have two different slopes, it is the
+  slope, which for one family is the hypercharge. This gives the three without counting pieces: if pieces close up
+  exactly and leave one kind of light, every number of arrows is a multiple of three. This wording, too, was found after
+  the answer was known, and nothing says that nature meets it.
+* **The pieces of one family as directions modulo three** (`SameDirection`, `family_directions`, `family_shears_close`,
+  `three_le_copies`): modulo `u` and up to sign the four pieces of one family are pairwise different and meet every
+  direction with coprime whole-number entries exactly for `u = 3`; these are the four cusps of the modular curve `X(3)`.
+  Sheared along their own directions with one strength `u`, in the order of their slopes, they close up exactly for
+  `u = 3` and otherwise only for `u = 0`, which is no shear at all. Pieces with coprime entries that are pairwise
+  different modulo `u` can hold matter that balances in full only for `u ≥ 3`. To take the number of copies for `u` is a
+  choice made after the answer was known.
+* **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
+  on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
+  arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
+  hidden directions. Among cyclic groups three occur only for the one of order three that turns all directions alike
+  (Aldazabal, Ibáñez, Quevedo and Uranga 2000). The three is the number of hidden directions, which is put in, and so
+  are the forces.
 * **Families** (`yukawa_charges`, `family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry
   acting alike on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times
   a fixed polynomial in the charge of the Higgs field, where `a` and `b` are the charges of `Q` and `L`, so the
@@ -6372,6 +6412,951 @@ theorem upward_arrows_never_balance {ι : Type*} [Fintype ι] {n d : ι → ℤ}
   · intro h
     refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
     rw [h i j, zero_mul]
+
+/-! ### Pieces that balance in full, and the fewest pieces that close up -/
+
+/-- A sum over four pieces that are all there are. -/
+private theorem sum_four {ι : Type*} [Fintype ι] {i a b c : ι} (hia : i ≠ a) (hib : i ≠ b) (hic : i ≠ c)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hall : ∀ j, j = i ∨ j = a ∨ j = b ∨ j = c) (f : ι → ℤ) :
+    ∑ j, f j = f i + (f a + (f b + f c)) := by
+  classical
+  have k1 : i ∉ ({a, b, c} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hia, hib, hic⟩
+  have k2 : a ∉ ({b, c} : Finset ι) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hab, hac⟩
+  have huniv : (Finset.univ : Finset ι) = {i, a, b, c} := by
+    ext j
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+    exact hall j
+  rw [huniv, Finset.sum_insert k1, Finset.sum_insert k2, Finset.sum_pair hbc]
+
+/-- Of four pieces with pairwise different slopes `d / n` in `[0, 1]` one has rank `n` at least three. -/
+private theorem exists_rank_three {ι : Type*} {n d : ι → ℤ} (hn : ∀ j, 1 ≤ n j) (h0 : ∀ j, 0 ≤ d j)
+    (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j) {a b c e : ι} (hab : a ≠ b) (hac : a ≠ c)
+    (hae : a ≠ e) (hbc : b ≠ c) (hbe : b ≠ e) (hce : c ≠ e) : 3 ≤ n a ∨ 3 ≤ n b ∨ 3 ≤ n c ∨ 3 ≤ n e := by
+  by_contra hno
+  have key : ∀ j, n j < 3 → ∃ s, 0 ≤ s ∧ s ≤ 2 ∧ 2 * d j = s * n j := by
+    intro j hj
+    have g0 := h0 j
+    have g1 := h1 j
+    have gn := hn j
+    rcases (show n j = 1 ∨ n j = 2 by omega) with e1 | e2
+    · exact ⟨2 * d j, by omega, by omega, by linear_combination (-2 * d j) * e1⟩
+    · exact ⟨d j, g0, by omega, by linear_combination (-d j) * e2⟩
+  have diff : ∀ j k s t, j ≠ k → 2 * d j = s * n j → 2 * d k = t * n k → s ≠ t := by
+    intro j k s t hjk hs ht hst
+    rw [hst] at hs
+    have h2 : 2 * (d j * n k) = 2 * (d k * n j) := by linear_combination n k * hs - n j * ht
+    exact hne j k hjk (mul_left_cancel₀ two_ne_zero h2)
+  obtain ⟨sa, a0, a2, ha⟩ := key a (by omega)
+  obtain ⟨sb, b0, b2, hb⟩ := key b (by omega)
+  obtain ⟨sc, c0, c2, hc⟩ := key c (by omega)
+  obtain ⟨se, e0, e2, he⟩ := key e (by omega)
+  have q1 := diff a b _ _ hab ha hb
+  have q2 := diff a c _ _ hac ha hc
+  have q3 := diff a e _ _ hae ha he
+  have q4 := diff b c _ _ hbc hb hc
+  have q5 := diff b e _ _ hbe hb he
+  have q6 := diff c e _ _ hce hc he
+  omega
+
+/-- **The smallest pieces with an arrow that balance in full hold copies of one family or its mirror image; colour need
+not be put in.** Take the pieces and arrows of `smallest_pieces`, and ask at every piece `k`, whatever its rank, that
+the arrows in and out balance both in number, `∑ m k j * n j = 0`, and in slope, `∑ m k j * d j = 0`. As soon as there
+is one arrow, the ranks add up to at least seven. If they add up to seven, the pieces have rank and degree `(3, 1)` or
+`(3, 2)`, `(1, 0)`, `(1, 1)` and `(2, 1)`, and one whole number `u = m i c`, not zero, fixes the whole table of arrows:
+`|u|` copies of one Standard Model family without a right-handed neutrino, or of its mirror image, each with one pair of
+Higgs-like doublets. (The arrows `a → c` and `c → b` have opposite signs and the sizes `|u|` and `2 |u|`, in one order
+or the other: `|u|` lepton doublets and `|u|` pairs.) The number of copies stays free. The first balance is rule (c) of
+Verlinde and Wijnholt (arXiv hep-th/0508089, p. 4), printed with the ranks as weights by Buican, Malyshev, Morrison,
+Verlinde and Wijnholt (arXiv hep-th/0610007, eq. (5)). The table for `u = 3` is printed, with three families put in, by
+Anastasopoulos, Dijkstra, Kiritsis and Schellekens (arXiv hep-th/0605226, p. 17). -/
+theorem balanced_pieces {ι : Type*} [Fintype ι] {n d : ι → ℤ} {m : ι → ι → ℤ} (hn : ∀ j, 1 ≤ n j)
+    (h0 : ∀ j, 0 ≤ d j) (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j)
+    (hm : ∀ j k, m j k = -m k j) (hb : ∀ k, ∑ j, m k j * n j = 0) (hd : ∀ k, ∑ j, m k j * d j = 0)
+    {j k : ι} (hjk : m j k ≠ 0) :
+    7 ≤ ∑ j, n j ∧ (∑ j, n j = 7 → ∃ i a b c, (n i = 3 ∧ (d i = 1 ∨ d i = 2)) ∧ (n a = 1 ∧ d a = 0) ∧
+      (n b = 1 ∧ d b = 1) ∧ (n c = 2 ∧ d c = 1) ∧ (∀ j, j = i ∨ j = a ∨ j = b ∨ j = c) ∧ m i c ≠ 0 ∧
+      m a i = m i c ∧ m i b = -m i c ∧ m a b = (3 - 2 * d i) * m i c ∧ m a c = (d i - 3) * m i c ∧
+      m c b = d i * m i c) := by
+  have hdiag : ∀ j, m j j = 0 := fun j => by
+    have := hm j j
+    omega
+  obtain ⟨y, z, hky, hkz, hyz, hy, hz⟩ := three_neighbours (m := m j) hn hne (hb j) (hd j) hjk
+  have hjk' : j ≠ k := fun h => hjk (by rw [← h]; exact hdiag j)
+  have hjy : j ≠ y := fun h => hy (by rw [← h]; exact hdiag j)
+  have hjz : j ≠ z := fun h => hz (by rw [← h]; exact hdiag j)
+  obtain ⟨i, x, h3, hix⟩ : ∃ i x, 3 ≤ n i ∧ m i x ≠ 0 := by
+    rcases exists_rank_three hn h0 h1 hne hjk' hjy hjz hky hkz hyz with h | h | h | h
+    · exact ⟨j, k, h, hjk⟩
+    · exact ⟨k, j, h, by rw [hm k j]; exact neg_ne_zero.2 hjk⟩
+    · exact ⟨y, j, h, by rw [hm y j]; exact neg_ne_zero.2 hy⟩
+    · exact ⟨z, j, h, by rw [hm z j]; exact neg_ne_zero.2 hz⟩
+  have hbal : ∀ k, n k * ∑ j, m k j * d j = d k * ∑ j, m k j * n j := fun k => by
+    rw [hb k, hd k, mul_zero, mul_zero]
+  have hg : ∑ k, ∑ j, m k j * (n k * d j - d k * n j) = 0 := by
+    refine Finset.sum_eq_zero fun k _ => ?_
+    have e : ∑ j, m k j * (n k * d j - d k * n j) = n k * ∑ j, m k j * d j - d k * ∑ j, m k j * n j := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    rw [e, hb k, hd k, mul_zero, mul_zero, sub_zero]
+  obtain ⟨h7, hseven⟩ := smallest_pieces hn h0 h1 hne hm (fun k _ => hb k) (fun k _ => hbal k) hg h3 hix
+  refine ⟨h7, fun h => ?_⟩
+  obtain ⟨ni, hdi, a, b, c, ⟨na, da⟩, ⟨nb, db⟩, ⟨nc, dc⟩, hall, e1, e2, e3, e4⟩ := hseven h
+  have hia : i ≠ a := fun h => by
+    rw [h] at ni
+    omega
+  have hib : i ≠ b := fun h => by
+    rw [h] at ni
+    omega
+  have hic : i ≠ c := fun h => by
+    rw [h] at ni
+    omega
+  have hab : a ≠ b := fun h => by
+    rw [h] at da
+    omega
+  have hac : a ≠ c := fun h => by
+    rw [h] at na
+    omega
+  have hbc : b ≠ c := fun h => by
+    rw [h] at nb
+    omega
+  have ha := hb a
+  rw [sum_four hia hib hic hab hac hbc hall, ni, na, nb, nc, hdiag a] at ha
+  have e5 : m a c = (d i - 3) * m i c := by
+    rcases hdi with e | e <;> rw [e] at e3 ⊢ <;> omega
+  have e6 : m c b = d i * m i c := by linear_combination e4 - e5
+  refine ⟨i, a, b, c, ⟨ni, hdi⟩, ⟨na, da⟩, ⟨nb, db⟩, ⟨nc, dc⟩, hall, fun hz0 => ?_, e1, e2, e3, e5, e6⟩
+  have s1 := hm i a
+  rcases hall x with hx | hx | hx | hx <;> rw [hx] at hix
+  · exact hix (hdiag i)
+  · exact hix (by omega)
+  · exact hix (by omega)
+  · exact hix hz0
+
+/-- The shear of strength `u` along the direction `v = (p, q)`: the map `x ↦ x + u * ⟨v, x⟩ * v` of the plane, where
+`⟨v, x⟩ = p * x₁ - q * x₀`. For coprime `p` and `q` and `u > 0` it is, up to a convention for the sign, the change
+(monodromy) seen in string theory on going once round a stack of `u` seven-branes of charge `(p, q)`. -/
+def planeShear (u p q : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![1 - u * p * q, u * p ^ 2; -(u * q ^ 2), 1 + u * p * q]
+
+/-- What is left after going once round all the pieces of a list: the product, in the order of the list (so that the
+last piece acts first), of the shears of strength one along their charges `(p i, q i)`. The pieces *close up exactly*
+when nothing is left, so when the product is `1`. -/
+def roundTrip {ι : Type*} (p q : ι → ℤ) : List ι → Matrix (Fin 2) (Fin 2) ℤ
+  | [] => 1
+  | i :: l => planeShear 1 (p i) (q i) * roundTrip p q l
+
+/-- Two 2×2 tables with equal entries are equal. -/
+private theorem table_ext {a b c d a' b' c' d' : ℤ} (h1 : a = a') (h2 : b = b') (h3 : c = c') (h4 : d = d') :
+    (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℤ) = !![a', b'; c', d'] := by
+  rw [h1, h2, h3, h4]
+
+/-- Equal 2×2 tables have equal entries. -/
+private theorem table_entries {a b c d a' b' c' d' : ℤ}
+    (h : (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℤ) = !![a', b'; c', d']) : a = a' ∧ b = b' ∧ c = c' ∧ d = d' :=
+  ⟨congrFun (congrFun h 0) 0, congrFun (congrFun h 0) 1, congrFun (congrFun h 1) 0, congrFun (congrFun h 1) 1⟩
+
+/-- Shears of opposite strength along the same direction undo each other. -/
+private theorem planeShear_mul_neg (u p q : ℤ) : planeShear u p q * planeShear (-u) p q = 1 := by
+  unfold planeShear
+  rw [Matrix.mul_fin_two, Matrix.one_fin_two]
+  exact table_ext (by ring) (by ring) (by ring) (by ring)
+
+private theorem planeShear_zero : planeShear 1 0 0 = 1 := by decide +kernel
+
+/-- Going round can start at any piece. -/
+private theorem closing_rotate {A B C D : Matrix (Fin 2) (Fin 2) ℤ} (h : A * B * C * D = 1) : B * C * D * A = 1 := by
+  have h1 : A * (B * C * D) = 1 := by
+    calc A * (B * C * D) = A * B * C * D := by simp only [Matrix.mul_assoc]
+      _ = 1 := h
+  exact mul_eq_one_comm.1 h1
+
+private theorem closing_nested {A B C D : Matrix (Fin 2) (Fin 2) ℤ} (h : A * (B * (C * (D * 1))) = 1) :
+    A * B * C * D = 1 := by
+  calc A * B * C * D = A * (B * (C * (D * 1))) := by simp only [Matrix.mul_assoc, Matrix.mul_one]
+    _ = 1 := h
+
+/-- What follows for the pairings `x`, `y`, `z` of the first three charges when four shears undo each other:
+`x² + y² + z² + x y z = 0`. -/
+private theorem closing_triple {p₀ q₀ p₁ q₁ p₂ q₂ p₃ q₃ : ℤ}
+    (h : planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃ = 1) :
+    (p₀ * q₁ - q₀ * p₁) ^ 2 + (p₀ * q₂ - q₀ * p₂) ^ 2 + (p₁ * q₂ - q₁ * p₂) ^ 2 +
+      (p₀ * q₁ - q₀ * p₁) * (p₀ * q₂ - q₀ * p₂) * (p₁ * q₂ - q₁ * p₂) = 0 := by
+  have h3 : planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ = planeShear (-1) p₃ q₃ := by
+    calc planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂
+        = planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ *
+            (planeShear 1 p₃ q₃ * planeShear (-1) p₃ q₃) := by
+          rw [planeShear_mul_neg 1 p₃ q₃, Matrix.mul_one]
+      _ = planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃ *
+            planeShear (-1) p₃ q₃ := by simp only [Matrix.mul_assoc]
+      _ = planeShear (-1) p₃ q₃ := by rw [h, Matrix.one_mul]
+  unfold planeShear at h3
+  rw [Matrix.mul_fin_two, Matrix.mul_fin_two] at h3
+  obtain ⟨h1, -, -, h4⟩ := table_entries h3
+  linear_combination (-1 : ℤ) * h1 - h4
+
+/-- Three charges close up exactly only if all their pairings vanish. -/
+private theorem closing_three {p₀ q₀ p₁ q₁ p₂ q₂ : ℤ}
+    (h : planeShear 1 p₀ q₀ * (planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * 1)) = 1) :
+    p₀ * q₁ - q₀ * p₁ = 0 ∧ p₀ * q₂ - q₀ * p₂ = 0 ∧ p₁ * q₂ - q₁ * p₂ = 0 := by
+  have h4 : planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ * planeShear 1 0 0 = 1 := by
+    calc planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂ * planeShear 1 0 0
+        = planeShear 1 p₀ q₀ * (planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * 1)) := by
+          simp only [planeShear_zero, Matrix.mul_assoc]
+      _ = 1 := h
+  have e1 := closing_triple (closing_rotate h4)
+  have e2 := closing_triple (closing_rotate (closing_rotate h4))
+  have e3 := closing_triple (closing_rotate (closing_rotate (closing_rotate h4)))
+  have z1 : (p₁ * q₂ - q₁ * p₂) ^ 2 = 0 := by linear_combination e1
+  have z2 : (p₀ * q₂ - q₀ * p₂) ^ 2 = 0 := by linear_combination e2
+  have z3 : (p₀ * q₁ - q₀ * p₁) ^ 2 = 0 := by linear_combination e3
+  exact ⟨(pow_eq_zero_iff two_ne_zero).1 z3, (pow_eq_zero_iff two_ne_zero).1 z2, (pow_eq_zero_iff two_ne_zero).1 z1⟩
+
+/-- The descent step for `x² + y² + z² = u x y z` with `u ≥ 4`: the largest number `z` can be replaced by the smaller
+positive number `u x y - z`. -/
+private theorem descent_step {u x y z : ℤ} (hu : 4 ≤ u) (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z)
+    (h : x ^ 2 + y ^ 2 + z ^ 2 = u * x * y * z) : 0 < u * x * y - z ∧ u * x * y - z < z := by
+  have hy : 0 < y := lt_of_lt_of_le hx hxy
+  have hz : 0 < z := lt_of_lt_of_le hy hyz
+  have hx2 : 0 < x ^ 2 := pow_pos hx 2
+  have hy2 : 0 < y ^ 2 := pow_pos hy 2
+  constructor
+  · by_contra hno
+    have h1 : 0 ≤ z * (z - u * x * y) := mul_nonneg hz.le (by linarith)
+    have h2 : z * (z - u * x * y) = -(x ^ 2 + y ^ 2) := by linear_combination h
+    rw [h2] at h1
+    linarith
+  · by_contra hno
+    have h1 : 0 ≤ (z - y) * (u * x * y - z - y) := mul_nonneg (by linarith) (by linarith)
+    have h2 : (z - y) * (u * x * y - z - y) = x ^ 2 + 2 * y ^ 2 - u * x * y ^ 2 := by
+      linear_combination (-1 : ℤ) * h
+    have h3 : 0 ≤ (u - 4) * x := mul_nonneg (by linarith) hx.le
+    have h4 : 4 ≤ u * x := by linarith
+    have h5 : 4 * y ^ 2 ≤ u * x * y ^ 2 := mul_le_mul_of_nonneg_right h4 hy2.le
+    have h6 : x ^ 2 ≤ y ^ 2 := pow_le_pow_left₀ hx.le hxy 2
+    rw [h2] at h1
+    linarith
+
+/-- For `u ≥ 4` the equation `x² + y² + z² = u x y z` has no solution in positive whole numbers. -/
+private theorem no_solution_of_four_le {u : ℤ} (hu : 4 ≤ u) (n : ℕ) : ∀ x y z : ℤ, 0 < x → x ≤ y → y ≤ z →
+    x + y + z ≤ n → x ^ 2 + y ^ 2 + z ^ 2 ≠ u * x * y * z := by
+  induction n with
+  | zero =>
+    intro x y z hx hxy hyz hn _
+    push_cast at hn
+    omega
+  | succ n ih =>
+    intro x y z hx hxy hyz hn h
+    obtain ⟨h1, h2⟩ := descent_step hu hx hxy hyz h
+    have e : x ^ 2 + y ^ 2 + (u * x * y - z) ^ 2 = u * x * y * (u * x * y - z) := by linear_combination h
+    obtain ⟨w, hw⟩ : ∃ w, w = u * x * y - z := ⟨_, rfl⟩
+    rw [← hw] at h1 h2 e
+    push_cast at hn
+    rcases le_total w x with h3 | h3
+    · exact ih w x y h1 h3 hxy (by omega) (by linear_combination e)
+    · rcases le_total w y with h4 | h4
+      · exact ih x w y hx h3 h4 (by omega) (by linear_combination e)
+      · exact ih x y w hx hxy h4 (by omega) e
+
+/-- **Markov's equation `x² + y² + z² = u x y z` has solutions in positive whole numbers only for `u ≤ 3`.** By Markov
+(1879) and Hurwitz (1907) only `u = 1` and `u = 3` occur; the upper limit is what is used here. -/
+theorem markov_factor_le {u x y z : ℤ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (h : x ^ 2 + y ^ 2 + z ^ 2 = u * x * y * z) : u ≤ 3 := by
+  by_contra hu
+  have key : ∀ x y z : ℤ, 0 < x → x ≤ y → y ≤ z → x ^ 2 + y ^ 2 + z ^ 2 ≠ u * x * y * z := by
+    intro x y z h1 h2 h3
+    obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ x + y + z by linarith)
+    exact no_solution_of_four_le (by omega) n x y z h1 h2 h3 hn.le
+  rcases le_total x y with h1 | h1
+  · rcases le_total y z with h2 | h2
+    · exact key x y z hx h1 h2 h
+    · rcases le_total x z with h3 | h3
+      · exact key x z y hx h3 h2 (by linear_combination h)
+      · exact key z x y hz h3 h1 (by linear_combination h)
+  · rcases le_total x z with h2 | h2
+    · exact key y x z hy h1 h2 (by linear_combination h)
+    · rcases le_total y z with h3 | h3
+      · exact key y z x hy h3 h2 (by linear_combination h)
+      · exact key z y x hz h3 h1 (by linear_combination h)
+
+/-- Remainders modulo three: `x² + y² + z² + x y z = 0` makes each of the three numbers a multiple of three. -/
+private theorem three_dvd_of_triple {x y z : ℤ} (h : x ^ 2 + y ^ 2 + z ^ 2 + x * y * z = 0) :
+    (3 : ℤ) ∣ x ∧ (3 : ℤ) ∣ y ∧ (3 : ℤ) ∣ z := by
+  have key : ∀ a b c : ZMod 3, a ^ 2 + b ^ 2 + c ^ 2 + a * b * c = 0 → a = 0 ∧ b = 0 ∧ c = 0 := by decide
+  have e := congrArg (Int.cast : ℤ → ZMod 3) h
+  push_cast at e
+  obtain ⟨h1, h2, h3⟩ := key _ _ _ e
+  exact ⟨by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd x 3).1 h1,
+    by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd y 3).1 h2,
+    by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd z 3).1 h3⟩
+
+/-- A common divisor larger than three leaves only the zero solution of `x² + y² + z² + x y z = 0`. -/
+private theorem zero_of_triple {g x y z : ℤ} (hg : 3 < g) (h : x ^ 2 + y ^ 2 + z ^ 2 + x * y * z = 0)
+    (gx : g ∣ x) (gy : g ∣ y) (gz : g ∣ z) : x = 0 ∧ y = 0 ∧ z = 0 := by
+  have hg0 : g ≠ 0 := by omega
+  obtain ⟨a, rfl⟩ := gx
+  obtain ⟨b, rfl⟩ := gy
+  obtain ⟨c, rfl⟩ := gz
+  have e : a ^ 2 + b ^ 2 + c ^ 2 = g * -(a * b * c) := by
+    have e1 : g ^ 2 * (a ^ 2 + b ^ 2 + c ^ 2) = g ^ 2 * (g * -(a * b * c)) := by linear_combination h
+    exact mul_left_cancel₀ (pow_ne_zero 2 hg0) e1
+  rcases lt_or_ge (a * b * c) 0 with hneg | hge
+  · exfalso
+    have a0 : a ≠ 0 := fun h0 => by
+      rw [h0, zero_mul, zero_mul] at hneg
+      exact lt_irrefl _ hneg
+    have b0 : b ≠ 0 := fun h0 => by
+      rw [h0, mul_zero, zero_mul] at hneg
+      exact lt_irrefl _ hneg
+    have c0 : c ≠ 0 := fun h0 => by
+      rw [h0, mul_zero] at hneg
+      exact lt_irrefl _ hneg
+    have habs : |a| * |b| * |c| = -(a * b * c) := by rw [← abs_mul, ← abs_mul, abs_of_neg hneg]
+    have e2 : |a| ^ 2 + |b| ^ 2 + |c| ^ 2 = g * |a| * |b| * |c| := by
+      rw [sq_abs, sq_abs, sq_abs]
+      linear_combination e - g * habs
+    have h3 := markov_factor_le (abs_pos.2 a0) (abs_pos.2 b0) (abs_pos.2 c0) e2
+    omega
+  · have h1 : 0 ≤ g * (a * b * c) := mul_nonneg (by omega) hge
+    have a2 : a ^ 2 = 0 := by linarith [sq_nonneg a, sq_nonneg b, sq_nonneg c]
+    have b2 : b ^ 2 = 0 := by linarith [sq_nonneg a, sq_nonneg b, sq_nonneg c]
+    have c2 : c ^ 2 = 0 := by linarith [sq_nonneg a, sq_nonneg b, sq_nonneg c]
+    exact ⟨by rw [(pow_eq_zero_iff two_ne_zero).1 a2, mul_zero], by rw [(pow_eq_zero_iff two_ne_zero).1 b2, mul_zero],
+      by rw [(pow_eq_zero_iff two_ne_zero).1 c2, mul_zero]⟩
+
+/-- A property of whole numbers that holds for `0` and is kept by a change of sign holds for all the numbers of arrows
+between four pieces as soon as it holds for one number of each of the six pairs. -/
+private theorem antisymm_cases {ι : Type*} {m : ι → ι → ℤ} (hm : ∀ s t, m s t = -m t s) {P : ℤ → Prop} (h0 : P 0)
+    (hneg : ∀ x, P x → P (-x)) {a b c e : ι} (h1 : P (m a b)) (h2 : P (m a c)) (h3 : P (m a e)) (h4 : P (m b c))
+    (h5 : P (m b e)) (h6 : P (m c e)) {s t : ι} (hs : s = a ∨ s = b ∨ s = c ∨ s = e)
+    (ht : t = a ∨ t = b ∨ t = c ∨ t = e) : P (m s t) := by
+  have self : ∀ s, P (m s s) := fun s => by
+    have h := hm s s
+    rw [show m s s = 0 by omega]
+    exact h0
+  have swap : ∀ s t, P (m s t) → P (m t s) := fun s t h => by
+    rw [hm t s]
+    exact hneg _ h
+  rcases hs with rfl | rfl | rfl | rfl <;> rcases ht with rfl | rfl | rfl | rfl
+  · exact self _
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact swap _ _ h1
+  · exact self _
+  · exact h4
+  · exact h5
+  · exact swap _ _ h2
+  · exact swap _ _ h4
+  · exact self _
+  · exact h6
+  · exact swap _ _ h3
+  · exact swap _ _ h5
+  · exact swap _ _ h6
+  · exact self _
+
+/-- **To close up exactly, pieces with an arrow must be at least four, and with four all arrows come in threes.** Give
+every piece of a list a charge `(p i, q i)`, a pair of whole numbers, count the arrows between two pieces by the pairing
+`p j * q k - q j * p k`, and let every charge shear the plane with strength one. If going once round all the pieces
+leaves nothing, and there is an arrow at all, then there are at least four pieces. If there are exactly four, then three
+divides every number of arrows, and no larger number does. So with four pieces every kind of matter comes in threes,
+whatever the forces are. The proof is elementary: closing up turns into `x² + y² + z² + x y z = 0` for the pairings of
+three neighbours, remainders modulo three give the multiple of three, and a larger common divisor would contradict
+`markov_factor_le`. For three kinds of brane on a surface this equation and the step modulo three are in print: Feng,
+Hanany, He and Iqbal (arXiv hep-th/0206152, eq. (4.4) and section 6.2). The geometry behind it is known: an elliptic
+surface over the projective line that has singular fibres, all of them multiplicative, has at least four, and Beauville
+(1982) listed the rational ones with exactly four; see Schütt and Shioda, *Elliptic surfaces* (arXiv 0907.0298, sections
+9.4, 9.5 and 10). A charge that is `g` times a coprime one shears like a stack of `g ^ 2` seven-branes of that one, and
+"nothing is left" is the condition `K = 1` of Fukae, Yamada and Yang (arXiv hep-th/9909122, section 3). That pieces
+close up is an extra demand, chosen here after the three had been seen, and nothing says that nature meets it. With six
+pieces a single copy can close up, see `six_pieces_one_copy`. -/
+theorem fewest_pieces_close {ι : Type*} {p q : ι → ℤ} {l : List ι} (h : roundTrip p q l = 1) {j k : ι} (hj : j ∈ l)
+    (hk : k ∈ l) (hjk : p j * q k - q j * p k ≠ 0) :
+    4 ≤ l.length ∧ (l.length = 4 → (∀ s ∈ l, ∀ t ∈ l, (3 : ℤ) ∣ p s * q t - q s * p t) ∧
+      ∀ g : ℤ, (∀ s ∈ l, ∀ t ∈ l, g ∣ p s * q t - q s * p t) → g ≤ 3) := by
+  have hanti : ∀ s t, p s * q t - q s * p t = -(p t * q s - q t * p s) := fun s t => by ring
+  have self : ∀ s, p s * q s - q s * p s = 0 := fun s => by ring
+  have swap : ∀ s t, p s * q t - q s * p t = 0 → p t * q s - q t * p s = 0 := fun s t h0 => by
+    rw [hanti t s, h0, neg_zero]
+  rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨e, _ | ⟨f, l⟩⟩⟩⟩⟩
+  · exact absurd hj List.not_mem_nil
+  · rw [List.mem_singleton] at hj hk
+    rw [hj, hk] at hjk
+    exact absurd (self a) hjk
+  · simp only [roundTrip] at h
+    have h3 : planeShear 1 (p a) (q a) * (planeShear 1 (p b) (q b) * (planeShear 1 0 0 * 1)) = 1 := by
+      rw [planeShear_zero, Matrix.mul_one]
+      exact h
+    obtain ⟨e1, -, -⟩ := closing_three h3
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hj hk
+    refine absurd ?_ hjk
+    rcases hj with rfl | rfl <;> rcases hk with rfl | rfl
+    · exact self _
+    · exact e1
+    · exact swap _ _ e1
+    · exact self _
+  · simp only [roundTrip] at h
+    obtain ⟨e1, e2, e3⟩ := closing_three h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hj hk
+    refine absurd ?_ hjk
+    rcases hj with rfl | rfl | rfl <;> rcases hk with rfl | rfl | rfl
+    · exact self _
+    · exact e1
+    · exact e2
+    · exact swap _ _ e1
+    · exact self _
+    · exact e3
+    · exact swap _ _ e2
+    · exact swap _ _ e3
+    · exact self _
+  · simp only [roundTrip] at h
+    have h' := closing_nested h
+    have r1 := closing_triple h'
+    have r2 := closing_triple (closing_rotate h')
+    have r3 := closing_triple (closing_rotate (closing_rotate h'))
+    have hlen : [a, b, c, e].length = 4 := rfl
+    have hmem : ∀ s, s ∈ [a, b, c, e] ↔ s = a ∨ s = b ∨ s = c ∨ s = e := fun s => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false]
+    refine ⟨hlen.symm.le, fun _ => ⟨fun s hs t ht => ?_, fun g hg => ?_⟩⟩
+    · obtain ⟨d1, d2, d4⟩ := three_dvd_of_triple r1
+      obtain ⟨-, d5, d6⟩ := three_dvd_of_triple r2
+      obtain ⟨-, -, d3⟩ := three_dvd_of_triple r3
+      have d3' : (3 : ℤ) ∣ p a * q e - q a * p e := by
+        rw [hanti a e]
+        exact dvd_neg.2 d3
+      exact antisymm_cases (m := fun s t => p s * q t - q s * p t) (P := fun x => (3 : ℤ) ∣ x) hanti (dvd_zero _)
+        (fun x hx => dvd_neg.2 hx) (a := a) (b := b) (c := c) (e := e) d1 d2 d3' d4 d5 d6 ((hmem s).1 hs)
+        ((hmem t).1 ht)
+    · by_contra hno
+      have hg3 : 3 < g := by omega
+      have ma : a ∈ [a, b, c, e] := (hmem a).2 (Or.inl rfl)
+      have mb : b ∈ [a, b, c, e] := (hmem b).2 (Or.inr (Or.inl rfl))
+      have mc : c ∈ [a, b, c, e] := (hmem c).2 (Or.inr (Or.inr (Or.inl rfl)))
+      have me : e ∈ [a, b, c, e] := (hmem e).2 (Or.inr (Or.inr (Or.inr rfl)))
+      obtain ⟨z1, z2, z4⟩ := zero_of_triple hg3 r1 (hg a ma b mb) (hg a ma c mc) (hg b mb c mc)
+      obtain ⟨-, z5, z6⟩ := zero_of_triple hg3 r2 (hg b mb c mc) (hg b mb e me) (hg c mc e me)
+      obtain ⟨-, -, z3⟩ := zero_of_triple hg3 r3 (hg c mc e me) (hg c mc a ma) (hg e me a ma)
+      have hneg0 : ∀ x : ℤ, x = 0 → -x = 0 := fun x hx => by rw [hx, neg_zero]
+      exact hjk (antisymm_cases (m := fun s t => p s * q t - q s * p t) (P := fun x => x = 0) hanti rfl hneg0
+        (a := a) (b := b) (c := c) (e := e) z1 z2 (swap e a z3) z4 z5 z6 ((hmem j).1 hj) ((hmem k).1 hk))
+  · have h5 : (a :: b :: c :: e :: f :: l).length = l.length + 5 := rfl
+    exact ⟨by omega, fun h4 => absurd h4 (by omega)⟩
+
+/-- **The smallest pieces with an arrow that balance in full and close up exactly carry three copies of one family or
+its mirror image.** Take the pieces of `balanced_pieces`: a rank `n j`, a degree `d j` with a slope `d j / n j` between
+`0` and `1`, all slopes different, and arrows that balance at every piece in number and in slope. Let the arrows be
+counted by charges, as in `fewest_pieces_close`, and let the pieces, each taken once in some order `l`, close up
+exactly. As soon as there is one arrow the ranks add up to at least seven. If they add up to seven, the pieces carry the
+matter of one Standard Model family without a right-handed neutrino, or of its mirror image, three times over, each copy
+with one pair of Higgs-like doublets. Neither the four pieces nor the three copies are put in. What is put in: that
+matter is made of arrows only, that an arrow may have either hand, that the arrows are counted by charges, the window
+from `0` to `1` for the slopes, different slopes, both balances, closing up with every piece taken once, and the
+smallest total. These demands were put together after the answer was known, they fix no strength and no mass, and three
+pairs of Higgs-like doublets are more than anyone has seen. -/
+theorem closed_pieces_threefold {ι : Type*} [Fintype ι] {n d p q : ι → ℤ} {m : ι → ι → ℤ} (hn : ∀ j, 1 ≤ n j)
+    (h0 : ∀ j, 0 ≤ d j) (h1 : ∀ j, d j ≤ n j) (hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j)
+    (hm : ∀ j k, m j k = p j * q k - q j * p k) (hb : ∀ k, ∑ j, m k j * n j = 0) (hd : ∀ k, ∑ j, m k j * d j = 0)
+    {l : List ι} (hl : l.Nodup) (hall : ∀ j, j ∈ l) (h : roundTrip p q l = 1) {j k : ι} (hjk : m j k ≠ 0) :
+    7 ≤ ∑ j, n j ∧ (∑ j, n j = 7 → ∃ i a b c, (n i = 3 ∧ (d i = 1 ∨ d i = 2)) ∧ (n a = 1 ∧ d a = 0) ∧
+      (n b = 1 ∧ d b = 1) ∧ (n c = 2 ∧ d c = 1) ∧ (∀ j, j = i ∨ j = a ∨ j = b ∨ j = c) ∧ (m i c = 3 ∨ m i c = -3) ∧
+      m a i = m i c ∧ m i b = -m i c ∧ m a b = (3 - 2 * d i) * m i c ∧ m a c = (d i - 3) * m i c ∧
+      m c b = d i * m i c) := by
+  classical
+  have hanti : ∀ j k, m j k = -m k j := fun j k => by
+    rw [hm j k, hm k j]
+    ring
+  have hjk' : p j * q k - q j * p k ≠ 0 := by
+    rw [← hm j k]
+    exact hjk
+  obtain ⟨h7, hseven⟩ := balanced_pieces hn h0 h1 hne hanti hb hd hjk
+  refine ⟨h7, fun hsum => ?_⟩
+  obtain ⟨i, a, b, c, hi, ha, hb', hc, hall4, hic, e1, e2, e3, e4, e5⟩ := hseven hsum
+  have hlen : l.length ≤ 4 := by
+    have hsub : l.toFinset ⊆ ({i, a, b, c} : Finset ι) := fun x _ => by
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      exact hall4 x
+    have h5 := Finset.card_le_card hsub
+    rw [List.toFinset_card_of_nodup hl] at h5
+    exact h5.trans Finset.card_le_four
+  obtain ⟨h4, hfour⟩ := fewest_pieces_close h (hall j) (hall k) hjk'
+  obtain ⟨hdvd, hmax⟩ := hfour (by omega)
+  have h3 : (3 : ℤ) ∣ m i c := by
+    rw [hm i c]
+    exact hdvd i (hall i) c (hall c)
+  have v1 : m i c ∣ m i a := ⟨-1, by linear_combination hanti i a - e1⟩
+  have v2 : m i c ∣ m i b := ⟨-1, by linear_combination e2⟩
+  have v4 : m i c ∣ m a b := ⟨3 - 2 * d i, by linear_combination e3⟩
+  have v5 : m i c ∣ m a c := ⟨d i - 3, by linear_combination e4⟩
+  have v6 : m i c ∣ m b c := ⟨-(d i), by linear_combination hanti b c - e5⟩
+  have hdiv : ∀ s t, m i c ∣ m s t := fun s t =>
+    antisymm_cases (P := fun x => m i c ∣ x) hanti (dvd_zero _) (fun x hx => dvd_neg.2 hx) (a := i) (b := a) (c := b)
+      (e := c) v1 v2 (dvd_refl _) v4 v5 v6 (hall4 s) (hall4 t)
+  have hle : |m i c| ≤ 3 := hmax (|m i c|) fun s _ t _ => by
+    rw [← hm s t, abs_dvd]
+    exact hdiv s t
+  have h5 := abs_le.1 hle
+  refine ⟨i, a, b, c, hi, ha, hb', hc, hall4, ?_, e1, e2, e3, e4, e5⟩
+  omega
+
+/-- **Three copies of one family do close up exactly.** The four pieces have ranks `1, 3, 2, 1` and degrees
+`0, 1, 1, 1`, and the charges `(-2, -3)`, `(1, 0)`, `(0, 3)`, `(-1, -3)`. Every piece balances in number and in slope,
+three arrows run from the piece of rank three to the piece of rank two, and going once round all four leaves nothing.
+The charge `(0, 3)` shears like nine single seven-branes, so in terms of these the pieces are `1 + 1 + 9 + 1 = 12`. In
+other coordinates and up to signs this is number 63 in Table 2 of Fukae, Yamada and Yang (arXiv hep-th/9909122): one
+stack of nine and three single ones. So the demands of `closed_pieces_threefold` can be met. -/
+theorem family_closes_with_three {n d p q : Fin 4 → ℤ} (hn : n = ![1, 3, 2, 1]) (hd : d = ![0, 1, 1, 1])
+    (hp : p = ![-2, 1, 0, -1]) (hq : q = ![-3, 0, 3, -3]) :
+    (∀ k, ∑ j, (p k * q j - q k * p j) * n j = 0) ∧ (∀ k, ∑ j, (p k * q j - q k * p j) * d j = 0) ∧
+      p 1 * q 2 - q 1 * p 2 = 3 ∧ roundTrip p q [0, 1, 2, 3] = 1 := by
+  subst hn hd hp hq
+  decide +kernel
+
+/-- **With a right-handed neutrino two copies close up, in the weaker sense asked of branes on a surface.** Take the
+piece of slope zero of `family_closes_with_three` twice, so that a neutral arrow, a right-handed neutrino, can run
+between the two. The five pieces have ranks `3, 2, 1, 1, 1` and degrees `1, 1, 1, 0, 0`. With the charges `(1, 0)`,
+`(0, 2)`, `(-1, -2)`, `(-1, -2)`, `(-1, 0)` every piece balances in number and in slope and every number of arrows is
+even: two copies of one family, now with its right-handed neutrino, each with one pair of Higgs-like doublets. Going
+once round leaves one single shear, of strength `-4`. Its trace is two, which is what Feng, Hanany, He and Iqbal ask of
+branes on a del Pezzo surface (arXiv hep-th/0206152, p. 15). There every charge stands for one singular fibre, while
+`(0, 2)` shears like four. So the number of copies depends on the list of pieces. -/
+theorem neutrino_family_closes_with_two {n d p q : Fin 5 → ℤ} (hn : n = ![3, 2, 1, 1, 1]) (hd : d = ![1, 1, 1, 0, 0])
+    (hp : p = ![1, 0, -1, -1, -1]) (hq : q = ![0, 2, -2, -2, 0]) :
+    (∀ k, ∑ j, (p k * q j - q k * p j) * n j = 0) ∧ (∀ k, ∑ j, (p k * q j - q k * p j) * d j = 0) ∧
+      (∀ j k, (2 : ℤ) ∣ p j * q k - q j * p k) ∧ p 0 * q 1 - q 0 * p 1 = 2 ∧ p 4 * q 3 - q 4 * p 3 = 2 ∧
+      roundTrip p q [0, 1, 2, 3, 4] = planeShear (-4) 0 1 := by
+  subst hn hd hp hq
+  decide +kernel
+
+/-- **Up to one single shear, one family closes up only with three copies, and a family with a right-handed neutrino
+only with two.** Give the pieces of one family charges such that every number of arrows is `u` times that of a single
+copy: `(1, 0)`, `(0, u)`, `(-1, -u)`, `(-2, -u)` for the pieces of rank and degree `(3, 1)`, `(2, 1)`, `(1, 1)`,
+`(1, 0)`, and `(1, 0)`, `(0, u)`, `(-1, -u)`, `(-1, -u)`, `(-1, 0)` for the five pieces of
+`neutrino_family_closes_with_two`. Multiply their shears in this order, as in `roundTrip`, and ask only for trace two,
+so that one single shear is left, or nothing. This happens for `u = 0`, where there is no matter at all, and otherwise
+only for `u = 3` in the first case and only for `u = 2` in the second. By `light_count` the second case has one more
+kind of light than the first. -/
+theorem copies_from_closing (u : ℤ) :
+    ((planeShear 1 1 0 * planeShear 1 0 u * planeShear 1 (-1) (-u) * planeShear 1 (-2) (-u)).trace = 2 ↔
+        u = 0 ∨ u = 3) ∧
+      ((planeShear 1 1 0 * planeShear 1 0 u * planeShear 1 (-1) (-u) * planeShear 1 (-1) (-u) *
+        planeShear 1 (-1) 0).trace = 2 ↔ u = 0 ∨ u = 2) := by
+  have e1 : (planeShear 1 1 0 * planeShear 1 0 u * planeShear 1 (-1) (-u) * planeShear 1 (-2) (-u)).trace =
+      2 - u ^ 2 * (u - 3) ^ 2 := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+    ring
+  have e2 : (planeShear 1 1 0 * planeShear 1 0 u * planeShear 1 (-1) (-u) * planeShear 1 (-1) (-u) *
+      planeShear 1 (-1) 0).trace = 2 + 4 * u ^ 2 * (u - 2) := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+    ring
+  rw [e1, e2]
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
+  · have h' : u ^ 2 * (u - 3) ^ 2 = 0 := by linear_combination (-1 : ℤ) * h
+    rcases mul_eq_zero.1 h' with h0 | h0
+    · exact Or.inl ((pow_eq_zero_iff two_ne_zero).1 h0)
+    · exact Or.inr (sub_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h0))
+  · rcases h with h | h <;> rw [h] <;> norm_num
+  · have h' : 4 * u ^ 2 * (u - 2) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 h' with h0 | h0
+    · exact Or.inl ((pow_eq_zero_iff two_ne_zero).1 (by linarith))
+    · exact Or.inr (sub_eq_zero.1 h0)
+  · rcases h with h | h <;> rw [h] <;> norm_num
+
+/-- **Six pieces can close up exactly with a single copy of one family.** The ranks are `1, 1, 1, 1, 2, 3`, the degrees
+`0, 0, 1, 0, 1, 1` and the charges `(-2, -1)`, `(2, 0)`, `(-1, -1)`, `(-2, 0)`, `(0, 1)`, `(1, 0)`: the four pieces of
+one family with the arrows of a single copy, and two more of slope zero with opposite charges, whose own arrows come in
+mirror pairs. Every piece balances in number and in slope, one arrow runs from the piece of rank three to the piece of
+rank two, and going once round all six leaves nothing. So "as few pieces as possible" cannot be left out of the demand
+that gives three. -/
+theorem six_pieces_one_copy {n d p q : Fin 6 → ℤ} (hn : n = ![1, 1, 1, 1, 2, 3]) (hd : d = ![0, 0, 1, 0, 1, 1])
+    (hp : p = ![-2, 2, -1, -2, 0, 1]) (hq : q = ![-1, 0, -1, 0, 1, 0]) :
+    (∀ k, ∑ j, (p k * q j - q k * p j) * n j = 0) ∧ (∀ k, ∑ j, (p k * q j - q k * p j) * d j = 0) ∧
+      p 5 * q 4 - q 5 * p 4 = 1 ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1 := by
+  subst hn hd hp hq
+  decide +kernel
+
+/-- The charges that the balances allow. Give every piece `j` a rational charge `x j`, so that an arrow from `j` to `k`
+carries `x k - x j`. For arrows that balance at every piece in number, the balance of these charges at the piece `k`
+reads `∑ m k j * n j * x j = 0`. In string theory each such `x` is a force of the kind of light that quantum effects
+(anomalies) leave alone. -/
+def lightCharges {ι : Type*} [Fintype ι] (m : ι → ι → ℤ) (n : ι → ℤ) : Submodule ℚ (ι → ℚ) where
+  carrier := {x | ∀ k, ∑ j, (m k j : ℚ) * n j * x j = 0}
+  add_mem' {x y} hx hy k := by
+    have e : ∑ j, (m k j : ℚ) * n j * (x j + y j) = 0 := by
+      calc ∑ j, (m k j : ℚ) * n j * (x j + y j)
+          = ∑ j, (m k j : ℚ) * n j * x j + ∑ j, (m k j : ℚ) * n j * y j := by
+            rw [← Finset.sum_add_distrib]
+            exact Finset.sum_congr rfl fun j _ => by ring
+        _ = 0 := by rw [hx k, hy k, add_zero]
+    exact e
+  zero_mem' _ := Finset.sum_eq_zero fun _ _ => mul_zero _
+  smul_mem' c x hx k := by
+    have e : ∑ j, (m k j : ℚ) * n j * (c * x j) = 0 := by
+      calc ∑ j, (m k j : ℚ) * n j * (c * x j)
+          = c * ∑ j, (m k j : ℚ) * n j * x j := by
+            rw [Finset.mul_sum]
+            exact Finset.sum_congr rfl fun j _ => by ring
+        _ = 0 := by rw [hx k, mul_zero]
+    exact e
+
+theorem mem_lightCharges {ι : Type*} [Fintype ι] {m : ι → ι → ℤ} {n : ι → ℤ} {x : ι → ℚ} :
+    x ∈ lightCharges m n ↔ ∀ k, ∑ j, (m k j : ℚ) * n j * x j = 0 := Iff.rfl
+
+/-- A weighted sum of the coordinates, as a linear map. -/
+private theorem exists_weighted_sum {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℚ) :
+    ∃ A : (ι → ℚ) →ₗ[ℚ] ℚ, (∀ x : ι → ℚ, A x = ∑ i, x i * w i) ∧
+      ∀ (i : ι) (r : ℚ), A (Pi.single i r) = r * w i :=
+  ⟨Fintype.linearCombination ℚ w,
+    fun x => (Fintype.linearCombination_apply ℚ w x).trans (Finset.sum_congr rfl fun _ _ => smul_eq_mul _ _),
+    fun i r => (Fintype.linearCombination_apply_single ℚ w i r).trans (smul_eq_mul _ _)⟩
+
+/-- **With an arrow, and arrows counted by pairs of whole numbers, the charges that the balances allow fill two
+dimensions less than there are pieces.** Let the ranks `n j` be different from zero, let the arrows be counted by
+charges `(p j, q j)`, as in `fewest_pieces_close`, and let there be at least one arrow. If every piece balances in
+number, the same charge at every piece is one of the allowed directions, and it acts on no arrow. The dimensions that
+remain without it are the *kinds of light*: as many as there are pieces, less three, so exactly one for four pieces and
+two for five. At a del Pezzo point this is the count of Buican, Malyshev, Morrison, Verlinde and Wijnholt (arXiv
+hep-th/0610007, pp. 14 and 23): two forces of this kind fail the balances, and one acts on nothing. -/
+theorem light_count {ι : Type*} [Fintype ι] {n p q : ι → ℤ} {m : ι → ι → ℤ} (hn : ∀ j, n j ≠ 0)
+    (hm : ∀ j k, m j k = p j * q k - q j * p k) {j k : ι} (hjk : m j k ≠ 0) :
+    Module.finrank ℚ (lightCharges m n) + 2 = Fintype.card ι := by
+  classical
+  obtain ⟨A, hA, sA⟩ : ∃ A : (ι → ℚ) →ₗ[ℚ] ℚ, (∀ x : ι → ℚ, A x = ∑ i, x i * ((n i : ℚ) * p i)) ∧
+      ∀ (i : ι) (r : ℚ), A (Pi.single i r) = r * ((n i : ℚ) * p i) := exists_weighted_sum fun i => (n i : ℚ) * p i
+  obtain ⟨B, hB, sB⟩ : ∃ B : (ι → ℚ) →ₗ[ℚ] ℚ, (∀ x : ι → ℚ, B x = ∑ i, x i * ((n i : ℚ) * q i)) ∧
+      ∀ (i : ι) (r : ℚ), B (Pi.single i r) = r * ((n i : ℚ) * q i) := exists_weighted_sum fun i => (n i : ℚ) * q i
+  obtain ⟨F, hF⟩ : ∃ F : (ι → ℚ) →ₗ[ℚ] ℚ × ℚ, ∀ x, F x = (A x, B x) := ⟨A.prod B, fun _ => rfl⟩
+  have hD : (p j : ℚ) * q k - q j * p k ≠ 0 := by
+    have h := hjk
+    rw [hm j k] at h
+    exact_mod_cast h
+  have key : ∀ (x : ι → ℚ) (i : ι), ∑ t, (m i t : ℚ) * n t * x t = p i * B x - q i * A x := fun x i => by
+    rw [hA, hB, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rw [hm i t]
+    push_cast
+    ring
+  have hker : LinearMap.ker F = lightCharges m n := by
+    refine Submodule.ext fun x => ?_
+    rw [LinearMap.mem_ker, hF, Prod.mk_eq_zero, mem_lightCharges]
+    constructor
+    · rintro ⟨h1, h2⟩ i
+      rw [key, h1, h2, mul_zero, mul_zero, sub_zero]
+    · intro h
+      have h1 := key x j
+      have h2 := key x k
+      rw [h j] at h1
+      rw [h k] at h2
+      have h3 : ((p j : ℚ) * q k - q j * p k) * A x = 0 := by
+        linear_combination (p j : ℚ) * h2 - (p k : ℚ) * h1
+      have h4 : ((p j : ℚ) * q k - q j * p k) * B x = 0 := by
+        linear_combination (q j : ℚ) * h2 - (q k : ℚ) * h1
+      exact ⟨(mul_eq_zero.1 h3).resolve_left hD, (mul_eq_zero.1 h4).resolve_left hD⟩
+  have hsurj : Function.Surjective F := by
+    rintro ⟨a, b⟩
+    obtain ⟨δ, e1⟩ : ∃ δ : ℚ, δ * ((p j : ℚ) * q k - q j * p k) = 1 := ⟨_, inv_mul_cancel₀ hD⟩
+    obtain ⟨ν, e2⟩ : ∃ ν : ℚ, ν * n j = 1 := ⟨_, inv_mul_cancel₀ (Int.cast_ne_zero.2 (hn j))⟩
+    obtain ⟨μ, e3⟩ : ∃ μ : ℚ, μ * n k = 1 := ⟨_, inv_mul_cancel₀ (Int.cast_ne_zero.2 (hn k))⟩
+    obtain ⟨v, hv⟩ : ∃ v : ι → ℚ, v = (Pi.single j ((a * q k - b * p k) * δ * ν) : ι → ℚ) +
+        (Pi.single k ((b * p j - a * q j) * δ * μ) : ι → ℚ) := ⟨_, rfl⟩
+    have hAv : A v = a := by
+      rw [hv, map_add, sA, sA]
+      linear_combination ((a * q k - b * p k) * δ * p j) * e2 + ((b * p j - a * q j) * δ * p k) * e3 + a * e1
+    have hBv : B v = b := by
+      rw [hv, map_add, sB, sB]
+      linear_combination ((a * q k - b * p k) * δ * q j) * e2 + ((b * p j - a * q j) * δ * q k) * e3 + b * e1
+    exact ⟨v, by rw [hF, hAv, hBv]⟩
+  have h1 := LinearMap.finrank_range_add_finrank_ker F
+  rw [LinearMap.range_eq_top.2 hsurj, finrank_top, hker, Module.finrank_prod, Module.finrank_self,
+    Module.finrank_fintype_fun_eq_card] at h1
+  have h2 : 1 + 1 + Module.finrank ℚ (lightCharges m n) = Fintype.card ι := h1
+  omega
+
+/-- **With four pieces that balance in full, an arrow and two different slopes, the only light is the slope.** Let four
+pieces balance in full, in number and in slope, with the arrows counted by charges, let two of the slopes `d / n`
+differ, and let there be an arrow. Then the charges that the balances allow are exactly the numbers
+`α + β * (d i / n i)`: the slope, which is the hypercharge of `balanced_pieces`, and one direction, the constant `α`,
+that acts on nothing. That hypercharge should be the only light force of its kind is a known demand in string theory
+(Buican, Malyshev, Morrison, Verlinde and Wijnholt, arXiv hep-th/0610007). With four pieces the balances leave no second
+one. Whether this one stays light is not shown here; in that theory it depends on the rest of the hidden space (p. 7).
+-/
+theorem light_is_slope {ι : Type*} [Fintype ι] {n d p q : ι → ℤ} {m : ι → ι → ℤ} (h4 : Fintype.card ι = 4)
+    (hn : ∀ j, n j ≠ 0) (hm : ∀ j k, m j k = p j * q k - q j * p k) (hb : ∀ k, ∑ j, m k j * n j = 0)
+    (hd : ∀ k, ∑ j, m k j * d j = 0) {j k : ι} (hjk : m j k ≠ 0) {s t : ι} (hst : d s * n t ≠ d t * n s)
+    (x : ι → ℚ) : x ∈ lightCharges m n ↔ ∃ α β : ℚ, ∀ i, x i = α + β * ((d i : ℚ) / n i) := by
+  obtain ⟨E, hE⟩ : ∃ E : ℚ × ℚ →ₗ[ℚ] (ι → ℚ), ∀ y i, E y i = y.1 + y.2 * ((d i : ℚ) / n i) :=
+    ⟨{ toFun := fun y i => y.1 + y.2 * ((d i : ℚ) / n i)
+       map_add' := fun y z => funext fun i => by
+         show y.1 + z.1 + (y.2 + z.2) * ((d i : ℚ) / n i) =
+           y.1 + y.2 * ((d i : ℚ) / n i) + (z.1 + z.2 * ((d i : ℚ) / n i))
+         ring
+       map_smul' := fun c y => funext fun i => by
+         show c * y.1 + c * y.2 * ((d i : ℚ) / n i) = c * (y.1 + y.2 * ((d i : ℚ) / n i))
+         ring }, fun _ _ => rfl⟩
+  have hinj : Function.Injective E := by
+    intro y z hyz
+    have hs := congrFun hyz s
+    have ht := congrFun hyz t
+    rw [hE, hE] at hs ht
+    have hslope : (d s : ℚ) / n s - (d t : ℚ) / n t ≠ 0 := by
+      intro h
+      rw [sub_eq_zero, div_eq_div_iff (Int.cast_ne_zero.2 (hn s)) (Int.cast_ne_zero.2 (hn t))] at h
+      exact hst (by exact_mod_cast h)
+    have h2 : y.2 = z.2 := by
+      have h3 : (y.2 - z.2) * ((d s : ℚ) / n s - (d t : ℚ) / n t) = 0 := by linear_combination hs - ht
+      exact sub_eq_zero.1 ((mul_eq_zero.1 h3).resolve_right hslope)
+    have h1 : y.1 = z.1 := by linear_combination hs - ((d s : ℚ) / n s) * h2
+    exact Prod.ext h1 h2
+  have hle : LinearMap.range E ≤ lightCharges m n := by
+    rintro _ ⟨y, rfl⟩
+    rw [mem_lightCharges]
+    intro k
+    have h1 := congrArg (Int.cast : ℤ → ℚ) (hb k)
+    have h2 := congrArg (Int.cast : ℤ → ℚ) (hd k)
+    push_cast at h1 h2
+    calc ∑ j, (m k j : ℚ) * n j * E y j
+        = y.1 * ∑ j, (m k j : ℚ) * n j + y.2 * ∑ j, (m k j : ℚ) * d j := by
+          rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [hE]
+          have h3 : (d j : ℚ) / n j * n j = d j := div_mul_cancel₀ _ (Int.cast_ne_zero.2 (hn j))
+          linear_combination ((m k j : ℚ) * y.2) * h3
+      _ = 0 := by rw [h1, h2, mul_zero, mul_zero, add_zero]
+  have hrank : Module.finrank ℚ (LinearMap.range E) = Module.finrank ℚ (lightCharges m n) := by
+    have h1 := LinearMap.finrank_range_of_inj hinj
+    rw [Module.finrank_prod, Module.finrank_self] at h1
+    have h2 : Module.finrank ℚ (LinearMap.range E) = 1 + 1 := h1
+    have h3 := light_count hn hm hjk
+    omega
+  rw [← Submodule.eq_of_le_of_finrank_eq hle hrank, LinearMap.mem_range]
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact ⟨y.1, y.2, fun i => hE y i⟩
+  · rintro ⟨α, β, h⟩
+    exact ⟨(α, β), funext fun i => (hE (α, β) i).trans (h i).symm⟩
+
+/-- **If pieces close up exactly and leave exactly one kind of light, every kind of matter comes in threes.** Take
+pieces with charges, each once in some order `l`, that close up exactly, and let there be an arrow. Then the allowed
+charges of `lightCharges` fill at least two dimensions. If they fill exactly two, three divides every number of arrows,
+and no larger number does. For pieces that balance in number one of the two dimensions acts on nothing, see
+`light_count`, so exactly two means exactly one kind of light. This gives the three without counting pieces. It was
+found after the answer was known, closing up stays an extra demand, and in string theory there can be further forces of
+this kind that are heavy. -/
+theorem one_light_threefold {ι : Type*} [Fintype ι] {n p q : ι → ℤ} {m : ι → ι → ℤ} (hn : ∀ j, n j ≠ 0)
+    (hm : ∀ j k, m j k = p j * q k - q j * p k) {l : List ι} (hl : l.Nodup) (hall : ∀ j, j ∈ l)
+    (h : roundTrip p q l = 1) {j k : ι} (hjk : m j k ≠ 0) :
+    2 ≤ Module.finrank ℚ (lightCharges m n) ∧ (Module.finrank ℚ (lightCharges m n) = 2 →
+      (∀ s t, (3 : ℤ) ∣ m s t) ∧ ∀ g : ℤ, (∀ s t, g ∣ m s t) → g ≤ 3) := by
+  classical
+  have hcard : l.length = Fintype.card ι := by
+    have huniv : l.toFinset = Finset.univ := Finset.eq_univ_of_forall fun x => List.mem_toFinset.2 (hall x)
+    rw [← List.toFinset_card_of_nodup hl, huniv, Finset.card_univ]
+  have hcount := light_count hn hm hjk
+  have hjk' : p j * q k - q j * p k ≠ 0 := by
+    rw [← hm j k]
+    exact hjk
+  obtain ⟨h4, hfour⟩ := fewest_pieces_close h (hall j) (hall k) hjk'
+  refine ⟨by omega, fun h2 => ?_⟩
+  obtain ⟨hdvd, hmax⟩ := hfour (by omega)
+  refine ⟨fun s t => ?_, fun g hg => hmax g fun s _ t _ => ?_⟩
+  · rw [hm s t]
+    exact hdvd s (hall s) t (hall t)
+  · rw [← hm s t]
+    exact hg s t
+
+/-- Two whole-number directions `(x, y)` and `(p, q)` are the same modulo `u`, up to sign. -/
+def SameDirection (u x y p q : ℤ) : Prop := (u ∣ x - p ∧ u ∣ y - q) ∨ (u ∣ x + p ∧ u ∣ y + q)
+
+/-- **The four pieces of one family meet every direction exactly once modulo three, and modulo no other number.** Count
+the whole-number directions `(x, y)`, with `x` and `y` coprime, modulo `u` and up to sign. The four pieces `(1, 0)`,
+`(3, 1)`, `(2, 1)`, `(1, 1)` of `balanced_pieces` meet every direction, and no two of them coincide, for `u = 3` and for
+no other `u > 0`. Modulo one and two the pieces `(3, 1)` and `(1, 1)` coincide, and from four on the direction `(1, 2)`
+is missed. A rule that takes the number of copies for the modulus, and asks for every direction once, gives three copies
+for these pieces. That rule was chosen after the answer was known, and nothing here says that nature follows it. -/
+theorem family_directions {u : ℤ} (hu : 0 < u) :
+    ((∀ x y : ℤ, IsCoprime x y → SameDirection u x y 1 0 ∨ SameDirection u x y 3 1 ∨ SameDirection u x y 2 1 ∨
+        SameDirection u x y 1 1) ∧
+      ¬SameDirection u 1 0 3 1 ∧ ¬SameDirection u 1 0 2 1 ∧ ¬SameDirection u 1 0 1 1 ∧ ¬SameDirection u 3 1 2 1 ∧
+        ¬SameDirection u 3 1 1 1 ∧ ¬SameDirection u 2 1 1 1) ↔ u = 3 := by
+  unfold SameDirection
+  constructor
+  · rintro ⟨hall, -, -, -, -, hne, -⟩
+    have hle : u ≤ 3 := by
+      rcases hall 1 2 isCoprime_one_left with (⟨-, h⟩ | ⟨-, h⟩) | (⟨-, h⟩ | ⟨-, h⟩) | (⟨-, h⟩ | ⟨-, h⟩) |
+        (⟨-, h⟩ | ⟨-, h⟩)
+      all_goals
+        have h' := Int.le_of_dvd (by norm_num) h
+        omega
+    rcases (by omega : u = 1 ∨ u = 2 ∨ u = 3) with h | h | h
+    · rw [h] at hne
+      omega
+    · rw [h] at hne
+      omega
+    · exact h
+  · intro h
+    rw [h]
+    refine ⟨fun x y hxy => ?_, by omega, by omega, by omega, by omega, by omega, by omega⟩
+    have h0 : ¬((3 : ℤ) ∣ x ∧ (3 : ℤ) ∣ y) := fun h => by
+      have h1 := Int.isUnit_iff.1 (hxy.isUnit_of_dvd' h.1 h.2)
+      omega
+    rcases (by omega : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2) with hx | hx | hx <;>
+      rcases (by omega : y % 3 = 0 ∨ y % 3 = 1 ∨ y % 3 = 2) with hy | hy | hy
+    · exact (h0 ⟨by omega, by omega⟩).elim
+    · exact Or.inr (Or.inl (Or.inl ⟨by omega, by omega⟩))
+    · exact Or.inr (Or.inl (Or.inr ⟨by omega, by omega⟩))
+    · exact Or.inl (Or.inl ⟨by omega, by omega⟩)
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, by omega⟩)))
+    · exact Or.inr (Or.inr (Or.inl (Or.inr ⟨by omega, by omega⟩)))
+    · exact Or.inl (Or.inr ⟨by omega, by omega⟩)
+    · exact Or.inr (Or.inr (Or.inl (Or.inl ⟨by omega, by omega⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by omega, by omega⟩)))
+
+/-- **Sheared along their own directions, the four pieces of one family close up exactly at the strengths zero and three
+and at no other.** Shear the plane with one strength `u` along the pieces `(1, 0)`, `(3, 1)`, `(2, 1)` and `(1, 1)`
+themselves, first along `(1, 0)` and last along `(1, 1)` (as a product of tables this is written the other way round).
+Every point comes back to its place exactly for `u = 0` and `u = 3`, and the same holds for `(1, 0)`, `(2, 1)`, `(3, 2)`
+and `(1, 1)`, the pieces of the mirror image. For `u = 3` this is, in other coordinates and up to signs and the starting
+point, number 68 in Table 2 of Fukae, Yamada and Yang (arXiv hep-th/9909122): four stacks of three seven-branes, twelve
+in all. By `family_directions` the four pieces are all the directions that there are modulo three. These are the four
+cusps of the modular curve `X(3)`, each of width three (Closset and Magureanu, arXiv 2107.03509, Table 7 and p. 55).
+That the strength is the number of copies is a choice, made after the answer was known. -/
+theorem family_shears_close (u : ℤ) :
+    (planeShear u 1 1 * planeShear u 2 1 * planeShear u 3 1 * planeShear u 1 0 = 1 ↔ u = 0 ∨ u = 3) ∧
+      (planeShear u 1 1 * planeShear u 3 2 * planeShear u 2 1 * planeShear u 1 0 = 1 ↔ u = 0 ∨ u = 3) := by
+  have hiff : u * (u - 3) = 0 ↔ u = 0 ∨ u = 3 := by rw [mul_eq_zero, sub_eq_zero]
+  unfold planeShear
+  constructor
+  · rw [← hiff, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.one_fin_two]
+    constructor
+    · intro h
+      obtain ⟨h1, -, h3, -⟩ := table_entries h
+      linear_combination h1 - h3
+    · intro h
+      exact table_ext (by linear_combination (-(u - 2)) * h) (by linear_combination (-(u ^ 2 - 5 * u + 5)) * h)
+        (by linear_combination (-(u - 1)) * h) (by linear_combination (-(u ^ 2 - 4 * u + 2)) * h)
+  · rw [← hiff, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.one_fin_two]
+    constructor
+    · intro h
+      obtain ⟨h1, -, h3, -⟩ := table_entries h
+      linear_combination h1 - h3
+    · intro h
+      exact table_ext (by linear_combination (-(u - 3)) * h) (by linear_combination (-(u ^ 2 - 5 * u + 5)) * h)
+        (by linear_combination (-(u - 2)) * h) (by linear_combination (-((u - 3) * (u - 1))) * h)
+
+/-- **Pieces with coprime rank and degree that are all different modulo `u` hold balanced matter only for `u ≥ 3`.** Let
+every piece be a pair of coprime whole numbers `(n j, d j)` with `n j ≥ 1`, and let no two pieces be the same direction
+modulo `u > 0`, up to sign. If every piece balances in number and in slope and there is at least one arrow, then
+`u ≥ 3`. The reason is a count: an arrow needs four different pieces, and modulo one and two there are only one and
+three directions. By `family_directions` the pieces of one family reach the smallest value, three. If `u` is read as the
+number of copies, three is the least number of copies; that reading, too, was chosen after the answer was known. -/
+theorem three_le_copies {ι : Type*} [Fintype ι] {n d : ι → ℤ} {m : ι → ι → ℤ} {u : ℤ} (hu : 0 < u)
+    (hn : ∀ j, 1 ≤ n j) (hco : ∀ j, IsCoprime (n j) (d j))
+    (hdiff : ∀ j k, j ≠ k → ¬SameDirection u (n j) (d j) (n k) (d k)) (hm : ∀ j k, m j k = -m k j)
+    (hb : ∀ k, ∑ j, m k j * n j = 0) (hd : ∀ k, ∑ j, m k j * d j = 0) {j k : ι} (hjk : m j k ≠ 0) : 3 ≤ u := by
+  unfold SameDirection at hdiff
+  have hne : ∀ j k, j ≠ k → d j * n k ≠ d k * n j := by
+    intro j k hjk' h
+    have e1 : n j ∣ n k := (hco j).dvd_of_dvd_mul_left ⟨d k, by linear_combination h⟩
+    have e2 : n k ∣ n j := (hco k).dvd_of_dvd_mul_left ⟨d j, by linear_combination (-1 : ℤ) * h⟩
+    have hj := hn j
+    have hk := hn k
+    have e3 : n j = n k := le_antisymm (Int.le_of_dvd (by omega) e1) (Int.le_of_dvd (by omega) e2)
+    have e4 : d j = d k := by
+      rw [e3] at h
+      exact mul_right_cancel₀ (show n k ≠ 0 by omega) h
+    refine hdiff j k hjk' (Or.inl ⟨?_, ?_⟩)
+    · rw [e3, sub_self]
+      exact dvd_zero u
+    · rw [e4, sub_self]
+      exact dvd_zero u
+  have hdiag : ∀ j, m j j = 0 := fun j => by
+    have := hm j j
+    omega
+  obtain ⟨y, z, hky, hkz, hyz, hy, hz⟩ := three_neighbours (m := m j) hn hne (hb j) (hd j) hjk
+  have hjk' : j ≠ k := fun h => hjk (by rw [← h]; exact hdiag j)
+  have hjy : j ≠ y := fun h => hy (by rw [← h]; exact hdiag j)
+  have hjz : j ≠ z := fun h => hz (by rw [← h]; exact hdiag j)
+  by_contra hlt
+  rcases (by omega : u = 1 ∨ u = 2) with h | h
+  · exact hdiff j k hjk' (Or.inl ⟨by rw [h]; exact one_dvd _, by rw [h]; exact one_dvd _⟩)
+  · have hsame : ∀ s t, s ≠ t → n s % 2 = n t % 2 → d s % 2 = d t % 2 → False := by
+      intro s t hst h1 h2
+      exact hdiff s t hst (Or.inl ⟨by rw [h]; omega, by rw [h]; omega⟩)
+    have hpar : ∀ s, (n s % 2 = 0 ∧ d s % 2 = 1) ∨ (n s % 2 = 1 ∧ d s % 2 = 0) ∨ (n s % 2 = 1 ∧ d s % 2 = 1) := by
+      intro s
+      have h0 : ¬((2 : ℤ) ∣ n s ∧ (2 : ℤ) ∣ d s) := fun h => by
+        have h1 := Int.isUnit_iff.1 ((hco s).isUnit_of_dvd' h.1 h.2)
+        omega
+      omega
+    rcases hpar j with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ <;> rcases hpar k with ⟨b1, b2⟩ | ⟨b1, b2⟩ | ⟨b1, b2⟩ <;>
+      rcases hpar y with ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩ <;> rcases hpar z with ⟨e1, e2⟩ | ⟨e1, e2⟩ | ⟨e1, e2⟩ <;>
+      first
+        | exact hsame j k hjk' (a1.trans b1.symm) (a2.trans b2.symm)
+        | exact hsame j y hjy (a1.trans c1.symm) (a2.trans c2.symm)
+        | exact hsame j z hjz (a1.trans e1.symm) (a2.trans e2.symm)
+        | exact hsame k y hky (b1.trans c1.symm) (b2.trans c2.symm)
+        | exact hsame k z hkz (b1.trans e1.symm) (b2.trans e2.symm)
+        | exact hsame y z hyz (c1.trans e1.symm) (c2.trans e2.symm)
+
+/-! ### A published upper limit on the number of families, from geometry -/
+
+/-- **At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane
+as there are complex directions.** Let branes sit at a point of `ℂᵈ` divided by a finite group, a group which keeps a
+supersymmetry. A kind of brane is an irreducible representation of the group. Between two kinds, of dimensions `x` and
+`y`, there are `m` like arrows, with the same start and end, so at most `m` families, where `m` is the number of times
+the one occurs in the product of the other with `ℂᵈ`. Counting dimensions in both directions gives `m * x ≤ d * y` and
+`m * y ≤ d * x`. So `m ≤ d`: at most three families in three complex directions. The rule for the arrows is taken from
+Aldazabal, Ibáñez, Quevedo and Uranga (arXiv hep-th/0005067, eq. (B.2)) and is not formalised; the three hidden
+directions are put in. -/
+theorem like_arrows_le {d m x y : ℕ} (hx : 0 < x) (h1 : m * x ≤ d * y) (h2 : m * y ≤ d * x) : m ≤ d :=
+  Nat.le_of_mul_le_mul_right (by rw [mul_add, mul_add]; omega : m * (x + y) ≤ d * (x + y)) (by omega)
+
+/-- **At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur
+only for the group of order three.** The group `ZMod N` turns the direction `r` by the angle `2π a r / N`. The turns add
+up to `0`, which keeps a supersymmetry, and generate the group. From the branes of kind `i` to those of kind `i + j`
+runs one left-handed arrow for every direction with `a r = j`, and one right-handed arrow for every direction with
+`a r = -j`. The difference of the two numbers is at most three, and it is three exactly when `N = 3` and `a r = j` for
+all three directions. This is the count in section 3.1 of Aldazabal, Ibáñez, Quevedo and Uranga (arXiv hep-th/0005067,
+p. 13). That there are three complex hidden directions is put in, and so are the forces, by the numbers of the branes.
+-/
+theorem orbifold_families {N : ℕ} (a : Fin 3 → ZMod N) (h0 : ∑ r, a r = 0)
+    (h1 : ∃ c : Fin 3 → ZMod N, ∑ r, c r * a r = 1) (j : ZMod N) :
+    (Finset.univ.filter fun r ↦ a r = j).card ≤ (Finset.univ.filter fun r ↦ a r = -j).card + 3 ∧
+      ((Finset.univ.filter fun r ↦ a r = j).card = (Finset.univ.filter fun r ↦ a r = -j).card + 3 ↔
+        N = 3 ∧ ∀ r, a r = j) := by
+  have hu : (Finset.univ : Finset (Fin 3)).card = 3 := by simp
+  have hle : (Finset.univ.filter fun r ↦ a r = j).card ≤ (Finset.univ : Finset (Fin 3)).card :=
+    Finset.card_filter_le _ _
+  obtain ⟨c, hc⟩ := h1
+  rw [Fin.sum_univ_three] at h0 hc
+  refine ⟨by omega, fun hn ↦ ?_, ?_⟩
+  · have f3 : (Finset.univ.filter fun r ↦ a r = j).card = (Finset.univ : Finset (Fin 3)).card := by omega
+    have f0 : (Finset.univ.filter fun r ↦ a r = -j).card = 0 := by omega
+    have hj : ∀ r, a r = j := fun r ↦ Finset.card_filter_eq_iff.1 f3 r (Finset.mem_univ r)
+    have hz : ∀ r, a r ≠ -j := fun r ↦ Finset.card_filter_eq_zero_iff.1 f0 r (Finset.mem_univ r)
+    rw [hj, hj, hj] at h0 hc
+    have h3 : ((3 : ℕ) : ZMod N) = 0 := by
+      push_cast
+      linear_combination (-3) * hc + (c 0 + c 1 + c 2) * h0
+    rcases (Nat.dvd_prime Nat.prime_three).1 ((ZMod.natCast_eq_zero_iff 3 N).1 h3) with rfl | rfl
+    · have : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.2 rfl
+      exact absurd (Subsingleton.elim _ _) (hz 0)
+    · exact ⟨rfl, hj⟩
+  · rintro ⟨h3, hj⟩
+    have hj0 : j ≠ -j := by
+      subst h3
+      intro h
+      have h2 : j = 0 := (by decide : ∀ x : ZMod 3, x = -x → x = 0) j h
+      rw [hj, hj, hj, h2, mul_zero, mul_zero, mul_zero, add_zero, add_zero] at hc
+      exact absurd hc (by decide)
+    have e1 : (Finset.univ.filter fun r ↦ a r = j).card = (Finset.univ : Finset (Fin 3)).card :=
+      Finset.card_filter_eq_iff.2 fun r _ ↦ hj r
+    have e2 : (Finset.univ.filter fun r ↦ a r = -j).card = 0 :=
+      Finset.card_filter_eq_zero_iff.2 fun r _ hr ↦ hj0 ((hj r).symm.trans hr)
+    omega
 
 /-! ### Families -/
 
