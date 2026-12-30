@@ -546,6 +546,41 @@ The module proves:
   (`SMAnchor.family_closes_in_any_order`). An order in which the product meets the condition `SMAnchor.FitsInfinity`
   exists exactly for `u = 1` and `u = 3` in the first version, for `u = 1` and `u = 2` in the second, for `u = 1` in the
   third and for no `u` in the last (`SMAnchor.family_fits_iff`).
+- **Twelve for every full turn** (`SMAnchor.strengths_count_turns`, `SMAnchor.strengths_in_every_grid`,
+  `SMAnchor.one_turn_iff_twelve`, `SMAnchor.twelve_at_most_three`, `SMAnchor.turns_need_pieces`): let a piece whose
+  charge is `g` times a pair of coprime numbers have the strength `g²`, and let going once round the pieces of a list
+  leave nothing. Then the strengths add up to twelve times the number of full turns, whichever direction is followed
+  (`SMAnchor.strengths_count_turns`). So no direction is turned more than once full circle exactly when the strengths
+  add up to twelve or less (`SMAnchor.one_turn_iff_twelve`), and a list without zero charges that makes `t` full turns
+  has at least `2t + 2` pieces, unless it is empty (`SMAnchor.turns_need_pieces`). If the strengths add up to twelve,
+  the limit `u ≤ 3` of `SMAnchor.one_turn_at_most_three` holds under its other conditions
+  (`SMAnchor.twelve_at_most_three`). Let shears of strength zero or more close up exactly, and let each of them keep a
+  smaller grid and be a shear of strength zero or more in its coordinates too. Then the strengths there add up to the
+  same number (`SMAnchor.strengths_in_every_grid`).
+- **Everything in alike copies, for any pieces that close up** (`SMAnchor.alike_copies_limit`,
+  `SMAnchor.alike_copies_iff`, `SMAnchor.alike_copies_least_strength`): let every number of arrows between the pieces of
+  a list be a multiple of `N`, and let one of them not be zero. Let the pieces close up exactly, by themselves or with
+  one more shear of strength `s ≥ 0` along a pair of coprime numbers, and let `S` be the sum of their strengths and `s`.
+  Then `N ≤ 5` and `N (S + 12) ≤ 6 S`. For `S = 12` this leaves `N ≤ 3`, and for `N = 3` there are then exactly four
+  breaks: the pieces with a charge other than zero, and the further shear if `s > 0` (`SMAnchor.alike_copies_limit`).
+  Lists of pieces that close up exactly, have an arrow and have every number of arrows divisible by `N` exist exactly
+  for `N = 1`, `2`, `3`, `4` and `5`, and with strengths that add up to twelve exactly for `N = 1`, `2` and `3`
+  (`SMAnchor.alike_copies_iff`). For `N = 4` the least sum of the strengths is twenty-four, and for `N = 5` it is sixty
+  (`SMAnchor.alike_copies_least_strength`).
+- **Four pieces that close up exactly** (`SMAnchor.four_pieces_all_joined`, `SMAnchor.four_ranks_threefold`,
+  `SMAnchor.one_more_piece_closes`, `SMAnchor.three_ranks_threefold`, `SMAnchor.smallest_on_every_piece`,
+  `SMAnchor.other_ranks_on_every_piece`): let going once round four pieces leave nothing, and let an arrow run between
+  two of them. Then the number of arrows between any two different pieces is a multiple of three but not of nine, and so
+  not zero (`SMAnchor.four_pieces_all_joined`). Let the pieces have any whole numbers `nⱼ` as ranks, and let the arrows
+  balance in number, `∑ⱼ m(k, j) nⱼ = 0`, at two pieces `k`. Then exactly one of the four ranks is a multiple of three,
+  or all four are (`SMAnchor.four_ranks_threefold`). If besides every rank is at least one and two of them are at least
+  two, the ranks add up to seven or more, and to seven only for `3, 2, 1, 1` in some order
+  (`SMAnchor.smallest_on_every_piece`). The ranks `3, 1, 1, 1` occur (`SMAnchor.other_ranks_on_every_piece`), and
+  `3, 2, 1, 1` occur with three arrows between the pieces of rank three and two (`SMAnchor.family_closes_with_three`)
+  and with six (`SMAnchor.other_ranks_on_every_piece`). If three pieces leave at most one single shear and an arrow runs
+  between two of them, one more piece closes them up exactly (`SMAnchor.one_more_piece_closes`), and if the arrows
+  balance in number at two of the three, then all three ranks are multiples of three or none is
+  (`SMAnchor.three_ranks_threefold`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -1984,7 +2019,14 @@ an arithmetic home and show where that home stops.
   four pieces close up exactly, any three neighbours meet this equation. For four kinds of brane on a surface the
   equation of trace two is in the same paper (eq. (4.5)) and in Herzog (2003), and de Thanhoffer de Volcsey and Van den
   Bergh (2016) classify the solutions; there the numbers of arrows need not be multiples of three. The table of arrows
-  with three copies is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (2006), who put the three in.
+  with three copies is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (2006), who put the three in. The rule "on
+  exactly one piece, or on all" for the ranks of four pieces is that of the tetracode, the code of four places over
+  three elements that belongs to the elliptic surface with four breaks of strength three (Mizoguchi and Oikawa 2026, pp.
+  4 and 9): each of its words but the zero word has exactly one zero (Marrani and Corradetti 2026, p. 4). No source was
+  found that says it for numbers of branes. That no number of arrows is a multiple of nine means that no number in a
+  solution of `x² + y² + z² = 3 x y z` in positive whole numbers is a multiple of three; Zhang (2006, p. 2, after
+  Frobenius, 1913) shows more, that every odd prime factor of such a number leaves the remainder one when it is divided
+  by four.
 - **If the four pieces of a family without a right-handed neutrino, in alike copies, are all the breaks of one equation,
   there are three copies, and if infinity may be a break as well, there is one copy or there are three.** An equation is
   here an elliptic curve whose coefficients are polynomials in one variable `t`, the pieces stand for the values of `t`
@@ -2005,17 +2047,19 @@ an arithmetic home and show where that home stops.
   between them come in `N ≥ 3` alike copies. In the order in which a path round all the breaks meets them the pieces
   close up, with at most one shear left over (by Kodaira's list and `SMAnchor.alike_copies_close`), and a break at
   infinity undoes this shear, so every break is a pinch. In the grid of the charges every break then counts at least
-  `N`, the one at infinity included (`SMAnchor.alike_copies_own_grid`, `SMAnchor.alike_copies_left_over`). An equation
-  of the smallest kind has at least four such breaks, and their strengths add up to twelve, in this grid too (known, not
-  formalised). So `4N ≤ 12`: there are exactly three copies and exactly four breaks, each with one piece, except that
-  one at infinity may be empty (`SMAnchor.alike_breaks_at_most_five`, `SMAnchor.three_or_more_is_three`). Larger
-  equations have room for four and for five alike copies (known, not formalised; equations with all breaks that strong
-  exist by `SMAnchor.equal_breaks_iff`), and none has room for six (`SMAnchor.alike_breaks_at_most_five`). In other
-  words the limit is in print: on the smallest kind of equation all points of order `N` can come back to themselves only
-  for `N ≤ 3` (Hajouji and Oehlmann 2019, p. 12); there no families are meant. The limit does not depend on which matter
-  it is. Whether three copies fit does: the five pieces of a family with a right-handed neutrino have room for two
-  copies at most (`SMAnchor.family_fits_iff`). The choices are those of the item before, and that the equation is of the
-  smallest kind is one more.
+  `N`, the one at infinity included (`SMAnchor.alike_copies_own_grid`, `SMAnchor.alike_copies_left_over`). The strengths
+  of all breaks of an equation of the smallest kind add up to twelve (known; formalised in `SMAnchor.breaks_count` if
+  infinity is not one of them), in this grid too (`SMAnchor.strengths_in_every_grid`), and there are at least four
+  breaks. So `4N ≤ 12`: there are exactly three copies and exactly four breaks, each with one piece, except that one at
+  infinity may be empty (`SMAnchor.alike_copies_limit`; for equations without a break at infinity also
+  `SMAnchor.alike_breaks_at_most_five` and `SMAnchor.three_or_more_is_three`). Larger equations have room for four and
+  for five alike copies (known, not formalised; equations with all breaks that strong exist by
+  `SMAnchor.equal_breaks_iff`, and lists of pieces by `SMAnchor.alike_copies_iff`), and none has room for six
+  (`SMAnchor.alike_copies_limit`). In other words the limit is in print: on the smallest kind of equation all points of
+  order `N` can come back to themselves only for `N ≤ 3` (Hajouji and Oehlmann 2019, p. 12); there no families are
+  meant. The limit does not depend on which matter it is. Whether three copies fit does: the five pieces of a family
+  with a right-handed neutrino have room for two copies at most (`SMAnchor.family_fits_iff`). The choices are those of
+  the item before, and that the equation is of the smallest kind is one more.
 - **The demand to close up can also be put to the three pieces of the triangle alone, and told in other words, and these
   are not several reasons.** Put to the pieces between which the left-handed quark doublets, the Higgs-like doublets and
   the right-handed up-type quarks run, it leaves three alike copies (`SMAnchor.up_quark_triangle`). The same answer
@@ -2032,13 +2076,12 @@ an arithmetic home and show where that home stops.
   in print.** If the three pieces of the triangle are the only breaks outside infinity, there are at most three copies,
   whatever the equation, the number of Higgs-like doublets and the order (`SMAnchor.triangle_fits_iff`), and if each of
   the three is a single plain break, there is one copy or there are three (`SMAnchor.plain_breaks_one_or_three`). If
-  anything else may break as well, the limit needs more conditions. If the strengths of all breaks add up to twelve and
-  each copy has one, two or three Higgs-like doublets of its own, there is room for at most three copies, in however
-  many places the equation breaks (`SMAnchor.one_turn_at_most_three`; that strengths which add up to twelve make one
-  full turn is known and not formalised). The copies have to be alike (`SMAnchor.shared_quarks_six_copies`), with other
-  numbers of doublets four copies can close up with strengths that add up to twelve
-  (`SMAnchor.four_copies_other_doublets`), the three pieces have to be met in the order of their arrows
-  (`SMAnchor.against_the_arrows_five_copies`), and an equation of twice the size has room for five
+  anything else may break as well, the limit needs more conditions. If every break is a pinch, if the strengths of all
+  breaks add up to twelve and if each copy has one, two or three Higgs-like doublets of its own, there is room for at
+  most three copies, in however many places the equation breaks (`SMAnchor.twelve_at_most_three`). The copies have to be
+  alike (`SMAnchor.shared_quarks_six_copies`), with other numbers of doublets four copies can close up with strengths
+  that add up to twelve (`SMAnchor.four_copies_other_doublets`), the three pieces have to be met in the order of their
+  arrows (`SMAnchor.against_the_arrows_five_copies`), and an equation of twice the size has room for five
   (`SMAnchor.two_turns_five_copies`, with a theorem of Moishezon and Livné that is not formalised). The toric singular
   points described below have at most three families (Krippendorf, Dolan, Maharana and Quevedo 2010, with one
   exception). For theories in two dimensions with three vacua Cecotti and Vafa (1992) ask that charges at high energies
@@ -2063,6 +2106,29 @@ an arithmetic home and show where that home stops.
   Braun, Ovrut, Pantev and Reinbacher (2004, p. 21). Branes that belong to the breaks of such a curve, with spectra
   close to that of the Standard Model and three families among the examples, are in Uranga (2002), who notes that the
   round trip of these examples, which leaves one single shear, is not necessary for consistency (p. 6).
+- **The limits for alike copies do not need an equation, only pieces that close up.** Going once round pieces that close
+  up exactly turns all directions full circle equally often, and the strengths add up to twelve times the number of full
+  turns (`SMAnchor.strengths_count_turns`). That is known (Auroux 2013, section 2.2). The proof here uses only tables of
+  whole numbers and signs, so the limits hold for every list of pieces that closes up, whether or not it comes from an
+  equation. If the strengths add up to twelve, there is room for at most three alike copies of the up-type quarks, under
+  the conditions named two items before (`SMAnchor.twelve_at_most_three`), and for at most three alike copies of
+  everything, whatever the matter is (`SMAnchor.alike_copies_limit`). Four alike copies of everything need two full
+  turns, and five need five (`SMAnchor.alike_copies_least_strength`). So the number of full turns is a choice as well,
+  and so are closing up and alike copies. Nothing says that nature makes them, and they were made after the three had
+  been seen.
+- **Let pieces sit on all the breaks of the smallest kind of equation, with matter between them that comes in three or
+  more alike copies and balances in number. Then there are four breaks, and the number of branes is a multiple of three
+  on exactly one of them, or on all four** (`SMAnchor.four_ranks_threefold`). By the items before, the copies are then
+  exactly three and each break has one piece, except that the one at infinity may be empty. It then counts as a piece
+  with zero branes, a multiple of three (`SMAnchor.one_more_piece_closes`), so the other three have a multiple of three
+  branes each or none of them has (`SMAnchor.three_ranks_threefold`). For the point `ℂ³/ℤ₃` this follows from the
+  equation for the ranks in Feng, Hanany, He and Iqbal (2002, eq. (6.4)). If no break is empty, at least one stack has
+  three branes or a higher multiple of three, and if besides two stacks have more than one brane, the smallest list is
+  `3, 2, 1, 1`, that of one family without a right-handed neutrino (`SMAnchor.smallest_on_every_piece`). This derives
+  neither three colours nor three families, nor one from the other: the alike copies, the balance, that no break is
+  empty and that two stacks have more than one brane are choices, made after the answer was known. Without the last one
+  `3, 1, 1, 1` is smaller, and even with it `3, 2, 1, 1` occurs with other matter as well
+  (`SMAnchor.other_ranks_on_every_piece`).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -2219,6 +2285,12 @@ itself. What is proved is relative, as listed.
   Ovrut, T. Pantev and R. Reinbacher, *Elliptic Calabi–Yau threefolds with `ℤ₃ × ℤ₃` Wilson lines*, arXiv hep-th/0410055
   (2004), p. 21; A. M. Uranga, *Local models for intersecting brane worlds*, JHEP 12 (2002), 058, arXiv hep-th/0208014,
   pp. 4, 6, 20 and 22.
+- Ranks of four pieces: S. Mizoguchi and T. Oikawa, *Error-correcting codes over the Mordell-Weil groups of extremal
+  rational elliptic surfaces and the `E₈` lattice*, arXiv 2603.08102 (2026), pp. 4 and 9; A. Marrani and D. Corradetti,
+  *Okubo algebras and exceptional periodicity: tetracode gradings, root-lattice obstructions and Clifford cones*, arXiv
+  2610.18643 (2026), p. 4; Y. Zhang, *Congruence and uniqueness of certain Markoff numbers*, arXiv math/0612620 (2006),
+  p. 2 (in the proof of Theorem B, which is credited to G. Frobenius, 1913); for the ranks at the point `ℂ³/ℤ₃` the
+  paper of Feng, Hanany, He and Iqbal named above, eqs. (6.3) and (6.4).
 - Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
   a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
@@ -2554,14 +2626,19 @@ No paper here uses these results; they are formalised for their own sake.
   multiplicities, and `SMAnchor.FitsInfinity` of a 2×2 table. Known and not formalised are: that the curve has its
   double points at these roots; that going round one of them shears the grid of the two periods with the strength of the
   break; that going round all of them and round infinity brings every period back; that the degrees asked for leave
-  nothing at infinity; which breaks can sit there otherwise (Kodaira's list); that the strengths of all breaks, the one
-  at infinity included, add up to the same number when they are measured in a smaller grid which all the shears keep,
-  where a break at infinity that is no pinch counts with its Euler number (the two surfaces are isogenous; Schütt and
-  Shioda, section 7.7); and that breaks whose strengths add up to `12n` turn every direction `n` times full circle.
-  `SMAnchor.family_from_equation_iff` compares strengths only and says nothing about the directions of the breaks.
-  `SMAnchor.fullTurns` is defined by the signs of pairings of a real direction with its images. That a trace outside the
-  range from `−2` to `2` means that some direction is stretched by a fixed factor in every round is linear algebra and
-  not formalised.
+  nothing at infinity; and which breaks can sit there otherwise (Kodaira's list). So it is known and not formalised that
+  the breaks of an equation, if all of them are pinches, give a list of pieces that closes up. For such lists it is
+  proved that the strengths add up to the same number in every grid which all the shears keep
+  (`SMAnchor.strengths_in_every_grid`) and that strengths which add up to `12n` turn every direction `n` times full
+  circle (`SMAnchor.strengths_count_turns`). If the break at infinity is no pinch, the first of these holds with its
+  Euler number as its strength; that is known and not formalised (the two surfaces are isogenous; Schütt and Shioda,
+  section 7.7). `SMAnchor.family_from_equation_iff` compares strengths only and says nothing about the directions of the
+  breaks. `SMAnchor.fullTurns` is defined by the signs of pairings of a real direction with its images. That a trace
+  outside the range from `−2` to `2` means that some direction is stretched by a fixed factor in every round is linear
+  algebra and not formalised.
+- **Ranks of four pieces.** In `SMAnchor.four_ranks_threefold` and its neighbours the ranks are four (or three) whole
+  numbers, which may be zero or negative unless the statement says otherwise. That they are numbers of branes, and that
+  a rank above one gives a force of the kind of the strong or the weak one, is not formalised.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -2936,6 +3013,27 @@ No paper here uses these results; they are formalised for their own sake.
   at infinity, three or more copies have trace two, and one copy and two copies are again checked in all orders. Two
   copies of the first and of the third version leave minus a shear of the wrong sign in some orders and a stretched
   direction in the others.
+- **Twelve for every full turn.** Euclid's divisions of two coprime numbers give a sum that is, up to a factor,
+  Dedekind's sum. From it one makes a number for every 2×2 table of whole numbers with determinant one. One more shear
+  of strength `n` along a pair of coprime numbers raises this number by `n`, less three times the change in the sign of
+  one pairing; this is checked for the pair `(1, 0)` and carried to all others by quarter turns and the shear along
+  `(1, 0)`. Round a list that closes up the number comes back to its first value, so the strengths add up to three times
+  the changes of sign, and four such changes, counted with their size, make a full turn. A table with positive
+  determinant keeps the signs, so the sum is the same in another grid. The shear met first does not turn its own
+  direction, the second changes the sign by at most one and each further one by at most two; so `t` full turns need
+  `2t + 2` pieces. For alike copies every shear counts at least `N` in the grid of the charges, and `N (2t + 2) ≤ 12t`.
+  The lists that reach the limits are checked by the kernel.
+- **Ranks of four pieces.** What three neighbours leave is undone by the fourth, so it is one single shear, of trace
+  two, and this gives `x² + y² + z² = x y z` for the arrows counted round the three. If one of the three numbers is
+  zero, all are. Remainders modulo three make them multiples of three and show that nine divides all of them or none,
+  and `SMAnchor.markov_factor_le` excludes all. Two joined charges span the plane, so the balance at two pieces makes
+  the total charge zero, and then the arrows balance at all four. Divide the numbers of arrows by three. Modulo three
+  none of them is then zero, and the balance at each piece is an equation between three products. Three numbers that are
+  not zero modulo three and add up to zero are equal, so if no rank were a multiple of three, the four balances would
+  contradict each other; and if two ranks are multiples of three, the balances make the other two multiples of three as
+  well. For three pieces that leave trace two the number of arrows from the first charge to its image is a square, and
+  it is also a square times the strength of the shear that undoes what is left. So this strength is a square, and one
+  whole-number charge shears like that.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
@@ -3286,13 +3384,12 @@ more than eleven places in `SMAnchor.once_each_gives_three`, and the anomalies o
 slopes outside `[0, 1]`, and matter other than arrows between them; the seven-branes and elliptic surfaces behind
 `SMAnchor.roundTrip`, for which numbers of copies five or more pieces other than those of
 `SMAnchor.family_closes_in_any_order` can close up, the curves, their periods and the round trips behind
-`SMAnchor.BreaksOfEquation` and `SMAnchor.FitsInfinity`, that the breaks of the smallest equation turn every direction
-once full circle and keep the sum of their strengths in every grid that the shears keep, and the branes and
-representations behind `SMAnchor.orbifold_families`; any motion of a grid, its rule and its energy, which the statements
-on the cell (`SMAnchor.hill_top_iff` and those around it) do not touch, and that the cell is the covolume of the lattice
-that the steps generate; grids with more than four steps, the corners of the prism of `SMAnchor.hill_fourth_step_free`
-other than the one written in coordinates, the root lattice `A₄` beyond its table of overlaps, and whether the cell at a
-corner is lowest among grids in which the first three steps change as well; that the four mirrors of
+`SMAnchor.BreaksOfEquation` and `SMAnchor.FitsInfinity`, and the branes and representations behind
+`SMAnchor.orbifold_families`; any motion of a grid, its rule and its energy, which the statements on the cell
+(`SMAnchor.hill_top_iff` and those around it) do not touch, and that the cell is the covolume of the lattice that the
+steps generate; grids with more than four steps, the corners of the prism of `SMAnchor.hill_fourth_step_free` other than
+the one written in coordinates, the root lattice `A₄` beyond its table of overlaps, and whether the cell at a corner is
+lowest among grids in which the first three steps change as well; that the four mirrors of
 `SMAnchor.spacetime_basic_mirrors` generate all the symmetries of the grid that keep the direction of time, the finite
 groups of those symmetries, the determinant `5 + 6f` of the rulers of `SMAnchor.spacetime_ruler_mirrors`, the hyperbolic
 picture of the cell of `SMAnchor.spacetime_cell`, and any physical meaning of a grid of charges that has the geometry of

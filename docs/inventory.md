@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3194 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3208 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1906 |
+| `lib/core` | 320 | 1920 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1996,6 +1996,20 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.alike_breaks_at_most_five`: If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks, but only by pinching and never at infinity, and every break has strength `N` or more, then `N` is at most five, and at most three if the strengths add up to twelve ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.three_or_more_is_three`: If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks only by pinching and never at infinity, and the strengths of its breaks add up to twelve and are all three or more, there are exactly four breaks, each of strength three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.equal_breaks_iff`: A curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, that breaks only by pinching, never at infinity and everywhere equally strongly exists for the strengths one to five and for no others, and with strengths that add up to twelve for one, two and three and for no others ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strengths_count_turns`: If pieces close up exactly, their strengths add up to twelve times the number of full turns ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strengths_in_every_grid`: The strengths of shears that close up add up to the same number in every grid that the shears keep ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_turn_iff_twelve`: When pieces close up exactly, the strengths add up to at most twelve exactly if no direction is turned more than once full circle ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twelve_at_most_three`: If pieces close up exactly and their strengths add up to twelve, a triangle of arrows that is met in its own order has room for at most three alike copies of the up-type quarks, if each copy has one, two or three Higgs-like doublets of its own ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.turns_need_pieces`: One or more pieces with nonzero charges that close up exactly and turn a direction `t` times full circle are at least `2 t + 2` in number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.alike_copies_limit`: If pieces with an arrow between two of them close up, by themselves or with one more shear that turns the same way round, and all numbers of arrows between them are multiples of `N`, then `N` is at most five; if all strengths together add up to twelve, `N` is at most three, and for `N = 3` exactly four of the shears move anything ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.alike_copies_iff`: Pieces that close up exactly and have an arrow can have all their numbers of arrows divisible by `N` for the numbers `N` from one to five and for no others, and with strengths that add up to twelve for one, two and three and for no others ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.alike_copies_least_strength`: If pieces that close up exactly have an arrow and all their numbers of arrows are multiples of four, their strengths add up to at least twenty-four, and to at least sixty if the numbers are multiples of five; both sums occur ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_pieces_all_joined`: If four pieces close up exactly and an arrow runs between two of them, then arrows run between any two of them, and their number is a multiple of three but not of nine ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_ranks_threefold`: If four pieces close up exactly, an arrow runs between two of them and the arrows balance in number at two of them, then the number of branes is a multiple of three on exactly one of the four pieces, or on all four ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_more_piece_closes`: If three pieces close up with at most one single shear left over and an arrow runs between two of them, then one more piece closes them up exactly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_ranks_threefold`: If three pieces close up with at most one single shear left over, an arrow runs between two of them and the arrows balance in number at two of them, then the number of branes is a multiple of three on all three pieces or on none ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_on_every_piece`: If four pieces close up exactly, an arrow runs between two of them, the arrows balance in number at two of them, no piece is empty and at least two have a rank above one, then the ranks add up to seven or more, and to seven only for the ranks `3, 2, 1, 1` in some order ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.other_ranks_on_every_piece`: Four pieces of ranks `3, 1, 1, 1` can close up exactly and balance in number at every piece, and so can four pieces of ranks `3, 2, 1, 1` with six arrows, not three, between the pieces of rank three and two ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.like_arrows_le`: At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane as there are complex directions ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.orbifold_families`: At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur only for the group of order three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
