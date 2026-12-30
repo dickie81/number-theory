@@ -771,6 +771,53 @@ The module proves:
   `(1, 0)`, `(0, u)`, `(−1, −u)` and `(−2, −u)` carry `u` families, and for every `u` every strand of the round trip
   that takes them in this order ends where it started. The three pairs of strands cross 2, 2 and 0 times for `u = 1`, 2,
   6 and 2 times for `u = 2`, and 4, 4 and 4 times for `u = 3` (`SMAnchor.loops_of_few_families`).
+- **The number of families between two limits** (`SMAnchor.matter_differs_iff`,
+  `SMAnchor.three_families_from_both_sides`, `SMAnchor.stack_rule_gives_three`, `SMAnchor.stack_rule_iff`): say that a
+  table of complex numbers can be made real if all its entries become real when its rows and columns are multiplied by
+  suitable numbers of absolute value one. Every unitary `n × n` table can be made real for `n ≤ 2`, and for every
+  `n ≥ 3` there is one that cannot (`SMAnchor.matter_differs_iff`). Let pieces close up exactly, with strengths that add
+  up to twelve and with an arrow between two of them. Let all numbers of arrows be multiples of `N`, and let there be a
+  unitary `N × N` table that cannot be made real. Then `N = 3`, and exactly four of the pieces have a charge other than
+  zero (`SMAnchor.three_families_from_both_sides`). The whole rule for the stacks (`SMAnchor.StackRule`) asks in
+  addition that every piece has a charge other than zero and holds a brane, that the charges of all branes add up to
+  zero, and that the branes can bind, like branes parting only to bind, so that light is left beside a strong force of
+  two or more colours whose matter can be heavy. Whenever pieces obey it, there are four of them and `N` is three, and
+  if they hold fewer than ten branes they carry three families, or three copies of the mirror image, in the sense of
+  `SMAnchor.CarriesFamilies` (`SMAnchor.stack_rule_gives_three`). There are pieces that obey it for `N = 3` and for no
+  other `N` (`SMAnchor.stack_rule_iff`).
+- **The masses that the four stacks allow** (`SMAnchor.masses_on_four_stacks`, `SMAnchor.neutrino_mass_on_four_stacks`,
+  `SMAnchor.higgs_fields_stay_apart`, `SMAnchor.outside_effect_leaves_two_charges`): give a string from the stack `i` to
+  the stack `j` the charge one under `i` and minus one under `j`, and take the four stacks of
+  `SMAnchor.CarriesFamilies`. The charges of `Q`, `u^c` and one further string add up to zero just when that string runs
+  from the weak stack to the first single one, those of `Q`, `d^c` and a string just when it runs from the weak stack to
+  the second single one, and those of `L`, `e^c` and a string just when it runs from the first single stack to the weak
+  one. In every product of strings whose charges add up to zero, as many strings start at the strong stack and end
+  elsewhere as the other way round. The charges of two `L` and two further strings add up to zero just when both further
+  ones run from the second single stack to the weak one (`SMAnchor.neutrino_mass_on_four_stacks`). If such a product
+  consists only of the two Higgs strings and of these strings run backwards, each of the two occurs as often forwards as
+  backwards, and no single further string makes up for the charges of one of each (`SMAnchor.higgs_fields_stay_apart`).
+  One Higgs string of each kind together have the same charges as `L`, `e^c` and the second Higgs string together. Give
+  every stack a number, and a string the number of the stack where it starts less that of the stack where it ends. The
+  sum for one Higgs string of each kind is zero just when this number of every string is a multiple of the number of
+  quarks less antiquarks plus a multiple of the hypercharge (`SMAnchor.outside_effect_leaves_two_charges`).
+- **Doublets left over** (`SMAnchor.doublets_left_over`): let the charges of all branes of some stacks add up to zero,
+  and let `N` arrows run from the stack `a` to the stack `b`. Multiply the number of arrows from `b` to every stack
+  other than `a` by the number of branes of that stack, and count arrows that arrive at `b` as negative. The sum is `N`
+  times the number of branes of `a`. Two strings that start at `b` and end elsewhere, together with one further string,
+  never have the charge zero.
+- **Families that stand alone, with images** (`SMAnchor.own_image_even`, `SMAnchor.never_three_without_empty_pieces`,
+  `SMAnchor.two_families_without_empty_pieces`): let pieces close up exactly, one of which stands alone while all others
+  come in pairs of a piece and its image in a mirror. Then the number of arrows between the one that stands alone and
+  any charge is even (`SMAnchor.own_image_even`). Now let every stack have an image of its own, a stack `a` three
+  branes, a stack `b` two and every further stack at least one, and let them close up exactly and balance, with a
+  hypercharge that has no anomaly. Let there be no colour sextets and no triplets of the weak force, let every string
+  between `a` and `b` or its image have the hypercharge of a quark doublet, and let every string between `a` and a
+  further stack or its image be an antiquark with the hypercharge of a down or an up antiquark. Nothing is asked of the
+  strings from `a` to its own image that are not sextets, which can be down antiquarks. Then the number of quark
+  doublets, those that run the other way taken off, is not three, and if `b` has no hypercharge and all further stacks
+  have odd numbers of branes, it is even (`SMAnchor.never_three_without_empty_pieces`). Two families with right-handed
+  neutrinos and no other matter fit on a stack of three, three single branes, their images and a stack of two that is
+  its own image (`SMAnchor.two_families_without_empty_pieces`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2563,6 +2610,97 @@ an arithmetic home and show where that home stops.
   its own image. The case of `SMAnchor.mirrored_pieces_close`, where every piece has an image of its own, was not found
   in print, but its key step was: a table `X` of whole numbers with determinant one and `X R X⁻¹ R = 1` is `1` or `−1`
   (Salepci 2012, Lemma 3.6, for sets in which every shear is its own image).
+- **If pieces close up exactly in one full turn, all matter between them comes in as many alike copies as there are
+  families, and the mixing of the quarks tells matter from antimatter, then three is the only number of families.** From
+  above, one full turn has room for at most three alike copies of everything (`SMAnchor.alike_copies_limit`). From below
+  there is a limit of another kind. The quarks of up type and of down type mix by a unitary table. If the phases of the
+  quark fields can be chosen so that the table is real, antiquarks mix just as quarks do. For one or two families this
+  is always possible, for three or more there are tables for which it is not (`SMAnchor.matter_differs_iff`). That is
+  the theorem of M. Kobayashi and T. Maskawa (1973). The difference has been measured. In a fit to all measurements that
+  takes three families for granted, a number that is zero for every table that can be made real comes out as
+  `3.12 · 10⁻⁵`, with an error of about four in a hundred (Particle Data Group 2025, pp. 12 and 13). So the two limits
+  together leave three, and then exactly four of the pieces have a charge (`SMAnchor.three_families_from_both_sides`).
+  In the items above on pieces that close up, the three came out only after something else had been put in, such as that
+  there are three or more copies, that certain three or four pieces are all there are, or that the branes are as few as
+  possible. Here neither the four pieces nor the fewness of the branes is put in. In place of three or more copies
+  stands the difference between matter and antimatter, which has been measured, and which by the theorem above asks for
+  just that. Pieces that close up exactly and carry another number of families, such as the eight stacks and the lists
+  with images above, fail at least one of the demands: they go round more than once, or not everything between them
+  comes in as many alike copies as there are families, or they have fewer than three families. For branes at toric
+  singular points the limit from above is in print, with one exception (Krippendorf, Dolan, Maharana and Quevedo 2010,
+  p. 4). This still does not derive three families. That pieces close up, that they go round only once and that
+  everything between them comes in alike copies are choices, and they were made with the three in view. In two full
+  turns there would be room for four alike copies as well (`SMAnchor.alike_copies_least_strength`). No mass and no
+  strength of a force follows.
+- **On the four stacks that carry the families here, the electron can share a Higgs field with the up-type quarks, if
+  there is no supersymmetry, but not with the down-type quarks.** A mass comes from two matter fields and a Higgs field
+  whose charges under all four stacks add up to zero. The up-type quarks have one such Higgs field and the down-type
+  quarks another one. For the electron and its heavier copies only the complex conjugate of the first will do, that is
+  the same field with all charges reversed (`SMAnchor.masses_on_four_stacks`). With supersymmetry a complex conjugate
+  may not appear in such a term, and then they get no mass from a single Higgs field, unless a separate one runs the
+  other way. The same pattern was found for one of the two versions of a model with three stacks by Antoniadis, Kiritsis
+  and Tomaras (2000, eq. (12)). In the other version the electron shares its Higgs field with the down-type quarks (eq.
+  (11)). In the physics of Higgs fields the pattern is known as the flipped one (Logan and MacLennan 2010, abstract). If
+  one Higgs field of each kind gives all these masses, it can be tested: the couplings of the known Higgs particle to
+  the top quark, the tau and the muon are then their usual values times one common factor, and the coupling to the
+  bottom quark is its usual value times another (not formalised). Both factors can be close to one. Today's measurements
+  agree with the usual values for all four, with errors of about one part in ten, and of two for the muon (CMS
+  Collaboration 2026, table 10), so they neither support the pattern nor exclude it. The charges also allow neutrinos a
+  small mass, although these stacks have no right-handed ones: a term with two lepton doublets and twice the complex
+  conjugate of the Higgs field of the down-type quarks (`SMAnchor.neutrino_mass_on_four_stacks`). A term of this form is
+  the usual way to such a mass (Particle Data Group 2025, review 14, pp. 5 and 6). Neutrinos with it are their own
+  antiparticles, and experiments look for a decay that only such neutrinos allow (the same review, pp. 43 and 44). With
+  supersymmetry it is forbidden here too. No allowed term changes the number of quarks less the number of antiquarks, so
+  by such terms three quarks cannot turn into a lepton. This has a price. The term that would mix the two Higgs fields
+  is forbidden as well (`SMAnchor.higgs_fields_stay_apart`). So a very light particle is left over, an axion at the
+  energy of the weak force. Antoniadis, Kiritsis, Rizos and Tomaras (2002, p. 19) note this for such models and call it
+  unwanted, for axions of that kind have been excluded by experiment (Particle Data Group 2025, review 89, p. 1). For
+  the same reason no single Higgs field gives a mass to the three pairs of matter particles that the stacks bring along
+  beside the families. They have the charges of the two Higgs fields, but they are particles of the kind of the
+  electron, not further Higgs particles. With the complex conjugates of both Higgs fields at once a mass is allowed if
+  there is no supersymmetry, but it is smaller than the usual masses from a Higgs field by about the ratio of the energy
+  of the weak force to that of the strings. The search for excited quarks and gluons puts the strings above `7.9 TeV`
+  (CMS Collaboration 2020, table 1). With a coupling of about one such a pair then weighs at most `2 GeV`, while new
+  charged particles of this kind have been excluded up to about `100 GeV` (Particle Data Group 2025, table of leptons).
+  So that coupling would have to be some fifty times as large, and the axion would be there in any case (not
+  formalised). The four stacks alone are therefore ruled out as a picture of our world. Something outside them can
+  repair both if it supplies the charge of a product of the two Higgs fields. In string theory such effects are known
+  for models with supersymmetry (Blumenhagen, Cvetič and Weigand 2006, abstract). Then the two Higgs fields mix, the
+  pairs get a mass, and with supersymmetry the electron can get one as well. Only two charges are left that every term
+  keeps, the number of quarks less the number of antiquarks and the hypercharge
+  (`SMAnchor.outside_effect_leaves_two_charges`). How heavy the pairs are is then open. What these stacks still say for
+  experiment is that protons do not decay by such terms, and an outside effect with another charge could change even
+  that.
+- **On stacks that balance and have no mirror images, with the strong and the weak force on one stack each, every family
+  brings two doublets of the weak force besides its lepton doublet, while with mirror images even stacks of `3`, `2`,
+  `1` and `1` branes that close up exactly can carry any number of families.** In the first case all quark doublets run
+  the same way, once arrows that run opposite ways are set off against each other. For every one of them as many
+  doublets as there are colours have to leave the weak stack, not counting those that only make up for others that
+  arrive (`SMAnchor.doublets_left_over`). With three colours these are the lepton doublet of the family and two more. No
+  single Higgs field gives the two a mass together, so they stay light, unless there are further particles for them to
+  pair with or something breaks the charges. On the four stacks they are the pairs of the last item. So the pairs that
+  stay too light are no accident of the four stacks. That three families need nine such doublets was noted by Ibáñez,
+  Marchesano and Rabadán (2001, pp. 5 and 6), who avoid the six extra ones with images under an orientifold: two of the
+  three quark doublets then run one way and the third the other way. With images nothing has to be left over, as the
+  next item says. So one of the demands that together single out three families here, that there are no images, also
+  brings the particles that speak against it.
+- **With images in a mirror, three families do not stand alone either, if the pieces close up exactly, no piece is empty
+  and no piece but perhaps the weak stack is its own image.** Here the strong force lives on one stack of three branes,
+  the weak force on one stack of two, and all charges balance. If the weak stack is its own image, the number of quark
+  doublets is even, whatever other matter there is (`SMAnchor.own_image_even`). If every stack has an image of its own,
+  three families always bring other coloured particles or triplets of the weak force, whether or not the weak stack has
+  a hypercharge, as long as the hypercharge has no anomaly (`SMAnchor.never_three_without_empty_pieces`). Two families
+  can stand alone (`SMAnchor.two_families_without_empty_pieces`, with right-handed neutrinos), and so can four
+  (`SMAnchor.mirrored_two_and_four_families`). With empty pieces two can do so if there is one
+  (`SMAnchor.mirrored_two_families`), and three if there are three of them (`SMAnchor.mirrored_three_families_alone`).
+  With other matter every number is possible (`SMAnchor.mirrored_any_number_of_families`). If the weak stack has an
+  image of its own and the mirror only changes a sign, the number of quark doublets is even also without the closing,
+  and for branes on a six-torus this has been in print since 2000 (Blumenhagen, Görlich, Körs and Lüst, p. 19). For a
+  mirror that exchanges the two numbers of a charge, or for a weak stack that is its own image, the closing is needed.
+  So under these conditions images can remove the extra doublets of the last item, but not together with three families.
+  Either some places stay empty, or further particles or something outside the stacks make the extra ones heavy, or the
+  three has another reason. All this is about the rule that pieces close up exactly, and nothing says that nature
+  follows it.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -2802,6 +2940,31 @@ itself. What is proved is relative, as listed.
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
   M. J. Dolan, A. Maharana and F. Quevedo, *D-branes at toric singularities: model building, Yukawa couplings and
   flavour physics*, JHEP 06 (2010), 092, arXiv 1002.1790, p. 4.
+- The two limits for the number of families: M. Kobayashi and T. Maskawa, *CP-violation in the renormalizable theory of
+  weak interaction*, Prog. Theor. Phys. 49 (1973), 652, honoured by the Nobel Prize in Physics 2008 "for the discovery
+  of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature"
+  (nobelprize.org); Y. Nir, *CP violation in meson decays*, arXiv hep-ph/0510413 (2005), pp. 14 and 16 (the choice of
+  the phases, eq. (42), the number that does not change with them, eq. (54), and when matter and antimatter differ, eq.
+  (56)); Particle Data Group, review *CKM quark-mixing matrix* (2025), pp. 12 and 13 (the fit with three families, and
+  the value of this number). The limit from above for branes at toric singular points: the paper of Krippendorf, Dolan,
+  Maharana and Quevedo named above, p. 4.
+- The masses on four stacks: I. Antoniadis, E. Kiritsis and T. N. Tomaras, *A D-brane alternative to unification*, arXiv
+  hep-ph/0004214 (2000), p. 7, eqs. (11) and (12) (the two versions of the model); H. E. Logan and D. MacLennan,
+  *Charged Higgs phenomenology in the flipped two Higgs doublet model*, arXiv 1002.4916 (2010), abstract; CMS
+  Collaboration, *Combined measurements and interpretations of Higgs boson production and decay rates in proton-proton
+  collisions at √s = 13 TeV*, arXiv 2602.18611 (2026), table 10. Extra doublets, and how images avoid them: the paper of
+  Ibáñez, Marchesano and Rabadán named above, pp. 5 and 6. The light particle that is left over: I. Antoniadis, E.
+  Kiritsis, J. Rizos and T. N. Tomaras, *D-branes and the standard model*, arXiv hep-th/0210263 (2002), p. 19; Particle
+  Data Group, review 89, *Axions and other similar particles* (2025), p. 1. Masses of neutrinos without right-handed
+  ones: Particle Data Group, review 14, *Neutrino masses, mixing, and oscillations* (2025), pp. 5 and 6, eqs. (14.22) to
+  (14.24), and on the search for a decay without neutrinos pp. 43 and 44. New charged particles: Particle Data Group,
+  summary table *Leptons* (2025), heavy charged lepton searches. The energy of the strings: CMS Collaboration, *Search
+  for high mass dijet resonances with a new background prediction method in proton-proton collisions at √s = 13 TeV*, J.
+  High Energy Phys. 05 (2020), 033, arXiv 1911.03947, table 1, with the strings of L. A. Anchordoqui, H. Goldberg, D.
+  Lüst, S. Nawata, S. Stieberger and T. R. Taylor, *Dijet signals for low mass strings at the LHC*, arXiv 0808.0497
+  (2008), abstract. Effects from outside the stacks: R. Blumenhagen, M. Cvetič and T. Weigand, *Spacetime instanton
+  corrections in 4D string vacua: the seesaw mechanism for D-brane models*, Nucl. Phys. B 771 (2007), 113, arXiv
+  hep-th/0609191, abstract.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3202,6 +3365,23 @@ No paper here uses these results; they are formalised for their own sake.
   drawn in space, up to moving the strands without cutting them, is not formalised. Loops do not occur in the statements
   either. "Three loops" stands for "every strand ends at the place where it started", and how often two loops are wound
   round each other is half the number of crossings of the two strands, counted with sign.
+- **Matter and antimatter as tables.** `SMAnchor.matter_differs_iff` is about unitary tables and the phases of their
+  rows and columns. That the quarks mix by such a table, that the phases of the quark fields may be chosen freely, and
+  that for three families the mixing makes matter and antimatter behave differently if and only if the table cannot be
+  made real and no two quarks of the same charge have the same mass, is physics and not formalised. With more families
+  this is enough, but not needed. For neutrinos the phases need not be free, so the statement is about quarks. The
+  condition on `N` in `SMAnchor.three_families_from_both_sides` asks only that some table of `N` families cannot be made
+  real. Other fields, such as a second Higgs field, can bring in further differences between matter and antimatter, also
+  for fewer families; they are not covered. That everything comes in as many alike copies as there are families is a
+  demand on all arrows between the pieces, the Higgs-like fields included. In `SMAnchor.StackRule` light and the strong
+  force are something the branes can leave when they bind; that they do bind like this is not asked. In
+  `SMAnchor.masses_on_four_stacks`, `SMAnchor.neutrino_mass_on_four_stacks`, `SMAnchor.higgs_fields_stay_apart`,
+  `SMAnchor.outside_effect_leaves_two_charges` and `SMAnchor.doublets_left_over` only charges under the stacks are
+  compared. Whether there is such an effect from outside, and how strong it is, is not formalised, and neither are the
+  masses in `GeV`. In `SMAnchor.never_three_without_empty_pieces` the numbers of arrows are net numbers: fields in pairs
+  of opposite charge are not seen, and that such pairs are heavy is assumed. That a string with one end on the weak
+  stack is a doublet of the weak force, that a forbidden mass is zero or very small, and which masses have been
+  excluded, is physics and not formalised.
 - **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
   `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
   that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
@@ -3698,6 +3878,24 @@ No paper here uses these results; they are formalised for their own sake.
   pairs of a list of three numbers and a permutation. The places where the strands end depend only on the table modulo
   two. That is why an odd number of families always gives three loops: modulo two the four charges are then `v`, `w`,
   `v + w` and `w` with `⟨v, w⟩ = 1`, and their round trip leaves every charge unchanged modulo two.
+- **The two limits for the number of families, and the masses on four stacks.** For two families choose the phases of
+  the columns so that the first row is real. The second row is at right angles to it, so it is a complex multiple of a
+  real row, and one phase makes the factor real. For three families take the table with the entries `ω^(i j)/√3`, where
+  `ω` is a third of a full turn, and let every further family stay by itself. In a table that can be made real all
+  products `V_ij V_kl V_il* V_kj*` are real, because they do not change with the phases. For this table one of them is
+  `ω/9`. The upper limit is `SMAnchor.alike_copies_limit` without a further shear. The four pieces are then handed over
+  to `SMAnchor.two_like_branes_are_enough`, and the example is the one of `SMAnchor.three_families_close_with_light`.
+  For the masses all sixteen strings are tried, and for the neutrinos all pairs of them. For what an effect from outside
+  leaves, the strings from the weak stack to the two single ones give one factor and the string from the strong to the
+  weak stack the other. For the number of quarks only the charge under the strong stack counts: a string that starts
+  there and ends elsewhere adds one, a string that runs the other way takes one away, and all others change nothing. For
+  the doublets the sum over all stacks is zero by the balance, and the part of the stack `a` is moved to the other side.
+  Two strings that leave the weak stack have the charge two there, and one further string can take only one of it away.
+  With images only odd and even numbers count. The strengths of all pieces add up to a multiple of twelve, and a piece
+  and its image have the same strength. So a piece that stands alone has an even strength, and both numbers of its
+  charge are even. If every stack has an image of its own, the strengths of the stacks alone add up to an even number.
+  For three families the other conditions leave a charge on only three stacks, those of three and of two branes and one
+  single brane, and all three strengths are odd.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which

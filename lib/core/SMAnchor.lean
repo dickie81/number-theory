@@ -405,6 +405,34 @@ singles the group out, and the facts that limit the answer.
   neither two nor three divides (zero is left out), so never three. And a demand that does not notice when one closed
   half is twisted against the other holds for every number of families on the eight pieces used for
   `any_number_of_families_on_eight_pieces`, or for none.
+* **The number of families between two limits** (`matter_differs_iff`, `three_families_from_both_sides`,
+  `stack_rule_gives_three`, `stack_rule_iff`): if pieces close up exactly in one full turn and all matter between them
+  comes in as many alike copies as there are families, there are at most three families. Fewer than three families
+  cannot tell matter from antimatter by the mixing of their quarks. So if they can, there are exactly three, on exactly
+  four pieces with a charge. If moreover no piece is empty or without a charge, the charges of all branes add up to
+  zero, and the branes can bind, like branes parting only to bind, so that light is left beside a strong force whose
+  matter can be heavy, then fewer than ten branes leave only the four stacks of the Standard Model's families or of
+  their mirror image.
+* **The masses that the four stacks allow** (`masses_on_four_stacks`, `neutrino_mass_on_four_stacks`,
+  `higgs_fields_stay_apart`): a single Higgs field can give the electron its mass only as the complex conjugate of one
+  that serves the up-type quarks, that is with all charges reversed, the down-type quarks need another one, and every
+  allowed term keeps the number of quarks less the number of antiquarks. Neutrinos can get a mass only from the second
+  Higgs field, taken twice as its complex conjugate. No allowed term mixes the two Higgs fields, and no single Higgs
+  field gives a mass to the pairs of matter particles with their charges that the stacks bring along. These are weak
+  spots of the stacks. One effect from outside with the charge of a product of the two Higgs fields can repair them, and
+  then only the number of quarks less the number of antiquarks and the hypercharge are kept by every term
+  (`outside_effect_leaves_two_charges`).
+* **Doublets left over** (`doublets_left_over`): on stacks that balance and have no mirror images, every quark doublet
+  that arrives at the weak stack needs as many doublets that leave it as there are colours. So with three colours, and
+  with the strong and the weak force on one stack each, every family brings two doublets besides its lepton doublet, and
+  no single Higgs field gives the two a mass together.
+* **On pieces that close up exactly with their images in a mirror, three families do not stand alone if no piece is
+  empty** (`own_image_even`, `never_three_without_empty_pieces`, `two_families_without_empty_pieces`): images can remove
+  such left-over particles. But let the strong force live on one stack of three branes and the weak force on one stack
+  of two, let the stacks close up exactly with their images and balance, and let no piece be empty. If the weak stack is
+  its own image and no other one is, the number of families is even. If every stack has an image of its own and there
+  are no other coloured particles and no triplets of the weak force, it is not three. Two families and four can stand
+  alone, and with empty pieces three can as well (`mirrored_three_families_alone`).
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -14023,6 +14051,451 @@ theorem open_list_with_light_and_force :
     by decide +kernel⟩, by unfold Binding.KeepsTogether; decide +kernel, ⟨0, by decide +kernel⟩, ![0, 2, -1],
     by unfold Binding.IsLight; decide +kernel⟩
 
+/-! ### The number of families between two limits
+
+If all matter comes in as many alike copies as there are families, pieces that close up exactly in one full turn allow
+at most three (`alike_copies_limit`). From below there is a limit of another kind. The quarks of up type and of down
+type mix, and by this mixing matter can behave differently from antimatter only if there are three or more families
+(`matter_differs_iff`). Kobayashi and Maskawa found that in 1973, and the difference has been measured. Both limits
+together leave exactly three families, and then exactly four pieces have a charge (`three_families_from_both_sides`). So
+the number of pieces does not have to be put in. With light and a strong force the whole rule for the stacks fits into
+one definition (`StackRule`). It can be met with three families and with no other number (`stack_rule_iff`). It was put
+together with the answer known, and that pieces close up, go round only once and carry alike copies are choices. Nothing
+here is a reason why nature should make them. The rule also leaves particles over that should not be there. Images in a
+mirror can remove them, but not together with three families, if the pieces close up exactly, no piece is empty and no
+piece but perhaps the weak stack is its own image (`own_image_even`, `never_three_without_empty_pieces`). -/
+
+section BothSides
+
+/-- A mixing table can be made real: there is a number of size one for every row and one for every column, a choice of
+phases, after which every entry is a real number. -/
+def CanBeMadeReal {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) : Prop :=
+  ∃ a b : Fin n → ℂ, (∀ i, ‖a i‖ = 1) ∧ (∀ j, ‖b j‖ = 1) ∧ ∀ i j, (a i * V i j * b j).im = 0
+
+/-- A number of size one times its conjugate is one. -/
+private theorem size_one {z : ℂ} (hz : ‖z‖ = 1) : z * starRingEnd ℂ z = 1 := by
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz, one_pow, Complex.ofReal_one]
+
+/-- The product round four entries, two of them conjugated, does not change with the phases. So it is real if the table
+can be made real. -/
+private theorem quartet_real {n : ℕ} {V : Matrix (Fin n) (Fin n) ℂ} (h : CanBeMadeReal V) (i k j l : Fin n) :
+    (V i j * V k l * (starRingEnd ℂ (V i l) * starRingEnd ℂ (V k j))).im = 0 := by
+  obtain ⟨a, b, ha, hb, h⟩ := h
+  have hr : ∀ i j, ∃ r : ℝ, a i * V i j * b j = r := fun i j =>
+    ⟨(a i * V i j * b j).re, Complex.ext rfl (by rw [h i j, Complex.ofReal_im])⟩
+  obtain ⟨r1, h1⟩ := hr i j
+  obtain ⟨r2, h2⟩ := hr k l
+  obtain ⟨r3, h3⟩ := hr i l
+  obtain ⟨r4, h4⟩ := hr k j
+  have e : V i j * V k l * (starRingEnd ℂ (V i l) * starRingEnd ℂ (V k j)) = ((r1 * r2 * (r3 * r4) : ℝ) : ℂ) := by
+    push_cast
+    have h3' : starRingEnd ℂ (a i * V i l * b l) = r3 := by rw [h3, Complex.conj_ofReal]
+    have h4' : starRingEnd ℂ (a k * V k j * b j) = r4 := by rw [h4, Complex.conj_ofReal]
+    rw [← h1, ← h2, ← h3', ← h4']
+    simp only [map_mul]
+    linear_combination (V i j * V k l * (starRingEnd ℂ (V i l) * starRingEnd ℂ (V k j))) *
+      (- (size_one (ha i)) * (a k * starRingEnd ℂ (a k) * (b j * starRingEnd ℂ (b j)) * (b l * starRingEnd ℂ (b l)))
+       - (size_one (ha k)) * ((b j * starRingEnd ℂ (b j)) * (b l * starRingEnd ℂ (b l)))
+       - (size_one (hb j)) * (b l * starRingEnd ℂ (b l)) - size_one (hb l))
+  rw [e, Complex.ofReal_im]
+
+/-- For two families every mixing table can be made real. The phases of the columns make the first row real. The second
+row is at right angles to it, so it is a multiple of a real row, and one phase makes the factor real. -/
+private theorem two_can_be_made_real {V : Matrix (Fin 2) (Fin 2) ℂ} (hV : V ∈ Matrix.unitaryGroup (Fin 2) ℂ) :
+    CanBeMadeReal V := by
+  have h1 := Matrix.mem_unitaryGroup_iff.1 hV
+  have h00 := congrFun (congrFun h1 0) 0
+  have h10 := congrFun (congrFun h1 1) 0
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.one_apply_eq, RCLike.star_def] at h00
+  rw [Matrix.one_apply_ne (by decide)] at h10
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, RCLike.star_def] at h10
+  obtain ⟨b0, hb0, e0⟩ := Complex.exists_norm_eq_mul_self (V 0 0)
+  obtain ⟨b1, hb1, e1⟩ := Complex.exists_norm_eq_mul_self (V 0 1)
+  set x : ℂ := (‖V 0 0‖ : ℂ) with hx
+  set y : ℂ := (‖V 0 1‖ : ℂ) with hy
+  have e0' : x = starRingEnd ℂ b0 * starRingEnd ℂ (V 0 0) := by
+    rw [← map_mul, ← e0, hx, Complex.conj_ofReal]
+  have e1' : y = starRingEnd ℂ b1 * starRingEnd ℂ (V 0 1) := by
+    rw [← map_mul, ← e1, hy, Complex.conj_ofReal]
+  have n1 : x * x + y * y = 1 := by
+    calc x * x + y * y = (b0 * V 0 0) * (starRingEnd ℂ b0 * starRingEnd ℂ (V 0 0)) +
+            (b1 * V 0 1) * (starRingEnd ℂ b1 * starRingEnd ℂ (V 0 1)) := by rw [← e0', ← e1', ← e0, ← e1]
+      _ = 1 := by linear_combination h00 + (V 0 0 * starRingEnd ℂ (V 0 0)) * size_one hb0 +
+            (V 0 1 * starRingEnd ℂ (V 0 1)) * size_one hb1
+  have n2 : (V 1 0 * b0) * x + (V 1 1 * b1) * y = 0 := by
+    rw [e0', e1']
+    linear_combination h10 + (V 1 0 * starRingEnd ℂ (V 0 0)) * size_one hb0 +
+      (V 1 1 * starRingEnd ℂ (V 0 1)) * size_one hb1
+  set c : ℂ := y * (V 1 0 * b0) - x * (V 1 1 * b1) with hc
+  have m0 : V 1 0 * b0 = c * y := by linear_combination (-(V 1 0 * b0)) * n1 + x * n2
+  have m1 : V 1 1 * b1 = -(c * x) := by linear_combination (-(V 1 1 * b1)) * n1 + y * n2
+  obtain ⟨a1, ha1, e2⟩ := Complex.exists_norm_eq_mul_self c
+  refine ⟨![1, a1], ![b0, b1], ?_, ?_, ?_⟩
+  · intro i
+    fin_cases i
+    · exact norm_one
+    · exact ha1
+  · intro i
+    fin_cases i
+    · exact hb0
+    · exact hb1
+  · intro i j
+    fin_cases i <;> fin_cases j
+    · show (1 * V 0 0 * b0).im = 0
+      rw [one_mul, mul_comm, ← e0, hx, Complex.ofReal_im]
+    · show (1 * V 0 1 * b1).im = 0
+      rw [one_mul, mul_comm, ← e1, hy, Complex.ofReal_im]
+    · show (a1 * V 1 0 * b0).im = 0
+      rw [mul_assoc, m0, ← mul_assoc, ← e2, hy, ← Complex.ofReal_mul, Complex.ofReal_im]
+    · show (a1 * V 1 1 * b1).im = 0
+      rw [mul_assoc, m1, mul_neg, ← mul_assoc, ← e2, hx, ← Complex.ofReal_mul, Complex.neg_im, Complex.ofReal_im,
+        neg_zero]
+
+/-- A third of a full turn, a cube root of one that is not real. -/
+private noncomputable def thirdTurn : ℂ := ⟨-1 / 2, √3 / 2⟩
+
+/-- The three powers of a third of a turn add up to zero, the third power is one, and the conjugate is the square. -/
+private theorem thirdTurn_facts :
+    thirdTurn ^ 3 = 1 ∧ 1 + thirdTurn + thirdTurn ^ 2 = 0 ∧ starRingEnd ℂ thirdTurn = thirdTurn ^ 2 := by
+  have h3 : √3 * √3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have h2 : thirdTurn ^ 2 = ⟨-1 / 2, -(√3 / 2)⟩ := by
+    rw [sq]
+    apply Complex.ext
+    · simp only [thirdTurn, Complex.mul_re]
+      linarith
+    · simp only [thirdTurn, Complex.mul_im]
+      ring
+  have h1 : 1 + thirdTurn + thirdTurn ^ 2 = 0 := by
+    rw [h2]
+    apply Complex.ext
+    · simp only [thirdTurn, Complex.add_re, Complex.one_re, Complex.zero_re]
+      norm_num
+    · simp only [thirdTurn, Complex.add_im, Complex.one_im, Complex.zero_im]
+      ring
+  refine ⟨by linear_combination (thirdTurn - 1) * h1, h1, ?_⟩
+  rw [h2]
+  apply Complex.ext
+  · simp only [thirdTurn, Complex.conj_re]
+  · simp only [thirdTurn, Complex.conj_im]
+
+/-- The mixing table of three families with the entries `ω ^ (i j) / √3`, where `ω` is a third of a full turn. All its
+entries have the same size. -/
+private noncomputable def evenMixing : Matrix (Fin 3) (Fin 3) ℂ :=
+  Matrix.of fun i j => (√3 : ℂ)⁻¹ * thirdTurn ^ ((i : ℕ) * j)
+
+/-- One over the square root of three, times itself and conjugated. -/
+private theorem root_three : (√3 : ℂ)⁻¹ * (√3 : ℂ)⁻¹ = 1 / 3 ∧ starRingEnd ℂ (√3 : ℂ)⁻¹ = (√3 : ℂ)⁻¹ := by
+  refine ⟨?_, by rw [map_inv₀, Complex.conj_ofReal]⟩
+  rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num), one_div]
+  norm_num
+
+/-- The rows of this table have length one and are at right angles to each other. -/
+private theorem evenMixing_mul : evenMixing * evenMixing.conjTranspose = 1 := by
+  obtain ⟨h3, h1, hc⟩ := thirdTurn_facts
+  obtain ⟨hs, hs2⟩ := root_three
+  have h5 : ∀ i j : Fin 3, ((i : ℕ) + 2 * j) % 3 = 0 ∧ i = j ∨ ((i : ℕ) + 2 * j) % 3 = 1 ∧ i ≠ j ∨
+      ((i : ℕ) + 2 * j) % 3 = 2 ∧ i ≠ j := by decide +kernel
+  ext i j
+  have e : ∀ m : Fin 3, evenMixing i m * evenMixing.conjTranspose m j =
+      1 / 3 * (thirdTurn ^ ((i : ℕ) + 2 * j)) ^ (m : ℕ) := fun m => by
+    rw [Matrix.conjTranspose_apply, evenMixing, Matrix.of_apply, Matrix.of_apply, RCLike.star_def, map_mul, map_pow,
+      hs2, hc, ← hs]
+    ring
+  have hsum : 1 / 3 * (thirdTurn ^ ((i : ℕ) + 2 * j)) ^ 0 + 1 / 3 * (thirdTurn ^ ((i : ℕ) + 2 * j)) ^ 1 +
+      1 / 3 * (thirdTurn ^ ((i : ℕ) + 2 * j)) ^ 2 = (1 : Matrix (Fin 3) (Fin 3) ℂ) i j := by
+    rw [pow_eq_pow_mod ((i : ℕ) + 2 * j) h3]
+    rcases h5 i j with ⟨h5, h6⟩ | ⟨h5, h6⟩ | ⟨h5, h6⟩
+    · rw [h5, h6, Matrix.one_apply_eq]
+      ring
+    · rw [h5, Matrix.one_apply_ne h6]
+      linear_combination (1 / 3 : ℂ) * h1
+    · rw [h5, Matrix.one_apply_ne h6]
+      linear_combination (1 / 3 : ℂ) * h1 + (thirdTurn / 3) * h3
+  rw [Matrix.mul_apply, Fin.sum_univ_three, e, e, e]
+  exact hsum
+
+/-- With three or more families there is a mixing table that cannot be made real: the table `evenMixing` for the first
+three, while every further family stays by itself. -/
+private theorem three_cannot {n : ℕ} (hn : 3 ≤ n) : ∃ V ∈ Matrix.unitaryGroup (Fin n) ℂ, ¬ CanBeMadeReal V := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+  let e := (finSumFinEquiv (m := 3) (n := k)).symm
+  refine ⟨(Matrix.fromBlocks evenMixing 0 0 1).submatrix e e, ?_, fun h => ?_⟩
+  · rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix,
+      Matrix.submatrix_mul_equiv, Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, evenMixing_mul]
+    simp
+  · obtain ⟨-, -, hc⟩ := thirdTurn_facts
+    obtain ⟨hs, hs2⟩ := root_three
+    have h0 := quartet_real h (Fin.castAdd k 0) (Fin.castAdd k 1) (Fin.castAdd k 0) (Fin.castAdd k 1)
+    have he : ∀ i : Fin 3, e (Fin.castAdd k i) = Sum.inl i := fun i => finSumFinEquiv_symm_apply_castAdd i
+    simp only [Matrix.submatrix_apply, he, Matrix.fromBlocks_apply₁₁, evenMixing, Matrix.of_apply, map_mul, map_pow,
+      hs2, hc] at h0
+    have h4 : (√3 : ℂ)⁻¹ * thirdTurn ^ ((0 : Fin 3) * (0 : Fin 3) : ℕ) *
+        ((√3 : ℂ)⁻¹ * thirdTurn ^ ((1 : Fin 3) * (1 : Fin 3) : ℕ)) *
+        ((√3 : ℂ)⁻¹ * (thirdTurn ^ 2) ^ ((0 : Fin 3) * (1 : Fin 3) : ℕ) *
+          ((√3 : ℂ)⁻¹ * (thirdTurn ^ 2) ^ ((1 : Fin 3) * (0 : Fin 3) : ℕ))) = ((1 / 9 : ℝ) : ℂ) * thirdTurn := by
+      have h5 : ((0 : Fin 3) * (0 : Fin 3) : ℕ) = 0 ∧ ((1 : Fin 3) * (1 : Fin 3) : ℕ) = 1 ∧
+          ((0 : Fin 3) * (1 : Fin 3) : ℕ) = 0 ∧ ((1 : Fin 3) * (0 : Fin 3) : ℕ) = 0 := by decide +kernel
+      rw [h5.1, h5.2.1, h5.2.2.1, h5.2.2.2]
+      push_cast
+      linear_combination (thirdTurn * ((√3 : ℂ)⁻¹ * (√3 : ℂ)⁻¹ + 1 / 3)) * hs
+    rw [h4, Complex.im_ofReal_mul] at h0
+    have h6 : (0 : ℝ) < √3 := Real.sqrt_pos.2 (by norm_num)
+    have h7 : thirdTurn.im = √3 / 2 := rfl
+    rw [h7] at h0
+    linarith
+
+/-- **For three or more families, and for no smaller number, there are mixing tables that cannot be made real, so that
+matter and antimatter can behave differently.** The quarks of up type and of down type of `n` families mix by a table
+`V` of `n` rows and columns that is unitary: its rows have length one and are at right angles to each other. Every quark
+field may be multiplied by a number of size one, which multiplies a row or a column of `V`. If the table can be made
+real in this way, antiquarks mix just as quarks do. If it cannot, and no two quarks of the same charge have the same
+mass, the mixing tells matter from antimatter (physics, not formalised). For one or two families every table can be made
+real. For three families the table with the entries `ω ^ (i j) / √3` cannot, where `ω` is a third of a full turn: the
+product round four of its entries is not real, and such a product does not change with the phases. This is the theorem
+of M. Kobayashi and T. Maskawa (1973). -/
+theorem matter_differs_iff (n : ℕ) : (∃ V ∈ Matrix.unitaryGroup (Fin n) ℂ, ¬ CanBeMadeReal V) ↔ 3 ≤ n := by
+  refine ⟨fun ⟨V, hV, h⟩ => ?_, three_cannot⟩
+  by_contra! hn
+  apply h
+  interval_cases n
+  · exact ⟨fun _ => 1, fun _ => 1, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩
+  · obtain ⟨c, hc, e⟩ := Complex.exists_norm_eq_mul_self (V 0 0)
+    refine ⟨fun _ => c, fun _ => 1, fun _ => hc, fun _ => norm_one, fun i j => ?_⟩
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0, mul_one, ← e, Complex.ofReal_im]
+  · exact two_can_be_made_real hV
+
+/-- **If pieces with matter between them close up exactly in one full turn, all this matter comes in as many alike
+copies as there are families, and the mixing of the quarks can tell matter from antimatter, there are exactly three
+families, and exactly four of the pieces have a charge.** There are `N` families, and every number of arrows between two
+pieces is a multiple of `N`. The strengths add up to twelve for one full turn (`strengths_count_turns`), and with matter
+there is no smaller number of turns. From above, at most three alike copies fit into one full turn, and three only on
+four pieces with a charge (`alike_copies_limit`). From below, fewer than three families cannot tell matter from
+antimatter by the mixing of their quarks (`matter_differs_iff`). So the number of pieces does not have to be put in. In
+more turns more alike copies fit: four need at least two turns and five at least five (`alike_copies_least_strength`).
+Copies that are not alike can be of any number, on eight pieces that go round twice
+(`any_number_of_families_on_eight_pieces`). That pieces close up, that they go round once and that everything between
+them comes in alike copies are choices, made with the answer known. -/
+theorem three_families_from_both_sides {ι : Type*} {p q : ι → ℤ} {l : List ι} {N : ℕ}
+    (hcopies : ∀ j ∈ l, ∀ k ∈ l, (N : ℤ) ∣ p j * q k - q j * p k)
+    (hmatter : ∃ j ∈ l, ∃ k ∈ l, p j * q k ≠ q j * p k) (hclose : roundTrip p q l = 1)
+    (honce : (l.map fun i => Int.gcd (p i) (q i) ^ 2).sum = 12)
+    (hdiffers : ∃ V ∈ Matrix.unitaryGroup (Fin N) ℂ, ¬ CanBeMadeReal V) :
+    N = 3 ∧ (l.filter fun i => p i ≠ 0 ∨ q i ≠ 0).length = 4 := by
+  have h3 := (matter_differs_iff N).1 hdiffers
+  have h0 : planeShear 0 1 0 = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [planeShear]
+  have h := (alike_copies_limit (s := 0) (P := 1) (Q := 0) hcopies hmatter isCoprime_one_left
+    (by rw [hclose, mul_one]; exact h0)).2.2 (by rw [zero_add, honce])
+  have h4 : N = 3 := le_antisymm h.1 h3
+  have h5 := h.2 h4
+  rw [ite_eq_left rfl, add_zero] at h5
+  exact ⟨h4, h5⟩
+
+/-- The whole rule for the stacks, with everything it asks for. There are `r` stacks with the charges `p j` and `q j`,
+the stack `j` holds `n j` branes, and `N` is the number of families. Neither the number of stacks nor the number of
+colours nor the number of families is given. The number `N` enters only twice: all numbers of arrows are multiples of
+it, and it is the size of the mixing table. That the matter really consists of families of the Standard Model is not
+asked. -/
+structure StackRule {r : ℕ} (N : ℕ) (p q : Fin r → ℤ) (n : Fin r → ℕ) : Prop where
+  /-- Every stack has a charge other than zero. -/
+  charged : ∀ j, p j ≠ 0 ∨ q j ≠ 0
+  /-- Every stack holds a brane. -/
+  occupied : ∀ j, 1 ≤ n j
+  /-- Going once round all stacks changes no charge. -/
+  closes : roundTrip p q (List.finRange r) = 1
+  /-- The strengths add up to twelve: one full turn (`strengths_count_turns`). -/
+  once : ∑ j, Int.gcd (p j) (q j) ^ 2 = 12
+  /-- The charges of all branes add up to zero. -/
+  balanced : ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0
+  /-- There is matter, an arrow between two stacks. -/
+  matter : ∃ j k, p j * q k ≠ q j * p k
+  /-- All matter comes in as many alike copies as there are families. -/
+  alike : ∀ j k, (N : ℤ) ∣ p j * q k - q j * p k
+  /-- The branes can bind, like branes parting only to bind, so that light is left beside a strong force of two or more
+  colours whose matter can be heavy. -/
+  light_and_force : ∃ B : Binding n, B.KeepsTogether ∧ (∃ l, B.IsLight p q l) ∧ B.LeavesForce 2 p q
+  /-- The mixing of the quarks can tell matter from antimatter. -/
+  differs : ∃ V ∈ Matrix.unitaryGroup (Fin N) ℂ, ¬ CanBeMadeReal V
+
+/-- **Stacks that obey the whole rule are always four, the number of families in it is three, and if they hold fewer
+than ten branes they are the stacks of the Standard Model's families or of their mirror image.** `CarriesFamilies` says
+that the four stacks hold `3`, `2`, `1` and `1` branes and which arrows run between them. So with fewer than ten branes
+three colours, the weak force and the number of seven branes come out too, and no other set of that size obeys the rule.
+For ten or more branes this is left open. The rule has three facts about our world in it: light, a strong force, and the
+difference between matter and antimatter. The other demands, above all closing up, one turn and alike copies, are
+choices, made with the answer known, and nothing is said about masses or about how strong the forces are. The parts are
+`three_families_from_both_sides` and `two_like_branes_are_enough`. -/
+theorem stack_rule_gives_three {r N : ℕ} {p q : Fin r → ℤ} {n : Fin r → ℕ} (h : StackRule N p q n) :
+    r = 4 ∧ N = 3 ∧ (∑ j, n j < 10 → ∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) := by
+  obtain ⟨hcharge, hn, hclose, honce, ⟨hP, hQ⟩, ⟨j₀, k₀, h0⟩, hcopies, ⟨B, hB, hL, hF⟩, hdiffers⟩ := h
+  obtain ⟨h3, h4⟩ := three_families_from_both_sides (l := List.finRange r) (fun j _ k _ => hcopies j k)
+    ⟨j₀, List.mem_finRange _, k₀, List.mem_finRange _, h0⟩ hclose (by rw [← Fin.sum_univ_def]; exact honce) hdiffers
+  rw [List.filter_eq_self.2 (fun j _ => decide_eq_true (hcharge j)), List.length_finRange] at h4
+  subst h4
+  refine ⟨rfl, h3, fun hfew => ?_⟩
+  rcases two_like_branes_are_enough (h := hclose) ⟨j₀, k₀, sub_ne_zero.2 h0⟩ hP hQ hn B hB hF (Or.inl hL) with h | h
+  · exact h
+  · omega
+
+/-- **The whole rule can be met with three families and with no other number.** The example is the set of
+`three_families_close_with_light`: four stacks of `1`, `3`, `2` and `1` branes with the charges `(-2, -3)`, `(1, 0)`,
+`(0, 3)` and `(-1, -3)`. The closing alone leaves more: in one full turn there is room for one, two or three alike
+copies, and in more turns also for four or five (`alike_copies_iff`). -/
+theorem stack_rule_iff {N : ℕ} : (∃ (r : ℕ) (p q : Fin r → ℤ) (n : Fin r → ℕ), StackRule N p q n) ↔ N = 3 := by
+  refine ⟨fun ⟨_, _, _, _, h⟩ => (stack_rule_gives_three h).2.1, fun h => ?_⟩
+  subst h
+  obtain ⟨⟨hclose, hP, hQ⟩, -, -, B, hB, ⟨b, hb, hF⟩, hL⟩ := three_families_close_with_light
+  exact ⟨4, ![-2, 1, 0, -1], ![-3, 0, 3, -3], ![1, 3, 2, 1], by decide, by decide, hclose, by decide +kernel, ⟨hP, hQ⟩,
+    ⟨1, 2, by decide⟩, by decide +kernel, ⟨B, hB, hL, b, le_trans (by decide) hb, hF⟩, (matter_differs_iff 3).2 le_rfl⟩
+
+/-! #### Which masses the four stacks allow -/
+
+/-- The charges of a string that runs from the stack `i` to the stack `j`: one under the first stack and minus one under
+the second. The complex conjugate of a field is not a further field. It is the same field with all charges reversed, a
+string that runs the other way. -/
+def stringCharge {ι : Type*} [DecidableEq ι] (i j : ι) : ι → ℤ := Pi.single i 1 - Pi.single j 1
+
+/-- **On the four stacks of the families a single Higgs field can give the electron its mass only as the complex
+conjugate of one that serves the up-type quarks, the down-type quarks need another one, and every allowed term keeps the
+number of quarks less the number of antiquarks.** The stacks `0`, `1`, `2` and `3` are the strong one, the weak one and
+the two single ones of `CarriesFamilies`, with the arrows `Q` from `0` to `1`, `u^c` from `2` to `0`, `d^c` from `3` to
+`0`, `L` from `1` to `3` and `e^c` from `3` to `2`. A mass term is a product of two such fields and a Higgs field whose
+charges under all four stacks add up to zero. For the up-type quarks the Higgs field runs from `1` to `2`, for the
+down-type quarks from `1` to `3`, and for the electron and its heavier copies from `2` to `1`, which is the complex
+conjugate of the first. With supersymmetry a complex conjugate may not appear in such a term. Then these particles get
+no mass from a single Higgs field, unless there is a separate one that itself runs from `2` to `1`. The last part is
+about products of any number of strings: if their charges add up to zero, as many strings start at the strong stack and
+end elsewhere as the other way round. So no allowed term changes the number of quarks less the number of antiquarks, and
+by such terms three quarks cannot turn into a lepton. That one Higgs field serves the up-type quarks and the leptons in
+one version of a model of this kind is known (I. Antoniadis, E. Kiritsis and T. N. Tomaras, arXiv hep-ph/0004214, eq.
+(12)). Effects that break the charges of the stacks, as instantons can, are not covered. -/
+theorem masses_on_four_stacks :
+    (∀ i j : Fin 4, (stringCharge 0 1 + stringCharge 2 0 + stringCharge i j = 0 ↔ i = 1 ∧ j = 2) ∧
+      (stringCharge 0 1 + stringCharge 3 0 + stringCharge i j = 0 ↔ i = 1 ∧ j = 3) ∧
+      (stringCharge 1 3 + stringCharge 3 2 + stringCharge i j = 0 ↔ i = 2 ∧ j = 1)) ∧
+    ∀ l : List (Fin 4 × Fin 4), (l.map fun s => stringCharge s.1 s.2).sum = 0 →
+      (l.countP fun s => s.1 = 0 ∧ s.2 ≠ 0) = l.countP fun s => s.2 = 0 ∧ s.1 ≠ 0 := by
+  refine ⟨by decide +kernel, fun l hl => ?_⟩
+  have key : ∀ m : List (Fin 4 × Fin 4), (m.map fun s => stringCharge s.1 s.2).sum 0 =
+      (m.countP fun s => s.1 = 0 ∧ s.2 ≠ 0 : ℤ) - m.countP fun s => s.2 = 0 ∧ s.1 ≠ 0 := by
+    intro m
+    induction m with
+    | nil => rfl
+    | cons s m ih =>
+      have h1 : ∀ s : Fin 4 × Fin 4, stringCharge s.1 s.2 0 =
+          (if s.1 = 0 ∧ s.2 ≠ 0 then 1 else 0) - if s.2 = 0 ∧ s.1 ≠ 0 then 1 else 0 := by decide +kernel
+      rw [List.map_cons, List.sum_cons, Pi.add_apply, ih, h1 s, List.countP_cons, List.countP_cons]
+      push_cast
+      simp only [decide_eq_true_eq]
+      ring
+  have h2 := key l
+  rw [hl, Pi.zero_apply] at h2
+  omega
+
+/-- **On the four stacks of the families two lepton doublets and two further strings have the total charge zero only
+if both further strings are complex conjugates of the Higgs field that serves the down-type quarks.** So these
+charges allow neutrinos a mass, although the stacks have no right-handed neutrinos: a term with two lepton doublets
+and this one Higgs field twice, each time as its complex conjugate. A term with two doublets and two Higgs fields is
+the usual way to give neutrinos a mass without right-handed ones (Particle Data Group 2025, review 14, eq. (14.22)).
+Such a mass is small, because it is divided by a high energy, here that of the strings, and neutrinos with it are
+their own antiparticles. Whether they are is not known. With supersymmetry a complex conjugate may not appear in such
+a term, and then the charges forbid it. The numbers are those of `masses_on_four_stacks`, with the lepton doublet
+from `1` to `3`. -/
+theorem neutrino_mass_on_four_stacks : ∀ i j k m : Fin 4,
+    stringCharge (1 : Fin 4) 3 + stringCharge 1 3 + stringCharge i j + stringCharge k m = 0 ↔
+      (i = 3 ∧ j = 1) ∧ k = 3 ∧ m = 1 := by
+  decide +kernel
+
+/-- **On the four stacks of the families every allowed product of the two Higgs fields contains each of them as often as
+its complex conjugate, and no single Higgs field gives a mass to a pair of matter particles with their charges.** The
+first Higgs field runs from the stack `1` to the stack `2` and serves the up-type quarks, the second runs from `1` to
+`3` and serves the down-type quarks (`masses_on_four_stacks`). In the first part `x` and `y` say how often each of them
+occurs, less how often its complex conjugate does. So the term with one of each, which would mix the two, is forbidden.
+This is a weak spot of these stacks, for two reasons. When both fields take a value everywhere, their phases can turn in
+two independent ways without any cost. One of them is used up by the `Z` particle. The other is left over as a very
+light particle, an axion at the energy of the weak force, and axions of that kind have been excluded by experiment
+(Particle Data Group 2025, review 89, p. 1). For models of this kind that is known and unwanted (I. Antoniadis, E.
+Kiritsis, J. Rizos and T. N. Tomaras, arXiv hep-th/0210263, p. 19). And beside the families the stacks bring pairs of
+matter particles with the charges of these two fields, one pair for every family (`CarriesFamilies`). They are particles
+of the kind of the electron, not further Higgs particles. By the second part no single Higgs field gives them a mass.
+The complex conjugates of both at once can, but such a mass is smaller by about the ratio of the energy of the weak
+force to that of the strings, while new charged particles of this kind have been excluded up to about `100 GeV`. So
+something outside the four stacks would have to break their charges. All of this but the first sentence is physics and
+not formalised. -/
+theorem higgs_fields_stay_apart :
+    (∀ x y : ℤ, x • stringCharge (1 : Fin 4) 2 + y • stringCharge 1 3 = 0 ↔ x = 0 ∧ y = 0) ∧
+      ∀ i j : Fin 4, stringCharge 1 2 + stringCharge 1 3 + stringCharge i j ≠ 0 := by
+  refine ⟨fun x y => ⟨fun h => ?_, fun h => by rw [h.1, h.2, zero_smul, zero_smul, add_zero]⟩, by decide +kernel⟩
+  have e : stringCharge (1 : Fin 4) 2 2 = -1 ∧ stringCharge (1 : Fin 4) 3 2 = 0 ∧ stringCharge (1 : Fin 4) 2 3 = 0 ∧
+      stringCharge (1 : Fin 4) 3 3 = -1 := by decide +kernel
+  have h2 := congrFun h 2
+  have h3 := congrFun h 3
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, e.1, e.2.1, e.2.2.1, e.2.2.2] at h2 h3
+  omega
+
+/-- **If something outside the four stacks of the families supplies the charge of a product of the two Higgs fields, the
+electron can get its mass from the Higgs field of the down-type quarks as well, and every charge that all terms then
+keep is made up of two: the number of quarks less the number of antiquarks, and the hypercharge.** The stacks and the
+two Higgs fields are those of `higgs_fields_stay_apart`. The product of the two Higgs fields and the product of a pair
+of the further matter particles have the same charges, so one such effect lets the two Higgs fields mix and gives the
+pairs a mass. The first part says that a lepton doublet, the electron's partner `e^c` and the second Higgs field
+together have these charges too. In the second part `f` gives every stack a number, and a string from `i` to `j` then
+has the charge `f i - f j`, which is the sum shown. The effect keeps this charge just when it is a multiple of the
+number of quarks less antiquarks plus a multiple of the hypercharge, in sixths. So after the repair no other charge of
+the stacks forbids a term. In string theory effects are known that can supply such a charge in models with supersymmetry
+(R. Blumenhagen, M. Cvetič and T. Weigand, arXiv hep-th/0609191, abstract). Effects with other charges can exist as
+well, and then the number of quarks less antiquarks need not be kept either. -/
+theorem outside_effect_leaves_two_charges :
+    stringCharge (1 : Fin 4) 3 + stringCharge 3 2 + stringCharge 1 3 = stringCharge 1 2 + stringCharge 1 3 ∧
+      ∀ f : Fin 4 → ℚ, ∑ k, f k * ((stringCharge 1 2 k + stringCharge 1 3 k : ℤ) : ℚ) = 0 ↔
+        ∃ s t : ℚ, ∀ i j : Fin 4, ∑ k, f k * (stringCharge i j k : ℚ) =
+          s * ((if i = 0 then 1 else 0) - if j = 0 then 1 else 0) + t * (![-1, 0, 3, -3] j - ![-1, 0, 3, -3] i) := by
+  have e : ∀ (f : Fin 4 → ℚ) (i j : Fin 4), ∑ k, f k * (stringCharge i j k : ℚ) = f i - f j := fun f i j => by
+    simp only [stringCharge, Pi.sub_apply, Pi.single_apply, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero,
+      mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  refine ⟨by decide +kernel, fun f => ?_⟩
+  simp only [Int.cast_add, mul_add, Finset.sum_add_distrib, e]
+  refine ⟨fun h => ⟨f 0 - f 1 - (f 1 - f 2) / 3, (f 1 - f 2) / 3, fun i j => ?_⟩, fun ⟨s, t, h⟩ => ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp <;> linarith
+  · have h2 := h 1 2
+    have h3 := h 1 3
+    simp at h2 h3
+    linarith
+
+/-- **If stacks balance and `N` quark doublets run from a stack of `m` branes to the weak stack, then `m N` doublets,
+less those that arrive, run on from there to the other stacks, and no single string makes up for the charges of two
+doublets that leave.** The weak stack is `b`, the stack of the quarks is `a`, and `N` is `p a * q b - q a * p b`. A
+doublet of the weak force is a string with one end on `b`, and for every stack at its other end it counts as often as
+that stack has branes. With three colours every family needs three doublets that leave. One is its lepton doublet. The
+other two are left over, and by the second part neither a mass of their own nor a single Higgs field makes the two heavy
+together. So on stacks that balance and have no mirror images, with the strong and the weak force on one stack each,
+every family brings such a pair. Unless there are further particles for it to pair with, or something else breaks the
+charges, it stays light and should have been seen. On the four stacks of the families the two have the charges of the
+two Higgs fields (`higgs_fields_stay_apart`). That three families need nine such doublets if all quark doublets run the
+same way is known. With images under an orientifold two of the quark doublets can run one way and the third the other
+way, and then nothing has to be left over (L. E. Ibáñez, F. Marchesano and R. Rabadán, arXiv hep-th/0105155, pp. 5 and
+6). But with images closing up exactly no longer fixes the number of families (`mirrored_any_number_of_families`). -/
+theorem doublets_left_over {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℤ} {n : ι → ℕ} (a b : ι)
+    (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0) :
+    (∑ j ∈ Finset.univ.erase a, (n j : ℤ) * (p b * q j - q b * p j) = n a * (p a * q b - q a * p b)) ∧
+      ∀ x y i j, x ≠ b → y ≠ b → stringCharge b x + stringCharge b y + stringCharge i j ≠ 0 := by
+  constructor
+  · have h : ∑ j, (n j : ℤ) * (p b * q j - q b * p j) = 0 := by
+      calc ∑ j, (n j : ℤ) * (p b * q j - q b * p j) = p b * ∑ j, (n j : ℤ) * q j - q b * ∑ j, (n j : ℤ) * p j := by
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+            exact Finset.sum_congr rfl fun j _ => by ring
+        _ = 0 := by rw [hP, hQ, mul_zero, mul_zero, sub_zero]
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a)] at h
+    linarith
+  · intro x y i j hx hy h
+    have h1 := congrFun h b
+    simp only [stringCharge, Pi.add_apply, Pi.sub_apply, Pi.single_eq_same, Pi.single_eq_of_ne hx.symm,
+      Pi.single_eq_of_ne hy.symm, Pi.zero_apply, Pi.single_apply] at h1
+    split_ifs at h1 <;> omega
+
+end BothSides
+
 /-! ### A published upper limit on the number of families, from geometry -/
 
 /-- **At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane
@@ -19361,6 +19834,812 @@ theorem mirrored_four_places :
   refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩ <;> decide +kernel
 
 end MirrorImages
+
+/-! ### Families that stand alone, with images in a mirror
+
+Stacks without images bring further particles along with the families (`doublets_left_over`). Images in a mirror can
+remove them. But if pieces close up exactly with their images and no piece is empty, this does not happen for three
+families, as long as the strong and the weak force live on one stack each and no piece but perhaps the weak stack is its
+own image (`own_image_even`, `never_three_without_empty_pieces`). Two families and four can stand alone, and with empty
+pieces three can (`mirrored_three_families_alone`). -/
+
+section StandAlone
+
+/-- Pieces and their images together have twice the strength of the pieces alone. -/
+private theorem mirrored_strengths {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (p q : ι → ℤ)
+    (l : List ι) : ((withMirrorList l).map fun i => Int.gcd (withMirrorP R p q i) (withMirrorQ R p q i) ^ 2).sum =
+      2 * (l.map fun i => Int.gcd (p i) (q i) ^ 2).sum := by
+  have h : (fun i => Int.gcd (withMirrorP R p q i) (withMirrorQ R p q i) ^ 2) ∘ Sum.inr =
+      fun i => Int.gcd (p i) (q i) ^ 2 := by
+    funext i
+    change Int.gcd (R 0 0 * p i + R 0 1 * q i) (R 1 0 * p i + R 1 1 * q i) ^ 2 = _
+    rw [gcd_mirror hR]
+  unfold withMirrorList
+  rw [List.map_append, List.sum_append, List.map_map, List.map_map, h, List.map_reverse, List.sum_reverse, two_mul]
+  rfl
+
+/-- **If pieces close up exactly, one of them stands alone and all others come in pairs of a piece and its image in a
+mirror, then the number of arrows between the one that stands alone and any charge is even.** So if the weak force lives
+on a stack that is its own image and no other piece is, the number of quark doublets is even, and with it the number of
+families, whatever other matter there is. The piece that stands alone has the charge `(x, y)`, and `(s, t)` is the
+charge of any stack, for example of the strong one. The reason is short. The strengths of all pieces add up to a
+multiple of twelve (`strengths_count_turns`), and a piece and its image have the same strength. So the piece that stands
+alone has an even strength, and then both numbers of its charge are even. Pieces without branes are allowed, if they
+come in pairs too. With a second piece that stands alone the number can be odd, also if that piece has no branes
+(`mirrored_three_families_alone`). -/
+theorem own_image_even {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ} {l : List ι}
+    {x y : ℤ} (h : planeShear 1 x y * roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1)
+    (s t : ℤ) : 2 ∣ s * y - t * x := by
+  have h1 : roundTrip (fun i : Option (ι ⊕ ι) => i.elim x (withMirrorP R p q)) (fun i => i.elim y (withMirrorQ R p q))
+      (none :: (withMirrorList l).map some) = 1 := by
+    rw [roundTrip, ← roundTrip_map]
+    exact h
+  have h2 := strengths_count_turns h1 (x := 1) (y := 0) (Or.inl one_ne_zero)
+  rw [List.map_cons, List.sum_cons, List.map_map] at h2
+  have h3 : ((withMirrorList l).map ((fun i : Option (ι ⊕ ι) => Int.gcd (i.elim x (withMirrorP R p q))
+      (i.elim y (withMirrorQ R p q)) ^ 2) ∘ some)).sum = 2 * (l.map fun i => Int.gcd (p i) (q i) ^ 2).sum :=
+    mirrored_strengths hR p q l
+  rw [h3] at h2
+  have h4 : 2 ∣ Int.gcd x y := by
+    have h5 : 2 ∣ Int.gcd x y ^ 2 := by
+      change Int.gcd x y ^ 2 + _ = _ at h2
+      omega
+    exact Nat.prime_two.dvd_of_dvd_pow h5
+  have hx : (2 : ℤ) ∣ x := (Int.natCast_dvd_natCast.2 h4).trans (Int.gcd_dvd_left ..)
+  have hy : (2 : ℤ) ∣ y := (Int.natCast_dvd_natCast.2 h4).trans (Int.gcd_dvd_right ..)
+  exact dvd_sub (hy.mul_left s) (hx.mul_left t)
+
+/-- If a charge is parallel to `(a, b)` and `a` is odd, its strength is odd just when its first number is. -/
+private theorem parallel_parity {a b x y : ℤ} (ha : ¬ 2 ∣ a) (h : x * b - y * a = 0) :
+    ((Int.gcd x y ^ 2 : ℕ) : ℤ) % 2 = x % 2 := by
+  have h1 : 2 ∣ Int.gcd x y ↔ 2 ∣ x := by
+    constructor
+    · intro h2
+      exact (Int.natCast_dvd_natCast.2 h2).trans (Int.gcd_dvd_left ..)
+    · intro h2
+      have h3 : (2 : ℤ) ∣ y * a := by
+        rw [show y * a = x * b by linear_combination -h]
+        exact h2.mul_right b
+      have h4 : (2 : ℤ) ∣ y := (Int.prime_two.dvd_mul.1 h3).resolve_right ha
+      exact Int.natCast_dvd_natCast.1 (Int.dvd_coe_gcd h2 h4)
+  have h2 : 2 ∣ Int.gcd x y ^ 2 ↔ 2 ∣ Int.gcd x y :=
+    ⟨fun h2 => Nat.prime_two.dvd_of_dvd_pow h2, fun h2 => dvd_pow h2 two_ne_zero⟩
+  omega
+
+/-- Two stacks with images in a mirror, whose tables of numbers are written out: if there are no sextets and no
+triplets, the balances hold and the number of arrows is odd, the other branes have the opposite charge of the first
+stack, and the arrows between the two stacks are as many as those from the first stack to its image. -/
+private theorem mirrored_core {r s t x y a₁ a₂ b₁ b₂ X Z : ℤ} (hr : r * r + s * t = 1)
+    (hx : 3 * (a₁ + (r * a₁ + s * a₂)) + (2 * (b₁ + (r * b₁ + s * b₂)) + ((1 + r) * X + s * Z)) = 4 * x)
+    (hy : 3 * (a₂ + (t * a₁ + -r * a₂)) + (2 * (b₂ + (t * b₁ + -r * b₂)) + (t * X + (1 - r) * Z)) = 4 * y)
+    (hYP : 3 * -1 * (a₁ - (r * a₁ + s * a₂)) + (2 * 0 * (b₁ - (r * b₁ + s * b₂)) + -3 * ((1 - r) * X + -s * Z)) = 0)
+    (hYQ : 3 * -1 * (a₂ - (t * a₁ + -r * a₂)) + (2 * 0 * (b₂ - (t * b₁ + -r * b₂)) + -3 * (-t * X + (1 + r) * Z)) = 0)
+    (h6 : (r * a₁ + s * a₂) * a₂ - (t * a₁ + -r * a₂) * a₁ = x * a₂ - y * a₁)
+    (h3 : (r * b₁ + s * b₂) * b₂ - (t * b₁ + -r * b₂) * b₁ = x * b₂ - y * b₁)
+    (hN : ¬ 2 ∣ a₁ * b₂ - a₂ * b₁ + (a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂))) :
+    (X = -a₁ ∧ Z = -a₂) ∧ a₁ * b₂ - a₂ * b₁ + (a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂)) =
+      a₁ * (t * a₁ + -r * a₂) - a₂ * (r * a₁ + s * a₂) := by
+  -- the plane is its own image
+  have o1 : r * x + s * y = x := by
+    have : 4 * (r * x + s * y) = 4 * x := by
+      linear_combination (-r + 1) * hx - s * hy + (3 * a₁ + 2 * b₁ + X) * hr
+    omega
+  have o2 : t * x - r * y = y := by
+    have : 4 * (t * x - r * y) = 4 * y := by
+      linear_combination (-t) * hx + (r + 1) * hy + (3 * a₂ + 2 * b₂ + Z) * hr
+    omega
+  have fix : ∀ u₁ u₂ v₁ v₂ : ℤ, r * u₁ + s * u₂ = u₁ → t * u₁ - r * u₂ = u₂ → r * v₁ + s * v₂ = v₁ →
+      t * v₁ - r * v₂ = v₂ → u₁ * v₂ - u₂ * v₁ = 0 := fun u₁ u₂ v₁ v₂ e1 e2 e3 e4 => by
+    have : 2 * (u₁ * v₂ - u₂ * v₁) = 0 := by
+      linear_combination (-(u₁ * v₂ - u₂ * v₁)) * hr - (t * v₁ - r * v₂) * e1 - u₁ * e4 +
+        (r * v₁ + s * v₂) * e2 + u₂ * e3
+    omega
+  obtain ⟨A₁, hA1⟩ : ∃ A₁, A₁ = a₁ + (r * a₁ + s * a₂) := ⟨_, rfl⟩
+  obtain ⟨A₂, hA2⟩ : ∃ A₂, A₂ = a₂ + (t * a₁ + -r * a₂) := ⟨_, rfl⟩
+  obtain ⟨B₁, hB1⟩ : ∃ B₁, B₁ = b₁ + (r * b₁ + s * b₂) := ⟨_, rfl⟩
+  obtain ⟨B₂, hB2⟩ : ∃ B₂, B₂ = b₂ + (t * b₁ + -r * b₂) := ⟨_, rfl⟩
+  have a1' : r * A₁ + s * A₂ = A₁ := by rw [hA1, hA2]; linear_combination a₁ * hr
+  have a2' : t * A₁ - r * A₂ = A₂ := by rw [hA1, hA2]; linear_combination a₂ * hr
+  have b1' : r * B₁ + s * B₂ = B₁ := by rw [hB1, hB2]; linear_combination b₁ * hr
+  have b2' : t * B₁ - r * B₂ = B₂ := by rw [hB1, hB2]; linear_combination b₂ * hr
+  have hN' : ¬ 2 ∣ a₁ * B₂ - a₂ * B₁ := fun h => hN (by
+    rw [hB1, hB2] at h
+    convert h using 1
+    ring)
+  have hN0 : a₁ * B₂ - a₂ * B₁ ≠ 0 := fun h => hN' (h ▸ dvd_zero 2)
+  have f1 := fix _ _ _ _ a1' a2' b1' b2'
+  have f2 := fix _ _ _ _ o1 o2 b1' b2'
+  have g6 : (A₁ - x) * a₂ - (A₂ - y) * a₁ = 0 := by rw [hA1, hA2]; linear_combination h6
+  have g3 : (B₁ - x) * b₂ - (B₂ - y) * b₁ = 0 := by rw [hB1, hB2]; linear_combination h3
+  have d1 : A₁ = x := by
+    have : (A₁ - x) * (a₁ * B₂ - a₂ * B₁) = 0 := by linear_combination a₁ * f1 - a₁ * f2 - B₁ * g6
+    have := (mul_eq_zero.1 this).resolve_right hN0
+    omega
+  have d2 : A₂ = y := by
+    have : (A₂ - y) * (a₁ * B₂ - a₂ * B₁) = 0 := by linear_combination a₂ * f1 - a₂ * f2 - B₂ * g6
+    have := (mul_eq_zero.1 this).resolve_right hN0
+    omega
+  have hM : b₁ * B₂ - b₂ * B₁ ≠ 0 := fun hM => by
+    have k1 : (b₁ - (r * b₁ + s * b₂)) * B₂ = (b₂ - (t * b₁ + -r * b₂)) * B₁ := by
+      rw [hB1, hB2] at hM ⊢
+      linear_combination 2 * hM
+    obtain ⟨F₁, hF1⟩ : ∃ F₁, F₁ = b₁ - (r * b₁ + s * b₂) := ⟨_, rfl⟩
+    obtain ⟨F₂, hF2⟩ : ∃ F₂, F₂ = b₂ - (t * b₁ + -r * b₂) := ⟨_, rfl⟩
+    rw [← hF1, ← hF2] at k1
+    have k2 : r * F₁ + s * F₂ = -F₁ := by rw [hF1, hF2]; linear_combination (-b₁) * hr
+    have k3 : t * F₁ - r * F₂ = -F₂ := by rw [hF1, hF2]; linear_combination (-b₂) * hr
+    have k4 : F₁ * B₁ = 0 := by
+      have : 2 * (F₁ * B₁) = 0 := by linear_combination B₁ * k2 - F₁ * b1' + s * k1
+      omega
+    have k5 : F₂ * B₂ = 0 := by
+      have : 2 * (F₂ * B₂) = 0 := by linear_combination B₂ * k3 - F₂ * b2' - t * k1
+      omega
+    have k6 : F₁ = 0 ∧ F₂ = 0 := by
+      rcases mul_eq_zero.1 k4 with h0 | h0
+      · refine ⟨h0, ?_⟩
+        rw [h0, zero_mul] at k1
+        rcases mul_eq_zero.1 k1.symm with h1 | h1
+        · exact h1
+        · rcases mul_eq_zero.1 k5 with h2 | h2
+          · exact h2
+          · exact absurd (by rw [h1, h2]; ring) hN0
+      · rcases mul_eq_zero.1 k5 with h2 | h2
+        · refine ⟨?_, h2⟩
+          rw [h2, zero_mul] at k1
+          rcases mul_eq_zero.1 k1 with h1 | h1
+          · exact h1
+          · exact absurd (by rw [h0, h1]; ring) hN0
+        · exact absurd (by rw [h0, h2]; ring) hN0
+    refine hN' ⟨a₁ * b₂ - a₂ * b₁, ?_⟩
+    have m1 : B₁ = 2 * b₁ := by rw [hB1]; linear_combination hF1 - k6.1
+    have m2 : B₂ = 2 * b₂ := by rw [hB2]; linear_combination hF2 - k6.2
+    rw [m1, m2]
+    ring
+  have e1 : B₁ = x := by
+    have : (B₁ - x) * (b₁ * B₂ - b₂ * B₁) = 0 := by linear_combination (-b₁) * f2 - B₁ * g3
+    have := (mul_eq_zero.1 this).resolve_right hM
+    omega
+  have e2 : B₂ = y := by
+    have : (B₂ - y) * (b₁ * B₂ - b₂ * B₁) = 0 := by linear_combination (-b₂) * f2 - B₂ * g3
+    have := (mul_eq_zero.1 this).resolve_right hM
+    omega
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · have : 6 * X = 6 * -a₁ := by linear_combination 3 * hx - hYP + 6 * hA1 + 6 * hB1 - 6 * d1 - 6 * e1
+    omega
+  · have : 6 * Z = 6 * -a₂ := by linear_combination 3 * hy - hYQ + 6 * hA2 + 6 * hB2 - 6 * d2 - 6 * e2
+    omega
+  · linear_combination a₁ * (e2 - d2 - hB2 + hA2) - a₂ * (e1 - d1 - hB1 + hA1)
+
+/-- Branes on a line through a coprime charge, all on the far side, whose charges add up to minus that charge: only one
+of them has a charge at all, and its strength is one. So the strengths add up to an odd number. -/
+private theorem one_brane_left {ι : Type*} {S : Finset ι} {n : ι → ℕ} {p q : ι → ℤ} {a₁ a₂ : ℤ}
+    (hg : Int.gcd a₁ a₂ = 1) (hn : ∀ i, 1 ≤ n i) (hX : ∑ i ∈ S, (n i : ℤ) * p i = -a₁)
+    (hZ : ∑ i ∈ S, (n i : ℤ) * q i = -a₂) (hpar : ∀ i ∈ S, p i * a₂ - q i * a₁ = 0)
+    (hs : ∀ i ∈ S, ∀ k, p i = k * a₁ → q i = k * a₂ → k ≤ 0) :
+    ¬ (2 : ℤ) ∣ ((∑ i ∈ S, Int.gcd (p i) (q i) ^ 2 : ℕ) : ℤ) := by
+  intro k8
+  obtain ⟨u, v, huv⟩ := Int.isCoprime_iff_gcd_eq_one.2 hg
+  have k1 : ∀ i ∈ S, p i = (u * p i + v * q i) * a₁ ∧ q i = (u * p i + v * q i) * a₂ := fun i hi => by
+    have h4 := hpar i hi
+    exact ⟨by linear_combination (-(p i)) * huv + v * h4, by linear_combination (-(q i)) * huv - u * h4⟩
+  have k2 : ∀ i ∈ S, u * p i + v * q i ≤ 0 := fun i hi => hs i hi _ (k1 i hi).1 (k1 i hi).2
+  have k3 : ∑ i ∈ S, (n i : ℤ) * (u * p i + v * q i) = -1 := by
+    have h4 : ∑ i ∈ S, (n i : ℤ) * (u * p i + v * q i) =
+        u * ∑ i ∈ S, (n i : ℤ) * p i + v * ∑ i ∈ S, (n i : ℤ) * q i := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [h4, hX, hZ]
+    linear_combination -huv
+  have k4 : ∑ i ∈ S, (n i : ℤ) * (u * p i + v * q i) ≤ ∑ i ∈ S, (u * p i + v * q i) :=
+    Finset.sum_le_sum fun i hi => by
+      have h4 := k2 i hi
+      have h5 : (1 : ℤ) ≤ n i := by exact_mod_cast hn i
+      nlinarith
+  have k5 : ∑ i ∈ S, (u * p i + v * q i) ≤ 0 := Finset.sum_nonpos k2
+  have k6 : ∑ i ∈ S, (u * p i + v * q i) ≠ 0 := fun h4 => by
+    have h5 := (Finset.sum_eq_zero_iff_of_nonpos k2).1 h4
+    rw [Finset.sum_eq_zero fun i hi => by rw [h5 i hi, mul_zero]] at k3
+    omega
+  have k7 : (2 : ℤ) ∣ ∑ i ∈ S, (((Int.gcd (p i) (q i) ^ 2 : ℕ) : ℤ) - (u * p i + v * q i)) :=
+    Finset.dvd_sum fun i hi => by
+      obtain ⟨h6, h7⟩ := k1 i hi
+      generalize u * p i + v * q i = k at h6 h7 ⊢
+      rw [h6, h7, Int.gcd_mul_left, hg, mul_one]
+      push_cast
+      rw [sq_abs]
+      rcases Int.even_or_odd' k with ⟨m, rfl | rfl⟩
+      · exact ⟨2 * m ^ 2 - m, by ring⟩
+      · exact ⟨2 * m ^ 2 + m, by ring⟩
+  rw [Finset.sum_sub_distrib, ← Nat.cast_sum] at k7
+  omega
+
+/-- Stacks with odd numbers of branes and charges parallel to `(a₁, a₂)`, whose branes together have minus that charge:
+if `a₁` is odd, their strengths add up to an odd number. -/
+private theorem odd_branes_left {ι : Type*} {S : Finset ι} {n : ι → ℕ} {p q : ι → ℤ} {a₁ a₂ : ℤ} (ha : ¬ 2 ∣ a₁)
+    (hn : ∀ i ∈ S, Odd (n i)) (hX : ∑ i ∈ S, (n i : ℤ) * p i = -a₁) (hpar : ∀ i ∈ S, p i * a₂ - q i * a₁ = 0) :
+    ¬ (2 : ℤ) ∣ ((∑ i ∈ S, Int.gcd (p i) (q i) ^ 2 : ℕ) : ℤ) := by
+  intro h4
+  have h1 : (2 : ℤ) ∣ ∑ i ∈ S, (((Int.gcd (p i) (q i) ^ 2 : ℕ) : ℤ) - n i * p i) := Finset.dvd_sum fun i hi => by
+    have h4 := parallel_parity ha (hpar i hi)
+    obtain ⟨m, hm⟩ := hn i hi
+    rw [hm, show (((2 * m + 1 : ℕ) : ℤ)) * p i = 2 * (m * p i) + p i by push_cast; ring]
+    omega
+  rw [Finset.sum_sub_distrib, hX, ← Nat.cast_sum] at h1
+  omega
+
+/-- A sum over all indices, with two of them taken out. -/
+private theorem sum_two_apart {ι : Type*} [Fintype ι] [DecidableEq ι] {a b : ι} (hab : a ≠ b) (f : ι → ℤ) :
+    ∑ i, f i = f a + (f b + ∑ i ∈ (Finset.univ.erase a).erase b, f i) := by
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+    ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]
+
+/-- A combination of two numbers, added up over some branes. -/
+private theorem sum_combination {ι : Type*} (S : Finset ι) (n : ι → ℕ) (p q : ι → ℤ) (c d : ℤ) :
+    ∑ i ∈ S, (n i : ℤ) * (c * p i + d * q i) = c * ∑ i ∈ S, (n i : ℤ) * p i + d * ∑ i ∈ S, (n i : ℤ) * q i := by
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- The balance of all branes and images, with two stacks of three and two branes taken out. -/
+private theorem balance_two_apart {ι : Type*} [Fintype ι] [DecidableEq ι] {a b : ι} (hab : a ≠ b) {n : ι → ℕ}
+    (hn : n a = 3 ∧ n b = 2) (p q : ι → ℤ) (c d : ℤ) :
+    ∑ i, (n i : ℤ) * (c * p i + d * q i) = 3 * (c * p a + d * q a) + (2 * (c * p b + d * q b) +
+      (c * ∑ i ∈ (Finset.univ.erase a).erase b, (n i : ℤ) * p i +
+        d * ∑ i ∈ (Finset.univ.erase a).erase b, (n i : ℤ) * q i)) := by
+  rw [sum_two_apart hab, sum_combination, hn.1, hn.2]
+  rfl
+
+/-- The case of `never_three_without_empty_pieces` in which the weak stack has no hypercharge, with the mirror written
+out and the other branes chosen so that they all have the hypercharge `-3`. Of the closing it needs only that the
+strengths of the stacks, without their images, add up to an even number. -/
+private theorem never_three_core {ι : Type*} [Fintype ι] [DecidableEq ι] {r s t : ℤ} (hr : r * r + s * t = 1)
+    {p q : ι → ℤ} (hs : 2 ∣ ∑ i, Int.gcd (p i) (q i) ^ 2) {a b : ι} (hab : a ≠ b)
+    {n : ι → ℕ} (hn : n a = 3 ∧ n b = 2 ∧ ∀ i, 1 ≤ n i)
+    {Y : ι → ℤ} (hY : Y a = -1 ∧ Y b = 0 ∧ ∀ i, i ≠ a → i ≠ b → Y i = -3) {x y : ℤ}
+    (hx : ∑ i, (n i : ℤ) * (p i + (r * p i + s * q i)) = 4 * x)
+    (hy : ∑ i, (n i : ℤ) * (q i + (t * p i + -r * q i)) = 4 * y)
+    (hYP : ∑ i, n i * Y i * (p i - (r * p i + s * q i)) = 0)
+    (hYQ : ∑ i, n i * Y i * (q i - (t * p i + -r * q i)) = 0)
+    (h6 : (r * p a + s * q a) * q a - (t * p a + -r * q a) * p a = x * q a - y * p a)
+    (h3 : (r * p b + s * q b) * q b - (t * p b + -r * q b) * p b = x * q b - y * p b)
+    (hd : ∀ i, i ≠ a → i ≠ b → 0 ≤ p i * q a - q i * p a ∧
+      0 ≤ (r * p i + s * q i) * q a - (t * p i + -r * q i) * p a) {N : ℤ}
+    (hN : N = p a * q b - q a * p b + (p a * (t * p b + -r * q b) - q a * (r * p b + s * q b))) :
+    N ≠ 3 ∧ ((∀ i, i ≠ a → i ≠ b → Odd (n i)) → 2 ∣ N) := by
+  have sp : ∀ f : ι → ℤ, ∑ i, f i = f a + (f b + ∑ i ∈ (Finset.univ.erase a).erase b, f i) := fun f => by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+      ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]
+  have hG : ∑ i, Int.gcd (p i) (q i) ^ 2 = Int.gcd (p a) (q a) ^ 2 + (Int.gcd (p b) (q b) ^ 2 +
+      ∑ i ∈ (Finset.univ.erase a).erase b, Int.gcd (p i) (q i) ^ 2) := by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+      ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]
+  set S := (Finset.univ.erase a).erase b with hS
+  have hSm : ∀ i ∈ S, i ≠ a ∧ i ≠ b := fun i hi => by
+    rw [hS, Finset.mem_erase, Finset.mem_erase] at hi
+    exact ⟨hi.2.1, hi.1⟩
+  have cY : ∀ f : ι → ℤ, ∑ i ∈ S, (n i : ℤ) * Y i * f i = -3 * ∑ i ∈ S, (n i : ℤ) * f i := fun f => by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i hi => by rw [hY.2.2 i (hSm i hi).1 (hSm i hi).2]; ring
+  rw [sp, hn.1, hn.2.1] at hx hy
+  rw [sp, cY, hn.1, hn.2.1, hY.1, hY.2.1] at hYP hYQ
+  obtain ⟨X, hX⟩ : ∃ X, X = ∑ i ∈ S, (n i : ℤ) * p i := ⟨_, rfl⟩
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = ∑ i ∈ S, (n i : ℤ) * q i := ⟨_, rfl⟩
+  have lin : ∀ c d : ℤ, ∑ i ∈ S, (n i : ℤ) * (c * p i + d * q i) = c * X + d * Z := fun c d => by
+    rw [hX, hZ, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have l1 : ∑ i ∈ S, (n i : ℤ) * (p i + (r * p i + s * q i)) = (1 + r) * X + s * Z := by
+    rw [← lin]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have l2 : ∑ i ∈ S, (n i : ℤ) * (q i + (t * p i + -r * q i)) = t * X + (1 - r) * Z := by
+    rw [← lin]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have l3 : ∑ i ∈ S, (n i : ℤ) * (p i - (r * p i + s * q i)) = (1 - r) * X + -s * Z := by
+    rw [← lin]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have l4 : ∑ i ∈ S, (n i : ℤ) * (q i - (t * p i + -r * q i)) = -t * X + (1 + r) * Z := by
+    rw [← lin]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hd0 : ∑ i ∈ S, (n i : ℤ) * (p i * q a - q i * p a) = X * q a - Z * p a := by
+    rw [show X * q a - Z * p a = q a * X + -p a * Z by ring, ← lin]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [l1] at hx
+  rw [l2] at hy
+  rw [l3] at hYP
+  rw [l4] at hYQ
+  have key : ¬ 2 ∣ N → (X = -p a ∧ Z = -q a) ∧
+      N = p a * (t * p a + -r * q a) - q a * (r * p a + s * q a) := fun h2 => by
+    rw [hN] at h2 ⊢
+    exact mirrored_core hr hx hy hYP hYQ h6 h3 h2
+  -- then every other brane is parallel to the strong stack
+  have hpar : ¬ 2 ∣ N → ∀ i ∈ S, p i * q a - q i * p a = 0 := fun h2 i hi => by
+    have h4 := (Finset.sum_eq_zero_iff_of_nonneg fun i hi =>
+      mul_nonneg (Int.natCast_nonneg (n i)) (hd i (hSm i hi).1 (hSm i hi).2).1).1
+        (hd0.trans (by rw [(key h2).1.1, (key h2).1.2]; ring)) i hi
+    have h5 := hn.2.2 i
+    exact (mul_eq_zero.1 h4).resolve_left (by omega)
+  -- and the strengths of the other pieces add up to an even number
+  have hev : ¬ 2 ∣ N → (2 : ℤ) ∣ ((∑ i ∈ S, Int.gcd (p i) (q i) ^ 2 : ℕ) : ℤ) := fun h2 => by
+    have g : ∀ j, (2 ∣ Int.gcd (p j) (q j) → 2 ∣ N) → ¬ 2 ∣ Int.gcd (p j) (q j) ^ 2 := fun j h4 h5 =>
+      h2 (h4 (Nat.prime_two.dvd_of_dvd_pow h5))
+    have d : ∀ j, 2 ∣ Int.gcd (p j) (q j) → (2 : ℤ) ∣ p j ∧ (2 : ℤ) ∣ q j := fun j h4 =>
+      ⟨(Int.natCast_dvd_natCast.2 h4).trans (Int.gcd_dvd_left ..),
+        (Int.natCast_dvd_natCast.2 h4).trans (Int.gcd_dvd_right ..)⟩
+    have ga := g a fun h4 => by
+      rw [hN]
+      exact dvd_add (dvd_sub ((d a h4).1.mul_right _) ((d a h4).2.mul_right _))
+        (dvd_sub ((d a h4).1.mul_right _) ((d a h4).2.mul_right _))
+    have gb := g b fun h4 => by
+      rw [hN]
+      exact dvd_add (dvd_sub ((d b h4).2.mul_left _) ((d b h4).1.mul_left _))
+        (dvd_sub ((dvd_add ((d b h4).1.mul_left _) ((d b h4).2.mul_left _)).mul_left _)
+          ((dvd_add ((d b h4).1.mul_left _) ((d b h4).2.mul_left _)).mul_left _))
+    rw [hG] at hs
+    omega
+  constructor
+  · intro h33
+    have h2 : ¬ 2 ∣ N := by omega
+    obtain ⟨⟨kX, kZ⟩, kN⟩ := key h2
+    have hg : Int.gcd (p a) (q a) = 1 := by
+      obtain ⟨u, hu⟩ := Int.gcd_dvd_left (p a) (q a)
+      obtain ⟨v, hv⟩ := Int.gcd_dvd_right (p a) (q a)
+      generalize Int.gcd (p a) (q a) = g at hu hv
+      have h4 : ((g ^ 2 : ℕ) : ℤ) ∣ ((3 : ℕ) : ℤ) := ⟨u * (t * u + -r * v) - v * (r * u + s * v), by
+        push_cast
+        rw [← h33, kN, hu, hv]
+        ring⟩
+      have h5 := Int.natCast_dvd_natCast.1 h4
+      have h6 := Nat.le_of_dvd (by norm_num) h5
+      have h7 : g < 2 := by nlinarith
+      interval_cases g
+      · norm_num at h5
+      · rfl
+    refine one_brane_left hg hn.2.2 (hX ▸ kX) (hZ ▸ kZ) (hpar h2) (fun i hi k h6 h7 => ?_) (hev h2)
+    have h4 := (hd i (hSm i hi).1 (hSm i hi).2).2
+    have h5 : (r * p i + s * q i) * q a - (t * p i + -r * q i) * p a = -3 * k := by
+      rw [h6, h7, ← h33, kN]
+      ring
+    omega
+  · intro hodd
+    by_contra h2
+    obtain ⟨⟨kX, kZ⟩, -⟩ := key h2
+    have h1 : 2 ∣ p a := by
+      by_contra ha
+      exact odd_branes_left ha (fun i hi => hodd i (hSm i hi).1 (hSm i hi).2) (hX ▸ kX) (hpar h2) (hev h2)
+    have h4 : 2 ∣ q a := by
+      by_contra ha
+      refine odd_branes_left (p := q) (q := p) (a₂ := p a) ha (fun i hi => hodd i (hSm i hi).1 (hSm i hi).2) (hZ ▸ kZ)
+        (fun i hi => by linear_combination -(hpar h2 i hi)) ?_
+      rw [Finset.sum_congr rfl fun i _ => by rw [Int.gcd_comm (q i) (p i)]]
+      exact hev h2
+    rw [hN] at h2
+    exact h2 (dvd_add (dvd_sub (h1.mul_right _) (h4.mul_right _)) (dvd_sub (h1.mul_right _) (h4.mul_right _)))
+
+/-- The case of `never_three_without_empty_pieces` in which the weak stack has a hypercharge and no quark doublet runs
+to its image. Then the image of the weak stack has the same charge as the strong one, as in a stack of five branes that
+is pulled apart. -/
+private theorem never_three_of_five {ι : Type*} [DecidableEq ι] {S : Finset ι} {n : ι → ℕ} {p q : ι → ℤ}
+    {r s t x y a₁ a₂ b₁ b₂ X Z : ℤ} (hr : r * r + s * t = 1) (hn : ∀ i, 1 ≤ n i)
+    (hX : X = ∑ i ∈ S, (n i : ℤ) * p i) (hZ : Z = ∑ i ∈ S, (n i : ℤ) * q i)
+    (hx : 3 * (a₁ + (r * a₁ + s * a₂)) + (2 * (b₁ + (r * b₁ + s * b₂)) + ((1 + r) * X + s * Z)) = 4 * x)
+    (hy : 3 * (a₂ + (t * a₁ + -r * a₂)) + (2 * (b₂ + (t * b₁ + -r * b₂)) + (t * X + (1 - r) * Z)) = 4 * y)
+    (h6 : (r * a₁ + s * a₂) * a₂ - (t * a₁ + -r * a₂) * a₁ = x * a₂ - y * a₁)
+    (h3 : (r * b₁ + s * b₂) * b₂ - (t * b₁ + -r * b₂) * b₁ = x * b₂ - y * b₁)
+    (h0 : a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂) = 0) (hN : a₁ * b₂ - a₂ * b₁ = 3)
+    (hd : ∀ i ∈ S, 0 ≤ p i * a₂ - q i * a₁ ∧ 0 ≤ (r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁) :
+    ¬ 2 ∣ Int.gcd a₁ a₂ ^ 2 + (Int.gcd b₁ b₂ ^ 2 + ∑ i ∈ S, Int.gcd (p i) (q i) ^ 2) := by
+  -- the image of the strong stack
+  obtain ⟨A₁, hA1⟩ : ∃ A, A = r * a₁ + s * a₂ := ⟨_, rfl⟩
+  obtain ⟨A₂, hA2⟩ : ∃ A, A = t * a₁ + -r * a₂ := ⟨_, rfl⟩
+  have ha1 : r * A₁ + s * A₂ = a₁ := by rw [hA1, hA2]; linear_combination a₁ * hr
+  have ha2 : t * A₁ + -r * A₂ = a₂ := by rw [hA1, hA2]; linear_combination a₂ * hr
+  -- the plane is its own image
+  have o1 : r * x + s * y = x := by
+    have : 4 * (r * x + s * y) = 4 * x := by
+      linear_combination (-r) * hx - s * hy + hx + (3 * a₁ + 2 * b₁ + X) * hr
+    omega
+  have o2 : t * x + -r * y = y := by
+    have : 4 * (t * x + -r * y) = 4 * y := by
+      linear_combination (-t) * hx + r * hy + hy + (3 * a₂ + 2 * b₂ + Z) * hr
+    omega
+  obtain ⟨D, hD⟩ : ∃ D, D = a₁ * A₂ - a₂ * A₁ := ⟨_, rfl⟩
+  have k0 : A₁ * b₂ - A₂ * b₁ = 0 := by rw [hA1, hA2]; linear_combination -h0
+  have k1 : D * b₁ = 3 * A₁ := by rw [hD]; linear_combination A₁ * hN - a₁ * k0
+  have k2 : D * b₂ = 3 * A₂ := by rw [hD]; linear_combination A₂ * hN - a₂ * k0
+  have k3 : x * a₂ - y * a₁ = -D := by rw [hD, hA1, hA2]; linear_combination -h6
+  have k4 : x * A₂ - y * A₁ = D := by
+    rw [hA1, hA2]
+    linear_combination -k3 + a₁ * o2 - a₂ * o1
+  have hD0 : D ≠ 0 := by
+    rintro rfl
+    have e1 : A₁ = 0 := by omega
+    have e2 : A₂ = 0 := by omega
+    rw [e1, e2] at ha1 ha2
+    rw [← ha1, ← ha2] at hN
+    norm_num at hN
+  have k5 : x * b₂ - y * b₁ = 3 := by
+    refine mul_left_cancel₀ hD0 ?_
+    linear_combination x * k2 - y * k1 + 3 * k4
+  have hD3 : D = 3 := by
+    have e : D * D * (x * b₂ - y * b₁) = 9 * D := by
+      rw [← h3]
+      have e1 : D * (r * b₁ + s * b₂) = 3 * a₁ := by linear_combination r * k1 + s * k2 + 3 * ha1
+      have e2 : D * (t * b₁ + -r * b₂) = 3 * a₂ := by linear_combination t * k1 - r * k2 + 3 * ha2
+      calc D * D * ((r * b₁ + s * b₂) * b₂ - (t * b₁ + -r * b₂) * b₁)
+          = (D * (r * b₁ + s * b₂)) * (D * b₂) - (D * (t * b₁ + -r * b₂)) * (D * b₁) := by ring
+        _ = 9 * D := by rw [e1, e2, k1, k2]; linear_combination -9 * hD
+    rw [k5] at e
+    have : D * (3 * D) = D * 9 := by linear_combination e
+    have := mul_left_cancel₀ hD0 this
+    omega
+  rw [hD3] at k1 k2 k3 k4 hD
+  have hb1 : b₁ = A₁ := by omega
+  have hb2 : b₂ = A₂ := by omega
+  have x1 : x = a₁ + A₁ := by
+    have : 3 * x = 3 * (a₁ + A₁) := by linear_combination x * hD + a₁ * k4 - A₁ * k3
+    omega
+  have y1 : y = a₂ + A₂ := by
+    have : 3 * y = 3 * (a₂ + A₂) := by linear_combination y * hD + a₂ * k4 - A₂ * k3
+    omega
+  -- the antiquarks from the other stacks
+  obtain ⟨w, hw⟩ : ∃ w : ι → ℤ, ∀ i, w i = (p i * a₂ - q i * a₁) +
+    ((r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁) := ⟨_, fun _ => rfl⟩
+  have w0 : ∀ i ∈ S, 0 ≤ (n i : ℤ) * w i := fun i hi => by
+    have h1 := hd i hi
+    exact mul_nonneg (Int.natCast_nonneg _) (by rw [hw]; exact add_nonneg h1.1 h1.2)
+  have sum3 : ∑ i ∈ S, (n i : ℤ) * w i = 3 := by
+    have e : ∑ i ∈ S, (n i : ℤ) * w i = (a₂ + r * a₂ - t * a₁) * X + (s * a₂ - a₁ + r * a₁) * Z := by
+      rw [hX, hZ, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by rw [hw]; ring
+    rw [e]
+    rw [hb1, hb2, ha1, ← hA1, x1] at hx
+    rw [hb1, hb2, ha2, ← hA2, y1] at hy
+    linear_combination a₂ * hx - a₁ * hy - hD
+  have back : ∀ i, 3 * p i = -((r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁) * a₁ - (p i * a₂ - q i * a₁) * A₁ ∧
+      3 * q i = -((r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁) * a₂ - (p i * a₂ - q i * a₁) * A₂ := fun i => by
+    constructor
+    · rw [hA1]
+      rw [hA1, hA2] at hD
+      linear_combination p i * hD
+    · rw [hA2]
+      rw [hA1, hA2] at hD
+      linear_combination q i * hD
+  -- no stack brings just one of them
+  have ne1 : ∀ i ∈ S, w i ≠ 1 := fun i hi h1 => by
+    obtain ⟨h4, h5⟩ := hd i hi
+    obtain ⟨e1, e2⟩ := back i
+    rw [hw] at h1
+    generalize (r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁ = v at h1 h5 e1 e2
+    generalize p i * a₂ - q i * a₁ = u at h1 h4 e1 e2
+    rcases (show u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0 by omega) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · have f1 : a₁ = -3 * p i := by linear_combination e1
+      have f2 : a₂ = -3 * q i := by linear_combination e2
+      rw [hA1, hA2, f1, f2] at hD
+      have : 9 * (p i * (t * p i + -r * q i) - q i * (r * p i + s * q i)) = 3 := by linear_combination -hD
+      omega
+    · have f1 : A₁ = -3 * p i := by linear_combination e1
+      have f2 : A₂ = -3 * q i := by linear_combination e2
+      rw [← ha1, ← ha2, f1, f2] at hD
+      have : 9 * ((r * p i + s * q i) * q i - (t * p i + -r * q i) * p i) = 3 := by linear_combination -hD
+      omega
+  -- so just one stack brings three, and no other one has a charge
+  obtain ⟨j, hj, h2⟩ : ∃ j ∈ S, ¬ (2 : ℤ) ∣ n j * w j := by
+    by_contra! h4
+    have := Finset.dvd_sum h4
+    rw [sum3] at this
+    omega
+  have rest := Finset.add_sum_erase S (fun i => (n i : ℤ) * w i) hj
+  rw [sum3] at rest
+  have rest0 : 0 ≤ ∑ i ∈ S.erase j, (n i : ℤ) * w i := Finset.sum_nonneg fun i hi => w0 i (Finset.mem_of_mem_erase hi)
+  have nj : (1 : ℤ) ≤ n j := by exact_mod_cast hn j
+  have wj : w j = 3 := by
+    have h4 : 0 ≤ w j := by rw [hw]; exact add_nonneg (hd j hj).1 (hd j hj).2
+    have h5 : w j ≤ 3 := by
+      have h6 : (n j : ℤ) * w j ≤ 3 := by omega
+      nlinarith
+    rcases (show w j = 0 ∨ w j = 1 ∨ w j = 2 ∨ w j = 3 by omega) with e | e | e | e
+    · exact absurd (by rw [e, mul_zero]; exact dvd_zero 2) h2
+    · exact absurd e (ne1 j hj)
+    · exact absurd (by rw [e]; exact dvd_mul_left 2 _) h2
+    · exact e
+  have rest1 : ∑ i ∈ S.erase j, (n i : ℤ) * w i = 0 := by
+    rw [wj] at rest
+    omega
+  have zero : ∀ i ∈ S.erase j, Int.gcd (p i) (q i) ^ 2 = 0 := fun i hi => by
+    have hi' := Finset.mem_of_mem_erase hi
+    have h4 := (Finset.sum_eq_zero_iff_of_nonneg fun i hi => w0 i (Finset.mem_of_mem_erase hi)).1 rest1 i hi
+    have h5 := hn i
+    have h7 := (mul_eq_zero.1 h4).resolve_left (by omega)
+    obtain ⟨h8, h9⟩ := hd i hi'
+    obtain ⟨e1, e2⟩ := back i
+    rw [hw] at h7
+    generalize (r * p i + s * q i) * a₂ - (t * p i + -r * q i) * a₁ = v at h7 h9 e1 e2
+    generalize p i * a₂ - q i * a₁ = u at h7 h8 e1 e2
+    obtain rfl : u = 0 := by omega
+    obtain rfl : v = 0 := by omega
+    have f1 : p i = 0 := by linarith
+    have f2 : q i = 0 := by linarith
+    rw [f1, f2]
+    rfl
+  rw [← Finset.add_sum_erase S _ hj, Finset.sum_eq_zero zero, add_zero]
+  have g : ∀ u v : ℤ, 2 ∣ Int.gcd u v ^ 2 → (2 : ℤ) ∣ u ∧ (2 : ℤ) ∣ v := fun u v h4 => by
+    have h5 := Int.natCast_dvd_natCast.2 (Nat.prime_two.dvd_of_dvd_pow h4)
+    exact ⟨h5.trans (Int.gcd_dvd_left ..), h5.trans (Int.gcd_dvd_right ..)⟩
+  have oa : ¬ 2 ∣ Int.gcd a₁ a₂ ^ 2 := fun h4 => by
+    have h5 := dvd_sub ((g _ _ h4).1.mul_right b₂) ((g _ _ h4).2.mul_right b₁)
+    rw [hN] at h5
+    omega
+  have ob : ¬ 2 ∣ Int.gcd b₁ b₂ ^ 2 := fun h4 => by
+    have h5 := dvd_sub ((g _ _ h4).2.mul_left a₁) ((g _ _ h4).1.mul_left a₂)
+    rw [hN] at h5
+    omega
+  have oj : ¬ 2 ∣ Int.gcd (p j) (q j) ^ 2 := fun h4 => by
+    obtain ⟨h5, h6⟩ := g _ _ h4
+    have h7 : (2 : ℤ) ∣ w j := by
+      rw [hw]
+      exact dvd_add (dvd_sub (h5.mul_right _) (h6.mul_right _))
+        (dvd_sub ((dvd_add (h5.mul_left _) (h6.mul_left _)).mul_right _)
+          ((dvd_add (h5.mul_left _) (h6.mul_left _)).mul_right _))
+    rw [wj] at h7
+    omega
+  omega
+
+/-- **Let stacks of branes close up exactly with their images in a mirror and balance, each with an image of its own and
+none of them empty. If the strong force lives on one stack of three and the weak force on one stack of two, and there
+are no coloured particles beside the quarks and antiquarks of the families and no triplets of the weak force, then there
+are not three families.** The stack `a` has three branes, the stack `b` two, and every further stack may have any number
+but zero. The number `m i j` counts the arrows from `i` to `j`. The hypercharge of a brane is `Y`, in sixths, and the
+opposite for its image, and an arrow from `i` to `j` has the hypercharge `Y j - Y i`. The charges of all branes and
+images add up to four times the charge `(x, y)` of the mirror plane, and the hypercharge has no anomaly. The last four
+conditions are about the matter. There are no colour sextets and no triplets of the weak force. Every string between the
+strong stack and the weak one or its image has the hypercharge of a quark doublet. Every string between the strong stack
+and a further stack or its image is an antiquark and has the hypercharge of a down or an up antiquark. Strings from the
+strong stack to its own image that are not sextets have a colour as well. They can be down antiquarks, and no condition
+is put on them. All other matter is free too, for example more doublets of the weak force or fields without charge. The
+families are counted by their quark doublets, those that run from the strong stack to the weak one or its image less
+those that run the other way. If moreover the weak stack has no hypercharge and all further stacks have odd numbers of
+branes, as single branes do, the number of families is even. So with images, too, three families do not stand alone.
+Four can (`mirrored_two_and_four_families`). The proof compares odd and even numbers. The strengths of the stacks,
+without their images, add up to an even number (`strengths_count_turns`). But for three families it follows from the
+other conditions that only three stacks have a charge at all, the first two and one single brane, and that all three
+strengths are odd. -/
+theorem never_three_without_empty_pieces {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Matrix (Fin 2) (Fin 2) ℤ}
+    (hR : IsMirror R) {p q : ι → ℤ} {l : List ι} (hl : l.Nodup) (hall : ∀ i, i ∈ l) {a b : ι} (hab : a ≠ b)
+    {n : ι → ℕ} (hn : n a = 3 ∧ n b = 2 ∧ ∀ i, 1 ≤ n i) {Y : ι ⊕ ι → ℤ} (hY : ∀ i, Y (.inr i) = -Y (.inl i))
+    {P Q : ι ⊕ ι → ℤ} (hP : P = withMirrorP R p q) (hQ : Q = withMirrorQ R p q)
+    (h : roundTrip P Q (withMirrorList l) = 1)
+    {m : ι ⊕ ι → ι ⊕ ι → ℤ} (hm : ∀ i j, m i j = P i * Q j - Q i * P j) {x y : ℤ}
+    (hx : ∑ i, (n i : ℤ) * (P (.inl i) + P (.inr i)) = 4 * x)
+    (hy : ∑ i, (n i : ℤ) * (Q (.inl i) + Q (.inr i)) = 4 * y)
+    (hYP : ∑ i, n i * Y (.inl i) * (P (.inl i) - P (.inr i)) = 0)
+    (hYQ : ∑ i, n i * Y (.inl i) * (Q (.inl i) - Q (.inr i)) = 0)
+    (h6 : m (.inr a) (.inl a) = x * Q (.inl a) - y * P (.inl a))
+    (h3 : m (.inr b) (.inl b) = x * Q (.inl b) - y * P (.inl b))
+    (hq : ∀ j, j = .inl b ∨ j = .inr b → m (.inl a) j ≠ 0 → Y j - Y (.inl a) = 1)
+    (hd : ∀ i, i ≠ a → i ≠ b → ∀ j, j = .inl i ∨ j = .inr i → 0 ≤ m j (.inl a) ∧
+      (m j (.inl a) ≠ 0 → Y (.inl a) - Y j = 2 ∨ Y (.inl a) - Y j = -4)) :
+    m (.inl a) (.inl b) + m (.inl a) (.inr b) ≠ 3 ∧ (Y (.inl b) = 0 → (∀ i, i ≠ a → i ≠ b → Odd (n i)) →
+      2 ∣ m (.inl a) (.inl b) + m (.inl a) (.inr b)) := by
+  subst hP hQ
+  have hs := strengths_count_turns h (x := 1) (y := 0) (Or.inl one_ne_zero)
+  rw [mirrored_strengths hR, ← List.sum_toFinset _ hl, show l.toFinset = Finset.univ from by ext i; simp [hall]] at hs
+  replace hs : 2 ∣ ∑ i, Int.gcd (p i) (q i) ^ 2 := by omega
+  have hgcd := fun i => gcd_mirror hR (p i) (q i)
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  change ∀ i, Int.gcd (r * p i + s * q i) (t * p i + -r * q i) = Int.gcd (p i) (q i) at hgcd
+  have eP : ∀ i, withMirrorP !![r, s; t, -r] p q (.inl i) = p i ∧
+      withMirrorP !![r, s; t, -r] p q (.inr i) = r * p i + s * q i := fun i => ⟨rfl, rfl⟩
+  have eQ : ∀ i, withMirrorQ !![r, s; t, -r] p q (.inl i) = q i ∧
+      withMirrorQ !![r, s; t, -r] p q (.inr i) = t * p i + -r * q i := fun i => ⟨rfl, rfl⟩
+  simp only [(eP _).1, (eP _).2, (eQ _).1, (eQ _).2] at hx hy hYP hYQ h6 h3
+  have m1 : ∀ i j, m (.inl i) (.inl j) = p i * q j - q i * p j := fun i j => hm _ _
+  have m2 : ∀ i j, m (.inl i) (.inr j) = p i * (t * p j + -r * q j) - q i * (r * p j + s * q j) := fun i j => hm _ _
+  have m3 : ∀ i j, m (.inr i) (.inl j) = (r * p i + s * q i) * q j - (t * p i + -r * q i) * p j := fun i j => hm _ _
+  rw [m3] at h6 h3
+  -- if the image of the strong stack is parallel to it, the number is even
+  by_cases hA : p a * (t * p a + -r * q a) - q a * (r * p a + s * q a) = 0
+  · have hN : 2 ∣ m (.inl a) (.inl b) + m (.inl a) (.inr b) := by
+      obtain ⟨A₁, hA1⟩ : ∃ A, A = r * p a + s * q a := ⟨_, rfl⟩
+      obtain ⟨A₂, hA2⟩ : ∃ A, A = t * p a + -r * q a := ⟨_, rfl⟩
+      have ha1 : r * A₁ + s * A₂ = p a := by rw [hA1, hA2]; linear_combination p a * hr
+      have ha2 : t * A₁ + -r * A₂ = q a := by rw [hA1, hA2]; linear_combination q a * hr
+      rw [← hA1, ← hA2] at hA
+      have e1 : (p a - A₁) * (p a + A₁) = 0 := by
+        linear_combination (-(p a)) * ha1 - A₁ * hA1 + s * hA
+      have e2 : (q a - A₂) * (q a + A₂) = 0 := by
+        linear_combination (-(q a)) * ha2 - A₂ * hA2 - t * hA
+      have f1 : 2 ∣ p a - A₁ := by rcases mul_eq_zero.1 e1 with h4 | h4 <;> omega
+      have f2 : 2 ∣ q a - A₂ := by rcases mul_eq_zero.1 e2 with h4 | h4 <;> omega
+      have h4 := dvd_sub (f1.mul_right (q b)) (f2.mul_right (p b))
+      rw [m1, m2]
+      rwa [show p a * q b - q a * p b + (p a * (t * p b + -r * q b) - q a * (r * p b + s * q b)) =
+        (p a - A₁) * q b - (q a - A₂) * p b by rw [hA1, hA2]; ring]
+    exact ⟨by omega, fun _ _ => hN⟩
+  by_cases hN0 : m (.inl a) (.inl b) + m (.inl a) (.inr b) = 0
+  · rw [hN0]
+    exact ⟨by norm_num, fun _ _ => dvd_zero 2⟩
+  -- a further stack without antiquarks has no charge
+  have hzero : ∀ i, m (.inl i) (.inl a) = 0 → m (.inr i) (.inl a) = 0 → p i = 0 ∧ q i = 0 := fun i h4 h5 => by
+    rw [m1] at h4
+    rw [m3] at h5
+    constructor
+    · refine (mul_eq_zero.1 (?_ : p i * (p a * (t * p a + -r * q a) - q a * (r * p a + s * q a)) = 0)).resolve_right hA
+      linear_combination (-(r * p a + s * q a)) * h4 - p a * h5
+    · refine (mul_eq_zero.1 (?_ : q i * (p a * (t * p a + -r * q a) - q a * (r * p a + s * q a)) = 0)).resolve_right hA
+      linear_combination (-(t * p a + -r * q a)) * h4 - q a * h5
+  by_cases hb : Y (.inl b) = 0
+  · -- the weak stack has no hypercharge: exchange a stack and its image where the hypercharge is `3`
+    have ya : Y (.inl a) = -1 := by
+      by_cases h4 : m (.inl a) (.inl b) = 0
+      · have := hq _ (Or.inr rfl) (fun h5 => hN0 (by rw [h4, h5, add_zero]))
+        rw [hY, hb] at this
+        omega
+      · have := hq _ (Or.inl rfl) h4
+        rw [hb] at this
+        omega
+    have three : ∀ i, i ≠ a → i ≠ b → Y (.inl i) = -3 ∨ Y (.inl i) = 3 ∨ p i = 0 ∧ q i = 0 := fun i ha hb' => by
+      by_cases h4 : m (.inl i) (.inl a) = 0
+      · by_cases h5 : m (.inr i) (.inl a) = 0
+        · exact Or.inr (Or.inr (hzero i h4 h5))
+        · have := (hd i ha hb' _ (Or.inr rfl)).2 h5
+          rw [hY, ya] at this
+          omega
+      · have := (hd i ha hb' _ (Or.inl rfl)).2 h4
+        rw [ya] at this
+        omega
+    obtain ⟨p', hp'⟩ : ∃ p' : ι → ℤ, ∀ i, p' i = if Y (.inl i) = 3 then r * p i + s * q i else p i := ⟨_, fun _ => rfl⟩
+    obtain ⟨q', hq'⟩ : ∃ q' : ι → ℤ, ∀ i, q' i = if Y (.inl i) = 3 then t * p i + -r * q i else q i := ⟨_, fun _ => rfl⟩
+    have e1 : ∀ i, Y (.inl i) = 3 → (p' i = r * p i + s * q i ∧ q' i = t * p i + -r * q i) ∧
+        r * p' i + s * q' i = p i ∧ t * p' i + -r * q' i = q i := fun i hi => by
+      rw [hp', hq', ite_eq_left hi, ite_eq_left hi]
+      exact ⟨⟨rfl, rfl⟩, by linear_combination p i * hr, by linear_combination q i * hr⟩
+    have e2 : ∀ i, Y (.inl i) ≠ 3 → p' i = p i ∧ q' i = q i := fun i hi => by
+      rw [hp', hq', ite_eq_right hi, ite_eq_right hi]
+      exact ⟨rfl, rfl⟩
+    have ya3 : Y (.inl a) ≠ 3 := by omega
+    have yb3 : Y (.inl b) ≠ 3 := by omega
+    obtain ⟨Y', hY'⟩ : ∃ Y' : ι → ℤ, ∀ i, Y' i = if i = a then -1 else if i = b then 0 else -3 := ⟨_, fun _ => rfl⟩
+    have y1 : Y' a = -1 := by rw [hY', ite_eq_left rfl]
+    have y2 : Y' b = 0 := by rw [hY', ite_eq_right hab.symm, ite_eq_left rfl]
+    have y3 : ∀ i, i ≠ a → i ≠ b → Y' i = -3 := fun i ha hb' => by rw [hY', ite_eq_right ha, ite_eq_right hb']
+    have hyp : ∀ (f : ℤ → ℤ → ℤ), (∀ u v, f (r * u + s * v) (t * u + -r * v) = -f u v) → f 0 0 = 0 →
+        ∀ i, Y' i * f (p' i) (q' i) = Y (.inl i) * f (p i) (q i) := fun f hf hf0 i => by
+      by_cases ha : i = a
+      · rw [ha, y1, ya, (e2 a ya3).1, (e2 a ya3).2]
+      by_cases hb' : i = b
+      · rw [hb', y2, hb, zero_mul, zero_mul]
+      rw [y3 i ha hb']
+      rcases three i ha hb' with h4 | h4 | h4
+      · rw [h4, (e2 i (by omega)).1, (e2 i (by omega)).2]
+      · rw [h4, (e1 i h4).1.1, (e1 i h4).1.2, hf]; ring
+      · have h5 : p' i = 0 ∧ q' i = 0 := by
+          rw [hp', hq', h4.1, h4.2]
+          simp
+        rw [h4.1, h4.2, h5.1, h5.2, hf0, mul_zero, mul_zero]
+    have res := never_three_core (p := p') (q := q') (Y := Y') (x := x) (y := y) hr ?_ hab hn ⟨y1, y2, y3⟩ ?_ ?_ ?_ ?_
+      ?_ ?_ (fun i ha hb' => ?_) (N := m (.inl a) (.inl b) + m (.inl a) (.inr b)) ?_
+    · exact ⟨res.1, fun _ => res.2⟩
+    · rwa [Finset.sum_congr rfl fun i _ => show Int.gcd (p' i) (q' i) ^ 2 = Int.gcd (p i) (q i) ^ 2 from ?_]
+      by_cases hi : Y (.inl i) = 3
+      · rw [(e1 i hi).1.1, (e1 i hi).1.2, hgcd]
+      · rw [(e2 i hi).1, (e2 i hi).2]
+    · rw [← hx]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      by_cases hi : Y (.inl i) = 3
+      · rw [(e1 i hi).2.1, (e1 i hi).1.1]; ring
+      · rw [(e2 i hi).1, (e2 i hi).2]
+    · rw [← hy]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      by_cases hi : Y (.inl i) = 3
+      · rw [(e1 i hi).2.2, (e1 i hi).1.2]; ring
+      · rw [(e2 i hi).1, (e2 i hi).2]
+    · rw [← hYP]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [mul_assoc, mul_assoc, hyp (fun u v => u - (r * u + s * v)) (fun u v => by linear_combination (-u) * hr)
+        (by ring) i]
+    · rw [← hYQ]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [mul_assoc, mul_assoc, hyp (fun u v => v - (t * u + -r * v)) (fun u v => by linear_combination (-v) * hr)
+        (by ring) i]
+    · rwa [(e2 a ya3).1, (e2 a ya3).2]
+    · rwa [(e2 b yb3).1, (e2 b yb3).2]
+    · have h4 := (hd i ha hb' _ (Or.inl rfl)).1
+      have h5 := (hd i ha hb' _ (Or.inr rfl)).1
+      rw [m1] at h4
+      rw [m3] at h5
+      rw [(e2 a ya3).1, (e2 a ya3).2]
+      by_cases hi : Y (.inl i) = 3
+      · rw [(e1 i hi).2.1, (e1 i hi).2.2, (e1 i hi).1.1, (e1 i hi).1.2]
+        exact ⟨h5, h4⟩
+      · rw [(e2 i hi).1, (e2 i hi).2]
+        exact ⟨h4, h5⟩
+    · rw [(e2 a ya3).1, (e2 a ya3).2, (e2 b yb3).1, (e2 b yb3).2, m1, m2]
+  · -- the weak stack has a hypercharge: then only it or only its image has quark doublets
+    refine ⟨fun h33 => ?_, fun h4 => absurd h4 hb⟩
+    have hx' := balance_two_apart hab ⟨hn.1, hn.2.1⟩ p q (1 + r) s
+    have hy' := balance_two_apart hab ⟨hn.1, hn.2.1⟩ p q t (1 - r)
+    rw [show ∑ i, (n i : ℤ) * ((1 + r) * p i + s * q i) = 4 * x by
+      rw [← hx]; exact Finset.sum_congr rfl fun i _ => by ring] at hx'
+    rw [show ∑ i, (n i : ℤ) * (t * p i + (1 - r) * q i) = 4 * y by
+      rw [← hy]; exact Finset.sum_congr rfl fun i _ => by ring] at hy'
+    have hG : ∑ i, Int.gcd (p i) (q i) ^ 2 = Int.gcd (p a) (q a) ^ 2 + (Int.gcd (p b) (q b) ^ 2 +
+        ∑ i ∈ (Finset.univ.erase a).erase b, Int.gcd (p i) (q i) ^ 2) := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+        ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]
+    rw [hG] at hs
+    have hS : ∀ i ∈ (Finset.univ.erase a).erase b, 0 ≤ p i * q a - q i * p a ∧
+        0 ≤ (r * p i + s * q i) * q a - (t * p i + -r * q i) * p a := fun i hi => by
+      rw [Finset.mem_erase, Finset.mem_erase] at hi
+      have h4 := (hd i hi.2.1 hi.1 _ (Or.inl rfl)).1
+      have h5 := (hd i hi.2.1 hi.1 _ (Or.inr rfl)).1
+      rw [m1] at h4
+      rw [m3] at h5
+      exact ⟨h4, h5⟩
+    by_cases h4 : m (.inl a) (.inl b) = 0
+    · -- the doublets run to the image of the weak stack
+      rw [h4, zero_add, m2] at h33
+      rw [m1] at h4
+      have o1 : r * x + s * y = x := by
+        have : 4 * (r * x + s * y) = 4 * x := by
+          linear_combination r * hx' + s * hy' - hx' + (3 * p a + 2 * p b +
+            ∑ i ∈ (Finset.univ.erase a).erase b, (n i : ℤ) * p i) * hr
+        omega
+      have o2 : t * x + -r * y = y := by
+        have : 4 * (t * x + -r * y) = 4 * y := by
+          linear_combination t * hx' - r * hy' - hy' + (3 * q a + 2 * q b +
+            ∑ i ∈ (Finset.univ.erase a).erase b, (n i : ℤ) * q i) * hr
+        omega
+      have b1 : r * (r * p b + s * q b) + s * (t * p b + -r * q b) = p b := by linear_combination p b * hr
+      have b2 : t * (r * p b + s * q b) + -r * (t * p b + -r * q b) = q b := by linear_combination q b * hr
+      refine never_three_of_five hr hn.2.2 rfl rfl ?_ ?_ h6 ?_ ?_ h33 hS (by rwa [hgcd])
+      · rw [b1]
+        linear_combination -hx'
+      · rw [b2]
+        linear_combination -hy'
+      · rw [b1, b2]
+        linear_combination -h3 - p b * o2 + q b * o1
+      · rw [b1, b2]
+        exact h4
+    · -- the doublets run to the weak stack itself
+      have h5 : m (.inl a) (.inr b) = 0 := by
+        by_contra h5
+        have e1 := hq _ (Or.inl rfl) h4
+        have e2 := hq _ (Or.inr rfl) h5
+        rw [hY] at e2
+        omega
+      rw [h5, add_zero, m1] at h33
+      rw [m2] at h5
+      refine never_three_of_five hr hn.2.2 rfl rfl ?_ ?_ h6 h3 h5 h33 hS hs
+      · linear_combination -hx'
+      · linear_combination -hy'
+
+/-- **Two families of the Standard Model with right-handed neutrinos and no other matter can live on stacks that close
+up exactly with their images in a mirror, without an empty piece.** So the number of families in `own_image_even` can be
+two. The mirror is `(x, y) ↦ (x, -y)`. The pieces are, in this order, the weak stack, which is its own image, the strong
+stack of three, three single branes and the images of these four in the reverse order. The next lines have the images,
+the balance, for a mirror plane without charge, the hypercharge in sixths, which has no anomaly, and the arrows from the
+strong stack, from the weak one, from the first two single branes and from the third. An arrow from `i` to `j` has the
+hypercharge `l j - l i`. Every arrow occurs twice, once between two charges and once, the other way round, between their
+images, and the two are one field. The arrows are two each of quark doublets, up and down antiquarks, lepton doublets,
+positrons and fields without charge, `32` fields in all. If a brane and its image are counted once, these are seven
+branes, as many as three families need without images (`three_families_close_with_light`). -/
+theorem two_families_without_empty_pieces :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 9 → ℤ := ![2, 0, -1, -1, 0, 0, -1, -1, 0]
+    let q : Fin 9 → ℤ := ![0, -1, 0, 0, 1, -1, 0, 0, 1]
+    let n : Fin 9 → ℕ := ![2, 3, 1, 1, 1, 1, 1, 1, 3]
+    let l : Fin 9 → ℤ := ![0, -1, -3, -3, -3, 3, 3, 3, 1]
+    (IsMirror R ∧ roundTrip p q (List.finRange 9) = 1) ∧
+      (∀ j, (R 0 0 * p j + R 0 1 * q j, R 1 0 * p j + R 1 1 * q j) = (![(p 0, q 0), (p 8, q 8), (p 7, q 7),
+        (p 6, q 6), (p 5, q 5), (p 4, q 4), (p 3, q 3), (p 2, q 2), (p 1, q 1)] : Fin 9 → ℤ × ℤ) j) ∧
+      (∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧
+      (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+      (∀ j, p 1 * q j - q 1 * p j = (![2, 0, -1, -1, 0, 0, -1, -1, 0] : Fin 9 → ℤ) j) ∧
+      (∀ j, p 0 * q j - q 0 * p j = (![0, -2, 0, 0, 2, -2, 0, 0, 2] : Fin 9 → ℤ) j) ∧
+      (∀ j, p 2 * q j - q 2 * p j = (![0, 1, 0, 0, -1, 1, 0, 0, -1] : Fin 9 → ℤ) j) ∧
+      (∀ j, p 3 * q j - q 3 * p j = (![0, 1, 0, 0, -1, 1, 0, 0, -1] : Fin 9 → ℤ) j) ∧
+      ∀ j, p 4 * q j - q 4 * p j = (![-2, 0, 1, 1, 0, 0, 1, 1, 0] : Fin 9 → ℤ) j := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+end StandAlone
 
 /-! ### Any number of families on more than four pieces -/
 

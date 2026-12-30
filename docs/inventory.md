@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3283 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3295 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1995 |
+| `lib/core` | 320 | 2007 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2027,6 +2027,15 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.empty_piece_and_two_like_branes`: Four pieces of ranks `0, 2, 2, 2` can close up exactly, balance and leave light beside a strong force of two colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.six_pieces_with_light_and_force`: Six pieces that close up exactly and balance can leave light beside a strong force with fewer matter fields than three families have ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.open_list_with_light_and_force`: If one more shear may be left over, four pieces of ranks `3, 1, 1, 1` can leave light beside a strong force of three colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.matter_differs_iff`: For three or more families, and for no smaller number, there are mixing tables that cannot be made real, so that matter and antimatter can behave differently ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_from_both_sides`: If pieces with matter between them close up exactly in one full turn, all this matter comes in as many alike copies as there are families, and the mixing of the quarks can tell matter from antimatter, there are exactly three families, and exactly four of the pieces have a charge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.stack_rule_gives_three`: Stacks that obey the whole rule are always four, the number of families in it is three, and if they hold fewer than ten branes they are the stacks of the Standard Model's families or of their mirror image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.stack_rule_iff`: The whole rule can be met with three families and with no other number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.masses_on_four_stacks`: On the four stacks of the families a single Higgs field can give the electron its mass only as the complex conjugate of one that serves the up-type quarks, the down-type quarks need another one, and every allowed term keeps the number of quarks less the number of antiquarks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.neutrino_mass_on_four_stacks`: On the four stacks of the families two lepton doublets and two further strings have the total charge zero only if both further strings are complex conjugates of the Higgs field that serves the down-type quarks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_fields_stay_apart`: On the four stacks of the families every allowed product of the two Higgs fields contains each of them as often as its complex conjugate, and no single Higgs field gives a mass to a pair of matter particles with their charges ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.outside_effect_leaves_two_charges`: If something outside the four stacks of the families supplies the charge of a product of the two Higgs fields, the electron can get its mass from the Higgs field of the down-type quarks as well, and every charge that all terms then keep is made up of two: the number of quarks less the number of antiquarks, and the hypercharge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.doublets_left_over`: If stacks balance and `N` quark doublets run from a stack of `m` branes to the weak stack, then `m N` doublets, less those that arrive, run on from there to the other stacks, and no single string makes up for the charges of two doublets that leave ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.like_arrows_le`: At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane as there are complex directions ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.orbifold_families`: At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur only for the group of order three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
@@ -2124,6 +2133,9 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.mirrored_any_number_of_families`: With images in a mirror, stacks of `3`, `2`, `1` and `1` branes that close up exactly can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.mirrored_any_number_on_three_stacks`: With images in a mirror, as few as three stacks that close up exactly, of `3`, `3` and `1` branes, can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.mirrored_four_places`: Four pieces can close up exactly while a mirror reorders the charges of three of them and reverses the fourth, and with the fourth empty they can carry three families of `SU(5)` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.own_image_even`: If pieces close up exactly, one of them stands alone and all others come in pairs of a piece and its image in a mirror, then the number of arrows between the one that stands alone and any charge is even ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.never_three_without_empty_pieces`: Let stacks of branes close up exactly with their images in a mirror and balance, each with an image of its own and none of them empty. If the strong force lives on one stack of three and the weak force on one stack of two, and there are no coloured particles beside the quarks and antiquarks of the families and no triplets of the weak force, then there are not three families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_families_without_empty_pieces`: Two families of the Standard Model with right-handed neutrinos and no other matter can live on stacks that close up exactly with their images in a mirror, without an empty piece ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.balance_and_light_give_families`: However many single branes there are beside a stack of three and a stack of two, the balance and a hypercharge without anomaly leave whole families of the Standard Model, as many as there are arrows from the stack of three to the stack of two ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.net_families_leave_light`: A stack of three, a stack of two and any number of single branes that balance and carry families of the Standard Model can leave light beside a strong force of three colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.closed_sets_twist`: Two sets of pieces that each close up exactly can be put together and twisted against each other, and the whole still closes up exactly ([note](../formalisations/sm-anchor.md))
