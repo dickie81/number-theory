@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3276 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3283 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1988 |
+| `lib/core` | 320 | 1995 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2138,6 +2138,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.coprime_charges_prime_to_six`: If each of the four stacks of the Standard Model has a coprime charge, the stacks can carry just those numbers of families, other than zero, that are prime to six ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twist_blind_rules_set_no_limit`: If two sets of pieces each close up exactly, a demand that does not notice the twist sets no limit to the arrows between a piece of one set and a piece of the other, as long as neither has the charge zero or a charge along the direction of the twist ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twist_blind_rules_allow_all_or_none`: On the eight pieces used for `any_number_of_families_on_eight_pieces`, a demand that does not notice when one closed half is twisted against the other holds for every number of families, or for none ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closing_is_full_twists`: A round trip closes up exactly just when its three strands make an even number of full twists ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closing_loops_wind_evenly`: If the pieces close up exactly, joining the ends of the three strands gives three loops, and every two of them are wound round each other equally often ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.odd_families_give_three_loops`: Four stacks that carry an odd number of families, taken in the order of `CarriesFamilies`, always give three loops, while an even number need not ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.loops_of_few_families`: On four stacks with the charges `(1, 0)`, `(0, u)`, `(-1, -u)` and `(-2, -u)`, which carry `u` families, every `u` gives three loops, but of one, two and three families only three winds them evenly ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cubic_total`: The cubic anomaly of the matter ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_complete`: No cubic anomaly means complete families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.netFamilies_pairs`: With pairs and opposite singles only, the pairs count the families ([note](../formalisations/sm-anchor.md))

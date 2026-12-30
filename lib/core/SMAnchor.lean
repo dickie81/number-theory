@@ -405,6 +405,13 @@ singles the group out, and the facts that limit the answer.
   neither two nor three divides (zero is left out), so never three. And a demand that does not notice when one closed
   half is twisted against the other holds for every number of families on the eight pieces used for
   `any_number_of_families_on_eight_pieces`, or for none.
+* **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
+  `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
+  every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
+  unit of the piece's strength, and the way there is undone. A round trip closes up exactly just when its three strands
+  make an even number of full twists. With the ends joined, a trip that closes up exactly gives three loops, every two
+  of them wound round each other equally often. The loops are not the families: four stacks that carry one, three or any
+  other odd number of families, taken in the order of `CarriesFamilies`, always give three loops.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -20142,6 +20149,813 @@ theorem twist_blind_rules_allow_all_or_none (P : (Fin 8 → ℤ) → (Fin 8 → 
     fin_cases j <;> simp <;> ring
 
 end TwistBlind
+
+/-! ### The round trip as a braid of three strands
+
+Lay three strands side by side and lead them from left to right, so that now and then two neighbours cross. Every piece
+can be drawn like this: two of the strands are brought next to each other, cross once for every unit of the piece's
+strength, and the way there is undone (`piece_is_one_braid`). The round trip of a list of pieces is then the braid that
+puts these braids one after the other. It closes up exactly just when the three strands make an even number of full
+twists (`closing_is_full_twists`). One full twist of the strands turns the plane of the charges by half a turn, so there
+are two full twists for every full turn of the plane (`strengths_count_turns`). Join the end of every strand with its
+beginning: if the pieces close up exactly, this gives three loops, and every two of them are wound round each other
+equally often (`closing_loops_wind_evenly`).
+
+The three loops are not three families. There are three strands because every whole-number table with determinant one
+comes from a braid of three strands. The table fixes the braid up to an even number of full twists
+(`trivial_table_iff`), and together with the number of crossings, a reversed one counted as minus one, it fixes the
+braid altogether (`same_braid_iff`). Four stacks that carry an odd number of families, taken in the order of
+`CarriesFamilies`, always give three loops (`odd_families_give_three_loops`), and with the simplest charges so does
+every number of families. Of one, two and three families with these charges only three wind the loops evenly
+(`loops_of_few_families`).
+
+In Lean a braid is a word in two crossings, up to one rule. That these words are the braids that can be drawn is known
+and not formalised, and "three loops" stands for "every strand ends at the place where it started". Nothing here is a
+reason why nature should close anything up. -/
+
+section Strands
+
+/-- The one rule for crossings of three strands (Artin's rule): to cross the first two strands, then the last two, then
+the first two again is the same as to cross the last two, then the first two, then the last two again. -/
+def strandRule : Set (FreeGroup (Fin 2)) :=
+  {FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 0 * (FreeGroup.of 1 * FreeGroup.of 0 * FreeGroup.of 1)⁻¹}
+
+/-- Braids of three strands: words in two crossings and their reverses. Two words are the same braid if one can be
+turned into the other by the rule `strandRule` and by cancelling a crossing against its reverse. -/
+abbrev Braid3 : Type := PresentedGroup strandRule
+
+/-- The first two strands cross. -/
+def crossA : Braid3 := PresentedGroup.of 0
+
+/-- The last two strands cross. -/
+def crossB : Braid3 := PresentedGroup.of 1
+
+/-- The rule for crossings holds for the two crossings. -/
+private theorem cross_rel : crossA * crossB * crossA = crossB * crossA * crossB :=
+  PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := strandRule)
+    (x := FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 0) (y := FreeGroup.of 1 * FreeGroup.of 0 * FreeGroup.of 1)
+    (Set.mem_singleton _)
+
+/-- Two elements of a group that obey the rule for crossings give a map from the braids to the group. -/
+def braidLift {G : Type*} [Group G] (s t : G) (h : s * t * s = t * s * t) : Braid3 →* G :=
+  PresentedGroup.toGroup (f := ![s, t]) (by
+    intro r hr
+    rw [Set.mem_singleton_iff.1 hr]
+    simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
+    exact mul_inv_eq_one.2 h)
+
+private theorem braidLift_A {G : Type*} [Group G] {s t : G} (h : s * t * s = t * s * t) :
+    braidLift s t h crossA = s := PresentedGroup.toGroup.of _
+
+private theorem braidLift_B {G : Type*} [Group G] {s t : G} (h : s * t * s = t * s * t) :
+    braidLift s t h crossB = t := PresentedGroup.toGroup.of _
+
+/-- What holds for the plain braid and is kept by one more crossing, forwards or backwards, holds for every braid. -/
+private theorem braid_induction {C : Braid3 → Prop} (h1 : C 1) (hA : ∀ w, C w → C (w * crossA))
+    (hB : ∀ w, C w → C (w * crossB)) (hA' : ∀ w, C w → C (w * crossA⁻¹)) (hB' : ∀ w, C w → C (w * crossB⁻¹))
+    (w : Braid3) : C w := by
+  have hw : w ∈ Subgroup.closure (Set.range (PresentedGroup.of (rels := strandRule))) := by
+    rw [PresentedGroup.closure_range_of]
+    trivial
+  induction hw using Subgroup.closure_induction_right with
+  | one => exact h1
+  | mul_right x _ y hy hx =>
+    obtain ⟨i, rfl⟩ := hy
+    fin_cases i
+    · exact hA x hx
+    · exact hB x hx
+  | mul_inv_cancel x _ y hy hx =>
+    obtain ⟨i, rfl⟩ := hy
+    fin_cases i
+    · exact hA' x hx
+    · exact hB' x hx
+
+/-- The table of the crossing of the first two strands, with its inverse. -/
+private def unitA : (Matrix (Fin 2) (Fin 2) ℤ)ˣ :=
+  ⟨planeShear 1 1 0, planeShear (-1) 1 0, by decide +kernel, by decide +kernel⟩
+
+/-- The table of the crossing of the last two strands, with its inverse. -/
+private def unitB : (Matrix (Fin 2) (Fin 2) ℤ)ˣ :=
+  ⟨planeShear 1 0 1, planeShear (-1) 0 1, by decide +kernel, by decide +kernel⟩
+
+/-- What a braid does to the charges, as a table: a crossing of the first two strands acts as a piece with the charge
+`(1, 0)` does, and a crossing of the last two as a piece with the charge `(0, 1)`. -/
+def braidTable : Braid3 →* Matrix (Fin 2) (Fin 2) ℤ :=
+  (Units.coeHom _).comp (braidLift unitA unitB (Units.ext (by
+    change planeShear 1 1 0 * planeShear 1 0 1 * planeShear 1 1 0 =
+      planeShear 1 0 1 * planeShear 1 1 0 * planeShear 1 0 1
+    decide +kernel)))
+
+/-- The number of crossings, counted with sign, as a map from the braids to the whole numbers, written as a product. -/
+def braidCrossings : Braid3 →* Multiplicative ℤ :=
+  braidLift (Multiplicative.ofAdd 1) (Multiplicative.ofAdd 1) rfl
+
+/-- One full twist: the ribbon of the three strands is turned once, so that every strand goes once round each of the two
+others. -/
+def fullTwist : Braid3 := (crossA * crossB) ^ 3
+
+private theorem half_sq : crossA * crossB * crossA * (crossA * crossB * crossA) = fullTwist := by
+  have h := cross_rel
+  calc crossA * crossB * crossA * (crossA * crossB * crossA)
+      = crossA * crossB * crossA * (crossB * crossA * crossB) := by rw [h]
+    _ = fullTwist := by simp only [fullTwist, pow_succ, pow_zero, one_mul, mul_assoc]
+
+private theorem half_A : crossA * crossB * crossA * crossA = crossB * (crossA * crossB * crossA) := by
+  calc crossA * crossB * crossA * crossA = crossB * crossA * crossB * crossA := by rw [cross_rel]
+    _ = crossB * (crossA * crossB * crossA) := by simp only [mul_assoc]
+
+private theorem half_B : crossA * crossB * crossA * crossB = crossA * (crossA * crossB * crossA) := by
+  calc crossA * crossB * crossA * crossB = crossA * (crossB * crossA * crossB) := by simp only [mul_assoc]
+    _ = crossA * (crossA * crossB * crossA) := by rw [cross_rel]
+
+/-- A full twist can be moved past every braid. -/
+private theorem fullTwist_comm (w : Braid3) : fullTwist * w = w * fullTwist := by
+  have hA : fullTwist * crossA = crossA * fullTwist := by
+    rw [← half_sq, mul_assoc _ _ crossA, half_A, ← mul_assoc _ crossB, half_B, mul_assoc]
+  have hB : fullTwist * crossB = crossB * fullTwist := by
+    rw [← half_sq, mul_assoc _ _ crossB, half_B, ← mul_assoc _ crossA, half_A, mul_assoc]
+  have cA : Commute fullTwist crossA := hA
+  have cB : Commute fullTwist crossB := hB
+  have key : ∀ w, Commute fullTwist w := fun w =>
+    braid_induction (C := fun w => Commute fullTwist w) (Commute.one_right _) (fun w h => h.mul_right cA)
+      (fun w h => h.mul_right cB) (fun w h => h.mul_right cA.inv_right) (fun w h => h.mul_right cB.inv_right) w
+  exact key w
+
+private theorem table_A : braidTable crossA = !![1, 1; 0, 1] := by
+  simp only [braidTable, MonoidHom.comp_apply, braidLift_A, Units.coeHom_apply]
+  change planeShear 1 1 0 = _
+  decide +kernel
+
+private theorem table_B : braidTable crossB = !![1, 0; -1, 1] := by
+  simp only [braidTable, MonoidHom.comp_apply, braidLift_B, Units.coeHom_apply]
+  change planeShear 1 0 1 = _
+  decide +kernel
+
+private theorem table_B' : braidTable crossB⁻¹ = !![1, 0; 1, 1] := by
+  simp only [braidTable, MonoidHom.comp_apply, map_inv, braidLift_B, Units.coeHom_apply]
+  change planeShear (-1) 0 1 = _
+  decide +kernel
+
+private theorem table_twist : braidTable fullTwist = -1 := by
+  rw [fullTwist, map_pow, map_mul, table_A, table_B]
+  decide +kernel
+
+/-- A braid made of crossings of the first two strands and reversed crossings of the last two has a table without
+entries below zero, and only the plain braid has the table `1`. -/
+private theorem positive_table {v : Braid3} (hv : v ∈ Submonoid.closure {crossA, crossB⁻¹}) :
+    (∀ i j, 0 ≤ braidTable v i j) ∧ (braidTable v = 1 → v = 1) := by
+  induction hv using Submonoid.closure_induction_left with
+  | one =>
+    refine ⟨fun i j => ?_, fun _ => rfl⟩
+    rw [map_one]
+    fin_cases i <;> fin_cases j <;> decide +kernel
+  | mul_left x hx y _ ih =>
+    obtain ⟨h1, -⟩ := ih
+    have h00 := h1 0 0
+    have h01 := h1 0 1
+    have h10 := h1 1 0
+    have h11 := h1 1 1
+    rcases hx with rfl | hx
+    · have e : braidTable (crossA * y) = !![braidTable y 0 0 + braidTable y 1 0, braidTable y 0 1 + braidTable y 1 1;
+          braidTable y 1 0, braidTable y 1 1] := by
+        rw [map_mul, table_A]
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      refine ⟨fun i j => ?_, fun h => ?_⟩
+      · rw [e]
+        fin_cases i <;> fin_cases j <;> simp <;> omega
+      · rw [h] at e
+        have e1 := congrFun (congrFun e 0) 1
+        have e2 := congrFun (congrFun e 1) 1
+        simp at e1 e2
+        omega
+    · rw [Set.mem_singleton_iff.1 hx]
+      have e : braidTable (crossB⁻¹ * y) = !![braidTable y 0 0, braidTable y 0 1;
+          braidTable y 0 0 + braidTable y 1 0, braidTable y 0 1 + braidTable y 1 1] := by
+        rw [map_mul, table_B']
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      refine ⟨fun i j => ?_, fun h => ?_⟩
+      · rw [e]
+        fin_cases i <;> fin_cases j <;> simp <;> omega
+      · rw [h] at e
+        have e1 := congrFun (congrFun e 0) 0
+        have e2 := congrFun (congrFun e 1) 0
+        simp at e1 e2
+        omega
+
+/-- The last crossing of a braid made of crossings of the first two strands and reversed crossings of the last two. -/
+private theorem last_crossing {v : Braid3} (hv : v ∈ Submonoid.closure {crossA, crossB⁻¹}) :
+    v = 1 ∨ ∃ u ∈ Submonoid.closure {crossA, crossB⁻¹}, v = u * crossA ∨ v = u * crossB⁻¹ := by
+  induction hv using Submonoid.closure_induction_right with
+  | one => exact Or.inl rfl
+  | mul_right x hx y hy _ =>
+    rcases hy with rfl | hy
+    · exact Or.inr ⟨x, hx, Or.inl rfl⟩
+    · exact Or.inr ⟨x, hx, Or.inr (by rw [Set.mem_singleton_iff.1 hy])⟩
+
+/-- Every braid is a number of full twists, then perhaps a half twist, then crossings of the first two strands and
+reversed crossings of the last two, then perhaps a third of a full twist, forwards or backwards. -/
+private theorem braid_normal (w : Braid3) : ∃ (k : ℤ) (s v t : Braid3), (s = 1 ∨ s = crossA * crossB * crossA) ∧
+    v ∈ Submonoid.closure {crossA, crossB⁻¹} ∧ (t = 1 ∨ t = crossA * crossB ∨ t = (crossA * crossB)⁻¹) ∧
+      w = fullTwist ^ k * s * v * t := by
+  obtain ⟨x, hx⟩ : ∃ x, x = crossA * crossB * crossA := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y, y = crossA * crossB := ⟨_, rfl⟩
+  have xx : x * x = fullTwist := by rw [hx, half_sq]
+  have yyy : y * y * y = fullTwist := by rw [hy, fullTwist, pow_succ, pow_two]
+  have ay : crossA = y⁻¹ * x := by rw [eq_inv_mul_iff_mul_eq, hx, hy]
+  have by' : crossB⁻¹ = y⁻¹ * y⁻¹ * x := by
+    rw [mul_assoc, ← ay, hy]
+    group
+  have comm := fullTwist_comm
+  have next : ∀ (k : ℤ) (w : Braid3), fullTwist ^ (k + 1) * w = fullTwist ^ k * w * fullTwist := fun k w => by
+    rw [zpow_add_one, mul_assoc, comm, mul_assoc]
+  have pw : ∀ (k : ℤ) (w : Braid3), fullTwist ^ k * w = w * fullTwist ^ k := fun k w =>
+    (Commute.zpow_left (comm w) k : Commute (fullTwist ^ k) w)
+  rw [← hx, ← hy]
+  -- the set of such braids is closed under the two moves `x` and `y` and under full twists
+  obtain ⟨N, hN⟩ : ∃ N : Braid3 → Prop, N = fun w => ∃ (k : ℤ) (s v t : Braid3), (s = 1 ∨ s = x) ∧
+      v ∈ Submonoid.closure {crossA, crossB⁻¹} ∧ (t = 1 ∨ t = y ∨ t = y⁻¹) ∧ w = fullTwist ^ k * s * v * t := ⟨_, rfl⟩
+  have Nz : ∀ (j : ℤ) w, N w → N (w * fullTwist ^ j) := by
+    intro j w hw
+    rw [hN] at hw ⊢
+    obtain ⟨k, s, v, t, hs, hv, ht, rfl⟩ := hw
+    refine ⟨k + j, s, v, t, hs, hv, ht, ?_⟩
+    rw [← pw, add_comm k j, zpow_add]
+    simp only [mul_assoc]
+  have Ny : ∀ w, N w → N (w * y) := by
+    intro w hw
+    rw [hN] at hw ⊢
+    obtain ⟨k, s, v, t, hs, hv, ht, rfl⟩ := hw
+    rcases ht with ht | ht | ht
+    · exact ⟨k, s, v, y, hs, hv, Or.inr (Or.inl rfl), by rw [ht, mul_one]⟩
+    · refine ⟨k + 1, s, v, y⁻¹, hs, hv, Or.inr (Or.inr rfl), ?_⟩
+      rw [mul_assoc (fullTwist ^ (k + 1)), mul_assoc (fullTwist ^ (k + 1)), next, ← yyy, ht]
+      group
+    · exact ⟨k, s, v, 1, hs, hv, Or.inl rfl, by rw [ht, inv_mul_cancel_right, mul_one]⟩
+  have Nx : ∀ w, N w → N (w * x) := by
+    intro w hw
+    rw [hN] at hw ⊢
+    obtain ⟨k, s, v, t, hs, hv, ht, rfl⟩ := hw
+    rcases ht with ht | ht | ht
+    · rcases last_crossing hv with rfl | ⟨u, hu, rfl | rfl⟩
+      · rcases hs with rfl | rfl
+        · exact ⟨k, x, 1, 1, Or.inr rfl, one_mem _, Or.inl rfl, by rw [ht]; group⟩
+        · refine ⟨k + 1, 1, 1, 1, Or.inl rfl, one_mem _, Or.inl rfl, ?_⟩
+          rw [ht, mul_one, mul_one, mul_one, mul_one, mul_one, mul_assoc, xx, zpow_add_one]
+      · refine ⟨k + 1, s, u, y⁻¹, hs, hu, Or.inr (Or.inr rfl), ?_⟩
+        rw [mul_assoc (fullTwist ^ (k + 1)), mul_assoc (fullTwist ^ (k + 1)), next, ← xx, ht, ay]
+        group
+      · refine ⟨k, s, u, y, hs, hu, Or.inr (Or.inl rfl), ?_⟩
+        have e : crossB⁻¹ * x = y := by
+          rw [by', mul_assoc, xx, ← yyy]
+          group
+        rw [ht, mul_one, ← mul_assoc _ u, mul_assoc _ _ x, e]
+    · refine ⟨k + 1, s, v * crossB⁻¹, 1, hs, mul_mem hv (Submonoid.subset_closure (Or.inr rfl)), Or.inl rfl, ?_⟩
+      have e : crossB⁻¹ * fullTwist = y * x := by
+        rw [← comm, by', ← yyy]
+        group
+      rw [mul_one, mul_assoc (fullTwist ^ (k + 1)), next, ht]
+      simp only [mul_assoc]
+      rw [e]
+    · refine ⟨k, s, v * crossA, 1, hs, mul_mem hv (Submonoid.subset_closure (Or.inl rfl)), Or.inl rfl, ?_⟩
+      rw [ht, ay]
+      group
+  -- the two crossings and their inverses in terms of `x`, `y` and a full twist back
+  have a1 : crossA = y * y * x * fullTwist ^ (-1 : ℤ) := by
+    rw [zpow_neg_one, eq_mul_inv_iff_mul_eq, ← comm, ← yyy, ay]
+    group
+  have b2 : crossB⁻¹ = y * x * fullTwist ^ (-1 : ℤ) := by
+    rw [zpow_neg_one, eq_mul_inv_iff_mul_eq, ← comm, ← yyy, by']
+    group
+  have a2 : crossA⁻¹ = x * y * fullTwist ^ (-1 : ℤ) := by
+    rw [zpow_neg_one, eq_mul_inv_iff_mul_eq, ← comm, ay, ← xx]
+    group
+  have b1 : crossB = x * y * y * fullTwist ^ (-1 : ℤ) := by
+    rw [zpow_neg_one, eq_mul_inv_iff_mul_eq, ← comm, ← inv_inv crossB, by', ← xx]
+    simp only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left]
+  have key : N w := by
+    refine braid_induction (C := N) ?_ (fun w h => ?_) (fun w h => ?_) (fun w h => ?_) (fun w h => ?_) w
+    · rw [hN]
+      exact ⟨0, 1, 1, 1, Or.inl rfl, one_mem _, Or.inl rfl, by group⟩
+    · rw [a1, ← mul_assoc, ← mul_assoc, ← mul_assoc]
+      exact Nz _ _ (Nx _ (Ny _ (Ny _ h)))
+    · rw [b1, ← mul_assoc, ← mul_assoc, ← mul_assoc]
+      exact Nz _ _ (Ny _ (Ny _ (Nx _ h)))
+    · rw [a2, ← mul_assoc, ← mul_assoc]
+      exact Nz _ _ (Ny _ (Nx _ h))
+    · rw [b2, ← mul_assoc, ← mul_assoc]
+      exact Nz _ _ (Nx _ (Ny _ h))
+  rw [hN] at key
+  exact key
+
+private theorem table_inv_of_one {w : Braid3} (h : braidTable w = 1) : braidTable w⁻¹ = 1 := by
+  have h1 := map_mul braidTable w⁻¹ w
+  rw [inv_mul_cancel, map_one, h, mul_one] at h1
+  exact h1.symm
+
+private theorem table_twist_even (m : ℤ) : braidTable (fullTwist ^ (2 * m)) = 1 := by
+  have h2 : braidTable (fullTwist ^ (2 : ℤ)) = 1 := by
+    rw [zpow_ofNat, map_pow, table_twist]
+    decide +kernel
+  rw [zpow_mul]
+  obtain ⟨n, rfl | rfl⟩ := m.eq_nat_or_neg
+  · rw [zpow_natCast, map_pow, h2, one_pow]
+  · rw [zpow_neg, zpow_natCast]
+    exact table_inv_of_one (by rw [map_pow, h2, one_pow])
+
+private theorem table_x : braidTable (crossA * crossB * crossA) = !![0, 1; -1, 0] := by
+  rw [map_mul, map_mul, table_A, table_B]
+  decide +kernel
+
+private theorem table_y : braidTable (crossA * crossB) = !![0, 1; -1, 1] := by
+  rw [map_mul, table_A, table_B]
+  decide +kernel
+
+private theorem table_y' : braidTable (crossA * crossB)⁻¹ = !![1, -1; 1, 0] := by
+  have h1 := map_mul braidTable (crossA * crossB)⁻¹ (crossA * crossB)
+  rw [inv_mul_cancel, map_one, table_y] at h1
+  have h2 : (!![0, 1; -1, 1] : Matrix (Fin 2) (Fin 2) ℤ) * !![1, -1; 1, 0] = 1 := by decide +kernel
+  calc braidTable (crossA * crossB)⁻¹
+      = braidTable (crossA * crossB)⁻¹ * (!![0, 1; -1, 1] * !![1, -1; 1, 0]) := by rw [h2, mul_one]
+    _ = !![1, -1; 1, 0] := by rw [← mul_assoc, ← h1, one_mul]
+
+/-- **A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists.** One
+full twist turns every charge into its opposite, and a second one turns it back. A negative `t` stands for twists the
+other way round. This is known mathematics. -/
+theorem trivial_table_iff (w : Braid3) : braidTable w = 1 ↔ ∃ t : ℤ, w = fullTwist ^ (2 * t) := by
+  constructor
+  · intro h
+    obtain ⟨k, s, v, t, hs, hv, ht, rfl⟩ := braid_normal w
+    obtain ⟨hpos, hone⟩ := positive_table hv
+    have h00 := hpos 0 0
+    have h01 := hpos 0 1
+    have h10 := hpos 1 0
+    have h11 := hpos 1 1
+    obtain ⟨V, hV⟩ : ∃ V, V = braidTable v := ⟨_, rfl⟩
+    rw [← hV] at h00 h01 h10 h11 hone
+    -- the sign of the full twists
+    obtain ⟨e, he, hk⟩ : ∃ e : ℤ, (e = 1 ∧ Even k ∨ e = -1) ∧ braidTable (fullTwist ^ k) = !![e, 0; 0, e] := by
+      obtain ⟨m, rfl | rfl⟩ := k.even_or_odd'
+      · exact ⟨1, Or.inl ⟨rfl, even_two_mul m⟩, by rw [table_twist_even]; decide +kernel⟩
+      · refine ⟨-1, Or.inr rfl, ?_⟩
+        rw [zpow_add_one, map_mul, table_twist_even, table_twist]
+        decide +kernel
+    have h3 : (!![e, 0; 0, e] : Matrix (Fin 2) (Fin 2) ℤ) * braidTable s * V * braidTable t = 1 := by
+      rw [← hk, hV, ← map_mul, ← map_mul, ← map_mul, h]
+    have hVe : V = !![V 0 0, V 0 1; V 1 0, V 1 1] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> rfl
+    -- a table without entries below zero can undo none of the other parts
+    have entries : ∀ a b c d : ℤ, (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℤ) = 1 → a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 1 := by
+      intro a b c d h
+      rw [Matrix.one_fin_two] at h
+      exact ⟨congrFun (congrFun h 0) 0, congrFun (congrFun h 0) 1, congrFun (congrFun h 1) 0,
+        congrFun (congrFun h 1) 1⟩
+    rw [hVe] at h3
+    have hs' : braidTable s = !![1, 0; 0, 1] ∧ s = 1 ∨ braidTable s = !![0, 1; -1, 0] := by
+      rcases hs with rfl | rfl
+      · exact Or.inl ⟨by rw [map_one, Matrix.one_fin_two], rfl⟩
+      · exact Or.inr table_x
+    have ht' : braidTable t = !![1, 0; 0, 1] ∧ t = 1 ∨ braidTable t = !![0, 1; -1, 1] ∨
+        braidTable t = !![1, -1; 1, 0] := by
+      rcases ht with rfl | rfl | rfl
+      · exact Or.inl ⟨by rw [map_one, Matrix.one_fin_two], rfl⟩
+      · exact Or.inr (Or.inl table_y)
+      · exact Or.inr (Or.inr table_y')
+    have plain : V = 1 → e = 1 ∧ Even k ∨ e = -1 → e = 1 → s = 1 → t = 1 →
+        ∃ m : ℤ, fullTwist ^ k * s * v * t = fullTwist ^ (2 * m) := by
+      rintro h1 (⟨-, m, hm⟩ | h2) h3 rfl rfl
+      · exact ⟨m, by rw [hone h1, hm, two_mul]; simp only [mul_one]⟩
+      · omega
+    rcases hs' with ⟨es, s1⟩ | es <;> rcases ht' with ⟨et, t1⟩ | et | et <;>
+      rw [es, et, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two] at h3 <;>
+      obtain ⟨e1, e2, e3, e4⟩ := entries _ _ _ _ h3 <;> rcases he with ⟨rfl, hk'⟩ | rfl <;>
+      ring_nf at e1 e2 e3 e4 <;> first
+        | omega
+        | (refine plain ?_ (Or.inl ⟨rfl, hk'⟩) rfl s1 t1
+           rw [hVe, Matrix.one_fin_two]
+           rw [e1, e2, e3, e4])
+  · rintro ⟨t, rfl⟩
+    exact table_twist_even t
+
+/-- The number of crossings of a braid. A reversed crossing counts as minus one. -/
+def crossings (w : Braid3) : ℤ := Multiplicative.toAdd (braidCrossings w)
+
+private theorem crossings_one : crossings 1 = 0 := by simp [crossings]
+
+private theorem crossings_mul (v w : Braid3) : crossings (v * w) = crossings v + crossings w := by simp [crossings]
+
+private theorem crossings_inv (w : Braid3) : crossings w⁻¹ = -crossings w := by simp [crossings]
+
+private theorem crossings_zpow (w : Braid3) (k : ℤ) : crossings (w ^ k) = k * crossings w := by
+  simp [crossings, map_zpow]
+
+private theorem crossings_pow (w : Braid3) (k : ℕ) : crossings (w ^ k) = k * crossings w := by
+  simp [crossings, map_pow]
+
+private theorem crossings_A : crossings crossA = 1 := by
+  rw [crossings, braidCrossings, braidLift_A]
+  rfl
+
+private theorem crossings_B : crossings crossB = 1 := by
+  rw [crossings, braidCrossings, braidLift_B]
+  rfl
+
+/-- A full twist has six crossings: each of the three pairs of strands crosses twice. -/
+private theorem crossings_fullTwist : crossings fullTwist = 6 := by
+  rw [fullTwist, crossings_pow, crossings_mul, crossings_A, crossings_B]
+  norm_num
+
+/-- **A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed
+crossing counted as minus one.** The table alone leaves the number of double full twists open, and each of them adds
+twelve crossings. This is known mathematics. -/
+theorem same_braid_iff (v w : Braid3) : v = w ↔ braidTable v = braidTable w ∧ crossings v = crossings w := by
+  constructor
+  · rintro rfl
+    exact ⟨rfl, rfl⟩
+  · rintro ⟨h1, h2⟩
+    have h3 : braidTable (v * w⁻¹) = 1 := by
+      rw [map_mul, h1, ← map_mul, mul_inv_cancel, map_one]
+    obtain ⟨t, ht⟩ := (trivial_table_iff _).1 h3
+    have h4 := congrArg crossings ht
+    rw [crossings_mul, crossings_inv, h2, crossings_zpow, crossings_fullTwist] at h4
+    have h5 : t = 0 := by omega
+    rw [h5, mul_zero, zpow_zero] at ht
+    exact mul_inv_eq_one.1 ht
+
+/-- Every table of whole numbers with determinant one is the table of a braid. -/
+private theorem table_onto (M : Matrix (Fin 2) (Fin 2) ℤ) (h : M.det = 1) : ∃ w, braidTable w = M := by
+  obtain ⟨g, hg⟩ : ∃ g : Matrix.SpecialLinearGroup (Fin 2) ℤ, (g : Matrix (Fin 2) (Fin 2) ℤ) = M := ⟨⟨M, h⟩, rfl⟩
+  have key : ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ, ∃ w, braidTable w = (g : Matrix (Fin 2) (Fin 2) ℤ) := by
+    intro g
+    have hmem : g ∈ Subgroup.closure {ModularGroup.S, ModularGroup.T} := by
+      rw [SpecialLinearGroup.SL2Z_generators]
+      trivial
+    induction hmem using Subgroup.closure_induction with
+    | mem x hx =>
+      rcases hx with rfl | hx
+      · refine ⟨crossA * crossB * crossA * fullTwist, ?_⟩
+        rw [map_mul, table_x, table_twist, mul_neg, mul_one]
+        decide +kernel
+      · rw [Set.mem_singleton_iff.1 hx]
+        exact ⟨crossA, by rw [table_A]; rfl⟩
+    | one => exact ⟨1, by rw [map_one]; rfl⟩
+    | mul x y _ _ hx hy =>
+      obtain ⟨v, hv⟩ := hx
+      obtain ⟨w, hw⟩ := hy
+      exact ⟨v * w, by rw [map_mul, hv, hw]; rfl⟩
+    | inv x _ hx =>
+      obtain ⟨v, hv⟩ := hx
+      have h1 : braidTable v⁻¹ * braidTable v = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
+      have h2 : (x : Matrix (Fin 2) (Fin 2) ℤ) *
+          ((x⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) = 1 :=
+        congrArg (fun y : Matrix.SpecialLinearGroup (Fin 2) ℤ => (y : Matrix (Fin 2) (Fin 2) ℤ)) (mul_inv_cancel x)
+      exact ⟨v⁻¹, by rw [← mul_one (braidTable v⁻¹), ← h2, ← mul_assoc, ← hv, h1, one_mul]⟩
+  obtain ⟨w, hw⟩ := key g
+  exact ⟨w, hw.trans hg⟩
+
+private theorem table_A_pow (n : ℕ) : braidTable (crossA ^ n) = !![1, (n : ℤ); 0, 1] := by
+  induction n with
+  | zero =>
+    rw [pow_zero, map_one, Matrix.one_fin_two]
+    rfl
+  | succ n ih =>
+    rw [pow_succ, map_mul, ih, table_A, Matrix.mul_fin_two]
+    push_cast
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [add_comm]
+
+/-- **To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings,
+counted with sign, as the piece has strength.** The strength of a piece with the charge `(p, q)` is the square of the
+greatest common divisor of `p` and `q`. The second half says how the braid looks: it brings two strands next to each
+other, lets them cross that often, and undoes the way there. A reversed crossing counts as minus one, so the crossings
+on the way there and back cancel in the count. -/
+theorem piece_is_one_braid (p q : ℤ) :
+    (∃! w : Braid3, braidTable w = planeShear 1 p q ∧ crossings w = (Int.gcd p q : ℤ) ^ 2) ∧
+      ∃ v : Braid3, braidTable (v * crossA ^ Int.gcd p q ^ 2 * v⁻¹) = planeShear 1 p q ∧
+        crossings (v * crossA ^ Int.gcd p q ^ 2 * v⁻¹) = (Int.gcd p q : ℤ) ^ 2 := by
+  have h2 : ∃ v : Braid3, braidTable (v * crossA ^ Int.gcd p q ^ 2 * v⁻¹) = planeShear 1 p q ∧
+        crossings (v * crossA ^ Int.gcd p q ^ 2 * v⁻¹) = (Int.gcd p q : ℤ) ^ 2 := by
+    obtain ⟨p', q', hc, hp, hq⟩ : ∃ p' q' : ℤ, IsCoprime p' q' ∧ p = p' * (Int.gcd p q : ℤ) ∧
+        q = q' * (Int.gcd p q : ℤ) := by
+      rcases Nat.eq_zero_or_pos (Int.gcd p q) with h0 | h0
+      · obtain ⟨h1, h2⟩ := Int.gcd_eq_zero_iff.1 h0
+        exact ⟨1, 0, isCoprime_one_left, by rw [h0, h1]; simp, by rw [h0, h2]; simp⟩
+      · obtain ⟨p', q', h1, h2, h3⟩ := Int.exists_gcd_one h0
+        exact ⟨p', q', Int.isCoprime_iff_gcd_eq_one.2 h1, h2, h3⟩
+    generalize Int.gcd p q = g at hp hq ⊢
+    obtain ⟨a, b, hab⟩ := hc
+    obtain ⟨v, hv⟩ := table_onto !![p', -b; q', a] (by rw [Matrix.det_fin_two_of]; linarith)
+    refine ⟨v, ?_, ?_⟩
+    · have h1 : braidTable v * braidTable v⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
+      have h3 : planeShear 1 p q * braidTable v = braidTable (v * crossA ^ g ^ 2) := by
+        rw [map_mul, table_A_pow, hv, hp, hq]
+        unfold planeShear
+        rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+        push_cast
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp
+        · ring
+        · linear_combination ((g : ℤ) ^ 2 * p') * hab
+        · ring
+        · linear_combination ((g : ℤ) ^ 2 * q') * hab
+      rw [map_mul, ← h3, mul_assoc, h1, mul_one]
+    · rw [crossings_mul, crossings_mul, crossings_inv, crossings_pow, crossings_A]
+      push_cast
+      ring
+  refine ⟨?_, h2⟩
+  obtain ⟨v, h3, h4⟩ := h2
+  exact ⟨_, ⟨h3, h4⟩, fun w hw => (same_braid_iff _ _).2 ⟨hw.1.trans h3.symm, hw.2.trans h4.symm⟩⟩
+
+/-- The braid of a piece with the charge `(p, q)`: two strands are brought next to each other, cross once for every unit
+of the strength, and the way there is undone (`piece_is_one_braid`). -/
+noncomputable def pieceBraid (p q : ℤ) : Braid3 := Classical.choose (piece_is_one_braid p q).1.exists
+
+private theorem pieceBraid_spec (p q : ℤ) :
+    braidTable (pieceBraid p q) = planeShear 1 p q ∧ crossings (pieceBraid p q) = (Int.gcd p q : ℤ) ^ 2 :=
+  Classical.choose_spec (piece_is_one_braid p q).1.exists
+
+/-- The braid of a round trip: the braids of the pieces, one after the other, in the order of the list. -/
+noncomputable def tripBraid {ι : Type*} (p q : ι → ℤ) (l : List ι) : Braid3 :=
+  (l.map fun i => pieceBraid (p i) (q i)).prod
+
+private theorem tripBraid_spec {ι : Type*} (p q : ι → ℤ) (l : List ι) : braidTable (tripBraid p q l) = roundTrip p q l ∧
+    crossings (tripBraid p q l) = ((l.map fun i => Int.gcd (p i) (q i) ^ 2).sum : ℕ) := by
+  induction l with
+  | nil => exact ⟨map_one _, crossings_one⟩
+  | cons i l ih =>
+    have e : tripBraid p q (i :: l) = pieceBraid (p i) (q i) * tripBraid p q l := by
+      rw [tripBraid, List.map_cons, List.prod_cons, tripBraid]
+    obtain ⟨h1, h2⟩ := pieceBraid_spec (p i) (q i)
+    constructor
+    · rw [e, map_mul, h1, ih.1, roundTrip]
+    · rw [e, crossings_mul, h2, ih.2, List.map_cons, List.sum_cons]
+      push_cast
+      ring
+
+/-- **A round trip closes up exactly just when its three strands make an even number of full twists.** Draw every piece
+of the list as its braid (`pieceBraid`) and put the braids one after the other, in the order of the list. This holds for
+any number of pieces with any charges. -/
+theorem closing_is_full_twists {ι : Type*} (p q : ι → ℤ) (l : List ι) :
+    roundTrip p q l = 1 ↔ ∃ t : ℤ, tripBraid p q l = fullTwist ^ (2 * t) := by
+  rw [← (tripBraid_spec p q l).1, trivial_table_iff]
+
+/-- What becomes of the three strands of a braid. The part `right` gives for each place at the end the place where its
+strand started. The part `left` gives for each starting place how often the two other strands cross each other, counted
+with sign. -/
+def strandRecord : Braid3 →* (Fin 3 → Multiplicative ℤ) ⋊[mulAutArrow] Equiv.Perm (Fin 3) :=
+  braidLift ⟨Pi.mulSingle 2 (Multiplicative.ofAdd 1), Equiv.swap 0 1⟩
+    ⟨Pi.mulSingle 0 (Multiplicative.ofAdd 1), Equiv.swap 1 2⟩
+    (SemidirectProduct.ext (by decide +kernel) (by decide +kernel))
+
+/-- The place from which the strand comes that ends at the place `i`. -/
+def startOf (w : Braid3) (i : Fin 3) : Fin 3 := (strandRecord w).right i
+
+/-- How often the two strands that do not start at the place `i` cross each other, counted with sign. -/
+def pairCrossings (w : Braid3) (i : Fin 3) : ℤ := Multiplicative.toAdd ((strandRecord w).left i)
+
+private theorem record_twist : strandRecord fullTwist = ⟨fun _ => Multiplicative.ofAdd 2, 1⟩ := by
+  rw [fullTwist, map_pow, map_mul, strandRecord, braidLift_A, braidLift_B]
+  exact SemidirectProduct.ext (by decide +kernel) (by decide +kernel)
+
+private theorem record_twists (n : ℕ) :
+    strandRecord (fullTwist ^ n) = ⟨fun _ => Multiplicative.ofAdd (2 * (n : ℤ)), 1⟩ := by
+  induction n with
+  | zero =>
+    rw [pow_zero, map_one]
+    rfl
+  | succ n ih =>
+    rw [pow_succ, map_mul, ih, record_twist]
+    refine SemidirectProduct.ext ?_ ?_
+    · rw [SemidirectProduct.mul_left, map_one, MulAut.one_apply]
+      funext i
+      rw [Pi.mul_apply, ← ofAdd_add]
+      push_cast
+      ring_nf
+    · rw [SemidirectProduct.mul_right, mul_one]
+
+/-- **If the pieces close up exactly, joining the ends of the three strands gives three loops, and every two of them are
+wound round each other equally often.** There is a number `t` of full turns so that the strengths of the pieces add up
+to `12 * t` and the braid of the round trip is `2 * t` full twists. Every strand then ends at the place where it
+started, so each closes to a loop of its own, and every two strands cross `4 * t` times, a reversed crossing counted as
+minus one. Two crossings in the same sense wind one loop once round the other, so every two loops are wound round each
+other `2 * t` times. -/
+theorem closing_loops_wind_evenly {ι : Type*} {p q : ι → ℤ} {l : List ι} (h : roundTrip p q l = 1) :
+    ∃ t : ℕ, (l.map fun i => Int.gcd (p i) (q i) ^ 2).sum = 12 * t ∧ tripBraid p q l = fullTwist ^ (2 * t) ∧
+      (∀ i, startOf (tripBraid p q l) i = i) ∧ ∀ i, pairCrossings (tripBraid p q l) i = 4 * t := by
+  obtain ⟨t, ht⟩ := (closing_is_full_twists p q l).1 h
+  have h1 := (tripBraid_spec p q l).2
+  rw [ht, crossings_zpow, crossings_fullTwist] at h1
+  obtain ⟨n, rfl⟩ : ∃ n : ℕ, t = n := ⟨t.toNat, by omega⟩
+  have e : fullTwist ^ (2 * (n : ℤ)) = fullTwist ^ (2 * n) := by
+    rw [← zpow_natCast]
+    push_cast
+    rfl
+  rw [e] at ht
+  refine ⟨n, by omega, ht, fun i => ?_, fun i => ?_⟩
+  · rw [ht, startOf, record_twists]
+    rfl
+  · rw [ht, pairCrossings, record_twists]
+    simp only [toAdd_ofAdd]
+    push_cast
+    ring
+
+private theorem table_A' : braidTable crossA⁻¹ = !![1, -1; 0, 1] := by
+  simp only [braidTable, MonoidHom.comp_apply, map_inv, braidLift_A, Units.coeHom_apply]
+  change planeShear (-1) 1 0 = _
+  decide +kernel
+
+/-- The six ways to permute three strands as tables with entries modulo two. -/
+private def placeTable (σ : Equiv.Perm (Fin 3)) : Matrix (Fin 2) (Fin 2) (ZMod 2) :=
+  !![if σ 2 = 0 then 0 else 1, if σ 0 = 0 then 0 else 1; if σ 2 = 2 then 0 else 1, if σ 0 = 2 then 0 else 1]
+
+private theorem record_A : strandRecord crossA = ⟨Pi.mulSingle 2 (Multiplicative.ofAdd 1), Equiv.swap 0 1⟩ :=
+  braidLift_A _
+
+private theorem record_B : strandRecord crossB = ⟨Pi.mulSingle 0 (Multiplicative.ofAdd 1), Equiv.swap 1 2⟩ :=
+  braidLift_B _
+
+/-- Where the strands end depends only on what the braid does to the charges modulo two. -/
+private theorem places_mod_two (w : Braid3) :
+    (braidTable w).map (Int.castRingHom (ZMod 2)) = placeTable (strandRecord w).right := by
+  have hmul : ∀ σ τ : Equiv.Perm (Fin 3), placeTable (σ * τ) = placeTable σ * placeTable τ := by decide +kernel
+  have step : ∀ v w : Braid3, (braidTable v).map (Int.castRingHom (ZMod 2)) = placeTable (strandRecord v).right →
+      (braidTable w).map (Int.castRingHom (ZMod 2)) = placeTable (strandRecord w).right →
+        (braidTable (v * w)).map (Int.castRingHom (ZMod 2)) = placeTable (strandRecord (v * w)).right := by
+    intro v w hv hw
+    rw [map_mul, map_mul, Matrix.map_mul, hv, hw, SemidirectProduct.mul_right, hmul]
+  refine braid_induction ?_ (fun w h => step w _ h ?_) (fun w h => step w _ h ?_) (fun w h => step w _ h ?_)
+    (fun w h => step w _ h ?_) w
+  · rw [map_one, map_one, SemidirectProduct.one_right]
+    decide +kernel
+  · rw [table_A, record_A]
+    decide +kernel
+  · rw [table_B, record_B]
+    decide +kernel
+  · rw [table_A', map_inv, record_A, SemidirectProduct.inv_right]
+    decide +kernel
+  · rw [table_B', map_inv, record_B, SemidirectProduct.inv_right]
+    decide +kernel
+
+/-- The shear of strength one along a charge, modulo two. -/
+private def shearModTwo (a b : ZMod 2) : Matrix (Fin 2) (Fin 2) (ZMod 2) := !![1 - a * b, a ^ 2; -(b ^ 2), 1 + a * b]
+
+private theorem planeShear_mod_two (p q : ℤ) :
+    (planeShear 1 p q).map (Int.castRingHom (ZMod 2)) = shearModTwo (p : ZMod 2) (q : ZMod 2) := by
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [planeShear, shearModTwo]
+  · simp [planeShear, shearModTwo]
+  · simp [planeShear, shearModTwo]
+    exact (ZMod.neg_eq_self_mod_two _).symm
+  · simp [planeShear, shearModTwo]
+
+/-- If a round trip leaves every charge unchanged modulo two, every strand ends at the place where it started. -/
+private theorem places_back {ι : Type*} {p q : ι → ℤ} {l : List ι}
+    (h : (roundTrip p q l).map (Int.castRingHom (ZMod 2)) = 1) (i : Fin 3) : startOf (tripBraid p q l) i = i := by
+  have h1 := places_mod_two (tripBraid p q l)
+  rw [(tripBraid_spec _ _ _).1, h] at h1
+  have h4 : ∀ σ : Equiv.Perm (Fin 3), 1 = placeTable σ → ∀ i, σ i = i := by decide +kernel
+  exact h4 _ h1 i
+
+private theorem pieceBraid_eq {p q : ℤ} {w : Braid3} (h1 : braidTable w = planeShear 1 p q)
+    (h2 : crossings w = (Int.gcd p q : ℤ) ^ 2) : pieceBraid p q = w :=
+  (same_braid_iff _ _).2 ⟨(pieceBraid_spec p q).1.trans h1.symm, (pieceBraid_spec p q).2.trans h2.symm⟩
+
+/-- With an odd number of families every strand of the round trip of the four stacks ends at the place where it
+started. -/
+private theorem odd_places {u : ℤ} (hu : Odd u) {p q : Fin 4 → ℤ}
+    (h : CarriesFamilies u p q ![3, 2, 1, 1] 0 1 2 3) (i : Fin 3) : startOf (tripBraid p q [0, 1, 2, 3]) i = i := by
+  obtain ⟨-, -, h1, h2, h3, h4, h5, -⟩ := h
+  have hu2 : (u : ZMod 2) = 1 := by
+    obtain ⟨k, rfl⟩ := hu
+    have h7 : ((2 : ℤ) : ZMod 2) = 0 := by decide +kernel
+    rw [Int.cast_add, Int.cast_mul, h7, zero_mul, zero_add, Int.cast_one]
+  have key : ∀ a a' b b' : ZMod 2, a * b' - a' * b = 1 → ∀ c c' : ZMod 2, c * a' - c' * a = 1 → b * c' - b' * c = 1 →
+      ∀ d d' : ZMod 2, d * a' - d' * a = 1 → b * d' - b' * d = 0 →
+        shearModTwo a a' * (shearModTwo b b' * (shearModTwo c c' * (shearModTwo d d' * 1))) = 1 := by decide +kernel
+  have h8 : (roundTrip p q [0, 1, 2, 3]).map (Int.castRingHom (ZMod 2)) = 1 := by
+    rw [roundTrip, roundTrip, roundTrip, roundTrip, roundTrip, Matrix.map_mul, Matrix.map_mul, Matrix.map_mul,
+      Matrix.map_mul, planeShear_mod_two, planeShear_mod_two, planeShear_mod_two, planeShear_mod_two,
+      Matrix.map_one _ (map_zero _) (map_one _)]
+    have two : ((2 : ℤ) : ZMod 2) = 0 := by decide +kernel
+    refine key _ _ _ _ ?_ _ _ ?_ ?_ _ _ ?_ ?_
+    · rw [← hu2, ← h1]
+      push_cast
+      ring
+    · rw [← hu2, ← h2]
+      push_cast
+      ring
+    · rw [← hu2, ← h4]
+      push_cast
+      ring
+    · rw [← hu2, ← h3]
+      push_cast
+      ring
+    · have h9 := congrArg (Int.cast : ℤ → ZMod 2) h5
+      rw [Int.cast_mul 2 u, two, zero_mul] at h9
+      rw [← h9]
+      push_cast
+      ring
+  exact places_back h8 i
+
+/-- **Four stacks that carry an odd number of families, taken in the order of `CarriesFamilies`, always give three
+loops, while an even number need not.** For an odd number of families every strand of the round trip ends at the
+place where it started, whatever the charges are. So the number of loops does not tell one family from three. For two
+families there are charges, `(2, 0)`, `(0, 1)`, `(-2, -1)` and `(-4, -1)`, with which not every strand comes back to
+its place. -/
+theorem odd_families_give_three_loops :
+    (∀ (u : ℤ) (p q : Fin 4 → ℤ), Odd u → CarriesFamilies u p q ![3, 2, 1, 1] 0 1 2 3 →
+      ∀ i, startOf (tripBraid p q [0, 1, 2, 3]) i = i) ∧
+    CarriesFamilies 2 ![2, 0, -2, -4] ![0, 1, -1, -1] ![3, 2, 1, 1] (0 : Fin 4) 1 2 3 ∧
+      ∃ i, startOf (tripBraid ![2, 0, -2, -4] ![0, 1, -1, -1] [(0 : Fin 4), 1, 2, 3]) i ≠ i := by
+  refine ⟨fun u p q hu h i => odd_places hu h i, ⟨by decide, ⟨rfl, rfl, rfl, rfl⟩, by decide +kernel⟩, ?_⟩
+  by_contra h1
+  push Not at h1
+  have h2 := places_mod_two (tripBraid ![2, 0, -2, -4] ![0, 1, -1, -1] [(0 : Fin 4), 1, 2, 3])
+  have h3 : (strandRecord (tripBraid ![2, 0, -2, -4] ![0, 1, -1, -1] [(0 : Fin 4), 1, 2, 3])).right = 1 :=
+    Equiv.ext h1
+  rw [(tripBraid_spec _ _ _).1, h3] at h2
+  have h4 := congrFun (congrFun h2 1) 0
+  revert h4
+  decide +kernel
+
+/-- **On four stacks with the charges `(1, 0)`, `(0, u)`, `(-1, -u)` and `(-2, -u)`, which carry `u` families, every `u`
+gives three loops, but of one, two and three families only three winds them evenly.** The stacks are taken in this
+order. Whatever `u` is, every strand ends where it started, so joining the ends gives three loops. Counted with sign,
+the three pairs of strands cross 2, 2 and 0 times for one family, 2, 6 and 2 times for two families, and 4, 4 and 4
+times for three, so the loops are wound round each other 1, 1 and 0 times, 1, 3 and 1 times, and 2, 2 and 2 times. -/
+theorem loops_of_few_families :
+    (∀ u : ℤ, CarriesFamilies u ![1, 0, -1, -2] ![0, u, -u, -u] ![3, 2, 1, 1] 0 1 2 3 ∧
+      ∀ i, startOf (tripBraid ![1, 0, -1, -2] ![0, u, -u, -u] [0, 1, 2, 3]) i = i) ∧
+    (∀ i, pairCrossings (tripBraid ![1, 0, -1, -2] ![0, 1, -1, -1] [0, 1, 2, 3]) i = ![2, 2, 0] i) ∧
+    (∀ i, pairCrossings (tripBraid ![1, 0, -1, -2] ![0, 2, -2, -2] [0, 1, 2, 3]) i = ![2, 6, 2] i) ∧
+    ∀ i, pairCrossings (tripBraid ![1, 0, -1, -2] ![0, 3, -3, -3] [0, 1, 2, 3]) i = ![4, 4, 4] i := by
+  have a0 : pieceBraid 1 0 = crossA := pieceBraid_eq (by rw [table_A]; decide +kernel)
+    (by rw [crossings_A]; decide +kernel)
+  have b1 : pieceBraid 0 1 = crossB := pieceBraid_eq (by rw [table_B]; decide +kernel)
+    (by rw [crossings_B]; decide +kernel)
+  have b2 : pieceBraid 0 2 = crossB ^ 4 := pieceBraid_eq (by rw [map_pow, table_B]; decide +kernel)
+    (by rw [crossings_pow, crossings_B]; decide +kernel)
+  have b3 : pieceBraid 0 3 = crossB ^ 9 := pieceBraid_eq (by rw [map_pow, table_B]; decide +kernel)
+    (by rw [crossings_pow, crossings_B]; decide +kernel)
+  have c1 : pieceBraid (-1) (-1) = crossB⁻¹ * crossA * crossB := pieceBraid_eq
+    (by rw [map_mul, map_mul, table_B', table_A, table_B]; decide +kernel)
+    (by rw [crossings_mul, crossings_mul, crossings_inv, crossings_A, crossings_B]; decide +kernel)
+  have c2 : pieceBraid (-1) (-2) = crossB⁻¹ ^ 2 * crossA * crossB ^ 2 := pieceBraid_eq
+    (by rw [map_mul, map_mul, map_pow, map_pow, table_B', table_A, table_B]; decide +kernel)
+    (by rw [crossings_mul, crossings_mul, crossings_pow, crossings_pow, crossings_inv, crossings_A, crossings_B]
+        decide +kernel)
+  have c3 : pieceBraid (-1) (-3) = crossB⁻¹ ^ 3 * crossA * crossB ^ 3 := pieceBraid_eq
+    (by rw [map_mul, map_mul, map_pow, map_pow, table_B', table_A, table_B]; decide +kernel)
+    (by rw [crossings_mul, crossings_mul, crossings_pow, crossings_pow, crossings_inv, crossings_A, crossings_B]
+        decide +kernel)
+  have d1 : pieceBraid (-2) (-1) = crossA * crossB⁻¹ * crossA * crossB * crossA⁻¹ := pieceBraid_eq
+    (by rw [map_mul, map_mul, map_mul, map_mul, table_B', table_A, table_B, table_A']; decide +kernel)
+    (by simp only [crossings_mul, crossings_inv, crossings_A, crossings_B]; decide +kernel)
+  have d2 : pieceBraid (-2) (-2) = crossB⁻¹ * crossA ^ 4 * crossB := pieceBraid_eq
+    (by rw [map_mul, map_mul, map_pow, table_B', table_A, table_B]; decide +kernel)
+    (by simp only [crossings_mul, crossings_inv, crossings_pow, crossings_A, crossings_B]; decide +kernel)
+  have d3 : pieceBraid (-2) (-3) = crossB⁻¹ * crossA * crossB⁻¹ * crossA * crossB * crossA⁻¹ * crossB := pieceBraid_eq
+    (by rw [map_mul, map_mul, map_mul, map_mul, map_mul, map_mul, table_B', table_A, table_B, table_A']; decide +kernel)
+    (by simp only [crossings_mul, crossings_inv, crossings_A, crossings_B]; decide +kernel)
+  have e1 : tripBraid ![1, 0, -1, -2] ![0, 1, -1, -1] [0, 1, 2, 3] = pieceBraid 1 0 * (pieceBraid 0 1 *
+      (pieceBraid (-1) (-1) * (pieceBraid (-2) (-1) * 1))) := rfl
+  have e2 : tripBraid ![1, 0, -1, -2] ![0, 2, -2, -2] [0, 1, 2, 3] = pieceBraid 1 0 * (pieceBraid 0 2 *
+      (pieceBraid (-1) (-2) * (pieceBraid (-2) (-2) * 1))) := rfl
+  have e3 : tripBraid ![1, 0, -1, -2] ![0, 3, -3, -3] [0, 1, 2, 3] = pieceBraid 1 0 * (pieceBraid 0 3 *
+      (pieceBraid (-1) (-3) * (pieceBraid (-2) (-3) * 1))) := rfl
+  refine ⟨fun u => ⟨⟨by decide, ⟨rfl, rfl, rfl, rfl⟩, ?_⟩, ?_⟩, ?_, ?_, ?_⟩
+  · simp
+    refine ⟨?_, ?_⟩ <;> ring
+  · -- modulo two the round trip leaves every charge unchanged, for even and for odd `u`
+    have h2 : (roundTrip ![1, 0, -1, -2] ![0, u, -u, -u] [0, 1, 2, 3]).map (Int.castRingHom (ZMod 2)) = 1 := by
+      have h3 : ∀ x : ZMod 2, shearModTwo 1 0 * (shearModTwo 0 x * (shearModTwo (-1) (-x) *
+          (shearModTwo (-2) (-x) * 1))) = 1 := by decide +kernel
+      calc (roundTrip ![1, 0, -1, -2] ![0, u, -u, -u] [0, 1, 2, 3]).map (Int.castRingHom (ZMod 2))
+          = shearModTwo ((1 : ℤ) : ZMod 2) ((0 : ℤ) : ZMod 2) * (shearModTwo ((0 : ℤ) : ZMod 2) (u : ZMod 2) *
+              (shearModTwo ((-1 : ℤ) : ZMod 2) ((-u : ℤ) : ZMod 2) *
+                (shearModTwo ((-2 : ℤ) : ZMod 2) ((-u : ℤ) : ZMod 2) * 1))) := by
+            rw [roundTrip, roundTrip, roundTrip, roundTrip, roundTrip, Matrix.map_mul, Matrix.map_mul, Matrix.map_mul,
+              Matrix.map_mul, planeShear_mod_two, planeShear_mod_two, planeShear_mod_two, planeShear_mod_two,
+              Matrix.map_one _ (map_zero _) (map_one _)]
+            rfl
+        _ = 1 := by
+            push_cast
+            exact h3 u
+    exact places_back h2
+  · rw [e1, a0, b1, c1, d1]
+    simp only [pairCrossings, map_mul, map_inv, map_one, record_A, record_B]
+    decide +kernel
+  · rw [e2, a0, b2, c2, d2]
+    simp only [pairCrossings, map_mul, map_inv, map_pow, map_one, record_A, record_B]
+    decide +kernel
+  · rw [e3, a0, b3, c3, d3]
+    simp only [pairCrossings, map_mul, map_inv, map_pow, map_one, record_A, record_B]
+    decide +kernel
+
+end Strands
 
 /-! ### Three colours, if there is light and charged matter can be heavy -/
 

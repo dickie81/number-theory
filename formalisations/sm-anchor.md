@@ -751,6 +751,26 @@ The module proves:
   stay true when the last four are twisted against the first four, that is, sheared along any direction and by any
   amount, as long as each half closes up exactly by itself. If the demand holds for these charges with one whole number
   `u`, it holds for them with any other (`SMAnchor.twist_blind_rules_allow_all_or_none`).
+- **The round trip as a braid of three strands** (`SMAnchor.trivial_table_iff`, `SMAnchor.same_braid_iff`,
+  `SMAnchor.piece_is_one_braid`, `SMAnchor.closing_is_full_twists`, `SMAnchor.closing_loops_wind_evenly`,
+  `SMAnchor.odd_families_give_three_loops`, `SMAnchor.loops_of_few_families`): a braid of three strands is a word in the
+  crossing `a` of the first two strands, the crossing `b` of the last two and their reverses, with the one rule
+  `aba = bab`. A reversed crossing always counts as minus one. Let `a` act on the charges as a piece with the charge
+  `(1, 0)` does and `b` as a piece with the charge `(0, 1)`. One full twist is `(ab)³`. A braid leaves every charge
+  unchanged exactly when it is an even number of full twists, in either direction or none at all
+  (`SMAnchor.trivial_table_iff`), and two braids are the same as soon as they act alike on the charges and have equally
+  many crossings (`SMAnchor.same_braid_iff`). For every charge `(p, q)` there is exactly one braid that acts as the
+  piece does and has `gcd(p, q)²` crossings, and it has the form `v a^(gcd(p, q)²) v⁻¹` for a braid `v`
+  (`SMAnchor.piece_is_one_braid`). A list of pieces closes up exactly if and only if the braids of its pieces, one after
+  the other, make up an even number of full twists (`SMAnchor.closing_is_full_twists`). In that case the strengths add
+  up to `12 t` for a whole number `t` that is not negative, the braid is `2 t` full twists, every strand ends at the
+  place where it started, and every two strands cross `4 t` times (`SMAnchor.closing_loops_wind_evenly`). If four stacks
+  carry `u` families in the sense of `SMAnchor.CarriesFamilies` and `u` is odd, every strand of the round trip that
+  takes the stacks in the order of that definition ends where it started, whatever the charges are. For `u = 2` there
+  are charges with which this fails (`SMAnchor.odd_families_give_three_loops`). The four pieces with the charges
+  `(1, 0)`, `(0, u)`, `(−1, −u)` and `(−2, −u)` carry `u` families, and for every `u` every strand of the round trip
+  that takes them in this order ends where it started. The three pairs of strands cross 2, 2 and 0 times for `u = 1`, 2,
+  6 and 2 times for `u = 2`, and 4, 4 and 4 times for `u = 3` (`SMAnchor.loops_of_few_families`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2464,6 +2484,21 @@ an arithmetic home and show where that home stops.
   half are of this kind. A rule that singles out three there has to notice the twist. All this is about lists of
   whole-number charges. Nothing here says that nature asks its pieces to close up, or that it follows any other rule
   named here.
+- **The round trip as three loops, which are not the three families.** A round trip can be drawn as three strands side
+  by side: every piece brings two of them next to each other, lets them cross once for every unit of its strength, and
+  undoes the way there (`SMAnchor.piece_is_one_braid`). The trip closes up exactly just when the strands make an even
+  number of full twists (`SMAnchor.closing_is_full_twists`), two for every full turn: one full twist turns every charge
+  into its opposite, and a second one turns it back. Join the end of every strand with its beginning, and a trip that
+  closes up exactly gives three loops, every two of them wound round each other twice for every full turn
+  (`SMAnchor.closing_loops_wind_evenly`). There are three strands because every whole-number table with determinant one
+  comes from a braid of three strands, which the table fixes up to an even number of full twists. This is so whatever
+  the pieces carry. So the three loops are not the three families: four stacks that carry an odd number of families give
+  three loops with any charges, one family as well as three (`SMAnchor.odd_families_give_three_loops`; the order is that
+  of the definition of `SMAnchor.CarriesFamilies`). What differs is how the loops are wound. With the simplest charges,
+  of one, two and three families only three wind them evenly (`SMAnchor.loops_of_few_families`). That the braids of
+  three strands stand above these tables, and that a braid is fixed by its table and its number of crossings, is known
+  mathematics (Auroux 2013, section 2.2, which does not speak of the three loops). The drawing shows the rule more
+  clearly, and it gives no reason why nature should follow it.
 - **Among sets that close up exactly, with a strong and a weak force and no empty piece, three is the cheapest number of
   families by branes, but not by matter fields.** Pieces with charges other than zero that close up exactly and balance,
   none of them empty, with a stack of three or more branes and another of two or more, have seven branes or at least
@@ -2702,15 +2737,15 @@ itself. What is proved is relative, as listed.
   (isogenous surfaces) and pp. 43 and 44; O. Nash, *On Klein's icosahedral solution of the quintic*, arXiv 1308.0955
   (2013), eq. (2.7); the ABC theorem for polynomials (R. C. Mason and W. W. Stothers) as formalised in Mathlib by J.
   Baek and S. Lee; D. Auroux, *Factorizations in SL(2, ℤ) and simple examples of inequivalent Stein fillings*, arXiv
-  1311.0847 (2013), p. 1 and section 2.2 (twelve for one full turn, and the theorem of B. Moishezon and R. Livné); C.
-  Closset and H. Magureanu, *The U-plane of rank-one 4d N = 2 KK theories*, SciPost Phys. 12 (2022), 065, arXiv
-  2107.03509, eq. (2.22), Table 4, pp. 22, 56 and 92 and eqs. (6.30) and (6.35), and *Reading between the rational
-  sections: Global structures of 4d N = 2 KK theories*, arXiv 2308.10225 (2023), pp. 48 and 49; N. Hajouji and P.-K.
-  Oehlmann, *Modular Curves and Mordell-Weil Torsion in F-theory*, arXiv 1910.04095 (2019), p. 12; V. Braun, B. A.
-  Ovrut, T. Pantev and R. Reinbacher, *Elliptic Calabi–Yau threefolds with `ℤ₃ × ℤ₃` Wilson lines*, arXiv hep-th/0410055
-  (2004), p. 21; C. Vafa, *Evidence for F-theory*, Nucl. Phys. B 469 (1996), 403, arXiv hep-th/9602022, pp. 3 and 4; A.
-  M. Uranga, *Local models for intersecting brane worlds*, JHEP 12 (2002), 058, arXiv hep-th/0208014, pp. 4, 6, 20 and
-  22.
+  1311.0847 (2013), p. 1 and section 2.2 (twelve for one full turn, the theorem of B. Moishezon and R. Livné, and the
+  group of the braids of three strands above the tables); C. Closset and H. Magureanu, *The U-plane of rank-one 4d N = 2
+  KK theories*, SciPost Phys. 12 (2022), 065, arXiv 2107.03509, eq. (2.22), Table 4, pp. 22, 56 and 92 and eqs. (6.30)
+  and (6.35), and *Reading between the rational sections: Global structures of 4d N = 2 KK theories*, arXiv 2308.10225
+  (2023), pp. 48 and 49; N. Hajouji and P.-K. Oehlmann, *Modular Curves and Mordell-Weil Torsion in F-theory*, arXiv
+  1910.04095 (2019), p. 12; V. Braun, B. A. Ovrut, T. Pantev and R. Reinbacher, *Elliptic Calabi–Yau threefolds with
+  `ℤ₃ × ℤ₃` Wilson lines*, arXiv hep-th/0410055 (2004), p. 21; C. Vafa, *Evidence for F-theory*, Nucl. Phys. B 469
+  (1996), 403, arXiv hep-th/9602022, pp. 3 and 4; A. M. Uranga, *Local models for intersecting brane worlds*, JHEP 12
+  (2002), 058, arXiv hep-th/0208014, pp. 4, 6, 20 and 22.
 - Ranks of four pieces: S. Mizoguchi and T. Oikawa, *Error-correcting codes over the Mordell-Weil groups of extremal
   rational elliptic surfaces and the `E₈` lattice*, arXiv 2603.08102 (2026), pp. 4 and 9; A. Marrani and D. Corradetti,
   *Okubo algebras and exceptional periodicity: tetracode gradings, root-lattice obstructions and Clifford cones*, arXiv
@@ -3162,6 +3197,11 @@ No paper here uses these results; they are formalised for their own sake.
 - **Demands that do not notice the twist.** In `SMAnchor.twist_blind_rules_set_no_limit` and
   `SMAnchor.twist_blind_rules_allow_all_or_none` a demand is any property `P` of the charges, and that the shears keep
   it is a hypothesis about `P`. So the two results say nothing about a rule until this has been checked for it.
+- **Braids as words, and loops as numbers.** In `SMAnchor.trivial_table_iff` and the six results after it a braid is a
+  word in two crossings and their reverses, up to the one rule `aba = bab`. That these words are the braids that can be
+  drawn in space, up to moving the strands without cutting them, is not formalised. Loops do not occur in the statements
+  either. "Three loops" stands for "every strand ends at the place where it started", and how often two loops are wound
+  round each other is half the number of crossings of the two strands, counted with sign.
 - **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
   `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
   that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
@@ -3645,6 +3685,19 @@ No paper here uses these results; they are formalised for their own sake.
   multiple of six. The other way round, `t = 1` serves every `u` that is prime to six. The first result on demands uses
   `SMAnchor.closed_sets_twist` with a shear that is large enough. The second uses only the hypothesis on the demand,
   once, for the shear along `(0, 1)` that leads from one number of families to the other.
+- **The round trip as a braid.** Write `x = aba` and `y = ab`. The rule `aba = bab` makes both `x²` and `y³` the full
+  twist, so the full twist commutes with `x` and `y` and with every braid. Because `a = y⁻¹x` and `b⁻¹ = y⁻¹y⁻¹x`, every
+  braid is a power of the full twist, then perhaps `x`, then a word in `a` and `b⁻¹` alone, then perhaps `y` or `y⁻¹`.
+  The tables of `a` and `b⁻¹` have no entry below zero, and a word in the two has the table `1` only if it is empty. So
+  a look at six cases shows that a braid with the table `1` is a power of the full twist, and the power is even, because
+  the table of the full twist is `−1`. One braid that acts as the piece with the charge `g (p', q')` does, where `p'`
+  and `q'` have no common factor, is `v a^(g²) v⁻¹`, with a braid `v` whose table takes `(1, 0)` to `(p', q')`. There is
+  such a `v`, because two tables that belong to braids generate all tables with determinant one (Mathlib). This braid
+  has `g²` crossings, and no other braid has the same table and as many crossings. The numbers of crossings add up, and
+  a full twist has six. Where the strands end, and how often two of them cross, is read off a map from the braids to the
+  pairs of a list of three numbers and a permutation. The places where the strands end depend only on the table modulo
+  two. That is why an odd number of families always gives three loops: modulo two the four charges are then `v`, `w`,
+  `v + w` and `w` with `⟨v, w⟩ = 1`, and their round trip leaves every charge unchanged modulo two.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which

@@ -3544,6 +3544,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.coprime_charges_prime_to_six
 #print axioms SMAnchor.twist_blind_rules_set_no_limit
 #print axioms SMAnchor.twist_blind_rules_allow_all_or_none
+#print axioms SMAnchor.trivial_table_iff
+#print axioms SMAnchor.same_braid_iff
+#print axioms SMAnchor.piece_is_one_braid
+#print axioms SMAnchor.closing_is_full_twists
+#print axioms SMAnchor.closing_loops_wind_evenly
+#print axioms SMAnchor.odd_families_give_three_loops
+#print axioms SMAnchor.loops_of_few_families
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges
