@@ -3505,6 +3505,16 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.empty_piece_and_two_like_branes
 #print axioms SMAnchor.six_pieces_with_light_and_force
 #print axioms SMAnchor.open_list_with_light_and_force
+#print axioms SMAnchor.closing_common_divisor
+#print axioms SMAnchor.full_lock
+#print axioms SMAnchor.closing_locks_light
+#print axioms SMAnchor.no_lock_without_the_condition
+#print axioms SMAnchor.family_light_charges
+#print axioms SMAnchor.light_charges_count_opposite_matter
+#print axioms SMAnchor.family_forces_are_sm_group
+#print axioms SMAnchor.family_matter_is_standard
+#print axioms SMAnchor.disturbances_spare_the_group
+#print axioms SMAnchor.bound_forces_are_strong_and_light
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

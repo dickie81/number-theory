@@ -584,17 +584,17 @@ The module proves:
 - **Small lists of four pieces that close up exactly** (`SMAnchor.ranks_fix_arrows`, `SMAnchor.lists_below_ten_branes`,
   `SMAnchor.fewest_matter_fields`, `SMAnchor.equal_copies_are_three`, `SMAnchor.five_pieces_never_close`): let going
   once round four pieces with the charges `vⱼ` leave nothing, let an arrow run between two of them, and let
-  `∑ⱼ nⱼ vⱼ = 0` for their ranks `nⱼ`, read as numbers of like *branes*. Let `m(j, k)` be the number of arrows from `j`
-  to `k`, and `S = ∑ⱼ nⱼ²` the number of carriers of force. If no rank is zero, there is a sign `s = ±1` with
-  `m(0, 1) (n₀ n₁ + s n₂ n₃) = S`, `m(1, 2) (n₁ n₂ − s n₀ n₃) = S`, `m(2, 3) = s m(0, 1)` and `m(0, 3) = s m(1, 2)`, and
-  the balance gives the other two numbers of arrows (`SMAnchor.ranks_fix_arrows`). Let every rank be at least one, and
-  let the number `M` of matter fields be the sum of `|m(j, k)| nⱼ nₖ` over all pairs of pieces. Then the list is that of
-  three copies of one family, or of its mirror image, with `M = 57`; or the ranks are `3, 1, 1, 1` in some order, with
-  `M = 60`; or they are `3, 2, 1, 1` in some order, with `M = 165`; or there are at least ten branes, `S ≥ 30` and
-  `M ≥ 114` (`SMAnchor.lists_below_ten_branes`). So `M ≥ 57`, and `M < 60` only for the first list
-  (`SMAnchor.fewest_matter_fields`). If `|m(i, j)| = |m(i, k)|` for three different pieces, whatever the ranks are, both
-  are three (`SMAnchor.equal_copies_are_three`). Five pieces with charges other than zero never close up exactly
-  (`SMAnchor.five_pieces_never_close`).
+  `∑ⱼ nⱼ vⱼ = 0` for their ranks `nⱼ`, read as numbers of like *branes* (the objects of string theory on which forces
+  live). Let `m(j, k)` be the number of arrows from `j` to `k`, and `S = ∑ⱼ nⱼ²` the number of carriers of force. If no
+  rank is zero, there is a sign `s = ±1` with `m(0, 1) (n₀ n₁ + s n₂ n₃) = S`, `m(1, 2) (n₁ n₂ − s n₀ n₃) = S`,
+  `m(2, 3) = s m(0, 1)` and `m(0, 3) = s m(1, 2)`, and the balance gives the other two numbers of arrows
+  (`SMAnchor.ranks_fix_arrows`). Let every rank be at least one, and let the number `M` of matter fields be the sum of
+  `|m(j, k)| nⱼ nₖ` over all pairs of pieces. Then the list is that of three copies of one family, or of its mirror
+  image, with `M = 57`; or the ranks are `3, 1, 1, 1` in some order, with `M = 60`; or they are `3, 2, 1, 1` in some
+  order, with `M = 165`; or there are at least ten branes, `S ≥ 30` and `M ≥ 114` (`SMAnchor.lists_below_ten_branes`).
+  So `M ≥ 57`, and `M < 60` only for the first list (`SMAnchor.fewest_matter_fields`). If `|m(i, j)| = |m(i, k)|` for
+  three different pieces, whatever the ranks are, both are three (`SMAnchor.equal_copies_are_three`). Five pieces with
+  charges other than zero never close up exactly (`SMAnchor.five_pieces_never_close`).
 - **Light beside a strong force on pieces that close up exactly** (`SMAnchor.light_needs_three_stacks`,
   `SMAnchor.smallest_with_light_and_force`, `SMAnchor.two_like_branes_are_enough`,
   `SMAnchor.fewest_branes_with_light_and_force`): where a Higgs field takes a value, branes of different pieces bind
@@ -630,14 +630,48 @@ The module proves:
   beside three colours with `M = 34`, and beside two with `M = 27` (`SMAnchor.six_pieces_with_light_and_force`). And the
   ranks `3, 1, 1, 1` can leave light beside three colours with `M = 20` if one further shear is needed to close up
   (`SMAnchor.open_list_with_light_and_force`).
+- **The lock on four pieces that balance** (`SMAnchor.closing_common_divisor`, `SMAnchor.full_lock`,
+  `SMAnchor.closing_locks_light`, `SMAnchor.no_lock_without_the_condition`,
+  `SMAnchor.light_charges_count_opposite_matter`): let a list of any number of pieces close up exactly, and take out one
+  of them. If a whole number divides the numbers of arrows between any two of the others, it divides the numbers of
+  arrows between the one taken out and the others too (`SMAnchor.closing_common_divisor`). Now let four pieces with the
+  charges `vⱼ` and the ranks `nⱼ` have an arrow and balance in number, `∑ⱼ nⱼ vⱼ = 0`. Let light give them whole numbers
+  `lⱼ` and have no anomaly, `∑ⱼ lⱼ nⱼ vⱼ = 0`, and let only `±1` divide all differences of the `lⱼ`. A *string* from `i`
+  to `j` has the charge `lⱼ − lᵢ`. Something built from strings, with `Nⱼ` more ends than starts on the piece `j`, has
+  `∑ⱼ Nⱼ = 0` and the charge `∑ⱼ Nⱼ lⱼ`. It is called *free* if every rank `nⱼ` divides `Nⱼ`, as when it feels none of
+  the forces `SU(nⱼ)`. Suppose that for each piece, whatever divides all arrows between the three others divides its own
+  arrows too. Then the charges of free things are exactly the common multiples of the four ranks (`SMAnchor.full_lock`).
+  For `3, 2, 1, 1` this is a lock of order six. The condition holds if the four pieces close up exactly
+  (`SMAnchor.closing_locks_light`). Without the condition there may be no lock at all: with the ranks `3, 2, 1, 1` and
+  arrows between any two pieces, something free can have the charge one (`SMAnchor.no_lock_without_the_condition`). If
+  four pieces with ranks of at least one have an arrow and balance in number, there is a rational number `s` with
+  `|lⱼ − lᵢ| = s |m(k, r)| nₖ nᵣ` for any two pieces `i`, `j` and the two others `k`, `r`
+  (`SMAnchor.light_charges_count_opposite_matter`).
+- **The group that the pieces of one family leave** (`SMAnchor.family_light_charges`,
+  `SMAnchor.family_forces_are_sm_group`, `SMAnchor.family_matter_is_standard`, `SMAnchor.disturbances_spare_the_group`,
+  `SMAnchor.bound_forces_are_strong_and_light`): let four pieces `a`, `b`, `c`, `d` carry `u` copies of one family
+  (`SMAnchor.CarriesFamilies`). If `u ≠ 0` and light has no anomaly, there is a whole number `k` such that light charges
+  the arrows from `a` to `b`, `c` to `a`, `d` to `a`, `b` to `c`, `b` to `d` and `d` to `c` with `k`, `−4k`, `2k`, `3k`,
+  `−3k` and `6k`, and the charges of free things are exactly the multiples of `6k` (`SMAnchor.family_light_charges`).
+  The forces on the pieces are `U(3) × U(2) × U(1) × U(1)`. Say that an element of them with the determinants `δᵢ` on
+  the pieces has *no anomaly* if `∏ᵢ δᵢ^{m(i, j)} = 1` for every piece `j` (`SMAnchor.NoAnomaly`). There is an
+  isomorphism of topological groups from `U(1) × S(U(2) × U(3)) × U(1) × U(1)` onto the forces, the same for every `u`
+  (`SMAnchor.familyForces`). In its coordinates `z`, `(B, A)`, `ζ`, `ω` the elements without an anomaly are those with
+  `ζ^u = 1` and `ω^u = 1` (`SMAnchor.family_forces_are_sm_group`). The phase `z`, common to all branes, acts on no
+  matter field, and `S(U(2) × U(3))` acts on the six kinds of arrows as on the fields of one family with a pair of
+  Higgs-like doublets (`SMAnchor.family_matter_is_standard`). For whole numbers `wᵢ` that leave this phase and light
+  alone, `3w₀ + 2w₁ + w₂ + w₃ = 0` and `2w₁ + 4w₂ − 2w₃ = 0`, the product `∏ᵢ δᵢ^{wᵢ}` is `ζ^{w₀} ω^{w₁}`
+  (`SMAnchor.disturbances_spare_the_group`). Where each of the two branes `b` is bound to one of the branes `c` and `d`,
+  the forces are `U(3) × U(1) × U(1)`, and what has no anomaly is a common phase, `U(3)`, and one phase whose `u`-th
+  power is one (`SMAnchor.bound_forces_are_strong_and_light`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
-  representations, the two kinds of brane (branes are the objects of string theory on which forces live); and `m` is the
-  number of like arrows, those that run from the first kind to the second. Let the cyclic group `ℤ_N` turn three complex
-  directions by the angles `2π aᵣ/N`, where `a₀ + a₁ + a₂ = 0` in `ℤ_N` and the `aᵣ` generate `ℤ_N`. Then the number of
-  `r` with `aᵣ = j` minus the number with `aᵣ = −j`, the left-handed minus the right-handed arrows from the branes of
-  kind `i` to those of kind `i + j`, is at most three, and it is three exactly when `N = 3` and `aᵣ = j` for every `r`.
+  representations, the two kinds of brane; and `m` is the number of like arrows, those that run from the first kind to
+  the second. Let the cyclic group `ℤ_N` turn three complex directions by the angles `2π aᵣ/N`, where `a₀ + a₁ + a₂ = 0`
+  in `ℤ_N` and the `aᵣ` generate `ℤ_N`. Then the number of `r` with `aᵣ = j` minus the number with `aᵣ = −j`, the
+  left-handed minus the right-handed arrows from the branes of kind `i` to those of kind `i + j`, is at most three, and
+  it is three exactly when `N = 3` and `aᵣ = j` for every `r`.
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry that acts alike on `N` families and respects the four Yukawa couplings
   `Q u^c H`, `Q d^c H̄`, `L e^c H̄` and `L ν^c H`, `H` the Higgs field with charge `h`, gives `Q, u^c, d^c, L, e^c, ν^c`
@@ -2048,7 +2082,7 @@ an arithmetic home and show where that home stops.
   one (`SMAnchor.neutrino_family_closes_with_two`), and they leave a second kind of light. Six pieces can close up
   exactly with a single copy and further arrows in mirror pairs (`SMAnchor.six_pieces_one_copy`). In string models there
   can be further forces of the kind of light that are heavy, and that hypercharge should be the only light one is a
-  known demand there (Buican, Malyshev, Morrison, Verlinde and Wijnholt 2006, who also count, at a del Pezzo point, two
+  known demand there (Buican, Malyshev, Morrison, Verlinde and Wijnholt 2007, who also count, at a del Pezzo point, two
   forces that fail the balances and one that acts on nothing). Nothing here fixes the strength of a force or a mass, and
   each copy brings a pair of Higgs-like doublets of its own, while one Higgs boson has been seen.
 - **The mathematics of closing up is known, and so is the step that gives the three.** An elliptic surface over the
@@ -2237,6 +2271,38 @@ an arithmetic home and show where that home stops.
   families to that of the colours, and in their models on a six-torus the forces of the Standard Model alone need at
   least three families. Cvetič and others (2015, pp. 4 and 15) find that three is the smallest number of families in an
   F-theory model with the forces of the Standard Model and the hidden space `ℙ³` put in.
+- **Pieces that carry copies of one family keep the group `S(U(2) × U(3))`, lock of six included, beside a few phases,
+  and this is no independent evidence for it.** Of the forces on such pieces, `U(3) × U(2) × U(1) × U(1)`, the anomalies
+  leave the Standard Model's group `S(U(2) × U(3))`, a common phase that acts on no matter between the pieces, and two
+  phases whose `u`-th power is one for `u` copies (`SMAnchor.family_forces_are_sm_group`). But it could hardly come out
+  otherwise. The pieces were chosen so that the arrows between them are the fields of one family, and the lock acts
+  trivially on all of these (`SMAnchor.sm_lock_trivial`). So the lock is there for any number of copies, and closing up
+  has no part in it. It is also known in substance: Anastasopoulos, Dijkstra, Kiritsis and Schellekens (2006, p. 19)
+  note that the strings between the stacks of such a model bring no free fractional charges, and Gato-Rivera and
+  Schellekens (2014, p. 48) name the group for one stack of three branes and one of two. Whether nature has the lock is
+  not settled by this. Light itself can still become heavy, depending on the rest of the hidden space (Buican and others
+  2007, p. 7), and strings that end on further branes can carry fractions of the electron's charge (Schellekens 2013, p.
+  30). One of the leftover phases has a name: for three copies `ζ` is baryon triality (Berasaluce-González and others
+  2011, p. 18, who note a link between it and the number of families; Anastasopoulos, Cvetič, Richter and Vaudrevange
+  2013, p. 15, for four stacks with the Standard Model's matter).
+- **If four pieces with an arrow balance in number, closing up exactly is enough, but not needed, for the largest lock
+  that the ranks allow.** The pieces need not carry a family. With this lock, whatever is built from strings between
+  them and feels none of the forces `SU(nⱼ)` has a charge that is a multiple of every rank, counted in the largest unit
+  that fits all strings (`SMAnchor.closing_locks_light`). The balance alone does not give this: pieces with the ranks
+  `3, 2, 1, 1` can balance and leave light without any lock (`SMAnchor.no_lock_without_the_condition`). It is enough
+  that the charges of any three of the four pieces span the same grid as all four (`SMAnchor.full_lock`), and those of
+  one family do so for any number of copies. So a tight lock is no sign that pieces close up. No source was found for
+  this statement, which was noticed in examples before it was proved. It is about four pieces only, before a Higgs field
+  takes a value, and it says nothing about strengths or masses.
+- **The hypercharges of one family can be read off its table of arrows, from the opposite side.** For four balanced
+  pieces with an arrow, the size of the charge of light between two of them is the number of matter fields between the
+  two others, up to one common factor (`SMAnchor.light_charges_count_opposite_matter`). For quark doublets, up
+  antiquarks, down antiquarks, the two kinds of doublets without colour, and positrons these numbers are `1`, `4`, `2`,
+  `3`, `3` and `6`, and the hypercharges have the sizes `1/6`, `4/6`, `2/6`, `3/6`, `3/6` and `6/6`. This is Cramer's
+  rule for the two equations that leave light without an anomaly. It is a way to do the sum and gives no reason for the
+  charges, and it needs the Higgs-like doublets, because without them the pieces do not balance. The charges that
+  Intriligator and Wecht (2004, p. 19) print for four other pieces have the sizes `3`, `2`, `2`, `1`, `1` and `1` and
+  fit it too.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -2412,6 +2478,18 @@ itself. What is proved is relative, as listed.
   J. Reuter, *Three-family particle physics models from global F-theory compactifications*, JHEP 08 (2015), 087, arXiv
   1503.02068, pp. 4 and 15; and the papers of Verlinde and Wijnholt (2007), pp. 24 and 25, of Anastasopoulos and others
   (2006), pp. 17 and 18, and of Gato-Rivera and Schellekens (2014), p. 56, named above.
+- The lock and the group of such pieces: M. Berasaluce-González, L. E. Ibáñez, P. Soler and A. M. Uranga, *Discrete
+  gauge symmetries in D-brane models*, JHEP 12 (2011), 113, arXiv 1106.4169, eqs. (2.9) and (2.14) and p. 18; B. A.
+  Burrington, J. T. Liu, M. Mahato and L. A. Pando Zayas, *Finite Heisenberg groups and Seiberg dualities in quiver
+  gauge theories*, Nucl. Phys. B 757 (2006), 1, arXiv hep-th/0604092, eq. (2.7); P. Anastasopoulos, M. Cvetič, R.
+  Richter and P. K. S. Vaudrevange, *String constraints on discrete symmetries in MSSM type II quivers*, JHEP 03 (2013),
+  011, arXiv 1211.1017, eq. (3.13) and p. 15; that what survives is some copies of `U(1)` times a finite group, R. Arai,
+  S. Fujiwara, Y. Imamura and T. Mori, *Finite N corrections to the superconformal index of toric quiver gauge
+  theories*, PTEP 2020 (2020), 043B09, arXiv 1911.10794, pp. 7 and 38; A. N. Schellekens, *Life at the interface of
+  particle physics and string theory*, Rev. Mod. Phys. 85 (2013), 1491, arXiv 1306.5083, p. 30; K. Intriligator and B.
+  Wecht, *Baryon charges in 4D superconformal field theories and their AdS duals*, Commun. Math. Phys. 245 (2004), 407,
+  arXiv hep-th/0305046, p. 19; and the papers of Anastasopoulos and others (2006), p. 19, of Gato-Rivera and Schellekens
+  (2014), p. 48, and of Buican and others (2007), p. 7, named above.
 - Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
   a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
@@ -2768,6 +2846,18 @@ No paper here uses these results; they are formalised for their own sake.
   whether a potential prefers this way to bind, or whether light stays massless in a given hidden space; that it has no
   anomaly is needed for this and not enough (Ibáñez, Marchesano and Rabadán 2001, p. 8). `SMAnchor.matterFields` and the
   sums of squares count components of fields, with the heavy carriers of force included.
+- **The lock and the group of four pieces.** In `SMAnchor.full_lock` and its neighbours something built from strings is
+  a list of four whole numbers with the sum zero. That a string has two ends with opposite charges, that `nⱼ` divides
+  the surplus of ends `Nⱼ` for something that feels no force `SU(nⱼ)`, and that `∑ⱼ lⱼ nⱼ vⱼ = 0` means that light has
+  no anomaly with the forces of the pieces, is physics and not formalised. `SMAnchor.NoAnomaly` asks that certain
+  products of points of the circle be one, one product for each piece. That a disturbance of the force on a piece, an
+  instanton, comes with such a product as its phase is not formalised. For phases that are the same on all branes of a
+  piece the condition is in print (Burrington, Liu, Mahato and Pando Zayas 2006, eq. (2.7)), there as here only for the
+  disturbances on the pieces themselves. In string theory it has to hold for those elsewhere in the hidden space too
+  (Berasaluce-González, Ibáñez, Soler and Uranga 2011, eqs. (2.9) and (2.14)). The numbers `wᵢ` of
+  `SMAnchor.disturbances_spare_the_group` stand for these, and which of them exist is not asked.
+  `SMAnchor.family_matter_is_standard` says how the matrices act on the six kinds of fields; that these are quarks,
+  leptons and Higgs-like doublets is told in words.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -3179,6 +3269,21 @@ No paper here uses these results; they are formalised for their own sake.
   one; each case asks for one linear relation between the arrows, which the two other lists below ten branes do not
   meet. If a piece is empty, the other three balance by themselves, and their ranks satisfy `a² + b² + c² = x a b` with
   a multiple `x` of three, which has no solution with `a ≥ 3` and at most seven branes.
+- **The lock on four pieces.** If pieces close up exactly, going once round all but one undoes the shear of that one.
+  Let `d` divide all arrows between the others. Then going round them moves the charge of each of them by a step whose
+  numbers of arrows with all of them are multiples of `d²`. Up to its sign the step is also the charge of the piece
+  taken out, times its number of arrows with the one moved. So `d²` divides the square of that number, and `d` the
+  number itself. For the lock, take one piece out of the four, with the rank `n₀` and the charge `l₀` under light, and
+  let `D` be the greatest common divisor of the arrows between the three others. By the condition the arrows of the
+  piece taken out are multiples of `D` too. For each of the three others take the number of arrows between the other two
+  of them, divided by `D`. The balances say that the numbers `nᵢ (lᵢ − l₀)` are proportional to these three quotients,
+  and that modulo `n₀` the ranks `nᵢ` are so too. As the quotients have no common divisor, the charge of something free
+  is then a multiple of `n₀`.
+- **The group of the pieces of one family.** Let `Aₐ` and `B_b` be the matrices on the pieces of rank three and two, and
+  `c` and `d` the phases on the two single ones. The conditions at the first two pieces say `(det B_b)^u = (c d)^u` and
+  `(det Aₐ)^u = (c d²)^u`, and those at the two others follow. So the quotients `ζ = det Aₐ / (c d²)` and
+  `ω = det B_b / (c d)` are two coordinates, `d` is a third, and what is left after dividing `Aₐ` and `B_b` by the right
+  products of `d`, `ζ` and `ω` is a pair of matrices whose determinants multiply to one, after a complex conjugation.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which

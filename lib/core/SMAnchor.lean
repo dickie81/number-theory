@@ -357,6 +357,21 @@ singles the group out, and the facts that limit the answer.
   least three colours whose matter can be heavy, by branes, by carriers of force and by matter fields. Without the
   closing the number of copies stays open. Light, the force and the closing are put in, the list was known before, and
   neither the number of colours nor that of families is derived.
+* **The lock on four pieces that balance** (`closing_common_divisor`, `full_lock`, `closing_locks_light`,
+  `no_lock_without_the_condition`, `light_charges_count_opposite_matter`): if pieces close up exactly, whatever divides
+  all arrows between all but one of them divides the arrows of that one too. It follows that on four pieces with an
+  arrow that close up exactly and balance in number the lock between light and the other forces is as large as the ranks
+  allow: whatever is built from strings between the pieces and feels none of the forces `SU(n)` has a common multiple of
+  the ranks as its charge, in the largest unit that fits all strings, and all of these occur. Closing up is enough for
+  this and not needed, and with the balance alone there may be no lock at all. By Cramer's rule, between two of four
+  balanced pieces the size of the charge of light is, up to one common factor, the number of matter fields between the
+  two others.
+* **The group that the pieces of one family leave** (`family_light_charges`, `family_forces_are_sm_group`,
+  `family_matter_is_standard`, `disturbances_spare_the_group`, `bound_forces_are_strong_and_light`): on pieces that
+  carry `u` copies of one family the anomalies leave `S(U(2) × U(3))`, lock of six included, a common phase that acts on
+  no matter between the pieces, and two phases whose `u`-th power is one. This holds for any number of copies and does
+  not use the closing, so it tells nothing about either. It is known in substance, and it is an upper limit: whether
+  light stays massless depends on the rest of the hidden space.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -17503,6 +17518,843 @@ theorem copies_equal (nQ nu nd nL ne : ℤ) :
     refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 end LightBesideColour
+
+/-! ### The lock on four pieces that balance, and the group that the pieces of one family leave -/
+
+section LockOnPieces
+
+/-- If every common divisor of four whole numbers divides `g`, then `g` is a combination of the four. -/
+private theorem combine_four {a b c d g : ℤ} (h : ∀ t : ℤ, t ∣ a → t ∣ b → t ∣ c → t ∣ d → t ∣ g) :
+    ∃ x y z w : ℤ, x * a + y * b + z * c + w * d = g := by
+  obtain ⟨s, hs⟩ := h (Int.gcd (Int.gcd a b) (Int.gcd c d)) ((Int.gcd_dvd_left _ _).trans (Int.gcd_dvd_left _ _))
+    ((Int.gcd_dvd_left _ _).trans (Int.gcd_dvd_right _ _)) ((Int.gcd_dvd_right _ _).trans (Int.gcd_dvd_left _ _))
+    ((Int.gcd_dvd_right _ _).trans (Int.gcd_dvd_right _ _))
+  have e1 := Int.gcd_eq_gcd_ab (Int.gcd a b) (Int.gcd c d)
+  have e2 := Int.gcd_eq_gcd_ab a b
+  have e3 := Int.gcd_eq_gcd_ab c d
+  refine ⟨s * Int.gcdA (Int.gcd a b) (Int.gcd c d) * Int.gcdA a b,
+    s * Int.gcdA (Int.gcd a b) (Int.gcd c d) * Int.gcdB a b, s * Int.gcdB (Int.gcd a b) (Int.gcd c d) * Int.gcdA c d,
+    s * Int.gcdB (Int.gcd a b) (Int.gcd c d) * Int.gcdB c d, ?_⟩
+  linear_combination -hs - s * e1 - s * Int.gcdA (Int.gcd a b) (Int.gcd c d) * e2 -
+    s * Int.gcdB (Int.gcd a b) (Int.gcd c d) * e3
+
+/-- Let all arrows between the pieces of a set `S` be multiples of `d`, and let the point `(x, y)` pair with the charge
+of each of them to a multiple of `d`. Then going round pieces of `S` moves it by `d` times a point of the same kind. -/
+private theorem roundTrip_moves {ι : Type*} {p q : ι → ℤ} {d : ℤ} {S : ι → Prop}
+    (hS : ∀ s t, S s → S t → d ∣ p s * q t - q s * p t) {x y : ℤ} (hx : ∀ t, S t → d ∣ p t * y - q t * x) :
+    ∀ l : List ι, (∀ s ∈ l, S s) → ∃ a b : ℤ, (∀ t, S t → d ∣ p t * b - q t * a) ∧
+      roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y = x + d * a ∧
+        roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y = y + d * b
+  | [], _ => ⟨0, 0, fun t _ => by simp, by simp [roundTrip], by simp [roundTrip]⟩
+  | i :: l, h => by
+    obtain ⟨a, b, hab, h0, h1⟩ := roundTrip_moves hS hx l fun s hs => h s (List.mem_cons_of_mem i hs)
+    have hi : S i := h i List.mem_cons_self
+    obtain ⟨c, hc⟩ : d ∣ p i * (y + d * b) - q i * (x + d * a) := by
+      rw [show p i * (y + d * b) - q i * (x + d * a) = p i * y - q i * x + d * (p i * b - q i * a) by ring]
+      exact dvd_add (hx i hi) (dvd_mul_right d _)
+    have e : ∀ j k, roundTrip p q (i :: l) j k =
+        planeShear 1 (p i) (q i) j 0 * roundTrip p q l 0 k + planeShear 1 (p i) (q i) j 1 * roundTrip p q l 1 k :=
+      fun j k => by
+        rw [roundTrip, Matrix.mul_apply, Fin.sum_univ_two]
+    have s00 : planeShear 1 (p i) (q i) 0 0 = 1 - 1 * p i * q i := rfl
+    have s01 : planeShear 1 (p i) (q i) 0 1 = 1 * p i ^ 2 := rfl
+    have s10 : planeShear 1 (p i) (q i) 1 0 = -(1 * q i ^ 2) := rfl
+    have s11 : planeShear 1 (p i) (q i) 1 1 = 1 + 1 * p i * q i := rfl
+    refine ⟨a + c * p i, b + c * q i, fun t ht => ?_, ?_, ?_⟩
+    · rw [show p t * (b + c * q i) - q t * (a + c * p i) = p t * b - q t * a + (p t * q i - q t * p i) * c by ring]
+      exact dvd_add (hab t ht) ((hS t i ht hi).mul_right c)
+    · rw [e, e, s00, s01]
+      linear_combination (1 - p i * q i) * h0 + p i ^ 2 * h1 + p i * hc
+    · rw [e, e, s10, s11]
+      linear_combination -(q i ^ 2) * h0 + (1 + p i * q i) * h1 + q i * hc
+
+/-- **If pieces close up exactly, whatever divides all arrows between all but one of them divides the arrows of that one
+too.** Take a list of pieces that close up exactly, as in `fewest_pieces_close`, and one place in it, with the piece
+`j`. If the whole number `d` divides the number of arrows between any two pieces at the other places, it divides the
+number of arrows between `j` and each of them. There can be any number of pieces. In other words, the charges of the
+others already span the whole grid that all the charges span. The reason is short. Going once round the others undoes
+the shear of `j`. It also moves the charge of each of the others by `d` times a point that pairs with all of them to
+multiples of `d`. So `d ^ 2` divides the square of the number of arrows. -/
+theorem closing_common_divisor {ι : Type*} {p q : ι → ℤ} {l₁ l₂ : List ι} {j : ι}
+    (h : roundTrip p q (l₁ ++ j :: l₂) = 1) {d : ℤ}
+    (hd : ∀ s ∈ l₂ ++ l₁, ∀ t ∈ l₂ ++ l₁, d ∣ p s * q t - q s * p t) {t : ι} (ht : t ∈ l₂ ++ l₁) :
+    d ∣ p j * q t - q j * p t := by
+  -- going round the other pieces undoes the shear of the piece `j`
+  have h1 : roundTrip p q (l₂ ++ l₁) = planeShear (-1) (p j) (q j) := by
+    rw [roundTrip_append, roundTrip] at h
+    have h3 := mul_eq_one_comm.1 h
+    rw [Matrix.mul_assoc] at h3
+    rw [roundTrip_append]
+    calc roundTrip p q l₂ * roundTrip p q l₁
+        = planeShear (-1) (p j) (q j) * planeShear (-(-1)) (p j) (q j) * (roundTrip p q l₂ * roundTrip p q l₁) := by
+          rw [planeShear_mul_neg, Matrix.one_mul]
+      _ = planeShear (-1) (p j) (q j) := by rw [neg_neg, Matrix.mul_assoc, h3, Matrix.mul_one]
+  obtain ⟨a, b, hab, h0, h2⟩ := roundTrip_moves (S := fun s => s ∈ l₂ ++ l₁) (fun s u hs hu => hd s hs u hu)
+    (x := p t) (y := q t) (fun s hs => hd s hs t ht) (l₂ ++ l₁) fun s hs => hs
+  rw [h1] at h0 h2
+  obtain ⟨c, hc⟩ := hab t ht
+  have s00 : planeShear (-1) (p j) (q j) 0 0 = 1 - -1 * p j * q j := rfl
+  have s01 : planeShear (-1) (p j) (q j) 0 1 = -1 * p j ^ 2 := rfl
+  have s10 : planeShear (-1) (p j) (q j) 1 0 = -(-1 * q j ^ 2) := rfl
+  have s11 : planeShear (-1) (p j) (q j) 1 1 = 1 + -1 * p j * q j := rfl
+  rw [s00, s01] at h0
+  rw [s10, s11] at h2
+  refine (Int.pow_dvd_pow_iff two_ne_zero).1 ⟨c, ?_⟩
+  linear_combination p t * h2 - q t * h0 + d * hc
+
+/-- The arithmetic behind `full_lock`, for one of the four pieces, the one with the index zero. -/
+private theorem lock_step {p₀ q₀ n₀ l₀ c₀ p₁ q₁ n₁ l₁ c₁ p₂ q₂ n₂ l₂ c₂ p₃ q₃ n₃ l₃ c₃ x₁ x₂ x₃ D : ℤ} (hD : D ≠ 0)
+    (hP : n₀ * p₀ + n₁ * p₁ + n₂ * p₂ + n₃ * p₃ = 0) (hQ : n₀ * q₀ + n₁ * q₁ + n₂ * q₂ + n₃ * q₃ = 0)
+    (lP : l₀ * n₀ * p₀ + l₁ * n₁ * p₁ + l₂ * n₂ * p₂ + l₃ * n₃ * p₃ = 0)
+    (lQ : l₀ * n₀ * q₀ + l₁ * n₁ * q₁ + l₂ * n₂ * q₂ + l₃ * n₃ * q₃ = 0)
+    (hx : x₁ * (p₂ * q₃ - q₂ * p₃) + x₂ * (p₃ * q₁ - q₃ * p₁) + x₃ * (p₁ * q₂ - q₁ * p₂) = D)
+    (d1 : D ∣ p₂ * q₃ - q₂ * p₃) (d2 : D ∣ p₃ * q₁ - q₃ * p₁) (d3 : D ∣ p₁ * q₂ - q₁ * p₂)
+    (e1 : D ∣ p₀ * q₁ - q₀ * p₁) (e2 : D ∣ p₀ * q₂ - q₀ * p₂) (e3 : D ∣ p₀ * q₃ - q₀ * p₃)
+    (h0 : n₀ * c₀ + n₁ * c₁ + n₂ * c₂ + n₃ * c₃ = 0) :
+    n₀ ∣ n₀ * c₀ * l₀ + n₁ * c₁ * l₁ + n₂ * c₂ * l₂ + n₃ * c₃ * l₃ := by
+  obtain ⟨r₁, h1⟩ := d1
+  obtain ⟨r₂, h2⟩ := d2
+  obtain ⟨r₃, h3⟩ := d3
+  obtain ⟨s₁, k1⟩ := e1
+  obtain ⟨s₂, k2⟩ := e2
+  obtain ⟨s₃, k3⟩ := e3
+  have hx' : x₁ * r₁ + x₂ * r₂ + x₃ * r₃ = 1 := mul_left_cancel₀ hD (by
+    linear_combination hx - x₁ * h1 - x₂ * h2 - x₃ * h3)
+  -- the charges of the three other pieces, taken from that of the first, are a relation between their charges
+  have a12 : n₁ * (l₁ - l₀) * r₂ = n₂ * (l₂ - l₀) * r₁ := mul_left_cancel₀ hD (by
+    linear_combination n₂ * (l₂ - l₀) * h1 - n₁ * (l₁ - l₀) * h2 + p₃ * (lQ - l₀ * hQ) - q₃ * (lP - l₀ * hP))
+  have a23 : n₂ * (l₂ - l₀) * r₃ = n₃ * (l₃ - l₀) * r₂ := mul_left_cancel₀ hD (by
+    linear_combination n₃ * (l₃ - l₀) * h2 - n₂ * (l₂ - l₀) * h3 + p₁ * (lQ - l₀ * hQ) - q₁ * (lP - l₀ * hP))
+  have a31 : n₃ * (l₃ - l₀) * r₁ = n₁ * (l₁ - l₀) * r₃ := mul_left_cancel₀ hD (by
+    linear_combination n₁ * (l₁ - l₀) * h3 - n₃ * (l₃ - l₀) * h1 + p₂ * (lQ - l₀ * hQ) - q₂ * (lP - l₀ * hP))
+  -- the ranks are such a relation up to multiples of the first rank
+  have b12 : n₁ * r₂ - n₂ * r₁ = n₀ * s₃ := mul_left_cancel₀ hD (by
+    linear_combination n₂ * h1 - n₁ * h2 + n₀ * k3 + p₃ * hQ - q₃ * hP)
+  have b23 : n₂ * r₃ - n₃ * r₂ = n₀ * s₁ := mul_left_cancel₀ hD (by
+    linear_combination n₃ * h2 - n₂ * h3 + n₀ * k1 + p₁ * hQ - q₁ * hP)
+  have b31 : n₃ * r₁ - n₁ * r₃ = n₀ * s₂ := mul_left_cancel₀ hD (by
+    linear_combination n₁ * h3 - n₃ * h1 + n₀ * k2 + p₂ * hQ - q₂ * hP)
+  refine ⟨-(x₁ * (l₁ - l₀) * (r₁ * c₀ - c₂ * s₃ + c₃ * s₂) + x₂ * (l₂ - l₀) * (r₂ * c₀ + c₁ * s₃ - c₃ * s₁) +
+    x₃ * (l₃ - l₀) * (r₃ * c₀ - c₁ * s₂ + c₂ * s₁)), ?_⟩
+  linear_combination l₀ * h0 - (c₁ * n₁ * (l₁ - l₀) + c₂ * n₂ * (l₂ - l₀) + c₃ * n₃ * (l₃ - l₀)) * hx' +
+    x₁ * (-c₂ * a12 + c₃ * a31) + x₂ * (c₁ * a12 - c₃ * a23) + x₃ * (c₂ * a23 - c₁ * a31) +
+    x₁ * (l₁ - l₀) * (r₁ * h0 + c₂ * b12 - c₃ * b31) + x₂ * (l₂ - l₀) * (r₂ * h0 - c₁ * b12 + c₃ * b23) +
+    x₃ * (l₃ - l₀) * (r₃ * h0 - c₂ * b23 + c₁ * b31)
+
+/-- One half of `full_lock`, for one piece `j`: if what divides all arrows between the three others divides the arrows
+of `j` too, then the rank of `j` divides the charge of everything free. -/
+private theorem rank_divides_free {p q n l N : Fin 4 → ℤ} {j : Fin 4} (hne : ∃ s t, p s * q t - q s * p t ≠ 0)
+    (hj : ∀ g : ℤ, (∀ s t, s ≠ j → t ≠ j → g ∣ p s * q t - q s * p t) → ∀ t, g ∣ p j * q t - q j * p t)
+    (hP : ∑ i, n i * p i = 0) (hQ : ∑ i, n i * q i = 0) (lP : ∑ i, l i * n i * p i = 0)
+    (lQ : ∑ i, l i * n i * q i = 0) (hN : ∀ i, n i ∣ N i) (h0 : ∑ i, N i = 0) : n j ∣ ∑ i, N i * l i := by
+  choose c hc using hN
+  obtain ⟨e, he⟩ : ∃ e : Equiv.Perm (Fin 4), e 0 = j := ⟨Equiv.swap 0 j, Equiv.swap_apply_left 0 j⟩
+  subst he
+  rw [← Equiv.sum_comp e, Fin.sum_univ_four] at hP hQ lP lQ h0
+  rw [← Equiv.sum_comp e, Fin.sum_univ_four, hc (e 0), hc (e 1), hc (e 2), hc (e 3)]
+  rw [hc (e 0), hc (e 1), hc (e 2), hc (e 3)] at h0
+  -- `D` is the greatest common divisor of the arrows between the three other pieces
+  obtain ⟨D, hD⟩ : ∃ D : ℤ, D = Int.gcd (Int.gcd (p (e 2) * q (e 3) - q (e 2) * p (e 3))
+      (p (e 3) * q (e 1) - q (e 3) * p (e 1))) (p (e 1) * q (e 2) - q (e 1) * p (e 2)) := ⟨_, rfl⟩
+  have d1 : D ∣ p (e 2) * q (e 3) - q (e 2) * p (e 3) := hD ▸ (Int.gcd_dvd_left _ _).trans (Int.gcd_dvd_left _ _)
+  have d2 : D ∣ p (e 3) * q (e 1) - q (e 3) * p (e 1) := hD ▸ (Int.gcd_dvd_left _ _).trans (Int.gcd_dvd_right _ _)
+  have d3 : D ∣ p (e 1) * q (e 2) - q (e 1) * p (e 2) := hD ▸ Int.gcd_dvd_right _ _
+  have swap : ∀ s t, D ∣ p s * q t - q s * p t → D ∣ p t * q s - q t * p s := fun s t h => by
+    rw [← dvd_neg, show -(p t * q s - q t * p s) = p s * q t - q s * p t by ring]
+    exact h
+  have self : ∀ s, D ∣ p s * q s - q s * p s := fun s => by rw [mul_comm, sub_self]; exact dvd_zero D
+  have others : ∀ s t, s ≠ e 0 → t ≠ e 0 → D ∣ p s * q t - q s * p t := fun s t hs ht => by
+    obtain ⟨s, rfl⟩ := e.surjective s
+    obtain ⟨t, rfl⟩ := e.surjective t
+    have d1' := swap _ _ d1
+    have d2' := swap _ _ d2
+    have d3' := swap _ _ d3
+    fin_cases s <;> fin_cases t <;> first
+      | exact absurd rfl hs
+      | exact absurd rfl ht
+      | exact self _
+      | assumption
+  have hD0 : D ≠ 0 := by
+    rintro rfl
+    obtain ⟨s, t, hst⟩ := hne
+    refine hst (zero_dvd_iff.1 ?_)
+    by_cases hs : s = e 0
+    · rw [hs]
+      exact hj 0 others t
+    · by_cases ht : t = e 0
+      · rw [ht]
+        exact swap _ _ (hj 0 others s)
+      · exact others s t hs ht
+  obtain ⟨x₁, x₂, x₃, w, hx⟩ := combine_four (a := p (e 2) * q (e 3) - q (e 2) * p (e 3))
+    (b := p (e 3) * q (e 1) - q (e 3) * p (e 1)) (c := p (e 1) * q (e 2) - q (e 1) * p (e 2)) (d := 0) (g := D)
+    fun t h1 h2 h3 _ => hD ▸ Int.dvd_coe_gcd (Int.dvd_coe_gcd h1 h2) h3
+  exact lock_step (x₁ := x₁) (x₂ := x₂) (x₃ := x₃) hD0 hP hQ lP lQ (by linear_combination hx) d1 d2 d3
+    (hj D others _) (hj D others _) (hj D others _) h0
+
+/-- **Let four pieces with an arrow balance in number, and let the charges of any three span the same grid as all four.
+Then the lock between light and the other forces is as large as the ranks allow.** Light gives the piece `j` a whole
+number `l j`, and a string from `j` to `k` has the charge `l k - l j`. It has no anomaly,
+`∑ l j * n j * (p j, q j) = 0`, as for the charges in `lightCharges`, and no whole number but one and minus one divides
+the charges of all strings: the unit of charge is chosen as large as possible. Take something built from strings, with
+`N j` more ends of one kind than of the other on the piece `j`. Then `∑ N j = 0`, and its charge is `∑ N j * l j`. It
+can be free, that is, feel none of the forces `SU(n j)`, only if each rank `n j` divides `N j`. The statement says which
+charges free things have: exactly the common multiples of the ranks. These always occur, and the condition makes sure
+that no others do. For the ranks `3, 2, 1, 1` they are the multiples of six, a lock of order six. The condition is
+stated by arrows: for each piece, whatever divides all arrows between the three others divides its own arrows too. It
+holds if the pieces close up exactly (`closing_common_divisor`), but also for one family in any number of copies. -/
+theorem full_lock {p q n l : Fin 4 → ℤ} (hne : ∃ s t, p s * q t - q s * p t ≠ 0)
+    (hothers : ∀ (j : Fin 4) (g : ℤ), (∀ s t, s ≠ j → t ≠ j → g ∣ p s * q t - q s * p t) →
+      ∀ t, g ∣ p j * q t - q j * p t)
+    (hP : ∑ j, n j * p j = 0) (hQ : ∑ j, n j * q j = 0) (lP : ∑ j, l j * n j * p j = 0)
+    (lQ : ∑ j, l j * n j * q j = 0) (hl : ∀ g : ℤ, (∀ i j, g ∣ l i - l j) → g ∣ 1) (x : ℤ) :
+    (∃ N : Fin 4 → ℤ, (∀ j, n j ∣ N j) ∧ ∑ j, N j = 0 ∧ ∑ j, N j * l j = x) ↔ ∀ j, n j ∣ x := by
+  constructor
+  · rintro ⟨N, hN, h0, rfl⟩ j
+    exact rank_divides_free hne (hothers j) hP hQ lP lQ hN h0
+  · intro h
+    obtain ⟨a, b, c, d, e⟩ := combine_four (a := l 1 - l 0) (b := l 2 - l 0) (c := l 3 - l 0) (d := 0) (g := 1)
+      fun t h1 h2 h3 _ => hl t fun i j => by
+        have h0 : t ∣ l 0 - l 0 := by simp
+        have h4 : ∀ i, t ∣ l i - l 0 := fun i => by
+          fin_cases i
+          exacts [h0, h1, h2, h3]
+        rw [show l i - l j = l i - l 0 - (l j - l 0) by ring]
+        exact dvd_sub (h4 i) (h4 j)
+    refine ⟨![-(a + b + c) * x, a * x, b * x, c * x], fun j => ?_, ?_, ?_⟩
+    · fin_cases j
+      exacts [(h 0).mul_left _, (h 1).mul_left _, (h 2).mul_left _, (h 3).mul_left _]
+    · rw [Fin.sum_univ_four]
+      change -(a + b + c) * x + a * x + b * x + c * x = 0
+      ring
+    · rw [Fin.sum_univ_four]
+      change -(a + b + c) * x * l 0 + a * x * l 1 + b * x * l 2 + c * x * l 3 = x
+      linear_combination x * e
+
+/-- **If four pieces with an arrow balance in number, closing up exactly is enough for the largest lock that the ranks
+allow.** This is `full_lock`, with the condition from `closing_common_divisor`. Closing up is enough for it and not
+needed: the lock of one family has the order six for any number of copies (`family_light_charges`), while its four
+pieces close up exactly only for three (`equal_copies_are_three`, `family_closes_with_three`). So a tight lock is no
+sign that pieces close up. -/
+theorem closing_locks_light {p q n l : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, n j * p j = 0) (hQ : ∑ j, n j * q j = 0)
+    (lP : ∑ j, l j * n j * p j = 0) (lQ : ∑ j, l j * n j * q j = 0) (hl : ∀ g : ℤ, (∀ i j, g ∣ l i - l j) → g ∣ 1)
+    (x : ℤ) :
+    (∃ N : Fin 4 → ℤ, (∀ j, n j ∣ N j) ∧ ∑ j, N j = 0 ∧ ∑ j, N j * l j = x) ↔ ∀ j, n j ∣ x := by
+  refine full_lock hne (fun j g hg t => ?_) hP hQ lP lQ hl x
+  rcases eq_or_ne t j with rfl | ht
+  · rw [mul_comm, sub_self]
+    exact dvd_zero g
+  have key : ∀ l₁ l₂ : List (Fin 4), l₁ ++ j :: l₂ = [0, 1, 2, 3] → (∀ s ∈ l₂ ++ l₁, s ≠ j) → t ∈ l₂ ++ l₁ →
+      g ∣ p j * q t - q j * p t := fun l₁ l₂ e hs ht' =>
+    closing_common_divisor (by rw [e]; exact h) (fun s hs' u hu => hg s u (hs s hs') (hs u hu)) ht'
+  revert ht key
+  fin_cases j <;> intro ht key
+  · exact key [] [1, 2, 3] rfl (by decide) (by revert ht; clear * -; revert t; decide)
+  · exact key [0] [2, 3] rfl (by decide) (by revert ht; clear * -; revert t; decide)
+  · exact key [0, 1] [3] rfl (by decide) (by revert ht; clear * -; revert t; decide)
+  · exact key [0, 1, 2] [] rfl (by decide) (by revert ht; clear * -; revert t; decide)
+
+/-- **Four pieces of ranks `3, 2, 1, 1` can balance in number and leave light without any lock.** In the example there
+are arrows between any two of them, and light has no anomaly. Something free, as in `full_lock`, has the charge one. So
+all whole numbers are charges of free things, and nothing is locked. The arrows between the last three pieces are
+multiples of three, those of the first piece are not. In the names of `light_and_force_without_closing` this is the list
+with `u = 4` and `h = 3`. -/
+theorem no_lock_without_the_condition : ∃ p q n l N : Fin 4 → ℤ, n = ![3, 2, 1, 1] ∧
+    (∀ i j, i ≠ j → p i * q j - q i * p j ≠ 0) ∧ ∑ j, n j * p j = 0 ∧ ∑ j, n j * q j = 0 ∧
+      ∑ j, l j * n j * p j = 0 ∧ ∑ j, l j * n j * q j = 0 ∧ (∀ j, n j ∣ N j) ∧ ∑ j, N j = 0 ∧ ∑ j, N j * l j = 1 :=
+  ⟨![4, 0, -3, -9], ![0, 1, -1, -1], ![3, 2, 1, 1], ![0, -1, -3, 1], ![3, -2, 0, -1], rfl, by decide +kernel⟩
+
+/-- The charges of the pieces that carry copies of one family, from their arrows. -/
+private theorem family_piece_charges {u : ℤ} (hu : u ≠ 0) {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ}
+    (h : CarriesFamilies u p q n 0 1 2 3) : p 2 = -p 0 - p 1 ∧ q 2 = -q 0 - q 1 ∧ p 3 = -2 * p 0 - p 1 ∧
+      q 3 = -2 * q 0 - q 1 := by
+  obtain ⟨-, -, h1, h2, h3, h4, h5, -⟩ := h
+  refine ⟨mul_left_cancel₀ hu ?_, mul_left_cancel₀ hu ?_, mul_left_cancel₀ hu ?_, mul_left_cancel₀ hu ?_⟩
+  · linear_combination -p 2 * h1 - p 1 * h2 - p 0 * h4
+  · linear_combination -q 2 * h1 - q 1 * h2 - q 0 * h4
+  · linear_combination -p 3 * h1 - p 1 * h3 - p 0 * h5
+  · linear_combination -q 3 * h1 - q 1 * h3 - q 0 * h5
+
+/-- **On pieces that carry any number of copies of one family, whatever is built only from strings between them and
+feels neither the strong nor the weak force has a whole number of the electron's charges.** Let four pieces carry `u`
+copies of one family, as in `CarriesFamilies`, with `u ≠ 0`, and let light have no anomaly, as in `full_lock`. With the
+charge `k` of the quark doublets the arrows from `a` to `b`, from `c` and from `d` to `a`, from `b` to `c` and to `d`
+and from `d` to `c` have the charges `k`, `-4 * k`, `2 * k`, `3 * k`, `-3 * k` and `6 * k`. For `k = 1/6` these are the
+hypercharges `1/6`, `-2/3`, `1/3`, `1/2`, `-1/2` and `1` of one Standard Model family with a pair of Higgs-like
+doublets. The last one is that of the single electron, more exactly of its antiparticle. Free things have the multiples
+of `6 * k` as charges, and all of these occur. This is the lock of six. It is the same for every number of copies, so it
+says nothing about that number. Strings to further branes are not covered. -/
+theorem family_light_charges {u : ℤ} (hu : u ≠ 0) {p q l : Fin 4 → ℤ} {n : Fin 4 → ℕ}
+    (h : CarriesFamilies u p q n 0 1 2 3) (lP : ∑ j, l j * n j * p j = 0) (lQ : ∑ j, l j * n j * q j = 0) :
+    ∃ k : ℤ, l 1 - l 0 = k ∧ l 0 - l 2 = -4 * k ∧ l 0 - l 3 = 2 * k ∧ l 2 - l 1 = 3 * k ∧ l 3 - l 1 = -3 * k ∧
+      l 2 - l 3 = 6 * k ∧
+      ∀ x : ℤ, (∃ N : Fin 4 → ℤ, (∀ j, (n j : ℤ) ∣ N j) ∧ ∑ j, N j = 0 ∧ ∑ j, N j * l j = x) ↔ 6 * k ∣ x := by
+  obtain ⟨p2, q2, p3, q3⟩ := family_piece_charges hu h
+  obtain ⟨-, ⟨n0, n1, n2, n3⟩, h1, -⟩ := h
+  rw [Fin.sum_univ_four, n0, n1, n2, n3, p2, p3] at lP
+  rw [Fin.sum_univ_four, n0, n1, n2, n3, q2, q3] at lQ
+  push_cast at lP lQ
+  have e1 : 3 * l 0 = l 2 + 2 * l 3 := mul_left_cancel₀ hu (by
+    linear_combination q 1 * lP - p 1 * lQ - (3 * l 0 - l 2 - 2 * l 3) * h1)
+  have e2 : 2 * l 1 = l 2 + l 3 := mul_left_cancel₀ hu (by
+    linear_combination p 0 * lQ - q 0 * lP - (2 * l 1 - l 2 - l 3) * h1)
+  refine ⟨l 1 - l 0, rfl, by omega, by omega, by omega, by omega, by omega, fun x => ?_⟩
+  have e3 : l 2 = l 0 + 4 * (l 1 - l 0) := by omega
+  have e4 : l 3 = l 0 - 2 * (l 1 - l 0) := by omega
+  constructor
+  · rintro ⟨N, hN, h0, rfl⟩
+    choose c hc using hN
+    rw [Fin.sum_univ_four, hc 0, hc 1, hc 2, hc 3, n0, n1, n2, n3] at h0
+    push_cast at h0
+    refine ⟨-(2 * c 0 + c 1 + c 3), ?_⟩
+    rw [Fin.sum_univ_four, hc 0, hc 1, hc 2, hc 3, n0, n1, n2, n3]
+    push_cast
+    linear_combination l 2 * h0 + 3 * c 0 * (-e3) + 2 * c 1 * (-e3) + c 3 * (e4 - e3)
+  · rintro ⟨y, rfl⟩
+    have d2 : (n 2 : ℤ) ∣ y := by simp [n2]
+    have d3 : (n 3 : ℤ) ∣ -y := by simp [n3]
+    refine ⟨![0, 0, y, -y], fun j => ?_, ?_, ?_⟩
+    · fin_cases j
+      exacts [dvd_zero _, dvd_zero _, d2, d3]
+    · rw [Fin.sum_univ_four]
+      change 0 + 0 + y + -y = 0
+      ring
+    · rw [Fin.sum_univ_four]
+      change 0 * l 0 + 0 * l 1 + y * l 2 + -y * l 3 = 6 * (l 1 - l 0) * y
+      linear_combination y * (e3 - e4)
+
+/-- A property of the pairs of four things, each with the pair of the two others, that does not depend on the order
+within the pairs holds for all if it holds for the six pairs. -/
+private theorem pairs_of_four {P : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Prop} (s1 : ∀ a b c d, P a b c d → P b a c d)
+    (s2 : ∀ a b c d, P a b c d → P a b d c) (h1 : P 0 1 2 3) (h2 : P 0 2 1 3) (h3 : P 0 3 1 2) (h4 : P 1 2 0 3)
+    (h5 : P 1 3 0 2) (h6 : P 2 3 0 1) {i j k m : Fin 4} (h : [i, j, k, m].Nodup) : P i j k m := by
+  have all : ∀ a b c d, P a b c d → P a b c d ∧ P b a c d ∧ P a b d c ∧ P b a d c := fun a b c d h =>
+    ⟨h, s1 _ _ _ _ h, s2 _ _ _ _ h, s1 _ _ _ _ (s2 _ _ _ _ h)⟩
+  obtain ⟨a1, a2, a3, a4⟩ := all _ _ _ _ h1
+  obtain ⟨b1, b2, b3, b4⟩ := all _ _ _ _ h2
+  obtain ⟨c1, c2, c3, c4⟩ := all _ _ _ _ h3
+  obtain ⟨d1, d2, d3, d4⟩ := all _ _ _ _ h4
+  obtain ⟨e1, e2, e3, e4⟩ := all _ _ _ _ h5
+  obtain ⟨f1, f2, f3, f4⟩ := all _ _ _ _ h6
+  revert h
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases m <;> intro h <;> first
+    | exact absurd h (by decide)
+    | assumption
+
+/-- The step behind `light_charges_count_opposite_matter`, when an arrow runs between the last two of the four pieces.
+-/
+private theorem opposite_step {p q l n : Fin 4 → ℤ} (hn : ∀ j, 0 < n j) (hm : p 2 * q 3 - q 2 * p 3 ≠ 0)
+    (hP : n 0 * p 0 + n 1 * p 1 + n 2 * p 2 + n 3 * p 3 = 0) (hQ : n 0 * q 0 + n 1 * q 1 + n 2 * q 2 + n 3 * q 3 = 0)
+    (lP : l 0 * n 0 * p 0 + l 1 * n 1 * p 1 + l 2 * n 2 * p 2 + l 3 * n 3 * p 3 = 0)
+    (lQ : l 0 * n 0 * q 0 + l 1 * n 1 * q 1 + l 2 * n 2 * q 2 + l 3 * n 3 * q 3 = 0) :
+    ∃ s : ℚ, ∀ i j k m : Fin 4, [i, j, k, m].Nodup →
+      ((|l j - l i| : ℤ) : ℚ) = s * ((|p k * q m - q k * p m| * (n k * n m) : ℤ) : ℚ) := by
+  have hM : |p 2 * q 3 - q 2 * p 3| * (n 2 * n 3) ≠ 0 :=
+    mul_ne_zero (abs_ne_zero.2 hm) (mul_pos (hn 2) (hn 3)).ne'
+  refine ⟨((|l 1 - l 0| : ℤ) : ℚ) / ((|p 2 * q 3 - q 2 * p 3| * (n 2 * n 3) : ℤ) : ℚ), fun i j k m h => ?_⟩
+  -- it is enough to compare each pair with the first one, and in whole numbers
+  have cross : ∀ i j k m : Fin 4, |l j - l i| * (|p 2 * q 3 - q 2 * p 3| * (n 2 * n 3)) =
+      |l 1 - l 0| * (|p k * q m - q k * p m| * (n k * n m)) → ((|l j - l i| : ℤ) : ℚ) =
+      ((|l 1 - l 0| : ℤ) : ℚ) / ((|p 2 * q 3 - q 2 * p 3| * (n 2 * n 3) : ℤ) : ℚ) *
+        ((|p k * q m - q k * p m| * (n k * n m) : ℤ) : ℚ) := fun i j k m e => by
+    rw [div_mul_eq_mul_div, eq_div_iff (Int.cast_ne_zero.2 hM)]
+    exact_mod_cast e
+  have size : ∀ a x b y : ℤ, 0 < b → 0 < y → ∀ c z d w : ℤ, 0 < d → 0 < w →
+      (a * (x * (b * y)) = c * (z * (d * w)) ∨ a * (x * (b * y)) = -(c * (z * (d * w)))) →
+      |a| * (|x| * (b * y)) = |c| * (|z| * (d * w)) := fun a x b y hb hy c z d w hd hw e => by
+    have h1 := abs_eq_abs.2 e
+    rwa [abs_mul, abs_mul, abs_mul c, abs_mul z, abs_of_pos (mul_pos hb hy), abs_of_pos (mul_pos hd hw)] at h1
+  have n0 := (hn 0).ne'
+  have n1 := (hn 1).ne'
+  refine pairs_of_four (P := fun i j k m => ((|l j - l i| : ℤ) : ℚ) =
+      ((|l 1 - l 0| : ℤ) : ℚ) / ((|p 2 * q 3 - q 2 * p 3| * (n 2 * n 3) : ℤ) : ℚ) *
+        ((|p k * q m - q k * p m| * (n k * n m) : ℤ) : ℚ)) (fun a b c d e => ?_) (fun a b c d e => ?_)
+    (cross _ _ _ _ rfl) (cross _ _ _ _ ?_) (cross _ _ _ _ ?_) (cross _ _ _ _ ?_) (cross _ _ _ _ ?_)
+    (cross _ _ _ _ ?_) h
+  · rw [abs_sub_comm]
+    exact e
+  · rw [show p d * q c - q d * p c = -(p c * q d - q c * p d) by ring, abs_neg, mul_comm (n d)]
+    exact e
+  · refine size _ _ _ _ (hn 2) (hn 3) _ _ _ _ (hn 1) (hn 3) (Or.inr ?_)
+    refine mul_left_cancel₀ n0 ?_
+    linear_combination n 0 * n 3 * (q 3 * (lP - l 0 * hP) - p 3 * (lQ - l 0 * hQ))
+  · refine size _ _ _ _ (hn 2) (hn 3) _ _ _ _ (hn 1) (hn 2) (Or.inl ?_)
+    refine mul_left_cancel₀ n0 ?_
+    linear_combination -(n 0 * n 2 * (q 2 * (lP - l 0 * hP) - p 2 * (lQ - l 0 * hQ)))
+  · refine size _ _ _ _ (hn 2) (hn 3) _ _ _ _ (hn 0) (hn 3) (Or.inl ?_)
+    refine mul_left_cancel₀ n1 ?_
+    linear_combination n 1 * n 3 * (q 3 * (lP - l 1 * hP) - p 3 * (lQ - l 1 * hQ))
+  · refine size _ _ _ _ (hn 2) (hn 3) _ _ _ _ (hn 0) (hn 2) (Or.inr ?_)
+    refine mul_left_cancel₀ n1 ?_
+    linear_combination -(n 1 * n 2 * (q 2 * (lP - l 1 * hP) - p 2 * (lQ - l 1 * hQ)))
+  · refine size _ _ _ _ (hn 2) (hn 3) _ _ _ _ (hn 0) (hn 1) (Or.inl ?_)
+    linear_combination (n 2 * p 2 + n 3 * p 3) * lQ - (l 0 * n 0 * q 0 + l 1 * n 1 * q 1) * hP -
+      (n 2 * q 2 + n 3 * q 3) * lP + (l 0 * n 0 * p 0 + l 1 * n 1 * p 1) * hQ
+
+/-- **If four occupied pieces with an arrow balance in number, the charge of light on the strings between two of them
+is, up to its sign and one common factor, the number of matter fields between the two others.** The matter fields
+between `k` and `m` are counted as in `matterFields`, with `n k * n m` for each arrow, and light has no anomaly, as in
+`full_lock`. For one copy of one family there are `1`, `4`, `2`, `3`, `3` and `6` fields between the two others, and the
+sizes of the hypercharges are `1/6`, `4/6`, `2/6`, `3/6`, `3/6` and `6/6`. This is Cramer's rule for two equations with
+three unknowns. It gives no reason for the hypercharges, and it needs the pair of Higgs-like doublets in every copy,
+without which the pieces do not balance. -/
+theorem light_charges_count_opposite_matter {p q l : Fin 4 → ℤ} {n : Fin 4 → ℕ} (hn : ∀ j, 1 ≤ n j)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (lP : ∑ j, l j * n j * p j = 0) (lQ : ∑ j, l j * n j * q j = 0) :
+    ∃ s : ℚ, ∀ i j k m : Fin 4, [i, j, k, m].Nodup →
+      ((|l j - l i| : ℤ) : ℚ) = s * ((|p k * q m - q k * p m| * (n k * n m) : ℤ) : ℚ) := by
+  obtain ⟨j, k, hjk⟩ := hne
+  have hne' : j ≠ k := by
+    rintro rfl
+    exact hjk (by ring)
+  obtain ⟨e, he2, he3⟩ : ∃ e : Equiv.Perm (Fin 4), e 2 = j ∧ e 3 = k := by
+    revert hne'
+    clear * -
+    revert j k
+    decide +kernel
+  rw [← Equiv.sum_comp e, Fin.sum_univ_four] at hP hQ lP lQ
+  obtain ⟨s, hs⟩ := opposite_step (p := fun i => p (e i)) (q := fun i => q (e i)) (l := fun i => l (e i))
+    (n := fun i => n (e i)) (fun i => by exact_mod_cast hn (e i)) (by rw [he2, he3]; exact hjk) hP hQ lP lQ
+  refine ⟨s, fun a b c d h => ?_⟩
+  have h1 := hs (e.symm a) (e.symm b) (e.symm c) (e.symm d) (by
+    simpa using (List.nodup_map_iff e.symm.injective).2 h)
+  simpa only [Equiv.apply_symm_apply] using h1
+
+/-- The determinant of a unitary matrix, as a point of the circle. -/
+noncomputable def phaseDet {n : ℕ} : Matrix.unitaryGroup (Fin n) ℂ →* Circle where
+  toFun A := ⟨(A : Matrix (Fin n) (Fin n) ℂ).det,
+    mem_sphere_zero_iff_norm.2 (CStarRing.norm_of_mem_unitary (Matrix.det_of_mem_unitary A.2))⟩
+  map_one' := Circle.ext Matrix.det_one
+  map_mul' A B := Circle.ext (Matrix.det_mul (A : Matrix (Fin n) (Fin n) ℂ) (B : Matrix (Fin n) (Fin n) ℂ))
+
+/-- A phase times a unitary matrix. -/
+noncomputable def phaseTimes {n : ℕ} (z : Circle) (A : Matrix.unitaryGroup (Fin n) ℂ) : Matrix.unitaryGroup (Fin n) ℂ :=
+  ⟨(z : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ), circle_smul_mem_unitaryGroup z A.2⟩
+
+/-- The condition under which an element of the forces of some pieces survives their anomalies. The element acts on the
+branes of the piece `i` by a unitary matrix with the determinant `δ i`. A disturbance of the force on the piece `j` (an
+instanton) comes with the product of all `δ i ^ m i j`, where `m i j = p i * q j - q i * p j` is the number of arrows
+from `i` to `j`. The condition says that this product is one for every piece `j`. For phases that are the same on all
+branes of a piece it is in print (Burrington, Liu, Mahato and Pando Zayas, arXiv hep-th/0604092, eq. (2.7)), there as
+here only for disturbances on the pieces themselves. In string theory it has to hold for those elsewhere in the hidden
+space too (Berasaluce-González, Ibáñez, Soler and Uranga, arXiv:1106.4169, eqs. (2.9) and (2.14)). So what meets it is
+an upper limit for what is left, see `disturbances_spare_the_group`. -/
+def NoAnomaly {ι : Type*} [Fintype ι] (p q : ι → ℤ) (δ : ι → Circle) : Prop :=
+  ∀ j, ∏ i, δ i ^ (p i * q j - q i * p j) = 1
+
+private theorem coe_phaseDet {n : ℕ} (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    (phaseDet A : ℂ) = (A : Matrix (Fin n) (Fin n) ℂ).det := rfl
+
+private theorem coe_phaseTimes {n : ℕ} (z : Circle) (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    (phaseTimes z A : Matrix (Fin n) (Fin n) ℂ) = (z : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ) := rfl
+
+private theorem phaseDet_phaseTimes {n : ℕ} (z : Circle) (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    phaseDet (phaseTimes z A) = z ^ n * phaseDet A := by
+  refine Circle.ext ?_
+  rw [coe_phaseDet, coe_phaseTimes, Matrix.det_smul, Fintype.card_fin, Circle.coe_mul, Circle.coe_pow, coe_phaseDet]
+
+private theorem phaseTimes_mul {n : ℕ} (z w : Circle) (A B : Matrix.unitaryGroup (Fin n) ℂ) :
+    phaseTimes (z * w) (A * B) = phaseTimes z A * phaseTimes w B := by
+  refine Subtype.ext ?_
+  change ((z * w : Circle) : ℂ) • ((A : Matrix (Fin n) (Fin n) ℂ) * (B : Matrix (Fin n) (Fin n) ℂ)) =
+    ((z : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ)) * ((w : ℂ) • (B : Matrix (Fin n) (Fin n) ℂ))
+  rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Circle.coe_mul]
+
+private theorem phaseTimes_phaseTimes {n : ℕ} (z w : Circle) (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    phaseTimes z (phaseTimes w A) = phaseTimes (z * w) A := by
+  refine Subtype.ext ?_
+  change (z : ℂ) • ((w : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ)) = ((z * w : Circle) : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ)
+  rw [smul_smul, Circle.coe_mul]
+
+private theorem phaseTimes_one {n : ℕ} (A : Matrix.unitaryGroup (Fin n) ℂ) : phaseTimes 1 A = A := by
+  refine Subtype.ext ?_
+  change ((1 : Circle) : ℂ) • (A : Matrix (Fin n) (Fin n) ℂ) = A
+  rw [Circle.coe_one, one_smul]
+
+private theorem phaseDet_conj {n : ℕ} (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    phaseDet (Matrix.UnitaryGroup.map_star A) = (phaseDet A)⁻¹ := by
+  refine Circle.ext ?_
+  rw [Circle.coe_inv_eq_conj, coe_phaseDet, coe_phaseDet]
+  exact (RingHom.map_det (starRingEnd ℂ) (A : Matrix (Fin n) (Fin n) ℂ)).symm
+
+private theorem conj_mul {n : ℕ} (A B : Matrix.unitaryGroup (Fin n) ℂ) :
+    Matrix.UnitaryGroup.map_star (A * B) = Matrix.UnitaryGroup.map_star A * Matrix.UnitaryGroup.map_star B :=
+  Subtype.ext (Matrix.map_mul (f := starRingEnd ℂ))
+
+private theorem conj_conj {n : ℕ} (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    Matrix.UnitaryGroup.map_star (Matrix.UnitaryGroup.map_star A) = A := by
+  refine Subtype.ext ?_
+  ext i j
+  exact star_star _
+
+private theorem conj_phaseTimes {n : ℕ} (z : Circle) (A : Matrix.unitaryGroup (Fin n) ℂ) :
+    Matrix.UnitaryGroup.map_star (phaseTimes z A) = phaseTimes z⁻¹ (Matrix.UnitaryGroup.map_star A) := by
+  refine Subtype.ext ?_
+  ext i j
+  change star ((z : ℂ) * (A : Matrix (Fin n) (Fin n) ℂ) i j) =
+    ((z⁻¹ : Circle) : ℂ) * star ((A : Matrix (Fin n) (Fin n) ℂ) i j)
+  rw [star_mul', Circle.coe_inv_eq_conj]
+  rfl
+
+private theorem mem_smGroup_iff (B : Matrix.unitaryGroup (Fin 2) ℂ) (A : Matrix.unitaryGroup (Fin 3) ℂ) :
+    (B, A) ∈ smGroup ↔ phaseDet B * phaseDet A = 1 := by
+  rw [← Circle.coe_eq_one, Circle.coe_mul]
+  exact Iff.rfl
+
+private theorem continuous_phaseDet {n : ℕ} : Continuous (phaseDet : Matrix.unitaryGroup (Fin n) ℂ → Circle) :=
+  Continuous.subtype_mk (Continuous.matrix_det continuous_subtype_val) _
+
+private theorem continuous_phaseTimes {n : ℕ} :
+    Continuous fun x : Circle × Matrix.unitaryGroup (Fin n) ℂ => phaseTimes x.1 x.2 :=
+  Continuous.subtype_mk ((continuous_subtype_val.comp continuous_fst).smul
+    (continuous_subtype_val.comp continuous_snd)) _
+
+private theorem continuous_conj {n : ℕ} :
+    Continuous (Matrix.UnitaryGroup.map_star : Matrix.unitaryGroup (Fin n) ℂ → Matrix.unitaryGroup (Fin n) ℂ) :=
+  Continuous.subtype_mk (continuous_subtype_val.matrix_map continuous_star) _
+
+/-- The two leftover phases of `familyForces`, read off from the determinants. -/
+private theorem leftover_phases (z ζ ω : Circle) (B : Matrix.unitaryGroup (Fin 2) ℂ) (A : Matrix.unitaryGroup (Fin 3) ℂ)
+    (h : phaseDet B * phaseDet A = 1) :
+    phaseDet (phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A)) *
+        (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z ^ 2)⁻¹ = ζ ∧
+      phaseDet (phaseTimes (z * ζ * ω ^ 2) B) * (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z)⁻¹ = ω := by
+  rw [phaseDet_phaseTimes, phaseDet_phaseTimes, phaseDet_conj, eq_inv_of_mul_eq_one_left h]
+  constructor
+  · refine Circle.ext ?_
+    push_cast
+    field_simp
+  · refine Circle.ext ?_
+    push_cast
+    field_simp
+
+/-- The forces on pieces of ranks `3`, `2`, `1` and `1`, in coordinates that fit one family. The coordinates are a
+common phase `z`, an element `(B, A)` of the Standard Model's group `S(U(2) × U(3))` (`smGroup`) and two more phases `ζ`
+and `ω`. The branes of the first piece are acted on by `z ζ ω` times the complex conjugate of `A`, those of the second
+by `z ζ ω² B`, and the two single ones by `z ζ² ω³ det B` and `z`. This is an isomorphism of topological groups onto
+`U(3) × U(2) × U(1) × U(1)`: every element of the four forces has exactly one set of coordinates. -/
+noncomputable def familyForces : (Circle × smGroup × Circle × Circle) ≃ₜ*
+    (Matrix.unitaryGroup (Fin 3) ℂ × Matrix.unitaryGroup (Fin 2) ℂ × Circle × Circle) where
+  toFun x := (phaseTimes (x.1 * x.2.2.1 * x.2.2.2) (Matrix.UnitaryGroup.map_star x.2.1.1.2),
+    phaseTimes (x.1 * x.2.2.1 * x.2.2.2 ^ 2) x.2.1.1.1, x.1 * x.2.2.1 ^ 2 * x.2.2.2 ^ 3 * phaseDet x.2.1.1.1, x.1)
+  invFun g := (g.2.2.2,
+    ⟨(phaseTimes (g.2.2.2 * (phaseDet g.1 * (g.2.2.1 * g.2.2.2 ^ 2)⁻¹) *
+        (phaseDet g.2.1 * (g.2.2.1 * g.2.2.2)⁻¹) ^ 2)⁻¹ g.2.1,
+      Matrix.UnitaryGroup.map_star (phaseTimes (g.2.2.2 * (phaseDet g.1 * (g.2.2.1 * g.2.2.2 ^ 2)⁻¹) *
+        (phaseDet g.2.1 * (g.2.2.1 * g.2.2.2)⁻¹))⁻¹ g.1)), by
+      rw [mem_smGroup_iff, phaseDet_conj, phaseDet_phaseTimes, phaseDet_phaseTimes]
+      refine Circle.ext ?_
+      push_cast
+      field_simp⟩,
+    phaseDet g.1 * (g.2.2.1 * g.2.2.2 ^ 2)⁻¹, phaseDet g.2.1 * (g.2.2.1 * g.2.2.2)⁻¹)
+  left_inv x := by
+    obtain ⟨z, ⟨⟨B, A⟩, hs⟩, ζ, ω⟩ := x
+    obtain ⟨e1, e2⟩ := leftover_phases z ζ ω B A ((mem_smGroup_iff B A).1 hs)
+    refine Prod.ext rfl (Prod.ext (Subtype.ext (Prod.ext ?_ ?_)) (Prod.ext e1 e2))
+    · change phaseTimes (z * (phaseDet (phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A)) *
+        (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z ^ 2)⁻¹) * (phaseDet (phaseTimes (z * ζ * ω ^ 2) B) *
+          (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z)⁻¹) ^ 2)⁻¹ (phaseTimes (z * ζ * ω ^ 2) B) = B
+      rw [e1, e2, phaseTimes_phaseTimes, inv_mul_cancel, phaseTimes_one]
+    · change Matrix.UnitaryGroup.map_star (phaseTimes (z * (phaseDet (phaseTimes (z * ζ * ω)
+        (Matrix.UnitaryGroup.map_star A)) * (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z ^ 2)⁻¹) *
+          (phaseDet (phaseTimes (z * ζ * ω ^ 2) B) * (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z)⁻¹))⁻¹
+            (phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A))) = A
+      rw [e1, e2, phaseTimes_phaseTimes, inv_mul_cancel, phaseTimes_one, conj_conj]
+  right_inv g := by
+    obtain ⟨A, B, c, d⟩ := g
+    refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ rfl))
+    · change phaseTimes _ (Matrix.UnitaryGroup.map_star (Matrix.UnitaryGroup.map_star (phaseTimes _⁻¹ A))) = A
+      rw [conj_conj, phaseTimes_phaseTimes, mul_inv_cancel, phaseTimes_one]
+    · change phaseTimes _ (phaseTimes _⁻¹ B) = B
+      rw [phaseTimes_phaseTimes, mul_inv_cancel, phaseTimes_one]
+    · change d * (phaseDet A * (c * d ^ 2)⁻¹) ^ 2 * (phaseDet B * (c * d)⁻¹) ^ 3 *
+        phaseDet (phaseTimes (d * (phaseDet A * (c * d ^ 2)⁻¹) * (phaseDet B * (c * d)⁻¹) ^ 2)⁻¹ B) = c
+      rw [phaseDet_phaseTimes]
+      refine Circle.ext ?_
+      push_cast
+      field_simp
+  map_mul' x y := by
+    refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ rfl))
+    · change phaseTimes (x.1 * y.1 * (x.2.2.1 * y.2.2.1) * (x.2.2.2 * y.2.2.2))
+          (Matrix.UnitaryGroup.map_star (x.2.1.1.2 * y.2.1.1.2)) =
+        phaseTimes _ (Matrix.UnitaryGroup.map_star x.2.1.1.2) * phaseTimes _ (Matrix.UnitaryGroup.map_star y.2.1.1.2)
+      rw [← phaseTimes_mul, conj_mul]
+      congr 1
+      refine Circle.ext ?_
+      push_cast
+      ring
+    · change phaseTimes (x.1 * y.1 * (x.2.2.1 * y.2.2.1) * (x.2.2.2 * y.2.2.2) ^ 2) (x.2.1.1.1 * y.2.1.1.1) =
+        phaseTimes _ x.2.1.1.1 * phaseTimes _ y.2.1.1.1
+      rw [← phaseTimes_mul]
+      congr 1
+      refine Circle.ext ?_
+      push_cast
+      ring
+    · change x.1 * y.1 * (x.2.2.1 * y.2.2.1) ^ 2 * (x.2.2.2 * y.2.2.2) ^ 3 * phaseDet (x.2.1.1.1 * y.2.1.1.1) =
+        x.1 * x.2.2.1 ^ 2 * x.2.2.2 ^ 3 * phaseDet x.2.1.1.1 * (y.1 * y.2.2.1 ^ 2 * y.2.2.2 ^ 3 * phaseDet y.2.1.1.1)
+      rw [map_mul]
+      refine Circle.ext ?_
+      push_cast
+      ring
+  continuous_toFun := by
+    have hs2 : Continuous fun x : Circle × smGroup × Circle × Circle => x.2.1.1.2 := by fun_prop
+    have hs1 : Continuous fun x : Circle × smGroup × Circle × Circle => x.2.1.1.1 := by fun_prop
+    have d1 := continuous_phaseDet.comp hs1
+    refine (continuous_phaseTimes.comp (Continuous.prodMk ?_ (continuous_conj.comp hs2))).prodMk
+      ((continuous_phaseTimes.comp (Continuous.prodMk ?_ hs1)).prodMk (Continuous.prodMk ?_ continuous_fst))
+    · fun_prop
+    · fun_prop
+    · exact Continuous.mul (by fun_prop) d1
+  continuous_invFun := by
+    have hc : Continuous fun g : Matrix.unitaryGroup (Fin 3) ℂ × Matrix.unitaryGroup (Fin 2) ℂ × Circle × Circle =>
+        g.2.2.1 := by fun_prop
+    have hd : Continuous fun g : Matrix.unitaryGroup (Fin 3) ℂ × Matrix.unitaryGroup (Fin 2) ℂ × Circle × Circle =>
+        g.2.2.2 := by fun_prop
+    have hB : Continuous fun g : Matrix.unitaryGroup (Fin 3) ℂ × Matrix.unitaryGroup (Fin 2) ℂ × Circle × Circle =>
+        g.2.1 := by fun_prop
+    have h1 := (continuous_phaseDet.comp continuous_fst).mul (hc.mul (hd.pow 2)).inv
+    have h2 := (continuous_phaseDet.comp hB).mul (hc.mul hd).inv
+    exact hd.prodMk ((Continuous.subtype_mk
+      ((continuous_phaseTimes.comp (((hd.mul h1).mul (h2.pow 2)).inv.prodMk hB)).prodMk
+        (continuous_conj.comp (continuous_phaseTimes.comp (((hd.mul h1).mul h2).inv.prodMk continuous_fst)))) _).prodMk
+          (h1.prodMk h2))
+
+/-- The condition `NoAnomaly` on the pieces of one family, in terms of the four determinants. -/
+private theorem no_anomaly_family_iff {u : ℤ} {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : CarriesFamilies u p q n 0 1 2 3)
+    (a b c d : Circle) :
+    NoAnomaly p q ![a, b, c, d] ↔ a ^ u = (c * d ^ 2) ^ u ∧ b ^ u = (c * d) ^ u := by
+  obtain ⟨-, -, h1, h2, h3, h4, h5, h6⟩ := h
+  have self : ∀ j, p j * q j - q j * p j = 0 := fun j => by ring
+  have swap : ∀ i j w, p i * q j - q i * p j = w → p j * q i - q j * p i = -w := fun i j w e => by
+    rw [← e]
+    ring
+  have e0 : ∏ i, (![a, b, c, d] : Fin 4 → Circle) i ^ (p i * q 0 - q i * p 0) = b ^ (-u) * c ^ u * d ^ u := by
+    rw [Fin.prod_univ_four, self, swap 0 1 u h1, h2, h3]
+    simp
+  have e1 : ∏ i, (![a, b, c, d] : Fin 4 → Circle) i ^ (p i * q 1 - q i * p 1) = a ^ u * c ^ (-u) * d ^ (-(2 * u)) := by
+    rw [Fin.prod_univ_four, self, h1, swap 1 2 u h4, swap 1 3 (2 * u) h5]
+    simp
+  have e2 : ∏ i, (![a, b, c, d] : Fin 4 → Circle) i ^ (p i * q 2 - q i * p 2) = a ^ (-u) * b ^ u * d ^ u := by
+    rw [Fin.prod_univ_four, self, swap 2 0 u h2, h4, h6]
+    simp
+  have e3 : ∏ i, (![a, b, c, d] : Fin 4 → Circle) i ^ (p i * q 3 - q i * p 3) = a ^ (-u) * b ^ (2 * u) * c ^ (-u) := by
+    rw [Fin.prod_univ_four, self, swap 3 0 u h3, h5, swap 3 2 u h6]
+    simp
+  have two : ∀ x : Circle, x ^ (2 * u) = (x ^ u) ^ 2 := fun x => by rw [mul_comm, _root_.zpow_mul, zpow_ofNat]
+  have two' : (d ^ 2) ^ u = (d ^ u) ^ 2 := by rw [← two, _root_.zpow_mul, zpow_ofNat]
+  rw [_root_.zpow_neg] at e0
+  rw [_root_.zpow_neg, _root_.zpow_neg, two] at e1
+  rw [_root_.zpow_neg] at e2
+  rw [_root_.zpow_neg, _root_.zpow_neg, two] at e3
+  rw [mul_zpow, mul_zpow, two']
+  constructor
+  · intro H
+    have H0 := H 0
+    have H1 := H 1
+    rw [e0, mul_assoc, inv_mul_eq_one] at H0
+    rw [e1, mul_assoc, ← mul_inv, mul_inv_eq_one] at H1
+    exact ⟨H1, H0⟩
+  · rintro ⟨H1, H2⟩ j
+    fin_cases j
+    · refine e0.trans ?_
+      rw [H2, mul_assoc, inv_mul_cancel]
+    · refine e1.trans ?_
+      rw [H1, mul_assoc, ← mul_inv, mul_inv_cancel]
+    · refine e2.trans ?_
+      rw [H1, H2, mul_assoc, mul_assoc, ← sq, inv_mul_cancel]
+    · refine e3.trans ?_
+      rw [H1, H2]
+      refine Circle.ext ?_
+      push_cast
+      field_simp
+
+/-- For points of the circle: two powers are equal exactly if the power of the quotient is one. -/
+private theorem zpow_eq_iff (a b : Circle) (u : ℤ) : a ^ u = b ^ u ↔ (a * b⁻¹) ^ u = 1 := by
+  rw [mul_zpow, _root_.inv_zpow, mul_inv_eq_one]
+
+/-- **What the anomalies leave of the forces on pieces that carry `u` copies of one family is the Standard Model's group
+`S(U(2) × U(3))`, times a common phase, times two phases whose `u`-th power is one.** In the coordinates of
+`familyForces` the condition `NoAnomaly` on an element of the forces reads `ζ ^ u = 1` and `ω ^ u = 1`, and the common
+phase `z` and the element of `S(U(2) × U(3))` (`smGroup`) are free. So the lock of six is there as a whole, for any
+number of copies, and closing up plays no part in it. This is known in substance: Anastasopoulos, Dijkstra, Kiritsis and
+Schellekens note that the strings between the stacks of such a model bring no free fractional charges (arXiv
+hep-th/0605226, p. 19), and Gato-Rivera and Schellekens name the group for one stack of three branes and one of two
+(arXiv:1401.1782, p. 48). It is an upper limit. Whether light stays massless depends on the rest of the hidden space
+(Buican, Malyshev, Morrison, Verlinde and Wijnholt, arXiv hep-th/0610007, p. 7), and strings to further branes can carry
+fractions of the electron's charge (Schellekens, arXiv:1306.5083, p. 30). -/
+theorem family_forces_are_sm_group {u : ℤ} {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : CarriesFamilies u p q n 0 1 2 3)
+    (x : Circle × smGroup × Circle × Circle) :
+    NoAnomaly p q ![phaseDet (familyForces x).1, phaseDet (familyForces x).2.1, (familyForces x).2.2.1,
+      (familyForces x).2.2.2] ↔ x.2.2.1 ^ u = 1 ∧ x.2.2.2 ^ u = 1 := by
+  obtain ⟨z, ⟨⟨B, A⟩, hs⟩, ζ, ω⟩ := x
+  obtain ⟨e1, e2⟩ := leftover_phases z ζ ω B A ((mem_smGroup_iff B A).1 hs)
+  rw [no_anomaly_family_iff h, zpow_eq_iff, zpow_eq_iff]
+  change (phaseDet (phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A)) *
+    (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z ^ 2)⁻¹) ^ u = 1 ∧ (phaseDet (phaseTimes (z * ζ * ω ^ 2) B) *
+      (z * ζ ^ 2 * ω ^ 3 * phaseDet B * z)⁻¹) ^ u = 1 ↔ ζ ^ u = 1 ∧ ω ^ u = 1
+  rw [e1, e2]
+
+/-- **The common phase acts on no matter between the pieces of one family, and the Standard Model's group acts on this
+matter as on one family with a pair of Higgs-like doublets.** Let the element with the coordinates `z`, `(B, A)`, `ζ`,
+`ω` of `familyForces` act on the four pieces by `Aₐ`, `B_b`, `c` and `d`. An arrow from one piece to another stands for
+a table of fields, on which it acts from the left by the matrix of the end and from the right by the inverse of that of
+the start. The six statements are about the arrows of `CarriesFamilies`, in its order: `a` to `b`, `c` and `d` to `a`,
+`b` to `c` and `d`, and `d` to `c`, with a single row of fields written as a column. The phase `z` drops out of all of
+them. For `ζ = ω = 1` the six kinds transform by `B M Aᵀ`, `det A · conj A`, `conj A`, `det B · conj B`, `conj B` and
+`det B`. These are the quark doublets, `u^c`, `d^c`, the two kinds of doublets without colour, and `e^c`. -/
+theorem family_matter_is_standard (z ζ ω : Circle) (B : Matrix.unitaryGroup (Fin 2) ℂ)
+    (A : Matrix.unitaryGroup (Fin 3) ℂ) (hs : (B, A) ∈ smGroup) :
+    ∃ Aₐ B_b c d, familyForces (z, ⟨(B, A), hs⟩, ζ, ω) = (Aₐ, B_b, c, d) ∧
+      (∀ M : Matrix (Fin 2) (Fin 3) ℂ, (B_b : Matrix (Fin 2) (Fin 2) ℂ) * M * star (Aₐ : Matrix (Fin 3) (Fin 3) ℂ) =
+        (ω : ℂ) • ((B : Matrix (Fin 2) (Fin 2) ℂ) * M * Matrix.transpose (A : Matrix (Fin 3) (Fin 3) ℂ))) ∧
+      phaseTimes c⁻¹ Aₐ = phaseTimes ((ζ * ω ^ 2)⁻¹ * phaseDet A) (Matrix.UnitaryGroup.map_star A) ∧
+      phaseTimes d⁻¹ Aₐ = phaseTimes (ζ * ω) (Matrix.UnitaryGroup.map_star A) ∧
+      phaseTimes c (Matrix.UnitaryGroup.map_star B_b) =
+        phaseTimes (ζ * ω * phaseDet B) (Matrix.UnitaryGroup.map_star B) ∧
+      phaseTimes d (Matrix.UnitaryGroup.map_star B_b) =
+        phaseTimes (ζ * ω ^ 2)⁻¹ (Matrix.UnitaryGroup.map_star B) ∧
+      c * d⁻¹ = ζ ^ 2 * ω ^ 3 * phaseDet B := by
+  have hBA : phaseDet B = (phaseDet A)⁻¹ := eq_inv_of_mul_eq_one_left ((mem_smGroup_iff B A).1 hs)
+  refine ⟨phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A), phaseTimes (z * ζ * ω ^ 2) B,
+    z * ζ ^ 2 * ω ^ 3 * phaseDet B, z, rfl, fun M => ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have e1 : star (((z * ζ * ω : Circle) : ℂ) • (A : Matrix (Fin 3) (Fin 3) ℂ).map star) =
+        (((z * ζ * ω)⁻¹ : Circle) : ℂ) • Matrix.transpose (A : Matrix (Fin 3) (Fin 3) ℂ) := by
+      ext i j
+      change star (((z * ζ * ω : Circle) : ℂ) * star ((A : Matrix (Fin 3) (Fin 3) ℂ) j i)) =
+        (((z * ζ * ω)⁻¹ : Circle) : ℂ) * (A : Matrix (Fin 3) (Fin 3) ℂ) j i
+      rw [star_mul', star_star, Circle.coe_inv_eq_conj]
+      rfl
+    have e2 : ((z * ζ * ω ^ 2 : Circle) : ℂ) * (((z * ζ * ω)⁻¹ : Circle) : ℂ) = (ω : ℂ) := by
+      push_cast
+      field_simp
+    change ((z * ζ * ω ^ 2 : Circle) : ℂ) • (B : Matrix (Fin 2) (Fin 2) ℂ) * M *
+      star (((z * ζ * ω : Circle) : ℂ) • (A : Matrix (Fin 3) (Fin 3) ℂ).map star) = _
+    rw [e1, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, e2]
+  · rw [phaseTimes_phaseTimes, hBA]
+    congr 1
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  · rw [phaseTimes_phaseTimes]
+    congr 1
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  · rw [conj_phaseTimes, phaseTimes_phaseTimes]
+    congr 1
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  · rw [conj_phaseTimes, phaseTimes_phaseTimes]
+    congr 1
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  · refine Circle.ext ?_
+    push_cast
+    field_simp
+
+/-- **On the pieces of one family, a further instanton that leaves light and the common phase alone breaks nothing of
+the Standard Model's group.** Let a disturbance come with the product of the `δ i ^ w i`, with whole numbers `w i`,
+where `δ i` is the determinant on the piece `i`. In string theory an instanton at another place of the hidden space does
+this, and `w i` counts, with signs, how often it meets the piece `i` (Berasaluce-González, Ibáñez, Soler and Uranga,
+arXiv:1106.4169, eq. (2.14)). It leaves the common phase alone if `3 w₀ + 2 w₁ + w₂ + w₃ = 0`, and light, with the
+charges of `family_light_charges`, if `2 w₁ + 4 w₂ - 2 w₃ = 0`. Then the product is `ζ ^ w₀ * ω ^ w₁` in the coordinates
+of `familyForces`. So all it can break are the two leftover phases. -/
+theorem disturbances_spare_the_group (x : Circle × smGroup × Circle × Circle) (w : Fin 4 → ℤ)
+    (h0 : 3 * w 0 + 2 * w 1 + w 2 + w 3 = 0) (hY : 2 * w 1 + 4 * w 2 - 2 * w 3 = 0) :
+    phaseDet (familyForces x).1 ^ w 0 * phaseDet (familyForces x).2.1 ^ w 1 * (familyForces x).2.2.1 ^ w 2 *
+      (familyForces x).2.2.2 ^ w 3 = x.2.2.1 ^ w 0 * x.2.2.2 ^ w 1 := by
+  obtain ⟨z, ⟨⟨B, A⟩, hs⟩, ζ, ω⟩ := x
+  obtain ⟨e1, e2⟩ := leftover_phases z ζ ω B A ((mem_smGroup_iff B A).1 hs)
+  have h2 : w 2 = -w 0 - w 1 := by omega
+  have h3 : w 3 = -2 * w 0 - w 1 := by omega
+  change phaseDet (phaseTimes (z * ζ * ω) (Matrix.UnitaryGroup.map_star A)) ^ w 0 *
+    phaseDet (phaseTimes (z * ζ * ω ^ 2) B) ^ w 1 * (z * ζ ^ 2 * ω ^ 3 * phaseDet B) ^ w 2 * z ^ w 3 =
+      ζ ^ w 0 * ω ^ w 1
+  rw [mul_inv_eq_iff_eq_mul] at e1 e2
+  rw [e1, e2, h2, h3]
+  generalize z * ζ ^ 2 * ω ^ 3 * phaseDet B = c
+  rw [show (-2 * w 0 - w 1) = -(w 0) + -(w 0) + -(w 1) by ring, show (-w 0 - w 1) = -(w 0) + -(w 1) by ring]
+  simp only [mul_zpow, zpow_add, zpow_neg, sq]
+  generalize ζ ^ w 0 = a1
+  generalize ω ^ w 1 = a2
+  generalize c ^ w 0 = a3
+  generalize c ^ w 1 = a4
+  generalize z ^ w 0 = a5
+  generalize z ^ w 1 = a6
+  refine Circle.ext ?_
+  push_cast
+  field_simp
+
+/-- The forces that are left on the pieces of one family when the Higgs fields have taken their values. Each of the two
+branes `b` then acts as one brane together with one of the single branes `c` and `d`, see `families_leave_light`. An
+element is given by a unitary 3×3 matrix on the branes `a` and by phases `x` and `y` on `c` and `d`. The coordinates are
+a common phase `y`, a matrix `A` of `U(3)` and one more phase `ζ`: the three branes `a` are acted on by `y A`, and
+`x = y det A ζ⁻¹`. This is an isomorphism of topological groups. -/
+noncomputable def boundForces : (Circle × Matrix.unitaryGroup (Fin 3) ℂ × Circle) ≃ₜ*
+    (Matrix.unitaryGroup (Fin 3) ℂ × Circle × Circle) where
+  toFun x := (phaseTimes x.1 x.2.1, x.1 * phaseDet x.2.1 * x.2.2⁻¹, x.1)
+  invFun g := (g.2.2, phaseTimes g.2.2⁻¹ g.1, phaseDet g.1 * (g.2.1 * g.2.2 ^ 2)⁻¹)
+  left_inv x := by
+    obtain ⟨y, A, ζ⟩ := x
+    refine Prod.ext rfl (Prod.ext ?_ ?_)
+    · change phaseTimes y⁻¹ (phaseTimes y A) = A
+      rw [phaseTimes_phaseTimes, inv_mul_cancel, phaseTimes_one]
+    · change phaseDet (phaseTimes y A) * (y * phaseDet A * ζ⁻¹ * y ^ 2)⁻¹ = ζ
+      rw [phaseDet_phaseTimes]
+      refine Circle.ext ?_
+      push_cast
+      field_simp
+  right_inv g := by
+    obtain ⟨A, x, y⟩ := g
+    refine Prod.ext ?_ (Prod.ext ?_ rfl)
+    · change phaseTimes y (phaseTimes y⁻¹ A) = A
+      rw [phaseTimes_phaseTimes, mul_inv_cancel, phaseTimes_one]
+    · change y * phaseDet (phaseTimes y⁻¹ A) * (phaseDet A * (x * y ^ 2)⁻¹)⁻¹ = x
+      rw [phaseDet_phaseTimes]
+      refine Circle.ext ?_
+      push_cast
+      field_simp
+  map_mul' x y := by
+    refine Prod.ext (phaseTimes_mul x.1 y.1 x.2.1 y.2.1) (Prod.ext ?_ rfl)
+    change x.1 * y.1 * phaseDet (x.2.1 * y.2.1) * (x.2.2 * y.2.2)⁻¹ =
+      x.1 * phaseDet x.2.1 * x.2.2⁻¹ * (y.1 * phaseDet y.2.1 * y.2.2⁻¹)
+    rw [map_mul]
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  continuous_toFun := by
+    have hA : Continuous fun x : Circle × Matrix.unitaryGroup (Fin 3) ℂ × Circle => x.2.1 := by fun_prop
+    exact (continuous_phaseTimes.comp (continuous_fst.prodMk hA)).prodMk
+      (((continuous_fst.mul (continuous_phaseDet.comp hA)).mul (by fun_prop)).prodMk continuous_fst)
+  continuous_invFun := by
+    have hy : Continuous fun g : Matrix.unitaryGroup (Fin 3) ℂ × Circle × Circle => g.2.2 := by fun_prop
+    exact hy.prodMk ((continuous_phaseTimes.comp (hy.inv.prodMk continuous_fst)).prodMk
+      ((continuous_phaseDet.comp continuous_fst).mul (by fun_prop)))
+
+/-- **When the Higgs fields have taken their values, the anomalies leave the group `U(3)` of the strong force and light
+on pieces that carry `u` copies of one family, times a common phase, times a phase whose `u`-th power is one.** In the
+coordinates of `boundForces` the determinants on the four pieces are `det (y A)`, `x y`, `x` and `y`, and the condition
+`NoAnomaly` reads `ζ ^ u = 1`. The electron's field, between the two bound branes, transforms with `x y⁻¹ = det A ζ⁻¹`,
+and in `U(3)` whatever is built from strings between the pieces and does not feel the strong force has a power of
+`det A` as its phase: a whole number of the electron's charges. -/
+theorem bound_forces_are_strong_and_light {u : ℤ} {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ}
+    (h : CarriesFamilies u p q n 0 1 2 3) (x : Circle × Matrix.unitaryGroup (Fin 3) ℂ × Circle) :
+    NoAnomaly p q ![phaseDet (boundForces x).1, (boundForces x).2.1 * (boundForces x).2.2, (boundForces x).2.1,
+      (boundForces x).2.2] ↔ x.2.2 ^ u = 1 := by
+  obtain ⟨y, A, ζ⟩ := x
+  rw [no_anomaly_family_iff h, zpow_eq_iff]
+  have e : phaseDet (phaseTimes y A) * (y * phaseDet A * ζ⁻¹ * y ^ 2)⁻¹ = ζ := by
+    rw [phaseDet_phaseTimes]
+    refine Circle.ext ?_
+    push_cast
+    field_simp
+  change (phaseDet (phaseTimes y A) * (y * phaseDet A * ζ⁻¹ * y ^ 2)⁻¹) ^ u = 1 ∧ _ ↔ ζ ^ u = 1
+  rw [e]
+  exact and_iff_left rfl
+
+end LockOnPieces
 
 /-! ### Three colours, if there is light and charged matter can be heavy -/
 

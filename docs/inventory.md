@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3225 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3235 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1937 |
+| `lib/core` | 320 | 1947 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2099,6 +2099,16 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.lightBeside_five`: Of the splits of five directions only `3 + 2` leaves light beside its larger force ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.light_is_unique`: The light that is left is the electric charge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.copies_equal`: The five kinds of particles come in equal numbers ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closing_common_divisor`: If pieces close up exactly, whatever divides all arrows between all but one of them divides the arrows of that one too ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.full_lock`: Let four pieces with an arrow balance in number, and let the charges of any three span the same grid as all four. Then the lock between light and the other forces is as large as the ranks allow ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closing_locks_light`: If four pieces with an arrow balance in number, closing up exactly is enough for the largest lock that the ranks allow ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_lock_without_the_condition`: Four pieces of ranks `3, 2, 1, 1` can balance in number and leave light without any lock ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_light_charges`: On pieces that carry any number of copies of one family, whatever is built only from strings between them and feels neither the strong nor the weak force has a whole number of the electron's charges ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_charges_count_opposite_matter`: If four occupied pieces with an arrow balance in number, the charge of light on the strings between two of them is, up to its sign and one common factor, the number of matter fields between the two others ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_forces_are_sm_group`: What the anomalies leave of the forces on pieces that carry `u` copies of one family is the Standard Model's group `S(U(2) × U(3))`, times a common phase, times two phases whose `u`-th power is one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.family_matter_is_standard`: The common phase acts on no matter between the pieces of one family, and the Standard Model's group acts on this matter as on one family with a pair of Higgs-like doublets ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.disturbances_spare_the_group`: On the pieces of one family, a further instanton that leaves light and the common phase alone breaks nothing of the Standard Model's group ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.bound_forces_are_strong_and_light`: When the Higgs fields have taken their values, the anomalies leave the group `U(3)` of the strong force and light on pieces that carry `u` copies of one family, times a common phase, times a phase whose `u`-th power is one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cubic_total`: The cubic anomaly of the matter ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_complete`: No cubic anomaly means complete families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.netFamilies_pairs`: With pairs and opposite singles only, the pairs count the families ([note](../formalisations/sm-anchor.md))
