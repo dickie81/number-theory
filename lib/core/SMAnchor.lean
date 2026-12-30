@@ -457,6 +457,22 @@ singles the group out, and the facts that limit the answer.
   equally often, once those of the opposite kind are taken off. If these three stacks and one further place close up
   exactly by themselves, there are exactly three families. With six places one and two families fit as well, and with
   enough places every number does. So this three rests on asking for as few places as possible.
+* **The fewest branes** (`fewest_branes_three_copies`, `one_light_iff_weak_stack`, `fewest_branes_three_families`,
+  `fewest_branes_occur`, `copies_with_more_places`): the stacks of the Standard Model are no longer put in. A strong
+  stack and further branes have images in a mirror, light is left over, there are quarks, and every quark can be heavy,
+  by masses that keep the number of quarks less antiquarks (`LightAndHeavyQuarks`). Then there are at least four further
+  branes, images included. Let the branes lie on four pieces that close up exactly, or on the images of these, no two
+  with opposite charges on the same piece. If there are just four further branes, every kind of quark comes in three
+  copies, for any number of colours, and there is a weak stack exactly when there is one kind of light to begin with.
+  With at least three colours, one kind of light to begin with, an even number of doublets and as few branes as
+  possible, only the stacks of the Standard Model with three families are left. With more places other numbers of copies
+  are possible.
+* **No empty place** (`mirror_on_four_places`, `ten_branes_fill_all_places`, `filled_places_occur`): the same, but now
+  the mirror carries the places into one another, and none is empty. The number of places is not given. With at least
+  three colours there are at least ten branes, images included, and ten can fill all places in two ways only: on four
+  places as the stacks of the Standard Model with three families, or on six with two copies of every kind of quark. With
+  one brane more, and its image, one family fits as well, beside further matter without colour, and all these demands
+  were chosen with the answer in view.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -22126,6 +22142,2415 @@ theorem hypercharge_alone_iff {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R)
         ring
 
 end OnlyThreeStacks
+
+/-! ### The fewest branes
+
+So far the stacks of the Standard Model were put in, and the number of families came out. Here less is put in. One stack
+carries the strong force, further branes are added, and a mirror gives every brane an image. Light is left over, there
+are quarks, and every quark can be heavy, by masses that keep the number of quarks less antiquarks
+(`LightAndHeavyQuarks`). A weak force, hypercharge, certain kinds of matter and a number of copies are not asked for.
+How many branes does this take, and what do the smallest sets look like if they lie on pieces that close up exactly?
+
+Beside the strong stack and its image there are at least four further branes, images included. A strong force that tells
+quarks from antiquarks needs at least three colours, so there are at least ten branes, five and their images. Let the
+branes first lie on four places, the fewest that can close up exactly if arrows run between any of them
+(`fewest_pieces_close`), no two with opposite charges on the same place. The images need not lie on these places, so
+each brane in the list has the charge of a place or that of the image of a place (`OnPieces`). If there are just four
+further branes, every kind of quark comes in exactly three copies, whatever the number of colours
+(`fewest_branes_three_copies`). Such a set has a weak stack, one that is its own image, exactly when there is one kind
+of light to begin with, before a Higgs field mixes it with a part of the weak force (`one_light_iff_weak_stack`). If
+there are ten branes and one kind of light to begin with, and if the doublets of the weak force are even in number, as
+Witten's anomaly asks, they are the three stacks of the Standard Model with three families
+(`fewest_branes_three_families`). Without the last two demands other sets are as small (`fewest_branes_occur`), and with
+enough places every number of copies is possible (`copies_with_more_places`).
+
+Two other demands can stand in for these: the mirror carries the places into one another, and none of them is empty. If
+there are four, the mirror then acts on them in a fixed way (`mirror_on_four_places`). But their number need not be
+given. Ten branes fill all places in two ways only: on four places as the stacks of the Standard Model with three
+families, or on six with two copies of every kind of quark (`ten_branes_fill_all_places`). On six, these are the stacks
+of the Standard Model with two families if a brane and its image have the same charge there, and otherwise there is no
+weak force. All this occurs, and with one brane more, and its image, one family fits as well, beside further matter
+without colour (`filled_places_occur`).
+
+All this was found with the answer in view. The demands are choices, and none of this says that nature follows them. -/
+
+section FewestBranes
+
+/-- A strong stack, further branes and their images, such that light is left over, there are quarks, and every quark can
+be heavy, as far as charges can tell. The strong stack has `n` branes with the charge `(x, y)`, and `R` is the mirror.
+`B` lists all further branes together with their images. The image of `b` is `σ b`, and a brane that is its own image
+stands in the list once. `(P b, Q b)` is the charge of `b`, `e b` is the number with which the light sees `b`, and `e₀`
+is that of the strong branes. The further branes have their numbers one by one, not stack by stack, because a Higgs
+field can take a stack apart.
+
+An arrow from the strong stack to `b`, or back, is a quark or an antiquark, and its electric charge is `e b - e₀` or the
+opposite, up to a common unit. A mass joins an arrow that leaves the strong stack to one that arrives and has the
+opposite electric charge, so the two have the same `e b`. If no quark stays without a mass, as many arrows leave as
+arrive for every value of `e b`. This is the line `heavy`; that a table of masses needs such equal numbers is
+`equal_numbers_of_charge`. It is assumed here that a mass keeps the charge under the strong stack too, which counts
+quarks less antiquarks. An arrow between the strong stack and its image has an end on each of the two, so its charge
+under this stack is twice as large, and no mass joins it to an arrow with only one such end. Such arrows would have to
+cancel among themselves. The line `no_tensors` says that they do in number, which is enough if no arrows run between the
+strong stack and the mirror plane, as when the plane has no charge. The line `no_anomaly` adds up the charges of all
+branes and images, each times its number under the light. -/
+structure LightAndHeavyQuarks {B : Type*} [Fintype B] (R : Matrix (Fin 2) (Fin 2) ℤ) (x y : ℤ) (n : ℕ)
+    (σ : B → B) (P Q e : B → ℤ) (e₀ : ℤ) : Prop where
+  /-- The image of the image is the brane itself. -/
+  image_twice : ∀ b, σ (σ b) = b
+  /-- The image has the mirrored charge. -/
+  image_charge : ∀ b, P (σ b) = R 0 0 * P b + R 0 1 * Q b ∧ Q (σ b) = R 1 0 * P b + R 1 1 * Q b
+  /-- The light sees the image with the opposite sign. -/
+  image_light : ∀ b, e (σ b) = -e b
+  /-- The strong stack is not its own image. -/
+  strong_image : ¬(R 0 0 * x + R 0 1 * y = x ∧ R 1 0 * x + R 1 1 * y = y)
+  /-- No arrows run between the strong stack and its image. -/
+  no_tensors : (R 0 0 * x + R 0 1 * y) * y - (R 1 0 * x + R 1 1 * y) * x = 0
+  /-- The light has no anomaly. -/
+  no_anomaly : n * e₀ * (x - (R 0 0 * x + R 0 1 * y)) + ∑ b, e b * P b = 0 ∧
+    n * e₀ * (y - (R 1 0 * x + R 1 1 * y)) + ∑ b, e b * Q b = 0
+  /-- There is something that the light sees. -/
+  light : e₀ ≠ 0 ∨ ∃ b, e b ≠ 0
+  /-- As many arrows lead from the strong stack to the branes that the light sees with the number `t` as back. -/
+  heavy : ∀ t, ∑ b with e b = t, (x * Q b - y * P b) = 0
+  /-- There are quarks. -/
+  quark : ∃ b, x * Q b - y * P b ≠ 0
+
+/-- Every further brane has the charge of one of the pieces or that of the image of a piece. The sign of a piece makes
+no difference to the closing. Here every piece has one sign, and a brane on it has the charge of the piece, so two
+branes with opposite charges cannot share a piece. A brane with the opposite charge is allowed only if this is the
+charge of another piece or of an image. -/
+def OnPieces {κ B : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : κ → ℤ) (P Q : B → ℤ) : Prop :=
+  ∀ b, ∃ j, P b = p j ∧ Q b = q j ∨ P b = R 0 0 * p j + R 0 1 * q j ∧ Q b = R 1 0 * p j + R 1 1 * q j
+
+/-- A combination of the abelian charges of the stacks that has no anomaly. `s b` names the stack to which the further
+brane `b` belongs, and `s₀` is the name of the strong one. The combination gives one whole number to every stack, `k₀`
+to the strong one and `k b` to that of `b`. The image has the opposite number, so a stack that is its own image has the
+number zero. There is no anomaly if the charges of all branes and images, each times its number, add up to zero. Only
+then can the force of this combination stay without a mass (L. E. Ibáñez, F. Marchesano and R. Rabadán, arXiv
+hep-th/0105155, p. 8). -/
+def AnomalyFreeCharge {S B : Type*} [Fintype B] (R : Matrix (Fin 2) (Fin 2) ℤ) (x y : ℤ) (n : ℕ) (σ : B → B)
+    (P Q : B → ℤ) (s₀ : S) (s : B → S) (k₀ : ℤ) (k : B → ℤ) : Prop :=
+  (∀ b, k (σ b) = -k b) ∧ (∀ b c, s b = s c → k b = k c) ∧ (∀ b, s b = s₀ → k b = k₀) ∧
+    n * k₀ * (x - (R 0 0 * x + R 0 1 * y)) + ∑ b, k b * P b = 0 ∧
+      n * k₀ * (y - (R 1 0 * x + R 1 1 * y)) + ∑ b, k b * Q b = 0
+
+/-- There is at most one kind of light to begin with: any two combinations of the abelian charges without an anomaly are
+multiples of one another. "To begin with" means before a Higgs field mixes this light with a part of another force. -/
+def OneLight {S B : Type*} [Fintype B] (R : Matrix (Fin 2) (Fin 2) ℤ) (x y : ℤ) (n : ℕ) (σ : B → B)
+    (P Q : B → ℤ) (s₀ : S) (s : B → S) : Prop :=
+  ∀ (k₀ l₀ : ℤ) (k l : B → ℤ), AnomalyFreeCharge R x y n σ P Q s₀ s k₀ k → AnomalyFreeCharge R x y n σ P Q s₀ s l₀ l →
+    (∀ b, k₀ * l b = l₀ * k b) ∧ ∀ b c, k b * l c = l b * k c
+
+/-- Every weak stack sees an even number of doublets. If a further brane `b` has the same charge as its image, the
+branes with this charge, if there are at least two, are taken to form a stack that carries a weak force. An arrow
+between this stack and another brane is a doublet of it, or a larger multiplet if the stack has more than two branes.
+The sum takes the strong branes and the further ones together with their images, so it counts every doublet twice and
+has to be a multiple of four. Otherwise there is Witten's anomaly. The demand is made for a single brane of this kind
+too, though it carries no weak force. In the results below this case does not occur. -/
+def EvenDoublets {B : Type*} [Fintype B] (x y : ℤ) (n : ℕ) (σ : B → B) (P Q : B → ℤ) : Prop :=
+  ∀ b, P (σ b) = P b → Q (σ b) = Q b →
+    (4 : ℤ) ∣ 2 * n * |x * Q b - y * P b| + ∑ c, |P b * Q c - Q b * P c|
+
+/-- The three stacks of the Standard Model with `F` families, if the strong stack has three branes. The brane `i` and
+its image have the same charge and form the weak stack, `k` is a single brane, and with the image of `k` this is all
+there is beside the strong stack and its image. These are the stacks of `ThreeStacks`, where `none` stands for the
+strong stack, with `F` families, all of the usual or all of the opposite hand. What they carry is in
+`three_stacks_carry_families`: all five kinds of particle of a family, each `F` times. The light sees each of the four
+further branes with the number `3 e₀` or `-3 e₀`. So the quarks have the electric charges `2 e₀` and `-4 e₀`, in the
+ratio of `-1/3` to `2/3`. -/
+def StandardStacks {B : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (x y F : ℤ) (σ : B → B) (P Q e : B → ℤ) (e₀ : ℤ) :
+    Prop :=
+  ∃ (N : ℤ) (i k : B), (N = F ∨ N = -F) ∧
+    ThreeStacks R (fun j : Option B => j.elim x P) (fun j => j.elim y Q) none (some i) (some k) (P k) (Q k) N ∧
+      (∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) ∧ ∀ j, e j = 3 * e₀ ∨ e j = -(3 * e₀)
+
+/-- If the image of a stack differs from it, but no arrows run between the two, the image has the opposite charge. -/
+private theorem image_opposite {r s t x y : ℤ} (hr : r * r + s * t = 1) (h1 : ¬(r * x + s * y = x ∧ t * x + -r * y = y))
+    (h2 : (r * x + s * y) * y - (t * x + -r * y) * x = 0) : r * x + s * y = -x ∧ t * x + -r * y = -y := by
+  have e1 : (x + (r * x + s * y)) * (r * x + s * y - x) = 0 := by
+    linear_combination x ^ 2 * hr + s * h2
+  have e2 : (x + (r * x + s * y)) * (t * x + -r * y - y) = 0 := by
+    linear_combination x * y * hr - (r + 1) * h2
+  have e3 : (y + (t * x + -r * y)) * (r * x + s * y - x) = 0 := by
+    linear_combination x * y * hr + (1 - r) * h2
+  have e4 : (y + (t * x + -r * y)) * (t * x + -r * y - y) = 0 := by
+    linear_combination y ^ 2 * hr - t * h2
+  by_cases hx : x + (r * x + s * y) = 0
+  · by_cases hy : y + (t * x + -r * y) = 0
+    · exact ⟨by linarith, by linarith⟩
+    · exact absurd ⟨sub_eq_zero.1 ((mul_eq_zero.1 e3).resolve_left hy),
+        sub_eq_zero.1 ((mul_eq_zero.1 e4).resolve_left hy)⟩ h1
+  · exact absurd ⟨sub_eq_zero.1 ((mul_eq_zero.1 e1).resolve_left hx),
+      sub_eq_zero.1 ((mul_eq_zero.1 e2).resolve_left hx)⟩ h1
+
+/-- Then equally many arrows run from the stack to a brane and to the image of the brane. -/
+private theorem arrows_to_image {r s t x y : ℤ} (h : r * x + s * y = -x ∧ t * x + -r * y = -y) (v w : ℤ) :
+    x * (t * v + -r * w) - y * (r * v + s * w) = x * w - y * v := by
+  linear_combination v * h.2 - w * h.1
+
+/-- Two different pieces of a set that closes up exactly are not both their own images, if there are arrows at all. -/
+private theorem one_own_image {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) {r s t : ℤ} (hr : r * r + s * t = 1) {b c : Fin 4}
+    (hb : r * p b + s * q b = p b ∧ t * p b + -r * q b = q b)
+    (hc : r * p c + s * q c = p c ∧ t * p c + -r * q c = q c) : b = c := by
+  by_contra hbc
+  have hz : p b * q c - q b * p c = 0 := by
+    have e0 : (r * p b + s * q b) * (t * p c + -r * q c) - (t * p b + -r * q b) * (r * p c + s * q c) =
+        -(p b * q c - q b * p c) := by linear_combination (-(p b * q c - q b * p c)) * hr
+    rw [hb.1, hb.2, hc.1, hc.2] at e0
+    omega
+  exact (four_pieces_all_joined h hne hbc).2 (hz ▸ dvd_zero 9)
+
+/-- A brane that has the charge of its own image lies on a piece that is its own image. -/
+private theorem own_piece {r s t x y z w : ℤ} (hr : r * r + s * t = 1)
+    (h : x = z ∧ y = w ∨ x = r * z + s * w ∧ y = t * z + -r * w) (h1 : r * x + s * y = x) (h2 : t * x + -r * y = y) :
+    x = z ∧ y = w := by
+  rcases h with h | ⟨rfl, rfl⟩
+  · exact h
+  · exact ⟨by linear_combination -h1 + z * hr, by linear_combination -h2 + w * hr⟩
+
+/-- The step behind the results below: there are at least four further branes, images included. If there are four, they
+are two branes and the images of both, seen by the light, or two branes that are their own images and that the light
+does not see, one further brane without arrows to the strong stack, and its image. -/
+private theorem further_branes {B : Type*} [Fintype B] {r s t x y : ℤ} (hr : r * r + s * t = 1) {n : ℕ} (hn : n ≠ 0)
+    {σ : B → B} {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks !![r, s; t, -r] x y n σ P Q e e₀) :
+    4 ≤ Fintype.card B ∧ (Fintype.card B = 4 → ∃ (i k : B) (N : ℤ), N ≠ 0 ∧ x * Q i - y * P i = N ∧
+      x * Q k - y * P k = -N ∧
+      ((e k = e i ∧ e i ≠ 0) ∧ (i ≠ k ∧ i ≠ σ i ∧ i ≠ σ k ∧ k ≠ σ i ∧ k ≠ σ k ∧ σ i ≠ σ k) ∧
+          (∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) ∧ (∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) ∨
+        σ i = i ∧ σ k = k ∧ ∃ j, x * Q j - y * P j = 0 ∧ ∀ b, b = i ∨ b = k ∨ b = j ∨ b = σ j)) := by
+  classical
+  obtain ⟨h1, h2, h3, h5, h6, h7, h8, h9, h10⟩ := hw
+  change ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b at h2
+  change ¬(r * x + s * y = x ∧ t * x + -r * y = y) at h5
+  change (r * x + s * y) * y - (t * x + -r * y) * x = 0 at h6
+  change n * e₀ * (x - (r * x + s * y)) + ∑ b, e b * P b = 0 ∧
+    n * e₀ * (y - (t * x + -r * y)) + ∑ b, e b * Q b = 0 at h7
+  have ho := image_opposite hr h5 h6
+  obtain ⟨i1, i2⟩ := ho
+  obtain ⟨M, hM⟩ : ∃ M : B → ℤ, M = fun b => x * Q b - y * P b := ⟨_, rfl⟩
+  have hM' : ∀ b, x * Q b - y * P b = M b := fun b => by rw [hM]
+  have hMσ : ∀ b, M (σ b) = M b := fun b => by
+    rw [← hM', ← hM', (h2 b).1, (h2 b).2]
+    exact arrows_to_image ⟨i1, i2⟩ _ _
+  simp only [hM'] at h9 h10 ⊢
+  have hinj : ∀ b c, σ b = σ c → b = c := fun b c hbc => by rw [← h1 b, hbc, h1 c]
+  have partner : ∀ b, M b ≠ 0 → ∃ c, c ≠ b ∧ e c = e b ∧ M c ≠ 0 := fun b hb => by
+    by_contra hno
+    have hs := h9 (e b)
+    rw [Finset.sum_eq_single b] at hs
+    · exact hb hs
+    · intro c hc hcb
+      by_contra hMc
+      exact hno ⟨c, hcb, (Finset.mem_filter.1 hc).2, hMc⟩
+    · intro hb'
+      exact absurd (by simp) hb'
+  have four : ∀ i k l m : B, i ≠ k → i ≠ l → i ≠ m → k ≠ l → k ≠ m → l ≠ m →
+      ({i, k, l, m} : Finset B).card = 4 := fun i k l m a1 a2 a3 a4 a5 a6 => by
+    rw [Finset.card_insert_of_notMem (by simp [a1, a2, a3]), Finset.card_insert_of_notMem (by simp [a4, a5]),
+      Finset.card_insert_of_notMem (by simp [a6]), Finset.card_singleton]
+  have total : ∀ (i k l m : B) (f : B → ℤ), i ≠ k → i ≠ l → i ≠ m → k ≠ l → k ≠ m → l ≠ m → Fintype.card B = 4 →
+      ∑ b, f b = f i + f k + f l + f m ∧ ∀ j, j = i ∨ j = k ∨ j = l ∨ j = m := by
+    intro i k l m f a1 a2 a3 a4 a5 a6 hB
+    have hu := Finset.eq_univ_of_card _ ((four i k l m a1 a2 a3 a4 a5 a6).trans hB.symm)
+    refine ⟨?_, fun j => ?_⟩
+    · rw [← hu, Finset.sum_insert (by simp [a1, a2, a3]), Finset.sum_insert (by simp [a4, a5]),
+        Finset.sum_insert (by simp [a6]), Finset.sum_singleton]
+      ring
+    · have hj := Finset.mem_univ j
+      rw [← hu] at hj
+      simpa using hj
+  by_cases hc : ∃ b, M b ≠ 0 ∧ e b ≠ 0
+  · obtain ⟨i, hi, hei⟩ := hc
+    obtain ⟨k, hki, hek, hk⟩ := partner i hi
+    have d1 : i ≠ σ i := fun hh => hei (by have := h3 i; rw [← hh] at this; omega)
+    have d2 : i ≠ σ k := fun hh => hei (by have := h3 k; rw [← hh] at this; omega)
+    have d3 : k ≠ σ i := fun hh => hei (by have := h3 i; rw [← hh] at this; omega)
+    have d4 : k ≠ σ k := fun hh => hei (by have := h3 k; rw [← hh] at this; omega)
+    have d5 : σ i ≠ σ k := fun hh => hki (hinj _ _ hh).symm
+    have hle := Finset.card_le_univ ({i, k, σ i, σ k} : Finset B)
+    rw [four _ _ _ _ hki.symm d1 d2 d3 d4 d5] at hle
+    refine ⟨hle, fun hB => ?_⟩
+    have hMs : M i + M k = 0 := by
+      have hs := h9 (e i)
+      rw [Finset.sum_filter, (total _ _ _ _ _ hki.symm d1 d2 d3 d4 d5 hB).1, ite_eq_left rfl, ite_eq_left hek,
+        ite_eq_right (by rw [h3]; omega), ite_eq_right (by rw [h3]; omega)] at hs
+      linarith
+    exact ⟨i, k, M i, hi, rfl, by omega, Or.inl ⟨⟨hek, hei⟩, ⟨hki.symm, d1, d2, d3, d4, d5⟩,
+      fun f => (total _ _ _ _ f hki.symm d1 d2 d3 d4 d5 hB).1,
+      (total _ _ _ _ (fun _ => 0) hki.symm d1 d2 d3 d4 d5 hB).2⟩⟩
+  · have he : ∀ b, M b ≠ 0 → e b = 0 := fun b hb => by
+      by_contra hh
+      exact hc ⟨b, hb, hh⟩
+    obtain ⟨i, hi⟩ := h10
+    obtain ⟨k, hki, hek, hk⟩ := partner i hi
+    obtain ⟨j, hj⟩ : ∃ j, e j ≠ 0 := by
+      by_contra hno
+      have hz : ∀ b, e b = 0 := fun b => by
+        by_contra hh
+        exact hno ⟨b, hh⟩
+      have he0 : e₀ ≠ 0 := h8.resolve_right hno
+      obtain ⟨x1, x2⟩ := h7
+      simp only [hz, zero_mul, Finset.sum_const_zero, add_zero, i1, i2] at x1 x2
+      have y1 := (mul_eq_zero.1 x1).resolve_left (mul_ne_zero (Nat.cast_ne_zero.2 hn) he0)
+      have y2 := (mul_eq_zero.1 x2).resolve_left (mul_ne_zero (Nat.cast_ne_zero.2 hn) he0)
+      exact h5 ⟨by rw [i1]; omega, by rw [i2]; omega⟩
+    have hMj : M j = 0 := by
+      by_contra hh
+      exact hj (he j hh)
+    have hMj' : M (σ j) = 0 := (hMσ j).trans hMj
+    have d1 : i ≠ j := fun hh => hi (hh ▸ hMj)
+    have d2 : i ≠ σ j := fun hh => hi (hh ▸ hMj')
+    have d3 : k ≠ j := fun hh => hk (hh ▸ hMj)
+    have d4 : k ≠ σ j := fun hh => hk (hh ▸ hMj')
+    have d5 : j ≠ σ j := fun hh => hj (by have := h3 j; rw [← hh] at this; omega)
+    have hle := Finset.card_le_univ ({i, k, j, σ j} : Finset B)
+    rw [four _ _ _ _ hki.symm d1 d2 d3 d4 d5] at hle
+    refine ⟨hle, fun hB => ?_⟩
+    have hMs : M i + M k = 0 := by
+      have hs := h9 0
+      rw [Finset.sum_filter, (total _ _ _ _ _ hki.symm d1 d2 d3 d4 d5 hB).1, ite_eq_left (he i hi),
+        ite_eq_left (he k hk), hMj, hMj'] at hs
+      simpa using hs
+    have hall := (total _ _ _ _ (fun _ => 0) hki.symm d1 d2 d3 d4 d5 hB).2
+    have own : ∀ b, M b ≠ 0 → (b = i ∨ b = k) → σ b = b := by
+      intro b hb hbik
+      rcases hall (σ b) with hh | hh | hh | hh
+      · rcases hbik with rfl | rfl
+        · exact hh
+        · exact absurd (hMσ b) (by rw [hh]; omega)
+      · rcases hbik with rfl | rfl
+        · exact absurd (hMσ b) (by rw [hh]; omega)
+        · exact hh
+      · exact absurd (hMσ b) (by rw [hh, hMj]; exact hb.symm)
+      · exact absurd (hMσ b) (by rw [hh, hMj']; exact hb.symm)
+    exact ⟨i, k, M i, hi, rfl, by omega, Or.inr ⟨own i hi (Or.inl rfl), own k hk (Or.inr rfl), j, hMj, hall⟩⟩
+
+/-- The step for four places on which pieces close up: with four further branes, images included, a brane `i` lies on a
+piece `b` and a brane `k` on a piece `c`, or their images do, and the number of arrows is `3` or `-3`. -/
+private theorem four_further_branes {B : Type*} [Fintype B] {r s t : ℤ} (hr : r * r + s * t = 1)
+    {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {a : Fin 4} {n : ℕ} (hn : n ≠ 0) {σ : B → B}
+    {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks !![r, s; t, -r] (p a) (q a) n σ P Q e e₀)
+    (hon : ∀ b, ∃ j, P b = p j ∧ Q b = q j ∨ P b = r * p j + s * q j ∧ Q b = t * p j + -r * q j)
+    (hB : Fintype.card B = 4) : ∃ (i k : B) (b c : Fin 4) (N : ℤ), (N = 3 ∨ N = -3) ∧ (a ≠ b ∧ a ≠ c ∧ b ≠ c) ∧
+      (p a * Q i - q a * P i = N ∧ p a * Q k - q a * P k = -N) ∧ (e k = e i ∧ e i ≠ 0) ∧
+      (i ≠ k ∧ i ≠ σ i ∧ i ≠ σ k ∧ k ≠ σ i ∧ k ≠ σ k ∧ σ i ≠ σ k) ∧
+      (∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) ∧ (∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) ∧
+      (P i = p b ∧ Q i = q b ∨ P i = r * p b + s * q b ∧ Q i = t * p b + -r * q b) ∧
+      (P k = p c ∧ Q k = q c ∨ P k = r * p c + s * q c ∧ Q k = t * p c + -r * q c) ∧
+      p a * q b - q a * p b = N ∧ p a * q c - q a * p c = -N := by
+  obtain ⟨i, k, N, hN, hi, hk, hcase⟩ := (further_branes hr hn hw).2 hB
+  obtain ⟨-, h2, -, h5, h6, -⟩ := hw
+  change ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b at h2
+  have ho := image_opposite hr h5 h6
+  have hpiece : ∀ b, ∃ j, (P b = p j ∧ Q b = q j ∨ P b = r * p j + s * q j ∧ Q b = t * p j + -r * q j) ∧
+      p a * q j - q a * p j = p a * Q b - q a * P b := fun b => by
+    obtain ⟨j, hj⟩ := hon b
+    refine ⟨j, hj, ?_⟩
+    rcases hj with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · rw [x1, x2]
+    · rw [x1, x2]
+      exact (arrows_to_image ho _ _).symm
+  obtain ⟨b, hb, hb'⟩ := hpiece i
+  obtain ⟨c, hc, hc'⟩ := hpiece k
+  rw [hi] at hb'
+  rw [hk] at hc'
+  have hab : a ≠ b := by
+    rintro rfl
+    exact hN (by rw [← hb']; ring)
+  have hac : a ≠ c := by
+    rintro rfl
+    exact hN (by rw [← neg_eq_zero, ← hc']; ring)
+  have hbc : b ≠ c := by
+    rintro rfl
+    exact hN (by omega)
+  rcases hcase with ⟨hek, hd, hsum, hall⟩ | ⟨oi, ok, -⟩
+  · refine ⟨i, k, b, c, N, ?_, ⟨hab, hac, hbc⟩, ⟨hi, hk⟩, hek, hd, hsum, hall, hb, hc, hb', hc'⟩
+    have h3' := three_of_four h hab hac hbc
+    have e1 : p c * q a - q c * p a = N := by linear_combination -hc'
+    rw [hb', e1] at h3'
+    refine two_alike_arrows hN (z := p b * q c - q b * p c) ?_
+    rcases h3' with h3' | h3'
+    · exact Or.inl (by linear_combination h3')
+    · exact Or.inr (by linear_combination h3')
+  · exfalso
+    have fixed : ∀ (l : B) (m : Fin 4), σ l = l →
+        (P l = p m ∧ Q l = q m ∨ P l = r * p m + s * q m ∧ Q l = t * p m + -r * q m) →
+        r * p m + s * q m = p m ∧ t * p m + -r * q m = q m := by
+      intro l m hl hlm
+      obtain ⟨x1, x2⟩ := h2 l
+      rw [hl] at x1 x2
+      obtain ⟨y1, y2⟩ := own_piece hr hlm x1.symm x2.symm
+      rw [y1, y2] at x1 x2
+      exact ⟨x1.symm, x2.symm⟩
+    exact hbc (one_own_image h ⟨a, b, by rw [hb']; exact hN⟩ hr (fixed i b oi hb) (fixed k c ok hc))
+
+/-- **Let pieces close up exactly on four places. Let a strong stack and further branes lie on them, no two with
+opposite charges on the same place, and add the images of all branes in a mirror, such that light is left over, there
+are quarks, and every quark can be heavy, by masses that keep the number of quarks less antiquarks. Then there are at
+least four further branes, images included. If there are just four, exactly three arrows run between the strong stack
+and each of them, so every kind of quark comes in three copies.** The setting is that of `LightAndHeavyQuarks` and
+`OnPieces`. The three arrows run one way for two of the four branes and the other way for the other two. The charges of
+all branes add up to zero, too, so they balance with a mirror plane without charge. The number `n` of colours is free
+here, so the three is not the number of colours, and nothing is asked about a weak force. If branes with opposite
+charges could share a place, sets with six copies would be as small.
+
+The reason is short. Without arrows between the strong stack and its image, this image has the opposite charge, and then
+equally many arrows run from the strong stack to a brane and to its image. The light cannot see the strong stack alone,
+because of the anomaly, so it sees some further brane. If this brane has arrows to the strong stack, a second one that
+the light sees with the same number has to take them back, and with their images these are four. If no brane that the
+light sees has such arrows, there are two branes that it sees and at least two that belong to quarks, and with just four
+the last two would lie on two different pieces that are their own images, which does not happen when four pieces close
+up exactly. So with four branes there are `N` arrows to one piece and `N` back from another, and `x² + y² + z² = x y z`,
+up to signs, for the strong stack and these two leaves only three. -/
+theorem fewest_branes_three_copies {B : Type*} [Fintype B] {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R)
+    {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {a : Fin 4} {n : ℕ} (hn : n ≠ 0) {σ : B → B}
+    {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks R (p a) (q a) n σ P Q e e₀) (hon : OnPieces R p q P Q) :
+    4 ≤ Fintype.card B ∧ (Fintype.card B = 4 →
+      (∀ b, p a * Q b - q a * P b = 3 ∨ p a * Q b - q a * P b = -3) ∧ ∑ b, P b = 0 ∧ ∑ b, Q b = 0) := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  refine ⟨(further_branes hr hn hw).1, fun hc => ?_⟩
+  obtain ⟨i, k, b, c, N, hN, -, ⟨hi, hk⟩, -, -, hsum, hall, -⟩ := four_further_branes hr h hn hw hon hc
+  obtain ⟨-, h2, -, h5, h6, -⟩ := hw
+  change ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b at h2
+  change ¬(r * p a + s * q a = p a ∧ t * p a + -r * q a = q a) at h5
+  have ho := image_opposite hr h5 h6
+  have hN' : -N = 3 ∨ -N = -3 := hN.elim (fun x => Or.inr (by rw [x])) fun x => Or.inl (by rw [x, neg_neg])
+  refine ⟨fun j => ?_, ?_⟩
+  · rcases hall j with rfl | rfl | rfl | rfl
+    · rw [hi]; exact hN
+    · rw [hk]; exact hN'
+    · rw [(h2 i).1, (h2 i).2, arrows_to_image ho, hi]; exact hN
+    · rw [(h2 k).1, (h2 k).2, arrows_to_image ho, hk]; exact hN'
+  · obtain ⟨i1, i2⟩ := ho
+    rw [hsum, hsum, (h2 i).1, (h2 i).2, (h2 k).1, (h2 k).2]
+    have e0 : p a * (Q i + Q k) = q a * (P i + P k) := by linear_combination hi + hk
+    have ha : p a ≠ 0 ∨ q a ≠ 0 := by
+      by_contra hh
+      push Not at hh
+      exact h5 ⟨by rw [hh.1, hh.2]; ring, by rw [hh.1, hh.2]; ring⟩
+    constructor
+    · rcases ha with ha | ha <;> refine (mul_eq_zero.1 ?_).resolve_left ha
+      · linear_combination s * e0 + (P i + P k) * i1
+      · linear_combination -e0 - r * e0 + (Q i + Q k) * i1
+    · rcases ha with ha | ha <;> refine (mul_eq_zero.1 ?_).resolve_left ha
+      · linear_combination e0 - r * e0 + (P i + P k) * i2
+      · linear_combination (-t) * e0 + (Q i + Q k) * i2
+
+/-- If one of two further stacks is its own image and the other is not, there is one kind of light to begin with. -/
+private theorem weak_gives_one_light {S B : Type*} {r s t x y : ℤ} {n : ℕ} {σ : B → B} [Fintype B] {P Q : B → ℤ}
+    (ho : r * x + s * y = -x ∧ t * x + -r * y = -y) {s₀ : S} {f : B → S} {i k : B}
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k))
+    (hall : ∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) (hoi : f (σ i) = f i) (hok : ¬(P (σ k) = P k ∧ Q (σ k) = Q k)) :
+    OneLight !![r, s; t, -r] x y n σ P Q s₀ f := by
+  obtain ⟨i1, i2⟩ := ho
+  intro k₀ l₀ f g hf hg
+  obtain ⟨a1, a2, -, a3, a4⟩ := hf
+  obtain ⟨b1, b2, -, b3, b4⟩ := hg
+  change n * k₀ * (x - (r * x + s * y)) + ∑ b, f b * P b = 0 at a3
+  change n * k₀ * (y - (t * x + -r * y)) + ∑ b, f b * Q b = 0 at a4
+  change n * l₀ * (x - (r * x + s * y)) + ∑ b, g b * P b = 0 at b3
+  change n * l₀ * (y - (t * x + -r * y)) + ∑ b, g b * Q b = 0 at b4
+  have f0 : f i = 0 := by
+    have e1 := a2 (σ i) i hoi
+    rw [a1] at e1
+    omega
+  have g0 : g i = 0 := by
+    have e1 := b2 (σ i) i hoi
+    rw [b1] at e1
+    omega
+  rw [hsum, a1, a1, f0, i1] at a3
+  rw [hsum, a1, a1, f0, i2] at a4
+  rw [hsum, b1, b1, g0, i1] at b3
+  rw [hsum, b1, b1, g0, i2] at b4
+  have key : k₀ * g k = l₀ * f k := by
+    by_contra hne
+    have e1 : (k₀ * g k - l₀ * f k) * (P k - P (σ k)) = 0 := by linear_combination k₀ * b3 - l₀ * a3
+    have e2 : (k₀ * g k - l₀ * f k) * (Q k - Q (σ k)) = 0 := by linear_combination k₀ * b4 - l₀ * a4
+    have e3 := (mul_eq_zero.1 e1).resolve_left (sub_ne_zero.2 hne)
+    have e4 := (mul_eq_zero.1 e2).resolve_left (sub_ne_zero.2 hne)
+    exact hok ⟨by omega, by omega⟩
+  constructor
+  · intro b
+    rcases hall b with rfl | rfl | rfl | rfl
+    · rw [f0, g0, mul_zero, mul_zero]
+    · exact key
+    · rw [a1, b1, f0, g0, neg_zero, mul_zero, mul_zero]
+    · rw [a1, b1]; linear_combination -key
+  · intro b c
+    rcases hall b with rfl | rfl | rfl | rfl <;> rcases hall c with rfl | rfl | rfl | rfl <;>
+      first | ring1 | (simp only [a1, b1, f0, g0] <;> ring1)
+
+/-- If neither of two further stacks is its own image, there is more than one kind of light to begin with. The names `f`
+of the stacks have to tell branes of different charge apart. -/
+private theorem two_kinds_of_light {S B : Type*} {r s t x y : ℤ} {n : ℕ} (hn : n ≠ 0) {σ : B → B} [Fintype B]
+    {P Q : B → ℤ} (h1 : ∀ b, σ (σ b) = b) (h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b)
+    (hx : x ≠ 0 ∨ y ≠ 0) (ho : r * x + s * y = -x ∧ t * x + -r * y = -y) {s₀ : S} {f : B → S}
+    (hf : ∀ b c, f b = f c → P b = P c ∧ Q b = Q c) (hf₀ : ∀ b, f b = s₀ → P b = x ∧ Q b = y) {i k : B} {N : ℤ}
+    (hN : N ≠ 0) (hi : x * Q i - y * P i = N) (hk : x * Q k - y * P k = -N)
+    (hd : i ≠ k ∧ i ≠ σ i ∧ i ≠ σ k ∧ k ≠ σ i ∧ k ≠ σ k ∧ σ i ≠ σ k)
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k))
+    (hall : ∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) (hoi : f (σ i) ≠ f i) (hok : f (σ k) ≠ f k) :
+    ¬OneLight !![r, s; t, -r] x y n σ P Q s₀ f := by
+  classical
+  intro hone
+  obtain ⟨d0, d1, d2, d3, d4, d5⟩ := hd
+  have hi'' : x * Q (σ i) - y * P (σ i) = N := by rw [(h2 i).1, (h2 i).2, arrows_to_image ho, hi]
+  have hk'' : x * Q (σ k) - y * P (σ k) = -N := by rw [(h2 k).1, (h2 k).2, arrows_to_image ho, hk]
+  obtain ⟨i1, i2⟩ := ho
+  have hNN : N ≠ -N := by omega
+  -- different branes have different names
+  have hinj : ∀ v w, f v = f w → v = w := by
+    intro v w e1
+    have e3 : x * Q v - y * P v = x * Q w - y * P w := by rw [(hf v w e1).1, (hf v w e1).2]
+    rcases hall v with rfl | rfl | rfl | rfl <;> rcases hall w with rfl | rfl | rfl | rfl
+    · rfl
+    · exact absurd (hi.symm.trans (e3.trans hk)) hNN
+    · exact absurd e1.symm hoi
+    · exact absurd (hi.symm.trans (e3.trans hk'')) hNN
+    · exact absurd (hi.symm.trans (e3.symm.trans hk)) hNN
+    · rfl
+    · exact absurd (hi''.symm.trans (e3.symm.trans hk)) hNN
+    · exact absurd e1.symm hok
+    · exact absurd e1 hoi
+    · exact absurd (hi''.symm.trans (e3.trans hk)) hNN
+    · rfl
+    · exact absurd (hi''.symm.trans (e3.trans hk'')) hNN
+    · exact absurd (hi.symm.trans (e3.symm.trans hk'')) hNN
+    · exact absurd e1 hok
+    · exact absurd (hi''.symm.trans (e3.symm.trans hk'')) hNN
+    · rfl
+  -- a charge for any two numbers that have no anomaly
+  obtain ⟨g, hg⟩ : ∃ g : ℤ → ℤ → B → ℤ, g = fun v w j => if j = i then v else if j = k then w else
+      if j = σ i then -v else -w := ⟨_, rfl⟩
+  have f1 : ∀ v w, g v w i = v := fun v w => by simp [hg]
+  have f2 : ∀ v w, g v w k = w := fun v w => by simp [hg, d0.symm]
+  have f3 : ∀ v w, g v w (σ i) = -v := fun v w => by simp [hg, d1.symm, d3.symm]
+  have f4 : ∀ v w, g v w (σ k) = -w := fun v w => by simp [hg, d2.symm, d4.symm, d5.symm]
+  have free : ∀ v w k₀ : ℤ, 2 * n * k₀ * x + v * (P i - P (σ i)) + w * (P k - P (σ k)) = 0 →
+      2 * n * k₀ * y + v * (Q i - Q (σ i)) + w * (Q k - Q (σ k)) = 0 →
+      AnomalyFreeCharge !![r, s; t, -r] x y n σ P Q s₀ f k₀ (g v w) := by
+    intro v w k₀ e1 e2
+    refine ⟨fun j => ?_, fun j l e3 => by rw [hinj j l e3], fun j e3 => ?_, ?_, ?_⟩
+    · rcases hall j with rfl | rfl | rfl | rfl
+      · rw [f3, f1]
+      · rw [f4, f2]
+      · rw [h1, f1, f3, neg_neg]
+      · rw [h1, f2, f4, neg_neg]
+    · have e5 : x * Q j - y * P j = 0 := by rw [(hf₀ j e3).1, (hf₀ j e3).2]; ring
+      exfalso
+      rcases hall j with rfl | rfl | rfl | rfl
+      · exact hN (hi.symm.trans e5)
+      · exact hN (neg_eq_zero.1 (hk.symm.trans e5))
+      · exact hN (hi''.symm.trans e5)
+      · exact hN (neg_eq_zero.1 (hk''.symm.trans e5))
+    · change n * k₀ * (x - (r * x + s * y)) + ∑ b, g v w b * P b = 0
+      rw [hsum, f1, f2, f3, f4, i1]
+      linear_combination e1
+    · change n * k₀ * (y - (t * x + -r * y)) + ∑ b, g v w b * Q b = 0
+      rw [hsum, f1, f2, f3, f4, i2]
+      linear_combination e2
+  have p1 : x * (Q i - Q (σ i)) = y * (P i - P (σ i)) := by linear_combination hi - hi''
+  have p2 : x * (Q k - Q (σ k)) = y * (P k - P (σ k)) := by linear_combination hk - hk''
+  -- two of them that are not multiples of one another
+  have key : ∀ m d g' : ℤ, m ≠ 0 → d * x = m * (P i - P (σ i)) → d * y = m * (Q i - Q (σ i)) →
+      g' * x = m * (P k - P (σ k)) → g' * y = m * (Q k - Q (σ k)) → False := by
+    intro m d g' hm x1 x2 x3 x4
+    have y1 := free (-2 * n * m) 0 d (by linear_combination 2 * n * x1) (by linear_combination 2 * n * x2)
+    have y2 := free 0 (-2 * n * m) g' (by linear_combination 2 * n * x3) (by linear_combination 2 * n * x4)
+    have y3 := (hone _ _ _ _ y1 y2).2 i k
+    rw [f1, f1, f2, f2] at y3
+    have y4 : ((n : ℤ) * m) * (n * m) = 0 := by
+      have : 4 * (((n : ℤ) * m) * (n * m)) = 0 := by linear_combination y3
+      omega
+    have y5 := mul_self_eq_zero.1 y4
+    exact (mul_ne_zero (Nat.cast_ne_zero.2 hn) hm) y5
+  rcases hx with hx | hx
+  · exact key x (P i - P (σ i)) (P k - P (σ k)) hx (by ring) (by linear_combination -p1) (by ring)
+      (by linear_combination -p2)
+  · exact key y (Q i - Q (σ i)) (Q k - Q (σ k)) hx (by linear_combination p1) (by ring) (by linear_combination p2)
+      (by ring)
+
+/-- **Let a strong stack and further branes lie on four places that close up exactly, no two with opposite charges on
+the same place, and add the images of all branes in a mirror, such that light is left over, there are quarks, and every
+quark can be heavy, by masses that keep the number of quarks less antiquarks. If there are just four further branes,
+images included, there is one kind of light to begin with exactly when there is a weak stack, one that is its own
+image.** The setting is that of `fewest_branes_three_copies`. The four further branes lie on two pieces and on the
+images of these. The differences between the charge of a stack and that of its image all lie along one line, the one
+that the mirror turns round. So the anomaly asks one thing of the abelian charges. If both pieces differ from their
+images, there are three such charges, and two independent combinations have no anomaly. If one of the pieces is its own
+image, it has no abelian charge, and one combination is left. Both cannot be their own images. -/
+theorem one_light_iff_weak_stack {B : Type*} [Fintype B] {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R)
+    {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {a : Fin 4} {n : ℕ} (hn : n ≠ 0) {σ : B → B}
+    {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks R (p a) (q a) n σ P Q e e₀) (hon : OnPieces R p q P Q)
+    (hB : Fintype.card B = 4) :
+    OneLight R (p a) (q a) n σ P Q (p a, q a) (fun b => (P b, Q b)) ↔ ∃ b, P (σ b) = P b ∧ Q (σ b) = Q b := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  obtain ⟨i, k, b, c, N, hN, hne, ⟨hi', hk'⟩, -, hd, hsum, hall, hi, hk, hb, hc⟩ :=
+    four_further_branes hr h hn hw hon hB
+  obtain ⟨h1, h2, -, h5, h6, -⟩ := hw
+  change ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b at h2
+  change ¬(r * p a + s * q a = p a ∧ t * p a + -r * q a = q a) at h5
+  have ho := image_opposite hr h5 h6
+  have hN0 : N ≠ 0 := by rcases hN with rfl | rfl <;> decide
+  constructor
+  · intro hone
+    by_contra hno
+    refine two_kinds_of_light hn h1 h2 ?_ ho (fun b c hh => ⟨congrArg Prod.fst hh, congrArg Prod.snd hh⟩)
+      (fun b hh => ⟨congrArg Prod.fst hh, congrArg Prod.snd hh⟩) hN0 hi' hk' hd hsum hall
+      (fun hh => hno ⟨i, congrArg Prod.fst hh, congrArg Prod.snd hh⟩)
+      (fun hh => hno ⟨k, congrArg Prod.fst hh, congrArg Prod.snd hh⟩) hone
+    by_contra hh
+    push Not at hh
+    exact h5 ⟨by rw [hh.1, hh.2]; ring, by rw [hh.1, hh.2]; ring⟩
+  · rintro ⟨j, hj⟩
+    have both : ¬((P (σ i) = P i ∧ Q (σ i) = Q i) ∧ P (σ k) = P k ∧ Q (σ k) = Q k) := by
+      rintro ⟨⟨x1, x2⟩, y1, y2⟩
+      rw [(h2 i).1] at x1
+      rw [(h2 i).2] at x2
+      rw [(h2 k).1] at y1
+      rw [(h2 k).2] at y2
+      obtain ⟨u1, u2⟩ := own_piece hr hi x1 x2
+      obtain ⟨v1, v2⟩ := own_piece hr hk y1 y2
+      rw [u1, u2] at x1 x2
+      rw [v1, v2] at y1 y2
+      exact hne.2.2 (one_own_image h ⟨a, b, by rw [hb]; exact hN0⟩ hr ⟨x1, x2⟩ ⟨y1, y2⟩)
+    have back : ∀ l, P (σ (σ l)) = P (σ l) ∧ Q (σ (σ l)) = Q (σ l) → P (σ l) = P l ∧ Q (σ l) = Q l := fun l hl => by
+      rw [h1] at hl
+      exact ⟨hl.1.symm, hl.2.symm⟩
+    have hik : (P (σ i) = P i ∧ Q (σ i) = Q i) ∨ P (σ k) = P k ∧ Q (σ k) = Q k := by
+      rcases hall j with rfl | rfl | rfl | rfl
+      · exact Or.inl hj
+      · exact Or.inr hj
+      · exact Or.inl (back _ hj)
+      · exact Or.inr (back _ hj)
+    rcases hik with hoi | hok
+    · exact weak_gives_one_light ho hsum hall (Prod.ext hoi.1 hoi.2) fun hh => both ⟨hoi, hh⟩
+    · refine weak_gives_one_light ho (fun f => by rw [hsum]; ring) (fun l => ?_) (Prod.ext hok.1 hok.2)
+        fun hh => both ⟨hh, hok⟩
+      rcases hall l with hl | hl | hl | hl
+      · exact Or.inr (Or.inl hl)
+      · exact Or.inl hl
+      · exact Or.inr (Or.inr (Or.inr hl))
+      · exact Or.inr (Or.inr (Or.inl hl))
+
+/-- The last step to the stacks of the Standard Model: one of the two further branes has the charge of its image, and as
+many arrows run between it and the other as between the strong stack and each of them. -/
+private theorem weak_and_single {B : Type*} [Fintype B] {r s t x y : ℤ} (hr : r * r + s * t = 1) {σ : B → B}
+    {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks !![r, s; t, -r] x y 3 σ P Q e e₀) {i k : B} {N F : ℤ}
+    (hF : F ≠ 0) (hN : N = F ∨ N = -F) (hi : x * Q i - y * P i = N) (hk : x * Q k - y * P k = -N) (hek : e k = e i)
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k))
+    (hall : ∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) (hown : P (σ i) = P i ∧ Q (σ i) = Q i)
+    (hz : P i * Q k - Q i * P k = F ∨ P i * Q k - Q i * P k = -F) :
+    StandardStacks !![r, s; t, -r] x y F σ P Q e e₀ := by
+  obtain ⟨h1, h2, h3', h5, h6, h7, -, -, -⟩ := hw
+  change ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b at h2
+  change ¬(r * x + s * y = x ∧ t * x + -r * y = y) at h5
+  change (3 : ℤ) * e₀ * (x - (r * x + s * y)) + ∑ b, e b * P b = 0 ∧
+    (3 : ℤ) * e₀ * (y - (t * x + -r * y)) + ∑ b, e b * Q b = 0 at h7
+  have ho := image_opposite hr h5 h6
+  have hk'' : x * Q (σ k) - y * P (σ k) = -N := by rw [(h2 k).1, (h2 k).2, arrows_to_image ho, hk]
+  obtain ⟨i1, i2⟩ := ho
+  obtain ⟨w1, w2⟩ := h2 i
+  rw [hown.1] at w1
+  rw [hown.2] at w2
+  obtain ⟨z, hz'⟩ : ∃ z, z = P i * Q k - Q i * P k := ⟨_, rfl⟩
+  rw [← hz'] at hz
+  have hN0 : N ≠ 0 := by omega
+  -- the charge of the single brane less that of its image
+  have c1 : N * P k = -z * x - N * P i := by linear_combination -P k * hi + P i * hk + x * hz'
+  have c2 : N * Q k = -z * y - N * Q i := by linear_combination -Q k * hi + Q i * hk + y * hz'
+  have g1 : N * (P k - (r * P k + s * Q k)) = -2 * z * x := by
+    linear_combination (1 - r) * c1 - s * c2 + z * i1 - N * w1
+  have g2 : N * (Q k - (t * P k + -r * Q k)) = -2 * z * y := by
+    linear_combination (1 + r) * c2 - t * c1 + z * i2 - N * w2
+  have ha0 : x ≠ 0 ∨ y ≠ 0 := by
+    by_contra hh
+    push Not at hh
+    exact h5 ⟨by rw [hh.1, hh.2]; ring, by rw [hh.1, hh.2]; ring⟩
+  obtain ⟨l1, l2⟩ := h7
+  rw [hsum, h3', h3', hown.1, (h2 k).1, i1] at l1
+  rw [hsum, h3', h3', hown.2, (h2 k).2, i2] at l2
+  obtain ⟨v, hv, hv1, hv2⟩ : ∃ v : ℤ, (v = 1 ∨ v = -1) ∧ P k - (r * P k + s * Q k) = 2 * v * x ∧
+      Q k - (t * P k + -r * Q k) = 2 * v * y := by
+    have hzN : z = N ∨ z = -N := by omega
+    rcases hzN with rfl | rfl
+    · exact ⟨-1, Or.inr rfl, mul_left_cancel₀ hN0 (by linear_combination g1),
+        mul_left_cancel₀ hN0 (by linear_combination g2)⟩
+    · exact ⟨1, Or.inl rfl, mul_left_cancel₀ hN0 (by linear_combination g1),
+        mul_left_cancel₀ hN0 (by linear_combination g2)⟩
+  have hT : e k = -(3 * v * e₀) := by
+    have hv0 : v * v = 1 := by rcases hv with rfl | rfl <;> rfl
+    have m1 : (3 * e₀ + v * e k) * x = 0 := by
+      have : 2 * ((3 * e₀ + v * e k) * x) = 0 := by linear_combination l1 - e k * hv1
+      omega
+    have m2 : (3 * e₀ + v * e k) * y = 0 := by
+      have : 2 * ((3 * e₀ + v * e k) * y) = 0 := by linear_combination l2 - e k * hv2
+      omega
+    have m3 : 3 * e₀ + v * e k = 0 := by
+      rcases ha0 with ha0 | ha0
+      · exact (mul_eq_zero.1 m1).resolve_right ha0
+      · exact (mul_eq_zero.1 m2).resolve_right ha0
+    linear_combination v * m3 - e k * hv0
+  have hlight : ∀ j, e j = 3 * e₀ ∨ e j = -(3 * e₀) := by
+    have hk3 : e k = 3 * e₀ ∨ e k = -(3 * e₀) := by
+      rcases hv with rfl | rfl
+      · exact Or.inr (by rw [hT]; ring)
+      · exact Or.inl (by rw [hT]; ring)
+    intro j
+    rcases hall j with rfl | rfl | rfl | rfl
+    · omega
+    · exact hk3
+    · rw [h3']; omega
+    · rw [h3']; omega
+  have hNN : N ≠ -N := by omega
+  have hik : i ≠ k := by
+    rintro rfl
+    exact hNN (hi.symm.trans hk)
+  have hik' : i ≠ σ k := fun hh => hNN (hi.symm.trans (by rw [hh]; exact hk''))
+  rcases hv with rfl | rfl
+  · refine ⟨N, i, k, hN, ⟨⟨by simp, by simp, by simpa using hik⟩, ⟨w1.symm, w2.symm⟩, Or.inl ⟨rfl, rfl⟩, ⟨?_, ?_⟩, hi,
+      ?_⟩,
+      hall, hlight⟩
+    · change 3 * -1 * (x - (r * x + s * y)) + 1 * 3 * (P k - (r * P k + s * Q k)) = 0
+      rw [i1, hv1]; ring
+    · change 3 * -1 * (y - (t * x + -r * y)) + 1 * 3 * (Q k - (t * P k + -r * Q k)) = 0
+      rw [i2, hv2]; ring
+    · change P k * y - Q k * x = N
+      linear_combination -hk
+  · refine ⟨N, i, σ k, hN, ⟨⟨by simp, by simp, by simpa using hik'⟩, ⟨w1.symm, w2.symm⟩, Or.inl ⟨rfl, rfl⟩, ⟨?_, ?_⟩,
+      hi,
+      ?_⟩, fun j => ?_, hlight⟩
+    · change 3 * -1 * (x - (r * x + s * y)) + 1 * 3 * (P (σ k) - (r * P (σ k) + s * Q (σ k))) = 0
+      rw [i1, (h2 k).1, (h2 k).2]; linear_combination (-3) * hv1 - 3 * P k * hr
+    · change 3 * -1 * (y - (t * x + -r * y)) + 1 * 3 * (Q (σ k) - (t * P (σ k) + -r * Q (σ k))) = 0
+      rw [i2, (h2 k).1, (h2 k).2]; linear_combination (-3) * hv2 - 3 * Q k * hr
+    · change P (σ k) * y - Q (σ k) * x = N
+      linear_combination -hk''
+    · rw [h1]
+      rcases hall j with hj | hj | hj | hj
+      · exact Or.inl hj
+      · exact Or.inr (Or.inr (Or.inr hj))
+      · exact Or.inr (Or.inr (Or.inl hj))
+      · exact Or.inr (Or.inl hj)
+
+/-- If the doublets of a weak stack are even in number, three arrows run between it and the other further brane. -/
+private theorem even_gives_three {B : Type*} [Fintype B] {r s t x y : ℤ} (hr : r * r + s * t = 1) {σ : B → B}
+    {P Q : B → ℤ} (h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b)
+    (heven : EvenDoublets x y 3 σ P Q) {i k : B} {N z : ℤ} (hN : N = 3 ∨ N = -3) (hi : x * Q i - y * P i = N)
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) (hown : P (σ i) = P i ∧ Q (σ i) = Q i)
+    (hz : z = P i * Q k - Q i * P k) (h3 : N ^ 2 + z ^ 2 + N ^ 2 = N * z * N ∨ N ^ 2 + z ^ 2 + N ^ 2 = -(N * z * N)) :
+    z = 3 ∨ z = -3 := by
+  obtain ⟨w1, w2⟩ := h2 i
+  rw [hown.1] at w1
+  rw [hown.2] at w2
+  have hbc : P i * Q (σ k) - Q i * P (σ k) = -z := by
+    rw [(h2 k).1, (h2 k).2, hz]
+    linear_combination (t * P k + -r * Q k) * w1 - (r * P k + s * Q k) * w2 - (P i * Q k - Q i * P k) * hr
+  have h4 := heven i hown.1 hown.2
+  rw [hsum, hown.1, hown.2, hi, hbc, ← hz, abs_neg, show P i * Q i - Q i * P i = 0 by ring, abs_zero] at h4
+  have h5 : z = 3 ∨ z = 6 ∨ z = -3 ∨ z = -6 := by
+    have h6 : (z - 3) * (z - 6) = 0 ∨ (z + 3) * (z + 6) = 0 := by
+      rcases hN with rfl | rfl <;> rcases h3 with h3 | h3
+      · exact Or.inl (by linear_combination h3)
+      · exact Or.inr (by linear_combination h3)
+      · exact Or.inl (by linear_combination h3)
+      · exact Or.inr (by linear_combination h3)
+    rcases h6 with h6 | h6 <;> rcases mul_eq_zero.1 h6 with h6 | h6 <;> omega
+  rcases hN with rfl | rfl <;> rcases h5 with rfl | rfl | rfl | rfl <;> revert h4 <;> decide
+
+/-- **Let pieces close up exactly on four places. Let a strong stack of at least three branes and further branes lie on
+them, no two with opposite charges on the same place, and add the images of all branes in a mirror, such that light is
+left over, there are quarks, and every quark can be heavy, by masses that keep the number of quarks less antiquarks.
+Then there are at least ten branes, images included. If there are ten, one kind of light to begin with and an even
+number of doublets for every weak stack, they are the stacks of the Standard Model with three families.** The setting is
+that of `LightAndHeavyQuarks` and `OnPieces`, and `StandardStacks` says what is meant by the stacks of the Standard
+Model. Three branes at least are what it takes for a strong force that tells quarks from antiquarks.
+
+The weak force, hypercharge, the kinds of matter and the number of families are not put in; the demand on the doublets
+speaks of a weak stack only in case there is one. What is put in is a list of choices: that pieces close up exactly,
+without the images, on as few places as possible, that no opposite charges share a place, that there is a mirror, that
+the masses of the quarks keep the number of quarks less antiquarks, one kind of light to begin with, and as few branes
+as possible. The list was made with the answer in view. The other two sorts of smallest sets are in
+`fewest_branes_occur`. -/
+theorem fewest_branes_three_families {B : Type*} [Fintype B] {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R)
+    {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {a : Fin 4} {n : ℕ} (hn : 3 ≤ n) {σ : B → B}
+    {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks R (p a) (q a) n σ P Q e e₀) (hon : OnPieces R p q P Q) :
+    10 ≤ 2 * n + Fintype.card B ∧ (2 * n + Fintype.card B = 10 →
+      OneLight R (p a) (q a) n σ P Q (p a, q a) (fun b => (P b, Q b)) → EvenDoublets (p a) (q a) n σ P Q →
+        n = 3 ∧ StandardStacks R (p a) (q a) 3 σ P Q e e₀) := by
+  have hn0 : n ≠ 0 := by omega
+  have h4 := (fewest_branes_three_copies hR h hn0 hw hon).1
+  refine ⟨by omega, fun hT hone heven => ?_⟩
+  obtain rfl : n = 3 := by omega
+  have hB : Fintype.card B = 4 := by omega
+  refine ⟨rfl, ?_⟩
+  obtain ⟨j, hj⟩ := (one_light_iff_weak_stack hR h hn0 hw hon hB).1 hone
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  obtain ⟨i, k, b, c, N, hN, hne, ⟨hi', hk'⟩, hek, -, hsum, hall, hi, hk, hb, hc⟩ :=
+    four_further_branes hr h hn0 hw hon hB
+  have hi1 := hw.image_twice
+  have h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b := hw.image_charge
+  have back : ∀ l, P (σ (σ l)) = P (σ l) ∧ Q (σ (σ l)) = Q (σ l) → P (σ l) = P l ∧ Q (σ l) = Q l := fun l hl => by
+    rw [hi1] at hl
+    exact ⟨hl.1.symm, hl.2.symm⟩
+  have hik : (P (σ i) = P i ∧ Q (σ i) = Q i) ∨ P (σ k) = P k ∧ Q (σ k) = Q k := by
+    rcases hall j with rfl | rfl | rfl | rfl
+    · exact Or.inl hj
+    · exact Or.inr hj
+    · exact Or.inl (back _ hj)
+    · exact Or.inr (back _ hj)
+  -- the arrows between the two further stacks, up to the sign
+  have hz : ∀ (i k : B) (b c : Fin 4) (N : ℤ), a ≠ b → a ≠ c → b ≠ c → P (σ i) = P i ∧ Q (σ i) = Q i →
+      (P i = p b ∧ Q i = q b ∨ P i = r * p b + s * q b ∧ Q i = t * p b + -r * q b) →
+      (P k = p c ∧ Q k = q c ∨ P k = r * p c + s * q c ∧ Q k = t * p c + -r * q c) →
+      p a * q b - q a * p b = N → p a * q c - q a * p c = -N → ∃ z, z = P i * Q k - Q i * P k ∧
+        (N ^ 2 + z ^ 2 + N ^ 2 = N * z * N ∨ N ^ 2 + z ^ 2 + N ^ 2 = -(N * z * N)) := by
+    intro i k b c N hab hac hbc hown hi hk hb hc
+    refine ⟨_, rfl, ?_⟩
+    have h3 := three_of_four h hab hac hbc
+    have e1 : p c * q a - q c * p a = N := by linear_combination -hc
+    rw [hb, e1] at h3
+    obtain ⟨w1, w2⟩ := h2 i
+    rw [hown.1] at w1
+    rw [hown.2] at w2
+    obtain ⟨u1, u2⟩ := own_piece hr hi w1.symm w2.symm
+    rcases hk with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · rw [u1, u2, x1, x2]
+      exact h3
+    · rw [u1, u2] at w1 w2
+      have e2 : P i * Q k - Q i * P k = -(p b * q c - q b * p c) := by
+        rw [u1, u2, x1, x2]
+        linear_combination (t * p c + -r * q c) * w1 - (r * p c + s * q c) * w2 - (p b * q c - q b * p c) * hr
+      rw [e2]
+      rcases h3 with h3 | h3
+      · exact Or.inr (by linear_combination h3)
+      · exact Or.inl (by linear_combination h3)
+  rcases hik with hoi | hok
+  · obtain ⟨z, hz1, hz2⟩ := hz i k b c N hne.1 hne.2.1 hne.2.2 hoi hi hk hb hc
+    refine weak_and_single hr hw three_ne_zero hN hi' hk' hek.1 hsum hall hoi ?_
+    rw [← hz1]
+    exact even_gives_three hr h2 heven hN hi' hsum hoi hz1 hz2
+  · have hN' : -N = 3 ∨ -N = -3 := hN.elim (fun x => Or.inr (by rw [x])) fun x => Or.inl (by rw [x, neg_neg])
+    have hsum' : ∀ f : B → ℤ, ∑ j, f j = f k + f i + f (σ k) + f (σ i) := fun f => by rw [hsum]; ring
+    obtain ⟨z, hz1, hz2⟩ := hz k i c b (-N) hne.2.1 hne.1 hne.2.2.symm hok hk hi hc (by rw [neg_neg]; exact hb)
+    refine weak_and_single hr hw three_ne_zero hN' hk' (by rw [neg_neg]; exact hi') hek.1.symm hsum' (fun j => ?_) hok
+      ?_
+    · rcases hall j with hj | hj | hj | hj
+      · exact Or.inr (Or.inl hj)
+      · exact Or.inl hj
+      · exact Or.inr (Or.inr (Or.inr hj))
+      · exact Or.inr (Or.inr (Or.inl hj))
+    · rw [← hz1]
+      exact even_gives_three hr h2 heven hN' hk' hsum' hok hz1 hz2
+
+/-- **Let a strong stack and further branes lie on four places that close up exactly, no two with opposite charges on
+the same place, and add the images of all branes in a mirror, such that light is left over, there are quarks, and every
+quark can be heavy, by masses that keep the number of quarks less antiquarks. The smallest such sets are of three sorts,
+and all of them exist: with one kind of light to begin with and an even number of doublets, with one kind of light and
+an odd number of doublets, and without a weak stack.** The sets have three colours and four further branes, images
+included. The first has the stacks of `mirrored_three_families_alone`, those of the Standard Model with three families.
+In the second the doublets of the weak stack are odd in number, nine for the quarks and six more, so there is Witten's
+anomaly, and the electric charges of the quarks are in the ratio of `5` to `-1`. In the third the four further branes
+have four different charges, and none has that of its own image. So there is no weak force and, by
+`one_light_iff_weak_stack`, more than one kind of light to begin with. Its quarks have the electric charges `2/3` and
+`-1/3`, up to a common factor, and there are three copies of each. So both demands in `fewest_branes_three_families`,
+one kind of light and an even number of doublets, are needed. -/
+theorem fewest_branes_occur :
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+      let p : Fin 4 → ℤ := ![-1, 0, 1, 1]
+      let q : Fin 4 → ℤ := ![3, -3, 3, 0]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![1, 1, -1, -1]
+      let Q : Fin 4 → ℤ := ![0, 0, 3, -3]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3] = 1 ∧ LightAndHeavyQuarks R (p 1) (q 1) 3 σ P Q ![3, -3, -3, 3] (-1) ∧
+        OnPieces R p q P Q ∧ OneLight R (p 1) (q 1) 3 σ P Q (p 1, q 1) (fun b => (P b, Q b)) ∧
+          EvenDoublets (p 1) (q 1) 3 σ P Q) ∧
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![-1, 0; 0, 1]
+      let p : Fin 4 → ℤ := ![0, 1, 2, 1]
+      let q : Fin 4 → ℤ := ![3, 0, -3, -3]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![0, 0, 2, -2]
+      let Q : Fin 4 → ℤ := ![3, 3, -3, -3]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3] = 1 ∧ LightAndHeavyQuarks R (p 1) (q 1) 3 σ P Q ![-3, 3, -3, 3] 2 ∧
+        OnPieces R p q P Q ∧ OneLight R (p 1) (q 1) 3 σ P Q (p 1, q 1) (fun b => (P b, Q b)) ∧
+          ¬EvenDoublets (p 1) (q 1) 3 σ P Q) ∧
+      let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; -4, -1]
+      let p : Fin 4 → ℤ := ![0, 1, -1, 1]
+      let q : Fin 4 → ℤ := ![3, -3, 6, -9]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![1, 1, -1, -1]
+      let Q : Fin 4 → ℤ := ![-3, -1, 6, -2]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3] = 1 ∧ LightAndHeavyQuarks R (p 0) (q 0) 3 σ P Q ![3, -3, 3, -3] (-1) ∧
+        OnPieces R p q P Q ∧ ∀ b, ¬(P (σ b) = P b ∧ Q (σ b) = Q b) := by
+  have hR : IsMirror (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℤ) := ⟨by decide, by decide⟩
+  have hc : roundTrip ![-1, 0, 1, 1] ![3, -3, 3, 0] [0, 1, 2, 3] = 1 := by decide
+  have ho : OnPieces (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℤ) (![-1, 0, 1, 1] : Fin 4 → ℤ) ![3, -3, 3, 0]
+      (![1, 1, -1, -1] : Fin 4 → ℤ) ![0, 0, 3, -3] := by
+    unfold OnPieces
+    decide
+  have hw : LightAndHeavyQuarks (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℤ) 0 (-3) 3 (![1, 0, 3, 2] : Fin 4 → Fin 4)
+      ![1, 1, -1, -1] ![0, 0, 3, -3] ![3, -3, -3, 3] (-1) := by
+    refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then 3 else 0) + (if -3 = t then 3 else 0) + (if -3 = t then -3 else 0) +
+      (if 3 = t then -3 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  have hR' : IsMirror (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) := ⟨by decide, by decide⟩
+  have hc' : roundTrip ![0, 1, 2, 1] ![3, 0, -3, -3] [0, 1, 2, 3] = 1 := by decide
+  have ho' : OnPieces (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) (![0, 1, 2, 1] : Fin 4 → ℤ) ![3, 0, -3, -3]
+      (![0, 0, 2, -2] : Fin 4 → ℤ) ![3, 3, -3, -3] := by
+    unfold OnPieces
+    decide
+  have hw' : LightAndHeavyQuarks (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 0 3 (![1, 0, 3, 2] : Fin 4 → Fin 4)
+      ![0, 0, 2, -2] ![3, 3, -3, -3] ![-3, 3, -3, 3] 2 := by
+    refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if -3 = t then 3 else 0) + (if 3 = t then 3 else 0) + (if -3 = t then -3 else 0) +
+      (if 3 = t then -3 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  refine ⟨⟨hR, hc, hw, ho, (one_light_iff_weak_stack hR hc (a := 1) (by decide) hw ho (by decide)).2 ⟨0, by decide⟩,
+      ?_⟩, ⟨hR', hc', hw', ho',
+      (one_light_iff_weak_stack hR' hc' (a := 1) (by decide) hw' ho' (by decide)).2 ⟨0, by decide⟩, ?_⟩,
+    ⟨by decide, by decide⟩, by decide, ?_, ?_, by decide⟩
+  · unfold EvenDoublets
+    decide
+  · unfold EvenDoublets
+    decide
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then -3 else 0) + (if -3 = t then -3 else 0) + (if 3 = t then 3 else 0) +
+      (if -3 = t then 3 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  · unfold OnPieces
+    decide
+
+/-- **If more than four pieces may close up exactly, there are sets of a strong stack and four further branes, images in
+a mirror included, with light left over and with quarks that can all be heavy, by masses that keep the number of quarks
+less antiquarks, for every number of copies other than zero.** They are the stacks of `three_stacks_with_more_places`.
+There is one kind of light to begin with, and the doublets are even in number. With six places there are sets with one
+family and with two (`six_places_allow_one_and_two`). So the three of `fewest_branes_three_copies` rests on the four
+places. -/
+theorem copies_with_more_places {N : ℤ} (hN : N ≠ 0) :
+    ∃ (k : ℕ) (r s : Fin k → ℤ), (∀ j, r j ≠ 0 ∨ s j ≠ 0) ∧
+      roundTrip (Sum.elim ![0, N, -N] r) (Sum.elim ![-1, 0, -1] s)
+          ([0, 1, 2].map .inl ++ (List.finRange k).map .inr) = 1 ∧
+        let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+        let p : Fin 3 ⊕ Fin k → ℤ := Sum.elim ![0, N, -N] r
+        let q : Fin 3 ⊕ Fin k → ℤ := Sum.elim ![-1, 0, -1] s
+        let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+        let P : Fin 4 → ℤ := ![N, N, -N, -N]
+        let Q : Fin 4 → ℤ := ![0, 0, -1, 1]
+        LightAndHeavyQuarks R 0 (-1) 3 σ P Q ![3, -3, 3, -3] (-1) ∧ OnPieces R p q P Q ∧
+          OneLight R 0 (-1) 3 σ P Q (0, -1) (fun b => (P b, Q b)) ∧ EvenDoublets 0 (-1) 3 σ P Q ∧
+            ∀ b, |0 * Q b - -1 * P b| = |N| := by
+  obtain ⟨k, r, s, h1, h2⟩ := further_pieces_close_any_set ![0, N, -N] ![-1, 0, -1] [0, 1, 2]
+  refine ⟨k, r, s, h1, h2, ⟨by decide, ?_, by decide, by decide, by decide, ?_, by decide, fun t => ?_, ⟨0, ?_⟩⟩, ?_,
+    ?_,
+    ?_, ?_⟩
+  · intro b
+    fin_cases b <;> simp
+  · simp [Fin.sum_univ_four]
+  · rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then 0 * 0 - -1 * N else 0) + (if -3 = t then 0 * 0 - -1 * N else 0) +
+      (if 3 = t then 0 * -1 - -1 * -N else 0) + (if -3 = t then 0 * 1 - -1 * -N else 0) = 0
+    split_ifs <;> ring
+  · simpa using hN
+  · intro b
+    fin_cases b
+    · exact ⟨.inl 1, by simp⟩
+    · exact ⟨.inl 1, by simp⟩
+    · exact ⟨.inl 2, by simp⟩
+    · exact ⟨.inl 2, by simp⟩
+  · have solve : ∀ (k₀ : ℤ) (f : Fin 4 → ℤ), AnomalyFreeCharge !![1, 0; 0, -1] 0 (-1) 3 ![1, 0, 3, 2] ![N, N, -N, -N]
+        ![0, 0, -1, 1] ((0, -1) : ℤ × ℤ)
+        (fun b => ((![N, N, -N, -N] : Fin 4 → ℤ) b, (![0, 0, -1, 1] : Fin 4 → ℤ) b)) k₀ f →
+        f 0 = 0 ∧ f 1 = 0 ∧ f 2 = -(3 * k₀) ∧ f 3 = 3 * k₀ := by
+      rintro k₀ f ⟨e1, e2, -, -, e3⟩
+      have e4 : f 1 = -f 0 := e1 0
+      have e5 : f 3 = -f 2 := e1 2
+      have e6 : f 0 = f 1 := e2 0 1 rfl
+      rw [Fin.sum_univ_four] at e3
+      change (3 : ℤ) * k₀ * (-1 - (0 * 0 + -1 * -1)) + (f 0 * 0 + f 1 * 0 + f 2 * -1 + f 3 * 1) = 0 at e3
+      omega
+    intro k₀ l₀ f g hf hg
+    obtain ⟨a0, a1, a2, a3⟩ := solve k₀ f hf
+    obtain ⟨b0, b1, b2, b3⟩ := solve l₀ g hg
+    refine ⟨fun b => ?_, fun b c => ?_⟩
+    · fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, a0, a1, a2, a3, b0, b1, b2, b3] <;> ring
+    · fin_cases b <;> fin_cases c <;>
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, a0, a1, a2, a3, b0, b1, b2, b3] <;> ring
+  · intro b e1 e2
+    have h8 : (4 : ℤ) ∣ 2 * (3 : ℕ) * |0 * 0 - -1 * N| + ∑ c : Fin 4, |N * (![0, 0, -1, 1] : Fin 4 → ℤ) c -
+        0 * (![N, N, -N, -N] : Fin 4 → ℤ) c| := by
+      rw [Fin.sum_univ_four]
+      change (4 : ℤ) ∣ 2 * 3 * |0 * 0 - -1 * N| + (|N * 0 - 0 * N| + |N * 0 - 0 * N| + |N * -1 - 0 * -N| +
+        |N * 1 - 0 * -N|)
+      refine ⟨2 * |N|, ?_⟩
+      rw [show 0 * 0 - -1 * N = N by ring, show N * 0 - 0 * N = 0 by ring, show N * -1 - 0 * -N = -N by ring,
+        show N * 1 - 0 * -N = N by ring, abs_neg, abs_zero]
+      ring
+    fin_cases b
+    · exact h8
+    · exact h8
+    · exact absurd e2 (by decide)
+    · exact absurd e2 (by decide)
+  · intro b
+    fin_cases b <;> simp
+
+/-- The mirror carries the places of the pieces into one another: the image of the charge of a piece is always the
+charge of a piece, or the opposite of one, because the sign of a piece makes no difference to the closing. -/
+def CarriesPlaces {κ : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : κ → ℤ) : Prop :=
+  ∀ j, ∃ k, R 0 0 * p j + R 0 1 * q j = p k ∧ R 1 0 * p j + R 1 1 * q j = q k ∨
+    R 0 0 * p j + R 0 1 * q j = -p k ∧ R 1 0 * p j + R 1 1 * q j = -q k
+
+/-- An exchange of four things that keeps one of them keeps at least two. -/
+private theorem kept_of_four : ∀ f : Fin 4 → Fin 4, (∀ j, f (f j) = j) → ∀ i, f i = i →
+    ∃ b c d, i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ f b = b ∧ (f c = d ∧ f d = c ∨ f c = c) := by
+  decide +kernel
+
+/-- Four neighbours in a ring turn the same way round: if `a` and `b` are neighbours, the triples `a c d` and `b c d`
+have the same sense. -/
+private theorem same_sense {m : Fin 4 → Fin 4 → ℤ} (hanti : ∀ j k, m k j = -m j k) (p0 : 0 < m 0 1 * m 1 2 * m 2 0)
+    (p1 : 0 < m 1 2 * m 2 3 * m 3 1) (p2 : 0 < m 2 3 * m 3 0 * m 0 2) (p3 : 0 < m 3 0 * m 0 1 * m 1 3) :
+    ∀ a b c d : Fin 4, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → b ≠ a + 2 →
+      0 < m a c * m c d * m d a * (m b c * m c d * m d b) := by
+  have h10 := hanti 0 1
+  have h20 := hanti 0 2
+  have h30 := hanti 0 3
+  have h21 := hanti 1 2
+  have h31 := hanti 1 3
+  have h32 := hanti 2 3
+  simp only [h20, h30, h31] at p0 p1 p2 p3
+  intro a b c d hab hac had hbc hbd hcd hne
+  fin_cases a <;> fin_cases b <;>
+    first
+      | exact absurd rfl hab
+      | exact absurd rfl hne
+      | (fin_cases c <;>
+          first
+            | exact absurd rfl hac
+            | exact absurd rfl hbc
+            | (fin_cases d <;>
+                first
+                  | exact absurd rfl had
+                  | exact absurd rfl hbd
+                  | exact absurd rfl hcd
+                  | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, h10, h20, h30, h21, h31, h32]
+                     linarith [mul_pos p0 p1, mul_pos p1 p2, mul_pos p2 p3, mul_pos p3 p0])))
+
+/-- The step behind `mirror_on_four_places`: the two kept places are given. -/
+private theorem kept_places {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {r s t ε : ℤ}
+    {a b c d : Fin 4} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hm : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0) (hε : ε = 1 ∨ ε = -1)
+    (ha : r * p a + s * q a = -p a ∧ t * p a + -r * q a = -q a)
+    (hb : r * p b + s * q b = p b ∧ t * p b + -r * q b = q b)
+    (hc : r * p c + s * q c = ε * p d ∧ t * p c + -r * q c = ε * q d) :
+    |p a * q c - q a * p c| = 3 ∧ |p a * q d - q a * p d| = 3 ∧ |p b * q c - q b * p c| = 3 ∧
+      |p b * q d - q b * p d| = 3 ∧ (|p a * q b - q a * p b| = 3 ∧ |p c * q d - q c * p d| = 6 ∨
+        |p a * q b - q a * p b| = 6 ∧ |p c * q d - q c * p d| = 3) ∧ b = a + 2 := by
+  have hεε : ε * ε = 1 := by rcases hε with rfl | rfl <;> decide
+  have e1 : p a * q d - q a * p d = ε * (p a * q c - q a * p c) := by
+    have : ε * (p a * q d - q a * p d) = p a * q c - q a * p c := by
+      linear_combination (-(p a)) * hc.2 + q a * hc.1 + p c * ha.2 - q c * ha.1
+    linear_combination ε * this - (p a * q d - q a * p d) * hεε
+  have e2 : p b * q d - q b * p d = -ε * (p b * q c - q b * p c) := by
+    have : ε * (p b * q d - q b * p d) = -(p b * q c - q b * p c) := by
+      linear_combination (-(p b)) * hc.2 + q b * hc.1 + p c * hb.2 - q c * hb.1
+    linear_combination ε * this - (p b * q d - q b * p d) * hεε
+  obtain ⟨y, hy⟩ : ∃ y, y = p a * q c - q a * p c := ⟨_, rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z, z = p b * q c - q b * p c := ⟨_, rfl⟩
+  obtain ⟨x, hx⟩ : ∃ x, x = p a * q b - q a * p b := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w, w = p c * q d - q c * p d := ⟨_, rfl⟩
+  have hanti : ∀ j k, p k * q j - q k * p j = -(p j * q k - q j * p k) := fun j k => by ring
+  have hy0 : y ≠ 0 := hy ▸ hm a c hac
+  have hz0 : z ≠ 0 := hz ▸ hm b c hbc
+  rw [← hy] at e1
+  rw [← hz] at e2
+  -- the exchanged pair with each kept place, and the two kept places with one of the pair
+  have t1 := three_of_four h hac had hcd
+  have t2 := three_of_four h hbc hbd hcd
+  have t3 := three_of_four h hab hac hbc
+  rw [hanti a d, e1, ← hy, ← hw] at t1
+  rw [hanti b d, e2, ← hz, ← hw] at t2
+  rw [hanti a c, ← hy, ← hz, ← hx] at t3
+  have hy3 : y = 3 ∨ y = -3 := two_alike_arrows (z := ε * w) hy0 (by
+    rcases t1 with t1 | t1
+    · exact Or.inr (by linear_combination t1 + (w ^ 2 - y ^ 2) * hεε)
+    · exact Or.inl (by linear_combination t1 + (w ^ 2 - y ^ 2) * hεε))
+  have hz3 : z = 3 ∨ z = -3 := two_alike_arrows (z := ε * w) hz0 (by
+    rcases t2 with t2 | t2
+    · exact Or.inl (by linear_combination t2 + (w ^ 2 - z ^ 2) * hεε)
+    · exact Or.inr (by linear_combination t2 + (w ^ 2 - z ^ 2) * hεε))
+  have hxw : x * w = -2 * ε * y * z := by
+    have : x * w = (p a * q c - q a * p c) * (p b * q d - q b * p d) -
+        (p a * q d - q a * p d) * (p b * q c - q b * p c) := by rw [hx, hw]; ring
+    rw [this, e1, e2, ← hy, ← hz]
+    ring
+  have hy9 : y ^ 2 = 9 := by rcases hy3 with rfl | rfl <;> rfl
+  have hz9 : z ^ 2 = 9 := by rcases hz3 with rfl | rfl <;> rfl
+  have hx' : x = 3 ∨ x = 6 ∨ x = -3 ∨ x = -6 := by
+    have : (x - 3) * (x - 6) = 0 ∨ (x + 3) * (x + 6) = 0 := by
+      rcases hy3 with rfl | rfl <;> rcases hz3 with rfl | rfl <;> rcases t3 with t3 | t3 <;>
+        first
+          | exact Or.inl (by linear_combination t3)
+          | exact Or.inr (by linear_combination t3)
+    rcases this with h1 | h1 <;> rcases mul_eq_zero.1 h1 with h1 | h1 <;> omega
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [← hy]
+    rcases hy3 with rfl | rfl <;> rfl
+  · rw [e1]
+    rcases hy3 with rfl | rfl <;> rcases hε with rfl | rfl <;> rfl
+  · rw [← hz]
+    rcases hz3 with rfl | rfl <;> rfl
+  · rw [e2]
+    rcases hz3 with rfl | rfl <;> rcases hε with rfl | rfl <;> rfl
+  · rw [← hx, ← hw]
+    have h18 : x * w = 18 ∨ x * w = -18 := by
+      rw [hxw]
+      rcases hy3 with rfl | rfl <;> rcases hz3 with rfl | rfl <;> rcases hε with rfl | rfl <;> decide
+    have h3 : |(3 : ℤ)| = 3 := rfl
+    have h6 : |(6 : ℤ)| = 6 := rfl
+    rcases hx' with rfl | rfl | rfl | rfl
+    · exact Or.inl ⟨rfl, by rcases h18 with h18 | h18 <;> [rw [show w = 6 by omega]; rw [show w = -6 by omega]] <;> rfl⟩
+    · exact Or.inr ⟨rfl, by rcases h18 with h18 | h18 <;> [rw [show w = 3 by omega]; rw [show w = -3 by omega]] <;> rfl⟩
+    · exact Or.inl ⟨rfl, by rcases h18 with h18 | h18 <;> [rw [show w = -6 by omega]; rw [show w = 6 by omega]] <;> rfl⟩
+    · exact Or.inr ⟨rfl, by rcases h18 with h18 | h18 <;> [rw [show w = -3 by omega]; rw [show w = 3 by omega]] <;> rfl⟩
+  · -- the way round: were the kept places neighbours, two sides of the square would turn against each other
+    by_contra hne
+    have hpos : ∀ i j k l, roundTrip p q [i, j, k, l] = 1 → i ≠ j →
+        0 < (p i * q j - q i * p j) * (p j * q k - q j * p k) * (p k * q i - q k * p i) := fun i j k l h0 hij => by
+      rw [← (triple_of_four h0).1]
+      have := hm i j hij
+      positivity
+    have r1 := (triple_of_four h).2
+    have r2 := (triple_of_four r1).2
+    have r3 := (triple_of_four r2).2
+    have p0 := hpos _ _ _ _ h (by decide)
+    have p1 := hpos _ _ _ _ r1 (by decide)
+    have p2 := hpos _ _ _ _ r2 (by decide)
+    have p3 := hpos _ _ _ _ r3 (by decide)
+    have neg : ((p a * q c - q a * p c) * (p c * q d - q c * p d) * (p d * q a - q d * p a)) *
+        ((p b * q c - q b * p c) * (p c * q d - q c * p d) * (p d * q b - q d * p b)) < 0 := by
+      rw [hanti a d, hanti b d, e1, e2, ← hy, ← hz, ← hw]
+      have hw0 : w ≠ 0 := hw ▸ hm c d hcd
+      have : y * w * -(ε * y) * (z * w * -(-ε * z)) = -((y * w * z) ^ 2) * (ε * ε) := by ring
+      rw [this, hεε, mul_one]
+      have : 0 < (y * w * z) ^ 2 := by positivity
+      linarith
+    exact absurd (same_sense (m := fun j k => p j * q k - q j * p k) hanti p0 p1 p2 p3 a b c d hab hac had hbc hbd hcd
+      hne) (not_lt.2 neg.le)
+
+/-- **If four pieces close up exactly, arrows run between some of them, and a mirror carries their places into one
+another, then exactly three arrows run between any two neighbours on the way round. The mirror keeps the charge of one
+place, turns that of the opposite place round, and exchanges the other two.** The exchange is meant up to the sign. The
+places are the pieces `0`, `1`, `2` and `3` in the order of the way round, so `a` and `a + 2` lie opposite each other.
+Between opposite places there are three arrows for one of the two pairs and six for the other. In the setting of
+`LightAndHeavyQuarks` the strong stack and its image have opposite charges, so they lie on the place `a`, whose charge
+is turned round. A brane on the place `a + 2` has the same charge as its image, as the branes of a weak stack have. -/
+theorem mirror_on_four_places {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : Fin 4 → ℤ}
+    (h : roundTrip p q [0, 1, 2, 3] = 1) (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hcar : CarriesPlaces R p q) :
+    (∀ j, |p j * q (j + 1) - q j * p (j + 1)| = 3) ∧
+      ∃ a, (R 0 0 * p a + R 0 1 * q a = -p a ∧ R 1 0 * p a + R 1 1 * q a = -q a) ∧
+        (R 0 0 * p (a + 2) + R 0 1 * q (a + 2) = p (a + 2) ∧ R 1 0 * p (a + 2) + R 1 1 * q (a + 2) = q (a + 2)) ∧
+        (R 0 0 * p (a + 1) + R 0 1 * q (a + 1) = p (a + 3) ∧ R 1 0 * p (a + 1) + R 1 1 * q (a + 1) = q (a + 3) ∨
+          R 0 0 * p (a + 1) + R 0 1 * q (a + 1) = -p (a + 3) ∧
+            R 1 0 * p (a + 1) + R 1 1 * q (a + 1) = -q (a + 3)) ∧
+        (|p a * q (a + 2) - q a * p (a + 2)| = 3 ∧ |p (a + 1) * q (a + 3) - q (a + 1) * p (a + 3)| = 6 ∨
+          |p a * q (a + 2) - q a * p (a + 2)| = 6 ∧ |p (a + 1) * q (a + 3) - q (a + 1) * p (a + 3)| = 3) := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  change ∀ j, ∃ k, r * p j + s * q j = p k ∧ t * p j + -r * q j = q k ∨
+    r * p j + s * q j = -p k ∧ t * p j + -r * q j = -q k at hcar
+  have hm : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0 := fun j k hjk h0 =>
+    (four_pieces_all_joined h hne hjk).2 (h0 ▸ dvd_zero 9)
+  have same : ∀ j k, p j * q k - q j * p k = 0 → j = k := fun j k h0 => by
+    by_contra hh
+    exact hm j k hh h0
+  choose f hf using hcar
+  have hff : ∀ j, f (f j) = j := fun j => by
+    refine same _ _ ?_
+    rcases hf j with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rcases hf (f j) with ⟨y1, y2⟩ | ⟨y1, y2⟩
+    · rw [← y1, ← y2, ← x1, ← x2]; ring
+    · rw [← neg_eq_iff_eq_neg.2 y1, ← neg_eq_iff_eq_neg.2 y2, ← x1, ← x2]; ring
+    · rw [← y1, ← y2, ← neg_eq_iff_eq_neg.2 x1, ← neg_eq_iff_eq_neg.2 x2]; ring
+    · rw [← neg_eq_iff_eq_neg.2 y1, ← neg_eq_iff_eq_neg.2 y2, ← neg_eq_iff_eq_neg.2 x1, ← neg_eq_iff_eq_neg.2 x2]; ring
+  -- some place is kept, because just one of the four charges is three times a simple one
+  obtain ⟨i, hi⟩ : ∃ i, f i = i := by
+    by_contra hno
+    push Not at hno
+    obtain ⟨i, hi, hco⟩ := closing_needs_threefold_charge h hne
+    have h3 := hco (f i) (hno i)
+    have d1 : (3 : ℤ) ∣ p i := by rw [← Nat.cast_ofNat, ← hi]; exact Int.gcd_dvd_left ..
+    have d2 : (3 : ℤ) ∣ q i := by rw [← Nat.cast_ofNat, ← hi]; exact Int.gcd_dvd_right ..
+    have d3 : (3 : ℤ) ∣ r * p i + s * q i := dvd_add (dvd_mul_of_dvd_right d1 _) (dvd_mul_of_dvd_right d2 _)
+    have d4 : (3 : ℤ) ∣ t * p i + -r * q i := dvd_add (dvd_mul_of_dvd_right d1 _) (dvd_mul_of_dvd_right d2 _)
+    have d5 : (3 : ℤ) ∣ p (f i) ∧ (3 : ℤ) ∣ q (f i) := by
+      rcases hf i with ⟨x1, x2⟩ | ⟨x1, x2⟩
+      · exact ⟨x1 ▸ d3, x2 ▸ d4⟩
+      · exact ⟨(dvd_neg.1 (x1 ▸ d3)), (dvd_neg.1 (x2 ▸ d4))⟩
+    exact absurd (h3.isUnit_of_dvd' d5.1 d5.2) (by decide)
+  -- two kept places differ in what happens to their charges
+  have plus : ∀ j k, j ≠ k → r * p j + s * q j = p j ∧ t * p j + -r * q j = q j →
+      ¬(r * p k + s * q k = p k ∧ t * p k + -r * q k = q k) := fun j k hjk ⟨x1, x2⟩ ⟨y1, y2⟩ => by
+    refine hm j k hjk ?_
+    have : 2 * (p j * q k - q j * p k) = 0 := by
+      linear_combination -(p j) * y2 + q j * y1 - (t * p k + -r * q k) * x1 + (r * p k + s * q k) * x2 -
+        (p j * q k - q j * p k) * hr
+    omega
+  have minus : ∀ j k, j ≠ k → r * p j + s * q j = -p j ∧ t * p j + -r * q j = -q j →
+      ¬(r * p k + s * q k = -p k ∧ t * p k + -r * q k = -q k) := fun j k hjk ⟨x1, x2⟩ ⟨y1, y2⟩ => by
+    refine hm j k hjk ?_
+    have : 2 * (p j * q k - q j * p k) = 0 := by
+      linear_combination p j * y2 - q j * y1 - (t * p k + -r * q k) * x1 + (r * p k + s * q k) * x2 -
+        (p j * q k - q j * p k) * hr
+    omega
+  have sign : ∀ j, f j = j → r * p j + s * q j = p j ∧ t * p j + -r * q j = q j ∨
+      r * p j + s * q j = -p j ∧ t * p j + -r * q j = -q j := fun j hj => by
+    have := hf j
+    rwa [hj] at this
+  obtain ⟨b, c, d, hib, hic, hid, hbc, hbd, hcd, hb, hc⟩ := kept_of_four f hff i hi
+  have hcd' : f c = d := by
+    refine hc.elim (fun hh => hh.1) fun hh => ?_
+    exfalso
+    rcases sign i hi with x1 | x1 <;> rcases sign b hb with y1 | y1 <;> rcases sign c hh with z1 | z1
+    · exact plus i b hib x1 y1
+    · exact plus i b hib x1 y1
+    · exact plus i c hic x1 z1
+    · exact minus b c hbc y1 z1
+    · exact plus b c hbc y1 z1
+    · exact minus i c hic x1 z1
+    · exact minus i b hib x1 y1
+    · exact minus i b hib x1 y1
+  obtain ⟨ε, hε, hcε⟩ : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ r * p c + s * q c = ε * p d ∧ t * p c + -r * q c = ε * q d := by
+    have := hf c
+    rw [hcd'] at this
+    rcases this with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · exact ⟨1, Or.inl rfl, by rw [x1, one_mul], by rw [x2, one_mul]⟩
+    · exact ⟨-1, Or.inr rfl, by rw [x1]; ring, by rw [x2]; ring⟩
+  obtain ⟨a, b, hab, hac, had, hbc, hbd, ha, hb⟩ : ∃ a b, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧
+      (r * p a + s * q a = -p a ∧ t * p a + -r * q a = -q a) ∧ r * p b + s * q b = p b ∧ t * p b + -r * q b = q b := by
+    rcases sign i hi with x1 | x1 <;> rcases sign b hb with y1 | y1
+    · exact absurd y1 (plus i b hib x1)
+    · exact ⟨b, i, hib.symm, hbc, hbd, hic, hid, y1, x1⟩
+    · exact ⟨i, b, hib, hic, hid, hbc, hbd, x1, y1⟩
+    · exact absurd y1 (minus i b hib x1)
+  obtain ⟨k1, k2, k3, k4, k5, rfl⟩ := kept_places h hab hac had hbc hbd hcd hm hε ha hb hcε
+  have places : ∀ a c d : Fin 4, a ≠ c → a ≠ d → a + 2 ≠ c → a + 2 ≠ d → c ≠ d →
+      c = a + 1 ∧ d = a + 3 ∨ c = a + 3 ∧ d = a + 1 := by decide
+  have turn : ∀ a j : Fin 4, j = a ∨ j = a + 1 ∨ j = a + 2 ∨ j = a + 3 := by decide
+  have sums : ∀ a : Fin 4, a + 1 + 1 = a + 2 ∧ a + 2 + 1 = a + 3 ∧ a + 3 + 1 = a := by decide
+  have flip : ∀ j k, |p j * q k - q j * p k| = |p k * q j - q k * p j| := fun j k => by
+    rw [← abs_neg]
+    congr 1
+    ring
+  have h13 : f (a + 1) = a + 3 := by
+    rcases places a c d hac had hbc hbd hcd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hcd'
+    · rw [← hcd', hff]
+  have hn1 : |p a * q (a + 1) - q a * p (a + 1)| = 3 ∧ |p (a + 1) * q (a + 2) - q (a + 1) * p (a + 2)| = 3 ∧
+      |p (a + 2) * q (a + 3) - q (a + 2) * p (a + 3)| = 3 ∧ |p (a + 3) * q a - q (a + 3) * p a| = 3 := by
+    rw [flip (a + 1), flip (a + 3)]
+    rcases places a c d hac had hbc hbd hcd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact ⟨k1, k3, k4, k2⟩
+    · exact ⟨k2, k4, k3, k1⟩
+  refine ⟨fun j => ?_, a, ha, hb, ?_, ?_⟩
+  · rcases turn a j with rfl | rfl | rfl | rfl
+    · exact hn1.1
+    · rw [(sums a).1]; exact hn1.2.1
+    · rw [(sums a).2.1]; exact hn1.2.2.1
+    · rw [(sums a).2.2]; exact hn1.2.2.2
+  · have := hf (a + 1)
+    rwa [h13] at this
+  · rcases places a c d hac had hbc hbd hcd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact k5
+    · rw [flip (a + 1)]
+      exact k5
+
+/-- Going round pieces without arrows to `(x, y)` leaves `(x, y)` as it is. -/
+private theorem round_keeps {κ : Type*} {p q : κ → ℤ} {x y : ℤ} : ∀ l : List κ, (∀ j ∈ l, x * q j - y * p j = 0) →
+    roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y = x ∧ roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y = y
+  | [], _ => by simp [roundTrip]
+  | i :: l, h => by
+    obtain ⟨h1, h2⟩ := round_keeps l fun j hj => h j (List.mem_cons_of_mem _ hj)
+    have h3 := h i List.mem_cons_self
+    simp only [roundTrip, Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val',
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    constructor
+    · linear_combination (1 - 1 * p i * q i) * h1 + 1 * p i ^ 2 * h2 - p i * h3
+    · linear_combination -(1 * q i ^ 2) * h1 + (1 + 1 * p i * q i) * h2 - q i * h3
+
+/-- A round trip can start at any of its pieces. -/
+private theorem round_from {κ : Type*} {p q : κ → ℤ} {l₁ l₂ : List κ} {i : κ} (h : roundTrip p q (l₁ ++ i :: l₂) = 1) :
+    planeShear 1 (p i) (q i) * roundTrip p q (l₂ ++ l₁) = 1 := by
+  rw [roundTrip_append] at h
+  have h1 := mul_eq_one_comm.1 h
+  rw [roundTrip, Matrix.mul_assoc] at h1
+  rwa [roundTrip_append]
+
+/-- Pieces do not close up if all of them, except one or two with equal or opposite charges, have no arrows to a given
+charge `(x, y)`. -/
+private theorem not_along_a_line {κ : Type*} {p q : κ → ℤ} {l : List κ} (hl : l.Nodup) (h : roundTrip p q l = 1)
+    {x y : ℤ} {i k : κ} (hi : i ∈ l) (hk : k ∈ l) (hsame : planeShear 1 (p i) (q i) = planeShear 1 (p k) (q k))
+    (hN : x * q i - y * p i ≠ 0) (hrest : ∀ j ∈ l, j = i ∨ j = k ∨ x * q j - y * p j = 0) : False := by
+  obtain ⟨l₁, l₂, rfl⟩ := List.append_of_mem hi
+  have h1 := round_from h
+  have hnot : ∀ j ∈ l₂ ++ l₁, j ≠ i := by
+    rintro j hj rfl
+    rw [List.nodup_append, List.nodup_cons] at hl
+    rcases List.mem_append.1 hj with hj | hj
+    · exact hl.2.1.1 hj
+    · exact hl.2.2 j hj j List.mem_cons_self rfl
+  have hmem : ∀ j ∈ l₂ ++ l₁, j ∈ l₁ ++ i :: l₂ := fun j hj => by
+    rcases List.mem_append.1 hj with hj | hj
+    · exact List.mem_append_right _ (List.mem_cons_of_mem _ hj)
+    · exact List.mem_append_left _ hj
+  have hnd : (l₂ ++ l₁).Nodup := by
+    have := List.nodup_append_comm.1 hl
+    rw [List.cons_append, List.nodup_cons] at this
+    exact this.2
+  by_cases hik : k = i
+  · subst hik
+    obtain ⟨h2, h3⟩ := round_keeps (p := p) (q := q) (x := x) (y := y) (l₂ ++ l₁) fun j hj =>
+      ((hrest j (hmem j hj)).resolve_left (hnot j hj)).resolve_left (hnot j hj)
+    generalize roundTrip p q (l₂ ++ l₁) = A at h1 h2 h3
+    have e00 := congrFun (congrFun h1 0) 0
+    have e01 := congrFun (congrFun h1 0) 1
+    have e10 := congrFun (congrFun h1 1) 0
+    have e11 := congrFun (congrFun h1 1) 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.one_apply_eq, ne_eq, zero_ne_one, not_false_eq_true,
+      Matrix.one_apply_ne, one_ne_zero] at e00 e01 e10 e11
+    have k1 : p k * (x * q k - y * p k) = 0 := by
+      linear_combination (-x) * e00 - y * e01 + (1 - 1 * p k * q k) * h2 + 1 * p k ^ 2 * h3
+    have k2 : q k * (x * q k - y * p k) = 0 := by
+      linear_combination (-x) * e10 - y * e11 - 1 * q k ^ 2 * h2 + (1 + 1 * p k * q k) * h3
+    exact hN (mul_self_eq_zero.1 (by linear_combination x * k2 - y * k1))
+  · have hk' : k ∈ l₂ ++ l₁ := by
+      rcases List.mem_append.1 hk with hk | hk
+      · exact List.mem_append_right _ hk
+      · exact List.mem_append_left _ ((List.mem_cons.1 hk).resolve_left hik)
+    obtain ⟨m₁, m₂, hm⟩ := List.append_of_mem hk'
+    rw [hm] at h1 hnot hmem hnd
+    have hnk : ∀ j ∈ m₁ ++ m₂, j ≠ k := by
+      rintro j hj rfl
+      rw [List.nodup_append, List.nodup_cons] at hnd
+      rcases List.mem_append.1 hj with hj | hj
+      · exact hnd.2.2 j hj j List.mem_cons_self rfl
+      · exact hnd.2.1.1 hj
+    have hz : ∀ j ∈ m₁ ++ m₂, x * q j - y * p j = 0 := fun j hj => by
+      have hj' : j ∈ m₁ ++ k :: m₂ := by
+        rcases List.mem_append.1 hj with hj | hj
+        · exact List.mem_append_left _ hj
+        · exact List.mem_append_right _ (List.mem_cons_of_mem _ hj)
+      exact ((hrest j (hmem j hj')).resolve_left (hnot j hj')).resolve_left (hnk j hj)
+    obtain ⟨b1, b2⟩ := round_keeps (p := p) (q := q) m₁ fun j hj => hz j (List.mem_append_left _ hj)
+    obtain ⟨c1, c2⟩ := round_keeps (p := p) (q := q) m₂ fun j hj => hz j (List.mem_append_right _ hj)
+    have hdet := det_roundTrip p q m₁
+    rw [roundTrip_append, roundTrip, ← hsame] at h1
+    generalize roundTrip p q m₁ = A at h1 b1 b2 hdet
+    generalize roundTrip p q m₂ = C at h1 c1 c2
+    rw [Matrix.det_fin_two] at hdet
+    have e00 := congrFun (congrFun h1 0) 0
+    have e01 := congrFun (congrFun h1 0) 1
+    have e10 := congrFun (congrFun h1 1) 0
+    have e11 := congrFun (congrFun h1 1) 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.one_apply_eq, ne_eq, zero_ne_one, not_false_eq_true,
+      Matrix.one_apply_ne, one_ne_zero] at e00 e01 e10 e11
+    -- the vector `(x, y)` after three of the four steps, and what the last step makes of it
+    have s0 : (1 - p i * q i) * (x - (x * q i - y * p i) * (A 0 0 * p i + A 0 1 * q i)) +
+        p i ^ 2 * (y - (x * q i - y * p i) * (A 1 0 * p i + A 1 1 * q i)) = x := by
+      linear_combination x * e00 + y * e01 -
+        ((1 - p i * q i) * (A 0 0 * (1 - p i * q i) - A 0 1 * q i ^ 2) +
+          p i ^ 2 * (A 1 0 * (1 - p i * q i) - A 1 1 * q i ^ 2)) * c1 -
+        ((1 - p i * q i) * (A 0 0 * p i ^ 2 + A 0 1 * (1 + p i * q i)) +
+          p i ^ 2 * (A 1 0 * p i ^ 2 + A 1 1 * (1 + p i * q i))) * c2 - (1 - p i * q i) * b1 - p i ^ 2 * b2
+    have s1 : -q i ^ 2 * (x - (x * q i - y * p i) * (A 0 0 * p i + A 0 1 * q i)) +
+        (1 + p i * q i) * (y - (x * q i - y * p i) * (A 1 0 * p i + A 1 1 * q i)) = y := by
+      linear_combination x * e10 + y * e11 -
+        (-q i ^ 2 * (A 0 0 * (1 - p i * q i) - A 0 1 * q i ^ 2) +
+          (1 + p i * q i) * (A 1 0 * (1 - p i * q i) - A 1 1 * q i ^ 2)) * c1 -
+        (-q i ^ 2 * (A 0 0 * p i ^ 2 + A 0 1 * (1 + p i * q i)) +
+          (1 + p i * q i) * (A 1 0 * p i ^ 2 + A 1 1 * (1 + p i * q i))) * c2 + q i ^ 2 * b1 - (1 + p i * q i) * b2
+    obtain ⟨v, hv⟩ : ∃ v, v = A 0 0 * p i + A 0 1 * q i := ⟨_, rfl⟩
+    obtain ⟨w, hw⟩ : ∃ w, w = A 1 0 * p i + A 1 1 * q i := ⟨_, rfl⟩
+    rw [← hv, ← hw] at s0 s1
+    have t0 : v + (1 + (p i * w - q i * v)) * p i = 0 := by
+      refine (mul_eq_zero.1 ?_).resolve_left hN
+      linear_combination -s0
+    have t1 : w + (1 + (p i * w - q i * v)) * q i = 0 := by
+      refine (mul_eq_zero.1 ?_).resolve_left hN
+      linear_combination -s1
+    have t2 : p i * w - q i * v = 0 := by linear_combination p i * t1 - q i * t0
+    rw [t2] at t0 t1
+    have t3 : x * w - y * v = x * q i - y * p i := by
+      rw [hv, hw]
+      linear_combination (x * q i - y * p i) * hdet - (A 1 0 * p i + A 1 1 * q i) * b1 +
+        (A 0 0 * p i + A 0 1 * q i) * b2
+    exact hN (by linarith [show x * w - y * v = -(x * q i - y * p i) by linear_combination x * t1 - y * t0])
+
+/-- How two pieces, each followed by some rounds along `(x, y)`, turn `(x, y)`. -/
+private theorem two_steps (x y m m' p₁ q₁ p₂ q₂ : ℤ) :
+    x * ((planeShear 1 p₁ q₁ * planeShear m x y * (planeShear 1 p₂ q₂ * planeShear m' x y)) 1 0 * x +
+        (planeShear 1 p₁ q₁ * planeShear m x y * (planeShear 1 p₂ q₂ * planeShear m' x y)) 1 1 * y) -
+      y * ((planeShear 1 p₁ q₁ * planeShear m x y * (planeShear 1 p₂ q₂ * planeShear m' x y)) 0 0 * x +
+        (planeShear 1 p₁ q₁ * planeShear m x y * (planeShear 1 p₂ q₂ * planeShear m' x y)) 0 1 * y) =
+      -((x * q₁ - y * p₁) ^ 2 + (x * q₂ - y * p₂) ^ 2 +
+        (x * q₁ - y * p₁) * (x * q₂ - y * p₂) * (p₁ * q₂ - q₁ * p₂) -
+        m * (x * q₁ - y * p₁) ^ 2 * (x * q₂ - y * p₂) ^ 2) := by
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  ring
+
+private theorem det_shear (m x y : ℤ) : (planeShear m x y).det = 1 := by
+  rw [planeShear, Matrix.det_fin_two_of]
+  ring
+
+/-- Half of the condition for four pieces with equally many arrows to `(x, y)`. -/
+private theorem alike_half {x y N m₁ m₂ m₃ m₄ p₁ q₁ p₂ q₂ p₃ q₃ p₄ q₄ : ℤ} (hN : N ≠ 0) (h₁ : x * q₁ - y * p₁ = N)
+    (h₂ : x * q₂ - y * p₂ = N) (h₃ : x * q₃ - y * p₃ = N) (h₄ : x * q₄ - y * p₄ = N)
+    (h : planeShear 1 p₁ q₁ * planeShear m₁ x y * (planeShear 1 p₂ q₂ * planeShear m₂ x y) *
+      (planeShear 1 p₃ q₃ * planeShear m₃ x y * (planeShear 1 p₄ q₄ * planeShear m₄ x y)) = 1) :
+    4 + (p₁ * q₂ - q₁ * p₂) + (p₃ * q₄ - q₃ * p₄) = (m₁ + m₃) * N ^ 2 := by
+  have e1 := two_steps x y m₁ m₂ p₁ q₁ p₂ q₂
+  have e2 := two_steps x y m₃ m₄ p₃ q₃ p₄ q₄
+  have hdet : (planeShear 1 p₁ q₁ * planeShear m₁ x y * (planeShear 1 p₂ q₂ * planeShear m₂ x y)).det = 1 := by
+    simp only [Matrix.det_mul, det_shear, mul_one]
+  generalize planeShear 1 p₁ q₁ * planeShear m₁ x y * (planeShear 1 p₂ q₂ * planeShear m₂ x y) = F at h e1 hdet
+  generalize planeShear 1 p₃ q₃ * planeShear m₃ x y * (planeShear 1 p₄ q₄ * planeShear m₄ x y) = G at h e2
+  have hG : G = F.adjugate := by
+    calc G = F.adjugate * F * G := by rw [Matrix.adjugate_mul, hdet, one_smul, Matrix.one_mul]
+      _ = F.adjugate := by rw [Matrix.mul_assoc, h, Matrix.mul_one]
+  rw [hG, Matrix.adjugate_fin_two] at e2
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    at e2
+  rw [h₁, h₂] at e1
+  rw [h₃, h₄] at e2
+  have h0 : N ^ 2 ≠ 0 := pow_ne_zero 2 hN
+  refine mul_left_cancel₀ h0 ?_
+  linear_combination e1 + e2
+
+/-- Four pieces with the same number `N` of arrows to `(x, y)` and rounds along `(x, y)` in between, `m` in all, close
+up only if `m * N ^ 2 = 8`. -/
+private theorem alike_four {x y N m₁ m₂ m₃ m₄ p₁ q₁ p₂ q₂ p₃ q₃ p₄ q₄ : ℤ} (hN : N ≠ 0) (h₁ : x * q₁ - y * p₁ = N)
+    (h₂ : x * q₂ - y * p₂ = N) (h₃ : x * q₃ - y * p₃ = N) (h₄ : x * q₄ - y * p₄ = N)
+    (h : planeShear 1 p₁ q₁ * planeShear m₁ x y * (planeShear 1 p₂ q₂ * planeShear m₂ x y) *
+      (planeShear 1 p₃ q₃ * planeShear m₃ x y * (planeShear 1 p₄ q₄ * planeShear m₄ x y)) = 1) :
+    (m₁ + m₂ + m₃ + m₄) * N ^ 2 = 8 := by
+  have e1 := alike_half hN h₁ h₂ h₃ h₄ h
+  have h' : planeShear 1 p₂ q₂ * planeShear m₂ x y * (planeShear 1 p₃ q₃ * planeShear m₃ x y) *
+      (planeShear 1 p₄ q₄ * planeShear m₄ x y * (planeShear 1 p₁ q₁ * planeShear m₁ x y)) = 1 := by
+    have := mul_eq_one_comm.1 (show planeShear 1 p₁ q₁ * planeShear m₁ x y * (planeShear 1 p₂ q₂ * planeShear m₂ x y *
+      (planeShear 1 p₃ q₃ * planeShear m₃ x y * (planeShear 1 p₄ q₄ * planeShear m₄ x y))) = 1 by
+        simpa only [Matrix.mul_assoc] using h)
+    simpa only [Matrix.mul_assoc] using this
+  have e2 := alike_half hN h₂ h₃ h₄ h₁ h'
+  have e3 : (p₁ * q₂ - q₁ * p₂) + (p₂ * q₃ - q₂ * p₃) + (p₃ * q₄ - q₃ * p₄) + (p₄ * q₁ - q₄ * p₁) = 0 := by
+    have hxy : x ≠ 0 ∨ y ≠ 0 := by
+      by_contra hh
+      push Not at hh
+      rw [hh.1, hh.2] at h₁
+      exact hN (by linarith)
+    rcases hxy with hx | hy
+    · refine (mul_eq_zero.1 ?_).resolve_left hx
+      linear_combination (p₁ - p₃) * (h₂ - h₄) - (p₂ - p₄) * (h₁ - h₃)
+    · refine (mul_eq_zero.1 ?_).resolve_left hy
+      linear_combination (q₁ - q₃) * (h₂ - h₄) - (q₂ - q₄) * (h₁ - h₃)
+  linear_combination -e1 - e2 + e3
+
+/-- The same for two rounds along `(x, y)` and four pieces between them in any arrangement. -/
+private theorem alike_word {κ : Type*} {p q : κ → ℤ} {x y N : ℤ} (hN : N ≠ 0) {m₁ m₂ : List κ}
+    (hlen : m₁.length + m₂.length = 4)
+    (hz : ∀ j ∈ m₁ ++ m₂, ∃ v w, planeShear 1 (p j) (q j) = planeShear 1 v w ∧ x * w - y * v = N)
+    (h : planeShear 1 x y * (roundTrip p q m₁ * (planeShear 1 x y * roundTrip p q m₂)) = 1) : N = 2 ∨ N = -2 := by
+  have z0 : planeShear 0 x y = 1 := by
+    unfold planeShear
+    rw [Matrix.one_fin_two]
+    congr 1
+    ring_nf
+  have z2 : planeShear 2 x y = planeShear 1 x y * planeShear 1 x y := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two]
+    congr 1
+    ring_nf
+  have fin : ∀ k : ℤ, k = 2 → k * N ^ 2 = 8 → N = 2 ∨ N = -2 := by
+    rintro k rfl hk
+    have : (N - 2) * (N + 2) = 0 := by linarith [hk, show (N - 2) * (N + 2) = N ^ 2 - 4 by ring]
+    rcases mul_eq_zero.1 this with h1 | h1
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  have h' := mul_eq_one_comm.1 h
+  rcases m₁ with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, m₁⟩⟩⟩⟩⟩ <;>
+    rcases m₂ with _ | ⟨a', _ | ⟨b', _ | ⟨c', _ | ⟨d', _ | ⟨e', m₂⟩⟩⟩⟩⟩ <;>
+    first
+      | (exfalso; simp only [List.length_cons, List.length_nil] at hlen; omega)
+      | skip
+  · obtain ⟨v₁, w₁, t₁, n₁⟩ := hz a' (by simp)
+    obtain ⟨v₂, w₂, t₂, n₂⟩ := hz b' (by simp)
+    obtain ⟨v₃, w₃, t₃, n₃⟩ := hz c' (by simp)
+    obtain ⟨v₄, w₄, t₄, n₄⟩ := hz d' (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.one_mul, Matrix.mul_assoc] at h'
+    have h2 := mul_eq_one_comm.1 h'
+    exact fin _ (by norm_num) (alike_four (m₁ := 0) (m₂ := 0) (m₃ := 0) (m₄ := 2) hN n₁ n₂ n₃ n₄ (by
+      rw [z0, z2]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h2))
+  · obtain ⟨v₁, w₁, t₁, n₁⟩ := hz a (by simp)
+    obtain ⟨v₂, w₂, t₂, n₂⟩ := hz a' (by simp)
+    obtain ⟨v₃, w₃, t₃, n₃⟩ := hz b' (by simp)
+    obtain ⟨v₄, w₄, t₄, n₄⟩ := hz c' (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    exact fin _ (by norm_num) (alike_four (m₁ := 1) (m₂ := 0) (m₃ := 0) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h'))
+  · obtain ⟨v₁, w₁, t₁, n₁⟩ := hz a (by simp)
+    obtain ⟨v₂, w₂, t₂, n₂⟩ := hz b (by simp)
+    obtain ⟨v₃, w₃, t₃, n₃⟩ := hz a' (by simp)
+    obtain ⟨v₄, w₄, t₄, n₄⟩ := hz b' (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    exact fin _ (by norm_num) (alike_four (m₁ := 0) (m₂ := 1) (m₃ := 0) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h'))
+  · obtain ⟨v₁, w₁, t₁, n₁⟩ := hz a (by simp)
+    obtain ⟨v₂, w₂, t₂, n₂⟩ := hz b (by simp)
+    obtain ⟨v₃, w₃, t₃, n₃⟩ := hz c (by simp)
+    obtain ⟨v₄, w₄, t₄, n₄⟩ := hz a' (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    exact fin _ (by norm_num) (alike_four (m₁ := 0) (m₂ := 0) (m₃ := 1) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h'))
+  · obtain ⟨v₁, w₁, t₁, n₁⟩ := hz a (by simp)
+    obtain ⟨v₂, w₂, t₂, n₂⟩ := hz b (by simp)
+    obtain ⟨v₃, w₃, t₃, n₃⟩ := hz c (by simp)
+    obtain ⟨v₄, w₄, t₄, n₄⟩ := hz d (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    exact fin _ (by norm_num) (alike_four (m₁ := 0) (m₂ := 0) (m₃ := 0) (m₄ := 2) hN n₁ n₂ n₃ n₄ (by
+      rw [z0, z2]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h'))
+
+/-- How three pieces in a row turn `(x, y)`. -/
+private theorem three_steps (x y p₁ q₁ p₂ q₂ p₃ q₃ : ℤ) :
+    x * ((planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃)) 1 0 * x +
+        (planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃)) 1 1 * y) -
+      y * ((planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃)) 0 0 * x +
+        (planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃)) 0 1 * y) =
+      -((x * q₁ - y * p₁) ^ 2 + (x * q₂ - y * p₂) ^ 2 + (x * q₃ - y * p₃) ^ 2 +
+        (x * q₁ - y * p₁) * (x * q₂ - y * p₂) * (p₁ * q₂ - q₁ * p₂) +
+        (x * q₂ - y * p₂) * (x * q₃ - y * p₃) * (p₂ * q₃ - q₂ * p₃) +
+        (x * q₁ - y * p₁) * (x * q₃ - y * p₃) * (p₁ * q₃ - q₁ * p₃) +
+        (x * q₁ - y * p₁) * (x * q₃ - y * p₃) * (p₁ * q₂ - q₁ * p₂) * (p₂ * q₃ - q₂ * p₃)) := by
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  ring
+
+/-- How one piece between two rounds along `(x, y)` turns `(x, y)`. -/
+private theorem one_between (x y p q : ℤ) :
+    x * ((planeShear 1 x y * (planeShear 1 p q * planeShear 1 x y)) 1 0 * x +
+        (planeShear 1 x y * (planeShear 1 p q * planeShear 1 x y)) 1 1 * y) -
+      y * ((planeShear 1 x y * (planeShear 1 p q * planeShear 1 x y)) 0 0 * x +
+        (planeShear 1 x y * (planeShear 1 p q * planeShear 1 x y)) 0 1 * y) = -(x * q - y * p) ^ 2 := by
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  ring
+
+/-- Three charges with equally many arrows from `(x, y)` lie on a line: the arrows between them add up. -/
+private theorem on_one_line {x y N p₁ q₁ p₂ q₂ p₃ q₃ : ℤ} (hxy : x ≠ 0 ∨ y ≠ 0) (h₁ : x * q₁ - y * p₁ = N)
+    (h₂ : x * q₂ - y * p₂ = N) (h₃ : x * q₃ - y * p₃ = N) :
+    (p₁ * q₂ - q₁ * p₂) + (p₂ * q₃ - q₂ * p₃) - (p₁ * q₃ - q₁ * p₃) = 0 := by
+  rcases hxy with hx | hy
+  · refine (mul_eq_zero.1 ?_).resolve_left hx
+    linear_combination (p₂ - p₁) * (h₃ - h₁) - (p₃ - p₁) * (h₂ - h₁)
+  · refine (mul_eq_zero.1 ?_).resolve_left hy
+    linear_combination (q₂ - q₁) * (h₃ - h₁) - (q₃ - q₁) * (h₂ - h₁)
+
+/-- Three alike pieces in a row and one between two rounds along `(x, y)`: two neighbours in the row have two arrows. -/
+private theorem three_in_a_row {x y N p₁ q₁ p₂ q₂ p₃ q₃ p₄ q₄ : ℤ} (hN : N ≠ 0) (h₁ : x * q₁ - y * p₁ = N)
+    (h₂ : x * q₂ - y * p₂ = N) (h₃ : x * q₃ - y * p₃ = N) (h₄ : x * q₄ - y * p₄ = N)
+    (h : planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃) *
+      (planeShear 1 x y * (planeShear 1 p₄ q₄ * planeShear 1 x y)) = 1) :
+    (2 + (p₁ * q₂ - q₁ * p₂)) * (2 + (p₂ * q₃ - q₂ * p₃)) = 0 := by
+  have e1 := three_steps x y p₁ q₁ p₂ q₂ p₃ q₃
+  have e2 := one_between x y p₄ q₄
+  have hdet : (planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃)).det = 1 := by
+    simp only [Matrix.det_mul, det_shear, mul_one]
+  generalize planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear 1 p₃ q₃) = F at h e1 hdet
+  generalize planeShear 1 x y * (planeShear 1 p₄ q₄ * planeShear 1 x y) = G at h e2
+  have hG : G = F.adjugate := by
+    calc G = F.adjugate * F * G := by rw [Matrix.adjugate_mul, hdet, one_smul, Matrix.one_mul]
+      _ = F.adjugate := by rw [Matrix.mul_assoc, h, Matrix.mul_one]
+  rw [hG, Matrix.adjugate_fin_two] at e2
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    at e2
+  rw [h₁, h₂, h₃] at e1
+  rw [h₄] at e2
+  have e3 := on_one_line (by
+    by_contra hh
+    push Not at hh
+    rw [hh.1, hh.2] at h₁
+    exact hN (by linarith)) h₁ h₂ h₃
+  refine (mul_eq_zero.1 (?_ : N ^ 2 * ((2 + (p₁ * q₂ - q₁ * p₂)) * (2 + (p₂ * q₃ - q₂ * p₃))) = 0)).resolve_left
+    (pow_ne_zero 2 hN)
+  linear_combination e1 + e2 + N ^ 2 * e3
+
+/-- Two of four numbers are zero and the others opposite; if they pass one of these tests, the opposite ones are `2` and
+`-2`. -/
+private theorem four_values {g₁ g₂ g₃ g₄ z : ℤ} (v₁ : g₁ = 0 ∨ g₁ = z ∨ g₁ = -z) (v₂ : g₂ = 0 ∨ g₂ = z ∨ g₂ = -z)
+    (v₃ : g₃ = 0 ∨ g₃ = z ∨ g₃ = -z) (v₄ : g₄ = 0 ∨ g₄ = z ∨ g₄ = -z) (hsum : g₁ + g₂ + g₃ + g₄ = 0)
+    (hzero : g₁ = 0 ∨ g₂ = 0 ∨ g₃ = 0 ∨ g₄ = 0)
+    (h : 4 + (g₁ - g₂) + (g₃ - g₄) = 0 ∨ (g₁ - g₂) + (g₃ - g₄) = 0 ∧
+      (g₁ - g₂ = -2 ∨ g₂ - g₃ = -2 ∨ g₃ - g₄ = -2)) : z = 2 ∨ z = -2 := by
+  rcases v₁ with rfl | rfl | rfl <;> rcases v₂ with v₂ | v₂ | v₂ <;> rcases v₃ with v₃ | v₃ | v₃ <;> omega
+
+/-- A way round that meets two places `a` and `a'`, cut open at both. -/
+private theorem cut_at_two {κ : Type*} {p q : κ → ℤ} {l : List κ} (h : roundTrip p q l = 1) {a a' : κ} (ha : a ∈ l)
+    (ha' : a' ∈ l) (haa : a ≠ a') : ∃ m₁ m₂ : List κ, l.Perm (a :: a' :: (m₁ ++ m₂)) ∧
+      planeShear 1 (p a) (q a) * (roundTrip p q m₁ * (planeShear 1 (p a') (q a') * roundTrip p q m₂)) = 1 := by
+  obtain ⟨l₁, l₂, rfl⟩ := List.append_of_mem ha
+  have h1 := round_from h
+  have hperm : (l₁ ++ a :: l₂).Perm (a :: (l₂ ++ l₁)) :=
+    List.perm_middle.trans (List.Perm.cons _ List.perm_append_comm)
+  obtain ⟨m₁, m₂, hm⟩ := List.append_of_mem ((List.mem_cons.1 (hperm.mem_iff.1 ha')).resolve_left haa.symm)
+  rw [hm] at h1 hperm
+  rw [roundTrip_append, roundTrip] at h1
+  exact ⟨m₁, m₂, hperm.trans (List.Perm.cons _ List.perm_middle), h1⟩
+
+/-- Six pieces, two of them along `(x, y)` and four with equally many arrows to it, close up only with two arrows. If
+the charges of the four, with their signs chosen alike, lie at `0`, `0`, `z` and `-z` along `(x, y)`, then `z` is two,
+too. -/
+private theorem six_places_two {κ : Type*} {p q : κ → ℤ} {l : List κ} (hl : l.Nodup) (h6 : l.length = 6)
+    (h : roundTrip p q l = 1) {x y N : ℤ} (hN : N ≠ 0) {a a' : κ} (ha : a ∈ l) (ha' : a' ∈ l) (haa : a ≠ a')
+    (hs : planeShear 1 (p a) (q a) = planeShear 1 x y) (hs' : planeShear 1 (p a') (q a') = planeShear 1 x y)
+    (hrest : ∀ j ∈ l, j = a ∨ j = a' ∨ x * q j - y * p j = N ∨ x * q j - y * p j = -N) :
+    (N = 2 ∨ N = -2) ∧ ∀ (V W g : κ → ℤ) (z : ℤ), (∀ j, j ≠ a → j ≠ a' →
+      planeShear 1 (p j) (q j) = planeShear 1 (V j) (W j) ∧ x * W j - y * V j = N ∧ (g j = 0 ∨ g j = z ∨ g j = -z)) →
+      (∀ j k, j ≠ a → j ≠ a' → k ≠ a → k ≠ a' → V j * W k - W j * V k = g j - g k) →
+      (∀ m : List κ, l.Perm (a :: a' :: m) → (m.map g).sum = 0 ∧ ∃ j ∈ m, g j = 0) → z = 2 ∨ z = -2 := by
+  obtain ⟨m₁, m₂, hperm, h1⟩ := cut_at_two h ha ha' haa
+  have hnd := hperm.nodup_iff.1 hl
+  rw [List.nodup_cons, List.nodup_cons] at hnd
+  have hlen := hperm.length_eq.symm.trans h6
+  simp only [List.length_cons, List.length_append] at hlen
+  have hne : ∀ j ∈ m₁ ++ m₂, j ≠ a ∧ j ≠ a' ∧ j ∈ l := fun j hj =>
+    ⟨fun hh => hnd.1 (List.mem_cons_of_mem _ (hh ▸ hj)), fun hh => hnd.2.1 (hh ▸ hj),
+      hperm.mem_iff.2 (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hj))⟩
+  rw [hs, hs'] at h1
+  -- each of the other four with its sign chosen such that there are `N` arrows
+  have hz : ∀ j ∈ m₁ ++ m₂, ∃ v w, planeShear 1 (p j) (q j) = planeShear 1 v w ∧ x * w - y * v = N := fun j hj => by
+    obtain ⟨j1, j2, j3⟩ := hne j hj
+    rcases ((hrest j j3).resolve_left j1).resolve_left j2 with j3 | j3
+    · exact ⟨_, _, rfl, j3⟩
+    · refine ⟨-p j, -q j, ?_, by linear_combination -j3⟩
+      unfold planeShear
+      congr 1
+      ring_nf
+  have hN2 := alike_word hN (by omega) hz h1
+  refine ⟨hN2, fun V W g z hV hg hm => ?_⟩
+  obtain ⟨hsum, j₀, hj₀, hj₀'⟩ := hm _ hperm
+  have hN4 : N ^ 2 = 4 := by rcases hN2 with rfl | rfl <;> rfl
+  have hV' : ∀ j ∈ m₁ ++ m₂, planeShear 1 (p j) (q j) = planeShear 1 (V j) (W j) ∧ x * W j - y * V j = N ∧
+      (g j = 0 ∨ g j = z ∨ g j = -z) := fun j hj => hV j (hne j hj).1 (hne j hj).2.1
+  have hg' : ∀ j ∈ m₁ ++ m₂, ∀ k ∈ m₁ ++ m₂, V j * W k - W j * V k = g j - g k := fun j hj k hk =>
+    hg j k (hne j hj).1 (hne j hj).2.1 (hne k hk).1 (hne k hk).2.1
+  have z0 : planeShear 0 x y = 1 := by
+    unfold planeShear
+    rw [Matrix.one_fin_two]
+    congr 1
+    ring_nf
+  have z2 : planeShear 2 x y = planeShear 1 x y * planeShear 1 x y := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two]
+    congr 1
+    ring_nf
+  have h' := mul_eq_one_comm.1 h1
+  have hzero₄ : ∀ {i₁ i₂ i₃ i₄ : κ}, j₀ ∈ m₁ ++ m₂ → m₁ ++ m₂ = [i₁, i₂, i₃, i₄] →
+      g i₁ = 0 ∨ g i₂ = 0 ∨ g i₃ = 0 ∨ g i₄ = 0 := by
+    intro i₁ i₂ i₃ i₄ hj hh
+    rw [hh] at hj
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hj
+    rcases hj with rfl | rfl | rfl | rfl
+    · exact Or.inl hj₀'
+    · exact Or.inr (Or.inl hj₀')
+    · exact Or.inr (Or.inr (Or.inl hj₀'))
+    · exact Or.inr (Or.inr (Or.inr hj₀'))
+  rcases m₁ with _ | ⟨i₁, _ | ⟨i₂, _ | ⟨i₃, _ | ⟨i₄, _ | ⟨i₅, m₁⟩⟩⟩⟩⟩ <;>
+    rcases m₂ with _ | ⟨k₁, _ | ⟨k₂, _ | ⟨k₃, _ | ⟨k₄, _ | ⟨k₅, m₂⟩⟩⟩⟩⟩ <;>
+    first
+      | (exfalso; simp only [List.length_cons, List.length_nil] at hlen; omega)
+      | skip
+  · obtain ⟨t₁, n₁, v₁⟩ := hV' k₁ (by simp)
+    obtain ⟨t₂, n₂, v₂⟩ := hV' k₂ (by simp)
+    obtain ⟨t₃, n₃, v₃⟩ := hV' k₃ (by simp)
+    obtain ⟨t₄, n₄, v₄⟩ := hV' k₄ (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.one_mul, Matrix.mul_assoc] at h'
+    have h2 := mul_eq_one_comm.1 h'
+    have h3 := alike_half (m₁ := 0) (m₂ := 0) (m₃ := 0) (m₄ := 2) hN n₁ n₂ n₃ n₄ (by
+      rw [z0, z2]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h2)
+    rw [hg' k₁ (by simp) k₂ (by simp), hg' k₃ (by simp) k₄ (by simp), hN4] at h3
+    exact four_values v₁ v₂ v₃ v₄ (by simpa [add_assoc] using hsum) (hzero₄ hj₀ (by simp)) (Or.inl (by linarith))
+  · obtain ⟨t₁, n₁, v₁⟩ := hV' i₁ (by simp)
+    obtain ⟨t₂, n₂, v₂⟩ := hV' k₁ (by simp)
+    obtain ⟨t₃, n₃, v₃⟩ := hV' k₂ (by simp)
+    obtain ⟨t₄, n₄, v₄⟩ := hV' k₃ (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    have h3 := alike_half (m₁ := 1) (m₂ := 0) (m₃ := 0) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h')
+    rw [hg' i₁ (by simp) k₁ (by simp), hg' k₂ (by simp) k₃ (by simp), hN4] at h3
+    have h4 := three_in_a_row hN n₂ n₃ n₄ n₁ (mul_eq_one_comm.1 (by
+      simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h1 ⊢
+      exact h1))
+    rw [hg' k₁ (by simp) k₂ (by simp), hg' k₂ (by simp) k₃ (by simp)] at h4
+    exact four_values v₁ v₂ v₃ v₄ (by simpa [add_assoc] using hsum) (hzero₄ hj₀ (by simp)) (Or.inr ⟨by linarith, by
+      rcases mul_eq_zero.1 h4 with h4 | h4 <;> omega⟩)
+  · obtain ⟨t₁, n₁, v₁⟩ := hV' i₁ (by simp)
+    obtain ⟨t₂, n₂, v₂⟩ := hV' i₂ (by simp)
+    obtain ⟨t₃, n₃, v₃⟩ := hV' k₁ (by simp)
+    obtain ⟨t₄, n₄, v₄⟩ := hV' k₂ (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    have h3 := alike_half (m₁ := 0) (m₂ := 1) (m₃ := 0) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h')
+    rw [hg' i₁ (by simp) i₂ (by simp), hg' k₁ (by simp) k₂ (by simp), hN4] at h3
+    exact four_values v₁ v₂ v₃ v₄ (by simpa [add_assoc] using hsum) (hzero₄ hj₀ (by simp)) (Or.inl (by linarith))
+  · obtain ⟨t₁, n₁, v₁⟩ := hV' i₁ (by simp)
+    obtain ⟨t₂, n₂, v₂⟩ := hV' i₂ (by simp)
+    obtain ⟨t₃, n₃, v₃⟩ := hV' i₃ (by simp)
+    obtain ⟨t₄, n₄, v₄⟩ := hV' k₁ (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    have h3 := alike_half (m₁ := 0) (m₂ := 0) (m₃ := 1) (m₄ := 1) hN n₁ n₂ n₃ n₄ (by
+      rw [z0]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h')
+    rw [hg' i₁ (by simp) i₂ (by simp), hg' i₃ (by simp) k₁ (by simp), hN4] at h3
+    have h4 := three_in_a_row hN n₁ n₂ n₃ n₄ (by
+      simpa only [Matrix.mul_assoc] using h')
+    rw [hg' i₁ (by simp) i₂ (by simp), hg' i₂ (by simp) i₃ (by simp)] at h4
+    exact four_values v₁ v₂ v₃ v₄ (by simpa [add_assoc] using hsum) (hzero₄ hj₀ (by simp)) (Or.inr ⟨by linarith, by
+      rcases mul_eq_zero.1 h4 with h4 | h4 <;> omega⟩)
+  · obtain ⟨t₁, n₁, v₁⟩ := hV' i₁ (by simp)
+    obtain ⟨t₂, n₂, v₂⟩ := hV' i₂ (by simp)
+    obtain ⟨t₃, n₃, v₃⟩ := hV' i₃ (by simp)
+    obtain ⟨t₄, n₄, v₄⟩ := hV' i₄ (by simp)
+    simp only [roundTrip, t₁, t₂, t₃, t₄, Matrix.mul_one, Matrix.mul_assoc] at h'
+    have h3 := alike_half (m₁ := 0) (m₂ := 0) (m₃ := 0) (m₄ := 2) hN n₁ n₂ n₃ n₄ (by
+      rw [z0, z2]
+      simpa only [Matrix.mul_one, Matrix.mul_assoc] using h')
+    rw [hg' i₁ (by simp) i₂ (by simp), hg' i₃ (by simp) i₄ (by simp), hN4] at h3
+    exact four_values v₁ v₂ v₃ v₄ (by simpa [add_assoc] using hsum) (hzero₄ hj₀ (by simp)) (Or.inl (by linarith))
+
+/-- Four places in a list, numbered. -/
+private theorem number_four {κ : Type*} {p q : κ → ℤ} : ∀ {l : List κ}, l.length = 4 → roundTrip p q l = 1 →
+    ∃ g : Fin 4 → κ, roundTrip (fun j => p (g j)) (fun j => q (g j)) [0, 1, 2, 3] = 1 ∧ ∀ z ∈ l, ∃ j, g j = z
+  | [a, b, c, d], _, h => ⟨![a, b, c, d], h, fun z hz => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
+      rcases hz with rfl | rfl | rfl | rfl
+      · exact ⟨0, rfl⟩
+      · exact ⟨1, rfl⟩
+      · exact ⟨2, rfl⟩
+      · exact ⟨3, rfl⟩⟩
+
+/-- Five places with charges in a list do not close up. -/
+private theorem not_five {κ : Type*} {p q : κ → ℤ} : ∀ {l : List κ}, l.length = 5 → roundTrip p q l = 1 →
+    (∀ z, p z ≠ 0 ∨ q z ≠ 0) → False
+  | [a, b, c, d, e], _, h, hv =>
+    five_pieces_never_close (p := fun j => p (![a, b, c, d, e] j)) (q := fun j => q (![a, b, c, d, e] j))
+      (fun _ => hv _) h
+
+/-- A charge that the mirror keeps and that has no arrows to one that it turns round is zero. -/
+private theorem kept_and_turned {r s t x y v w : ℤ} (hx : x ≠ 0 ∨ y ≠ 0) (ho : r * x + s * y = -x ∧ t * x + -r * y = -y)
+    (hv : r * v + s * w = v ∧ t * v + -r * w = w) (h : x * w - y * v = 0) : v = 0 ∧ w = 0 := by
+  rcases hx with hx | hy
+  · have e1 : v = 0 := by
+      have : x * (2 * v) = 0 := by linear_combination -x * hv.1 + v * ho.1 + s * h
+      have := (mul_eq_zero.1 this).resolve_left hx
+      omega
+    rw [e1, mul_zero, sub_zero] at h
+    exact ⟨e1, (mul_eq_zero.1 h).resolve_left hx⟩
+  · have e1 : w = 0 := by
+      have : y * (2 * w) = 0 := by linear_combination -y * hv.2 + w * ho.2 - t * h
+      have := (mul_eq_zero.1 this).resolve_left hy
+      omega
+    rw [e1, mul_zero, zero_sub, neg_eq_zero] at h
+    exact ⟨(mul_eq_zero.1 h).resolve_left hy, e1⟩
+
+/-- The mirror carries the places into one another, and no place is empty. A place is one of the pieces that close up.
+The mirror carries the place `j` to the place `τ j`, the strong stack lies on the place `a`, and the further brane `b`
+lies on the place `u b`. Images are listed among the further branes, as in `LightAndHeavyQuarks`. The sign of a place
+makes no difference, so a brane has the charge of its place or the opposite one. -/
+structure FillsPlaces {κ B : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : κ → ℤ) (a : κ) (σ : B → B) (P Q : B → ℤ)
+    (τ : κ → κ) (u : B → κ) : Prop where
+  /-- The mirror keeps a place or exchanges it with another. -/
+  place_twice : ∀ j, τ (τ j) = j
+  /-- It carries the charge of a place to that of the other, up to the sign. -/
+  place_charge : ∀ j, R 0 0 * p j + R 0 1 * q j = p (τ j) ∧ R 1 0 * p j + R 1 1 * q j = q (τ j) ∨
+    R 0 0 * p j + R 0 1 * q j = -p (τ j) ∧ R 1 0 * p j + R 1 1 * q j = -q (τ j)
+  /-- A brane has the charge of its place or the opposite one. -/
+  brane_place : ∀ b, P b = p (u b) ∧ Q b = q (u b) ∨ P b = -p (u b) ∧ Q b = -q (u b)
+  /-- The image of a brane lies on the mirrored place. -/
+  image_place : ∀ b, u (σ b) = τ (u b)
+  /-- No place is empty: the strong stack, its image or a further brane lies there. -/
+  no_empty : ∀ j, j = a ∨ j = τ a ∨ ∃ b, u b = j
+
+/-- If as many arrows run between the weak stack and the single brane as between the strong stack and each of them, the
+doublets are even in number: this count, times eight, is every doublet counted twice. -/
+private theorem doublets_even {B : Type*} [Fintype B] {r s t x y F N : ℤ} (hr : r * r + s * t = 1) {σ : B → B}
+    {P Q : B → ℤ} (h1 : ∀ b, σ (σ b) = b) (h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b)
+    (hN : N = F ∨ N = -F) {i k : B} (hi : x * Q i - y * P i = N)
+    (hz : P i * Q k - Q i * P k = F ∨ P i * Q k - Q i * P k = -F)
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) (hall : ∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k)
+    (hown : P (σ i) = P i ∧ Q (σ i) = Q i) (hok : ¬(P (σ k) = P k ∧ Q (σ k) = Q k)) : EvenDoublets x y 3 σ P Q := by
+  intro b hb1 hb2
+  have hb : P b = P i ∧ Q b = Q i := by
+    rcases hall b with rfl | rfl | rfl | rfl
+    · exact ⟨rfl, rfl⟩
+    · exact absurd ⟨hb1, hb2⟩ hok
+    · exact hown
+    · rw [h1] at hb1 hb2
+      exact absurd ⟨hb1.symm, hb2.symm⟩ hok
+  have e1 : P i * Q (σ k) - Q i * P (σ k) = -(P i * Q k - Q i * P k) := by
+    obtain ⟨w1, w2⟩ := hown
+    rw [(h2 i).1] at w1
+    rw [(h2 i).2] at w2
+    rw [(h2 k).1, (h2 k).2]
+    linear_combination -(t * P k + -r * Q k) * w1 + (r * P k + s * Q k) * w2 - (P i * Q k - Q i * P k) * hr
+  rw [hb.1, hb.2, hsum, hown.1, hown.2, hi, e1, abs_neg, abs_eq_abs.2 hz, abs_eq_abs.2 hN,
+    show P i * Q i - Q i * P i = 0 by ring, abs_zero]
+  exact ⟨2 * |F|, by push_cast; ring⟩
+
+/-- Six places, and a further brane with the charge of its image: these are the stacks of the Standard Model with two
+families, and the doublets are even in number. -/
+private theorem pair_on_two_places {κ B : Type*} [Fintype B] {r s t : ℤ} (hr : r * r + s * t = 1) {p q : κ → ℤ}
+    {l : List κ} (hl : l.Nodup) (hmem : ∀ j, j ∈ l) (h : roundTrip p q l = 1) {a : κ} {σ : B → B} {P Q e : B → ℤ}
+    {e₀ : ℤ} (hw : LightAndHeavyQuarks !![r, s; t, -r] (p a) (q a) 3 σ P Q e e₀) {τ : κ → κ} {u : B → κ}
+    (hf : FillsPlaces !![r, s; t, -r] p q a σ P Q τ u)
+    (hs' : planeShear 1 (p (τ a)) (q (τ a)) = planeShear 1 (p a) (q a)) {i k : B} {N : ℤ} (hN : N ≠ 0)
+    (hi : p a * Q i - q a * P i = N) (hk : p a * Q k - q a * P k = -N) (hek : e k = e i)
+    (hsum : ∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) (hall : ∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k)
+    (hperm : l.Perm [a, τ a, u i, τ (u i), u k, τ (u k)]) (hown : P (σ i) = P i ∧ Q (σ i) = Q i) :
+    StandardStacks !![r, s; t, -r] (p a) (q a) 2 σ P Q e e₀ ∧ ¬(P (σ k) = P k ∧ Q (σ k) = Q k) ∧
+      EvenDoublets (p a) (q a) 3 σ P Q := by
+  classical
+  have h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b := hw.image_charge
+  have ho := image_opposite hr hw.strong_image hw.no_tensors
+  have hnd := hperm.nodup_iff.1 hl
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, not_false_eq_true,
+    and_true] at hnd
+  obtain ⟨⟨n1, n2, n3, n4, n5⟩, ⟨m1, m2, m3, m4⟩, ⟨k1, k2, k3⟩, ⟨j1, j2⟩, i1⟩ := hnd
+  have hplaces : ∀ z, z = a ∨ z = τ a ∨ z = u i ∨ z = τ (u i) ∨ z = u k ∨ z = τ (u k) := fun z => by
+    simpa only [List.mem_cons, List.not_mem_nil, or_false] using hperm.mem_iff.1 (hmem z)
+  have turn : ∀ v w : ℤ, planeShear 1 (-v) (-w) = planeShear 1 v w := fun v w => by
+    unfold planeShear
+    congr 1
+    ring_nf
+  have hu : ∀ b, planeShear 1 (p (u b)) (q (u b)) = planeShear 1 (P b) (Q b) := fun b => by
+    rcases hf.brane_place b with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rw [x1, x2]
+    exact (turn _ _).symm
+  have hx : p a ≠ 0 ∨ q a ≠ 0 := by
+    by_contra hh
+    push Not at hh
+    rw [hh.1, hh.2] at hi
+    exact hN (by linarith)
+  have hk' : p a * Q (σ k) - q a * P (σ k) = -N := by rw [(h2 k).1, (h2 k).2, arrows_to_image ho, hk]
+  obtain ⟨z, hz⟩ : ∃ z, z = P i * Q k - Q i * P k := ⟨_, rfl⟩
+  have hbc : P i * Q (σ k) - Q i * P (σ k) = -z := by
+    obtain ⟨w1, w2⟩ := hown
+    rw [(h2 i).1] at w1
+    rw [(h2 i).2] at w2
+    rw [(h2 k).1, (h2 k).2, hz]
+    linear_combination -(t * P k + -r * Q k) * w1 + (r * P k + s * Q k) * w2 - (P i * Q k - Q i * P k) * hr
+  have hkk := on_one_line hx hi (show p a * -Q k - q a * -P k = N by linear_combination -hk)
+    (show p a * -Q (σ k) - q a * -P (σ k) = N by linear_combination -hk')
+  -- the three charges, with their signs chosen alike, and where each of them lies
+  let c : κ → Fin 3 := fun j => if j = u i ∨ j = τ (u i) then 0 else if j = u k then 1 else 2
+  have c1 : c (u i) = 0 := ite_eq_left (Or.inl rfl)
+  have c2 : c (τ (u i)) = 0 := ite_eq_left (Or.inr rfl)
+  have c3 : c (u k) = 1 := (ite_eq_right (not_or.2 ⟨Ne.symm k2, Ne.symm j1⟩)).trans (ite_eq_left rfl)
+  have c4 : c (τ (u k)) = 2 := (ite_eq_right (not_or.2 ⟨Ne.symm k3, Ne.symm j2⟩)).trans (ite_eq_right (Ne.symm i1))
+  have hNb : ∀ b, p a * q (u b) - q a * p (u b) = N ∨ p a * q (u b) - q a * p (u b) = -N := fun b => by
+    have hb : p a * Q b - q a * P b = N ∨ p a * Q b - q a * P b = -N := by
+      rcases hall b with rfl | rfl | rfl | rfl
+      · exact Or.inl hi
+      · exact Or.inr hk
+      · exact Or.inl (by rw [hown.1, hown.2, hi])
+      · exact Or.inr hk'
+    rcases hf.brane_place b with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rcases hb with e1 | e1 <;> rw [x1, x2] at e1
+    · exact Or.inl e1
+    · exact Or.inr e1
+    · exact Or.inr (by linear_combination -e1)
+    · exact Or.inl (by linear_combination -e1)
+  obtain ⟨hN2, hz2⟩ := six_places_two hl hperm.length_eq h hN (hmem a) (hmem (τ a)) n1 rfl hs' (fun j _ => by
+    rcases hplaces j with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr (hNb i))
+    · exact Or.inr (Or.inr (by rw [← hf.image_place]; exact hNb _))
+    · exact Or.inr (Or.inr (hNb k))
+    · exact Or.inr (Or.inr (by rw [← hf.image_place]; exact hNb _)))
+  have between : ∀ m n : Fin 3, ![P i, -P k, -P (σ k)] m * ![Q i, -Q k, -Q (σ k)] n -
+      ![Q i, -Q k, -Q (σ k)] m * ![P i, -P k, -P (σ k)] n = ![0, z, -z] m - ![0, z, -z] n := by
+    intro m n
+    fin_cases m <;> fin_cases n <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val] <;> linarith
+  suffices hz3 : z = 2 ∨ z = -2 by
+    have hok : ¬(P (σ k) = P k ∧ Q (σ k) = Q k) := fun hh => by
+      rw [hh.1, hh.2, ← hz] at hbc
+      omega
+    rw [hz] at hz3
+    exact ⟨weak_and_single hr hw two_ne_zero hN2 hi hk hek hsum hall hown hz3, hok,
+      doublets_even hr hw.image_twice h2 hN2 hi hz3 hsum hall hown hok⟩
+  refine hz2 (fun j => ![P i, -P k, -P (σ k)] (c j)) (fun j => ![Q i, -Q k, -Q (σ k)] (c j))
+    (fun j => ![0, z, -z] (c j)) z (fun j ja ja' => ?_) (fun j m _ _ _ _ => between _ _) (fun m hm => ?_)
+  · rcases hplaces j with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact absurd rfl ja
+    · exact absurd rfl ja'
+    · rw [c1]
+      exact ⟨hu i, hi, Or.inl rfl⟩
+    · rw [c2]
+      refine ⟨?_, hi, Or.inl rfl⟩
+      rw [← hf.image_place, hu, hown.1, hown.2]
+      rfl
+    · rw [c3]
+      exact ⟨(hu k).trans (turn _ _).symm, show p a * -Q k - q a * -P k = N by linear_combination -hk,
+        Or.inr (Or.inl rfl)⟩
+    · rw [c4]
+      refine ⟨?_, show p a * -Q (σ k) - q a * -P (σ k) = N by linear_combination -hk', Or.inr (Or.inr rfl)⟩
+      rw [← hf.image_place, hu]
+      exact (turn _ _).symm
+  · have h3 : m.Perm [u i, τ (u i), u k, τ (u k)] := ((hm.symm.trans hperm).cons_inv).cons_inv
+    refine ⟨?_, u i, h3.mem_iff.2 (by simp), ?_⟩
+    · rw [(h3.map _).sum_eq]
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, c1, c2, c3, c4]
+      simp
+    · simp only [c1]
+      rfl
+
+/-- **Let pieces close up exactly, and let a mirror carry their places into one another. Let a strong stack of at least
+three branes, further branes and the images of all of them fill every place, such that light is left over, there are
+quarks, and every quark can be heavy, by masses that keep the number of quarks less antiquarks. Then there are at least
+ten branes, images included. Ten can do this in two ways only: on four places as the stacks of the Standard Model with
+three families, or on six places with two copies of every kind of quark.** The setting is that of `LightAndHeavyQuarks`
+and `FillsPlaces`. The list `l` names every place once, in the order of the way round, and its length is not given. In
+both ways every weak stack has an even number of doublets, though this is not asked for.
+
+On four places there is one kind of light to begin with, which is not asked for either. The strong stack and its image
+share one place, with opposite charges, the weak stack has the place across from it, and the single brane and its image
+have the other two (`mirror_on_four_places`).
+
+On six places the strong stack, its image and the four further branes have a place each, and two arrows run between the
+strong stack and each of the four. If a brane and its image have the same charge there, the stacks are those of the
+Standard Model with two families, with the weak pair on two places. If not, the four have four different charges, and
+there is no weak force. If branes on different places count as different stacks, also where their charges are equal,
+there is more than one kind of light to begin with in both cases. If the weak pair counts as one stack, there is one
+kind in the first.
+
+The reason is this. With ten branes there are four further ones, and those with arrows to the strong stack have `N`
+each, up to signs. If the mirror keeps the places of two of these that are not images of one another, all other places
+have charges along that of the strong stack, and such pieces do not close up. If it keeps the place of one, there are
+four places, because five do not close up (`five_pieces_never_close`), and `N` is three. If it keeps none, there are at
+most six places. Three or five do not close up, and four would need arrows between any two of them
+(`four_pieces_all_joined`), also between the strong stack and its image. So there are six, two of them for these two.
+Four pieces with `N` arrows each and `m` rounds along the strong stack in between close up only if `m N² = 8`. Here `m`
+is two, so `N` is two.
+
+The weak force, hypercharge, the kinds of matter, the numbers of families and of places, one kind of light to begin with
+and an even number of doublets are not put in. What is put in is again a list of choices: that pieces close up exactly,
+that a mirror carries their places into one another, that no place is empty, that the masses of the quarks keep the
+number of quarks less antiquarks, and as few branes as possible. With one brane more, and its image, one family fits as
+well, beside further matter without colour (`filled_places_occur`). And if the strong stack may not share its place with
+its image, then of the two ways with ten branes only the one with two copies is left. The list was made with the answer
+in view. -/
+theorem ten_branes_fill_all_places {κ B : Type*} [Fintype B] {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R)
+    {p q : κ → ℤ} {l : List κ} (hl : l.Nodup) (hmem : ∀ j, j ∈ l) (h : roundTrip p q l = 1) {a : κ} {n : ℕ}
+    (hn : 3 ≤ n) {σ : B → B} {P Q e : B → ℤ} {e₀ : ℤ} (hw : LightAndHeavyQuarks R (p a) (q a) n σ P Q e e₀)
+    {τ : κ → κ} {u : B → κ} (hf : FillsPlaces R p q a σ P Q τ u) :
+    10 ≤ 2 * n + Fintype.card B ∧ (2 * n + Fintype.card B = 10 → n = 3 ∧ EvenDoublets (p a) (q a) n σ P Q ∧
+      (l.length = 4 ∧ τ a = a ∧ OneLight R (p a) (q a) n σ P Q (a, p a, q a) (fun b => (u b, P b, Q b)) ∧
+          StandardStacks R (p a) (q a) 3 σ P Q e e₀ ∨
+        l.length = 6 ∧ τ a ≠ a ∧ ¬OneLight R (p a) (q a) n σ P Q (a, p a, q a) (fun b => (u b, P b, Q b)) ∧
+          (∀ b, u (σ b) ≠ u b) ∧ (∀ b, p a * Q b - q a * P b = 2 ∨ p a * Q b - q a * P b = -2) ∧
+          (StandardStacks R (p a) (q a) 2 σ P Q e e₀ ∧
+              OneLight R (p a) (q a) n σ P Q (p a, q a) (fun b => (P b, Q b)) ∨
+            ∀ b c, P b = P c → Q b = Q c → b = c))) := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  have hn0 : n ≠ 0 := by omega
+  have h4 := further_branes hr hn0 hw
+  refine ⟨by omega, fun hT => ?_⟩
+  obtain rfl : n = 3 := by omega
+  have hB : Fintype.card B = 4 := by omega
+  refine ⟨rfl, and_or_left.2 ?_⟩
+  obtain ⟨i, k, N, hN, hi, hk, hcase⟩ := h4.2 hB
+  have h1 := hw.image_twice
+  have h2 : ∀ b, P (σ b) = r * P b + s * Q b ∧ Q (σ b) = t * P b + -r * Q b := hw.image_charge
+  have h5 : ¬(r * p a + s * q a = p a ∧ t * p a + -r * q a = q a) := hw.strong_image
+  have ho := image_opposite hr h5 hw.no_tensors
+  have hx : p a ≠ 0 ∨ q a ≠ 0 := by
+    by_contra hh
+    push Not at hh
+    exact h5 ⟨by rw [hh.1, hh.2]; ring, by rw [hh.1, hh.2]; ring⟩
+  have hf' := hf
+  obtain ⟨f1, f2, f3, f4, f5⟩ := hf
+  change ∀ j, r * p j + s * q j = p (τ j) ∧ t * p j + -r * q j = q (τ j) ∨
+    r * p j + s * q j = -p (τ j) ∧ t * p j + -r * q j = -q (τ j) at f2
+  -- the arrows from the strong stack to a brane and to its place
+  have hσ : ∀ b, p a * Q (σ b) - q a * P (σ b) = p a * Q b - q a * P b := fun b => by
+    rw [(h2 b).1, (h2 b).2]
+    exact arrows_to_image ho _ _
+  have hplace : ∀ b, p a * q (u b) - q a * p (u b) = p a * Q b - q a * P b ∨
+      p a * q (u b) - q a * p (u b) = -(p a * Q b - q a * P b) := fun b => by
+    rcases f3 b with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · exact Or.inl (by rw [x1, x2])
+    · exact Or.inr (by rw [x1, x2]; ring)
+  have hta : p a * q (τ a) - q a * p (τ a) = 0 := by
+    rcases f2 a with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · rw [← x1, ← x2, ho.1, ho.2]; ring
+    · rw [← neg_eq_iff_eq_neg.2 x1, ← neg_eq_iff_eq_neg.2 x2, ho.1, ho.2]; ring
+  -- a kept place that has arrows to the strong stack has its charge kept
+  have hkept : ∀ z, τ z = z → p a * q z - q a * p z ≠ 0 → r * p z + s * q z = p z ∧ t * p z + -r * q z = q z := by
+    intro z hz hne
+    have h3 := f2 z
+    rw [hz] at h3
+    refine h3.resolve_right fun h3 => hne ?_
+    have e1 := arrows_to_image ho (p z) (q z)
+    rw [h3.1, h3.2] at e1
+    linarith
+  -- not both further branes lie on kept places
+  have line : τ (u i) = u i → τ (u k) = u k → (∀ z, z = u i ∨ z = u k ∨ p a * q z - q a * p z = 0) → False := by
+    intro ti tk hz
+    have ni : p a * q (u i) - q a * p (u i) ≠ 0 := by
+      rcases hplace i with e1 | e1 <;> rw [e1, hi]
+      · exact hN
+      · exact neg_ne_zero.2 hN
+    have nk : p a * q (u k) - q a * p (u k) ≠ 0 := by
+      rcases hplace k with e1 | e1 <;> rw [e1, hk]
+      · exact neg_ne_zero.2 hN
+      · exact neg_ne_zero.2 (neg_ne_zero.2 hN)
+    obtain ⟨y1, y2⟩ := hkept _ ti ni
+    obtain ⟨z1, z2⟩ := hkept _ tk nk
+    have hsame : (p (u k) = p (u i) ∧ q (u k) = q (u i)) ∨ p (u k) = -p (u i) ∧ q (u k) = -q (u i) := by
+      have e3 : p a * q (u k) - q a * p (u k) = p a * q (u i) - q a * p (u i) ∨
+          p a * q (u k) - q a * p (u k) = -(p a * q (u i) - q a * p (u i)) := by
+        rcases hplace i with e1 | e1 <;> rcases hplace k with e2 | e2 <;> rw [e1, e2, hi, hk]
+        · exact Or.inr rfl
+        · exact Or.inl (neg_neg N)
+        · exact Or.inl rfl
+        · exact Or.inr rfl
+      rcases e3 with e3 | e3
+      · obtain ⟨x1, x2⟩ := kept_and_turned (v := p (u k) - p (u i)) (w := q (u k) - q (u i)) hx ho
+          ⟨by linear_combination z1 - y1, by linear_combination z2 - y2⟩ (by linear_combination e3)
+        exact Or.inl ⟨by linarith, by linarith⟩
+      · obtain ⟨x1, x2⟩ := kept_and_turned (v := p (u k) + p (u i)) (w := q (u k) + q (u i)) hx ho
+          ⟨by linear_combination z1 + y1, by linear_combination z2 + y2⟩ (by linear_combination e3)
+        exact Or.inr ⟨by linarith, by linarith⟩
+    refine not_along_a_line hl h (hmem (u i)) (hmem (u k)) ?_ ni fun z _ => hz z
+    rcases hsame with ⟨x1, x2⟩ | ⟨x1, x2⟩
+    · rw [x1, x2]
+    · rw [x1, x2]
+      unfold planeShear
+      congr 1
+      ring_nf
+  rcases hcase with ⟨hek, hd, hsum, hall⟩ | ⟨oi, ok, j, hj, hall⟩
+  · -- the light sees the branes of the quarks
+    have hne : ∀ b, p a * Q b - q a * P b ≠ 0 → p a * q (u b) - q a * p (u b) ≠ 0 := fun b hb => by
+      rcases hplace b with e1 | e1 <;> rw [e1]
+      · exact hb
+      · exact neg_ne_zero.2 hb
+    have hneσ : ∀ b, p a * Q b - q a * P b ≠ 0 → p a * q (τ (u b)) - q a * p (τ (u b)) ≠ 0 := fun b hb => by
+      rw [← f4]
+      exact hne _ (by rw [hσ]; exact hb)
+    have hi0 : p a * Q i - q a * P i ≠ 0 := by rw [hi]; exact hN
+    have hk0 : p a * Q k - q a * P k ≠ 0 := by rw [hk]; exact neg_ne_zero.2 hN
+    have self : ∀ z, p z * q z - q z * p z = 0 := fun z => by ring
+    -- no place has the charge zero
+    have hv : ∀ z, p z ≠ 0 ∨ q z ≠ 0 := by
+      have hv' : ∀ z, p a * q z - q a * p z ≠ 0 → p z ≠ 0 ∨ q z ≠ 0 := fun z hz => by
+        by_contra hh
+        push Not at hh
+        exact hz (by rw [hh.1, hh.2]; ring)
+      intro z
+      rcases f5 z with rfl | rfl | ⟨b, rfl⟩
+      · exact hx
+      · by_contra hh
+        push Not at hh
+        have e1 := f2 a
+        rw [ho.1, ho.2, hh.1, hh.2] at e1
+        rcases hx with hx | hx <;> rcases e1 with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> omega
+      · refine hv' _ (hne b ?_)
+        rcases hall b with rfl | rfl | rfl | rfl
+        · exact hi0
+        · exact hk0
+        · rw [hσ]; exact hi0
+        · rw [hσ]; exact hk0
+    have hplaces : ∀ z, z = a ∨ z = τ a ∨ z = u i ∨ z = u k ∨ z = τ (u i) ∨ z = τ (u k) := fun z => by
+      rcases f5 z with rfl | rfl | ⟨b, rfl⟩
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · rcases hall b with rfl | rfl | rfl | rfl
+        · exact Or.inr (Or.inr (Or.inl rfl))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+        · rw [f4]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+        · rw [f4]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    have hdiff : ∀ z w, p a * q z - q a * p z = 0 → p a * q w - q a * p w ≠ 0 → z ≠ w := fun z w hz hw hh =>
+      hw (hh ▸ hz)
+    -- one of the two lies on a kept place
+    have four : ∀ (i k : B) (N : ℤ), N ≠ 0 → p a * Q i - q a * P i = N → p a * Q k - q a * P k = -N → e k = e i →
+        (∀ f : B → ℤ, ∑ j, f j = f i + f k + f (σ i) + f (σ k)) → (∀ j, j = i ∨ j = k ∨ j = σ i ∨ j = σ k) →
+        (∀ z, z = a ∨ z = τ a ∨ z = u i ∨ z = u k ∨ z = τ (u i) ∨ z = τ (u k)) → τ (u i) = u i → τ (u k) ≠ u k →
+        EvenDoublets (p a) (q a) 3 σ P Q ∧ l.length = 4 ∧ τ a = a ∧
+          OneLight !![r, s; t, -r] (p a) (q a) 3 σ P Q (a, p a, q a) (fun b => (u b, P b, Q b)) ∧
+          StandardStacks !![r, s; t, -r] (p a) (q a) 3 σ P Q e e₀ := by
+      intro i k N hN hi hk hek hsum hall hplaces ti tk
+      have hi0 : p a * Q i - q a * P i ≠ 0 := by rw [hi]; exact hN
+      have hk0 : p a * Q k - q a * P k ≠ 0 := by rw [hk]; exact neg_ne_zero.2 hN
+      have z0 : p a * q a - q a * p a = 0 := by ring
+      have n1 := hdiff a (u i) z0 (hne i hi0)
+      have n2 := hdiff a (u k) z0 (hne k hk0)
+      have n3 := hdiff a (τ (u k)) z0 (hneσ k hk0)
+      have n4 := hdiff (τ a) (u i) hta (hne i hi0)
+      have n5 := hdiff (τ a) (u k) hta (hne k hk0)
+      have n6 := hdiff (τ a) (τ (u k)) hta (hneσ k hk0)
+      have n7 : u i ≠ u k := fun hh => tk (by rw [← hh, ti])
+      have n8 : u i ≠ τ (u k) := fun hh => n7 (by rw [← ti, hh, f1])
+      have n9 : u k ≠ τ (u k) := fun hh => tk hh.symm
+      by_cases ta : τ a = a
+      · have hperm : l.Perm [a, u i, u k, τ (u k)] := by
+          refine (List.perm_ext_iff_of_nodup hl (by simp [n1, n2, n3, n7, n8, n9])).2 fun z =>
+            ⟨fun _ => ?_, fun _ => hmem z⟩
+          rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [ta, ti]
+        have hlen : l.length = 4 := hperm.length_eq
+        obtain ⟨g, hg, hgl⟩ := number_four hlen h
+        obtain ⟨a₀, ha₀⟩ := hgl a (hmem a)
+        obtain ⟨b₀, hb₀⟩ := hgl (u i) (hmem _)
+        obtain ⟨c₀, hc₀⟩ := hgl (u k) (hmem _)
+        obtain ⟨d₀, hd₀⟩ := hgl (τ (u k)) (hmem _)
+        have away : ∀ {z w : κ} {z₀ w₀ : Fin 4}, g z₀ = z → g w₀ = w → z ≠ w → z₀ ≠ w₀ := fun e1 e2 hzw hh =>
+          hzw (by rw [← e1, ← e2, hh])
+        have hm : ∀ j k : Fin 4, j ≠ k → p (g j) * q (g k) - q (g j) * p (g k) ≠ 0 := fun j k hjk h0 =>
+          (four_pieces_all_joined hg ⟨a₀, b₀, by
+            rw [ha₀, hb₀]; exact hne i hi0⟩ hjk).2 (by
+              rw [h0]; exact dvd_zero 9)
+        have hown' := hkept (u i) ti (hne i hi0)
+        obtain ⟨ε, hε, hcε⟩ : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ r * p (u k) + s * q (u k) = ε * p (τ (u k)) ∧
+            t * p (u k) + -r * q (u k) = ε * q (τ (u k)) := by
+          rcases f2 (u k) with ⟨x1, x2⟩ | ⟨x1, x2⟩
+          · exact ⟨1, Or.inl rfl, by rw [x1, one_mul], by rw [x2, one_mul]⟩
+          · exact ⟨-1, Or.inr rfl, by rw [x1]; ring, by rw [x2]; ring⟩
+        obtain ⟨k1, -, k3, -⟩ := kept_places (p := fun j => p (g j)) (q := fun j => q (g j)) (r := r) (s := s) (t := t)
+          (a := a₀) (b := b₀) (c := c₀) (d := d₀) hg (away ha₀ hb₀ n1) (away ha₀ hc₀ n2) (away ha₀ hd₀ n3)
+          (away hb₀ hc₀ n7) (away hb₀ hd₀ n8) (away hc₀ hd₀ n9) hm hε (by rw [ha₀]; exact ho)
+          (by rw [hb₀]; exact hown') (by rw [hc₀, hd₀]; exact hcε)
+        rw [ha₀, hc₀] at k1
+        rw [hb₀, hc₀] at k3
+        have hN3 : N = 3 ∨ N = -3 := by
+          rcases hplace k with e1 | e1 <;> rw [e1, hk] at k1 <;> rcases abs_eq (by norm_num) |>.1 k1 with e2 | e2 <;>
+            omega
+        have hz : P i * Q k - Q i * P k = 3 ∨ P i * Q k - Q i * P k = -3 := by
+          have e0 : P i * Q k - Q i * P k = p (u i) * q (u k) - q (u i) * p (u k) ∨
+              P i * Q k - Q i * P k = -(p (u i) * q (u k) - q (u i) * p (u k)) := by
+            rcases f3 i with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rcases f3 k with ⟨y1, y2⟩ | ⟨y1, y2⟩ <;> rw [x1, x2, y1, y2]
+            · exact Or.inl rfl
+            · exact Or.inr (by ring)
+            · exact Or.inr (by ring)
+            · exact Or.inl (by ring)
+          rcases e0 with e0 | e0 <;> rcases abs_eq (by norm_num) |>.1 k3 with e2 | e2 <;> omega
+        have hown : P (σ i) = P i ∧ Q (σ i) = Q i := by
+          rw [(h2 i).1, (h2 i).2]
+          rcases f3 i with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rw [x1, x2]
+          · exact hown'
+          · exact ⟨by linear_combination -hown'.1, by linear_combination -hown'.2⟩
+        have hok : ¬(P (σ k) = P k ∧ Q (σ k) = Q k) := by
+          rintro ⟨x1, x2⟩
+          rw [(h2 k).1] at x1
+          rw [(h2 k).2] at x2
+          have e1 : r * p (u k) + s * q (u k) = p (u k) ∧ t * p (u k) + -r * q (u k) = q (u k) := by
+            rcases f3 k with ⟨y1, y2⟩ | ⟨y1, y2⟩ <;> rw [y1, y2] at x1 x2
+            · exact ⟨x1, x2⟩
+            · exact ⟨by linear_combination -x1, by linear_combination -x2⟩
+          refine hm c₀ d₀ (away hc₀ hd₀ n9) ?_
+          rw [hc₀, hd₀]
+          rw [e1.1, e1.2] at hcε
+          rcases hε with rfl | rfl
+          · rw [hcε.1, hcε.2]; ring
+          · rw [hcε.1, hcε.2]; ring
+        refine ⟨doublets_even hr h1 h2 hN3 hi hz hsum hall hown hok, hlen, ta, ?_,
+          weak_and_single hr hw three_ne_zero hN3 hi hk hek hsum hall hown hz⟩
+        refine weak_gives_one_light ho hsum hall ?_ hok
+        rw [f4, ti, hown.1, hown.2]
+      · -- otherwise there are five places
+        exfalso
+        have hperm : l.Perm [a, τ a, u i, u k, τ (u k)] := by
+          refine (List.perm_ext_iff_of_nodup hl (by simp [n1, n2, n3, n4, n5, n6, n7, n8, n9, Ne.symm ta])).2 fun z =>
+            ⟨fun _ => ?_, fun _ => hmem z⟩
+          rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [ti]
+        exact not_five hperm.length_eq h hv
+    by_cases ti : τ (u i) = u i
+    · by_cases tk : τ (u k) = u k
+      · refine (line ti tk fun z => ?_).elim
+        rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl
+        · exact Or.inr (Or.inr (by ring))
+        · exact Or.inr (Or.inr hta)
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inl rfl)
+        · exact Or.inl ti
+        · exact Or.inr (Or.inl tk)
+      · exact Or.inl (four i k N hN hi hk hek.1 hsum hall hplaces ti tk)
+    · by_cases tk : τ (u k) = u k
+      · refine Or.inl (four k i (-N) (neg_ne_zero.2 hN) hk (by rw [neg_neg]; exact hi) hek.1.symm
+          (fun f => by rw [hsum]; ring) (fun j => ?_) (fun z => ?_) tk ti)
+        · rcases hall j with hj | hj | hj | hj
+          · exact Or.inr (Or.inl hj)
+          · exact Or.inl hj
+          · exact Or.inr (Or.inr (Or.inr hj))
+          · exact Or.inr (Or.inr (Or.inl hj))
+        · rcases hplaces z with hz | hz | hz | hz | hz | hz
+          · exact Or.inl hz
+          · exact Or.inr (Or.inl hz)
+          · exact Or.inr (Or.inr (Or.inr (Or.inl hz)))
+          · exact Or.inr (Or.inr (Or.inl hz))
+          · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hz))))
+          · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hz))))
+      · -- neither does
+        right
+        have z0 : p a * q a - q a * p a = 0 := by ring
+        have n1 := hdiff a (u i) z0 (hne i hi0)
+        have n1' := hdiff a (τ (u i)) z0 (hneσ i hi0)
+        have n2 := hdiff a (u k) z0 (hne k hk0)
+        have n3 := hdiff a (τ (u k)) z0 (hneσ k hk0)
+        have n4 := hdiff (τ a) (u i) hta (hne i hi0)
+        have n4' := hdiff (τ a) (τ (u i)) hta (hneσ i hi0)
+        have n5 := hdiff (τ a) (u k) hta (hne k hk0)
+        have n6 := hdiff (τ a) (τ (u k)) hta (hneσ k hk0)
+        have ti' := Ne.symm ti
+        have tk' := Ne.symm tk
+        by_cases hik : u k = u i ∨ u k = τ (u i)
+        · -- both on the same two places: then there are too few
+          exfalso
+          have hfour : ∀ z, z = a ∨ z = τ a ∨ z = u i ∨ z = τ (u i) := fun z => by
+            rcases hik with hik | hik <;> rcases hplaces z with hz | hz | hz | hz | hz | hz <;> rw [hz] <;>
+              simp [hik, f1]
+          by_cases ta : τ a = a
+          · have hperm : l.Perm [a, u i, τ (u i)] := by
+              refine (List.perm_ext_iff_of_nodup hl (by simp [n1, n1', ti'])).2 fun z => ⟨fun _ => ?_, fun _ => hmem z⟩
+              rcases hfour z with rfl | rfl | rfl | rfl <;> simp [ta]
+            have h7 := (fewest_pieces_close h (hmem a) (hmem (u i)) (hne i hi0)).1
+            rw [hperm.length_eq] at h7
+            exact absurd h7 (by simp)
+          · have hperm : l.Perm [a, τ a, u i, τ (u i)] := by
+              refine (List.perm_ext_iff_of_nodup hl (by simp [n1, n1', n4, n4', ti', Ne.symm ta])).2 fun z =>
+                ⟨fun _ => ?_, fun _ => hmem z⟩
+              rcases hfour z with rfl | rfl | rfl | rfl <;> simp
+            obtain ⟨g, hg, hgl⟩ := number_four hperm.length_eq h
+            obtain ⟨a₀, ha₀⟩ := hgl a (hmem a)
+            obtain ⟨b₀, hb₀⟩ := hgl (u i) (hmem _)
+            obtain ⟨c₀, hc₀⟩ := hgl (τ a) (hmem _)
+            refine (four_pieces_all_joined hg ⟨a₀, b₀, by rw [ha₀, hb₀]; exact hne i hi0⟩
+              (show a₀ ≠ c₀ from fun hh => ta (by rw [← hc₀, ← hh, ha₀]))).2 ?_
+            rw [ha₀, hc₀, hta]
+            exact dvd_zero 9
+        · push Not at hik
+          have m1 : u i ≠ u k := Ne.symm hik.1
+          have m2 : τ (u i) ≠ u k := Ne.symm hik.2
+          have m3 : u i ≠ τ (u k) := fun hh => hik.2 (by rw [hh, f1])
+          have m4 : τ (u i) ≠ τ (u k) := fun hh => m1 (by rw [← f1 (u i), hh, f1])
+          by_cases ta : τ a = a
+          · exfalso
+            have hperm : l.Perm [a, u i, τ (u i), u k, τ (u k)] := by
+              refine (List.perm_ext_iff_of_nodup hl (by simp [n1, n1', n2, n3, ti', tk', m1, m2, m3, m4])).2 fun z =>
+                ⟨fun _ => ?_, fun _ => hmem z⟩
+              rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [ta]
+            exact not_five hperm.length_eq h hv
+          · have hperm : l.Perm [a, τ a, u i, τ (u i), u k, τ (u k)] := by
+              refine (List.perm_ext_iff_of_nodup hl (by
+                simp [n1, n1', n2, n3, n4, n4', n5, n6, ti', tk', m1, m2, m3, m4, Ne.symm ta])).2 fun z =>
+                ⟨fun _ => ?_, fun _ => hmem z⟩
+              rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
+            have hlen : l.length = 6 := hperm.length_eq
+            have hNb : ∀ b, p a * q (u b) - q a * p (u b) = N ∨ p a * q (u b) - q a * p (u b) = -N := fun b => by
+              have e1 : p a * Q b - q a * P b = N ∨ p a * Q b - q a * P b = -N := by
+                rcases hall b with rfl | rfl | rfl | rfl
+                · exact Or.inl hi
+                · exact Or.inr hk
+                · rw [hσ]; exact Or.inl hi
+                · rw [hσ]; exact Or.inr hk
+              rcases hplace b with e2 | e2 <;> rcases e1 with e1 | e1 <;> rw [e2, e1]
+              · exact Or.inl rfl
+              · exact Or.inr rfl
+              · exact Or.inr rfl
+              · exact Or.inl (neg_neg N)
+            have hs' : planeShear 1 (p (τ a)) (q (τ a)) = planeShear 1 (p a) (q a) := by
+              have e1 : p (τ a) = -p a ∧ q (τ a) = -q a ∨ p (τ a) = p a ∧ q (τ a) = q a := by
+                rcases f2 a with ⟨x1, x2⟩ | ⟨x1, x2⟩
+                · exact Or.inl ⟨by rw [← x1, ho.1], by rw [← x2, ho.2]⟩
+                · rw [ho.1] at x1
+                  rw [ho.2] at x2
+                  exact Or.inr ⟨by linarith, by linarith⟩
+              rcases e1 with ⟨x1, x2⟩ | ⟨x1, x2⟩ <;> rw [x1, x2]
+              unfold planeShear
+              congr 1
+              ring_nf
+            have hN2 : N = 2 ∨ N = -2 := by
+              refine (six_places_two hl hlen h hN (hmem a) (hmem (τ a)) (Ne.symm ta) rfl hs' fun z _ => ?_).1
+              rcases hplaces z with rfl | rfl | rfl | rfl | rfl | rfl
+              · exact Or.inl rfl
+              · exact Or.inr (Or.inl rfl)
+              · exact Or.inr (Or.inr (hNb i))
+              · exact Or.inr (Or.inr (hNb k))
+              · exact Or.inr (Or.inr (by rw [← f4]; exact hNb _))
+              · exact Or.inr (Or.inr (by rw [← f4]; exact hNb _))
+            -- if a further brane has the charge of its image, these are the stacks of the Standard Model
+            have hcase : EvenDoublets (p a) (q a) 3 σ P Q ∧ (StandardStacks !![r, s; t, -r] (p a) (q a) 2 σ P Q e e₀ ∧
+                OneLight !![r, s; t, -r] (p a) (q a) 3 σ P Q (p a, q a) (fun b => (P b, Q b)) ∨
+                  ∀ b c, P b = P c → Q b = Q c → b = c) := by
+              by_cases oi : P (σ i) = P i ∧ Q (σ i) = Q i
+              · obtain ⟨c1, c2, c3⟩ := pair_on_two_places hr hl hmem h hw hf' hs' hN hi hk hek.1 hsum hall hperm oi
+                exact ⟨c3, Or.inl ⟨c1, weak_gives_one_light ho hsum hall (Prod.ext oi.1 oi.2) c2⟩⟩
+              by_cases ok : P (σ k) = P k ∧ Q (σ k) = Q k
+              · have hsum' : ∀ f : B → ℤ, ∑ j, f j = f k + f i + f (σ k) + f (σ i) := fun f => by rw [hsum]; ring
+                have hall' : ∀ j, j = k ∨ j = i ∨ j = σ k ∨ j = σ i := fun j => by
+                  rcases hall j with hj | hj | hj | hj
+                  · exact Or.inr (Or.inl hj)
+                  · exact Or.inl hj
+                  · exact Or.inr (Or.inr (Or.inr hj))
+                  · exact Or.inr (Or.inr (Or.inl hj))
+                have hperm' : l.Perm [a, τ a, u k, τ (u k), u i, τ (u i)] :=
+                  hperm.trans (List.Perm.cons _ (List.Perm.cons _
+                    (List.perm_append_comm (l₁ := [u i, τ (u i)]) (l₂ := [u k, τ (u k)]))))
+                obtain ⟨c1, c2, c3⟩ := pair_on_two_places hr hl hmem h hw hf' hs' (neg_ne_zero.2 hN) hk
+                  (by rw [neg_neg]; exact hi) hek.1.symm hsum' hall' hperm' ok
+                exact ⟨c3, Or.inl ⟨c1, weak_gives_one_light ho hsum' hall' (Prod.ext ok.1 ok.2) c2⟩⟩
+              -- otherwise no two of the further branes have the same charge
+              have oi' : P (σ i) = P i → Q (σ i) = Q i → False := fun e1 e2 => oi ⟨e1, e2⟩
+              have ok' : P (σ k) = P k → Q (σ k) = Q k → False := fun e1 e2 => ok ⟨e1, e2⟩
+              refine ⟨fun b hb1 hb2 => ?_, Or.inr fun b c hb hc => ?_⟩
+              · rcases hall b with rfl | rfl | rfl | rfl
+                · exact (oi' hb1 hb2).elim
+                · exact (ok' hb1 hb2).elim
+                · rw [h1] at hb1 hb2
+                  exact (oi' hb1.symm hb2.symm).elim
+                · rw [h1] at hb1 hb2
+                  exact (ok' hb1.symm hb2.symm).elim
+              have key : p a * Q b - q a * P b = p a * Q c - q a * P c := by rw [hb, hc]
+              rcases hall b with rfl | rfl | rfl | rfl <;> rcases hall c with rfl | rfl | rfl | rfl <;>
+                first
+                  | rfl
+                  | exact (oi' hb.symm hc.symm).elim
+                  | exact (oi' hb hc).elim
+                  | exact (ok' hb.symm hc.symm).elim
+                  | exact (ok' hb hc).elim
+                  | (simp only [hσ, hi, hk] at key; omega)
+            refine ⟨hcase.1, hlen, ta, ?_, fun b => ?_, fun b => ?_, hcase.2⟩
+            · refine two_kinds_of_light hn0 h1 h2 hx ho (fun b c hh => ?_) (fun b hh => ?_) hN hi hk hd hsum hall ?_ ?_
+              · exact ⟨congrArg (fun z => z.2.1) hh, congrArg (fun z => z.2.2) hh⟩
+              · exact ⟨congrArg (fun z => z.2.1) hh, congrArg (fun z => z.2.2) hh⟩
+              · exact fun hh => ti ((f4 i).symm.trans (congrArg Prod.fst hh))
+              · exact fun hh => tk ((f4 k).symm.trans (congrArg Prod.fst hh))
+            · rw [f4]
+              rcases hall b with rfl | rfl | rfl | rfl
+              · exact ti
+              · exact tk
+              · rw [f4, f1]; exact ti'
+              · rw [f4, f1]; exact tk'
+            · rcases hall b with rfl | rfl | rfl | rfl
+              · rw [hi]; exact hN2
+              · rw [hk]; omega
+              · rw [hσ, hi]; exact hN2
+              · rw [hσ, hk]; omega
+  · -- the light does not see them: then all other charges lie along one line
+    refine (line (by rw [← f4, oi]) (by rw [← f4, ok]) fun z => ?_).elim
+    rcases f5 z with rfl | rfl | ⟨b, rfl⟩
+    · exact Or.inr (Or.inr (by ring))
+    · exact Or.inr (Or.inr hta)
+    · rcases hall b with rfl | rfl | rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (by rcases hplace b with e1 | e1 <;> rw [e1, hj]; exact neg_zero))
+      · refine Or.inr (Or.inr ?_)
+        rcases hplace (σ j) with e1 | e1 <;> rw [e1, hσ, hj]
+        exact neg_zero
+
+/-- **Ten branes, images included, can fill all places of pieces that close up exactly, as the stacks of the Standard
+Model with three families on four places, and with two copies of every kind of quark on six. With one brane more, and
+its image, one family of the Standard Model fits as well, beside further matter without colour.** The demands are those
+of `ten_branes_fill_all_places`. The first set has the stacks of `mirrored_three_families_alone`. There the pieces and
+their images were listed separately, and three places stayed empty; here the mirror carries the four places into one
+another. The other three sets have six places. In the second set the quarks have the electric charges `2/3` and `-1/3`,
+up to a common factor, in two copies each, and the four further branes have four different charges, so there is no weak
+force. The third set has the stacks of the Standard Model with two families. Its weak pair has one charge and two
+places. In the fourth a strong stack, a weak stack and a single brane carry one family. The brane that is added has no
+arrows to the strong stack, but some to the other two, and the doublets are even in number. So the three of
+`ten_branes_fill_all_places` rests on taking as few branes as possible. -/
+theorem filled_places_occur :
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+      let p : Fin 4 → ℤ := ![-1, 0, 1, 1]
+      let q : Fin 4 → ℤ := ![3, -3, 3, 0]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![1, 1, -1, -1]
+      let Q : Fin 4 → ℤ := ![0, 0, 3, -3]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3] = 1 ∧ LightAndHeavyQuarks R (p 1) (q 1) 3 σ P Q ![3, -3, -3, 3] (-1) ∧
+        FillsPlaces R p q 1 σ P Q ![2, 1, 0, 3] ![3, 3, 0, 2]) ∧
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+      let p : Fin 6 → ℤ := ![0, 2, 2, 2, 2, 0]
+      let q : Fin 6 → ℤ := ![1, -2, -3, 3, 2, -1]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![2, 2, -2, -2]
+      let Q : Fin 4 → ℤ := ![-2, 2, 3, -3]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧
+        LightAndHeavyQuarks R (p 0) (q 0) 3 σ P Q ![3, -3, 3, -3] (-1) ∧
+        FillsPlaces R p q 0 σ P Q ![5, 4, 3, 2, 1, 0] ![1, 4, 2, 3]) ∧
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+      let p : Fin 6 → ℤ := ![0, 0, -2, -2, -2, -2]
+      let q : Fin 6 → ℤ := ![1, 1, -1, 0, 0, 1]
+      let σ : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+      let P : Fin 4 → ℤ := ![2, 2, -2, -2]
+      let Q : Fin 4 → ℤ := ![-1, 1, 0, 0]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧
+        LightAndHeavyQuarks R (p 0) (q 0) 3 σ P Q ![3, -3, 3, -3] 1 ∧
+        FillsPlaces R p q 0 σ P Q ![1, 0, 5, 4, 3, 2] ![5, 2, 3, 4] ∧ EvenDoublets (p 0) (q 0) 3 σ P Q ∧
+        StandardStacks R (p 0) (q 0) 2 σ P Q ![3, -3, 3, -3] 1) ∧
+      let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+      let p : Fin 6 → ℤ := ![0, 1, 0, 1, 0, 1]
+      let q : Fin 6 → ℤ := ![1, -1, 2, 0, -2, 1]
+      let σ : Fin 6 → Fin 6 := ![1, 0, 3, 2, 5, 4]
+      let P : Fin 6 → ℤ := ![-1, -1, 1, 1, 0, 0]
+      let Q : Fin 6 → ℤ := ![0, 0, 1, -1, 2, -2]
+      IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧
+        LightAndHeavyQuarks R (p 0) (q 0) 3 σ P Q ![3, -3, 3, -3, 0, 0] (-1) ∧
+        FillsPlaces R p q 0 σ P Q ![0, 5, 4, 3, 2, 1] ![3, 3, 5, 1, 2, 4] ∧ EvenDoublets (p 0) (q 0) 3 σ P Q ∧
+        ThreeStacks R (fun j : Option (Fin 6) => j.elim (p 0) P) (fun j => j.elim (q 0) Q) none (some 0) (some 2)
+          (P 2) (Q 2) 1 := by
+  refine ⟨⟨⟨by decide, by decide⟩, by decide, ?_, by decide, by decide, by decide, by decide, by decide⟩,
+    ⟨⟨by decide, by decide⟩, by decide, ?_, by decide, by decide, by decide, by decide, by decide⟩,
+    ⟨⟨by decide, by decide⟩, by decide, ?_, ⟨by decide, by decide, by decide, by decide, by decide⟩, ?_, ?_⟩,
+    ⟨by decide, by decide⟩, by decide, ?_, ⟨by decide, by decide, by decide, by decide, by decide⟩, ?_, ?_⟩
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then 3 else 0) + (if -3 = t then 3 else 0) + (if -3 = t then -3 else 0) +
+      (if 3 = t then -3 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then -2 else 0) + (if -3 = t then -2 else 0) + (if 3 = t then 2 else 0) +
+      (if -3 = t then 2 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_four]
+    change (if 3 = t then -2 else 0) + (if -3 = t then -2 else 0) + (if 3 = t then 2 else 0) +
+      (if -3 = t then 2 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  · unfold EvenDoublets
+    decide
+  · refine ⟨2, 2, 1, by decide, ?_, by decide, by decide⟩
+    unfold ThreeStacks
+    decide
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun t => ?_, by decide⟩
+    rw [Finset.sum_filter, Fin.sum_univ_six]
+    change (if 3 = t then 1 else 0) + (if -3 = t then 1 else 0) + (if 3 = t then -1 else 0) +
+      (if -3 = t then -1 else 0) + (if 0 = t then 0 else 0) + (if 0 = t then 0 else 0) = (0 : ℤ)
+    split_ifs <;> rfl
+  · unfold EvenDoublets
+    decide
+  · unfold ThreeStacks
+    decide
+
+end FewestBranes
 
 /-! ### The round trip as a braid of three strands
 

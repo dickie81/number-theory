@@ -865,6 +865,44 @@ The module proves:
   charges that are zero on every stack that is its own image and have no anomaly. They are the multiples of hypercharge
   if and only if hypercharge has no anomaly, the first stack differs from its image and the second is its own image
   (`SMAnchor.hypercharge_alone_iff`).
+- **The fewest branes** (`SMAnchor.fewest_branes_three_copies`, `SMAnchor.one_light_iff_weak_stack`,
+  `SMAnchor.fewest_branes_three_families`, `SMAnchor.fewest_branes_occur`, `SMAnchor.copies_with_more_places`): let `R`
+  be a mirror and take a stack of `n ≥ 1` branes with the charge `v`, which is not its own image. Let `B` be a finite
+  list of further branes that contains the image of each. Give every brane a whole number, `e₀` to those of the stack
+  and `e b` to the others, not all zero, and the opposite one to the image, such that the charges times these numbers
+  add up to zero. Let no arrows run between the stack and its image, let some arrow run between it and a further brane,
+  and let the arrows between it and the branes with `e b = t` cancel for every `t` (`SMAnchor.LightAndHeavyQuarks`). Now
+  let four pieces close up exactly, let `v` be the charge of one of them, and let every brane in `B` have the charge of
+  a piece or of the image of a piece, with this sign (`SMAnchor.OnPieces`). Then `B` has at least four branes, and if it
+  has four, exactly three arrows run between the stack and each of them, one way or the other, and the charges in `B`
+  add up to zero (`SMAnchor.fewest_branes_three_copies`). If `B` has four branes, any two combinations of the abelian
+  charges of the stacks without an anomaly are multiples of one another if and only if some brane in `B` has the charge
+  of its image (`SMAnchor.one_light_iff_weak_stack`). For `n ≥ 3` there are at least ten branes, images included. If
+  there are ten, if such combinations are multiples of one another and if every stack in `B` that is its own image has
+  an even number of doublets, then `n = 3`, and the branes are the three stacks of `SMAnchor.ThreeStacks` with `N = 3`
+  or `N = -3` (`SMAnchor.fewest_branes_three_families`). Such sets exist, and so do sets with ten branes where one of
+  the last two demands fails (`SMAnchor.fewest_branes_occur`). For every `N ≠ 0` there are a number of places and a set
+  on them that meets all demands, with four branes in `B` and `N` arrows between the stack and each of them, signs left
+  aside (`SMAnchor.copies_with_more_places`).
+- **No empty place** (`SMAnchor.mirror_on_four_places`, `SMAnchor.ten_branes_fill_all_places`,
+  `SMAnchor.filled_places_occur`): let a mirror carry the charge of each of four pieces to that of one of them, up to
+  the sign, let the pieces close up exactly, and let some arrow run between two of them. Then three arrows run between
+  any two neighbours. The mirror keeps the charge of one piece, turns that of the opposite piece round and exchanges the
+  other two, up to the sign, and between opposite pieces there are three arrows for one pair and six for the other
+  (`SMAnchor.mirror_on_four_places`). Now take any finite number of pieces that close up exactly, and a stack of `n ≥ 3`
+  branes and a list `B` as in the last item. Let the mirror exchange the pieces or keep them, up to signs. Let every
+  brane lie on a piece, with its charge or the opposite one, let its image lie on the mirrored piece, and let every
+  piece hold the stack, its image or a brane in `B` (`SMAnchor.FillsPlaces`). Then there are at least ten branes, images
+  included. If there are ten, then `n = 3`, every stack in `B` that is its own image has an even number of doublets, and
+  one of two things holds. Either there are four pieces, the stack and its image lie on the same one, the branes are the
+  three stacks with `N = 3` or `N = -3`, and any two combinations of the abelian charges without an anomaly are
+  multiples of one another. Or there are six pieces, the stack and its image lie on two of them, no brane in `B` lies on
+  the piece of its image, and two arrows run between the stack and each brane in `B`, one way or the other. In this case
+  not all combinations without an anomaly are multiples of one another, if branes on different pieces count as different
+  stacks. And either the branes are the three stacks with `N = 2` or `N = -2`, and all these combinations are multiples
+  of one another if branes with the same charge count as one stack, or the four branes in `B` have four different
+  charges (`SMAnchor.ten_branes_fill_all_places`). All this occurs. On six pieces there is also such a set with twelve
+  branes that contains the three stacks with `N = 1` (`SMAnchor.filled_places_occur`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2827,7 +2865,59 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.five_pieces_never_close`), one and two families fit as well (`SMAnchor.six_places_allow_one_and_two`), and
   with enough places every number does (`SMAnchor.three_stacks_with_more_places`). That pieces close up at all, that
   they do so before their images are added, and that there are as few as possible are choices, made after the answer was
-  known. The three stacks and their forces are put in too.
+  known. The three stacks and their forces are put in too; the next item puts in
+  less.
+- **If less is put in, but one kind of light to begin with and an even number of weak doublets are asked for, the
+  smallest sets with at least three colours on four places are still the stacks of the Standard Model with three
+  families.** In the last item the three stacks were put in. Now the list of demands does not ask for a weak force,
+  hypercharge, certain kinds of matter, a number of families or an empty place. It is this: pieces close up exactly and
+  by themselves, on as few places as possible, which is four. A mirror gives every brane an image. There is a strong
+  force that tells quarks from antiquarks, so it has at least three colours. There is one kind of light to begin with,
+  before any Higgs field. In the end light is left over, there are quarks, and every quark can be heavy, with masses
+  that keep the number of quarks less antiquarks. If there is a weak force, the number of its doublets is even, because
+  of Witten's anomaly. The branes lie on the four places, no two with opposite charges on the same place, while their
+  images need not lie there. And there are as few branes as possible. Then there are ten branes, five and their images:
+  three for the strong force, one that forms the weak stack together with its image, and a single brane. They carry
+  exactly three families, and the light sees the quarks with charges in the ratio of `2/3` to `-1/3`
+  (`SMAnchor.fewest_branes_three_families`). Two parts of this need fewer demands. Three copies of every kind of quark
+  come with the fewest branes for any number of colours, whether or not there is a weak force
+  (`SMAnchor.fewest_branes_three_copies`). And the smallest sets have a weak force exactly when there is one kind of
+  light to begin with (`SMAnchor.one_light_iff_weak_stack`). Without this demand a set with the same quarks and no weak
+  force is just as small (`SMAnchor.fewest_branes_occur`). But this is not an explanation. The demands were chosen with
+  the answer in view, and two of them were added after a first computer search, which had left other sets over: that the
+  doublets are even in number, which is no choice, and that masses keep the number of quarks less antiquarks. If they
+  need to keep only the light's charge, there is a set just as small with one kind of light and no weak force: its
+  strong stack has four branes to begin with, and a Higgs field takes one of them off, so that three colours are left
+  (computed, not formalised). That pieces close up at all, that they do so by themselves, that there is a mirror and
+  that nature takes the smallest set are assumptions, and nothing outside these pages supports them. To ask for light
+  and for heavy charged matter is not new either: Gato-Rivera and Schellekens (2014) get the forces and the matter of
+  one family from this for a pair of stacks, and leave the number of families open. With more places other numbers of
+  families are possible, one and two with six (`SMAnchor.six_places_allow_one_and_two`) and every number in the end
+  (`SMAnchor.copies_with_more_places`).
+- **If no place may be empty, ten branes are the fewest, and they fill all places in two ways only. One of them is the
+  Standard Model's stacks with three families.** This list of demands is shorter than the last one. The mirror carries
+  the places into one another, up to the sign of a charge, and every place holds a brane or an image. There is a strong
+  force with at least three colours. Light is left over, there are quarks, and every quark can be heavy, with masses
+  that keep the number of quarks less antiquarks. And there are as few branes as possible. How many places there are is
+  not asked, nor how many kinds of light, nor whether the doublets of a weak force are even in number. Ten branes,
+  images included, can meet this on four places or on six (`SMAnchor.ten_branes_fill_all_places`), and both occur
+  (`SMAnchor.filled_places_occur`). The doublets of a weak force are even in number in both ways, without being asked
+  for. On four places they are the three stacks of the last item with three families, and there is one kind of light to
+  begin with. The place that stayed empty in the items above now holds the image of the single brane. This does not
+  contradict the item on three families that do not stand alone. There a stack and its image have a place each, unless
+  they have the same charge. Here the strong stack and its image can share one, and on four places they do. On six
+  places every kind of quark comes in two copies. A brane and its image may have the same charge there, on two different
+  places. If these two count as a weak stack, all branes together are the stacks of the Standard Model with two
+  families, and there is one kind of light to begin with. If there is no such pair, there is no weak force, and there is
+  more than one kind of light. So it is the number of places that tells three families from two, and to ask for as few
+  places as possible is one more choice. This does not explain three families either. The list was again made with the
+  answer in view, and that pieces close up, that there is a mirror, that no place is empty and that nature takes the
+  fewest branes are assumptions. The last one decides: with one brane more, and its image, one family fits as well, on
+  six places and beside further matter without colour (`SMAnchor.filled_places_occur`). There is also a price. On four
+  places, and also in this set with one family, the strong stack and its image share one place with opposite charges,
+  like a brane and an antibrane. In string theory such a pair is unstable (Sen 1998), and nothing here says what would
+  hold it. If it is not allowed, then of the two ways with ten branes only the second is left, with two copies of every
+  kind of quark.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3108,6 +3198,10 @@ itself. What is proved is relative, as listed.
 - Three stacks and one further place: the paper of Berenstein and Pinansky named above, p. 2 (the stacks and their
   matter), and that of Ibáñez, Marchesano and Rabadán, p. 8 (which combinations of abelian charges can have a massless
   force).
+- The fewest branes: the papers of Berenstein and Pinansky and of Ibáñez, Marchesano and Rabadán named above, for the
+  stacks and for massless forces, and that of Gato-Rivera and Schellekens (2014), for the demands on light and on
+  charged matter. That a brane and an antibrane on top of each other are unstable: A. Sen, *Tachyon condensation on the
+  brane antibrane system*, JHEP 08 (1998), 012, arXiv hep-th/9805170, abstract.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3547,6 +3641,25 @@ No paper here uses these results; they are formalised for their own sake.
   massless one, and that a stack that is its own image has no abelian charge is not formalised. In
   `SMAnchor.hypercharge_alone_iff` the last of these is a condition: a combination has to be zero on such a stack. That
   the further places are empty is said in words: the statements count the pieces and do not ask what else sits on them.
+- **Light and heavy quarks.** `SMAnchor.LightAndHeavyQuarks` is a list of equations between whole numbers. That a brane
+  and its image have opposite charges under a light, that an abelian force with an anomaly cannot stay without a mass,
+  that a Higgs field can take a stack apart, and that a mass joins two arrows of opposite charge is physics and not
+  formalised. The equal numbers in this list are what masses need; that some Higgs field on the stacks then gives every
+  quark a mass is not shown. The masses are assumed to keep the charge under the strong stack, also where its force is
+  massive. Effects from outside the stacks could break this charge. That a stack that is its own image carries a weak
+  force and has no abelian charge is an assumption about the mirror plane. With the other kind of plane a brane and its
+  image give a second light instead. `SMAnchor.OneLight` compares combinations of the abelian charges; that each
+  combination without an anomaly gives a kind of light is a demand rather than a fact, as in
+  `SMAnchor.hypercharge_alone_iff`. Particles without colour are not asked to be heavy.
+- **Places and branes.** `SMAnchor.OnPieces` and `SMAnchor.FillsPlaces` are statements about charges. A place is a piece
+  in the list that closes up, not a point in space, and the sign of its charge is free, because the closing does not
+  notice it. In `SMAnchor.FillsPlaces` it is free for every brane, so a brane and another one with the opposite charge
+  may share a place. In `SMAnchor.OnPieces` every piece has one sign for all its branes. If opposite branes could share
+  a piece there, sets with six copies of every kind of quark would be as small (computed, not formalised). In
+  `SMAnchor.OneLight` it has to be said which branes form one stack. The branes are named there by their charge alone or
+  by their place and their charge, and on six places the two can give different answers. Whether branes on such places
+  are stable, and whether the strong stack and its image stay apart when they share one, is not formalised and not
+  answered here.
 - **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
   `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
   that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
@@ -4084,6 +4197,42 @@ No paper here uses these results; they are formalised for their own sake.
   every number come from `SMAnchor.further_pieces_close_any_set`. For the abelian charges, the differences between the
   charges of the stacks and those of their images all lie along one line. So if the first two stacks both differ from
   their images, some combination of these two charges alone has no anomaly, and it is not a multiple of hypercharge.
+- **The fewest branes.** The image of the strong stack has the opposite charge, because it differs from the stack and no
+  arrows run between the two. So a brane and its image have equally many arrows to the strong stack. The anomaly forbids
+  a light that sees the strong stack alone. If a brane that the light sees has arrows to the strong stack, a second
+  brane with the same number under the light has to take them back, and the images of the two have the opposite number,
+  which makes four. Otherwise there are two branes that the light sees and at least two others with arrows. With just
+  four, these two would be their own images, and on four places they would lie on two different pieces without arrows
+  between them, against `SMAnchor.four_pieces_all_joined`. With four branes, `N` arrows run to one piece and `N` back
+  from another. For these two and the strong stack `x² + y² + z² = ± x y z` reads `2 N² + z² = ± N² z`, and `N` is three
+  up to a sign, as in `SMAnchor.three_stacks_and_one_empty_place`. For the abelian charges, all differences between a
+  charge and its image lie along the charge of the strong stack, so there is one condition for as many numbers as there
+  are stacks with an image of their own. If the weak stack is its own image, its charge and that of the single brane add
+  up to a multiple of the charge of the strong stack, and this multiple divides two. For three colours an even number of
+  doublets leaves only `1` and `-1`, and these belong to hypercharge.
+- **No empty place.** Just one of four pieces that close up exactly has a charge that is three times a simple one
+  (`SMAnchor.closing_needs_threefold_charge`), so the mirror keeps its place. Then it keeps a second one. It cannot keep
+  both charges or turn both round, because arrows run between the two, and for the same reason it exchanges the places
+  that are left. As many arrows then run from a kept place to one of the exchanged ones as to the other, up to signs,
+  and `x² + y² + z² = ± x y z` leaves three for each, and `3` or `6` for each of the two opposite pairs. The product of
+  these two numbers is a sum or a difference of two nines and not zero, so it is 18, and one pair has `3` and the other
+  `6`. That the kept places lie opposite each other follows from the signs. For ten branes there are four further ones
+  as in the last item, and those with arrows to the strong stack have `N` each, up to signs. If the mirror keeps the
+  places of two of these that are not images of one another, all other places have charges along that of the strong
+  stack. Going round these changes nothing in this charge, and then the pieces do not close up. If the mirror keeps the
+  place of one of them, there are four places or five, and five do not close up (`SMAnchor.five_pieces_never_close`). On
+  four, `N` is three as before, and three arrows run between the weak stack and the single brane, so the multiple of the
+  last item is `1` or `-1`. If the mirror keeps none, there are at most six places. Three or five do not close up, and
+  four would need arrows between any two of them (`SMAnchor.four_pieces_all_joined`), also between the strong stack and
+  its image, so there are six. Four pieces with `N` arrows each, with `m` rounds along the charge of the strong stack in
+  between, close up only if `m N² = 8`, which follows from comparing the two halves of the way round. The strong stack
+  and its image are two such rounds, so `N` is two up to a sign. If one of the four further branes has the charge of its
+  image, the charges of the four, with their signs chosen alike, lie on one line, two at one point and the others at
+  equal distances `z` on both sides. The two halves, and three pieces against one where three follow each other, then
+  give two for `z` as well, up to a sign, as many arrows as between the strong stack and each of the four. So these are
+  the stacks of the Standard Model with two families. If none of the four has the charge of its image, all four charges
+  are different: the arrows between the strong stack and a brane run the same way as for its image, and the other way
+  for the other two, so two branes that are not images of one another never have the same charge.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which
