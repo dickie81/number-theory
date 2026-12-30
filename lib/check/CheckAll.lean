@@ -3563,6 +3563,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.own_image_even
 #print axioms SMAnchor.never_three_without_empty_pieces
 #print axioms SMAnchor.two_families_without_empty_pieces
+#print axioms SMAnchor.equal_numbers_of_charge
+#print axioms SMAnchor.families_leave_light_doublets
+#print axioms SMAnchor.odd_families_leave_a_massless_quark
+#print axioms SMAnchor.three_families_with_every_mass
+#print axioms SMAnchor.two_families_with_every_mass
+#print axioms SMAnchor.three_families_every_piece_filled
+#print axioms SMAnchor.four_pieces_with_images
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

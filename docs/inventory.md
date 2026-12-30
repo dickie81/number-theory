@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3295 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3302 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2007 |
+| `lib/core` | 320 | 2014 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2150,6 +2150,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.coprime_charges_prime_to_six`: If each of the four stacks of the Standard Model has a coprime charge, the stacks can carry just those numbers of families, other than zero, that are prime to six ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twist_blind_rules_set_no_limit`: If two sets of pieces each close up exactly, a demand that does not notice the twist sets no limit to the arrows between a piece of one set and a piece of the other, as long as neither has the charge zero or a charge along the direction of the twist ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twist_blind_rules_allow_all_or_none`: On the eight pieces used for `any_number_of_families_on_eight_pieces`, a demand that does not notice when one closed half is twisted against the other holds for every number of families, or for none ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.equal_numbers_of_charge`: If a square table of masses has a determinant other than zero and every mass in it keeps a charge, then for every value of the charge there are as many particles in the rows with this value as there are in the columns with the opposite one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_leave_light_doublets`: On stacks that balance and have no images, with the strong and the weak force on one stack each, families of the Standard Model always leave further doublets of the weak force, beside their lepton doublets, without a mass, if every mass keeps the charge under the weak stack, as those without a Higgs field do ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.odd_families_leave_a_massless_quark`: With images in a mirror, a weak stack that has an image of its own and no colour sextets, an odd number of families always leaves a quark without a mass, a known or a further one, as long as every mass keeps the charge under the strong stack ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_with_every_mass`: Three families of the Standard Model can stand alone on stacks that close up exactly with their images, with a mass for every quark and for the electron and its heavier copies from a single Higgs field, if three pieces are empty ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_families_with_every_mass`: Two families can stand alone in the same way, with a mass for every quark and for the electron and its heavier copy from a single Higgs field, if just one piece is empty ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_every_piece_filled`: Three families of the Standard Model also fit on stacks that close up exactly with their images and balance with no piece empty, if a second stack is its own image and all further stacks come in pairs of opposite charge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_pieces_with_images`: Take four pieces that close up exactly by themselves, add their images in any mirror, and let the strong and the weak force live on two of the four. If no arrows run between the strong stack and its image, the number of families is a multiple of six if the weak stack has an image of its own, and zero, three or six if it is its own image ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

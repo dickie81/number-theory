@@ -433,6 +433,20 @@ singles the group out, and the facts that limit the answer.
   its own image and no other one is, the number of families is even. If every stack has an image of its own and there
   are no other coloured particles and no triplets of the weak force, it is not three. Two families and four can stand
   alone, and with empty pieces three can as well (`mirrored_three_families_alone`).
+* **Masses for every known particle, and for every further one** (`equal_numbers_of_charge`,
+  `families_leave_light_doublets`, `odd_families_leave_a_massless_quark`, `three_families_with_every_mass`,
+  `two_families_with_every_mass`, `three_families_every_piece_filled`, `four_pieces_with_images`): further particles do
+  no harm if they can have a large mass without a Higgs field. But a mass keeps the charges of the stacks, unless
+  something from outside breaks them. Let the strong and the weak force live on one stack each. Without images, if all
+  charges balance, families therefore always leave doublets of the weak force, beside their lepton doublets, without
+  such a mass. With images, if the weak stack has an image of its own and there are no colour sextets, an odd number of
+  families always leaves a quark without a mass, a known or a further one. If the weak stack and a second piece are
+  their own images, three families can pass. They can stand alone if this second piece is empty and one further piece
+  and its image are empty too, and then a single Higgs field can give a mass to every quark and to the electron and its
+  heavier copies. They also fit with no piece empty, beside many further particles that all have partners of opposite
+  charge. Two families can stand alone in the same way with one empty piece. Last, take the smallest set that closes up
+  exactly by itself, four pieces, and add its images. If no arrows run between the strong stack and its image, it
+  carries three families, a multiple of six or none.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -21428,6 +21442,328 @@ theorem twist_blind_rules_allow_all_or_none (P : (Fin 8 → ℤ) → (Fin 8 → 
     fin_cases j <;> simp <;> ring
 
 end TwistBlind
+
+/-! ### Masses for every known particle, and for every further one
+
+To ask that nothing is left over beside the families is to ask for more than experiments do. A further particle does no
+harm if it can have a large mass of its own, that is one without a Higgs field. So this section asks two other questions
+of a set of stacks. Can every quark, the electron and its heavier copies get a mass from a Higgs field that is a string
+between the weak stack and another one? And can every further particle get a mass of its own?
+
+Only terms count that the stacks themselves allow. In such a term the charges of all strings under every stack add up to
+zero. Strings that feel no colour, no weak force and no hypercharge may take part in it, any number of them. A string
+without colour has no charge under the strong stack, and without images a string that feels no weak force has none under
+the weak stack. So a mass of a quark always keeps the charge under the strong stack, and a mass without a Higgs field
+also that under the weak stack, if there are no images. Effects from outside the stacks that break these charges are
+left out. The strong and the weak force live on one stack each.
+
+Without images, if all charges balance, families then fail the second question (`families_leave_light_doublets`). With
+images, if the weak stack has an image of its own and there are no colour sextets, an odd number of families fails at
+least one of the two, because some quark, a known or a further one, stays without a mass
+(`odd_families_leave_a_massless_quark`). So an odd number needs a weak stack that is its own image, and if the pieces
+close up exactly it also needs a second piece that stands alone as its own image (`own_image_even`). This piece may be
+empty, and then three families can stand alone (`three_families_with_every_mass`). Or it may hold branes, and then three
+families fit with no piece empty, beside many further particles that all have partners of opposite charge
+(`three_families_every_piece_filled`). But two families pass as well (`two_families_with_every_mass`).
+
+The last result is about the smallest set that closes up exactly by itself, four pieces, with its images added. If no
+arrows run between the strong stack and its image, which the quarks need for their masses, such a set carries three
+families, a multiple of six or none (`four_pieces_with_images`). -/
+
+section EveryMass
+
+/-- **If a square table of masses has a determinant other than zero and every mass in it keeps a charge, then for every
+value of the charge there are as many particles in the rows with this value as there are in the columns with the
+opposite one.** The entry `M i j` is the mass that joins the particle `i` of the rows to the particle `j` of the
+columns, and it keeps the charge if the charges `r i` and `c j` of the two add up to zero. The determinant is zero
+exactly when some mixture of the particles in the rows has no mass. The values may lie in any group, for example in the
+integers. The reason is that at least one product in the expansion of the determinant is not zero, and it pairs every
+row with a column of the opposite charge. -/
+theorem equal_numbers_of_charge {κ A : Type*} [Fintype κ] [DecidableEq κ] [AddGroup A] [DecidableEq A] {r c : κ → A}
+    {M : Matrix κ κ ℂ} (hM : ∀ i j, M i j ≠ 0 → r i + c j = 0) (hdet : M.det ≠ 0) (x : A) :
+    (Finset.univ.filter fun i => r i = x).card = (Finset.univ.filter fun j => c j = -x).card := by
+  rw [Matrix.det_apply] at hdet
+  obtain ⟨σ, -, h⟩ := Finset.exists_ne_zero_of_sum_ne_zero hdet
+  have h1 : ∀ j, c j = -r (σ j) := fun j => eq_neg_of_add_eq_zero_right (hM _ _ fun h2 => h (by
+    rw [Finset.prod_eq_zero (f := fun i => M (σ i) i) (Finset.mem_univ j) h2, smul_zero]))
+  refine (Finset.card_bij (fun j _ => σ j) (fun j hj => ?_) (fun _ _ _ _ h => σ.injective h) fun i hi =>
+    ⟨σ.symm i, ?_, σ.apply_symm_apply i⟩).symm
+  · rw [Finset.mem_filter, h1] at hj
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, neg_injective hj.2⟩
+  · rw [Finset.mem_filter] at hi
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    rw [h1, σ.apply_symm_apply, hi.2]
+
+/-- **On stacks that balance and have no images, with the strong and the weak force on one stack each, families of the
+Standard Model always leave further doublets of the weak force, beside their lepton doublets, without a mass, if every
+mass keeps the charge under the weak stack, as those without a Higgs field do.** The strong force lives on the stack `a`
+of three branes and the weak force on the stack `b`. From `a` to `b` run `N` quark doublets, those that run the other
+way taken off, and `N` is not zero. A doublet without colour is a string with one end on `b`. It has the charge `1`
+under this stack if it leaves and `-1` if it arrives. The table `M` lists all of them but the lepton doublets of the
+families, both in its rows and in its columns, because a mass joins two doublets. The lepton doublets are left out
+because they may stay without a mass until a Higgs field gives them one. There are as many of them as families, so the
+number `k` of those that leave, less those that arrive, is at most as large as `N`, signs left aside. By
+`doublets_left_over` all doublets that leave are `3 N` more than those that arrive. So the others cannot all be paired,
+and the determinant is zero: some mixture of them has no mass. -/
+theorem families_leave_light_doublets {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    {p q : ι → ℤ} {n : ι → ℕ} {a : ι} (b : ι) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (ha : n a = 3) {N k : ℤ} (hN : p a * q b - q a * p b = N) (hN0 : N ≠ 0) (hk : |k| ≤ |N|) {c : κ → ℤ}
+    (hc : ((Finset.univ.filter fun i => c i = 1).card : ℤ) - (Finset.univ.filter fun i => c i = -1).card =
+      ∑ j ∈ Finset.univ.erase a, (n j : ℤ) * (p b * q j - q b * p j) - k)
+    {M : Matrix κ κ ℂ} (hM : ∀ i j, M i j ≠ 0 → c i + c j = 0) : M.det = 0 := by
+  by_contra hdet
+  rw [equal_numbers_of_charge hM hdet 1, sub_self, (doublets_left_over a b hP hQ).1, ha, hN] at hc
+  push_cast at hc
+  rcases abs_cases k with ⟨h1, _⟩ | ⟨h1, _⟩ <;> rcases abs_cases N with ⟨h2, _⟩ | ⟨h2, _⟩ <;> omega
+
+/-- **With images in a mirror, a weak stack that has an image of its own and no colour sextets, an odd number of
+families always leaves a quark without a mass, a known or a further one, as long as every mass keeps the charge under
+the strong stack.** The stacks come with their images as in `never_three_without_empty_pieces`, but they need not close
+up or balance, and pieces may be empty. `m i j` counts the arrows from `i` to `j`, `(x, y)` is the charge of the mirror
+plane, and `h6` says that there are no sextets, pairs of opposite charge left aside. The table `M` has the triplets of
+colour in its rows and the antitriplets in its columns, with their charges `r` and `c` under the strong stack `a`. A
+string that leaves this stack for another one is a triplet with the charge `1`, and one that arrives is an antitriplet
+with `-1`. A string from the stack to its own image is, without sextets, an antisymmetric tensor. This is an antitriplet
+too, but with the charge `2`. Its partner of opposite charge, a string from the image to the stack, is a triplet with
+`-2`. `hT` says how many more partners than tensors there are. The families are counted by their quark doublets, those
+that run from `a` to the weak stack `b` or its image less those that run the other way. If this number is odd, so is the
+number of partners less tensors, and then it is not zero. So the determinant is zero, and some mixture of the triplets
+has no mass. If the weak stack stands alone as its own image and no other piece does, the number of families is even as
+soon as the pieces close up exactly (`own_image_even`). That such a tensor forbids some of the quark masses is known (D.
+Berenstein and S. Pinansky, arXiv hep-th/0610104, p. 2). -/
+theorem odd_families_leave_a_massless_quark {ι κ : Type*} [Fintype κ] [DecidableEq κ] {R : Matrix (Fin 2) (Fin 2) ℤ}
+    (hR : IsMirror R) {p q : ι → ℤ} {a b : ι} {P Q : ι ⊕ ι → ℤ} (hP : P = withMirrorP R p q)
+    (hQ : Q = withMirrorQ R p q) {m : ι ⊕ ι → ι ⊕ ι → ℤ} (hm : ∀ i j, m i j = P i * Q j - Q i * P j) {x y : ℤ}
+    (h6 : m (.inr a) (.inl a) = x * Q (.inl a) - y * P (.inl a)) {r c : κ → ℤ}
+    (hT : 2 * (((Finset.univ.filter fun i => r i = -2).card : ℤ) - (Finset.univ.filter fun j => c j = 2).card) =
+      m (.inr a) (.inl a) + (x * Q (.inl a) - y * P (.inl a)))
+    {M : Matrix κ κ ℂ} (hM : ∀ i j, M i j ≠ 0 → r i + c j = 0)
+    (hN : Odd (m (.inl a) (.inl b) + m (.inl a) (.inr b))) : M.det = 0 := by
+  by_contra hdet
+  have h1 := equal_numbers_of_charge hM hdet (-2)
+  rw [neg_neg] at h1
+  have h2 : m (.inr a) (.inl a) = 0 := by
+    rw [h1, sub_self, ← h6] at hT
+    omega
+  subst hP hQ
+  obtain ⟨s, t, u, rfl, hr⟩ := mirror_form hR
+  rw [hm] at h2 hN
+  rw [hm] at hN
+  change (s * p a + t * q a) * q a - (u * p a + -s * q a) * p a = 0 at h2
+  change Odd (p a * q b - q a * p b + (p a * (u * p b + -s * q b) - q a * (s * p b + t * q b))) at hN
+  have key : ∀ s t u A B C D : ZMod 2, s * s + t * u = 1 → (s * A + t * B) * B - (u * A + -s * B) * A = 0 →
+      A * D - B * C + (A * (u * C + -s * D) - B * (s * C + t * D)) = 0 := by decide
+  have h3 := congrArg (Int.cast : ℤ → ZMod 2) hr
+  have h4 := congrArg (Int.cast : ℤ → ZMod 2) h2
+  push_cast at h3 h4
+  have h5 : ((p a * q b - q a * p b + (p a * (u * p b + -s * q b) - q a * (s * p b + t * q b)) : ℤ) : ZMod 2) = 0 := by
+    push_cast
+    exact key s t u (p a) (q a) (p b) (q b) h3 h4
+  rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h5
+  exact Int.not_even_iff_odd.mpr hN (even_iff_two_dvd.mpr (by exact_mod_cast h5))
+
+/-- **Three families of the Standard Model can stand alone on stacks that close up exactly with their images, with a
+mass for every quark and for the electron and its heavier copies from a single Higgs field, if three pieces are empty.**
+The set is that of `mirrored_three_families_alone`, where the mirror, the balance and all numbers of arrows are given.
+Its pieces are, in this order, a single brane, the strong stack, three empty pieces, the images of the first two in the
+reverse order and the weak stack, which is its own image. `e` has the charges of the pieces under the strong stack and
+the single brane. An image has the opposite ones and the weak stack none. A string from `i` to `j` has the charge
+`s i j`. After the closing come the arrows, three each for quark doublets, up and down antiquarks and lepton doublets.
+The six from the single brane to its image count twice, because every one of them occurs twice, so they are three
+positrons. The next line is about masses, for the up-type quarks, the down-type quarks and the electron and its copies.
+In each the two particles and a string between the single brane and the weak stack have the charge zero. It is the same
+string for all three, once from the single brane to the weak stack and twice the other way round, as its complex
+conjugate. Then comes the term that can give neutrinos a small mass, with two lepton doublets and twice the Higgs field.
+The last line has the first charge of the five kinds of particle, `1` for quarks and `-1` for antiquarks. So every
+allowed term keeps the number of quarks less antiquarks. These are the stacks of the minimal quiver Standard Model of D.
+Berenstein and S. Pinansky (arXiv hep-th/0610104), and the masses of the quarks and of the electron and its copies are
+those of its eq. (1) on p. 2. They do not ask that the pieces close up exactly. That neutrinos are so light is hard to
+explain in this model, they note on p. 4. -/
+theorem three_families_with_every_mass :
+    let p : Fin 8 → ℤ := ![-1, 0, 1, 1, 1, 0, -1, 1]
+    let q : Fin 8 → ℤ := ![3, -3, 3, 0, -3, 3, -3, 0]
+    let e : Fin 8 → Fin 2 → ℤ := ![![0, 1], ![1, 0], 0, 0, 0, ![-1, 0], ![0, -1], 0]
+    let s : Fin 8 → Fin 8 → Fin 2 → ℤ := fun i j => e i - e j
+    roundTrip p q [0, 1, 2, 3, 4, 5, 6, 7] = 1 ∧
+      (p 1 * q 7 - q 1 * p 7 = 3 ∧ p 6 * q 1 - q 6 * p 1 = 3 ∧ p 0 * q 1 - q 0 * p 1 = 3 ∧ p 7 * q 0 - q 7 * p 0 = 3 ∧
+        p 0 * q 6 - q 0 * p 6 = 2 * 3) ∧
+      (s 1 7 + s 6 1 + s 0 7 = 0 ∧ s 1 7 + s 0 1 + s 7 0 = 0 ∧ s 7 0 + s 0 6 + s 7 0 = 0) ∧
+      s 7 0 + s 7 0 + s 0 7 + s 0 7 = 0 ∧
+      s 1 7 0 = 1 ∧ s 6 1 0 = -1 ∧ s 0 1 0 = -1 ∧ s 7 0 0 = 0 ∧ s 0 6 0 = 0 := by
+  decide +kernel
+
+/-- **Two families can stand alone in the same way, with a mass for every quark and for the electron and its heavier
+copy from a single Higgs field, if just one piece is empty.** So these demands do not single out three. The pieces are,
+in this order, a single brane, the strong stack, one empty piece that is its own image, the images of the first two in
+the reverse order and the weak stack, which is its own image. The mirror is `(x, y) ↦ (x, -y)`, `n` has the numbers of
+branes and `l` the hypercharges in sixths. The first lines have the mirror and the closing, the images, the balance, for
+a mirror plane without charge, and the hypercharge, which has no anomaly. Then come all arrows from the strong stack and
+from the single brane, two for every kind of particle of a family. As in `three_families_with_every_mass`, those from
+the single brane to its image count twice. The last line has the same three masses, for the up-type quarks, the
+down-type quarks and the electron and its copy, from a single Higgs field. -/
+theorem two_families_with_every_mass :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 6 → ℤ := ![-1, 0, 1, 0, -1, 1]
+    let q : Fin 6 → ℤ := ![2, -2, 0, 2, -2, 0]
+    let n : Fin 6 → ℕ := ![1, 3, 0, 3, 1, 2]
+    let l : Fin 6 → ℤ := ![-3, -1, 0, 1, 3, 0]
+    let e : Fin 6 → Fin 2 → ℤ := ![![0, 1], ![1, 0], 0, ![-1, 0], ![0, -1], 0]
+    let s : Fin 6 → Fin 6 → Fin 2 → ℤ := fun i j => e i - e j
+    (IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1) ∧
+      (∀ j, (R 0 0 * p j + R 0 1 * q j, R 1 0 * p j + R 1 1 * q j) =
+        (![(p 4, q 4), (p 3, q 3), (p 2, q 2), (p 1, q 1), (p 0, q 0), (p 5, q 5)] : Fin 6 → ℤ × ℤ) j) ∧
+      (∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧
+      (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+      (∀ j, p 1 * q j - q 1 * p j = (![-2, 0, 2, 0, -2, 2] : Fin 6 → ℤ) j) ∧
+      (∀ j, p 0 * q j - q 0 * p j = (![0, 2, -2, -2, 4, -2] : Fin 6 → ℤ) j) ∧
+      s 1 5 + s 4 1 + s 0 5 = 0 ∧ s 1 5 + s 0 1 + s 5 0 = 0 ∧ s 5 0 + s 0 4 + s 5 0 = 0 := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> decide +kernel
+
+set_option maxRecDepth 20000 in
+/-- **Three families of the Standard Model also fit on stacks that close up exactly with their images and balance with
+no piece empty, if a second stack is its own image and all further stacks come in pairs of opposite charge.** The mirror
+is `(x, y) ↦ (x, -y)`, `n` has the numbers of branes, `l` the hypercharges in sixths, `σ` the images and `m i j` the
+number of arrows from `i` to `j`. The pieces that close up are `0` to `19`. The weak stack `0` and the stack `10` stand
+alone as their own images. The stack `10` holds two branes, one with the hypercharge `3` and its image with `-3`. This
+image is listed once more, as `20`, because it sits on the same piece. The strong stack is `1`, and `5` and `7` are the
+stacks of the leptons. Three quark doublets run from `1` to `0`, three up and three down antiquarks from `10` and `20`
+to `1`, three lepton doublets from `0` to the lepton stacks, and three positrons and three right-handed neutrinos from
+there to `10` and `20`. A string between `0` and `10` has the charges of the Higgs field. The way round from `1` to `0`,
+on to `10` or `20` and back to `1` adds up to no charge at all, and so does the one from `0` to a lepton stack, on to
+`10` and back. So this one field can give a mass to every quark and to the electron and its heavier copies. No arrows
+run between the strong stack and the lepton stacks or its own image. All other stacks are single branes and come in
+pairs, `2` and `4`, `3` and `6`, `8` and `9`, with opposite charges and equal hypercharges. The last lines say this, and
+that for each pair there is a third stack of the same hypercharge with arrows to it. So for every arrow from any stack
+to one brane of a pair there is one from the other brane to that stack, a particle of the opposite kind. The two can
+have a large mass together without a Higgs field, because two strings that feel none of the forces make up for the
+difference of their charges, one from the first brane of the pair to the third stack and one from there to the second.
+The images do the same. All further particles that feel a force have the charges of a known particle or of its
+antiparticle. For one and for two families there are such sets too, found by computer and not formalised. So this does
+not explain why there are three. -/
+theorem three_families_every_piece_filled :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 21 → ℤ := ![1, 0, 1, 1, -1, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -1, 1, 1, 0, -1]
+    let q : Fin 21 → ℤ := ![0, -3, 2, 0, -2, 1, 0, 1, 1, -1, 0, 1, -1, -1, 0, -1, 2, 0, -2, 3, 0]
+    let n : Fin 21 → ℕ := ![2, 3, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 3, 1]
+    let l : Fin 21 → ℤ := ![0, -1, 3, 3, 3, -3, 3, -3, 3, 3, 3, -3, -3, 3, -3, 3, -3, -3, -3, 1, -3]
+    let σ : Fin 21 → Fin 21 := ![0, 19, 18, 17, 16, 15, 14, 13, 12, 11, 20, 9, 8, 7, 6, 5, 4, 3, 2, 1, 10]
+    let m : Fin 21 → Fin 21 → ℤ := fun i j => p i * q j - q i * p j
+    (IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] = 1) ∧
+      (∀ j, 1 ≤ n j ∧ R 0 0 * p j + R 0 1 * q j = p (σ j) ∧ R 1 0 * p j + R 1 1 * q j = q (σ j) ∧
+        n (σ j) = n j ∧ l (σ j) = -l j) ∧
+      (∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧
+      (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+      (m 1 0 = 3 ∧ m 10 1 = 3 ∧ m 20 1 = 3 ∧ n 5 * m 0 5 + n 7 * m 0 7 = 3 ∧
+        n 5 * m 5 10 + n 7 * m 7 10 = 3 ∧ n 5 * m 5 20 + n 7 * m 7 20 = 3) ∧
+      (∀ j ∈ [5, 7, 13, 15, 19], m 1 j = 0) ∧
+      ∀ t ∈ ([(2, 4, 3), (3, 6, 8), (8, 9, 3)] : List (Fin 21 × Fin 21 × Fin 21)),
+        p t.2.1 = -p t.1 ∧ q t.2.1 = -q t.1 ∧ n t.2.1 = n t.1 ∧ l t.2.1 = l t.1 ∧ l t.2.2 = l t.1 ∧
+          m t.1 t.2.2 ≠ 0 := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- If a charge and its image in a mirror have no arrows between them, the image is the charge itself or its opposite.
+In the first case the image of any other charge has the opposite number of arrows with it, in the second the same. -/
+private theorem image_along_itself {r s t a₁ a₂ : ℤ} (b₁ b₂ : ℤ) (hr : r * r + s * t = 1)
+    (h0 : (r * a₁ + s * a₂) * a₂ - (t * a₁ + -r * a₂) * a₁ = 0) :
+    (a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂) = -(a₁ * b₂ - a₂ * b₁)) ∨
+    (r * a₁ + s * a₂ = -a₁ ∧ t * a₁ + -r * a₂ = -a₂ ∧
+      a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂) = a₁ * b₂ - a₂ * b₁) := by
+  have left : r * a₁ + s * a₂ = a₁ → t * a₁ + -r * a₂ = a₂ →
+      a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂) = -(a₁ * b₂ - a₂ * b₁) := fun h1 h2 => by
+    linear_combination b₁ * h2 - b₂ * h1
+  have right : r * a₁ + s * a₂ = -a₁ → t * a₁ + -r * a₂ = -a₂ →
+      a₁ * (t * b₁ + -r * b₂) - a₂ * (r * b₁ + s * b₂) = a₁ * b₂ - a₂ * b₁ := fun h1 h2 => by
+    linear_combination b₁ * h2 - b₂ * h1
+  have e1 : (r * a₁ + s * a₂) ^ 2 = a₁ ^ 2 := by linear_combination s * h0 + a₁ ^ 2 * hr
+  have e2 : (t * a₁ + -r * a₂) ^ 2 = a₂ ^ 2 := by linear_combination (-t) * h0 + a₂ ^ 2 * hr
+  rcases sq_eq_sq_iff_eq_or_eq_neg.1 e1 with h1 | h1 <;> rcases sq_eq_sq_iff_eq_or_eq_neg.1 e2 with h2 | h2
+  · exact Or.inl (left h1 h2)
+  · rw [h1, h2] at h0
+    rcases mul_eq_zero.1 ((mul_eq_zero.1 (by linear_combination h0 : 2 * (a₁ * a₂) = 0)).resolve_left two_ne_zero) with
+      h3 | h3
+    · exact Or.inr ⟨by rw [h1, h3, neg_zero], h2, right (by rw [h1, h3, neg_zero]) h2⟩
+    · exact Or.inl (left h1 (by rw [h2, h3, neg_zero]))
+  · rw [h1, h2] at h0
+    rcases mul_eq_zero.1 ((mul_eq_zero.1 (by linear_combination -h0 : 2 * (a₁ * a₂) = 0)).resolve_left two_ne_zero) with
+      h3 | h3
+    · exact Or.inl (left (by rw [h1, h3, neg_zero]) h2)
+    · exact Or.inr ⟨h1, by rw [h2, h3, neg_zero], right h1 (by rw [h2, h3, neg_zero])⟩
+  · exact Or.inr ⟨h1, h2, right h1 h2⟩
+
+/-- If a mirror turns one charge into its opposite and leaves another one as it is, the number of arrows between the two
+divides twice the product of their greatest common divisors. -/
+private theorem axes_index {r s t a₁ a₂ b₁ b₂ : ℤ} (h1 : r * a₁ + s * a₂ = -a₁) (h2 : t * a₁ + -r * a₂ = -a₂)
+    (h3 : r * b₁ + s * b₂ = b₁) (h4 : t * b₁ + -r * b₂ = b₂) :
+    (a₁ * b₂ - a₂ * b₁) ∣ 2 * (Int.gcd a₁ a₂ * Int.gcd b₁ b₂) := by
+  rw [Int.gcd_eq_gcd_ab a₁ a₂, Int.gcd_eq_gcd_ab b₁ b₂]
+  generalize Int.gcdA a₁ a₂ = α
+  generalize Int.gcdB a₁ a₂ = β
+  generalize Int.gcdA b₁ b₂ = γ
+  generalize Int.gcdB b₁ b₂ = δ
+  refine ⟨(-β * γ - α * -δ) - (-β * (t * -δ + -r * γ) - α * (r * -δ + s * γ)), ?_⟩
+  linear_combination (γ * (b₁ * α + b₂ * β)) * h1 + (δ * (b₁ * α + b₂ * β)) * h2 -
+    ((a₁ * α + a₂ * β) * γ) * h3 - ((a₁ * α + a₂ * β) * δ) * h4
+
+/-- **Take four pieces that close up exactly by themselves, add their images in any mirror, and let the strong and the
+weak force live on two of the four. If no arrows run between the strong stack and its image, the number of families is a
+multiple of six if the weak stack has an image of its own, and zero, three or six if it is its own image.** With their
+images the pieces close up exactly too (`mirrored_pieces_close`), if a piece that is its own image is met twice, once
+for itself and once for its image. The branes then sit on one of the two, and the other is an empty piece. `a` is the
+strong stack and `b` the weak one. The families are counted by the quark doublets, those the other way taken off. They
+run from `a` to `b` and to its image, or only to `b` if `b` is its own image. `h0` says that no arrows run between `a`
+and its image. Without colour sextets the quarks need this if none of them is to stay without a mass, because a string
+between the strong stack and its image has two units of charge under this stack and all other strings with a colour have
+one (see `odd_families_leave_a_massless_quark`). So of the numbers from one to five only three is left. It occurs on the
+stacks of `mirrored_three_families_alone`. Their first four pieces close up exactly by themselves, and the other four
+are their images. The fourth piece is its own image, so it is met twice. One of the two is empty, and the other is the
+weak stack. The reason is short. The image of `a` can only be `a` or `-a`, all arrows between the four pieces come in
+threes (`four_pieces_all_joined`), and only one of the four charges is not coprime (`closing_needs_threefold_charge`).
+That the pieces should close up exactly before their images are added is a choice, made after the answer was known.
+Three pieces that close up only together with their images are fewer, and they can carry two families
+(`two_families_with_every_mass`). -/
+theorem four_pieces_with_images {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : Fin 4 → ℤ}
+    (h : roundTrip p q [0, 1, 2, 3] = 1) {a b : Fin 4}
+    (h0 : (R 0 0 * p a + R 0 1 * q a) * q a - (R 1 0 * p a + R 1 1 * q a) * p a = 0) :
+    (6 : ℤ) ∣ p a * q b - q a * p b + (p a * (R 1 0 * p b + R 1 1 * q b) - q a * (R 0 0 * p b + R 0 1 * q b)) ∧
+      (R 0 0 * p b + R 0 1 * q b = p b → R 1 0 * p b + R 1 1 * q b = q b →
+        p a * q b - q a * p b = 0 ∨ |p a * q b - q a * p b| = 3 ∨ |p a * q b - q a * p b| = 6) := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  change (r * p a + s * q a) * q a - (t * p a + -r * q a) * p a = 0 at h0
+  change (6 : ℤ) ∣ p a * q b - q a * p b + (p a * (t * p b + -r * q b) - q a * (r * p b + s * q b)) ∧
+    (r * p b + s * q b = p b → t * p b + -r * q b = q b → _)
+  rcases image_along_itself (p b) (q b) hr h0 with h1 | ⟨h1, h2, h3⟩
+  · refine ⟨by rw [h1, add_neg_cancel]; exact dvd_zero _, fun h2 h3 => Or.inl ?_⟩
+    rw [h2, h3] at h1
+    omega
+  · rw [h3]
+    by_cases hx : p a * q b - q a * p b = 0
+    · exact ⟨by rw [hx]; exact dvd_zero _, fun _ _ => Or.inl hx⟩
+    have hab : a ≠ b := fun e => hx (by rw [e]; ring)
+    have hne : ∃ j k, p j * q k - q j * p k ≠ 0 := ⟨a, b, hx⟩
+    obtain ⟨c, hc⟩ := (four_pieces_all_joined h hne hab).1
+    refine ⟨⟨c, by rw [hc]; ring⟩, fun h4 h5 => Or.inr ?_⟩
+    have h6 := axes_index h1 h2 h4 h5
+    obtain ⟨i, hi, hj⟩ := closing_needs_threefold_charge h hne
+    have h7 : p a * q b - q a * p b ∣ 6 := by
+      by_cases ha : a = i
+      · rw [ha, hi, Int.isCoprime_iff_gcd_eq_one.1 (hj b fun e => hab (ha.trans e.symm))] at h6
+        rw [ha]
+        exact h6
+      · rw [Int.isCoprime_iff_gcd_eq_one.1 (hj a ha)] at h6
+        by_cases hb : b = i
+        · rw [hb, hi] at h6
+          rw [hb]
+          exact h6
+        · rw [Int.isCoprime_iff_gcd_eq_one.1 (hj b hb)] at h6
+          exact h6.trans (by norm_num)
+    rw [hc] at h7 ⊢
+    have h8 : c ∣ 2 := (mul_dvd_mul_iff_left three_ne_zero).1 (h7.trans (by norm_num : (6 : ℤ) ∣ 3 * 2))
+    have h9 : c ≠ 0 := fun e => hx (by rw [hc, e, mul_zero])
+    have := Int.le_of_dvd two_pos h8
+    have := Int.le_of_dvd two_pos (neg_dvd.2 h8)
+    rcases (by omega : c = 1 ∨ c = 2 ∨ c = -1 ∨ c = -2) with rfl | rfl | rfl | rfl <;> norm_num
+
+end EveryMass
 
 /-! ### The round trip as a braid of three strands
 
