@@ -738,6 +738,23 @@ The module proves:
   in `ℤ_N` and the `aᵣ` generate `ℤ_N`. Then the number of `r` with `aᵣ = j` minus the number with `aᵣ = −j`, the
   left-handed minus the right-handed arrows from the branes of kind `i` to those of kind `i + j`, is at most three, and
   it is three exactly when `N = 3` and `aᵣ = j` for every `r`.
+- **Three families at three points: the heavy direction, and a gap in the mixing**
+  (`SMAnchor.three_way_heavy_direction`, `SMAnchor.three_way_every_direction`, `SMAnchor.twelve_directions_overlap`,
+  `SMAnchor.three_way_mixing`, `SMAnchor.three_way_mixing_gap`): number three left-handed particles, three right-handed
+  ones and three Higgs fields by `0`, `1`, `2`. Let three of them couple only if their numbers add up to a multiple of
+  three, with a strength that depends only on the difference of two of the numbers. The masses then come from the table
+  `SMAnchor.threeWay p v` with the rows `(A v₁, B v₃, C v₂)`, `(C v₃, A v₂, B v₁)` and `(B v₂, C v₁, A v₃)`, where the
+  couplings `p = (A, B, C)` and the Higgs values `v = (v₁, v₂, v₃)` are complex numbers. Let `m` be the heaviest mass,
+  and let the squares of the other two add up to at most `e m²` with `e ≤ 1/1600`. Then the left-handed direction of the
+  heaviest family has an overlap with one of twelve directions whose square is at least `1 − (3e/5)²`, whatever `p` and
+  `v` are (`SMAnchor.three_way_heavy_direction`). The twelve are the corners `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)` and
+  the nine even spreads `(a, b, c)/√3` with three cube roots of one, counted up to a common factor. Each of them is the
+  exact heavy direction of a table of this kind whose other two masses are zero (`SMAnchor.three_way_every_direction`),
+  and two different ones have an overlap whose square is `0` or `1/3` (`SMAnchor.twelve_directions_overlap`). Now take
+  two such tables, with the limits `e` and `e'`; their couplings and Higgs values may be different. One minus the
+  squared overlap of their heavy directions, the *mismatch*, is at most `(3(e + e')/5)²` or at least `2/3 − (e + e')`
+  (`SMAnchor.three_way_mixing`). For `e = e' = 1/1600` it is below `10⁻⁶` or above `3/5`
+  (`SMAnchor.three_way_mixing_gap`).
 - **Families** (`SMAnchor.yukawa_charges`, `SMAnchor.family_anomalies`, `SMAnchor.family_anomaly_free_iff`,
   `SMAnchor.family_number_free`): a symmetry that acts alike on `N` families and respects the four Yukawa couplings
   `Q u^c H`, `Q d^c H̄`, `L e^c H̄` and `L ν^c H`, `H` the Higgs field with charge `h`, gives `Q, u^c, d^c, L, e^c, ν^c`
@@ -2488,6 +2505,22 @@ an arithmetic home and show where that home stops.
   larger class that contains those of the cyclic groups, obey the same limit in their toric descriptions, except for one
   point that has four families in one description and two in another (Krippendorf, Dolan, Maharana and Quevedo 2010, who
   take this as a sign that the three is not due to the three complex directions).
+- **The plainest geometry for three families cannot hold the masses of the quarks together with their mixing.** In some
+  string models matter sits at fixed points of a hidden space, or where branes cross, and three families are three such
+  points that a threefold symmetry moves into each other. If three Higgs fields sit at such points as well, and nothing
+  else mixes in, the masses of each kind of quark come from a table `SMAnchor.threeWay p v` (see Source). The mismatch
+  of the two tables is `1 − |V_tb|² = |V_ub|² + |V_cb|²`, the share of its changes in which a top quark turns into a
+  quark other than the bottom. With the measured `|V_cb| = 0.0418` and `|V_ub| = 0.0037` it is about `0.0018`. The
+  bottom quark is about 54 times as heavy as the strange quark. So the squares of the two lighter masses of its kind add
+  up to about `1/2900` of the square of its own, and for the top quark's kind this share is smaller still. The quarks
+  therefore meet the condition of `SMAnchor.three_way_mixing_gap`, and the mismatch would have to be below `10⁻⁶` or
+  above `3/5`. That such tables fail at the mixing was known. Abel and Muñoz (2002) showed it for real numbers and
+  small, equal side couplings, to first order, and went on to mix the matter with further fields, which changes the
+  tables. Chamoun, Khalil and Lashin (2003) saw it in examples with real Higgs values and expected complex ones to give
+  all three angles; for these tables the theorem excludes that. No source was found for the statement about all complex
+  values. It closes one construction and not the idea behind it: tables with more Higgs fields, with fields that mix or
+  with other numbers of points are not covered. And it does not bear on why there are three families; here the three
+  points are put in.
 - **Being singled out is not an anchor.** Call an arithmetic condition an *anchor* of the Standard Model if it singles
   the Standard Model out, is canonical, and takes no input from the Standard Model. Any finite data, such as the
   Standard Model's charges or its parameters measured to finite precision, are exactly the rational solutions of some
@@ -2699,6 +2732,18 @@ itself. What is proved is relative, as listed.
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
   M. J. Dolan, A. Maharana and F. Quevedo, *D-branes at toric singularities: model building, Yukawa couplings and
   flavour physics*, JHEP 06 (2010), 092, arXiv 1002.1790, p. 4.
+- Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
+  constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
+  for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
+  *Fermion masses and mixing in intersecting branes scenarios*, arXiv hep-ph/0309169 (2003), pp. 15–18, eqs. (31)–(43)
+  (the table for branes that cross three times, examples with real Higgs values, and the expectation for complex ones);
+  M. Sabir, A. Mansha, T. Li and Z.-W. Wang, *Fermion masses and mixings in the supersymmetric Pati-Salam landscape from
+  intersecting D6-branes*, arXiv 2409.09110 (2024), p. 4 (a model with three Higgs fields, whose table is written
+  differently, cannot account for the mixings either). The twelve directions are four bases such that any two vectors of
+  different bases have the same overlap: A. Klappenecker and M. Rötteler, *Constructions of mutually unbiased bases*,
+  arXiv quant-ph/0309120 (2003), abstract. The measured mixing: Particle Data Group, review *CKM quark-mixing matrix*
+  (2024), eq. (12.27); the mass ratio: A. Bazavov and others, *Up-, down-, strange-, charm-, and bottom-quark masses
+  from four-flavor lattice QCD*, arXiv 1802.04248 (2018), abstract (`m_b/m_s = 53.94(12)`).
 - Each kind of matter at most once: H. Georgi, *Towards a grand unified theory of flavor*, Nucl. Phys. B 156 (1979),
   126, as quoted by N. Chen, Y. Mao and Z. Teng, *The global `B − L` symmetry in the flavor-unified `SU(N)` theories*,
   JHEP 04 (2024), 046, arXiv 2307.07921, section 3.1; P. H. Frampton, *Unification of flavor*, Phys. Lett. B 89 (1980),
@@ -3079,6 +3124,13 @@ No paper here uses these results; they are formalised for their own sake.
   without charge, can be many, and nothing is said about their masses. In `SMAnchor.further_pieces_close_any_set` and
   `SMAnchor.seven_branes_with_empty_pieces` the further pieces have no number of branes; that they may be empty, and
   then bring no matter and no force, is told in words.
+- **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
+  `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
+  that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
+  the nine entries to add up to at most `(1 + e) m²`. That they add up to the squares of the three masses is textbook.
+  That the mismatch is `1 − |V_tb|²` is read in, and so is that the three left-handed doublets are numbered alike in
+  both tables and normalised alike. Masses and mixing are compared at one energy. The twelve are counted by hand: 27
+  spreads in nine classes of three, and three corners.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -3548,6 +3600,16 @@ No paper here uses these results; they are formalised for their own sake.
   of six pieces were found by a search and are checked by computation.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
+- **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which
+  a table of this kind is again one, with `p` and `v` changed by the conjugate matrix. For a unit vector `p` let `C(p)`
+  be the squared absolute value of `∑ₖ ωᵏ |pₖ|²`, `ω = e^{2πi/3}`. It is `1` if `p` has a single entry and `0` if it is
+  spread evenly, and its values in the four bases add up to one. For unit vectors `p` and `v`, three times the sum of
+  the squared overlaps of all pairs of rows is one plus twice the sum of `C(p) C(v)` over the four bases. If one mass
+  dominates, this is nearly three, so in one of the four bases `C(p)` and `C(v)` are both nearly one. There `p` and `v`
+  have one large entry each, so the table has one large entry, and the heavy direction is near a corner. The small
+  entries of the left-handed and of the right-handed direction bound each other, which turns a first estimate of the
+  size of `√e` into one of the size of `e`. For two tables, vectors near two lines have an overlap close to that of the
+  lines, and two vectors near the same line are near each other.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
   are `−1`, `0` or `1`. For `r ≤ 1` the number `F` is one such difference, and for `r = 2, …, 6` the kernel goes through
   at most `3⁵` cases.

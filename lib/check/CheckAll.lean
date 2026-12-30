@@ -3656,6 +3656,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.chessboard_sums_vanish
 #print axioms SMAnchor.chessboard_balances_iff
 #print axioms SMAnchor.chessboard_corners_one_family
+#print axioms SMAnchor.twelve_directions_overlap
+#print axioms SMAnchor.three_way_heavy_direction
+#print axioms SMAnchor.three_way_every_direction
+#print axioms SMAnchor.three_way_mixing
+#print axioms SMAnchor.three_way_mixing_gap
 #print axioms SMAnchor.noShuffle_diagonal
 #print axioms SMAnchor.noShuffle_mem
 #print axioms SMAnchor.shear_mem_of_signs

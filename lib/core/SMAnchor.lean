@@ -402,6 +402,15 @@ singles the group out, and the facts that limit the answer.
   hidden directions. Among cyclic groups three occur only for the one of order three that turns all directions alike
   (Aldazabal, Ibáñez, Quevedo and Uranga 2000). The three is the number of hidden directions, which is put in, and so
   are the forces.
+* **Three families at three points, and a gap in the mixing** (`threeWay`, `three_way_heavy_direction`,
+  `three_way_every_direction`, `twelve_directions_overlap`, `three_way_mixing`, `three_way_mixing_gap`): in the plainest
+  geometry for three families, the left-handed particles, the right-handed ones and three Higgs fields each sit at three
+  points that a threefold symmetry moves into each other. If one family is far heavier than the other two, its
+  left-handed direction lies near one of twelve directions, whatever the three couplings and the three Higgs values are,
+  all complex. So for two kinds of quarks with masses like the measured ones, the share of its changes in which a top
+  quark turns into a quark other than the bottom is below one in a million or above six in ten. It is measured as about
+  18 in 10,000. For real numbers this failure is in print (Abel and Muñoz 2002). It closes one construction, and it says
+  nothing about why there are three families.
 * **Families** (`yukawa_charges`, `family_anomalies`, `family_anomaly_free_iff`, `family_number_free`): for a symmetry
   acting alike on `N` families and respecting the four Yukawa couplings, every anomaly coefficient is `N(3a + b)` times
   a fixed polynomial in the charge of the Higgs field, where `a` and `b` are the charges of `Q` and `L`, so the
@@ -23438,6 +23447,1161 @@ theorem chessboard_corners_one_family :
   decide +kernel
 
 end ForceGrid
+
+/-! ### Three families at three points, and a gap in the mixing
+
+In the plainest way to get three families from a geometry, the three left-handed particles of a kind, the three
+right-handed ones and three Higgs fields each sit at three points of a shape with a threefold symmetry. Number the
+points `0`, `1`, `2`. Three particles couple only if their numbers add up to a multiple of three. Moving all three of
+them one point on changes nothing, so the strength depends only on the difference of two of the numbers. The masses of
+one kind of quark then come from a table `threeWay p v` with three couplings `p` and three Higgs values `v`, all
+complex. Such tables are in print since 2002 at the latest (Abel and Muñoz, arXiv hep-ph/0212258; Chamoun, Khalil and
+Lashin, arXiv hep-ph/0309169).
+
+If one family is far heavier than the other two, as for the quarks, then its left-handed direction lies near one of
+twelve directions, whatever the numbers in the table (`three_way_heavy_direction`), and each of the twelve occurs
+(`three_way_every_direction`). Two of the twelve are at right angles or have an overlap whose square is `1/3`
+(`twelve_directions_overlap`). So two such tables, one for each kind of quark, have their heavy directions almost equal
+or far apart (`three_way_mixing`). The measured quarks lie in between: with masses like theirs, the share of its changes
+in which the heaviest quark of one kind turns into one of the two lighter quarks of the other kind is below one in a
+million or above six in ten (`three_way_mixing_gap`), and it is measured as about 18 in 10,000. -/
+
+section ThreeWay
+
+open Finset Matrix
+
+/-- **The table of couplings for three families at three points.** The rows are the left-handed particles `i` and the
+columns the right-handed ones `j`. The entry is the value `v k` of the Higgs field with the number `k = -(i + j)`, which
+makes the sum of the three numbers a multiple of three, times a coupling `p (j - i)` that depends only on the
+difference. For `p = (A, B, C)` and `v = (v₁, v₂, v₃)` the rows are `(A v₁, B v₃, C v₂)`, `(C v₃, A v₂, B v₁)` and
+`(B v₂, C v₁, A v₃)`, as in equations (34) and (35) of Chamoun, Khalil and Lashin. -/
+def threeWay (p v : ZMod 3 → ℂ) : Matrix (ZMod 3) (ZMod 3) ℂ :=
+  Matrix.of fun i j => p (j - i) * v (-(i + j))
+
+/-- The cube roots of one as powers of one of them. -/
+private noncomputable def chi : AddChar (ZMod 3) ℂ := ZMod.stdAddChar
+
+/-- The three cube roots of one add up to zero. -/
+private theorem chi_sum (c : ZMod 3) : ∑ k, chi (k * c) = if c = 0 then 3 else 0 := by
+  have h := AddChar.sum_mulShift (ψ := (ZMod.stdAddChar : AddChar (ZMod 3) ℂ)) c
+    (ZMod.isPrimitive_stdAddChar 3)
+  simpa [chi, ZMod.card] using h
+
+/-- The conjugate of a cube root of one is its inverse. -/
+private theorem chi_star (k : ZMod 3) : star (chi k) = chi (-k) := (AddChar.map_neg_eq_conj chi k).symm
+
+/-- A cube root of one has absolute value one. -/
+private theorem chi_norm (k : ZMod 3) : ‖chi k‖ = 1 := AddChar.norm_apply chi k
+
+/-- A cube root of one times the conjugate of another. -/
+private theorem chi_mul_star (a b : ZMod 3) : chi a * star (chi b) = chi (a - b) := by
+  rw [show a - b = a + -b by revert a b; decide, AddChar.map_add_eq_mul, chi_star]
+
+/-- The squared absolute value as a product with the conjugate. -/
+private theorem sq_norm_star (z : ℂ) : ((‖z‖ ^ 2 : ℝ) : ℂ) = z * star z := by
+  rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+
+/-- Three numbers and their three sums with cube roots of one: the squares agree up to the factor three. -/
+private theorem parseval (a : ZMod 3 → ℂ) :
+    ∑ α, ‖∑ s, chi (α * s) * a s‖ ^ 2 = 3 * ∑ s, ‖a s‖ ^ 2 := by
+  have h : ∀ α s s' : ZMod 3, (chi (α * s) * a s) * star (chi (α * s') * a s') =
+      chi (α * (s - s')) * (a s * star (a s')) := by
+    intro α s s'
+    rw [star_mul', mul_mul_mul_comm, chi_mul_star, show α * s - α * s' = α * (s - s') by
+      revert α s s'; decide]
+  have key : ∑ α, (∑ s, chi (α * s) * a s) * star (∑ s, chi (α * s) * a s) =
+      3 * ∑ s, a s * star (a s) := by
+    calc _ = ∑ α, ∑ s, ∑ s', chi (α * (s - s')) * (a s * star (a s')) := by
+            refine sum_congr rfl fun α _ => ?_
+            rw [star_sum, sum_mul_sum]
+            exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => h α s s'
+      _ = ∑ s, ∑ s', (∑ α, chi (α * (s - s'))) * (a s * star (a s')) := by
+            rw [sum_comm]
+            refine sum_congr rfl fun s _ => ?_
+            rw [sum_comm]
+            exact sum_congr rfl fun s' _ => by rw [sum_mul]
+      _ = _ := by
+            simp only [chi_sum, sub_eq_zero, ite_mul, zero_mul, sum_ite_eq, mem_univ, ite_true, mul_sum]
+  have h2 : ((∑ α, ‖∑ s, chi (α * s) * a s‖ ^ 2 : ℝ) : ℂ) = ((3 * ∑ s, ‖a s‖ ^ 2 : ℝ) : ℂ) := by
+    rw [Complex.ofReal_sum, Complex.ofReal_mul, Complex.ofReal_sum]
+    simp only [sq_norm_star]
+    exact_mod_cast key
+  exact_mod_cast h2
+
+/-- The sums with cube roots of one turn a convolution into a product. -/
+private theorem convolve (a b : ZMod 3 → ℂ) (α : ZMod 3) :
+    ∑ i, chi (α * i) * ∑ s, a s * b (i - s) =
+      (∑ s, chi (α * s) * a s) * ∑ t, chi (α * t) * b t := by
+  calc _ = ∑ i, ∑ s, chi (α * i) * (a s * b (i - s)) := by simp only [mul_sum]
+    _ = ∑ s, ∑ i, chi (α * i) * (a s * b (i - s)) := sum_comm
+    _ = ∑ s, (chi (α * s) * a s) * ∑ t, chi (α * t) * b t := by
+        refine sum_congr rfl fun s _ => ?_
+        rw [mul_sum]
+        refine Fintype.sum_equiv (Equiv.subRight s) _ _ fun i => ?_
+        rw [Equiv.subRight_apply, show α * i = α * s + α * (i - s) by revert α i s; decide,
+          AddChar.map_add_eq_mul]
+        ring
+    _ = _ := (sum_mul _ _ _).symm
+
+/-- The squares of a convolution, from the sums with cube roots of one of its two parts. -/
+private theorem convolve_sq (a b : ZMod 3 → ℂ) :
+    3 * ∑ i, ‖∑ s, a s * b (i - s)‖ ^ 2 =
+      ∑ α, ‖∑ s, chi (α * s) * a s‖ ^ 2 * ‖∑ t, chi (α * t) * b t‖ ^ 2 := by
+  rw [← parseval]
+  exact sum_congr rfl fun α _ => by rw [convolve, norm_mul, mul_pow]
+
+/-- The overlap of two rows of a table is a convolution of a part from `p` and a part from `v`. -/
+private theorem row_overlap (p v : ZMod 3 → ℂ) (i d : ZMod 3) :
+    ∑ j, threeWay p v i j * star (threeWay p v (i + d) j) =
+      ∑ s, (p s * star (p (s - d))) * (v (i - s) * star (v (i - s - d))) := by
+  refine Fintype.sum_equiv (Equiv.subRight i) _ _ fun j => ?_
+  have h1 : -(i + j) = i - (j - i) := by revert i j; decide
+  have h2 : j - (i + d) = j - i - d := by revert i j d; decide
+  have h3 : -(i + d + j) = i - (j - i) - d := by revert i j d; decide
+  simp only [threeWay, Matrix.of_apply, Equiv.subRight_apply, star_mul', h1, h2, h3]
+  ring
+
+/-- The squares of the nine entries add up to the product of the squares of `p` and of `v`. -/
+private theorem threeWay_total (p v : ZMod 3 → ℂ) :
+    ∑ i, ∑ j, ‖threeWay p v i j‖ ^ 2 = (∑ s, ‖p s‖ ^ 2) * ∑ t, ‖v t‖ ^ 2 := by
+  have h : ∀ i, ∑ j, ‖threeWay p v i j‖ ^ 2 = ∑ s, ‖p s‖ ^ 2 * ‖v (i - s)‖ ^ 2 := by
+    intro i
+    refine Fintype.sum_equiv (Equiv.subRight i) _ _ fun j => ?_
+    have h1 : -(i + j) = i - (j - i) := by revert i j; decide
+    simp only [threeWay, Matrix.of_apply, Equiv.subRight_apply, h1, norm_mul, mul_pow]
+  simp only [h]
+  rw [sum_comm, sum_mul]
+  refine sum_congr rfl fun s _ => ?_
+  rw [mul_sum]
+  exact Fintype.sum_equiv (Equiv.subRight s) _ _ fun i => by rw [Equiv.subRight_apply]
+
+/-- Three changes of basis, one for each `α`. The rows are even spreads. -/
+private noncomputable def turn (α : ZMod 3) : Matrix (ZMod 3) (ZMod 3) ℂ :=
+  Matrix.of fun i k => chi (i * k + α * k ^ 2) / (√3 : ℝ)
+
+/-- The square of the root of three, among the complex numbers. -/
+private theorem root_three_mul : ((√3 : ℝ) : ℂ) * ((√3 : ℝ) : ℂ) = 3 := by
+  rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
+
+/-- The root of three is real. -/
+private theorem star_root_three : star ((√3 : ℝ) : ℂ) = ((√3 : ℝ) : ℂ) := Complex.conj_ofReal _
+
+/-- The product of an entry of a change of basis with the conjugate of another. -/
+private theorem turn_mul_star (α i k i' k' : ZMod 3) :
+    turn α i k * star (turn α i' k') = chi ((i * k + α * k ^ 2) - (i' * k' + α * k' ^ 2)) / 3 := by
+  simp only [turn, Matrix.of_apply]
+  rw [star_div₀, star_root_three, div_mul_div_comm, chi_mul_star, root_three_mul]
+
+/-- The changes of basis keep lengths and angles. -/
+private theorem turn_columns (α : ZMod 3) : (turn α)ᴴ * turn α = 1 := by
+  ext k l
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  have z1 : ∀ k l : ZMod 3, l - k = 0 ↔ k = l := by decide
+  have z2 : ∀ k : ZMod 3, k ^ 2 - k ^ 2 = 0 := by decide
+  have h : ∀ i, (turn α)ᴴ k i * turn α i l = chi (i * (l - k)) * (chi (α * (l ^ 2 - k ^ 2)) / 3) := by
+    intro i
+    rw [Matrix.conjTranspose_apply, mul_comm, turn_mul_star,
+      show (i * l + α * l ^ 2) - (i * k + α * k ^ 2) = i * (l - k) + α * (l ^ 2 - k ^ 2) by
+        revert α i k l; decide, AddChar.map_add_eq_mul]
+    ring
+  simp only [h]
+  rw [← sum_mul, chi_sum]
+  rcases eq_or_ne k l with rfl | hkl
+  · rw [ite_eq_left ((z1 k k).mpr rfl), ite_eq_left rfl, z2, mul_zero, AddChar.map_zero_eq_one]
+    norm_num
+  · rw [ite_eq_right (fun h0 => hkl ((z1 k l).mp h0)), ite_eq_right hkl, zero_mul]
+
+/-- **A change of basis turns a table of this kind into another one of the same kind**, with `p` and `v` changed by the
+conjugate matrix. -/
+private theorem turn_covariant (α : ZMod 3) (p v : ZMod 3 → ℂ) :
+    threeWay ((turn α).map star *ᵥ p) ((turn α).map star *ᵥ v) =
+      turn α * threeWay p v * (turn α)ᵀ := by
+  have z : ∀ α i j s t : ZMod 3, i * (s + t) + α * (s + t) ^ 2 + (j * (t - s) + α * (t - s) ^ 2) =
+      -((j - i) * s + α * s ^ 2) + -(-(i + j) * t + α * t ^ 2) := by decide
+  ext i j
+  have hL : threeWay ((turn α).map star *ᵥ p) ((turn α).map star *ᵥ v) i j =
+      ∑ st : ZMod 3 × ZMod 3, (star (turn α (j - i) st.1) * p st.1) *
+        (star (turn α (-(i + j)) st.2) * v st.2) := by
+    simp only [threeWay, Matrix.of_apply, Matrix.mulVec, dotProduct, Matrix.map_apply]
+    rw [sum_mul_sum, Fintype.sum_prod_type]
+  have hR : (turn α * threeWay p v * (turn α)ᵀ) i j =
+      ∑ kl : ZMod 3 × ZMod 3, turn α i kl.1 * threeWay p v kl.1 kl.2 * turn α j kl.2 := by
+    rw [Matrix.mul_apply, Fintype.sum_prod_type, sum_comm]
+    refine sum_congr rfl fun l _ => ?_
+    rw [Matrix.mul_apply, sum_mul]
+    exact sum_congr rfl fun k _ => by rw [Matrix.transpose_apply]
+  rw [hL, hR]
+  let e : ZMod 3 × ZMod 3 ≃ ZMod 3 × ZMod 3 :=
+    { toFun := fun st => (st.1 + st.2, st.2 - st.1)
+      invFun := fun kl => (kl.2 - kl.1, -(kl.1 + kl.2))
+      left_inv := by decide
+      right_inv := by decide }
+  refine Fintype.sum_equiv e _ _ fun st => ?_
+  obtain ⟨s, t⟩ := st
+  have h1 : (t - s) - (s + t) = s := by revert s t; decide
+  have h2 : -((s + t) + (t - s)) = t := by revert s t; decide
+  have h3 : turn α i (s + t) * turn α j (t - s) =
+      star (turn α (j - i) s) * star (turn α (-(i + j)) t) := by
+    simp only [turn, Matrix.of_apply]
+    rw [star_div₀, star_div₀, star_root_three, div_mul_div_comm, div_mul_div_comm, chi_star, chi_star,
+      ← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul]
+    rw [z]
+  change star (turn α (j - i) s) * p s * (star (turn α (-(i + j)) t) * v t) =
+    turn α i (s + t) * (p ((t - s) - (s + t)) * v (-((s + t) + (t - s)))) * turn α j (t - s)
+  rw [h1, h2]
+  linear_combination (-(p s * v t)) * h3
+
+/-- A change of basis keeps the sum of the squares. -/
+private theorem turn_norm (α : ZMod 3) (x : ZMod 3 → ℂ) :
+    ∑ i, ‖(turn α *ᵥ x) i‖ ^ 2 = ∑ k, ‖x k‖ ^ 2 := by
+  have h : ∀ i, ‖(turn α *ᵥ x) i‖ ^ 2 = ‖∑ k, chi (i * k) * (chi (α * k ^ 2) * x k)‖ ^ 2 / 3 := by
+    intro i
+    have h1 : (turn α *ᵥ x) i = (∑ k, chi (i * k) * (chi (α * k ^ 2) * x k)) / (√3 : ℝ) := by
+      simp only [Matrix.mulVec, dotProduct, turn, Matrix.of_apply]
+      rw [sum_div]
+      exact sum_congr rfl fun k _ => by rw [AddChar.map_add_eq_mul]; ring
+    rw [h1, norm_div, div_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by norm_num)]
+  simp only [h]
+  rw [← sum_div, parseval]
+  simp only [norm_mul, chi_norm, one_mul]
+  ring
+
+/-- So does its conjugate. -/
+private theorem turn_norm_star (α : ZMod 3) (p : ZMod 3 → ℂ) :
+    ∑ i, ‖((turn α).map star *ᵥ p) i‖ ^ 2 = ∑ k, ‖p k‖ ^ 2 := by
+  have h : ∀ i, ((turn α).map star *ᵥ p) i = star ((turn α *ᵥ fun k => star (p k)) i) := by
+    intro i
+    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, star_sum, star_mul', star_star]
+  simp only [h, norm_star]
+  rw [turn_norm]
+  simp only [norm_star]
+
+/-- After a change of basis, the sum that measures the clumping comes from products of neighbouring entries. -/
+private theorem clump_turn (α : ZMod 3) (p : ZMod 3 → ℂ) :
+    ∑ k, chi k * (((turn α).map star *ᵥ p) k * star (((turn α).map star *ᵥ p) k)) =
+      chi α * ∑ s, chi (α * s) * (p s * star (p (s - 1))) := by
+  have h : ∀ k s s' : ZMod 3,
+      chi k * ((star (turn α k s) * p s) * star (star (turn α k s') * p s')) =
+        chi (k * (1 + s' - s)) * (chi (α * (s' ^ 2 - s ^ 2)) * (p s * star (p s')) / 3) := by
+    intro k s s'
+    have h2 : k + ((k * s' + α * s' ^ 2) - (k * s + α * s ^ 2)) =
+        k * (1 + s' - s) + α * (s' ^ 2 - s ^ 2) := by revert α k s s'; decide
+    have h1 := turn_mul_star α k s' k s
+    have h3 : chi k * chi ((k * s' + α * s' ^ 2) - (k * s + α * s ^ 2)) =
+        chi (k * (1 + s' - s)) * chi (α * (s' ^ 2 - s ^ 2)) := by
+      rw [← AddChar.map_add_eq_mul, h2, AddChar.map_add_eq_mul]
+    rw [star_mul', star_star]
+    linear_combination (chi k * p s * star (p s')) * h1 + (p s * star (p s') / 3) * h3
+  calc _ = ∑ k, ∑ s, ∑ s', chi (k * (1 + s' - s)) *
+          (chi (α * (s' ^ 2 - s ^ 2)) * (p s * star (p s')) / 3) := by
+        refine sum_congr rfl fun k _ => ?_
+        simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+        rw [star_sum, sum_mul_sum, mul_sum]
+        refine sum_congr rfl fun s _ => ?_
+        rw [mul_sum]
+        exact sum_congr rfl fun s' _ => h k s s'
+    _ = ∑ s, ∑ s', (∑ k, chi (k * (1 + s' - s))) *
+          (chi (α * (s' ^ 2 - s ^ 2)) * (p s * star (p s')) / 3) := by
+        rw [sum_comm]
+        refine sum_congr rfl fun s _ => ?_
+        rw [sum_comm]
+        exact sum_congr rfl fun s' _ => by rw [sum_mul]
+    _ = ∑ s, chi (α * (s + 1)) * (p s * star (p (s - 1))) := by
+        refine sum_congr rfl fun s _ => ?_
+        rw [sum_eq_single (s - 1)]
+        · rw [chi_sum, ite_eq_left (by revert s; decide),
+            show (s - 1) ^ 2 - s ^ 2 = s + 1 by revert s; decide]
+          ring
+        · intro s' _ hs
+          rw [chi_sum, ite_eq_right (fun h0 => hs (by revert s s'; decide)), zero_mul]
+        · intro h0; exact absurd (mem_univ _) h0
+    _ = _ := by
+        rw [mul_sum]
+        refine sum_congr rfl fun s _ => ?_
+        rw [mul_add, AddChar.map_add_eq_mul, mul_one]
+        ring
+
+/-- A sum over three places. -/
+private theorem sum3 {R : Type*} [AddCommMonoid R] (f : ZMod 3 → R) : ∑ s, f s = f 0 + f 1 + f 2 :=
+  Fin.sum_univ_three f
+
+/-- A sum over three places, starting from any of them. -/
+private theorem sum3_from {R : Type*} [AddCommMonoid R] (f : ZMod 3 → R) (c : ZMod 3) :
+    ∑ s, f s = f c + f (c + 1) + f (c + 2) := by
+  rw [← Equiv.sum_comp (Equiv.addLeft c) f, sum3]
+  simp only [Equiv.coe_addLeft, add_zero]
+
+/-- How clumped a vector is: `1` for a vector with a single entry, `0` for an even spread. -/
+private noncomputable def clump (p : ZMod 3 → ℂ) : ℝ := ‖∑ k, chi k * (p k * star (p k))‖ ^ 2
+
+/-- The clumping after a change of basis. -/
+private theorem clump_turned (α : ZMod 3) (p : ZMod 3 → ℂ) :
+    clump ((turn α).map star *ᵥ p) = ‖∑ s, chi (α * s) * (p s * star (p (s - 1)))‖ ^ 2 := by
+  rw [clump, clump_turn, norm_mul, chi_norm, one_mul]
+
+/-- The squares of a unit vector add up to one, among the complex numbers. -/
+private theorem sum_self {p : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) : ∑ s, p s * star (p s) = 1 := by
+  have h : ((∑ s, ‖p s‖ ^ 2 : ℝ) : ℂ) = 1 := by rw [hp]; norm_num
+  rw [Complex.ofReal_sum] at h
+  simpa only [sq_norm_star] using h
+
+/-- The three sums of the squares of a unit vector with cube roots of one. -/
+private theorem clump_chars {p : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) :
+    ‖∑ s, chi (0 * s) * (p s * star (p s))‖ ^ 2 = 1 ∧
+      ‖∑ s, chi (1 * s) * (p s * star (p s))‖ ^ 2 = clump p ∧
+      ‖∑ s, chi (2 * s) * (p s * star (p s))‖ ^ 2 = clump p := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [zero_mul, AddChar.map_zero_eq_one, one_mul]
+    rw [sum_self hp]; norm_num
+  · simp only [one_mul]; rfl
+  · have z : ∀ s : ZMod 3, 2 * s = -s := by decide
+    have h : ∑ s, chi (2 * s) * (p s * star (p s)) = star (∑ s, chi s * (p s * star (p s))) := by
+      rw [star_sum]
+      refine sum_congr rfl fun s _ => ?_
+      rw [star_mul', star_mul', star_star, chi_star, z]
+      ring
+    rw [h, norm_star]; rfl
+
+/-- The clumping from the squares of the squares. -/
+private theorem clump_eq {p : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) :
+    1 + 2 * clump p = 3 * ∑ s, (‖p s‖ ^ 2) ^ 2 := by
+  have h := parseval fun s => p s * star (p s)
+  obtain ⟨h0, h1, h2⟩ := clump_chars hp
+  rw [sum3, h0, h1, h2] at h
+  have h3 : ∀ s, ‖p s * star (p s)‖ ^ 2 = (‖p s‖ ^ 2) ^ 2 := fun s => by rw [norm_mul, norm_star]; ring
+  simp only [h3] at h
+  linarith
+
+/-- **The clumping of a unit vector and its three values after the changes of basis add up to one.** -/
+private theorem clumps_add {p : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) :
+    clump p + ∑ α, clump ((turn α).map star *ᵥ p) = 1 := by
+  have h1 := clump_eq hp
+  have h2 := parseval fun s => p s * star (p (s - 1))
+  simp only [clump_turned]
+  have h3 : ∀ s, ‖p s * star (p (s - 1))‖ ^ 2 = ‖p s‖ ^ 2 * ‖p (s - 1)‖ ^ 2 := fun s => by
+    rw [norm_mul, norm_star, mul_pow]
+  simp only [h3] at h2
+  rw [h2]
+  rw [sum3] at h1 hp ⊢
+  have z0 : (0 : ZMod 3) - 1 = 2 := by decide
+  have z1 : (1 : ZMod 3) - 1 = 0 := by decide
+  have z2 : (2 : ZMod 3) - 1 = 1 := by decide
+  rw [z0, z1, z2]
+  have h4 : (‖p 0‖ ^ 2 + ‖p 1‖ ^ 2 + ‖p 2‖ ^ 2) ^ 2 = 1 := by rw [hp]; norm_num
+  linarith [h1, h4, mul_comm (‖p 0‖ ^ 2) (‖p 1‖ ^ 2)]
+
+/-- The squared overlaps of the rows of a table, from the clumping of `p` and of `v` in the four bases. -/
+private theorem overlap_total {p v : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) (hv : ∑ s, ‖v s‖ ^ 2 = 1) :
+    3 * ∑ i, ∑ d, ‖∑ j, threeWay p v i j * star (threeWay p v (i + d) j)‖ ^ 2 =
+      1 + 2 * (clump p * clump v +
+        ∑ α, clump ((turn α).map star *ᵥ p) * clump ((turn α).map star *ᵥ v)) := by
+  have hd : ∀ d, 3 * ∑ i, ‖∑ j, threeWay p v i j * star (threeWay p v (i + d) j)‖ ^ 2 =
+      ∑ α, ‖∑ s, chi (α * s) * (p s * star (p (s - d)))‖ ^ 2 *
+        ‖∑ t, chi (α * t) * (v t * star (v (t - d)))‖ ^ 2 := by
+    intro d
+    have e : ∀ i, ‖∑ j, threeWay p v i j * star (threeWay p v (i + d) j)‖ ^ 2 =
+        ‖∑ s, (p s * star (p (s - d))) * (v (i - s) * star (v (i - s - d)))‖ ^ 2 := fun i => by
+      rw [row_overlap]
+    rw [sum_congr rfl fun i _ => e i]
+    exact convolve_sq (fun s => p s * star (p (s - d))) fun t => v t * star (v (t - d))
+  have h0 := hd 0
+  have h1 := hd 1
+  obtain ⟨p0, p1, p2⟩ := clump_chars hp
+  obtain ⟨v0, v1, v2⟩ := clump_chars hv
+  have z : ∀ s : ZMod 3, s - 0 = s := by decide
+  simp only [z] at h0
+  rw [sum3 fun α => _ * _, p0, p1, p2, v0, v1, v2] at h0
+  simp only [← clump_turned] at h1
+  have h2 : ∑ i, ‖∑ j, threeWay p v i j * star (threeWay p v (i + 2) j)‖ ^ 2 =
+      ∑ i, ‖∑ j, threeWay p v i j * star (threeWay p v (i + 1) j)‖ ^ 2 := by
+    have z : ∀ i : ZMod 3, i + 2 + 1 = i := by decide
+    refine Fintype.sum_equiv (Equiv.addRight 2) _ _ fun i => ?_
+    rw [Equiv.coe_addRight, z, ← norm_star, star_sum]
+    congr 2
+    exact sum_congr rfl fun j _ => by rw [star_mul', star_star, mul_comm]
+  rw [sum_comm, sum3, h2]
+  linarith
+
+/-- The fourth power of a mass is at most the sum of the squared overlaps of the rows. -/
+private theorem mass_fourth_le {M : Matrix (ZMod 3) (ZMod 3) ℂ} {m : ℝ} {x y : ZMod 3 → ℂ}
+    (hx : ∑ i, ‖x i‖ ^ 2 = 1) (h1 : M *ᵥ y = (m : ℂ) • x) (h2 : Mᴴ *ᵥ x = (m : ℂ) • y) :
+    m ^ 4 ≤ ∑ i, ∑ d, ‖∑ j, M i j * star (M (i + d) j)‖ ^ 2 := by
+  have h3 : ∀ i, ((m : ℂ) ^ 2) * x i = ∑ d, (∑ j, M i j * star (M (i + d) j)) * x (i + d) := by
+    intro i
+    have e1 : (m : ℂ) * x i = ∑ j, M i j * y j := by
+      have := congrFun h1 i
+      simpa [Matrix.mulVec, dotProduct] using this.symm
+    have e2 : ∀ j, (m : ℂ) * y j = ∑ k, star (M k j) * x k := by
+      intro j
+      have := congrFun h2 j
+      simpa [Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply] using this.symm
+    calc (m : ℂ) ^ 2 * x i = ∑ j, M i j * ((m : ℂ) * y j) := by
+          rw [pow_two, mul_assoc, e1, mul_sum]
+          exact sum_congr rfl fun j _ => by ring
+      _ = ∑ k, (∑ j, M i j * star (M k j)) * x k := by
+          simp only [e2, mul_sum, sum_mul]
+          rw [sum_comm]
+          exact sum_congr rfl fun k _ => sum_congr rfl fun j _ => by ring
+      _ = _ := (Equiv.sum_comp (Equiv.addLeft i) fun k => (∑ j, M i j * star (M k j)) * x k).symm
+  have h4 : ∀ i, m ^ 4 * ‖x i‖ ^ 2 ≤ ∑ d, ‖∑ j, M i j * star (M (i + d) j)‖ ^ 2 := by
+    intro i
+    have e3 : m ^ 4 * ‖x i‖ ^ 2 = ‖((m : ℂ) ^ 2) * x i‖ ^ 2 := by
+      rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs]; ring
+    have e4 : ∑ d, ‖x (i + d)‖ ^ 2 = 1 := by
+      rw [← hx]; exact Equiv.sum_comp (Equiv.addLeft i) fun k => ‖x k‖ ^ 2
+    rw [e3, h3]
+    calc _ ≤ (∑ d, ‖∑ j, M i j * star (M (i + d) j)‖ * ‖x (i + d)‖) ^ 2 := by
+          refine pow_le_pow_left₀ (norm_nonneg _) ((norm_sum_le _ _).trans (le_of_eq ?_)) 2
+          exact sum_congr rfl fun d _ => norm_mul _ _
+      _ ≤ (∑ d, ‖∑ j, M i j * star (M (i + d) j)‖ ^ 2) * ∑ d, ‖x (i + d)‖ ^ 2 :=
+          sum_mul_sq_le_sq_mul_sq _ _ _
+      _ = _ := by rw [e4, mul_one]
+  calc m ^ 4 = ∑ i, m ^ 4 * ‖x i‖ ^ 2 := by rw [← mul_sum, hx, mul_one]
+    _ ≤ _ := sum_le_sum fun i _ => h4 i
+
+/-- Two lists of four shares whose products add up to nearly one both have nearly everything in the same place. -/
+private theorem one_dominates {A B : Option (ZMod 3) → ℝ} {κ : ℝ} (hA : ∀ k, 0 ≤ A k) (hB : ∀ k, 0 ≤ B k)
+    (sA : ∑ k, A k = 1) (sB : ∑ k, B k = 1) (hκ : κ ≤ 1 / 500) (h : 1 - κ ≤ ∑ k, A k * B k) :
+    ∃ k, (1 - A k) + (1 - B k) ≤ 101 / 100 * κ := by
+  obtain ⟨k, hk⟩ := Finite.exists_max A
+  refine ⟨k, ?_⟩
+  have a1 : ∑ j, A j * B j ≤ A k := by
+    calc _ ≤ ∑ j, A k * B j := sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hk j) (hB j)
+      _ = A k := by rw [← mul_sum, sB, mul_one]
+  have oA : ∀ j, j ≠ k → A j ≤ 1 - A k := by
+    intro j hj
+    have : A k + A j ≤ ∑ i, A i := by
+      rw [← sum_pair hj.symm]
+      exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun i _ _ => hA i
+    linarith
+  have a2 : ∑ j, A j * B j ≤ A k * B k + (1 - A k) * (1 - B k) := by
+    rw [← add_sum_erase _ _ (mem_univ k)]
+    have e1 : ∑ j ∈ univ.erase k, A j * B j ≤ ∑ j ∈ univ.erase k, (1 - A k) * B j :=
+      sum_le_sum fun j hj => mul_le_mul_of_nonneg_right (oA j (ne_of_mem_erase hj)) (hB j)
+    have e2 : ∑ j ∈ univ.erase k, B j = 1 - B k := by
+      rw [← sB, ← add_sum_erase _ _ (mem_univ k)]; ring
+    rw [← mul_sum, e2] at e1
+    linarith
+  have b1 : B k ≤ 1 := by rw [← sB]; exact single_le_sum (fun i _ => hB i) (mem_univ k)
+  have b2 : A k ≤ 1 := by rw [← sA]; exact single_le_sum (fun i _ => hA i) (mem_univ k)
+  have b3 : 1 - A k ≤ 1 / 500 := by linarith
+  have b4 : (1 - A k) * (1 - B k) ≤ 1 / 500 * (1 - B k) :=
+    mul_le_mul_of_nonneg_right b3 (by linarith)
+  nlinarith [hB k]
+
+/-- If a unit vector is nearly clumped, one entry holds nearly everything. -/
+private theorem largest_share {P : ZMod 3 → ℝ} {a : ℝ} (h0 : ∀ s, 0 ≤ P s) (h1 : ∑ s, P s = 1)
+    (h2 : 3 * ∑ s, P s ^ 2 = 3 - 2 * a) (ha : a ≤ 1 / 500) :
+    ∃ s, P (s + 1) + P (s + 2) ≤ 1003 / 3000 * a := by
+  obtain ⟨s, hs⟩ := Finite.exists_max P
+  refine ⟨s, ?_⟩
+  rw [sum3_from _ s] at h1 h2
+  have u := h0 (s + 1)
+  have w := h0 (s + 2)
+  have t := h0 s
+  have e1 := mul_le_mul_of_nonneg_left (hs (s + 1)) u
+  have e2 := mul_le_mul_of_nonneg_left (hs (s + 2)) w
+  have e3 : P s * (P s + P (s + 1) + P (s + 2)) = P s := by rw [h1, mul_one]
+  have hq : P (s + 1) + P (s + 2) ≤ 2 / 3 * a := by nlinarith
+  have hq0 : 0 ≤ P (s + 1) + P (s + 2) := add_nonneg u w
+  have e4 : (P (s + 1) + P (s + 2)) * (P (s + 1) + P (s + 2)) ≤ (P (s + 1) + P (s + 2)) * (1 / 750) :=
+    mul_le_mul_of_nonneg_left (by linarith) hq0
+  have e5 : P s = 1 - (P (s + 1) + P (s + 2)) := by linarith
+  rw [e5] at h2
+  nlinarith [mul_nonneg u w]
+
+/-- The entries of a table around a given one. -/
+private theorem corner_entries (p v : ZMod 3 → ℂ) (s t : ZMod 3) :
+    (threeWay p v (s + t + 1) (t - s) = p (s + 2) * v (t + 2) ∧
+      threeWay p v (s + t + 1) (t - s + 1) = p s * v (t + 1) ∧
+      threeWay p v (s + t + 1) (t - s + 2) = p (s + 1) * v t) ∧
+    (threeWay p v (s + t + 2) (t - s) = p (s + 1) * v (t + 1) ∧
+      threeWay p v (s + t + 2) (t - s + 1) = p (s + 2) * v t ∧
+      threeWay p v (s + t + 2) (t - s + 2) = p s * v (t + 2)) ∧
+    threeWay p v (s + t) (t - s + 1) = p (s + 1) * v (t + 2) ∧
+      threeWay p v (s + t) (t - s + 2) = p (s + 2) * v (t + 1) := by
+  have e : ∀ i j a b : ZMod 3, j - i = a → -(i + j) = b → threeWay p v i j = p a * v b := by
+    rintro i j _ _ rfl rfl; rfl
+  refine ⟨⟨e _ _ _ _ ?_ ?_, e _ _ _ _ ?_ ?_, e _ _ _ _ ?_ ?_⟩,
+    ⟨e _ _ _ _ ?_ ?_, e _ _ _ _ ?_ ?_, e _ _ _ _ ?_ ?_⟩, e _ _ _ _ ?_ ?_, e _ _ _ _ ?_ ?_⟩ <;>
+    (clear e; revert s t; decide)
+
+/-- The size of a sum of three terms. -/
+private theorem three_terms {z a b c : ℂ} {m : ℝ} (hm : 0 < m) (h : (m : ℂ) * z = a + b + c) :
+    m * ‖z‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ := by
+  have e : m * ‖z‖ = ‖(m : ℂ) * z‖ := by rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hm.le]
+  rw [e, h]
+  exact norm_add₃_le
+
+/-- A product is at most half the sum of the squares. -/
+private theorem mul_le_half_squares (s t : ℝ) : s * t ≤ (s ^ 2 + t ^ 2) / 2 := by nlinarith [sq_nonneg (s - t)]
+
+/-- Two numbers whose squares have a small sum. -/
+private theorem sum_small {s t e : ℝ} (he : e ≤ 1 / 1600) (h : s ^ 2 + t ^ 2 ≤ 1014 / 1000 * e) :
+    s + t ≤ 1 / 28 := by
+  by_contra hc
+  push Not at hc
+  nlinarith [sq_nonneg (s - t)]
+
+/-- A factor of at most one can be dropped on the left. -/
+private theorem cut_left {s t u : ℝ} (ht : 0 ≤ t) (hu : 0 ≤ u) (hs : s ≤ 1) : s * t * u ≤ t * u := by
+  rw [mul_assoc]
+  exact mul_le_of_le_one_left (mul_nonneg ht hu) hs
+
+/-- A factor of at most one can be dropped on the right. -/
+private theorem cut_right {s t u : ℝ} (ht : 0 ≤ t) (hu : 0 ≤ u) (hs : s ≤ 1) : t * s * u ≤ t * u := by
+  rw [mul_comm t s]
+  exact cut_left ht hu hs
+
+/-- The small entries of the left-handed and the right-handed direction bound each other, so both are small. -/
+private theorem squeeze {e m a0 a1 a2 b0 b1 b2 x0 x1 x2 y0 y1 y2 : ℝ} (he0 : 0 ≤ e) (he : e ≤ 1 / 1600)
+    (hm : 999 / 1000 ≤ m) (ha1 : 0 ≤ a1) (ha2 : 0 ≤ a2) (hb1 : 0 ≤ b1) (hb2 : 0 ≤ b2)
+    (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) (hy1 : 0 ≤ y1) (hy2 : 0 ≤ y2)
+    (a0' : a0 ≤ 1) (b0' : b0 ≤ 1) (x0' : x0 ≤ 1) (y0' : y0 ≤ 1)
+    (hQ : (a1 ^ 2 + a2 ^ 2) + (b1 ^ 2 + b2 ^ 2) ≤ 1014 / 1000 * e)
+    (h1 : m * x1 ≤ a2 * b2 * y0 + a0 * b1 * y1 + a1 * b0 * y2)
+    (h2 : m * x2 ≤ a1 * b1 * y0 + a2 * b0 * y1 + a0 * b2 * y2)
+    (h3 : m * y1 ≤ a1 * b2 * x0 + a0 * b1 * x1 + a2 * b0 * x2)
+    (h4 : m * y2 ≤ a2 * b1 * x0 + a1 * b0 * x1 + a0 * b2 * x2) : x1 + x2 ≤ 3 / 5 * e := by
+  have q1 := sq_nonneg a1
+  have q2 := sq_nonneg a2
+  have q3 := sq_nonneg b1
+  have q4 := sq_nonneg b2
+  have s1 : b1 + a2 ≤ 1 / 28 := sum_small he (by linarith)
+  have s2 : a1 + b2 ≤ 1 / 28 := sum_small he (by linarith)
+  have s3 : b1 + a1 ≤ 1 / 28 := sum_small he (by linarith)
+  have s4 : a2 + b2 ≤ 1 / 28 := sum_small he (by linarith)
+  have c1 : a2 * b2 * y0 + a1 * b1 * y0 ≤ 507 / 1000 * e := by
+    have t1 := mul_le_half_squares a2 b2
+    have t2 := mul_le_half_squares a1 b1
+    have t3 := mul_le_of_le_one_right (mul_nonneg ha2 hb2) y0'
+    have t4 := mul_le_of_le_one_right (mul_nonneg ha1 hb1) y0'
+    linarith
+  have c2 : a1 * b2 * x0 + a2 * b1 * x0 ≤ 507 / 1000 * e := by
+    have t1 := mul_le_half_squares a1 b2
+    have t2 := mul_le_half_squares a2 b1
+    have t3 := mul_le_of_le_one_right (mul_nonneg ha1 hb2) x0'
+    have t4 := mul_le_of_le_one_right (mul_nonneg ha2 hb1) x0'
+    linarith
+  have r1 : m * x1 + m * x2 ≤ 507 / 1000 * e + 1 / 28 * (y1 + y2) := by
+    have d1 := cut_left hb1 hy1 a0'
+    have d2 := cut_right ha1 hy2 b0'
+    have d3 := cut_right ha2 hy1 b0'
+    have d4 := cut_left hb2 hy2 a0'
+    have f1 := mul_le_mul_of_nonneg_right s1 hy1
+    have f2 := mul_le_mul_of_nonneg_right s2 hy2
+    rw [add_mul] at f1 f2
+    linarith
+  have r2 : m * y1 + m * y2 ≤ 507 / 1000 * e + 1 / 28 * (x1 + x2) := by
+    have d5 := cut_left hb1 hx1 a0'
+    have d6 := cut_right ha2 hx2 b0'
+    have d7 := cut_right ha1 hx1 b0'
+    have d8 := cut_left hb2 hx2 a0'
+    have f3 := mul_le_mul_of_nonneg_right s3 hx1
+    have f4 := mul_le_mul_of_nonneg_right s4 hx2
+    rw [add_mul] at f3 f4
+    linarith
+  have g1 := mul_le_mul_of_nonneg_right hm hx1
+  have g2 := mul_le_mul_of_nonneg_right hm hx2
+  have g3 := mul_le_mul_of_nonneg_right hm hy1
+  have g4 := mul_le_mul_of_nonneg_right hm hy2
+  linarith
+
+/-- The clumping is not negative. -/
+private theorem clump_nonneg (p : ZMod 3 → ℂ) : 0 ≤ clump p := sq_nonneg _
+
+/-- The clumping of a unit vector is at most one. -/
+private theorem clump_le_one {p : ZMod 3 → ℂ} (hp : ∑ s, ‖p s‖ ^ 2 = 1) : clump p ≤ 1 := by
+  have h := clumps_add hp
+  have : 0 ≤ ∑ α, clump ((turn α).map star *ᵥ p) := sum_nonneg fun α _ => clump_nonneg _
+  linarith
+
+/-- An entry of a unit vector has absolute value at most one. -/
+private theorem norm_le_one_of_sum {x : ZMod 3 → ℂ} (hx : ∑ s, ‖x s‖ ^ 2 = 1) (i : ZMod 3) : ‖x i‖ ≤ 1 := by
+  have : ‖x i‖ ^ 2 ≤ 1 := by
+    rw [← hx]; exact single_le_sum (f := fun s => ‖x s‖ ^ 2) (fun s _ => sq_nonneg _) (mem_univ i)
+  nlinarith [norm_nonneg (x i)]
+
+/-- If `p` and `v` are nearly clumped, the heavy direction is near a corner. -/
+private theorem corner {p v x y : ZMod 3 → ℂ} {e m : ℝ} (he0 : 0 ≤ e) (he : e ≤ 1 / 1600) (hm : 0 < m)
+    (hm1 : 1 ≤ (1 + e) * m ^ 2) (hp : ∑ s, ‖p s‖ ^ 2 = 1) (hv : ∑ s, ‖v s‖ ^ 2 = 1)
+    (hx : ∑ s, ‖x s‖ ^ 2 = 1) (hy : ∑ s, ‖y s‖ ^ 2 = 1)
+    (h1 : threeWay p v *ᵥ y = (m : ℂ) • x) (h2 : (threeWay p v)ᴴ *ᵥ x = (m : ℂ) • y)
+    (hc : (1 - clump p) + (1 - clump v) ≤ 303 / 100 * e) : ∃ i, 1 - ‖x i‖ ^ 2 ≤ (3 / 5 * e) ^ 2 := by
+  have cp := clump_le_one hp
+  have cv := clump_le_one hv
+  obtain ⟨s, hs⟩ := largest_share (P := fun s => ‖p s‖ ^ 2) (a := 1 - clump p) (fun s => sq_nonneg _) hp
+    (by have := clump_eq hp; linarith) (by linarith)
+  obtain ⟨t, ht⟩ := largest_share (P := fun s => ‖v s‖ ^ 2) (a := 1 - clump v) (fun s => sq_nonneg _) hv
+    (by have := clump_eq hv; linarith) (by linarith)
+  obtain ⟨⟨m10, m11, m12⟩, ⟨m20, m21, m22⟩, m01, m02⟩ := corner_entries p v s t
+  have rowEq : ∀ i, (m : ℂ) * x i = ∑ j, threeWay p v i j * y j := by
+    intro i
+    have := congrFun h1 i
+    simpa [Matrix.mulVec, dotProduct] using this.symm
+  have colEq : ∀ j, (m : ℂ) * y j = ∑ i, star (threeWay p v i j) * x i := by
+    intro j
+    have := congrFun h2 j
+    simpa [Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply] using this.symm
+  have k1 := rowEq (s + t + 1)
+  have k2 := rowEq (s + t + 2)
+  have k3 := colEq (t - s + 1)
+  have k4 := colEq (t - s + 2)
+  rw [sum3_from _ (t - s), m10, m11, m12] at k1
+  rw [sum3_from _ (t - s), m20, m21, m22] at k2
+  rw [sum3_from _ (s + t), m01, m11, m21] at k3
+  rw [sum3_from _ (s + t), m02, m12, m22] at k4
+  have n1 := three_terms hm k1
+  have n2 := three_terms hm k2
+  have n3 := three_terms hm k3
+  have n4 := three_terms hm k4
+  simp only [norm_mul, norm_star] at n1 n2 n3 n4
+  have hm2 : 999 / 1000 ≤ m := by
+    by_contra hlt
+    push Not at hlt
+    nlinarith
+  have key := squeeze he0 he hm2 (norm_nonneg (p (s + 1))) (norm_nonneg (p (s + 2)))
+    (norm_nonneg (v (t + 1))) (norm_nonneg (v (t + 2))) (norm_nonneg (x (s + t + 1)))
+    (norm_nonneg (x (s + t + 2))) (norm_nonneg (y (t - s + 1))) (norm_nonneg (y (t - s + 2)))
+    (norm_le_one_of_sum hp s) (norm_le_one_of_sum hv t) (norm_le_one_of_sum hx _) (norm_le_one_of_sum hy _)
+    (by linarith) n1 n2 n3 n4
+  refine ⟨s + t, ?_⟩
+  rw [sum3_from _ (s + t)] at hx
+  have w1 := norm_nonneg (x (s + t + 1))
+  have w2 := norm_nonneg (x (s + t + 2))
+  calc 1 - ‖x (s + t)‖ ^ 2 = ‖x (s + t + 1)‖ ^ 2 + ‖x (s + t + 2)‖ ^ 2 := by linarith
+    _ ≤ (‖x (s + t + 1)‖ + ‖x (s + t + 2)‖) ^ 2 := by nlinarith [mul_nonneg w1 w2]
+    _ ≤ _ := pow_le_pow_left₀ (add_nonneg w1 w2) key 2
+
+/-- **The heaviest family of a table of masses.** Its left-handed direction is `x`, its right-handed direction `y` and
+its mass `m`, and the squares of the other two masses add up to at most `e m²`. The squares of the nine entries of a
+table add up to the squares of its three masses, which is how the last condition is stated. -/
+structure HeaviestFamily (M : Matrix (ZMod 3) (ZMod 3) ℂ) (e m : ℝ) (x y : ZMod 3 → ℂ) : Prop where
+  /-- the mass is positive -/
+  mass_pos : 0 < m
+  /-- the left-handed direction has length one -/
+  left_unit : ∑ i, ‖x i‖ ^ 2 = 1
+  /-- the right-handed direction has length one -/
+  right_unit : ∑ j, ‖y j‖ ^ 2 = 1
+  /-- the table takes `y` to `m x` -/
+  left_eq : M *ᵥ y = (m : ℂ) • x
+  /-- and its conjugate transpose takes `x` to `m y` -/
+  right_eq : Mᴴ *ᵥ x = (m : ℂ) • y
+  /-- the squares of the other two masses add up to at most `e m²` -/
+  light : ∑ i, ∑ j, ‖M i j‖ ^ 2 ≤ (1 + e) * m ^ 2
+
+/-- The twelve directions by labels: the three corners, and the three rows of each conjugate change of basis. -/
+private noncomputable def special : Option (ZMod 3) → ZMod 3 → ZMod 3 → ℂ
+  | none, i => Pi.single i 1
+  | some α, i => fun k => star (turn α i k)
+
+/-- The overlap with a corner is an entry. -/
+private theorem special_corner (i : ZMod 3) (x : ZMod 3 → ℂ) : ∑ k, star (special none i k) * x k = x i := by
+  rw [sum_eq_single i]
+  · simp [special]
+  · intro k _ hk
+    simp [special, Pi.single_eq_of_ne hk]
+  · intro h0; exact absurd (mem_univ _) h0
+
+/-- The overlap with an even spread is an entry after the change of basis. -/
+private theorem special_spread (α i : ZMod 3) (x : ZMod 3 → ℂ) :
+    ∑ k, star (special (some α) i k) * x k = (turn α *ᵥ x) i := by
+  simp only [special, star_star, Matrix.mulVec, dotProduct]
+
+/-- The heavy direction is near one of the twelve, for unit vectors `p` and `v`. -/
+private theorem near_unit {p v x y : ZMod 3 → ℂ} {e m : ℝ} (he0 : 0 ≤ e) (he : e ≤ 1 / 1600) (hm : 0 < m)
+    (hm1 : 1 ≤ (1 + e) * m ^ 2) (hp : ∑ s, ‖p s‖ ^ 2 = 1) (hv : ∑ s, ‖v s‖ ^ 2 = 1)
+    (hx : ∑ s, ‖x s‖ ^ 2 = 1) (hy : ∑ s, ‖y s‖ ^ 2 = 1)
+    (h1 : threeWay p v *ᵥ y = (m : ℂ) • x) (h2 : (threeWay p v)ᴴ *ᵥ x = (m : ℂ) • y) :
+    ∃ l i, 1 - ‖∑ k, star (special l i k) * x k‖ ^ 2 ≤ (3 / 5 * e) ^ 2 := by
+  have hAB : 3 * m ^ 4 ≤ 1 + 2 * ∑ l : Option (ZMod 3),
+      (l.elim (clump p) fun α => clump ((turn α).map star *ᵥ p)) *
+        l.elim (clump v) fun α => clump ((turn α).map star *ᵥ v) := by
+    have t1 := mass_fourth_le hx h1 h2
+    have t2 := overlap_total hp hv
+    rw [Fintype.sum_option]
+    simp only [Option.elim_none, Option.elim_some]
+    linarith
+  have hm2 : 1 - e ≤ m ^ 2 := by nlinarith
+  have hm4 : 1 - 2 * e ≤ m ^ 4 := by nlinarith
+  obtain ⟨l, hl⟩ := one_dominates (κ := 3 * e)
+    (A := fun l => l.elim (clump p) fun α => clump ((turn α).map star *ᵥ p))
+    (B := fun l => l.elim (clump v) fun α => clump ((turn α).map star *ᵥ v))
+    (fun l => by cases l <;> exact clump_nonneg _) (fun l => by cases l <;> exact clump_nonneg _)
+    (by rw [Fintype.sum_option]; exact clumps_add hp) (by rw [Fintype.sum_option]; exact clumps_add hv)
+    (by linarith) (by linarith)
+  cases l with
+  | none =>
+    simp only [Option.elim_none] at hl
+    obtain ⟨i, hi⟩ := corner he0 he hm hm1 hp hv hx hy h1 h2 (by linarith)
+    exact ⟨none, i, by rw [special_corner]; exact hi⟩
+  | some α =>
+    simp only [Option.elim_some] at hl
+    have hU : (turn α)ᵀ * (turn α).map star = 1 := by
+      have := congrArg Matrix.transpose (turn_columns α)
+      rw [Matrix.transpose_mul, Matrix.transpose_one] at this
+      exact this
+    have hc : ((turn α)ᵀ)ᴴ = (turn α).map star := rfl
+    obtain ⟨i, hi⟩ := corner (x := turn α *ᵥ x) (y := (turn α).map star *ᵥ y) he0 he hm hm1
+      ((turn_norm_star α p).trans hp) ((turn_norm_star α v).trans hv) ((turn_norm α x).trans hx)
+      ((turn_norm_star α y).trans hy)
+      (by rw [turn_covariant, Matrix.mulVec_mulVec, Matrix.mul_assoc, hU, Matrix.mul_one,
+            ← Matrix.mulVec_mulVec, h1, Matrix.mulVec_smul])
+      (by rw [turn_covariant, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hc, Matrix.mulVec_mulVec,
+            Matrix.mul_assoc, Matrix.mul_assoc, turn_columns, Matrix.mul_one, ← Matrix.mulVec_mulVec, h2,
+            Matrix.mulVec_smul]) (by linarith)
+    exact ⟨some α, i, by rw [special_spread]; exact hi⟩
+
+/-- Factors in `p` and `v` come out of the table. -/
+private theorem threeWay_smul (c d : ℂ) (p v : ZMod 3 → ℂ) :
+    threeWay (c • p) (d • v) = (c * d) • threeWay p v := by
+  ext i j
+  simp only [threeWay, Matrix.of_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply]
+  ring
+
+/-- A vector divided by its length is a unit vector. -/
+private theorem scaled_unit {p : ZMod 3 → ℂ} (hP : 0 < ∑ s, ‖p s‖ ^ 2) :
+    ∑ s, ‖((((√(∑ s, ‖p s‖ ^ 2))⁻¹ : ℝ) : ℂ) • p) s‖ ^ 2 = 1 := by
+  have h : ∀ s, ‖((((√(∑ s, ‖p s‖ ^ 2))⁻¹ : ℝ) : ℂ) • p) s‖ ^ 2 = (∑ s, ‖p s‖ ^ 2)⁻¹ * ‖p s‖ ^ 2 := by
+    intro s
+    rw [Pi.smul_apply, smul_eq_mul, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, inv_pow,
+      Real.sq_sqrt hP.le]
+  simp only [h]
+  rw [← mul_sum, inv_mul_cancel₀ hP.ne']
+
+/-- The heavy direction is near one of the twelve labelled directions. -/
+private theorem near_special {p v x y : ZMod 3 → ℂ} {e m : ℝ} (he0 : 0 ≤ e) (he : e ≤ 1 / 1600)
+    (h : HeaviestFamily (threeWay p v) e m x y) :
+    ∃ l i, 1 - ‖∑ k, star (special l i k) * x k‖ ^ 2 ≤ (3 / 5 * e) ^ 2 := by
+  have tot := h.light
+  rw [threeWay_total] at tot
+  have hP0 : 0 ≤ ∑ s, ‖p s‖ ^ 2 := sum_nonneg fun s _ => sq_nonneg _
+  have hV0 : 0 ≤ ∑ s, ‖v s‖ ^ 2 := sum_nonneg fun s _ => sq_nonneg _
+  have hPV : 0 < (∑ s, ‖p s‖ ^ 2) * ∑ s, ‖v s‖ ^ 2 := by
+    rcases (mul_nonneg hP0 hV0).lt_or_eq with h' | h'
+    · exact h'
+    · exfalso
+      rw [← threeWay_total] at h'
+      have z : ∀ i j, threeWay p v i j = 0 := by
+        intro i j
+        have e1 := (sum_eq_zero_iff_of_nonneg fun i _ => sum_nonneg fun j _ => sq_nonneg _).mp h'.symm i
+          (mem_univ i)
+        have e2 := (sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg _).mp e1 j (mem_univ j)
+        exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp e2)
+      have z2 : ∀ i, x i = 0 := by
+        intro i
+        have e3 := congrFun h.left_eq i
+        simp only [Matrix.mulVec, dotProduct, z, zero_mul, sum_const_zero, Pi.smul_apply, smul_eq_mul] at e3
+        exact (mul_eq_zero.mp e3.symm).resolve_left (Complex.ofReal_ne_zero.mpr h.mass_pos.ne')
+      have := h.left_unit
+      simp [z2] at this
+  have hP : 0 < ∑ s, ‖p s‖ ^ 2 := lt_of_le_of_ne hP0 fun h0 => by
+    rw [← h0, zero_mul] at hPV; exact lt_irrefl _ hPV
+  have hV : 0 < ∑ s, ‖v s‖ ^ 2 := lt_of_le_of_ne hV0 fun h0 => by
+    rw [← h0, mul_zero] at hPV; exact lt_irrefl _ hPV
+  set r : ℝ := (√(∑ s, ‖p s‖ ^ 2))⁻¹ with hr
+  set t : ℝ := (√(∑ s, ‖v s‖ ^ 2))⁻¹ with ht
+  have hr0 : 0 < r := inv_pos.mpr (Real.sqrt_pos.mpr hP)
+  have ht0 : 0 < t := inv_pos.mpr (Real.sqrt_pos.mpr hV)
+  have hr2 : r ^ 2 * ∑ s, ‖p s‖ ^ 2 = 1 := by
+    rw [hr, inv_pow, Real.sq_sqrt hP0, inv_mul_cancel₀ hP.ne']
+  have ht2 : t ^ 2 * ∑ s, ‖v s‖ ^ 2 = 1 := by
+    rw [ht, inv_pow, Real.sq_sqrt hV0, inv_mul_cancel₀ hV.ne']
+  refine near_unit (p := (r : ℂ) • p) (v := (t : ℂ) • v) (m := r * t * m) he0 he
+    (mul_pos (mul_pos hr0 ht0) h.mass_pos) ?_ (scaled_unit hP) (scaled_unit hV) h.left_unit h.right_unit ?_ ?_
+  · have e1 : (1 : ℝ) = (r ^ 2 * t ^ 2) * ((∑ s, ‖p s‖ ^ 2) * ∑ s, ‖v s‖ ^ 2) := by
+      calc (1 : ℝ) = (r ^ 2 * ∑ s, ‖p s‖ ^ 2) * (t ^ 2 * ∑ s, ‖v s‖ ^ 2) := by rw [hr2, ht2, one_mul]
+        _ = _ := by ring
+    calc (1 : ℝ) = (r ^ 2 * t ^ 2) * ((∑ s, ‖p s‖ ^ 2) * ∑ s, ‖v s‖ ^ 2) := e1
+      _ ≤ (r ^ 2 * t ^ 2) * ((1 + e) * m ^ 2) := mul_le_mul_of_nonneg_left tot (by positivity)
+      _ = _ := by ring
+  · rw [threeWay_smul, Matrix.smul_mulVec, h.left_eq, smul_smul]
+    push_cast; rfl
+  · rw [threeWay_smul, Matrix.conjTranspose_smul, Matrix.smul_mulVec, h.right_eq, smul_smul]
+    congr 1
+    rw [star_mul', Complex.star_def, Complex.conj_ofReal, Complex.conj_ofReal]
+    push_cast; rfl
+
+/-- **The twelve special directions.** Either a corner, `(1, 0, 0)`, `(0, 1, 0)` or `(0, 0, 1)`, or an even spread,
+`(a, b, c)/√3` with three cube roots of one `a`, `b`, `c`. The 27 spreads are nine directions, because a common factor
+of the three entries does not change a direction. -/
+def CornerOrSpread (w : ZMod 3 → ℂ) : Prop :=
+  (∃ i, w = Pi.single i 1) ∨ ∃ c : ZMod 3 → ℂ, (∀ k, c k ^ 3 = 1) ∧ ∀ k, w k = c k / (√3 : ℝ)
+
+/-- Each labelled direction is a corner or an even spread. -/
+private theorem special_special (l : Option (ZMod 3)) (i : ZMod 3) : CornerOrSpread (special l i) := by
+  cases l with
+  | none => exact .inl ⟨i, rfl⟩
+  | some α =>
+    have z : ∀ a : ZMod 3, a + a + a = 0 := by decide
+    refine .inr ⟨fun k => chi (-(i * k + α * k ^ 2)), fun k => ?_, fun k => ?_⟩
+    · rw [pow_succ, pow_two, ← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul, z, AddChar.map_zero_eq_one]
+    · simp only [special, turn, Matrix.of_apply]
+      rw [star_div₀, star_root_three, chi_star]
+
+/-- Two cube roots of one are equal, or the real part of the one times the conjugate of the other is `-1/2`. -/
+private theorem cube_roots {a b : ℂ} (ha : a ^ 3 = 1) (hb : b ^ 3 = 1) :
+    a = b ∨ (a * star b).re = -(1 / 2) := by
+  have na : ‖a‖ = 1 := Complex.norm_eq_one_of_pow_eq_one ha three_ne_zero
+  have nb : ‖b‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hb three_ne_zero
+  have ea : a * star a = 1 := by rw [← sq_norm_star, na]; norm_num
+  have eb : b * star b = 1 := by rw [← sq_norm_star, nb]; norm_num
+  have h : (a - b) * (a ^ 2 + a * b + b ^ 2) = 0 := by linear_combination ha - hb
+  rcases mul_eq_zero.mp h with h1 | h1
+  · exact .inl (sub_eq_zero.mp h1)
+  · right
+    have h2 : a * star b + star (a * star b) = -1 := by
+      rw [star_mul', star_star]
+      linear_combination (star a * star b) * h1 - (a * star b + b * star b) * ea - (star a * b + 1) * eb
+    have h3 := congrArg Complex.re h2
+    rw [Complex.star_def, Complex.add_re, Complex.conj_re] at h3
+    simp only [Complex.neg_re, Complex.one_re] at h3
+    rw [Complex.star_def]
+    linarith
+
+/-- Three cube roots of one are equal, or the square of their sum is three or zero. -/
+private theorem three_cube_roots {a b c : ℂ} (ha : a ^ 3 = 1) (hb : b ^ 3 = 1) (hc : c ^ 3 = 1) :
+    (a = b ∧ b = c) ∨ ‖a + b + c‖ ^ 2 = 3 ∨ ‖a + b + c‖ ^ 2 = 0 := by
+  have n : ∀ {z : ℂ}, z ^ 3 = 1 → z.re * z.re + z.im * z.im = 1 := fun {z} hz => by
+    rw [← Complex.normSq_apply, ← Complex.sq_norm, Complex.norm_eq_one_of_pow_eq_one hz three_ne_zero, one_pow]
+  have na := n ha
+  have nb := n hb
+  have nc := n hc
+  have hs : ‖a + b + c‖ ^ 2 = 3 + 2 * ((a.re * b.re + a.im * b.im) + (b.re * c.re + b.im * c.im) +
+      (a.re * c.re + a.im * c.im)) := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp only [Complex.add_re, Complex.add_im]
+    linear_combination na + nb + nc
+  have r : ∀ u v : ℂ, (u * star v).re = u.re * v.re + u.im * v.im := fun u v => by
+    rw [Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]; ring
+  rw [hs]
+  rcases cube_roots ha hb with rfl | h1
+  · rcases cube_roots ha hc with rfl | h2
+    · exact .inl ⟨rfl, rfl⟩
+    · right; left; rw [r] at h2; linarith
+  · rcases cube_roots hb hc with rfl | h2
+    · right; left; rw [r] at h1; linarith
+    · rcases cube_roots ha hc with rfl | h3
+      · right; left; rw [r] at h1 h2; linarith
+      · right; right; rw [r] at h1 h2 h3; linarith
+
+/-- **Two of the twelve directions are the same, at right angles, or have an overlap whose square is one third.** The
+same means up to a common factor of absolute value one. For the corners and the even spreads `w` and `w'` the overlap is
+the sum of the products of the conjugate of `w k` with `w' k`. -/
+theorem twelve_directions_overlap {w w' : ZMod 3 → ℂ} (h : CornerOrSpread w) (h' : CornerOrSpread w') :
+    (∃ c : ℂ, ‖c‖ = 1 ∧ ∀ k, w' k = c * w k) ∨ ‖∑ k, star (w k) * w' k‖ ^ 2 = 1 / 3 ∨
+      ‖∑ k, star (w k) * w' k‖ ^ 2 = 0 := by
+  have single_left : ∀ (i : ZMod 3) (u : ZMod 3 → ℂ),
+      ∑ k, star ((Pi.single i 1 : ZMod 3 → ℂ) k) * u k = u i := special_corner
+  have spread_norm : ∀ {c : ZMod 3 → ℂ}, (∀ k, c k ^ 3 = 1) → ∀ k, ‖c k / (√3 : ℝ)‖ ^ 2 = 1 / 3 := by
+    intro c hc k
+    rw [norm_div, div_pow, Complex.norm_eq_one_of_pow_eq_one (hc k) three_ne_zero, Complex.norm_real,
+      Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by norm_num), one_pow]
+  rcases h with ⟨i, rfl⟩ | ⟨c, hc, hw⟩ <;> rcases h' with ⟨j, rfl⟩ | ⟨c', hc', hw'⟩
+  · rcases eq_or_ne i j with rfl | hij
+    · exact .inl ⟨1, norm_one, fun k => (one_mul _).symm⟩
+    · right; right
+      rw [single_left, Pi.single_eq_of_ne hij]
+      norm_num
+  · right; left
+    rw [single_left, hw', spread_norm hc']
+  · right; left
+    have e : ∑ k, star (w k) * (Pi.single j 1 : ZMod 3 → ℂ) k = star (w j) := by
+      rw [sum_eq_single j]
+      · simp
+      · intro k _ hk; simp [Pi.single_eq_of_ne hk]
+      · intro h0; exact absurd (mem_univ _) h0
+    rw [e, norm_star, hw, spread_norm hc]
+  · have cc : ∀ k, (star (c k) * c' k) ^ 3 = 1 := fun k => by
+      rw [mul_pow, ← star_pow, hc, hc', star_one, one_mul]
+    have e : ∑ k, star (w k) * w' k = (∑ k, star (c k) * c' k) / 3 := by
+      rw [sum_div]
+      refine sum_congr rfl fun k _ => ?_
+      rw [hw, hw', star_div₀, star_root_three, div_mul_div_comm, root_three_mul]
+    rcases three_cube_roots (cc 0) (cc 1) (cc 2) with ⟨h1, h2⟩ | h1
+    · left
+      refine ⟨star (c 0) * c' 0, ?_, fun k => ?_⟩
+      · exact Complex.norm_eq_one_of_pow_eq_one (cc 0) three_ne_zero
+      · have h3 : star (c 0) * c' 0 = star (c k) * c' k := by
+          fin_cases k
+          · rfl
+          · exact h1
+          · exact h1.trans h2
+        have h4 : c k * star (c k) = 1 := by
+          rw [← sq_norm_star, Complex.norm_eq_one_of_pow_eq_one (hc k) three_ne_zero]; norm_num
+        rw [h3, hw, hw']
+        linear_combination (-(c' k) / (√3 : ℝ)) * h4
+    · right
+      rw [e, norm_div, div_pow, sum3]
+      have : ‖(3 : ℂ)‖ ^ 2 = 9 := by norm_num
+      rw [this]
+      rcases h1 with h1 | h1 <;> rw [h1]
+      · left; norm_num
+      · right; norm_num
+
+section Lines
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- What is left of a unit vector without its part along another one. -/
+private theorem rest_norm {w x : E} (hw : ‖w‖ = 1) (hx : ‖x‖ = 1) :
+    ‖x - inner ℂ w x • w‖ ^ 2 = 1 - ‖inner ℂ w x‖ ^ 2 := by
+  rw [@norm_sub_sq ℂ, norm_smul, inner_smul_right, hw, hx, mul_one, one_pow, ← inner_conj_symm x w,
+    RCLike.mul_conj, ← RCLike.ofReal_pow, RCLike.ofReal_re]
+  ring
+
+/-- If `x` is near the line of `w`, its overlap with any unit vector is at most a little more than that of `w`. -/
+private theorem step_line {w x z : E} {η : ℝ} (hw : ‖w‖ = 1) (hx : ‖x‖ = 1) (hz : ‖z‖ = 1) (h0 : 0 ≤ η)
+    (h : 1 - ‖inner ℂ w x‖ ^ 2 ≤ η ^ 2) : ‖inner ℂ x z‖ ≤ ‖inner ℂ w z‖ + η := by
+  have r := rest_norm hw hx
+  have r1 : ‖x - inner ℂ w x • w‖ ≤ η := abs_le_of_sq_le_sq' (by rw [r]; exact h) h0 |>.2
+  have c1 : ‖inner ℂ w x‖ ≤ 1 := by
+    have := norm_inner_le_norm (𝕜 := ℂ) w x
+    rwa [hw, hx, one_mul] at this
+  have e : inner ℂ x z = star (inner ℂ w x) * inner ℂ w z + inner ℂ (x - inner ℂ w x • w) z := by
+    rw [inner_sub_left, inner_smul_left]
+    simp
+  rw [e]
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · rw [norm_mul, norm_star]
+    exact mul_le_of_le_one_left (norm_nonneg _) c1
+  · refine (norm_inner_le_norm _ _).trans ?_
+    rwa [hz, mul_one]
+
+/-- Vectors near two lines have an overlap at most a little more than that of the lines. -/
+private theorem far_lines {w w' x x' : E} {η η' : ℝ} (hw : ‖w‖ = 1) (hw' : ‖w'‖ = 1) (hx : ‖x‖ = 1)
+    (hx' : ‖x'‖ = 1) (h0 : 0 ≤ η) (h0' : 0 ≤ η') (h : 1 - ‖inner ℂ w x‖ ^ 2 ≤ η ^ 2)
+    (h' : 1 - ‖inner ℂ w' x'‖ ^ 2 ≤ η' ^ 2) : ‖inner ℂ x x'‖ ≤ ‖inner ℂ w w'‖ + (η + η') := by
+  have s1 := step_line hw hx hx' h0 h
+  have s2 := step_line hw' hx' hw h0' h'
+  rw [norm_inner_symm x' w, norm_inner_symm w' w] at s2
+  linarith
+
+/-- Two vectors near the same line are near each other. -/
+private theorem close_lines {w x x' : E} {η η' : ℝ} (hw : ‖w‖ = 1) (hx : ‖x‖ = 1) (hx' : ‖x'‖ = 1)
+    (h0 : 0 ≤ η) (h0' : 0 ≤ η') (h : 1 - ‖inner ℂ w x‖ ^ 2 ≤ η ^ 2) (h' : 1 - ‖inner ℂ w x'‖ ^ 2 ≤ η' ^ 2) :
+    1 - ‖inner ℂ x x'‖ ^ 2 ≤ (η + η') ^ 2 := by
+  have r := rest_norm hw hx
+  have r' := rest_norm hw hx'
+  set a := ‖x - inner ℂ w x • w‖ with ha
+  set b := ‖x' - inner ℂ w x' • w‖ with hb
+  have a0 : 0 ≤ a := norm_nonneg _
+  have b0 : 0 ≤ b := norm_nonneg _
+  have a1 : a ≤ η := abs_le_of_sq_le_sq' (by rw [r]; exact h) h0 |>.2
+  have b1 : b ≤ η' := abs_le_of_sq_le_sq' (by rw [r']; exact h') h0' |>.2
+  have ww : inner ℂ w w = 1 := by rw [inner_self_eq_norm_sq_to_K, hw]; norm_num
+  have e : star (inner ℂ w x) * inner ℂ w x' =
+      inner ℂ x x' - inner ℂ (x - inner ℂ w x • w) (x' - inner ℂ w x' • w) := by
+    rw [inner_sub_left, inner_sub_right, inner_sub_right, inner_smul_left, inner_smul_left, inner_smul_right,
+      inner_smul_right, ww, ← inner_conj_symm x w]
+    simp only [Complex.star_def]
+    ring
+  have q : ‖inner ℂ w x‖ * ‖inner ℂ w x'‖ ≤ ‖inner ℂ x x'‖ + a * b := by
+    calc _ = ‖star (inner ℂ w x) * inner ℂ w x'‖ := by rw [norm_mul, norm_star]
+      _ ≤ ‖inner ℂ x x'‖ + ‖inner ℂ (x - inner ℂ w x • w) (x' - inner ℂ w x' • w)‖ := by
+          rw [e]; exact norm_sub_le _ _
+      _ ≤ _ := by gcongr; exact norm_inner_le_norm _ _
+  have C0 := norm_nonneg (inner ℂ w x)
+  have C0' := norm_nonneg (inner ℂ w x')
+  have Q0 := norm_nonneg (inner ℂ x x')
+  have c1 : ‖inner ℂ w x‖ ≤ 1 := by
+    have := norm_inner_le_norm (𝕜 := ℂ) w x
+    rwa [hw, hx, one_mul] at this
+  have c1' : ‖inner ℂ w x'‖ ≤ 1 := by
+    have := norm_inner_le_norm (𝕜 := ℂ) w x'
+    rwa [hw, hx', one_mul] at this
+  generalize ‖inner ℂ w x‖ = C at *
+  generalize ‖inner ℂ w x'‖ = C' at *
+  generalize ‖inner ℂ x x'‖ = Q at *
+  have ab : (a + b) ^ 2 ≤ (η + η') ^ 2 := pow_le_pow_left₀ (add_nonneg a0 b0) (add_le_add a1 b1) 2
+  refine le_trans ?_ ab
+  have p1 : (C * C') ^ 2 = (1 - a ^ 2) * (1 - b ^ 2) := by rw [r, r']; ring
+  have p2 : C * C' ≤ 1 := (mul_le_of_le_one_left C0' c1).trans c1'
+  have p3 : 0 ≤ a * b := mul_nonneg a0 b0
+  have p4 : 0 ≤ C * C' := mul_nonneg C0 C0'
+  rcases le_or_gt (a * b) (C * C') with h1 | h1
+  · have h2 : (C * C' - a * b) ^ 2 ≤ Q ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
+    have h3 : (C * C') * (a * b) ≤ a * b := mul_le_of_le_one_left p3 p2
+    nlinarith [sq_nonneg (a * b)]
+  · have h2 : (C * C') ^ 2 < (a * b) ^ 2 := pow_lt_pow_left₀ h1 p4 two_ne_zero
+    nlinarith [sq_nonneg Q]
+
+end Lines
+
+/-- The inner product as a sum. -/
+private theorem inner_as_sum (f g : ZMod 3 → ℂ) :
+    inner ℂ (WithLp.toLp 2 f : EuclideanSpace ℂ (ZMod 3)) (WithLp.toLp 2 g) = ∑ k, star (f k) * g k := by
+  rw [EuclideanSpace.inner_toLp_toLp, dotProduct]
+  exact sum_congr rfl fun k _ => by rw [Pi.star_apply, mul_comm]
+
+/-- The length of a unit vector. -/
+private theorem norm_one_of_sum {f : ZMod 3 → ℂ} (h : ∑ k, ‖f k‖ ^ 2 = 1) :
+    ‖(WithLp.toLp 2 f : EuclideanSpace ℂ (ZMod 3))‖ = 1 := by
+  have h1 := EuclideanSpace.norm_sq_eq (WithLp.toLp 2 f : EuclideanSpace ℂ (ZMod 3))
+  have h2 : ∑ k, ‖(WithLp.toLp 2 f : EuclideanSpace ℂ (ZMod 3)) k‖ ^ 2 = 1 := h
+  rw [h2] at h1
+  nlinarith [norm_nonneg (WithLp.toLp 2 f : EuclideanSpace ℂ (ZMod 3))]
+
+/-- Each of the twelve directions is a unit vector. -/
+private theorem special_unit {w : ZMod 3 → ℂ} (h : CornerOrSpread w) : ∑ k, ‖w k‖ ^ 2 = 1 := by
+  rcases h with ⟨i, rfl⟩ | ⟨c, hc, hw⟩
+  · rw [sum_eq_single i]
+    · simp
+    · intro k _ hk; simp [Pi.single_eq_of_ne hk]
+    · intro h0; exact absurd (mem_univ _) h0
+  · have : ∀ k, ‖w k‖ ^ 2 = 1 / 3 := fun k => by
+      rw [hw, norm_div, div_pow, Complex.norm_eq_one_of_pow_eq_one (hc k) three_ne_zero, Complex.norm_real,
+        Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by norm_num), one_pow]
+    rw [sum3, this, this, this]; norm_num
+
+/-- **A family that is far heavier than the other two points near one of twelve directions.** Take a table
+`threeWay p v` for which the squares of the two lighter masses add up to at most `e` times the square of the heaviest
+one, with `e ≤ 1/1600`. Whatever the couplings `p` and the Higgs values `v`, the left-handed direction `x` of the
+heaviest family has an overlap with a corner or an even spread whose square is at least `1 - (3e/5)²`. -/
+theorem three_way_heavy_direction {p v x y : ZMod 3 → ℂ} {e m : ℝ} (he0 : 0 ≤ e) (he : e ≤ 1 / 1600)
+    (h : HeaviestFamily (threeWay p v) e m x y) :
+    ∃ w, CornerOrSpread w ∧ 1 - ‖∑ i, star (w i) * x i‖ ^ 2 ≤ (3 / 5 * e) ^ 2 := by
+  obtain ⟨l, i, hi⟩ := near_special he0 he h
+  exact ⟨special l i, special_special l i, hi⟩
+
+/-- Three cube roots of one are a common factor times the values of a quadratic exponent. -/
+private theorem quadratic_exponent {c : ZMod 3 → ℂ} (hc : ∀ k, c k ^ 3 = 1) :
+    ∃ (g : ℂ) (a b : ZMod 3), ∀ k, c k = g * chi (a * k ^ 2 + b * k) := by
+  have root : ∀ z : ℂ, z ^ 3 = 1 → ∃ n : ZMod 3, z = chi n := by
+    intro z hz
+    have hω : IsPrimitiveRoot (chi 1) 3 := by
+      have h1 := Complex.isPrimitiveRoot_exp 3 three_ne_zero
+      have h2 : chi ((1 : ℤ) : ZMod 3) = Complex.exp (2 * Real.pi * Complex.I * (1 : ℤ) / (3 : ℕ)) :=
+        ZMod.stdAddChar_coe 1
+      rw [Int.cast_one, Int.cast_one, mul_one] at h2
+      rwa [h2]
+    obtain ⟨n, -, hn⟩ := hω.eq_pow_of_pow_eq_one hz
+    exact ⟨n, by rw [← hn, ← AddChar.map_nsmul_eq_pow, nsmul_eq_mul, mul_one]⟩
+  have c0 : c 0 * star (c 0) = 1 := by
+    rw [← sq_norm_star, Complex.norm_eq_one_of_pow_eq_one (hc 0) three_ne_zero]; norm_num
+  obtain ⟨n1, h1⟩ := root (star (c 0) * c 1) (by rw [mul_pow, ← star_pow, hc, hc, star_one, one_mul])
+  obtain ⟨n2, h2⟩ := root (star (c 0) * c 2) (by rw [mul_pow, ← star_pow, hc, hc, star_one, one_mul])
+  have z1 : ∀ n1 n2 : ZMod 3, (-(n1 + n2)) * 1 ^ 2 + (n2 - n1) * 1 = n1 := by decide
+  have z2 : ∀ n1 n2 : ZMod 3, (-(n1 + n2)) * 2 ^ 2 + (n2 - n1) * 2 = n2 := by decide
+  have z0 : ∀ a b : ZMod 3, a * 0 ^ 2 + b * 0 = 0 := by decide
+  refine ⟨c 0, -(n1 + n2), n2 - n1, fun k => ?_⟩
+  fin_cases k
+  · change c 0 = c 0 * chi (_ * 0 ^ 2 + _ * 0)
+    rw [z0, AddChar.map_zero_eq_one, mul_one]
+  · change c 1 = c 0 * chi (_ * 1 ^ 2 + _ * 1)
+    rw [z1, ← h1]; linear_combination (-(c 1)) * c0
+  · change c 2 = c 0 * chi (_ * 2 ^ 2 + _ * 2)
+    rw [z2, ← h2]; linear_combination (-(c 2)) * c0
+
+/-- **Each of the twelve directions occurs.** For a corner or an even spread `w` there are couplings `p` and Higgs
+values `v` for which the table `threeWay p v` has the entries `w i * w j`. Its heaviest family points exactly along `w`,
+and the other two have no mass. -/
+theorem three_way_every_direction {w : ZMod 3 → ℂ} (h : CornerOrSpread w) :
+    ∃ p v, (∀ i j, threeWay p v i j = w i * w j) ∧ HeaviestFamily (threeWay p v) 0 1 w (star w) := by
+  have unit := special_unit h
+  have done : ∀ p v : ZMod 3 → ℂ, (∀ i j, threeWay p v i j = w i * w j) →
+      HeaviestFamily (threeWay p v) 0 1 w (star w) := by
+    intro p v hM
+    have self := sum_self unit
+    refine ⟨one_pos, unit, by simpa only [Pi.star_apply, norm_star] using unit, ?_, ?_, ?_⟩
+    · ext i
+      simp only [Matrix.mulVec, dotProduct, hM, Pi.star_apply, Complex.ofReal_one, one_smul]
+      simp only [mul_assoc]
+      rw [← mul_sum, self, mul_one]
+    · ext j
+      simp only [Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply, hM, star_mul', Complex.ofReal_one,
+        one_smul, Pi.star_apply]
+      calc _ = star (w j) * ∑ i, w i * star (w i) := by
+            rw [mul_sum]
+            exact sum_congr rfl fun i _ => by ring
+        _ = _ := by rw [self, mul_one]
+    · simp only [hM, norm_mul, mul_pow]
+      rw [← sum_mul_sum, unit]
+      norm_num
+  rcases h with ⟨i, rfl⟩ | ⟨c, hc, hw⟩
+  · refine ⟨Pi.single 0 1, Pi.single (-(i + i)) 1, ?_, done _ _ ?_⟩ <;>
+    · intro a b
+      simp only [threeWay, Matrix.of_apply, Pi.single_apply]
+      have z : ∀ a b i : ZMod 3, (b - a = 0 ∧ -(a + b) = -(i + i)) ↔ (a = i ∧ b = i) := by decide
+      rw [ite_zero_mul_ite_zero, ite_zero_mul_ite_zero]
+      simp only [z a b i]
+  · obtain ⟨g, α, β, hg⟩ := quadratic_exponent hc
+    refine ⟨fun s => g * chi (-(α * s ^ 2)) / (√3 : ℝ), fun t => g * chi (-(α * t ^ 2) - β * t) / (√3 : ℝ), ?_,
+      done _ _ ?_⟩ <;>
+    · intro a b
+      have z : ∀ α β a b : ZMod 3, -(α * (b - a) ^ 2) + (-(α * (-(a + b)) ^ 2) - β * (-(a + b))) =
+          (α * a ^ 2 + β * a) + (α * b ^ 2 + β * b) := by decide
+      have e : chi (-(α * (b - a) ^ 2)) * chi (-(α * (-(a + b)) ^ 2) - β * (-(a + b))) =
+          chi (α * a ^ 2 + β * a) * chi (α * b ^ 2 + β * b) := by
+        rw [← AddChar.map_add_eq_mul, ← AddChar.map_add_eq_mul, z]
+      simp only [threeWay, Matrix.of_apply]
+      rw [hw, hw, hg, hg]
+      linear_combination (g * g / ((√3 : ℝ) * (√3 : ℝ))) * e
+
+/-- **Two such tables are almost perfectly paired or badly mismatched.** Take one table for each of two kinds of quarks,
+each with a heaviest family as in `three_way_heavy_direction`; the couplings and the Higgs values of the two tables may
+be different. One minus the squared overlap of the two heavy left-handed directions, the mismatch, is at most
+`(3(e + e')/5)²` or at least `2/3 - (e + e')`. For the quarks the mismatch is `1 - |V_tb|² = |V_ub|² + |V_cb|²`, the
+share of its changes in which a top quark turns into a quark other than the bottom (read in, not formalised). -/
+theorem three_way_mixing {p v x y p' v' x' y' : ZMod 3 → ℂ} {e e' m m' : ℝ} (he0 : 0 ≤ e)
+    (he : e ≤ 1 / 1600) (he0' : 0 ≤ e') (he' : e' ≤ 1 / 1600) (h : HeaviestFamily (threeWay p v) e m x y)
+    (h' : HeaviestFamily (threeWay p' v') e' m' x' y') :
+    1 - ‖∑ i, star (x i) * x' i‖ ^ 2 ≤ (3 / 5 * (e + e')) ^ 2 ∨
+      2 / 3 - (e + e') ≤ 1 - ‖∑ i, star (x i) * x' i‖ ^ 2 := by
+  obtain ⟨l, i, hi⟩ := near_special he0 he h
+  obtain ⟨l', i', hi'⟩ := near_special he0' he' h'
+  have sw := special_special l i
+  have sw' := special_special l' i'
+  generalize special l i = w at *
+  generalize special l' i' = w' at *
+  have ux := norm_one_of_sum h.left_unit
+  have ux' := norm_one_of_sum h'.left_unit
+  have uw := norm_one_of_sum (special_unit sw)
+  have uw' := norm_one_of_sum (special_unit sw')
+  have n0 : (0 : ℝ) ≤ 3 / 5 * e := by positivity
+  have n0' : (0 : ℝ) ≤ 3 / 5 * e' := by positivity
+  rcases twelve_directions_overlap sw sw' with ⟨c, hc, hcw⟩ | hov
+  · left
+    have hi2 : 1 - ‖∑ k, star (w k) * x' k‖ ^ 2 ≤ (3 / 5 * e') ^ 2 := by
+      have e1 : ∑ k, star (w' k) * x' k = star c * ∑ k, star (w k) * x' k := by
+        rw [mul_sum]
+        exact sum_congr rfl fun k _ => by rw [hcw, star_mul']; ring
+      rwa [e1, norm_mul, norm_star, hc, one_mul] at hi'
+    rw [← inner_as_sum] at hi hi2 ⊢
+    have := close_lines uw ux ux' n0 n0' hi hi2
+    rwa [← mul_add] at this
+  · right
+    replace hov : ‖∑ k, star (w k) * w' k‖ ^ 2 ≤ 1 / 3 := by
+      rcases hov with h1 | h1 <;> rw [h1]
+      norm_num
+    rw [← inner_as_sum] at hi hi' hov ⊢
+    have key := far_lines uw uw' ux ux' n0 n0' hi hi'
+    rw [← mul_add] at key
+    have q0 := norm_nonneg (inner ℂ (WithLp.toLp 2 w : EuclideanSpace ℂ (ZMod 3)) (WithLp.toLp 2 w'))
+    have Q0 := norm_nonneg (inner ℂ (WithLp.toLp 2 x : EuclideanSpace ℂ (ZMod 3)) (WithLp.toLp 2 x'))
+    generalize ‖inner ℂ (WithLp.toLp 2 w : EuclideanSpace ℂ (ZMod 3)) (WithLp.toLp 2 w')‖ = q at *
+    generalize ‖inner ℂ (WithLp.toLp 2 x : EuclideanSpace ℂ (ZMod 3)) (WithLp.toLp 2 x')‖ = Q at *
+    have q1 : q ≤ 29 / 50 := by nlinarith
+    have s0 : 0 ≤ e + e' := by linarith
+    have s1 : (e + e') * (e + e') ≤ (e + e') * (1 / 800) := mul_le_mul_of_nonneg_left (by linarith) s0
+    have s2 : q * (e + e') ≤ 29 / 50 * (e + e') := mul_le_mul_of_nonneg_right q1 s0
+    have s3 : Q ^ 2 ≤ (q + 3 / 5 * (e + e')) ^ 2 := pow_le_pow_left₀ Q0 key 2
+    nlinarith
+
+/-- **With masses like those of the quarks, the mismatch is below one in a million or above six in ten.** Let the
+squares of the two lighter masses of each kind add up to at most `1/1600` of the square of the heaviest one. In nature
+the ratio is about `1/2900` for the bottom quark's kind and smaller for the top quark's kind, and the measured mismatch,
+about 18 in 10,000, lies in the gap. So two tables of this kind cannot give both the masses and the mixing of the
+quarks. -/
+theorem three_way_mixing_gap {p v x y p' v' x' y' : ZMod 3 → ℂ} {m m' : ℝ}
+    (h : HeaviestFamily (threeWay p v) (1 / 1600) m x y)
+    (h' : HeaviestFamily (threeWay p' v') (1 / 1600) m' x' y') :
+    1 - ‖∑ i, star (x i) * x' i‖ ^ 2 < 1 / 1000000 ∨ 3 / 5 < 1 - ‖∑ i, star (x i) * x' i‖ ^ 2 := by
+  rcases three_way_mixing (by norm_num) le_rfl (by norm_num) le_rfl h h' with h1 | h1
+  · left; exact h1.trans_lt (by norm_num)
+  · right; exact lt_of_lt_of_le (by norm_num) h1
+
+end ThreeWay
 
 /-! ### A sign change and an element of order three give every shear along `e₁`
 
