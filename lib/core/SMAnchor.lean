@@ -447,6 +447,16 @@ singles the group out, and the facts that limit the answer.
   charge. Two families can stand alone in the same way with one empty piece. Last, take the smallest set that closes up
   exactly by itself, four pieces, and add its images. If no arrows run between the strong stack and its image, it
   carries three families, a multiple of six or none.
+* **Three stacks and one further place** (`three_stacks_carry_families`, `three_stacks_and_one_empty_place`,
+  `six_places_allow_one_and_two`, `three_stacks_with_more_places`, `hypercharge_alone_iff`): let only a strong stack, a
+  weak stack and a single brane hold branes, each with its image in a mirror, and let hypercharge be the only
+  combination of their abelian charges without an anomaly. This says exactly that hypercharge has none, that the strong
+  stack differs from its image and that the weak stack is its own. If there are also equally many quark doublets and up
+  antiquarks, at least one of each, the charge of the single brane is that of the strong stack less that of the weak
+  one, the stacks balance with a mirror plane of the right charge, and all five kinds of particle of a family occur
+  equally often, once those of the opposite kind are taken off. If these three stacks and one further place close up
+  exactly by themselves, there are exactly three families. With six places one and two families fit as well, and with
+  enough places every number does. So this three rests on asking for as few places as possible.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -21764,6 +21774,358 @@ theorem four_pieces_with_images {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror 
     rcases (by omega : c = 1 ∨ c = 2 ∨ c = -1 ∨ c = -2) with rfl | rfl | rfl | rfl <;> norm_num
 
 end EveryMass
+
+/-! ### Three stacks and one further place
+
+The sections before leave zero, three or six families, or a multiple of six, if four pieces close up exactly by
+themselves, their images are added and no arrows run between the strong stack and its image (`four_pieces_with_images`).
+This section asks for less matter and fewer forces. Three stacks hold branes, the strong one, the weak one and a single
+brane, each with its image. Hypercharge has no anomaly, so that its force can stay without a mass, and it is to be the
+only combination of the abelian charges with this property, so that there can be no second kind of light. This says
+exactly that the strong stack differs from its image and the weak stack is its own (`hypercharge_alone_iff`).
+
+Ask also for equally many quark doublets and up antiquarks, at least one of each. Then the charge of the single brane is
+that of the strong stack less that of the weak one, and everything else falls into place: the stacks balance with a
+mirror plane of the right charge, there are no colour sextets, and all five kinds of particle of a family occur equally
+often, once those of the opposite kind are taken off (`three_stacks_carry_families`).
+
+If the three stacks and one further place, which may be empty, close up exactly by themselves, there are exactly three
+families (`three_stacks_and_one_empty_place`). With six places one and two families fit as well
+(`six_places_allow_one_and_two`), and with enough of them every number (`three_stacks_with_more_places`). So the three
+comes from asking for as few places as possible. That is a choice, made after the answer was known. -/
+
+section OnlyThreeStacks
+
+/-- Three stacks and their images in a mirror `R`: the strong stack `a` with three branes, the weak stack `b` with two
+and a single brane `c`. The hypercharges are `-1` on `a`, `0` on `b` and `3` on the single brane or on its image, in
+sixths, and the opposite on the image of each of these. The weak stack is its own image. `(x, y)` is the charge of the
+brane with the hypercharge `3`. This is `c` or its image, so that either of the two may be listed among the pieces. The
+next lines say that hypercharge has no anomaly: the number of branes times the hypercharge times the difference between
+the charge of a stack and that of its image adds up to zero. In the last line `N` arrows run from the strong stack to
+the weak one, the quark doublets, and `N` from the brane with the charge `(x, y)` to the strong stack, the up
+antiquarks. If `N` is below zero, all particles have the opposite hand. -/
+def ThreeStacks {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι → ℤ) (a b c : ι) (x y N : ℤ) : Prop :=
+  (a ≠ b ∧ a ≠ c ∧ b ≠ c) ∧
+    (R 0 0 * p b + R 0 1 * q b = p b ∧ R 1 0 * p b + R 1 1 * q b = q b) ∧
+    (x = p c ∧ y = q c ∨ x = R 0 0 * p c + R 0 1 * q c ∧ y = R 1 0 * p c + R 1 1 * q c) ∧
+    (3 * -1 * (p a - (R 0 0 * p a + R 0 1 * q a)) + 1 * 3 * (x - (R 0 0 * x + R 0 1 * y)) = 0 ∧
+      3 * -1 * (q a - (R 1 0 * p a + R 1 1 * q a)) + 1 * 3 * (y - (R 1 0 * x + R 1 1 * y)) = 0) ∧
+    (p a * q b - q a * p b = N ∧ x * q a - y * p a = N)
+
+/-- The step behind `three_stacks_carry_families`: the charge of the single brane is that of the strong stack less that
+of the weak one. -/
+private theorem three_stacks_step {r s t a₁ a₂ b₁ b₂ x y N : ℤ} (hr : r * r + s * t = 1)
+    (hb : r * b₁ + s * b₂ = b₁ ∧ t * b₁ + -r * b₂ = b₂)
+    (hY : 3 * -1 * (a₁ - (r * a₁ + s * a₂)) + 1 * 3 * (x - (r * x + s * y)) = 0 ∧
+      3 * -1 * (a₂ - (t * a₁ + -r * a₂)) + 1 * 3 * (y - (t * x + -r * y)) = 0)
+    (hQ : a₁ * b₂ - a₂ * b₁ = N) (hU : x * a₂ - y * a₁ = N) (hN : N ≠ 0) : x = a₁ - b₁ ∧ y = a₂ - b₂ := by
+  obtain ⟨h1, h2⟩ := hb
+  obtain ⟨h3, h4⟩ := hY
+  have e1 : r * (x - a₁ + b₁) + s * (y - a₂ + b₂) = x - a₁ + b₁ := by linarith
+  have e2 : t * (x - a₁ + b₁) + -r * (y - a₂ + b₂) = y - a₂ + b₂ := by linarith
+  have e3 : (x - a₁ + b₁) * b₂ - (y - a₂ + b₂) * b₁ = 0 := by
+    have : 2 * ((x - a₁ + b₁) * b₂ - (y - a₂ + b₂) * b₁) = 0 := by
+      linear_combination (-(t * b₁ + -r * b₂)) * e1 + (r * b₁ + s * b₂) * e2 + (y - a₂ + b₂) * h1 -
+        (x - a₁ + b₁) * h2 - ((x - a₁ + b₁) * b₂ - (y - a₂ + b₂) * b₁) * hr
+    linarith
+  have e4 : a₁ * (y - a₂ + b₂) - a₂ * (x - a₁ + b₁) = 0 := by linear_combination hQ - hU
+  have e5 : N * (x - a₁ + b₁) = 0 := by rw [← hQ]; linear_combination a₁ * e3 + b₁ * e4
+  have e6 : N * (y - a₂ + b₂) = 0 := by rw [← hQ]; linear_combination a₂ * e3 + b₂ * e4
+  have e7 := (mul_eq_zero.1 e5).resolve_left hN
+  have e8 := (mul_eq_zero.1 e6).resolve_left hN
+  constructor <;> linarith
+
+/-- **If the strong stack, a weak stack that is its own image and a single brane, with their images in a mirror, bring
+equally many quark doublets and up antiquarks, at least one of each, and hypercharge has no anomaly, then the charge of
+the single brane is that of the strong stack less that of the weak one, the stacks balance with a mirror plane of the
+right charge, and all five kinds of particle of a family of the Standard Model occur equally often, once those of the
+opposite kind are taken off.** The single brane is here the one with the hypercharge `3`. The right charge of the plane
+is `(u, v)`, that of the strong stack and of its image taken together. The next lines say that with this plane there are
+no colour sextets, and that there are `N` down antiquarks, `N` lepton doublets and `N` positrons. The numbers are
+counted as in `CarriesMirroredFamilies`. If arrows run between the strong stack and its image, there are antisymmetric
+tensors too. Depending on the direction of these arrows they are down antiquarks, or down quarks, which are taken off.
+Such stacks exist for every number of families (`three_stacks_with_more_places`). They are the stacks of the minimal
+quiver Standard Model of D. Berenstein and S. Pinansky (arXiv hep-th/0610104, p. 2), who take the matter of the Standard
+Model as given. -/
+theorem three_stacks_carry_families {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ}
+    {a b c : ι} {x y N : ℤ} (h : ThreeStacks R p q a b c x y N) (hN : N ≠ 0) :
+    let a₁ := R 0 0 * p a + R 0 1 * q a
+    let a₂ := R 1 0 * p a + R 1 1 * q a
+    let x₁ := R 0 0 * x + R 0 1 * y
+    let y₁ := R 1 0 * x + R 1 1 * y
+    let u := p a + a₁
+    let v := q a + a₂
+    (x = p a - p b ∧ y = q a - q b) ∧
+      (3 * (p a + a₁) + 2 * p b + (x + x₁) = 4 * u ∧ 3 * (q a + a₂) + 2 * q b + (y + y₁) = 4 * v) ∧
+      (a₁ * q a - a₂ * p a) - (u * q a - v * p a) = 0 ∧
+      2 * (x₁ * q a - y₁ * p a) - ((a₁ * q a - a₂ * p a) + (u * q a - v * p a)) = 2 * N ∧
+      x * q b - y * p b = N ∧ (x₁ * y - y₁ * x) - (u * y - v * x) = 2 * N := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  obtain ⟨-, hb, -, hY, hQ, hU⟩ := h
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    at hb hY ⊢
+  obtain ⟨hx, hy⟩ := three_stacks_step hr hb hY hQ hU hN
+  obtain ⟨h1, h2⟩ := hb
+  subst hx hy
+  refine ⟨⟨rfl, rfl⟩, ⟨by linear_combination -h1, by linear_combination -h2⟩, by ring, ?_, ?_, ?_⟩
+  · linear_combination 2 * hQ - 2 * q a * h1 + 2 * p a * h2
+  · linear_combination hQ
+  · linear_combination 2 * hQ - (q a - q b) * h1 + (p a - p b) * h2
+
+/-- Four pieces that close up exactly: the numbers of arrows between any three of them solve `x² + y² + z² = x y z`, up
+to the sign on the right, which depends on the order of the three. -/
+private theorem three_of_four {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {a b c : Fin 4}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    (p a * q b - q a * p b) ^ 2 + (p b * q c - q b * p c) ^ 2 + (p c * q a - q c * p a) ^ 2 =
+        (p a * q b - q a * p b) * (p b * q c - q b * p c) * (p c * q a - q c * p a) ∨
+      (p a * q b - q a * p b) ^ 2 + (p b * q c - q b * p c) ^ 2 + (p c * q a - q c * p a) ^ 2 =
+        -((p a * q b - q a * p b) * (p b * q c - q b * p c) * (p c * q a - q c * p a)) := by
+  obtain ⟨F, hF⟩ : ∃ F : Fin 4 → Fin 4 → Fin 4 → Prop, F = fun a b c =>
+      (p a * q b - q a * p b) ^ 2 + (p b * q c - q b * p c) ^ 2 + (p c * q a - q c * p a) ^ 2 =
+          (p a * q b - q a * p b) * (p b * q c - q b * p c) * (p c * q a - q c * p a) ∨
+        (p a * q b - q a * p b) ^ 2 + (p b * q c - q b * p c) ^ 2 + (p c * q a - q c * p a) ^ 2 =
+          -((p a * q b - q a * p b) * (p b * q c - q b * p c) * (p c * q a - q c * p a)) := ⟨_, rfl⟩
+  have turn : ∀ a b c, F a b c → F b c a := fun a b c hh => by
+    rw [hF] at hh ⊢
+    rcases hh with hh | hh
+    · exact Or.inl (by linear_combination hh)
+    · exact Or.inr (by linear_combination hh)
+  have swap : ∀ a b c, F a b c → F b a c := fun a b c hh => by
+    rw [hF] at hh ⊢
+    rcases hh with hh | hh
+    · exact Or.inr (by linear_combination hh)
+    · exact Or.inl (by linear_combination hh)
+  obtain ⟨e1, r1⟩ := triple_of_four h
+  obtain ⟨e2, r2⟩ := triple_of_four r1
+  obtain ⟨e3, r3⟩ := triple_of_four r2
+  obtain ⟨e4, -⟩ := triple_of_four r3
+  have f1 : F 0 1 2 := by rw [hF]; exact Or.inl e1
+  have f2 : F 1 2 3 := by rw [hF]; exact Or.inl e2
+  have f3 : F 2 3 0 := by rw [hF]; exact Or.inl e3
+  have f4 : F 3 0 1 := by rw [hF]; exact Or.inl e4
+  have all : ∀ a b c, F a b c → F a b c ∧ F b c a ∧ F c a b ∧ F b a c ∧ F a c b ∧ F c b a := fun a b c hh =>
+    ⟨hh, turn _ _ _ hh, turn _ _ _ (turn _ _ _ hh), swap _ _ _ hh, turn _ _ _ (swap _ _ _ hh),
+      turn _ _ _ (turn _ _ _ (swap _ _ _ hh))⟩
+  have goal' : F a b c := by
+    obtain ⟨a1, a2, a3, a4, a5, a6⟩ := all _ _ _ f1
+    obtain ⟨b1, b2, b3, b4, b5, b6⟩ := all _ _ _ f2
+    obtain ⟨c1, c2, c3, c4, c5, c6⟩ := all _ _ _ f3
+    obtain ⟨d1, d2, d3, d4, d5, d6⟩ := all _ _ _ f4
+    fin_cases a <;> fin_cases b <;> fin_cases c <;> first
+      | exact absurd rfl hab
+      | exact absurd rfl hac
+      | exact absurd rfl hbc
+      | assumption
+  rw [hF] at goal'
+  exact goal'
+
+/-- If two of the three numbers in `x² + y² + z² = x y z` are the same, up to signs, they are three. -/
+private theorem two_alike_arrows {N z : ℤ} (hN : N ≠ 0)
+    (h : 2 * N ^ 2 + z ^ 2 = N ^ 2 * z ∨ 2 * N ^ 2 + z ^ 2 = -(N ^ 2 * z)) : N = 3 ∨ N = -3 := by
+  have h1 : N ^ 2 ∣ z ^ 2 := by
+    rcases h with h | h
+    · exact ⟨z - 2, by linear_combination h⟩
+    · exact ⟨-z - 2, by linear_combination h⟩
+  obtain ⟨w, rfl⟩ := (Int.pow_dvd_pow_iff two_ne_zero).1 h1
+  have h2 : 2 + w ^ 2 = N * w ∨ 2 + w ^ 2 = -(N * w) := by
+    have h0 : N ^ 2 ≠ 0 := pow_ne_zero 2 hN
+    rcases h with h | h
+    · exact Or.inl (mul_left_cancel₀ h0 (by linear_combination h))
+    · exact Or.inr (mul_left_cancel₀ h0 (by linear_combination h))
+  have h3 : w ∣ 2 := by
+    rcases h2 with h2 | h2
+    · exact ⟨N - w, by linear_combination h2⟩
+    · exact ⟨-N - w, by linear_combination h2⟩
+  have := Int.le_of_dvd two_pos h3
+  have := Int.le_of_dvd two_pos (neg_dvd.2 h3)
+  have h4 : w ≠ 0 := by rintro rfl; omega
+  rcases (by omega : w = 1 ∨ w = 2 ∨ w = -1 ∨ w = -2) with rfl | rfl | rfl | rfl <;> omega
+
+/-- **Let the strong stack, a weak stack that is its own image and a single brane, with their images in a mirror, carry
+a number of families of the Standard Model other than zero, with no anomaly for hypercharge. If these three and one more
+piece close up exactly by themselves, there are exactly three families, and this does occur.** The stacks and their
+families are those of `ThreeStacks` and `three_stacks_carry_families`. The further piece may be empty, and among the
+four the image of the single brane may stand for the brane. The images of all four can be added afterwards
+(`mirrored_pieces_close`, where a piece that is its own image is met twice). The reason is short. If the single brane
+with the hypercharge `3` is among the four, `N` arrows run between any two of the three stacks, in one direction or the
+other, because its charge is the difference of the other two. Four pieces that close up exactly ask
+`x² + y² + z² = x y z` of these numbers, up to a sign, so `3 N² = N³`. If its image is among them, two of the three
+numbers are `N`, and this leaves three as well. Nothing is said about masses, about balance or about further matter. The
+stacks of `mirrored_three_families_alone` are the example. The number of colours plays no part: with `n` colours and the
+hypercharge `-3/n` for the strong stack the condition on hypercharge is the same. So the three is not the number of
+colours. It is a consequence of the small number of places, and to ask for that is a choice (see
+`six_places_allow_one_and_two` and `three_stacks_with_more_places`). -/
+theorem three_stacks_and_one_empty_place {N : ℕ} (hN : N ≠ 0) :
+    (∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin 4 → ℤ) (a b c : Fin 4) (x y : ℤ), IsMirror R ∧
+      roundTrip p q [0, 1, 2, 3] = 1 ∧ ThreeStacks R p q a b c x y N) ↔ N = 3 := by
+  constructor
+  · rintro ⟨R, p, q, a, b, c, x, y, hR, h, hs⟩
+    have hN' : (N : ℤ) ≠ 0 := Nat.cast_ne_zero.2 hN
+    obtain ⟨⟨hx, hy⟩, -⟩ := three_stacks_carry_families hR hs hN'
+    obtain ⟨⟨hab, hac, hbc⟩, hb, hc, -, hQ, -⟩ := hs
+    suffices (N : ℤ) = 3 ∨ (N : ℤ) = -3 by omega
+    have h3 := three_of_four h hab hac hbc
+    rcases hc with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · have e1 : p b * q c - q b * p c = -N := by rw [← h1, ← h2, hx, hy]; linear_combination -hQ
+      have e2 : p c * q a - q c * p a = N := by rw [← h1, ← h2, hx, hy]; linear_combination hQ
+      rw [hQ, e1, e2] at h3
+      refine two_alike_arrows hN' (z := N) ?_
+      rcases h3 with h3 | h3
+      · exact Or.inr (by linear_combination h3)
+      · exact Or.inl (by linear_combination h3)
+    · obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+      change r * p b + s * q b = p b ∧ t * p b + -r * q b = q b at hb
+      change x = r * p c + s * q c at h1
+      change y = t * p c + -r * q c at h2
+      obtain ⟨h4, h5⟩ := hb
+      have e1 : p b * q c - q b * p c = N := by
+        have e0 : (r * p b + s * q b) * (t * p c + -r * q c) - (t * p b + -r * q b) * (r * p c + s * q c) =
+            -(p b * q c - q b * p c) := by linear_combination (-(p b * q c - q b * p c)) * hr
+        rw [h4, h5, ← h1, ← h2, hx, hy] at e0
+        linear_combination e0 + hQ
+      rw [hQ, e1] at h3
+      refine two_alike_arrows hN' (z := p c * q a - q c * p a) ?_
+      rcases h3 with h3 | h3
+      · exact Or.inl (by linear_combination h3)
+      · exact Or.inr (by linear_combination h3)
+  · rintro rfl
+    refine ⟨!![1, 0; 0, -1], ![-1, 0, 1, 1], ![3, -3, 3, 0], 1, 3, 0, -1, -3, ?_, ?_, ?_⟩
+    · exact ⟨by decide, by decide⟩
+    · decide
+    · unfold ThreeStacks
+      decide
+
+/-- **If a strong stack, a weak stack that is its own image and a single brane close up exactly by themselves with three
+further places instead of one, they can carry one family or two.** The strong stack, the weak stack and the single brane
+are the pieces `1`, `2` and `0`, and the other three are empty. The first set carries one family and the second two, in
+the sense of `ThreeStacks`. In both the image of the strong stack has the opposite charge, so no arrows run between the
+two, and nothing is left over beside the families. So the three families of `three_stacks_and_one_empty_place` rest on
+asking for as few places as possible. If no piece has the charge zero, six is the next number of places at which pieces
+can close up exactly (`five_pieces_never_close`). -/
+theorem six_places_allow_one_and_two :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 6 → ℤ := ![-1, 0, 1, 0, 2, 2]
+    let q : Fin 6 → ℤ := ![-1, -1, 0, 2, -1, -2]
+    let p' : Fin 6 → ℤ := ![-1, 0, 1, 0, 2, 0]
+    let q' : Fin 6 → ℤ := ![-2, -2, 0, 1, -1, 2]
+    (roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧ ThreeStacks R p q 1 2 0 (-1) (-1) 1) ∧
+      roundTrip p' q' [0, 1, 2, 3, 4, 5] = 1 ∧ ThreeStacks R p' q' 1 2 0 (-1) (-2) 2 := by
+  unfold ThreeStacks
+  decide
+
+/-- **With enough further places, the strong stack, a weak stack that is its own image and a single brane close up
+exactly by themselves for every number of families.** The mirror is `(x, y) ↦ (x, -y)`, and the three stacks have the
+charges `(0, -1)`, `(N, 0)` and `(-N, -1)`. The further pieces can all be empty, and none of them has the charge zero.
+That there are such pieces is `further_pieces_close_any_set`. The image of the strong stack has the opposite charge, so
+no arrows run between the two, and nothing is left over beside the `N` families. For `N = 0` the weak stack has the
+charge zero. -/
+theorem three_stacks_with_more_places (N : ℤ) :
+    ∃ (k : ℕ) (r s : Fin k → ℤ), (∀ j, r j ≠ 0 ∨ s j ≠ 0) ∧
+      roundTrip (Sum.elim ![0, N, -N] r) (Sum.elim ![-1, 0, -1] s)
+          ([0, 1, 2].map .inl ++ (List.finRange k).map .inr) = 1 ∧
+        ThreeStacks !![1, 0; 0, -1] (Sum.elim ![0, N, -N] r) (Sum.elim ![-1, 0, -1] s) (.inl 0) (.inl 1) (.inl 2) (-N)
+          (-1) N := by
+  obtain ⟨k, r, s, h1, h2⟩ := further_pieces_close_any_set ![0, N, -N] ![-1, 0, -1] [0, 1, 2]
+  refine ⟨k, r, s, h1, h2, ⟨Sum.inl_injective.ne (by decide), Sum.inl_injective.ne (by decide),
+    Sum.inl_injective.ne (by decide)⟩, ?_, .inl ⟨rfl, rfl⟩, ?_, ?_⟩ <;> simp
+
+/-- **Take the abelian charges of the strong stack, the weak stack and a single brane, leaving out stacks that are their
+own image. Hypercharge is, up to multiples, the only combination of them without an anomaly exactly when it has no
+anomaly itself, the strong stack differs from its image and the weak stack is its own image.** The stacks `0`, `1` and
+`2` hold three branes, two and one, with their images in a mirror, and the hypercharges are `-1`, `0` and `3`, in
+sixths. `(d j, e j)` is the difference between the charge of the stack `j` and that of its image. A stack that is its
+own image has no abelian charge of this kind, because the image has the opposite one, so a combination `k` has to be
+zero there. It has no anomaly if the number of branes times `k` times the difference adds up to zero. Only then can its
+force stay without a mass, as that of hypercharge must (L. E. Ibáñez, F. Marchesano and R. Rabadán, arXiv
+hep-th/0105155, p. 8). All the differences lie along one line, the one that the mirror turns round, so they give only
+one condition. If the strong and the weak stack both differ from their images, some combination of these two charges
+alone, other than zero, has no anomaly either. Its force could be a second kind of light. -/
+theorem hypercharge_alone_iff {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (p q : Fin 3 → ℤ) :
+    let d : Fin 3 → ℤ := fun j => p j - (R 0 0 * p j + R 0 1 * q j)
+    let e : Fin 3 → ℤ := fun j => q j - (R 1 0 * p j + R 1 1 * q j)
+    (∀ k : Fin 3 → ℤ, ((∀ j, d j = 0 → e j = 0 → k j = 0) ∧ ∑ j, k j * ![3, 2, 1] j * d j = 0 ∧
+        ∑ j, k j * ![3, 2, 1] j * e j = 0) ↔ ∃ s : ℚ, ∀ j, (k j : ℚ) = s * ![-1, 0, 3] j) ↔
+      (d 1 = 0 ∧ e 1 = 0) ∧ ¬(d 0 = 0 ∧ e 0 = 0) ∧
+        3 * -1 * d 0 + 1 * 3 * d 2 = 0 ∧ 3 * -1 * e 0 + 1 * 3 * e 2 = 0 := by
+  intro d e
+  have par : d 0 * e 1 = e 0 * d 1 := by
+    obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+    simp only [d, e, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    linear_combination (-(p 0 * q 1 - q 0 * p 1)) * hr
+  clear_value d e
+  have sum3 : ∀ k f : Fin 3 → ℤ, ∑ j, k j * ![3, 2, 1] j * f j = k 0 * 3 * f 0 + k 1 * 2 * f 1 + k 2 * 1 * f 2 :=
+    fun k f => Fin.sum_univ_three _
+  constructor
+  · intro h
+    obtain ⟨o, h1, h2⟩ := (h ![-1, 0, 3]).2 ⟨1, fun j => by fin_cases j <;> norm_num⟩
+    rw [sum3] at h1 h2
+    have h1' : -1 * 3 * d 0 + 0 * 2 * d 1 + 3 * 1 * d 2 = 0 := h1
+    have h2' : -1 * 3 * e 0 + 0 * 2 * e 1 + 3 * 1 * e 2 = 0 := h2
+    have n0 : ¬(d 0 = 0 ∧ e 0 = 0) := fun ⟨a, b⟩ => by
+      have h3 : (-1 : ℤ) = 0 := o 0 a b
+      omega
+    refine ⟨?_, n0, by linear_combination h1', by linear_combination h2'⟩
+    by_contra n1
+    have key : ∀ u v : ℤ, u * d 0 = v * d 1 → u * e 0 = v * e 1 → u = 0 := fun u v a b => by
+      obtain ⟨w, hw⟩ := (h ![2 * u, -3 * v, 0]).1 ⟨fun j => by
+          fin_cases j
+          · exact fun a b => (n0 ⟨a, b⟩).elim
+          · exact fun a b => (n1 ⟨a, b⟩).elim
+          · exact fun _ _ => rfl,
+        (sum3 _ _).trans (show 2 * u * 3 * d 0 + -3 * v * 2 * d 1 + 0 * 1 * d 2 = 0 by linear_combination 6 * a),
+        (sum3 _ _).trans (show 2 * u * 3 * e 0 + -3 * v * 2 * e 1 + 0 * 1 * e 2 = 0 by linear_combination 6 * b)⟩
+      have h3 : ((0 : ℤ) : ℚ) = w * 3 := hw 2
+      have h4 : ((2 * u : ℤ) : ℚ) = w * -1 := hw 0
+      push_cast at h3 h4
+      have h5 : (u : ℚ) = 0 := by linarith
+      exact_mod_cast h5
+    exact n1 ⟨key _ _ (mul_comm _ _) (by linear_combination -par), key _ _ (by linear_combination par) (mul_comm _ _)⟩
+  · rintro ⟨⟨a1, b1⟩, n0, h1, h2⟩ k
+    have hd : d 2 = d 0 := by linarith
+    have he : e 2 = e 0 := by linarith
+    constructor
+    · rintro ⟨o, s1, s2⟩
+      have k1 : k 1 = 0 := o 1 a1 b1
+      rw [sum3, k1, hd] at s1
+      rw [sum3, k1, he] at s2
+      have k2 : k 2 = -3 * k 0 := by
+        rcases mul_eq_zero.1 (show (k 2 + 3 * k 0) * d 0 = 0 by linear_combination s1) with t | t
+        · linarith
+        · rcases mul_eq_zero.1 (show (k 2 + 3 * k 0) * e 0 = 0 by linear_combination s2) with t' | t'
+          · linarith
+          · exact (n0 ⟨t, t'⟩).elim
+      refine ⟨-(k 0 : ℚ), fun j => ?_⟩
+      fin_cases j
+      · show (k 0 : ℚ) = -(k 0 : ℚ) * -1
+        ring
+      · show (k 1 : ℚ) = -(k 0 : ℚ) * 0
+        rw [k1, mul_zero, Int.cast_zero]
+      · show (k 2 : ℚ) = -(k 0 : ℚ) * 3
+        rw [k2]
+        push_cast
+        ring
+    · rintro ⟨s, hs⟩
+      have k0 : (k 0 : ℚ) = s * -1 := hs 0
+      have k1' : (k 1 : ℚ) = s * 0 := hs 1
+      have k2' : (k 2 : ℚ) = s * 3 := hs 2
+      have k1 : k 1 = 0 := by
+        rw [mul_zero] at k1'
+        exact_mod_cast k1'
+      have k2 : k 2 = -3 * k 0 := by
+        have h3 : (k 2 : ℚ) = -3 * k 0 := by linarith
+        exact_mod_cast h3
+      refine ⟨fun j => ?_, ?_, ?_⟩
+      · fin_cases j
+        · exact fun a b => (n0 ⟨a, b⟩).elim
+        · exact fun _ _ => k1
+        · exact fun a b => (n0 ⟨hd ▸ a, he ▸ b⟩).elim
+      · rw [sum3, k1, k2, hd]
+        ring
+      · rw [sum3, k1, k2, he]
+        ring
+
+end OnlyThreeStacks
 
 /-! ### The round trip as a braid of three strands
 

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3302 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3307 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2014 |
+| `lib/core` | 320 | 2019 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2157,6 +2157,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.two_families_with_every_mass`: Two families can stand alone in the same way, with a mass for every quark and for the electron and its heavier copy from a single Higgs field, if just one piece is empty ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.three_families_every_piece_filled`: Three families of the Standard Model also fit on stacks that close up exactly with their images and balance with no piece empty, if a second stack is its own image and all further stacks come in pairs of opposite charge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.four_pieces_with_images`: Take four pieces that close up exactly by themselves, add their images in any mirror, and let the strong and the weak force live on two of the four. If no arrows run between the strong stack and its image, the number of families is a multiple of six if the weak stack has an image of its own, and zero, three or six if it is its own image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_stacks_carry_families`: If the strong stack, a weak stack that is its own image and a single brane, with their images in a mirror, bring equally many quark doublets and up antiquarks, at least one of each, and hypercharge has no anomaly, then the charge of the single brane is that of the strong stack less that of the weak one, the stacks balance with a mirror plane of the right charge, and all five kinds of particle of a family of the Standard Model occur equally often, once those of the opposite kind are taken off ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_stacks_and_one_empty_place`: Let the strong stack, a weak stack that is its own image and a single brane, with their images in a mirror, carry a number of families of the Standard Model other than zero, with no anomaly for hypercharge. If these three and one more piece close up exactly by themselves, there are exactly three families, and this does occur ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.six_places_allow_one_and_two`: If a strong stack, a weak stack that is its own image and a single brane close up exactly by themselves with three further places instead of one, they can carry one family or two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_stacks_with_more_places`: With enough further places, the strong stack, a weak stack that is its own image and a single brane close up exactly by themselves for every number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hypercharge_alone_iff`: Take the abelian charges of the strong stack, the weak stack and a single brane, leaving out stacks that are their own image. Hypercharge is, up to multiples, the only combination of them without an anomaly exactly when it has no anomaly itself, the strong stack differs from its image and the weak stack is its own image ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

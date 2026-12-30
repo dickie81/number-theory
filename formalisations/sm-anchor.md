@@ -848,6 +848,23 @@ The module proves:
   arrows run between `a` and its image, the arrows from `a` to `b` and from `a` to the image of `b`, counted with their
   signs, add up to a multiple of six. If `b` is its own image, the number of arrows from `a` to `b` is zero, three or
   six, signs left aside.
+- **Three stacks and one further place** (`SMAnchor.three_stacks_carry_families`,
+  `SMAnchor.three_stacks_and_one_empty_place`, `SMAnchor.six_places_allow_one_and_two`,
+  `SMAnchor.three_stacks_with_more_places`, `SMAnchor.hypercharge_alone_iff`): let `R` be a mirror, `a` a stack of three
+  branes with the hypercharge `-1`, in sixths, `b` a stack of two with the hypercharge `0` that is its own image, and
+  `c` a single brane. Either `c` or its image has the hypercharge `3`; call its charge `v`. Images have the opposite
+  hypercharge. Let hypercharge have no anomaly, and let `N ≠ 0` arrows run from `a` to `b` and `N` from the brane with
+  the charge `v` to `a` (`SMAnchor.ThreeStacks`). Then `v` is the charge of `a` less that of `b`. With a mirror plane
+  whose charge is that of `a` and its image taken together, the stacks balance, there are no colour sextets, and there
+  are `N` down antiquarks, `N` lepton doublets and `N` positrons, those of the opposite kind taken off
+  (`SMAnchor.three_stacks_carry_families`). For `N > 0` there are such stacks among four pieces that close up exactly by
+  themselves if and only if `N = 3` (`SMAnchor.three_stacks_and_one_empty_place`). Among six pieces that close up
+  exactly by themselves there are such stacks with `N = 1` and with `N = 2` (`SMAnchor.six_places_allow_one_and_two`),
+  and for every `N` there is a number of pieces for which such a set exists (`SMAnchor.three_stacks_with_more_places`).
+  Last, give stacks of three, two and one branes any charges, and take the whole-number combinations of their abelian
+  charges that are zero on every stack that is its own image and have no anomaly. They are the multiples of hypercharge
+  if and only if hypercharge has no anomaly, the first stack differs from its image and the second is its own image
+  (`SMAnchor.hypercharge_alone_iff`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2758,17 +2775,17 @@ an arithmetic home and show where that home stops.
   the quarks and for the electron and its copies. They do not ask for exact closing, and they note that it is hard to
   explain in this model why neutrinos are so light. Beside the known particles their model has just one more, a heavy
   relative of the photon that acts on quarks and hardly on leptons. Its strength follows from that of the strong force,
-  and its mass is open. A search at the LHC, which begins at `1.8 TeV`, excludes such a particle up to about `4 TeV` for
-  a coupling to quarks of about `0.4` (read off from CMS Collaboration 2020, figure 11, on the right; not formalised).
-  If it is heavier than that, this set has all known particles and none that should have been seen there. The second
-  piece can also hold branes, and then the up and the down antiquarks can be strings between it and the strong stack. In
-  this way three families fit with no piece empty at all (`SMAnchor.three_families_every_piece_filled`). The price is a
-  crowd of further particles. All of them have the charges of known particles or of their antiparticles, or feel no
-  force at all, and all can be heavy. But none of this explains why there are three families. Two can stand alone in the
-  same way with one empty piece (`SMAnchor.two_families_with_every_mass`). With no piece empty one and two families also
-  pass if a second stack is its own image, two and four if only the weak stack is, and six if every stack has an image
-  of its own (found by computer, not formalised). And that pieces close up, and which of them are empty, is put in by
-  hand.
+  and its mass is open. Its coupling to quarks is about `0.4`, and more if it is lighter. Searches at the LHC exclude
+  such a particle from `0.01 TeV` up to about `4.3 TeV` (CMS Collaboration 2026 and 2019 and ATLAS Collaboration 2025 up
+  to `1.8 TeV`; above that read off from ATLAS Collaboration 2020, figure 5; not formalised). If it is heavier than
+  that, this set has all known particles and none that these searches should have seen. The second piece can also hold
+  branes, and then the up and the down antiquarks can be strings between it and the strong stack. In this way three
+  families fit with no piece empty at all (`SMAnchor.three_families_every_piece_filled`). The price is a crowd of
+  further particles. All of them have the charges of known particles or of their antiparticles, or feel no force at all,
+  and all can be heavy. But none of this explains why there are three families. Two can stand alone in the same way with
+  one empty piece (`SMAnchor.two_families_with_every_mass`). With no piece empty one and two families also pass if a
+  second stack is its own image, two and four if only the weak stack is, and six if every stack has an image of its own
+  (found by computer, not formalised). And that pieces close up, and which of them are empty, is put in by hand.
 - **If the images of the smallest set that closes up exactly are added, and every quark is to have a mass without colour
   sextets, three is the only number of families left from one to five.** Four pieces are the fewest that close up
   exactly with an arrow between two of them, and without images they carry the Standard Model's matter only in three
@@ -2784,6 +2801,33 @@ an arithmetic home and show where that home stops.
   either. That the pieces close up exactly before their images are added is a choice, made after the answer was known.
   Three pieces that close up only together with their images are fewer, and they can carry two families
   (`SMAnchor.two_families_with_every_mass`).
+- **If only three stacks hold branes, one for the strong force, a weak one that is its own image and a single brane, if
+  they carry families of the Standard Model at all, and if they close up exactly by themselves with one further place,
+  there are exactly three families.** The last item leaves zero, three or six, or a multiple of six. This one asks for
+  less matter and fewer forces, and then only three is left. Nothing is asked about masses, about balance or about
+  further matter. What is needed is that the weak stack is its own image, that hypercharge has no anomaly, and that
+  there are equally many quark doublets and up antiquarks, at least one of each. The first of these can be traded for a
+  demand on the forces: hypercharge is to be the only combination of the abelian charges without an anomaly. This says
+  exactly that hypercharge has none, that the strong stack differs from its image and that the weak stack is its own
+  (`SMAnchor.hypercharge_alone_iff`). A second such combination could bring a second kind of light, which nobody has
+  seen. The demand asks for a little more than experiments do, because a combination without an anomaly can still have a
+  massive force (Ibáñez, Marchesano and Rabadán 2001, p. 8). The rest then falls into place: the charge of the single
+  brane is that of the strong stack less that of the weak one, the stacks balance with a mirror plane of the right
+  charge, and all five kinds of particle of a family occur equally often, once those of the opposite kind are taken off
+  (`SMAnchor.three_stacks_carry_families`). These are the stacks of the minimal quiver Standard Model of Berenstein and
+  Pinansky (2007, p. 2), who take the matter as given. The three comes in with the closing. Four pieces that close up
+  exactly ask `x² + y² + z² = x y z` of the numbers of arrows between any three of them, up to a sign. If the single
+  brane with the hypercharge `3` is among the four, `N` arrows run between any two of the three stacks, in one direction
+  or the other. So `3 N² = N³`, and `N` is three. If its image is among them instead, two of the three numbers are `N`,
+  and this leaves three as well (`SMAnchor.three_stacks_and_one_empty_place`). The number of colours plays no part in
+  this, so the three is not the number of colours. The set of `SMAnchor.mirrored_three_families_alone` is the example.
+  It has all known particles, a mass for every quark and for the electron and its heavier copies, and one new heavy
+  particle (see the item on further particles). But this does not explain why there are three families. The rule asks
+  for as few places as possible. With six places, the next number that is possible if no piece has the charge zero
+  (`SMAnchor.five_pieces_never_close`), one and two families fit as well (`SMAnchor.six_places_allow_one_and_two`), and
+  with enough places every number does (`SMAnchor.three_stacks_with_more_places`). That pieces close up at all, that
+  they do so before their images are added, and that there are as few as possible are choices, made after the answer was
+  known. The three stacks and their forces are put in too.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3050,9 +3094,20 @@ itself. What is proved is relative, as listed.
   hep-th/0609191, abstract.
 - Masses for every known particle, and for every further one: the paper of Berenstein and Pinansky named above, pp. 1 to
   4 (the stacks, the masses, eq. (1), the new heavy particle, whose coupling to quarks is close to `g₃/√6`, and the
-  remark on neutrinos); the paper of the CMS Collaboration on dijet resonances named above, figure 11 and eq. (5);
-  Particle Data Group, review *Electroweak model and constraints on new physics* (2026), p. 45 (a fourth family, and new
-  doublets with a mass from elsewhere).
+  remark on neutrinos); the paper of the CMS Collaboration on dijet resonances named above, figure 11 and eq. (5), and
+  for lighter ones CMS Collaboration, *Search for low-mass resonances decaying into a quark-antiquark pair produced with
+  an initial-state radiation photon in proton-proton collisions at √s = 13 TeV*, arXiv 2612.13898 (2026), figure 6
+  (`0.01` to `0.15 TeV`), CMS Collaboration, *Search for low mass vector resonances decaying into quark-antiquark pairs
+  in proton-proton collisions at √s = 13 TeV*, arXiv 1909.04114 (2019), summary (`0.05` to `0.45 TeV`), and ATLAS
+  Collaboration, *Search for electroweak-scale dijet resonances using trigger-level analysis with the ATLAS detector in
+  132 fb⁻¹ of pp collisions at √s = 13 TeV*, Phys. Rev. D 112 (2025), 092015, arXiv 2509.01219, figure 9 (`0.375` to
+  `1.8 TeV`); ATLAS Collaboration, *Search for new resonances in mass distributions of jet pairs using 139 fb⁻¹ of pp
+  collisions at √s = 13 TeV with the ATLAS detector*, J. High Energy Phys. 03 (2020), 145, arXiv 1910.08447, figure 5
+  and table 2; Particle Data Group, review *Electroweak model and constraints on new physics* (2026), p. 45 (a fourth
+  family, and new doublets with a mass from elsewhere).
+- Three stacks and one further place: the paper of Berenstein and Pinansky named above, p. 2 (the stacks and their
+  matter), and that of Ibáñez, Marchesano and Rabadán, p. 8 (which combinations of abelian charges can have a massless
+  force).
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3484,6 +3539,14 @@ No paper here uses these results; they are formalised for their own sake.
   is said in words and was checked by computer. In `SMAnchor.four_pieces_with_images` it is a condition that no arrows
   run between the strong stack and its image, and that the quarks need this is the argument of the theorem before. The
   new heavy particle of the stacks with three empty pieces is not formalised.
+- **Three stacks with their images.** `SMAnchor.ThreeStacks` is a list of equations between whole numbers. That the
+  first two of its stacks give forces like the strong and the weak one, that an arrow is a particle with the hypercharge
+  of its end less that of its start, and that a stack and its image together give one force is physics and not
+  formalised. The condition that hypercharge has no anomaly is the one of `SMAnchor.CarriesMirroredFamilies`. That a
+  combination of the abelian charges with an anomaly has a massive force, that one without an anomaly may have a
+  massless one, and that a stack that is its own image has no abelian charge is not formalised. In
+  `SMAnchor.hypercharge_alone_iff` the last of these is a condition: a combination has to be zero on such a stack. That
+  the further places are empty is said in words: the statements count the pieces and do not ask what else sits on them.
 - **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
   `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
   that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
@@ -4010,6 +4073,17 @@ No paper here uses these results; they are formalised for their own sake.
   (`SMAnchor.four_pieces_all_joined`). If the weak stack is its own image, twice the product of the greatest common
   divisors of the two charges is a multiple of the number of arrows, and these divisors are one, or three for one of the
   four pieces (`SMAnchor.closing_needs_threefold_charge`).
+- **Three stacks and one further place.** That hypercharge has no anomaly says that the charge of the single brane less
+  that of the strong stack is its own image. So this difference lies along the charge of the weak stack, and equally
+  many arrows for up antiquarks and quark doublets leave only one multiple of it. The numbers of the other particles and
+  the balance follow by adding up. For the closing, `x² + y² + z² = x y z` holds for any three neighbours of four pieces
+  (as in `SMAnchor.four_pieces_all_joined`), and so, up to a sign on the right, for any three of the four in any order.
+  If the single brane with the hypercharge `3` is among the four, all three numbers are `N` up to signs. If its image
+  is, the numbers are `N`, `N` and some `z` with `2 N² + z² = ± N² z`. Then `N` divides `z`, and with `z = N w` the
+  number `w` divides two, so again `N` is three. The sets with six places are checked by computation, and the sets for
+  every number come from `SMAnchor.further_pieces_close_any_set`. For the abelian charges, the differences between the
+  charges of the stacks and those of their images all lie along one line. So if the first two stacks both differ from
+  their images, some combination of these two charges alone has no anomaly, and it is not a multiple of hypercharge.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which
