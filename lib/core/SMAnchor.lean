@@ -340,6 +340,23 @@ singles the group out, and the facts that limit the answer.
   exactly one of the four pieces, or on all four. With no piece empty and two ranks above one the smallest list is
   `3, 2, 1, 1`. The demands were put together after the answer was known, and neither the number of colours nor that of
   families is derived.
+* **Small lists of four pieces that close up exactly** (`ranks_fix_arrows`, `lists_below_ten_branes`,
+  `fewest_matter_fields`, `equal_copies_are_three`, `five_pieces_never_close`): if such pieces have an arrow and balance
+  in number and none is empty, their ranks and one sign fix all arrows. Read a rank as a number of like *branes*, the
+  objects of string theory on which forces live. The ranks are then `3, 1, 1, 1` or `3, 2, 1, 1`, or there are at least
+  ten branes, and three copies of one family, or of its mirror image, have the fewest matter fields, `57`. If equally
+  many arrows run between one piece and two others, their number is three. Five pieces with charges other than zero
+  never close up exactly.
+* **Light beside a strong force on pieces that close up exactly** (`light_needs_three_stacks`,
+  `smallest_with_light_and_force`, `two_like_branes_are_enough`, `fewest_branes_with_light_and_force`,
+  `light_and_force_without_closing`, `families_leave_light`, `any_number_of_families_leaves_light`,
+  `three_families_close_with_light`, `one_fact_alone`, `empty_piece_and_two_like_branes`,
+  `six_pieces_with_light_and_force`, `open_list_with_light_and_force`): let branes of different pieces bind, as they do
+  where a Higgs field takes a value. Among four pieces that close up exactly, have an arrow and balance in number, three
+  copies of one family, or of its mirror image, are the smallest list that can leave light beside a strong force of at
+  least three colours whose matter can be heavy, by branes, by carriers of force and by matter fields. Without the
+  closing the number of copies stays open. Light, the force and the closing are put in, the list was known before, and
+  neither the number of colours nor that of families is derived.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -12460,6 +12477,1476 @@ theorem other_ranks_on_every_piece :
       ∃ p q : Fin 4 → ℤ, roundTrip p q [0, 1, 2, 3] = 1 ∧ p 2 * q 0 - q 2 * p 0 = 6 ∧
         ∀ k, ∑ j, (p k * q j - q k * p j) * (![3, 1, 2, 1] : Fin 4 → ℤ) j = 0 :=
   ⟨⟨![-2, 5, 1, 0], ![-3, 6, 0, 3], by decide +kernel⟩, ⟨![0, -5, 2, 1], ![3, -39, 15, 0], by decide +kernel⟩⟩
+
+/-! ### Small lists of four pieces that close up exactly -/
+
+/-- The number of matter fields between the pieces. An arrow from a piece of rank `n j` to a piece of rank `n k` is a
+field with `n j * n k` components, and `|p j * q k - q j * p k|` arrows are left between the two when those that run one
+way are set off against those that run back. Every pair of pieces is counted once. -/
+def matterFields {r : ℕ} (p q : Fin r → ℤ) (n : Fin r → ℕ) : ℤ :=
+  ∑ j, ∑ k ∈ Finset.Ioi j, |p j * q k - q j * p k| * (n j * n k)
+
+/-- The pieces `a`, `b`, `c`, `d` hold `3`, `2`, `1` and `1` branes and carry `u` copies of one Standard Model family
+without a right-handed neutrino, each with one pair of Higgs-like doublets. If `u` is negative, they carry `-u` copies
+of its mirror image. Of the arrows, `u` run from `a` to `b` (the left-handed quark doublets), `u` from `c` to `a`
+(`u^c`), `u` from `d` to `a` (`d^c`), `u` from `b` to `c` (Higgs-like doublets), `2 * u` from `b` to `d` (the lepton
+doublets and the other Higgs-like ones) and `u` from `d` to `c` (`e^c`). -/
+def CarriesFamilies {ι : Type*} (u : ℤ) (p q : ι → ℤ) (n : ι → ℕ) (a b c d : ι) : Prop :=
+  (∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) ∧ (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1) ∧
+    p a * q b - q a * p b = u ∧ p c * q a - q c * p a = u ∧ p d * q a - q d * p a = u ∧
+      p b * q c - q b * p c = u ∧ p b * q d - q b * p d = 2 * u ∧ p d * q c - q d * p c = u
+
+/-- Two neighbours of four pieces that close up exactly have as many arrows between them as the two others. -/
+private theorem opposite_arrows {ι : Type*} {p q : ι → ℤ} {i j k l : ι} (h : roundTrip p q [i, j, k, l] = 1) :
+    (p k * q l - q k * p l) ^ 2 = (p i * q j - q i * p j) ^ 2 := by
+  obtain ⟨A, hA⟩ : ∃ A, A = planeShear 1 (p i) (q i) * planeShear 1 (p j) (q j) := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = planeShear 1 (p k) (q k) * planeShear 1 (p l) (q l) := ⟨_, rfl⟩
+  have h1 : A * B = 1 := by
+    rw [← h, hA, hB]
+    simp only [roundTrip, Matrix.mul_one, Matrix.mul_assoc]
+  have tr : ∀ a b c d : ℤ, (planeShear 1 a b * planeShear 1 c d).trace = 2 - (a * d - b * c) ^ 2 := fun a b c d => by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+    ring
+  have det : A.det = 1 := by
+    rw [hA, Matrix.det_mul]
+    unfold planeShear
+    rw [Matrix.det_fin_two_of, Matrix.det_fin_two_of]
+    ring
+  have h2 : B = A.adjugate := by
+    calc B = A.adjugate * A * B := by rw [Matrix.adjugate_mul, det, one_smul, Matrix.one_mul]
+      _ = A.adjugate := by rw [Matrix.mul_assoc, h1, Matrix.mul_one]
+  have h3 : B.trace = A.trace := by
+    rw [h2, Matrix.adjugate_fin_two, Matrix.trace_fin_two_of, Matrix.trace_fin_two, add_comm]
+  rw [hA, hB, tr, tr] at h3
+  linear_combination -h3
+
+/-- **If four pieces close up exactly, an arrow runs between two of them, the charges of all branes add up to zero and
+no rank is zero, then the ranks and one sign fix all arrows.** Let `m j k = p j * q k - q j * p k` be the number of
+arrows from `j` to `k`, and let `S` be the sum of the squares of the ranks. Then there is a sign `s`, one or minus one,
+with `m 0 1 * (n 0 * n 1 + s * n 2 * n 3) = S`, `m 1 2 * (n 1 * n 2 - s * n 0 * n 3) = S`, `m 2 3 = s * m 0 1` and
+`m 0 3 = s * m 1 2`, and the last two equations give the arrows between pieces that are not neighbours. So a list of
+ranks allows at most two tables of arrows, and only if the two brackets divide `S`. The proof is algebra with the
+balance and with `x² + y² + z² = x y z` for the arrows round three neighbours (see `four_pieces_all_joined`). -/
+theorem ranks_fix_arrows {p q n : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, n j * p j = 0) (hQ : ∑ j, n j * q j = 0) (hn : ∀ j, n j ≠ 0) :
+    ∃ s : ℤ, (s = 1 ∨ s = -1) ∧
+      (p 0 * q 1 - q 0 * p 1) * (n 0 * n 1 + s * (n 2 * n 3)) = ∑ j, n j ^ 2 ∧
+      (p 1 * q 2 - q 1 * p 2) * (n 1 * n 2 - s * (n 0 * n 3)) = ∑ j, n j ^ 2 ∧
+      p 2 * q 3 - q 2 * p 3 = s * (p 0 * q 1 - q 0 * p 1) ∧ p 0 * q 3 - q 0 * p 3 = s * (p 1 * q 2 - q 1 * p 2) ∧
+      n 2 * (p 0 * q 2 - q 0 * p 2) = -(n 1 * (p 0 * q 1 - q 0 * p 1) + s * n 3 * (p 1 * q 2 - q 1 * p 2)) ∧
+      n 3 * (p 1 * q 3 - q 1 * p 3) = n 0 * (p 0 * q 1 - q 0 * p 1) - n 2 * (p 1 * q 2 - q 1 * p 2) := by
+  have hall : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0 := fun j k hjk h0 =>
+    (four_pieces_all_joined h hne hjk).2 (h0 ▸ dvd_zero _)
+  rw [Fin.sum_univ_four] at hP hQ
+  rw [Fin.sum_univ_four]
+  obtain ⟨e1, r1⟩ := triple_of_four h
+  obtain ⟨e2, -⟩ := triple_of_four r1
+  obtain ⟨e4, -⟩ := triple_of_four (triple_of_four (triple_of_four r1).2).2
+  have o1 := opposite_arrows h
+  have o2 := opposite_arrows r1
+  have a0 := hall 0 1 (by decide)
+  have b0 := hall 1 2 (by decide)
+  have e0 := hall 0 2 (by decide)
+  have f0 := hall 1 3 (by decide)
+  have b1 : n 1 * (p 0 * q 1 - q 0 * p 1) + n 2 * (p 0 * q 2 - q 0 * p 2) + n 3 * (p 0 * q 3 - q 0 * p 3) = 0 := by
+    linear_combination p 0 * hQ - q 0 * hP
+  have b2 : -(n 0 * (p 0 * q 1 - q 0 * p 1)) + n 2 * (p 1 * q 2 - q 1 * p 2) + n 3 * (p 1 * q 3 - q 1 * p 3) = 0 := by
+    linear_combination p 1 * hQ - q 1 * hP
+  have b3 : -(n 0 * (p 0 * q 2 - q 0 * p 2)) - n 1 * (p 1 * q 2 - q 1 * p 2) + n 3 * (p 2 * q 3 - q 2 * p 3) = 0 := by
+    linear_combination p 2 * hQ - q 2 * hP
+  have m20 : p 2 * q 0 - q 2 * p 0 = -(p 0 * q 2 - q 0 * p 2) := by ring
+  have m31 : p 3 * q 1 - q 3 * p 1 = -(p 1 * q 3 - q 1 * p 3) := by ring
+  have m30 : p 3 * q 0 - q 3 * p 0 = -(p 0 * q 3 - q 0 * p 3) := by ring
+  rw [m20] at e1
+  rw [m31] at e2
+  rw [m30] at e4
+  rw [m30] at o2
+  clear m20 m31 m30 hP hQ h r1 hne
+  have n0 := hn 0
+  have n1 := hn 1
+  have n2 := hn 2
+  have n3 := hn 3
+  clear hn hall
+  generalize p 0 * q 1 - q 0 * p 1 = a at *
+  generalize p 1 * q 2 - q 1 * p 2 = b at *
+  generalize p 2 * q 3 - q 2 * p 3 = c at *
+  generalize p 0 * q 3 - q 0 * p 3 = d at *
+  generalize p 0 * q 2 - q 0 * p 2 = e at *
+  generalize p 1 * q 3 - q 1 * p 3 = f at *
+  generalize n 0 = w at *
+  generalize n 1 = x at *
+  generalize n 2 = y at *
+  generalize n 3 = z at *
+  obtain ⟨s, hs, hc, hd⟩ : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ c = s * a ∧ d = s * b := by
+    have pos : 0 < a ^ 2 + b ^ 2 + f ^ 2 := by positivity
+    rcases sq_eq_sq_iff_eq_or_eq_neg.1 o1 with hc | hc <;> rcases sq_eq_sq_iff_eq_or_eq_neg.1 o2 with hd | hd
+    · exact absurd (show 2 * (a ^ 2 + b ^ 2 + f ^ 2) = 0 by rw [hc] at e2; rw [hd] at e4; linear_combination e2 + e4)
+        (by positivity)
+    · exact ⟨1, Or.inl rfl, by linear_combination hc, by linear_combination -hd⟩
+    · exact ⟨-1, Or.inr rfl, by linear_combination hc, by linear_combination -hd⟩
+    · exact absurd (show 2 * (a ^ 2 + b ^ 2 + f ^ 2) = 0 by rw [hc] at e2; rw [hd] at e4; linear_combination e2 + e4)
+        (by positivity)
+  have hs2 : s ^ 2 = 1 := by rcases hs with rfl | rfl <;> norm_num
+  subst hc hd
+  clear e2 e4 o1 o2 f0
+  obtain ⟨X, hX⟩ : ∃ X, X = x * y - s * (w * z) := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = w * x + s * (y * z) := ⟨_, rfl⟩
+  have hT : a * Y - b * X = 0 := by
+    rw [hX, hY]
+    linear_combination w * b1 + y * b3
+  have hXY : X ^ 2 + Y ^ 2 = (w ^ 2 + y ^ 2) * (x ^ 2 + z ^ 2) := by
+    rw [hX, hY]
+    linear_combination (y ^ 2 * z ^ 2 + w ^ 2 * z ^ 2) * hs2
+  have hE : e * (X * Y) + a * Y * (x ^ 2 + z ^ 2) = 0 := by
+    refine (mul_eq_zero.1 (show y * (e * (X * Y) + a * Y * (x ^ 2 + z ^ 2)) = 0 from ?_)).resolve_left n2
+    have h1 : x * X + s * z * Y = y * (x ^ 2 + z ^ 2) := by
+      rw [hX, hY]
+      linear_combination y * z ^ 2 * hs2
+    linear_combination X * Y * b1 - a * Y * h1 + s * z * Y * hT
+  have key : (a * Y) ^ 2 * (x ^ 2 + z ^ 2) * (w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 - a * Y) = 0 := by
+    linear_combination (X * Y) ^ 2 * e1 - (e * (X * Y) - a * Y * (x ^ 2 + z ^ 2) + a * Y * (b * X)) * hE -
+      ((a * Y) ^ 2 * (x ^ 2 + z ^ 2) - Y ^ 2 * (a * Y + b * X)) * hT - (a * Y) ^ 2 * hXY
+  have hY0 : a * Y ≠ 0 := fun h0 => by
+    have h1 : Y = 0 := (mul_eq_zero.1 h0).resolve_left a0
+    have h2 : X = 0 := (mul_eq_zero.1 (show b * X = 0 by linear_combination h0 - hT)).resolve_left b0
+    rw [h1, h2] at hXY
+    exact absurd hXY.symm (by positivity)
+  have hS : a * Y = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 := by
+    have h1 := (mul_eq_zero.1 key).resolve_left (mul_ne_zero (pow_ne_zero 2 hY0) (by positivity))
+    linear_combination -h1
+  exact ⟨s, by assumption, by rw [← hY]; exact hS, by rw [← hX]; linear_combination hS - hT, rfl, rfl,
+    by linear_combination b1, by linear_combination b2⟩
+
+/-- The table of the numbers of arrows between four pieces that close up exactly, see `matter_from_ranks`. -/
+private def arrowTable (s a b e f : ℤ) : Fin 4 → Fin 4 → ℤ :=
+  ![![0, 3 * a, 3 * e, s * (3 * b)], ![-(3 * a), 0, 3 * b, 3 * f], ![-(3 * e), -(3 * b), 0, s * (3 * a)],
+    ![-(s * (3 * b)), -(3 * f), -(s * (3 * a)), 0]]
+
+/-- The ranks and the sign `s` of `ranks_fix_arrows` fix the number of matter fields. Here `X` and `Y` are the two
+numbers by which the sum of the squares of the ranks is divided there. -/
+private theorem matter_from_ranks {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) :
+    ∃ s X Y a b e f : ℤ, (s = 1 ∨ s = -1) ∧ X = n 1 * n 2 - s * (n 0 * n 3) ∧ Y = n 0 * n 1 + s * (n 2 * n 3) ∧
+      3 * a * Y = ∑ j, (n j : ℤ) ^ 2 ∧ 3 * b * X = ∑ j, (n j : ℤ) ^ 2 ∧
+      3 * e * (X * Y) = -((∑ j, (n j : ℤ) ^ 2) * (n 1 ^ 2 + n 3 ^ 2)) ∧
+      3 * f * (X * Y) = -(s * (∑ j, (n j : ℤ) ^ 2) * (n 0 ^ 2 + n 2 ^ 2)) ∧
+      ∀ j k, p j * q k - q j * p k = arrowTable s a b e f j k := by
+  obtain ⟨s, hs, h1, h2, h3, h4, h5, h6⟩ := ranks_fix_arrows (n := fun j => (n j : ℤ)) h hne hP hQ
+    fun j => by have := hn j; omega
+  obtain ⟨⟨a, ha⟩, -⟩ := four_pieces_all_joined h hne (j := 0) (k := 1) (by decide)
+  obtain ⟨⟨b, hb⟩, -⟩ := four_pieces_all_joined h hne (j := 1) (k := 2) (by decide)
+  obtain ⟨⟨e, he⟩, -⟩ := four_pieces_all_joined h hne (j := 0) (k := 2) (by decide)
+  obtain ⟨⟨f, hf⟩, -⟩ := four_pieces_all_joined h hne (j := 1) (k := 3) (by decide)
+  simp only [ha, hb, he, hf] at h1 h2 h3 h4 h5 h6
+  have hs2 : s ^ 2 = 1 := by rcases hs with rfl | rfl <;> norm_num
+  have n2 : (n 2 : ℤ) ≠ 0 := by have := hn 2; omega
+  have n3 : (n 3 : ℤ) ≠ 0 := by have := hn 3; omega
+  refine ⟨s, _, _, a, b, e, f, hs, rfl, rfl, h1, h2, mul_left_cancel₀ n2 ?_, mul_left_cancel₀ n3 ?_, fun j k => ?_⟩
+  · linear_combination (n 1 * n 2 - s * (n 0 * n 3) : ℤ) * (n 0 * n 1 + s * (n 2 * n 3)) * h5 -
+      n 1 * (n 1 * n 2 - s * (n 0 * n 3) : ℤ) * h1 - s * n 3 * (n 0 * n 1 + s * (n 2 * n 3) : ℤ) * h2 -
+      (∑ j, (n j : ℤ) ^ 2) * n 2 * n 3 ^ 2 * hs2
+  · linear_combination (n 1 * n 2 - s * (n 0 * n 3) : ℤ) * (n 0 * n 1 + s * (n 2 * n 3)) * h6 +
+      n 0 * (n 1 * n 2 - s * (n 0 * n 3) : ℤ) * h1 - n 2 * (n 0 * n 1 + s * (n 2 * n 3) : ℤ) * h2
+  · have hm : ∀ j k, p k * q j - q k * p j = -(p j * q k - q j * p k) := fun j k => by ring
+    fin_cases j <;> fin_cases k
+    · exact sub_eq_zero.2 (mul_comm (p 0) (q 0))
+    · exact ha
+    · exact he
+    · exact h4
+    · exact (hm 0 1).trans (congrArg _ ha)
+    · exact sub_eq_zero.2 (mul_comm (p 1) (q 1))
+    · exact hb
+    · exact hf
+    · exact (hm 0 2).trans (congrArg _ he)
+    · exact (hm 1 2).trans (congrArg _ hb)
+    · exact sub_eq_zero.2 (mul_comm (p 2) (q 2))
+    · exact h3
+    · exact (hm 0 3).trans (congrArg _ h4)
+    · exact (hm 1 3).trans (congrArg _ hf)
+    · exact (hm 2 3).trans (congrArg _ h3)
+    · exact sub_eq_zero.2 (mul_comm (p 3) (q 3))
+
+/-- The number of matter fields of four pieces that close up exactly and balance, every arrow counted from both ends,
+times the product of the two divisors of `ranks_fix_arrows`. -/
+private theorem matter_count {w x y z s X Y a b e f S : ℤ} (hw : 1 ≤ w) (hx : 1 ≤ x) (hy : 1 ≤ y) (hz : 1 ≤ z)
+    (hs : s = 1 ∨ s = -1) (hX : X = x * y - s * (w * z)) (hY : Y = w * x + s * (y * z))
+    (hS : S = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2) (h1 : 3 * a * Y = S) (h2 : 3 * b * X = S)
+    (h3 : 3 * e * (X * Y) = -(S * (x ^ 2 + z ^ 2))) (h4 : 3 * f * (X * Y) = -(s * S * (w ^ 2 + y ^ 2))) :
+    (∑ j, ∑ k, |arrowTable s a b e f j k| * (![w, x, y, z] j * ![w, x, y, z] k)) * (|X| * |Y|) =
+        2 * S * (|X| * (w * x + y * z) + |Y| * (x * y + w * z) + (w * x + y * z) * (x * y + w * z)) ∧
+      6 * S ≤ ∑ j, ∑ k, |arrowTable s a b e f j k| * (![w, x, y, z] j * ![w, x, y, z] k) := by
+  have hs1 : |s| = 1 := by rcases hs with rfl | rfl <;> norm_num
+  have S0 : 0 < S := by rw [hS]; positivity
+  have k1 : |3 * a| * |Y| = S := by rw [← abs_mul, h1, abs_of_pos S0]
+  have k2 : |3 * b| * |X| = S := by rw [← abs_mul, h2, abs_of_pos S0]
+  have k3 : |3 * e| * (|X| * |Y|) = S * (x ^ 2 + z ^ 2) := by
+    rw [← abs_mul, ← abs_mul, h3, abs_neg, abs_of_nonneg (by positivity)]
+  have k4 : |3 * f| * (|X| * |Y|) = S * (w ^ 2 + y ^ 2) := by
+    rw [← abs_mul, ← abs_mul, h4, abs_neg, mul_assoc, abs_mul, hs1, one_mul, abs_of_nonneg (by positivity)]
+  have hM : ∑ j, ∑ k, |arrowTable s a b e f j k| * (![w, x, y, z] j * ![w, x, y, z] k) =
+      2 * (|3 * a| * (w * x + y * z) + |3 * b| * (x * y + w * z) + |3 * e| * (w * y) + |3 * f| * (x * z)) := by
+    simp only [Fin.sum_univ_four, arrowTable, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, abs_neg,
+      abs_zero, abs_mul s, hs1]
+    ring
+  have key : (∑ j, ∑ k, |arrowTable s a b e f j k| * (![w, x, y, z] j * ![w, x, y, z] k)) * (|X| * |Y|) =
+      2 * S * (|X| * (w * x + y * z) + |Y| * (x * y + w * z) + (w * x + y * z) * (x * y + w * z)) := by
+    rw [hM]
+    linear_combination 2 * |X| * (w * x + y * z) * k1 + 2 * |Y| * (x * y + w * z) * k2 + 2 * (w * y) * k3 +
+      2 * (x * z) * k4
+  refine ⟨key, ?_⟩
+  have X0 : 0 < |X| := abs_pos.2 fun h0 => by rw [h0, mul_zero] at h2; omega
+  have Y0 : 0 < |Y| := abs_pos.2 fun h0 => by rw [h0, mul_zero] at h1; omega
+  have hXB : |X| ≤ x * y + w * z := by
+    have p1 : 0 < x * y := by positivity
+    have p2 : 0 < w * z := by positivity
+    rw [hX, abs_le]
+    rcases hs with rfl | rfl <;> constructor <;> linarith
+  have hYA : |Y| ≤ w * x + y * z := by
+    have p1 : 0 < w * x := by positivity
+    have p2 : 0 < y * z := by positivity
+    rw [hY, abs_le]
+    rcases hs with rfl | rfl <;> constructor <;> linarith
+  refine le_of_mul_le_mul_right ?_ (mul_pos X0 Y0)
+  rw [key]
+  have g1 := mul_le_mul_of_nonneg_left hYA X0.le
+  have g2 := mul_le_mul_of_nonneg_left hXB Y0.le
+  have g3 := mul_le_mul hXB hYA Y0.le (X0.le.trans hXB)
+  nlinarith [mul_le_mul_of_nonneg_left (add_le_add (add_le_add g1 g2) g3) S0.le]
+
+private theorem two_matterFields (p q : Fin 4 → ℤ) (n : Fin 4 → ℕ) :
+    2 * matterFields p q n = ∑ j, ∑ k, |p j * q k - q j * p k| * (n j * n k) := by
+  have ha : ∀ j k, |p j * q k - q j * p k| = |p k * q j - q k * p j| := fun j k => by
+    rw [← abs_neg]
+    congr 1
+    ring
+  have hd : ∀ j, |p j * q j - q j * p j| = 0 := fun j => by rw [mul_comm, sub_self, abs_zero]
+  have i0 : Finset.Ioi (0 : Fin 4) = {1, 2, 3} := by decide
+  have i1 : Finset.Ioi (1 : Fin 4) = {2, 3} := by decide
+  have i2 : Finset.Ioi (2 : Fin 4) = {3} := by decide
+  have i3 : Finset.Ioi (3 : Fin 4) = ∅ := by decide
+  rw [matterFields]
+  simp only [Fin.sum_univ_four, i0, i1, i2, i3, Finset.sum_singleton, Finset.sum_empty, hd]
+  rw [Finset.sum_insert (by decide), Finset.sum_pair (by decide), Finset.sum_pair (by decide), ha 1 0, ha 2 0, ha 3 0,
+    ha 2 1, ha 3 1, ha 3 2]
+  ring
+
+/-- What light beside a strong force asks of the arrows between pieces of `3`, `2`, `1` and `1` branes, taken in the
+order `e`: one of five linear relations. -/
+private def OneRelation (T : Fin 4 → Fin 4 → ℤ) (e : Equiv.Perm (Fin 4)) : Prop :=
+  T (e 0) (e 2) = -T (e 0) (e 1) ∨ T (e 1) (e 2) = T (e 0) (e 1) ∨ T (e 1) (e 2) = 2 * T (e 0) (e 1) ∨
+    T (e 0) (e 2) + T (e 1) (e 2) = 0 ∨ T (e 0) (e 2) + T (e 1) (e 2) = T (e 0) (e 1)
+
+private instance (T : Fin 4 → Fin 4 → ℤ) (e : Equiv.Perm (Fin 4)) : Decidable (OneRelation T e) := by
+  unfold OneRelation
+  infer_instance
+
+/-- The table `T` of arrows and the ranks `n` are those of `u` copies of one family, see `CarriesFamilies`. -/
+private def FamilyTable (u : ℤ) (T : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (a b c d : Fin 4) : Prop :=
+  (∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) ∧ (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1) ∧
+    T a b = u ∧ T c a = u ∧ T d a = u ∧ T b c = u ∧ T b d = 2 * u ∧ T d c = u
+
+private instance (u : ℤ) (T : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (a b c d : Fin 4) :
+    Decidable (FamilyTable u T n a b c d) := by
+  unfold FamilyTable
+  infer_instance
+
+/-- The pieces hold `r 0`, `r 1`, `r 2` and `r 3` branes in the order `e`. -/
+private def RanksAre (n r : Fin 4 → ℕ) (e : Equiv.Perm (Fin 4)) : Prop :=
+  ∀ k, n (e k) = r k
+
+private instance (n r : Fin 4 → ℕ) (e : Equiv.Perm (Fin 4)) : Decidable (RanksAre n r e) := by
+  unfold RanksAre
+  infer_instance
+
+/-- The number of matter fields for the table `T` of arrows, every pair of pieces counted twice. -/
+private def twiceFields (T : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) : ℤ :=
+  ∑ j, ∑ k, |T j k| * (n j * n k)
+
+/-- The four possible outcomes for the table `T` of arrows and the ranks `n` of a small list of four pieces. -/
+private def SmallTable (T : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) : Prop :=
+  ((∃ v : Fin 2, ∃ a b c d, FamilyTable (![3, -3] v) T n a b c d) ∧ twiceFields T n = 114) ∨
+    ((∃ e, RanksAre n ![3, 1, 1, 1] e) ∧ twiceFields T n = 120) ∨
+    ((∃ e, RanksAre n ![3, 2, 1, 1] e) ∧ twiceFields T n = 330 ∧
+      ∀ e, RanksAre n ![3, 2, 1, 1] e → ¬OneRelation T e) ∨
+    10 ≤ ∑ j, n j ∧ 30 ≤ ∑ j, n j ^ 2 ∧ 228 ≤ twiceFields T n
+
+private instance (T : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) : Decidable (SmallTable T n) := by
+  unfold SmallTable
+  infer_instance
+
+/-- The statement of `small_tables` for one sign `s` and one list of numbers of branes, see `matter_from_ranks`. -/
+private def SmallCheck (s S X Y g h : ℤ) (n : Fin 4 → ℕ) : Prop :=
+  3 * (S / (3 * Y)) * Y = S → 3 * (S / (3 * X)) * X = S → 3 * (-(S * g) / (3 * (X * Y))) * (X * Y) = -(S * g) →
+    3 * (-(s * S * h) / (3 * (X * Y))) * (X * Y) = -(s * S * h) →
+    SmallTable (arrowTable s (S / (3 * Y)) (S / (3 * X)) (-(S * g) / (3 * (X * Y))) (-(s * S * h) / (3 * (X * Y)))) n
+
+private instance (s S X Y g h : ℤ) (n : Fin 4 → ℕ) : Decidable (SmallCheck s S X Y g h n) := by
+  unfold SmallCheck
+  infer_instance
+
+/-- The finite check behind `lists_below_ten_branes`. -/
+private theorem small_tables : ∀ (v : Fin 2) (w x y z : Fin 7), (1 ≤ w.1 ∧ 1 ≤ x.1 ∧ 1 ≤ y.1 ∧ 1 ≤ z.1) →
+    (w.1 + x.1 + y.1 + z.1 ≤ 9 ∨ w.1 ^ 2 + x.1 ^ 2 + y.1 ^ 2 + z.1 ^ 2 ≤ 37) →
+    SmallCheck (![1, -1] v) (w.1 ^ 2 + x.1 ^ 2 + y.1 ^ 2 + z.1 ^ 2) (x.1 * y.1 - ![1, -1] v * (w.1 * z.1))
+      (w.1 * x.1 + ![1, -1] v * (y.1 * z.1)) (x.1 ^ 2 + z.1 ^ 2) (w.1 ^ 2 + y.1 ^ 2) ![w.1, x.1, y.1, z.1] := by
+  decide +kernel
+
+/-- Four occupied pieces that close up exactly and balance are on a short list, or they are large. -/
+private theorem small_or_large {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) : SmallTable (fun j k => p j * q k - q j * p k) n := by
+  obtain ⟨s, X, Y, a, b, e, f, hs, hX, hY, h1, h2, h3, h4, hT⟩ := matter_from_ranks h hne hP hQ hn
+  have hT' : (fun j k => p j * q k - q j * p k) = arrowTable s a b e f := funext fun j => funext fun k => hT j k
+  have hN : n = ![n 0, n 1, n 2, n 3] := by
+    ext j
+    fin_cases j <;> rfl
+  have n0 : (1 : ℤ) ≤ n 0 := by exact_mod_cast hn 0
+  have n1 : (1 : ℤ) ≤ n 1 := by exact_mod_cast hn 1
+  have n2 : (1 : ℤ) ≤ n 2 := by exact_mod_cast hn 2
+  have n3 : (1 : ℤ) ≤ n 3 := by exact_mod_cast hn 3
+  rw [hT']
+  rw [Fin.sum_univ_four] at h1 h2 h3 h4
+  by_cases small : n 0 + n 1 + n 2 + n 3 ≤ 9 ∨ n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 + n 3 ^ 2 ≤ 37
+  · have le6 : ∀ j, n j < 7 := fun j => by
+      have o0 := hn 0
+      have o1 := hn 1
+      have o2 := hn 2
+      have o3 := hn 3
+      by_contra h7
+      have h8 := Nat.pow_le_pow_left (not_lt.1 h7) 2
+      fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at h7 h8 <;> omega
+    obtain ⟨v, rfl⟩ : ∃ v : Fin 2, s = ![1, -1] v := by
+      rcases hs with rfl | rfl
+      exacts [⟨0, rfl⟩, ⟨1, rfl⟩]
+    have S0 : (0 : ℤ) < n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 + n 3 ^ 2 := by positivity
+    have Y0 : 3 * Y ≠ 0 := fun h0 => S0.ne' (by rw [← h1]; linear_combination a * h0)
+    have X0 : 3 * X ≠ 0 := fun h0 => S0.ne' (by rw [← h2]; linear_combination b * h0)
+    have XY0 : 3 * (X * Y) ≠ 0 := fun h0 => (mul_ne_zero X0 Y0) (by linear_combination 3 * h0)
+    have ea := Int.eq_ediv_of_mul_eq_left Y0 ((by ring : a * (3 * Y) = 3 * a * Y).trans h1)
+    have eb := Int.eq_ediv_of_mul_eq_left X0 ((by ring : b * (3 * X) = 3 * b * X).trans h2)
+    have ee := Int.eq_ediv_of_mul_eq_left XY0 ((by ring : e * (3 * (X * Y)) = 3 * e * (X * Y)).trans h3)
+    have ef := Int.eq_ediv_of_mul_eq_left XY0 ((by ring : f * (3 * (X * Y)) = 3 * f * (X * Y)).trans h4)
+    have key := small_tables v ⟨n 0, le6 0⟩ ⟨n 1, le6 1⟩ ⟨n 2, le6 2⟩ ⟨n 3, le6 3⟩ ⟨hn 0, hn 1, hn 2, hn 3⟩ small
+    simp only at key
+    rw [← hX, ← hY, ← hN, SmallCheck, ← ea, ← eb, ← ee, ← ef] at key
+    exact key h1 h2 h3 h4
+  · push Not at small
+    obtain ⟨-, h6⟩ := matter_count n0 n1 n2 n3 hs hX hY rfl h1 h2 h3 h4
+    have h38 : (38 : ℤ) ≤ n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 + n 3 ^ 2 := by exact_mod_cast small.2
+    refine Or.inr (Or.inr (Or.inr ⟨?_, ?_, ?_⟩))
+    · rw [Fin.sum_univ_four]
+      exact small.1
+    · rw [Fin.sum_univ_four]
+      omega
+    · refine le_trans ?_ (h6.trans_eq (Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_))
+      · linarith
+      · congr 1
+        fin_cases j <;> fin_cases k <;> rfl
+
+/-- **Four occupied pieces that close up exactly, with an arrow between two of them and with charges that add up to zero
+over all branes, have the ranks `3, 1, 1, 1` or `3, 2, 1, 1`, or at least ten branes.** More precisely there are four
+cases: three copies of one family or of its mirror image, with `57` matter fields; the ranks `3, 1, 1, 1`, with `60`;
+the ranks `3, 2, 1, 1` with other arrows and `165` matter fields; or at least ten branes, `30` carriers of force and
+`114` matter fields. The carriers of force are the sum of the squares of the ranks, heavy ones included. The first three
+cases occur, see `three_families_close_with_light`, `one_fact_alone` and `other_ranks_on_every_piece`. By
+`ranks_fix_arrows` there are at least three times as many matter fields as carriers of force, so only finitely many
+lists of ranks are left to check. -/
+theorem lists_below_ten_branes {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) :
+    ((∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) ∧ matterFields p q n = 57) ∨
+      ((∃ e : Equiv.Perm (Fin 4), ∀ k, n (e k) = ![3, 1, 1, 1] k) ∧ matterFields p q n = 60) ∨
+      ((∃ e : Equiv.Perm (Fin 4), ∀ k, n (e k) = ![3, 2, 1, 1] k) ∧ matterFields p q n = 165) ∨
+      10 ≤ ∑ j, n j ∧ 30 ≤ ∑ j, n j ^ 2 ∧ 114 ≤ matterFields p q n := by
+  have h2 : twiceFields (fun j k => p j * q k - q j * p k) n = 2 * matterFields p q n := (two_matterFields p q n).symm
+  rcases small_or_large h hne hP hQ hn with ⟨⟨v, a, b, c, d, h3⟩, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4, -⟩ | ⟨h3, h4, h5⟩
+  · exact Or.inl ⟨⟨![3, -3] v, a, b, c, d, by clear h3; revert v; decide, h3⟩, by omega⟩
+  · exact Or.inr (Or.inl ⟨h3, by omega⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨h3, by omega⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨h3, h4, by omega⟩))
+
+/-- **Among four occupied pieces that close up exactly, with an arrow between two of them and with charges that add up
+to zero over all branes, three copies of one family, or of its mirror image, have the fewest matter fields, `57`, and
+every other list has at least `60`.** Of the `57`, `45` are quarks and leptons and `12` belong to Higgs-like doublets.
+Nothing is asked here about colour, light or a strong force. But the result depends on what is counted. The ranks
+`3, 1, 1, 1` have fewer branes, six against seven, and fewer carriers of force, `12` against `15`, and matter fields and
+carriers of force together are `72` for both. It also needs exactly four pieces and no empty one, see
+`six_pieces_with_light_and_force` and `empty_piece_and_two_like_branes`. The list was known before the fields were
+counted, so this derives neither the forces nor the number of families. -/
+theorem fewest_matter_fields {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) :
+    57 ≤ matterFields p q n ∧
+      (matterFields p q n < 60 → ∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) := by
+  rcases lists_below_ten_branes h hne hP hQ hn with ⟨h1, h2⟩ | ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨-, -, h2⟩
+  · exact ⟨h2.ge, fun _ => h1⟩
+  · exact ⟨by omega, fun h3 => by omega⟩
+  · exact ⟨by omega, fun h3 => by omega⟩
+  · exact ⟨by omega, fun h3 => by omega⟩
+
+/-! ### Pieces whose branes bind: light beside a strong force -/
+
+/-- A way in which the branes of a list of pieces bind. The piece `j` holds `n j` branes. Where the scalar partner of an
+arrow takes a value everywhere, as the Higgs field does, a brane of the one piece and a brane of the other bind and act
+as one brane whose charge is the sum of the two (Cremades, Ibáñez and Marchesano, arXiv hep-th/0203160, pp. 3, 48 and
+49; physics, not formalised). That leaves `r` stacks. The stack `b` holds `m b` like branes, and each of them is made of
+`x b j` branes of the piece `j`. Every such list of stacks is allowed, whether or not arrows join the parts of a brane.
+-/
+structure Binding {ι : Type*} [Fintype ι] (n : ι → ℕ) where
+  /-- The number of stacks that are left. -/
+  r : ℕ
+  /-- The number of like branes in each stack. -/
+  m : Fin r → ℕ
+  /-- What a brane of each stack is made of. -/
+  x : Fin r → ι → ℕ
+  /-- No stack is empty, and no brane is made of nothing. -/
+  occupied : ∀ b, 1 ≤ m b ∧ x b ≠ 0
+  /-- Every brane of every piece ends up in one of the stacks. -/
+  total : ∀ j, ∑ b, m b * x b j = n j
+
+/-- One of the two numbers of the charge of a brane in the stack `b`: the sum of `p j` over the branes it is made of. -/
+def Binding.charge {ι : Type*} [Fintype ι] {n : ι → ℕ} (B : Binding n) (p : ι → ℤ) (b : Fin B.r) : ℤ :=
+  ∑ j, (B.x b j : ℤ) * p j
+
+/-- A strong force is left, and all of its matter can be heavy: one stack holds at least `N` like branes, and from it to
+every stack as many arrows run as back. -/
+def Binding.LeavesForce {ι : Type*} [Fintype ι] {n : ι → ℕ} (B : Binding n) (N : ℕ) (p q : ι → ℤ) : Prop :=
+  ∃ b, N ≤ B.m b ∧ ∀ b', B.charge p b * B.charge q b' - B.charge q b * B.charge p b' = 0
+
+/-- The numbers `l b` are the charges of the stacks under light. An arrow from the stack `b` to the stack `b'` carries
+`l b' - l b`, so they must not all be equal. And light must have no anomaly with any force of the pieces, the broken
+ones included: the charges of all branes, each taken as often as light charges it, add up to zero. This is necessary for
+light to have no mass, and not sufficient. -/
+def Binding.IsLight {ι : Type*} [Fintype ι] {n : ι → ℕ} (B : Binding n) (p q : ι → ℤ) (l : Fin B.r → ℤ) : Prop :=
+  ∑ b, l b * B.m b * B.charge p b = 0 ∧ ∑ b, l b * B.m b * B.charge q b = 0 ∧ ∃ b b', l b ≠ l b'
+
+/-- Like branes stay together unless they bind: no two stacks consist of single branes of the same piece. No arrow runs
+between two branes of one piece, so no arrow can part them. Real branes can have other fields that do, which are not
+counted here. -/
+def Binding.KeepsTogether {ι : Type*} [Fintype ι] {n : ι → ℕ} (B : Binding n) : Prop :=
+  ∀ b b', ∑ j, B.x b j = 1 → B.x b' = B.x b → b' = b
+
+/-- The sum of the charges of all branes does not change when they bind. -/
+private theorem total_charge {ι : Type*} [Fintype ι] {n : ι → ℕ} (B : Binding n) (f : ι → ℤ) :
+    ∑ b, (B.m b : ℤ) * B.charge f b = ∑ j, (n j : ℤ) * f j := by
+  simp_rw [Binding.charge, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← B.total j]
+  push_cast
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun b _ => by ring
+
+/-- **If branes bind into stacks, the charges of all branes add up to zero, one of the stacks has a charge, and light is
+left, then there are at least three stacks.** The charges of all branes add up to zero again when each is taken as often
+as light charges it. With two stacks both sums together would make every charge zero. -/
+theorem light_needs_three_stacks {ι : Type*} [Fintype ι] {p q : ι → ℤ} {n : ι → ℕ} (hP : ∑ j, (n j : ℤ) * p j = 0)
+    (hQ : ∑ j, (n j : ℤ) * q j = 0) (B : Binding n) {l : Fin B.r → ℤ} (hl : B.IsLight p q l) {s : Fin B.r}
+    (hs : B.charge p s ≠ 0 ∨ B.charge q s ≠ 0) : 3 ≤ B.r := by
+  obtain ⟨hp, hq, b, b', hne⟩ := hl
+  by_contra! h2
+  have hbb : b ≠ b' := fun h0 => hne (h0 ▸ rfl)
+  have two : ∀ i, i = b ∨ i = b' := fun i => by
+    have h3 : (b : ℕ) ≠ b' := fun h4 => hbb (Fin.ext h4)
+    have h4 := b.2
+    have h5 := b'.2
+    have h6 := i.2
+    rcases (by omega : (i : ℕ) = b ∨ (i : ℕ) = b') with h7 | h7
+    · exact Or.inl (Fin.ext h7)
+    · exact Or.inr (Fin.ext h7)
+  have hu : (Finset.univ : Finset (Fin B.r)) = {b, b'} := by
+    ext i
+    simpa using two i
+  -- a charge that is balanced with and without the numbers `l` is zero on both stacks
+  have zero : ∀ f : Fin B.r → ℤ, ∑ i, (B.m i : ℤ) * f i = 0 → ∑ i, l i * B.m i * f i = 0 → ∀ i, f i = 0 := by
+    intro f h3 h4
+    rw [hu, Finset.sum_pair hbb] at h3 h4
+    have m0 : ∀ i, (B.m i : ℤ) ≠ 0 := fun i => by
+      have := (B.occupied i).1
+      omega
+    have h5 : f b = 0 := (mul_eq_zero.1 (show ((l b - l b') * B.m b) * f b = 0 by
+      linear_combination h4 - l b' * h3)).resolve_left (mul_ne_zero (sub_ne_zero.2 hne) (m0 b))
+    have h6 : f b' = 0 := (mul_eq_zero.1 (show ((l b' - l b) * B.m b') * f b' = 0 by
+      linear_combination h4 - l b * h3)).resolve_left (mul_ne_zero (sub_ne_zero.2 hne.symm) (m0 b'))
+    intro i
+    rcases two i with rfl | rfl
+    exacts [h5, h6]
+  rcases hs with h3 | h3
+  · exact h3 (zero _ ((total_charge B p).trans hP) hp s)
+  · exact h3 (zero _ ((total_charge B q).trans hQ) hq s)
+
+private theorem sum_over_four {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommMonoid M] {a b c d : ι}
+    (hall : ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
+    (hcd : c ≠ d) (f : ι → M) : ∑ j, f j = f a + f b + f c + f d := by
+  have hu : (Finset.univ : Finset ι) = {a, b, c, d} := by
+    ext j
+    simpa using hall j
+  rw [hu, Finset.sum_insert (by simp [hab, hac, had]), Finset.sum_insert (by simp [hbc, hbd]), Finset.sum_pair hcd]
+  simp only [add_assoc]
+
+private theorem sum_single {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) (f : ι → ℤ) :
+    ∑ j, ((Pi.single i 1 : ι → ℕ) j : ℤ) * f j = f i := by
+  simp [Pi.single_apply]
+
+private theorem sum_two_singles {ι : Type*} [Fintype ι] [DecidableEq ι] (i i' : ι) (f : ι → ℤ) :
+    ∑ j, ((Pi.single i 1 + Pi.single i' 1 : ι → ℕ) j : ℤ) * f j = f i + f i' := by
+  simp [Pi.single_apply, add_mul, Finset.sum_add_distrib]
+
+/-- What light asks of its charges on the three stacks of `only_binding`. -/
+private theorem light_on_three_stacks {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℤ} {n : ι → ℕ} {a b c d : ι}
+    {B : Binding n} {l : Fin B.r → ℤ} (hl : B.IsLight p q l) {s v t : Fin B.r} (hsv : s ≠ v) (hst : s ≠ t) (hvt : v ≠ t)
+    (three : ∀ i, i = s ∨ i = v ∨ i = t) (hs : B.m s = 3 ∧ B.x s = Pi.single a 1)
+    (hv : B.m v = 1 ∧ B.x v = Pi.single b 1 + Pi.single c 1) (ht : B.m t = 1 ∧ B.x t = Pi.single b 1 + Pi.single d 1) :
+    3 * l s * (p b * q a - q b * p a) + l v * (p b * q c - q b * p c) + l t * (p b * q d - q b * p d) = 0 := by
+  obtain ⟨hlp, hlq, -⟩ := hl
+  have hU : (Finset.univ : Finset (Fin B.r)) = {s, v, t} := by
+    ext i
+    simpa using three i
+  simp only [Binding.charge] at hlp hlq
+  rw [hU, Finset.sum_insert (by simp [hsv, hst]), Finset.sum_pair hvt, hs.1, hs.2, hv.1, hv.2, ht.1, ht.2, sum_single,
+    sum_two_singles, sum_two_singles] at hlp hlq
+  push_cast at hlp hlq
+  linear_combination p b * hlq - q b * hlp
+
+/-- The step behind `smallest_with_light_and_force`. Three or more like branes are left as one stack, all of their
+matter can be heavy, and at least two other stacks are left. With at most seven branes on the four pieces there is only
+one way: the branes on `b` bind one each with the single branes on `c` and `d`. -/
+private theorem only_binding {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℤ} {n : ι → ℕ} {a b c d : ι}
+    (hall : ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
+    (hcd : c ≠ d) (na : 3 ≤ n a) (nb : 1 ≤ n b) (nc : n c = 1) (nd : n d = 1) (h7 : n a + n b ≤ 5)
+    (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0) (mb : p a * q b - q a * p b ≠ 0)
+    (mc : p a * q c - q a * p c ≠ 0) (md : p a * q d - q a * p d ≠ 0) (B : Binding n) (hB : n a = 3 ∨ B.KeepsTogether)
+    (hF : B.LeavesForce 3 p q) (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    (n a = 3 ∧ n b = 2 ∧ p a * q c - q a * p c = -(p a * q b - q a * p b) ∧
+        p a * q d - q a * p d = -(p a * q b - q a * p b)) ∧
+      ∃ s u t, (s ≠ u ∧ s ≠ t ∧ u ≠ t ∧ ∀ i, i = s ∨ i = u ∨ i = t) ∧ (B.m s = 3 ∧ B.x s = Pi.single a 1) ∧
+        (B.m u = 1 ∧ B.x u = Pi.single b 1 + Pi.single c 1) ∧ (B.m t = 1 ∧ B.x t = Pi.single b 1 + Pi.single d 1) := by
+  obtain ⟨s, hs3, hS⟩ := hF
+  have four : ∀ f : ι → ℤ, ∑ j, f j = f a + f b + f c + f d := sum_over_four hall hab hac had hbc hbd hcd
+  -- the stacks hold no more branes than there are
+  have sub : ∀ (S : Finset (Fin B.r)) j, ∑ i ∈ S, B.m i * B.x i j ≤ n j := fun S j =>
+    (B.total j) ▸ Finset.sum_le_sum_of_subset (Finset.subset_univ S)
+  have le1 : ∀ i j, B.m i * B.x i j ≤ n j := fun i j => by simpa using sub {i} j
+  have le2 : ∀ i i', i ≠ i' → ∀ j, B.m i * B.x i j + B.m i' * B.x i' j ≤ n j := fun i i' hii j => by
+    have h8 := sub {i, i'} j
+    rwa [Finset.sum_pair hii] at h8
+  have ge : ∀ i j, B.x i j ≤ B.m i * B.x i j := fun i j => Nat.le_mul_of_pos_left _ (B.occupied i).1
+  have ext4 : ∀ {f g : ι → ℕ}, f a = g a → f b = g b → f c = g c → f d = g d → f = g := fun e1 e2 e3 e4 =>
+    funext fun j => by rcases hall j with h0 | h0 | h0 | h0 <;> rw [h0] <;> assumption
+  have some : ∀ i, B.x i a = 0 → B.x i b = 0 → B.x i c = 0 → B.x i d = 0 → False := fun i e1 e2 e3 e4 =>
+    (B.occupied i).2 (ext4 e1 e2 e3 e4)
+  -- the strong stack consists of single branes on `a`
+  have s3 : ∀ j, 3 * B.x s j ≤ n j := fun j => (Nat.mul_le_mul_right _ hs3).trans (le1 s j)
+  have sb : B.x s b = 0 := by have := s3 b; omega
+  have sc : B.x s c = 0 := by have := s3 c; omega
+  have sd : B.x s d = 0 := by have := s3 d; omega
+  have sa : B.x s a = 1 := by
+    have h8 := s3 a
+    have h9 : B.x s a ≠ 0 := fun h0 => some s h0 sb sc sd
+    omega
+  have chs : ∀ f : ι → ℤ, B.charge f s = f a := fun f => by
+    rw [Binding.charge, four, sa, sb, sc, sd]
+    push_cast
+    ring
+  have hr : 3 ≤ B.r := by
+    rcases hL with ⟨l, hl⟩ | hr
+    · refine light_needs_three_stacks hP hQ B hl (s := s) ?_
+      rw [chs, chs]
+      by_contra! h0
+      exact mb (by rw [h0.1, h0.2]; ring)
+    · exact hr
+  have rel : ∀ i, (B.x i b : ℤ) * (p a * q b - q a * p b) + B.x i c * (p a * q c - q a * p c) +
+      B.x i d * (p a * q d - q a * p d) = 0 := fun i => by
+    have h8 := hS i
+    rw [chs, chs, Binding.charge, Binding.charge, four, four] at h8
+    linear_combination h8
+  -- a stack without the two single branes on `c` and `d` is the strong one
+  have none : ∀ i, B.x i c = 0 → B.x i d = 0 → i = s := fun i e3 e4 => by
+    by_contra hi
+    have h8 := rel i
+    rw [e3, e4] at h8
+    have e2 : B.x i b = 0 := by
+      have h9 := (mul_eq_zero.1 (show (B.x i b : ℤ) * (p a * q b - q a * p b) = 0 by
+        push_cast at h8
+        linear_combination h8)).resolve_right mb
+      exact_mod_cast h9
+    have e1 : B.x i a ≠ 0 := fun h0 => some i h0 e2 e3 e4
+    have h9 := le2 s i (Ne.symm hi) a
+    have h10 := ge i a
+    rw [sa] at h9
+    rcases hB with h11 | h11
+    · omega
+    · refine hi (h11 s i ?_ (ext4 ?_ ?_ ?_ ?_))
+      · rw [sum_over_four hall hab hac had hbc hbd hcd, sa, sb, sc, sd]
+      · omega
+      · rw [e2, sb]
+      · rw [e3, sc]
+      · rw [e4, sd]
+  -- the stacks that hold the single branes on `c` and on `d`
+  have hold : ∀ j, n j = 1 → B.x s j = 0 → ∃ u, u ≠ s ∧ B.m u = 1 ∧ B.x u j = 1 ∧ ∀ i, i ≠ u → B.x i j = 0 :=
+    fun j hj hsj => by
+      obtain ⟨u, hu⟩ : ∃ u, B.x u j ≠ 0 := by
+        by_contra! h8
+        have h9 := B.total j
+        simp [h8, hj] at h9
+      have h8 := le1 u j
+      have h9 : B.m u * B.x u j = 1 :=
+        le_antisymm (hj ▸ h8) (Nat.mul_pos (B.occupied u).1 (Nat.pos_of_ne_zero hu))
+      refine ⟨u, fun h0 => hu (h0 ▸ hsj), Nat.eq_one_of_mul_eq_one_right h9, Nat.eq_one_of_mul_eq_one_left h9,
+        fun i hi => ?_⟩
+      have h10 := le2 u i hi.symm j
+      have h11 := ge i j
+      omega
+  obtain ⟨u, hus, mu, uc, uc0⟩ := hold c nc sc
+  obtain ⟨t, hts, mt, td, td0⟩ := hold d nd sd
+  have hut : u ≠ t := by
+    rintro rfl
+    have hu : (Finset.univ : Finset (Fin B.r)) = {s, u} := by
+      ext i
+      have : i = s ∨ i = u := by
+        by_contra! h8
+        exact h8.1 (none i (uc0 i h8.2) (td0 i h8.2))
+      simpa using this
+    have h8 := congrArg Finset.card hu
+    rw [Finset.card_univ, Fintype.card_fin, Finset.card_pair hus.symm] at h8
+    omega
+  have three : ∀ i, i = s ∨ i = u ∨ i = t := fun i => by
+    by_contra! h8
+    exact h8.1 (none i (uc0 i h8.2.1) (td0 i h8.2.2))
+  have ru := rel u
+  have rt := rel t
+  rw [uc, td0 u hut] at ru
+  rw [td, uc0 t hut.symm] at rt
+  have ub0 : B.x u b ≠ 0 := fun h0 => mc (by rw [h0] at ru; push_cast at ru; linear_combination ru)
+  have tb0 : B.x t b ≠ 0 := fun h0 => md (by rw [h0] at rt; push_cast at rt; linear_combination rt)
+  have h8 := le2 u t hut b
+  rw [mu, mt] at h8
+  have ub : B.x u b = 1 := by omega
+  have tb : B.x t b = 1 := by omega
+  have na3 : n a = 3 := by omega
+  have oa : ∀ i, i ≠ s → B.x i a = 0 := fun i hi => by
+    have h9 := le2 s i hi.symm a
+    have h10 := ge i a
+    rw [sa] at h9
+    omega
+  rw [ub] at ru
+  rw [tb] at rt
+  push_cast at ru rt
+  refine ⟨⟨na3, by omega, by linear_combination ru, by linear_combination rt⟩, s, u, t,
+    ⟨hus.symm, hts.symm, hut, three⟩, ⟨?_, ext4 ?_ ?_ ?_ ?_⟩, ⟨mu, ext4 ?_ ?_ ?_ ?_⟩, mt, ext4 ?_ ?_ ?_ ?_⟩
+  · have h9 := le1 s a
+    rw [sa] at h9
+    omega
+  · simp [sa]
+  · simp [sb, hab.symm]
+  · simp [sc, hac.symm]
+  · simp [sd, had.symm]
+  · simp [oa u hus, hab, hac]
+  · simp [ub, hbc]
+  · simp [uc, hbc.symm]
+  · simp [td0 u hut, hbd.symm, hcd.symm]
+  · simp [oa t hts, hab, had]
+  · simp [tb, hbd]
+  · simp [uc0 t hut.symm, hbc.symm, hcd]
+  · simp [td, hbd.symm]
+
+/-- The step behind `two_like_branes_are_enough`: what light beside a stack of two or more like branes asks of the
+arrows between pieces of three, one or two, one and one branes. -/
+private theorem two_like_relation {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℤ} {n : ι → ℕ} {a b c d : ι}
+    (hall : ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
+    (hcd : c ≠ d) (na : n a = 3) (nb : 1 ≤ n b ∧ n b ≤ 2) (nc : n c = 1) (nd : n d = 1) (hP : ∑ j, (n j : ℤ) * p j = 0)
+    (hQ : ∑ j, (n j : ℤ) * q j = 0) (hm : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0) (B : Binding n)
+    (hB : B.KeepsTogether) (hF : B.LeavesForce 2 p q) (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    n b = 2 ∧ (p a * q c - q a * p c = -(p a * q b - q a * p b) ∨ p b * q c - q b * p c = p a * q b - q a * p b ∨
+      p b * q c - q b * p c = 2 * (p a * q b - q a * p b) ∨
+      (p a * q c - q a * p c) + (p b * q c - q b * p c) = 0 ∨
+      (p a * q c - q a * p c) + (p b * q c - q b * p c) = p a * q b - q a * p b) := by
+  obtain ⟨s, hs, hS⟩ := hF
+  have four : ∀ f : ι → ℤ, ∑ j, f j = f a + f b + f c + f d := sum_over_four hall hab hac had hbc hbd hcd
+  have ext4 : ∀ {f g : ι → ℕ}, f a = g a → f b = g b → f c = g c → f d = g d → f = g := fun e1 e2 e3 e4 =>
+    funext fun j => by rcases hall j with h0 | h0 | h0 | h0 <;> rw [h0] <;> assumption
+  -- the stacks hold no more branes than there are
+  have sub : ∀ (S : Finset (Fin B.r)) j, ∑ i ∈ S, B.m i * B.x i j ≤ n j := fun S j =>
+    (B.total j) ▸ Finset.sum_le_sum_of_subset (Finset.subset_univ S)
+  have k0 : ∀ j, 2 * B.x s j ≤ n j := fun j =>
+    (Nat.mul_le_mul_right _ hs).trans (by simpa using sub {s} j)
+  have k1 : ∀ i, i ≠ s → ∀ j, 2 * B.x s j + B.x i j ≤ n j := fun i hi j => by
+    have h4 := sub {s, i} j
+    rw [Finset.sum_pair hi.symm] at h4
+    have h5 := Nat.mul_le_mul_right (B.x s j) hs
+    have h6 := Nat.mul_le_mul_right (B.x i j) (B.occupied i).1
+    omega
+  have k2 : ∀ i i', i ≠ s → i' ≠ s → i ≠ i' → ∀ j, 2 * B.x s j + B.x i j + B.x i' j ≤ n j := fun i i' hi hi' hii j => by
+    have h4 := sub {s, i, i'} j
+    rw [Finset.sum_insert (by simp [hi.symm, hi'.symm]), Finset.sum_pair hii] at h4
+    have h5 := Nat.mul_le_mul_right (B.x s j) hs
+    have h6 := Nat.mul_le_mul_right (B.x i j) (B.occupied i).1
+    have h7 := Nat.mul_le_mul_right (B.x i' j) (B.occupied i').1
+    omega
+  have sc : B.x s c = 0 := by have := k0 c; omega
+  have sd : B.x s d = 0 := by have := k0 d; omega
+  have sa : B.x s a = 0 ∨ B.x s a = 1 := by have := k0 a; omega
+  have sb : B.x s b = 0 ∨ B.x s b = 1 := by have := k0 b; omega
+  have sne : B.x s a ≠ 0 ∨ B.x s b ≠ 0 := by
+    by_contra! h4
+    exact (B.occupied s).2 (ext4 h4.1 h4.2 sc sd)
+  have hr : 3 ≤ B.r := by
+    rcases hL with ⟨l, hl⟩ | hr
+    · refine light_needs_three_stacks hP hQ B hl (s := s) ?_
+      have h1 := hm a b hab
+      rw [Binding.charge, Binding.charge, four, four, sc, sd]
+      by_contra! h0
+      obtain ⟨h2, h3⟩ := h0
+      rcases sne with h4 | h4
+      · have a1 : B.x s a = 1 := by omega
+        rw [a1] at h2 h3
+        push_cast at h2 h3
+        exact h1 (by linear_combination q b * h2 - p b * h3)
+      · have a1 : B.x s b = 1 := by omega
+        rw [a1] at h2 h3
+        push_cast at h2 h3
+        exact h1 (by linear_combination p a * h3 - q a * h2)
+    · exact hr
+  -- the stack that holds the single brane on `c`
+  obtain ⟨t, ht⟩ : ∃ t, B.x t c ≠ 0 := by
+    by_contra! h4
+    have h5 := B.total c
+    simp [h4, nc] at h5
+  have hts : t ≠ s := fun h4 => ht (h4 ▸ sc)
+  have tc : B.x t c = 1 := by have := k1 t hts c; omega
+  have rel := hS t
+  simp only [Binding.charge, four, sc, sd, tc] at rel
+  rw [four, na, nc, nd] at hP hQ
+  have b0 : (n b : ℤ) * (p a * q b - q a * p b) + (p a * q c - q a * p c) + (p a * q d - q a * p d) = 0 := by
+    push_cast at hP hQ
+    linear_combination p a * hQ - q a * hP
+  have b1 : (p b * q c - q b * p c) + (p b * q d - q b * p d) = 3 * (p a * q b - q a * p b) := by
+    push_cast at hP hQ
+    linear_combination p b * hQ - q b * hP
+  have mab := hm a b hab
+  have mac := hm a c hac
+  have mad := hm a d had
+  have mbc := hm b c hbc
+  have mbd := hm b d hbd
+  have ta := k1 t hts a
+  have tb := k1 t hts b
+  have td := k1 t hts d
+  have rel' : (B.x s a : ℤ) * (B.x t b * (p a * q b - q a * p b) + (p a * q c - q a * p c) +
+      B.x t d * (p a * q d - q a * p d)) + B.x s b * (-(B.x t a * (p a * q b - q a * p b)) + (p b * q c - q b * p c) +
+      B.x t d * (p b * q d - q b * p d)) = 0 := by
+    push_cast at rel
+    linear_combination rel
+  clear rel
+  generalize p a * q b - q a * p b = W at *
+  generalize p a * q c - q a * p c = C at *
+  generalize p a * q d - q a * p d = D at *
+  generalize p b * q c - q b * p c = E at *
+  generalize p b * q d - q b * p d = F at *
+  have x3 : B.x t d = 0 ∨ B.x t d = 1 := by omega
+  rcases x3 with x3 | x3
+  · -- the two single branes sit in different stacks
+    rw [x3] at rel'
+    rcases sa with a0 | a0 <;> rcases sb with a1 | a1 <;> rw [a0, a1] at rel' <;> rw [a0] at ta sne <;>
+      rw [a1] at tb sne
+    · simp at sne
+    · have n1 : n b = 2 := by omega
+      have y0 : B.x t a = 0 ∨ B.x t a = 1 ∨ B.x t a = 2 ∨ B.x t a = 3 := by omega
+      rcases y0 with y0 | y0 | y0 | y0 <;> rw [y0] at rel' <;> push_cast at rel' <;> omega
+    · have y1 : B.x t b = 0 ∨ B.x t b = 1 ∨ B.x t b = 2 := by omega
+      have n1 : n b = 1 ∨ n b = 2 := by omega
+      rcases n1 with n1 | n1 <;> rcases y1 with y1 | y1 | y1 <;> rw [n1] at b0 <;> rw [y1] at rel' <;>
+        push_cast at rel' b0 <;> omega
+    · have n1 : n b = 2 := by omega
+      have y1 : B.x t b = 0 := by omega
+      have y0 : B.x t a = 0 ∨ B.x t a = 1 := by omega
+      rw [y1] at rel'
+      rcases y0 with y0 | y0 <;> rw [y0] at rel' <;> push_cast at rel' <;> omega
+  · -- they sit in one stack: then it holds all that the strong stack leaves, and only two stacks are left
+    exfalso
+    have key : (B.x s a : ℤ) * (B.x t b - n b) + B.x s b * (3 - B.x t a) = 0 := by
+      refine (mul_eq_zero.1
+        (show W * ((B.x s a : ℤ) * (B.x t b - n b) + B.x s b * (3 - B.x t a)) = 0 from ?_)).resolve_left mab
+      rw [x3] at rel'
+      push_cast at rel'
+      linear_combination rel' - (B.x s a : ℤ) * b0 - (B.x s b : ℤ) * b1
+    have two : ∀ i, i = s ∨ i = t := by
+      intro i
+      by_contra! h4
+      have e := k2 i t h4.1 hts h4.2
+      have ea := e a
+      have eb := e b
+      have y2 : B.x i c = 0 := by have := e c; omega
+      have y3 : B.x i d = 0 := by have := e d; omega
+      have zero : B.x i a = 0 → B.x i b = 0 → False := fun y0 y1 => (B.occupied i).2 (ext4 y0 y1 y2 y3)
+      rcases sa with a0 | a0 <;> rcases sb with a1 | a1 <;> rw [a0, a1] at key <;> rw [a0] at ea sne <;>
+        rw [a1] at eb sne <;> push_cast at key
+      · simp at sne
+      · exact zero (by omega) (by omega)
+      · have y1 : B.x i b = 0 := by omega
+        have y0 : B.x i a = 0 ∨ B.x i a = 1 := by omega
+        rcases y0 with y0 | y0
+        · exact zero y0 y1
+        · refine h4.1 (hB s i ?_ (ext4 ?_ ?_ ?_ ?_))
+          · rw [sum_over_four hall hab hac had hbc hbd hcd, a0, a1, sc, sd]
+          · rw [y0, a0]
+          · rw [y1, a1]
+          · rw [y2, sc]
+          · rw [y3, sd]
+      · exact zero (by omega) (by omega)
+    have hu : (Finset.univ : Finset (Fin B.r)) = {s, t} := by
+      ext i
+      simpa using two i
+    have h8 := congrArg Finset.card hu
+    rw [Finset.card_univ, Fintype.card_fin, Finset.card_pair hts.symm] at h8
+    omega
+
+/-- Four pieces that close up exactly: the numbers of arrows between any three of them, counted without their direction,
+solve `x² + y² + z² = x y z`. -/
+private theorem triple_sizes {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1) {i j k : Fin 4} (hij : i ≠ j)
+    (hjk : j ≠ k) (hik : i ≠ k) :
+    (p i * q j - q i * p j) ^ 2 + (p j * q k - q j * p k) ^ 2 + (p i * q k - q i * p k) ^ 2 =
+      |p i * q j - q i * p j| * |p j * q k - q j * p k| * |p i * q k - q i * p k| := by
+  obtain ⟨A, hA⟩ : ∃ A : Fin 4 → Fin 4 → ℤ, A = fun j k => |p j * q k - q j * p k| := ⟨_, rfl⟩
+  have hs : ∀ j k, A j k = A k j := fun j k => by
+    simp only [hA]
+    rw [← abs_neg]
+    congr 1
+    ring
+  have form : ∀ {x y z : ℤ}, x ^ 2 + y ^ 2 + z ^ 2 = x * y * z → |x| ^ 2 + |y| ^ 2 + |z| ^ 2 = |x| * |y| * |z| :=
+    fun {x y z} h0 => by
+      rw [← abs_mul, ← abs_mul, ← h0, sq_abs, sq_abs, sq_abs, abs_of_nonneg (by positivity)]
+  obtain ⟨e1, r1⟩ := triple_of_four h
+  obtain ⟨e2, r2⟩ := triple_of_four r1
+  obtain ⟨e3, r3⟩ := triple_of_four r2
+  obtain ⟨e4, -⟩ := triple_of_four r3
+  have f1 : A 0 1 ^ 2 + A 1 2 ^ 2 + A 0 2 ^ 2 = A 0 1 * A 1 2 * A 0 2 := by
+    rw [hs 0 2]
+    simpa only [hA] using form e1
+  have f2 : A 1 2 ^ 2 + A 2 3 ^ 2 + A 1 3 ^ 2 = A 1 2 * A 2 3 * A 1 3 := by
+    rw [hs 1 3]
+    simpa only [hA] using form e2
+  have f3 : A 2 3 ^ 2 + A 0 3 ^ 2 + A 0 2 ^ 2 = A 2 3 * A 0 3 * A 0 2 := by
+    rw [hs 0 3]
+    simpa only [hA] using form e3
+  have f4 : A 0 3 ^ 2 + A 0 1 ^ 2 + A 1 3 ^ 2 = A 0 3 * A 0 1 * A 1 3 := by
+    rw [hs 0 3]
+    simpa only [hA] using form e4
+  have goal' : A i j ^ 2 + A j k ^ 2 + A i k ^ 2 = A i j * A j k * A i k := by
+    have g10 := hs 1 0
+    have g20 := hs 2 0
+    have g30 := hs 3 0
+    have g21 := hs 2 1
+    have g31 := hs 3 1
+    have g32 := hs 3 2
+    clear hs e1 e2 e3 e4 r1 r2 r3 h hA form
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> first
+      | exact absurd rfl hij
+      | exact absurd rfl hjk
+      | exact absurd rfl hik
+      | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, g10, g20, g30, g21, g31, g32]
+         first
+          | linear_combination f1
+          | linear_combination f2
+          | linear_combination f3
+          | linear_combination f4)
+  simpa only [hA, sq_abs] using goal'
+
+/-- The case of `smallest_with_light_and_force` in which a piece is empty. Then the other three balance by themselves,
+and up to one common factor the numbers of arrows between them are their numbers of branes. -/
+private theorem smallest_one_empty {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    {i d : Fin 4} (hi : 3 ≤ n i) (hd : n d = 0) :
+    7 < ∑ j, n j ∧ 15 < ∑ j, n j ^ 2 ∧ 57 < matterFields p q n := by
+  have hid : i ≠ d := fun h0 => by
+    rw [h0, hd] at hi
+    omega
+  obtain ⟨e, he0, he3⟩ : ∃ e : Equiv.Perm (Fin 4), e 0 = i ∧ e 3 = d := by
+    revert hid
+    clear * -
+    revert i d
+    decide +kernel
+  have hP' : ∑ k, (n (e k) : ℤ) * p (e k) = 0 := (Equiv.sum_comp e fun j => (n j : ℤ) * p j).trans hP
+  have hQ' : ∑ k, (n (e k) : ℤ) * q (e k) = 0 := (Equiv.sum_comp e fun j => (n j : ℤ) * q j).trans hQ
+  have join : ∀ j k, j ≠ k → (3 : ℤ) ∣ |p (e j) * q (e k) - q (e j) * p (e k)| ∧
+      0 < |p (e j) * q (e k) - q (e j) * p (e k)| := fun j k hjk => by
+    obtain ⟨h3, h9⟩ := four_pieces_all_joined h hne (e.injective.ne hjk)
+    exact ⟨(dvd_abs _ _).2 h3, abs_pos.2 fun h0 => h9 (h0 ▸ dvd_zero _)⟩
+  have tri : |p (e 0) * q (e 1) - q (e 0) * p (e 1)| ^ 2 + |p (e 1) * q (e 2) - q (e 1) * p (e 2)| ^ 2 +
+      |p (e 0) * q (e 2) - q (e 0) * p (e 2)| ^ 2 = |p (e 0) * q (e 1) - q (e 0) * p (e 1)| *
+        |p (e 1) * q (e 2) - q (e 1) * p (e 2)| * |p (e 0) * q (e 2) - q (e 0) * p (e 2)| := by
+    rw [sq_abs, sq_abs, sq_abs]
+    exact triple_sizes h (e.injective.ne (by decide)) (e.injective.ne (by decide)) (e.injective.ne (by decide))
+  rw [Fin.sum_univ_four, he3, hd] at hP' hQ'
+  push_cast at hP' hQ'
+  -- the balance at two of the three pieces, without the directions of the arrows
+  have b1 : |p (e 0) * q (e 1) - q (e 0) * p (e 1)| * n (e 0) = |p (e 1) * q (e 2) - q (e 1) * p (e 2)| * n (e 2) := by
+    rw [← Nat.abs_cast (n (e 0)), ← Nat.abs_cast (n (e 2)), ← abs_mul, ← abs_mul]
+    congr 1
+    linear_combination q (e 1) * hP' - p (e 1) * hQ'
+  have b0 : |p (e 0) * q (e 1) - q (e 0) * p (e 1)| * n (e 1) = |p (e 0) * q (e 2) - q (e 0) * p (e 2)| * n (e 2) := by
+    rw [← Nat.abs_cast (n (e 1)), ← Nat.abs_cast (n (e 2)), ← abs_mul, ← abs_mul, ← abs_neg]
+    congr 1
+    linear_combination q (e 0) * hP' - p (e 0) * hQ'
+  have s1 : ∑ j, n j = n (e 0) + n (e 1) + n (e 2) := by
+    rw [← Equiv.sum_comp e, Fin.sum_univ_four, he3, hd, add_zero]
+  have s2 : ∑ j, n j ^ 2 = n (e 0) ^ 2 + n (e 1) ^ 2 + n (e 2) ^ 2 := by
+    rw [← Equiv.sum_comp e, Fin.sum_univ_four, he3, hd]
+    ring
+  have s3 : ∑ j, ∑ k, |p j * q k - q j * p k| * ((n j : ℤ) * n k) =
+      2 * (|p (e 0) * q (e 1) - q (e 0) * p (e 1)| * (n (e 0) * n (e 1)) +
+        |p (e 1) * q (e 2) - q (e 1) * p (e 2)| * (n (e 1) * n (e 2)) +
+        |p (e 0) * q (e 2) - q (e 0) * p (e 2)| * (n (e 0) * n (e 2))) := by
+    have hz : ∀ j, |p j * q j - q j * p j| = 0 := fun j => by rw [mul_comm, sub_self, abs_zero]
+    have ha : ∀ j k, |p j * q k - q j * p k| = |p k * q j - q k * p j| := fun j k => by
+      rw [← abs_neg]
+      congr 1
+      ring
+    rw [← Equiv.sum_comp e, Fin.sum_univ_four]
+    simp_rw [← Equiv.sum_comp e fun k => |p (e _) * q k - q (e _) * p k| * ((n (e _) : ℤ) * n k), Fin.sum_univ_four]
+    rw [hz, hz, hz, hz, he3, hd, ha (e 1) (e 0), ha (e 2) (e 0), ha (e 2) (e 1)]
+    push_cast
+    ring
+  rw [← two_matterFields] at s3
+  rw [s1, s2]
+  obtain ⟨⟨x', hx'⟩, x0⟩ := join 0 1 (by decide)
+  obtain ⟨⟨z', hz'⟩, -⟩ := join 0 2 (by decide)
+  obtain ⟨⟨y', hy'⟩, -⟩ := join 1 2 (by decide)
+  rw [← he0] at hi
+  generalize |p (e 0) * q (e 1) - q (e 0) * p (e 1)| = x at *
+  generalize |p (e 1) * q (e 2) - q (e 1) * p (e 2)| = y at *
+  generalize |p (e 0) * q (e 2) - q (e 0) * p (e 2)| = z at *
+  generalize n (e 0) = a at *
+  generalize n (e 1) = b at *
+  generalize n (e 2) = c at *
+  have key : (a : ℤ) ^ 2 + b ^ 2 + c ^ 2 = x * a * b :=
+    mul_left_cancel₀ (pow_ne_zero 2 x0.ne') (show x ^ 2 * ((a : ℤ) ^ 2 + b ^ 2 + c ^ 2) = x ^ 2 * (x * a * b) by
+      linear_combination (c : ℤ) ^ 2 * tri + (x * a + y * c - x * x * b) * b1 + (x * b + z * c - x * y * c) * b0)
+  have e2 : y * (b * c) = x * a * b := by linear_combination -(b : ℤ) * b1
+  have e3 : z * (a * c) = x * a * b := by linear_combination -(a : ℤ) * b0
+  have hc : c ≠ 0 := by
+    rintro rfl
+    have h0 : x * a = 0 := by rw [b1, Nat.cast_zero, mul_zero]
+    rcases mul_eq_zero.1 h0 with h0 | h0
+    · exact x0.ne' h0
+    · exact absurd (Int.natCast_eq_zero.1 h0) (by omega)
+  have big : 7 < a + b + c := by
+    by_contra h7
+    have hdiv : ∃ x' : ℤ, (a : ℤ) ^ 2 + b ^ 2 + c ^ 2 = 3 * x' * a * b := ⟨x', by rw [key, hx']⟩
+    have hdiv' : 3 * a * b ∣ a ^ 2 + b ^ 2 + c ^ 2 := by
+      obtain ⟨w, hw⟩ := hdiv
+      have h8 : ((3 * a * b : ℕ) : ℤ) ∣ ((a ^ 2 + b ^ 2 + c ^ 2 : ℕ) : ℤ) := ⟨w, by push_cast; linear_combination hw⟩
+      exact_mod_cast h8
+    have fin : ∀ a b c : Fin 8, 3 ≤ a.1 → c.1 ≠ 0 → a.1 + b.1 + c.1 ≤ 7 →
+        ¬3 * a.1 * b.1 ∣ a.1 ^ 2 + b.1 ^ 2 + c.1 ^ 2 := by decide +kernel
+    exact fin ⟨a, by omega⟩ ⟨b, by omega⟩ ⟨c, by omega⟩ hi hc (by simp only; omega) hdiv'
+  have sq22 : (22 : ℤ) ≤ (a : ℤ) ^ 2 + b ^ 2 + c ^ 2 := by
+    have h8 : (8 : ℤ) ≤ a + b + c := by exact_mod_cast big
+    by_contra h9
+    nlinarith [sq_nonneg ((a : ℤ) - b), sq_nonneg ((b : ℤ) - c), sq_nonneg ((a : ℤ) - c)]
+  refine ⟨big, ?_, ?_⟩
+  · have : (22 : ℤ) ≤ ((a ^ 2 + b ^ 2 + c ^ 2 : ℕ) : ℤ) := by exact_mod_cast sq22
+    omega
+  · rw [e2, e3, ← mul_assoc x, ← key] at s3
+    linarith
+
+/-- **Among four pieces with an arrow that close up exactly, balance and can leave light beside a strong force of three
+or more colours whose matter can be heavy, three copies of one family, or of its mirror image, make the smallest list,
+by branes, by carriers of force and by matter fields.** They have seven branes, `15` carriers of force (the sum of the
+squares of the ranks, heavy ones included) and `57` matter fields. Every other such list has more of each, and at least
+ten branes, `30` carriers and `114` matter fields if no piece is empty. Pieces may be empty here, like branes may part,
+and light may be replaced by the weaker demand that at least three stacks are left (`light_needs_three_stacks`). These
+two facts about our world, light and a strong force whose matter can be heavy, take the place of the demands of
+`smallest_on_every_piece` that no piece is empty and that two ranks are above one. Four pieces are the fewest that close
+up (`fewest_pieces_close`). That they close up exactly, that the charges of all branes add up to zero, that the strong
+force has at least three colours and that the list is the smallest are put in, and no brane has an image under an
+orientifold or can move along a hidden direction. Without the closing it stays open how many copies there are and how
+light charges the quarks (`light_and_force_without_closing`). The closing gives the three (`equal_copies_are_three`).
+The list, with the three put in, is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (arXiv hep-th/0605226, p. 17)
+and was known before these demands were put together, so this derives neither three colours nor three families. -/
+theorem smallest_with_light_and_force {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (B : Binding n) (hF : B.LeavesForce 3 p q) (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    (∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) ∨
+      (7 < ∑ j, n j ∧ 15 < ∑ j, n j ^ 2 ∧ 57 < matterFields p q n) ∧
+        ((∀ j, 1 ≤ n j) → 10 ≤ ∑ j, n j ∧ 30 ≤ ∑ j, n j ^ 2 ∧ 114 ≤ matterFields p q n) := by
+  have hall : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0 := fun j k hjk h0 =>
+    (four_pieces_all_joined h hne hjk).2 (h0 ▸ dvd_zero _)
+  by_cases hn : ∀ j, 1 ≤ n j
+  · have h2 : twiceFields (fun j k => p j * q k - q j * p k) n = 2 * matterFields p q n := (two_matterFields p q n).symm
+    have way : ∀ (e : Equiv.Perm (Fin 4)), n (e 0) = 3 → 1 ≤ n (e 1) → n (e 1) ≤ 2 → n (e 2) = 1 → n (e 3) = 1 →
+        n (e 1) = 2 ∧ p (e 0) * q (e 2) - q (e 0) * p (e 2) = -(p (e 0) * q (e 1) - q (e 0) * p (e 1)) :=
+      fun e e0 e1 e1' e2 e3 => by
+        have h4 : ∀ j, j = e 0 ∨ j = e 1 ∨ j = e 2 ∨ j = e 3 := fun j => by
+          obtain ⟨k, rfl⟩ := e.surjective j
+          fin_cases k <;> simp
+        have h5 : ∀ j k, j ≠ k → e j ≠ e k := fun j k hjk => e.injective.ne hjk
+        obtain ⟨⟨-, h6, h7, -⟩, -⟩ := only_binding h4 (h5 0 1 (by decide)) (h5 0 2 (by decide)) (h5 0 3 (by decide))
+          (h5 1 2 (by decide)) (h5 1 3 (by decide)) (h5 2 3 (by decide)) e0.ge e1 e2 e3 (by omega) hP hQ
+          (hall _ _ (h5 0 1 (by decide))) (hall _ _ (h5 0 2 (by decide))) (hall _ _ (h5 0 3 (by decide))) B
+          (Or.inl e0) hF hL
+        exact ⟨h6, h7⟩
+    rcases small_or_large h hne hP hQ hn with
+      ⟨⟨v, a, b, c, d, h3⟩, h4⟩ | ⟨⟨e, he⟩, h4⟩ | ⟨⟨e, he⟩, h4, h5⟩ | ⟨h3, h4, h5⟩
+    · exact Or.inl ⟨![3, -3] v, a, b, c, d, by clear h3; revert v; decide, h3⟩
+    · have e1 : n (e 1) = 1 := he 1
+      have := (way e (he 0) (by omega) (by omega) (he 2) (he 3)).1
+      omega
+    · have e1 : n (e 1) = 2 := he 1
+      exact absurd (Or.inl (way e (he 0) (by omega) (by omega) (he 2) (he 3)).2) (h5 e he)
+    · exact Or.inr ⟨⟨by omega, by omega, by omega⟩, fun _ => ⟨h3, h4, by omega⟩⟩
+  · refine Or.inr ⟨?_, fun h0 => absurd h0 hn⟩
+    push Not at hn
+    obtain ⟨d, hd⟩ := hn
+    obtain ⟨s, hs, -⟩ := hF
+    obtain ⟨i, hi⟩ : ∃ j, B.x s j ≠ 0 := Function.ne_iff.1 (B.occupied s).2
+    refine smallest_one_empty h hne hP hQ (i := i) (d := d) ?_ (by omega)
+    have h4 : B.m s * B.x s i ≤ n i := (B.total i) ▸ Finset.single_le_sum (f := fun b => B.m b * B.x b i)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)
+    have h5 := Nat.mul_le_mul hs (Nat.one_le_iff_ne_zero.2 hi)
+    omega
+
+/-- **If like branes part only to bind, four occupied pieces with an arrow that close up exactly, balance and can leave
+light beside a strong force of two or more colours whose matter can be heavy carry three copies of one family, or of its
+mirror image, or they have at least ten branes.** In the second case they also have at least `30` carriers of force and
+`114` matter fields. So here the three colours are not put in. Both conditions are needed: with like branes that part
+the ranks `3, 1, 1, 1` can do it too (`one_fact_alone`), and with an empty piece the ranks `0, 2, 2, 2`
+(`empty_piece_and_two_like_branes`). -/
+theorem two_like_branes_are_enough {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) (B : Binding n) (hB : B.KeepsTogether) (hF : B.LeavesForce 2 p q)
+    (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    (∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) ∨
+      10 ≤ ∑ j, n j ∧ 30 ≤ ∑ j, n j ^ 2 ∧ 114 ≤ matterFields p q n := by
+  have hall : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0 := fun j k hjk h0 =>
+    (four_pieces_all_joined h hne hjk).2 (h0 ▸ dvd_zero _)
+  have h2 : twiceFields (fun j k => p j * q k - q j * p k) n = 2 * matterFields p q n := (two_matterFields p q n).symm
+  have way : ∀ (e : Equiv.Perm (Fin 4)), n (e 0) = 3 → 1 ≤ n (e 1) → n (e 1) ≤ 2 → n (e 2) = 1 → n (e 3) = 1 →
+      n (e 1) = 2 ∧ OneRelation (fun j k => p j * q k - q j * p k) e := fun e e0 e1 e1' e2 e3 => by
+    have h4 : ∀ j, j = e 0 ∨ j = e 1 ∨ j = e 2 ∨ j = e 3 := fun j => by
+      obtain ⟨k, rfl⟩ := e.surjective j
+      fin_cases k <;> simp
+    have h5 : ∀ j k, j ≠ k → e j ≠ e k := fun j k hjk => e.injective.ne hjk
+    exact two_like_relation h4 (h5 0 1 (by decide)) (h5 0 2 (by decide)) (h5 0 3 (by decide)) (h5 1 2 (by decide))
+      (h5 1 3 (by decide)) (h5 2 3 (by decide)) e0 ⟨e1, e1'⟩ e2 e3 hP hQ hall B hB hF hL
+  rcases small_or_large h hne hP hQ hn with ⟨⟨v, a, b, c, d, h3⟩, h4⟩ | ⟨⟨e, he⟩, h4⟩ | ⟨⟨e, he⟩, h4, h5⟩ | ⟨h3, h4, h5⟩
+  · exact Or.inl ⟨![3, -3] v, a, b, c, d, by clear h3; revert v; decide, h3⟩
+  · have e1 : n (e 1) = 1 := he 1
+    have := (way e (he 0) (by omega) (by omega) (he 2) (he 3)).1
+    omega
+  · have e1 : n (e 1) = 2 := he 1
+    exact absurd (way e (he 0) (by omega) (by omega) (he 2) (he 3)).2 (h5 e he)
+  · exact Or.inr ⟨h3, h4, by omega⟩
+
+/-- **Let four occupied pieces with at most seven branes balance, with arrows between any two, and let like branes part
+only to bind. If light is left beside a strong force of three or more colours whose matter can be heavy, the ranks are
+`3, 2, 1, 1` and the three kinds of quark field come in equally many copies; how many is left open.** The pieces need
+not close up. There are `u` copies of the quark fields of a family, `h` pairs of Higgs-like doublets and `3 * u - 2 * h`
+copies of the lepton fields, where `u` is not zero and numbers below zero count mirror images. The branes bind in only
+one way. If light charges the up-type quarks with `U` and the down-type quarks with `D`, then
+`h * U = -(3 * u - h) * D`, so in units of `U - D`, the charge of the positron, they are `1 - h / (3 * u)` and
+`-h / (3 * u)`. These are `2/3` and `-1/3` exactly for `h = u`, that is, with as many copies of the lepton fields as of
+the quark fields. Nothing here fixes `u` and `h`, see `any_number_of_families_leaves_light` for `h = u`. If the pieces
+also close up exactly, `u` is three or minus three (`equal_copies_are_three`), and there are three copies of one family
+or of its mirror image (`smallest_with_light_and_force`). -/
+theorem light_and_force_without_closing {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ}
+    (hall : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) (h7 : ∑ j, n j ≤ 7) (B : Binding n) (hB : B.KeepsTogether) (hF : B.LeavesForce 3 p q)
+    (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    ∃ a b c d, (∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) ∧ (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1) ∧
+      ∃ u h : ℤ, u ≠ 0 ∧ p a * q b - q a * p b = u ∧ p c * q a - q c * p a = u ∧ p d * q a - q d * p a = u ∧
+        p b * q c - q b * p c = h ∧ p b * q d - q b * p d = 3 * u - h ∧ p d * q c - q d * p c = 3 * u - 2 * h ∧
+        ∃ s v t, (B.m s = 3 ∧ B.x s = Pi.single a 1) ∧ (B.m v = 1 ∧ B.x v = Pi.single b 1 + Pi.single c 1) ∧
+          (B.m t = 1 ∧ B.x t = Pi.single b 1 + Pi.single d 1) ∧
+          ∀ l, B.IsLight p q l → h * (l v - l s) = -(3 * u - h) * (l t - l s) := by
+  obtain ⟨i, hi⟩ : ∃ i, 3 ≤ n i := by
+    obtain ⟨s, hs, -⟩ := id hF
+    obtain ⟨i, hi⟩ : ∃ j, B.x s j ≠ 0 := Function.ne_iff.1 (B.occupied s).2
+    have h4 : B.m s * B.x s i ≤ n i := (B.total i) ▸ Finset.single_le_sum (f := fun b => B.m b * B.x b i)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)
+    have h5 := Nat.mul_le_mul hs (Nat.one_le_iff_ne_zero.2 hi)
+    exact ⟨i, by omega⟩
+  -- put the pieces in order of their numbers of branes
+  obtain ⟨e, e0, e1, e2, e3⟩ : ∃ e : Equiv.Perm (Fin 4), 3 ≤ n (e 0) ∧ n (e 0) + n (e 1) ≤ 5 ∧
+      n (e 2) = 1 ∧ n (e 3) = 1 := by
+    have split : ∀ c, c ≠ i → ∃ e : Equiv.Perm (Fin 4), e 0 = i ∧ e 1 = c := by
+      clear * -
+      revert i
+      decide +kernel
+    have hs : ∀ e : Equiv.Perm (Fin 4), n (e 0) + n (e 1) + n (e 2) + n (e 3) ≤ 7 := fun e => by
+      rw [← Equiv.sum_comp e, Fin.sum_univ_four] at h7
+      exact h7
+    by_cases h2 : ∃ c, c ≠ i ∧ 2 ≤ n c
+    · obtain ⟨c, hci, hc⟩ := h2
+      obtain ⟨e, he0, he1⟩ := split c hci
+      have h3 := hs e
+      have h4 := hn (e 2)
+      have h5 := hn (e 3)
+      rw [← he0] at hi
+      rw [← he1] at hc
+      exact ⟨e, by omega, by omega, by omega, by omega⟩
+    · push Not at h2
+      obtain ⟨c, hci⟩ : ∃ c, c ≠ i := exists_ne i
+      obtain ⟨e, he0, -⟩ := split c hci
+      have one : ∀ k, k ≠ 0 → n (e k) = 1 := fun k hk => by
+        have h3 := h2 (e k) fun h4 => hk (e.injective (h4.trans he0.symm))
+        have h4 := hn (e k)
+        omega
+      have h3 := hs e
+      have h4 := one 1 (by decide)
+      have h5 := one 2 (by decide)
+      have h6 := one 3 (by decide)
+      rw [← he0] at hi
+      exact ⟨e, by omega, by omega, h5, h6⟩
+  have h4 : ∀ j, j = e 0 ∨ j = e 1 ∨ j = e 2 ∨ j = e 3 := fun j => by
+    obtain ⟨k, rfl⟩ := e.surjective j
+    fin_cases k <;> simp
+  have h5 : ∀ j k, j ≠ k → e j ≠ e k := fun j k hjk => e.injective.ne hjk
+  obtain ⟨⟨n0, n1, hc, hd⟩, s, v, t, ⟨hsv, hst, hvt, three⟩, hs, hv, ht⟩ :=
+    only_binding h4 (h5 0 1 (by decide)) (h5 0 2 (by decide)) (h5 0 3 (by decide)) (h5 1 2 (by decide))
+    (h5 1 3 (by decide)) (h5 2 3 (by decide)) e0 (hn _) e2 e3 e1 hP hQ
+    (hall _ _ (h5 0 1 (by decide))) (hall _ _ (h5 0 2 (by decide))) (hall _ _ (h5 0 3 (by decide))) B (Or.inr hB) hF hL
+  have hP' : ∑ k, (n (e k) : ℤ) * p (e k) = 0 := (Equiv.sum_comp e fun j => (n j : ℤ) * p j).trans hP
+  have hQ' : ∑ k, (n (e k) : ℤ) * q (e k) = 0 := (Equiv.sum_comp e fun j => (n j : ℤ) * q j).trans hQ
+  rw [Fin.sum_univ_four, n0, n1, e2, e3] at hP' hQ'
+  push_cast at hP' hQ'
+  have hb : p (e 1) * q (e 3) - q (e 1) * p (e 3) = 3 * (p (e 0) * q (e 1) - q (e 0) * p (e 1)) -
+      (p (e 1) * q (e 2) - q (e 1) * p (e 2)) := by
+    linear_combination p (e 1) * hQ' - q (e 1) * hP'
+  refine ⟨e 0, e 1, e 2, e 3, h4, ⟨n0, n1, e2, e3⟩, _, _, hall _ _ (h5 0 1 (by decide)), rfl, by linear_combination -hc,
+    by linear_combination -hd, rfl, hb, ?_, s, v, t, hs, hv, ht, fun l hl => ?_⟩
+  · linear_combination p (e 3) * hQ' - q (e 3) * hP' + 3 * hd + 2 * hb
+  · linear_combination light_on_three_stacks hl hsv hst hvt three hs hv ht - l t * hb
+
+/-- **Any number of copies of one family on pieces of ranks `3, 2, 1, 1` can leave light beside a strong force of three
+colours whose matter can be heavy, and in only one way.** The two branes of the piece of rank two bind one each with the
+two single branes. Then between any two of the three stacks as many arrows run one way as back, so nothing forbids the
+masses, and up to a common factor the charges under light are `2` for the up-type quarks, `-1` for the down-type ones
+and `-3` for the electron. So the piece of rank two is what lets the one-handed matter be heavy. This holds for every
+number `u` of copies other than zero and says nothing about how many there are. Which fields give the masses is not
+asked. -/
+theorem families_leave_light {ι : Type*} [Fintype ι] [DecidableEq ι] {u : ℤ} (hu : u ≠ 0) {p q : ι → ℤ} {n : ι → ℕ}
+    {a b c d : ι} (h : CarriesFamilies u p q n a b c d) :
+    (∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 p q ∧ ∃ l, B.IsLight p q l) ∧
+      ∀ (B : Binding n) (l : Fin B.r → ℤ), B.LeavesForce 3 p q → B.IsLight p q l →
+        (∀ i j, B.charge p i * B.charge q j - B.charge q i * B.charge p j = 0) ∧
+        ∃ s v t, (∀ i, i = s ∨ i = v ∨ i = t) ∧ (B.m s = 3 ∧ B.x s = Pi.single a 1) ∧
+          (B.m v = 1 ∧ B.x v = Pi.single b 1 + Pi.single c 1) ∧ (B.m t = 1 ∧ B.x t = Pi.single b 1 + Pi.single d 1) ∧
+          l s ≠ l t ∧ l s - l v = -2 * (l s - l t) := by
+  obtain ⟨hall, ⟨na, nb, nc, nd⟩, h1, h2, h3, h4, h5, h6⟩ := h
+  have self : ∀ i, p i * q i - q i * p i = 0 := fun i => by ring
+  have hab : a ≠ b := by rintro rfl; exact hu (h1.symm.trans (self _))
+  have hac : a ≠ c := by rintro rfl; exact hu (h2.symm.trans (self _))
+  have had : a ≠ d := by rintro rfl; exact hu (h3.symm.trans (self _))
+  have hbc : b ≠ c := by rintro rfl; exact hu (h4.symm.trans (self _))
+  have hbd : b ≠ d := by rintro rfl; have := h5.symm.trans (self _); omega
+  have hcd : c ≠ d := by rintro rfl; exact hu (h6.symm.trans (self _))
+  have four : ∀ f : ι → ℤ, ∑ j, f j = f a + f b + f c + f d := sum_over_four hall hab hac had hbc hbd hcd
+  -- a charge that has no arrows with `a` and none with `b` is zero
+  have zero : ∀ P Q : ℤ, p a * Q - q a * P = 0 → p b * Q - q b * P = 0 → P = 0 ∧ Q = 0 := fun P Q ha hb =>
+    ⟨(mul_eq_zero.1 (show u * P = 0 by linear_combination p b * ha - p a * hb - P * h1)).resolve_left hu,
+      (mul_eq_zero.1 (show u * Q = 0 by linear_combination q b * ha - q a * hb - Q * h1)).resolve_left hu⟩
+  have bal := zero (3 * p a + 2 * p b + p c + p d) (3 * q a + 2 * q b + q c + q d)
+    (by linear_combination 2 * h1 - h2 - h3) (by linear_combination -3 * h1 + h4 + h5)
+  refine ⟨?_, fun B l hF hl => ?_⟩
+  · -- the binding of our world
+    obtain ⟨X, x0, x1, x2⟩ : ∃ X : Fin 3 → ι → ℕ, X 0 = Pi.single a 1 ∧ X 1 = Pi.single b 1 + Pi.single c 1 ∧
+        X 2 = Pi.single b 1 + Pi.single d 1 := ⟨![_, _, _], rfl, rfl, rfl⟩
+    have hocc : ∀ i : Fin 3, 1 ≤ (![3, 1, 1] : Fin 3 → ℕ) i ∧ X i ≠ 0 := fun i => by
+      refine ⟨by revert i; decide, fun h0 => ?_⟩
+      fin_cases i
+      · have := congrFun (x0.symm.trans h0) a
+        simp at this
+      · have := congrFun (x1.symm.trans h0) b
+        simp at this
+      · have := congrFun (x2.symm.trans h0) b
+        simp at this
+    have htot : ∀ j, ∑ i, (![3, 1, 1] : Fin 3 → ℕ) i * X i j = n j := fun j => by
+      rw [Fin.sum_univ_three, x0, x1, x2]
+      rcases hall j with h0 | h0 | h0 | h0 <;> rw [h0]
+      · simp [hab, hac, had, na]
+      · simp [hab.symm, hbc, hbd, nb]
+      · simp [hac.symm, hbc.symm, hcd, nc]
+      · simp [had.symm, hbd.symm, hcd.symm, nd]
+    have hunb : ∀ i i', ∑ j, X i j = 1 → X i' = X i → i' = i := fun i i' h7 h8 => by
+      have h9 : ∀ e f : ι, ∑ j, (Pi.single e 1 + Pi.single f 1 : ι → ℕ) j = 2 := fun e f => by
+        simp [Pi.single_apply, Finset.sum_add_distrib]
+      fin_cases i
+      · have h10 := congrFun (h8.trans x0) b
+        fin_cases i'
+        · rfl
+        · rw [show X (⟨1, by decide⟩ : Fin 3) = _ from x1] at h10
+          simp [hab.symm, hbc] at h10
+        · rw [show X (⟨2, by decide⟩ : Fin 3) = _ from x2] at h10
+          simp [hab.symm, hbd] at h10
+      · rw [show X (⟨1, by decide⟩ : Fin 3) = _ from x1, h9] at h7
+        omega
+      · rw [show X (⟨2, by decide⟩ : Fin 3) = _ from x2, h9] at h7
+        omega
+    have z := zero (-p b - 2 * p c + p d) (-q b - 2 * q c + q d) (by linear_combination -h1 + 2 * h2 - h3)
+      (by linear_combination -2 * h4 + h5)
+    refine ⟨⟨3, ![3, 1, 1], X, hocc, htot⟩, hunb, ⟨(0 : Fin 3), le_refl 3, fun i => ?_⟩, (![0, -2, 1] : Fin 3 → ℤ),
+      ?_, ?_, (0 : Fin 3), (1 : Fin 3), by decide⟩
+    · simp only [Binding.charge]
+      rw [x0, sum_single, sum_single]
+      fin_cases i
+      · rw [show X (⟨0, by decide⟩ : Fin 3) = _ from x0, sum_single, sum_single]
+        ring
+      · rw [show X (⟨1, by decide⟩ : Fin 3) = _ from x1, sum_two_singles, sum_two_singles]
+        linear_combination h1 - h2
+      · rw [show X (⟨2, by decide⟩ : Fin 3) = _ from x2, sum_two_singles, sum_two_singles]
+        linear_combination h1 - h3
+    · simp only [Binding.charge]
+      rw [Fin.sum_univ_three, x0, x1, x2, sum_single, sum_two_singles, sum_two_singles]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      push_cast
+      linear_combination z.1
+    · simp only [Binding.charge]
+      rw [Fin.sum_univ_three, x0, x1, x2, sum_single, sum_two_singles, sum_two_singles]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      push_cast
+      linear_combination z.2
+  · have hP : ∑ j, (n j : ℤ) * p j = 0 := by
+      rw [four, na, nb, nc, nd]
+      push_cast
+      linear_combination bal.1
+    have hQ : ∑ j, (n j : ℤ) * q j = 0 := by
+      rw [four, na, nb, nc, nd]
+      push_cast
+      linear_combination bal.2
+    obtain ⟨-, s, v, t, ⟨hsv, hst, hvt, three⟩, hs, hv, ht⟩ := only_binding hall hab hac had hbc hbd hcd
+      na.ge (by omega) nc nd (by omega) hP hQ (h1 ▸ hu) (fun h0 => hu (by linear_combination -h2 - h0))
+      (fun h0 => hu (by linear_combination -h3 - h0)) B (Or.inl na) hF (Or.inl ⟨l, hl⟩)
+    have cs : ∀ f : ι → ℤ, B.charge f s = f a := fun f => by rw [Binding.charge, hs.2, sum_single]
+    have cv : ∀ f : ι → ℤ, B.charge f v = f b + f c := fun f => by rw [Binding.charge, hv.2, sum_two_singles]
+    have ct : ∀ f : ι → ℤ, B.charge f t = f b + f d := fun f => by rw [Binding.charge, ht.2, sum_two_singles]
+    refine ⟨fun i j => ?_, s, v, t, three, hs, hv, ht, ?_⟩
+    · rcases three i with h0 | h0 | h0 <;> rcases three j with h7 | h7 | h7 <;> rw [h0, h7] <;>
+        simp only [cs, cv, ct] <;>
+        first
+        | linear_combination (0 : ℤ) * h1
+        | linear_combination h1 - h2
+        | linear_combination h1 - h3
+        | linear_combination -h1 + h2
+        | linear_combination -h1 + h3
+        | linear_combination h5 - h4 - h6
+        | linear_combination -h5 + h4 + h6
+    · have key : l v + 2 * l t - 3 * l s = 0 :=
+        (mul_eq_zero.1 (show u * (l v + 2 * l t - 3 * l s) = 0 by
+          linear_combination light_on_three_stacks hl hsv hst hvt three hs hv ht + 3 * l s * h1 - l v * h4 -
+            l t * h5)).resolve_left hu
+      obtain ⟨-, -, i₁, i₂, hne⟩ := hl
+      refine ⟨fun h7 => ?_, by linear_combination -key⟩
+      have h8 : l v = l s := by linear_combination key + 2 * h7
+      have h9 : ∀ i, l i = l s := fun i => by
+        rcases three i with h0 | h0 | h0 <;> rw [h0]
+        · exact h8
+        · exact h7.symm
+      exact hne ((h9 i₁).trans (h9 i₂).symm)
+
+/-- **If four pieces with an arrow close up exactly, and between one of them and two others equally many arrows run, in
+whatever direction, then that number is three.** So if two kinds of matter at one piece come in equally many copies, as
+the quark doublets and the `u^c` do at the piece of rank three, there are three copies. The numbers of arrows between
+three of the pieces solve `x² + y² + z² = x y z`. With `z = x` this gives `y = s x` and `s (x - s) = 2`, so `s` is one
+or two and `x` is three. `fewest_pieces_close` has the same three as the largest common divisor of all numbers of
+arrows; here only two of them have to agree. -/
+theorem equal_copies_are_three {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) {i j k : Fin 4} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (he : |p i * q j - q i * p j| = |p i * q k - q i * p k|) : |p i * q j - q i * p j| = 3 := by
+  have h1 := triple_sizes h hij hjk hik
+  have h2 : 0 < |p i * q j - q i * p j| := abs_pos.2 fun h0 =>
+    (four_pieces_all_joined h hne hij).2 (h0 ▸ dvd_zero _)
+  rw [← sq_abs (p i * q j - q i * p j), ← sq_abs (p j * q k - q j * p k), ← sq_abs (p i * q k - q i * p k), ← he] at h1
+  have h3 := abs_nonneg (p j * q k - q j * p k)
+  generalize |p i * q j - q i * p j| = x at *
+  generalize |p j * q k - q j * p k| = y at *
+  obtain ⟨s, rfl⟩ : x ∣ y := (Int.pow_dvd_pow_iff two_ne_zero).1 ⟨y - 2, by linear_combination h1⟩
+  have h4 : s * (x - s) = 2 := mul_left_cancel₀ (pow_ne_zero 2 h2.ne') (by linear_combination -h1)
+  have h5 : 0 ≤ s := nonneg_of_mul_nonneg_right h3 h2
+  have h6 : s ≤ 2 := Int.le_of_dvd two_pos ⟨_, h4.symm⟩
+  interval_cases s <;> omega
+
+/-- **Five pieces with charges other than zero never close up exactly.** They could turn every direction only once full
+circle (`turns_need_pieces`), so their strengths would add up to twelve (`strengths_count_turns`). Each strength is a
+square above zero, and five such squares never add up to twelve. -/
+theorem five_pieces_never_close {p q : Fin 5 → ℤ} (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) :
+    roundTrip p q [0, 1, 2, 3, 4] ≠ 1 := by
+  intro h
+  have h1 := strengths_count_turns h (x := 1) (y := 0) (Or.inl one_ne_zero)
+  have h2 := turns_need_pieces h (by simp) (fun j _ => hv j) 1 0
+  have g : ∀ j, 0 < Int.gcd (p j) (q j) := fun j => Int.gcd_pos_iff.2 (hv j)
+  have g0 := g 0
+  have g1 := g 1
+  have g2 := g 2
+  have g3 := g 3
+  have g4 := g 4
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, List.length_cons, List.length_nil] at h1 h2
+  generalize fullTurns p q 1 0 [0, 1, 2, 3, 4] = t at h1 h2
+  generalize Int.gcd (p 0) (q 0) = a at *
+  generalize Int.gcd (p 1) (q 1) = b at *
+  generalize Int.gcd (p 2) (q 2) = c at *
+  generalize Int.gcd (p 3) (q 3) = d at *
+  generalize Int.gcd (p 4) (q 4) = e at *
+  have small : ∀ {z w : ℕ}, 0 < z → z ^ 2 + w ≤ 12 → 4 ≤ w → z ^ 2 = 1 ∨ z ^ 2 = 4 := fun {z w} hz hzw hw => by
+    have h3 : z < 3 := by
+      by_contra h4
+      have h5 := Nat.pow_le_pow_left (not_lt.1 h4) 2
+      omega
+    interval_cases z <;> simp
+  have pos : ∀ {z : ℕ}, 0 < z → 1 ≤ z ^ 2 := fun hz => Nat.one_le_pow _ _ hz
+  have a1 := pos g0
+  have b1 := pos g1
+  have c1 := pos g2
+  have d1 := pos g3
+  have e1 := pos g4
+  have ha := small (w := b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2) g0 (by omega) (by omega)
+  have hb := small (w := a ^ 2 + c ^ 2 + d ^ 2 + e ^ 2) g1 (by omega) (by omega)
+  have hc := small (w := a ^ 2 + b ^ 2 + d ^ 2 + e ^ 2) g2 (by omega) (by omega)
+  have hd := small (w := a ^ 2 + b ^ 2 + c ^ 2 + e ^ 2) g3 (by omega) (by omega)
+  have he := small (w := a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) g4 (by omega) (by omega)
+  omega
+
+/-- **However many occupied pieces with charges other than zero close up exactly, with an arrow and with charges that
+add up to zero over all branes: to leave light beside a strong force of three or more colours whose matter can be heavy
+they need seven branes, and with seven they carry three copies of one family or of its mirror image.** Fewer than four
+pieces do not close up (`fewest_pieces_close`), five never do (`five_pieces_never_close`), and six or more hold at least
+eight branes if one of them holds three. This is about branes only: six pieces can have fewer carriers of force and
+fewer matter fields, see `six_pieces_with_light_and_force`. -/
+theorem fewest_branes_with_light_and_force {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ}
+    (h : roundTrip p q (List.finRange k) = 1) (hne : ∃ i j, p i * q j - q i * p j ≠ 0)
+    (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
+    (hn : ∀ j, 1 ≤ n j) (B : Binding n) (hF : B.LeavesForce 3 p q) (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
+    (∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) ∨ 7 < ∑ j, n j := by
+  rcases Nat.lt_or_ge k 6 with hk | hk
+  · obtain rfl | hk4 : k = 4 ∨ k ≠ 4 := eq_or_ne k 4
+    · exact (smallest_with_light_and_force h hne hP hQ B hF hL).imp_right fun h0 => h0.1.1
+    · exfalso
+      obtain ⟨i, -⟩ := hne
+      have h1 := strengths_count_turns h (x := 1) (y := 0) (Or.inl one_ne_zero)
+      have h2 := turns_need_pieces h (List.ne_nil_of_mem (List.mem_finRange i)) (fun j _ => hv j) 1 0
+      have h3 : 0 < ((List.finRange k).map fun j => Int.gcd (p j) (q j) ^ 2).sum :=
+        List.sum_pos_iff_exists_pos_nat.2 ⟨_, List.mem_map_of_mem (List.mem_finRange i),
+          pow_pos (Int.gcd_pos_iff.2 (hv i)) 2⟩
+      rw [List.length_finRange] at h2
+      obtain rfl : k = 5 := by omega
+      exact five_pieces_never_close hv h
+  · right
+    obtain ⟨s, hs, -⟩ := hF
+    obtain ⟨j, hj⟩ : ∃ j, B.x s j ≠ 0 := Function.ne_iff.1 (B.occupied s).2
+    have h3 : 3 ≤ n j := by
+      have h4 : B.m s * B.x s j ≤ n j := (B.total j) ▸ Finset.single_le_sum (f := fun b => B.m b * B.x b j)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)
+      have h5 := Nat.mul_le_mul hs (Nat.one_le_iff_ne_zero.2 hj)
+      omega
+    have h6 : ∑ i ∈ Finset.univ.erase j, 1 ≤ ∑ i ∈ Finset.univ.erase j, n i := Finset.sum_le_sum fun i _ => hn i
+    rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ, Fintype.card_fin, smul_eq_mul,
+      mul_one] at h6
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j)]
+    omega
+
+/-- **Pieces that need not close up can leave light beside a strong force with any number of copies of one family.** For
+every `u` other than zero, pieces with the charges `(1, 0)`, `(0, u)`, `(-1, -u)`, `(-2, -u)` and the ranks `3, 2, 1, 1`
+carry `u` copies of one family, so they can leave light beside a strong force. For `u > 0` they can be put in an order
+in which they close up only if `u` is three, see `family_closes_in_any_order`. -/
+theorem any_number_of_families_leaves_light (u : ℤ) (hu : u ≠ 0) :
+    CarriesFamilies u ![1, 0, -1, -2] ![0, u, -u, -u] ![3, 2, 1, 1] 0 1 2 3 ∧
+      ∃ B : Binding (![3, 2, 1, 1] : Fin 4 → ℕ), B.LeavesForce 3 ![1, 0, -1, -2] ![0, u, -u, -u] ∧
+        ∃ l, B.IsLight ![1, 0, -1, -2] ![0, u, -u, -u] l := by
+  have h : CarriesFamilies u ![1, 0, -1, -2] ![0, u, -u, -u] ![3, 2, 1, 1] 0 1 2 3 := by
+    refine ⟨by decide, by decide, ?_⟩
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
+  obtain ⟨B, -, h1, h2⟩ := (families_leave_light hu h).1
+  exact ⟨h, B, h1, h2⟩
+
+/-- **Three copies of one family can close up exactly, balance and leave light beside a strong force.** These are the
+pieces of `family_closes_with_three`, with seven branes, `15` carriers of force and `57` matter fields. So the demands
+of `smallest_with_light_and_force` can be met. -/
+theorem three_families_close_with_light :
+    let p : Fin 4 → ℤ := ![-2, 1, 0, -1]
+    let q : Fin 4 → ℤ := ![-3, 0, 3, -3]
+    let n : Fin 4 → ℕ := ![1, 3, 2, 1]
+    (roundTrip p q [0, 1, 2, 3] = 1 ∧ ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧
+      CarriesFamilies 3 p q n 1 2 3 0 ∧ matterFields p q n = 57 ∧
+      ∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 p q ∧ ∃ l, B.IsLight p q l :=
+  have h : CarriesFamilies 3 ![-2, 1, 0, -1] ![-3, 0, 3, -3] ![1, 3, 2, 1] 1 2 3 0 :=
+    ⟨by decide, by decide, by decide +kernel⟩
+  ⟨by decide +kernel, h, by decide +kernel, (families_leave_light three_ne_zero h).1⟩
+
+/-- **Four pieces of ranks `3, 1, 1, 1` can close up exactly, balance and leave a strong force of three colours whose
+matter can be heavy, or leave light, with fewer branes than three families need.** They cannot leave both, by
+`smallest_with_light_and_force`. The strong force is left when the three single branes bind into one, and light when
+nothing binds. If like branes may part, light can also be left beside two of the three like branes, so in
+`two_like_branes_are_enough` like branes have to stay together. The list has six branes, `12` carriers of force and `60`
+matter fields. -/
+theorem one_fact_alone :
+    let p : Fin 4 → ℤ := ![-2, 5, 1, 0]
+    let q : Fin 4 → ℤ := ![-3, 6, 0, 3]
+    let n : Fin 4 → ℕ := ![3, 1, 1, 1]
+    (roundTrip p q [0, 1, 2, 3] = 1 ∧ ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0 ∧ matterFields p q n = 60) ∧
+      (∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 p q) ∧
+      (∃ B : Binding n, B.KeepsTogether ∧ ∃ l, B.IsLight p q l) ∧
+      ∃ B : Binding n, B.LeavesForce 2 p q ∧ ∃ l, B.IsLight p q l := by
+  refine ⟨by decide +kernel, ⟨⟨2, ![3, 1], ![![1, 0, 0, 0], ![0, 1, 1, 1]], by decide +kernel, by decide +kernel⟩,
+      by unfold Binding.KeepsTogether; decide +kernel, 0, by decide +kernel⟩,
+    ⟨⟨4, ![3, 1, 1, 1], ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]], by decide +kernel,
+      by decide +kernel⟩, by unfold Binding.KeepsTogether; decide +kernel, ![1, 0, 6, 3],
+      by unfold Binding.IsLight; decide +kernel⟩,
+    ⟨3, ![2, 1, 1], ![![1, 0, 0, 0], ![1, 0, 0, 0], ![0, 1, 1, 1]], by decide +kernel, by decide +kernel⟩,
+      ⟨0, by decide +kernel⟩, ![1, -2, 0], by unfold Binding.IsLight; decide +kernel⟩
+
+/-- **Four pieces of ranks `0, 2, 2, 2` can close up exactly, balance and leave light beside a strong force of two
+colours whose matter can be heavy.** They have six branes, `12` carriers of force and `36` matter fields. So
+`two_like_branes_are_enough` and `fewest_matter_fields` need that no piece is empty. -/
+theorem empty_piece_and_two_like_branes :
+    let p : Fin 4 → ℤ := ![-2, 1, 0, -1]
+    let q : Fin 4 → ℤ := ![-3, 0, 3, -3]
+    let n : Fin 4 → ℕ := ![0, 2, 2, 2]
+    (roundTrip p q [0, 1, 2, 3] = 1 ∧ ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0 ∧ matterFields p q n = 36) ∧
+      ∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 2 p q ∧ ∃ l, B.IsLight p q l := by
+  exact ⟨by decide +kernel, ⟨3, ![2, 1, 1], ![![0, 1, 0, 0], ![0, 0, 1, 1], ![0, 0, 1, 1]], by decide +kernel,
+    by decide +kernel⟩, by unfold Binding.KeepsTogether; decide +kernel, ⟨0, by decide +kernel⟩, ![0, 1, -1],
+    by unfold Binding.IsLight; decide +kernel⟩
+
+/-- **Six pieces that close up exactly and balance can leave light beside a strong force with fewer matter fields than
+three families have.** With the ranks `3, 1, 1, 1, 1, 1` there are eight branes, `14` carriers of force and `34` matter
+fields beside a force of three colours, and with the ranks `2, 1, 1, 1, 1, 1` seven branes, nine carriers and `27`
+matter fields beside one of two colours. So by carriers of force and by matter fields three families are the smallest
+list only among lists of four pieces, the fewest that close up. -/
+theorem six_pieces_with_light_and_force :
+    (∃ p q : Fin 6 → ℤ, (roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧ ∀ j, p j ≠ 0 ∨ q j ≠ 0) ∧
+      ∑ j, ((![3, 1, 1, 1, 1, 1] : Fin 6 → ℕ) j : ℤ) * p j = 0 ∧
+      ∑ j, ((![3, 1, 1, 1, 1, 1] : Fin 6 → ℕ) j : ℤ) * q j = 0 ∧ matterFields p q ![3, 1, 1, 1, 1, 1] = 34 ∧
+      ∃ B : Binding (![3, 1, 1, 1, 1, 1] : Fin 6 → ℕ), B.LeavesForce 3 p q ∧ ∃ l, B.IsLight p q l) ∧
+    ∃ p q : Fin 6 → ℤ, (roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧ ∀ j, p j ≠ 0 ∨ q j ≠ 0) ∧
+      ∑ j, ((![2, 1, 1, 1, 1, 1] : Fin 6 → ℕ) j : ℤ) * p j = 0 ∧
+      ∑ j, ((![2, 1, 1, 1, 1, 1] : Fin 6 → ℕ) j : ℤ) * q j = 0 ∧ matterFields p q ![2, 1, 1, 1, 1, 1] = 27 ∧
+      ∃ B : Binding (![2, 1, 1, 1, 1, 1] : Fin 6 → ℕ), B.KeepsTogether ∧ B.LeavesForce 2 p q ∧
+        ∃ l, B.IsLight p q l := by
+  refine ⟨⟨![1, 2, -2, -2, 4, -5], ![0, -1, 0, 0, -1, 2], by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, ⟨4, ![3, 1, 1, 1], ![![1, 0, 0, 0, 0, 0], ![0, 1, 0, 0, 1, 1], ![0, 0, 1, 0, 0, 0],
+      ![0, 0, 0, 1, 0, 0]], by decide +kernel, by decide +kernel⟩, ⟨0, by decide +kernel⟩,
+      ![0, 0, 1, -1], by unfold Binding.IsLight; decide +kernel⟩,
+    ⟨![1, 0, -1, 0, -1, 0], ![0, 1, 2, -2, 1, -2], by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, ⟨3, ![2, 1, 1], ![![1, 0, 0, 0, 0, 0], ![0, 1, 0, 1, 1, 0], ![0, 0, 1, 0, 0, 1]],
+      by decide +kernel, by decide +kernel⟩, by unfold Binding.KeepsTogether; decide +kernel, ⟨0, by decide +kernel⟩,
+      ![0, 1, -1], by unfold Binding.IsLight; decide +kernel⟩⟩
+
+/-- **If one more shear may be left over, four pieces of ranks `3, 1, 1, 1` can leave light beside a strong force of
+three colours whose matter can be heavy.** They have six branes, `12` carriers of force and `20` matter fields, and one
+further shear of strength two closes them up. So `smallest_with_light_and_force` needs that the pieces close up by
+themselves. -/
+theorem open_list_with_light_and_force :
+    let p : Fin 4 → ℤ := ![1, -1, 0, -2]
+    let q : Fin 4 → ℤ := ![0, 0, 2, -2]
+    let n : Fin 4 → ℕ := ![3, 1, 1, 1]
+    (roundTrip p q [0, 1, 2, 3] * planeShear 2 3 2 = 1 ∧ ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0 ∧
+        matterFields p q n = 20) ∧
+      ∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 p q ∧ ∃ l, B.IsLight p q l := by
+  exact ⟨by decide +kernel, ⟨3, ![3, 1, 1], ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 1]], by decide +kernel,
+    by decide +kernel⟩, by unfold Binding.KeepsTogether; decide +kernel, ⟨0, by decide +kernel⟩, ![0, 2, -1],
+    by unfold Binding.IsLight; decide +kernel⟩
 
 /-! ### A published upper limit on the number of families, from geometry -/
 

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3208 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3225 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1920 |
+| `lib/core` | 320 | 1937 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2010,6 +2010,23 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.three_ranks_threefold`: If three pieces close up with at most one single shear left over, an arrow runs between two of them and the arrows balance in number at two of them, then the number of branes is a multiple of three on all three pieces or on none ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.smallest_on_every_piece`: If four pieces close up exactly, an arrow runs between two of them, the arrows balance in number at two of them, no piece is empty and at least two have a rank above one, then the ranks add up to seven or more, and to seven only for the ranks `3, 2, 1, 1` in some order ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.other_ranks_on_every_piece`: Four pieces of ranks `3, 1, 1, 1` can close up exactly and balance in number at every piece, and so can four pieces of ranks `3, 2, 1, 1` with six arrows, not three, between the pieces of rank three and two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.ranks_fix_arrows`: If four pieces close up exactly, an arrow runs between two of them, the charges of all branes add up to zero and no rank is zero, then the ranks and one sign fix all arrows ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lists_below_ten_branes`: Four occupied pieces that close up exactly, with an arrow between two of them and with charges that add up to zero over all branes, have the ranks `3, 1, 1, 1` or `3, 2, 1, 1`, or at least ten branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fewest_matter_fields`: Among four occupied pieces that close up exactly, with an arrow between two of them and with charges that add up to zero over all branes, three copies of one family, or of its mirror image, have the fewest matter fields, `57`, and every other list has at least `60` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_needs_three_stacks`: If branes bind into stacks, the charges of all branes add up to zero, one of the stacks has a charge, and light is left, then there are at least three stacks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_with_light_and_force`: Among four pieces with an arrow that close up exactly, balance and can leave light beside a strong force of three or more colours whose matter can be heavy, three copies of one family, or of its mirror image, make the smallest list, by branes, by carriers of force and by matter fields ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_like_branes_are_enough`: If like branes part only to bind, four occupied pieces with an arrow that close up exactly, balance and can leave light beside a strong force of two or more colours whose matter can be heavy carry three copies of one family, or of its mirror image, or they have at least ten branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.light_and_force_without_closing`: Let four occupied pieces with at most seven branes balance, with arrows between any two, and let like branes part only to bind. If light is left beside a strong force of three or more colours whose matter can be heavy, the ranks are `3, 2, 1, 1` and the three kinds of quark field come in equally many copies; how many is left open ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_leave_light`: Any number of copies of one family on pieces of ranks `3, 2, 1, 1` can leave light beside a strong force of three colours whose matter can be heavy, and in only one way ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.equal_copies_are_three`: If four pieces with an arrow close up exactly, and between one of them and two others equally many arrows run, in whatever direction, then that number is three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.five_pieces_never_close`: Five pieces with charges other than zero never close up exactly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fewest_branes_with_light_and_force`: However many occupied pieces with charges other than zero close up exactly, with an arrow and with charges that add up to zero over all branes: to leave light beside a strong force of three or more colours whose matter can be heavy they need seven branes, and with seven they carry three copies of one family or of its mirror image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.any_number_of_families_leaves_light`: Pieces that need not close up can leave light beside a strong force with any number of copies of one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_close_with_light`: Three copies of one family can close up exactly, balance and leave light beside a strong force ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_fact_alone`: Four pieces of ranks `3, 1, 1, 1` can close up exactly, balance and leave a strong force of three colours whose matter can be heavy, or leave light, with fewer branes than three families need ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.empty_piece_and_two_like_branes`: Four pieces of ranks `0, 2, 2, 2` can close up exactly, balance and leave light beside a strong force of two colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.six_pieces_with_light_and_force`: Six pieces that close up exactly and balance can leave light beside a strong force with fewer matter fields than three families have ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.open_list_with_light_and_force`: If one more shear may be left over, four pieces of ranks `3, 1, 1, 1` can leave light beside a strong force of three colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.like_arrows_le`: At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane as there are complex directions ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.orbifold_families`: At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur only for the group of order three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))

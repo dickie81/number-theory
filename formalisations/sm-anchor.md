@@ -581,6 +581,55 @@ The module proves:
   between two of them, one more piece closes them up exactly (`SMAnchor.one_more_piece_closes`), and if the arrows
   balance in number at two of the three, then all three ranks are multiples of three or none is
   (`SMAnchor.three_ranks_threefold`).
+- **Small lists of four pieces that close up exactly** (`SMAnchor.ranks_fix_arrows`, `SMAnchor.lists_below_ten_branes`,
+  `SMAnchor.fewest_matter_fields`, `SMAnchor.equal_copies_are_three`, `SMAnchor.five_pieces_never_close`): let going
+  once round four pieces with the charges `vⱼ` leave nothing, let an arrow run between two of them, and let
+  `∑ⱼ nⱼ vⱼ = 0` for their ranks `nⱼ`, read as numbers of like *branes*. Let `m(j, k)` be the number of arrows from `j`
+  to `k`, and `S = ∑ⱼ nⱼ²` the number of carriers of force. If no rank is zero, there is a sign `s = ±1` with
+  `m(0, 1) (n₀ n₁ + s n₂ n₃) = S`, `m(1, 2) (n₁ n₂ − s n₀ n₃) = S`, `m(2, 3) = s m(0, 1)` and `m(0, 3) = s m(1, 2)`, and
+  the balance gives the other two numbers of arrows (`SMAnchor.ranks_fix_arrows`). Let every rank be at least one, and
+  let the number `M` of matter fields be the sum of `|m(j, k)| nⱼ nₖ` over all pairs of pieces. Then the list is that of
+  three copies of one family, or of its mirror image, with `M = 57`; or the ranks are `3, 1, 1, 1` in some order, with
+  `M = 60`; or they are `3, 2, 1, 1` in some order, with `M = 165`; or there are at least ten branes, `S ≥ 30` and
+  `M ≥ 114` (`SMAnchor.lists_below_ten_branes`). So `M ≥ 57`, and `M < 60` only for the first list
+  (`SMAnchor.fewest_matter_fields`). If `|m(i, j)| = |m(i, k)|` for three different pieces, whatever the ranks are, both
+  are three (`SMAnchor.equal_copies_are_three`). Five pieces with charges other than zero never close up exactly
+  (`SMAnchor.five_pieces_never_close`).
+- **Light beside a strong force on pieces that close up exactly** (`SMAnchor.light_needs_three_stacks`,
+  `SMAnchor.smallest_with_light_and_force`, `SMAnchor.two_like_branes_are_enough`,
+  `SMAnchor.fewest_branes_with_light_and_force`): where a Higgs field takes a value, branes of different pieces bind
+  into new ones. A way to bind is a list of stacks. The stack `b` holds `μ_b ≥ 1` like branes, each made of `x_b(j)`
+  branes of the piece `j`, not all of them zero, with `∑_b μ_b x_b(j) = nⱼ`, and each has the charge
+  `w_b = ∑ⱼ x_b(j) vⱼ` (`SMAnchor.Binding`). A strong force of `N` or more colours is left if `μ_b ≥ N` for a stack `b`
+  from which no arrows are left to any stack, that is, if the pairing of `w_b` with the charge of every stack is zero.
+  Light is left if there are whole numbers `l_b`, not all equal, with `∑_b l_b μ_b w_b = 0`. If `∑ⱼ nⱼ vⱼ = 0`, light is
+  left and one of the charges `w_b` is not zero, there are at least three stacks (`SMAnchor.light_needs_three_stacks`).
+  Let four pieces close up exactly, with an arrow and with `∑ⱼ nⱼ vⱼ = 0`, and let a way to bind leave a strong force of
+  three or more colours and either light or at least three stacks. Then the list is that of three copies of one family,
+  or of its mirror image, or it has more than seven branes, `S > 15` and `M > 57`, and if no rank is zero it has at
+  least ten branes, `S ≥ 30` and `M ≥ 114` (`SMAnchor.smallest_with_light_and_force`). The last bounds hold for two or
+  more colours too if no two stacks consist of single branes of the same piece (`SMAnchor.two_like_branes_are_enough`).
+  With three or more colours, for any number of occupied pieces with charges other than zero, the list is the same or
+  has more than seven branes (`SMAnchor.fewest_branes_with_light_and_force`).
+- **The same without the closing, and the limits** (`SMAnchor.light_and_force_without_closing`,
+  `SMAnchor.families_leave_light`, `SMAnchor.any_number_of_families_leaves_light`,
+  `SMAnchor.three_families_close_with_light`, `SMAnchor.one_fact_alone`, `SMAnchor.empty_piece_and_two_like_branes`,
+  `SMAnchor.six_pieces_with_light_and_force`, `SMAnchor.open_list_with_light_and_force`): let arrows run between any two
+  of four occupied pieces with at most seven branes and `∑ⱼ nⱼ vⱼ = 0`. Let a way to bind in which no two stacks consist
+  of single branes of the same piece leave a strong force of three or more colours and light. Then the pieces can be
+  called `a`, `b`, `c`, `d` with the ranks `3, 2, 1, 1`, and for some `u ≠ 0` and `h` the numbers of arrows are
+  `m(a, b) = m(c, a) = m(d, a) = u`, `m(b, c) = h`, `m(b, d) = 3u − h` and `m(d, c) = 3u − 2h`. The stacks are three
+  branes `a`, one brane `b + c` and one `b + d`, and the charges `U` and `D` of the arrows from the first stack to the
+  second and to the third satisfy `h U = −(3u − h) D` (`SMAnchor.light_and_force_without_closing`). For `h = u` these
+  are `u` copies of one family. They occur for every `u ≠ 0` (`SMAnchor.any_number_of_families_leaves_light`), they can
+  bind in this way, and it is the only way that leaves both; then as many arrows run one way as back between any two
+  stacks (`SMAnchor.families_leave_light`). For `u = 3` they can close up (`SMAnchor.three_families_close_with_light`).
+  Four examples show what the conditions do. The ranks `3, 1, 1, 1` can leave the strong force or light, not both, and
+  light beside two like branes if like branes may part (`SMAnchor.one_fact_alone`). The ranks `0, 2, 2, 2` can leave
+  light beside two colours, with `M = 36` (`SMAnchor.empty_piece_and_two_like_branes`). Six pieces can leave light
+  beside three colours with `M = 34`, and beside two with `M = 27` (`SMAnchor.six_pieces_with_light_and_force`). And the
+  ranks `3, 1, 1, 1` can leave light beside three colours with `M = 20` if one further shear is needed to close up
+  (`SMAnchor.open_list_with_light_and_force`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2113,9 +2162,10 @@ an arithmetic home and show where that home stops.
   equation. If the strengths add up to twelve, there is room for at most three alike copies of the up-type quarks, under
   the conditions named two items before (`SMAnchor.twelve_at_most_three`), and for at most three alike copies of
   everything, whatever the matter is (`SMAnchor.alike_copies_limit`). Four alike copies of everything need two full
-  turns, and five need five (`SMAnchor.alike_copies_least_strength`). So the number of full turns is a choice as well,
-  and so are closing up and alike copies. Nothing says that nature makes them, and they were made after the three had
-  been seen.
+  turns, and five need five (`SMAnchor.alike_copies_least_strength`). The twenty-four seven-branes of F-theory on a
+  closed sphere (Vafa 1996, pp. 3 and 4) make two full turns. So the number of full turns is a choice as well, and so
+  are closing up and alike copies. Nothing says that nature makes them, and they were made after the three had been
+  seen.
 - **Let pieces sit on all the breaks of the smallest kind of equation, with matter between them that comes in three or
   more alike copies and balances in number. Then there are four breaks, and the number of branes is a multiple of three
   on exactly one of them, or on all four** (`SMAnchor.four_ranks_threefold`). By the items before, the copies are then
@@ -2129,6 +2179,64 @@ an arithmetic home and show where that home stops.
   empty and that two stacks have more than one brane are choices, made after the answer was known. Without the last one
   `3, 1, 1, 1` is smaller, and even with it `3, 2, 1, 1` occurs with other matter as well
   (`SMAnchor.other_ranks_on_every_piece`).
+- **Among four pieces with an arrow that close up exactly and balance in number, the smallest list that can leave light
+  beside a strong force of three or more colours, all of whose matter can be heavy, carries three copies of one family
+  or of its mirror image.** These two facts about our world, light and such a force, take the place of the last two
+  demands of the item before, that no break is empty and that two stacks have more than one brane. Where the scalar
+  partner of an arrow takes a value everywhere, as the Higgs field does, a brane of one piece and a brane of another
+  bind and act as one brane whose charge is the sum of the two (Verlinde and Wijnholt 2007, pp. 24 and 25, for branes at
+  one point; Cremades, Ibáñez and Marchesano 2002, pp. 3, 48 and 49, for the Higgs field). Ask that the branes can bind
+  in such a way that two things are left. One is a stack of at least three like branes from which as many arrows run to
+  every other stack as back. The other is light: a charge that is not the same for all stacks and has no anomaly with
+  any force of the pieces, the broken ones included. Then three copies of one family, or of its mirror image, are the
+  smallest list, whether one counts branes (seven), carriers of force (`15`) or matter fields (`57`), even if pieces may
+  be empty (`SMAnchor.smallest_with_light_and_force`). If no piece is empty and like branes stay together unless they
+  bind, two like branes are enough to ask for, and then the three colours are not put in
+  (`SMAnchor.two_like_branes_are_enough`). Only one way to bind leaves light and three colours: each brane of the piece
+  of rank two binds with one of the two single ones. Then no chiral matter is left, and light charges the up-type
+  quarks, the down-type quarks and the electron in the ratio `2 : −1 : −3` (`SMAnchor.families_leave_light`).
+- **If there is an arrow and no piece is empty, the closing and the balance alone leave three kinds of list below ten
+  branes; the two facts choose one of them, and its three copies come from the closing.** The three kinds are those of
+  `SMAnchor.lists_below_ten_branes`. Drop the closing instead, but let no piece be empty, let arrows run between any two
+  and let like branes stay together unless they bind. For at most seven branes the two facts then still give the ranks
+  `3, 2, 1, 1` and equally many copies of the three kinds of quark field, but any number of them, and the quarks have
+  the charges `2/3` and `−1/3` only if there are as many copies of the lepton fields
+  (`SMAnchor.light_and_force_without_closing`, `SMAnchor.any_number_of_families_leaves_light`). The closing gives the
+  three: if the numbers of arrows between one piece and two others are equal, they are three
+  (`SMAnchor.equal_copies_are_three`). By matter fields the two facts are not needed at all. Among four occupied pieces
+  that close up exactly, have an arrow and balance in number, three copies of one family, or of its mirror image, have
+  the fewest, `57`, and every other list has at least `60` (`SMAnchor.fewest_matter_fields`).
+- **None of this derives three colours or three families.** The list was known, and the demands were put together with
+  it in view. Put in are the two facts, that there are four pieces, the fewest with an arrow that can close up exactly,
+  that they do close up exactly, which nothing says of nature, that they balance, that the list is the smallest, and
+  either at least three colours or that no piece is empty and like branes stay together. Counted by branes the four need
+  not be put in: with three or more colours, occupied pieces with charges other than zero carry this list or have more
+  than seven branes, however many pieces there are (`SMAnchor.fewest_branes_with_light_and_force`). But six pieces can
+  leave light beside a strong force with fewer carriers of force and fewer matter fields
+  (`SMAnchor.six_pieces_with_light_and_force`), and four can with six branes if one more shear may be left over
+  (`SMAnchor.open_list_with_light_and_force`). With only one of the two facts the ranks `3, 1, 1, 1` have fewer branes
+  and fewer carriers of force, and carriers and matter fields together are `72` for both lists
+  (`SMAnchor.one_fact_alone`). The branes here have no images under an orientifold, a reflection of the hidden space,
+  and cannot move along hidden directions, and matter is counted as the difference between left-handed and right-handed
+  fields. The list has no right-handed neutrino. A family that has one as a field of its own, as in
+  `SMAnchor.family_fits_iff`, takes five pieces, and five never close up exactly (`SMAnchor.five_pieces_never_close`).
+  The list brings three pairs of Higgs-like doublets, and three carriers of force beside the twelve of the Standard
+  Model. No strength of a force and no mass follows.
+- **The parts of this are in print, and no source was found for the whole.** The table of arrows is in Anastasopoulos,
+  Dijkstra, Kiritsis and Schellekens (2006, p. 17), with three families put in; they call it the minimal realization of
+  the Standard Model in terms of oriented strings (p. 18). A review of 2022 prints it again and knows string
+  realisations of it, but no complete one (Marchesano, Schellekens and Weigand, p. 16). Heckman, Vafa, Verlinde and
+  Wijnholt (2008, p. 10) argue that the matter of the Standard Model needs more than three stacks if there are no images
+  under an orientifold; with them three stacks are enough (Berenstein and Pinansky 2007, p. 2). To ask for light and for
+  a world without massless charged particles is the idea of Gato-Rivera and Schellekens (2014), who get the matter of
+  one family from it for two stacks, leave the number of families open, and expect an endless series with other numbers
+  of colours if there are more stacks (p. 56). That the Higgs field binds branes is in Cremades, Ibáñez and Marchesano
+  (2002), and Schellekens (2018, p. 4) suggests the same for Higgs fields between stacks of any size. Ibáñez, Marchesano
+  and Rabadán (2001, pp. 5 and 6) need at least four stacks, of `3`, `2`, `1` and `1` branes. With just the fermions of
+  the Standard Model, which takes images under an orientifold, the anomalies of the weak force then tie the number of
+  families to that of the colours, and in their models on a six-torus the forces of the Standard Model alone need at
+  least three families. Cvetič and others (2015, pp. 4 and 15) find that three is the smallest number of families in an
+  F-theory model with the forces of the Standard Model and the hidden space `ℙ³` put in.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -2283,14 +2391,27 @@ itself. What is proved is relative, as listed.
   sections: Global structures of 4d N = 2 KK theories*, arXiv 2308.10225 (2023), pp. 48 and 49; N. Hajouji and P.-K.
   Oehlmann, *Modular Curves and Mordell-Weil Torsion in F-theory*, arXiv 1910.04095 (2019), p. 12; V. Braun, B. A.
   Ovrut, T. Pantev and R. Reinbacher, *Elliptic Calabi–Yau threefolds with `ℤ₃ × ℤ₃` Wilson lines*, arXiv hep-th/0410055
-  (2004), p. 21; A. M. Uranga, *Local models for intersecting brane worlds*, JHEP 12 (2002), 058, arXiv hep-th/0208014,
-  pp. 4, 6, 20 and 22.
+  (2004), p. 21; C. Vafa, *Evidence for F-theory*, Nucl. Phys. B 469 (1996), 403, arXiv hep-th/9602022, pp. 3 and 4; A.
+  M. Uranga, *Local models for intersecting brane worlds*, JHEP 12 (2002), 058, arXiv hep-th/0208014, pp. 4, 6, 20 and
+  22.
 - Ranks of four pieces: S. Mizoguchi and T. Oikawa, *Error-correcting codes over the Mordell-Weil groups of extremal
   rational elliptic surfaces and the `E₈` lattice*, arXiv 2603.08102 (2026), pp. 4 and 9; A. Marrani and D. Corradetti,
   *Okubo algebras and exceptional periodicity: tetracode gradings, root-lattice obstructions and Clifford cones*, arXiv
   2610.18643 (2026), p. 4; Y. Zhang, *Congruence and uniqueness of certain Markoff numbers*, arXiv math/0612620 (2006),
   p. 2 (in the proof of Theorem B, which is credited to G. Frobenius, 1913); for the ranks at the point `ℂ³/ℤ₃` the
   paper of Feng, Hanany, He and Iqbal named above, eqs. (6.3) and (6.4).
+- Light beside a strong force on such pieces: D. Cremades, L. E. Ibáñez and F. Marchesano, *Intersecting brane models of
+  particle physics and the Higgs mechanism*, JHEP 07 (2002), 022, arXiv hep-th/0203160, pp. 3, 48 and 49; L. E. Ibáñez,
+  F. Marchesano and R. Rabadán, *Getting just the Standard Model at intersecting branes*, JHEP 11 (2001), 002, arXiv
+  hep-th/0105155, pp. 5, 6 and 8; J. J. Heckman, C. Vafa, H. Verlinde and M. Wijnholt, *Cascading to the MSSM*, JHEP 06
+  (2008), 016, arXiv 0711.0387, p. 10; D. Berenstein and S. Pinansky, *The minimal quiver Standard Model*, Phys. Rev. D
+  75 (2007), 095009, arXiv hep-th/0610104, p. 2; F. Cachazo, S. Katz and C. Vafa, *Geometric transitions and N = 1
+  quiver theories*, arXiv hep-th/0108120 (2001), pp. 6 and 7; F. Marchesano, B. Schellekens and T. Weigand, *D-brane and
+  F-theory model building*, arXiv 2212.07443 (2022), p. 16; A. N. Schellekens, *Symmetry breaking by bi-fundamentals*,
+  Phys. Rev. D 97 (2018), 056007, arXiv 1711.04656, p. 4; M. Cvetič, D. Klevers, D. K. Mayorga Peña, P.-K. Oehlmann and
+  J. Reuter, *Three-family particle physics models from global F-theory compactifications*, JHEP 08 (2015), 087, arXiv
+  1503.02068, pp. 4 and 15; and the papers of Verlinde and Wijnholt (2007), pp. 24 and 25, of Anastasopoulos and others
+  (2006), pp. 17 and 18, and of Gato-Rivera and Schellekens (2014), p. 56, named above.
 - Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
   a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
@@ -2639,6 +2760,14 @@ No paper here uses these results; they are formalised for their own sake.
 - **Ranks of four pieces.** In `SMAnchor.four_ranks_threefold` and its neighbours the ranks are four (or three) whole
   numbers, which may be zero or negative unless the statement says otherwise. That they are numbers of branes, and that
   a rank above one gives a force of the kind of the strong or the weak one, is not formalised.
+- **Branes that bind.** `SMAnchor.Binding` is a list of whole numbers: how many like branes each stack holds, and how
+  many branes of each piece make up one of them, as Cachazo, Katz and Vafa (2001, pp. 6 and 7) count them. That a scalar
+  field which takes a value binds two branes, that `N` like branes give a force like `U(N)`, that fields in opposite
+  pairs can be heavy, that an anomaly makes the carrier of a force heavy, and that `|m(j, k)|` arrows count the chiral
+  fields is physics and not formalised. The statements do not ask whether arrows join the parts of a bound brane,
+  whether a potential prefers this way to bind, or whether light stays massless in a given hidden space; that it has no
+  anomaly is needed for this and not enough (Ibáñez, Marchesano and Rabadán 2001, p. 8). `SMAnchor.matterFields` and the
+  sums of squares count components of fields, with the heavy carriers of force included.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -3034,6 +3163,22 @@ No paper here uses these results; they are formalised for their own sake.
   well. For three pieces that leave trace two the number of arrows from the first charge to its image is a square, and
   it is also a square times the strength of the shear that undoes what is left. So this strength is a square, and one
   whole-number charge shears like that.
+- **Small lists of four pieces.** If four pieces close up exactly, two neighbours undo what the other two leave, so both
+  pairs have the same number of arrows up to a sign. With `x² + y² + z² = x y z` for any three pieces and with the
+  balance this fixes all arrows by the ranks and one sign. It follows that there are at least three times as many matter
+  fields as carriers of force. So a list with at least `38` carriers has at least `114` matter fields, and the lists
+  with at most nine branes or at most `37` carriers are checked by the kernel. If two of the numbers `x`, `y`, `z` are
+  equal, say `z = x`, then `y = s x` with `s (x − s) = 2`, and `x` is three. Five pieces could make only one full turn,
+  so their strengths would add up to twelve, and five squares above zero do not.
+- **Light beside a strong force.** Take at most five branes on the first two pieces, one on each of the other two, and
+  at least three like branes left as one stack. That stack can only consist of single branes of one piece. Light needs
+  two further stacks, because with two stacks in all the two balances make every charge zero. A further stack without
+  one of the two single branes would have to consist of branes of the first piece, and none is free, because there are
+  only three or because like branes stay together; so there are exactly two, with one single brane each, and each needs
+  one brane of the second piece to balance with the strong stack. For two like branes the stacks are gone through one by
+  one; each case asks for one linear relation between the arrows, which the two other lists below ten branes do not
+  meet. If a piece is empty, the other three balance by themselves, and their ranks satisfy `a² + b² + c² = x a b` with
+  a multiple `x` of three, which has no solution with `a ≥ 3` and at most seven branes.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which
