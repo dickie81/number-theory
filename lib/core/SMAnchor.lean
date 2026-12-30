@@ -372,6 +372,18 @@ singles the group out, and the facts that limit the answer.
   no matter between the pieces, and two phases whose `u`-th power is one. This holds for any number of copies and does
   not use the closing, so it tells nothing about either. It is known in substance, and it is an upper limit: whether
   light stays massless depends on the rest of the hidden space.
+* **Pieces with images in a mirror** (`mirrored_pieces_close`, `mirrored_sets_twist`, `mirror_needs_three_pairs`,
+  `mirror_needs_six_places`, `mirrored_force_needs_ten_branes`, `five_branes_and_their_images`,
+  `mirrored_families_two_or_four`, `mirrored_two_and_four_families`, `mirrored_three_families_with_an_empty_piece`,
+  `mirrored_two_families`, `mirrored_three_families_alone`, `mirrored_three_families`,
+  `mirrored_any_number_of_families`, `mirrored_any_number_on_three_stacks`, `mirrored_four_places`): if a reflection of
+  the hidden space gives every piece an image, pieces and images close up exactly if and only if going round the pieces
+  alone gives `1` or `-1`. Stacks of three, two, one and one branes, which without images and further pieces close up
+  exactly for three families only, can then carry any number of families. Just three stacks, of three, two and one
+  branes, can carry two or four, and with an empty piece and its image also three. If a brane and its image are counted
+  as one, five branes are enough for light beside a strong force, and with empty pieces also for two or three families
+  and no other matter. So the seven branes of `fewest_branes_with_light_and_force` are the fewest only if images are
+  left out, or if each image counts as a brane of its own.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -13476,10 +13488,11 @@ two facts about our world, light and a strong force whose matter can be heavy, t
 `smallest_on_every_piece` that no piece is empty and that two ranks are above one. Four pieces are the fewest that close
 up (`fewest_pieces_close`). That they close up exactly, that the charges of all branes add up to zero, that the strong
 force has at least three colours and that the list is the smallest are put in, and no brane has an image under an
-orientifold or can move along a hidden direction. Without the closing it stays open how many copies there are and how
-light charges the quarks (`light_and_force_without_closing`). The closing gives the three (`equal_copies_are_three`).
-The list, with the three put in, is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (arXiv hep-th/0605226, p. 17)
-and was known before these demands were put together, so this derives neither three colours nor three families. -/
+orientifold (with images the answer can change, see `five_branes_and_their_images`) or can move along a hidden
+direction. Without the closing it stays open how many copies there are and how light charges the quarks
+(`light_and_force_without_closing`). The closing gives the three (`equal_copies_are_three`). The list, with the three
+put in, is in Anastasopoulos, Dijkstra, Kiritsis and Schellekens (arXiv hep-th/0605226, p. 17) and was known before
+these demands were put together, so this derives neither three colours nor three families. -/
 theorem smallest_with_light_and_force {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} (h : roundTrip p q [0, 1, 2, 3] = 1)
     (hne : ∃ j k, p j * q k - q j * p k ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0)
     (B : Binding n) (hF : B.LeavesForce 3 p q) (hL : (∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) :
@@ -18355,6 +18368,952 @@ theorem bound_forces_are_strong_and_light {u : ℤ} {p q : Fin 4 → ℤ} {n : F
   exact and_iff_left rfl
 
 end LockOnPieces
+
+/-! ### Pieces with images in a mirror -/
+
+section MirrorImages
+
+/-- A *mirror* of the plane of charges: a table of whole numbers that undoes itself and turns the plane over. An
+orientifold, a reflection of the hidden space, acts on the charges of pieces in this way. A piece with the charge `v`
+then has an image with the charge `R v`, and between two images as many arrows run as between the two pieces, but the
+other way. In suitable whole-number coordinates such a table is `(x, y) ↦ (x, -y)` or `(x, y) ↦ (y, x)` (A. Degtyarev
+and N. Salepci, arXiv 1110.4093, p. 7). -/
+def IsMirror (R : Matrix (Fin 2) (Fin 2) ℤ) : Prop := R * R = 1 ∧ R.det = -1
+
+/-- The first number of the charge of each piece, and of the charge of its image in the mirror `R`. -/
+def withMirrorP {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι → ℤ) : ι ⊕ ι → ℤ :=
+  Sum.elim p fun i => R 0 0 * p i + R 0 1 * q i
+
+/-- The second number of the charge of each piece, and of the charge of its image in the mirror `R`. -/
+def withMirrorQ {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι → ℤ) : ι ⊕ ι → ℤ :=
+  Sum.elim q fun i => R 1 0 * p i + R 1 1 * q i
+
+/-- The order in which pieces and images are met: first the pieces, in the order of the list, then their images, in the
+reverse order, because a mirror also reverses the way round. -/
+def withMirrorList {ι : Type*} (l : List ι) : List (ι ⊕ ι) := l.map Sum.inl ++ l.reverse.map Sum.inr
+
+/-- A mirror is a table with the entries `a, b, c, -a`, where `a * a + b * c = 1`. -/
+private theorem mirror_form {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) :
+    ∃ a b c : ℤ, R = !![a, b; c, -a] ∧ a * a + b * c = 1 := by
+  obtain ⟨h1, h2⟩ := hR
+  rw [Matrix.det_fin_two] at h2
+  rw [Matrix.eta_fin_two R, Matrix.mul_fin_two, Matrix.one_fin_two] at h1
+  obtain ⟨e1, e2, -, -⟩ := table_entries h1
+  refine ⟨R 0 0, R 0 1, R 1 0, ?_, e1⟩
+  have h3 : R 1 1 = -R 0 0 := by
+    linear_combination (-(R 0 0 + R 1 1)) * e1 + R 0 0 * (e1 + h2) + R 1 0 * e2
+  rw [← h3]
+  exact Matrix.eta_fin_two R
+
+/-- A piece and its image: what the one does, seen in the mirror, the other undoes. -/
+private theorem shear_mirror {a b c : ℤ} (h : a * a + b * c = 1) (p q : ℤ) :
+    planeShear 1 p q * !![a, b; c, -a] * planeShear 1 (a * p + b * q) (c * p + -a * q) = !![a, b; c, -a] := by
+  have h1 : planeShear 1 (a * p + b * q) (c * p + -a * q) =
+      !![a, b; c, -a] * planeShear (-1) p q * !![a, b; c, -a] := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+    refine table_ext ?_ ?_ ?_ ?_
+    · linear_combination (-1 : ℤ) * h
+    · ring
+    · ring
+    · linear_combination (-1 : ℤ) * h
+  have h2 : (!![a, b; c, -a] : Matrix (Fin 2) (Fin 2) ℤ) * !![a, b; c, -a] = 1 := by
+    rw [Matrix.mul_fin_two, Matrix.one_fin_two]
+    exact table_ext h (by ring) (by ring) (by linear_combination h)
+  rw [h1]
+  calc planeShear 1 p q * !![a, b; c, -a] * (!![a, b; c, -a] * planeShear (-1) p q * !![a, b; c, -a])
+      = planeShear 1 p q * (!![a, b; c, -a] * !![a, b; c, -a]) * planeShear (-1) p q * !![a, b; c, -a] := by
+        simp only [Matrix.mul_assoc]
+    _ = !![a, b; c, -a] := by rw [h2, Matrix.mul_one, planeShear_mul_neg, Matrix.one_mul]
+
+/-- What going round the pieces does, seen in the mirror, going round the images undoes. -/
+private theorem roundTrip_mirror {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (p q : ι → ℤ)
+    (l : List ι) :
+    roundTrip p q l * R * roundTrip (withMirrorP R p q) (withMirrorQ R p q) (l.reverse.map Sum.inr) = R := by
+  obtain ⟨a, b, c, rfl, h⟩ := mirror_form hR
+  induction l with
+  | nil => simp only [List.reverse_nil, List.map_nil, roundTrip, Matrix.one_mul, Matrix.mul_one]
+  | cons i l ih =>
+    rw [List.reverse_cons, List.map_append, roundTrip_append]
+    have e : roundTrip (withMirrorP !![a, b; c, -a] p q) (withMirrorQ !![a, b; c, -a] p q) ([i].map Sum.inr) =
+        planeShear 1 (a * p i + b * q i) (c * p i + -a * q i) := by
+      simp only [List.map_cons, List.map_nil, roundTrip, Matrix.mul_one]
+      rfl
+    rw [e]
+    change planeShear 1 (p i) (q i) * roundTrip p q l * _ * (_ * _) = _
+    calc planeShear 1 (p i) (q i) * roundTrip p q l * !![a, b; c, -a] *
+          (roundTrip (withMirrorP !![a, b; c, -a] p q) (withMirrorQ !![a, b; c, -a] p q) (l.reverse.map Sum.inr) *
+            planeShear 1 (a * p i + b * q i) (c * p i + -a * q i))
+        = planeShear 1 (p i) (q i) * (roundTrip p q l * !![a, b; c, -a] *
+          roundTrip (withMirrorP !![a, b; c, -a] p q) (withMirrorQ !![a, b; c, -a] p q) (l.reverse.map Sum.inr)) *
+            planeShear 1 (a * p i + b * q i) (c * p i + -a * q i) := by simp only [Matrix.mul_assoc]
+      _ = !![a, b; c, -a] := by rw [ih, shear_mirror h]
+
+/-- Going round the pieces alone does the same whether or not they have images. -/
+private theorem roundTrip_inl {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι → ℤ) (l : List ι) :
+    roundTrip (withMirrorP R p q) (withMirrorQ R p q) (l.map Sum.inl) = roundTrip p q l := by
+  induction l with
+  | nil => rfl
+  | cons i l ih =>
+    change planeShear 1 (p i) (q i) * _ = planeShear 1 (p i) (q i) * _
+    rw [ih]
+
+/-- A table of whole numbers with determinant one that commutes with a mirror changes nothing or flips every sign. -/
+private theorem mirror_commutes {R X : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (hX : X.det = 1)
+    (h : X * R = R * X) : X = 1 ∨ X = -1 := by
+  obtain ⟨a, b, c, rfl, h0⟩ := mirror_form hR
+  obtain ⟨x, y, z, w, rfl⟩ : ∃ x y z w, X = !![x, y; z, w] := ⟨_, _, _, _, Matrix.eta_fin_two X⟩
+  rw [Matrix.det_fin_two_of] at hX
+  rw [Matrix.mul_fin_two, Matrix.mul_fin_two] at h
+  obtain ⟨e1, e2, e3, e4⟩ := table_entries h
+  have h1 : y * c = b * z := by linear_combination e1
+  have h2 : b * (x - w) = 2 * a * y := by linear_combination e2
+  have h3 : c * (x - w) = 2 * a * z := by linear_combination -e3
+  obtain ⟨s, hs⟩ : ∃ s, s = a * (x - w) + 2 * c * y := ⟨_, rfl⟩
+  have h4 : (x + w - s) * (x + w + s) = 4 := by
+    rw [hs]
+    linear_combination (-((x - w) ^ 2 + 4 * y * z)) * h0 + 4 * hX + c * (x - w) * h2 - 2 * a * y * h3 - 4 * c * y * h1
+  have h5 : x + w = 2 ∨ x + w = -2 := by
+    obtain ⟨u, hu⟩ : ∃ u, u = x + w - s := ⟨_, rfl⟩
+    obtain ⟨v, hv⟩ : ∃ v, v = x + w + s := ⟨_, rfl⟩
+    rw [← hu, ← hv] at h4
+    have d1 : u ≤ 4 := Int.le_of_dvd (by norm_num) ⟨v, h4.symm⟩
+    have d2 : -u ≤ 4 := Int.le_of_dvd (by norm_num) ⟨-v, by linear_combination -h4⟩
+    have d3 : -4 ≤ u := by omega
+    clear hs h1 h2 h3 e1 e2 e3 e4 h hX h0 hR
+    interval_cases u <;> omega
+  have h6 : (x - w) ^ 2 = 0 := by
+    have h7 : (x + w) ^ 2 = 4 := by rcases h5 with h5 | h5 <;> rw [h5] <;> norm_num
+    linear_combination (-(x - w) ^ 2) * h0 + c * (x - w) * h2 + 2 * a * y * h3 + a ^ 2 * h7 - 4 * a ^ 2 * hX
+  have h7 : x = w := by
+    have h8 := (pow_eq_zero_iff two_ne_zero).1 h6
+    omega
+  subst h7
+  have h8 : y * z = 0 := by
+    rcases h5 with h5 | h5
+    · obtain rfl : x = 1 := by omega
+      omega
+    · obtain rfl : x = -1 := by omega
+      omega
+  have h9 : a * y = 0 := by
+    have h10 : 2 * (a * y) = 0 := by linear_combination -h2
+    omega
+  have h10 : a * z = 0 := by
+    have h11 : 2 * (a * z) = 0 := by linear_combination -h3
+    omega
+  have hy : y = b * b * z := by linear_combination (-y) * h0 + a * h9 + b * h1
+  have hz : z = c * c * y := by linear_combination (-z) * h0 + a * h10 - c * h1
+  obtain ⟨rfl, rfl⟩ : y = 0 ∧ z = 0 := by
+    rcases mul_eq_zero.1 h8 with h11 | h11
+    · exact ⟨h11, by rw [hz, h11, mul_zero]⟩
+    · exact ⟨by rw [hy, h11, mul_zero], h11⟩
+  rcases h5 with h5 | h5
+  · obtain rfl : x = 1 := by omega
+    exact Or.inl Matrix.one_fin_two.symm
+  · obtain rfl : x = -1 := by omega
+    exact Or.inr (by decide +kernel)
+
+/-- **Pieces and their images in a mirror close up exactly if and only if going round the pieces alone gives `1` or
+`-1`.** Here `1` changes nothing and `-1` turns every charge into its opposite. Each piece has an image of its own, and
+the images are met after the pieces, in the reverse order. The reason is short. Going round the images undoes, seen in
+the mirror, what going round the pieces has done. So the two together change nothing exactly if the table for the pieces
+alone commutes with the mirror, and a table of whole numbers with determinant one does that only if it is one or minus
+one (this step is in print for sets in which every shear is its own image: N. Salepci, arXiv 1104.1794, Lemma 3.6). That
+pieces and images together are to close up exactly is the demand of `fewest_pieces_close`, carried over to sets with
+images. It is a choice. -/
+theorem mirrored_pieces_close {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (p q : ι → ℤ)
+    (l : List ι) : roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1 ↔
+      roundTrip p q l = 1 ∨ roundTrip p q l = -1 := by
+  have h1 := roundTrip_mirror hR p q l
+  unfold withMirrorList
+  rw [roundTrip_append, roundTrip_inl]
+  generalize roundTrip (withMirrorP R p q) (withMirrorQ R p q) (l.reverse.map Sum.inr) = Y at h1 ⊢
+  have hX := det_roundTrip p q l
+  generalize roundTrip p q l = X at h1 hX ⊢
+  constructor
+  · intro h
+    refine mirror_commutes hR hX ?_
+    calc X * R = X * R * (Y * X) := by rw [mul_eq_one_comm.1 h, Matrix.mul_one]
+      _ = X * R * Y * X := (Matrix.mul_assoc _ _ _).symm
+      _ = R * X := by rw [h1]
+  · intro h
+    have h2 : R * (X * R * Y) = 1 := by rw [h1]; exact hR.1
+    rcases h with rfl | rfl
+    · rw [Matrix.one_mul, ← Matrix.mul_assoc, hR.1, Matrix.one_mul] at h2
+      rw [h2, Matrix.mul_one]
+    · rw [Matrix.neg_mul, Matrix.one_mul, Matrix.neg_mul, Matrix.mul_neg, ← Matrix.mul_assoc, hR.1,
+        Matrix.one_mul] at h2
+      rw [Matrix.neg_mul, Matrix.one_mul, h2]
+
+/-- Going round pieces that have all been sheared along one direction is going round the old ones, seen through that
+shear. -/
+private theorem roundTrip_twist {ι : Type*} (c x y : ℤ) {p q p' q' : ι → ℤ}
+    (hp : ∀ i, p' i = p i + c * (p i * y - q i * x) * x) (hq : ∀ i, q' i = q i + c * (p i * y - q i * x) * y)
+    (l : List ι) : roundTrip p' q' l * planeShear (-c) x y = planeShear (-c) x y * roundTrip p q l := by
+  induction l with
+  | nil => simp only [roundTrip, Matrix.one_mul, Matrix.mul_one]
+  | cons i l ih =>
+    change planeShear 1 (p' i) (q' i) * roundTrip p' q' l * _ = _ * (planeShear 1 (p i) (q i) * roundTrip p q l)
+    rw [Matrix.mul_assoc, ih, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hp, hq]
+    congr 1
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+
+/-- **If all pieces are sheared along a direction that a mirror reverses, pieces and images close up exactly if and only
+if they did before, and the balance, the strengths and the arrows among the pieces stay the same.** The direction is
+`(x, y)`, and `c` says how far the shear goes. The images are sheared the other way, so pieces and images are twisted
+against each other. What each piece and its image together bring to the balance does not change, nor does the strength
+of a piece, the square of the greatest common divisor of its two numbers. Only two kinds of arrows change. Those from a
+piece to its own image or to that of another change by `-2 * c` times the product of the numbers of arrows from the two
+pieces to `(x, y)`, and those from the mirror plane, whose charge is `(X, Y)`, by `c` times such a product. So if no
+piece has the charge zero or lies along `(x, y)`, closing, balance, ranks and strengths together put no limit on the
+number of arrows to images. -/
+theorem mirrored_sets_twist {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {x y : ℤ}
+    (hx : R 0 0 * x + R 0 1 * y = -x) (hy : R 1 0 * x + R 1 1 * y = -y) (c : ℤ) {p q p' q' : ι → ℤ}
+    (hp : ∀ i, p' i = p i + c * (p i * y - q i * x) * x) (hq : ∀ i, q' i = q i + c * (p i * y - q i * x) * y) :
+    (∀ l, roundTrip (withMirrorP R p' q') (withMirrorQ R p' q') (withMirrorList l) = 1 ↔
+      roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1) ∧
+      (∀ i, withMirrorP R p' q' (.inl i) + withMirrorP R p' q' (.inr i) =
+          withMirrorP R p q (.inl i) + withMirrorP R p q (.inr i) ∧
+        withMirrorQ R p' q' (.inl i) + withMirrorQ R p' q' (.inr i) =
+          withMirrorQ R p q (.inl i) + withMirrorQ R p q (.inr i)) ∧
+      (∀ i, Int.gcd (p' i) (q' i) = Int.gcd (p i) (q i)) ∧
+      (∀ i j, p' i * q' j - q' i * p' j = p i * q j - q i * p j) ∧
+      (∀ i j, p' i * withMirrorQ R p' q' (.inr j) - q' i * withMirrorP R p' q' (.inr j) =
+        p i * withMirrorQ R p q (.inr j) - q i * withMirrorP R p q (.inr j) +
+          -2 * c * (p i * y - q i * x) * (p j * y - q j * x)) ∧
+      ∀ X Y j, X * q' j - Y * p' j = X * q j - Y * p j + c * (X * y - Y * x) * (p j * y - q j * x) := by
+  obtain ⟨a, b, d, rfl, h0⟩ := mirror_form hR
+  change a * x + b * y = -x at hx
+  change d * x + -a * y = -y at hy
+  refine ⟨fun l => ?_, fun i => ⟨?_, ?_⟩, fun i => ?_, fun i j => ?_, fun i j => ?_, fun X Y j => ?_⟩
+  · rw [mirrored_pieces_close hR, mirrored_pieces_close hR]
+    have h1 := roundTrip_twist c x y hp hq l
+    have h2 : planeShear (-c) x y * planeShear c x y = 1 := by
+      have := planeShear_mul_neg (-c) x y
+      rwa [neg_neg] at this
+    have h3 : planeShear c x y * planeShear (-c) x y = 1 := planeShear_mul_neg c x y
+    have h4 : ∀ e : Matrix (Fin 2) (Fin 2) ℤ, e * planeShear (-c) x y = planeShear (-c) x y * e →
+        (roundTrip p' q' l = e ↔ roundTrip p q l = e) := fun e he => by
+      constructor <;> intro h5
+      · rw [h5, he] at h1
+        calc roundTrip p q l = planeShear c x y * planeShear (-c) x y * roundTrip p q l := by rw [h3, Matrix.one_mul]
+          _ = e := by rw [Matrix.mul_assoc, ← h1, ← Matrix.mul_assoc, h3, Matrix.one_mul]
+      · rw [h5, ← he] at h1
+        calc roundTrip p' q' l = roundTrip p' q' l * (planeShear (-c) x y * planeShear c x y) := by
+              rw [h2, Matrix.mul_one]
+          _ = e := by rw [← Matrix.mul_assoc, h1, Matrix.mul_assoc, h2, Matrix.mul_one]
+    rw [h4 1 (by rw [Matrix.one_mul, Matrix.mul_one]), h4 (-1) (by rw [neg_one_mul, mul_neg_one])]
+  · change p' i + (a * p' i + b * q' i) = p i + (a * p i + b * q i)
+    rw [hp, hq]
+    linear_combination c * (p i * y - q i * x) * hx
+  · change q' i + (d * p' i + -a * q' i) = q i + (d * p i + -a * q i)
+    rw [hp, hq]
+    linear_combination c * (p i * y - q i * x) * hy
+  · have h1 : ∀ e m n : ℤ, Int.gcd m n ∣ Int.gcd (m + e * (m * y - n * x) * x) (n + e * (m * y - n * x) * y) :=
+      fun e m n => by
+        have g1 := Int.gcd_dvd_left m n
+        have g2 := Int.gcd_dvd_right m n
+        have g3 := dvd_sub (g1.mul_right y) (g2.mul_right x)
+        exact Int.dvd_gcd (dvd_add g1 ((g3.mul_left e).mul_right x)) (dvd_add g2 ((g3.mul_left e).mul_right y))
+    have h2 := h1 (-c) (p' i) (q' i)
+    rw [show p' i + -c * (p' i * y - q' i * x) * x = p i by rw [hp, hq]; ring,
+      show q' i + -c * (p' i * y - q' i * x) * y = q i by rw [hp, hq]; ring] at h2
+    have h3 := h1 c (p i) (q i)
+    rw [← hp, ← hq] at h3
+    exact Nat.dvd_antisymm h2 h3
+  · rw [hp, hq, hp, hq]
+    ring
+  · change p' i * (d * p' j + -a * q' j) - q' i * (a * p' j + b * q' j) =
+      p i * (d * p j + -a * q j) - q i * (a * p j + b * q j) + -2 * c * (p i * y - q i * x) * (p j * y - q j * x)
+    rw [hp, hq, hp, hq]
+    linear_combination
+      (c * (p j * y - q j * x) * (p i + c * (p i * y - q i * x) * x) + c * (p i * y - q i * x) * p j) * hy -
+        (c * (p j * y - q j * x) * (q i + c * (p i * y - q i * x) * y) + c * (p i * y - q i * x) * q j) * hx
+  · rw [hp, hq]
+    ring
+
+/-- Three shears that together flip every sign: two arrows run between the first two pieces. -/
+private theorem flip_pair {p₀ q₀ p₁ q₁ p₂ q₂ : ℤ}
+    (h : planeShear 1 p₀ q₀ * (planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂) = -1) : (p₀ * q₁ - q₀ * p₁) ^ 2 = 4 := by
+  have h1 : planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ = -planeShear (-1) p₂ q₂ := by
+    calc planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁
+        = planeShear 1 p₀ q₀ * planeShear 1 p₁ q₁ * (planeShear 1 p₂ q₂ * planeShear (-1) p₂ q₂) := by
+          rw [planeShear_mul_neg, Matrix.mul_one]
+      _ = planeShear 1 p₀ q₀ * (planeShear 1 p₁ q₁ * planeShear 1 p₂ q₂) * planeShear (-1) p₂ q₂ := by
+          simp only [Matrix.mul_assoc]
+      _ = -planeShear (-1) p₂ q₂ := by rw [h, Matrix.neg_mul, Matrix.one_mul]
+  have h2 := congrArg Matrix.trace h1
+  unfold planeShear at h2
+  rw [Matrix.trace_neg, Matrix.mul_fin_two, Matrix.trace_fin_two_of, Matrix.trace_fin_two_of] at h2
+  linear_combination -h2
+
+/-- A product of two tables that flips every sign does so in the other order too. -/
+private theorem flip_rotate {A B : Matrix (Fin 2) (Fin 2) ℤ} (h : A * B = -1) : B * A = -1 := by
+  have h1 : A * -B = 1 := by rw [Matrix.mul_neg, h, neg_neg]
+  have h2 := mul_eq_one_comm.1 h1
+  rw [Matrix.neg_mul] at h2
+  rw [← h2, neg_neg]
+
+/-- Three pieces that close up exactly with their images: two arrows run between any two of them, or all charges are
+zero. -/
+private theorem mirror_triple {ι : Type*} {p q : ι → ℤ} {i j k : ι}
+    (h : roundTrip p q [i, j, k] = 1 ∨ roundTrip p q [i, j, k] = -1) :
+    ((p i * q j - q i * p j) ^ 2 = 4 ∧ (p j * q k - q j * p k) ^ 2 = 4 ∧ (p k * q i - q k * p i) ^ 2 = 4) ∨
+      (p i = 0 ∧ q i = 0) ∧ (p j = 0 ∧ q j = 0) ∧ p k = 0 ∧ q k = 0 := by
+  rcases h with h | h
+  · right
+    obtain ⟨h1, h2, h3⟩ := closing_three h
+    have h4 : planeShear 1 (p i) (q i) * (planeShear 1 (p j) (q j) * (planeShear 1 (p k) (q k) * 1)) =
+        !![1 - p i * q i - p j * q j - p k * q k, p i ^ 2 + p j ^ 2 + p k ^ 2;
+          -(q i ^ 2 + q j ^ 2 + q k ^ 2), 1 + p i * q i + p j * q j + p k * q k] := by
+      unfold planeShear
+      rw [Matrix.mul_one, Matrix.mul_fin_two, Matrix.mul_fin_two]
+      refine table_ext ?_ ?_ ?_ ?_
+      · linear_combination (-(p i * q j) - p i * q k * (p j * q k - q j * p k)) * h1 - p i * q k * h2 - p j * q k * h3
+      · linear_combination (p i * p j + p i * p k * (p j * q k - q j * p k)) * h1 + p i * p k * h2 + p j * p k * h3
+      · linear_combination (-(q i * q j) - q i * q k * (p j * q k - q j * p k)) * h1 - q i * q k * h2 - q j * q k * h3
+      · linear_combination (q i * p j + q i * p k * (p j * q k - q j * p k)) * h1 + q i * p k * h2 + q j * p k * h3
+    have h5 := h4.symm.trans h
+    rw [Matrix.one_fin_two] at h5
+    obtain ⟨-, e1, e2, -⟩ := table_entries h5
+    have z : ∀ x y z : ℤ, x ^ 2 + y ^ 2 + z ^ 2 = 0 → x = 0 ∧ y = 0 ∧ z = 0 := fun x y z h => by
+      refine ⟨?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    obtain ⟨a1, a2, a3⟩ := z (p i) (p j) (p k) e1
+    obtain ⟨b1, b2, b3⟩ := z (q i) (q j) (q k) (by linear_combination -e2)
+    exact ⟨⟨a1, b1⟩, ⟨a2, b2⟩, a3, b3⟩
+  · left
+    have h1 : planeShear 1 (p i) (q i) * (planeShear 1 (p j) (q j) * planeShear 1 (p k) (q k)) = -1 := by
+      rw [← h]
+      simp only [roundTrip, Matrix.mul_one]
+    have h2 := flip_rotate h1
+    rw [Matrix.mul_assoc] at h2
+    have h3 := flip_rotate h2
+    rw [Matrix.mul_assoc] at h3
+    exact ⟨flip_pair h1, flip_pair h2, flip_pair h3⟩
+
+/-- **Pieces with charges other than zero that close up exactly together with their images in a mirror are at least
+three, and if they are exactly three, two arrows run between any two of them.** As in `mirrored_pieces_close`, each
+piece has an image of its own, so there are at least six places in all. Without images four are enough
+(`three_families_close_with_light`). -/
+theorem mirror_needs_three_pairs {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ}
+    {l : List ι} (h : roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1) (hl : l ≠ [])
+    (hv : ∀ i ∈ l, p i ≠ 0 ∨ q i ≠ 0) :
+    3 ≤ l.length ∧ (l.length = 3 → ∀ i ∈ l, ∀ j ∈ l, i ≠ j → |p i * q j - q i * p j| = 2) := by
+  rw [mirrored_pieces_close hR] at h
+  have habs : ∀ x : ℤ, x ^ 2 = 4 → |x| = 2 := fun x hx => by
+    have h1 : |x| ^ 2 = 2 ^ 2 := by rw [sq_abs, hx]; norm_num
+    exact (pow_left_inj₀ (abs_nonneg x) (by norm_num) two_ne_zero).1 h1
+  have hs : ∀ i j, |p i * q j - q i * p j| = 2 → |p j * q i - q j * p i| = 2 := fun i j h1 => by
+    rw [← h1, ← abs_neg]
+    congr 1
+    ring
+  match l, hl with
+  | [i], _ =>
+    exfalso
+    have h1 := hv i (by simp)
+    simp only [roundTrip, Matrix.mul_one] at h
+    unfold planeShear at h
+    rw [Matrix.one_fin_two] at h
+    rcases h with h | h
+    · obtain ⟨-, e1, e2, -⟩ := table_entries h
+      have h2 : p i ^ 2 = 0 := by linear_combination e1
+      have h3 : q i ^ 2 = 0 := by linear_combination -e2
+      exact h1.elim (fun h4 => h4 ((pow_eq_zero_iff two_ne_zero).1 h2))
+        fun h4 => h4 ((pow_eq_zero_iff two_ne_zero).1 h3)
+    · have h2 := congrArg Matrix.trace h
+      rw [Matrix.trace_neg, Matrix.trace_fin_two_of, Matrix.trace_fin_two_of] at h2
+      omega
+  | [i, j], _ =>
+    exfalso
+    have h0 : roundTrip (fun x : Option ι => x.elim 0 p) (fun x => x.elim 0 q) [some i, some j, none] =
+        roundTrip p q [i, j] := by
+      simp only [roundTrip, Option.elim_some, Option.elim_none]
+      rw [show planeShear 1 0 0 = 1 by decide +kernel, Matrix.one_mul]
+    rw [← h0] at h
+    rcases mirror_triple h with ⟨-, h1, -⟩ | ⟨⟨h1, h2⟩, -⟩
+    · simp at h1
+    · exact (hv i (by simp)).elim (fun h3 => h3 h1) fun h3 => h3 h2
+  | [i, j, k], _ =>
+    refine ⟨le_rfl, fun _ => ?_⟩
+    rcases mirror_triple h with ⟨h1, h2, h3⟩ | ⟨⟨h1, h2⟩, -⟩
+    · have a1 := habs _ h1
+      have a2 := habs _ h2
+      have a3 := habs _ h3
+      intro x hx y hy hxy
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy
+      rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+        first
+          | exact absurd rfl hxy
+          | assumption
+          | exact hs _ _ (by assumption)
+    · exact ((hv i (by simp)).elim (fun h3 => h3 h1) fun h3 => h3 h2).elim
+  | _ :: _ :: _ :: _ :: l, _ => exact ⟨by simp, fun h1 => by simp at h1⟩
+
+/-- **Let just three stacks, of `3`, `2` and `1` branes, close up exactly with their images in a mirror and balance.
+Then the number of quark doublets is even, and if there are no colour sextets and as many up antiquarks as quark
+doublets, it is zero, two or four.** The stacks have the indices `0`, `1` and `2`, they may be met in any order, and
+none of them is its own image. The balance says that the charges of all branes and images add up to four times the
+charge `(x, y)` of the mirror plane (P. Anastasopoulos, M. Cvetič, R. Richter and P. K. S. Vaudrevange, arXiv 1211.1017,
+eq. (3.9)). The number `u` counts the arrows from the stack of three to the stack of two and to its image; below zero it
+counts fields of the opposite hand. There are no colour sextets if from the image of the stack of three to the stack
+itself as many arrows run as from the mirror plane. Such stacks can carry the matter of the Standard Model in two ways
+(P. Anastasopoulos, T. P. T. Dijkstra, E. Kiritsis and A. N. Schellekens, arXiv hep-th/0605226, pp. 27 and 28). In the
+one the up antiquarks run from the single brane, or from its image, to the stack of three, and `u` is zero, two or four.
+In the other they are the antisymmetric tensors of the stack of three, and `u` is zero. For a mirror that changes one
+sign, `u` is even for any charges, and for branes on a six-torus this has been in print since 2000 (R. Blumenhagen, L.
+Görlich, B. Körs and D. Lüst, arXiv hep-th/0007024, p. 19). For a mirror that exchanges the two numbers the proof uses
+the closing and the balance. With further pieces other numbers are possible, even if these pieces are empty
+(`mirrored_three_families_with_an_empty_piece`, `mirrored_any_number_of_families`). -/
+theorem mirrored_families_two_or_four {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : Fin 3 → ℤ}
+    {l : List (Fin 3)} (hl : l.Perm [0, 1, 2])
+    (h : roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1) {P Q : Fin 3 ⊕ Fin 3 → ℤ}
+    (hP : P = withMirrorP R p q) (hQ : Q = withMirrorQ R p q) {x y : ℤ}
+    (hx : ∑ i, ((![3, 2, 1] : Fin 3 → ℕ) i : ℤ) * (P (.inl i) + P (.inr i)) = 4 * x)
+    (hy : ∑ i, ((![3, 2, 1] : Fin 3 → ℕ) i : ℤ) * (Q (.inl i) + Q (.inr i)) = 4 * y) {u : ℤ}
+    (hu : P (.inl 0) * Q (.inl 1) - Q (.inl 0) * P (.inl 1) + (P (.inl 0) * Q (.inr 1) - Q (.inl 0) * P (.inr 1)) = u) :
+    2 ∣ u ∧ (P (.inr 0) * Q (.inl 0) - Q (.inr 0) * P (.inl 0) = x * Q (.inl 0) - y * P (.inl 0) →
+      (P (.inl 2) * Q (.inl 0) - Q (.inl 2) * P (.inl 0) = u ∨ P (.inr 2) * Q (.inl 0) - Q (.inr 2) * P (.inl 0) = u →
+        u = 0 ∨ |u| = 2 ∨ |u| = 4) ∧ (P (.inr 0) * Q (.inl 0) - Q (.inr 0) * P (.inl 0) = -u → u = 0)) := by
+  rw [mirrored_pieces_close hR] at h
+  obtain ⟨a, b, c, rfl, h0⟩ := mirror_form hR
+  have key : ((p 0 * q 1 - q 0 * p 1) ^ 2 = 4 ∧ (p 0 * q 2 - q 0 * p 2) ^ 2 = 4 ∧ (p 1 * q 2 - q 1 * p 2) ^ 2 = 4) ∨
+      p 0 = 0 ∧ q 0 = 0 := by
+    have hs : ∀ i j, (p i * q j - q i * p j) ^ 2 = 4 → (p j * q i - q j * p i) ^ 2 = 4 := fun i j h1 => by
+      rw [← h1]
+      ring
+    obtain ⟨i, j, k, rfl⟩ : ∃ i j k, l = [i, j, k] := List.length_eq_three.1 (by simpa using hl.length_eq)
+    have hall : ∀ m, m = i ∨ m = j ∨ m = k := fun m => by
+      have h1 : m ∈ [i, j, k] := hl.mem_iff.2 (by fin_cases m <;> simp)
+      simpa using h1
+    rcases mirror_triple h with ⟨h1, h2, h3⟩ | ⟨⟨z1, z2⟩, ⟨z3, z4⟩, z5, z6⟩
+    · left
+      rcases hall 0 with rfl | rfl | rfl <;> rcases hall 1 with e1 | e1 | e1 <;> rcases hall 2 with e2 | e2 | e2 <;>
+        first
+          | exact absurd e1 (by decide)
+          | exact absurd e2 (by decide)
+          | (subst e1
+             first
+               | exact absurd e2 (by decide)
+               | (subst e2
+                  refine ⟨?_, ?_, ?_⟩ <;>
+                    first
+                      | assumption
+                      | exact hs _ _ (by assumption)))
+    · right
+      rcases hall 0 with rfl | rfl | rfl
+      · exact ⟨z1, z2⟩
+      · exact ⟨z3, z4⟩
+      · exact ⟨z5, z6⟩
+  have e1 : ∀ i, P (.inl i) = p i := fun i => by rw [hP]; rfl
+  have e2 : ∀ i, Q (.inl i) = q i := fun i => by rw [hQ]; rfl
+  have e3 : ∀ i, P (.inr i) = a * p i + b * q i := fun i => by rw [hP]; rfl
+  have e4 : ∀ i, Q (.inr i) = c * p i + -a * q i := fun i => by rw [hQ]; rfl
+  clear hP hQ h hl
+  rw [Fin.sum_univ_three] at hx hy
+  change (3 : ℤ) * _ + 2 * _ + 1 * _ = _ at hx hy
+  simp only [e1, e2, e3, e4] at hx hy hu ⊢
+  clear e1 e2 e3 e4 P Q
+  generalize p 0 = p0 at *
+  generalize p 1 = p1 at *
+  generalize p 2 = p2 at *
+  generalize q 0 = q0 at *
+  generalize q 1 = q1 at *
+  generalize q 2 = q2 at *
+  rcases key with ⟨h1, h2, h3⟩ | ⟨rfl, rfl⟩
+  swap
+  · obtain rfl : u = 0 := by linear_combination -hu
+    exact ⟨dvd_zero 2, fun _ => ⟨fun _ => Or.inl rfl, fun _ => rfl⟩⟩
+  have sg : ∀ m : ℤ, m ^ 2 = 4 → m = 2 ∨ m = -2 := fun m h8 => by
+    have h9 : (m - 2) * (m + 2) = 0 := by linear_combination h8
+    rcases mul_eq_zero.1 h9 with h10 | h10 <;> omega
+  obtain ⟨K, hK⟩ : ∃ K, K = p0 * (c * p0 + -a * q0) - q0 * (a * p0 + b * q0) := ⟨_, rfl⟩
+  constructor
+  · -- the charge of `c` is the sum or the difference of those of `a` and `b`
+    obtain ⟨X, hX⟩ : ∃ X, X = p0 * (c * p1 + -a * q1) - q0 * (a * p1 + b * q1) := ⟨_, rfl⟩
+    obtain ⟨Z, hZ⟩ : ∃ Z, Z = p0 * (c * p2 + -a * q2) - q0 * (a * p2 + b * q2) := ⟨_, rfl⟩
+    have g1 : 3 * K + 2 * u + (p0 * q2 - q0 * p2) + Z = 4 * (p0 * y - q0 * x) := by
+      linear_combination 3 * hK - 2 * hu + hZ + p0 * hy - q0 * hx
+    have g2 : (p0 * q1 - q0 * p1) * Z = (p0 * q2 - q0 * p2) * X - (p1 * q2 - q1 * p2) * K := by
+      linear_combination (p0 * q1 - q0 * p1) * hZ - (p0 * q2 - q0 * p2) * hX + (p1 * q2 - q1 * p2) * hK
+    have g3 : u = p0 * q1 - q0 * p1 + X := by linear_combination -hu - hX
+    generalize p0 * y - q0 * x = w at g1
+    rcases sg _ h1 with i1 | i1 <;> rcases sg _ h2 with i2 | i2 <;> rcases sg _ h3 with i3 | i3 <;>
+      rw [i1, i2, i3] at g2 <;> rw [i2] at g1 <;> rw [i1] at g3 <;> omega
+  intro hS
+  obtain ⟨d₁, h4⟩ : ∃ d₁, d₁ = p0 + (a * p0 + b * q0) - x := ⟨_, rfl⟩
+  obtain ⟨d₂, h5⟩ : ∃ d₂, d₂ = q0 + (c * p0 + -a * q0) - y := ⟨_, rfl⟩
+  obtain ⟨B₁, h6⟩ : ∃ B₁, B₁ = p1 + (a * p1 + b * q1) := ⟨_, rfl⟩
+  obtain ⟨B₂, h7⟩ : ∃ B₂, B₂ = q1 + (c * p1 + -a * q1) := ⟨_, rfl⟩
+  have f1 : d₁ * q0 = d₂ * p0 := by
+    rw [h4, h5]
+    linear_combination hS
+  have f2 : a * d₁ + b * d₂ = d₁ := by
+    have h8 : 4 * (a * d₁ + b * d₂ - d₁) = 0 := by
+      rw [h4, h5]
+      linear_combination a * hx + b * hy - hx + (p0 - 2 * p1 - p2) * h0
+    omega
+  have f3 : c * d₁ - a * d₂ = d₂ := by
+    have h8 : 4 * (c * d₁ - a * d₂ - d₂) = 0 := by
+      rw [h4, h5]
+      linear_combination c * hx - a * hy - hy + (q0 - 2 * q1 - q2) * h0
+    omega
+  have f4 : a * B₁ + b * B₂ = B₁ := by
+    rw [h6, h7]
+    linear_combination p1 * h0
+  have f5 : c * B₁ - a * B₂ = B₂ := by
+    rw [h6, h7]
+    linear_combination q1 * h0
+  have f6 : d₁ * B₂ - d₂ * B₁ = 0 := by
+    have h8 : d₁ * B₂ - d₂ * B₁ = -(d₁ * B₂ - d₂ * B₁) := by
+      calc d₁ * B₂ - d₂ * B₁ = (a * d₁ + b * d₂) * (c * B₁ - a * B₂) - (c * d₁ - a * d₂) * (a * B₁ + b * B₂) := by
+            rw [f2, f3, f4, f5]
+        _ = -(d₁ * B₂ - d₂ * B₁) := by linear_combination (-(d₁ * B₂ - d₂ * B₁)) * h0
+    omega
+  have f7 : u = p0 * B₂ - q0 * B₁ := by
+    rw [← hu, h6, h7]
+    ring
+  by_cases hd : d₁ = 0 ∧ d₂ = 0
+  · obtain ⟨rfl, rfl⟩ : x = p0 + (a * p0 + b * q0) ∧ y = q0 + (c * p0 + -a * q0) := by omega
+    have g1 : p0 + (a * p0 + b * q0) = 2 * B₁ + (p2 + (a * p2 + b * q2)) := by
+      rw [h6]
+      linear_combination -hx
+    have g2 : q0 + (c * p0 + -a * q0) = 2 * B₂ + (q2 + (c * p2 + -a * q2)) := by
+      rw [h7]
+      linear_combination -hy
+    have g : (p0 * q1 - q0 * p1 + (p1 * q2 - q1 * p2)) * K =
+        (2 * (p0 * q1 - q0 * p1) + (p0 * q2 - q0 * p2)) * u := by
+      linear_combination (p0 * q1 - q0 * p1) * (hK - 2 * f7 + p0 * g2 - q0 * g1) + (p1 * q2 - q1 * p2) * hK +
+        (p0 * q2 - q0 * p2) * hu
+    have g3 : K = 2 * u + (p0 * q2 - q0 * p2) - ((a * p2 + b * q2) * q0 - (c * p2 + -a * q2) * p0) := by
+      linear_combination hK - 2 * f7 + p0 * g2 - q0 * g1
+    have g4 : p2 * q0 - q2 * p0 = -(p0 * q2 - q0 * p2) := by ring
+    constructor
+    · rw [g4]
+      generalize (a * p2 + b * q2) * q0 - (c * p2 + -a * q2) * p0 = m at g3 ⊢
+      rcases sg _ h1 with i1 | i1 <;> rcases sg _ h2 with i2 | i2 <;> rcases sg _ h3 with i3 | i3 <;>
+        rw [i1, i2, i3] at g <;> rw [i2] at g3 ⊢ <;> refine fun h8 => ?_ <;>
+        rw [abs_eq two_pos.le, abs_eq four_pos.le] <;> omega
+    · intro h8
+      have g5 : K = u := by linear_combination hK - h8
+      rw [g5] at g
+      rcases sg _ h1 with i1 | i1 <;> rcases sg _ h2 with i2 | i2 <;> rcases sg _ h3 with i3 | i3 <;>
+        rw [i1, i2, i3] at g <;> omega
+  · suffices h8 : u = 0 from ⟨fun _ => Or.inl h8, fun _ => h8⟩
+    by_contra hN0
+    refine hd ⟨?_, ?_⟩
+    · refine (mul_eq_zero.1 (?_ : d₁ * u = 0)).resolve_right hN0
+      rw [f7]
+      linear_combination p0 * f6 - B₁ * f1
+    · refine (mul_eq_zero.1 (?_ : d₂ * u = 0)).resolve_right hN0
+      rw [f7]
+      linear_combination q0 * f6 - B₂ * f1
+
+/-- A mirror keeps the greatest common divisor of the two numbers of a charge. -/
+private theorem gcd_mirror {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) (p q : ℤ) :
+    Int.gcd (R 0 0 * p + R 0 1 * q) (R 1 0 * p + R 1 1 * q) = Int.gcd p q := by
+  obtain ⟨a, b, c, rfl, h⟩ := mirror_form hR
+  change Int.gcd (a * p + b * q) (c * p + -a * q) = _
+  have dv : ∀ x y : ℤ, Int.gcd x y ∣ Int.gcd (a * x + b * y) (c * x + -a * y) := fun x y =>
+    Int.dvd_gcd (dvd_add (dvd_mul_of_dvd_right (Int.gcd_dvd_left ..) _) (dvd_mul_of_dvd_right (Int.gcd_dvd_right ..) _))
+      (dvd_add (dvd_mul_of_dvd_right (Int.gcd_dvd_left ..) _) (dvd_mul_of_dvd_right (Int.gcd_dvd_right ..) _))
+  refine Nat.dvd_antisymm ?_ (dv p q)
+  have h1 := dv (a * p + b * q) (c * p + -a * q)
+  rwa [show a * (a * p + b * q) + b * (c * p + -a * q) = p by linear_combination p * h,
+    show c * (a * p + b * q) + -a * (c * p + -a * q) = q by linear_combination q * h] at h1
+
+/-- **If pieces with charges other than zero have an arrow and close up exactly, and a mirror only reorders their
+charges, there are at least six of them.** Every piece then has an image in the set, with the mirrored charge. It can be
+its own image, if the mirror leaves its charge alone. Pieces without branes count here. If the mirror reverses the
+charge of a piece, the set must also hold a piece with the reversed charge. Without it the statement does not apply, and
+four pieces can be enough, see `mirrored_four_places`. -/
+theorem mirror_needs_six_places {k : ℕ} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : Fin k → ℤ}
+    (h : roundTrip p q (List.finRange k) = 1) (hne : ∃ i j, p i * q j - q i * p j ≠ 0)
+    (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) {s : Equiv.Perm (Fin k)}
+    (hs : ∀ j, p (s j) = R 0 0 * p j + R 0 1 * q j ∧ q (s j) = R 1 0 * p j + R 1 1 * q j) : 6 ≤ k := by
+  by_contra hk
+  obtain ⟨i, j, hij⟩ := hne
+  have h4 := (fewest_pieces_close h (List.mem_finRange i) (List.mem_finRange j) hij).1
+  rw [List.length_finRange] at h4
+  obtain rfl | rfl : k = 5 ∨ k = 4 := by omega
+  · exact five_pieces_never_close hv h
+  have hj : ∀ {x y : Fin 4}, x ≠ y → p x * q y - q x * p y ≠ 0 := fun {x y} hxy h0 =>
+    (four_pieces_all_joined h ⟨i, j, hij⟩ hxy).2 (h0 ▸ dvd_zero 9)
+  have hm : ∀ x y, p (s x) * q (s y) - q (s x) * p (s y) = -(p x * q y - q x * p y) := fun x y => by
+    obtain ⟨a, b, c, rfl, h0⟩ := mirror_form hR
+    rw [(hs x).1, (hs x).2, (hs y).1, (hs y).2]
+    change (a * p x + b * q x) * (c * p y + -a * q y) - (c * p x + -a * q x) * (a * p y + b * q y) = _
+    linear_combination (-(p x * q y - q x * p y)) * h0
+  have h2 : ∀ x, s (s x) = x := fun x => by
+    by_contra h0
+    refine hj (Ne.symm h0) ?_
+    obtain ⟨a, b, c, rfl, h1⟩ := mirror_form hR
+    rw [(hs (s x)).1, (hs (s x)).2, (hs x).1, (hs x).2]
+    change p x * (c * (a * p x + b * q x) + -a * (c * p x + -a * q x)) -
+      q x * (a * (a * p x + b * q x) + b * (c * p x + -a * q x)) = 0
+    ring
+  have h1 : ∀ x y, s x = x → s y = y → x = y := fun x y hx hy => by
+    by_contra h0
+    have h3 := hm x y
+    rw [hx, hy] at h3
+    exact hj h0 (by omega)
+  have pairs : ∀ s : Equiv.Perm (Fin 4), (∀ x, s (s x) = x) → (∀ x y, s x = x → s y = y → x = y) →
+      (s 0 = 1 ∧ s 2 = 3) ∨ (s 0 = 2 ∧ s 1 = 3) ∨ s 0 = 3 ∧ s 1 = 2 := by decide +kernel
+  have g : ∀ x, Int.gcd (p (s x)) (q (s x)) = Int.gcd (p x) (q x) := fun x => by
+    rw [(hs x).1, (hs x).2, gcd_mirror hR]
+  have t1 := strengths_count_turns h (x := 1) (y := 0) (Or.inl one_ne_zero)
+  have t2 := turns_need_pieces h (List.ne_nil_of_mem (List.mem_finRange 0)) (fun j _ => hv j) 1 0
+  rw [List.length_finRange] at t2
+  have pos : ∀ x, 0 < Int.gcd (p x) (q x) := fun x => Int.gcd_pos_iff.2 (hv x)
+  have fin : ∀ y z t : ℕ, 0 < y → 0 < z → 2 * t + 2 ≤ 4 → y ^ 2 + (z ^ 2) + (y ^ 2 + z ^ 2) = 12 * t → False :=
+    fun y z t hy hz ht h5 => by
+      have hy3 : y < 3 := by
+        by_contra h6
+        have h7 := Nat.pow_le_pow_left (not_lt.1 h6) 2
+        omega
+      have hz3 : z < 3 := by
+        by_contra h6
+        have h7 := Nat.pow_le_pow_left (not_lt.1 h6) 2
+        omega
+      interval_cases y <;> interval_cases z <;> omega
+  have t3 : Int.gcd (p 0) (q 0) ^ 2 + Int.gcd (p 1) (q 1) ^ 2 + Int.gcd (p 2) (q 2) ^ 2 + Int.gcd (p 3) (q 3) ^ 2 =
+      12 * fullTurns p q 1 0 (List.finRange 4) := by
+    have t4 : (([0, 1, 2, 3] : List (Fin 4)).map fun i => Int.gcd (p i) (q i) ^ 2).sum = _ := t1
+    simpa only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, add_assoc] using t4
+  rcases pairs s h2 h1 with ⟨e1, e2⟩ | ⟨e1, e2⟩ | ⟨e1, e2⟩
+  · have g1 := g 0
+    have g2 := g 2
+    rw [e1] at g1
+    rw [e2] at g2
+    exact fin _ _ _ (pos 0) (pos 2) t2 (by rw [g1, g2] at t3; omega)
+  · have g1 := g 0
+    have g2 := g 1
+    rw [e1] at g1
+    rw [e2] at g2
+    exact fin _ _ _ (pos 0) (pos 1) t2 (by rw [g1, g2] at t3; omega)
+  · have g1 := g 0
+    have g2 := g 1
+    rw [e1] at g1
+    rw [e2] at g2
+    exact fin _ _ _ (pos 0) (pos 1) t2 (by rw [g1, g2] at t3; omega)
+
+/-- **Let pieces with charges other than zero, none of them empty, have an arrow and close up exactly, and let a mirror
+only reorder them. If a stack of three or more branes is not its own image, there are at least ten branes, every image
+counted.** The stack and its image have six branes, and there are at least four other pieces
+(`mirror_needs_six_places`). Ten are enough (`five_branes_and_their_images`). Without images seven branes are enough for
+light beside a strong force of three colours whose matter can be heavy (`three_families_close_with_light`). -/
+theorem mirrored_force_needs_ten_branes {k : ℕ} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : Fin k → ℤ}
+    (h : roundTrip p q (List.finRange k) = 1) (hne : ∃ i j, p i * q j - q i * p j ≠ 0)
+    (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) {s : Equiv.Perm (Fin k)}
+    (hs : ∀ j, p (s j) = R 0 0 * p j + R 0 1 * q j ∧ q (s j) = R 1 0 * p j + R 1 1 * q j) {n : Fin k → ℕ}
+    (hn : ∀ j, 1 ≤ n j ∧ n (s j) = n j) (h3 : ∃ j, s j ≠ j ∧ 3 ≤ n j) : 10 ≤ ∑ j, n j := by
+  have hk := mirror_needs_six_places hR h hne hv hs
+  obtain ⟨j, hj, hj3⟩ := h3
+  have h6 : ∑ i ∈ (Finset.univ.erase j).erase (s j), 1 ≤ ∑ i ∈ (Finset.univ.erase j).erase (s j), n i :=
+    Finset.sum_le_sum fun i _ => (hn i).1
+  have h7 : s j ∈ Finset.univ.erase j := Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩
+  rw [Finset.sum_const, Finset.card_erase_of_mem h7, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ,
+    Fintype.card_fin, smul_eq_mul, mul_one] at h6
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j), ← Finset.add_sum_erase _ _ h7, (hn j).2]
+  omega
+
+/-- **Five branes and their images in a mirror can close up exactly, balance and leave light beside a strong force of
+three colours whose matter can be heavy, without a weak force.** The mirror is `(x, y) ↦ (x, -y)`. The pieces are a
+stack of three with the charge `(0, 2)`, which the mirror reverses, and two single branes with the charges `(1, 1)` and
+`(-1, 1)`. The two single branes bind, as in `smallest_with_light_and_force`, and light has the charge `1` on the stack
+of three and `-3` on the bound brane, in sixths, and the opposite charges on the images. The matter is then two quarks
+with the charge `2/3` and two with `-1/3`, one electron, all with partners of the opposite charge, and two fields
+without charge. That is `28` fields, since the double sum counts every field four times. "Can be heavy" is meant as in
+`Binding.LeavesForce`: as many arrows run one way as the other. So with images neither three families nor a weak force
+is needed. If each brane is counted once with its image, five is the least for such a stack when no piece is empty
+(`mirrored_force_needs_ten_branes`), but other sets have five as well, see `mirrored_two_families`. -/
+theorem five_branes_and_their_images :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let P := withMirrorP R ![0, 1, -1] ![2, 1, 1]
+    let Q := withMirrorQ R ![0, 1, -1] ![2, 1, 1]
+    let n : Fin 3 ⊕ Fin 3 → ℕ := Sum.elim ![3, 1, 1] ![3, 1, 1]
+    (IsMirror R ∧ roundTrip P Q (withMirrorList [0, 1, 2]) = 1) ∧
+      (∑ j, (n j : ℤ) * P j = 0 ∧ ∑ j, (n j : ℤ) * Q j = 0) ∧
+      ∑ i, ∑ j, |P i * Q j - Q i * P j| * (n i * n j) = 4 * 28 ∧
+      ∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 P Q ∧ ∃ (l : Fin B.r → ℤ) (s : Fin B.r → Fin B.r),
+        B.IsLight P Q l ∧ ∀ b, B.m (s b) = B.m b ∧ (∀ j, B.x (s b) j = B.x b j.swap) ∧ l (s b) = -l b := by
+  refine ⟨⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel⟩, ⟨by decide +kernel, by decide +kernel⟩,
+    by decide +kernel, ⟨4, ![3, 1, 3, 1], ![Sum.elim ![1, 0, 0] ![0, 0, 0], Sum.elim ![0, 1, 1] ![0, 0, 0],
+      Sum.elim ![0, 0, 0] ![1, 0, 0], Sum.elim ![0, 0, 0] ![0, 1, 1]], by decide +kernel, by decide +kernel⟩, ?_,
+    ⟨0, by decide +kernel⟩, ![1, -3, -1, 3], ![2, 3, 0, 1], ?_, ?_⟩
+  · unfold Binding.KeepsTogether
+    decide +kernel
+  · unfold Binding.IsLight
+    decide +kernel
+  · decide +kernel
+
+/-- **Stacks of `3`, `2` and `1` branes that close up exactly with their images in a mirror and balance can carry two
+families of the Standard Model, and they can carry four.** So both numbers of `mirrored_families_two_or_four` occur. In
+the table of arrows the rows stand for the stacks of three, two and one, and the columns for the same stacks and then
+for their images. A number `m` stands for `m` arrows from the row to the column, or for `-m` arrows back if it is below
+zero, and an arrow from `i` to `j` has the hypercharge `l j - l i`, in sixths. The last line has the numbers of arrows
+from the mirror plane to the stacks. If `t` arrows run from the image of a stack to the stack (minus the number in the
+table) and `s` from the mirror plane, `(t + s) / 2` of the `t` are antisymmetric and `(t - s) / 2` symmetric tensors
+(arXiv 1211.1017, Table 4). A single brane has no antisymmetric ones. The first example has two families, two pairs of
+Higgs-like doublets, and a triplet and three singlets of the weak force without hypercharge, `44` fields in all. The
+second has four families and nothing else, not even a Higgs-like doublet, `60` fields. Both have a second charge `l'`
+without an anomaly beside the hypercharge. -/
+theorem mirrored_two_and_four_families :
+    (let R : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+      let P := withMirrorP R ![1, 0, -1] ![0, 2, -2]
+      let Q := withMirrorQ R ![1, 0, -1] ![0, 2, -2]
+      let n : Fin 3 ⊕ Fin 3 → ℕ := Sum.elim ![3, 2, 1] ![3, 2, 1]
+      let l : Fin 3 ⊕ Fin 3 → ℤ := Sum.elim ![-1, 0, 3] ![1, 0, -3]
+      let l' : Fin 3 ⊕ Fin 3 → ℤ := Sum.elim ![1, 1, 1] ![-1, -1, -1]
+      (IsMirror R ∧ roundTrip P Q (withMirrorList [1, 2, 0]) = 1) ∧
+        (∑ j, (n j : ℤ) * P j = 4 * 1 ∧ ∑ j, (n j : ℤ) * Q j = 4 * 1) ∧
+        (∑ j, n j * l j * P j = 0 ∧ ∑ j, n j * l j * Q j = 0) ∧
+        (∑ j, n j * l' j * P j = 0 ∧ ∑ j, n j * l' j * Q j = 0) ∧
+        (∀ i j, P (.inl i) * Q j - Q (.inl i) * P j = (![Sum.elim ![0, 2, -2] ![1, 0, -1],
+          Sum.elim ![-2, 0, 2] ![0, -4, 4], Sum.elim ![2, -2, 0] ![-1, 4, -3]] : Fin 3 → Fin 3 ⊕ Fin 3 → ℤ) i j) ∧
+        ∀ i, 1 * Q (.inl i) - 1 * P (.inl i) = (![-1, 2, -1] : Fin 3 → ℤ) i) ∧
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let P := withMirrorP R ![1, 2, -3] ![-1, 0, 1]
+    let Q := withMirrorQ R ![1, 2, -3] ![-1, 0, 1]
+    let n : Fin 3 ⊕ Fin 3 → ℕ := Sum.elim ![3, 2, 1] ![3, 2, 1]
+    let l : Fin 3 ⊕ Fin 3 → ℤ := Sum.elim ![-1, 0, -3] ![1, 0, 3]
+    let l' : Fin 3 ⊕ Fin 3 → ℤ := Sum.elim ![0, 1, 0] ![0, -1, 0]
+    (IsMirror R ∧ roundTrip P Q (withMirrorList [1, 2, 0]) = 1) ∧
+      (∑ j, (n j : ℤ) * P j = 4 * 2 ∧ ∑ j, (n j : ℤ) * Q j = 4 * 0) ∧
+      (∑ j, n j * l j * P j = 0 ∧ ∑ j, n j * l j * Q j = 0) ∧
+      (∑ j, n j * l' j * P j = 0 ∧ ∑ j, n j * l' j * Q j = 0) ∧
+      (∀ i j, P (.inl i) * Q j - Q (.inl i) * P j = (![Sum.elim ![0, 2, -2] ![2, 2, -4],
+        Sum.elim ![-2, 0, 2] ![2, 0, -2], Sum.elim ![2, -2, 0] ![-4, -2, 6]] : Fin 3 → Fin 3 ⊕ Fin 3 → ℤ) i j) ∧
+      ∀ i, 2 * Q (.inl i) - 0 * P (.inl i) = (![-2, 0, 2] : Fin 3 → ℤ) i := by
+  refine ⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩, ⟨⟨?_, ?_⟩, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
+    <;> decide +kernel
+
+/-- **Stacks of `3`, `2` and `1` branes, each with an image of its own in a mirror, can close up exactly, balance and
+carry three families of the Standard Model if there is also an empty piece.** So it matters in
+`mirrored_families_two_or_four` that there are just three stacks and no further piece. The mirror is `(x, y) ↦ (y, x)`,
+the empty piece is the last one, and it has the same charge as its image. The lines are to be read as in
+`mirrored_two_and_four_families`. The arrows are three families, three pairs of Higgs-like doublets, three pairs of
+down-type quarks, and three triplets of the weak force without hypercharge, `84` fields in all. -/
+theorem mirrored_three_families_with_an_empty_piece :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let P := withMirrorP R ![1, 2, 0, 1] ![-2, -1, -3, 1]
+    let Q := withMirrorQ R ![1, 2, 0, 1] ![-2, -1, -3, 1]
+    let n : Fin 4 ⊕ Fin 4 → ℕ := Sum.elim ![3, 2, 1, 0] ![3, 2, 1, 0]
+    let l : Fin 4 ⊕ Fin 4 → ℤ := Sum.elim ![-1, 0, 3, 0] ![1, 0, -3, 0]
+    (IsMirror R ∧ roundTrip P Q (withMirrorList [1, 0, 2, 3]) = 1) ∧
+      (∑ j, (n j : ℤ) * P j = 4 * -1 ∧ ∑ j, (n j : ℤ) * Q j = 4 * -1) ∧
+      (∑ j, n j * l j * P j = 0 ∧ ∑ j, n j * l j * Q j = 0) ∧
+      (∀ i j, P (.inl i) * Q j - Q (.inl i) * P j = (![Sum.elim ![0, 3, -3, 3] ![-3, 0, -6, 3],
+        Sum.elim ![-3, 0, -6, 3] ![0, 3, -3, 3],
+        Sum.elim ![3, 6, 0, 3] ![-6, -3, -9, 3],
+        Sum.elim ![-3, -3, -3, 0] ![3, 3, 3, 0]] : Fin 4 → Fin 4 ⊕ Fin 4 → ℤ) i j) ∧
+      ∀ i, -1 * Q (.inl i) - -1 * P (.inl i) = (![3, 3, 3, 0] : Fin 4 → ℤ) i := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> decide +kernel
+
+/-- **Five branes, their images in a mirror and one empty piece can close up exactly, balance and carry two families of
+the Standard Model and no other matter.** The mirror is `(x, y) ↦ (x, -y)`. The pieces are, in this order, a single
+brane, a stack of three, a piece without branes whose charge the mirror reverses, the images of the stack and of the
+single brane, and a stack that is its own image. This last one carries the weak force `SU(2)`; it has two branes here,
+and one if a brane and its image are counted once. The next lines have the images, the balance, the hypercharge in
+sixths, which has no anomaly, and the arrows from the stack of three, from the single brane and from the mirror plane,
+to be read as in `mirrored_two_and_four_families`. The arrows are two each of quark doublets, up and down antiquarks,
+lepton doublets and positrons, `30` fields in all. Counted in this way the set has five branes and `13` carriers of
+force, while three families without images take seven branes, `15` carriers and `57` fields
+(`three_families_close_with_light`). Stacks of this kind are those of the minimal quiver Standard Model of D. Berenstein
+and S. Pinansky (arXiv hep-th/0610104, p. 2), where the matter of the Standard Model is put in. -/
+theorem mirrored_two_families :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 6 → ℤ := ![1, -1, 0, -1, 1, -2]
+    let q : Fin 6 → ℤ := ![-1, 1, 2, -1, 1, 0]
+    let n : Fin 6 → ℕ := ![1, 3, 0, 3, 1, 2]
+    let l : Fin 6 → ℤ := ![-3, -1, 0, 1, 3, 0]
+    (IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1) ∧
+      (∀ j, (R 0 0 * p j + R 0 1 * q j, R 1 0 * p j + R 1 1 * q j) =
+        (![(p 4, q 4), (p 3, q 3), (-p 2, -q 2), (p 1, q 1), (p 0, q 0), (p 5, q 5)] : Fin 6 → ℤ × ℤ) j) ∧
+      (∑ j, (n j : ℤ) * p j = 4 * -2 ∧ ∑ j, (n j : ℤ) * q j = 4 * 0) ∧
+      (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+      (∀ j, p 1 * q j - q 1 * p j = (![0, 0, -2, 2, -2, 2] : Fin 6 → ℤ) j) ∧
+      (∀ j, p 0 * q j - q 0 * p j = (![0, 0, 2, -2, 2, -2] : Fin 6 → ℤ) j) ∧
+      -2 * q 1 - 0 * p 1 = -2 ∧ -2 * q 0 - 0 * p 0 = 2 := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- **Five branes, their images in a mirror and three empty pieces can close up exactly, balance and carry three
+families of the Standard Model and no other matter.** The mirror, the stacks and the lines are as in
+`mirrored_two_families`. The empty pieces are the third one, its image and, between the two, one that is its own image.
+The charge of the mirror plane is zero, so no arrows run from it. The arrows are three each of quark doublets, up and
+down antiquarks, lepton doublets and positrons, `45` fields in all. This matter on these stacks, with a pair of Higgs
+doublets, is in J. J. Heckman, C. Vafa, H. Verlinde and M. Wijnholt (arXiv 0711.0387, p. 12), who do not ask that the
+pieces close up exactly. -/
+theorem mirrored_three_families_alone :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let p : Fin 8 → ℤ := ![-1, 0, 1, 1, 1, 0, -1, 1]
+    let q : Fin 8 → ℤ := ![3, -3, 3, 0, -3, 3, -3, 0]
+    let n : Fin 8 → ℕ := ![1, 3, 0, 0, 0, 3, 1, 2]
+    let l : Fin 8 → ℤ := ![-3, -1, 0, 0, 0, 1, 3, 0]
+    (IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5, 6, 7] = 1) ∧
+      (∀ j, (R 0 0 * p j + R 0 1 * q j, R 1 0 * p j + R 1 1 * q j) =
+        (![(p 6, q 6), (p 5, q 5), (p 4, q 4), (p 3, q 3), (p 2, q 2), (p 1, q 1), (p 0, q 0), (p 7, q 7)] :
+          Fin 8 → ℤ × ℤ) j) ∧
+      (∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧
+      (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+      (∀ j, p 1 * q j - q 1 * p j = (![-3, 0, 3, 3, 3, 0, -3, 3] : Fin 8 → ℤ) j) ∧
+      ∀ j, p 0 * q j - q 0 * p j = (![0, 3, -6, -3, 0, -3, 6, -3] : Fin 8 → ℤ) j := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> decide +kernel
+
+/-- **Stacks of `3`, `3` and `1` branes that close up exactly with their images in a mirror and balance can carry three
+families of the Standard Model, with the weak force inside a second `SU(3)`.** So images alone do not rule out three.
+The mirror is `(x, y) ↦ (y, x)`, and the lines are to be read as in `mirrored_two_and_four_families`, except that `l` is
+the sum of the hypercharges over the branes of a stack. The weak force lives on two of the three branes of the second
+stack, which have the hypercharge `0`, while the third has `-3`, in sixths. The arrows then are three families, and
+besides one quark with the charge `2/3` and two with `-1/3`, each with its partner, and three fields without charge,
+`66` fields in all. There is no Higgs-like doublet. This is the matter of a known model with the forces
+`SU(3) × SU(3) × U(1)`, in which the anomalies cancel only if the number of families is a multiple of three (R. Foot, H.
+N. Long and T. A. Tran, arXiv hep-ph/9402243, abstract and p. 3). -/
+theorem mirrored_three_families :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let P := withMirrorP R ![2, 0, -2] ![-1, 1, 0]
+    let Q := withMirrorQ R ![2, 0, -2] ![-1, 1, 0]
+    let n : Fin 3 ⊕ Fin 3 → ℕ := Sum.elim ![3, 3, 1] ![3, 3, 1]
+    let l : Fin 3 ⊕ Fin 3 → ℤ := Sum.elim ![3 * -1, 0 + 0 + -3, -3] ![3 * 1, 0 + 0 + 3, 3]
+    (IsMirror R ∧ roundTrip P Q (withMirrorList [1, 2, 0]) = 1) ∧
+      (∑ j, (n j : ℤ) * P j = 4 * 1 ∧ ∑ j, (n j : ℤ) * Q j = 4 * 1) ∧
+      (∑ j, l j * P j = 0 ∧ ∑ j, l j * Q j = 0) ∧
+      (∀ i j, P (.inl i) * Q j - Q (.inl i) * P j = (![Sum.elim ![0, 2, -2] ![3, 1, -4],
+        Sum.elim ![-2, 0, 2] ![1, -1, 0], Sum.elim ![2, -2, 0] ![-4, 0, 4]] : Fin 3 → Fin 3 ⊕ Fin 3 → ℤ) i j) ∧
+      ∀ i, 1 * Q (.inl i) - 1 * P (.inl i) = (![-3, 1, 2] : Fin 3 → ℤ) i := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> decide +kernel
+
+/-- Stacks of `3`, `2`, `1` and `1` branes, in this order, carry `u` families of the Standard Model together with their
+images in a mirror, if pairs of opposite charge and fields without charge are left aside. The hypercharge `l` is `-1`,
+`0`, `-3` and `-3` on the stacks, in sixths, and the opposite on their images, and an arrow from `i` to `j` has the
+hypercharge `l j - l i`. The first line says that the hypercharge has no anomaly, the second that there are no colour
+sextets. The others count quark doublets, up antiquarks, down antiquarks, lepton doublets and positrons, each time the
+arrows that bring such a field less those that bring its partner. Here `m` counts arrows between stacks and `s` those
+from the mirror plane, whose charge is `(x, y)`. The antisymmetric tensors of the stack of three, half of `m + s` in
+number, are down quarks, and the symmetric tensors of the single branes, half of `m - s`, are electrons. Both are taken
+off, and these two lines are doubled. -/
+def CarriesMirroredFamilies (u : ℤ) (P Q : Fin 4 ⊕ Fin 4 → ℤ) (x y : ℤ) : Prop :=
+  let m : Fin 4 ⊕ Fin 4 → Fin 4 ⊕ Fin 4 → ℤ := fun i j => P i * Q j - Q i * P j
+  let s : Fin 4 → ℤ := fun i => x * Q (.inl i) - y * P (.inl i)
+  let n : Fin 4 ⊕ Fin 4 → ℤ := Sum.elim ![3, 2, 1, 1] ![3, 2, 1, 1]
+  let l : Fin 4 ⊕ Fin 4 → ℤ := Sum.elim ![-1, 0, -3, -3] ![1, 0, 3, 3]
+  (∑ j, n j * l j * P j = 0 ∧ ∑ j, n j * l j * Q j = 0) ∧
+    m (.inr 0) (.inl 0) = s 0 ∧
+    m (.inl 0) (.inl 1) + m (.inl 0) (.inr 1) = u ∧
+    m (.inr 2) (.inl 0) + m (.inr 3) (.inl 0) = u ∧
+    2 * (m (.inl 2) (.inl 0) + m (.inl 3) (.inl 0)) - (m (.inr 0) (.inl 0) + s 0) = 2 * u ∧
+    m (.inl 1) (.inl 2) + m (.inl 1) (.inl 3) + m (.inr 2) (.inl 1) + m (.inr 3) (.inl 1) = u ∧
+    2 * m (.inl 2) (.inr 3) - (m (.inr 2) (.inl 2) - s 2) - (m (.inr 3) (.inl 3) - s 3) = 2 * u
+
+/-- **With images in a mirror, stacks of `3`, `2`, `1` and `1` branes that close up exactly can carry any number of
+families of the Standard Model.** For every whole number `u` there are four such stacks, none with the charge zero, that
+close up exactly with their images, balance and carry `u` families and further fields that come in pairs of opposite
+charge or have no charge. If `u` is below zero, the families have the opposite hand. Without images the four pieces of a
+family, with the same ranks, close up for three copies only (`family_closes_in_any_order`). The mirror is
+`(x, y) ↦ (x, -y)` for an even `u` and `(x, y) ↦ (y, x)` for an odd one. The reason is `mirrored_sets_twist`: all pieces
+can be sheared along the direction that the mirror reverses, and with each step there are two families more. -/
+theorem mirrored_any_number_of_families (u : ℤ) :
+    ∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin 4 → ℤ) (l : List (Fin 4)) (x y : ℤ),
+      (IsMirror R ∧ l.Perm [0, 1, 2, 3] ∧ (∀ j, p j ≠ 0 ∨ q j ≠ 0) ∧
+        roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1) ∧
+      (∑ i, ((![3, 2, 1, 1] : Fin 4 → ℕ) i : ℤ) * (withMirrorP R p q (.inl i) + withMirrorP R p q (.inr i)) = 4 * x ∧
+        ∑ i, ((![3, 2, 1, 1] : Fin 4 → ℕ) i : ℤ) * (withMirrorQ R p q (.inl i) + withMirrorQ R p q (.inr i)) = 4 * y) ∧
+      CarriesMirroredFamilies u (withMirrorP R p q) (withMirrorQ R p q) x y := by
+  have hone : (1 : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 0, 1] := by decide
+  obtain ⟨k, rfl | rfl⟩ := Int.even_or_odd' u
+  · have hR : IsMirror !![1, 0; 0, -1] := by
+      constructor <;> decide
+    refine ⟨!![1, 0; 0, -1], ![1, 1, -1, 0], ![-k, 6 - k, k - 3, 3], [0, 3, 1, 2], 2, 0,
+      ⟨hR, by decide, ?_, (mirrored_pieces_close hR _ _ _).2 (Or.inl ?_)⟩, ⟨?_, ?_⟩, ?_⟩
+    · intro j
+      fin_cases j <;> simp
+    · change planeShear 1 1 (-k) * (planeShear 1 0 3 * (planeShear 1 1 (6 - k) * (planeShear 1 (-1) (k - 3) * 1))) = 1
+      unfold planeShear
+      rw [Matrix.mul_one, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, hone]
+      exact table_ext (by ring) (by ring) (by ring) (by ring)
+    · simp [Fin.sum_univ_four, withMirrorP]
+    · simp [withMirrorQ]
+    · refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Fin.sum_univ_four, withMirrorP, withMirrorQ]
+      all_goals ring
+  · have hR : IsMirror !![0, 1; 1, 0] := by
+      constructor <;> decide
+    refine ⟨!![0, 1; 1, 0], ![k + 1, k - 5, 2 - k, -3], ![-k, 6 - k, k - 3, 3], [0, 3, 1, 2], 1, 1,
+      ⟨hR, by decide, ?_, (mirrored_pieces_close hR _ _ _).2 (Or.inl ?_)⟩, ⟨?_, ?_⟩, ?_⟩
+    · intro j
+      fin_cases j <;> simp <;> omega
+    · change planeShear 1 (k + 1) (-k) *
+        (planeShear 1 (-3) 3 * (planeShear 1 (k - 5) (6 - k) * (planeShear 1 (2 - k) (k - 3) * 1))) = 1
+      unfold planeShear
+      rw [Matrix.mul_one, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, hone]
+      exact table_ext (by ring) (by ring) (by ring) (by ring)
+    · simp [Fin.sum_univ_four, withMirrorP]
+    · simp [Fin.sum_univ_four, withMirrorQ]
+    · refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Fin.sum_univ_four, withMirrorP, withMirrorQ]
+      all_goals ring
+
+/-- **With images in a mirror, as few as three stacks that close up exactly, of `3`, `3` and `1` branes, can carry any
+number of families of the Standard Model.** Fewer than three do not close up (`mirror_needs_three_pairs`). One brane of
+the second stack of three stands apart, as in `mirrored_three_families`, so the second and the fourth stack of
+`CarriesMirroredFamilies` have the same charge. For `u = 3` the pieces are those of `mirrored_three_families`, and the
+rest is as in `mirrored_any_number_of_families`. -/
+theorem mirrored_any_number_on_three_stacks (u : ℤ) :
+    ∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin 3 → ℤ) (l : List (Fin 3)) (x y : ℤ),
+      (IsMirror R ∧ l.Perm [0, 1, 2] ∧
+        roundTrip (withMirrorP R p q) (withMirrorQ R p q) (withMirrorList l) = 1) ∧
+      (∑ i, ((![3, 3, 1] : Fin 3 → ℕ) i : ℤ) * (withMirrorP R p q (.inl i) + withMirrorP R p q (.inr i)) = 4 * x ∧
+        ∑ i, ((![3, 3, 1] : Fin 3 → ℕ) i : ℤ) * (withMirrorQ R p q (.inl i) + withMirrorQ R p q (.inr i)) = 4 * y) ∧
+      CarriesMirroredFamilies u (withMirrorP R (p ∘ ![0, 1, 2, 1]) (q ∘ ![0, 1, 2, 1]))
+        (withMirrorQ R (p ∘ ![0, 1, 2, 1]) (q ∘ ![0, 1, 2, 1])) x y := by
+  have hneg : (-1 : Matrix (Fin 2) (Fin 2) ℤ) = !![-1, 0; 0, -1] := by decide
+  obtain ⟨k, rfl | rfl⟩ := Int.even_or_odd' u
+  · have hR : IsMirror !![1, 0; 0, -1] := by
+      constructor <;> decide
+    refine ⟨!![1, 0; 0, -1], ![1, 1, -2], ![-k, -k - 2, 2 * k + 2], [2, 1, 0], 2, 0,
+      ⟨hR, by decide, (mirrored_pieces_close hR _ _ _).2 (Or.inr ?_)⟩, ⟨?_, ?_⟩, ?_⟩
+    · change planeShear 1 (-2) (2 * k + 2) * (planeShear 1 1 (-k - 2) * (planeShear 1 1 (-k) * 1)) = -1
+      unfold planeShear
+      rw [Matrix.mul_one, Matrix.mul_fin_two, Matrix.mul_fin_two, hneg]
+      exact table_ext (by ring) (by ring) (by ring) (by ring)
+    · simp [Fin.sum_univ_three, withMirrorP]
+    · simp [withMirrorQ]
+    · refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Fin.sum_univ_four, withMirrorP, withMirrorQ]
+      all_goals ring
+  · have hR : IsMirror !![0, 1; 1, 0] := by
+      constructor <;> decide
+    refine ⟨!![0, 1; 1, 0], ![k + 1, k - 1, -2 * k], ![-k, 2 - k, 2 * k - 2], [1, 2, 0], 1, 1,
+      ⟨hR, by decide, (mirrored_pieces_close hR _ _ _).2 (Or.inr ?_)⟩, ⟨?_, ?_⟩, ?_⟩
+    · change planeShear 1 (k - 1) (2 - k) * (planeShear 1 (-2 * k) (2 * k - 2) * (planeShear 1 (k + 1) (-k) * 1)) = -1
+      unfold planeShear
+      rw [Matrix.mul_one, Matrix.mul_fin_two, Matrix.mul_fin_two, hneg]
+      exact table_ext (by ring) (by ring) (by ring) (by ring)
+    · simp [Fin.sum_univ_three, withMirrorP]
+      ring
+    · simp [Fin.sum_univ_three, withMirrorQ]
+      ring
+    · refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Fin.sum_univ_four, withMirrorP, withMirrorQ]
+      all_goals ring
+
+/-- **Four pieces can close up exactly while a mirror reorders the charges of three of them and reverses the fourth, and
+with the fourth empty they can carry three families of `SU(5)`.** The mirror is `(x, y) ↦ (y, x)`. The pieces are a
+stack of five, a single brane that is its own image, the image of the stack, and the empty piece with the charge
+`(3, -3)`. Three arrows run from the image of the stack to the stack and three from the mirror plane, so there are three
+antisymmetric tensors and no symmetric one, three `10`, and the three arrows from the stack to the single brane are
+three `5̄`. Without the empty piece this set has been in print since 1998 (J. D. Lykken, E. Poppitz and S. P. Trivedi,
+arXiv hep-th/9806080, p. 8), for a point of `ℂ³/ℤ₃`, where the three is the number of complex hidden directions. -/
+theorem mirrored_four_places :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let p : Fin 4 → ℤ := ![-1, -1, 2, 3]
+    let q : Fin 4 → ℤ := ![2, -1, -1, -3]
+    let n : Fin 4 → ℕ := ![5, 1, 5, 0]
+    (IsMirror R ∧ roundTrip p q [0, 1, 2, 3] = 1) ∧
+      (∀ j, (R 0 0 * p j + R 0 1 * q j, R 1 0 * p j + R 1 1 * q j) =
+        (![(p 2, q 2), (p 1, q 1), (p 0, q 0), (-p 3, -q 3)] : Fin 4 → ℤ × ℤ) j) ∧
+      (∑ j, (n j : ℤ) * p j = 4 * 1 ∧ ∑ j, (n j : ℤ) * q j = 4 * 1) ∧
+      (p 2 * q 0 - q 2 * p 0 = 3 ∧ 1 * q 0 - 1 * p 0 = 3) ∧ p 0 * q 1 - q 0 * p 1 = 3 := by
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩ <;> decide +kernel
+
+end MirrorImages
 
 /-! ### Three colours, if there is light and charged matter can be heavy -/
 

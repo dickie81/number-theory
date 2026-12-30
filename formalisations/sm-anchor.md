@@ -664,6 +664,45 @@ The module proves:
   (`SMAnchor.disturbances_spare_the_group`). Where each of the two branes `b` is bound to one of the branes `c` and `d`,
   the forces are `U(3) × U(1) × U(1)`, and what has no anomaly is a common phase, `U(3)`, and one phase whose `u`-th
   power is one (`SMAnchor.bound_forces_are_strong_and_light`).
+- **Pieces with images in a mirror** (`SMAnchor.mirrored_pieces_close`, `SMAnchor.mirrored_sets_twist`,
+  `SMAnchor.mirror_needs_three_pairs`, `SMAnchor.mirror_needs_six_places`, `SMAnchor.mirrored_force_needs_ten_branes`):
+  call a table `R` of whole numbers with `R² = 1` and determinant `−1` a *mirror* (`SMAnchor.IsMirror`; it stands for an
+  orientifold, a reflection of the hidden space), and give each piece with the charge `v` an image with the charge `Rv`
+  (this is not the mirror image of a family). Go round the pieces in some order, and then round their images in the
+  reverse order. Pieces and images together close up exactly if and only if going round the pieces alone gives `1` or
+  `−1` (`SMAnchor.mirrored_pieces_close`). So they still do after all pieces are sheared along a direction that the
+  mirror reverses. Such a shear also keeps the strengths of the pieces, the arrows among them and what each piece and
+  its image bring to the balance, and changes only the arrows between pieces and images and those from the mirror plane
+  (`SMAnchor.mirrored_sets_twist`). If there is at least one piece and no charge is zero, there are then at least three
+  pieces, and if there are three, two arrows run between any two of them (`SMAnchor.mirror_needs_three_pairs`). Now let
+  a set of pieces with charges other than zero have an arrow and close up exactly, and let the mirror only reorder its
+  charges. Then it has at least six pieces, images included (`SMAnchor.mirror_needs_six_places`). If moreover every
+  piece has at least one brane and as many as its image, and some piece with three or more branes is not its own image,
+  there are at least ten branes, images included (`SMAnchor.mirrored_force_needs_ten_branes`).
+- **Families on pieces with images** (`SMAnchor.mirrored_families_two_or_four`,
+  `SMAnchor.mirrored_two_and_four_families`, `SMAnchor.mirrored_three_families_with_an_empty_piece`,
+  `SMAnchor.mirrored_two_families`, `SMAnchor.mirrored_three_families_alone`, `SMAnchor.mirrored_three_families`,
+  `SMAnchor.mirrored_any_number_of_families`, `SMAnchor.mirrored_any_number_on_three_stacks`,
+  `SMAnchor.mirrored_four_places`, `SMAnchor.five_branes_and_their_images`): with images the balance asks that the
+  charges of all branes and images add up to four times a charge `o`, that of the mirror plane, which the reflection
+  leaves in place. If `t` arrows run from the image of a stack to the stack and `s` from `o` to it, `(t + s)/2` of the
+  `t` count as antisymmetric tensors and `(t − s)/2` as symmetric ones (*sextets* for three branes). Let just three
+  stacks (pieces with branes), of `3`, `2` and `1` branes, close up exactly with their images and balance. Then the net
+  number `u` of quark doublets is even. Suppose there are no colour sextets. If `u` up antiquarks run from the single
+  brane, or `u` from its image, `u` is `0`, `±2` or `±4`, and if the up antiquarks are `u` antisymmetric tensors, `u` is
+  `0` (`SMAnchor.mirrored_families_two_or_four`). Two and four families of the Standard Model both occur, and four can
+  come without any other matter (`SMAnchor.mirrored_two_and_four_families`). With an empty piece and its image besides,
+  three occur too (`SMAnchor.mirrored_three_families_with_an_empty_piece`). Stacks of `3`, `2`, `1` and `1` branes can
+  carry every number of families, besides fields in pairs of opposite charge or without charge
+  (`SMAnchor.mirrored_any_number_of_families`), and so can stacks of `3`, `3` and `1` branes, with one brane of the
+  second stack apart from the other two (`SMAnchor.mirrored_any_number_on_three_stacks`). For three families the matter
+  on these three stacks is that of a known model (`SMAnchor.mirrored_three_families`). A stack of three, a single brane,
+  their images and a stack of two that is its own image can carry two families and no other matter if there is also one
+  empty piece (`SMAnchor.mirrored_two_families`), and three families and no other matter if there are three
+  (`SMAnchor.mirrored_three_families_alone`). With one empty piece, a stack of five, its image and a single brane can
+  carry three families of `SU(5)` (`SMAnchor.mirrored_four_places`). Stacks of `3`, `1` and `1` branes with images can
+  leave light beside a strong force of three colours whose matter can be heavy, and no weak force
+  (`SMAnchor.five_branes_and_their_images`). All these sets close up exactly and balance.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2250,12 +2289,12 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.six_pieces_with_light_and_force`), and four can with six branes if one more shear may be left over
   (`SMAnchor.open_list_with_light_and_force`). With only one of the two facts the ranks `3, 1, 1, 1` have fewer branes
   and fewer carriers of force, and carriers and matter fields together are `72` for both lists
-  (`SMAnchor.one_fact_alone`). The branes here have no images under an orientifold, a reflection of the hidden space,
-  and cannot move along hidden directions, and matter is counted as the difference between left-handed and right-handed
-  fields. The list has no right-handed neutrino. A family that has one as a field of its own, as in
-  `SMAnchor.family_fits_iff`, takes five pieces, and five never close up exactly (`SMAnchor.five_pieces_never_close`).
-  The list brings three pairs of Higgs-like doublets, and three carriers of force beside the twelve of the Standard
-  Model. No strength of a force and no mass follows.
+  (`SMAnchor.one_fact_alone`). The branes here have no images under an orientifold, a reflection of the hidden space
+  (with them the answer can change, see below), and cannot move along hidden directions, and matter is counted as the
+  difference between left-handed and right-handed fields. The list has no right-handed neutrino. A family that has one
+  as a field of its own, as in `SMAnchor.family_fits_iff`, takes five pieces, and five never close up exactly
+  (`SMAnchor.five_pieces_never_close`). The list brings three pairs of Higgs-like doublets, and three carriers of force
+  beside the twelve of the Standard Model. No strength of a force and no mass follows.
 - **The parts of this are in print, and no source was found for the whole.** The table of arrows is in Anastasopoulos,
   Dijkstra, Kiritsis and Schellekens (2006, p. 17), with three families put in; they call it the minimal realization of
   the Standard Model in terms of oriented strings (p. 18). A review of 2022 prints it again and knows string
@@ -2303,6 +2342,48 @@ an arithmetic home and show where that home stops.
   charges, and it needs the Higgs-like doublets, because without them the pieces do not balance. The charges that
   Intriligator and Wecht (2004, p. 19) print for four other pieces have the sizes `3`, `2`, `2`, `1`, `1` and `1` and
   fit it too.
+- **If branes may have images in a mirror, closing up exactly allows any number of families.** In many string models the
+  hidden space has an orientifold, a reflection that gives every brane an image. The statements above leave images out,
+  and this choice matters. With images the balance includes the charge of the mirror plane, and that the closing does
+  not is a choice. Stacks of `3`, `2`, `1` and `1` branes that meet both can carry any number of families of the
+  Standard Model, besides fields in pairs of opposite charge or without charge
+  (`SMAnchor.mirrored_any_number_of_families`), because pieces and images can be twisted against each other without any
+  change in the closing, the balance and the strengths (`SMAnchor.mirrored_sets_twist`). Without images and further
+  pieces, stacks of these sizes close up exactly for three families only (`SMAnchor.family_closes_in_any_order`). With
+  just three stacks any number is possible too, on `3`, `3` and `1` branes
+  (`SMAnchor.mirrored_any_number_on_three_stacks`). Just three stacks of `3`, `2` and `1` branes, each with an image of
+  its own, can carry two families or four and never three (`SMAnchor.mirrored_two_and_four_families`,
+  `SMAnchor.mirrored_families_two_or_four`). But as soon as an empty piece and its image are added, they can carry three
+  as well (`SMAnchor.mirrored_three_families_with_an_empty_piece`).
+- **Which set is the smallest then depends on how images are counted.** If a brane and its image count as one, five
+  branes are enough for light beside a strong force of three colours whose matter can be heavy, without a weak force
+  (`SMAnchor.five_branes_and_their_images`), and, if further pieces may be empty, also for two or three families of the
+  Standard Model and no other matter (`SMAnchor.mirrored_two_families`, `SMAnchor.mirrored_three_families_alone`). If
+  every image counts as a brane of its own, the five are ten, and with no piece empty and the stack of the strong force
+  not its own image there are no sets with fewer (`SMAnchor.mirrored_force_needs_ten_branes`), so the seven branes
+  without images that carry three families stay the fewest (`SMAnchor.fewest_branes_with_light_and_force`). Heckman and
+  others (2008, pp. 10 and 11) count a stack and its image once when they compare sets with and without images by the
+  number of stacks, but that is a choice too. So these seven are the fewest only if images are left out, or if each
+  image counts as a brane of its own. Whether nature has such a mirror is open.
+- **Families on branes with images are well known, and no source was found that asks branes with images to close up
+  exactly.** For stacks on a six-torus, each with an image of its own, and a mirror that changes one sign, the number of
+  families is even (Blumenhagen, Görlich, Körs and Lüst 2000, pp. 18 and 19). Three come with a tilted torus, which
+  gives the other kind of mirror, in suitable coordinates `(x, y) ↦ (y, x)` (Blumenhagen, Körs and Lüst 2001, pp. 6 and
+  8), or with a stack that is its own image (Douglas and Taylor 2007, p. 37). The matter on the stacks of `3`, `3` and
+  `1` branes is, for three families, that of a model of Foot, Long and Tran (1994, p. 3), whose anomalies cancel only if
+  the number of families is a multiple of three, and Addazi, Valle and Vaquera-Araujo (2016) put a model of this kind on
+  branes with images. The sets with two and with three families and no other matter have the stacks of the minimal
+  quiver Standard Model of Berenstein and Pinansky (2007, p. 2), and the matter of the second, with a pair of Higgs
+  doublets, is in Heckman and others (2008, pp. 11 and 12). Three families on stacks of `3`, `2` and `1` branes are also
+  in Anastasopoulos and others (2006, pp. 27 and 28). None of them asks for exact closing. In the set with two families
+  the down antiquarks are antisymmetric tensors, and Berenstein and Pinansky note that this forbids some of the quark
+  masses. Without its empty piece the set with three families of `SU(5)` (`SMAnchor.mirrored_four_places`), for the
+  point `ℂ³/ℤ₃` with a mirror, is in Lykken, Poppitz and Trivedi (1999, p. 8) and in Aldazabal, Ibáñez, Quevedo and
+  Uranga (2000, p. 29); its three is the number of complex hidden directions. Degtyarev and Salepci (2013, Theorem 4.9)
+  classify sets of shears of strength one that close up and that a mirror maps to themselves, if at least one shear is
+  its own image. The case of `SMAnchor.mirrored_pieces_close`, where every piece has an image of its own, was not found
+  in print, but its key step was: a table `X` of whole numbers with determinant one and `X R X⁻¹ R = 1` is `1` or `−1`
+  (Salepci 2012, Lemma 3.6, for sets in which every shear is its own image).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -2490,6 +2571,22 @@ itself. What is proved is relative, as listed.
   Wecht, *Baryon charges in 4D superconformal field theories and their AdS duals*, Commun. Math. Phys. 245 (2004), 407,
   arXiv hep-th/0305046, p. 19; and the papers of Anastasopoulos and others (2006), p. 19, of Gato-Rivera and Schellekens
   (2014), p. 48, and of Buican and others (2007), p. 7, named above.
+- Pieces with images in a mirror: R. Blumenhagen, L. Görlich, B. Körs and D. Lüst, *Noncommutative compactifications of
+  type I strings on tori with magnetic background flux*, JHEP 10 (2000), 006, arXiv hep-th/0007024, pp. 18 and 19; R.
+  Blumenhagen, B. Körs and D. Lüst, *Type I strings with F- and B-flux*, JHEP 02 (2001), 030, arXiv hep-th/0012156, pp.
+  6 and 8; A. Degtyarev and N. Salepci, *Products of pairs of Dehn twists and maximal real Lefschetz fibrations*, Nagoya
+  Math. J. 210 (2013), 83, arXiv 1110.4093, p. 7 and Theorem 4.9; N. Salepci, *Classification of totally real elliptic
+  Lefschetz fibrations via necklace diagrams*, J. Knot Theory Ramifications 21 (2012), 1250089, arXiv 1104.1794, Lemma
+  3.6; M. R. Douglas and W. Taylor, *The landscape of intersecting brane models*, JHEP 01 (2007), 031, arXiv
+  hep-th/0606109, p. 37; S. Franco, A. Hanany, D. Krefl, J. Park, A. M. Uranga and D. Vegh, *Dimers and orientifolds*,
+  JHEP 09 (2007), 075, arXiv 0707.0298, pp. 43 and 44; J. D. Lykken, E. Poppitz and S. P. Trivedi, *Branes with GUTs and
+  supersymmetry breaking*, Nucl. Phys. B 543 (1999), 105, arXiv hep-th/9806080, p. 8; R. Foot, H. N. Long and T. A.
+  Tran, *`SU(3)_L ⊗ U(1)_N` and `SU(4)_L ⊗ U(1)_N` gauge models with right-handed neutrinos*, Phys. Rev. D 50 (1994),
+  R34, arXiv hep-ph/9402243, abstract and p. 3; A. Addazi, J. W. F. Valle and C. A. Vaquera-Araujo, *String completion
+  of an `SU(3)_c ⊗ SU(3)_L ⊗ U(1)_X` electroweak model*, Phys. Lett. B 759 (2016), 471, arXiv 1604.02117, p. 4; and the
+  papers of Berenstein and Pinansky (2007), p. 2, of Heckman and others (2008), pp. 10 to 12, of Anastasopoulos and
+  others (2006), pp. 27 and 28, of Anastasopoulos and others (2013), eqs. (3.2) and (3.9) and Table 4, named above, and
+  of Aldazabal and others (2000), p. 29, named below.
 - Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
   a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
@@ -2858,6 +2955,18 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.disturbances_spare_the_group` stand for these, and which of them exist is not asked.
   `SMAnchor.family_matter_is_standard` says how the matrices act on the six kinds of fields; that these are quarks,
   leptons and Higgs-like doublets is told in words.
+- **Pieces with images in a mirror.** In Lean a mirror is a table `R` of whole numbers with `R² = 1` and determinant
+  `−1`, and pieces and images are lists of pairs of whole numbers. The rest is taken from the literature and not
+  formalised: that an orientifold acts on the charges by such a table (Degtyarev and Salepci 2013, p. 7, for the two
+  kinds of table and the reversed order; Franco and others 2007, pp. 43 and 44, for an example with branes), that the
+  charges of all branes and images add up to four times the charge of the mirror plane, how many tensors a stack has,
+  and that light, which charges an image with the opposite sign, has no anomaly if `∑ⱼ lⱼ nⱼ vⱼ = 0` over all branes and
+  images (Anastasopoulos, Cvetič, Richter and Vaudrevange 2013, eqs. (3.2) and (3.9) and Table 4). A stack that is its
+  own image has orthogonal or symplectic forces. In `SMAnchor.mirrored_two_families` and
+  `SMAnchor.mirrored_three_families_alone` the symplectic ones, `Sp(2) = SU(2)`, are assumed. That pieces and images
+  close up exactly together, the mirror plane having no shear, is a choice, carried over from the sets without images.
+  Whether a hidden space with a given set exists is not asked. That arrows are particles, and which ones, is told in
+  words, as for the sets without images.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -3284,6 +3393,23 @@ No paper here uses these results; they are formalised for their own sake.
   `(det Aₐ)^u = (c d²)^u`, and those at the two others follow. So the quotients `ζ = det Aₐ / (c d²)` and
   `ω = det B_b / (c d)` are two coordinates, `d` is a third, and what is left after dividing `Aₐ` and `B_b` by the right
   products of `d`, `ζ` and `ω` is a pair of matrices whose determinants multiply to one, after a complex conjugation.
+- **Pieces with images.** Seen in the mirror, an image undoes what its piece does. So if `X` is the table of going round
+  the pieces and `Y` that of going round the images, `X R Y = R`, and `X Y = 1` holds exactly if `X` commutes with `R`.
+  A table of whole numbers with determinant one that commutes with a mirror is `1` or `−1`. If three shears together
+  give `−1`, two of them give minus the inverse of the third, and the traces show that two arrows run between any two of
+  the three; if they give `1`, all charges are zero. For a set whose charges a mirror only reorders, four or five pieces
+  have to be excluded. Five never close up exactly. Of four, any two are joined by arrows, so they are two pairs of a
+  piece and its image, and the strengths, twice the sum of two squares, would have to add up to twelve.
+- **Families on pieces with images.** For the stacks `a`, `b`, `c` of `3`, `2` and `1` branes, two arrows between any
+  two mean that the charge of `c` is the sum or the difference of those of `a` and `b`, up to sign. Counting the arrows
+  from `a` to both sides of the balance then shows that `u` is even. Without colour sextets, either `u` is zero or the
+  charge of the mirror plane is the sum of the charges of `a` and its image. In the second case two linear equations are
+  left for `u` and the number of arrows between `a` and its image, and with the up antiquarks they give the values
+  named. The examples are checked by computation. For any number of families, all pieces of one set are sheared again
+  and again along the direction that the mirror reverses. Going round the pieces then gives the old table seen through
+  the shear, so `1` stays `1` and `−1` stays `−1`. The shear does not change the part of a charge that enters the
+  balance, and each step brings two families more. So the charges are given by one formula for even and one for odd
+  numbers, and what is left are identities between polynomials.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which

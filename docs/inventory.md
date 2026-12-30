@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3235 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3250 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1947 |
+| `lib/core` | 320 | 1962 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2109,6 +2109,21 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.family_matter_is_standard`: The common phase acts on no matter between the pieces of one family, and the Standard Model's group acts on this matter as on one family with a pair of Higgs-like doublets ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.disturbances_spare_the_group`: On the pieces of one family, a further instanton that leaves light and the common phase alone breaks nothing of the Standard Model's group ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.bound_forces_are_strong_and_light`: When the Higgs fields have taken their values, the anomalies leave the group `U(3)` of the strong force and light on pieces that carry `u` copies of one family, times a common phase, times a phase whose `u`-th power is one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_pieces_close`: Pieces and their images in a mirror close up exactly if and only if going round the pieces alone gives `1` or `-1` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_sets_twist`: If all pieces are sheared along a direction that a mirror reverses, pieces and images close up exactly if and only if they did before, and the balance, the strengths and the arrows among the pieces stay the same ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirror_needs_three_pairs`: Pieces with charges other than zero that close up exactly together with their images in a mirror are at least three, and if they are exactly three, two arrows run between any two of them ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_families_two_or_four`: Let just three stacks, of `3`, `2` and `1` branes, close up exactly with their images in a mirror and balance. Then the number of quark doublets is even, and if there are no colour sextets and as many up antiquarks as quark doublets, it is zero, two or four ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirror_needs_six_places`: If pieces with charges other than zero have an arrow and close up exactly, and a mirror only reorders their charges, there are at least six of them ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_force_needs_ten_branes`: Let pieces with charges other than zero, none of them empty, have an arrow and close up exactly, and let a mirror only reorder them. If a stack of three or more branes is not its own image, there are at least ten branes, every image counted ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.five_branes_and_their_images`: Five branes and their images in a mirror can close up exactly, balance and leave light beside a strong force of three colours whose matter can be heavy, without a weak force ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_two_and_four_families`: Stacks of `3`, `2` and `1` branes that close up exactly with their images in a mirror and balance can carry two families of the Standard Model, and they can carry four ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_three_families_with_an_empty_piece`: Stacks of `3`, `2` and `1` branes, each with an image of its own in a mirror, can close up exactly, balance and carry three families of the Standard Model if there is also an empty piece ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_two_families`: Five branes, their images in a mirror and one empty piece can close up exactly, balance and carry two families of the Standard Model and no other matter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_three_families_alone`: Five branes, their images in a mirror and three empty pieces can close up exactly, balance and carry three families of the Standard Model and no other matter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_three_families`: Stacks of `3`, `3` and `1` branes that close up exactly with their images in a mirror and balance can carry three families of the Standard Model, with the weak force inside a second `SU(3)` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_any_number_of_families`: With images in a mirror, stacks of `3`, `2`, `1` and `1` branes that close up exactly can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_any_number_on_three_stacks`: With images in a mirror, as few as three stacks that close up exactly, of `3`, `3` and `1` branes, can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mirrored_four_places`: Four pieces can close up exactly while a mirror reorders the charges of three of them and reverses the fourth, and with the fourth empty they can carry three families of `SU(5)` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cubic_total`: The cubic anomaly of the matter ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_complete`: No cubic anomaly means complete families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.netFamilies_pairs`: With pairs and opposite singles only, the pairs count the families ([note](../formalisations/sm-anchor.md))
