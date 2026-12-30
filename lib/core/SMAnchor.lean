@@ -534,6 +534,16 @@ singles the group out, and the facts that limit the answer.
   `2¹⁵` ways to take one charge from each pair exactly two balance, the family and its mirror image. With three or
   four variables only zero balances. No symmetry between the fifteen numbers is assumed; that `10 + 5̄` is anomaly-free
   is textbook. The statement was found after the answer was known, and `N` is free: one family, not three.
+* **One grid for the forces and one family** (`force_grid_cell`, `force_grid_cell_corners`, `forces_left_at_corner`,
+  `farthest_from_force_grid`, `chessboard_sums_vanish`, `chessboard_balances_iff`, `chessboard_corners_one_family`): the
+  charges of the force carriers of `SU(n)` span a grid, the whole-number vectors of `n` places with sum zero. Its cell
+  is the shadow of the unit cube with `n` directions along the cube's long diagonal, and the cell's `2ⁿ − 2` corners are
+  the shadows (`cornerShadow`) of the cube's corners without the two ends of that diagonal. The farther out a corner
+  lies, the fewer forces are left there, and the farthest corners are the points of space farthest from the whole grid.
+  Coloured like a chessboard, the cube's corners fall into two opposite halves that are each balanced exactly for odd
+  `n ≥ 5`. For five places one half is a Standard Model family with a right-handed neutrino, and a farthest corner
+  leaves `S(U(2) × U(3))`. Each part is known or elementary, and the parts were put together after the answer was known.
+  One family comes out, not three, and no mass or strength.
 * **A home for the Higgs field** (`higgs_home`, `higgs_home_charges`, `higgs_home_unique`, `higgs_home_six`,
   `higgs_home_conditions`, `mirrors_keep_iff`, `mirrors_flip_iff`, `higgs_home_fields`, `higgs_hexagon`,
   `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_keeps_fields`,
@@ -22762,6 +22772,672 @@ theorem short_charges_two_halves (s₁ s₂ s₃ s₄ s₅ t₁₂ t₁₃ t₁�
           h8, h9, h10, h11, h12, h13, h14, h15⟩⟩
 
 end ShortCharges
+
+/-! ### The cell of the force grid, and the chessboard on its corners
+
+Take `n` places. The charges of the force carriers of `SU(n)` are the vectors `eᵢ − eⱼ`, and their whole-number
+combinations, the whole-number vectors with sum zero, form a grid, the *force grid*. Its cell, the set of points with no
+grid point nearer than the origin, is the shadow of the unit cube with `n` directions along the cube's long diagonal
+(`force_grid_cell`), and its corners are the shadows of the cube's corners (`force_grid_cell_corners`). The farther a
+corner lies from the middle, the fewer forces are left there (`forces_left_at_corner`), and the farthest corners are the
+points of space farthest from the whole grid (`farthest_from_force_grid`).
+
+Colour the cube's corners like a chessboard, by whether the number of their ones is even or odd. The two colours are
+opposite halves, each of them balanced, exactly for an odd number of places from five on (`chessboard_balances_iff`),
+and for five places the even half is one Standard Model family with a right-handed neutrino
+(`chessboard_corners_one_family`). Each part is known or elementary, and the parts were put together after the answer
+was known. One family comes out, not three, and no mass or strength. -/
+
+section ForceGrid
+
+/-- **The shadow of a corner of the cube.** The corner `S` of the unit cube with one direction for each place, seen
+along the cube's long diagonal: `1` on the set `S` and `0` off it, minus the mean of these entries. For `n` places and
+`S` of size `k` these are the charges of the antisymmetric power `Λᵏ ℂⁿ`. -/
+noncomputable def cornerShadow {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Finset ι) (i : ι) : ℝ :=
+  (if i ∈ S then 1 else 0) - (S.card : ℝ) / Fintype.card ι
+
+/-- **The cell of the force grid is the shadow of a cube, and the mirror shape of the forces.** The charges of the force
+carriers of `SU(n)` are the vectors `eᵢ − eⱼ` of `n` places, and their whole-number combinations are all whole-number
+vectors with sum zero: the *force grid*. For a vector `h` with sum zero, three things mean the same. Its product with
+every `eᵢ − eⱼ` is at most one: `h` lies in the mirror shape (the polar body) of the shape whose corners are these
+charges. It is a point of the unit cube minus its mean: `h` lies in the cube's shadow along the long diagonal. And no
+grid point is nearer to it than the origin: `h` lies in the cell of the origin (the Voronoi cell). All three
+descriptions are known. -/
+theorem force_grid_cell {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {h : ι → ℝ} (h0 : ∑ i, h i = 0) :
+    ((∀ i j, h i - h j ≤ 1) ↔
+        ∃ c : ι → ℝ, (∀ i, 0 ≤ c i ∧ c i ≤ 1) ∧ ∀ i, h i = c i - (∑ j, c j) / Fintype.card ι) ∧
+      ((∀ i j, h i - h j ≤ 1) ↔ ∀ z : ι → ℤ, ∑ i, z i = 0 → ∑ i, h i ^ 2 ≤ ∑ i, (h i - z i) ^ 2) ∧
+      ∀ (j : ι) (z : ι → ℤ), ∑ i, z i = 0 → z = ∑ i, z i • (Pi.single i 1 - Pi.single j 1 : ι → ℤ) := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  obtain ⟨a, ha⟩ := Finite.exists_min h
+  refine ⟨⟨fun hd => ⟨fun i => h i - h a, fun i => ⟨sub_nonneg.2 (ha i), hd i a⟩, fun i => ?_⟩, ?_⟩,
+    ⟨fun hd z hz => ?_, fun hz i j => ?_⟩, fun j z hz => ?_⟩
+  · rw [Finset.sum_sub_distrib, h0, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    field_simp
+    ring
+  · rintro ⟨c, hc, he⟩ i j
+    rw [he i, he j]
+    linarith [(hc i).2, (hc j).1]
+  · have hz' : ∑ i, (z i : ℝ) = 0 := by exact_mod_cast hz
+    have key : ∀ i, 0 ≤ (z i : ℝ) ^ 2 + z i - 2 * (h i - h a) * z i := by
+      intro i
+      have h1 : 0 ≤ h i - h a := sub_nonneg.2 (ha i)
+      have h2 := hd i a
+      rcases le_or_gt (z i) 0 with hle | hgt
+      · have h3 : (z i : ℝ) ≤ 0 := by exact_mod_cast hle
+        have h4 : 0 ≤ z i ^ 2 + z i := by nlinarith [Int.le_self_sq (-z i)]
+        have h5 : (0 : ℝ) ≤ (z i : ℝ) ^ 2 + z i := by exact_mod_cast h4
+        nlinarith
+      · have h3 : (1 : ℝ) ≤ z i := by exact_mod_cast hgt
+        nlinarith
+    have hs := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => key i
+    have e : ∑ i, (h i - z i) ^ 2 - ∑ i, h i ^ 2 =
+        ∑ i, ((z i : ℝ) ^ 2 + z i - 2 * (h i - h a) * z i) - (1 + 2 * h a) * ∑ i, (z i : ℝ) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [hz', mul_zero, sub_zero] at e
+    linarith
+  · by_cases hij : i = j
+    · subst hij
+      simp
+    · have hs := hz (Pi.single i 1 - Pi.single j 1) (by simp)
+      have e : ∑ k, (h k - ((Pi.single i 1 - Pi.single j 1 : ι → ℤ) k : ℝ)) ^ 2 =
+          ∑ k, h k ^ 2 - (2 * h i - 1) + (2 * h j + 1) := by
+        have e1 : ∀ k, (h k - ((Pi.single i 1 - Pi.single j 1 : ι → ℤ) k : ℝ)) ^ 2 =
+            h k ^ 2 - (if k = i then 2 * h i - 1 else 0) + (if k = j then 2 * h j + 1 else 0) := by
+          intro k
+          by_cases hi : k = i
+          · subst hi
+            simp [hij]
+            ring
+          · by_cases hj : k = j
+            · subst hj
+              simp [hi]
+              ring
+            · simp [hi, hj]
+        rw [Finset.sum_congr rfl fun k _ => e1 k, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+        simp
+      rw [e] at hs
+      linarith
+  · funext k
+    rw [Finset.sum_apply]
+    simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hz,
+      zero_mul, sub_zero]
+    simp [Pi.single_apply]
+
+/-- The entries of a corner's shadow add up to zero. -/
+private theorem cornerShadow_sum {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Finset ι) :
+    ∑ i, cornerShadow S i = 0 := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  simp only [cornerShadow, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  simp
+  field_simp
+  ring
+
+/-- The squared length of a corner's shadow. -/
+private theorem cornerShadow_sq {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Finset ι) :
+    ∑ i, cornerShadow S i ^ 2 = (S.card : ℝ) * (Fintype.card ι - S.card) / Fintype.card ι := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  have e : ∀ i, cornerShadow S i ^ 2 =
+      (if i ∈ S then 1 - 2 * ((S.card : ℝ) / Fintype.card ι) else 0) + ((S.card : ℝ) / Fintype.card ι) ^ 2 := by
+    intro i
+    by_cases hi : i ∈ S
+    · simp only [cornerShadow, hi, ite_true]
+      ring
+    · simp only [cornerShadow, hi, ite_false]
+      ring
+  rw [Finset.sum_congr rfl fun i _ => e i, Finset.sum_add_distrib, Finset.sum_ite_mem, Finset.univ_inter,
+    Finset.sum_const, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, nsmul_eq_mul]
+  field_simp
+  ring
+
+/-- Two entries of a corner's shadow differ by at most one. -/
+private theorem cornerShadow_mem {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Finset ι) (i j : ι) :
+    cornerShadow S i - cornerShadow S j ≤ 1 := by
+  unfold cornerShadow
+  split_ifs <;> linarith
+
+/-- **The corners of the cell are the shadows of the cube's corners.** For `n ≥ 2` places the corners (extreme points)
+of the cell of `force_grid_cell` are exactly the vectors `cornerShadow S` for the sets `S` other than the empty and the
+full one, and no two of these coincide: there are `2ⁿ − 2` corners. The two corners left out are the ends of the long
+diagonal; both fall on the middle of the shadow. -/
+theorem force_grid_cell_corners {ι : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι] :
+    Set.extremePoints ℝ {h : ι → ℝ | ∑ i, h i = 0 ∧ ∀ i j, h i - h j ≤ 1} =
+        cornerShadow '' {S : Finset ι | S.Nonempty ∧ S ≠ Finset.univ} ∧
+      (cornerShadow '' {S : Finset ι | S.Nonempty ∧ S ≠ Finset.univ}).ncard = 2 ^ Fintype.card ι - 2 ∧
+      cornerShadow (∅ : Finset ι) = 0 ∧ cornerShadow (Finset.univ : Finset ι) = 0 := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  have hpos : (0 : ℝ) < Fintype.card ι := lt_of_le_of_ne (Nat.cast_nonneg _) hn.symm
+  refine ⟨?_, ?_, funext fun i => by simp [cornerShadow], funext fun i => by simp [cornerShadow, hn]⟩
+  · ext h
+    rw [mem_extremePoints_iff_left]
+    constructor
+    · rintro ⟨⟨h0, hd⟩, hext⟩
+      obtain ⟨a, ha⟩ := Finite.exists_min h
+      -- every entry is the least one or one more
+      have h01 : ∀ i, h i = h a ∨ h i = h a + 1 := by
+        intro i
+        by_contra hcon
+        rw [not_or] at hcon
+        have hlo : 0 < h i - h a := sub_pos.2 (lt_of_le_of_ne (ha i) (Ne.symm hcon.1))
+        have hhi : h i - h a < 1 := lt_of_le_of_ne (hd i a) fun e => hcon.2 (by linarith)
+        obtain ⟨ε, hε, h1, h2⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ h i - h a ∧ ε ≤ 1 - (h i - h a) :=
+          ⟨min (h i - h a) (1 - (h i - h a)), lt_min hlo (by linarith), min_le_left _ _, min_le_right _ _⟩
+        have hmem : ∀ δ : ℝ, |δ| ≤ ε →
+            (fun k => h k + δ * ((if k = i then 1 else 0) - 1 / (Fintype.card ι : ℝ))) ∈
+              {h : ι → ℝ | ∑ i, h i = 0 ∧ ∀ i j, h i - h j ≤ 1} := by
+          intro δ hδ
+          have hδ' := abs_le.1 hδ
+          refine ⟨?_, fun j k => ?_⟩
+          · rw [Finset.sum_add_distrib, h0, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const,
+              Finset.card_univ, nsmul_eq_mul]
+            simp [hn]
+          · have hj := ha j
+            have hk := ha k
+            have hjk := hd j k
+            by_cases hji : j = i
+            · by_cases hki : k = i
+              · simp only [hji, hki]
+                linarith
+              · simp only [hji, hki, ite_true, ite_false]
+                linarith [hδ'.2]
+            · by_cases hki : k = i
+              · simp only [hji, hki, ite_true, ite_false]
+                have hja := hd j a
+                linarith [hδ'.1]
+              · simp only [hji, hki, ite_false]
+                linarith
+        have hx := hext _ (hmem ε (by rw [abs_of_pos hε])) _ (hmem (-ε) (by rw [abs_neg, abs_of_pos hε]))
+          ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, by
+            funext k
+            simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+            ring⟩
+        have hxi := congrFun hx i
+        simp only [ite_true] at hxi
+        have h3 : (1 : ℝ) - 1 / Fintype.card ι ≠ 0 := by
+          have h4 : (1 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.one_lt_card
+          have h5 : 1 / (Fintype.card ι : ℝ) < 1 := (div_lt_one hpos).2 h4
+          linarith
+        have h6 : ε * (1 - 1 / (Fintype.card ι : ℝ)) = 0 := by linarith
+        rcases mul_eq_zero.1 h6 with h7 | h7
+        · exact hε.ne' h7
+        · exact h3 h7
+      -- the set of the larger entries
+      set S : Finset ι := Finset.univ.filter fun i => h i = h a + 1 with hS
+      have hval : ∀ i, h i = h a + if i ∈ S then 1 else 0 := by
+        intro i
+        by_cases hi : h i = h a + 1
+        · simp [hS, hi]
+        · have := (h01 i).resolve_right hi
+          simp [hS, this]
+      have hmean : h a = -((S.card : ℝ) / Fintype.card ι) := by
+        have e : ∑ i, h i = Fintype.card ι * h a + S.card := by
+          rw [Finset.sum_congr rfl fun i _ => hval i, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+            nsmul_eq_mul]
+          simp
+        rw [h0] at e
+        field_simp
+        linarith
+      have hform : cornerShadow S = h := by
+        funext i
+        rw [hval i, hmean, cornerShadow]
+        ring
+      refine ⟨S, ⟨?_, ?_⟩, hform⟩
+      · -- not empty: otherwise `h = 0`, the middle of a corner and its opposite
+        rw [Finset.nonempty_iff_ne_empty]
+        intro hSe
+        have hz : ∀ i, h i = 0 := by
+          intro i
+          rw [hval i, hmean, hSe]
+          simp
+        have hx := hext (cornerShadow {a}) ⟨cornerShadow_sum _, cornerShadow_mem _⟩
+          (fun i => -cornerShadow {a} i)
+          ⟨by rw [Finset.sum_neg_distrib, cornerShadow_sum, neg_zero], fun i j => by
+            have := cornerShadow_mem {a} j i
+            linarith⟩
+          ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, by
+            funext k
+            simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hz k]
+            ring⟩
+        have hxa := congrFun hx a
+        rw [hz a] at hxa
+        have h4 : (1 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.one_lt_card
+        have h5 : 1 / (Fintype.card ι : ℝ) < 1 := (div_lt_one hpos).2 h4
+        simp only [cornerShadow, Finset.mem_singleton, ite_true, Finset.card_singleton, Nat.cast_one] at hxa
+        linarith
+      · intro hSu
+        have : a ∈ S := hSu ▸ Finset.mem_univ a
+        rw [hS, Finset.mem_filter] at this
+        linarith [this.2]
+    · rintro ⟨S, ⟨⟨i₀, hi₀⟩, hSu⟩, rfl⟩
+      obtain ⟨j₀, hj₀⟩ : ∃ j, j ∉ S := by
+        by_contra hcon
+        push Not at hcon
+        exact hSu (Finset.eq_univ_iff_forall.2 hcon)
+      refine ⟨⟨cornerShadow_sum S, cornerShadow_mem S⟩, ?_⟩
+      rintro x ⟨hx0, hxd⟩ y ⟨-, hyd⟩ ⟨s, t, hs, ht, hst, he⟩
+      have hstep : ∀ i ∈ S, ∀ j ∉ S, x i = x j + 1 := by
+        intro i hi j hj
+        have e1 := congrFun he i
+        have e2 := congrFun he j
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, cornerShadow, hi, hj, ite_true, ite_false] at e1 e2
+        have h1 := hxd i j
+        have h2 := hyd i j
+        have e3 : s * (x i - x j) + t * (y i - y j) = 1 := by linarith
+        nlinarith
+      have hval : ∀ i, x i = x j₀ + if i ∈ S then 1 else 0 := by
+        intro i
+        by_cases hi : i ∈ S
+        · simp only [hi, ite_true]
+          exact hstep i hi j₀ hj₀
+        · simp only [hi, ite_false]
+          have h1 := hstep i₀ hi₀ i hi
+          have h2 := hstep i₀ hi₀ j₀ hj₀
+          linarith
+      have hmean : x j₀ = -((S.card : ℝ) / Fintype.card ι) := by
+        have e : ∑ i, x i = Fintype.card ι * x j₀ + S.card := by
+          rw [Finset.sum_congr rfl fun i _ => hval i, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+            nsmul_eq_mul]
+          simp
+        rw [hx0] at e
+        field_simp
+        linarith
+      funext i
+      rw [hval i, hmean, cornerShadow]
+      ring
+  · have hinj : Set.InjOn (cornerShadow (ι := ι)) {S : Finset ι | S.Nonempty ∧ S ≠ Finset.univ} := by
+      rintro S ⟨⟨i₀, hi₀⟩, hSu⟩ T ⟨⟨k₀, hk₀⟩, hTu⟩ hST
+      obtain ⟨j₀, hj₀⟩ : ∃ j, j ∉ S := by
+        by_contra hcon
+        push Not at hcon
+        exact hSu (Finset.eq_univ_iff_forall.2 hcon)
+      have hdiff : ∀ i j, ((if i ∈ S then (1 : ℝ) else 0) - if j ∈ S then 1 else 0) =
+          (if i ∈ T then (1 : ℝ) else 0) - if j ∈ T then 1 else 0 := by
+        intro i j
+        have e1 := congrFun hST i
+        have e2 := congrFun hST j
+        simp only [cornerShadow] at e1 e2
+        linarith
+      have hij := hdiff i₀ j₀
+      simp only [hi₀, hj₀, ite_true, ite_false] at hij
+      have hi₀T : i₀ ∈ T := by
+        by_contra hcon
+        simp only [hcon, ite_false] at hij
+        split_ifs at hij <;> linarith
+      ext i
+      have hi := hdiff i i₀
+      simp only [hi₀, hi₀T, ite_true] at hi
+      by_cases h1 : i ∈ S <;> by_cases h2 : i ∈ T <;> simp only [h1, h2, ite_true, ite_false] at hi ⊢ <;> linarith
+    rw [Set.InjOn.ncard_image hinj]
+    have hset : {S : Finset ι | S.Nonempty ∧ S ≠ Finset.univ} =
+        ((Finset.univ \ {∅, Finset.univ} : Finset (Finset ι)) : Set (Finset ι)) := by
+      ext S
+      simp [Finset.nonempty_iff_ne_empty]
+    rw [hset, Set.ncard_coe_finset, Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+      Fintype.card_finset, Finset.card_pair]
+    exact Finset.univ_nonempty.ne_empty.symm
+
+/-- **The farther out a corner, the fewer forces are left there.** Let `S` hold `k` of the `n` places. The corner
+`cornerShadow S` lies at squared distance `k (n − k) / n` from the middle. A complex matrix commutes with the diagonal
+matrix of its entries exactly when it does not mix the places in `S` with the others, so what leaves the corner alone
+within `SU(n)` is `S(U(k) × U(n − k))`. With `d` for the squared distance, such a matrix may join `n² − 2 n d` ordered
+pairs of places, a place with itself included; the number of force carriers left is one less. -/
+theorem forces_left_at_corner {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Finset ι) :
+    ∑ i, cornerShadow S i ^ 2 = (S.card : ℝ) * (Fintype.card ι - S.card) / Fintype.card ι ∧
+      (∀ A : Matrix ι ι ℂ, A * Matrix.diagonal (fun i => (cornerShadow S i : ℂ)) =
+          Matrix.diagonal (fun i => (cornerShadow S i : ℂ)) * A ↔ ∀ i j, ¬(i ∈ S ↔ j ∈ S) → A i j = 0) ∧
+      ((Finset.univ.filter fun x : ι × ι => (x.1 ∈ S ↔ x.2 ∈ S)).card : ℝ) =
+        (Fintype.card ι : ℝ) ^ 2 - 2 * Fintype.card ι * ∑ i, cornerShadow S i ^ 2 := by
+  have hn : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  refine ⟨cornerShadow_sq S, fun A => ?_, ?_⟩
+  · rw [← Matrix.ext_iff]
+    refine forall₂_congr fun i j => ?_
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+    by_cases hi : i ∈ S <;> by_cases hj : j ∈ S
+    · simp [cornerShadow, hi, hj, mul_comm]
+    · simp only [cornerShadow, hi, hj, ite_true, ite_false, iff_false, not_true_eq_false, not_false_eq_true,
+        forall_const]
+      constructor
+      · intro h
+        push_cast at h
+        linear_combination -h
+      · rintro h
+        rw [h]
+        ring
+    · simp only [cornerShadow, hi, hj, ite_true, ite_false, iff_true, not_false_eq_true, forall_const]
+      constructor
+      · intro h
+        push_cast at h
+        linear_combination h
+      · rintro h
+        rw [h]
+        ring
+    · simp [cornerShadow, hi, hj, mul_comm]
+  · have hset : (Finset.univ.filter fun x : ι × ι => (x.1 ∈ S ↔ x.2 ∈ S)) = (S ×ˢ S) ∪ (Sᶜ ×ˢ Sᶜ) := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union, Finset.mem_product,
+        Finset.mem_compl]
+      tauto
+    have hdis : Disjoint (S ×ˢ S) (Sᶜ ×ˢ Sᶜ) := by
+      rw [Finset.disjoint_left]
+      intro x hx hx'
+      rw [Finset.mem_product] at hx hx'
+      exact Finset.mem_compl.1 hx'.1 hx.1
+    rw [hset, Finset.card_union_of_disjoint hdis, Finset.card_product, Finset.card_product, cornerShadow_sq]
+    have hc : (Sᶜ.card : ℝ) = Fintype.card ι - S.card := by
+      rw [Finset.card_compl, Nat.cast_sub (Finset.card_le_univ S)]
+    push_cast
+    rw [hc]
+    field_simp
+    ring
+
+/-- Every vector has a nearest point among the whole-number vectors with sum zero. -/
+private theorem exists_nearest_grid_point {ι : Type*} [Fintype ι] (h : ι → ℝ) :
+    ∃ z : ι → ℤ, ∑ i, z i = 0 ∧ ∀ w : ι → ℤ, ∑ i, w i = 0 → ∑ i, (h i - z i) ^ 2 ≤ ∑ i, (h i - w i) ^ 2 := by
+  classical
+  set R : ℝ := ∑ i, h i ^ 2 with hR
+  have hRi : ∀ i, h i ^ 2 ≤ R := fun i => Finset.single_le_sum (fun j _ => sq_nonneg (h j)) (Finset.mem_univ i)
+  set B : Set (ι → ℤ) := {z | ∑ i, z i = 0 ∧ ∑ i, (h i - z i) ^ 2 ≤ R} with hB
+  have hfin : B.Finite := by
+    refine (Set.finite_Icc (fun i => ⌊h i - (R + 1)⌋) fun i => ⌈h i + (R + 1)⌉).subset ?_
+    rintro z ⟨-, hz⟩
+    have hzi : ∀ i, (h i - z i) ^ 2 ≤ R := fun i =>
+      (Finset.single_le_sum (fun j _ => sq_nonneg (h j - z j)) (Finset.mem_univ i)).trans hz
+    have hab : ∀ i, |h i - z i| ≤ R + 1 := by
+      intro i
+      have h1 := hzi i
+      have h2 := sq_abs (h i - z i)
+      have h3 := abs_nonneg (h i - z i)
+      nlinarith [sq_nonneg (|h i - z i| - 1)]
+    refine ⟨fun i => ?_, fun i => ?_⟩
+    · have h1 := (abs_le.1 (hab i)).2
+      exact Int.floor_le_iff.2 (by linarith)
+    · have h1 := (abs_le.1 (hab i)).1
+      exact Int.le_ceil_iff.2 (by linarith)
+  have hne : B.Nonempty := ⟨0, by simp, by simp [hR]⟩
+  obtain ⟨z, hz, hmin⟩ := Set.exists_min_image B (fun z => ∑ i, (h i - z i) ^ 2) hfin hne
+  refine ⟨z, hz.1, fun w hw => ?_⟩
+  by_cases hwB : ∑ i, (h i - w i) ^ 2 ≤ R
+  · exact hmin w ⟨hw, hwB⟩
+  · exact hz.2.trans (not_le.1 hwB).le
+
+/-- Numbers `cᵢ` between `0` and `1` with sum `s`: for the whole number `k` with `k ≤ s < k + 1`, the sum of the
+`cᵢ (1 − cᵢ)` is at least `(s − k)(k + 1 − s)`. -/
+private theorem sum_mul_one_sub_ge {ι : Type*} (T : Finset ι) (c : ι → ℝ) (hc : ∀ i, 0 ≤ c i ∧ c i ≤ 1) :
+    ∃ k : ℤ, (k : ℝ) ≤ ∑ i ∈ T, c i ∧ ∑ i ∈ T, c i < k + 1 ∧
+      (∑ i ∈ T, c i - k) * (k + 1 - ∑ i ∈ T, c i) ≤ ∑ i ∈ T, c i * (1 - c i) := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => exact ⟨0, by simp, by simp, by simp⟩
+  | insert a T ha ih =>
+    obtain ⟨k, h1, h2, h3⟩ := ih
+    obtain ⟨c0, c1⟩ := hc a
+    rw [Finset.sum_insert ha, Finset.sum_insert ha]
+    rcases lt_or_ge (c a + ∑ i ∈ T, c i) (k + 1) with hlt | hge
+    · exact ⟨k, by linarith, hlt, by nlinarith [mul_nonneg c0 (sub_nonneg.2 h1)]⟩
+    · refine ⟨k + 1, by push_cast; linarith, by push_cast; linarith, ?_⟩
+      push_cast
+      nlinarith [mul_nonneg (sub_nonneg.2 c1) (sub_nonneg.2 h2.le)]
+
+/-- For a whole number `k`, the product `k (n − k)` is at most that of the two halves of `n`, rounded down and up, and
+equal to it only when `k` is one of them. -/
+private theorem mul_sub_le_halves (n : ℕ) (k : ℤ) :
+    k * (n - k) ≤ (n / 2 : ℕ) * ((n + 1) / 2 : ℕ) ∧
+      (k * (n - k) = (n / 2 : ℕ) * ((n + 1) / 2 : ℕ) ↔ k = (n / 2 : ℕ) ∨ k = ((n + 1) / 2 : ℕ)) := by
+  obtain ⟨a, b, ha, hb, hn, hab⟩ : ∃ a b : ℤ, ((n / 2 : ℕ) : ℤ) = a ∧ (((n + 1) / 2 : ℕ) : ℤ) = b ∧ (n : ℤ) = a + b ∧
+      (b = a ∨ b = a + 1) := ⟨_, _, rfl, rfl, by omega, by omega⟩
+  rw [ha, hb, hn]
+  have e : a * b - k * (a + b - k) = (k - a) * (k - b) := by ring
+  have h0 : 0 ≤ (k - a) * (k - b) := by
+    rcases hab with rfl | rfl
+    · exact mul_self_nonneg _
+    · rcases le_or_gt k a with h | h
+      · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+      · exact mul_nonneg (by omega) (by omega)
+  refine ⟨by linarith, fun h => ?_, ?_⟩
+  · have h1 : (k - a) * (k - b) = 0 := by linarith
+    rcases mul_eq_zero.1 h1 with h2 | h2
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  · rintro (rfl | rfl) <;> ring
+
+/-- The longest vectors of the cell are the corners whose set holds half of the places, rounded down or up. -/
+private theorem cell_longest {ι : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι] {h : ι → ℝ} (h0 : ∑ i, h i = 0)
+    (hd : ∀ i j, h i - h j ≤ 1) :
+    ∑ i, h i ^ 2 ≤ ((Fintype.card ι / 2 : ℕ) * ((Fintype.card ι + 1) / 2 : ℕ) : ℝ) / Fintype.card ι ∧
+      (((Fintype.card ι / 2 : ℕ) * ((Fintype.card ι + 1) / 2 : ℕ) : ℝ) / Fintype.card ι ≤ ∑ i, h i ^ 2 →
+        ∃ S : Finset ι, (S.card = Fintype.card ι / 2 ∨ S.card = (Fintype.card ι + 1) / 2) ∧ h = cornerShadow S) := by
+  have hn1 : (1 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.one_lt_card
+  obtain ⟨c, hc, he⟩ := (force_grid_cell h0).1.1 hd
+  obtain ⟨k, h1, h2, h3⟩ := sum_mul_one_sub_ge Finset.univ c hc
+  generalize hN : Fintype.card ι = n at *
+  have hn : (0 : ℝ) < n := by linarith
+  set s : ℝ := ∑ i, c i with hs
+  set m : ℝ := ((n / 2 : ℕ) * ((n + 1) / 2 : ℕ) : ℝ) with hm
+  have esq : n * ∑ i, h i ^ 2 = n * s - n * ∑ i, c i * (1 - c i) - s ^ 2 := by
+    have e : ∀ i, h i ^ 2 = c i - c i * (1 - c i) - 2 * (s / n) * c i + (s / n) ^ 2 := by
+      intro i
+      rw [he i]
+      ring
+    rw [Finset.sum_congr rfl fun i _ => e i, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, hN, nsmul_eq_mul, ← hs]
+    field_simp
+    ring
+  have k1 : (k : ℝ) * (n - k) ≤ m := by
+    have h4 := (Int.cast_le (R := ℝ)).2 (mul_sub_le_halves n k).1
+    push_cast at h4
+    exact h4
+  have k2 : ((k : ℝ) + 1) * (n - (k + 1)) ≤ m := by
+    have h4 := (Int.cast_le (R := ℝ)).2 (mul_sub_le_halves n (k + 1)).1
+    push_cast at h4
+    exact h4
+  have t0 : 0 ≤ s - k := sub_nonneg.2 h1
+  have t1 : 0 < k + 1 - s := by linarith
+  -- the bound, with the two terms that vanish only at a corner
+  have key : n * ∑ i, h i ^ 2 ≤ m - (n - 1) * ((s - k) * (k + 1 - s)) := by
+    rw [esq]
+    nlinarith [mul_le_mul_of_nonneg_left k1 t1.le, mul_le_mul_of_nonneg_left k2 t0,
+      mul_le_mul_of_nonneg_left h3 hn.le]
+  have hq : 0 ≤ (n - 1) * ((s - k) * (k + 1 - s)) := mul_nonneg (by linarith) (mul_nonneg t0 t1.le)
+  refine ⟨by rw [le_div_iff₀ hn]; linarith, fun hge => ?_⟩
+  rw [div_le_iff₀ hn] at hge
+  have hz : (n - 1) * ((s - k) * (k + 1 - s)) = 0 := le_antisymm (by linarith) hq
+  have hsk : s = k := by
+    rcases mul_eq_zero.1 hz with h4 | h4
+    · linarith
+    · rcases mul_eq_zero.1 h4 with h5 | h5 <;> linarith
+  have hnn : ∀ i ∈ Finset.univ, 0 ≤ c i * (1 - c i) := fun i _ =>
+    mul_nonneg (hc i).1 (sub_nonneg.2 (hc i).2)
+  have hsum : ∑ i, c i * (1 - c i) = 0 := by
+    refine le_antisymm ?_ (Finset.sum_nonneg hnn)
+    rw [hsk] at esq
+    nlinarith
+  have hkm : (k : ℝ) * (n - k) = m := by
+    rw [hsk, hsum] at esq
+    linarith
+  have h01 : ∀ i, c i = 0 ∨ c i = 1 := by
+    intro i
+    have h4 := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hsum i (Finset.mem_univ i)
+    rcases mul_eq_zero.1 h4 with h5 | h5
+    · exact Or.inl h5
+    · exact Or.inr (by linarith)
+  set S : Finset ι := Finset.univ.filter fun i => c i = 1 with hS
+  have hcS : ∀ i, c i = if i ∈ S then 1 else 0 := by
+    intro i
+    by_cases hi : c i = 1
+    · simp [hS, hi]
+    · simp [hS, (h01 i).resolve_right hi]
+  have hcard : (S.card : ℝ) = s := by
+    rw [hs, Finset.sum_congr rfl fun i _ => hcS i]
+    simp
+  have hcard' : (S.card : ℤ) = k := by
+    have : (S.card : ℝ) = k := by rw [hcard, hsk]
+    exact_mod_cast this
+  refine ⟨S, ?_, ?_⟩
+  · have h5 := (mul_sub_le_halves n k).2.1 ((Int.cast_inj (α := ℝ)).1 (by
+      push_cast
+      exact hkm))
+    rw [← hcard'] at h5
+    exact_mod_cast h5
+  · funext i
+    rw [he i, hcS i, cornerShadow, hN, hcard]
+
+/-- **The points farthest from the force grid.** For `n ≥ 2` places every vector with sum zero has a grid point within
+squared distance `⌊n/2⌋ ⌈n/2⌉ / n`. The vectors that have no grid point nearer than that are exactly the grid points
+shifted by a corner `cornerShadow S` whose set `S` holds half of the places, rounded down or up. For five places these
+are the corners with two or three ones, twenty in each cell at squared distance `6/5`, and by `forces_left_at_corner`
+the forces left there are those of `S(U(2) × U(3))`. -/
+theorem farthest_from_force_grid {ι : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι] {h : ι → ℝ}
+    (h0 : ∑ i, h i = 0) :
+    (∃ z : ι → ℤ, ∑ i, z i = 0 ∧ ∑ i, (h i - z i) ^ 2 ≤
+        ((Fintype.card ι / 2 : ℕ) * ((Fintype.card ι + 1) / 2 : ℕ) : ℝ) / Fintype.card ι) ∧
+      ((∀ z : ι → ℤ, ∑ i, z i = 0 →
+          ((Fintype.card ι / 2 : ℕ) * ((Fintype.card ι + 1) / 2 : ℕ) : ℝ) / Fintype.card ι ≤ ∑ i, (h i - z i) ^ 2) ↔
+        ∃ (S : Finset ι) (z : ι → ℤ), (S.card = Fintype.card ι / 2 ∨ S.card = (Fintype.card ι + 1) / 2) ∧
+          ∑ i, z i = 0 ∧ ∀ i, h i = cornerShadow S i + z i) := by
+  obtain ⟨z, hz, hmin⟩ := exists_nearest_grid_point h
+  have hz' : ∑ i, (z i : ℝ) = 0 := by exact_mod_cast hz
+  have g0 : ∑ i, (h i - z i) = 0 := by rw [Finset.sum_sub_distrib, h0, hz', sub_zero]
+  have gd : ∀ i j, (h i - z i) - (h j - z j) ≤ 1 := by
+    refine (force_grid_cell (h := fun i => h i - z i) g0).2.1.2 fun w hw => ?_
+    have h1 := hmin (fun i => z i + w i) (by rw [Finset.sum_add_distrib, hz, hw, add_zero])
+    refine h1.trans (le_of_eq (Finset.sum_congr rfl fun i _ => ?_))
+    push_cast
+    ring
+  have hl := cell_longest (h := fun i => h i - z i) g0 gd
+  refine ⟨⟨z, hz, hl.1⟩, fun hfar => ?_, ?_⟩
+  · obtain ⟨S, hS, e⟩ := hl.2 (hfar z hz)
+    exact ⟨S, z, hS, hz, fun i => by rw [← congrFun e i]; ring⟩
+  · rintro ⟨S, w, hS, hw, e⟩ v hv
+    have hcell := (force_grid_cell (cornerShadow_sum S)).2.1.1 (cornerShadow_mem S) (fun i => v i - w i)
+      (by rw [Finset.sum_sub_distrib, hv, hw, sub_zero])
+    have e1 : ∑ i, (h i - v i) ^ 2 = ∑ i, (cornerShadow S i - ((v i - w i : ℤ) : ℝ)) ^ 2 := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [e i]
+      push_cast
+      ring
+    rw [e1]
+    refine le_trans (le_of_eq ?_) hcell
+    rw [cornerShadow_sq]
+    have hk : (S.card : ℤ) * ((Fintype.card ι : ℤ) - S.card) =
+        (Fintype.card ι / 2 : ℕ) * ((Fintype.card ι + 1) / 2 : ℕ) :=
+      (mul_sub_le_halves (Fintype.card ι) S.card).2.2 (by exact_mod_cast hS)
+    have hk' := congrArg (Int.cast : ℤ → ℝ) hk
+    simp only [Int.cast_mul, Int.cast_sub, Int.cast_natCast] at hk'
+    rw [hk']
+
+/-- **Black minus white is zero for every power below the number of places.** Colour the corners of a cube, the sets `S`
+of places, by whether the number of their members is even or odd, and give each set the total `x + ∑_{i ∈ S} yᵢ`. For a
+power `d` smaller than the number of places, the sum of the `d`-th powers of these totals over the even sets equals the
+sum over the odd ones. This is the textbook fact that `n` differences in a row kill every polynomial of degree below
+`n`. -/
+theorem chessboard_sums_vanish {ι : Type*} [DecidableEq ι] (y : ι → ℤ) (d : ℕ) :
+    ∀ (T : Finset ι), d < T.card → ∀ x : ℤ, ∑ S ∈ T.powerset, (-1) ^ S.card * (x + ∑ i ∈ S, y i) ^ d = 0 := by
+  induction d using Nat.strong_induction_on with
+  | _ d ih =>
+    intro T hT x
+    obtain ⟨a, ha⟩ := Finset.card_pos.1 (Nat.zero_lt_of_lt hT)
+    have hcard := Finset.card_erase_of_mem ha
+    have hT0 : d ≤ (T.erase a).card := by omega
+    have haT : a ∉ T.erase a := Finset.notMem_erase a T
+    rw [← Finset.insert_erase ha, Finset.sum_powerset_insert haT, ← Finset.sum_add_distrib]
+    have hterm : ∀ S ∈ (T.erase a).powerset,
+        (-1) ^ S.card * (x + ∑ i ∈ S, y i) ^ d + (-1) ^ (insert a S).card * (x + ∑ i ∈ insert a S, y i) ^ d =
+          -∑ j ∈ Finset.range d, y a ^ (d - j) * (d.choose j : ℤ) *
+            ((-1) ^ S.card * (x + ∑ i ∈ S, y i) ^ j) := by
+      intro S hS
+      have haS : a ∉ S := fun h => haT (Finset.mem_powerset.1 hS h)
+      have e : (x + (y a + ∑ i ∈ S, y i)) ^ d =
+          ∑ j ∈ Finset.range d, (x + ∑ i ∈ S, y i) ^ j * y a ^ (d - j) * (d.choose j : ℤ) +
+            (x + ∑ i ∈ S, y i) ^ d := by
+        rw [show x + (y a + ∑ i ∈ S, y i) = (x + ∑ i ∈ S, y i) + y a by ring, add_pow, Finset.sum_range_succ,
+          Nat.sub_self, pow_zero, Nat.choose_self, Nat.cast_one, mul_one, mul_one]
+      have e2 : ∑ j ∈ Finset.range d, y a ^ (d - j) * (d.choose j : ℤ) * ((-1) ^ S.card * (x + ∑ i ∈ S, y i) ^ j) =
+          (-1) ^ S.card *
+            ∑ j ∈ Finset.range d, (x + ∑ i ∈ S, y i) ^ j * y a ^ (d - j) * (d.choose j : ℤ) := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      rw [Finset.card_insert_of_notMem haS, Finset.sum_insert haS, e, e2, pow_succ]
+      ring
+    rw [Finset.sum_congr rfl hterm, Finset.sum_neg_distrib, Finset.sum_comm]
+    refine neg_eq_zero.2 (Finset.sum_eq_zero fun j hj => ?_)
+    have hj' := Finset.mem_range.1 hj
+    rw [← Finset.mul_sum, ih j hj' (T.erase a) (by omega) x, mul_zero]
+
+/-- **The chessboard works for an odd number of places from five on.** Colour the corners of the cube with `n ≥ 2`
+directions by whether the set `S` of its ones is even or odd. Two demands: opposite corners always have different
+colours, and the even half is balanced, which means that the cubes of its charges `∑_{i ∈ S} yᵢ` add up to zero for
+every whole-number `y` with sum zero. They hold together exactly when `n` is odd and at least five. The sum of cubes is
+the anomaly of left-handed matter in four spacetime dimensions (textbook), so the number three in the power is what
+rules out three places. -/
+theorem chessboard_balances_iff {n : ℕ} (hn : 2 ≤ n) :
+    ((∀ S : Finset (Fin n), Even Sᶜ.card ↔ ¬Even S.card) ∧
+        ∀ y : Fin n → ℤ, ∑ i, y i = 0 → ∑ S : Finset (Fin n) with Even S.card, (∑ i ∈ S, y i) ^ 3 = 0) ↔
+      Odd n ∧ 5 ≤ n := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hodd : Odd n := by
+      have h3 := h1 ∅
+      rw [Finset.compl_empty, Finset.card_univ, Fintype.card_fin, Finset.card_empty] at h3
+      exact Nat.not_even_iff_odd.1 fun h4 => h3.1 h4 Even.zero
+    refine ⟨hodd, ?_⟩
+    by_contra hlt
+    obtain ⟨m, rfl⟩ := hodd
+    obtain rfl : m = 1 := by omega
+    exact absurd (h2 ![1, 1, -2] (by decide)) (by decide)
+  · rintro ⟨hodd, h5⟩
+    refine ⟨fun S => ?_, fun y hy => ?_⟩
+    · have h1 := Finset.card_add_card_compl S
+      rw [Fintype.card_fin] at h1
+      rw [← h1, Nat.odd_add] at hodd
+      rw [← hodd, Nat.not_even_iff_odd]
+    · have halt := chessboard_sums_vanish y 3 Finset.univ (by rw [Finset.card_univ, Fintype.card_fin]; omega) 0
+      rw [Finset.powerset_univ] at halt
+      simp only [zero_add] at halt
+      have hsum : ∑ S : Finset (Fin n), (∑ i ∈ S, y i) ^ 3 = 0 := by
+        have e : ∑ S : Finset (Fin n), (∑ i ∈ S, y i) ^ 3 = ∑ S : Finset (Fin n), (∑ i ∈ Sᶜ, y i) ^ 3 :=
+          (Equiv.sum_comp (Function.Involutive.toPerm (compl : Finset (Fin n) → Finset (Fin n)) compl_involutive)
+            fun S => (∑ i ∈ S, y i) ^ 3).symm
+        have e2 : ∀ S : Finset (Fin n), (∑ i ∈ Sᶜ, y i) ^ 3 = -(∑ i ∈ S, y i) ^ 3 := by
+          intro S
+          have h1 := Finset.sum_add_sum_compl S y
+          rw [hy] at h1
+          rw [eq_neg_of_add_eq_zero_right h1]
+          ring
+        rw [Finset.sum_congr rfl fun S _ => e2 S, Finset.sum_neg_distrib] at e
+        omega
+      have e3 : 2 * ∑ S : Finset (Fin n) with Even S.card, (∑ i ∈ S, y i) ^ 3 =
+          ∑ S : Finset (Fin n), (-1) ^ S.card * (∑ i ∈ S, y i) ^ 3 + ∑ S : Finset (Fin n), (∑ i ∈ S, y i) ^ 3 := by
+        rw [Finset.sum_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun S _ => ?_
+        by_cases hS : Even S.card
+        · rw [ite_eq_left hS, hS.neg_one_pow]
+          ring
+        · rw [ite_eq_right hS, (Nat.not_even_iff_odd.1 hS).neg_one_pow]
+          ring
+      rw [halt, hsum] at e3
+      omega
+
+/-- **For five places the even corners carry one family, and the odd corners its antiparticles.** Give the five places
+the charges of `fiveWeights`: three colours with `6Y = −2` and two weak places with `6Y = 3`. The sixteen even corners
+of the cube then have, with multiplicity, the charges of one Standard Model family and one charge zero, that of a
+right-handed neutrino, and the sixteen odd corners have the opposite charges. The corners with two or three ones, the
+farthest ones by `farthest_from_force_grid`, carry `Q`, `u^c` and `e^c` and their antiparticles. The same table in the
+form of a code of five binary digits is in print (Baez and Huerta). -/
+theorem chessboard_corners_one_family :
+    ((Finset.univ : Finset (Finset (Fin 5))).filter fun S => Even S.card).val.map (fun S => ∑ i ∈ S, fiveWeights i) =
+        ((0 :: smFamily.weights : List (ℤ × ℤ × ℤ × ℤ)) : Multiset (ℤ × ℤ × ℤ × ℤ)) ∧
+      ((Finset.univ : Finset (Finset (Fin 5))).filter fun S => ¬Even S.card).val.map
+          (fun S => ∑ i ∈ S, fiveWeights i) =
+        ((0 :: smFamily.weights.map fun w => -w : List (ℤ × ℤ × ℤ × ℤ)) : Multiset (ℤ × ℤ × ℤ × ℤ)) ∧
+      ((Finset.univ : Finset (Finset (Fin 5))).filter fun S => S.card = 2 ∨ S.card = 3).val.map
+          (fun S => ∑ i ∈ S, fiveWeights i) =
+        (((⟨[6], [], [], [-4], [1], []⟩ : Content).weights ++
+          (⟨[6], [], [], [-4], [1], []⟩ : Content).weights.map fun w => -w : List (ℤ × ℤ × ℤ × ℤ)) :
+          Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  decide +kernel
+
+end ForceGrid
 
 /-! ### A sign change and an element of order three give every shear along `e₁`
 

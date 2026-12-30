@@ -945,6 +945,26 @@ The module proves:
   variables (the weights of `3` and `3̄`) or with four (those of `4`, `4̄` and `6`) is met only by zero
   (`SMAnchor.balanced_three`, `SMAnchor.balanced_four`). That `10 + 5̄` is anomaly-free is textbook, and the statement
   is elementary. It was found after the answer was known, and it leaves `N` free.
+- **The cell of the force grid, and the chessboard on its corners** (`SMAnchor.force_grid_cell`,
+  `SMAnchor.force_grid_cell_corners`, `SMAnchor.forces_left_at_corner`, `SMAnchor.farthest_from_force_grid`,
+  `SMAnchor.chessboard_sums_vanish`, `SMAnchor.chessboard_balances_iff`, `SMAnchor.chessboard_corners_one_family`): the
+  charges of the force carriers of `SU(n)` are the vectors `eᵢ − eⱼ` of `n` places, and their whole-number combinations
+  are the whole-number vectors with sum zero. Call them the force grid. Its cell, the set of points with no grid point
+  nearer than the origin, is also the set of points whose product with every `eᵢ − eⱼ` is at most one, and also the
+  shadow of the unit cube with `n` directions along the cube's long diagonal (`SMAnchor.force_grid_cell`). For `n ≥ 2`
+  the cell has `2ⁿ − 2` corners, the shadows of the cube's corners other than the two ends of the diagonal, which fall
+  on the middle (`SMAnchor.force_grid_cell_corners`). So a corner is a set of `k` places. It lies at squared distance
+  `d = k(n − k)/n` from the middle, and what leaves it alone within `SU(n)` is `S(U(k) × U(n − k))`, with `n² − 1 − 2nd`
+  force carriers: the farther out, the fewer forces (`SMAnchor.forces_left_at_corner`). The corners that hold half of
+  the places, rounded down or up, and their shifts by grid points are exactly the points of space farthest from the grid
+  (`SMAnchor.farthest_from_force_grid`). Now colour the cube's corners like a chessboard, by whether the number of their
+  ones is even or odd. Opposite corners differ in colour and the even half is balanced, the cubes of its charges adding
+  up to zero along every whole-number direction with sum zero, exactly when `n` is odd and at least five
+  (`SMAnchor.chessboard_balances_iff`); the even and the odd corners agree in every power below `n`
+  (`SMAnchor.chessboard_sums_vanish`). For `n = 5`, with three places of colour and two weak ones, the even half is one
+  Standard Model family with a right-handed neutrino, and the odd half its antiparticles. The farthest corners, with two
+  or three ones, carry `Q`, `u^c`, `e^c` and their antiparticles (`SMAnchor.chessboard_corners_one_family`), and each of
+  them leaves a copy of `S(U(2) × U(3))`. The parts are known or elementary (see Source).
 - **A home for the Higgs field: two mirrors on six variables** (`SMAnchor.higgs_home`, `SMAnchor.higgs_home_charges`,
   `SMAnchor.higgs_home_fields`, `SMAnchor.mirrors_keep_iff`, `SMAnchor.mirrors_flip_iff`, `SMAnchor.higgs_home_unique`,
   `SMAnchor.higgs_home_six`, `SMAnchor.higgs_home_conditions`, `SMAnchor.higgs_hexagon`,
@@ -1827,6 +1847,17 @@ an arithmetic home and show where that home stops.
   matrices of determinant one multiply the couplings by `ζ⁵` and `ζ³`, `ζ` a root of unity of order `n`. The five and
   the three come from the kinds of fields chosen, and nothing here bears on the split `3 + 2` or on the number of
   families.
+- **One grid holds the forces and one family, and that is not an anchor.** The block on the force grid can be read as
+  one rule: take the first number of places for which the chessboard works; matter is one colour of the corners, and the
+  forces are those left at a farthest corner. No measured number goes in, and out come `S(U(2) × U(3))`, with its lock
+  of six, and one family with a right-handed neutrino. But the rule was put together after the answer was known. It
+  makes two choices, the first number and the farthest corner. And it says in the language of shapes what the `SU(5)` of
+  Georgi and Glashow and the spinors of `SO(10)` have said since the 1970s; the table with one bit for each place is in
+  print as well (see Source). It is the yardstick of the item before in another form. It gives one family and not three,
+  and no mass and no force strength. If the whole of `SU(5)` acts as a force, there are twelve further force carriers,
+  and none has been seen. The number of places must be above three because the anomaly in four spacetime dimensions is a
+  sum of cubes; in `2m` dimensions the power is `m + 1` (textbook), and `SMAnchor.chessboard_sums_vanish` covers every
+  power below the number of places.
 - **The Higgs field has a home one variable up, and the home is borrowed.** The five variables of these results hold
   the Standard Model's forces and one family of its matter, but not its Higgs field. Six variables and a hidden
   interval with a mirror at each end give the field a place among the components of the force field, with the right
@@ -2551,6 +2582,16 @@ itself. What is proved is relative, as listed.
 - The Standard Model family as the exterior algebra of `C^5`: J. C. Baez and J. Huerta, *The algebra of grand unified
   theories*, Bull. Amer. Math. Soc. 47 (2010), 483, arXiv 0904.1556. Families from spinors: F. Wilczek and A. Zee,
   *Families from spinors*, Phys. Rev. D 25 (1982), 553.
+- The cell of the force grid: M. Koca, N. Ozdes Koca and A. Al-Siyabi, *SU(5) grand unified theory, its polytopes and
+  5-fold symmetric aperiodic tiling*, arXiv 1611.01018 (2016), pp. 1, 2 and 7 (the thirty corners of the cell for five
+  places are the charges of `5̄ + 10` and of their antiparticles, and the cell is the dual of the shape with the charges
+  of the twenty charged force carriers as corners); M. Kim, *Algebraic characterization of the Voronoi cell structure of
+  the `A_n` lattice*, arXiv 2304.10186 (2023), p. 13, Lemma 10 (the cell is the projection of the unit cube along its
+  diagonal); P. Cellini and M. Marietti, *Polar root polytopes that are zonotopes*, arXiv 1502.06377 (2015), pp. 2–4
+  (the polar body as a union of alcoves, and the root systems for which it is the shadow of a cube). The farthest points
+  of these grids are textbook. The table of one family as a code of five binary digits, with the left-handed particles
+  at the even places: Baez and Huerta, in the entry on the exterior algebra of `C^5`, p. 41 of the arXiv version, Table
+  4.
 - Light beside a strong force: C. Quigg and R. Shrock, *Gedanken worlds without Higgs: QCD-induced electroweak symmetry
   breaking*, Phys. Rev. D 79 (2009), 096002, arXiv 0901.3958, pp. 4 and 15; C. A. de S. Pires, *Remark on the vectorlike
   nature of the electromagnetism and the electric charge quantization*, Phys. Rev. D 60 (1999), 075013, arXiv
@@ -3100,6 +3141,17 @@ No paper here uses these results; they are formalised for their own sake.
   or `−1` on the left of its equivalence. `SMAnchor.balanced_four` takes one charge of each opposite pair among the sums
   `eᵢ + eⱼ`: `e₁ + e₂`, `e₁ + e₃` and `e₁ + e₄`. That these sums are the anomalies, and that their vanishing along every
   whole-number direction is the vanishing of the cubic anomaly of the group of diagonal matrices, is textbook and not
+  formalised.
+- **The force grid.** `SMAnchor.force_grid_cell` takes a real vector with sum zero and compares sums of squares over the
+  places; the grid points are the whole-number vectors with sum zero, and the words polar body and Voronoi cell are read
+  into it. `SMAnchor.force_grid_cell_corners` uses Mathlib's extreme points. `SMAnchor.forces_left_at_corner` describes
+  the complex matrices that commute with the corner by their zero entries; that the unitary ones of determinant one
+  among them form `S(U(k) × U(n − k))` is read off. It counts the ordered pairs of places that such a matrix may join, a
+  place with itself included, and the number of force carriers is one less. `SMAnchor.farthest_from_force_grid` is
+  stated for one vector at a time: some grid point lies within the distance, and a condition for having no grid point
+  nearer. `SMAnchor.chessboard_balances_iff` tests the cubes along whole-number directions and names only the even half;
+  the odd half has the opposite charges, since the charges of a set and of its complement add up to zero. That this sum
+  of cubes is the anomaly, and that weights with multiplicity determine a representation, is textbook and not
   formalised.
 - **Mirrors as choices of variables to reverse.** In `SMAnchor.higgs_home` and the statements around it a mirror is a
   function from the variables to `Bool`, `true` for a reversed variable, and an entry `(i, j)` stands for the
@@ -3679,6 +3731,18 @@ No paper here uses these results; they are formalised for their own sake.
   give `6c₃ = 0`. The ten triples give thirty linear equations, and `omega` solves them: all `nᵢⱼ` are equal and each
   `mᵢ` is their negative. Conversely `∑_{i<j} (yᵢ + yⱼ)³ − ∑ yᵢ³ = 3 (∑ yᵢ²)(∑ yᵢ)`, which vanishes when `∑ yᵢ = 0`.
   With three and with four variables the same restriction leaves only zero.
+- **The force grid.** Let `m` be the least entry of `h`. The numbers `hᵢ − m` lie between `0` and `1`, which gives the
+  point of the cube. For whole numbers `zᵢ` with sum zero, `∑ (hᵢ − zᵢ)² − ∑ hᵢ²` is the sum of the
+  `zᵢ² + zᵢ − 2(hᵢ − m)zᵢ`, and no term is negative; conversely the grid points `eᵢ − eⱼ` give the inequalities back. At
+  a corner every `hᵢ − m` is `0` or `1`, because an entry in between could be moved both ways. For the farthest points,
+  a nearest grid point exists because only finitely many are near, and subtracting it puts the vector into the cell. Let
+  `cᵢ` be its coordinates in the cube and `s` their sum. With the whole number `k` for which `k ≤ s < k + 1`, the sum of
+  the `cᵢ(1 − cᵢ)` is at least `(s − k)(k + 1 − s)`, by induction on the places. So `∑ hᵢ²` is at most a weighted mean
+  of its values at the corners with `k` and with `k + 1` ones, with equality only at a corner, and `k(n − k)` is largest
+  at the halves of `n`. For the chessboard, taking one place out turns a sum of `d`-th powers into sums of lower powers
+  over the other places. The sum of cubes over all sets vanishes as well, since opposite sets cancel, so the even sets
+  give zero by themselves. For three places the charges `1, 1, −2` give the even half the cubes `8 − 1 − 1`. The table
+  for five places is checked by `decide +kernel`.
 - **The Higgs home.** The statements about the pair of mirrors on six variables, their charges and the mirror on three
   variables are finite and are checked by `decide +kernel`. For the uniqueness, give each variable the pair of truth
   values that the two mirrors assign to it. There are four such pairs; an entry is a force when its two variables have

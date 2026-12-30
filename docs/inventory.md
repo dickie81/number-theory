@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3259 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3266 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1971 |
+| `lib/core` | 320 | 1978 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2171,6 +2171,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.balanced_four`: With four variables nothing balances ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.short_charges_balanced`: The cubic anomaly of the short charges vanishes only for whole families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.short_charges_two_halves`: Two balanced halves ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.force_grid_cell`: The cell of the force grid is the shadow of a cube, and the mirror shape of the forces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.force_grid_cell_corners`: The corners of the cell are the shadows of the cube's corners ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.forces_left_at_corner`: The farther out a corner, the fewer forces are left there ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.farthest_from_force_grid`: The points farthest from the force grid ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.chessboard_sums_vanish`: Black minus white is zero for every power below the number of places ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.chessboard_balances_iff`: The chessboard works for an odd number of places from five on ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.chessboard_corners_one_family`: For five places the even corners carry one family, and the odd corners its antiparticles ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.noShuffle_diagonal`: Over `ℤ[ω]` the form is diagonal, and `s₁, s₂, t₁, t₂` are diagonal in the new basis ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.noShuffle_mem`: `s₁, s₂, t₁, t₂` and every shear along `e₁` lie in `Γ` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.shear_mem_of_signs`: A subgroup normalised by `Γ` that contains a sign change and an element of order three contains every shear along `e₁` ([note](../formalisations/sm-anchor.md))

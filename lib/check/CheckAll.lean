@@ -3649,6 +3649,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.balanced_four
 #print axioms SMAnchor.short_charges_balanced
 #print axioms SMAnchor.short_charges_two_halves
+#print axioms SMAnchor.force_grid_cell
+#print axioms SMAnchor.force_grid_cell_corners
+#print axioms SMAnchor.forces_left_at_corner
+#print axioms SMAnchor.farthest_from_force_grid
+#print axioms SMAnchor.chessboard_sums_vanish
+#print axioms SMAnchor.chessboard_balances_iff
+#print axioms SMAnchor.chessboard_corners_one_family
 #print axioms SMAnchor.noShuffle_diagonal
 #print axioms SMAnchor.noShuffle_mem
 #print axioms SMAnchor.shear_mem_of_signs
