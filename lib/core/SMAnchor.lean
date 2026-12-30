@@ -267,6 +267,63 @@ singles the group out, and the facts that limit the answer.
   `u = 3` and otherwise only for `u = 0`, which is no shear at all. Pieces with coprime entries that are pairwise
   different modulo `u` can hold matter that balances in full only for `u ≥ 3`. To take the number of copies for `u` is a
   choice made after the answer was known.
+* **The triangle behind the up-type masses** (`trace_two_iff_shear`, `closed_triangle_threefold`, `up_quark_triangle`,
+  `triangle_and_one_more_shear`, `triangle_against_the_arrows`, `triangle_ranks`, `triangle_two_equal_pieces`,
+  `triangle_unequal_pieces`): the left-handed quark doublets, the Higgs-like doublets and the right-handed up-type
+  quarks run round a triangle of three pieces. Ask only these three to close up, with at most one single shear left
+  over. Then every number of arrows between them is a multiple of three, and if all copies are alike there are three,
+  whatever the other pieces of the family are. The equation behind this has been in print since 1992 (Cecotti and Vafa),
+  and its two solutions with like copies describe one point, `ℂ³` divided by `ℤ₃`. If two like pieces share the
+  right-handed quarks equally, there are four copies, and two different pieces allow every number from three on. The
+  demand was chosen after the three had been seen.
+* **The triangle as all the breaks outside infinity** (`triangle_fits_iff`, `plain_breaks_one_or_three`): let the three
+  pieces be all the places outside infinity where an elliptic curve with polynomial coefficients in one variable breaks.
+  What is left after going round them has to be undone at infinity, and what can be there is in Kodaira's list (known,
+  not formalised; `FitsInfinity`). If all copies of the quarks are alike, there are then at most three, whatever the
+  number of Higgs-like doublets and in whichever order the three are met, and one or three if each piece is a single
+  plain break. Cecotti and Vafa (1992) find the same upper limit for three equal numbers of solitons in two dimensions,
+  because charges at high energies are real numbers.
+* **Shears without a relation that generate a group of finite index** (`family_finite_index_iff`,
+  `triangle_shears_free_iff`, `finite_index_free_iff`, `up_quark_triangle_finite_index_free_iff`, `two_directions_iff`):
+  for `u` alike copies the shears of one family's pieces generate a group of finite index among the symmetries of their
+  grid exactly for `u ≤ 3`, and those of the three pieces of the triangle, with one or two Higgs-like doublets in each
+  copy, satisfy no relation exactly for `u ≥ 3`. Asked together, the two leave `u = 3`. The mathematics is known (Frasch
+  1933, Scharlemann 1979), and for the triangle this is the demand to close up in other words, not a second reason. The
+  answer depends on which directions are put in: those of the pieces of rank three and two alone leave two.
+* **Pieces as the breaks of one equation** (`equation_breaks`, `breaks_count`, `four_equal_breaks_iff`,
+  `family_from_equation_iff`): an elliptic curve whose coefficients are polynomials in one variable, with nothing hidden
+  at infinity and nothing worse than double points, breaks at four values of the variable or more if it breaks at all,
+  and if there are four, their strengths add up to twelve (known, Schütt and Shioda 2009; here from Mathlib's ABC
+  theorem for polynomials). Four equal breaks have strength three each. The four pieces of one family in `u` copies can
+  have the strengths of four such breaks exactly when `u` is an odd multiple of three. Going round all the breaks brings
+  every point back (known, not proved here), and then only three is left. The demand to close up has moved, not gone:
+  that the pieces are such breaks is a choice, made after the answer was known.
+* **One full turn has room for at most three copies** (`one_turn_triangle`, `one_turn_at_most_three`,
+  `three_copies_fill_one_turn`, `four_pieces_one_turn`, `shared_quarks_six_copies`, `four_copies_other_doublets`,
+  `against_the_arrows_five_copies`, `two_turns_five_copies`): pieces that close up exactly and turn no direction more
+  than once full circle hold at most three alike copies of the up-type quarks, with one, two or three Higgs-like
+  doublets in each copy, if the triangle is met in the order of its arrows. There may be any number of other pieces. The
+  breaks of the smallest equation are such pieces (known, not formalised). Without one of these conditions more copies
+  can be found: right-handed quarks shared by two different pieces allow six, other numbers of doublets four, a triangle
+  met against its arrows five, and two full turns five as well.
+* **Everything in alike copies** (`alike_copies_trace`, `copies_divide_squares`, `alike_copies_close`,
+  `alike_copies_own_grid`, `alike_copies_left_over`, `alike_breaks_at_most_five`, `three_or_more_is_three`,
+  `equal_breaks_iff`): let every number of arrows between some pieces be a multiple of `N`, as it is if all matter
+  between them comes in `N` alike copies. Going round the pieces leaves a symmetry whose trace is two minus `N²` times
+  the sum of the squares of the numbers of arrows in one copy, up to a multiple of `N³`. So if the pieces close up, with
+  at most one shear left over, `N` divides this sum, and for `N ≥ 3` pieces that stretch no direction do close up in
+  this sense. In the grid of their charges every piece counts at least `N`. An equation that breaks only by pinching,
+  never at infinity and with strength `N` or more at every break exists only for `N ≤ 5`, and with strengths that add up
+  to twelve only for `N ≤ 3`; three or more are then exactly three, on four breaks. Each of these numbers is reached.
+  The limit is known in other words (Hajouji and Oehlmann 2019).
+* **A whole family on all the breaks of one equation** (`family_closes_in_any_order`, `family_fits_iff`): for the four
+  pieces of a family without a right-handed neutrino the sum of the squares is nine, so only one, three or nine alike
+  copies can close up, and a check of all orders leaves three. If these pieces are all the breaks of an equation, going
+  round them brings every point back (known), so they close up, and there are three copies. If infinity may be a break
+  as well, closing up is a consequence from three copies on, and there is one copy or there are three. No order of the
+  pieces allows another number. A family with a right-handed neutrino comes once or twice, a left-right symmetric one
+  once, and one with leptons as a fourth colour not at all. That the pieces are the breaks of one equation is a choice,
+  made after the three had been seen, and no strength of a force and no mass follows.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -7300,6 +7357,3291 @@ theorem three_le_copies {ι : Type*} [Fintype ι] {n d : ι → ℤ} {m : ι →
         | exact hsame k y hky (b1.trans c1.symm) (b2.trans c2.symm)
         | exact hsame k z hkz (b1.trans e1.symm) (b2.trans e2.symm)
         | exact hsame y z hyz (c1.trans e1.symm) (c2.trans e2.symm)
+
+/-! ### The triangle of arrows behind the up-type masses, closed on its own -/
+
+/-- What is left after going round three pieces: the trace of the three shears, in the numbers of arrows alone. -/
+private theorem trace_three {ι : Type*} (p q : ι → ℤ) (i j k : ι) :
+    (roundTrip p q [i, j, k]).trace =
+      2 - ((p i * q j - q i * p j) ^ 2 + (p j * q k - q j * p k) ^ 2 + (p k * q i - q k * p i) ^ 2) +
+        (p i * q j - q i * p j) * (p j * q k - q j * p k) * (p k * q i - q k * p i) := by
+  have h : roundTrip p q [i, j, k] =
+      planeShear 1 (p i) (q i) * planeShear 1 (p j) (q j) * planeShear 1 (p k) (q k) := by
+    simp only [roundTrip, Matrix.mul_one, Matrix.mul_assoc]
+  rw [h]
+  unfold planeShear
+  rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+  ring
+
+/-- What is left after going round four pieces: the trace of the four shears, in the numbers of arrows alone. -/
+private theorem trace_four {ι : Type*} (p q : ι → ℤ) {m : ι → ι → ℤ} (hm : ∀ j k, m j k = p j * q k - q j * p k)
+    (a b c e : ι) : (roundTrip p q [a, b, c, e]).trace =
+      2 - (m a b ^ 2 + m a c ^ 2 + m a e ^ 2 + m b c ^ 2 + m b e ^ 2 + m c e ^ 2)
+        + (m a b * m b c * m c a + m a b * m b e * m e a + m a c * m c e * m e a + m b c * m c e * m e b)
+        + m a b * m b c * m c e * m e a := by
+  have h : roundTrip p q [a, b, c, e] = planeShear 1 (p a) (q a) * planeShear 1 (p b) (q b) * planeShear 1 (p c) (q c) *
+      planeShear 1 (p e) (q e) := by
+    simp only [roundTrip, Matrix.mul_one, Matrix.mul_assoc]
+  rw [h]
+  unfold planeShear
+  rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+  simp only [hm]
+  ring
+
+/-- **A symmetry of the grid of whole-number points of the plane that keeps its orientation has trace two exactly when
+it is a single shear or moves nothing.** For a 2×2 table of whole numbers with determinant one, trace two means that it
+is `planeShear m r s` for some whole numbers `m`, `r` and `s`; for `m = 0` it moves nothing. So if going round some
+pieces leaves trace two, one more shear, or none, closes them up exactly. -/
+theorem trace_two_iff_shear {M : Matrix (Fin 2) (Fin 2) ℤ} (hM : M.det = 1) :
+    M.trace = 2 ↔ ∃ m r s : ℤ, M = planeShear m r s := by
+  obtain ⟨a, b, c, d, rfl⟩ : ∃ a b c d, M = !![a, b; c, d] := ⟨_, _, _, _, Matrix.eta_fin_two M⟩
+  rw [Matrix.det_fin_two_of] at hM
+  rw [Matrix.trace_fin_two_of]
+  constructor
+  · intro ht
+    have hd : d = 2 - a := by linear_combination ht
+    have h1 : b * c = -(a - 1) ^ 2 := by
+      rw [hd] at hM
+      linear_combination -hM
+    by_cases hb : b = 0
+    · have ha : a - 1 = 0 := by
+        rw [hb, zero_mul] at h1
+        exact (pow_eq_zero_iff two_ne_zero).1 (neg_eq_zero.1 h1.symm)
+      refine ⟨-c, 0, 1, ?_⟩
+      unfold planeShear
+      exact table_ext (by linear_combination ha) (by rw [hb]; ring) (by ring) (by rw [hd]; linear_combination -ha)
+    · obtain ⟨b', a', hco, eb, ea⟩ := Int.exists_gcd_one (m := b) (n := a - 1) (Int.gcd_pos_of_ne_zero_left _ hb)
+      obtain ⟨g, hg⟩ : ∃ g : ℤ, g = (Int.gcd b (a - 1) : ℤ) := ⟨_, rfl⟩
+      rw [← hg] at eb ea
+      have hg0 : g ≠ 0 := by
+        rintro rfl
+        exact hb (by rw [eb, mul_zero])
+      have hb0 : b' ≠ 0 := by
+        rintro rfl
+        exact hb (by rw [eb, zero_mul])
+      have h2 : b' * c = -(g * a' ^ 2) := by
+        refine mul_left_cancel₀ hg0 ?_
+        rw [eb, ea] at h1
+        linear_combination h1
+      have h3 : b' ∣ g * a' ^ 2 := ⟨-c, by linear_combination h2⟩
+      obtain ⟨k, hk⟩ := ((Int.isCoprime_iff_gcd_eq_one.2 hco).pow_right (n := 2)).dvd_of_dvd_mul_right h3
+      have h4 : c = -(k * a' ^ 2) := by
+        refine mul_left_cancel₀ hb0 ?_
+        rw [h2, hk]
+        ring
+      refine ⟨k, b', -a', ?_⟩
+      unfold planeShear
+      refine table_ext ?_ ?_ ?_ ?_
+      · linear_combination ea + a' * hk
+      · rw [eb, hk]
+        ring
+      · rw [h4]
+        ring
+      · rw [hd]
+        linear_combination -ea - a' * hk
+  · rintro ⟨m, r, s, h⟩
+    unfold planeShear at h
+    obtain ⟨h1, -, -, h4⟩ := table_entries h
+    rw [h1, h4]
+    ring
+
+/-- **If three pieces with arrows running round in a triangle close up, with at most one single shear left over, all
+three numbers of arrows are multiples of three, and no larger number divides them all.** Give the pieces charges as in
+`fewest_pieces_close`, let `x`, `y` and `z` arrows run from the first piece to the second, on to the third and back to
+the first, and go once round. Trace two means that at most one single shear is left (`trace_two_iff_shear`), and it says
+`x² + y² + z² = x y z`. This equation is in print: Cecotti and Vafa (arXiv hep-th/9211097, p. 54) give `(3, 3, 3)` as
+its only fundamental solution, and Feng, Hanany, He and Iqbal (arXiv hep-th/0206152, section 6.2) derive it for branes
+at the point of `ℂ³` divided by `ℤ₃` and show that all its solutions are multiples of three. -/
+theorem closed_triangle_threefold {ι : Type*} {p q : ι → ℤ} {i j k : ι} {x y z : ℤ} (hx : p i * q j - q i * p j = x)
+    (hy : p j * q k - q j * p k = y) (hz : p k * q i - q k * p i = z) (h0 : 0 < x) (h1 : 0 < y) (h2 : 0 < z)
+    (h : (roundTrip p q [i, j, k]).trace = 2) :
+    (3 : ℤ) ∣ x ∧ (3 : ℤ) ∣ y ∧ (3 : ℤ) ∣ z ∧ ∀ g, g ∣ x → g ∣ y → g ∣ z → g ≤ 3 := by
+  rw [trace_three, hx, hy, hz] at h
+  have e : x ^ 2 + y ^ 2 + z ^ 2 = x * y * z := by linear_combination -h
+  obtain ⟨a, b, c⟩ := three_dvd_of_triple (x := x) (y := y) (z := -z) (by linear_combination e)
+  refine ⟨a, b, (dvd_neg).1 c, fun g gx gy gz => ?_⟩
+  by_contra hg
+  have hg' : 3 < g := not_le.1 hg
+  obtain ⟨r, rfl⟩ := gx
+  obtain ⟨s, rfl⟩ := gy
+  obtain ⟨t, rfl⟩ := gz
+  have hg0 : 0 < g := by omega
+  have hr : 0 < r := (pos_iff_pos_of_mul_pos h0).1 hg0
+  have hs : 0 < s := (pos_iff_pos_of_mul_pos h1).1 hg0
+  have ht : 0 < t := (pos_iff_pos_of_mul_pos h2).1 hg0
+  have e2 : g ^ 2 * (r ^ 2 + s ^ 2 + t ^ 2 - g * r * s * t) = 0 := by linear_combination e
+  rcases mul_eq_zero.1 e2 with e3 | e3
+  · exact absurd ((pow_eq_zero_iff two_ne_zero).1 e3) (by omega)
+  · have := markov_factor_le hr hs ht (sub_eq_zero.1 e3)
+    omega
+
+/-- **If all copies are alike, the triangle of arrows behind the up-type quark masses closes up, with at most one single
+shear left over, only for three copies.** Let `u` left-handed quark doublets run from the piece `i` to the piece `c`,
+`h` Higgs-like doublets from `c` to `b`, and `u` right-handed up-type quarks from `b` back to `i`. If only these three
+pieces are asked to close up, with trace two, then `u = 3`, and `h` is three or six. The other pieces of a family do not
+enter, so the same holds for a family with a right-handed neutrino. What is put in: that all copies of one kind of quark
+run between the same two pieces (see `triangle_two_equal_pieces` and `triangle_unequal_pieces` for what happens
+otherwise), and the demand itself, which was chosen after the three had been seen. The two solutions belong to the point
+of `ℂ³` divided by `ℤ₃`: they are the models I and II of Figure 11 of Feng, Hanany, He and Iqbal (arXiv hep-th/0206152).
+That a compact model with such points has three families, without being asked for them, was noticed by Ibáñez (arXiv
+hep-th/9802103, p. 3). -/
+theorem up_quark_triangle {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u h : ℤ} (hQ : p i * q c - q i * p c = u)
+    (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = u) (hu : 0 < u) :
+    (roundTrip p q [i, c, b]).trace = 2 ↔ u = 3 ∧ (h = 3 ∨ h = 6) := by
+  rw [trace_three, hQ, hH, hU]
+  constructor
+  · intro e
+    have e1 : u ^ 2 * (h - 2) = h ^ 2 := by linear_combination e
+    have hu2 : 0 < u ^ 2 := pow_pos hu 2
+    have h2 : 0 < h - 2 := by
+      by_contra hno
+      have h3 : u ^ 2 * (h - 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu2.le (by omega)
+      have h4 : h ^ 2 = 0 := le_antisymm (e1 ▸ h3) (sq_nonneg h)
+      have h5 : h = 0 := (pow_eq_zero_iff two_ne_zero).1 h4
+      rw [h5] at e1
+      omega
+    have h4 : h - 2 ∣ 4 := ⟨u ^ 2 - h - 2, by linear_combination -e1⟩
+    have h5 := Int.le_of_dvd (by norm_num) h4
+    have h6 : h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 := by omega
+    have h7 : u ≤ 8 := by nlinarith
+    rcases h6 with rfl | rfl | rfl | rfl <;> interval_cases u <;> omega
+  · rintro ⟨rfl, rfl | rfl⟩ <;> norm_num
+
+/-- A symmetry that keeps the orientation needs one more shear, or none, to be undone exactly when it has trace two. -/
+private theorem undone_by_shear_iff {M : Matrix (Fin 2) (Fin 2) ℤ} (hM : M.det = 1) :
+    (∃ m r s : ℤ, M * planeShear m r s = 1) ↔ M.trace = 2 := by
+  have hinv : ∀ m r s : ℤ, planeShear m r s * planeShear (-m) r s = 1 := fun m r s => by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.one_fin_two]
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+  rw [trace_two_iff_shear hM]
+  constructor
+  · rintro ⟨m, r, s, h1⟩
+    refine ⟨-m, r, s, ?_⟩
+    calc M = M * (planeShear m r s * planeShear (-m) r s) := by rw [hinv, Matrix.mul_one]
+      _ = planeShear (-m) r s := by rw [← Matrix.mul_assoc, h1, Matrix.one_mul]
+  · rintro ⟨m, r, s, h1⟩
+    exact ⟨-m, r, s, by rw [h1]; exact hinv m r s⟩
+
+/-- What is left after going round pieces keeps the orientation. -/
+private theorem det_roundTrip {ι : Type*} (p q : ι → ℤ) (l : List ι) : (roundTrip p q l).det = 1 := by
+  induction l with
+  | nil => exact Matrix.det_one
+  | cons j l ih =>
+    change (planeShear 1 (p j) (q j) * roundTrip p q l).det = 1
+    rw [Matrix.det_mul, ih, mul_one]
+    unfold planeShear
+    rw [Matrix.det_fin_two_of]
+    ring
+
+/-- **If all copies are alike, the triangle of arrows behind the up-type quark masses and one more shear close up
+exactly only for three copies.** The pieces are those of `up_quark_triangle`, and the further shear may have any
+strength `m` and any direction `(r, s)`, or be none at all. So if the three pieces and one more pinch are all the breaks
+of one equation, there are three copies, because going round all the breaks leaves nothing, which is known and not
+formalised here (Closset and Magureanu, arXiv 2107.03509, eq. (2.22)). If the fourth break is worse than a pinch, one
+and two copies are possible as well, see `triangle_fits_iff`. For the point of `ℂ³` divided by `ℤ₃` this is the known
+picture: three single breaks, whose shears together leave one of strength `-9` (the same paper, eqs. (6.30) and (6.35)).
+Met the other way round, the three and one more shear never close up, see `triangle_against_the_arrows`. That the pieces
+are the breaks of one equation is a choice, made after the answer was known. -/
+theorem triangle_and_one_more_shear {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u h : ℤ} (hQ : p i * q c - q i * p c = u)
+    (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = u) (hu : 0 < u) :
+    (∃ m r s : ℤ, roundTrip p q [i, c, b] * planeShear m r s = 1) ↔ u = 3 ∧ (h = 3 ∨ h = 6) := by
+  rw [undone_by_shear_iff (det_roundTrip p q _), up_quark_triangle hQ hH hU hu]
+
+/-- **Met against its arrows, the triangle behind the up-type quark masses never closes up with one more shear, if all
+copies are alike.** The pieces are those of `up_quark_triangle`, with `h ≥ 0`, but now `b` stands before `c`. Then the
+trace is less than two. So if the three pieces and one more pinch are all the breaks of one equation, there are three
+copies, whichever way round the three are met, see `triangle_and_one_more_shear`. With more breaks the order matters,
+see `against_the_arrows_five_copies`. -/
+theorem triangle_against_the_arrows {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u h : ℤ} (hQ : p i * q c - q i * p c = u)
+    (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = u) (hu : 0 < u) (hh : 0 ≤ h) :
+    ¬∃ m r s : ℤ, roundTrip p q [i, b, c] * planeShear m r s = 1 := by
+  rw [undone_by_shear_iff (det_roundTrip p q _), trace_three]
+  have e1 : p i * q b - q i * p b = -u := by linear_combination -hU
+  have e2 : p b * q c - q b * p c = -h := by linear_combination -hH
+  have e3 : p c * q i - q c * p i = -u := by linear_combination -hQ
+  rw [e1, e2, e3]
+  have h1 : 0 < u ^ 2 := pow_pos hu 2
+  have h2 : 0 ≤ u ^ 2 * h := mul_nonneg h1.le hh
+  intro e
+  nlinarith [sq_nonneg h]
+
+/-- `FitsInfinity M` says what a table `M` of determinant one must satisfy to be what is left after going round all the
+breaks that an elliptic curve with polynomial coefficients in one variable has outside infinity. Going on round infinity
+undoes `M`, and what one can meet there is in Kodaira's list: a shear of some strength `n ≥ 0`, minus such a shear, or a
+symmetry of order three, four or six, whose trace is `-1`, `0` or `1` (Closset and Magureanu, arXiv 2107.03509, eq.
+(2.22) and Table 4; known, not formalised). So `M` has one of these three traces, or it is `planeShear (-n) r s` or
+minus `planeShear (-n) r s` with `n ≥ 0`. Passing this test does not prove that given pieces are the breaks of an
+equation. -/
+def FitsInfinity (M : Matrix (Fin 2) (Fin 2) ℤ) : Prop :=
+  |M.trace| < 2 ∨ ∃ n r s : ℤ, 0 ≤ n ∧ (M = planeShear (-n) r s ∨ M = -planeShear (-n) r s)
+
+/-- The number of arrows from a point to its image under a round trip that fits infinity: it is not negative after a
+shear and not positive after minus a shear, and the trace is `2` or `-2`. -/
+private theorem fits_sign {M : Matrix (Fin 2) (Fin 2) ℤ} (h : FitsInfinity M) :
+    |M.trace| < 2 ∨ (M.trace = 2 ∧ ∀ x y : ℤ, 0 ≤ x * (M 1 0 * x + M 1 1 * y) - y * (M 0 0 * x + M 0 1 * y)) ∨
+      (M.trace = -2 ∧ ∀ x y : ℤ, x * (M 1 0 * x + M 1 1 * y) - y * (M 0 0 * x + M 0 1 * y) ≤ 0) := by
+  rcases h with h | ⟨n, r, s, hn, h | h⟩
+  · exact Or.inl h
+  · refine Or.inr (Or.inl ⟨?_, fun x y => ?_⟩)
+    · rw [h]
+      unfold planeShear
+      rw [Matrix.trace_fin_two_of]
+      ring
+    · rw [h]
+      simp only [planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one]
+      have e : x * (-(-n * s ^ 2) * x + (1 + -n * r * s) * y) - y * ((1 - -n * r * s) * x + -n * r ^ 2 * y) =
+          n * (r * y - s * x) ^ 2 := by ring
+      rw [e]
+      positivity
+  · refine Or.inr (Or.inr ⟨?_, fun x y => ?_⟩)
+    · rw [h]
+      unfold planeShear
+      rw [Matrix.trace_neg, Matrix.trace_fin_two_of]
+      ring
+    · rw [h]
+      simp only [planeShear, Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      have e : x * (-(-(-n * s ^ 2)) * x + -(1 + -n * r * s) * y) - y * (-(1 - -n * r * s) * x + -(-n * r ^ 2) * y) =
+          -(n * (r * y - s * x) ^ 2) := by ring
+      rw [e]
+      have : 0 ≤ n * (r * y - s * x) ^ 2 := by positivity
+      linarith
+
+/-- The other way round: a round trip that keeps areas and has trace two or minus two fits infinity as soon as the
+arrows from one point to its image have the right sign. -/
+private theorem fits_of_sign {M : Matrix (Fin 2) (Fin 2) ℤ} (hM : M.det = 1) :
+    (M.trace = 2 → (∃ x y : ℤ, 0 < x * (M 1 0 * x + M 1 1 * y) - y * (M 0 0 * x + M 0 1 * y)) → FitsInfinity M) ∧
+      (M.trace = -2 → (∃ x y : ℤ, x * (M 1 0 * x + M 1 1 * y) - y * (M 0 0 * x + M 0 1 * y) < 0) →
+        FitsInfinity M) := by
+  constructor
+  · rintro ht ⟨x, y, hxy⟩
+    obtain ⟨m, r, s, h⟩ := (trace_two_iff_shear hM).1 ht
+    refine Or.inr ⟨-m, r, s, ?_, Or.inl (by rw [neg_neg]; exact h)⟩
+    rw [h] at hxy
+    simp only [planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one] at hxy
+    have e : x * (-(m * s ^ 2) * x + (1 + m * r * s) * y) - y * ((1 - m * r * s) * x + m * r ^ 2 * y) =
+        -m * (r * y - s * x) ^ 2 := by ring
+    rw [e] at hxy
+    by_contra! h0
+    nlinarith [sq_nonneg (r * y - s * x)]
+  · rintro ht ⟨x, y, hxy⟩
+    have hM' : (-M).det = 1 := by
+      rw [Matrix.det_neg, hM]
+      norm_num
+    have ht' : (-M).trace = 2 := by rw [Matrix.trace_neg, ht, neg_neg]
+    obtain ⟨m, r, s, h⟩ := (trace_two_iff_shear hM').1 ht'
+    have h' : M = -planeShear m r s := by rw [← h, neg_neg]
+    refine Or.inr ⟨-m, r, s, ?_, Or.inr (by rw [neg_neg]; exact h')⟩
+    rw [h'] at hxy
+    simp only [planeShear, Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one] at hxy
+    have e : x * (-(-(m * s ^ 2)) * x + -(1 + m * r * s) * y) - y * (-(1 - m * r * s) * x + -(m * r ^ 2) * y) =
+        m * (r * y - s * x) ^ 2 := by ring
+    rw [e] at hxy
+    by_contra! h0
+    nlinarith [sq_nonneg (r * y - s * x)]
+
+/-- Three pieces with `u`, `h` and `u` arrows running round, by their charges. The first list is the one for the order
+of the arrows; the other order is the same with the sign of the first charge and of `h` turned. -/
+private theorem triangle_fits_aux {a b c d e f u h : ℤ} (hu : 0 < u) (h1 : a * d - b * c = u) (h2 : c * f - d * e = h)
+    (h3 : e * b - f * a = u) :
+    FitsInfinity (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) ↔
+      u = 1 ∧ -1 ≤ h ∧ h ≤ 2 ∨ u = 2 ∧ h = 2 ∨ u = 3 ∧ (h = 3 ∨ h = 6) := by
+  have hdet : (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)).det = 1 := by
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.det_fin_two_of]
+    ring
+  have htr : (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)).trace = (h - 2) * (u ^ 2 - 2 - h) - 2 := by
+    have e1 : (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)).trace =
+        2 - (a * d - b * c) ^ 2 - (c * f - d * e) ^ 2 - (e * b - f * a) ^ 2 +
+          (a * d - b * c) * (c * f - d * e) * (e * b - f * a) := by
+      unfold planeShear
+      rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+      ring
+    rw [e1, h1, h2, h3]
+    ring
+  -- the arrows from the last charge to its image
+  have hsg : e * ((planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 1 0 * e +
+      (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 1 1 * f) -
+        f * ((planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 0 0 * e +
+      (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 0 1 * f) = u ^ 2 * h - u ^ 2 - h ^ 2 := by
+    have e1 : e * ((planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 1 0 * e +
+        (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 1 1 * f) -
+          f * ((planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 0 0 * e +
+        (planeShear 1 a b * (planeShear 1 c d * planeShear 1 e f)) 0 1 * f) =
+          (a * d - b * c) * (e * b - f * a) * (c * f - d * e) - (e * b - f * a) ^ 2 - (c * f - d * e) ^ 2 := by
+      unfold planeShear
+      rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      ring
+    rw [e1, h1, h2, h3]
+    ring
+  obtain ⟨F1, F2⟩ := fits_of_sign hdet
+  constructor
+  · intro hfit
+    rcases fits_sign hfit with h4 | ⟨h4, h5⟩ | ⟨h4, h5⟩
+    · -- trace -1, 0 or 1
+      left
+      rw [htr, abs_lt] at h4
+      have hu1 : u = 1 := by
+        by_contra hne
+        have hu2 : 2 ≤ u := by omega
+        have h6 : 4 ≤ u ^ 2 := by nlinarith
+        rcases le_or_gt (h - 2) 0 with h7 | h7
+        · nlinarith [mul_nonneg (sub_nonneg.2 h6) (neg_nonneg.2 h7), sq_nonneg (h - 2)]
+        · rcases le_or_gt (u ^ 2 - 2 - h) 0 with h8 | h8
+          · nlinarith [mul_nonneg h7.le (neg_nonneg.2 h8)]
+          · have hu3 : 3 ≤ u := by
+              by_contra! h9
+              have : u = 2 := by omega
+              subst this
+              omega
+            have h9 : 9 ≤ u ^ 2 := by nlinarith
+            nlinarith [mul_nonneg (Int.sub_nonneg.2 h7) (Int.sub_nonneg.2 h8)]
+      subst hu1
+      refine ⟨rfl, ?_, ?_⟩ <;> nlinarith
+    · -- trace two
+      right; right
+      rw [htr] at h4
+      have h6 : (h - 2) * (u ^ 2 - 2 - h) = 4 := by linarith
+      have h7 : h - 2 ∣ 4 := ⟨_, h6.symm⟩
+      have h8 := Int.le_of_dvd (by norm_num) h7
+      have h9 := Int.le_of_dvd (by norm_num) ((neg_dvd).2 h7)
+      have h10 : h = -2 ∨ h = -1 ∨ h = 0 ∨ h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 := by omega
+      have h11 : u ≤ 4 := by
+        by_contra! h12
+        have h13 : 25 ≤ u ^ 2 := by nlinarith
+        clear h7 h8 h9
+        rcases h10 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+      have h12 : u = 1 ∨ u = 2 ∨ u = 3 ∨ u = 4 := by omega
+      clear h7 h8 h9
+      rcases h12 with rfl | rfl | rfl | rfl <;> rcases h10 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        omega
+    · -- trace minus two
+      have h6 := h5 e f
+      rw [hsg] at h6
+      rw [htr] at h4
+      have h7 : (h - 2) * (u ^ 2 - 2 - h) = 0 := by linarith
+      have hu2 : u ≤ 2 := by
+        by_contra! h8
+        have h9 : 9 ≤ u ^ 2 := by nlinarith
+        rcases mul_eq_zero.1 h7 with h10 | h10
+        · have : h = 2 := by omega
+          subst this
+          omega
+        · have : h = u ^ 2 - 2 := by omega
+          subst this
+          nlinarith
+      have h8 : u = 1 ∨ u = 2 := by omega
+      rcases h8 with rfl | rfl
+      · left
+        rcases mul_eq_zero.1 h7 with h9 | h9 <;> omega
+      · right; left
+        rcases mul_eq_zero.1 h7 with h9 | h9 <;> omega
+  · rintro (⟨rfl, h4, h5⟩ | ⟨rfl, rfl⟩ | ⟨rfl, h4⟩)
+    · have h6 : h = -1 ∨ h = 0 ∨ h = 1 ∨ h = 2 := by omega
+      rcases h6 with rfl | rfl | rfl | rfl
+      · exact F2 (by rw [htr]; norm_num) ⟨e, f, by rw [hsg]; norm_num⟩
+      · exact Or.inl (by rw [htr]; norm_num)
+      · exact Or.inl (by rw [htr]; norm_num)
+      · exact F2 (by rw [htr]; norm_num) ⟨e, f, by rw [hsg]; norm_num⟩
+    · -- the three charges add up to zero, and what is left is minus one
+      have e1 : e = -(a + c) := by
+        have h4 : 2 * (a + c + e) = 0 := by linear_combination -e * h1 - a * h2 - c * h3
+        omega
+      have e2 : f = -(b + d) := by
+        have h4 : 2 * (b + d + f) = 0 := by linear_combination -f * h1 - b * h2 - d * h3
+        omega
+      refine Or.inr ⟨0, 0, 0, le_rfl, Or.inr ?_⟩
+      subst e1 e2
+      unfold planeShear
+      rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.neg_apply]
+      · linear_combination (a ^ 2 * b * d + a ^ 2 * d ^ 2 - a * b ^ 2 * c - a * b * c * d + a * b + b * c + c * d - 1) *
+          h1
+      · linear_combination (-a ^ 3 * d + a ^ 2 * b * c - a ^ 2 * c * d - a ^ 2 + a * b * c ^ 2 - a * c - c ^ 2) * h1
+      · linear_combination (a * b ^ 2 * d + a * b * d ^ 2 - b ^ 3 * c - b ^ 2 * c * d + b ^ 2 + b * d + d ^ 2) * h1
+      · linear_combination (-a ^ 2 * b * d + a * b ^ 2 * c - a * b * c * d - a * b - a * d + b ^ 2 * c ^ 2 - c * d -
+          1) * h1
+    · rcases h4 with rfl | rfl
+      · exact F1 (by rw [htr]; norm_num) ⟨e, f, by rw [hsg]; norm_num⟩
+      · exact F1 (by rw [htr]; norm_num) ⟨e, f, by rw [hsg]; norm_num⟩
+
+/-- **If the three pieces between which the up-type quark masses run are all the breaks that an equation has outside
+infinity, there are, by Kodaira's list, at most three alike copies, whatever the number of Higgs-like doublets and in
+whichever order the three are met.** An equation is here an elliptic curve whose coefficients are polynomials in one
+variable. As in `up_quark_triangle`, `u > 0` left-handed quark doublets run from the piece `i` to the piece `c`, and `u`
+right-handed up-type quarks from `b` back to `i`. The number `h` of arrows from `c` to `b`, the Higgs-like doublets, may
+be any whole number; if it is negative, they run from `b` to `c`. `FitsInfinity` says what is known about going round
+all the breaks outside infinity, and the theorem lists the pairs of `u` and `h` that pass this test, for either order.
+That the doublets come in copies is not put in; it comes out, since `u` divides `h` in every pair. That the quarks come
+in alike copies has to be put in, see `shared_quarks_six_copies`. If only the trace is asked to lie between `-2` and
+`2`, `h = 2` and `h = u ^ 2 - 2` pass for every `u`, by the last formula; the sign of the shear at infinity excludes
+them from `u = 3` on. Cecotti and Vafa (arXiv hep-th/9211097) ask for this range in theories in two dimensions with
+three vacua, where numbers of solitons take the place of the numbers of arrows (p. 48). They give the whole-number
+solutions for any three numbers (pp. 54 and 55), and for three equal ones they find the same upper limit of three (pp.
+56 and 57). That the pieces are breaks of one equation, and that nothing else breaks outside infinity, is a choice, made
+after the answer was known. -/
+theorem triangle_fits_iff {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u h : ℤ} (hu : 0 < u)
+    (hQ : p i * q c - q i * p c = u) (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = u) :
+    (FitsInfinity (roundTrip p q [i, c, b]) ↔
+        u = 1 ∧ -1 ≤ h ∧ h ≤ 2 ∨ u = 2 ∧ h = 2 ∨ u = 3 ∧ (h = 3 ∨ h = 6)) ∧
+      (FitsInfinity (roundTrip p q [i, b, c]) ↔
+        u = 1 ∧ -2 ≤ h ∧ h ≤ 1 ∨ u = 2 ∧ h = -2 ∨ u = 3 ∧ (h = -3 ∨ h = -6)) ∧
+      (roundTrip p q [i, c, b]).trace + 2 = (h - 2) * (u ^ 2 - 2 - h) := by
+  have e : ∀ j k l : ι, roundTrip p q [j, k, l] =
+      planeShear 1 (p j) (q j) * (planeShear 1 (p k) (q k) * planeShear 1 (p l) (q l)) := fun j k l => by
+    simp only [roundTrip, Matrix.mul_one]
+  -- a piece and its opposite have the same shear
+  have hneg : planeShear 1 (p i) (q i) = planeShear 1 (-p i) (-q i) := by
+    unfold planeShear
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+  refine ⟨by rw [e]; exact triangle_fits_aux hu hQ hH hU, ?_, ?_⟩
+  · rw [e, hneg, triangle_fits_aux (h := -h) hu (by linear_combination hU) (by linear_combination -hH)
+      (by linear_combination hQ)]
+    omega
+  · rw [trace_three, hQ, hH, hU]
+    ring
+
+/-- **If three single plain breaks are all the breaks that an equation has outside infinity, and the up-type quark
+masses run between them, there is, by Kodaira's list, one copy of these quarks, or there are three alike copies.** The
+arrows are those of `triangle_fits_iff`, with any number of Higgs-like doublets and in either order, and now every piece
+has a coprime charge, so that it stands for a single plain break. Then two copies are left out as well: for `u = 2` the
+three charges add up to zero modulo two and the first two agree modulo two, so the third is even. One copy and three
+copies occur, with the charges `(1, 0)`, `(0, 1)`, `(-1, -1)` and `(1, 0)`, `(1, 3)`, `(-2, -3)`. The case of three is
+the point of `ℂ³` divided by `ℤ₃`, see `triangle_and_one_more_shear`. The demand is a choice, made after the answer was
+known. -/
+theorem plain_breaks_one_or_three {u : ℤ} (hu : 0 < u) :
+    (∃ p q : Fin 3 → ℤ, (∀ j, IsCoprime (p j) (q j)) ∧ p 0 * q 1 - q 0 * p 1 = u ∧ p 2 * q 0 - q 2 * p 0 = u ∧
+      (FitsInfinity (roundTrip p q [0, 1, 2]) ∨ FitsInfinity (roundTrip p q [0, 2, 1]))) ↔ u = 1 ∨ u = 3 := by
+  constructor
+  · rintro ⟨p, q, hco, hQ, hU, h⟩
+    obtain ⟨f1, f2, -⟩ := triangle_fits_iff hu hQ rfl hU
+    rw [f1, f2] at h
+    by_contra hne
+    have h2 : u = 2 := by omega
+    subst h2
+    have hH : p 1 * q 2 - q 1 * p 2 = 2 ∨ p 1 * q 2 - q 1 * p 2 = -2 := by omega
+    -- modulo two the three charges add up to zero
+    have e1 : (2 : ℤ) ∣ p 0 + p 1 + p 2 := by
+      rcases hH with hH | hH
+      · refine ⟨0, ?_⟩
+        have h4 : 2 * (p 0 + p 1 + p 2) = 0 := by linear_combination -p 2 * hQ - p 0 * hH - p 1 * hU
+        omega
+      · refine ⟨p 0, ?_⟩
+        have h4 : 2 * (-p 0 + p 1 + p 2) = 0 := by linear_combination -p 2 * hQ - p 0 * hH - p 1 * hU
+        omega
+    have e2 : (2 : ℤ) ∣ q 0 + q 1 + q 2 := by
+      rcases hH with hH | hH
+      · refine ⟨0, ?_⟩
+        have h4 : 2 * (q 0 + q 1 + q 2) = 0 := by linear_combination -q 2 * hQ - q 0 * hH - q 1 * hU
+        omega
+      · refine ⟨q 0, ?_⟩
+        have h4 : 2 * (-q 0 + q 1 + q 2) = 0 := by linear_combination -q 2 * hQ - q 0 * hH - q 1 * hU
+        omega
+    have hodd : ∀ j, ((p j : ℤ) : ZMod 2) ≠ 0 ∨ ((q j : ℤ) : ZMod 2) ≠ 0 := by
+      intro j
+      by_contra! h5
+      rw [ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.intCast_zmod_eq_zero_iff_dvd] at h5
+      have h6 := Int.isUnit_iff.1 ((hco j).isUnit_of_dvd' h5.1 h5.2)
+      omega
+    have key : ∀ a b c d : ZMod 2, a * d - b * c = 0 → a ≠ 0 ∨ b ≠ 0 → c ≠ 0 ∨ d ≠ 0 → a + c = 0 ∧ b + d = 0 := by
+      decide
+    have h7 : ((p 0 : ℤ) : ZMod 2) * (q 1 : ℤ) - (q 0 : ℤ) * (p 1 : ℤ) = 0 := by
+      have h8 := congrArg (Int.cast : ℤ → ZMod 2) hQ
+      push_cast at h8
+      exact h8.trans (by decide)
+    obtain ⟨h9, h10⟩ := key _ _ _ _ h7 (hodd 0) (hodd 1)
+    have e3 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).2 e1
+    have e4 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).2 e2
+    push_cast at e3 e4
+    rw [h9, zero_add] at e3
+    rw [h10, zero_add] at e4
+    exact (hodd 2).elim (fun h => h e3) fun h => h e4
+  · rintro (rfl | rfl)
+    · refine ⟨![1, 0, -1], ![0, 1, -1], fun j => ?_, by decide, by decide, Or.inl ?_⟩
+      · fin_cases j
+        · exact ⟨1, 0, by norm_num⟩
+        · exact ⟨0, 1, by norm_num⟩
+        · exact ⟨-1, 0, by norm_num⟩
+      · exact (triangle_fits_iff (h := 1) one_pos (by decide) (by decide) (by decide)).1.2 (by norm_num)
+    · refine ⟨![1, 1, -2], ![0, 3, -3], fun j => ?_, by decide, by decide, Or.inl ?_⟩
+      · fin_cases j
+        · exact ⟨1, 0, by norm_num⟩
+        · exact ⟨1, 0, by norm_num⟩
+        · exact ⟨1, -1, by norm_num⟩
+      · exact (triangle_fits_iff (h := 3) three_pos (by decide) (by decide) (by decide)).1.2 (by norm_num)
+
+/-- **A triangle of arrows that closes up, with at most one single shear left over, balances on its own and has equally
+many arrows on two of its sides has ranks in the proportion `1 : 1 : 1` or `2 : 1 : 1`.** Let the three pieces of
+`up_quark_triangle` carry all the matter there is, so that the arrows balance in number at each of them, and let the
+triangle close up with trace two. Then either all numbers of arrows are three and all ranks are equal, or six Higgs-like
+arrows run between two pieces of equal rank and the third piece has twice that rank. These are the ranks printed for the
+models I and II in Figure 11 of Feng, Hanany, He and Iqbal (arXiv hep-th/0206152). -/
+theorem triangle_ranks {n p q : Fin 3 → ℤ} (hb : ∀ k, ∑ j, (p k * q j - q k * p j) * n j = 0)
+    {u : ℤ} (hQ : p 0 * q 1 - q 0 * p 1 = u) (hU : p 2 * q 0 - q 2 * p 0 = u) (hu : 0 < u)
+    (h : (roundTrip p q [0, 1, 2]).trace = 2) :
+    u = 3 ∧ n 1 = n 2 ∧ (p 1 * q 2 - q 1 * p 2 = 3 ∧ n 0 = n 1 ∨ p 1 * q 2 - q 1 * p 2 = 6 ∧ n 0 = 2 * n 1) := by
+  obtain ⟨h3, hh⟩ := (up_quark_triangle hQ rfl hU hu).1 h
+  have b0 := hb 0
+  have b1 := hb 1
+  rw [Fin.sum_univ_three] at b0 b1
+  have e0 : u * (n 1 - n 2) = 0 := by linear_combination b0 - n 1 * hQ + n 2 * hU
+  have e1 : (p 1 * q 2 - q 1 * p 2) * n 2 = u * n 0 := by linear_combination b1 + n 0 * hQ
+  have e2 : n 1 = n 2 := sub_eq_zero.1 ((mul_eq_zero.1 e0).resolve_left hu.ne')
+  refine ⟨h3, e2, ?_⟩
+  rcases hh with hh | hh <;> rw [hh, h3] at e1
+  · exact Or.inl ⟨hh, by omega⟩
+  · exact Or.inr ⟨hh, by omega⟩
+
+/-- **If the right-handed up-type quarks sit in equal shares on two pieces of the same charge, the triangle of arrows
+behind their masses can close up, with at most one single shear left over, only for four copies.** Let `2 y` left-handed
+quark doublets run from `i` to `c`, and `y` right-handed up-type quarks from each of the two like pieces `b` and `b'` to
+`i`, with `h` Higgs-like doublets from `c` to each. Going once round the four pieces leaves trace two exactly when
+`y = 2`, so for four copies, and `h` is two or six. So the three of `up_quark_triangle` needs all copies of one kind of
+quark to run between the same two pieces. -/
+theorem triangle_two_equal_pieces {ι : Type*} {p q : ι → ℤ} {i c b b' : ι} {y h : ℤ}
+    (hQ : p i * q c - q i * p c = 2 * y) (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = y)
+    (hp : p b' = p b) (hq : q b' = q b) (hy : 0 < y) :
+    (roundTrip p q [i, c, b, b']).trace = 2 ↔ y = 2 ∧ (h = 2 ∨ h = 6) := by
+  have e : (roundTrip p q [i, c, b, b']).trace = 2 - 2 * (3 * y ^ 2 + h ^ 2 - 2 * y ^ 2 * h) := by
+    rw [trace_four p q (m := fun j k => p j * q k - q j * p k) fun _ _ => rfl]
+    have h0 : ∀ j k, p j * q k - q j * p k = -(p k * q j - q k * p j) := fun j k => by ring
+    have h1 : p b * q b - q b * p b = 0 := by ring
+    simp only [hp, hq]
+    rw [h0 i b, h0 b c, hQ, hH, hU, h1]
+    ring
+  rw [e]
+  constructor
+  · intro e0
+    have e1 : 3 * y ^ 2 + h ^ 2 = 2 * y ^ 2 * h := by linarith
+    have hy2 : 0 < y ^ 2 := pow_pos hy 2
+    have h2 : y ^ 2 * (2 * h - 3) = h ^ 2 := by linear_combination -e1
+    have h3 : 0 < 2 * h - 3 := by
+      by_contra hno
+      have h3 : y ^ 2 * (2 * h - 3) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hy2.le (by omega)
+      have h4 : h ^ 2 = 0 := le_antisymm (h2 ▸ h3) (sq_nonneg h)
+      have h5 : h = 0 := (pow_eq_zero_iff two_ne_zero).1 h4
+      rw [h5] at h2
+      omega
+    have h4 : 2 * h - 3 ∣ 9 := ⟨4 * y ^ 2 - 2 * h - 3, by linear_combination -4 * h2⟩
+    have h5 := Int.le_of_dvd (by norm_num) h4
+    have h6 : h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 := by omega
+    have h7 : y ≤ 36 := by nlinarith
+    rcases h6 with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨by nlinarith, Or.inl rfl⟩
+    · exfalso
+      have h8 : y ^ 2 = 3 := by linarith
+      have h9 : y ≤ 1 := by nlinarith
+      interval_cases y; omega
+    · exfalso
+      omega
+    · exfalso
+      omega
+    · exact ⟨by nlinarith, Or.inr rfl⟩
+  · rintro ⟨rfl, rfl | rfl⟩ <;> norm_num
+
+/-- **If the right-handed up-type quarks are shared between two different pieces, the triangle of arrows behind their
+masses can close up, with at most one single shear left over, for every number of copies from three on.** The four
+pieces have the charges `(1, 0)`, `(1, n)`, `(-1, 2 - n)` and `(-1, -2)`. Then `n` left-handed quark doublets run from
+the first piece to the second, `n - 2` and `2` right-handed up-type quarks run from the last two back to the first, `2`
+and `n - 2` Higgs-like doublets run from the second to the last two, and going once round leaves trace two whatever `n`
+is. For `n ≥ 3` all these numbers are positive. Further `4 - n` arrows run from the third piece to the fourth; for
+`n = 4` these two have the same charge. So a closed triangle gives three only together with the demand that all copies
+are alike. -/
+theorem triangle_unequal_pieces (n : ℤ) {p q : Fin 4 → ℤ} (hp : p = ![1, 1, -1, -1]) (hq : q = ![0, n, 2 - n, -2]) :
+    p 0 * q 1 - q 0 * p 1 = n ∧ p 2 * q 0 - q 2 * p 0 = n - 2 ∧ p 3 * q 0 - q 3 * p 0 = 2 ∧
+      p 1 * q 2 - q 1 * p 2 = 2 ∧ p 1 * q 3 - q 1 * p 3 = n - 2 ∧ (roundTrip p q [0, 1, 2, 3]).trace = 2 := by
+  have v0 : p 0 = 1 := by rw [hp]; rfl
+  have v1 : p 1 = 1 := by rw [hp]; rfl
+  have v2 : p 2 = -1 := by rw [hp]; rfl
+  have v3 : p 3 = -1 := by rw [hp]; rfl
+  have w0 : q 0 = 0 := by rw [hq]; rfl
+  have w1 : q 1 = n := by rw [hq]; rfl
+  have w2 : q 2 = 2 - n := by rw [hq]; rfl
+  have w3 : q 3 = -2 := by rw [hq]; rfl
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [v0, v1, w0, w1]; ring
+  · rw [v0, v2, w0, w2]; ring
+  · rw [v0, v3, w0, w3]; ring
+  · rw [v1, v2, w1, w2]; ring
+  · rw [v1, v3, w1, w3]; ring
+  · rw [trace_four p q (m := fun j k => p j * q k - q j * p k) fun _ _ => rfl]
+    simp only [v0, v1, v2, v3, w0, w1, w2, w3]
+    ring
+
+/-! ### Shears without a relation that generate a group of finite index -/
+
+/-- The shear `planeShear u p q` as a symmetry of the grid of whole-number points of the plane. -/
+def gridShear (u p q : ℤ) : Matrix.SpecialLinearGroup (Fin 2) ℤ :=
+  ⟨planeShear u p q, by unfold planeShear; rw [Matrix.det_fin_two_of]; ring⟩
+
+private theorem gridShear_add (a b p q : ℤ) : gridShear a p q * gridShear b p q = gridShear (a + b) p q := by
+  refine Subtype.ext ?_
+  change planeShear a p q * planeShear b p q = planeShear (a + b) p q
+  unfold planeShear
+  rw [Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp <;> ring
+
+private theorem gridShear_zero (p q : ℤ) : gridShear 0 p q = 1 := by
+  refine Subtype.ext ?_
+  change planeShear 0 p q = 1
+  unfold planeShear
+  rw [Matrix.one_fin_two]
+  norm_num
+
+private theorem gridShear_zpow (u p q n : ℤ) : gridShear u p q ^ n = gridShear (n * u) p q := by
+  have hinv : (gridShear u p q)⁻¹ = gridShear (-u) p q :=
+    inv_eq_of_mul_eq_one_right (by rw [gridShear_add, add_neg_cancel, gridShear_zero])
+  induction n using Int.induction_on with
+  | zero => rw [zpow_zero, zero_mul, gridShear_zero]
+  | succ n ih => rw [zpow_add_one, ih, gridShear_add]; congr 1; ring
+  | pred n ih => rw [zpow_sub_one, ih, hinv, gridShear_add]; congr 1; ring
+
+/-- How a shear moves a column `(x, y)`: by `m * (p * y - q * x)` steps along `(p, q)`. -/
+private theorem gridShear_mul_apply (m p q : ℤ) (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (j : Fin 2) :
+    (gridShear m p q * g) 0 j = g 0 j + m * p * (p * g 1 j - q * g 0 j) ∧
+      (gridShear m p q * g) 1 j = g 1 j + m * q * (p * g 1 j - q * g 0 j) := by
+  have h : ((gridShear m p q * g : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) =
+      planeShear m p q * (g : Matrix (Fin 2) (Fin 2) ℤ) := rfl
+  constructor
+  · rw [h, Matrix.mul_apply, Fin.sum_univ_two]
+    unfold planeShear
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    ring
+  · rw [h, Matrix.mul_apply, Fin.sum_univ_two]
+    unfold planeShear
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    ring
+
+/-- A product of powers of the shears in which neighbours differ, together with its first factor. -/
+private inductive ShearWord {ι G : Type*} [Group G] (T : ι → G) : Option ι → G → Prop
+  | nil : ShearWord T none 1
+  | cons {o : Option ι} {g : G} (j : ι) (n : ℤ) : ShearWord T o g → o ≠ some j → n ≠ 0 →
+      ShearWord T (some j) (T j ^ n * g)
+
+private theorem exists_shearWord {ι G : Type*} [Group G] {T : ι → G} {g : G}
+    (hg : g ∈ Subgroup.closure (Set.range T)) : ∃ o, ShearWord T o g := by
+  have step : ∀ (j : ι) (e : ℤ), e ≠ 0 → ∀ y, (∃ o, ShearWord T o y) → ∃ o, ShearWord T o (T j ^ e * y) := by
+    rintro j e he y ⟨o, hy⟩
+    by_cases ho : o = some j
+    · subst ho
+      cases hy with
+      | cons j n hw hne hn =>
+        rw [← mul_assoc, ← zpow_add]
+        by_cases h0 : e + n = 0
+        · rw [h0, zpow_zero, one_mul]
+          exact ⟨_, hw⟩
+        · exact ⟨_, ShearWord.cons j (e + n) hw hne h0⟩
+    · exact ⟨_, ShearWord.cons j e hy ho he⟩
+  induction hg using Subgroup.closure_induction_left with
+  | one => exact ⟨none, ShearWord.nil⟩
+  | mul_left x hx y _ ih =>
+    obtain ⟨j, rfl⟩ := hx
+    have h := step j 1 one_ne_zero y ih
+    rwa [zpow_one] at h
+  | inv_mul_cancel x hx y _ ih =>
+    obtain ⟨j, rfl⟩ := hx
+    have h := step j (-1) (by norm_num) y ih
+    rwa [zpow_neg_one] at h
+
+/-- One step of a game of ping-pong on a line: a point strictly between two walls `N` steps apart lands outside them
+when it moves by at least `N` steps. -/
+private theorem outside_of_between {N A r m : ℤ} (hN : 0 ≤ N) (hm : N ≤ |m|) (h : A * (A + N * r) < 0) :
+    0 < (A + m * r) * (A + m * r + N * r) := by
+  have key : ∀ A r : ℤ, A < 0 → 0 < A + N * r → 0 < (A + m * r) * (A + m * r + N * r) := by
+    intro A r h1 h2
+    have hr : 0 < r := by
+      by_contra hno
+      have h3 := mul_nonpos_of_nonneg_of_nonpos hN (not_lt.1 hno)
+      linarith
+    have h5 := mul_nonneg hN hr.le
+    rcases le_abs.1 hm with h3 | h3
+    · have h4 := mul_le_mul_of_nonneg_right h3 hr.le
+      exact mul_pos (by linarith) (by linarith)
+    · have h4 := mul_le_mul_of_nonneg_right h3 hr.le
+      exact mul_pos_of_neg_of_neg (by linarith) (by linarith)
+  rcases mul_neg_iff.1 h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · have h3 := key (-A) (-r) (by linarith) (by linarith)
+    linear_combination h3
+  · exact key A r h1 h2
+
+/-- The arc of the piece `(p, q)`: positive on the directions `(x, y)` near `(p, q)`, negative on the others. -/
+private def arc (N p q α β x y : ℤ) : ℤ := (α * x + β * y) * (α * x + β * y + N * (p * y - q * x))
+
+private theorem arc_shear {N p q α β m x y : ℤ} (hN : 0 ≤ N) (hm : N ≤ |m|) (h1 : α * p + β * q = 1)
+    (h : arc N p q α β x y < 0) :
+    0 < arc N p q α β (x + m * p * (p * y - q * x)) (y + m * q * (p * y - q * x)) := by
+  unfold arc at h ⊢
+  have h2 := outside_of_between hN hm h
+  have e1 : α * (x + m * p * (p * y - q * x)) + β * (y + m * q * (p * y - q * x)) =
+      α * x + β * y + m * (p * y - q * x) := by linear_combination m * (p * y - q * x) * h1
+  have e2 : p * (y + m * q * (p * y - q * x)) - q * (x + m * p * (p * y - q * x)) = p * y - q * x := by ring
+  rwa [e1, e2]
+
+private theorem ping_pong {ι : Type*} {N u : ℤ} (hN : 0 < N) (hu : N ≤ u) {p q α β : ι → ℤ}
+    (h1 : ∀ j, α j * p j + β j * q j = 1)
+    (h2 : ∀ j k, j ≠ k → ∀ x y, arc N (p j) (q j) (α j) (β j) x y + arc N (p k) (q k) (α k) (β k) x y ≤ 0)
+    {x y : ℤ} (hxy : ∀ j, arc N (p j) (q j) (α j) (β j) x y < 0) {o : Option ι}
+    {g : Matrix.SpecialLinearGroup (Fin 2) ℤ} (hg : ShearWord (fun j => gridShear u (p j) (q j)) o g) :
+    ∀ j, o = some j → 0 < arc N (p j) (q j) (α j) (β j) (g 0 0 * x + g 0 1 * y) (g 1 0 * x + g 1 1 * y) := by
+  induction hg with
+  | nil => intro j hj; cases hj
+  | @cons o g j n hw hne hn ih =>
+    intro j' hj'
+    cases hj'
+    have hneg : arc N (p j) (q j) (α j) (β j) (g 0 0 * x + g 0 1 * y) (g 1 0 * x + g 1 1 * y) < 0 := by
+      cases o with
+      | none =>
+        cases hw
+        simpa using hxy j
+      | some k =>
+        have h3 := h2 j k (fun e => hne (by rw [e])) (g 0 0 * x + g 0 1 * y) (g 1 0 * x + g 1 1 * y)
+        have h4 := ih k rfl
+        linarith
+    have hm : N ≤ |n * u| := by
+      rw [abs_mul, abs_of_nonneg (hN.le.trans hu)]
+      have h3 : 1 ≤ |n| := Int.one_le_abs hn
+      nlinarith
+    have h5 := arc_shear hN.le hm (h1 j) hneg
+    obtain ⟨a1, a2⟩ := gridShear_mul_apply (n * u) (p j) (q j) g 0
+    obtain ⟨b1, b2⟩ := gridShear_mul_apply (n * u) (p j) (q j) g 1
+    have e : (fun j => gridShear u (p j) (q j)) j ^ n = gridShear (n * u) (p j) (q j) := gridShear_zpow _ _ _ _
+    rw [e, a1, a2, b1, b2]
+    convert h5 using 1
+    congr 1 <;> ring
+
+/-- If the arcs leave a gap, the shears miss almost all symmetries of the grid. -/
+private theorem not_finiteIndex_of_gap {ι : Type*} {N u : ℤ} (hN : 0 < N) (hu : N ≤ u) {p q α β : ι → ℤ}
+    (h1 : ∀ j, α j * p j + β j * q j = 1)
+    (h2 : ∀ j k, j ≠ k → ∀ x y, arc N (p j) (q j) (α j) (β j) x y + arc N (p k) (q k) (α k) (β k) x y ≤ 0)
+    {x y : ℤ} (hx : x ≠ 0) (hxy : ∀ j, arc N (p j) (q j) (α j) (β j) x y < 0) :
+    ¬(Subgroup.closure (Set.range fun j => gridShear u (p j) (q j))).FiniteIndex := by
+  intro hfin
+  obtain ⟨n, hn, -, hmem⟩ := Subgroup.exists_pow_mem_of_index_ne_zero hfin.index_ne_zero (gridShear 1 x y)
+  rw [← zpow_natCast, gridShear_zpow, mul_one] at hmem
+  obtain ⟨o, hw⟩ := exists_shearWord hmem
+  have e : ∀ i j, gridShear n x y i j = planeShear n x y i j := fun _ _ => rfl
+  cases o with
+  | none =>
+    generalize hg : gridShear n x y = g at hw
+    cases hw
+    have h3 := e 0 1
+    rw [hg] at h3
+    simp [planeShear] at h3
+    rcases h3 with h3 | h3
+    · omega
+    · exact hx h3
+  | some j =>
+    have h3 := ping_pong hN hu h1 h2 hxy hw j rfl
+    have h4 := hxy j
+    have e1 : gridShear n x y 0 0 * x + gridShear n x y 0 1 * y = x := by
+      rw [e, e]; simp [planeShear]; ring
+    have e2 : gridShear n x y 1 0 * x + gridShear n x y 1 1 * y = y := by
+      rw [e, e]; simp [planeShear]; ring
+    rw [e1, e2] at h3
+    linarith
+
+/-- Go down as long as some element of the subgroup makes the whole number `f` smaller. -/
+private theorem mem_of_descent {G : Type*} [Group G] {H : Subgroup G} {P : G → Prop} {f : G → ℤ} (hf : ∀ g, 0 ≤ f g)
+    (h : ∀ g, P g → g ∈ H ∨ ∃ t ∈ H, P (t * g) ∧ f (t * g) < f g) : ∀ g, P g → g ∈ H := by
+  have key : ∀ n : ℕ, ∀ g, P g → f g ≤ n → g ∈ H := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro g hP hn
+      rcases h g hP with h1 | ⟨t, ht, hP', hlt⟩
+      · exact h1
+      · have h0 := hf (t * g)
+        refine (H.mul_mem_cancel_left ht).1 (ih (f (t * g)).toNat ?_ (t * g) hP' ?_)
+        · omega
+        · omega
+  intro g hP
+  exact key (f g).toNat g hP (Int.self_le_toNat _)
+
+private theorem det_eq (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
+  have h := g.det_coe
+  rwa [Matrix.det_fin_two] at h
+
+private theorem ext_entries {g h : Matrix.SpecialLinearGroup (Fin 2) ℤ} (h1 : g 0 0 = h 0 0) (h2 : g 0 1 = h 0 1)
+    (h3 : g 1 0 = h 1 0) (h4 : g 1 1 = h 1 1) : g = h := by
+  ext i j
+  fin_cases i <;> fin_cases j
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact h4
+
+/-- A symmetry that keeps the direction `(1, 0)` and turns nothing around is a shear along it. -/
+private theorem eq_gridShear_of_col {g : Matrix.SpecialLinearGroup (Fin 2) ℤ} (h1 : g 0 0 = 1) (h2 : g 1 0 = 0) :
+    g = gridShear (g 0 1) 1 0 := by
+  have h3 := det_eq g
+  rw [h1, h2] at h3
+  refine ext_entries ?_ ?_ ?_ ?_
+  · rw [h1]; simp [gridShear, planeShear]
+  · simp [gridShear, planeShear]
+  · rw [h2]; simp [gridShear, planeShear]
+  · simp [gridShear, planeShear]; linarith
+
+private theorem fills_two {H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (h1 : gridShear 2 1 0 ∈ H)
+    (h2 : gridShear 2 0 1 ∈ H) : H.FiniteIndex := by
+  have h1' : gridShear (-2) 1 0 ∈ H := by
+    have h := H.zpow_mem h1 (-1)
+    rwa [gridShear_zpow] at h
+  have h2' : gridShear (-2) 0 1 ∈ H := by
+    have h := H.zpow_mem h2 (-1)
+    rwa [gridShear_zpow] at h
+  have key : ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ,
+      ((4 : ℤ) ∣ g 0 0 - 1 ∧ (2 : ℤ) ∣ g 1 0 ∧ (2 : ℤ) ∣ g 0 1) → g ∈ H := by
+    refine mem_of_descent (f := fun g => g 0 0 ^ 2 + g 1 0 ^ 2) (fun g => by positivity) ?_
+    rintro g ⟨ha, hc, hb⟩
+    by_cases h0 : g 1 0 = 0
+    · left
+      have h3 := det_eq g
+      rw [h0, mul_zero, sub_zero] at h3
+      have h4 : g 0 0 = 1 := by
+        rcases Int.eq_one_or_neg_one_of_mul_eq_one h3 with h4 | h4
+        · exact h4
+        · rw [h4] at ha; omega
+      obtain ⟨k, hk⟩ := hb
+      rw [eq_gridShear_of_col h4 h0, hk, mul_comm, ← gridShear_zpow]
+      exact H.zpow_mem h1 k
+    · right
+      have hcase : 0 < g 1 0 * (g 0 0 - g 1 0) ∨ g 1 0 * (g 0 0 + g 1 0) < 0 ∨ 0 < g 0 0 * (g 1 0 - g 0 0) ∨
+          g 0 0 * (g 0 0 + g 1 0) < 0 := by
+        have n1 : g 0 0 ≠ 0 := by omega
+        have n2 : g 0 0 - g 1 0 ≠ 0 := by omega
+        have n3 : g 0 0 + g 1 0 ≠ 0 := by omega
+        by_contra hno
+        simp only [not_or, not_lt] at hno
+        obtain ⟨p1, p2, p3, p4⟩ := hno
+        rcases lt_or_gt_of_ne n1 with s1 | s1 <;> rcases lt_or_gt_of_ne h0 with s2 | s2 <;>
+          rcases lt_or_gt_of_ne n2 with s3 | s3 <;> rcases lt_or_gt_of_ne n3 with s4 | s4 <;> nlinarith
+      rcases hcase with s | s | s | s
+      · refine ⟨_, h1', ?_⟩
+        obtain ⟨a1, a2⟩ := gridShear_mul_apply (-2) 1 0 g 0
+        obtain ⟨b1, -⟩ := gridShear_mul_apply (-2) 1 0 g 1
+        simp only [a1, a2, b1]
+        exact ⟨⟨by omega, by omega, by omega⟩, by nlinarith⟩
+      · refine ⟨_, h1, ?_⟩
+        obtain ⟨a1, a2⟩ := gridShear_mul_apply 2 1 0 g 0
+        obtain ⟨b1, -⟩ := gridShear_mul_apply 2 1 0 g 1
+        simp only [a1, a2, b1]
+        exact ⟨⟨by omega, by omega, by omega⟩, by nlinarith⟩
+      · refine ⟨_, h2, ?_⟩
+        obtain ⟨a1, a2⟩ := gridShear_mul_apply 2 0 1 g 0
+        obtain ⟨b1, -⟩ := gridShear_mul_apply 2 0 1 g 1
+        simp only [a1, a2, b1]
+        exact ⟨⟨by omega, by omega, by omega⟩, by nlinarith⟩
+      · refine ⟨_, h2', ?_⟩
+        obtain ⟨a1, a2⟩ := gridShear_mul_apply (-2) 0 1 g 0
+        obtain ⟨b1, -⟩ := gridShear_mul_apply (-2) 0 1 g 1
+        simp only [a1, a2, b1]
+        exact ⟨⟨by omega, by omega, by omega⟩, by nlinarith⟩
+  have hle : CongruenceSubgroup.Gamma 4 ≤ H := by
+    intro g hg
+    obtain ⟨e1, e2, e3, -⟩ := CongruenceSubgroup.Gamma_mem.1 hg
+    have f1 : (4 : ℤ) ∣ g 0 0 - 1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 4).1 (by push_cast; rw [e1, sub_self])
+    have f2 : (4 : ℤ) ∣ g 0 1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 4).1 e2
+    have f3 : (4 : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 4).1 e3
+    exact key g ⟨f1, by omega, by omega⟩
+  exact Subgroup.finiteIndex_of_le hle
+
+/-- Six ways down for the form `a² - a c + c²`: away from six directions one of them always works. -/
+private theorem descent_cases {a c : ℤ} (h1 : a ≠ 0) (h2 : c ≠ 0) (h3 : a + c ≠ 0) (h4 : c - a ≠ 0) (h5 : a - 2 * c ≠ 0)
+    (h6 : c - 2 * a ≠ 0) : c * (a + c) < 0 ∨ 0 < c * (a - 2 * c) ∨ a * (a + c) < 0 ∨ 0 < a * (c - 2 * a) ∨
+      (c - a) * (a - 2 * c) > 0 ∨ (c - a) * (c - 2 * a) < 0 := by
+  have key : ∀ a c : ℤ, 0 < c → a ≠ 0 → a + c ≠ 0 → c - a ≠ 0 → a - 2 * c ≠ 0 → c - 2 * a ≠ 0 →
+      c * (a + c) < 0 ∨ 0 < c * (a - 2 * c) ∨ a * (a + c) < 0 ∨ 0 < a * (c - 2 * a) ∨
+        (c - a) * (a - 2 * c) > 0 ∨ (c - a) * (c - 2 * a) < 0 := by
+    intro a c h2 h1 h3 h4 h5 h6
+    rcases lt_or_gt_of_ne h3 with s | s
+    · exact Or.inl (mul_neg_of_pos_of_neg h2 s)
+    · rcases lt_or_gt_of_ne h5 with t | t
+      · rcases lt_or_gt_of_ne h1 with r | r
+        · exact Or.inr (Or.inr (Or.inl (mul_neg_of_neg_of_pos r s)))
+        · rcases lt_or_gt_of_ne h6 with w | w
+          · rcases lt_or_gt_of_ne h4 with v | v
+            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (mul_pos_of_neg_of_neg v t)))))
+            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (mul_neg_of_pos_of_neg v w)))))
+          · exact Or.inr (Or.inr (Or.inr (Or.inl (mul_pos r w))))
+      · exact Or.inr (Or.inl (mul_pos h2 t))
+  rcases lt_or_gt_of_ne h2 with s | s
+  · have h := key (-a) (-c) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    have e1 : -c * (-a + -c) = c * (a + c) := by ring
+    have e2 : -c * (-a - 2 * -c) = c * (a - 2 * c) := by ring
+    have e3 : -a * (-a + -c) = a * (a + c) := by ring
+    have e4 : -a * (-c - 2 * -a) = a * (c - 2 * a) := by ring
+    have e5 : (-c - -a) * (-a - 2 * -c) = (c - a) * (a - 2 * c) := by ring
+    have e6 : (-c - -a) * (-c - 2 * -a) = (c - a) * (c - 2 * a) := by ring
+    rwa [e1, e2, e3, e4, e5, e6] at h
+  · exact key a c s h1 h3 h4 h5 h6
+
+private theorem fills_three {H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (h1 : gridShear 3 1 0 ∈ H)
+    (h2 : gridShear 3 0 1 ∈ H) (h3 : gridShear 3 1 1 ∈ H) : H.FiniteIndex := by
+  have hinv : ∀ p q : ℤ, gridShear 3 p q ∈ H → gridShear (-3) p q ∈ H := fun p q h => by
+    have h' := H.zpow_mem h (-1)
+    rwa [gridShear_zpow] at h'
+  have key : ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ,
+      ((3 : ℤ) ∣ g 0 0 - 1 ∧ (3 : ℤ) ∣ g 1 0 ∧ (3 : ℤ) ∣ g 0 1) → g ∈ H := by
+    refine mem_of_descent (f := fun g => g 0 0 ^ 2 - g 0 0 * g 1 0 + g 1 0 ^ 2)
+      (fun g => by nlinarith [sq_nonneg (g 0 0 - g 1 0), sq_nonneg (g 0 0 + g 1 0)]) ?_
+    rintro g ⟨ha, hc, hb⟩
+    by_cases h0 : g 1 0 = 0
+    · left
+      have h3 := det_eq g
+      rw [h0, mul_zero, sub_zero] at h3
+      have h4 : g 0 0 = 1 := by
+        rcases Int.eq_one_or_neg_one_of_mul_eq_one h3 with h4 | h4
+        · exact h4
+        · rw [h4] at ha; omega
+      obtain ⟨k, hk⟩ := hb
+      rw [eq_gridShear_of_col h4 h0, hk, mul_comm, ← gridShear_zpow]
+      exact H.zpow_mem h1 k
+    · right
+      have down : ∀ m p q : ℤ, gridShear m p q ∈ H →
+          ((3 : ℤ) ∣ g 0 0 + m * p * (p * g 1 0 - q * g 0 0) - 1 ∧ (3 : ℤ) ∣ g 1 0 + m * q * (p * g 1 0 - q * g 0 0) ∧
+            (3 : ℤ) ∣ g 0 1 + m * p * (p * g 1 1 - q * g 0 1)) →
+          (g 0 0 + m * p * (p * g 1 0 - q * g 0 0)) ^ 2 - (g 0 0 + m * p * (p * g 1 0 - q * g 0 0)) *
+              (g 1 0 + m * q * (p * g 1 0 - q * g 0 0)) + (g 1 0 + m * q * (p * g 1 0 - q * g 0 0)) ^ 2 <
+            g 0 0 ^ 2 - g 0 0 * g 1 0 + g 1 0 ^ 2 →
+          ∃ t ∈ H, ((3 : ℤ) ∣ (t * g) 0 0 - 1 ∧ (3 : ℤ) ∣ (t * g) 1 0 ∧ (3 : ℤ) ∣ (t * g) 0 1) ∧
+            (t * g) 0 0 ^ 2 - (t * g) 0 0 * (t * g) 1 0 + (t * g) 1 0 ^ 2 <
+              g 0 0 ^ 2 - g 0 0 * g 1 0 + g 1 0 ^ 2 := by
+        intro m p q hm hd hlt
+        obtain ⟨a1, a2⟩ := gridShear_mul_apply m p q g 0
+        obtain ⟨b1, -⟩ := gridShear_mul_apply m p q g 1
+        refine ⟨gridShear m p q, hm, ?_⟩
+        rw [a1, a2, b1]
+        exact ⟨hd, hlt⟩
+      rcases descent_cases (a := g 0 0) (c := g 1 0) (by omega) h0 (by omega) (by omega) (by omega) (by omega) with
+        s | s | s | s | s | s
+      · exact down 3 1 0 h1 ⟨by omega, by omega, by omega⟩ (by linarith)
+      · exact down (-3) 1 0 (hinv 1 0 h1) ⟨by omega, by omega, by omega⟩ (by linarith)
+      · exact down (-3) 0 1 (hinv 0 1 h2) ⟨by omega, by omega, by omega⟩ (by linarith)
+      · exact down 3 0 1 h2 ⟨by omega, by omega, by omega⟩ (by linarith)
+      · exact down 3 1 1 h3 ⟨by omega, by omega, by omega⟩ (by linarith)
+      · exact down (-3) 1 1 (hinv 1 1 h3) ⟨by omega, by omega, by omega⟩ (by linarith)
+  have hle : CongruenceSubgroup.Gamma 3 ≤ H := by
+    intro g hg
+    obtain ⟨e1, e2, e3, -⟩ := CongruenceSubgroup.Gamma_mem.1 hg
+    exact key g ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).1 (by push_cast; rw [e1, sub_self]),
+      (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).1 e3, (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).1 e2⟩
+  exact Subgroup.finiteIndex_of_le hle
+
+private theorem fills_one {H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (h1 : gridShear 1 1 0 ∈ H)
+    (h2 : gridShear 1 0 1 ∈ H) : H.FiniteIndex := by
+  have hT : ModularGroup.T ∈ H := by
+    have e : ModularGroup.T = gridShear 1 1 0 := by
+      refine Subtype.ext ?_
+      rw [ModularGroup.coe_T]
+      change _ = planeShear 1 1 0
+      unfold planeShear
+      norm_num
+    rwa [e]
+  have hS : ModularGroup.S ∈ H := by
+    have e : ModularGroup.S * (gridShear 1 1 0 * gridShear 1 0 1 * gridShear 1 1 0) = 1 := by
+      refine Subtype.ext ?_
+      change (ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) * (planeShear 1 1 0 * planeShear 1 0 1 * planeShear 1 1 0) = 1
+      rw [ModularGroup.coe_S]
+      unfold planeShear
+      decide
+    rw [eq_inv_of_mul_eq_one_left e]
+    exact H.inv_mem (H.mul_mem (H.mul_mem h1 h2) h1)
+  have htop : H = ⊤ := by
+    rw [eq_top_iff, ← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
+    rintro x (rfl | rfl)
+    · exact hS
+    · exact hT
+  rw [htop]
+  infer_instance
+
+/-- Arcs of the four directions `(1, 0)`, `(0, 1)`, `(1, 1)`, `(2, 1)`, four steps wide: no two of them overlap. -/
+private theorem four_arcs (j k : Fin 4) (hjk : j ≠ k) (x y : ℤ) :
+    arc 4 (![1, 0, 1, 2] j) (![0, 1, 1, 1] j) (![1, 2, 2, 2] j) (![-3, 1, -1, -3] j) x y +
+      arc 4 (![1, 0, 1, 2] k) (![0, 1, 1, 1] k) (![1, 2, 2, 2] k) (![-3, 1, -1, -3] k) x y ≤ 0 := by
+  have e01 : arc 4 1 0 1 (-3) x y + arc 4 0 1 2 1 x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
+  have e02 : arc 4 1 0 1 (-3) x y + arc 4 1 1 2 (-1) x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (x - y), sq_nonneg y]
+  have e03 : arc 4 1 0 1 (-3) x y + arc 4 2 1 2 (-3) x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (3 * x - 7 * y), sq_nonneg y]
+  have e12 : arc 4 0 1 2 1 x y + arc 4 1 1 2 (-1) x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (y - 2 * x)]
+  have e13 : arc 4 0 1 2 1 x y + arc 4 2 1 2 (-3) x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (x - y), sq_nonneg y]
+  have e23 : arc 4 1 1 2 (-1) x y + arc 4 2 1 2 (-3) x y ≤ 0 := by
+    unfold arc; nlinarith [sq_nonneg (3 * y - 2 * x)]
+  fin_cases j <;> fin_cases k
+  · exact absurd rfl hjk
+  · exact e01
+  · exact e02
+  · exact e03
+  · exact (add_comm _ _).trans_le e01
+  · exact absurd rfl hjk
+  · exact e12
+  · exact e13
+  · exact (add_comm _ _).trans_le e02
+  · exact (add_comm _ _).trans_le e12
+  · exact absurd rfl hjk
+  · exact e23
+  · exact (add_comm _ _).trans_le e03
+  · exact (add_comm _ _).trans_le e13
+  · exact (add_comm _ _).trans_le e23
+  · exact absurd rfl hjk
+
+private theorem four_gap {u : ℕ} (hu : 4 ≤ u) :
+    ¬(Subgroup.closure (Set.range fun j : Fin 4 => gridShear u (![1, 0, 1, 2] j) (![0, 1, 1, 1] j))).FiniteIndex := by
+  refine not_finiteIndex_of_gap (N := 4) (u := u) (by norm_num) (by exact_mod_cast hu) (α := ![1, 2, 2, 2])
+    (β := ![-3, 1, -1, -3]) ?_ four_arcs (x := -2) (y := 3) (by norm_num) ?_
+  · intro j
+    fin_cases j <;> norm_num
+  · intro j
+    unfold arc
+    fin_cases j <;> norm_num
+
+/-- The four shears of the family, each three times, close up. -/
+private theorem four_shears_close :
+    gridShear 3 2 1 * gridShear 3 1 0 * gridShear 3 0 1 * gridShear 3 1 1 = 1 := by
+  refine Subtype.ext ?_
+  change planeShear 3 2 1 * planeShear 3 1 0 * planeShear 3 0 1 * planeShear 3 1 1 = 1
+  unfold planeShear
+  decide
+
+private theorem not_fills_of_four {D : Set (ℤ × ℤ)} (h4 : ∀ v ∈ D, v = (1, 0) ∨ v = (0, 1) ∨ v = (1, 1) ∨ v = (2, 1))
+    {u : ℕ} (hu : 4 ≤ u) :
+    ¬(Subgroup.closure ((fun v : ℤ × ℤ => gridShear u v.1 v.2) '' D)).FiniteIndex := by
+  intro hfin
+  refine four_gap hu (Subgroup.finiteIndex_of_le
+    (H := Subgroup.closure ((fun v : ℤ × ℤ => gridShear u v.1 v.2) '' D)) (Subgroup.closure_mono ?_))
+  rintro _ ⟨v, hv, rfl⟩
+  obtain ⟨j, hj1, hj2⟩ : ∃ j : Fin 4, (![1, 0, 1, 2] : Fin 4 → ℤ) j = v.1 ∧ (![0, 1, 1, 1] : Fin 4 → ℤ) j = v.2 := by
+    rcases h4 v hv with h | h | h | h <;> rw [h]
+    · exact ⟨0, rfl, rfl⟩
+    · exact ⟨1, rfl, rfl⟩
+    · exact ⟨2, rfl, rfl⟩
+    · exact ⟨3, rfl, rfl⟩
+  exact ⟨j, by simp only [hj1, hj2]⟩
+
+private theorem fills_of_le_three {H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} {u : ℕ} (hu : 0 < u) (h : u ≤ 3)
+    (m1 : gridShear u 1 0 ∈ H) (m2 : gridShear u 0 1 ∈ H) (m3 : gridShear u 1 1 ∈ H ∨ gridShear u 2 1 ∈ H) :
+    H.FiniteIndex := by
+  have hc : u = 1 ∨ u = 2 ∨ u = 3 := by omega
+  rcases hc with rfl | rfl | rfl
+  · rw [Nat.cast_one] at m1 m2
+    exact fills_one m1 m2
+  · rw [Nat.cast_ofNat] at m1 m2
+    exact fills_two m1 m2
+  · rw [Nat.cast_ofNat] at m1 m2 m3
+    refine fills_three m1 m2 (m3.elim id fun m4 => ?_)
+    rw [eq_inv_of_mul_eq_one_right four_shears_close]
+    exact H.inv_mem (H.mul_mem (H.mul_mem m4 m1) m2)
+
+/-- **If all copies are alike, the shears of one family's pieces generate a group of finite index in the symmetries of
+their grid exactly for at most three copies.** Take the grid of whole-number combinations of the charges of the pieces
+of rank three and two, with `u` arrows between these two. In this grid the pieces of one family have, up to sign, the
+directions `(1, 0)`, `(0, 1)`, `(1, 1)` and `(2, 1)`, and each shears the grid with strength `u`, see
+`copies_from_closing`; if the piece of slope `0` is taken twice, for a right-handed neutrino, the first three occur. Let
+`D` be a set of these directions that contains the first two and one of the last two. The group that the shears along
+`D` generate has finite index in the group of all symmetries of the grid that keep its orientation exactly for `u ≤ 3`:
+finitely many symmetries, each combined with every product of these shears, then give all of them. For `u ≤ 3` one goes
+down step by step. For `u ≥ 4` there is a direction that no symmetry in the group keeps, except the one that moves
+nothing (a ping-pong argument), while a group of finite index would hold a shear along it. To ask for a finite index is
+a choice, made after the answer was known. -/
+theorem family_finite_index_iff {D : Set (ℤ × ℤ)} (h1 : ((1, 0) : ℤ × ℤ) ∈ D) (h2 : ((0, 1) : ℤ × ℤ) ∈ D)
+    (h3 : ((1, 1) : ℤ × ℤ) ∈ D ∨ ((2, 1) : ℤ × ℤ) ∈ D)
+    (h4 : ∀ v ∈ D, v = (1, 0) ∨ v = (0, 1) ∨ v = (1, 1) ∨ v = (2, 1)) {u : ℕ} (hu : 0 < u) :
+    (Subgroup.closure ((fun v : ℤ × ℤ => gridShear u v.1 v.2) '' D)).FiniteIndex ↔ u ≤ 3 := by
+  refine ⟨fun hfin => not_lt.1 fun hno => not_fills_of_four h4 hno hfin, fun h => ?_⟩
+  have hmem : ∀ p q : ℤ, (p, q) ∈ D →
+      gridShear u p q ∈ Subgroup.closure ((fun v : ℤ × ℤ => gridShear u v.1 v.2) '' D) :=
+    fun p q hv => Subgroup.subset_closure ⟨(p, q), hv, rfl⟩
+  exact fills_of_le_three hu h (hmem 1 0 h1) (hmem 0 1 h2) (h3.imp (hmem 1 1) (hmem 2 1))
+
+/-- The three arcs of the directions `(1, 0)`, `(0, 1)`, `(1, 1)`, three steps wide: no two of them overlap. -/
+private theorem three_arcs (j k : Fin 3) (hjk : j ≠ k) (x y : ℤ) :
+    arc 3 (![1, 0, 1] j) (![0, 1, 1] j) (![1, 1, 2] j) (![-2, 1, -1] j) x y +
+      arc 3 (![1, 0, 1] k) (![0, 1, 1] k) (![1, 1, 2] k) (![-2, 1, -1] k) x y ≤ 0 := by
+  have e01 : arc 3 1 0 1 (-2) x y + arc 3 0 1 1 1 x y ≤ 0 := by unfold arc; nlinarith [sq_nonneg (x + y)]
+  have e02 : arc 3 1 0 1 (-2) x y + arc 3 1 1 2 (-1) x y ≤ 0 := by unfold arc; nlinarith [sq_nonneg (x - 2 * y)]
+  have e12 : arc 3 0 1 1 1 x y + arc 3 1 1 2 (-1) x y ≤ 0 := by unfold arc; nlinarith [sq_nonneg (2 * x - y)]
+  fin_cases j <;> fin_cases k
+  · exact absurd rfl hjk
+  · exact e01
+  · exact e02
+  · exact (add_comm _ _).trans_le e01
+  · exact absurd rfl hjk
+  · exact e12
+  · exact (add_comm _ _).trans_le e02
+  · exact (add_comm _ _).trans_le e12
+  · exact absurd rfl hjk
+
+private theorem three_forms (j : Fin 3) :
+    (![1, 1, 2] : Fin 3 → ℤ) j * (![1, 0, 1] : Fin 3 → ℤ) j +
+      (![-2, 1, -1] : Fin 3 → ℤ) j * (![0, 1, 1] : Fin 3 → ℤ) j = 1 := by
+  fin_cases j <;> norm_num
+
+/-- If the arcs of the pieces do not overlap, the shears satisfy no relation. -/
+private theorem free_of_arcs {ι : Type*} [Nontrivial ι] {N u : ℤ} (hN : 0 < N) (hu : N ≤ u) {p q α β : ι → ℤ}
+    (h1 : ∀ j, α j * p j + β j * q j = 1)
+    (h2 : ∀ j k, j ≠ k → ∀ x y, arc N (p j) (q j) (α j) (β j) x y + arc N (p k) (q k) (α k) (β k) x y ≤ 0) :
+    Function.Injective (FreeGroup.lift fun j => gridShear u (p j) (q j)) := by
+  have e : FreeGroup.lift (fun j => gridShear u (p j) (q j)) =
+      (Monoid.CoprodI.lift fun i => FreeGroup.lift fun _ : Unit => gridShear u (p i) (q i)).comp
+        (freeGroupEquivCoprodI (ι := ι)).toMonoidHom := by
+    ext i
+    simp
+  rw [e, MonoidHom.coe_comp]
+  refine Function.Injective.comp ?_ (MulEquiv.injective (freeGroupEquivCoprodI (ι := ι)))
+  refine Monoid.CoprodI.lift_injective_of_ping_pong
+    (fun i => FreeGroup.lift fun _ : Unit => gridShear u (p i) (q i))
+    (Or.inr ⟨Classical.arbitrary ι, Cardinal.ofNat_lt_aleph0.le.trans (Cardinal.aleph0_le_mk _)⟩)
+    (fun i => {v : Fin 2 → ℤ | 0 < arc N (p i) (q i) (α i) (β i) (v 0) (v 1)}) ?_ ?_ ?_
+  · intro i
+    refine ⟨![p i, q i], ?_⟩
+    change 0 < arc N (p i) (q i) (α i) (β i) (p i) (q i)
+    unfold arc
+    rw [h1 i]
+    linarith
+  · intro i j hij
+    refine Set.disjoint_left.2 fun v h4 h5 => ?_
+    have h6 := h2 i j hij (v 0) (v 1)
+    change 0 < arc N _ _ _ _ _ _ at h4 h5
+    linarith
+  · intro i j hij
+    refine FreeGroup.freeGroupUnitEquivInt.forall_congr_left.mpr ?_
+    intro n hne
+    have hn : n ≠ 0 := by
+      rintro rfl
+      exact hne (by simp [FreeGroup.freeGroupUnitEquivInt])
+    have hsm : FreeGroup.lift (fun _ : Unit => gridShear u (p i) (q i))
+        (FreeGroup.freeGroupUnitEquivInt.symm n) = gridShear (n * u) (p i) (q i) := by
+      change FreeGroup.lift (fun _ : Unit => gridShear u (p i) (q i)) (FreeGroup.of () ^ n) = _
+      rw [map_zpow, FreeGroup.lift_apply_of, gridShear_zpow]
+    rintro _ ⟨v, hv, rfl⟩
+    change 0 < arc N _ _ _ _ _ _ at hv
+    change 0 < arc N _ _ _ _ ((FreeGroup.lift (fun _ : Unit => gridShear u (p i) (q i))
+      (FreeGroup.freeGroupUnitEquivInt.symm n) • v) 0) ((FreeGroup.lift (fun _ : Unit =>
+        gridShear u (p i) (q i)) (FreeGroup.freeGroupUnitEquivInt.symm n) • v) 1)
+    rw [hsm]
+    have h6 := h2 i j hij (v 0) (v 1)
+    have hm : N ≤ |n * u| := by
+      rw [abs_mul, abs_of_nonneg (hN.le.trans hu)]
+      have h7 : 1 ≤ |n| := Int.one_le_abs hn
+      nlinarith
+    have h9 := arc_shear (m := n * u) hN.le hm (h1 i) (show _ < 0 by linarith)
+    have a1 : ∀ m p q : ℤ, (gridShear m p q • v) 0 = v 0 + m * p * (p * v 1 - q * v 0) := fun m p q => by
+      rw [Matrix.SpecialLinearGroup.smul_def, Matrix.smul_eq_mulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [gridShear, planeShear]
+      ring
+    have a2 : ∀ m p q : ℤ, (gridShear m p q • v) 1 = v 1 + m * q * (p * v 1 - q * v 0) := fun m p q => by
+      rw [Matrix.SpecialLinearGroup.smul_def, Matrix.smul_eq_mulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp [gridShear, planeShear]
+      ring
+    rw [a1, a2]
+    exact h9
+
+/-- For the third direction `(2, 1)` the arcs of three steps overlap; at strength three the shears close up instead. -/
+private theorem free_with_two_one {u : ℕ} (h : 3 ≤ u) :
+    Function.Injective (FreeGroup.lift fun j : Fin 3 => gridShear u (![1, 0, 2] j) (![0, 1, 1] j)) := by
+  rcases h.eq_or_lt with rfl | h4
+  · let f : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
+      FreeGroup.lift ![FreeGroup.of 0, FreeGroup.of 1, (FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 2)⁻¹]
+    let g : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
+      FreeGroup.lift ![FreeGroup.of 0, FreeGroup.of 1, (FreeGroup.of 2 * FreeGroup.of 0 * FreeGroup.of 1)⁻¹]
+    have hgf : g.comp f = MonoidHom.id _ := by
+      ext j
+      fin_cases j <;> simp [f, g, mul_assoc]
+    have hf : Function.Injective f :=
+      Function.LeftInverse.injective (g := g) fun x => DFunLike.congr_fun hgf x
+    have e : FreeGroup.lift (fun j : Fin 3 => gridShear (3 : ℕ) (![1, 0, 2] j) (![0, 1, 1] j)) =
+        (FreeGroup.lift fun j : Fin 3 => gridShear (3 : ℕ) (![1, 0, 1] j) (![0, 1, 1] j)).comp f := by
+      ext1 j
+      fin_cases j
+      · simp [f]
+      · simp [f]
+      · have h1 := eq_inv_of_mul_eq_one_left (a := gridShear 3 2 1)
+          (b := gridShear 3 1 0 * gridShear 3 0 1 * gridShear 3 1 1) (by
+            rw [← mul_assoc, ← mul_assoc]
+            exact four_shears_close)
+        simpa [f, mul_assoc] using h1
+    rw [e, MonoidHom.coe_comp]
+    exact (free_of_arcs (N := 3) (by norm_num) (by norm_num) three_forms three_arcs).comp hf
+  · refine free_of_arcs (N := 4) (α := ![1, 2, 2]) (β := ![-3, 1, -3]) (by norm_num) (by exact_mod_cast h4) ?_ ?_
+    · intro j
+      fin_cases j <;> norm_num
+    · intro j k hjk x y
+      have h5 := four_arcs (![0, 1, 3] j) (![0, 1, 3] k) (by revert hjk; revert j k; decide) x y
+      fin_cases j <;> fin_cases k <;> exact h5
+
+/-- **Shears of one whole-number strength `u > 0` along `(1, 0)`, `(0, 1)` and `(r, 1)`, with `r` one or two, satisfy no
+relation exactly for `u ≥ 3`.** Take the pieces of `up_quark_triangle` with `h = r * u`, so with `r` Higgs-like doublets
+for each copy. In the grid of `family_finite_index_iff` they have, up to sign, these three directions and the strength
+`u`. *No relation* means that every product of the shears and their inverses that does not cancel by itself moves
+something, so the three generate a free group. For `u = 1` the first two shears satisfy `s t s = t s t`. For `u = 2` the
+product of the three, taken twice, moves nothing if `r = 1`, and `s t = v s` holds for the shears `s`, `t`, `v` if
+`r = 2`. -/
+theorem triangle_shears_free_iff {r : ℤ} (hr : r = 1 ∨ r = 2) {u : ℕ} (hu : 0 < u) :
+    Function.Injective (FreeGroup.lift fun j : Fin 3 => gridShear u (![1, 0, r] j) (![0, 1, 1] j)) ↔ 3 ≤ u := by
+  constructor
+  · intro hinj
+    by_contra hno
+    have hc : u = 1 ∨ u = 2 := by omega
+    rcases hc with rfl | rfl
+    · have h : (FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 0 : FreeGroup (Fin 3)) =
+          FreeGroup.of 1 * FreeGroup.of 0 * FreeGroup.of 1 := by
+        apply hinj
+        simp only [map_mul, FreeGroup.lift_apply_of]
+        refine Subtype.ext ?_
+        change planeShear 1 1 0 * planeShear 1 0 1 * planeShear 1 1 0 =
+          planeShear 1 0 1 * planeShear 1 1 0 * planeShear 1 0 1
+        unfold planeShear
+        decide
+      exact absurd h (by decide)
+    · rcases hr with rfl | rfl
+      · have h : (FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 2 *
+            (FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 2) : FreeGroup (Fin 3)) = 1 := by
+          apply hinj
+          simp only [map_mul, map_one, FreeGroup.lift_apply_of]
+          refine Subtype.ext ?_
+          change planeShear 2 1 0 * planeShear 2 0 1 * planeShear 2 1 1 *
+            (planeShear 2 1 0 * planeShear 2 0 1 * planeShear 2 1 1) = 1
+          unfold planeShear
+          decide
+        exact absurd h (by decide)
+      · have h : (FreeGroup.of 0 * FreeGroup.of 1 : FreeGroup (Fin 3)) = FreeGroup.of 2 * FreeGroup.of 0 := by
+          apply hinj
+          simp only [map_mul, FreeGroup.lift_apply_of]
+          refine Subtype.ext ?_
+          change planeShear 2 1 0 * planeShear 2 0 1 = planeShear 2 2 1 * planeShear 2 1 0
+          unfold planeShear
+          decide
+        exact absurd h (by decide)
+  · intro h3
+    rcases hr with rfl | rfl
+    · exact free_of_arcs (N := 3) (by norm_num) (by exact_mod_cast h3) three_forms three_arcs
+    · exact free_with_two_one h3
+
+/-- **Shears of one whole-number strength `u > 0` along `(1, 0)`, `(0, 1)` and `(r, 1)`, with `r` one or two, satisfy no
+relation and generate a group of finite index in the symmetries of the grid only for `u = 3`.** The finite index asks
+for `u ≤ 3`, by `family_finite_index_iff`, and no relation asks for `u ≥ 3`, by `triangle_shears_free_iff`. This is
+known. Scharlemann (*Linear and Multilinear Algebra* 7 (1979), Theorem 2.2 and Proposition 3.3) treats shears of any
+real strengths along three directions, and for `u = 3` and `r = 1` the three shears stand as free generators in a table
+of Frasch (*Mathematische Annalen* 108 (1933), p. 245). In the grid spanned by the pieces of one family the strength is
+the number of copies, provided that all copies of one kind of quark run between the same two pieces. There the demand
+singles out the same case as `up_quark_triangle`, so it says the closing rule in other words and is no second reason for
+it. It is a choice, made after the answer was known, and it is put to the three pieces of the triangle: with the fourth
+piece of the family there is a relation at `u = 3`, since going round all four moves nothing, see
+`family_closes_with_three`. And the answer depends on the directions that are put in: `(1, 0)` and `(0, 1)` alone give
+two, see `two_directions_iff`. -/
+theorem finite_index_free_iff {r : ℤ} (hr : r = 1 ∨ r = 2) {u : ℕ} (hu : 0 < u) :
+    ((Subgroup.closure (Set.range fun j : Fin 3 => gridShear u (![1, 0, r] j) (![0, 1, 1] j))).FiniteIndex ∧
+      Function.Injective (FreeGroup.lift fun j : Fin 3 => gridShear u (![1, 0, r] j) (![0, 1, 1] j))) ↔ u = 3 := by
+  have himage : (fun v : ℤ × ℤ => gridShear u v.1 v.2) '' {(1, 0), (0, 1), (r, 1)} =
+      Set.range fun j : Fin 3 => gridShear u (![1, 0, r] j) (![0, 1, 1] j) := by
+    ext g
+    constructor
+    · rintro ⟨v, hv | hv | hv, rfl⟩
+      · exact ⟨0, by rw [hv]; rfl⟩
+      · exact ⟨1, by rw [hv]; rfl⟩
+      · exact ⟨2, by rw [Set.mem_singleton_iff.1 hv]; rfl⟩
+    · rintro ⟨j, rfl⟩
+      fin_cases j
+      · exact ⟨(1, 0), Or.inl rfl, rfl⟩
+      · exact ⟨(0, 1), Or.inr (Or.inl rfl), rfl⟩
+      · exact ⟨(r, 1), Or.inr (Or.inr rfl), rfl⟩
+  have hthird : (r, (1 : ℤ)) ∈ ({(1, 0), (0, 1), (r, 1)} : Set (ℤ × ℤ)) := Or.inr (Or.inr rfl)
+  rw [← himage, family_finite_index_iff (Or.inl rfl) (Or.inr (Or.inl rfl))
+    (hr.imp (fun h => by rw [h] at hthird ⊢; exact hthird) fun h => by rw [h] at hthird ⊢; exact hthird) ?_ hu,
+    triangle_shears_free_iff hr hu]
+  · omega
+  · rintro v (hv | hv | hv)
+    · exact Or.inl hv
+    · exact Or.inr (Or.inl hv)
+    · rw [Set.mem_singleton_iff] at hv
+      rcases hr with h | h
+      · exact Or.inr (Or.inr (Or.inl (by rw [hv, h])))
+      · exact Or.inr (Or.inr (Or.inr (by rw [hv, h])))
+
+/-- In the grid spanned by two charges `(a, b)` and `(c, d)` with `u` arrows between them, the charge with coordinates
+`(x, y)` shears with strength `u` along these coordinates. The table with the two charges as its columns turns
+coordinates into charges. -/
+private theorem shear_in_grid {a b c d u : ℤ} (h : a * d - b * c = u) (x y : ℤ) :
+    planeShear 1 (x * a + y * c) (x * b + y * d) * !![a, c; b, d] = !![a, c; b, d] * planeShear u x y := by
+  unfold planeShear
+  rw [Matrix.mul_fin_two, Matrix.mul_fin_two, ← h]
+  exact table_ext (by ring) (by ring) (by ring) (by ring)
+
+/-- Three pieces with `u`, `r u` and `u` arrows running round have, in the grid spanned by the first two charges, the
+coordinates `(1, 0)`, `(0, 1)` and `-(r, 1)`. -/
+private theorem triangle_in_grid {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u r : ℤ} (hu : u ≠ 0)
+    (hQ : p i * q c - q i * p c = u) (hH : p c * q b - q c * p b = r * u) (hU : p b * q i - q b * p i = u) :
+    p b = -(r * p i + p c) ∧ q b = -(r * q i + q c) := by
+  constructor
+  · refine mul_left_cancel₀ hu ?_
+    linear_combination (-(p b)) * hQ + (-(p i)) * hH + (-(p c)) * hU
+  · refine mul_left_cancel₀ hu ?_
+    linear_combination (-(q b)) * hQ + (-(q i)) * hH + (-(q c)) * hU
+
+/-- A table `P` with nonzero determinant that ties a group of symmetries of the grid to one of finite index makes that
+group one of finite index as well. -/
+private theorem finiteIndex_of_tied {P : Matrix (Fin 2) (Fin 2) ℤ} (hP : P.det ≠ 0)
+    {A B : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (hB : B.FiniteIndex)
+    (h : ∀ a b : Matrix.SpecialLinearGroup (Fin 2) ℤ, b ∈ B →
+      (a : Matrix (Fin 2) (Fin 2) ℤ) * P = P * (b : Matrix (Fin 2) (Fin 2) ℤ) → a ∈ A) : A.FiniteIndex := by
+  have hL : Function.Injective (P * ·) :=
+    (Matrix.isRegular_of_isLeftRegular_det (IsRegular.of_ne_zero' hP).left).left
+  have hN : NeZero P.det.natAbs := ⟨Int.natAbs_ne_zero.2 hP⟩
+  have hex : ∀ a : CongruenceSubgroup.Gamma P.det.natAbs, ∃ b : Matrix.SpecialLinearGroup (Fin 2) ℤ,
+      ((a : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) * P =
+        P * (b : Matrix (Fin 2) (Fin 2) ℤ) := by
+    rintro ⟨a, ha⟩
+    have hdvd : ∀ m k : ℤ, ((m : ZMod P.det.natAbs) = (k : ZMod P.det.natAbs)) → P.det ∣ m - k := fun m k hmk =>
+      Int.natAbs_dvd.1 ((ZMod.intCast_eq_intCast_iff_dvd_sub k m _).1 hmk.symm)
+    obtain ⟨h0, h1, h2, h3⟩ := CongruenceSubgroup.Gamma_mem.1 ha
+    obtain ⟨e0, he0⟩ := hdvd _ 1 (by rw [h0, Int.cast_one])
+    obtain ⟨e1, he1⟩ := hdvd _ 0 (by rw [h1, Int.cast_zero])
+    obtain ⟨e2, he2⟩ := hdvd _ 0 (by rw [h2, Int.cast_zero])
+    obtain ⟨e3, he3⟩ := hdvd _ 1 (by rw [h3, Int.cast_one])
+    have ea : (a : Matrix (Fin 2) (Fin 2) ℤ) = 1 + P.det • !![e0, e1; e2, e3] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp <;> linarith
+    have eb : (a : Matrix (Fin 2) (Fin 2) ℤ) * P = P * (1 + P.adjugate * !![e0, e1; e2, e3] * P) := by
+      rw [ea, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+        Matrix.mul_adjugate, Matrix.smul_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul]
+    have hdet := congrArg Matrix.det eb
+    rw [Matrix.det_mul, Matrix.det_mul, a.det_coe, one_mul] at hdet
+    exact ⟨⟨_, mul_left_cancel₀ hP (hdet.symm.trans (mul_one _).symm)⟩, eb⟩
+  choose f hf using hex
+  have hmul : ∀ a b, f (a * b) = f a * f b := fun a b => by
+    refine Subtype.ext (hL ?_)
+    change P * (f (a * b) : Matrix (Fin 2) (Fin 2) ℤ) =
+      P * ((f a : Matrix (Fin 2) (Fin 2) ℤ) * (f b : Matrix (Fin 2) (Fin 2) ℤ))
+    rw [← hf, ← Matrix.mul_assoc, ← hf, Matrix.mul_assoc, ← hf, ← Matrix.mul_assoc]
+    rfl
+  have h1 : (B.comap (MonoidHom.mk' f hmul)).FiniteIndex := inferInstance
+  have h2 : (CongruenceSubgroup.Gamma P.det.natAbs).FiniteIndex := inferInstance
+  have h3 : ((B.comap (MonoidHom.mk' f hmul)).map (CongruenceSubgroup.Gamma P.det.natAbs).subtype).FiniteIndex :=
+    ⟨by rw [Subgroup.index_map_subtype]; exact mul_ne_zero h1.index_ne_zero h2.index_ne_zero⟩
+  refine Subgroup.finiteIndex_of_le
+    (H := (B.comap (MonoidHom.mk' f hmul)).map (CongruenceSubgroup.Gamma P.det.natAbs).subtype) ?_
+  rintro _ ⟨a, ha, rfl⟩
+  exact h _ _ ha (hf a)
+
+/-- Going over from the grid spanned by two charges to the grid of all whole-number points changes neither whether the
+shears generate a group of finite index nor whether they satisfy a relation. -/
+private theorem shears_in_grid {ι : Type*} {a b c d : ℤ} (hu : a * d - b * c ≠ 0) {p q x y : ι → ℤ}
+    (h : ∀ j, gridShear 1 (p j) (q j) = gridShear 1 (x j * a + y j * c) (x j * b + y j * d)) :
+    ((Subgroup.closure (Set.range fun j => gridShear 1 (p j) (q j))).FiniteIndex ↔
+      (Subgroup.closure (Set.range fun j => gridShear (a * d - b * c) (x j) (y j))).FiniteIndex) ∧
+    (Function.Injective (FreeGroup.lift fun j => gridShear 1 (p j) (q j)) ↔
+      Function.Injective (FreeGroup.lift fun j => gridShear (a * d - b * c) (x j) (y j))) := by
+  obtain ⟨P, hPe⟩ : ∃ P : Matrix (Fin 2) (Fin 2) ℤ, P = !![a, c; b, d] := ⟨_, rfl⟩
+  have hdet : P.det = a * d - b * c := by
+    rw [hPe, Matrix.det_fin_two_of]
+    ring
+  have hP : P.det ≠ 0 := hdet ▸ hu
+  have hreg := Matrix.isRegular_of_isLeftRegular_det (IsRegular.of_ne_zero' hP).left
+  -- the two readings of a word are tied by `P`
+  have hw : ∀ w : FreeGroup ι,
+      ((FreeGroup.lift fun j => gridShear 1 (p j) (q j)) w : Matrix (Fin 2) (Fin 2) ℤ) * P =
+        P * ((FreeGroup.lift fun j => gridShear (a * d - b * c) (x j) (y j)) w : Matrix (Fin 2) (Fin 2) ℤ) := by
+    have hinv : ∀ s t : Matrix.SpecialLinearGroup (Fin 2) ℤ,
+        (s : Matrix (Fin 2) (Fin 2) ℤ) * P = P * (t : Matrix (Fin 2) (Fin 2) ℤ) →
+          ((s⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) * P =
+            P * ((t⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) := fun s t e => by
+      have e1 : ((s⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) *
+          (s : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
+        rw [← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one]
+      have e2 : (t : Matrix (Fin 2) (Fin 2) ℤ) *
+          ((t⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
+        rw [← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one]
+      calc _ = ((s⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) * (P *
+            (t : Matrix (Fin 2) (Fin 2) ℤ)) *
+              ((t⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) := by
+            rw [Matrix.mul_assoc _ (P * _), Matrix.mul_assoc P, e2, Matrix.mul_one]
+        _ = _ := by rw [← e, ← Matrix.mul_assoc, e1, Matrix.one_mul]
+    intro w
+    induction w using FreeGroup.induction_on with
+    | one => simp
+    | of j =>
+      rw [FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, h j, hPe]
+      exact shear_in_grid rfl (x j) (y j)
+    | inv_of j ih =>
+      rw [map_inv, map_inv]
+      exact hinv _ _ ih
+    | mul v w hv hw' =>
+      rw [map_mul, map_mul, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_assoc, hw',
+        ← Matrix.mul_assoc, hv, Matrix.mul_assoc]
+  constructor
+  · rw [← FreeGroup.range_lift_eq_closure, ← FreeGroup.range_lift_eq_closure]
+    constructor
+    · intro hA
+      have hP' : P.adjugate.det ≠ 0 := by
+        rw [Matrix.det_adjugate, Fintype.card_fin]
+        simpa using hP
+      refine finiteIndex_of_tied hP' hA ?_
+      rintro s _ ⟨w, rfl⟩ e
+      refine ⟨w, Subtype.ext ?_⟩
+      have hreg' := Matrix.isRegular_of_isLeftRegular_det (IsRegular.of_ne_zero' hP').left
+      refine hreg'.right ?_
+      change _ * P.adjugate = _ * P.adjugate
+      rw [e]
+      refine hreg.left ?_
+      refine hreg.right ?_
+      change P * (_ * P.adjugate) * P = P * (P.adjugate * _) * P
+      rw [Matrix.mul_assoc P, Matrix.mul_assoc _ P.adjugate P, Matrix.adjugate_mul, ← Matrix.mul_assoc P P.adjugate,
+        Matrix.mul_adjugate, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul, hw w, Matrix.mul_smul, Matrix.mul_one,
+        Matrix.mul_smul]
+    · intro hB
+      refine finiteIndex_of_tied hP hB ?_
+      rintro s _ ⟨w, rfl⟩ e
+      refine ⟨w, Subtype.ext (hreg.right ?_)⟩
+      change _ * P = _ * P
+      rw [e, hw w]
+  · rw [injective_iff_map_eq_one, injective_iff_map_eq_one]
+    constructor
+    · intro hA w e
+      refine hA w (Subtype.ext (hreg.right ?_))
+      change _ * P = _ * P
+      rw [hw w, e, Matrix.SpecialLinearGroup.coe_one, Matrix.mul_one, Matrix.one_mul]
+    · intro hB w e
+      refine hB w (Subtype.ext (hreg.left ?_))
+      change P * _ = P * _
+      rw [← hw w, e, Matrix.SpecialLinearGroup.coe_one, Matrix.mul_one, Matrix.one_mul]
+
+/-- **If all copies are alike and have one or two Higgs-like doublets each, the shears of the three pieces behind the
+up-type quark masses satisfy no relation and generate a group of finite index in the symmetries of the grid of charges
+exactly for three copies.** As in `up_quark_triangle`, let `u` left-handed quark doublets run from the piece `i` to the
+piece `c`, `r u` Higgs-like doublets from `c` to `b`, with `r` one or two, and `u` right-handed up-type quarks from `b`
+back to `i`. The three shears are now taken in the grid of all whole-number charges, and the index is taken in the group
+of all symmetries of that grid that keep its orientation. The statement holds whatever the charges are. It is
+`finite_index_free_iff`, carried over from the grid that the first two charges span. The demand is a choice, made after
+the answer was known. -/
+theorem up_quark_triangle_finite_index_free_iff {ι : Type*} {p q : ι → ℤ} {i c b : ι} {u r : ℤ} (hu : 0 < u)
+    (hr : r = 1 ∨ r = 2) (hQ : p i * q c - q i * p c = u) (hH : p c * q b - q c * p b = r * u)
+    (hU : p b * q i - q b * p i = u) :
+    ((Subgroup.closure (Set.range fun j : Fin 3 => gridShear 1 (p (![i, c, b] j)) (q (![i, c, b] j)))).FiniteIndex ∧
+      Function.Injective (FreeGroup.lift fun j : Fin 3 => gridShear 1 (p (![i, c, b] j)) (q (![i, c, b] j)))) ↔
+      u = 3 := by
+  obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hu.le
+  obtain ⟨h1, h2⟩ := triangle_in_grid hu.ne' hQ hH hU
+  have h := shears_in_grid (a := p i) (b := q i) (c := p c) (d := q c) (hQ ▸ hu.ne') (p := fun j => p (![i, c, b] j))
+    (q := fun j => q (![i, c, b] j)) (x := ![1, 0, r]) (y := ![0, 1, 1]) (fun j => ?_)
+  · rw [h.1, h.2, hQ, finite_index_free_iff hr (by exact_mod_cast hu)]
+    norm_cast
+  · refine Subtype.ext ?_
+    change planeShear 1 _ _ = planeShear 1 _ _
+    unfold planeShear
+    fin_cases j
+    · exact table_ext (by simp) (by simp) (by simp) (by simp)
+    · exact table_ext (by simp) (by simp) (by simp) (by simp)
+    · refine table_ext ?_ ?_ ?_ ?_ <;> simp [h1, h2] <;> ring
+
+/-- **Shears of one whole-number strength `u > 0` along `(1, 0)` and `(0, 1)` satisfy no relation and generate a group
+of finite index in the symmetries of the grid only for `u = 2`.** That these two shears satisfy no relation for `u = 2`
+is due to Sanov (1947; see Scharlemann, *Linear and Multilinear Algebra* 7 (1979), p. 177). So the answer of
+`finite_index_free_iff` depends on the directions that are put in: these two give two, and with a third one, `(1, 1)` or
+`(2, 1)`, the answer is three. -/
+theorem two_directions_iff {u : ℕ} (hu : 0 < u) :
+    ((Subgroup.closure (Set.range fun j : Fin 2 => gridShear u (![1, 0] j) (![0, 1] j))).FiniteIndex ∧
+      Function.Injective (FreeGroup.lift fun j : Fin 2 => gridShear u (![1, 0] j) (![0, 1] j))) ↔ u = 2 := by
+  constructor
+  · rintro ⟨hfin, hinj⟩
+    have h1 : u ≠ 1 := by
+      rintro rfl
+      have h : (FreeGroup.of 0 * FreeGroup.of 1 * FreeGroup.of 0 : FreeGroup (Fin 2)) =
+          FreeGroup.of 1 * FreeGroup.of 0 * FreeGroup.of 1 := by
+        apply hinj
+        simp only [map_mul, FreeGroup.lift_apply_of]
+        refine Subtype.ext ?_
+        change planeShear 1 1 0 * planeShear 1 0 1 * planeShear 1 1 0 =
+          planeShear 1 0 1 * planeShear 1 1 0 * planeShear 1 0 1
+        unfold planeShear
+        decide
+      exact absurd h (by decide)
+    have h2 : u ≤ 2 := by
+      by_contra hno
+      refine not_finiteIndex_of_gap (N := 3) (u := u) (p := ![1, 0]) (q := ![0, 1]) (by norm_num)
+        (by exact_mod_cast not_le.1 hno) (α := ![1, 1]) (β := ![-2, 1]) ?_ ?_ (x := 1) (y := 1) one_ne_zero ?_ hfin
+      · intro j
+        fin_cases j <;> norm_num
+      · have e01 : ∀ x y, arc 3 1 0 1 (-2) x y + arc 3 0 1 1 1 x y ≤ 0 := fun x y => three_arcs 0 1 (by decide) x y
+        intro j k hjk x y
+        fin_cases j <;> fin_cases k
+        · exact absurd rfl hjk
+        · exact e01 x y
+        · exact (add_comm _ _).trans_le (e01 x y)
+        · exact absurd rfl hjk
+      · intro j
+        unfold arc
+        fin_cases j <;> norm_num
+    omega
+  · rintro rfl
+    constructor
+    · refine fills_two (Subgroup.subset_closure ⟨0, ?_⟩) (Subgroup.subset_closure ⟨1, ?_⟩)
+      · rw [Nat.cast_ofNat]; rfl
+      · rw [Nat.cast_ofNat]; rfl
+    · refine free_of_arcs (N := 2) (u := (2 : ℕ)) (p := ![1, 0]) (q := ![0, 1]) (α := ![1, 1]) (β := ![-1, 1])
+        (by norm_num) (by norm_num) ?_ ?_
+      · intro j
+        fin_cases j <;> norm_num
+      · have e01 : ∀ x y, arc 2 1 0 1 (-1) x y + arc 2 0 1 1 1 x y ≤ 0 := fun x y => by
+          unfold arc
+          exact le_of_eq (by ring)
+        intro j k hjk x y
+        fin_cases j <;> fin_cases k
+        · exact absurd rfl hjk
+        · exact e01 x y
+        · exact (add_comm _ _).trans_le (e01 x y)
+        · exact absurd rfl hjk
+
+/-! ### Pieces as the breaks of one equation -/
+
+section EquationWithDial
+
+open Polynomial UniqueFactorizationMonoid
+
+/-- The squarefree part of a complex polynomial has no higher degree than the number of its different roots. -/
+private theorem natDegree_radical_le_roots {P : ℂ[X]} (hP : P ≠ 0) [DecidableEq ℂ] :
+    (radical P).natDegree ≤ P.roots.toFinset.card := by
+  have hQ0 : (∏ r ∈ P.roots.toFinset, (X - C r) : ℂ[X]) ≠ 0 := Finset.prod_ne_zero_iff.2 fun r _ => X_sub_C_ne_zero r
+  have hdvd : radical P ∣ ∏ r ∈ P.roots.toFinset, (X - C r) := by
+    refine (exists_dvd_pow_iff_radical_dvd hP).1 ⟨P.roots.card, ?_⟩
+    have h1 : P = C P.leadingCoeff * (P.roots.map fun r => X - C r).prod := (IsAlgClosed.splits P).eq_prod_roots
+    have h2 : IsUnit (C P.leadingCoeff : ℂ[X]) := isUnit_C.2 (isUnit_iff_ne_zero.2 (leadingCoeff_ne_zero.2 hP))
+    have h3 : (P.roots.map fun r => X - C r).prod ∣
+        (P.roots.map fun _ => (∏ r ∈ P.roots.toFinset, (X - C r) : ℂ[X])).prod :=
+      Multiset.prod_dvd_prod_of_dvd _ _ fun r hr => Finset.dvd_prod_of_mem _ (Multiset.mem_toFinset.2 hr)
+    rw [Multiset.map_const', Multiset.prod_replicate] at h3
+    conv_lhs => rw [h1]
+    exact h2.mul_left_dvd.2 h3
+  refine (natDegree_le_of_dvd hdvd hQ0).trans ?_
+  rw [natDegree_prod_of_monic _ _ fun r _ => monic_X_sub_C r]
+  simp
+
+/-- The ABC theorem for `A³ − B²`, when `A` is as large as it can be. -/
+private theorem abc_cube_square {A B : ℂ[X]} (hAB : IsCoprime A B) {n : ℕ} (hn : 0 < n) (hA : A.natDegree = 4 * n)
+    (hB : B.natDegree ≤ 6 * n) (hB0 : B ≠ 0) (hD0 : A ^ 3 - B ^ 2 ≠ 0) [DecidableEq ℂ] :
+    2 * n + 1 ≤ (A ^ 3 - B ^ 2).roots.toFinset.card := by
+  have hA0 : A ≠ 0 := by
+    rintro rfl
+    rw [natDegree_zero] at hA
+    omega
+  have hcop : IsCoprime (A ^ 3) (-B ^ 2) := (hAB.pow (m := 3) (n := 2)).neg_right
+  have habc := Polynomial.abc (a := A ^ 3) (b := -B ^ 2) (c := -(A ^ 3 - B ^ 2)) (pow_ne_zero 3 hA0)
+    (neg_ne_zero.2 (pow_ne_zero 2 hB0)) (neg_ne_zero.2 hD0) hcop (by ring)
+  have hdeg : (A ^ 3).natDegree = 12 * n := by rw [natDegree_pow, hA]; ring
+  rcases habc with ⟨h3, -, -⟩ | ⟨h3, -, -⟩
+  · rw [hdeg] at h3
+    have hdvd : radical (A ^ 3 * -B ^ 2 * -(A ^ 3 - B ^ 2)) ∣ A * B * radical (A ^ 3 - B ^ 2) := by
+      refine radical_mul_dvd.trans (mul_dvd_mul (radical_mul_dvd.trans (mul_dvd_mul ?_ ?_)) ?_)
+      · exact radical_pow_dvd.trans radical_dvd_self
+      · rw [UniqueFactorizationDomain.radical_neg]
+        exact radical_pow_dvd.trans radical_dvd_self
+      · rw [UniqueFactorizationDomain.radical_neg]
+    have hle := natDegree_le_of_dvd hdvd (mul_ne_zero (mul_ne_zero hA0 hB0) radical_ne_zero)
+    rw [natDegree_mul (mul_ne_zero hA0 hB0) radical_ne_zero, natDegree_mul hA0 hB0] at hle
+    have h4 := natDegree_radical_le_roots hD0
+    omega
+  · have h4 := derivative_eq_zero.1 h3
+    omega
+
+/-- Turning the plane of the dial inside out keeps the values, up to a power. -/
+private theorem eval_reflect {N : ℕ} {f : ℂ[X]} (hf : f.natDegree ≤ N) {w : ℂ} (hw : w ≠ 0) :
+    (reflect N f).eval w = 0 ↔ f.eval w⁻¹ = 0 := by
+  have : Invertible w⁻¹ := invertibleOfNonzero (inv_ne_zero hw)
+  have h := eval₂_reflect_eq_zero_iff (RingHom.id ℂ) w⁻¹ N f hf
+  rwa [invOf_eq_inv, inv_inv, eval₂_id, eval₂_id] at h
+
+/-- **If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks, but only by pinching and
+never at infinity, it breaks at four values of the variable or more.** Let `A` and `B` be complex polynomials without a
+common root, of degree at most `4 n` and `6 n`, with `A³ - B²` of degree exactly `12 n` and `n > 0`. Then `A³ - B²` has
+at least `2 n + 2` different roots. The curve `y² = x³ - 3 A x + 2 B` changes with the value of the variable, the dial,
+and it breaks (gets a double point) exactly at these roots; the degrees say that nothing happens at infinity. This is
+known: Schütt and Shioda, *Elliptic surfaces* (arXiv 0907.0298, p. 22, Theorem 5.2 and the remark on characteristic zero
+after it). The proof here is elementary. One root is moved to the origin, the plane of the dial is turned inside out,
+and then Mathlib's ABC theorem for polynomials (Mason and Stothers; formalised by Baek and Lee) bounds the number of the
+others. -/
+theorem equation_breaks {A B : ℂ[X]} (hAB : IsCoprime A B) {n : ℕ} (hn : 0 < n) (hA : A.natDegree ≤ 4 * n)
+    (hB : B.natDegree ≤ 6 * n) (hdeg : (A ^ 3 - B ^ 2).natDegree = 12 * n) :
+    2 * n + 2 ≤ {z : ℂ | (A ^ 3 - B ^ 2).eval z = 0}.ncard := by
+  classical
+  have hD0 : A ^ 3 - B ^ 2 ≠ 0 := by
+    intro h
+    rw [h, natDegree_zero] at hdeg
+    omega
+  obtain ⟨a, ha⟩ : ∃ a, (A ^ 3 - B ^ 2).IsRoot a := by
+    refine IsAlgClosed.exists_root _ fun h => ?_
+    have h1 := natDegree_eq_zero_iff_degree_le_zero.2 h.le
+    omega
+  -- move the break `a` to the origin
+  obtain ⟨A₁, hA₁⟩ : ∃ P, P = A.comp (X + C a) := ⟨_, rfl⟩
+  obtain ⟨B₁, hB₁⟩ : ∃ P, P = B.comp (X + C a) := ⟨_, rfl⟩
+  have hD₁ : A₁ ^ 3 - B₁ ^ 2 = (A ^ 3 - B ^ 2).comp (X + C a) := by rw [hA₁, hB₁, sub_comp, pow_comp, pow_comp]
+  have hA₁d : A₁.natDegree ≤ 4 * n := by rwa [hA₁, natDegree_comp, natDegree_X_add_C, mul_one]
+  have hB₁d : B₁.natDegree ≤ 6 * n := by rwa [hB₁, natDegree_comp, natDegree_X_add_C, mul_one]
+  have hD₁d : (A₁ ^ 3 - B₁ ^ 2).natDegree = 12 * n := by rwa [hD₁, natDegree_comp, natDegree_X_add_C, mul_one]
+  have hcop : ∀ z, A₁.eval z ≠ 0 ∨ B₁.eval z ≠ 0 := by
+    intro z
+    have h := (Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ A B).1 hAB (z + a)
+    rw [coe_aeval_eq_eval] at h
+    rw [hA₁, hB₁, eval_comp, eval_comp, eval_add, eval_X, eval_C]
+    exact h
+  have h0 : A₁.eval 0 ^ 3 - B₁.eval 0 ^ 2 = 0 := by
+    have h1 : (A₁ ^ 3 - B₁ ^ 2).eval 0 = 0 := by
+      rw [hD₁, eval_comp, eval_add, eval_X, eval_C, zero_add]
+      exact ha
+    rwa [eval_sub, eval_pow, eval_pow] at h1
+  have hA₁0 : A₁.eval 0 ≠ 0 := by
+    intro h
+    rw [h, zero_pow (by norm_num), zero_sub, neg_eq_zero] at h0
+    exact (hcop 0).elim (fun h1 => h1 h) fun h1 => h1 (pow_eq_zero_iff (by norm_num) |>.1 h0)
+  -- turn the plane inside out
+  obtain ⟨A₂, hA₂⟩ : ∃ P, P = reflect (4 * n) A₁ := ⟨_, rfl⟩
+  obtain ⟨B₂, hB₂⟩ : ∃ P, P = reflect (6 * n) B₁ := ⟨_, rfl⟩
+  have hD₂ : A₂ ^ 3 - B₂ ^ 2 = reflect (12 * n) (A₁ ^ 3 - B₁ ^ 2) := by
+    have e1 : A₁ ^ 3 = A₁ * A₁ * A₁ := by ring
+    have e2 : B₁ ^ 2 = B₁ * B₁ := by ring
+    have h1 : (A₁ * A₁).natDegree ≤ 4 * n + 4 * n := natDegree_mul_le.trans (by omega)
+    have f1 : 12 * n = 4 * n + 4 * n + 4 * n := by ring
+    have f2 : 12 * n = 6 * n + 6 * n := by ring
+    rw [reflect_sub, e1, e2]
+    nth_rewrite 1 [f1]
+    rw [f2, reflect_mul _ _ h1 hA₁d, reflect_mul _ _ hA₁d hA₁d, reflect_mul _ _ hB₁d hB₁d, hA₂, hB₂]
+    ring
+  have hA₂d : A₂.natDegree = 4 * n := by
+    refine le_antisymm ?_ (le_natDegree_of_ne_zero ?_)
+    · rw [hA₂]
+      exact natDegree_reflect_le.trans (max_le le_rfl hA₁d)
+    · rwa [hA₂, coeff_reflect, revAt_le le_rfl, Nat.sub_self, coeff_zero_eq_eval_zero]
+  have hB₂d : B₂.natDegree ≤ 6 * n := by
+    rw [hB₂]
+    exact natDegree_reflect_le.trans (max_le le_rfl hB₁d)
+  have hD₂0 : (A₂ ^ 3 - B₂ ^ 2).eval 0 ≠ 0 := by
+    rw [← coeff_zero_eq_eval_zero, hD₂, coeff_reflect, revAt_zero, ← hD₁d]
+    exact leadingCoeff_ne_zero.2 fun h => by rw [h, natDegree_zero] at hD₁d; omega
+  have hD₂' : A₂ ^ 3 - B₂ ^ 2 ≠ 0 := fun h => hD₂0 (by rw [h, eval_zero])
+  have hcop₂ : IsCoprime A₂ B₂ := by
+    refine (Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ A₂ B₂).2 fun w => ?_
+    rw [coe_aeval_eq_eval]
+    by_cases hw : w = 0
+    · rw [hw]
+      by_contra hno
+      rw [not_or, not_not, not_not] at hno
+      exact hD₂0 (by rw [eval_sub, eval_pow, eval_pow, hno.1, hno.2]; norm_num)
+    · rw [hA₂, hB₂, Ne, Ne, eval_reflect hA₁d hw, eval_reflect hB₁d hw]
+      exact hcop w⁻¹
+  have hB₂0 : B₂ ≠ 0 := by
+    rintro rfl
+    have h1 := natDegree_eq_zero_of_isUnit (isCoprime_zero_right.1 hcop₂)
+    omega
+  have habc := abc_cube_square hcop₂ hn hA₂d hB₂d hB₂0 hD₂'
+  -- the breaks away from the origin, turned inside out, are among the old ones
+  have hset : {z : ℂ | (A ^ 3 - B ^ 2).eval z = 0} = ((A ^ 3 - B ^ 2).roots.toFinset : Set ℂ) := by
+    ext z
+    rw [Finset.mem_coe, Multiset.mem_toFinset, mem_roots hD0]
+    rfl
+  rw [hset, Set.ncard_coe_finset]
+  have hmap : ∀ w ∈ (A₂ ^ 3 - B₂ ^ 2).roots.toFinset, w⁻¹ + a ∈ (A ^ 3 - B ^ 2).roots.toFinset.erase a := by
+    intro w hw
+    rw [Multiset.mem_toFinset, mem_roots hD₂', IsRoot.def] at hw
+    have hw0 : w ≠ 0 := by rintro rfl; exact hD₂0 hw
+    rw [hD₂, eval_reflect hD₁d.le hw0, hD₁, eval_comp, eval_add, eval_X, eval_C] at hw
+    rw [Finset.mem_erase, Multiset.mem_toFinset, mem_roots hD0]
+    exact ⟨fun h => inv_ne_zero hw0 (by linear_combination h), hw⟩
+  have hinj : Set.InjOn (fun w : ℂ => w⁻¹ + a) ((A₂ ^ 3 - B₂ ^ 2).roots.toFinset : Set ℂ) := by
+    intro v _ w _ h
+    exact inv_injective (add_right_cancel h)
+  have hcard := Finset.card_le_card_of_injOn (fun w : ℂ => w⁻¹ + a) hmap hinj
+  have ha' : a ∈ (A ^ 3 - B ^ 2).roots.toFinset := by rw [Multiset.mem_toFinset, mem_roots hD0]; exact ha
+  rw [Finset.card_erase_of_mem ha'] at hcard
+  have hpos := Finset.card_pos.2 ⟨a, ha'⟩
+  omega
+
+/-- The places `z j` are the *breaks* of one equation, and `s j` are their strengths. There is a curve
+`y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in a dial for coefficients, whose double points sit exactly at the
+values `z j` of the dial, all different: `A³ - B²` vanishes there to the order `s j` and nowhere else (where `s j` is
+zero nothing breaks). `A` and `B` have no common root, so the curve does no more than pinch, and the degrees say that
+nothing happens at infinity. Going once round such a break shears the plane of the curve's two periods with strength
+`s j`; this is known and not formalised. -/
+def BreaksOfEquation {ι : Type*} [Fintype ι] (z : ι → ℂ) (s : ι → ℕ) : Prop :=
+  Function.Injective z ∧ ∃ (A B : ℂ[X]) (n : ℕ) (c : ℂ), 0 < n ∧ IsCoprime A B ∧ A.natDegree ≤ 4 * n ∧
+    B.natDegree ≤ 6 * n ∧ (A ^ 3 - B ^ 2).natDegree = 12 * n ∧ A ^ 3 - B ^ 2 = C c * ∏ j, (X - C (z j)) ^ s j
+
+/-- **If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks, but only by pinching and
+never at infinity, the strengths of its breaks add up to a multiple of twelve, and four breaks are the fewest.** They
+add up to `12 n` with `n > 0`, and there are at least `2 n + 2` breaks, by `equation_breaks`. So with four breaks the
+strengths add up to exactly twelve. -/
+theorem breaks_count {ι : Type*} [Fintype ι] {z : ι → ℂ} {s : ι → ℕ} (h : BreaksOfEquation z s) :
+    ∃ n, 0 < n ∧ ∑ j, s j = 12 * n ∧ 2 * n + 2 ≤ Fintype.card ι := by
+  classical
+  obtain ⟨-, A, B, n, c, hn, hAB, hA, hB, hdeg, hD⟩ := h
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [hD, C_0, zero_mul, natDegree_zero] at hdeg
+    omega
+  refine ⟨n, hn, ?_, (equation_breaks hAB hn hA hB hdeg).trans ?_⟩
+  · rw [hD, natDegree_C_mul hc0, natDegree_prod_of_monic _ _ fun j _ => (monic_X_sub_C _).pow _] at hdeg
+    simpa only [natDegree_pow, natDegree_X_sub_C, mul_one] using hdeg
+  · have hsub : {w : ℂ | (A ^ 3 - B ^ 2).eval w = 0} ⊆ ((Finset.univ.image z : Finset ℂ) : Set ℂ) := by
+      intro w hw
+      have h1 : (A ^ 3 - B ^ 2).eval w = 0 := hw
+      rw [hD, eval_mul, eval_C, eval_prod] at h1
+      obtain ⟨j, -, hj⟩ := Finset.prod_eq_zero_iff.1 ((mul_eq_zero.1 h1).resolve_left hc0)
+      rw [eval_pow, eval_sub, eval_X, eval_C] at hj
+      have h2 : w - z j = 0 := by
+        by_contra hne
+        exact pow_ne_zero _ hne hj
+      rw [Finset.mem_coe, Finset.mem_image]
+      exact ⟨j, Finset.mem_univ j, (sub_eq_zero.1 h2).symm⟩
+    refine (Set.ncard_le_ncard hsub (Finset.finite_toSet _)).trans ?_
+    rw [Set.ncard_coe_finset]
+    exact Finset.card_image_le
+
+/-- Four different places: the origin and the three cube roots of one. -/
+private theorem exists_four_places :
+    ∃ w : ℂ, w ^ 2 + w + 1 = 0 ∧ Function.Injective (![1, w, 0, w ^ 2] : Fin 4 → ℂ) := by
+  obtain ⟨w, hw⟩ : ∃ w : ℂ, w ^ 2 + w + 1 = 0 := by
+    obtain ⟨r, hr⟩ := IsAlgClosed.isSquare (-3 : ℂ)
+    exact ⟨(-1 + r) / 2, by linear_combination (-1 / 4 : ℂ) * hr⟩
+  have h1 : w ≠ 1 := by
+    rintro rfl
+    norm_num at hw
+  have h0 : w ≠ 0 := by
+    rintro rfl
+    norm_num at hw
+  have h2 : w ^ 2 ≠ 1 := by
+    intro h
+    have h3 : w = -2 := by linear_combination hw - h
+    rw [h3] at h
+    norm_num at h
+  have h3 : w ^ 2 ≠ w := by
+    intro h
+    exact h1 ((mul_eq_left₀ h0).1 (by rw [← sq, h]))
+  have key : ∀ j k : Fin 4, j < k → (![1, w, 0, w ^ 2] : Fin 4 → ℂ) j ≠ (![1, w, 0, w ^ 2] : Fin 4 → ℂ) k := by
+    intro j k hjk
+    fin_cases j <;> fin_cases k <;> first
+      | exact absurd hjk (by decide)
+      | exact h1.symm
+      | exact one_ne_zero
+      | exact h2.symm
+      | exact h0
+      | exact h3.symm
+      | exact (pow_ne_zero 2 h0).symm
+  refine ⟨w, hw, fun j k hjk => ?_⟩
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact key j k h hjk
+  · exact key k j h hjk.symm
+
+/-- One equation with four breaks of strengths `1, 1, 9, 1`: the curve `y² + t x y + y = x³`, written with `3 / t`. -/
+private theorem exists_nine_one_one_one : ∃ z : Fin 4 → ℂ, BreaksOfEquation z ![1, 1, 9, 1] := by
+  obtain ⟨w, hw, hinj⟩ := exists_four_places
+  have hW : (C w : ℂ[X]) ^ 2 + C w + 1 = 0 := by
+    rw [← C_pow, ← C_add, ← C_1, ← C_add, hw, C_0]
+  have hD : (9 - 8 * X ^ 3 : ℂ[X]) ^ 3 - (27 - 36 * X ^ 3 + 8 * X ^ 6) ^ 2 = -64 * X ^ 12 + 64 * X ^ 9 := by ring
+  refine ⟨![1, w, 0, w ^ 2], hinj, 9 - 8 * X ^ 3, 27 - 36 * X ^ 3 + 8 * X ^ 6, 1, -64, one_pos, ?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨C (1 / 27) * (27 - 8 * X ^ 3), C (1 / 27) * (-8), ?_⟩
+    have h27 : (C (1 / 27) : ℂ[X]) * 27 = 1 := by
+      rw [← C_ofNat, ← C_mul, ← C_1]
+      norm_num
+    linear_combination h27
+  · compute_degree!
+  · compute_degree!
+  · rw [hD]
+    compute_degree!
+  · rw [hD, Fin.prod_univ_four]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, C_0, C_1, C_pow, C_neg, sub_zero, pow_one]
+    rw [C_ofNat]
+    linear_combination 64 * X ^ 9 * (-X ^ 2 + C w * X - C w + 1) * hW
+
+/-- One equation with four breaks of strength three: the cubics `x³ + y³ + z³ = 3 k x y z`, written with `1 / k`. -/
+private theorem exists_four_equal_breaks : ∃ z : Fin 4 → ℂ, BreaksOfEquation z fun _ => 3 := by
+  obtain ⟨w, hw, hinj⟩ := exists_four_places
+  have hW : (C w : ℂ[X]) ^ 2 + C w + 1 = 0 := by
+    rw [← C_pow, ← C_add, ← C_1, ← C_add, hw, C_0]
+  have hD : (1 + 8 * X ^ 3 : ℂ[X]) ^ 3 - (1 - 20 * X ^ 3 - 8 * X ^ 6) ^ 2 =
+      -64 * X ^ 12 + 192 * X ^ 9 - 192 * X ^ 6 + 64 * X ^ 3 := by ring
+  have hroots : ((X - 1) * (X - C w) * (X - C w ^ 2) : ℂ[X]) = X ^ 3 - 1 := by
+    linear_combination (X - 1) * (-X + C w - 1) * hW
+  refine ⟨![1, w, 0, w ^ 2], hinj, 1 + 8 * X ^ 3, 1 - 20 * X ^ 3 - 8 * X ^ 6, 1, -64, one_pos, ?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨C (1 / 27) * (19 + 8 * X ^ 3), C (1 / 27) * 8, ?_⟩
+    have h27 : (C (1 / 27) : ℂ[X]) * 27 = 1 := by
+      rw [← C_ofNat, ← C_mul, ← C_1]
+      norm_num
+    linear_combination h27
+  · compute_degree!
+  · compute_degree!
+  · rw [hD]
+    compute_degree!
+  · have h : ((X - 1) ^ 3 * (X - C w) ^ 3 * X ^ 3 * (X - C w ^ 2) ^ 3 : ℂ[X]) = (X ^ 3 - 1) ^ 3 * X ^ 3 := by
+      rw [← hroots]
+      ring
+    rw [hD, Fin.prod_univ_four]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, C_0, C_1, C_pow, C_neg, sub_zero]
+    rw [C_ofNat, h]
+    ring
+
+/-- **If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks at exactly four values of
+the variable, only by pinching and never at infinity, and equally strongly at all four, then each break has strength
+three.** The strengths add up to twelve by `breaks_count`, so `4 u = 12`. Such a curve exists:
+`y² = x³ - 3 (1 + 8 t³) x + 2 (1 - 20 t³ - 8 t⁶)` breaks at `t = 0` and at `t³ = 1`. It is a form of the cubics
+`x³ + y³ + z³ = 3 k x y z` with `k = 1 / t`, the Hesse pencil, one of the six kinds of equation with four such breaks
+(Schütt and Shioda, arXiv 0907.0298, pp. 43 and 44), and with `U = 1 / t` it is eq. (5.9) of Closset and Magureanu
+(arXiv 2308.10225), the curve for the particles at the point of `ℂ³` divided by `ℤ₃`. In the grid spanned by the charges
+of one family's pieces each of the four pieces shears with the same strength, the number of copies (see
+`family_finite_index_iff`). So if these four are the breaks of an equation whose two periods span this grid, there are
+three copies, because twelve divided by four is three. This is the shortest form of the closing rule of
+`family_closes_with_three`. It is the same demand and no second reason: a choice, made after the answer was known. -/
+theorem four_equal_breaks_iff {u : ℕ} : (∃ z : Fin 4 → ℂ, BreaksOfEquation z fun _ => u) ↔ u = 3 := by
+  constructor
+  · rintro ⟨z, hz⟩
+    obtain ⟨n, hn, hsum, hcard⟩ := breaks_count hz
+    rw [Fintype.card_fin] at hcard
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at hsum
+    omega
+  · rintro rfl
+    exact exists_four_equal_breaks
+
+/-- Four positive squares add up to twelve only as `9 + 1 + 1 + 1`. -/
+private theorem four_squares_twelve {a b c d : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 12) :
+    (a = 3 ∨ b = 3 ∨ c = 3 ∨ d = 3) ∧ ¬2 ∣ b ∧ ¬2 ∣ c ∧ ¬2 ∣ d := by
+  have l1 : a ≤ 3 := by nlinarith
+  have l2 : b ≤ 3 := by nlinarith
+  have l3 : c ≤ 3 := by nlinarith
+  have l4 : d ≤ 3 := by nlinarith
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> omega
+
+/-- For charges `(x, y)` and `(v, w)` with `u` arrows between them, the strengths of these two, of their sum and of
+twice the first plus the second can add up to twelve only if `u` is an odd multiple of three. -/
+private theorem strengths_twelve {x y v w u : ℤ} (hu : u ≠ 0) (huc : x * w - y * v = u)
+    (h : Int.gcd (2 * x + v) (2 * y + w) ^ 2 + Int.gcd x y ^ 2 + Int.gcd v w ^ 2 + Int.gcd (x + v) (y + w) ^ 2 = 12) :
+    (3 : ℤ) ∣ u ∧ ¬(2 : ℤ) ∣ u := by
+  have pos : ∀ r s : ℤ, (r = 0 → s = 0 → u = 0) → 0 < Int.gcd r s := fun r s h0 =>
+    Nat.pos_of_ne_zero fun h1 => hu (h0 (Int.gcd_eq_zero_iff.1 h1).1 (Int.gcd_eq_zero_iff.1 h1).2)
+  obtain ⟨hthree, o1, o2, o3⟩ := four_squares_twelve
+    (pos _ _ fun h1 h2 => by rw [← huc]; linear_combination x * h2 - y * h1)
+    (pos _ _ fun h1 h2 => by rw [← huc, h1, h2]; ring) (pos _ _ fun h1 h2 => by rw [← huc, h1, h2]; ring)
+    (pos _ _ fun h1 h2 => by rw [← huc]; linear_combination x * h2 - y * h1) h
+  constructor
+  · have three : ∀ r s : ℤ, Int.gcd r s = 3 → (∃ m, r = 3 * m) ∧ ∃ m, s = 3 * m := fun r s h1 => by
+      have h2 := Int.gcd_dvd_left r s
+      have h3 := Int.gcd_dvd_right r s
+      rw [h1] at h2 h3
+      exact ⟨h2, h3⟩
+    rcases hthree with h1 | h1 | h1 | h1 <;> obtain ⟨⟨m, hm⟩, m', hm'⟩ := three _ _ h1
+    · exact ⟨x * m' - y * m, by linear_combination x * hm' - y * hm - huc⟩
+    · exact ⟨m * w - m' * v, by linear_combination w * hm - v * hm' - huc⟩
+    · exact ⟨x * m' - y * m, by linear_combination x * hm' - y * hm - huc⟩
+    · exact ⟨x * m' - y * m, by linear_combination x * hm' - y * hm - huc⟩
+  · intro h2
+    have two : ∀ r s : ℤ, ¬2 ∣ Int.gcd r s → ¬(Even r ∧ Even s) := fun r s h1 h3 => by
+      have h4 : (2 : ℤ) ∣ Int.gcd r s := Int.dvd_coe_gcd h3.1.two_dvd h3.2.two_dvd
+      exact h1 (by exact_mod_cast h4)
+    have e1 := two _ _ o1
+    have e2 := two _ _ o2
+    have e3 := two _ _ o3
+    have e4 : Even u := even_iff_two_dvd.2 h2
+    rw [← huc, Int.even_sub, Int.even_mul, Int.even_mul] at e4
+    rw [Int.even_add, Int.even_add] at e3
+    tauto
+
+/-- The numbers of copies for which the strengths of one family's four pieces can add up to twelve. -/
+private theorem odd_multiple_of_three {p q : Fin 4 → ℤ} {u : ℤ} (hu : 0 < u)
+    (hn : ∀ k, ∑ j, (p k * q j - q k * p j) * (![1, 3, 2, 1] : Fin 4 → ℤ) j = 0)
+    (hd : ∀ k, ∑ j, (p k * q j - q k * p j) * (![0, 1, 1, 1] : Fin 4 → ℤ) j = 0) (huc : p 1 * q 2 - q 1 * p 2 = u)
+    (h : ∑ j, Int.gcd (p j) (q j) ^ 2 = 12) : u % 6 = 3 := by
+  have n1 := hn 1
+  have n2 := hn 2
+  have d1 := hd 1
+  have d2 := hd 2
+  simp only [Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at n1 n2 d1 d2
+  rw [Fin.sum_univ_four] at h
+  have p3 : p 3 = -(p 1 + p 2) := by
+    refine mul_left_cancel₀ hu.ne' ?_
+    linear_combination (p 2) * d1 - (p 1) * d2 - (p 3 + p 1 + p 2) * huc
+  have q3 : q 3 = -(q 1 + q 2) := by
+    refine mul_left_cancel₀ hu.ne' ?_
+    linear_combination (q 2) * d1 - (q 1) * d2 - (q 3 + q 1 + q 2) * huc
+  have p0 : p 0 = -(2 * p 1 + p 2) := by
+    refine mul_left_cancel₀ hu.ne' ?_
+    linear_combination (p 2) * (n1 - d1) - (p 1) * (n2 - d2) - (p 0 + 2 * p 1 + p 2) * huc
+  have q0 : q 0 = -(2 * q 1 + q 2) := by
+    refine mul_left_cancel₀ hu.ne' ?_
+    linear_combination (q 2) * (n1 - d1) - (q 1) * (n2 - d2) - (q 0 + 2 * q 1 + q 2) * huc
+  rw [p0, q0, p3, q3, Int.neg_gcd, Int.gcd_neg, Int.neg_gcd, Int.gcd_neg] at h
+  obtain ⟨h1, h2⟩ := strengths_twelve hu.ne' huc h
+  omega
+
+/-- **The four pieces of one family, in `u` copies, can have the strengths of the four breaks of a curve
+`y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, that breaks only by pinching and never at
+infinity, exactly when `u` is an odd multiple of three.** Take the pieces of `family_closes_with_three`, so a family
+without a right-handed neutrino, with any charges for which every piece balances in number and in slope, and let `u > 0`
+arrows run from the piece of rank three to the piece of rank two. A piece whose charge is `g` times a coprime one shears
+with strength `g ^ 2`. If these are the strengths of the breaks of one equation, they add up to twelve by
+`breaks_count`, and that leaves only `u = 3, 9, 15, …`. For each of these numbers there are such charges and such an
+equation, the curve `y² + t x y + y = x³` with breaks of strength one at `t³ = 27` and of strength nine at infinite `t`
+(the proof uses the dial `3 / t`, so that nothing happens at infinity; with `U = t / 3` the curve is eq. (5.2) of
+Closset and Magureanu, arXiv 2308.10225). Going once round all the breaks of an equation brings every point back to its
+place, since the round trip can be shrunk to a point (Braun, Ovrut, Pantev and Reinbacher, arXiv hep-th/0410055, p. 21;
+not formalised). So pieces that are the breaks of one equation in direction too, and not only in strength, close up
+exactly in a suitable order, and by `closed_pieces_threefold` only `u = 3` is left. The demand to close up has not gone,
+it has moved: that the pieces are the breaks of one equation is a choice, made after the answer was known, and nothing
+says that nature makes it. String theory reads a break of strength nine as nine particles with the same charge (Closset
+and Magureanu, arXiv 2107.03509, p. 22), not as one piece with three times a coprime charge, so its own picture is a
+different one. -/
+theorem family_from_equation_iff {u : ℤ} (hu : 0 < u) :
+    (∃ p q : Fin 4 → ℤ, (∀ k, ∑ j, (p k * q j - q k * p j) * (![1, 3, 2, 1] : Fin 4 → ℤ) j = 0) ∧
+      (∀ k, ∑ j, (p k * q j - q k * p j) * (![0, 1, 1, 1] : Fin 4 → ℤ) j = 0) ∧ p 1 * q 2 - q 1 * p 2 = u ∧
+      ∃ z : Fin 4 → ℂ, BreaksOfEquation z fun j => Int.gcd (p j) (q j) ^ 2) ↔ u % 6 = 3 := by
+  constructor
+  · rintro ⟨p, q, hn, hd, huc, z, hz⟩
+    obtain ⟨n, hn0, hsum, hcard⟩ := breaks_count hz
+    rw [Fintype.card_fin] at hcard
+    refine odd_multiple_of_three hu hn hd huc ?_
+    rw [hsum]
+    omega
+  · intro h6
+    obtain ⟨z, hz⟩ := exists_nine_one_one_one
+    refine ⟨![1, 1, -3, 2], ![-u, 0, u, -u], ?_, ?_, ?_, z, ?_⟩
+    · intro k
+      rw [Fin.sum_univ_four]
+      fin_cases k <;> simp <;> ring
+    · intro k
+      rw [Fin.sum_univ_four]
+      fin_cases k <;> simp <;> ring
+    · simp
+    · convert hz using 1
+      funext j
+      have h3 : Int.gcd (-3) u = 3 := by
+        rw [Int.neg_gcd]
+        exact Int.gcd_eq_natAbs_left (by omega : (3 : ℤ) ∣ u)
+      have h2 : Int.gcd 2 (-u) = 1 := by
+        rw [Int.gcd_neg]
+        exact Int.isCoprime_iff_gcd_eq_one.1 ⟨-(u / 2), 1, by omega⟩
+      fin_cases j
+      · simp
+      · simp
+      · change Int.gcd (-3) u ^ 2 = 3 ^ 2
+        rw [h3]
+      · change Int.gcd 2 (-u) ^ 2 = 1 ^ 2
+        rw [h2]
+
+end EquationWithDial
+
+/-! ### One full turn has room for at most three copies -/
+
+/-- The pairing of a direction `(x, y)` of the plane with its image under the shears of the pieces in `l`, the last one
+first. All shears turn directions the same way round, by less than half a turn, or leave them alone. The pairing is
+negative while the image has been turned by less than half a turn, and positive between half a turn and a full one. -/
+def imagePairing {ι : Type*} (p q : ι → ℤ) (l : List ι) (x y : ℝ) : ℝ :=
+  x * (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y) - y * (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y)
+
+/-- How often the shears of the pieces in a list, the last one first, turn the direction `(x, y)` full circle: the
+number of shears that bring its image back to the direction itself or past it. -/
+noncomputable def fullTurns {ι : Type*} (p q : ι → ℤ) (x y : ℝ) : List ι → ℕ
+  | [] => 0
+  | j :: l => fullTurns p q x y l + if 0 < imagePairing p q l x y ∧ imagePairing p q (j :: l) x y ≤ 0 then 1 else 0
+
+/-- What one more shear does to the image of a direction. -/
+private theorem image_cons {ι : Type*} (p q : ι → ℤ) (j : ι) (l : List ι) (x y : ℝ) :
+    (roundTrip p q (j :: l) 0 0 * x + roundTrip p q (j :: l) 0 1 * y : ℝ) =
+        (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y) +
+          p j * (p j * (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y) -
+            q j * (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y)) ∧
+      (roundTrip p q (j :: l) 1 0 * x + roundTrip p q (j :: l) 1 1 * y : ℝ) =
+        (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y) +
+          q j * (p j * (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y) -
+            q j * (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y)) := by
+  constructor <;> simp only [roundTrip, planeShear, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> push_cast <;> ring
+
+/-- The image of the direction `(x, y)` is `c` times this direction. -/
+private def OnRay {ι : Type*} (p q : ι → ℤ) (x y : ℝ) (l : List ι) (c : ℝ) : Prop :=
+  (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y : ℝ) = c * x ∧
+    (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y : ℝ) = c * y
+
+private theorem onRay_nil {ι : Type*} (p q : ι → ℤ) (x y : ℝ) : OnRay p q x y [] 1 := by
+  constructor <;> simp [roundTrip]
+
+/-- If a shear brings the image back to the direction, either the image was there already and the piece lies along the
+direction, or a full turn has just been completed. -/
+private theorem onRay_step {ι : Type*} {p q : ι → ℤ} {x y : ℝ} {j : ι} {l : List ι} {c : ℝ} (hc : 0 < c)
+    (h : OnRay p q x y (j :: l) c) :
+    ((p j : ℝ) * y - q j * x = 0 ∧ OnRay p q x y l c) ∨
+      (0 < imagePairing p q l x y ∧ imagePairing p q (j :: l) x y ≤ 0) := by
+  obtain ⟨e1, e2⟩ := image_cons p q j l x y
+  obtain ⟨h1, h2⟩ := h
+  unfold imagePairing
+  rw [h1, h2]
+  set X := (roundTrip p q l 0 0 * x + roundTrip p q l 0 1 * y : ℝ) with hX
+  set Y := (roundTrip p q l 1 0 * x + roundTrip p q l 1 1 * y : ℝ) with hY
+  rw [h1] at e1
+  rw [h2] at e2
+  -- the pairing with the charge of the piece is not changed by its shear
+  have hD : (p j : ℝ) * Y - q j * X = c * ((p j : ℝ) * y - q j * x) := by
+    linear_combination (q j : ℝ) * e1 - (p j : ℝ) * e2
+  have hXe : X = c * x - p j * (c * ((p j : ℝ) * y - q j * x)) := by
+    rw [← hD]
+    linear_combination -e1
+  have hYe : Y = c * y - q j * (c * ((p j : ℝ) * y - q j * x)) := by
+    rw [← hD]
+    linear_combination -e2
+  by_cases h0 : (p j : ℝ) * y - q j * x = 0
+  · left
+    refine ⟨h0, ?_, ?_⟩
+    · rw [← hX, hXe, h0]
+      ring
+    · rw [← hY, hYe, h0]
+      ring
+  · right
+    constructor
+    · have : x * Y - y * X = c * ((p j : ℝ) * y - q j * x) ^ 2 := by
+        rw [hXe, hYe]
+        ring
+      rw [this]
+      positivity
+    · exact le_of_eq (by ring)
+
+private theorem fullTurns_le_append {ι : Type*} (p q : ι → ℤ) (x y : ℝ) (l₁ l₂ : List ι) :
+    fullTurns p q x y l₂ ≤ fullTurns p q x y (l₁ ++ l₂) := by
+  induction l₁ with
+  | nil => exact le_rfl
+  | cons j l ih => exact ih.trans (Nat.le_add_right _ _)
+
+/-- If the image of a direction starts and ends along the direction and no full turn is completed in between, all the
+pieces in between lie along the direction. -/
+private theorem parallel_of_no_turn {ι : Type*} {p q : ι → ℤ} {x y : ℝ} {l₂ : List ι} :
+    ∀ (l₁ : List ι) {c : ℝ}, 0 < c → OnRay p q x y (l₁ ++ l₂) c →
+      fullTurns p q x y (l₁ ++ l₂) ≤ fullTurns p q x y l₂ →
+        OnRay p q x y l₂ c ∧ ∀ j ∈ l₁, (p j : ℝ) * y - q j * x = 0
+  | [], _, _, h, _ => ⟨h, fun _ hj => absurd hj List.not_mem_nil⟩
+  | j :: l, c, hc, h, ht => by
+    have hle := fullTurns_le_append p q x y l l₂
+    have ht' : fullTurns p q x y (l ++ l₂) + (if 0 < imagePairing p q (l ++ l₂) x y ∧
+        imagePairing p q (j :: (l ++ l₂)) x y ≤ 0 then 1 else 0) ≤ fullTurns p q x y l₂ := ht
+    rcases onRay_step hc h with h1 | h1
+    · obtain ⟨h2, h3⟩ := parallel_of_no_turn l hc h1.2 (le_trans (Nat.le_add_right _ _) ht')
+      refine ⟨h2, fun k hk => ?_⟩
+      rcases List.mem_cons.1 hk with rfl | hk
+      · exact h1.1
+      · exact h3 k hk
+    · have h1' : 0 < imagePairing p q (l ++ l₂) x y ∧ imagePairing p q (j :: (l ++ l₂)) x y ≤ 0 := h1
+      split_ifs at ht'
+      omega
+
+/-- If pieces close up exactly and turn no direction more than once full circle, the shears of the pieces that one meets
+first have together at most trace two. Trace more than two would mean that these pieces, the list `l₂`, stretch some
+direction by a factor. They turn it on the way, so they turn it full circle. The other pieces have to undo the
+stretching, so they turn it full circle once more. -/
+private theorem one_turn_trace_le {ι : Type*} {p q : ι → ℤ} {l₁ l₂ : List ι} (hclose : roundTrip p q (l₁ ++ l₂) = 1)
+    (honce : ∀ x y : ℝ, fullTurns p q x y (l₁ ++ l₂) ≤ 1) : (roundTrip p q l₂).trace ≤ 2 := by
+  by_contra! ht
+  have hdet := det_roundTrip p q l₂
+  rw [Matrix.trace_fin_two] at ht
+  rw [Matrix.det_fin_two] at hdet
+  set a := roundTrip p q l₂ 0 0 with ha
+  set b := roundTrip p q l₂ 0 1 with hb
+  set c := roundTrip p q l₂ 1 0 with hc
+  set d := roundTrip p q l₂ 1 1 with hd
+  have hT : (2 : ℝ) < a + d := by exact_mod_cast ht
+  have hdet' : (a : ℝ) * d - b * c = 1 := by exact_mod_cast hdet
+  -- the direction that is stretched, and the factor
+  obtain ⟨s, hs0, hs⟩ : ∃ s : ℝ, 0 < s ∧ s ^ 2 = (a + d) ^ 2 - 4 :=
+    ⟨√((a + d) ^ 2 - 4), Real.sqrt_pos.2 (by nlinarith), Real.sq_sqrt (by nlinarith)⟩
+  obtain ⟨w, hw⟩ : ∃ w : ℝ, w = (a + d + s) / 2 := ⟨_, rfl⟩
+  have hw1 : 1 < w := by rw [hw]; linarith
+  have hwe : w ^ 2 - (a + d) * w + 1 = 0 := by rw [hw]; linear_combination hs / 4
+  have h2 : OnRay p q b (w - a) l₂ w := by
+    constructor
+    · rw [← ha, ← hb]
+      ring
+    · rw [← hc, ← hd]
+      linear_combination -hdet' - hwe
+  have h1 : OnRay p q b (w - a) (l₁ ++ l₂) 1 := by
+    constructor <;> rw [hclose] <;> simp
+  have hne : (b : ℝ) ≠ 0 ∨ w - a ≠ 0 := by
+    by_contra! h
+    have hb0 : b = 0 := by exact_mod_cast h.1
+    rw [hb0] at hdet
+    have ha1 : (1 : ℝ) < a := by linarith [h.2]
+    have ha1' : 1 < a := by exact_mod_cast ha1
+    have hda : a ∣ 1 := ⟨d, by linarith⟩
+    exact absurd (Int.le_of_dvd one_pos hda) (not_le.2 ha1')
+  -- a direction that is not zero lies along itself with one factor only
+  have huniq : ∀ {l : List ι} {e f : ℝ}, OnRay p q b (w - a) l e → OnRay p q b (w - a) l f → e = f := fun h h' => by
+    rcases hne with h0 | h0
+    · exact mul_right_cancel₀ h0 (h.1.symm.trans h'.1)
+    · exact mul_right_cancel₀ h0 (h.2.symm.trans h'.2)
+  have hturn := honce b (w - a)
+  have hmono := fullTurns_le_append p q (b : ℝ) (w - a) l₁ l₂
+  rcases Nat.eq_zero_or_pos (fullTurns p q b (w - a) l₂) with h0 | h0
+  · have := parallel_of_no_turn (l₂ := []) l₂ (by linarith : (0 : ℝ) < w) (by rwa [List.append_nil])
+      (by rw [List.append_nil, h0]; exact Nat.zero_le _)
+    exact absurd (huniq this.1 (onRay_nil p q _ _)) hw1.ne'
+  · have := parallel_of_no_turn l₁ one_pos h1 (by omega)
+    exact absurd (huniq h2 this.1) hw1.ne'
+
+/-- Going round one list of pieces and then on round another one. -/
+private theorem roundTrip_append {ι : Type*} (p q : ι → ℤ) (l₁ l₂ : List ι) :
+    roundTrip p q (l₁ ++ l₂) = roundTrip p q l₁ * roundTrip p q l₂ := by
+  induction l₁ with
+  | nil => exact (Matrix.one_mul _).symm
+  | cons j l ih =>
+    change planeShear 1 (p j) (q j) * roundTrip p q (l ++ l₂) = planeShear 1 (p j) (q j) * roundTrip p q l * _
+    rw [ih, Matrix.mul_assoc]
+
+/-- Two lists of charges leave the same when one goes round them, and turn every direction equally often. -/
+private def SameRound (l l' : List (ℤ × ℤ)) : Prop :=
+  roundTrip Prod.fst Prod.snd l = roundTrip Prod.fst Prod.snd l' ∧
+    ∀ x y, fullTurns Prod.fst Prod.snd x y l = fullTurns Prod.fst Prod.snd x y l'
+
+private theorem SameRound.trans {l l' l'' : List (ℤ × ℤ)} (h : SameRound l l') (h' : SameRound l' l'') :
+    SameRound l l'' :=
+  ⟨h.1.trans h'.1, fun x y => (h.2 x y).trans (h'.2 x y)⟩
+
+/-- The same further pieces after two such lists. -/
+private theorem SameRound.append {l l' : List (ℤ × ℤ)} (h : SameRound l l') (l₀ : List (ℤ × ℤ)) :
+    SameRound (l₀ ++ l) (l₀ ++ l') := by
+  refine ⟨by rw [roundTrip_append, roundTrip_append, h.1], fun x y => ?_⟩
+  have h3 : ∀ l₀ : List (ℤ × ℤ), imagePairing Prod.fst Prod.snd (l₀ ++ l) x y =
+      imagePairing Prod.fst Prod.snd (l₀ ++ l') x y := fun l₀ => by
+    unfold imagePairing
+    rw [roundTrip_append, roundTrip_append, h.1]
+  induction l₀ with
+  | nil => exact h.2 x y
+  | cons j t ih =>
+    have h4 : imagePairing Prod.fst Prod.snd (j :: (t ++ l)) x y =
+        imagePairing Prod.fst Prod.snd (j :: (t ++ l')) x y := h3 (j :: t)
+    simp only [List.cons_append, fullTurns, ih, h3 t, h4]
+
+/-- The charge that the piece `v` gets when it is moved past the piece `c`. -/
+private def moved (c v : ℤ × ℤ) : ℤ × ℤ :=
+  (v.1 + (c.1 * v.2 - c.2 * v.1) * c.1, v.2 + (c.1 * v.2 - c.2 * v.1) * c.2)
+
+/-- Two ways of two steps each from one direction to another pass a given direction equally often. Here `A`, `C` are the
+pairings of that direction with the start and with the end, and `B₁`, `B₂` those with the two places in between. -/
+private theorem passes_eq {A B₁ B₂ C d : ℝ} (h : A * C = B₁ * B₂ - d ^ 2)
+    (h0 : d = 0 → B₁ = A ∧ C = B₂ ∨ B₂ = A ∧ C = B₁) :
+    ((if 0 < A ∧ B₁ ≤ 0 then 1 else 0) + if 0 < B₁ ∧ C ≤ 0 then 1 else 0 : ℕ) =
+      (if 0 < A ∧ B₂ ≤ 0 then 1 else 0) + if 0 < B₂ ∧ C ≤ 0 then 1 else 0 := by
+  rcases lt_or_ge 0 A with hA | hA <;> rcases le_or_gt C 0 with hC | hC
+  · -- the direction is passed once, on either way
+    rcases le_or_gt B₁ 0 with h1 | h1 <;> rcases le_or_gt B₂ 0 with h2 | h2 <;>
+      simp [hA, hC, h1, h2, not_lt.2, not_le.2]
+  · have h3 : 0 < B₁ * B₂ := by nlinarith [mul_pos hA hC, sq_nonneg d]
+    have h4 : B₁ ≤ 0 ↔ B₂ ≤ 0 := by
+      constructor <;> intro h5 <;> by_contra! h6 <;> nlinarith
+    simp [hA, not_le.2 hC, h4]
+  · have h3 : 0 < B₁ ↔ 0 < B₂ := by
+      have h4 : 0 ≤ A * C := mul_nonneg_of_nonpos_of_nonpos hA hC
+      constructor <;> intro h5 <;> by_contra! h6
+      · have h7 : d = 0 := (pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by nlinarith) (sq_nonneg d))
+        rcases h0 h7 with ⟨h8, -⟩ | ⟨-, h8⟩ <;> linarith
+      · have h7 : d = 0 := (pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by nlinarith) (sq_nonneg d))
+        rcases h0 h7 with ⟨-, h8⟩ | ⟨h8, -⟩ <;> linarith
+    simp [not_lt.2 hA, h3]
+  · simp [not_lt.2 hA, not_le.2 hC]
+
+/-- One piece can be moved past another (a Hurwitz move). -/
+private theorem sameRound_swap (c v : ℤ × ℤ) (l : List (ℤ × ℤ)) : SameRound (c :: v :: l) (moved c v :: c :: l) := by
+  have h1 : planeShear 1 c.1 c.2 * planeShear 1 v.1 v.2 =
+      planeShear 1 (moved c v).1 (moved c v).2 * planeShear 1 c.1 c.2 := by
+    unfold planeShear moved
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+  have h2 : roundTrip Prod.fst Prod.snd (c :: v :: l) = roundTrip Prod.fst Prod.snd (moved c v :: c :: l) := by
+    change planeShear 1 c.1 c.2 * (planeShear 1 v.1 v.2 * roundTrip _ _ l) =
+      planeShear 1 (moved c v).1 (moved c v).2 * (planeShear 1 c.1 c.2 * roundTrip _ _ l)
+    rw [← Matrix.mul_assoc, h1, Matrix.mul_assoc]
+  refine ⟨h2, fun x y => ?_⟩
+  have h4 : imagePairing Prod.fst Prod.snd (moved c v :: c :: l) x y =
+      imagePairing Prod.fst Prod.snd (c :: v :: l) x y := by
+    unfold imagePairing
+    rw [← h2]
+  obtain ⟨ev1, ev2⟩ := image_cons Prod.fst Prod.snd v l x y
+  obtain ⟨ec1, ec2⟩ := image_cons Prod.fst Prod.snd c l x y
+  obtain ⟨eg1, eg2⟩ := image_cons Prod.fst Prod.snd c (v :: l) x y
+  rw [ev1, ev2] at eg1 eg2
+  change fullTurns _ _ x y l + _ + _ = fullTurns _ _ x y l + _ + _
+  rw [h4, add_assoc, add_assoc]
+  congr 1
+  refine passes_eq (d := (v.1 * (roundTrip Prod.fst Prod.snd l 1 0 * x + roundTrip Prod.fst Prod.snd l 1 1 * y) -
+    v.2 * (roundTrip Prod.fst Prod.snd l 0 0 * x + roundTrip Prod.fst Prod.snd l 0 1 * y)) *
+      (x * c.2 - y * c.1)) ?_ ?_
+  · unfold imagePairing
+    rw [ev1, ev2, ec1, ec2, eg1, eg2]
+    ring
+  · intro h
+    unfold imagePairing
+    rw [ev1, ev2, ec1, ec2, eg1, eg2]
+    rcases mul_eq_zero.1 h with h | h
+    · left
+      rw [h]
+      constructor <;> ring
+    · right
+      constructor
+      · linear_combination (c.1 * (roundTrip Prod.fst Prod.snd l 1 0 * x + roundTrip Prod.fst Prod.snd l 1 1 * y) -
+          c.2 * (roundTrip Prod.fst Prod.snd l 0 0 * x + roundTrip Prod.fst Prod.snd l 0 1 * y) : ℝ) * h
+      · linear_combination ((c.1 * (roundTrip Prod.fst Prod.snd l 1 0 * x + roundTrip Prod.fst Prod.snd l 1 1 * y) -
+          c.2 * (roundTrip Prod.fst Prod.snd l 0 0 * x + roundTrip Prod.fst Prod.snd l 0 1 * y)) +
+          (v.1 * (roundTrip Prod.fst Prod.snd l 1 0 * x + roundTrip Prod.fst Prod.snd l 1 1 * y) -
+          v.2 * (roundTrip Prod.fst Prod.snd l 0 0 * x + roundTrip Prod.fst Prod.snd l 0 1 * y)) *
+            (c.1 * v.2 - c.2 * v.1) : ℝ) * h
+
+/-- A whole list of pieces can be moved past the piece `c`. -/
+private theorem exists_moved (c : ℤ × ℤ) (l : List (ℤ × ℤ)) :
+    ∀ t : List (ℤ × ℤ), ∃ t' : List (ℤ × ℤ), SameRound (c :: (t ++ l)) (t' ++ c :: l)
+  | [] => ⟨[], rfl, fun _ _ => rfl⟩
+  | v :: t => by
+    obtain ⟨t', h⟩ := exists_moved c l t
+    exact ⟨moved c v :: t', (sameRound_swap c v (t ++ l)).trans (h.append [moved c v])⟩
+
+/-- Pieces with their charges can be read as a list of charges. -/
+private theorem as_charges {ι : Type*} (p q : ι → ℤ) (l : List ι) :
+    roundTrip p q l = roundTrip Prod.fst Prod.snd (l.map fun j => (p j, q j)) ∧ ∀ x y : ℝ,
+      fullTurns p q x y l = fullTurns Prod.fst Prod.snd x y (l.map fun j => (p j, q j)) := by
+  have h1 : ∀ l : List ι, roundTrip p q l = roundTrip Prod.fst Prod.snd (l.map fun j => (p j, q j)) := fun l => by
+    induction l with
+    | nil => rfl
+    | cons j l ih => exact congrArg (planeShear 1 (p j) (q j) * ·) ih
+  have h2 : ∀ (l : List ι) (x y : ℝ), imagePairing p q l x y =
+      imagePairing Prod.fst Prod.snd (l.map fun j => (p j, q j)) x y := fun l x y => by
+    unfold imagePairing
+    rw [h1]
+  refine ⟨h1 l, fun x y => ?_⟩
+  induction l with
+  | nil => rfl
+  | cons j l ih =>
+    have h3 : imagePairing p q (j :: l) x y =
+        imagePairing Prod.fst Prod.snd ((p j, q j) :: l.map fun j => (p j, q j)) x y := h2 (j :: l) x y
+    simp only [List.map_cons, fullTurns, ih, h2 l, h3]
+
+/-- **If pieces close up exactly and turn no direction more than once full circle, and `x`, `y` and `z` arrows run round
+three of them in the order in which these three are met, then `x y z ≤ x² + y² + z²`.** The arrows are counted by
+charges as in `fewest_pieces_close`. There may be any other pieces before, between and after the three, in the lists
+`l₀` to `l₃`. The proof moves these out of the way (Hurwitz moves); this changes their charges, but neither what is left
+at the end nor how often a direction is turned. The shears of the three have then together at most trace two, since a
+larger trace would need two full turns: one to stretch some direction and one to undo that. This is a law for the breaks
+of the smallest equation. If the strengths of all breaks of an equation add up to `12 n`, going once round them turns
+every direction `n` times full circle. That is known, because each shear of strength one along a coprime direction
+counts one and a full turn counts twelve (Auroux, arXiv 1311.0847, section 2.2); it is not formalised here. By
+`breaks_count` twelve is the least. A break of strength `m` stands for `m` pieces with the same coprime charge. -/
+theorem one_turn_triangle {ι : Type*} {p q : ι → ℤ} {i j k : ι} {l₀ l₁ l₂ l₃ : List ι} {x y z : ℤ}
+    (hx : p i * q j - q i * p j = x) (hy : p j * q k - q j * p k = y) (hz : p k * q i - q k * p i = z)
+    (hclose : roundTrip p q (l₀ ++ i :: (l₁ ++ j :: (l₂ ++ k :: l₃))) = 1)
+    (honce : ∀ a b : ℝ, fullTurns p q a b (l₀ ++ i :: (l₁ ++ j :: (l₂ ++ k :: l₃))) ≤ 1) :
+    x * y * z ≤ x ^ 2 + y ^ 2 + z ^ 2 := by
+  obtain ⟨e1, e2⟩ := as_charges p q (l₀ ++ i :: (l₁ ++ j :: (l₂ ++ k :: l₃)))
+  rw [e1] at hclose
+  simp only [e2] at honce
+  simp only [List.map_append, List.map_cons] at hclose honce
+  -- everything after the third piece is moved past it, then the same for the second and for the first
+  obtain ⟨t₃, h3⟩ := exists_moved (p k, q k) [] (l₃.map fun j => (p j, q j))
+  obtain ⟨t₂, h2⟩ := exists_moved (p j, q j) [(p k, q k)] ((l₂.map fun j => (p j, q j)) ++ t₃)
+  obtain ⟨t₁, h1⟩ := exists_moved (p i, q i) [(p j, q j), (p k, q k)] ((l₁.map fun j => (p j, q j)) ++ t₂)
+  rw [List.append_nil] at h3
+  rw [List.append_assoc] at h1 h2
+  have h4 := (h3.append ((p j, q j) :: l₂.map fun j => (p j, q j))).trans h2
+  have h5 := (h4.append ((p i, q i) :: l₁.map fun j => (p j, q j))).trans h1
+  have h6 := h5.append (l₀.map fun j => (p j, q j))
+  simp only [List.cons_append] at h6
+  rw [h6.1, ← List.append_assoc] at hclose
+  simp only [h6.2, ← List.append_assoc] at honce
+  have ht := one_turn_trace_le hclose honce
+  rw [trace_three, hx, hy, hz] at ht
+  linarith
+
+/-- **If pieces close up exactly and turn no direction more than once full circle, a triangle of arrows that is met in
+its own order has room for at most three alike copies of the up-type quarks, if each copy has one, two or three
+Higgs-like doublets of its own.** As in `up_quark_triangle`, let `u > 0` left-handed quark doublets run from the piece
+`i` to the piece `c`, `r u` Higgs-like doublets from `c` to `b`, with `r` one, two or three, and `u` right-handed
+up-type quarks from `b` back to `i`. The other pieces may be of any number and have any charges. So under these
+conditions the smallest equation, whose breaks have strengths that add up to twelve, has room for at most three copies,
+in however many places it breaks (see `one_turn_triangle` for what is known and not formalised in this). For branes at
+toric singular points an upper limit of three families, with one exception, is in print (Krippendorf, Dolan, Maharana
+and Quevedo, arXiv 1002.1790). What is put in: that all copies are alike (`shared_quarks_six_copies` shows what happens
+otherwise) and have one, two or three doublets each (`four_copies_other_doublets`), that the three pieces are met in the
+order of their arrows (`against_the_arrows_five_copies`), and that the pieces are breaks of the smallest equation
+(`two_turns_five_copies`). These are choices, made after the answer was known. If nothing but the three pieces breaks
+outside infinity, the limit needs fewer of them, see `triangle_fits_iff`. -/
+theorem one_turn_at_most_three {ι : Type*} {p q : ι → ℤ} {i c b : ι} {l₀ l₁ l₂ l₃ : List ι} {u r : ℤ} (hu : 0 < u)
+    (hr : 0 < r) (hr3 : r ≤ 3) (hQ : p i * q c - q i * p c = u) (hH : p c * q b - q c * p b = r * u)
+    (hU : p b * q i - q b * p i = u) (hclose : roundTrip p q (l₀ ++ i :: (l₁ ++ c :: (l₂ ++ b :: l₃))) = 1)
+    (honce : ∀ x y : ℝ, fullTurns p q x y (l₀ ++ i :: (l₁ ++ c :: (l₂ ++ b :: l₃))) ≤ 1) : u ≤ 3 := by
+  have h := one_turn_triangle hQ hH hU hclose honce
+  have h1 : u ^ 2 * (r * u) ≤ u ^ 2 * (2 + r ^ 2) := by linarith
+  have h2 : r * u ≤ 2 + r ^ 2 := le_of_mul_le_mul_left h1 (pow_pos hu 2)
+  interval_cases r <;> omega
+
+/-- **If pieces close up exactly, turn no direction more than once full circle and contain three neighbours whose three
+alike copies of the up-type quarks close up with at most one single shear left over, then no arrow runs between any two
+of the other pieces.** The three neighbours are those of `up_quark_triangle` with `u = 3`, met one right after the other
+in the order of their arrows, and `l` holds all the other pieces. Three copies need the whole turn: what is left of it
+is a shear along one direction, and all the other pieces have to lie along that direction. So a right-handed neutrino
+that is an arrow between two further pieces does not fit beside three such neighbours on the breaks of the smallest
+equation. Two copies of a family with a right-handed neutrino and one more break of strength four close up exactly, with
+strengths that add up to twelve, see `neutrino_family_closes_with_two`. -/
+theorem three_copies_fill_one_turn {ι : Type*} {p q : ι → ℤ} {i c b : ι} {l : List ι} {h : ℤ} (hh : h = 3 ∨ h = 6)
+    (hQ : p i * q c - q i * p c = 3) (hH : p c * q b - q c * p b = h) (hU : p b * q i - q b * p i = 3)
+    (hclose : roundTrip p q (l ++ [i, c, b]) = 1) (honce : ∀ x y : ℝ, fullTurns p q x y (l ++ [i, c, b]) ≤ 1) :
+    ∀ j ∈ l, ∀ k ∈ l, p j * q k - q j * p k = 0 := by
+  have htr := (up_quark_triangle hQ hH hU (by norm_num)).2 ⟨rfl, hh⟩
+  have hdet := det_roundTrip p q [i, c, b]
+  -- two pieces along one direction that is not zero have no arrow between them
+  have hpar : ∀ {x y : ℝ}, (x ≠ 0 ∨ y ≠ 0) → ∀ {j k : ι}, (p j : ℝ) * y - q j * x = 0 → (p k : ℝ) * y - q k * x = 0 →
+      p j * q k - q j * p k = 0 := fun hxy j k hj hk => by
+    have h0 : (p j : ℝ) * q k - q j * p k = 0 := by
+      rcases hxy with h | h
+      · refine mul_right_cancel₀ h ?_
+        linear_combination (p k : ℝ) * hj - (p j : ℝ) * hk
+      · refine mul_right_cancel₀ h ?_
+        linear_combination (q k : ℝ) * hj - (q j : ℝ) * hk
+    exact_mod_cast h0
+  rw [Matrix.trace_fin_two] at htr
+  rw [Matrix.det_fin_two] at hdet
+  -- a direction that the three pieces give back unchanged
+  obtain ⟨x, y, hxy, h2⟩ : ∃ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) ∧ OnRay p q x y [i, c, b] 1 := by
+    have htr' : (roundTrip p q [i, c, b] 0 0 : ℝ) + roundTrip p q [i, c, b] 1 1 = 2 := by exact_mod_cast htr
+    have hdet' : (roundTrip p q [i, c, b] 0 0 : ℝ) * roundTrip p q [i, c, b] 1 1 -
+        roundTrip p q [i, c, b] 0 1 * roundTrip p q [i, c, b] 1 0 = 1 := by exact_mod_cast hdet
+    by_cases h0 : (roundTrip p q [i, c, b] 0 1 : ℝ) = 0 ∧ 1 - (roundTrip p q [i, c, b] 0 0 : ℝ) = 0
+    · refine ⟨0, 1, Or.inr one_ne_zero, ?_, ?_⟩
+      · rw [h0.1]
+        ring
+      · linear_combination htr' + h0.2
+    · refine ⟨roundTrip p q [i, c, b] 0 1, 1 - roundTrip p q [i, c, b] 0 0, ?_, ?_, ?_⟩
+      · by_contra! h
+        exact h0 h
+      · ring
+      · linear_combination htr' - hdet'
+  have h1 : OnRay p q x y (l ++ [i, c, b]) 1 := by
+    constructor <;> rw [hclose] <;> simp
+  have hturn := honce x y
+  have hmono := fullTurns_le_append p q x y l [i, c, b]
+  rcases Nat.eq_zero_or_pos (fullTurns p q x y [i, c, b]) with h0 | h0
+  · have h3 := (parallel_of_no_turn (l₂ := []) [i, c, b] one_pos (by rwa [List.append_nil])
+      (by rw [List.append_nil, h0]; exact Nat.zero_le _)).2
+    exact absurd (hpar hxy (h3 i (by simp)) (h3 c (by simp))) (by rw [hQ]; norm_num)
+  · have h3 := (parallel_of_no_turn l one_pos h1 (by omega)).2
+    exact fun j hj k hk => hpar hxy (h3 j hj) (h3 k hk)
+
+/-- **Four pieces, or fewer, turn no direction more than once full circle.** A shear turns a direction by less than half
+a turn, so a full turn takes at least three of them, and a second one at least two more. So the pieces of
+`family_closes_with_three` meet all the demands of `one_turn_at_most_three`, and three copies are reached. -/
+theorem four_pieces_one_turn {ι : Type*} (p q : ι → ℤ) (x y : ℝ) {l : List ι} (hl : l.length ≤ 4) :
+    fullTurns p q x y l ≤ 1 := by
+  have h0 : imagePairing p q [] x y = 0 := by
+    simp [imagePairing, roundTrip]
+    ring
+  have h1 : ∀ j, imagePairing p q [j] x y ≤ 0 := fun j => by
+    have : imagePairing p q [j] x y = -((p j : ℝ) * y - q j * x) ^ 2 := by
+      simp [imagePairing, roundTrip, planeShear]
+      ring
+    rw [this]
+    exact neg_nonpos.2 (sq_nonneg _)
+  match l, hl with
+  | [], _ => exact Nat.zero_le _
+  | [a], _ => simp [fullTurns, h0]
+  | [a, b], _ => simp [fullTurns, h0, not_lt.2 (h1 b)]
+  | [a, b, c], _ =>
+    simp only [fullTurns, h0, not_lt.2 (h1 c), lt_irrefl, false_and, ite_false]
+    split_ifs <;> simp
+  | [a, b, c, d], _ =>
+    simp only [fullTurns, h0, not_lt.2 (h1 d), lt_irrefl, false_and, ite_false]
+    split_ifs with h2 h3
+    · exact absurd h3.1 (not_lt.2 h2.2)
+    · simp
+    · simp
+    · simp
+
+/-- **If the right-handed up-type quarks are shared between two different pieces, four pieces can close up exactly with
+six copies.** Six left-handed quark doublets run from the piece with the charge `(1, 0)` to the piece with the charge
+`(1, 6)`, and three right-handed up-type quarks run back to the first piece from each of the pieces with the charges
+`(-1, -3)` and `(-3, -3)`. The strengths are `1`, `1`, `1` and `9`, as for the equation in `family_from_equation_iff`,
+and by `four_pieces_one_turn` no direction is turned more than once full circle. So `triangle_and_one_more_shear` and
+`one_turn_at_most_three` need the demand that all copies are alike. -/
+theorem shared_quarks_six_copies {p q : Fin 4 → ℤ} (hp : p = ![1, 1, -1, -3]) (hq : q = ![0, 6, -3, -3]) :
+    p 0 * q 1 - q 0 * p 1 = 6 ∧ p 2 * q 0 - q 2 * p 0 = 3 ∧ p 3 * q 0 - q 3 * p 0 = 3 ∧
+      (fun j => Int.gcd (p j) (q j) ^ 2) = ![1, 1, 1, 9] ∧ roundTrip p q [0, 1, 2, 3] = 1 := by
+  subst hp hq
+  decide +kernel
+
+/-- **Pieces that close up exactly and have strengths that add up to twelve can carry four alike copies of the up-type
+quarks, met in the order of the arrows, if each copy has four Higgs-like doublets, and also if all copies together have
+two.** In the first list the three pieces have the charges `(1, 0)`, `(1, 4)` and `(-5, -4)`, with four, sixteen and
+four arrows, and nine more pieces close them up exactly: six with the charge `(4, 3)`, one with `(5, 4)` and two with
+`(1, 1)`. All these charges are coprime, so every piece counts one. In the second list the three have the charges
+`(2, 0)`, `(0, 2)` and `(-1, -2)`, with four, two and four arrows, and three more pieces close them up exactly. A charge
+that is `g` times a coprime one counts `g ^ 2`, so these six count `4 + 4 + 1 + 1 + 1 + 1`. Twelve stands for one full
+turn (see `one_turn_triangle`). So the one, two or three doublets in each copy are a demand of their own in
+`one_turn_at_most_three`. -/
+theorem four_copies_other_doublets {l l' : List (ℤ × ℤ)}
+    (hl : l = [(1, 0), (1, 4), (-5, -4)] ++ List.replicate 6 (4, 3) ++ [(5, 4)] ++ List.replicate 2 (1, 1))
+    (hl' : l' = [(2, 0), (0, 2), (-1, -2), (0, 1), (1, 0), (1, 1)]) :
+    ((1 * 4 - 0 * 1 = 4 ∧ 1 * (-4) - 4 * (-5) = 16 ∧ (-5) * 0 - (-4) * 1 = 4) ∧ l.length = 12 ∧
+        (∀ v ∈ l, Int.gcd v.1 v.2 = 1) ∧ roundTrip Prod.fst Prod.snd l = 1) ∧
+      (2 * 2 - 0 * 0 = 4 ∧ 0 * (-2) - 2 * (-1) = 2 ∧ (-1) * 0 - (-2) * 2 = 4) ∧
+        (l'.map fun v => Int.gcd v.1 v.2 ^ 2).sum = 12 ∧ roundTrip Prod.fst Prod.snd l' = 1 := by
+  subst hl hl'
+  decide +kernel
+
+/-- **Twelve pieces with coprime charges that close up exactly can carry five alike copies of the up-type quarks, if the
+three pieces of their triangle are met against the arrows.** Five arrows for each side of the triangle run from the
+piece with the charge `(1, -2)` to the one with `(1, 3)`, on to the one with `(-2, -1)` and back, but the three are met
+the other way round. Nine more pieces close them up exactly: four with the charge `(1, 2)`, one with `(0, 1)` and four
+with `(1, -1)`. All these charges are coprime, so every piece counts one, and twelve stands for one full turn (see
+`one_turn_triangle`). So the order of the arrows is a demand of its own in `one_turn_at_most_three`. -/
+theorem against_the_arrows_five_copies {l : List (ℤ × ℤ)}
+    (hl : l = [(1, -2), (-2, -1), (1, 3)] ++ List.replicate 4 (1, 2) ++ [(0, 1)] ++ List.replicate 4 (1, -1)) :
+    (1 * 3 - (-2) * 1 = 5 ∧ 1 * (-1) - 3 * (-2) = 5 ∧ (-2) * (-2) - (-1) * 1 = 5) ∧ l.length = 12 ∧
+      (∀ v ∈ l, Int.gcd v.1 v.2 = 1) ∧ roundTrip Prod.fst Prod.snd l = 1 := by
+  subst hl
+  decide +kernel
+
+/-- **Twenty-four pieces with coprime charges that close up exactly can carry five alike copies of the up-type quarks,
+also if the three pieces of their triangle are met in the order of the arrows.** Five arrows for each side of the
+triangle run between the pieces with the charges `(1, 1)`, `(-3, 2)` and `(2, -3)`, which are met in the order of these
+arrows. Twenty-one more pieces close them up exactly: two with the charge `(-1, 3)`, eight with `(0, 1)` and eleven with
+`(1, 4)`. All these charges are coprime, so every piece counts one, and twenty-four stands for two full turns (see
+`one_turn_triangle`). By a theorem of Moishezon and Livné (quoted by Auroux, arXiv 1311.0847, p. 1; not formalised) such
+a list belongs to an equation with twenty-four single breaks. So the limit of `one_turn_at_most_three` is one of the
+smallest equation, not of every equation. -/
+theorem two_turns_five_copies {l : List (ℤ × ℤ)}
+    (hl : l = List.replicate 2 (-1, 3) ++ List.replicate 8 (0, 1) ++ List.replicate 11 (1, 4) ++
+      [(1, 1), (-3, 2), (2, -3)]) :
+    (1 * 2 - 1 * (-3) = 5 ∧ (-3) * (-3) - 2 * 2 = 5 ∧ 2 * 1 - (-3) * 1 = 5) ∧ l.length = 24 ∧
+      (∀ v ∈ l, Int.gcd v.1 v.2 = 1) ∧ roundTrip Prod.fst Prod.snd l = 1 := by
+  subst hl
+  decide +kernel
+
+/-! ### Everything in alike copies: closing up comes by itself, and room for at most five -/
+
+/-- Let all numbers of arrows between some pieces be multiples of `N`, and let the numbers of arrows between them and
+the point `(x, y)` be multiples of `N` as well. Going round the pieces of a list then moves the point by a step whose
+numbers of arrows with all the pieces are multiples of `N ^ 2`. -/
+private theorem step_mod_square {ι : Type*} {p q : ι → ℤ} {N x y : ℤ} (h : ∀ j k, N ∣ p j * q k - q j * p k)
+    (hx : ∀ k, N ∣ p k * y - q k * x) (l : List ι) (k : ι) :
+    N ^ 2 ∣ p k * (((roundTrip p q l) 1 0 * x + (roundTrip p q l) 1 1 * y) - y) -
+      q k * (((roundTrip p q l) 0 0 * x + (roundTrip p q l) 0 1 * y) - x) := by
+  induction l generalizing k with
+  | nil => simp [roundTrip]
+  | cons j l ih =>
+    have e : roundTrip p q (j :: l) = planeShear 1 (p j) (q j) * roundTrip p q l := rfl
+    obtain ⟨a, ha⟩ := ih j
+    obtain ⟨b, hb⟩ := ih k
+    obtain ⟨c, hc⟩ := hx j
+    obtain ⟨d, hd⟩ := h k j
+    refine ⟨b + (N * a + c) * d, ?_⟩
+    rw [e]
+    unfold planeShear
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    generalize (roundTrip p q l) 0 0 = A at *
+    generalize (roundTrip p q l) 0 1 = B at *
+    generalize (roundTrip p q l) 1 0 = C at *
+    generalize (roundTrip p q l) 1 1 = D at *
+    have h1 : p j * (C * x + D * y) - q j * (A * x + B * y) = N * (N * a + c) := by linear_combination ha + hc
+    linear_combination hb + (p k * q j - q k * p j) * h1 + N * (N * a + c) * hd
+
+/-- The sum of the squares of the numbers `m j k` over all pairs of pieces in a list, every pair counted once. -/
+def pairSquares {ι : Type*} (m : ι → ι → ℤ) : List ι → ℤ
+  | [] => 0
+  | j :: l => (l.map fun k => m j k ^ 2).sum + pairSquares m l
+
+/-- The order of the list makes no difference if the squares are the same in both directions. -/
+private theorem pairSquares_perm {ι : Type*} {m : ι → ι → ℤ} (hm : ∀ j k, m j k ^ 2 = m k j ^ 2) {l l' : List ι}
+    (h : l.Perm l') : pairSquares m l = pairSquares m l' := by
+  induction h with
+  | nil => rfl
+  | cons j h ih => simp only [pairSquares, ih, (h.map _).sum_eq]
+  | swap j k l =>
+    simp only [pairSquares, List.map_cons, List.sum_cons, hm k j]
+    ring
+  | trans _ _ h1 h2 => exact h1.trans h2
+
+/-- **If all matter comes in `N` alike copies, going round any list of pieces leaves a symmetry of the plane whose trace
+is `2 - N ^ 2 * S` up to a multiple of `N ^ 3`, where `S` is the sum of the squares of the numbers of arrows in one
+copy.** Here `N * m j k` arrows run from the piece `j` to the piece `k`, so `m j k` in each copy, and `S` counts every
+pair of pieces in the list once. So `S` does not depend on the order in which the pieces are met. Which pieces there
+are, how many, and what matter they carry makes no difference. -/
+theorem alike_copies_trace {ι : Type*} {p q : ι → ℤ} {N : ℤ} {m : ι → ι → ℤ}
+    (h : ∀ j k, p j * q k - q j * p k = N * m j k) (l : List ι) :
+    N ^ 3 ∣ (roundTrip p q l).trace - 2 + N ^ 2 * pairSquares m l := by
+  have hd : ∀ j k, N ∣ p j * q k - q j * p k := fun j k => ⟨_, h j k⟩
+  -- one step: the arrows from a piece to its image
+  have h1 : ∀ (j : ι) (l : List ι), N ^ 3 ∣ p j * ((roundTrip p q l) 1 0 * p j + (roundTrip p q l) 1 1 * q j) -
+      q j * ((roundTrip p q l) 0 0 * p j + (roundTrip p q l) 0 1 * q j) +
+        N ^ 2 * (l.map fun k => m j k ^ 2).sum := fun j l => by
+    induction l with
+    | nil => simp [roundTrip, mul_comm]
+    | cons k l ih =>
+      obtain ⟨a, ha⟩ := ih
+      obtain ⟨b, hb⟩ := step_mod_square hd (x := p j) (y := q j) (fun k => hd k j) l k
+      have e : roundTrip p q (k :: l) = planeShear 1 (p k) (q k) * roundTrip p q l := rfl
+      refine ⟨a + m j k * b, ?_⟩
+      rw [e, List.map_cons, List.sum_cons]
+      unfold planeShear
+      simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      generalize (roundTrip p q l) 0 0 = A at *
+      generalize (roundTrip p q l) 0 1 = B at *
+      generalize (roundTrip p q l) 1 0 = C at *
+      generalize (roundTrip p q l) 1 1 = D at *
+      have h2 := h j k
+      have h3 : p k * (C * p j + D * q j) - q k * (A * p j + B * q j) = N ^ 2 * b - N * m j k := by
+        linear_combination hb - h2
+      linear_combination ha + (p j * q k - q j * p k) * h3 + (N ^ 2 * b - N * m j k) * h2
+  induction l with
+  | nil => simp [roundTrip, pairSquares]
+  | cons j l ih =>
+    have e : (roundTrip p q (j :: l)).trace - 2 + N ^ 2 * pairSquares m (j :: l) =
+        ((roundTrip p q l).trace - 2 + N ^ 2 * pairSquares m l) +
+          (p j * ((roundTrip p q l) 1 0 * p j + (roundTrip p q l) 1 1 * q j) -
+            q j * ((roundTrip p q l) 0 0 * p j + (roundTrip p q l) 0 1 * q j) +
+              N ^ 2 * (l.map fun k => m j k ^ 2).sum) := by
+      have e1 : roundTrip p q (j :: l) = planeShear 1 (p j) (q j) * roundTrip p q l := rfl
+      rw [e1, pairSquares]
+      unfold planeShear
+      simp only [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      ring
+    rw [e]
+    exact dvd_add ih (h1 j l)
+
+/-- **If all matter between some pieces comes in `N` alike copies and the pieces close up, with at most one single shear
+left over, `N` divides the sum of the squares of the numbers of arrows in one copy, in whatever order the pieces are
+met.** Here `N * m j k` arrows run from the piece `j` to the piece `k`, the sum counts every pair of pieces once, and
+trace two means that at most one single shear is left (`trace_two_iff_shear`). In one family without a right-handed
+neutrino one, one, two, one, one and one arrows run between the four pieces, so the sum is `1 + 1 + 4 + 1 + 1 + 1 = 9`,
+and the number of copies divides nine. With a right-handed neutrino the sum is eight. -/
+theorem copies_divide_squares {ι : Type*} {p q : ι → ℤ} {N : ℤ} {m : ι → ι → ℤ} (hN : N ≠ 0)
+    (h : ∀ j k, p j * q k - q j * p k = N * m j k) {l : List ι} (hl : (roundTrip p q l).trace = 2) :
+    N ∣ pairSquares m l := by
+  have h1 := alike_copies_trace h l
+  rw [hl, sub_self, zero_add, pow_succ] at h1
+  exact (mul_dvd_mul_iff_left (pow_ne_zero 2 hN)).1 h1
+
+/-- **If all numbers of arrows between some pieces are multiples of one number `N ≥ 3`, and going round the pieces
+stretches no direction by a fixed factor in every round, they close up, with at most one single shear left over.** The
+numbers are such multiples if all matter between the pieces comes in `N` alike copies. That no direction is stretched
+means that the trace lies between `-2` and `2`. Then the trace is two, and one single shear is left, or nothing. For the
+pieces that are all the breaks of an equation outside infinity, in the order in which a path round all of them meets
+them, the trace lies in this range (Kodaira's list; known, not formalised). So for them closing up is no further demand.
+With one or two alike copies other traces occur (`triangle_fits_iff`). -/
+theorem alike_copies_close {ι : Type*} {p q : ι → ℤ} {N : ℤ} (hN : 3 ≤ N)
+    (h : ∀ j k, N ∣ p j * q k - q j * p k) (l : List ι) :
+    |(roundTrip p q l).trace| ≤ 2 ↔ ∃ m r s : ℤ, roundTrip p q l = planeShear m r s := by
+  rw [← trace_two_iff_shear (det_roundTrip p q l)]
+  constructor
+  · intro h2
+    choose m hm using h
+    obtain ⟨k, hk⟩ := alike_copies_trace hm l
+    rw [abs_le] at h2
+    have h3 : 9 ≤ N ^ 2 := by nlinarith
+    have h5 : (roundTrip p q l).trace - 2 = N ^ 2 * (N * k - pairSquares m l) := by linear_combination hk
+    have h4 : N * k - pairSquares m l = 0 := by
+      by_contra h0
+      rcases lt_or_gt_of_ne h0 with h0 | h0
+      · nlinarith [h2.1]
+      · nlinarith [h2.2]
+    rw [h4, mul_zero] at h5
+    linarith
+  · intro h2
+    rw [h2]
+    norm_num
+
+/-- What `FitsInfinity` says about the two entries of the matrix beside the diagonal. -/
+private theorem fits_entries {M : Matrix (Fin 2) (Fin 2) ℤ} (h : FitsInfinity M) :
+    |M.trace| < 2 ∨ M.trace = 2 ∧ 0 ≤ M 1 0 ∧ M 0 1 ≤ 0 ∨ M.trace = -2 ∧ M 1 0 ≤ 0 ∧ 0 ≤ M 0 1 := by
+  rcases fits_sign h with h | ⟨h, h1⟩ | ⟨h, h1⟩
+  · exact Or.inl h
+  · have h2 := h1 1 0
+    have h3 := h1 0 1
+    exact Or.inr (Or.inl ⟨h, by linarith, by linarith⟩)
+  · have h2 := h1 1 0
+    have h3 := h1 0 1
+    exact Or.inr (Or.inr ⟨h, by linarith, by linarith⟩)
+
+/-- The numbers of arrows in one copy, for charges `(p j, u * y j)`. -/
+private theorem arrows_per_copy {ι : Type*} {p q y : ι → ℤ} {u : ℤ} (hq : ∀ j, q j = u * y j) (j k : ι) :
+    p j * q k - q j * p k = u * (p j * y k - y j * p k) := by
+  rw [hq, hq]
+  ring
+
+/-- If `u` alike copies close up in some order, `u` divides the sum of the squares taken in one order. -/
+private theorem copies_dvd_of_perm {ι : Type*} {p q y : ι → ℤ} {u : ℤ} (hu : 0 < u) (hq : ∀ j, q j = u * y j)
+    {l l' : List ι} (hl : l.Perm l') (h : (roundTrip p q l).trace = 2) :
+    u ∣ pairSquares (fun j k => p j * y k - y j * p k) l' := by
+  rw [← pairSquares_perm (fun j k => by ring) hl]
+  exact copies_divide_squares hu.ne' (arrows_per_copy hq) h
+
+/-- **The four pieces of a family without a right-handed neutrino can be put in an order in which they close up, with at
+most one single shear left over, exactly for three alike copies, the five pieces of a family with one exactly for two,
+and the pieces of a left-right symmetric family and of a family with leptons as a fourth colour for no number of
+copies.** The charges are taken in a grid in which the piece of rank three has the charge `(1, 0)` and the piece of the
+left-handed doublets the charge `(0, u)`, and `u > 0` is the number of copies. The first two families are those of
+`copies_from_closing`. In the left-right symmetric one the right-handed doublets have a piece of their own, `(-1, -u)`,
+and the leptons run from the left-handed piece to a fourth one, `(-1, 0)`, and from there to the right-handed one. In
+the last family the left-handed leptons start from a piece with the same charge as the piece of rank three, and the
+right-handed particles come from two pieces with the charge `(-2, -u)`. By `copies_divide_squares` the number of copies
+divides nine, eight, five and fourteen, and what is left is a check of all orders for a few numbers. So no order gives
+another number than `copies_from_closing`, and in some orders no number of copies closes up. The demand to close up is
+still a choice, made after the answer was known. -/
+theorem family_closes_in_any_order {u : ℤ} (hu : 0 < u) :
+    ((∃ l : List (Fin 4), l.Perm [0, 1, 2, 3] ∧ (roundTrip ![1, 0, -1, -2] ![0, u, -u, -u] l).trace = 2) ↔ u = 3) ∧
+      ((∃ l : List (Fin 5), l.Perm [0, 1, 2, 3, 4] ∧
+        (roundTrip ![1, 0, -1, -1, -1] ![0, u, -u, -u, 0] l).trace = 2) ↔ u = 2) ∧
+      (¬∃ l : List (Fin 4), l.Perm [0, 1, 2, 3] ∧ (roundTrip ![1, 0, -1, -1] ![0, u, -u, 0] l).trace = 2) ∧
+      ¬∃ l : List (Fin 5), l.Perm [0, 1, 2, 3, 4] ∧
+        (roundTrip ![1, 0, -2, -2, 1] ![0, u, -u, -u, 0] l).trace = 2 := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
+  · rintro ⟨l, hl, h⟩
+    have h1 := copies_dvd_of_perm (y := ![0, 1, -1, -1]) hu (fun j => by fin_cases j <;> simp) hl h
+    rw [show pairSquares (fun j k => (![1, 0, -1, -2] : Fin 4 → ℤ) j * (![0, 1, -1, -1] : Fin 4 → ℤ) k -
+      (![0, 1, -1, -1] : Fin 4 → ℤ) j * (![1, 0, -1, -2] : Fin 4 → ℤ) k) [0, 1, 2, 3] = 9 by decide] at h1
+    have h2 := Int.le_of_dvd (by norm_num) h1
+    have h3 : u = 1 ∨ u = 3 ∨ u = 9 := by
+      interval_cases u <;> omega
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        (roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 1, -1, -1] l).trace ≠ 2) l h4)
+    · rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        (roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 9, -9, -9] l).trace ≠ 2) l h4)
+  · rintro rfl
+    exact ⟨_, List.Perm.refl _, by decide +kernel⟩
+  · rintro ⟨l, hl, h⟩
+    have h1 := copies_dvd_of_perm (y := ![0, 1, -1, -1, 0]) hu (fun j => by fin_cases j <;> simp) hl h
+    rw [show pairSquares (fun j k => (![1, 0, -1, -1, -1] : Fin 5 → ℤ) j * (![0, 1, -1, -1, 0] : Fin 5 → ℤ) k -
+      (![0, 1, -1, -1, 0] : Fin 5 → ℤ) j * (![1, 0, -1, -1, -1] : Fin 5 → ℤ) k) [0, 1, 2, 3, 4] = 8 by decide] at h1
+    have h2 := Int.le_of_dvd (by norm_num) h1
+    have h3 : u = 1 ∨ u = 2 ∨ u = 4 ∨ u = 8 := by
+      interval_cases u <;> omega
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | rfl | rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -1, -1, -1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l).trace ≠ 2) l h4)
+    · rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -1, -1, -1] : Fin 5 → ℤ) ![0, 4, -4, -4, 0] l).trace ≠ 2) l h4)
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -1, -1, -1] : Fin 5 → ℤ) ![0, 8, -8, -8, 0] l).trace ≠ 2) l h4)
+  · rintro rfl
+    exact ⟨_, List.Perm.refl _, by decide +kernel⟩
+  · rintro ⟨l, hl, h⟩
+    have h1 := copies_dvd_of_perm (y := ![0, 1, -1, 0]) hu (fun j => by fin_cases j <;> simp) hl h
+    rw [show pairSquares (fun j k => (![1, 0, -1, -1] : Fin 4 → ℤ) j * (![0, 1, -1, 0] : Fin 4 → ℤ) k -
+      (![0, 1, -1, 0] : Fin 4 → ℤ) j * (![1, 0, -1, -1] : Fin 4 → ℤ) k) [0, 1, 2, 3] = 5 by decide] at h1
+    have h2 := Int.le_of_dvd (by norm_num) h1
+    have h3 : u = 1 ∨ u = 5 := by
+      interval_cases u <;> omega
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        (roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 1, -1, 0] l).trace ≠ 2) l h4)
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        (roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 5, -5, 0] l).trace ≠ 2) l h4)
+  · rintro ⟨l, hl, h⟩
+    have h1 := copies_dvd_of_perm (y := ![0, 1, -1, -1, 0]) hu (fun j => by fin_cases j <;> simp) hl h
+    rw [show pairSquares (fun j k => (![1, 0, -2, -2, 1] : Fin 5 → ℤ) j * (![0, 1, -1, -1, 0] : Fin 5 → ℤ) k -
+      (![0, 1, -1, -1, 0] : Fin 5 → ℤ) j * (![1, 0, -2, -2, 1] : Fin 5 → ℤ) k) [0, 1, 2, 3, 4] = 14 by decide] at h1
+    have h2 := Int.le_of_dvd (by norm_num) h1
+    have h3 : u = 1 ∨ u = 2 ∨ u = 7 ∨ u = 14 := by
+      interval_cases u <;> omega
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | rfl | rfl
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l).trace ≠ 2) l h4)
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l).trace ≠ 2) l h4)
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 7, -7, -7, 0] l).trace ≠ 2) l h4)
+    · exact absurd h ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 14, -14, -14, 0] l).trace ≠ 2) l h4)
+
+/-- For three or more alike copies, a round trip that fits infinity has trace two. -/
+private theorem trace_two_of_fits {ι : Type*} {p q y : ι → ℤ} {u : ℤ} (hu : 3 ≤ u) (hq : ∀ j, q j = u * y j)
+    {l : List ι} (h : FitsInfinity (roundTrip p q l)) : (roundTrip p q l).trace = 2 := by
+  refine (trace_two_iff_shear (det_roundTrip p q l)).2
+    ((alike_copies_close hu (fun j k => ⟨_, arrows_per_copy hq j k⟩) l).1 ?_)
+  rcases fits_entries h with h1 | ⟨h1, -⟩ | ⟨h1, -⟩
+  · exact h1.le
+  · rw [h1]
+    norm_num
+  · rw [h1]
+    norm_num
+
+/-- **If the pieces of one whole family, in `u` alike copies, are all the breaks that an equation has outside infinity,
+then, by Kodaira's list, `u` is one or three for the four pieces of a family without a right-handed neutrino, one or two
+for the five pieces of a family with one, and one for the four pieces of a left-right symmetric family, and for the five
+pieces of a family with leptons as a fourth colour no number is possible.** An equation is here an elliptic curve whose
+coefficients are polynomials in one variable, and `FitsInfinity` says what is known about going round all its breaks
+outside infinity (Kodaira's list; not formalised). The families and their charges are those of
+`family_closes_in_any_order`, and the pieces may be met in any order. From three copies on, pieces that pass this test
+close up by themselves (`alike_copies_close`), so that the demand to close up adds nothing here, and one and two copies
+are checked one by one. Two copies of the first and of the third family leave minus a shear of the wrong sign in some
+orders and stretch a direction in the others. All matter between the pieces comes in copies, the Higgs-like doublets
+included. That the pieces are the breaks of one equation, and that nothing else breaks outside infinity, is a choice,
+made after the answer was known. -/
+theorem family_fits_iff {u : ℤ} (hu : 0 < u) :
+    ((∃ l : List (Fin 4), l.Perm [0, 1, 2, 3] ∧ FitsInfinity (roundTrip ![1, 0, -1, -2] ![0, u, -u, -u] l)) ↔
+        u = 1 ∨ u = 3) ∧
+      ((∃ l : List (Fin 5), l.Perm [0, 1, 2, 3, 4] ∧
+        FitsInfinity (roundTrip ![1, 0, -1, -1, -1] ![0, u, -u, -u, 0] l)) ↔ u = 1 ∨ u = 2) ∧
+      ((∃ l : List (Fin 4), l.Perm [0, 1, 2, 3] ∧ FitsInfinity (roundTrip ![1, 0, -1, -1] ![0, u, -u, 0] l)) ↔
+        u = 1) ∧
+      ¬∃ l : List (Fin 5), l.Perm [0, 1, 2, 3, 4] ∧
+        FitsInfinity (roundTrip ![1, 0, -2, -2, 1] ![0, u, -u, -u, 0] l) := by
+  obtain ⟨c1, c2, c3, c4⟩ := family_closes_in_any_order hu
+  have h3 : u = 1 ∨ u = 2 ∨ 3 ≤ u := by omega
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
+  · rintro ⟨l, hl, h⟩
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | h3
+    · exact Or.inl rfl
+    · exact absurd (fits_entries h) ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        ¬(|(roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l).trace| < 2 ∨
+          (roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l).trace = 2 ∧
+            0 ≤ roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l 1 0 ∧
+            roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l 0 1 ≤ 0 ∨
+          (roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l).trace = -2 ∧
+            roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l 1 0 ≤ 0 ∧
+            0 ≤ roundTrip (![1, 0, -1, -2] : Fin 4 → ℤ) ![0, 2, -2, -2] l 0 1)) l h4)
+    · exact Or.inr (c1.1 ⟨l, hl, trace_two_of_fits (y := ![0, 1, -1, -1]) h3 (fun j => by fin_cases j <;> simp) h⟩)
+  · rintro (rfl | rfl)
+    · exact ⟨_, List.Perm.refl _, (fits_of_sign (det_roundTrip _ _ _)).2 (by decide +kernel) ⟨1, 1, by decide +kernel⟩⟩
+    · exact ⟨_, List.Perm.refl _, Or.inr ⟨0, 0, 0, le_rfl, Or.inl (by decide +kernel)⟩⟩
+  · rintro ⟨l, hl, h⟩
+    rcases h3 with rfl | rfl | h3
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · exact Or.inr (c2.1 ⟨l, hl, trace_two_of_fits (y := ![0, 1, -1, -1, 0]) h3
+        (fun j => by fin_cases j <;> simp) h⟩)
+  · rintro (rfl | rfl)
+    · exact ⟨_, List.Perm.refl _, (fits_of_sign (det_roundTrip _ _ _)).2 (by decide +kernel) ⟨1, 0, by decide +kernel⟩⟩
+    · exact ⟨_, List.Perm.refl _, (fits_of_sign (det_roundTrip _ _ _)).1 (by decide +kernel) ⟨1, 1, by decide +kernel⟩⟩
+  · rintro ⟨l, hl, h⟩
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | h3
+    · rfl
+    · exact absurd (fits_entries h) ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3],
+        ¬(|(roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l).trace| < 2 ∨
+          (roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l).trace = 2 ∧
+            0 ≤ roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l 1 0 ∧
+            roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l 0 1 ≤ 0 ∨
+          (roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l).trace = -2 ∧
+            roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l 1 0 ≤ 0 ∧
+            0 ≤ roundTrip (![1, 0, -1, -1] : Fin 4 → ℤ) ![0, 2, -2, 0] l 0 1)) l h4)
+    · exact absurd ⟨l, hl, trace_two_of_fits (y := ![0, 1, -1, 0]) h3 (fun j => by fin_cases j <;> simp) h⟩ c3
+  · rintro rfl
+    exact ⟨[1, 2, 3, 0], by decide, Or.inl (by decide +kernel)⟩
+  · rintro ⟨l, hl, h⟩
+    have h4 := List.mem_permutations'.2 hl
+    rcases h3 with rfl | rfl | h3
+    · exact absurd (fits_entries h) ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        ¬(|(roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l).trace| < 2 ∨
+          (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l).trace = 2 ∧
+            0 ≤ roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l 1 0 ∧
+            roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l 0 1 ≤ 0 ∨
+          (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l).trace = -2 ∧
+            roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l 1 0 ≤ 0 ∧
+            0 ≤ roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 1, -1, -1, 0] l 0 1)) l h4)
+    · exact absurd (fits_entries h) ((by decide +kernel : ∀ l ∈ List.permutations' [0, 1, 2, 3, 4],
+        ¬(|(roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l).trace| < 2 ∨
+          (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l).trace = 2 ∧
+            0 ≤ roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l 1 0 ∧
+            roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l 0 1 ≤ 0 ∨
+          (roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l).trace = -2 ∧
+            roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l 1 0 ≤ 0 ∧
+            0 ≤ roundTrip (![1, 0, -2, -2, 1] : Fin 5 → ℤ) ![0, 2, -2, -2, 0] l 0 1)) l h4)
+    · exact absurd ⟨l, hl, trace_two_of_fits (y := ![0, 1, -1, -1, 0]) h3 (fun j => by fin_cases j <;> simp) h⟩ c4
+
+/-- **If all numbers of arrows between some pieces are multiples of `N`, there are two charges, with a multiple of `N`
+arrows between them, that span the grid of all the charges, and in this grid the shear of every piece has a multiple of
+`N` as its strength.** The grid consists of the whole-number combinations of the charges, and `(a, b)` are the
+coordinates of the charge `a * (P, Q) + b * (P', Q')` in it. The table whose columns are the two charges turns
+coordinates into charges, and it turns the shear of strength `P * Q' - Q * P'` along `(a, b)` into the shear of the
+piece. If `(a, b)` is `g` times a pair of coprime numbers, the strength along that pair is `g ^ 2` times as large. So as
+soon as any arrows run between the pieces, every piece whose charge is not zero counts at least `N` in this grid. -/
+theorem alike_copies_own_grid {ι : Type*} {p q : ι → ℤ} {N : ℤ} (h : ∀ j k, N ∣ p j * q k - q j * p k) :
+    ∃ P Q P' Q' : ℤ,
+      AddSubgroup.closure (Set.range fun j => (p j, q j)) = AddSubgroup.closure {(P, Q), (P', Q')} ∧
+        N ∣ P * Q' - Q * P' ∧ ((∃ j k, p j * q k ≠ q j * p k) → N ≤ |P * Q' - Q * P'|) ∧
+          ∀ j, ∃ a b : ℤ, (p j, q j) = (a * P + b * P', a * Q + b * Q') ∧
+            !![P, P'; Q, Q'] * planeShear (P * Q' - Q * P') a b =
+              planeShear 1 (p j) (q j) * !![P, P'; Q, Q'] := by
+  obtain ⟨L, hL⟩ : ∃ L, L = AddSubgroup.closure (Set.range fun j => (p j, q j)) := ⟨_, rfl⟩
+  have hmem : ∀ j, (p j, q j) ∈ L := fun j => hL ▸ AddSubgroup.subset_closure ⟨j, rfl⟩
+  have hdvd : ∀ x ∈ L, ∀ y ∈ L, N ∣ x.1 * y.2 - x.2 * y.1 := by
+    intro x hx y hy
+    rw [hL] at hx hy
+    induction hx using AddSubgroup.closure_induction with
+    | mem x hx =>
+      obtain ⟨j, rfl⟩ := hx
+      induction hy using AddSubgroup.closure_induction with
+      | mem y hy =>
+        obtain ⟨k, rfl⟩ := hy
+        exact h j k
+      | zero => simp
+      | add y z _ _ h1 h2 =>
+        have e : (p j, q j).1 * (y + z).2 - (p j, q j).2 * (y + z).1 =
+            ((p j, q j).1 * y.2 - (p j, q j).2 * y.1) + ((p j, q j).1 * z.2 - (p j, q j).2 * z.1) := by
+          rw [Prod.fst_add, Prod.snd_add]
+          ring
+        rw [e]
+        exact dvd_add h1 h2
+      | neg y _ h1 =>
+        have e : (p j, q j).1 * (-y).2 - (p j, q j).2 * (-y).1 = -((p j, q j).1 * y.2 - (p j, q j).2 * y.1) := by
+          rw [Prod.fst_neg, Prod.snd_neg]
+          ring
+        rw [e]
+        exact h1.neg_right
+    | zero => simp
+    | add x z _ _ h1 h2 =>
+      have e : (x + z).1 * y.2 - (x + z).2 * y.1 = (x.1 * y.2 - x.2 * y.1) + (z.1 * y.2 - z.2 * y.1) := by
+        rw [Prod.fst_add, Prod.snd_add]
+        ring
+      rw [e]
+      exact dvd_add h1 h2
+    | neg x _ h1 =>
+      have e : (-x).1 * y.2 - (-x).2 * y.1 = -(x.1 * y.2 - x.2 * y.1) := by
+        rw [Prod.fst_neg, Prod.snd_neg]
+        ring
+      rw [e]
+      exact h1.neg_right
+  obtain ⟨P, hP⟩ := Int.subgroup_cyclic (L.map (AddMonoidHom.fst ℤ ℤ))
+  obtain ⟨Q', hQ'⟩ := Int.subgroup_cyclic (L.comap (AddMonoidHom.inr ℤ ℤ))
+  obtain ⟨⟨P0, Q⟩, h1, h2⟩ : P ∈ L.map (AddMonoidHom.fst ℤ ℤ) := hP ▸ AddSubgroup.subset_closure rfl
+  have h3 : ((0 : ℤ), Q') ∈ L := by
+    have h4 : Q' ∈ L.comap (AddMonoidHom.inr ℤ ℤ) := hQ' ▸ AddSubgroup.subset_closure rfl
+    exact h4
+  have h5 : P0 = P := h2
+  rw [h5] at h1
+  have hcomb : ∀ x ∈ L, ∃ a b : ℤ, x = (a * P + b * 0, a * Q + b * Q') := by
+    rintro ⟨x, y⟩ hx
+    have h6 : x ∈ L.map (AddMonoidHom.fst ℤ ℤ) := ⟨(x, y), hx, rfl⟩
+    rw [hP, AddSubgroup.mem_closure_singleton] at h6
+    obtain ⟨a, ha⟩ := h6
+    have h7 : (0, y - a * Q) ∈ L := by
+      have h8 := L.sub_mem hx (L.zsmul_mem h1 a)
+      have e : (x, y) - a • (P, Q) = (0, y - a * Q) := by
+        rw [← ha]
+        simp
+      rwa [e] at h8
+    have h9 : y - a * Q ∈ L.comap (AddMonoidHom.inr ℤ ℤ) := h7
+    rw [hQ', AddSubgroup.mem_closure_singleton] at h9
+    obtain ⟨b, hb⟩ := h9
+    refine ⟨a, b, ?_⟩
+    rw [smul_eq_mul] at ha hb
+    rw [← ha, hb, mul_zero, add_zero, add_sub_cancel]
+  refine ⟨P, Q, 0, Q', ?_, hdvd _ h1 _ h3, ?_, fun j => ?_⟩
+  · rw [← hL]
+    refine le_antisymm (fun x hx => ?_) ((AddSubgroup.closure_le L).2 ?_)
+    · obtain ⟨a, b, rfl⟩ := hcomb x hx
+      have e : (a * P + b * 0, a * Q + b * Q') = a • (P, Q) + b • ((0 : ℤ), Q') := by simp
+      rw [e]
+      have h6 : (P, Q) ∈ AddSubgroup.closure {(P, Q), ((0 : ℤ), Q')} := AddSubgroup.subset_closure (Or.inl rfl)
+      have h7 : ((0 : ℤ), Q') ∈ AddSubgroup.closure {(P, Q), ((0 : ℤ), Q')} := AddSubgroup.subset_closure (Or.inr rfl)
+      exact AddSubgroup.add_mem _ (AddSubgroup.zsmul_mem _ h6 a) (AddSubgroup.zsmul_mem _ h7 b)
+    · rintro x (rfl | rfl)
+      · exact h1
+      · exact h3
+  · rintro ⟨j, k, hjk⟩
+    obtain ⟨a, b, hab⟩ := hcomb _ (hmem j)
+    obtain ⟨c, d, hcd⟩ := hcomb _ (hmem k)
+    rw [Prod.mk.injEq] at hab hcd
+    have h6 : P * Q' - Q * 0 ≠ 0 := by
+      intro h0
+      apply hjk
+      rw [hab.1, hab.2, hcd.1, hcd.2]
+      linear_combination (a * d - b * c) * h0
+    exact Int.le_of_dvd (abs_pos.2 h6) ((dvd_abs _ _).2 (hdvd _ h1 _ h3))
+  · obtain ⟨a, b, hab⟩ := hcomb _ (hmem j)
+    refine ⟨a, b, hab, ?_⟩
+    rw [Prod.mk.injEq] at hab
+    rw [hab.1, hab.2]
+    unfold planeShear
+    rw [Matrix.mul_fin_two, Matrix.mul_fin_two]
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+
+/-- **If every piece shears the grid of the charges with a multiple of `N` as its strength, and going round a list of
+pieces leaves one single shear, its strength is a multiple of `N` as well.** In that grid the pieces shear with the
+strength `d` along their coordinates, and `N` divides `d` (`alike_copies_own_grid`). If going round a list of them
+leaves one shear along a pair of coprime numbers, `N` divides the strength of this shear too. For the pieces that are
+all the breaks of an equation outside infinity, it is the break at infinity that undoes the shear left over, so that
+break also counts at least `N`, or there is none. -/
+theorem alike_copies_left_over {ι : Type*} {a b : ι → ℤ} {N d m r s : ℤ} (hd : N ∣ d) (hrs : IsCoprime r s) {l : List ι}
+    (h : (l.map fun j => planeShear d (a j) (b j)).prod = planeShear m r s) : N ∣ m := by
+  have key : ∀ l : List ι, ∃ x y z w : ℤ, (l.map fun j => planeShear d (a j) (b j)).prod =
+      !![1 + N * x, N * y; N * z, 1 + N * w] := by
+    intro l
+    induction l with
+    | nil => exact ⟨0, 0, 0, 0, by simp [Matrix.one_fin_two]⟩
+    | cons j l ih =>
+      obtain ⟨e, he⟩ := hd
+      obtain ⟨x, y, z, w, hl⟩ := ih
+      refine ⟨x - e * a j * b j * (1 + N * x) + e * a j ^ 2 * (N * z),
+        y - e * a j * b j * (N * y) + e * a j ^ 2 * (1 + N * w),
+        z - e * b j ^ 2 * (1 + N * x) + e * a j * b j * (N * z),
+        w - e * b j ^ 2 * (N * y) + e * a j * b j * (1 + N * w), ?_⟩
+      rw [List.map_cons, List.prod_cons, hl, he]
+      unfold planeShear
+      rw [Matrix.mul_fin_two]
+      exact table_ext (by ring) (by ring) (by ring) (by ring)
+  obtain ⟨x, y, z, w, hl⟩ := key l
+  rw [hl] at h
+  have h1 := congrFun (congrFun h 0) 1
+  have h2 := congrFun (congrFun h 1) 0
+  simp only [planeShear, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_fin_one] at h1 h2
+  obtain ⟨u, v, huv⟩ : IsCoprime (r ^ 2) (s ^ 2) := hrs.pow
+  exact ⟨u * y - v * z, by linear_combination -m * huv + u * -h1 + v * h2⟩
+
+/-- **If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks, but only by pinching and
+never at infinity, and every break has strength `N` or more, then `N` is at most five, and at most three if the
+strengths add up to twelve.** The breaks are those of `BreaksOfEquation`; they are at least `2 n + 2`, and their
+strengths add up to `12 n` (`breaks_count`). Read for matter: let pieces sit on all the breaks of an equation, except
+perhaps on one at infinity, and let all matter between the pieces come in `N ≥ 3` alike copies. Then they close up with
+at most one shear left over (`alike_copies_close`), so every break is a pinch, the one at infinity included. Measured in
+the grid of the charges, every break counts at least `N` (`alike_copies_own_grid`, `alike_copies_left_over`), and the
+strengths still add up to the same multiple of twelve (known, not formalised). So no equation has room for more than
+five alike copies of everything, and the smallest kind has room for no more than three. This limit does not depend on
+which matter it is. In other words it is known: on the smallest kind of equation all points of order `N` can come back
+to themselves only for `N ≤ 3` (Hajouji and Oehlmann, arXiv 1910.04095, p. 12). -/
+theorem alike_breaks_at_most_five {ι : Type*} [Fintype ι] {z : ι → ℂ} {s : ι → ℕ} {N : ℕ} (h : BreaksOfEquation z s)
+    (hN : ∀ j, N ≤ s j) : N ≤ 5 ∧ (∑ j, s j = 12 → N ≤ 3) := by
+  obtain ⟨n, hn, hsum, hcard⟩ := breaks_count h
+  have h1 : Fintype.card ι * N ≤ ∑ j, s j := by
+    have h2 := Finset.card_nsmul_le_sum Finset.univ s N fun j _ => hN j
+    rwa [smul_eq_mul, Finset.card_univ] at h2
+  have h3 : (2 * n + 2) * N ≤ 12 * n := (Nat.mul_le_mul_right N hcard).trans (h1.trans hsum.le)
+  constructor
+  · by_contra! h6
+    have h7 := Nat.mul_le_mul_left (2 * n + 2) h6
+    omega
+  · intro h12
+    have h4 : n = 1 := by omega
+    subst h4
+    omega
+
+/-- **If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks only by pinching and
+never at infinity, and the strengths of its breaks add up to twelve and are all three or more, there are exactly four
+breaks, each of strength three.** Read for matter as in `alike_breaks_at_most_five`: on the smallest kind of equation,
+three or more alike copies of everything are exactly three, and there are exactly four breaks, each with one piece,
+except that one at infinity may be empty. -/
+theorem three_or_more_is_three {ι : Type*} [Fintype ι] {z : ι → ℂ} {s : ι → ℕ} (h : BreaksOfEquation z s)
+    (h12 : ∑ j, s j = 12) (h3 : ∀ j, 3 ≤ s j) : Fintype.card ι = 4 ∧ ∀ j, s j = 3 := by
+  obtain ⟨n, hn, hsum, hcard⟩ := breaks_count h
+  have h1 : Fintype.card ι * 3 ≤ ∑ j, s j := by
+    have h2 := Finset.card_nsmul_le_sum Finset.univ s 3 fun j _ => h3 j
+    rwa [smul_eq_mul, Finset.card_univ] at h2
+  have h4 : Fintype.card ι = 4 := by omega
+  refine ⟨h4, fun j => ?_⟩
+  have h5 : ∑ j, s j = ∑ _j : ι, 3 := by
+    rw [h12, Finset.sum_const, Finset.card_univ, h4, smul_eq_mul]
+  exact ((Finset.sum_eq_sum_iff_of_le fun i _ => h3 i).1 h5.symm j (Finset.mem_univ j)).symm
+
+section EqualBreaks
+
+open Polynomial
+
+/-- Two polynomials with complex coefficients and no common root are coprime. -/
+private theorem coprime_of_roots {A B : ℂ[X]} (h : ∀ w : ℂ, A.eval w = 0 → B.eval w ≠ 0) : IsCoprime A B := by
+  refine (Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ A B).2 fun w => ?_
+  rw [coe_aeval_eq_eval]
+  exact or_iff_not_imp_left.2 fun h1 => h w (not_not.1 h1)
+
+/-- If `A³ - B²` is a constant times `f ^ N`, and `f` has only single roots, the roots of `f` are breaks of one
+equation, all of strength `N`. -/
+private theorem breaks_of_identity {A B f : ℂ[X]} {n N : ℕ} {k : ℂ} (hn : 0 < n) (hAB : IsCoprime A B)
+    (hA : A.natDegree ≤ 4 * n) (hB : B.natDegree ≤ 6 * n) (hD : A ^ 3 - B ^ 2 = C k * f ^ N) (hk : k ≠ 0)
+    (hf : f.Separable) (hd : N * f.natDegree = 12 * n) :
+    ∃ z : Fin f.natDegree → ℂ, BreaksOfEquation z fun _ => N := by
+  classical
+  have hcard : f.roots.card = f.natDegree := splits_iff_card_roots.1 (IsAlgClosed.splits f)
+  have hnodup : f.roots.Nodup := nodup_roots hf
+  let e : Fin f.natDegree ≃ {x // x ∈ f.roots.toFinset} :=
+    (Finset.equivFinOfCardEq (by rw [Multiset.toFinset_card_of_nodup hnodup, hcard])).symm
+  refine ⟨fun j => (e j : ℂ), Subtype.val_injective.comp e.injective, A, B, n, k * f.leadingCoeff ^ N, hn, hAB, hA, hB,
+    ?_, ?_⟩
+  · rw [hD, natDegree_C_mul hk, natDegree_pow, hd]
+  · have h1 : ∏ j, (X - C (e j : ℂ)) = (f.roots.map fun a => X - C a).prod := by
+      rw [Equiv.prod_comp e fun a : {x // x ∈ f.roots.toFinset} => (X - C (a : ℂ)),
+        Finset.prod_coe_sort f.roots.toFinset fun a => (X - C a : ℂ[X])]
+      change (f.roots.toFinset.1.map _).prod = _
+      rw [Multiset.toFinset_val, hnodup.dedup]
+    rw [hD, Finset.prod_pow, h1, C_mul, C_pow, mul_assoc, ← mul_pow, C_leadingCoeff_mul_prod_multiset_X_sub_C hcard]
+
+/-- Twelve breaks of strength one. -/
+private theorem exists_twelve_plain : ∃ z : Fin 12 → ℂ, BreaksOfEquation z fun _ => 1 := by
+  have hd : (1 - X ^ 12 : ℂ[X]).natDegree = 12 := by compute_degree!
+  have h := breaks_of_identity (A := 1) (B := X ^ 6) (f := 1 - X ^ 12) (n := 1) (N := 1) (k := 1) one_pos
+    isCoprime_one_left (by simp) (by simp) (by rw [C_1]; ring) one_ne_zero ?_ (by rw [hd])
+  · rwa [hd] at h
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    simp only [derivative_sub, derivative_one, derivative_X_pow, eval_sub, eval_one, eval_pow, eval_X, eval_mul,
+      zero_sub, eval_neg, neg_eq_zero, eval_C] at h1 h2
+    have h3 : w = 0 := by
+      rcases mul_eq_zero.1 h2 with h2 | h2
+      · norm_num at h2
+      · exact (pow_eq_zero_iff (by norm_num)).1 h2
+    rw [h3] at h1
+    norm_num at h1
+
+/-- Six breaks of strength two. -/
+private theorem exists_six_double : ∃ z : Fin 6 → ℂ, BreaksOfEquation z fun _ => 2 := by
+  obtain ⟨a, ha⟩ : ∃ a : ℂ[X], a = X ^ 2 - 1 := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b : ℂ[X], b = 4 - X ^ 2 := ⟨_, rfl⟩
+  obtain ⟨f, hf⟩ : ∃ f : ℂ[X], f = (X ^ 2 - 1) * (4 - X ^ 2) * (2 * X ^ 2 - 5) := ⟨_, rfl⟩
+  have hd : f.natDegree = 6 := by
+    rw [hf]
+    compute_degree!
+  have hroot : ∀ w : ℂ, (w ^ 2 - 1) * (4 - w ^ 2) * (2 * w ^ 2 - 5) = 0 → w ^ 2 = 1 ∨ w ^ 2 = 4 ∨ w ^ 2 = 5 / 2 := by
+    intro w h3
+    rcases mul_eq_zero.1 h3 with h3 | h3
+    · rcases mul_eq_zero.1 h3 with h3 | h3
+      · exact Or.inl (by linear_combination h3)
+      · exact Or.inr (Or.inl (by linear_combination -h3))
+    · exact Or.inr (Or.inr (by linear_combination h3 / 2))
+  have h := breaks_of_identity (A := 4 * (a ^ 2 - a * b + b ^ 2)) (B := 4 * ((a + b) * (2 * a - b) * (a - 2 * b)))
+    (f := f) (n := 1) (N := 2) (k := 432) one_pos ?_ ?_ ?_ ?_ (by norm_num) ?_ (by rw [hd])
+  · rwa [hd] at h
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    simp only [ha, hb, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat] at h1 h2
+    have h4 : ((w ^ 2 - 1) * (4 - w ^ 2) * (2 * w ^ 2 - 5)) ^ 2 = 0 := by
+      linear_combination (4 * ((w ^ 2 - 1) ^ 2 - (w ^ 2 - 1) * (4 - w ^ 2) + (4 - w ^ 2) ^ 2)) ^ 2 / 432 * h1 -
+        4 * ((w ^ 2 - 1 + (4 - w ^ 2)) * (2 * (w ^ 2 - 1) - (4 - w ^ 2)) * (w ^ 2 - 1 - 2 * (4 - w ^ 2))) / 432 * h2
+    rcases hroot w ((pow_eq_zero_iff two_ne_zero).1 h4) with h3 | h3 | h3
+    all_goals rw [h3] at h1; norm_num at h1
+  · rw [ha, hb]
+    compute_degree!
+  · rw [ha, hb]
+    compute_degree!
+  · rw [ha, hb, hf, C_ofNat]
+    ring
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    rw [hf] at h1 h2
+    simp only [derivative_mul, derivative_sub, derivative_one, derivative_X_pow, derivative_ofNat, eval_mul, eval_add,
+      eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, eval_C, eval_zero] at h1 h2
+    rcases hroot w h1 with h3 | h3 | h3
+    all_goals
+      rw [h3] at h2
+      have h5 : w = 0 := by
+        norm_num at h2
+        exact h2
+      rw [h5] at h3
+      norm_num at h3
+
+/-- Six breaks of strength four, at the corners of an octahedron. -/
+private theorem exists_six_fourfold : ∃ z : Fin 6 → ℂ, BreaksOfEquation z fun _ => 4 := by
+  have key : ∀ {R : Type} [CommRing R] (x y : R), (x ^ 8 + 14 * x ^ 4 * y ^ 4 + y ^ 8) ^ 3 -
+      (x ^ 12 - 33 * x ^ 8 * y ^ 4 - 33 * x ^ 4 * y ^ 8 + y ^ 12) ^ 2 = 108 * (x * y * (x ^ 4 - y ^ 4)) ^ 4 := by
+    intro R _ x y
+    ring
+  obtain ⟨y, hy⟩ : ∃ y : ℂ[X], y = 2 * X + 1 := ⟨_, rfl⟩
+  obtain ⟨f, hf⟩ : ∃ f : ℂ[X], f = X * y * (X ^ 4 - y ^ 4) := ⟨_, rfl⟩
+  have hd : f.natDegree = 6 := by
+    rw [hf, hy]
+    compute_degree!
+  have hzero : ∀ {v w : ℂ}, v = 2 * w + 1 → w ^ 4 = 0 → v ^ 4 = 0 → False := by
+    intro v w h1 h2 h3
+    have h4 := (pow_eq_zero_iff (by norm_num : (4 : ℕ) ≠ 0)).1 h2
+    have h5 := (pow_eq_zero_iff (by norm_num : (4 : ℕ) ≠ 0)).1 h3
+    rw [h4, h5] at h1
+    norm_num at h1
+  have h := breaks_of_identity (A := X ^ 8 + 14 * X ^ 4 * y ^ 4 + y ^ 8)
+    (B := X ^ 12 - 33 * X ^ 8 * y ^ 4 - 33 * X ^ 4 * y ^ 8 + y ^ 12) (f := f) (n := 2) (N := 4) (k := 108) two_pos
+    ?_ ?_ ?_ ?_ (by norm_num) ?_ (by rw [hd])
+  · rwa [hd] at h
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    obtain ⟨v, hv⟩ : ∃ v, v = 2 * w + 1 := ⟨_, rfl⟩
+    simp only [hy, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, ← hv] at h1 h2
+    have h3 := key w v
+    rw [h1, h2] at h3
+    have h4 : w * v * (w ^ 4 - v ^ 4) = 0 := by
+      refine (pow_eq_zero_iff (by norm_num : (4 : ℕ) ≠ 0)).1 ?_
+      linear_combination -h3 / 108
+    rcases mul_eq_zero.1 h4 with h4 | h4
+    · rcases mul_eq_zero.1 h4 with h4 | h4
+      · rw [h4] at h1 hv
+        norm_num at hv
+        rw [hv] at h1
+        norm_num at h1
+      · have h5 : w ^ 8 = 0 := by linear_combination h1 - (14 * w ^ 4 * v ^ 3 + v ^ 7) * h4
+        rw [h4] at hv
+        rw [(pow_eq_zero_iff (by norm_num : (8 : ℕ) ≠ 0)).1 h5] at hv
+        norm_num at hv
+    · have h5 : (v ^ 4) ^ 2 = 0 := by linear_combination h1 / 16 - (w ^ 4 + 15 * v ^ 4) / 16 * h4
+      have h6 : v ^ 4 = 0 := (pow_eq_zero_iff two_ne_zero).1 h5
+      exact hzero hv (by linear_combination h4 + h6) h6
+  · rw [hy]
+    compute_degree!
+  · rw [hy]
+    compute_degree!
+  · rw [hf, C_ofNat]
+    exact key X y
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    obtain ⟨v, hv⟩ : ∃ v, v = 2 * w + 1 := ⟨_, rfl⟩
+    have h3 : v * (w ^ 4 - v ^ 4) + 2 * w * (w ^ 4 - v ^ 4) + w * v * (4 * w ^ 3 - 8 * v ^ 3) = 0 := by
+      rw [hf, hy] at h2
+      simp only [derivative_mul, derivative_add, derivative_sub, derivative_one, derivative_pow, derivative_ofNat,
+        derivative_X, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, eval_C, eval_zero,
+        ← hv] at h2
+      push_cast at h2
+      linear_combination h2
+    have h4 : w * v * (w ^ 4 - v ^ 4) = 0 := by
+      rw [hf, hy] at h1
+      simpa only [eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, ← hv] using h1
+    rcases mul_eq_zero.1 h4 with h4 | h4
+    · rcases mul_eq_zero.1 h4 with h4 | h4
+      · rw [h4] at h3 hv
+        norm_num at hv
+        rw [hv] at h3
+        norm_num at h3
+      · have h5 : w ^ 5 = 0 := by
+          rw [h4] at h3
+          linear_combination h3 / 2
+        rw [h4] at hv
+        rw [(pow_eq_zero_iff (by norm_num : (5 : ℕ) ≠ 0)).1 h5] at hv
+        norm_num at hv
+    · have h6 : v ^ 4 = 0 := by
+        linear_combination h3 / 4 - (v + 2 * w) / 4 * h4 - v * h4 - v ^ 4 * hv
+      exact hzero hv (by linear_combination h4 + h6) h6
+
+/-- Twelve breaks of strength five, at the corners of an icosahedron. -/
+private theorem exists_twelve_fivefold : ∃ z : Fin 12 → ℂ, BreaksOfEquation z fun _ => 5 := by
+  have key : ∀ {R : Type} [CommRing R] (a b : R),
+      (a ^ 4 - 228 * a ^ 3 * b + 494 * a ^ 2 * b ^ 2 + 228 * a * b ^ 3 + b ^ 4) ^ 3 -
+        (a ^ 6 + 522 * a ^ 5 * b - 10005 * a ^ 4 * b ^ 2 - 10005 * a ^ 2 * b ^ 4 - 522 * a * b ^ 5 + b ^ 6) ^ 2 =
+      -1728 * (a * b * (a ^ 2 + 11 * a * b - b ^ 2) ^ 5) := by
+    intro R _ a b
+    ring
+  obtain ⟨y, hy⟩ : ∃ y : ℂ[X], y = X + 1 := ⟨_, rfl⟩
+  obtain ⟨f, hf⟩ : ∃ f : ℂ[X], f = X * y * (X ^ 10 + 11 * X ^ 5 * y ^ 5 - y ^ 10) := ⟨_, rfl⟩
+  have hd : f.natDegree = 12 := by
+    rw [hf, hy]
+    compute_degree!
+  have hroot : ∀ {v w : ℂ}, v = w + 1 → w * v * (w ^ 10 + 11 * w ^ 5 * v ^ 5 - v ^ 10) = 0 →
+      (w = 0 ∧ v = 1) ∨ (w = -1 ∧ v = 0) ∨ (w ^ 10 + 11 * w ^ 5 * v ^ 5 - v ^ 10 = 0 ∧ v ≠ 0) := by
+    intro v w hv h
+    rcases mul_eq_zero.1 h with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · exact Or.inl ⟨h, by rw [hv, h, zero_add]⟩
+      · exact Or.inr (Or.inl ⟨by linear_combination h - hv, h⟩)
+    · refine Or.inr (Or.inr ⟨h, fun h0 => ?_⟩)
+      rw [h0] at h
+      have h1 : w = 0 := (pow_eq_zero_iff (by norm_num : (10 : ℕ) ≠ 0)).1 (by linear_combination h)
+      rw [h0, h1] at hv
+      norm_num at hv
+  have h := breaks_of_identity
+    (A := (X ^ 5) ^ 4 - 228 * (X ^ 5) ^ 3 * y ^ 5 + 494 * (X ^ 5) ^ 2 * (y ^ 5) ^ 2 + 228 * X ^ 5 * (y ^ 5) ^ 3 +
+      (y ^ 5) ^ 4)
+    (B := (X ^ 5) ^ 6 + 522 * (X ^ 5) ^ 5 * y ^ 5 - 10005 * (X ^ 5) ^ 4 * (y ^ 5) ^ 2 -
+      10005 * (X ^ 5) ^ 2 * (y ^ 5) ^ 4 - 522 * X ^ 5 * (y ^ 5) ^ 5 + (y ^ 5) ^ 6)
+    (f := f) (n := 5) (N := 5) (k := -1728) (by norm_num) ?_ ?_ ?_ ?_ (by norm_num) ?_ (by rw [hd])
+  · rwa [hd] at h
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    obtain ⟨v, hv⟩ : ∃ v, v = w + 1 := ⟨_, rfl⟩
+    simp only [hy, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, ← hv] at h1 h2
+    have h3 := key (w ^ 5) (v ^ 5)
+    rw [h1, h2] at h3
+    have h4 : w * v * (w ^ 10 + 11 * w ^ 5 * v ^ 5 - v ^ 10) = 0 := by
+      refine (pow_eq_zero_iff (by norm_num : (5 : ℕ) ≠ 0)).1 ?_
+      linear_combination h3 / 1728
+    rcases hroot hv h4 with ⟨h5, h6⟩ | ⟨h5, h6⟩ | ⟨h5, h6⟩
+    · rw [h5, h6] at h1
+      norm_num at h1
+    · rw [h5, h6] at h1
+      norm_num at h1
+    · have h7 : (v ^ 5) ^ 3 * (v ^ 5 - 11 * w ^ 5) = 0 := by
+        linear_combination h1 / 3125 - (w ^ 10 - 239 * w ^ 5 * v ^ 5 + 3124 * v ^ 10) / 3125 * h5
+      have h8 : v ^ 5 = 11 * w ^ 5 :=
+        sub_eq_zero.1 ((mul_eq_zero.1 h7).resolve_left (pow_ne_zero 3 (pow_ne_zero 5 h6)))
+      have h9 : (w ^ 5) ^ 2 = 0 := by linear_combination h5 + (v ^ 5) * h8
+      rw [(pow_eq_zero_iff two_ne_zero).1 h9, mul_zero] at h8
+      exact pow_ne_zero 5 h6 h8
+  · rw [hy]
+    compute_degree!
+  · rw [hy]
+    compute_degree!
+  · rw [key, hf, C_neg, C_ofNat]
+    ring
+  · refine coprime_of_roots fun w h1 h2 => ?_
+    obtain ⟨v, hv⟩ : ∃ v, v = w + 1 := ⟨_, rfl⟩
+    have h3 : (v + w) * (w ^ 10 + 11 * w ^ 5 * v ^ 5 - v ^ 10) +
+        w * v * (10 * w ^ 9 + 55 * w ^ 4 * v ^ 5 + 55 * w ^ 5 * v ^ 4 - 10 * v ^ 9) = 0 := by
+      rw [hf, hy] at h2
+      simp only [derivative_mul, derivative_add, derivative_sub, derivative_one, derivative_pow, derivative_ofNat,
+        derivative_X, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, eval_C, eval_zero,
+        ← hv] at h2
+      push_cast at h2
+      linear_combination h2
+    have h4 : w * v * (w ^ 10 + 11 * w ^ 5 * v ^ 5 - v ^ 10) = 0 := by
+      rw [hf, hy] at h1
+      simpa only [eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_ofNat, ← hv] using h1
+    rcases hroot hv h4 with ⟨h5, h6⟩ | ⟨h5, h6⟩ | ⟨h5, h6⟩
+    · rw [h5, h6] at h3
+      norm_num at h3
+    · rw [h5, h6] at h3
+      norm_num at h3
+    · have h7 : v ^ 5 * (2 * v ^ 5 - 11 * w ^ 5) = 0 := by
+        linear_combination h3 / 5 - (11 * v + w) / 5 * h5 - v ^ 5 * (2 * v ^ 5 - 11 * w ^ 5) * hv
+      have h8 : 2 * v ^ 5 = 11 * w ^ 5 := sub_eq_zero.1 ((mul_eq_zero.1 h7).resolve_left (pow_ne_zero 5 h6))
+      have h9 : (v ^ 5) ^ 2 = 0 := by
+        linear_combination (121 * h5 + (2 * v ^ 5 + 11 * w ^ 5 + 121 * v ^ 5) * h8) / 125
+      exact pow_ne_zero 5 h6 ((pow_eq_zero_iff two_ne_zero).1 h9)
+
+/-- **A curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, that breaks only by pinching, never
+at infinity and everywhere equally strongly exists for the strengths one to five and for no others, and with strengths
+that add up to twelve for one, two and three and for no others.** The breaks are those of `BreaksOfEquation`. Strength
+three is reached with four breaks (`four_equal_breaks_iff`), strength four here with six breaks, which add up to
+twenty-four, and strength five with twelve breaks, which add up to sixty. On the sphere of all values of the variable,
+in a suitable coordinate, these breaks are the corners of a tetrahedron, an octahedron and an icosahedron. Read for
+matter as in `alike_breaks_at_most_five`: the limits of five for every equation and of three for the smallest kind
+cannot be lowered by counting strengths. -/
+theorem equal_breaks_iff {N : ℕ} :
+    ((∃ (k : ℕ) (z : Fin k → ℂ), BreaksOfEquation z fun _ => N) ↔ 1 ≤ N ∧ N ≤ 5) ∧
+      ((∃ (k : ℕ) (z : Fin k → ℂ), k * N = 12 ∧ BreaksOfEquation z fun _ => N) ↔ 1 ≤ N ∧ N ≤ 3) := by
+  have hpos : ∀ {k : ℕ} {z : Fin k → ℂ}, BreaksOfEquation z (fun _ => N) → 1 ≤ N := by
+    intro k z h
+    obtain ⟨n, hn, hsum, -⟩ := breaks_count h
+    rw [Finset.sum_const, smul_eq_mul] at hsum
+    rcases Nat.eq_zero_or_pos N with h0 | h0
+    · rw [h0, mul_zero] at hsum
+      omega
+    · exact h0
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · rintro ⟨k, z, h⟩
+    exact ⟨hpos h, (alike_breaks_at_most_five h fun _ => le_rfl).1⟩
+  · rintro ⟨h1, h5⟩
+    interval_cases N
+    · exact ⟨12, exists_twelve_plain⟩
+    · exact ⟨6, exists_six_double⟩
+    · exact ⟨4, exists_four_equal_breaks⟩
+    · exact ⟨6, exists_six_fourfold⟩
+    · exact ⟨12, exists_twelve_fivefold⟩
+  · rintro ⟨k, z, hk, h⟩
+    refine ⟨hpos h, (alike_breaks_at_most_five h fun _ => le_rfl).2 ?_⟩
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, hk]
+  · rintro ⟨h1, h3⟩
+    interval_cases N
+    · obtain ⟨z, h⟩ := exists_twelve_plain
+      exact ⟨12, z, rfl, h⟩
+    · obtain ⟨z, h⟩ := exists_six_double
+      exact ⟨6, z, rfl, h⟩
+    · obtain ⟨z, h⟩ := exists_four_equal_breaks
+      exact ⟨4, z, rfl, h⟩
+
+end EqualBreaks
 
 /-! ### A published upper limit on the number of families, from geometry -/
 
