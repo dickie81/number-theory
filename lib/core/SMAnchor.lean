@@ -384,6 +384,18 @@ singles the group out, and the facts that limit the answer.
   as one, five branes are enough for light beside a strong force, and with empty pieces also for two or three families
   and no other matter. So the seven branes of `fewest_branes_with_light_and_force` are the fewest only if images are
   left out, or if each image counts as a brane of its own.
+* **Any number of families on more than four pieces** (`balance_and_light_give_families`, `net_families_leave_light`,
+  `closed_sets_twist`, `further_pieces_close_any_set`, `any_number_of_families_on_eight_pieces`, `seven_branes_or_nine`,
+  `other_numbers_need_nine_branes`, `seven_branes_with_empty_pieces`, `nine_branes_are_enough`): closing up exactly
+  fixes the number of families only together with a demand for few pieces, or for few branes and no empty piece. Two
+  sets that each close up exactly can be put together and twisted against each other. So eight pieces, without any
+  images, can carry any number of families of the Standard Model, besides fields in pairs of opposite charge or without
+  charge, and six pieces can carry any number from one to seven. If further pieces may be empty, any set whatever can be
+  closed up exactly by adding some, so seven branes are then enough for any number of families. If no piece is empty and
+  the pieces balance, then with both a strong and a weak force there are seven branes or at least nine, and seven carry
+  three families, if light is left and all matter of the strong force can be heavy. So three is then the cheapest number
+  of families by branes. By matter fields one family is cheaper, and if every family is to have a right-handed neutrino,
+  all numbers from one to seven take nine branes. Nothing says that nature asks for few branes.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -7087,7 +7099,7 @@ theorem copies_from_closing (u : ℤ) :
 one family with the arrows of a single copy, and two more of slope zero with opposite charges, whose own arrows come in
 mirror pairs. Every piece balances in number and in slope, one arrow runs from the piece of rank three to the piece of
 rank two, and going once round all six leaves nothing. So "as few pieces as possible" cannot be left out of the demand
-that gives three. -/
+that gives three. With eight pieces any number of families is possible (`any_number_of_families_on_eight_pieces`). -/
 theorem six_pieces_one_copy {n d p q : Fin 6 → ℤ} (hn : n = ![1, 1, 1, 1, 2, 3]) (hd : d = ![0, 0, 1, 0, 1, 1])
     (hp : p = ![-2, 2, -1, -2, 0, 1]) (hq : q = ![-1, 0, -1, 0, 1, 0]) :
     (∀ k, ∑ j, (p k * q j - q k * p j) * n j = 0) ∧ (∀ k, ∑ j, (p k * q j - q k * p j) * d j = 0) ∧
@@ -19314,6 +19326,589 @@ theorem mirrored_four_places :
   refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩ <;> decide +kernel
 
 end MirrorImages
+
+/-! ### Any number of families on more than four pieces -/
+
+section ManyPieces
+
+/-- The pieces carry `u` families of the Standard Model, if fields in pairs of opposite charge and fields without charge
+are left aside. The piece `a` holds three branes, `b` two and every other piece one. The first line also gives the
+hypercharge `l` of the pieces, in sixths: `-1` on `a`, `0` on `b` and `3` or `-3` on the others. An arrow from `i` to
+`j` has the hypercharge `l j - l i`. The second line says that the hypercharge has no anomaly. The others count quark
+doublets, up antiquarks, down antiquarks, lepton doublets and positrons, each time the arrows that bring such a field
+less those that bring its partner of opposite charge. If `u` is below zero, the families have the opposite hand. This is
+`CarriesFamilies` without a fixed number of single branes, and with Higgs-like doublets counted among the pairs. -/
+def CarriesFamiliesNet {ι : Type*} [Fintype ι] (u : ℤ) (p q : ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (a b : ι) : Prop :=
+  (n a = 3 ∧ n b = 2 ∧ l a = -1 ∧ l b = 0 ∧ ∀ j, j = a ∨ j = b ∨ n j = 1 ∧ (l j = 3 ∨ l j = -3)) ∧
+    (∑ j, n j * l j * p j = 0 ∧ ∑ j, n j * l j * q j = 0) ∧
+    p a * q b - q a * p b = u ∧
+    ∑ j with l j = 3, (p j * q a - q j * p a) = u ∧
+    ∑ j with l j = -3, (p j * q a - q j * p a) = u ∧
+    ∑ j with l j = -3, (p b * q j - q b * p j) + ∑ j with l j = 3, (p j * q b - q j * p b) = u ∧
+    ∑ i with l i = -3, ∑ j with l j = 3, (p i * q j - q i * p j) = u
+
+/-- A sum over all branes, sorted into the stack of three, the stack of two and the two kinds of single branes. -/
+private theorem sum_over_branes {ι : Type*} [Fintype ι] {n : ι → ℕ} {l : ι → ℤ} {a b : ι}
+    (h : n a = 3 ∧ n b = 2 ∧ l a = -1 ∧ l b = 0 ∧ ∀ j, j = a ∨ j = b ∨ n j = 1 ∧ (l j = 3 ∨ l j = -3)) (f g : ι → ℤ)
+    (hfg : ∀ j, g j = n j * f j) :
+    ∑ j, g j = 3 * f a + 2 * f b + (∑ j with l j = 3, f j + ∑ j with l j = -3, f j) := by
+  classical
+  obtain ⟨ha, hb, la, lb, hj⟩ := h
+  have hab : a ≠ b := fun h0 => by
+    rw [h0, lb] at la
+    omega
+  have h1 : ∀ j, g j = (if j = a then 3 * f a else 0) + (if j = b then 2 * f b else 0) +
+      ((if l j = 3 then f j else 0) + if l j = -3 then f j else 0) := fun j => by
+    rw [hfg]
+    rcases hj j with rfl | rfl | ⟨h2, h3⟩
+    · simp [ha, la, hab]
+    · simp [hb, lb, hab.symm]
+    · have h4 : j ≠ a := fun h0 => by
+        rw [h0, ha] at h2
+        omega
+      have h5 : j ≠ b := fun h0 => by
+        rw [h0, hb] at h2
+        omega
+      rcases h3 with h3 | h3 <;> simp [h2, h3, h4, h5]
+  rw [Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_ite_eq', Finset.sum_ite_eq', Finset.sum_filter, Finset.sum_filter]
+  simp
+
+/-- The balance and a hypercharge without anomaly fix the total charge of the single branes of either kind. -/
+private theorem single_branes_balance {ι : Type*} [Fintype ι] {n : ι → ℕ} {l : ι → ℤ} {a b : ι}
+    (h : n a = 3 ∧ n b = 2 ∧ l a = -1 ∧ l b = 0 ∧ ∀ j, j = a ∨ j = b ∨ n j = 1 ∧ (l j = 3 ∨ l j = -3)) {f : ι → ℤ}
+    (h1 : ∑ j, (n j : ℤ) * f j = 0) (h2 : ∑ j, n j * l j * f j = 0) :
+    ∑ j with l j = 3, f j = -f a - f b ∧ ∑ j with l j = -3, f j = -2 * f a - f b := by
+  have h3 : ∑ j with l j = 3, l j * f j = 3 * ∑ j with l j = 3, f j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j hj => by rw [(Finset.mem_filter.1 hj).2]
+  have h4 : ∑ j with l j = -3, l j * f j = -3 * ∑ j with l j = -3, f j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j hj => by rw [(Finset.mem_filter.1 hj).2]
+  rw [sum_over_branes h f _ fun j => rfl] at h1
+  rw [sum_over_branes h (fun j => l j * f j) _ fun j => by ring, h3, h4, h.2.2.1, h.2.2.2.1] at h2
+  constructor <;> linarith
+
+/-- **However many single branes there are beside a stack of three and a stack of two, the balance and a hypercharge
+without anomaly leave whole families of the Standard Model, as many as there are arrows from the stack of three to the
+stack of two.** Fields in pairs of opposite charge and fields without charge are left aside, and the hypercharge of a
+single brane is one half or minus one half (`CarriesFamiliesNet`). The two conditions fix the sums of the charges of the
+single branes of either kind, and with them the net numbers of all five kinds of field. The closing is not used, and the
+number of families stays open. That the anomalies ask for complete families is well known (`sm_complete_families`). -/
+theorem balance_and_light_give_families {ι : Type*} [Fintype ι] {p q : ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι}
+    (h : n a = 3 ∧ n b = 2 ∧ l a = -1 ∧ l b = 0 ∧ ∀ j, j = a ∨ j = b ∨ n j = 1 ∧ (l j = 3 ∨ l j = -3))
+    (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0) (hP' : ∑ j, n j * l j * p j = 0)
+    (hQ' : ∑ j, n j * l j * q j = 0) : CarriesFamiliesNet (p a * q b - q a * p b) p q n l a b := by
+  obtain ⟨c1, d1⟩ := single_branes_balance h hP hP'
+  obtain ⟨c2, d2⟩ := single_branes_balance h hQ hQ'
+  have left : ∀ (s : Finset ι) (x y : ℤ), ∑ j ∈ s, (p j * y - q j * x) = (∑ j ∈ s, p j) * y - (∑ j ∈ s, q j) * x :=
+    fun s x y => by rw [Finset.sum_sub_distrib, Finset.sum_mul, Finset.sum_mul]
+  have right : ∀ (s : Finset ι) (x y : ℤ), ∑ j ∈ s, (x * q j - y * p j) = x * ∑ j ∈ s, q j - y * ∑ j ∈ s, p j :=
+    fun s x y => by rw [Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
+  refine ⟨h, ⟨hP', hQ'⟩, rfl, ?_, ?_, ?_, ?_⟩
+  · rw [left, c1, c2]
+    ring
+  · rw [left, d1, d2]
+    ring
+  · rw [right, left, c1, c2, d1, d2]
+    ring
+  · rw [Finset.sum_congr rfl fun i _ => right _ (p i) (q i), c1, c2, left, d1, d2]
+    ring
+
+/-- **A stack of three, a stack of two and any number of single branes that balance and carry families of the Standard
+Model can leave light beside a strong force of three colours whose matter can be heavy.** Let there be `u ≠ 0` families
+in the sense of `CarriesFamiliesNet`. One brane of the stack of two binds with all single branes of hypercharge one
+half, and the other one with all those of hypercharge minus one half. Then as many arrows run from the stack of three to
+every stack as back. So the two facts about our world that `smallest_with_light_and_force` asks for hold for every
+number of families, as in `families_leave_light`, and they do not tell the sets below from the four pieces that carry
+three. The closing is not used. -/
+theorem net_families_leave_light {ι : Type*} [Fintype ι] {u : ℤ} {p q : ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι}
+    (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0) (h : CarriesFamiliesNet u p q n l a b)
+    (hu : u ≠ 0) : ∃ B : Binding n, B.KeepsTogether ∧ B.LeavesForce 3 p q ∧ ∃ e, B.IsLight p q e := by
+  classical
+  obtain ⟨hr, ⟨hP', hQ'⟩, -, hca, -⟩ := h
+  obtain ⟨c, hc, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hca.trans_ne hu)
+  have lc := (Finset.mem_filter.1 hc).2
+  obtain ⟨cp, dp⟩ := single_branes_balance hr hP hP'
+  obtain ⟨cq, dq⟩ := single_branes_balance hr hQ hQ'
+  obtain ⟨na, nb, la, lb, hj⟩ := hr
+  have hab : a ≠ b := fun h0 => by
+    rw [h0, lb] at la
+    omega
+  have hcb : c ≠ b := fun h0 => by
+    rw [h0, lb] at lc
+    omega
+  have bound : ∀ (e : ℤ) (f : ι → ℤ), e ≠ 0 →
+      ∑ j, ((if j = b ∨ l j = e then 1 else 0 : ℕ) : ℤ) * f j = f b + ∑ j with l j = e, f j := fun e f he => by
+    have h1 : ∀ j, ((if j = b ∨ l j = e then 1 else 0 : ℕ) : ℤ) * f j =
+        (if j = b then f b else 0) + if l j = e then f j else 0 := fun j => by
+      by_cases h2 : j = b
+      · subst h2
+        simp [lb, he.symm]
+      · simp [h2]
+    rw [Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_filter]
+    simp
+  let B : Binding n :=
+    { r := 3
+      m := ![3, 1, 1]
+      x := ![Pi.single a 1, fun j => if j = b ∨ l j = 3 then 1 else 0, fun j => if j = b ∨ l j = -3 then 1 else 0]
+      occupied := fun i => by
+        fin_cases i
+        · exact ⟨by decide, fun h0 => by simpa using congrFun h0 a⟩
+        · exact ⟨by decide, fun h0 => by simpa using congrFun h0 b⟩
+        · exact ⟨by decide, fun h0 => by simpa using congrFun h0 b⟩
+      total := fun j => by
+        rw [Fin.sum_univ_three]
+        rcases hj j with rfl | rfl | ⟨h1, h2⟩
+        · simp [na, la, hab]
+        · simp [nb, lb, hab.symm]
+        · have h3 : j ≠ a := fun h0 => by
+            rw [h0, na] at h1
+            omega
+          have h4 : j ≠ b := fun h0 => by
+            rw [h0, nb] at h1
+            omega
+          rcases h2 with h2 | h2 <;> simp [h1, h2, h3, h4] }
+  have w0 : ∀ f : ι → ℤ, B.charge f 0 = f a := fun f => by
+    change ∑ j, ((Pi.single a 1 : ι → ℕ) j : ℤ) * f j = f a
+    rw [Finset.sum_eq_single a (fun j _ h1 => by simp [h1]) fun h1 => absurd (Finset.mem_univ a) h1]
+    simp
+  have w1 : ∀ f : ι → ℤ, B.charge f 1 = f b + ∑ j with l j = 3, f j := fun f => bound 3 f (by decide)
+  have w2 : ∀ f : ι → ℤ, B.charge f 2 = f b + ∑ j with l j = -3, f j := fun f => bound (-3) f (by decide)
+  refine ⟨B, fun i i' _ h1 => ?_, ⟨(0 : Fin 3), le_refl 3, fun i => ?_⟩, ![0, 2, -1], ?_, ?_, (0 : Fin 3), (1 : Fin 3),
+    by decide⟩
+  · have hca' : c ≠ a := fun h0 => by
+      rw [h0, la] at lc
+      omega
+    have xa : ∀ i : Fin 3, B.x i a = (![1, 0, 0] : Fin 3 → ℕ) i := fun i => by
+      fin_cases i <;> simp [B, hab, la]
+    have xc : ∀ i : Fin 3, B.x i c = (![0, 1, 0] : Fin 3 → ℕ) i := fun i => by
+      fin_cases i <;> simp [B, hcb, hca', lc]
+    have ha := congrFun h1 a
+    have hc' := congrFun h1 c
+    rw [xa, xa] at ha
+    rw [xc, xc] at hc'
+    exact (by decide : ∀ i i' : Fin 3, (![1, 0, 0] : Fin 3 → ℕ) i' = (![1, 0, 0] : Fin 3 → ℕ) i →
+      (![0, 1, 0] : Fin 3 → ℕ) i' = (![0, 1, 0] : Fin 3 → ℕ) i → i' = i) i i' ha hc'
+  · fin_cases i
+    · change B.charge p 0 * B.charge q 0 - B.charge q 0 * B.charge p 0 = 0
+      ring
+    · change B.charge p 0 * B.charge q 1 - B.charge q 0 * B.charge p 1 = 0
+      rw [w0, w0, w1, w1, cp, cq]
+      ring
+    · change B.charge p 0 * B.charge q 2 - B.charge q 0 * B.charge p 2 = 0
+      rw [w0, w0, w2, w2, dp, dq]
+      ring
+  · change ∑ i : Fin 3, (![0, 2, -1] : Fin 3 → ℤ) i * ((![3, 1, 1] : Fin 3 → ℕ) i : ℤ) * B.charge p i = 0
+    rw [Fin.sum_univ_three, w1, w2, cp, dp]
+    simp
+  · change ∑ i : Fin 3, (![0, 2, -1] : Fin 3 → ℤ) i * ((![3, 1, 1] : Fin 3 → ℕ) i : ℤ) * B.charge q i = 0
+    rw [Fin.sum_univ_three, w1, w2, cq, dq]
+    simp
+
+/-- **Two sets of pieces that each close up exactly can be put together and twisted against each other, and the whole
+still closes up exactly.** All pieces of the second set are sheared along the direction `(x, y)`, and `c` says how far.
+The strength of a piece, the square of the greatest common divisor of its two numbers, and the arrows within each set
+stay the same. The number of arrows from a piece of the first set to one of the second changes by `c` times the product
+of the numbers of arrows from the two pieces to `(x, y)`. So with two such sets the closing puts no limit on the number
+of arrows between them. The two sets need not close up each: it is enough that each of them turns every charge into its
+opposite, `-1`. The reason is that `1` and `-1` look the same through every shear. For families of curves this is a
+twisted fibre sum (R. İ. Baykur and N. Hamada, arXiv 2010.11916, p. 28), and `mirrored_sets_twist` is the same idea for
+pieces and their images. -/
+theorem closed_sets_twist {ι κ : Type*} {p q : ι → ℤ} {r s r' s' : κ → ℤ} {l : List ι} {l' : List κ}
+    (h : roundTrip p q l * roundTrip r s l' = 1) (h' : roundTrip r s l' = 1 ∨ roundTrip r s l' = -1) (x y c : ℤ)
+    (hr : ∀ i, r' i = r i + c * (r i * y - s i * x) * x) (hs : ∀ i, s' i = s i + c * (r i * y - s i * x) * y) :
+    roundTrip (Sum.elim p r') (Sum.elim q s') (l.map .inl ++ l'.map .inr) = 1 ∧
+      (∀ i, Int.gcd (r' i) (s' i) = Int.gcd (r i) (s i)) ∧
+      (∀ i j, r' i * s' j - s' i * r' j = r i * s j - s i * r j) ∧
+      ∀ i j, p i * s' j - q i * r' j = p i * s j - q i * r j + c * (p i * y - q i * x) * (r j * y - s j * x) := by
+  refine ⟨?_, fun i => ?_, fun i j => ?_, fun i j => ?_⟩
+  · have h1 := roundTrip_twist c x y hr hs l'
+    have h2 : planeShear (-c) x y * planeShear c x y = 1 := by
+      have := planeShear_mul_neg (-c) x y
+      rwa [neg_neg] at this
+    have h3 : roundTrip r' s' l' = roundTrip r s l' := by
+      have h4 : planeShear (-c) x y * roundTrip r s l' = roundTrip r s l' * planeShear (-c) x y := by
+        rcases h' with h5 | h5 <;> rw [h5]
+        · rw [Matrix.mul_one, Matrix.one_mul]
+        · rw [neg_one_mul, mul_neg_one]
+      calc roundTrip r' s' l' = roundTrip r' s' l' * (planeShear (-c) x y * planeShear c x y) := by
+            rw [h2, Matrix.mul_one]
+        _ = roundTrip r s l' := by rw [← Matrix.mul_assoc, h1, h4, Matrix.mul_assoc, h2, Matrix.mul_one]
+    rw [roundTrip_append, ← roundTrip_map, ← roundTrip_map]
+    change roundTrip p q l * roundTrip r' s' l' = 1
+    rw [h3, h]
+  · have h1 : ∀ e m n : ℤ, Int.gcd m n ∣ Int.gcd (m + e * (m * y - n * x) * x) (n + e * (m * y - n * x) * y) :=
+      fun e m n => by
+        have g1 := Int.gcd_dvd_left m n
+        have g2 := Int.gcd_dvd_right m n
+        have g3 : (Int.gcd m n : ℤ) ∣ m * y - n * x := dvd_sub (g1.mul_right y) (g2.mul_right x)
+        exact Int.dvd_gcd (dvd_add g1 ((g3.mul_left e).mul_right x)) (dvd_add g2 ((g3.mul_left e).mul_right y))
+    refine Nat.dvd_antisymm ?_ (by rw [hr, hs]; exact h1 c _ _)
+    have h2 := h1 (-c) (r' i) (s' i)
+    have h3 : r' i + -c * (r' i * y - s' i * x) * x = r i := by
+      rw [hr, hs]
+      ring
+    have h4 : s' i + -c * (r' i * y - s' i * x) * y = s i := by
+      rw [hr, hs]
+      ring
+    rwa [h3, h4] at h2
+  · rw [hr, hr, hs, hs]
+    ring
+  · rw [hr, hs]
+    ring
+
+/-- Every table of whole numbers with determinant one is what going round some pieces does. -/
+private theorem every_table_is_a_round_trip (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
+    ∃ L : List (ℤ × ℤ), (∀ v ∈ L, v ≠ 0) ∧ roundTrip Prod.fst Prod.snd L = (g : Matrix (Fin 2) (Fin 2) ℤ) := by
+  have hg : g ∈ Subgroup.closure ({ModularGroup.S, ModularGroup.T} : Set (Matrix.SpecialLinearGroup (Fin 2) ℤ)) := by
+    rw [SpecialLinearGroup.SL2Z_generators]
+    exact Subgroup.mem_top g
+  rw [← Subgroup.mem_toSubmonoid, Subgroup.closure_toSubmonoid] at hg
+  induction hg using Submonoid.closure_induction with
+  | mem x hx =>
+    rcases hx with (rfl | rfl) | hx
+    · exact ⟨[(1, 0), (0, 1), (1, 0), (1, 0), (0, 1), (1, 0), (1, 0), (0, 1), (1, 0)], by decide, by decide⟩
+    · exact ⟨[(1, 0)], by decide, by decide⟩
+    · rcases Set.mem_inv.1 hx with h | h
+      · obtain rfl : x = ModularGroup.S⁻¹ := by rw [← h, inv_inv]
+        exact ⟨[(1, 0), (0, 1), (1, 0)], by decide, by decide⟩
+      · obtain rfl : x = ModularGroup.T⁻¹ := by rw [← Set.mem_singleton_iff.1 h, inv_inv]
+        exact ⟨[(0, 1), (1, 0), (0, 1), (1, 0), (0, 1), (1, 0), (0, 1), (1, 0), (0, 1), (1, 0), (0, 1)], by decide,
+          by decide⟩
+  | one => exact ⟨[], by simp, rfl⟩
+  | mul x y _ _ hx hy =>
+    obtain ⟨L, h1, h2⟩ := hx
+    obtain ⟨L', h3, h4⟩ := hy
+    refine ⟨L ++ L', fun v hv => ?_, by rw [roundTrip_append, h2, h4]; rfl⟩
+    rcases List.mem_append.1 hv with h | h
+    · exact h1 v h
+    · exact h3 v h
+
+/-- **Any set of pieces whatever can be closed up exactly by adding further pieces.** The pieces, their charges and
+their order are arbitrary, and none of the further pieces has the charge zero. If pieces may be empty, all further ones
+can be empty. Then they bring no matter and no force and leave the balance as it is. So unless the number of pieces is
+limited or empty ones are excluded, closing up exactly excludes nothing, whatever the number of families. The reason is
+well known: the shears along `(1, 0)` and `(0, 1)` generate all tables of whole numbers with determinant one, and their
+product, taken six times, is one (D. Auroux, arXiv 1311.0847, section 2.2), so their inverses are products of such
+shears too. -/
+theorem further_pieces_close_any_set {ι : Type*} (p q : ι → ℤ) (l : List ι) :
+    ∃ (k : ℕ) (r s : Fin k → ℤ), (∀ j, r j ≠ 0 ∨ s j ≠ 0) ∧
+      roundTrip (Sum.elim p r) (Sum.elim q s) (l.map .inl ++ (List.finRange k).map .inr) = 1 := by
+  have hdet : (roundTrip p q l).det = 1 := by
+    induction l with
+    | nil => exact Matrix.det_one
+    | cons i l ih =>
+      rw [roundTrip, Matrix.det_mul, ih, mul_one, planeShear, Matrix.det_fin_two_of]
+      ring
+  let g : Matrix.SpecialLinearGroup (Fin 2) ℤ := ⟨roundTrip p q l, hdet⟩
+  obtain ⟨L, h1, h2⟩ := every_table_is_a_round_trip g⁻¹
+  refine ⟨L.length, fun j => (L.get j).1, fun j => (L.get j).2, fun j => ?_, ?_⟩
+  · by_contra h
+    rw [not_or, not_not, not_not] at h
+    exact h1 _ (L.get_mem j) (Prod.ext h.1 h.2)
+  · rw [roundTrip_append, ← roundTrip_map, ← roundTrip_map]
+    change roundTrip p q l *
+      roundTrip (fun j => Prod.fst (L.get j)) (fun j => Prod.snd (L.get j)) (List.finRange L.length) = 1
+    rw [roundTrip_map Prod.fst Prod.snd L.get, List.map_get_finRange, h2]
+    exact congrArg Subtype.val (mul_inv_cancel g)
+
+/-- The number of arrows between pieces of like hypercharge, whichever way they run. In the sets below such pieces are
+single branes, so each of these arrows is a field without hypercharge, colour or weak charge, and can serve as a
+right-handed neutrino. -/
+def neutralArrows {r : ℕ} (p q l : Fin r → ℤ) : ℤ :=
+  ∑ i, ∑ j with i < j ∧ l i = l j, |p i * q j - q i * p j|
+
+/-- **Without any images, eight pieces that close up exactly can carry any number of families of the Standard Model.**
+For every whole number `u` there are eight pieces, none with the charge zero, with the ranks `3, 1, 1, 1, 2, 1, 1, 1`,
+eleven branes in all, that close up exactly, balance and carry `u` families, besides fields in pairs of opposite charge
+or without charge (`CarriesFamiliesNet`). The fields without charge are enough for a right-handed neutrino in every
+family (`neutralArrows`). The first four pieces close up exactly by themselves, and so do the last four. So the second
+half can be twisted against the first (`closed_sets_twist`), here along `(0, 1)`, and with each step there is one family
+more. With four pieces three is the only number (`other_numbers_need_nine_branes`). So closing up exactly fixes the
+number of families only together with a demand for few pieces. -/
+theorem any_number_of_families_on_eight_pieces (u : ℤ) :
+    ∃ p q : Fin 8 → ℤ, (roundTrip p q [0, 1, 2, 3] = 1 ∧ roundTrip p q [4, 5, 6, 7] = 1 ∧
+        roundTrip p q [0, 1, 2, 3, 4, 5, 6, 7] = 1 ∧ ∀ j, p j ≠ 0 ∨ q j ≠ 0) ∧
+      (∑ j, ((![3, 1, 1, 1, 2, 1, 1, 1] : Fin 8 → ℕ) j : ℤ) * p j = 0 ∧
+        ∑ j, ((![3, 1, 1, 1, 2, 1, 1, 1] : Fin 8 → ℕ) j : ℤ) * q j = 0) ∧
+      CarriesFamiliesNet u p q ![3, 1, 1, 1, 2, 1, 1, 1] ![-1, 3, 3, -3, 0, 3, 3, -3] 0 4 ∧
+      |u| ≤ neutralArrows p q ![-1, 3, 3, -3, 0, 3, 3, -3] := by
+  have hone : (1 : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 0, 1] := by decide
+  have hP : ∑ j, ((![3, 1, 1, 1, 2, 1, 1, 1] : Fin 8 → ℕ) j : ℤ) *
+      (![1, 0, -1, -2, 1, -3, 2, -1] : Fin 8 → ℤ) j = 0 := by
+    decide
+  have hQ : ∑ j, ((![3, 1, 1, 1, 2, 1, 1, 1] : Fin 8 → ℕ) j : ℤ) *
+      (![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u] : Fin 8 → ℤ) j = 0 := by
+    simp [Fin.sum_univ_eight]
+    ring
+  have h1 : roundTrip ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u] [0, 1, 2, 3] =
+      1 := by
+    change planeShear 1 1 (-2) * (planeShear 1 0 3 * (planeShear 1 (-1) (-1) * (planeShear 1 (-2) 1 * 1))) = 1
+    decide
+  have h2 : roundTrip ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u] [4, 5, 6, 7] =
+      1 := by
+    change planeShear 1 1 (u - 2) * (planeShear 1 (-3) (9 - 3 * u) * (planeShear 1 2 (2 * u - 7) *
+      (planeShear 1 (-1) (5 - u) * 1))) = 1
+    unfold planeShear
+    simp only [Matrix.mul_one, Matrix.mul_fin_two]
+    rw [hone]
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+  refine ⟨![1, 0, -1, -2, 1, -3, 2, -1], ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u], ⟨h1, h2, ?_, ?_⟩,
+    ⟨hP, hQ⟩, ?_, ?_⟩
+  · rw [show [0, 1, 2, 3, 4, 5, 6, 7] = [0, 1, 2, 3] ++ ([4, 5, 6, 7] : List (Fin 8)) from rfl, roundTrip_append, h1,
+      h2, Matrix.mul_one]
+  · intro j
+    fin_cases j <;> simp
+  · have h3 := balance_and_light_give_families (a := 0) (b := 4) (l := ![-1, 3, 3, -3, 0, 3, 3, -3])
+      (by decide) hP hQ (by decide) (by simp [Fin.sum_univ_eight]; ring)
+    have h4 : (![1, 0, -1, -2, 1, -3, 2, -1] : Fin 8 → ℤ) 0 *
+        (![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u] : Fin 8 → ℤ) 4 -
+        (![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u] : Fin 8 → ℤ) 0 *
+          (![1, 0, -1, -2, 1, -3, 2, -1] : Fin 8 → ℤ) 4 = u := by
+      simp
+    rwa [h4] at h3
+  · unfold neutralArrows
+    simp only [Finset.sum_filter, Fin.sum_univ_eight]
+    simp [Fin.lt_def]
+    have h5 := abs_nonneg (7 - 2 * u + 2)
+    have h6 := abs_nonneg (-(2 * (5 - u)) + 1)
+    have h7 := abs_nonneg (-(3 * (2 * u - 7)) - (9 - 3 * u) * 2)
+    rcases abs_cases u with h | h <;> rcases abs_cases (3 * u - 9 - 3) with h' | h' <;> linarith
+
+/-- If no arrow runs between any two of the pieces, all shears go along one direction, and going round the pieces adds
+them up. -/
+private theorem roundTrip_of_no_arrow {ι : Type*} {p q : ι → ℤ} : ∀ l : List ι,
+    (∀ i ∈ l, ∀ j ∈ l, p i * q j = q i * p j) →
+      roundTrip p q l = !![1 - (l.map fun i => p i * q i).sum, (l.map fun i => p i ^ 2).sum;
+        -(l.map fun i => q i ^ 2).sum, 1 + (l.map fun i => p i * q i).sum]
+  | [], _ => by simp [roundTrip, Matrix.one_fin_two]
+  | i :: l, h => by
+    have ih := roundTrip_of_no_arrow l fun j hj k hk =>
+      h j (List.mem_cons_of_mem _ hj) k (List.mem_cons_of_mem _ hk)
+    have hi : ∀ j ∈ l, p i * q j = q i * p j := fun j hj => h i List.mem_cons_self j (List.mem_cons_of_mem _ hj)
+    have h1 : q i * (l.map fun j => p j * q j).sum = p i * (l.map fun j => q j ^ 2).sum := by
+      rw [← List.sum_map_mul_left, ← List.sum_map_mul_left]
+      exact congrArg List.sum (List.map_congr_left fun j hj => by linear_combination -(q j) * hi j hj)
+    have h2 : q i * (l.map fun j => p j ^ 2).sum = p i * (l.map fun j => p j * q j).sum := by
+      rw [← List.sum_map_mul_left, ← List.sum_map_mul_left]
+      exact congrArg List.sum (List.map_congr_left fun j hj => by linear_combination -(p j) * hi j hj)
+    rw [roundTrip, ih, planeShear, Matrix.mul_fin_two]
+    simp only [List.map_cons, List.sum_cons]
+    exact table_ext (by linear_combination p i * h1) (by linear_combination -(p i) * h2)
+      (by linear_combination q i * h1) (by linear_combination -(q i) * h2)
+
+/-- Pieces with charges other than zero that close up exactly have an arrow between two of them. -/
+private theorem closed_pieces_have_arrow {ι : Type*} {p q : ι → ℤ} {l : List ι} (h : roundTrip p q l = 1)
+    (hl : l ≠ []) (hv : ∀ i ∈ l, p i ≠ 0 ∨ q i ≠ 0) : ∃ i ∈ l, ∃ j ∈ l, p i * q j - q i * p j ≠ 0 := by
+  by_contra h0
+  push Not at h0
+  have h1 := roundTrip_of_no_arrow l fun i hi j hj => sub_eq_zero.1 (h0 i hi j hj)
+  rw [h] at h1
+  obtain ⟨i, hi⟩ := List.exists_mem_of_ne_nil l hl
+  have zero : ∀ f : ι → ℤ, (l.map fun i => f i ^ 2).sum = 0 → f i = 0 := fun f hf => by
+    have h2 := List.single_le_sum (l := l.map fun i => f i ^ 2)
+      (fun x hx => by obtain ⟨j, -, rfl⟩ := List.mem_map.1 hx; exact sq_nonneg _) _ (List.mem_map_of_mem hi)
+    exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (h2.trans hf.le) (sq_nonneg _))
+  rcases hv i hi with h2 | h2
+  · exact h2 (zero p (by simpa using (congrFun (congrFun h1 0) 1).symm))
+  · exact h2 (zero q (by simpa using (congrFun (congrFun h1 1) 0).symm))
+
+/-- The branes, or the carriers of force, of pieces none of which is empty, if two of the pieces are looked at apart:
+the others count at least one each, and exactly one if they are single branes. -/
+private theorem ranks_le_sum {k : ℕ} {n : Fin k → ℕ} {a b : Fin k} (hab : a ≠ b) (hn : ∀ j, 1 ≤ n j) (f : ℕ → ℕ)
+    (hf : ∀ m, 1 ≤ m → 1 ≤ f m) : k + f (n a) + f (n b) ≤ ∑ j, f (n j) + 2 ∧
+      ((∀ j, j = a ∨ j = b ∨ n j = 1) → f 1 = 1 → ∑ j, f (n j) + 2 = k + f (n a) + f (n b)) := by
+  have h2 : ∑ j : Fin k, (1 + ((if j = a then f (n a) else 0) + if j = b then f (n b) else 0)) =
+      k + f (n a) + f (n b) := by
+    simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one, add_assoc]
+  have h3 : ∑ j : Fin k, (f (n j) + ((if j = a then 1 else 0) + if j = b then 1 else 0)) = ∑ j, f (n j) + 2 := by
+    simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  rw [← h2, ← h3]
+  refine ⟨Finset.sum_le_sum fun j _ => ?_, fun hj h1 => Finset.sum_congr rfl fun j _ => ?_⟩
+  · have h4 := hf _ (hn j)
+    rcases eq_or_ne j a with rfl | ha
+    · simp [hab, add_comm]
+    · rcases eq_or_ne j b with rfl | hb
+      · simp [hab.symm, add_comm]
+      · simpa [ha, hb] using h4
+  · rcases eq_or_ne j a with rfl | ha
+    · simp [hab, add_comm]
+    · rcases eq_or_ne j b with rfl | hb
+      · simp [hab.symm, add_comm]
+      · simp [ha, hb, ((hj j).resolve_left ha).resolve_left hb, h1]
+
+/-- **Pieces with charges other than zero that close up exactly and balance, none of them empty, and that give both a
+strong and a weak force have seven branes or at least nine. Seven carry three families of the Standard Model, if light
+is left and all matter of the strong force can be heavy.** One piece holds three or more branes and another one two or
+more. Nothing else is asked about the pieces, about the matter or about the hypercharge. With seven branes there are
+fifteen carriers of force. If a way to bind then leaves light beside a strong force of three colours whose matter can be
+heavy, the pieces carry three copies of one family, or of its mirror image (`CarriesFamilies`). With nine or more branes
+there are at least seventeen carriers. Eight branes do not occur, because four pieces have at most seven or at least ten
+(`lists_below_ten_branes`), five never close up exactly (`five_pieces_never_close`), and six or more hold at least nine.
+-/
+theorem seven_branes_or_nine {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {a b : Fin k}
+    (h : roundTrip p q (List.finRange k) = 1) (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0)
+    (hQ : ∑ j, (n j : ℤ) * q j = 0) (hn : ∀ j, 1 ≤ n j) (hab : a ≠ b) (ha : 3 ≤ n a) (hb : 2 ≤ n b) :
+    (∑ j, n j = 7 ∧ ∑ j, n j ^ 2 = 15 ∧ ∀ B : Binding n, B.LeavesForce 3 p q →
+        ((∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) → ∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d) ∨
+      9 ≤ ∑ j, n j ∧ 17 ≤ ∑ j, n j ^ 2 := by
+  obtain ⟨i, hi, i', hi', hii⟩ := closed_pieces_have_arrow h (List.ne_nil_of_mem (List.mem_finRange a)) fun j _ => hv j
+  have h4 := (fewest_pieces_close h hi hi' hii).1
+  rw [List.length_finRange] at h4
+  rcases Nat.lt_or_ge k 6 with hk | hk
+  · obtain rfl | rfl : k = 4 ∨ k = 5 := by omega
+    · have seven : ∑ j, n j = 7 → ∀ B : Binding n, B.LeavesForce 3 p q → ((∃ l, B.IsLight p q l) ∨ 3 ≤ B.r) →
+          ∃ u a b c d, |u| = 3 ∧ CarriesFamilies u p q n a b c d := fun h1 B hF hL =>
+        (smallest_with_light_and_force h ⟨i, i', hii⟩ hP hQ B hF hL).resolve_right fun h3 => by
+          have := (h3.2 hn).1
+          omega
+      rcases lists_below_ten_branes h ⟨i, i', hii⟩ hP hQ hn with
+        ⟨⟨u, a', b', c, d, -, hcover, ⟨na, nb, nc, nd⟩, -⟩, -⟩ | ⟨⟨e, he⟩, -⟩ | ⟨⟨e, he⟩, -⟩ | h5
+      · have hj : ∀ j, j = a' ∨ j = b' ∨ n j = 1 := fun j => by
+          rcases hcover j with rfl | rfl | rfl | rfl <;> simp [*]
+        have hne : a' ≠ b' := fun h0 => by
+          rw [h0, nb] at na
+          omega
+        have h1 := (ranks_le_sum hne hn (fun m => m) fun _ h0 => h0).2 hj rfl
+        have h2 := (ranks_le_sum hne hn (fun m => m ^ 2) fun _ h0 => Nat.one_le_pow _ _ h0).2 hj rfl
+        simp only [na, nb] at h1 h2
+        exact Or.inl ⟨by omega, by omega, seven (by omega)⟩
+      · exfalso
+        obtain ⟨r, rfl⟩ := e.surjective a
+        obtain ⟨s, rfl⟩ := e.surjective b
+        rw [he] at ha hb
+        have key : ∀ r s : Fin 4, 3 ≤ (![3, 1, 1, 1] : Fin 4 → ℕ) r → 2 ≤ (![3, 1, 1, 1] : Fin 4 → ℕ) s → r = s := by
+          decide
+        exact hab (congrArg e (key r s ha hb))
+      · have h1 : ∑ j, n j = 7 := by
+          rw [← Equiv.sum_comp e]
+          simp [he, Fin.sum_univ_four]
+        have h2 : ∑ j, n j ^ 2 = 15 := by
+          rw [← Equiv.sum_comp e fun j => n j ^ 2]
+          simp [he, Fin.sum_univ_four]
+        exact Or.inl ⟨h1, h2, seven h1⟩
+      · right
+        omega
+    · exact absurd h (five_pieces_never_close hv)
+  · right
+    have h1 := (ranks_le_sum hab hn (fun m => m) fun _ h0 => h0).1
+    have h2 := (ranks_le_sum hab hn (fun m => m ^ 2) fun _ h0 => Nat.one_le_pow _ _ h0).1
+    have h3 := Nat.pow_le_pow_left ha 2
+    have h5 := Nat.pow_le_pow_left hb 2
+    omega
+
+/-- **On a stack of three branes, a stack of two and single branes that close up exactly, three families can do with
+seven branes, and any other number of families takes at least nine.** This is `seven_branes_or_nine` for whole families
+in the sense of `CarriesFamiliesNet`. The pieces balance, none of them is empty or has the charge zero, and `u` is minus
+three for three families of the opposite hand. Zero families need nine branes too. That three families do with seven is
+in `three_families_close_with_light`. So three is then the cheapest number of families by branes, and also by carriers
+of force, fifteen against at least seventeen. There are three limits to this. If pieces may be empty, seven branes are
+enough for any number of families (`seven_branes_with_empty_pieces`). By matter fields one family is cheaper. And on the
+seven branes no field is without charge (`neutralArrows`). If every family is to have a right-handed neutrino among the
+arrows, three families need nine branes as well, and nine are enough for any number from one to seven
+(`nine_branes_are_enough`). This was asked after the three had been seen, and nothing says that nature asks for few
+branes. -/
+theorem other_numbers_need_nine_branes {k : ℕ} {u : ℤ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {l : Fin k → ℤ} {a b : Fin k}
+    (h : roundTrip p q (List.finRange k) = 1) (hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0) (hP : ∑ j, (n j : ℤ) * p j = 0)
+    (hQ : ∑ j, (n j : ℤ) * q j = 0) (hF : CarriesFamiliesNet u p q n l a b) :
+    |u| = 3 ∧ (∑ j, n j = 7 ∧ ∑ j, n j ^ 2 = 15) ∧ neutralArrows p q l = 0 ∨
+      9 ≤ ∑ j, n j ∧ 17 ≤ ∑ j, n j ^ 2 := by
+  obtain ⟨na, nb, la, lb, hj⟩ := hF.1
+  have hab := hF.2.2.1
+  have hne : a ≠ b := fun h0 => by
+    rw [h0, nb] at na
+    omega
+  have hj' : ∀ j, j = a ∨ j = b ∨ n j = 1 := fun j => (hj j).imp_right fun h0 => h0.imp_right And.left
+  have hn : ∀ j, 1 ≤ n j := fun j => by
+    rcases hj' j with rfl | rfl | h1 <;> omega
+  refine (seven_branes_or_nine h hv hP hQ hn hne na.ge nb.ge).imp_left fun ⟨h7, h15, hB⟩ => ?_
+  have h1 := (ranks_le_sum hne hn (fun m => m) fun _ h0 => h0).2 hj' rfl
+  simp only [na, nb, h7] at h1
+  obtain rfl : k = 4 := by omega
+  obtain ⟨i, -, i', -, hii⟩ := closed_pieces_have_arrow h (List.ne_nil_of_mem (List.mem_finRange a)) fun j _ => hv j
+  have hu : u ≠ 0 := fun h0 => (four_pieces_all_joined h ⟨i, i', hii⟩ hne).2 (by rw [hab, h0]; exact dvd_zero 9)
+  refine ⟨?_, ⟨h7, h15⟩, ?_⟩
+  · obtain ⟨B, -, hB1, hB2⟩ := net_families_leave_light hP hQ hF hu
+    obtain ⟨u', a', b', c, d, h3, -, ⟨na', nb', -⟩, hab', -⟩ := hB B hB1 (Or.inl hB2)
+    have ea : a' = a := by
+      rcases hj' a' with h0 | rfl | h0
+      · exact h0
+      · omega
+      · omega
+    have eb : b' = b := by
+      rcases hj' b' with rfl | h0 | h0
+      · omega
+      · exact h0
+      · omega
+    rw [ea, eb, hab] at hab'
+    exact hab' ▸ h3
+  · obtain ⟨c, hc, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hF.2.2.2.1.trans_ne hu)
+    obtain ⟨d, hd, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hF.2.2.2.2.1.trans_ne hu)
+    have lc := (Finset.mem_filter.1 hc).2
+    have ld := (Finset.mem_filter.1 hd).2
+    have differ : ∀ {i j : Fin 4}, l i ≠ l j → i ≠ j := fun hij h0 => hij (by rw [h0])
+    have hcover := (by decide : ∀ a b c d : Fin 4, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+      ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) a b c d hne (differ (by omega)) (differ (by omega)) (differ (by omega))
+        (differ (by omega)) (differ (by omega))
+    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j hj0 => ?_
+    obtain ⟨-, hij, hl⟩ := Finset.mem_filter.1 hj0
+    exfalso
+    rcases hcover i with rfl | rfl | rfl | rfl <;> rcases hcover j with rfl | rfl | rfl | rfl <;> omega
+
+/-- **If pieces may be empty, seven branes are enough for any number of families, and the whole closes up exactly.** The
+four pieces of `any_number_of_families_leaves_light` hold seven branes, balance and carry `u` copies of one family, for
+any `u` other than zero. By themselves they need not close up exactly, but further pieces can be added so that the whole
+does (`further_pieces_close_any_set`). If these are empty, the branes, the forces and the matter stay as they are. So
+the comparison in `other_numbers_need_nine_branes` rests on the demand that no piece is empty. -/
+theorem seven_branes_with_empty_pieces {u : ℤ} (hu : u ≠ 0) :
+    CarriesFamilies u ![1, 0, -1, -2] ![0, u, -u, -u] ![3, 2, 1, 1] 0 1 2 3 ∧
+      (∑ j, ((![3, 2, 1, 1] : Fin 4 → ℕ) j : ℤ) * (![1, 0, -1, -2] : Fin 4 → ℤ) j = 0 ∧
+        ∑ j, ((![3, 2, 1, 1] : Fin 4 → ℕ) j : ℤ) * (![0, u, -u, -u] : Fin 4 → ℤ) j = 0) ∧
+      ∃ (k : ℕ) (r s : Fin k → ℤ), (∀ j, r j ≠ 0 ∨ s j ≠ 0) ∧
+        roundTrip (Sum.elim ![1, 0, -1, -2] r) (Sum.elim ![0, u, -u, -u] s)
+          (([0, 1, 2, 3] : List (Fin 4)).map .inl ++ (List.finRange k).map .inr) = 1 := by
+  refine ⟨(any_number_of_families_leaves_light u hu).1, ⟨by decide, ?_⟩, further_pieces_close_any_set _ _ _⟩
+  simp [Fin.sum_univ_four]
+  ring
+
+/-- **Nine branes are enough for every number of families from one to seven, also with a right-handed neutrino in each
+family, and one family can then have fewer matter fields than three families on seven branes.** For each of these
+numbers there are six pieces, a stack of three, a stack of two and four single branes, none with the charge zero, that
+close up exactly, balance and carry so many families (`CarriesFamiliesNet`), with at least as many fields without charge
+(`neutralArrows`). The set for one family has `35` matter fields, against `57` for three families on four pieces
+(`three_families_close_with_light`). That six pieces can close up exactly with a single copy was seen in
+`six_pieces_one_copy`. The sets were found by a search, and the proof is a computation. -/
+theorem nine_branes_are_enough {u : ℤ} (h1 : 1 ≤ u) (h7 : u ≤ 7) :
+    ∃ (p q : Fin 6 → ℤ) (n : Fin 6 → ℕ) (l : Fin 6 → ℤ) (a b : Fin 6),
+      (roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧ ∀ j, p j ≠ 0 ∨ q j ≠ 0) ∧
+        (∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0) ∧ CarriesFamiliesNet u p q n l a b ∧ ∑ j, n j = 9 ∧
+        u ≤ neutralArrows p q l ∧ (u = 1 → matterFields p q n = 35) := by
+  interval_cases u
+  · refine ⟨![0, 2, 1, -2, -2, 1], ![-1, 0, -1, 0, 1, 0], ![1, 1, 1, 1, 2, 3], ![-3, 3, 3, 3, 0, -1], 5, 4, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![0, 2, -1, -2, 2, 1], ![1, 0, 1, 0, -1, 0], ![1, 1, 1, 3, 2, 1], ![3, -3, -3, -1, 0, -3], 3, 4, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![-1, -1, -4, 5, -2, 0], ![0, -1, -2, 2, 0, 1], ![1, 3, 1, 2, 1, 1], ![-3, -1, 3, 0, -3, 3], 1, 3, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![2, 3, -2, 0, 1, 0], ![1, 1, 0, -2, 1, 1], ![1, 1, 3, 2, 1, 1], ![3, -3, -1, 0, -3, 3], 2, 3, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![-2, 1, -4, 2, 3, -2], ![-3, 0, -5, 2, 5, -4], ![1, 1, 2, 1, 3, 1], ![-3, 3, 0, -3, -1, -3], 4, 2, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![-2, 3, -2, -1, -1, 0], ![3, -5, 4, 4, 5, -2], ![1, 2, 1, 1, 1, 3], ![3, 0, -3, 3, -3, -1], 5, 1, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+  · refine ⟨![-5, -2, 3, 2, 1, -4], ![-7, -5, 7, 4, 0, -6], ![1, 1, 2, 1, 3, 1], ![-3, 3, 0, 3, -1, 3], 4, 2, ?_⟩
+    unfold CarriesFamiliesNet
+    decide +kernel
+
+end ManyPieces
 
 /-! ### Three colours, if there is light and charged matter can be heavy -/
 

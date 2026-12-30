@@ -703,6 +703,33 @@ The module proves:
   carry three families of `SU(5)` (`SMAnchor.mirrored_four_places`). Stacks of `3`, `1` and `1` branes with images can
   leave light beside a strong force of three colours whose matter can be heavy, and no weak force
   (`SMAnchor.five_branes_and_their_images`). All these sets close up exactly and balance.
+- **Any number of families on more than four pieces** (`SMAnchor.closed_sets_twist`,
+  `SMAnchor.further_pieces_close_any_set`, `SMAnchor.balance_and_light_give_families`,
+  `SMAnchor.net_families_leave_light`, `SMAnchor.any_number_of_families_on_eight_pieces`,
+  `SMAnchor.seven_branes_or_nine`, `SMAnchor.other_numbers_need_nine_branes`, `SMAnchor.seven_branes_with_empty_pieces`,
+  `SMAnchor.nine_branes_are_enough`): write `⟨v, w⟩ = v₀ w₁ − v₁ w₀`, so that `m(j, k) = ⟨vⱼ, vₖ⟩`. Let two sets of
+  pieces close up exactly when one goes round the first and then round the second, and let going round the second alone
+  give `1` or `−1`. Then they still do after all charges of the second set are sheared along a direction `e`, by
+  `vₖ ↦ vₖ + c ⟨vₖ, e⟩ e`. The strengths of the pieces and the arrows within each set stay the same, and `m(j, k)` grows
+  by `c ⟨vⱼ, e⟩ ⟨vₖ, e⟩` for `j` in the first set and `k` in the second (`SMAnchor.closed_sets_twist`). To any set of
+  pieces further ones with charges other than zero can be added so that the whole closes up exactly
+  (`SMAnchor.further_pieces_close_any_set`). So the four pieces with `3`, `2`, `1` and `1` branes that carry `u` copies
+  of one family can be closed up by further pieces for every `u` other than zero
+  (`SMAnchor.seven_branes_with_empty_pieces`). Now let a piece `a` hold three branes, a piece `b` two and every other
+  piece one, and give them the hypercharges `−1`, `0` and `3` or `−3`, in sixths. If the pieces balance in number and
+  the hypercharge has no anomaly, the net numbers of quark doublets, up antiquarks, down antiquarks, lepton doublets and
+  positrons are all equal to `u = m(a, b)` (`SMAnchor.balance_and_light_give_families`), and for `u ≠ 0` a way to bind
+  leaves light beside a strong force of three colours (`SMAnchor.net_families_leave_light`). For every whole number `u`
+  there are eight such pieces with charges other than zero and the ranks `3, 1, 1, 1, 2, 1, 1, 1` that close up exactly,
+  each half of four by itself, balance and carry `u` families (`SMAnchor.any_number_of_families_on_eight_pieces`). Let
+  any number of pieces, none of them empty and none with the charge zero, close up exactly and balance, and let one hold
+  at least three branes and another at least two. Then there are seven branes and `S = 15`, or at least nine branes and
+  `S ≥ 17`; and if on seven branes a way to bind leaves light beside a strong force of three colours whose matter can be
+  heavy, the pieces carry three copies of one family, or of its mirror image (`SMAnchor.seven_branes_or_nine`). So if
+  the pieces carry `u` families in the sense above, then `|u| = 3` with seven branes and no arrow between pieces of like
+  hypercharge, or there are at least nine branes (`SMAnchor.other_numbers_need_nine_branes`). Six such pieces, with nine
+  branes, can carry any number of families from one to seven, with at least as many arrows between single branes of like
+  hypercharge, and one family with `M = 35` (`SMAnchor.nine_branes_are_enough`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2119,11 +2146,12 @@ an arithmetic home and show where that home stops.
   that nature meets them, and the answer depends on the wording and on the pieces. Branes on a del Pezzo surface meet a
   weaker condition, where a single shear may be left over; two copies of a family with a right-handed neutrino meet that
   one (`SMAnchor.neutrino_family_closes_with_two`), and they leave a second kind of light. Six pieces can close up
-  exactly with a single copy and further arrows in mirror pairs (`SMAnchor.six_pieces_one_copy`). In string models there
-  can be further forces of the kind of light that are heavy, and that hypercharge should be the only light one is a
-  known demand there (Buican, Malyshev, Morrison, Verlinde and Wijnholt 2007, who also count, at a del Pezzo point, two
-  forces that fail the balances and one that acts on nothing). Nothing here fixes the strength of a force or a mass, and
-  each copy brings a pair of Higgs-like doublets of its own, while one Higgs boson has been seen.
+  exactly with a single copy and further arrows in mirror pairs (`SMAnchor.six_pieces_one_copy`), and eight can carry
+  any number of families (`SMAnchor.any_number_of_families_on_eight_pieces`). In string models there can be further
+  forces of the kind of light that are heavy, and that hypercharge should be the only light one is a known demand there
+  (Buican, Malyshev, Morrison, Verlinde and Wijnholt 2007, who also count, at a del Pezzo point, two forces that fail
+  the balances and one that acts on nothing). Nothing here fixes the strength of a force or a mass, and each copy brings
+  a pair of Higgs-like doublets of its own, while one Higgs boson has been seen.
 - **The mathematics of closing up is known, and so is the step that gives the three.** An elliptic surface over the
   projective line that has singular fibres, all of them multiplicative, has at least four, and Beauville (1982) listed
   the rational ones with exactly four (Schütt and Shioda 2009, sections 9.4, 9.5 and 10, who credit the study of at most
@@ -2342,6 +2370,39 @@ an arithmetic home and show where that home stops.
   charges, and it needs the Higgs-like doublets, because without them the pieces do not balance. The charges that
   Intriligator and Wecht (2004, p. 19) print for four other pieces have the sizes `3`, `2`, `2`, `1`, `1` and `1` and
   fit it too.
+- **Closing up exactly fixes the number of families only together with a demand for few pieces.** With four pieces, the
+  fewest that can close up exactly with an arrow between them, every number of arrows is a multiple of three
+  (`SMAnchor.fewest_pieces_close`), and five pieces with charges other than zero never close up exactly
+  (`SMAnchor.five_pieces_never_close`). But eight pieces can carry any number of families, besides fields in pairs of
+  opposite charge or without charge (`SMAnchor.any_number_of_families_on_eight_pieces`), because two sets that each
+  close up exactly can be twisted against each other (`SMAnchor.closed_sets_twist`). Six pieces can carry any number
+  from one to seven (`SMAnchor.nine_branes_are_enough`). And if further pieces may be empty, the closing asks for
+  nothing at all: any set of pieces can be closed up exactly by adding some (`SMAnchor.further_pieces_close_any_set`),
+  and an empty piece brings no matter and no force. So seven branes are then enough for any number of families
+  (`SMAnchor.seven_branes_with_empty_pieces`). So the three comes from the closing together with the demand for few
+  pieces, or for few branes and no empty piece.
+- **Among sets that close up exactly, with a strong and a weak force and no empty piece, three is the cheapest number of
+  families by branes, but not by matter fields.** Pieces with charges other than zero that close up exactly and balance,
+  none of them empty, with a stack of three or more branes and another of two or more, have seven branes or at least
+  nine, whatever the other pieces are, and seven carry three families, if light is left and all matter of the strong
+  force can be heavy (`SMAnchor.seven_branes_or_nine`). So any other number of families takes at least nine branes and
+  seventeen carriers of force, against seven and fifteen (`SMAnchor.other_numbers_need_nine_branes`). But one family on
+  nine branes can have `35` matter fields, against `57` for three on seven (`SMAnchor.nine_branes_are_enough`). And the
+  seven branes have no right-handed neutrino. If every family is to have one among the arrows, three families take nine
+  branes as well, and nine are enough for any number from one to seven, so three is then no longer special. Whether
+  there are right-handed neutrinos is not known. Light and a strong force whose matter can be heavy are possible for any
+  number of families (`SMAnchor.net_families_leave_light`), so these two facts do not choose the number; the closing
+  with few branes does. To ask for few branes is to ask for few pieces again, not a second reason for the three. With
+  such stacks there are at least three branes more than pieces, so fewer than nine branes leave room for at most five
+  pieces. Five never close up exactly, and for four the three was known. This was asked after the three had been seen,
+  and nothing says that nature asks for few branes. So it does not derive the three.
+- **The steps behind this are known, and no source was found for the comparison.** To put two closed sets together, the
+  second one sheared as a whole, is a twisted fibre sum of families of curves (Baykur and Hamada 2020, p. 28, for curves
+  of any genus; Auroux 2013, p. 7, the same step for shears of a torus that do not close up). In physics, two closed
+  sets of twelve seven-branes put together without a twist are known to give the closed space with twenty-four (DeWolfe,
+  Hauer, Iqbal and Zwiebach 1999, p. 19). That shears of one sense give every table of whole numbers with determinant
+  one follows from `(a b)⁶ = 1` for the shears `a` and `b` along `(1, 0)` and `(0, 1)` (Auroux 2013, section 2.2). That
+  the anomalies ask for whole families is well known, see above.
 - **If branes may have images in a mirror, closing up exactly allows any number of families.** In many string models the
   hidden space has an orientifold, a reflection that gives every brane an image. The statements above leave images out,
   and this choice matters. With images the balance includes the charge of the mirror plane, and that the closing does
@@ -2587,6 +2648,11 @@ itself. What is proved is relative, as listed.
   papers of Berenstein and Pinansky (2007), p. 2, of Heckman and others (2008), pp. 10 to 12, of Anastasopoulos and
   others (2006), pp. 27 and 28, of Anastasopoulos and others (2013), eqs. (3.2) and (3.9) and Table 4, named above, and
   of Aldazabal and others (2000), p. 29, named below.
+- More than four pieces: R. İ. Baykur and N. Hamada, *Lefschetz fibrations with arbitrary signature*, arXiv 2010.11916
+  (2020), p. 28, where products of conjugated factorizations of the identity are twisted fibre sums; the paper of Auroux
+  (2013) named above, section 2.2 and p. 7; and O. DeWolfe, T. Hauer, A. Iqbal and B. Zwiebach, *Uncovering infinite
+  symmetries on [p, q] 7-branes: Kac–Moody algebras and beyond*, Adv. Theor. Math. Phys. 3 (1999), 1835–1891,
+  hep-th/9812209, p. 19, where two sets of twelve seven-branes that close up make the closed space with twenty-four.
 - Like arrows at a singular point: G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, *D-branes at singularities:
   a bottom-up approach to the string embedding of the standard model*, JHEP 08 (2000), 002, arXiv hep-th/0005067,
   section 3.1 (p. 13), eq. (B.2) and p. 57 (at most three families with a supersymmetry, four without); S. Krippendorf,
@@ -2967,6 +3033,11 @@ No paper here uses these results; they are formalised for their own sake.
   close up exactly together, the mirror plane having no shear, is a choice, carried over from the sets without images.
   Whether a hidden space with a given set exists is not asked. That arrows are particles, and which ones, is told in
   words, as for the sets without images.
+- **Families on any number of single branes.** `SMAnchor.CarriesFamiliesNet` counts arrows less arrows the other way,
+  sorted by the hypercharges of the pieces they join. What is left aside, fields in pairs of opposite charge and fields
+  without charge, can be many, and nothing is said about their masses. In `SMAnchor.further_pieces_close_any_set` and
+  `SMAnchor.seven_branes_with_empty_pieces` the further pieces have no number of branes; that they may be empty, and
+  then bring no matter and no force, is told in words.
 - **Six dimensions as printed conditions.** `SMAnchor.HiddenBalance` writes out the conditions that the two papers print
   for `3 + 2`, and the second one for `SU(5)`, as one rule for two blocks of any size, with matter in pairs and in
   opposite single places; `4 + 1` is in neither paper. That these are the anomalies of six dimensions, and which fields
@@ -3410,6 +3481,19 @@ No paper here uses these results; they are formalised for their own sake.
   the shear, so `1` stays `1` and `−1` stays `−1`. The shear does not change the part of a charge that enters the
   balance, and each step brings two families more. So the charges are given by one formula for even and one for odd
   numbers, and what is left are identities between polynomials.
+- **More than four pieces.** Going round the second of two sets gives `1` or `−1`, and both look the same through every
+  shear. So the whole second set can be sheared without any change in the closing. For any number of families two lists
+  of four pieces that each close up exactly are put together, one with the stack of three and one with the stack of two,
+  and the second is sheared along `(0, 1)`. The charges of all branes in each half add up to a multiple of `(0, 1)`, so
+  the balance stays, and each step brings one family. What is left are identities between polynomials. For the closing
+  of an arbitrary set the inverse of its table is written as a product of shears: two tables generate the group
+  (Mathlib), and they and their inverses are such products. The balance and a hypercharge without anomaly are linear
+  equations for the sums of the charges of the single branes of either kind, and these sums give all net numbers of
+  fields. For the lower bound the pieces are counted. Pieces with charges other than zero that close up exactly have an
+  arrow, since without one their shears would only add up, so there are at least four of them. With one stack of at
+  least three branes, another of at least two and no piece empty, four have seven branes or at least ten
+  (`SMAnchor.lists_below_ten_branes`), five never close up exactly, and six or more hold at least `3 + 2 + 4`. The sets
+  of six pieces were found by a search and are checked by computation.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Each kind at most once.** On `5 + r` places (A) and `F` depend only on the differences `c(k) − c(r + 5 − k)`, which

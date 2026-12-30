@@ -3530,6 +3530,15 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.mirrored_any_number_of_families
 #print axioms SMAnchor.mirrored_any_number_on_three_stacks
 #print axioms SMAnchor.mirrored_four_places
+#print axioms SMAnchor.balance_and_light_give_families
+#print axioms SMAnchor.net_families_leave_light
+#print axioms SMAnchor.closed_sets_twist
+#print axioms SMAnchor.further_pieces_close_any_set
+#print axioms SMAnchor.any_number_of_families_on_eight_pieces
+#print axioms SMAnchor.seven_branes_or_nine
+#print axioms SMAnchor.other_numbers_need_nine_branes
+#print axioms SMAnchor.seven_branes_with_empty_pieces
+#print axioms SMAnchor.nine_branes_are_enough
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

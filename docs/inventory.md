@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3250 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3259 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1962 |
+| `lib/core` | 320 | 1971 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2124,6 +2124,15 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.mirrored_any_number_of_families`: With images in a mirror, stacks of `3`, `2`, `1` and `1` branes that close up exactly can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.mirrored_any_number_on_three_stacks`: With images in a mirror, as few as three stacks that close up exactly, of `3`, `3` and `1` branes, can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.mirrored_four_places`: Four pieces can close up exactly while a mirror reorders the charges of three of them and reverses the fourth, and with the fourth empty they can carry three families of `SU(5)` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balance_and_light_give_families`: However many single branes there are beside a stack of three and a stack of two, the balance and a hypercharge without anomaly leave whole families of the Standard Model, as many as there are arrows from the stack of three to the stack of two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.net_families_leave_light`: A stack of three, a stack of two and any number of single branes that balance and carry families of the Standard Model can leave light beside a strong force of three colours whose matter can be heavy ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closed_sets_twist`: Two sets of pieces that each close up exactly can be put together and twisted against each other, and the whole still closes up exactly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.further_pieces_close_any_set`: Any set of pieces whatever can be closed up exactly by adding further pieces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.any_number_of_families_on_eight_pieces`: Without any images, eight pieces that close up exactly can carry any number of families of the Standard Model ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.seven_branes_or_nine`: Pieces with charges other than zero that close up exactly and balance, none of them empty, and that give both a strong and a weak force have seven branes or at least nine. Seven carry three families of the Standard Model, if light is left and all matter of the strong force can be heavy ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.other_numbers_need_nine_branes`: On a stack of three branes, a stack of two and single branes that close up exactly, three families can do with seven branes, and any other number of families takes at least nine ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.seven_branes_with_empty_pieces`: If pieces may be empty, seven branes are enough for any number of families, and the whole closes up exactly ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.nine_branes_are_enough`: Nine branes are enough for every number of families from one to seven, also with a right-handed neutrino in each family, and one family can then have fewer matter fields than three families on seven branes ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cubic_total`: The cubic anomaly of the matter ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_complete`: No cubic anomaly means complete families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.netFamilies_pairs`: With pairs and opposite singles only, the pairs count the families ([note](../formalisations/sm-anchor.md))
