@@ -396,6 +396,15 @@ singles the group out, and the facts that limit the answer.
   three families, if light is left and all matter of the strong force can be heavy. So three is then the cheapest number
   of families by branes. By matter fields one family is cheaper, and if every family is to have a right-handed neutrino,
   all numbers from one to seven take nine branes. Nothing says that nature asks for few branes.
+* **The threefold charge among four pieces, and demands that do not notice the twist**
+  (`closing_needs_threefold_charge`, `families_are_the_threefold_charge`, `coprime_charges_prime_to_six`,
+  `twist_blind_rules_set_no_limit`, `twist_blind_rules_allow_all_or_none`): of four pieces that close up exactly with an
+  arrow between two of them, one has a charge that is three times a coprime one, because `9 + 1 + 1 + 1` is the only way
+  to write twelve as four squares above zero, and if the four carry families of the Standard Model, this three is also
+  the number of families. If all four charges are coprime instead, the stacks can carry only numbers of families that
+  neither two nor three divides (zero is left out), so never three. And a demand that does not notice when one closed
+  half is twisted against the other holds for every number of families on the eight pieces used for
+  `any_number_of_families_on_eight_pieces`, or for none.
 * **Like arrows at an orbifold point** (`like_arrows_le`, `orbifold_families`): branes are the objects of string theory
   on which forces live. At a point of `ℂᵈ` divided by a finite group that keeps a supersymmetry, at most `d` like
   arrows, with the same start and end, run between two kinds of brane, so at most three families for three complex
@@ -19928,6 +19937,211 @@ theorem nine_branes_are_enough {u : ℤ} (h1 : 1 ≤ u) (h7 : u ≤ 7) :
     decide +kernel
 
 end ManyPieces
+
+/-! ### The threefold charge among four pieces, and demands that do not notice the twist
+
+Of four pieces that close up exactly with an arrow between two of them, one has a charge that is three times a coprime
+one, because twelve is a sum of four squares above zero in one way only, apart from the order
+(`closing_needs_threefold_charge`). If the four carry families of the Standard Model, this three is also the number of
+families (`families_are_the_threefold_charge`). If all four charges are coprime instead, the stacks can carry only
+numbers of families that neither two nor three divides, so one, five, seven, eleven and so on, never three
+(`coprime_charges_prime_to_six`; the number zero is left out). The last two results are about further demands that do
+not notice the twist of `closed_sets_twist`. They set no limit to the arrows between two sets that each close up
+exactly, if the pieces in question have charges other than zero that do not lie along the direction of the twist. And
+they cannot choose the number of families on the eight pieces used for `any_number_of_families_on_eight_pieces`. -/
+
+section TwistBlind
+
+/-- **Of four pieces that close up exactly with an arrow between two of them, one has a charge that is three times a
+coprime one, and the other three have coprime charges.** With an arrow no charge is zero (`four_pieces_all_joined`), so
+the pieces make at least one full turn, and four pieces allow no more (`turns_need_pieces`). So their strengths, the
+squares of the greatest common divisors of the charges, add up to twelve (`strengths_count_turns`), and `9 + 1 + 1 + 1`
+is the only way to write twelve as four squares above zero. In the list of `family_closes_with_three` the threefold
+charge is `(0, 3)`. That four pieces should close up is a choice, made after the three had been seen. -/
+theorem closing_needs_threefold_charge {p q : Fin 4 → ℤ} (h : roundTrip p q [0, 1, 2, 3] = 1)
+    (hne : ∃ j k, p j * q k - q j * p k ≠ 0) :
+    ∃ i, Int.gcd (p i) (q i) = 3 ∧ ∀ j, j ≠ i → IsCoprime (p j) (q j) := by
+  have hv : ∀ j, p j ≠ 0 ∨ q j ≠ 0 := fun j => by
+    by_contra h0
+    push Not at h0
+    obtain ⟨k, hk⟩ : ∃ k : Fin 4, j ≠ k := ⟨j + 1, by fin_cases j <;> decide⟩
+    refine (four_pieces_all_joined h hne hk).2 ?_
+    rw [h0.1, h0.2]
+    simp
+  have hg : ∀ j, 1 ≤ Int.gcd (p j) (q j) := fun j => Int.gcd_pos_iff.2 (hv j)
+  have h1 := strengths_count_turns h (x := 1) (y := 0) (Or.inl one_ne_zero)
+  have h2 := turns_need_pieces h (by simp) (fun i _ => hv i) 1 0
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, List.length_cons, List.length_nil] at h1 h2
+  have hco : ∀ j, Int.gcd (p j) (q j) = 1 → IsCoprime (p j) (q j) := fun j hj => Int.isCoprime_iff_gcd_eq_one.2 hj
+  have g0 := hg 0
+  have g1 := hg 1
+  have g2 := hg 2
+  have g3 := hg 3
+  have key : ∀ a b c d : ℕ, 1 ≤ a → 1 ≤ b → 1 ≤ c → 1 ≤ d → a ^ 2 + (b ^ 2 + (c ^ 2 + (d ^ 2 + 0))) = 12 →
+      (a = 3 ∧ b = 1 ∧ c = 1 ∧ d = 1) ∨ (a = 1 ∧ b = 3 ∧ c = 1 ∧ d = 1) ∨ (a = 1 ∧ b = 1 ∧ c = 3 ∧ d = 1) ∨
+        (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 3) := by
+    intro a b c d ha hb hc hd hs
+    have a3 : a ≤ 3 := by nlinarith
+    have b3 : b ≤ 3 := by nlinarith
+    have c3 : c ≤ 3 := by nlinarith
+    have d3 : d ≤ 3 := by nlinarith
+    interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;> simp_all
+  have ht : fullTurns p q 1 0 [0, 1, 2, 3] = 1 := by
+    have := Nat.one_le_pow 2 _ g0
+    have := Nat.one_le_pow 2 _ g1
+    omega
+  rw [ht] at h1
+  rcases key _ _ _ _ g0 g1 g2 g3 h1 with ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩
+  · exact ⟨0, a, fun j hj => hco j (by fin_cases j <;> first | exact absurd rfl hj | assumption)⟩
+  · exact ⟨1, b, fun j hj => hco j (by fin_cases j <;> first | exact absurd rfl hj | assumption)⟩
+  · exact ⟨2, c, fun j hj => hco j (by fin_cases j <;> first | exact absurd rfl hj | assumption)⟩
+  · exact ⟨3, d, fun j hj => hco j (by fin_cases j <;> first | exact absurd rfl hj | assumption)⟩
+
+/-- **If four stacks that close up exactly carry a number of families of the Standard Model other than zero, this number
+is the greatest common divisor of one of their charges, and the other three charges are coprime.** The stacks hold `3`,
+`2`, `1` and `1` branes and carry `u` copies of one family as in `CarriesFamilies`, or `-u` copies of its mirror image
+if `u` is below zero. So the strengths are `u²`, `1`, `1` and `1`, they add up to twelve, and the number of families is
+three. The proof takes this three from `equal_copies_are_three`, because the quark doublets and the `u^c` come in
+equally many copies, and the other three from `closing_needs_threefold_charge`. Nothing here says that nature asks its
+stacks to close up. -/
+theorem families_are_the_threefold_charge {u : ℤ} {p q : Fin 4 → ℤ} (hu : u ≠ 0)
+    (h : roundTrip p q [0, 1, 2, 3] = 1) (hF : CarriesFamilies u p q ![3, 2, 1, 1] 0 1 2 3) :
+    |u| = 3 ∧ ∃ i, (Int.gcd (p i) (q i) : ℤ) = |u| ∧ ∀ j, j ≠ i → IsCoprime (p j) (q j) := by
+  obtain ⟨-, -, hab, hca, -⟩ := hF
+  have hne : ∃ j k, p j * q k - q j * p k ≠ 0 := ⟨0, 1, by rwa [hab]⟩
+  have h3 : |u| = 3 := by
+    have h1 := equal_copies_are_three h hne (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
+      (by rw [hab, show p 0 * q 2 - q 0 * p 2 = -u by linear_combination -hca, abs_neg])
+    rwa [hab] at h1
+  obtain ⟨i, hi, hj⟩ := closing_needs_threefold_charge h hne
+  exact ⟨h3, i, by rw [hi, h3]; rfl, hj⟩
+
+/-- **If each of the four stacks of the Standard Model has a coprime charge, the stacks can carry just those numbers of
+families, other than zero, that are prime to six.** The stacks hold `3`, `2`, `1` and `1` branes and carry `u` copies of
+one family as in `CarriesFamilies`, or `-u` copies of its mirror image if `u` is below zero. Here `u` is not zero, and
+the two numbers of every charge have no common factor. So `u` is one, five, seven, eleven and so on, up to the sign:
+neither two nor three divides it. The reason: in a grid where the first charge is `(1, 0)` the others are `(t, u)`,
+`(-t - 1, -u)` and `(-t - 2, -u)`, so `u` is prime to the three consecutive numbers `t`, `t + 1` and `t + 2`, of which
+one is a multiple of three and at least one is even. The other way round, for every `u` prime to six the choice `t = 1`
+gives four coprime charges. Closing up is not asked for here. It would ask for a charge that is three times a coprime
+one (`closing_needs_threefold_charge`), so four pieces with an arrow cannot fulfil both demands. -/
+theorem coprime_charges_prime_to_six {u : ℤ} (hu : u ≠ 0) :
+    (∃ p q : Fin 4 → ℤ, (∀ i, IsCoprime (p i) (q i)) ∧ CarriesFamilies u p q ![3, 2, 1, 1] 0 1 2 3) ↔
+      IsCoprime u 6 := by
+  constructor
+  · rintro ⟨p, q, hc, -, -, hab, hca, hda, hbc, hbd, -⟩
+    obtain ⟨x, y, hxy⟩ := hc 0
+    obtain ⟨t, ht⟩ : ∃ t, t = x * p 1 + y * q 1 := ⟨_, rfl⟩
+    have b0 : p 1 = t * p 0 - u * y := by
+      linear_combination (-p 1) * hxy - (p 0) * ht - y * hab
+    have b1 : q 1 = t * q 0 + u * x := by
+      linear_combination (-q 1) * hxy - (q 0) * ht + x * hab
+    have c0 : p 2 = -(t + 1) * p 0 + u * y := by
+      refine mul_left_cancel₀ hu ?_
+      linear_combination (-p 0) * hbc - (p 1) * hca - (p 2) * hab - u * b0
+    have c1 : q 2 = -(t + 1) * q 0 - u * x := by
+      refine mul_left_cancel₀ hu ?_
+      linear_combination (-q 0) * hbc - (q 1) * hca - (q 2) * hab - u * b1
+    have d0 : p 3 = -(t + 2) * p 0 + u * y := by
+      refine mul_left_cancel₀ hu ?_
+      linear_combination (-p 0) * hbd - (p 1) * hda - (p 3) * hab - u * b0
+    have d1 : q 3 = -(t + 2) * q 0 - u * x := by
+      refine mul_left_cancel₀ hu ?_
+      linear_combination (-q 0) * hbd - (q 1) * hda - (q 3) * hab - u * b1
+    have h1 : IsCoprime u t := by
+      obtain ⟨r, s, h⟩ := hc 1
+      rw [b0, b1] at h
+      exact ⟨s * x - r * y, r * p 0 + s * q 0, by linear_combination h⟩
+    have h2 : IsCoprime u (t + 1) := by
+      obtain ⟨r, s, h⟩ := hc 2
+      rw [c0, c1] at h
+      exact ⟨r * y - s * x, -(r * p 0 + s * q 0), by linear_combination h⟩
+    have h3 : IsCoprime u (t + 2) := by
+      obtain ⟨r, s, h⟩ := hc 3
+      rw [d0, d1] at h
+      exact ⟨r * y - s * x, -(r * p 0 + s * q 0), by linear_combination h⟩
+    refine IsCoprime.of_isCoprime_of_dvd_right ((h1.mul_right h2).mul_right h3) ?_
+    have : t * (t + 1) * (t + 2) % 6 = 0 := by
+      have h : t % 6 = 0 ∨ t % 6 = 1 ∨ t % 6 = 2 ∨ t % 6 = 3 ∨ t % 6 = 4 ∨ t % 6 = 5 := by omega
+      rcases h with h | h | h | h | h | h <;> simp [Int.mul_emod, Int.add_emod, h]
+    exact Int.dvd_of_emod_eq_zero this
+  · intro h
+    have h2 : IsCoprime 2 u := (h.of_isCoprime_of_dvd_right (by norm_num)).symm
+    have h3 : IsCoprime 3 u := (h.of_isCoprime_of_dvd_right (by norm_num)).symm
+    refine ⟨![1, 1, -2, -3], ![0, u, -u, -u], ?_, ?_, ⟨rfl, rfl, rfl, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro i
+      fin_cases i
+      · exact isCoprime_one_left
+      · exact isCoprime_one_left
+      · exact h2.neg_neg
+      · exact h3.neg_neg
+    · intro j
+      fin_cases j <;> simp
+    all_goals simp <;> ring
+
+/-- **If two sets of pieces each close up exactly, a demand that does not notice the twist sets no limit to the arrows
+between a piece of one set and a piece of the other, as long as neither has the charge zero or a charge along the
+direction of the twist.** It is enough that the two sets close up exactly one after the other and that the second gives
+`1` or `-1` by itself. The demand `P` is any property of the charges of the second set that stays true when all of them
+are sheared along the direction `(x, y)`, by any amount. Take a piece `i` of the first set and a piece `j` of the
+second, neither with the charge zero or a charge along `(x, y)`. Then for every `N` the second set can be changed so
+that the whole still closes up exactly, the demand still holds and more than `N` arrows are left between `i` and `j`.
+Demands on the strengths of the pieces of the second set and on the arrows among them are of this kind, see
+`closed_sets_twist`. So such demands cannot limit the number of quark doublets, if these run between a piece of one set
+and a piece of the other. -/
+theorem twist_blind_rules_set_no_limit {ι κ : Type*} (P : (κ → ℤ) → (κ → ℤ) → Prop) {p q : ι → ℤ} {r s : κ → ℤ}
+    {l : List ι} {l' : List κ} (h : roundTrip p q l * roundTrip r s l' = 1)
+    (h' : roundTrip r s l' = 1 ∨ roundTrip r s l' = -1) {x y : ℤ}
+    (hP : ∀ (r s : κ → ℤ) (c : ℤ), P r s →
+      P (fun k => r k + c * (r k * y - s k * x) * x) (fun k => s k + c * (r k * y - s k * x) * y))
+    (h0 : P r s) {i : ι} {j : κ} (hi : p i * y - q i * x ≠ 0) (hj : r j * y - s j * x ≠ 0) (N : ℤ) :
+    ∃ r' s' : κ → ℤ, P r' s' ∧
+      roundTrip (Sum.elim p r') (Sum.elim q s') (l.map .inl ++ l'.map .inr) = 1 ∧ N < |p i * s' j - q i * r' j| := by
+  obtain ⟨m, hm⟩ : ∃ m, m = p i * s j - q i * r j := ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c, c = |m| + |N| + 1 := ⟨_, rfl⟩
+  have ht := closed_sets_twist h h' x y c (fun _ => rfl) (fun _ => rfl)
+  refine ⟨_, _, hP r s c h0, ht.1, ?_⟩
+  rw [ht.2.2.2 i j, ← hm]
+  have h1 : 1 ≤ |(p i * y - q i * x) * (r j * y - s j * x)| := Int.one_le_abs (mul_ne_zero hi hj)
+  have h2 : 0 ≤ c := by
+    rw [hc]
+    positivity
+  have h3 : c ≤ |c * (p i * y - q i * x) * (r j * y - s j * x)| := by
+    rw [mul_assoc, abs_mul, abs_of_nonneg h2]
+    nlinarith
+  have h4 := abs_sub_abs_le_abs_sub (c * (p i * y - q i * x) * (r j * y - s j * x)) (-m)
+  rw [abs_neg, sub_neg_eq_add, add_comm (c * (p i * y - q i * x) * (r j * y - s j * x))] at h4
+  have h5 := le_abs_self N
+  linarith
+
+/-- **On the eight pieces used for `any_number_of_families_on_eight_pieces`, a demand that does not notice when one
+closed half is twisted against the other holds for every number of families, or for none.** The charges are written out
+in the statement. The first four pieces close up exactly by themselves, the last four as well, and together they carry
+`u` families. The demand `P` is any property of eight charges with this feature: if it holds for charges whose two
+halves each close up exactly, it still holds after the last four charges are sheared along any direction, by any amount.
+If it holds for the pieces with one number of families, it holds for those with any other. So a rule that singles out
+three families on these eight pieces has to notice the twist, which leaves the strengths of all pieces and the arrows
+within each half as they are (`closed_sets_twist`). -/
+theorem twist_blind_rules_allow_all_or_none (P : (Fin 8 → ℤ) → (Fin 8 → ℤ) → Prop)
+    (hP : ∀ (p q : Fin 8 → ℤ) (x y c : ℤ), roundTrip p q [0, 1, 2, 3] = 1 → roundTrip p q [4, 5, 6, 7] = 1 → P p q →
+      P (fun j => if j < 4 then p j else p j + c * (p j * y - q j * x) * x)
+        (fun j => if j < 4 then q j else q j + c * (p j * y - q j * x) * y)) (u v : ℤ)
+    (h : P ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u]) :
+    P ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, v - 2, 9 - 3 * v, 2 * v - 7, 5 - v] := by
+  have h1 : roundTrip ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u]
+      ([0, 1, 2, 3] : List (Fin 8)) = 1 := by
+    simp [roundTrip, planeShear, Matrix.one_fin_two]
+  have h2 : roundTrip ![1, 0, -1, -2, 1, -3, 2, -1] ![-2, 3, -1, 1, u - 2, 9 - 3 * u, 2 * u - 7, 5 - u]
+      ([4, 5, 6, 7] : List (Fin 8)) = 1 := by
+    simp [roundTrip, planeShear, Matrix.one_fin_two]
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> ring
+  convert hP _ _ 0 1 (v - u) h1 h2 h using 1
+  · funext j
+    fin_cases j <;> simp
+  · funext j
+    fin_cases j <;> simp <;> ring
+
+end TwistBlind
 
 /-! ### Three colours, if there is light and charged matter can be heavy -/
 

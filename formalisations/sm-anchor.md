@@ -730,6 +730,27 @@ The module proves:
   hypercharge, or there are at least nine branes (`SMAnchor.other_numbers_need_nine_branes`). Six such pieces, with nine
   branes, can carry any number of families from one to seven, with at least as many arrows between single branes of like
   hypercharge, and one family with `M = 35` (`SMAnchor.nine_branes_are_enough`).
+- **The threefold charge among four pieces, and demands that do not notice the twist**
+  (`SMAnchor.closing_needs_threefold_charge`, `SMAnchor.families_are_the_threefold_charge`,
+  `SMAnchor.coprime_charges_prime_to_six`, `SMAnchor.twist_blind_rules_set_no_limit`,
+  `SMAnchor.twist_blind_rules_allow_all_or_none`): call a charge coprime if its two numbers have no common factor. If
+  four pieces close up exactly, in the order given, and there is an arrow between two of them, then one charge is three
+  times a coprime one and the other three are coprime (`SMAnchor.closing_needs_threefold_charge`). If the four are
+  stacks of `3`, `2`, `1` and `1` branes that carry `u` copies of one family, in the sense of
+  `SMAnchor.CarriesFamilies`, and `u` is not zero, then `|u| = 3`, and `|u|` is the greatest common divisor of one of
+  the charges (`SMAnchor.families_are_the_threefold_charge`). For a whole number `u` other than zero there are four
+  coprime charges with which such stacks carry `u` copies exactly if `u` is prime to six
+  (`SMAnchor.coprime_charges_prime_to_six`). Nothing is asked there about closing up. Now let two sets of pieces close
+  up exactly when one goes round the first and then round the second, and let going round the second alone give `1` or
+  `−1`. Let a demand on the charges of the second set stay true when all of them are sheared along a direction `e`, by
+  any amount, and let it hold. If `⟨vᵢ, e⟩ ≠ 0` for a piece `i` of the first set and `⟨vⱼ, e⟩ ≠ 0` for a piece `j` of
+  the second, then for every `N` the second set can be changed so that the whole still closes up exactly, the demand
+  still holds and `|m(i, j)| > N` (`SMAnchor.twist_blind_rules_set_no_limit`). Last, take the eight charges `(1, −2)`,
+  `(0, 3)`, `(−1, −1)`, `(−2, 1)`, `(1, u − 2)`, `(−3, 9 − 3u)`, `(2, 2u − 7)` and `(−1, 5 − u)`, which carry `u`
+  families and with which `SMAnchor.any_number_of_families_on_eight_pieces` is proved. Let a demand on eight charges
+  stay true when the last four are twisted against the first four, that is, sheared along any direction and by any
+  amount, as long as each half closes up exactly by itself. If the demand holds for these charges with one whole number
+  `u`, it holds for them with any other (`SMAnchor.twist_blind_rules_allow_all_or_none`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2429,6 +2450,20 @@ an arithmetic home and show where that home stops.
   and an empty piece brings no matter and no force. So seven branes are then enough for any number of families
   (`SMAnchor.seven_branes_with_empty_pieces`). So the three comes from the closing together with the demand for few
   pieces, or for few branes and no empty piece.
+- **The three families of four pieces are the three in `12 = 9 + 1 + 1 + 1`.** Four pieces that close up exactly, with
+  an arrow between two of them, turn every direction once full circle. Their strengths are squares above zero and add up
+  to twelve, and apart from the order there is one way only to write twelve like this. So one charge is three times a
+  coprime one and the other three are coprime (`SMAnchor.closing_needs_threefold_charge`), and if the four carry
+  families of the Standard Model, their number is this three (`SMAnchor.families_are_the_threefold_charge`). To ask
+  instead that all charges are coprime shuts out three: the four stacks can then carry one, five, seven, eleven and so
+  on copies of a family, any number that neither two nor three divides (`SMAnchor.coprime_charges_prime_to_six`). So
+  four pieces with an arrow between two of them cannot both close up exactly and have only coprime charges. On the eight
+  pieces used for `SMAnchor.any_number_of_families_on_eight_pieces` a demand that does not notice the twist of
+  `SMAnchor.closed_sets_twist` cannot choose the number of families, because it holds for all numbers or for none
+  (`SMAnchor.twist_blind_rules_allow_all_or_none`). Demands on the strengths of the pieces and on the arrows within each
+  half are of this kind. A rule that singles out three there has to notice the twist. All this is about lists of
+  whole-number charges. Nothing here says that nature asks its pieces to close up, or that it follows any other rule
+  named here.
 - **Among sets that close up exactly, with a strong and a weak force and no empty piece, three is the cheapest number of
   families by branes, but not by matter fields.** Pieces with charges other than zero that close up exactly and balance,
   none of them empty, with a stack of three or more branes and another of two or more, have seven branes or at least
@@ -3124,6 +3159,9 @@ No paper here uses these results; they are formalised for their own sake.
   without charge, can be many, and nothing is said about their masses. In `SMAnchor.further_pieces_close_any_set` and
   `SMAnchor.seven_branes_with_empty_pieces` the further pieces have no number of branes; that they may be empty, and
   then bring no matter and no force, is told in words.
+- **Demands that do not notice the twist.** In `SMAnchor.twist_blind_rules_set_no_limit` and
+  `SMAnchor.twist_blind_rules_allow_all_or_none` a demand is any property `P` of the charges, and that the shears keep
+  it is a hypothesis about `P`. So the two results say nothing about a rule until this has been checked for it.
 - **Three families at three points as tables of complex numbers.** The numbers `0`, `1`, `2` are the elements of
   `ZMod 3`; no space, brane or Higgs field occurs in Lean. `SMAnchor.HeaviestFamily` asks for two vectors of length one
   that the table and its conjugate transpose carry into each other with the same factor `m > 0`, and for the squares of
@@ -3598,6 +3636,15 @@ No paper here uses these results; they are formalised for their own sake.
   least three branes, another of at least two and no piece empty, four have seven branes or at least ten
   (`SMAnchor.lists_below_ten_branes`), five never close up exactly, and six or more hold at least `3 + 2 + 4`. The sets
   of six pieces were found by a search and are checked by computation.
+- **The threefold charge among four pieces.** With an arrow no charge is zero (`SMAnchor.four_pieces_all_joined`), so
+  the strengths `gcd(pⱼ, qⱼ)²` are at least one. By `SMAnchor.turns_need_pieces` four pieces make at most one full turn,
+  and by `SMAnchor.strengths_count_turns` the strengths add up to twelve. That families on such stacks are three in
+  number follows from `SMAnchor.equal_copies_are_three`. For coprime charges take `w` with `⟨v₀, w⟩ = 1`. The numbers of
+  arrows of `SMAnchor.CarriesFamilies` then give `v₁ = t v₀ + u w`, `v₂ = −(t + 1) v₀ − u w` and
+  `v₃ = −(t + 2) v₀ − u w` for a whole number `t`. So `u` is prime to `t`, `t + 1` and `t + 2`, whose product is a
+  multiple of six. The other way round, `t = 1` serves every `u` that is prime to six. The first result on demands uses
+  `SMAnchor.closed_sets_twist` with a shear that is large enough. The second uses only the hypothesis on the demand,
+  once, for the shear along `(0, 1)` that leads from one number of families to the other.
 - **Like arrows.** The two inequalities add up to `m (x + y) ≤ d (x + y)`. For a difference of three every `aᵣ` is `j`
   and none is `−j`; then `3j = 0`, and `j` generates `ℤ_N`, so `N` divides three, and `N = 1` would make `j = −j`.
 - **Three families at three points.** Beside the given basis there are three others, with even spreads as rows, in which

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3271 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3276 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 1983 |
+| `lib/core` | 320 | 1988 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2133,6 +2133,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.other_numbers_need_nine_branes`: On a stack of three branes, a stack of two and single branes that close up exactly, three families can do with seven branes, and any other number of families takes at least nine ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.seven_branes_with_empty_pieces`: If pieces may be empty, seven branes are enough for any number of families, and the whole closes up exactly ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.nine_branes_are_enough`: Nine branes are enough for every number of families from one to seven, also with a right-handed neutrino in each family, and one family can then have fewer matter fields than three families on seven branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.closing_needs_threefold_charge`: Of four pieces that close up exactly with an arrow between two of them, one has a charge that is three times a coprime one, and the other three have coprime charges ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_are_the_threefold_charge`: If four stacks that close up exactly carry a number of families of the Standard Model other than zero, this number is the greatest common divisor of one of their charges, and the other three charges are coprime ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coprime_charges_prime_to_six`: If each of the four stacks of the Standard Model has a coprime charge, the stacks can carry just those numbers of families, other than zero, that are prime to six ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twist_blind_rules_set_no_limit`: If two sets of pieces each close up exactly, a demand that does not notice the twist sets no limit to the arrows between a piece of one set and a piece of the other, as long as neither has the charge zero or a charge along the direction of the twist ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twist_blind_rules_allow_all_or_none`: On the eight pieces used for `any_number_of_families_on_eight_pieces`, a demand that does not notice when one closed half is twisted against the other holds for every number of families, or for none ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.cubic_total`: The cubic anomaly of the matter ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_complete`: No cubic anomaly means complete families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.netFamilies_pairs`: With pairs and opposite singles only, the pairs count the families ([note](../formalisations/sm-anchor.md))
