@@ -1306,6 +1306,27 @@ The module proves:
   `L + ∑ᵢ (n i ^ 2 − 1)` and `w` times `h · n b`, added up. Then a world is a smallest one if and only if `L = 1`,
   `h = 1`, `∑ᵢ (n i ^ 2 − 1) = 11` and `SMAnchor.IsFamilies 3 (r + s)` holds for its light. For `r = s = 0`, `u = 7/4`
   and `v = w = 2` the size of every world is at least `427/4`, with equality if and only if the same holds.
+- **The smallest light on the grid `E₈`** (`SMAnchor.smallest_light_iff`, `SMAnchor.lock_of_the_smallest_light`,
+  `SMAnchor.each_field_has_its_multiple`, `SMAnchor.longest_light_iff`, `SMAnchor.only_light_lengths`): let `(x, y)` be
+  the product on `ℚ⁸` whose table is the Cartan matrix of `E₈` (`CartanMatrix.E 8` in Mathlib). The strings are the
+  `240` vectors `r ∈ ℤ⁸` with `(r, r) = 2` (`SMAnchor.mem_gridStrings`). Let `T` be a set of strings, let `x ∈ ℤ⁸`, and
+  let `y ∈ ℚ⁸` be what is left of `x`: `(r, y) = 0` for all `r ∈ T`, and `x − y` is a combination of elements of `T`
+  with rational coefficients. If `y ≠ 0`, then `(y, y) ≥ 1/30`. Equality holds if and only if `y = v/30` for some
+  `v ∈ ℤ⁸` with `SMAnchor.CarriesHypercharge v` such that every `w ∈ ℤ⁸` with `(r, w) = 0` for all `r ∈ T` is a whole
+  multiple of `v`. Some `T` and `x` reach `1/30`. `SMAnchor.CarriesHypercharge v` says two things. There are seven
+  strings `s` with `(s, v) = 0` whose products with each other are the Cartan matrices of `A₂`, `A₁` and `A₄`, side by
+  side. And the `240` strings have the following charges under `SU(3)`, `SU(2)` and `v`, which is read as `6Y`, each
+  exactly as often as listed: five copies of a family `(3, 2)₁`, `(3̄, 1)₋₄`, `(3̄, 1)₂`, `(1, 2)₋₃`, `(1, 1)₆`, five
+  further copies of `(3̄, 1)₂` and `(1, 2)₋₃`, one `(3̄, 2)₅`, the opposites of all these, the six strings of `SU(3)`
+  and the two of `SU(2)` with `6Y = 0`, and twenty times only zeros. Now let `v` be such a vector. There are strings
+  `s₁`, `s₂`, `s₃` with `(sᵢ, v) = 0` whose products with each other are the Cartan matrices of `A₂` and `A₁`, side by
+  side, and such that the lists `((x, s₁), (x, s₂), (x, s₃), (x, v))` for `x ∈ ℤ⁸` are exactly the elements of
+  `SMAnchor.lockCharges 6`, that is, the lists `(a, b, c, y)` of whole numbers with `6 ∣ y − 3c + 2(a − b)`. If `T` is
+  the set of all strings `r` with `(r, v) = 0`, then `(x, v) · v/30` is left of every `x ∈ ℤ⁸`, and for a whole number
+  `m` there is a string `r` with `(r, v) = m` if and only if `|m| ≤ 6`. A vector `v ∈ ℤ⁸` is called the only light if
+  `v ≠ 0` and if every `w ∈ ℤ⁸` that has the product zero with all strings `r` with `(r, v) = 0` is a whole multiple of
+  `v`. For these lights `(v, v)` takes exactly the values `2`, `4`, `6`, `8`, `12`, `14`, `20` and `30`, and those with
+  `(v, v) = 30` are exactly the `v` with `SMAnchor.CarriesHypercharge v`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3709,6 +3730,28 @@ an arithmetic home and show where that home stops.
   that of a gas hotter than all masses, in which a matter field counts `7/4` and a force carrier and a Higgs component
   `2` each. Cosmology uses this count for the hot early universe, and for the Standard Model it is `106.75`. With the
   facts above no world has less (`SMAnchor.hot_universe_count_iff`).
+- **Take twelve branes that go round exactly once and ask how small a light can be. The smallest size is `1/30`, and the
+  only stacks that reach it have three, two and five branes. The other strings of the grid then have the hypercharges of
+  quarks and leptons, of one further kind of field and of their mirror images. This is no anchor: the stack of five has
+  a force that nobody has seen, quarks and leptons come in five and ten copies and not in three, every field has its
+  mirror image, and the link was found by looking at a table.** (`SMAnchor.smallest_light_iff`) A light can be described
+  here by a point that lies on all curves of a family of curves, and its size is the usual one for points of curves.
+  That `1/30` is the smallest is a theorem of K. Oguiso and T. Shioda (1991). So the three and the two of the strong and
+  the weak force come out of "as small as possible" here, and the lock of six comes with them
+  (`SMAnchor.lock_of_the_smallest_light`). Three and two also come out in the items on the smallest matter, by other
+  demands. The further kind of field has the charges of the `X` and `Y` particles of grand unification with the group
+  `SU(5)`. That this group and with it the hypercharges of a family fit into `E₈` is long known. In this grid every
+  field has its mirror image, so nothing keeps quarks and leptons from being heavy; further hidden directions can take
+  mirror images away (known, not treated here). No strength of a force and no mass follows. That the branes go round
+  exactly once and that the light is as small as possible are choices. Twelve such branes are only half of what the
+  closed sphere of F-theory has. That has twenty-four, which makes two full turns (Vafa 1996, pp. 3 and 4). The smallest
+  size is then `11/420`, and the stacks have seven, five, four, three and two branes (K. Nishiyama, as quoted by N. D.
+  Elkies, p. 2, with the stacks on p. 14, not formalised). There is a small dictionary in this
+  (`SMAnchor.each_field_has_its_multiple`). Of a string its charge `6Y` times the smallest vector is left. So each of
+  the first six multiples of the smallest point belongs to one kind of field: the first to the quark doublet, the second
+  to the down-type antiquark, the third to the lepton doublet, the fourth to the up-type antiquark, the fifth to the
+  further kind and the sixth to the positron, up to mirror images. N. D. Elkies shows that a point has the smallest size
+  exactly if its first six multiples are integral points (Theorem 1, not formalised).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4091,6 +4134,15 @@ itself. What is proved is relative, as listed.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
+- The smallest light on the grid `E₈`: N. D. Elkies, *Points of low height on elliptic curves and surfaces I*, arXiv
+  math/0608593 (2006), Theorem 1 (p. 2) for the smallest size `1/30`, which is quoted there from K. Oguiso and T.
+  Shioda, *The Mordell–Weil lattice of a rational elliptic surface*, Comment. Math. Univ. St. Pauli 40 (1991), 83–99,
+  for all families of curves that reach it and for the six integral multiples; p. 4 for the two special families with
+  one more brane on a stack; Theorem 2 (p. 2) and p. 14, eq. (30), for two full turns, where the smallest size `11/420`
+  is quoted from K. Nishiyama. The points as strings between twelve branes: M. Fukae, Y. Yamada and S.-K. Yang,
+  *Mordell–Weil Lattice via String Junctions*, arXiv hep-th/9909122 (1999), whose Table 2 lists `A₄ ⊕ A₂ ⊕ A₁` with
+  `1/30` as No. 56 (p. 15). That the group of the Standard Model fits into the series of the groups `Eₙ`: K.-S. Choi,
+  *On the Standard Model Group in F-theory*, arXiv 1309.7297 (2013), p. 2.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4755,6 +4807,20 @@ No paper here uses these results; they are formalised for their own sake.
   has no such force. There a Higgs field only breaks one of the lights, and such a world can have fewer particles, but
   it has no weak force. And matter and antimatter have to differ through the mixing of the quarks by the force of `b`,
   not only through other forces or through the Higgs fields.
+- **The smallest light on the grid `E₈`.** Only statements about the grid are formalised. That the strings between
+  twelve branes form this grid, apart from loops round all of them, is quoted. So is that the points of a family of
+  curves over the complex numbers which goes round once are, apart from points of finite order, the vectors that are
+  left over from it, with these sizes. "Stacks of three, two and five branes" stands for the forces `SU(3)`, `SU(2)` and
+  `SU(5)`. In two special families with the size `1/30` one more brane lies on the stack of three or on the stack of
+  two, and the forces stay the same (N. D. Elkies, p. 4, not formalised). `SMAnchor.CarriesHypercharge` names only seven
+  of the strings of the three stacks. That the `28` strings with the charge zero are exactly the `6 + 2 + 20` strings of
+  these stacks follows by counting. The statement holds for every set `T` of strings, also for one that belongs to no
+  family of curves, and `T` can be a part of the strings of the three stacks. That `T` then joins all branes of each
+  stack, so that its forces are the same, follows by hand from the last part of `SMAnchor.smallest_light_iff`. The list
+  of charges gives those under the stacks of three and two and under `v`, but not those under the stack of five. That
+  the five and the ten copies form a `5` and a `10` of its force `SU(5)` is known and not formalised. That the charges
+  under `SU(3)`, `SU(2)` and `v` make up the group `S(U(2) × U(3))` is the textbook step from charges to a group and not
+  formalised either.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5560,6 +5626,31 @@ No paper here uses these results; they are formalised for their own sake.
   more than such a world with one family, and at least twelve force carriers and two Higgs components fewer. So it is
   smaller if a matter field counts no more than a force carrier. Among all other worlds it has the smallest number of
   every kind at once. So a world is one of the smallest only if it has all three of these numbers.
+- **The smallest light on the grid `E₈`.** Let `u` be a positive multiple of `y` that lies in the grid. There are eight
+  mirrors, one for each of eight strings that span the grid, and they keep all products. After finitely many of them `u`
+  has no negative product with the eight strings, because every step makes the sum of the entries larger and this sum is
+  bounded. The same mirrors are applied to `T`, `x` and `y`, and in the last part also to `v` and `w`, and the letters
+  below stand for the moved vectors. If `y ≠ 0`, then `u` has a positive product with one of them, say with the number
+  `i`. The entries of a string are all at least zero or all at most zero. So a string that does not feel `u` has the
+  entry number `i` equal to zero, and it does not feel the light `ωᵢ` that only the string number `i` of the eight
+  feels. Therefore no string of `T` feels `ωᵢ`, and `(y, ωᵢ) = (x, ωᵢ)` is a whole number. It is positive because all
+  entries of the eight lights are. So `1 ≤ (y, ωᵢ)² ≤ (y, y) (ωᵢ, ωᵢ)` by the inequality of Cauchy and Schwarz, and the
+  eight numbers `(ωᵢ, ωᵢ)` are `4`, `8`, `14`, `30`, `20`, `12`, `6` and `2`. If `(y, y) = 1/30`, all of this holds with
+  equality, so `y = ωᵢ/30` for the light with `30`. Its table of charges is checked by computation, and the mirrors
+  carry it to every other place. In the other direction the sum of the squares `(r, v)²` over all strings is
+  `60 (v, v)`, and the table gives `1800`. For the last part let `w` have the product zero with all strings of `T`, add
+  a large multiple of `v` to it, and move the sum `u` in the same way. If `u` has a positive product with the string
+  number `i`, then `ωᵢ` is again felt by no string of `T`. So `(v, ωᵢ) = 30 (x, ωᵢ)` is a multiple of `30`, and by
+  Cauchy and Schwarz it is positive only for `ωᵢ = v`. This happens at least once, because `(u, v) > 0`. Any two of the
+  eight lights have a positive product with each other, so there is no other such `i`, and `u` is a multiple of `v`. The
+  list of the `240` strings is complete because the mirrors lead from the list to the list, and because the highest
+  string is the only one without a negative product with the eight strings. For the multiples: the seven strings of the
+  stacks and `v` are a basis of the space `ℚ⁸` (not of the grid), because the products of the seven are a table that can
+  be inverted, and `v` is not zero and has the product zero with all seven. So every vector that has the product zero
+  with `v` is a combination, with fractions as coefficients, of strings that do not feel `v`. For the lock of six: the
+  table shows its condition for the eight strings that span the grid, and it carries over to sums. In the other
+  direction the charges of the quark doublet, the down-type antiquark, the lepton doublet and the positron already span
+  all charges that the lock allows.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

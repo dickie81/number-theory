@@ -3693,6 +3693,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.least_numbers_of_a_world
 #print axioms SMAnchor.smallest_world_iff
 #print axioms SMAnchor.hot_universe_count_iff
+#print axioms SMAnchor.smallest_light_iff
+#print axioms SMAnchor.each_field_has_its_multiple
+#print axioms SMAnchor.lock_of_the_smallest_light
+#print axioms SMAnchor.only_light_lengths
+#print axioms SMAnchor.longest_light_iff
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges
