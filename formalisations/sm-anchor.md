@@ -1074,33 +1074,32 @@ The module proves:
 - **Which stacks can stay together at one point** (`SMAnchor.arrows_into_weak_stack_at_one_point`,
   `SMAnchor.families_staying_together_at_one_point`, `SMAnchor.families_staying_together_with_mirror_iff`,
   `SMAnchor.families_filling_a_point_and_staying_together_iff`, `SMAnchor.filled_without_mirror_staying_together_iff`,
-  `SMAnchor.more_families_staying_together_without_mirror`,
-  `SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`): let pieces with the charges `z₁, …, zₘ`
-  lie on places in this order, and write `u ∧ z = u₁z₂ − u₂z₁`, so that `zᵢ ∧ zⱼ` arrows run from the piece `i` to the
-  piece `j`. Two things are asked for (`SMAnchor.StayTogether`). First, there is a pair `u₀` of coprime numbers for
-  which `Nᵢ = uᵢ₋₁ ∧ zᵢ` and `uᵢ = uᵢ₋₁ + Nᵢ zᵢ` give `Nᵢ ≥ 1` for every `i`, and `uₘ = u₀` (`SMAnchor.SplitsAlong`).
-  Second, take for any piece the pieces after it and then those before it, in this order. They are a run of pieces whose
-  arrows to it all have one direction, followed by a run with the other direction, where no arrows are allowed in both
-  (`SMAnchor.WellSplit`). Now let such pieces lie at one point as in `SMAnchor.AtOnePoint`, and let a mirror keep the
-  charge of the first piece `b` and carry the others into each other in the reverse order. Then the sum of
-  `Nᵢ · max(zᵢ ∧ b, 0)` over the other pieces is `3` if none of them is its own image, and else `2`, `3` or `4`
-  (`SMAnchor.arrows_into_weak_stack_at_one_point`). Let `s` be a set of these pieces with `zᵢ ∧ b ≥ 1` for each. Then at
-  most four arrows run from `s` to `b`. If no piece but `b` is its own image, there are at most three. If there are
-  three in this case, no arrows run between `b` and a piece that is neither in `s` nor the image of one in `s`. And if
-  `s` is not empty and as many arrows run to `b` from a second set of this kind, which shares no piece with `s`, there
-  is only one (`SMAnchor.families_staying_together_at_one_point`). Next let `s`, `c` and the arrows be as in the last
-  item, with no piece but `b` its own image. With the demands for a fourth colour the number of arrows from `s` to `b`
-  can be `1`, `2` or `3`, and with the demand on hypercharge only `1`
+  `SMAnchor.more_families_staying_together_without_mirror`, `SMAnchor.four_families_staying_together_with_mirror`): let
+  pieces with the charges `z₁, …, zₘ` lie on places in this order, and write `u ∧ z = u₁z₂ − u₂z₁`, so that `zᵢ ∧ zⱼ`
+  arrows run from the piece `i` to the piece `j`. Two things are asked for (`SMAnchor.StayTogether`). First, there is a
+  pair `u₀` of coprime numbers for which `Nᵢ = uᵢ₋₁ ∧ zᵢ` and `uᵢ = uᵢ₋₁ + Nᵢ zᵢ` give `Nᵢ ≥ 1` for every `i`, and
+  `uₘ = u₀` (`SMAnchor.SplitsAlong`). Second, take for any piece the pieces after it and then those before it, in this
+  order. They are a run of pieces whose arrows to it all have one direction, followed by a run with the other direction,
+  where no arrows are allowed in both (`SMAnchor.WellSplit`). Now let such pieces lie at one point as in
+  `SMAnchor.AtOnePoint`, and let a mirror keep the charge of the first piece `b` and carry the others into each other in
+  the reverse order. Then the sum of `Nᵢ · max(zᵢ ∧ b, 0)` over the other pieces is `3` if none of them is its own
+  image, and else `2`, `3` or `4` (`SMAnchor.arrows_into_weak_stack_at_one_point`). Let `s` be a set of these pieces
+  with `zᵢ ∧ b ≥ 1` for each. Then at most four arrows run from `s` to `b`. If no piece but `b` is its own image, there
+  are at most three. If there are three in this case, no arrows run between `b` and a piece that is neither in `s` nor
+  the image of one in `s`. And if `s` is not empty and as many arrows run to `b` from a second set of this kind, which
+  shares no piece with `s`, there is only one (`SMAnchor.families_staying_together_at_one_point`). Next let `s`, `c` and
+  the arrows be as in the last item, with no piece but `b` its own image. With the demands for a fourth colour the
+  number of arrows from `s` to `b` can be `1`, `2` or `3`, and with the demand on hypercharge only `1`
   (`SMAnchor.families_staying_together_with_mirror_iff`). If besides every piece but `b` is `c`, one in `s` or an image
   of one of these, then with the demands for a fourth colour the number can only be `3`, and with the demand on
   hypercharge there are no such pieces (`SMAnchor.families_filling_a_point_and_staying_together_iff`). If `c` is its own
   image too, four pieces in `s` with one arrow each to `b` and one each from `c` can stay together
-  (`SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`). Without a mirror let pieces as in
-  `SMAnchor.StacksFillPoint` stay together. If as many arrows run between `v` and `w`, in either direction, as from `s`
-  to `b`, there are three, and `n = 1`, and such pieces exist. If no arrows run between `v` and `w`, then `n = 1` as
-  well (`SMAnchor.filled_without_mirror_staying_together_iff`). If other pieces are allowed besides those named, pieces
-  as in `SMAnchor.StacksWithoutMirror` with `n = 3` and `m = 2` can stay together with `4`, `5` and `6` arrows from `s`
-  to `b`, and as many between `v` and `w` (`SMAnchor.more_families_staying_together_without_mirror`).
+  (`SMAnchor.four_families_staying_together_with_mirror`). Without a mirror let pieces as in `SMAnchor.StacksFillPoint`
+  stay together. If as many arrows run between `v` and `w`, in either direction, as from `s` to `b`, there are three,
+  and `n = 1`, and such pieces exist. If no arrows run between `v` and `w`, then `n = 1` as well
+  (`SMAnchor.filled_without_mirror_staying_together_iff`). If other pieces are allowed besides those named, pieces as in
+  `SMAnchor.StacksWithoutMirror` with `n = 3` and `m = 2` can stay together with `4`, `5` and `6` arrows from `s` to
+  `b`, and as many between `v` and `w` (`SMAnchor.more_families_staying_together_without_mirror`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3270,13 +3269,12 @@ an arithmetic home and show where that home stops.
   weak stack alone on it. Without a mirror, and with places that stay empty, four, five and six families can stay
   together (`SMAnchor.more_families_staying_together_without_mirror`), and with a mirror four can if the single brane is
   its own image too, also with a stack on every place, a case that the last item leaves out
-  (`SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`). None of this explains three families.
-  The mirror, the weak stack on it, the three colours and the strings of one family are put in, one and two families can
-  stay together as well if places are empty, and three was known beforehand. That one point can hold three families is
-  known too. At the simplest such point they come from the three complex directions of the hidden space (Aldazabal,
-  Ibáñez, Quevedo and Uranga 2000). There all families share one strong force. In all examples here every family has its
-  own, and nothing says what merges them. Hidden directions have never been seen, and no mass and no strength of a force
-  follows.
+  (`SMAnchor.four_families_staying_together_with_mirror`). None of this explains three families. The mirror, the weak
+  stack on it, the three colours and the strings of one family are put in, one and two families can stay together as
+  well if places are empty, and three was known beforehand. That one point can hold three families is known too. At the
+  simplest such point they come from the three complex directions of the hidden space (Aldazabal, Ibáñez, Quevedo and
+  Uranga 2000). There all families share one strong force. In all examples here every family has its own, and nothing
+  says what merges them. Hidden directions have never been seen, and no mass and no strength of a force follows.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation

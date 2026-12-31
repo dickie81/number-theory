@@ -548,19 +548,19 @@ singles the group out, and the facts that limit the answer.
 * **Which stacks can stay together at one point** (`arrows_into_weak_stack_at_one_point`,
   `families_staying_together_at_one_point`, `families_staying_together_with_mirror_iff`,
   `families_filling_a_point_and_staying_together_iff`, `filled_without_mirror_staying_together_iff`,
-  `more_families_staying_together_without_mirror`, `four_families_staying_together_if_two_stacks_are_their_own_images`):
-  a brane that is free to leave the point splits there into branes at the places. Let there be at least one of them at
-  every place, and let every place be well split: on the way from it once round all others, the arrows between it and
-  them change their direction at most once. Let all charges be simple, and let a mirror carry the places into each other
-  and keep the weak stack and no other place. Then exactly three arrows end on the weak stack, each counted with the
-  number of branes into which a free brane splits at its start. So the strong stacks carry at most three families, and
-  only one if the lepton doublets come from other places than the quark doublets. With the leptons as a fourth colour
-  one, two and three families occur. Of the sets of the last entry that fill a point, with at least two colours, only
-  one kind can stay together: three families, with a mirror and with the leptons as a fourth colour. Without a mirror
-  and with empty places four, five and six families can stay together. With a mirror four can if the single brane is its
-  own image too, also with a stack on every place, a case that the last entry leaves out. The mirror, the weak stack on
-  it, the three colours and the strings of one family are put in, three families were known beforehand, and in all
-  examples every family has a strong force of its own.
+  `more_families_staying_together_without_mirror`, `four_families_staying_together_with_mirror`): a brane that is free
+  to leave the point splits there into branes at the places. Let there be at least one of them at every place, and let
+  every place be well split: on the way from it once round all others, the arrows between it and them change their
+  direction at most once. Let all charges be simple, and let a mirror carry the places into each other and keep the weak
+  stack and no other place. Then exactly three arrows end on the weak stack, each counted with the number of branes into
+  which a free brane splits at its start. So the strong stacks carry at most three families, and only one if the lepton
+  doublets come from other places than the quark doublets. With the leptons as a fourth colour one, two and three
+  families occur. Of the sets of the last entry that fill a point, with at least two colours, only one kind can stay
+  together: three families, with a mirror and with the leptons as a fourth colour. Without a mirror and with empty
+  places four, five and six families can stay together. With a mirror four can if the single brane is its own image too,
+  also with a stack on every place, a case that the last entry leaves out. The mirror, the weak stack on it, the three
+  colours and the strings of one family are put in, three families were known beforehand, and in all examples every
+  family has a strong force of its own.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -31977,7 +31977,7 @@ fit, but these stacks could not stay together at one point.
 The limit of three needs the mirror, and it needs the weak stack alone on it. Without a mirror, and with places that
 stay empty, four, five and six families can stay together (`more_families_staying_together_without_mirror`). With a
 mirror four can if the single brane is its own image too, also with a stack on every place, a case that the last section
-leaves out (`four_families_staying_together_if_two_stacks_are_their_own_images`).
+leaves out (`four_families_staying_together_with_mirror`).
 
 That one point can hold three families is known. At the simplest point they come from the three complex directions of
 the hidden space, and all of them share one strong stack (G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, arXiv
@@ -32935,7 +32935,7 @@ needs that no other place is its own image. There are ten places, and each holds
 stack lies on the place `0`, the single brane on the place `5`, the four strong stacks lie on the places `6` to `9` and
 their images on the other four. With every strong stack comes one quark doublet and one up antiquark, each with a
 lepton. `FourthColour` leaves this case out. -/
-theorem four_families_staying_together_if_two_stacks_are_their_own_images :
+theorem four_families_staying_together_with_mirror :
     ∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 10 → ℤ) (σ : Fin 10 → Fin 10) (s : Finset (Fin 10)) (b c : Fin 10)
       (l : List (Fin 10)), IsMirror R ∧ PointWithMirror R p q σ b l 2 ∧
         (R 0 0 * p b + R 0 1 * q b = p b ∧ R 1 0 * p b + R 1 1 * q b = q b) ∧ (c ∈ l ∧ σ c = c) ∧

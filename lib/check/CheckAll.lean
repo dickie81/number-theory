@@ -3630,7 +3630,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.families_staying_together_at_one_point
 #print axioms SMAnchor.families_staying_together_with_mirror_iff
 #print axioms SMAnchor.families_filling_a_point_and_staying_together_iff
-#print axioms SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images
+#print axioms SMAnchor.four_families_staying_together_with_mirror
 #print axioms SMAnchor.filled_without_mirror_staying_together_iff
 #print axioms SMAnchor.more_families_staying_together_without_mirror
 #print axioms SMAnchor.like_arrows_le
