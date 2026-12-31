@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3420 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3423 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2132 |
+| `lib/core` | 322 | 2135 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2485,6 +2485,9 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.each_feature_is_needed`: If one of these six demands of `FeaturesOfOurWorld` is left out, fewer than 45 matter fields are enough for three families of quarks: 24 without the masses from the Higgs field, 39 without whole charges, 40 without a neutrino, 30 with two colours, 39 if the weak force may have an anomaly together with light, and 43 if the number of doublets may be odd ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.smallest_matter_with_dark_matter_iff`: Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter from antimatter and in which there is dark matter beside at least two neutrinos with a mass, in the sense of `DarkMatterBesideNeutrinos`, those with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image and three strings that feel none of the forces ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`: In the smallest matter of `smallest_matter_with_dark_matter_iff` there are three neutrinos and three strings that feel nothing, and as long as one of these three has no coupling with the Higgs field, a combination of the neutrinos gets no mass from these couplings, whatever the strengths of the others are ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.least_numbers_of_a_world`: Let strings between stacks of branes be the only matter, and let all Higgs fields end on one and the same stack. Then a world with a few plain facts of ours has at least twelve force carriers and two Higgs components, and at least `45` matter fields unless that stack holds four or more branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_world_iff`: Let strings between stacks of branes be the only matter, let all Higgs fields end on one and the same stack, and let a matter field count no more than a force carrier. Then the smallest world with a few plain facts of ours is the Standard Model with three families, one Higgs field and one light, or its mirror image ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hot_universe_count_iff`: Let strings between stacks of branes be the only matter, and let all Higgs fields end on one and the same stack. Then a world with a few plain facts of ours has at least `106.75` particle states in the count that cosmology uses for the hot early universe, and only the Standard Model with three families, one Higgs field and one light, or its mirror image, has so few ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

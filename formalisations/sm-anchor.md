@@ -1281,6 +1281,31 @@ The module proves:
   nothing, and for every table `M` of this size with a column of zeros and every table `R` there is a `v ≠ 0` such that
   the table with the blocks `0`, `M`, `Mᵀ` and `R` takes `(v, 0)` to zero
   (`SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`).
+- **The smallest world** (`SMAnchor.smallest_world_iff`, `SMAnchor.least_numbers_of_a_world`,
+  `SMAnchor.hot_universe_count_iff`): places, branes and strings are as in the statement on the smallest matter with a
+  Higgs field, now with a whole charge `q k i` of the place `i` under each of `L` lights. There are `h` Higgs fields on
+  one place `b`. The field `j` has the whole charge `H j k` under the light `k` and a value in `ℂ ^ (n b)`.
+  `SMAnchor.LightIsLeft` says of whole numbers `c k` for the lights and `d r` for the branes of `b` that `∑ᵣ d r = 0`,
+  that `∑ₖ c k H j k + d r = 0` for every entry `r` of the value of `j` that is not zero, and that `∑ₖ c k H j k ≠ 0`
+  for some field `j` whose value is not zero. `SMAnchor.matterLeftOver` lists the charges of all strings under `SU(n i)`
+  for `i ≠ b` and under the mixture that is `∑ₖ c k q k i` for the branes of `i ≠ b` and `∑ₖ c k q k b + d r` for the
+  brane `r` of `b`. `SMAnchor.IsWorld r s` says that there are a place `a`, values and such `c` and `d` with the
+  following properties. The sums `∑ⱼ m a j n j` and, for every `k`, `∑ⱼ m b j n j (q k j − q k b)` are zero. The lists
+  of the charges of `n a` branes and of their opposites under `SU(n a)` differ. If `n b ≥ 3`, then also
+  `∑ⱼ m b j n j = 0`, and `|m a b| ≥ 2`, or for some `r` some unitary matrix with `|m a b|` times as many rows as there
+  are `t` with `d t = d r` cannot be made real by phases for its rows and columns. Nothing more is asked then. If
+  `n b = 2`, this sum is even, and some unitary matrix with `|m a b|` rows cannot be made real by phases for its rows
+  and columns. In this case the strings on `b` whose charges in the list are not all zero also have, as a list, exactly
+  the opposite charges of the strings off `b` whose charges are not all zero. Some string on `b` has only charges that
+  are zero, and charges are whole as in `SMAnchor.FeaturesOfOurWorld`. And there is a complex table of rank at least `r`
+  with at least `s` columns of zeros, which has a row for each string on `b` and a column for each string off `b` whose
+  charges are all zero. Now let `r + s ≤ 3`. Then every such world has `L + ∑ᵢ (n i ^ 2 − 1) ≥ 12`, where an empty place
+  counts zero, and `h · n b ≥ 2`. It has at least `45 + r + s` matter fields, or it has `n b ≥ 4`, at least `36` matter
+  fields and `L + ∑ᵢ (n i ^ 2 − 1) ≥ 24`. One world has exactly `45 + r + s`, `12` and `2`. Let `u`, `v` and `w` be real
+  numbers with `0 < u ≤ v` and `0 < w`, and let the size of a world be `u` times its number of matter fields, `v` times
+  `L + ∑ᵢ (n i ^ 2 − 1)` and `w` times `h · n b`, added up. Then a world is a smallest one if and only if `L = 1`,
+  `h = 1`, `∑ᵢ (n i ^ 2 − 1) = 11` and `SMAnchor.IsFamilies 3 (r + s)` holds for its light. For `r = s = 0`, `u = 7/4`
+  and `v = w = 2` the size of every world is at least `427/4`, with equality if and only if the same holds.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3659,6 +3684,31 @@ an arithmetic home and show where that home stops.
   matter does not help to fix the number of families. The demand that gives three is about the mixing of the quarks.
   That matter won over antimatter after the Big Bang would not do in its place, because with two heavy partners of the
   neutrinos this can happen with a single family as well (by hand, not formalised). So this is no anchor either.
+- **Take stacks of branes with strings between them as the only matter, any number of lights, and any number of Higgs
+  fields that all end on one and the same stack. Ask for a few plain facts about our world and count everything: matter
+  fields, force carriers and Higgs components. As long as a matter field counts no more than a force carrier, the
+  smallest world is the Standard Model with three families, one Higgs field and one light, or its mirror image. This is
+  no anchor: the facts were chosen knowing the answer, and that mixing needs three families is known since 1973.**
+  (`SMAnchor.smallest_world_iff`, `SMAnchor.least_numbers_of_a_world`) In the item on the smallest matter it was put in
+  that there is one Higgs field and one light, and only the matter was counted. Here both come out. If nothing is asked
+  about the masses of the neutrinos and about dark matter, no number of our world is put in any more. The facts are
+  still a choice. One of them is that some carriers of the force of that stack feel the light that is left over, as the
+  `W` particles do. That all Higgs fields end on the same stack is one more choice. These choices leave out some worlds
+  with fewer particles (by hand, not formalised). Matter and antimatter have to differ through the mixing of the quarks
+  by the force of that stack, as has been measured. If any difference between them were enough, two families and two
+  Higgs fields would do (T. D. Lee 1973, as quoted by G. C. Branco, arXiv hep-ph/0205075, p. 7). So would two families,
+  two Higgs fields and a second light that acts differently on the two families. Higgs fields that end on two stacks are
+  not covered. With them the matter off that stack can have a weak force of its own, as in left-right models. Its mixing
+  brings further phases, and two families can be enough there too. As before, only masses from Higgs fields count. If
+  two strings with opposite charges may have a mass of their own, `41` matter fields are enough (by program, not
+  formalised). If the Higgs fields end on a stack of four branes, a single family of quarks can be enough, and the
+  matter can have fewer fields than `45`. Such a world has at least `24` force carriers in place of twelve, so it is
+  larger unless a matter field counts more than a force carrier. A second Higgs field or a further force carrier would
+  show that our world is not the smallest in this sense. None has been found, but no reason is known why nature should
+  take the smallest world. No strength of a force and no mass follows. One way to weigh the kinds against each other is
+  that of a gas hotter than all masses, in which a matter field counts `7/4` and a force carrier and a Higgs component
+  `2` each. Cosmology uses this count for the hot early universe, and for the Standard Model it is `106.75`. With the
+  facts above no world has less (`SMAnchor.hot_universe_count_iff`).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4038,6 +4088,9 @@ itself. What is proved is relative, as listed.
   masses*, arXiv hep-ph/0503065 (2005), abstract (at least three right-handed neutrinos, and the limit for the lightest
   neutrino); L. Boyle, K. Finn and N. Turok, *CPT-symmetric universe*, arXiv 1803.08928 (2018), abstract (one stable
   right-handed neutrino as the dark matter, and a lightest neutrino without a mass).
+- The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
+  Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
+  quark.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4689,6 +4742,19 @@ No paper here uses these results; they are formalised for their own sake.
   formalised. The statements only say which matter fields there are and that one column of the table of couplings is
   zero. If all three strings that feel nothing have couplings, all three neutrinos can get a mass, and nothing is said
   about that case.
+- **The smallest world.** The force carriers are those before the Higgs fields take their values. The part `U(1)` of the
+  force of a stack is not counted, and neither is that of a single brane. Only the `L` lights are, and it is not asked
+  that they are independent of each other. A Higgs field on `b` has `n b` complex components. With equal weights every
+  matter field, every force carrier and every such component counts the same, and each of them stands for two states
+  (textbook). A mass from a Higgs field needs a string on `b` and one off `b` whose charges are opposite under all
+  forces, together with that of the Higgs field. `SMAnchor.IsWorld` asks this only for the forces that are left over.
+  With one light and one Higgs field on two branes this is enough (textbook). With more lights more would be needed, so
+  there the statement asks for less than is natural. The same holds for a stack `b` with three or more branes. Nothing
+  is asked about masses, neutrinos and whole charges there. In two places more is asked than one might expect. The light
+  that is left over has to contain a share of the force of `b`. This leaves out a stack `b` with a single brane, which
+  has no such force. There a Higgs field only breaks one of the lights, and such a world can have fewer particles, but
+  it has no weak force. And matter and antimatter have to differ through the mixing of the quarks by the force of `b`,
+  not only through other forces or through the Higgs fields.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5475,6 +5541,25 @@ No paper here uses these results; they are formalised for their own sake.
   strings if there are no more. The example has three strings between single branes of the same charge and a table that
   is zero in the third column. The transposed table takes the three-dimensional space to one of at most two dimensions,
   so it takes some `v ≠ 0` to zero.
+- **The smallest world.** If a light is left over, there are a light and a Higgs field. The branes of `b` do not all
+  have the same share `d` in it, because the shares add up to zero and one of them is not zero. So `b` holds at least
+  two branes. The stack `a` holds at least three. So there are at least `1 + 8 + 3` force carriers and at least two
+  Higgs components. Let `b` hold two branes. Then `d` is `−x` and `x` for some `x ≠ 0`, and with the mixture of the
+  lights the set of stacks has the features of the statement on one Higgs field and one light. So there are at least
+  `45 + r + s` matter fields, because the table of the couplings with rank `r` and `s` columns of zeros needs `r + s`
+  columns. If there are no more, the matter is three families under the mixture. If there is only one light, the mixture
+  is a multiple `c ≠ 0` of it. Some string of a family has `6Y = 1`, so `c` divides the unit `y`, and the matter is
+  three families under the light itself. Now let `b` hold three branes or more. The force of `a` has no anomaly, so the
+  strings that join `a` with other stacks than `b` hold at least as many fields as those between `a` and `b`. The same
+  goes for `b`. Together these are at least three times the fields between `a` and `b`. With two families this makes at
+  least `3 · 2 · 3 · 3 = 54`, more than `45 + r + s`. With one family there are as many quarks of one charge as branes
+  of `b` with the same share. A table for their mixing that cannot be made real needs at least three of them, and some
+  other brane has another share. So `b` holds at least four branes. Then there are at least `3 · 3 · 4 = 36` matter
+  fields, `1 + 8 + 15 = 24` force carriers and four Higgs components. The world of the Standard Model with three
+  families and `r + s` strings that feel nothing has `45 + r + s`, `12` and `2`. That is at most twelve matter fields
+  more than such a world with one family, and at least twelve force carriers and two Higgs components fewer. So it is
+  smaller if a matter field counts no more than a force carrier. Among all other worlds it has the smallest number of
+  every kind at once. So a world is one of the smallest only if it has all three of these numbers.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

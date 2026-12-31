@@ -6,6 +6,15 @@ are strings between stacks of branes. A few plain demands are put on it, such as
 one Higgs field gives matter its masses, and the question is which sets of stacks meet them with the fewest matter
 fields. The demands are taken from our world and were chosen knowing the answer, and no reason is known why nature
 should take as few fields as possible.
+
+Results that the head of `SMAnchor` does not list:
+
+* **The smallest world** (`smallest_world_iff`, `least_numbers_of_a_world`, `hot_universe_count_iff`): now there may be
+  any number of lights, and any number of Higgs fields that all end on one and the same stack. Everything is counted:
+  matter fields, force carriers and Higgs components, each kind with a weight above zero of one's own choice, as long as
+  a matter field counts no more than a force carrier. With the facts of the section before, which were chosen knowing
+  the answer, the smallest world is the Standard Model with three families, one Higgs field and one light, or its mirror
+  image. So these two numbers need not be put in. With the weights of a hot gas the least size is `106.75`.
 -/
 import SMAnchor
 
@@ -5117,5 +5126,639 @@ theorem one_neutrino_has_no_mass_beside_dark_matter {m : ι → ι → ℤ} {n :
   rcases i with i | i <;> simp [h9]
 
 end SmallestMatterWithHiggs
+
+/-! ### The smallest world
+
+The section before counts only the matter fields, and it puts in that there is one Higgs field and one light. Here any
+number of Higgs fields and of lights is allowed, and every kind of particle is counted: the matter fields, the force
+carriers and the components of the Higgs fields. How much a particle of each kind counts can be chosen freely, as long
+as it is more than zero and a matter field counts no more than a force carrier.
+
+All Higgs fields end on one and the same stack `b`. They feel its force and the lights. After they have taken their
+values a light is left over, a mixture of the lights with a share of the force of `b` (`LightIsLeft`). So some carriers
+of this force feel light, as the `W` particles do. The other facts are those of `FeaturesOfOurWorld`. Where `b` has
+three branes or more, less is asked (`PlainFacts`, `MixingCanTell`).
+
+The smallest world is the Standard Model with three families, one Higgs field and one light, or its mirror image
+(`smallest_world_iff`). No world has fewer force carriers or fewer Higgs components. Fewer matter fields are possible
+only if the Higgs fields end on a stack of four or more branes, where a single family of quarks can be enough. Such a
+world has at least twice as many force carriers (`least_numbers_of_a_world`). One way to weigh the kinds against each
+other is that of a hot gas (`hot_universe_count_iff`).
+
+The facts are taken from our world and were chosen knowing the answer. They leave out some worlds with fewer particles
+(by hand, not formalised). Matter and antimatter have to differ through the mixing of the quarks by the force of `b`. If
+any difference were enough, two families and two Higgs fields would do. So would two families, two Higgs fields and a
+second light that acts differently on the two families. Higgs fields that end on another stack or on two stacks are not
+covered. With them the matter off `b` can have a weak force of its own, as in left-right models. Its mixing brings
+further phases, and two families can be enough there too. -/
+
+section SmallestWorld
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The charge of a string's end on the place `i` under a mixture of lights. The light number `k` gives this end the
+charge `q k i`, and `c k` says how much of this light is in the mixture. -/
+def mixtureOfLights {L : ℕ} (c : Fin L → ℤ) (q : Fin L → ι → ℤ) (i : ι) : ℤ := ∑ k, c k * q k i
+
+/-- What the ends of strings on the place `i` feel of the forces of the other stacks and of one light that is left over
+after all Higgs fields have taken their values on the stack `b`. An end on the brane number `r` of `b` has the charge `l
+b + d r` under this light, and `d r` is the share that the force of `b` has in it. On any other stack an end feels the
+force of its stack as before, and light with the charge `l i`. If more than one light is left over, only this one is
+listed, so less is asked. If `b` has two branes, this is `chargesLeft`. If it has more, a part of its force may be left
+over too. It is not listed here, and `PlainFacts` asks for nothing then that would need it. -/
+def chargesLeftOver (n : ι → ℕ) (l : ι → ℤ) (b : ι) (d : Fin (n b) → ℤ) (i : ι) :
+    Multiset ((∀ k, Fin (n k) → ℤ) × ℤ) :=
+  if i = b then (Finset.univ : Finset (Fin (n b))).val.map fun r => (0, l b + d r)
+  else (Finset.univ : Finset (Fin (n i))).val.map fun r => (Pi.single i (stackCharge (n i) (Pi.single r 1)), l i)
+
+/-- The charges of all strings under what `chargesLeftOver` lists of the forces. -/
+def matterLeftOver (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (d : Fin (n b) → ℤ) :
+    Multiset ((∀ k, Fin (n k) → ℤ) × ℤ) :=
+  stringWeights m (chargesLeftOver n l b d)
+
+/-- A light is left over after the Higgs fields have taken their values. There are `L` lights and `h` Higgs fields, and
+all Higgs fields end on the stack `b`. The field number `j` has the charge `H j k` under the light number `k`. Its value
+`v j` has one entry for each brane of `b`. The light that is left over is the mixture `c` of the lights together with
+the share `d` of the force of `b`. -/
+structure LightIsLeft {L h : ℕ} (n : ι → ℕ) (b : ι) (H : Fin h → Fin L → ℤ) (v : Fin h → Fin (n b) → ℂ)
+    (c : Fin L → ℤ) (d : Fin (n b) → ℤ) : Prop where
+  /-- An entry of a value that is not zero does not feel the light that is left over. So the values leave this light
+  alone. -/
+  neutral : ∀ j r, v j r ≠ 0 → ∑ k, c k * H j k + d r = 0
+  /-- The shares add up to zero, as the entries of a diagonal table in the force `SU(n)` of the stack `b` do. -/
+  inside : ∑ r, d r = 0
+  /-- The mixture of the lights acts on at least one Higgs field that has a value. So the force of `b` has a share in
+  the light that is left over, and some of its carriers feel this light, as the `W` particles do. A stack `b` with a
+  single brane has no such force and is left out. -/
+  acts : ∃ j, v j ≠ 0 ∧ ∑ k, c k * H j k ≠ 0
+
+/-- The facts about our world that are asked for, with any number of lights and of Higgs fields. If the stack `b` has
+two branes, they are those of `FeaturesOfOurWorld`. If it has more, it is only asked that a light is left over, that the
+forces of `a` and `b` have no anomaly and that colour differs from its opposite. The less is asked, the stronger are the
+statements below. -/
+structure PlainFacts {L h : ℕ} (m : ι → ι → ℤ) (n : ι → ℕ) (q : Fin L → ι → ℤ) (a b : ι) (H : Fin h → Fin L → ℤ)
+    (v : Fin h → Fin (n b) → ℂ) (c : Fin L → ℤ) (d : Fin (n b) → ℤ) : Prop extends LightIsLeft n b H v c d where
+  /-- The strings between two stacks have a direction. -/
+  turned : ∀ i j, m j i = -m i j
+  /-- If `b` has two branes: to every string on `b` that feels something of what is left over there is one off `b` with
+  exactly the opposite charges, and the other way round. A mass from a Higgs field needs this. -/
+  masses : n b = 2 → ((matterLeftOver (onStack b m) n (mixtureOfLights c q) b d).filter (· ≠ 0)).map (fun w => -w) =
+    (matterLeftOver (offStack b m) n (mixtureOfLights c q) b d).filter (· ≠ 0)
+  /-- The force of the stack `a` has no anomaly. -/
+  strong : ∑ j, m a j * n j = 0
+  /-- If `b` has two branes, there is an even number of doublets. -/
+  even_doublets : n b = 2 → (2 : ℤ) ∣ ∑ j, m b j * n j
+  /-- If `b` has three or more branes, its force has no anomaly. -/
+  weak : 3 ≤ n b → ∑ j, m b j * n j = 0
+  /-- The force of `b` has no anomaly together with any of the lights. -/
+  mixed : ∀ k, ∑ j, m b j * n j * (q k j - q k b) = 0
+  /-- The force of the stack `a` can tell a colour from its opposite. -/
+  colour : StaysMassless (colours (n a))
+  /-- If `b` has two branes, there is a neutrino: a string on `b` that feels nothing of what is left over. -/
+  neutrino : n b = 2 → 0 ∈ matterLeftOver (onStack b m) n (mixtureOfLights c q) b d
+  /-- If `b` has two branes, some matter feels only the light that is left over, and everything free has a whole charge.
+  -/
+  whole : n b = 2 → ∃ e ≠ 0, (0, e) ∈ matterLeftOver m n (mixtureOfLights c q) b d ∧
+    ∀ z, (0, z) ∈ AddSubgroup.closure {w | w ∈ matterLeftOver m n (mixtureOfLights c q) b d} → e ∣ z
+
+/-- What is asked about neutrinos and dark matter. At least `r` neutrinos get a mass from couplings with the Higgs
+fields, and at least `s` strings off `b` that feel nothing have no such coupling. The strengths of the couplings are the
+numbers in the table `M`, with one row for each neutrino and one column for each string off `b` that feels nothing. The
+strings in `S` have no coupling. With `r = 0` and `s = 0` nothing is asked. -/
+def NeutrinosAndDarkMatter (r s : ℕ) (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (d : Fin (n b) → ℤ) : Prop :=
+  ∃ (M : Matrix (Fin ((matterLeftOver (onStack b m) n l b d).count 0))
+      (Fin ((matterLeftOver (offStack b m) n l b d).count 0)) ℂ) (S : Finset (Fin _)),
+    r ≤ M.rank ∧ s ≤ S.card ∧ ∀ y ∈ S, ∀ i, M i y = 0
+
+/-- The mixing of the quarks by the force of `b` can tell matter from antimatter. If the stack `b` has two branes, each
+of the `|m a b|` families has two quarks with different charges, and this is `MixingTellsAntimatter`. If it has more,
+each family has one quark for every brane of `b`, and those whose branes have the same share `d` have the same charge
+and can mix. Then it is asked that there are at least two families, or that the quarks with some charge are so many that
+a table for their mixing cannot be made real. -/
+def MixingCanTell (m : ι → ι → ℤ) (n : ι → ℕ) (a b : ι) (d : Fin (n b) → ℤ) : Prop :=
+  (n b = 2 → MixingTellsAntimatter m a b) ∧ (3 ≤ n b → 2 ≤ (m a b).natAbs ∨
+    ∃ r, ∃ V ∈ Matrix.unitaryGroup (Fin ((m a b).natAbs * (Finset.univ.filter fun t => d t = d r).card)) ℂ,
+      ¬ CanBeMadeReal V)
+
+/-- A world with a few plain facts of ours: stacks of `n i` branes with `m i j` strings between the places `i` and `j`
+as the only matter, `L` lights with the charges `q`, and `h` Higgs fields with the charges `H` that all end on the stack
+`b`. The facts are those of `PlainFacts`, `MixingCanTell` and, if `b` has two branes, `NeutrinosAndDarkMatter`. -/
+def IsWorld (r s : ℕ) {L h : ℕ} (m : ι → ι → ℤ) (n : ι → ℕ) (q : Fin L → ι → ℤ) (b : ι) (H : Fin h → Fin L → ℤ) :
+    Prop :=
+  ∃ a v c d, PlainFacts m n q a b H v c d ∧ MixingCanTell m n a b d ∧
+    (n b = 2 → NeutrinosAndDarkMatter r s m n (mixtureOfLights c q) b d)
+
+/-- The number of force carriers: one for each of the `L` lights, and `n ^ 2 - 1` for the force `SU(n)` of a stack with
+`n` branes. -/
+def forceCarriers (L : ℕ) (n : ι → ℕ) : ℕ := L + ∑ i, (n i ^ 2 - 1)
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- If a light is left over, there are a light, a Higgs field and at least two branes on `b`. -/
+private theorem two_or_more {L h : ℕ} {n : ι → ℕ} {b : ι} {H : Fin h → Fin L → ℤ} {v : Fin h → Fin (n b) → ℂ}
+    {c : Fin L → ℤ} {d : Fin (n b) → ℤ} (w : LightIsLeft n b H v c d) : 1 ≤ L ∧ 1 ≤ h ∧ 2 ≤ n b := by
+  obtain ⟨j, hv, hj⟩ := w.acts
+  obtain ⟨r, hr⟩ := Function.ne_iff.1 hv
+  have h1 := w.neutral j r hr
+  refine ⟨?_, by have := j.isLt; omega, ?_⟩
+  · rcases Nat.eq_zero_or_pos L with rfl | h0
+    · exact absurd (by simp) hj
+    · exact h0
+  · by_contra h2
+    have h3 := r.isLt
+    have h4 : ∑ r, d r = d r := by
+      refine Finset.sum_eq_single r (fun y _ hy => absurd (Fin.ext (by have := y.isLt; omega)) hy) (by simp)
+    have h5 := w.inside
+    rw [h4] at h5
+    omega
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- The branes of `b` do not all have the same share in the light that is left over. -/
+private theorem shares_differ {L h : ℕ} {n : ι → ℕ} {b : ι} {H : Fin h → Fin L → ℤ} {v : Fin h → Fin (n b) → ℂ}
+    {c : Fin L → ℤ} {d : Fin (n b) → ℤ} (w : LightIsLeft n b H v c d) (r : Fin (n b)) :
+    (Finset.univ.filter fun t => d t = d r).card < n b := by
+  obtain ⟨j, hv, hj⟩ := w.acts
+  obtain ⟨u, hu⟩ := Function.ne_iff.1 hv
+  have h1 := w.neutral j u hu
+  by_contra h2
+  have h3 : ∀ t, d t = d r := by
+    have h4 : (Finset.univ.filter fun t => d t = d r) = Finset.univ :=
+      (Finset.card_eq_iff_eq_univ _).1 (le_antisymm (Finset.card_le_univ _) (by simpa using h2))
+    intro t
+    have h5 := Finset.mem_univ t
+    rw [← h4] at h5
+    exact (Finset.mem_filter.1 h5).2
+  have h4 := w.inside
+  rw [Finset.sum_congr rfl fun t _ => h3 t, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_eq_zero] at h4
+  have h5 := h3 u
+  have h6 := r.isLt
+  rcases h4 with h4 | h4 <;> omega
+
+/-- The two entries of a list of length two. -/
+private theorem two_entries {k : ℕ} (hk : k = 2) {M : Type*} (g : Fin k → M) :
+    (Finset.univ : Finset (Fin k)).val.map g = {g (Fin.cast hk.symm 1), g (Fin.cast hk.symm 0)} := by
+  subst hk
+  exact Multiset.pair_comm (g 0) (g 1)
+
+omit [Fintype ι] in
+/-- If `b` has two branes, what is left over is the same as with one Higgs field and one light. -/
+private theorem same_lists {n : ι → ℕ} {b : ι} (hb : n b = 2) (l : ι → ℤ) {d : Fin (n b) → ℤ} (hd : ∑ r, d r = 0) :
+    chargesLeftOver n l b d = chargesLeft n l b (d (Fin.cast hb.symm 1)) := by
+  have h0 : d (Fin.cast hb.symm 0) = -d (Fin.cast hb.symm 1) := by
+    have h1 : ∀ {k : ℕ} (hk : k = 2) (g : Fin k → ℤ), ∑ r, g r = g (Fin.cast hk.symm 0) + g (Fin.cast hk.symm 1) := by
+      rintro k rfl g
+      exact Fin.sum_univ_two g
+    rw [h1 hb] at hd
+    omega
+  funext i
+  obtain ⟨h1, h2⟩ := left_two hb l (d (Fin.cast hb.symm 1))
+  by_cases ib : i = b
+  · subst ib
+    rw [h1, chargesLeftOver, ite_eq_left rfl, two_entries hb, h0]
+    rfl
+  · rw [h2 i ib, chargesLeftOver, ite_eq_right ib]
+
+/-- If `b` has two branes, a world with any number of lights and Higgs fields has the facts of a world with one of each.
+Its light is the mixture that is left over. -/
+private theorem as_one_higgs {L h : ℕ} {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {a b : ι}
+    {H : Fin h → Fin L → ℤ} {v : Fin h → Fin (n b) → ℂ} {c : Fin L → ℤ} {d : Fin (n b) → ℤ}
+    (w : PlainFacts m n q a b H v c d) (hb : n b = 2) :
+    FeaturesOfOurWorld m n (mixtureOfLights c q) a b (d (Fin.cast hb.symm 1)) := by
+  have hl := same_lists hb (mixtureOfLights c q) w.inside
+  have hx : d (Fin.cast hb.symm 1) ≠ 0 := by
+    obtain ⟨j, hv, hj⟩ := w.acts
+    obtain ⟨r, hr⟩ := Function.ne_iff.1 hv
+    have h1 := w.neutral j r hr
+    intro h2
+    have h3 : ∀ {k : ℕ} (hk : k = 2) (g : Fin k → ℤ), ∑ r, g r = 0 → g (Fin.cast hk.symm 1) = 0 → ∀ r, g r = 0 := by
+      rintro k rfl g h4 h5 r
+      rw [Fin.sum_univ_two] at h4
+      have h6 : g 1 = 0 := h5
+      fin_cases r
+      · change g 0 = 0
+        omega
+      · exact h6
+    have h4 := h3 hb d w.inside h2 r
+    omega
+  have hm := w.masses hb
+  have hn := w.neutrino hb
+  have he := w.whole hb
+  unfold matterLeftOver at hm hn he
+  rw [hl] at hm hn he
+  refine ⟨⟨w.turned, by omega, hx, hm⟩, ⟨w.even_doublets, ?_⟩, w.colour, hn, he⟩
+  have h1 : ∑ j, m b j * n j * (mixtureOfLights c q j - mixtureOfLights c q b) =
+      ∑ k, c k * ∑ j, m b j * n j * (q k j - q k b) := by
+    simp only [mixtureOfLights, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
+  rw [h1, Finset.sum_eq_zero fun k _ => by rw [w.mixed k, mul_zero]]
+
+/-- If numbers add up to zero, the sizes of the others together are at least the size of any one of them. -/
+private theorem others_at_least (g : ι → ℤ) (hg : ∑ j, g j = 0) (a : ι) :
+    ∑ j, |g j| = |g a| + ∑ j, (if j = a then 0 else |g j|) ∧ |g a| ≤ ∑ j, (if j = a then 0 else |g j|) := by
+  have e : ∀ f : ι → ℤ, ∑ j, f j = f a + ∑ j, (if j = a then 0 else f j) := by
+    intro f
+    rw [← Finset.add_sum_erase _ f (Finset.mem_univ a),
+      ← Finset.add_sum_erase _ (fun j => if j = a then 0 else f j) (Finset.mem_univ a), ite_eq_left rfl, zero_add]
+    congr 1
+    exact Finset.sum_congr rfl fun j hj => by rw [ite_eq_right (Finset.ne_of_mem_erase hj)]
+  refine ⟨e fun j => |g j|, ?_⟩
+  have h1 := e g
+  rw [hg] at h1
+  have h2 : |g a| = |∑ j, (if j = a then 0 else g j)| := by
+    rw [show g a = -∑ j, (if j = a then 0 else g j) by omega, abs_neg]
+  rw [h2]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  split_ifs <;> simp
+
+/-- If the forces of `a` and `b` have no anomaly, there are at least three times as many matter fields as there are
+fields between `a` and `b`. -/
+private theorem three_times {m : ι → ι → ℤ} {n : ι → ℕ} {a b : ι} (hm : ∀ i j, m j i = -m i j) (hab : a ≠ b)
+    (ha : ∑ j, m a j * n j = 0) (hb : ∑ j, m b j * n j = 0) :
+    3 * ((m a b).natAbs * (n a * n b)) ≤ (stringsOnStacks m n).card := by
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have h1 := two_card_strings n hm
+  rw [split_two hab (F := fun i j => |m i j| * ((n i : ℤ) * n j)) fun i => by rw [self i]; simp] at h1
+  obtain ⟨p1, p2⟩ := others_at_least (fun j => m a j * n j) ha b
+  obtain ⟨-, p3⟩ := others_at_least (fun j => m b j * n j) hb a
+  simp only [abs_mul, Nat.abs_cast] at p1 p2 p3
+  have turn : ∀ i j, |m i j| = |m j i| := fun i j => by rw [hm j i, abs_neg]
+  have r1 : ∑ j, |m a j| * ((n a : ℤ) * n j) = n a * ∑ j, |m a j| * n j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have r2 : ∑ i, |m i a| * ((n i : ℤ) * n a) = n a * ∑ j, |m a j| * n j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by rw [turn j a]; ring
+  have r3 : ∑ j, (if j = a then 0 else |m b j| * ((n b : ℤ) * n j)) =
+      n b * ∑ j, (if j = a then 0 else |m b j| * (n j : ℤ)) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+  have r4 : ∑ i, (if i = a then 0 else |m i b| * ((n i : ℤ) * n b)) =
+      n b * ∑ j, (if j = a then 0 else |m b j| * (n j : ℤ)) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by rw [turn j b]; split_ifs <;> ring
+  have r5 : 0 ≤ ∑ i, ∑ j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else |m i j| * ((n i : ℤ) * n j)) :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => by split_ifs <;> positivity
+  rw [r1, r2, r3, r4] at h1
+  have q1 : (n a : ℤ) * (2 * (|m a b| * n b)) ≤ n a * ∑ j, |m a j| * n j :=
+    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  have q2 : (n b : ℤ) * (|m b a| * n a) ≤ n b * ∑ j, (if j = a then 0 else |m b j| * (n j : ℤ)) :=
+    mul_le_mul_of_nonneg_left p3 (by positivity)
+  rw [turn b a] at q2
+  have h2 : (3 * ((m a b).natAbs * (n a * n b)) : ℕ) = (3 * (|m a b| * (n a * n b)) : ℤ) := by
+    push_cast
+    ring
+  have h3 : (3 * ((m a b).natAbs * (n a * n b)) : ℕ) ≤ ((stringsOnStacks m n).card : ℤ) := by
+    rw [h2]
+    linarith
+  exact_mod_cast h3
+
+/-- Every world has a light, a Higgs field and at least two branes on `b`, and beside light it has at least the carriers
+of the forces `SU(3)` and `SU(n b)`. It has at least `45 + r + s` matter fields, or `b` has at least four branes and
+there are at least `36`. If `b` has two branes and there are only `45 + r + s` matter fields, they are three families
+and `r + s` strings that feel nothing. -/
+private theorem world_bounds {r s L h : ℕ} {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {b : ι}
+    {H : Fin h → Fin L → ℤ} (hrs : r + s ≤ 3) (w : IsWorld r s m n q b H) :
+    (45 + (r + s) ≤ (stringsOnStacks m n).card ∨ 4 ≤ n b ∧ 36 ≤ (stringsOnStacks m n).card) ∧ 1 ≤ L ∧ 1 ≤ h ∧
+      2 ≤ n b ∧ 8 + (n b ^ 2 - 1) ≤ ∑ i, (n i ^ 2 - 1) ∧
+      (n b = 2 → (stringsOnStacks m n).card = 45 + (r + s) →
+        ∃ c : Fin L → ℤ, (∃ j, ∑ k, c k * H j k ≠ 0) ∧ IsFamilies 3 (r + s) m n (mixtureOfLights c q)) := by
+  obtain ⟨a, v, c, d, hw, ⟨hK2, hK3⟩, hN⟩ := w
+  simp only [MixingTellsAntimatter, matter_differs_iff] at hK2 hK3
+  obtain ⟨hL, hh, hb⟩ := two_or_more hw.toLightIsLeft
+  have ha := (colours_differ_iff _).1 hw.colour
+  have h0 : m b b = 0 := by
+    have := hw.turned b b
+    omega
+  have hab : a ≠ b := by
+    rintro rfl
+    rw [h0] at hK2 hK3
+    simp at hK2 hK3
+    omega
+  have hc : 8 + (n b ^ 2 - 1) ≤ ∑ i, (n i ^ 2 - 1) := by
+    have h1 : ∑ i ∈ ({a, b} : Finset ι), (n i ^ 2 - 1) ≤ ∑ i, (n i ^ 2 - 1) :=
+      Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    rw [Finset.sum_pair hab] at h1
+    have h2 : 3 ^ 2 ≤ n a ^ 2 := Nat.pow_le_pow_left ha 2
+    omega
+  by_cases h2 : n b = 2
+  · obtain ⟨M, S, hr, hs, hS⟩ := hN h2
+    have hp : r + s ≤ (matterLeftOver (offStack b m) n (mixtureOfLights c q) b d).count 0 := by
+      have := rank_with_idle M S hS
+      omega
+    have hf := as_one_higgs hw h2
+    have hl := same_lists h2 (mixtureOfLights c q) hw.inside
+    obtain ⟨h3, h4⟩ := at_least_families (by norm_num) le_rfl hf (hK2 h2)
+    have e1 : partners m n (mixtureOfLights c q) b (d (Fin.cast h2.symm 1)) =
+        (matterLeftOver (offStack b m) n (mixtureOfLights c q) b d).count 0 := by
+      unfold partners matterLeft matterLeftOver
+      rw [hl]
+    rw [e1] at h3 h4
+    refine ⟨Or.inl (by omega), hL, hh, hb, hc, fun _ h5 => ⟨c, hw.acts.imp fun _ h => h.2, ?_⟩⟩
+    have h6 := (h4 (by omega)).2
+    rwa [show (matterLeftOver (offStack b m) n (mixtureOfLights c q) b d).count 0 = r + s by omega] at h6
+  · have h3 := three_times hw.turned hab hw.strong (hw.weak (by omega))
+    refine ⟨?_, hL, hh, hb, hc, fun h5 => absurd h5 h2⟩
+    rcases hK3 (by omega) with h4 | ⟨t, h4⟩
+    · have h5 : 2 * (3 * 3) ≤ (m a b).natAbs * (n a * n b) := Nat.mul_le_mul h4 (Nat.mul_le_mul ha (by omega))
+      exact Or.inl (by omega)
+    · have h5 := shares_differ hw.toLightIsLeft t
+      rcases Nat.lt_or_ge 1 (m a b).natAbs with h6 | h6
+      · have h7 : 2 * (3 * 3) ≤ (m a b).natAbs * (n a * n b) := Nat.mul_le_mul h6 (Nat.mul_le_mul ha (by omega))
+        exact Or.inl (by omega)
+      · have h7 : (m a b).natAbs = 1 := by
+          rcases Nat.eq_zero_or_pos (m a b).natAbs with h8 | h8
+          · rw [h8, zero_mul] at h4
+            omega
+          · omega
+        rw [h7, one_mul] at h4
+        have h8 : 1 * (3 * 4) ≤ (m a b).natAbs * (n a * n b) :=
+          Nat.mul_le_mul h7.ge (Nat.mul_le_mul ha (by omega))
+        exact Or.inr ⟨by omega, by omega⟩
+
+/-- If the matter is families under a multiple of a light, it is families under this light itself. -/
+private theorem families_of_one_light {K r : ℕ} (hK : K ≠ 0) {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {c : ℤ}
+    (hc : c ≠ 0) (h : IsFamilies K r m n fun i => c * l i) : IsFamilies K r m n l := by
+  obtain ⟨s, y, a, b, hs, hy, na, nb, hj, hW⟩ := h
+  let f : ℤ × ℤ × ℤ × ℤ → ℤ × ℤ × ℤ × ℤ := fun w => (w.1, w.2.1, w.2.2.1, c * w.2.2.2)
+  have fi : Function.Injective f := by
+    rintro ⟨u1, u2, u3, u4⟩ ⟨w1, w2, w3, w4⟩ h
+    simp only [f, Prod.mk.injEq, mul_eq_mul_left_iff, hc, or_false] at h
+    obtain ⟨rfl, rfl, rfl, rfl⟩ := h
+    rfl
+  have h1 : stringWeights m (lightWeights s a b n fun i => c * l i) =
+      (stringWeights m (lightWeights s a b n l)).map f := by
+    have h2 : (lightWeights s a b n fun i => c * l i) = fun i => (lightWeights s a b n l i).map f := by
+      funext i
+      simp only [lightWeights, Multiset.map_map]
+      rfl
+    rw [h2, weights_eq, weights_eq]
+    change _ = Multiset.mapAddMonoidHom f _
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_nsmul]
+    congr 1
+    symm
+    refine between_map f fun u _ v _ => ?_
+    simp [f, mul_sub]
+  have h3 : c ∣ y := by
+    obtain ⟨w, hw, w4⟩ : ∃ w ∈ smFamily.weights, w.2.2.2 = 1 := by decide +kernel
+    have h5 : ((w.1, w.2.1, w.2.2.1, y * w.2.2.2) : ℤ × ℤ × ℤ × ℤ) ∈
+        (stringWeights m (lightWeights s a b n l)).map f := by
+      rw [← h1, hW]
+      exact Multiset.mem_add.2 (Or.inl (Multiset.mem_nsmul.2 ⟨hK, Multiset.mem_map.2 ⟨w, hw, rfl⟩⟩))
+    obtain ⟨z, -, hz⟩ := Multiset.mem_map.1 h5
+    have h6 := congrArg (fun p : ℤ × ℤ × ℤ × ℤ => p.2.2.2) hz
+    simp only [f, w4, mul_one] at h6
+    exact ⟨_, h6.symm⟩
+  obtain ⟨y', rfl⟩ := h3
+  refine ⟨s, y', a, b, hs, fun h => hy (by rw [h, mul_zero]), na, nb, hj, Multiset.map_injective fi ?_⟩
+  rw [← h1, hW, Multiset.map_add, Multiset.map_nsmul, Multiset.map_map, Multiset.map_replicate]
+  congr 1
+  · congr 1
+    refine Multiset.map_congr rfl fun w _ => ?_
+    simp [f, mul_assoc]
+  · congr 1
+    simp [f, Prod.ext_iff]
+
+/-- There is a table of rank `r` or more with `s` columns of zeros, if there is room for it. -/
+private theorem idle_table {r s z w : ℕ} (h1 : r ≤ z) (h2 : r + s ≤ w) :
+    ∃ (M : Matrix (Fin z) (Fin w) ℂ) (S : Finset (Fin w)), r ≤ M.rank ∧ s ≤ S.card ∧ ∀ y ∈ S, ∀ i, M i y = 0 := by
+  obtain ⟨N, hN⟩ := rank_exists h1 (le_refl r)
+  refine ⟨Matrix.of fun i j => if hj : (j : ℕ) < r then N i ⟨j, hj⟩ else 0,
+    Finset.univ.map ((Fin.natAddEmb r).trans (Fin.castLEEmb h2)), hN.trans ?_, by simp, ?_⟩
+  · have h3 : N = (Matrix.of fun i (j : Fin w) => if hj : (j : ℕ) < r then N i ⟨j, hj⟩ else 0) *
+        (1 : Matrix (Fin w) (Fin w) ℂ).submatrix id (Fin.castLE (by omega)) := by
+      ext i j
+      rw [Matrix.mul_apply, Finset.sum_eq_single (Fin.castLE (by omega) j)]
+      · have h4 : (1 : Matrix (Fin w) (Fin w) ℂ).submatrix id (Fin.castLE (by omega)) (Fin.castLE (by omega) j) j =
+            1 := Matrix.one_apply_eq _
+        rw [h4]
+        simp
+      · intro k _ hk
+        simp [hk]
+      · simp
+    nth_rewrite 1 [h3]
+    exact Matrix.rank_mul_le_left _ _
+  · intro y hy i
+    obtain ⟨k, -, rfl⟩ := Finset.mem_map.1 hy
+    simp
+
+/-- The Standard Model with three families, `r + s` strings that feel nothing, one light and one Higgs field is such a
+world. -/
+private theorem world_exists {r s : ℕ} (hr : r + s ≤ 3) :
+    IsWorld r s (withPartners ((r + s : ℕ) : ℤ)) (![3, 2, 1, 1, 1] : Fin 5 → ℕ)
+        (fun _ : Fin 1 => (![0, 1, 4, -2, -2] : Fin 5 → ℤ)) 1 (fun (_ : Fin 1) (_ : Fin 1) => (3 : ℤ)) ∧
+      (stringsOnStacks (withPartners ((r + s : ℕ) : ℤ)) (![3, 2, 1, 1, 1] : Fin 5 → ℕ)).card = 45 + (r + s) ∧
+        ∑ i, ((![3, 2, 1, 1, 1] : Fin 5 → ℕ) i ^ 2 - 1) = 11 := by
+  obtain ⟨h1, ⟨M₀, h2⟩, h3⟩ := partners_exist hr
+  have hl : mixtureOfLights (fun _ : Fin 1 => 1) (fun _ : Fin 1 => (![0, 1, 4, -2, -2] : Fin 5 → ℤ)) =
+      ![0, 1, 4, -2, -2] := by
+    funext i
+    simp [mixtureOfLights]
+  have h4 : chargesLeftOver (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 (![-3, 3] : Fin 2 → ℤ) =
+      chargesLeft (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 :=
+    same_lists (n := (![3, 2, 1, 1, 1] : Fin 5 → ℕ)) (b := 1) rfl _ (d := (![-3, 3] : Fin 2 → ℤ)) (by decide)
+  have h5 : MixingCanTell (withPartners ((r + s : ℕ) : ℤ)) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) 0 1
+      (![-3, 3] : Fin 2 → ℤ) := by
+    refine ⟨fun _ => ?_, fun h => absurd h (by decide)⟩
+    simp only [MixingTellsAntimatter, matter_differs_iff]
+    simp [withPartners]
+  have h10 : ∑ j, withPartners ((r + s : ℕ) : ℤ) 0 j * ((![3, 2, 1, 1, 1] : Fin 5 → ℕ) j : ℤ) = 0 := by
+    simp [withPartners, Fin.sum_univ_succ]
+  obtain ⟨h6, h7⟩ := at_least_families (K := 3) (by norm_num) le_rfl h1 (by simp [withPartners])
+  have h8 := h2.trans M₀.rank_le_width
+  obtain ⟨h9, -⟩ := h7 (by omega)
+  refine ⟨⟨0, fun _ => (![1, 0] : Fin 2 → ℂ), fun _ => 1, (![-3, 3] : Fin 2 → ℤ),
+    ⟨⟨?_, by decide, ⟨0, fun h => ?_, by simp⟩⟩, h1.turned, fun _ => ?_, h10, h1.even_doublets,
+      fun h => absurd h (by decide), fun _ => h1.mixed, h1.colour, fun _ => ?_, fun _ => ?_⟩, h5, fun _ => ?_⟩, h3,
+      by decide⟩
+  · intro j y hy
+    have : y = (0 : Fin 2) := by
+      by_contra h
+      have h' : y = (1 : Fin 2) := by
+        rcases Fin.exists_fin_two.1 ⟨y, rfl⟩ with h' | h'
+        · exact absurd h' h
+        · exact h'
+      rw [h'] at hy
+      simp at hy
+    subst this
+    simp
+  · have h' : (1 : ℂ) = 0 := congrFun h (0 : Fin 2)
+    exact one_ne_zero h'
+  · unfold matterLeftOver
+    rw [hl, h4]
+    exact h1.masses
+  · unfold matterLeftOver
+    rw [hl, h4]
+    exact h1.neutrino
+  · unfold matterLeftOver
+    rw [hl, h4]
+    exact h1.whole
+  · unfold NeutrinosAndDarkMatter matterLeftOver
+    rw [hl, h4]
+    exact idle_table (by unfold neutrinos matterLeft at h9; omega) (by unfold partners matterLeft at h8; omega)
+
+/-- The size of a world, if a matter field counts `u`, a force carrier `v` and a component of a Higgs field `w`. -/
+noncomputable def worldSize (u v w : ℝ) (L h : ℕ) (m : ι → ι → ℤ) (n : ι → ℕ) (b : ι) : ℝ :=
+  u * (stringsOnStacks m n).card + v * forceCarriers L n + w * (h * n b : ℕ)
+
+/-- **Let strings between stacks of branes be the only matter, and let all Higgs fields end on one and the same stack.
+Then a world with a few plain facts of ours has at least twelve force carriers and two Higgs components, and at least
+`45` matter fields unless that stack holds four or more branes.** The facts are those of `IsWorld`. If the stack does
+hold four or more branes, there are at least `36` matter fields, but also at least `24` force carriers. One world has
+exactly `45`, twelve and two. By `smallest_world_iff` this is the Standard Model with three families, one Higgs field
+and one light, up to its mirror image. If `r` neutrinos have to get a mass from couplings with Higgs fields and there
+are `s` dark matter fields, strings that feel nothing and have no such coupling, then `45 + r + s` takes the place of
+`45`. Here `r + s` is at most three. For `r = 0` and `s = 0` nothing is asked about them. -/
+theorem least_numbers_of_a_world {r s : ℕ} (hr : r + s ≤ 3) :
+    (∀ {ι : Type} [Fintype ι] [DecidableEq ι] {L h : ℕ} {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {b : ι}
+        {H : Fin h → Fin L → ℤ}, IsWorld r s m n q b H →
+        (45 + (r + s) ≤ (stringsOnStacks m n).card ∨
+          4 ≤ n b ∧ 36 ≤ (stringsOnStacks m n).card ∧ 24 ≤ forceCarriers L n) ∧
+        12 ≤ forceCarriers L n ∧ 2 ≤ h * n b) ∧
+      ∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (q : Fin 1 → Fin 5 → ℤ) (b : Fin 5) (H : Fin 1 → Fin 1 → ℤ),
+        IsWorld r s m n q b H ∧ (stringsOnStacks m n).card = 45 + (r + s) ∧ forceCarriers 1 n = 12 ∧ 1 * n b = 2 := by
+  constructor
+  · intro ι _ _ L h m n q b H w
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := world_bounds hr w
+    have h6 : 2 ^ 2 ≤ n b ^ 2 := Nat.pow_le_pow_left h4 2
+    refine ⟨h1.imp_right fun ⟨h7, h8⟩ => ⟨h7, h8, ?_⟩, by unfold forceCarriers; omega, Nat.mul_le_mul h3 h4⟩
+    have h9 : 4 ^ 2 ≤ n b ^ 2 := Nat.pow_le_pow_left h7 2
+    unfold forceCarriers
+    omega
+  · obtain ⟨h1, h2, h3⟩ := world_exists hr
+    exact ⟨_, _, _, _, _, h1, h2, by rw [forceCarriers, h3], rfl⟩
+
+/-- If a matter field counts no more than a force carrier, the least size of a world is that of the Standard Model with
+three families and `r + s` strings that feel nothing, and it is reached only with one light, one Higgs field, eleven
+further force carriers and this matter. -/
+private theorem size_least {r s : ℕ} (hr : r + s ≤ 3) {u v w : ℝ} (hu : 0 < u) (huv : u ≤ v) (hw : 0 < w) {L h : ℕ}
+    {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {b : ι} {H : Fin h → Fin L → ℤ} (W : IsWorld r s m n q b H) :
+    u * (45 + (r + s) : ℕ) + v * (12 : ℕ) + w * (2 : ℕ) ≤ worldSize u v w L h m n b ∧
+      (worldSize u v w L h m n b = u * (45 + (r + s) : ℕ) + v * (12 : ℕ) + w * (2 : ℕ) ↔
+        L = 1 ∧ h = 1 ∧ ∑ i, (n i ^ 2 - 1) = 11 ∧ ∀ k, IsFamilies 3 (r + s) m n (q k)) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := world_bounds hr W
+  have hv : 0 < v := hu.trans_le huv
+  have h7 : 2 ^ 2 ≤ n b ^ 2 := Nat.pow_le_pow_left h4 2
+  have h8 : 2 ≤ h * n b := Nat.mul_le_mul h3 h4
+  have k3 : ((2 : ℕ) : ℝ) ≤ (h * n b : ℕ) := Nat.cast_le.2 h8
+  have p3 := mul_le_mul_of_nonneg_left k3 hw.le
+  rcases h1 with h1 | ⟨h1, h9⟩
+  · have h9 : 12 ≤ forceCarriers L n := by
+      unfold forceCarriers
+      omega
+    have k1 : ((45 + (r + s) : ℕ) : ℝ) ≤ (stringsOnStacks m n).card := Nat.cast_le.2 h1
+    have k2 : ((12 : ℕ) : ℝ) ≤ forceCarriers L n := Nat.cast_le.2 h9
+    have p1 := mul_le_mul_of_nonneg_left k1 hu.le
+    have p2 := mul_le_mul_of_nonneg_left k2 hv.le
+    unfold worldSize
+    refine ⟨by linarith, fun h10 => ?_, ?_⟩
+    · have c1 : (stringsOnStacks m n).card = 45 + (r + s) :=
+        Nat.cast_injective (R := ℝ) (mul_left_cancel₀ hu.ne' (by linarith))
+      have c2 : forceCarriers L n = 12 := Nat.cast_injective (R := ℝ) (mul_left_cancel₀ hv.ne' (by linarith))
+      have c3 : h * n b = 2 := Nat.cast_injective (R := ℝ) (mul_left_cancel₀ hw.ne' (by linarith))
+      have hh : h = 1 := by
+        by_contra h11
+        have h12 : 2 * 2 ≤ h * n b := Nat.mul_le_mul (by omega : 2 ≤ h) h4
+        omega
+      have hb : n b = 2 := by
+        rw [hh] at c3
+        omega
+      obtain ⟨c, ⟨j, hj⟩, h11⟩ := h6 hb c1
+      clear h6
+      unfold forceCarriers at c2
+      have hL : L = 1 := by omega
+      subst hL
+      refine ⟨rfl, hh, by omega, fun k => ?_⟩
+      have k0 : k = 0 := Subsingleton.elim _ _
+      subst k0
+      refine families_of_one_light (c := c 0) (by norm_num) (fun h => hj ?_) ?_
+      · simp [h]
+      · have h12 : mixtureOfLights c q = fun i => c 0 * q 0 i := by
+          funext i
+          simp [mixtureOfLights]
+        rwa [h12] at h11
+    · rintro ⟨rfl, rfl, h10, h11⟩
+      have c1 : (stringsOnStacks m n).card = 45 + (r + s) := families_card (h11 0)
+      have c2 : forceCarriers 1 n = 12 := by rw [forceCarriers, h10]
+      have hb : n b = 2 := by
+        by_contra h12
+        have h13 : 3 ^ 2 ≤ n b ^ 2 := Nat.pow_le_pow_left (by omega) 2
+        omega
+      rw [c1, c2, hb]
+  · have h10 : 4 ^ 2 ≤ n b ^ 2 := Nat.pow_le_pow_left h1 2
+    have h11 : 24 ≤ forceCarriers L n := by
+      unfold forceCarriers
+      omega
+    have k1 : ((36 : ℕ) : ℝ) ≤ (stringsOnStacks m n).card := Nat.cast_le.2 h9
+    have k2 : ((24 : ℕ) : ℝ) ≤ forceCarriers L n := Nat.cast_le.2 h11
+    have k4 : ((4 : ℕ) : ℝ) ≤ (h * n b : ℕ) := Nat.cast_le.2 (le_trans h1 (Nat.le_mul_of_pos_left _ h3))
+    have k5 : ((r + s : ℕ) : ℝ) ≤ (3 : ℕ) := Nat.cast_le.2 hr
+    have p1 := mul_le_mul_of_nonneg_left k1 hu.le
+    have p2 := mul_le_mul_of_nonneg_left k2 hv.le
+    have p4 := mul_le_mul_of_nonneg_left k4 hw.le
+    have p5 := mul_le_mul_of_nonneg_left k5 hu.le
+    have h12 : u * (45 + (r + s) : ℕ) + v * (12 : ℕ) + w * (2 : ℕ) < worldSize u v w L h m n b := by
+      unfold worldSize
+      push_cast at p1 p2 p4 p5 ⊢
+      linarith
+    refine ⟨h12.le, fun h13 => absurd h13 h12.ne', ?_⟩
+    rintro ⟨-, -, h13, -⟩
+    omega
+
+/-- **Let strings between stacks of branes be the only matter, let all Higgs fields end on one and the same stack, and
+let a matter field count no more than a force carrier. Then the smallest world with a few plain facts of ours is the
+Standard Model with three families, one Higgs field and one light, or its mirror image.** A matter field counts `u`, a
+force carrier `v` and a component of a Higgs field `w`. These are any numbers above zero with `u ≤ v`. A world is one of
+the smallest exactly if it has one light, one Higgs field, forces with eleven carriers beside light, and as its matter
+three families and `r + s` strings that feel nothing. The eleven are eight for the strong and three for the weak force,
+so no other stack holds more than one brane. In `three_families_are_the_smallest_matter_iff` it was put in that there is
+one Higgs field and one light, and only matter was counted. Here both come out. For `r` and `s` see
+`least_numbers_of_a_world`. The facts themselves were chosen knowing the answer, and no reason is known why nature
+should take the smallest world. -/
+theorem smallest_world_iff {r s : ℕ} (hr : r + s ≤ 3) {u v w : ℝ} (hu : 0 < u) (huv : u ≤ v) (hw : 0 < w) {L h : ℕ}
+    {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {b : ι} {H : Fin h → Fin L → ℤ} (W : IsWorld r s m n q b H) :
+    (L = 1 ∧ h = 1 ∧ ∑ i, (n i ^ 2 - 1) = 11 ∧ ∀ k, IsFamilies 3 (r + s) m n (q k)) ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {L' h' : ℕ} {m' : κ → κ → ℤ} {n' : κ → ℕ} {q' : Fin L' → κ → ℤ}
+        {b' : κ} {H' : Fin h' → Fin L' → ℤ}, IsWorld r s m' n' q' b' H' →
+          worldSize u v w L h m n b ≤ worldSize u v w L' h' m' n' b' := by
+  obtain ⟨h1, h2⟩ := size_least hr hu huv hw W
+  constructor
+  · intro h3 κ _ _ L' h' m' n' q' b' H' W'
+    rw [h2.2 h3]
+    exact (size_least hr hu huv hw W').1
+  · intro h3
+    obtain ⟨g1, g2, g3⟩ := world_exists hr
+    have h4 := h3 g1
+    have e1 : worldSize u v w 1 1 (withPartners ((r + s : ℕ) : ℤ)) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) 1 =
+        u * (45 + (r + s) : ℕ) + v * (12 : ℕ) + w * (2 : ℕ) := by
+      unfold worldSize forceCarriers
+      rw [g2, g3]
+      rfl
+    exact h2.1 (le_antisymm (e1 ▸ h4) h1)
+
+/-- **Let strings between stacks of branes be the only matter, and let all Higgs fields end on one and the same stack.
+Then a world with a few plain facts of ours has at least `106.75` particle states in the count that cosmology uses for
+the hot early universe, and only the Standard Model with three families, one Higgs field and one light, or its mirror
+image, has so few.** A matter field, a force carrier and a component of a Higgs field have two states each. In a gas
+that is hotter than all masses a state of a matter particle counts `7/8` and any other state `1`, so the three kinds
+count `7/4`, `2` and `2`. The energy of the gas goes with the sum, and for the Standard Model it is `106.75 = 427/4`
+(textbook). The facts are those of `IsWorld` with `r = 0` and `s = 0`, so nothing is asked about the masses of neutrinos
+and about dark matter. This is `smallest_world_iff` with these weights. -/
+theorem hot_universe_count_iff {L h : ℕ} {m : ι → ι → ℤ} {n : ι → ℕ} {q : Fin L → ι → ℤ} {b : ι}
+    {H : Fin h → Fin L → ℤ} (W : IsWorld 0 0 m n q b H) :
+    427 / 4 ≤ worldSize (7 / 4) 2 2 L h m n b ∧
+      (worldSize (7 / 4) 2 2 L h m n b = 427 / 4 ↔
+        L = 1 ∧ h = 1 ∧ ∑ i, (n i ^ 2 - 1) = 11 ∧ ∀ k, IsFamilies 3 0 m n (q k)) := by
+  have h1 := size_least (by norm_num) (by norm_num : (0 : ℝ) < 7 / 4) (by norm_num : (7 / 4 : ℝ) ≤ 2) two_pos W
+  norm_num at h1 ⊢
+  exact h1
+
+end SmallestWorld
 
 end SMAnchor

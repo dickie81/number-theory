@@ -3690,6 +3690,9 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.each_feature_is_needed
 #print axioms SMAnchor.smallest_matter_with_dark_matter_iff
 #print axioms SMAnchor.one_neutrino_has_no_mass_beside_dark_matter
+#print axioms SMAnchor.least_numbers_of_a_world
+#print axioms SMAnchor.smallest_world_iff
+#print axioms SMAnchor.hot_universe_count_iff
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges
