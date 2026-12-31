@@ -3590,6 +3590,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.real_equation_with_four_breaks
 #print axioms SMAnchor.six_breaks_can_be_moved
 #print axioms SMAnchor.ten_branes_on_an_equation
+#print axioms SMAnchor.nothing_to_adjust_iff
+#print axioms SMAnchor.nothing_to_adjust_gives_threes
+#print axioms SMAnchor.nothing_to_adjust_iff_three_families
+#print axioms SMAnchor.nothing_to_adjust_and_fewest_branes
+#print axioms SMAnchor.two_turns_allow_four_families
+#print axioms SMAnchor.shared_breaks_allow_one_and_two
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

@@ -952,6 +952,27 @@ The module proves:
   there are four places, and their breaks lie as just said. Or two arrows run between the strong stack and each further
   brane, one way or the other, there are six places, two of them have a charge that is twice a pair of coprime numbers,
   and the charges of the other four are pairs of coprime numbers (`SMAnchor.ten_branes_on_an_equation`).
+- **Nothing left to adjust** (`SMAnchor.nothing_to_adjust_iff`, `SMAnchor.nothing_to_adjust_gives_threes`,
+  `SMAnchor.nothing_to_adjust_iff_three_families`, `SMAnchor.nothing_to_adjust_and_fewest_branes`,
+  `SMAnchor.two_turns_allow_four_families`, `SMAnchor.shared_breaks_allow_one_and_two`): fix a list of strengths and
+  take all equations of the last item that have breaks of these strengths, at places `z₀, z₁, …`, and no others. They
+  can be adjusted if for some four of the places the double ratio `(zᵢ − zₖ)(zⱼ − zₗ) / ((zᵢ − zₗ)(zⱼ − zₖ))` takes
+  infinitely many values among these equations (`SMAnchor.CanBeAdjusted`). Let the strengths be squares that add up to
+  `12`, and let there be such an equation. Then the equations cannot be adjusted if and only if there are four places
+  (`SMAnchor.nothing_to_adjust_iff`). Now let pieces, each met once, close up exactly, and let their places be all the
+  breaks of an equation, where a piece whose charge is `g` times a pair of coprime numbers has the strength `g²`. Let
+  the strengths add up to `12`, and let the equations with these strengths not be adjustable. Then the number of arrows
+  between any two of the pieces is a multiple of three (`SMAnchor.nothing_to_adjust_gives_threes`). For `N > 0` the
+  three stacks of `SMAnchor.ThreeStacks` lie on some such set of pieces if and only if `N = 3`
+  (`SMAnchor.nothing_to_adjust_iff_three_families`). If the pieces are the places of the item on no empty place, the
+  number of arrows between the strong stack and each further brane is a multiple of three, there are at least ten
+  branes, images included, and ten branes are the three stacks with `N = 3` or `N = −3`
+  (`SMAnchor.nothing_to_adjust_and_fewest_branes`). Two theorems mark the limits. Six pieces of strength four, with the
+  sum `24`, can close up exactly and be the breaks of an equation that cannot be adjusted, and the three stacks with
+  `N = 4` lie on them (`SMAnchor.two_turns_allow_four_families`). And if several pieces with charges along one line may
+  share a break and their strengths are added up, twelve pieces that close up exactly can share the four breaks of the
+  strengths `9, 1, 1, 1`, and so can six. The three stacks with `N = 1` lie on the twelve and those with `N = 2` on the
+  six (`SMAnchor.shared_breaks_allow_one_and_two`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -2982,12 +3003,31 @@ an arithmetic home and show where that home stops.
   theorem on the ten branes still puts the mirror in. The four places lie like the corners of a regular tetrahedron
   (`SMAnchor.four_breaks_iff`). This is no reason for three families either. Both ways were known when the question was
   asked, so "no number left to adjust" is one more choice made with the answer in view. Nothing says that nature has
-  such an equation, that its coefficients are real, or that it has no free numbers. Sets with more than ten branes were
-  not looked at, and they may have equations without free numbers as well. The price stays the same: on four places the
-  strong stack and its image share one place with opposite charges. And the equation fixes where the breaks are and, up
-  to its scale, what the curve looks like over every value of the dial, but no size. So it gives no mass and no strength
-  of a force. The mathematics is known. That there is one equation for each list of four strengths that occurs is a
-  theorem of Miranda and Persson (Schütt and Shioda 2009, Theorem 9.2).
+  such an equation, that its coefficients are real, or that it has no free numbers. Sets with more than ten branes are
+  in the next item. The price stays the same: on four places the strong stack and its image share one place with
+  opposite charges. And the equation fixes where the breaks are and, up to its scale, what the curve looks like over
+  every value of the dial, but no size. So it gives no mass and no strength of a force. The mathematics is known. That
+  there is one equation for each list of four strengths that occurs is a theorem of Miranda and Persson (Schütt and
+  Shioda 2009, Theorem 9.2).
+- **If the places are all the breaks of one equation that makes one full turn and has nothing left to adjust, one place
+  for each break, the stacks of the Standard Model with a mirror carry exactly three families, if they carry any.** In
+  the last item "no number left to adjust" only decided between two ways with ten branes. It can be asked from the
+  start. Let pieces that close up exactly be all the breaks of one equation, one piece for each break, and let the
+  strengths add up to twelve, which is one full turn. Then nothing is left to adjust exactly when there are four breaks
+  (`SMAnchor.nothing_to_adjust_iff`). In this case all matter between the pieces comes in multiples of three copies
+  (`SMAnchor.nothing_to_adjust_gives_threes`), and the strong stack, a weak stack that is its own image and a single
+  brane carry exactly three families, if they carry any (`SMAnchor.nothing_to_adjust_iff_three_families`). The number of
+  places is not put in, and a place may stay empty. With the demands of the last two items, no empty place and quarks
+  that can be heavy among them, the stacks of the Standard Model with three families are the only way with as few branes
+  as possible (`SMAnchor.nothing_to_adjust_and_fewest_branes`). This does not explain three families. Every demand on
+  the equation is needed, and nothing here says why any of them should hold. If two numbers are left to adjust, one and
+  two families fit (`SMAnchor.six_places_allow_one_and_two`). With two full turns and nothing left to adjust, four
+  families fit, on six breaks that lie like the corners of a regular octahedron
+  (`SMAnchor.two_turns_allow_four_families`). And if one break may hold several pieces, one and two families fit again
+  (`SMAnchor.shared_breaks_allow_one_and_two`). The demands were chosen with the answer in view, and the stacks of the
+  Standard Model are put in. No mass and no strength of a force follows. The equations are known as well: those with six
+  breaks and two full turns have all been written down (Beukers and Montanus, as reported by Schütt and Shioda 2009, p.
+  66).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3289,7 +3329,7 @@ itself. What is proved is relative, as listed.
   brane antibrane system*, JHEP 08 (1998), 012, arXiv hep-th/9805170, abstract.
 - The equation behind ten branes: the survey of Schütt and Shioda named above, Theorem 9.2 with the table of four breaks
   (p. 44), which credits R. Miranda and U. Persson, *On extremal rational elliptic surfaces*, Math. Z. 193 (1986), 537,
-  and section 10.6 (p. 47) for the number of free numbers.
+  section 10.6 (p. 47) for the number of free numbers, and section 12.14 (p. 66) for two full turns and six breaks.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3765,6 +3805,14 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.six_breaks_can_be_moved`, and that complex conjugation acts on the charges as a mirror (Degtyarev and
   Salepci 2013, p. 7) is known and not formalised. In Lean two numbers at least are free for the strengths
   `4, 4, 1, 1, 1, 1`; that there are no more is taken from Schütt and Shioda (2009, p. 47).
+- **Nothing left to adjust.** In Lean this is a statement about the places of the breaks: among the equations with the
+  given strengths, no double ratio of four places takes infinitely many values. That a change of the dial does not alter
+  the double ratio is textbook. An equation could have the same places and still be another one. For four breaks whose
+  strengths are squares there is only one, up to the scale and a change of the dial
+  (`SMAnchor.four_breaks_one_equation`); for six breaks of strength four this is not formalised. The closing and the
+  equation are two demands in Lean. The pieces close up in some order, and there is an equation whose breaks have the
+  strengths of the pieces. That going round all breaks of an equation changes nothing, and that it gives charges to its
+  breaks, is known and not formalised.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4358,6 +4406,19 @@ No paper here uses these results; they are formalised for their own sake.
   every charge there is a coprime pair or twice one. The strengths add up to a multiple of twelve. Six strengths that
   are one or four can do this only with two fours or with six, and with six every number of arrows would be a multiple
   of four.
+- **Nothing left to adjust.** Four or more squares above zero that add up to twelve are `9, 1, 1, 1`, or
+  `4, 4, 1, 1, 1, 1`, or one `4` and eight ones, or twelve ones. For the last two lists `A` is a number, and `A³ − B²`
+  is `−P (P + 2h)` with `P = B − h` and `h² = A³`. For all but finitely many numbers `q`, twelve breaks come from
+  `P = t⁶ − 1` and `P + 2h = t⁶ − q⁶`, and nine breaks from `P = t⁴ (t² − 1)` and `P + 2h = t⁶ − t⁴ − q⁴ (q² − 1)`. In
+  both cases `1, −1, q` and `−q` are among them, with the double ratio `((q − 1)/(q + 1))²`, which takes infinitely many
+  values. The six breaks are those of `SMAnchor.six_breaks_can_be_moved`. For four breaks the double ratio `r`, in any
+  order, solves `r² − r + 1 = 0`, because the breaks are the corners of a regular tetrahedron. For six breaks of
+  strength four write `A³ − B² = c D⁴`, where `D` has the six breaks as roots. Then `A³ = (B + γ D²)(B − γ D²)` with
+  `γ² = −c`. The two factors have no common root, so they are cubes, `P³` and `Q³`. Their difference `2γ D²` is a square
+  up to a factor, so `P − Q`, `P − ωQ` and `P − ω²Q` are squares, where `ω² + ω + 1 = 0`, and with suitable factors
+  these three add up to zero. Such a sum splits once more, into two squares `U²` and `V²` of polynomials of degree one
+  at most, and the roots of `D` are those of `U V (U⁴ − V⁴)`. So `U/V` carries the six breaks to `0`, `∞` and the four
+  numbers whose fourth power is one.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

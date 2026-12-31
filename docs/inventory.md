@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3322 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3328 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2034 |
+| `lib/core` | 320 | 2040 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2177,6 +2177,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.real_equation_with_four_breaks`: If a curve `y² = x³ - 3 A x + 2 B`, with real polynomials `A` and `B` in one variable, breaks at just four values of the variable, only by pinching and never at infinity, and with squares for strengths, then complex conjugation keeps the break of strength nine and one more, and exchanges the other two ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.six_breaks_can_be_moved`: With six breaks of the strengths four, four, one, one, one and one, at least two numbers of the curve can be chosen freely ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.ten_branes_on_an_equation`: Let ten branes, images included, fill all places as in `ten_branes_fill_all_places`, and let the places be the breaks of an equation in which a piece whose charge is `g` times a simple one has the strength `g²`. Then either the branes are the stacks of the Standard Model with three families, and the four breaks lie like the corners of a regular tetrahedron, or every kind of quark comes in two copies, and the six breaks have the strengths four, four, one, one, one and one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.nothing_to_adjust_iff`: Let a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, break only by pinching and never at infinity, and let the strengths be squares that add up to twelve. If there are just four breaks, nothing is left to adjust; otherwise the breaks can be moved against one another while the strengths stay the same ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.nothing_to_adjust_gives_threes`: Let pieces that close up exactly be all the breaks of one equation, one piece for each break, and let the strengths add up to twelve. If nothing in the equation is left to adjust, the number of arrows between any two of the pieces is a multiple of three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.nothing_to_adjust_iff_three_families`: Let pieces that close up exactly be all the breaks of one equation, one piece for each break, with strengths that add up to twelve and nothing left to adjust. If the three stacks of the Standard Model with a mirror lie on three of the pieces and carry at least one family, they carry exactly three, and this does occur ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.nothing_to_adjust_and_fewest_branes`: Let branes and their images fill all places as in `ten_branes_fill_all_places`, and let the places be all the breaks of one equation, one place for each break, with strengths that add up to twelve and nothing left to adjust. Then every kind of quark comes in a multiple of three copies, there are at least ten branes, images included, and ten branes are the stacks of the Standard Model with three families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_turns_allow_four_families`: An equation with two full turns, whose strengths add up to twenty-four, can also have nothing left to adjust, and there is one on whose breaks the stacks of the Standard Model with a mirror carry four families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.shared_breaks_allow_one_and_two`: If several pieces may lie on one break, an equation with one full turn and nothing left to adjust has room for one family of the Standard Model, and for two ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

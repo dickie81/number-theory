@@ -486,6 +486,15 @@ singles the group out, and the facts that limit the answer.
   with two copies of every kind of quark, at least two numbers can be chosen freely. The mathematics is known (Schütt
   and Shioda 2009). To ask for an equation without adjustable numbers is one more choice, made with the answer in view,
   and no mass and no strength of a force follows.
+* **Nothing left to adjust** (`nothing_to_adjust_iff`, `nothing_to_adjust_gives_threes`,
+  `nothing_to_adjust_iff_three_families`, `nothing_to_adjust_and_fewest_branes`, `two_turns_allow_four_families`,
+  `shared_breaks_allow_one_and_two`): let pieces that close up exactly be all the breaks of one equation, one piece for
+  each break, and let the strengths add up to twelve, which is one full turn. Then the breaks can be moved against one
+  another unless there are just four of them. With four, all matter between the pieces comes in multiples of three
+  copies, and if the stacks of the Standard Model with a mirror lie on the pieces and carry any families, they carry
+  exactly three. The number of places is not given. With two full turns the same demand allows four families, and with
+  several pieces on one break it allows one and two. These demands are choices, made with the answer in view, and the
+  stacks of the Standard Model are put in.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -24819,13 +24828,25 @@ its coefficients are real, complex conjugation keeps two of the breaks and excha
 strengths four, four, one, one, one and one, and there at least two numbers can be chosen freely
 (`six_breaks_can_be_moved`). `ten_branes_on_an_equation` puts this together for the branes.
 
+That nothing be left to adjust can also be asked from the start, with no word on the number of places or of branes
+(`CanBeAdjusted`). Let pieces that close up exactly be all the breaks of one equation, one piece for each break, and let
+the strengths add up to twelve, which is one full turn. Then nothing is left to adjust exactly when there are four
+breaks (`nothing_to_adjust_iff`). In this case all matter between the pieces comes in multiples of three copies
+(`nothing_to_adjust_gives_threes`), and the stacks of the Standard Model with a mirror carry exactly three families, if
+they carry any (`nothing_to_adjust_iff_three_families`). With the demands of `ten_branes_fill_all_places` and as few
+branes as possible these stacks are all there is (`nothing_to_adjust_and_fewest_branes`). Each demand on the equation
+matters. If two numbers are left to adjust, one and two families fit (`six_places_allow_one_and_two`), with two full
+turns four do (`two_turns_allow_four_families`), and with several pieces on one break one and two do again
+(`shared_breaks_allow_one_and_two`).
+
 The mathematics is known. That there is just one equation for each list of four strengths that occurs is a theorem of
 Miranda and Persson (Schütt and Shioda, arXiv 0907.0298, Theorem 9.2 and p. 44), and if the strengths of `s` breaks add
 up to twelve, there are `s - 4` numbers to choose (p. 47 there). The proofs below are elementary and do not use this.
 
-None of this explains three families. The question was asked when both ways were known, and nothing says that nature has
-such an equation, or one without adjustable numbers. The equation fixes where the breaks are and, up to its scale, what
-the curve looks like over every value of the dial. It fixes no size, so it gives no mass and no strength of a force. -/
+None of this explains three families. The questions were asked when the answer was known, and nothing says that nature
+has such an equation, or one with a single full turn, without adjustable numbers or with one piece for each break. The
+equation with four breaks fixes where they are and, up to its scale, what the curve looks like over every value of the
+dial. It fixes no size, so it gives no mass and no strength of a force. -/
 
 section EquationOfTenBranes
 
@@ -25713,7 +25734,8 @@ tetrahedron, or every kind of quark comes in two copies, and the six breaks have
 and one.** In the first case nothing in the equation can be adjusted (`four_breaks_one_equation`), and in the second at
 least two numbers can be chosen freely (`six_breaks_can_be_moved`). So of the two ways with ten branes only the first
 has an equation without such numbers. To ask for one can stand in for asking for as few places as possible. But it is a
-choice as well, made when both ways were known, and larger sets of branes are not looked at here.
+choice as well, made when both ways were known. What it says about larger sets of branes is in
+`nothing_to_adjust_and_fewest_branes`.
 
 The equation enters only through the places and the strengths. The order in which the pieces are met does not occur, and
 it is not said which stack sits on the break of strength nine. How a break changes the charges is known and not
@@ -25836,6 +25858,1013 @@ theorem ten_branes_on_an_equation {κ B : Type*} [Fintype κ] [Fintype B] {R : M
       simpa using h1
     exact ⟨i, k', hik, (hin i).2 (Or.inl rfl), (hin k').2 (Or.inr rfl), fun j h1 h3 =>
       (hgcd j).resolve_right fun h4 => ((hin j).1 h4).elim h1 h3⟩
+
+/-- The equations with breaks of the strengths `s`, and no others, can be adjusted: the breaks can be moved against one
+another while the strengths stay the same. What is asked is that for some four places the double ratio
+`(z i - z k) (z j - z l) / ((z i - z l) (z j - z k))` takes infinitely many values among these equations. No change of
+the variable, `t ↦ (a t + b) / (c t + d)`, alters this ratio (textbook), so infinitely many of the equations then differ
+by more than such a change. If every double ratio takes only finitely many values, the breaks cannot be moved against
+one another little by little, and nothing is left to adjust, as far as the places of the breaks go. -/
+def CanBeAdjusted {κ : Type*} [Fintype κ] (s : κ → ℕ) : Prop :=
+  ∃ i j k l : κ, [i, j, k, l].Nodup ∧ {r : ℂ | ∃ z : κ → ℂ, BreaksOfEquation z s ∧
+    (z i - z k) * (z j - z l) = r * ((z i - z l) * (z j - z k))}.Infinite
+
+/-- Four different things, written out. -/
+private theorem four_different {α : Type*} {a b c d : α} :
+    [a, b, c, d].Nodup ↔ (a ≠ b ∧ a ≠ c ∧ a ≠ d) ∧ (b ≠ c ∧ b ≠ d) ∧ c ≠ d := by
+  simp [and_assoc]
+
+/-- The roots of a polynomial without double roots can be listed by any index set of the right size, with four chosen
+roots at four chosen places. -/
+private theorem list_roots {κ : Type*} [Fintype κ] {P : ℂ[X]} (hP : P.Monic) (hs : P.Separable)
+    (hc : Fintype.card κ = P.natDegree) {i j k l : κ} (h : [i, j, k, l].Nodup) {a b c d : ℂ} (h' : [a, b, c, d].Nodup)
+    (ha : P.eval a = 0) (hb : P.eval b = 0) (hc' : P.eval c = 0) (hd : P.eval d = 0) :
+    ∃ z : κ → ℂ, Function.Injective z ∧ ∏ m, (X - C (z m)) = P ∧ (∀ m, P.eval (z m) = 0) ∧
+      z i = a ∧ z j = b ∧ z k = c ∧ z l = d := by
+  classical
+  have hP0 : P ≠ 0 := hP.ne_zero
+  have hcard : Multiset.card P.roots = P.natDegree := splits_iff_card_roots.1 (IsAlgClosed.splits P)
+  have hnd : P.roots.Nodup := nodup_roots hs
+  have ht : Fintype.card κ = P.roots.toFinset.card := by
+    rw [hc, Multiset.toFinset_card_of_nodup hnd, hcard]
+  have hr : ∀ t, P.eval t = 0 → t ∈ P.roots.toFinset := fun t h1 =>
+    Multiset.mem_toFinset.2 ((mem_roots hP0).2 h1)
+  obtain ⟨f, hf⟩ : ∃ f : κ → ℂ, f = fun m => if m = i then a else if m = j then b else if m = k then c else d :=
+    ⟨_, rfl⟩
+  obtain ⟨⟨hij, hik, hil⟩, ⟨hjk, hjl⟩, hkl⟩ := four_different.1 h
+  obtain ⟨⟨hab, hac, had⟩, ⟨hbc, hbd⟩, hcd⟩ := four_different.1 h'
+  have fi : f i = a := by rw [hf]; simp
+  have fj : f j = b := by rw [hf]; simp [hij.symm]
+  have fk : f k = c := by rw [hf]; simp [hik.symm, hjk.symm]
+  have fl : f l = d := by rw [hf]; simp [hil.symm, hjl.symm, hkl.symm]
+  have him : ({i, j, k, l} : Finset κ).image f ⊆ P.roots.toFinset := by
+    intro t h1
+    simp only [Finset.mem_image, Finset.mem_insert, Finset.mem_singleton] at h1
+    obtain ⟨m, rfl | rfl | rfl | rfl, rfl⟩ := h1
+    · rw [fi]; exact hr _ ha
+    · rw [fj]; exact hr _ hb
+    · rw [fk]; exact hr _ hc'
+    · rw [fl]; exact hr _ hd
+  have hinj : Set.InjOn f (({i, j, k, l} : Finset κ) : Set κ) := by
+    intro m h1 m' h2 h3
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at h1 h2
+    rcases h1 with rfl | rfl | rfl | rfl <;> rcases h2 with rfl | rfl | rfl | rfl <;>
+      first
+        | rfl
+        | exact absurd h3 (by simpa only [fi, fj, fk, fl] using (by assumption))
+        | exact absurd h3.symm (by simpa only [fi, fj, fk, fl] using (by assumption))
+  obtain ⟨e, he⟩ := Finset.exists_equiv_extend_of_card_eq ht him hinj
+  refine ⟨fun m => (e m : ℂ), fun m m' h1 => e.injective (Subtype.ext h1), ?_, fun m => ?_, ?_, ?_, ?_, ?_⟩
+  · rw [Equiv.prod_comp e fun r : P.roots.toFinset => (X - C (r : ℂ) : ℂ[X]),
+      Finset.prod_coe_sort P.roots.toFinset fun r => (X - C r : ℂ[X])]
+    have h1 := prod_multiset_X_sub_C_of_monic_of_roots_card_eq hP hcard
+    rwa [← hnd.dedup] at h1
+  · exact ((mem_roots hP0).1 (Multiset.mem_toFinset.1 (e m).2))
+  · exact (he i (by simp)).trans fi
+  · exact (he j (by simp)).trans fj
+  · exact (he k (by simp)).trans fk
+  · exact (he l (by simp)).trans fl
+
+/-- An equation whose first coefficient is a number: the breaks are the roots of `P` and of `P + 2 h`. -/
+private theorem breaks_of_shift {κ : Type*} [Fintype κ] {z : κ → ℂ} {s : κ → ℕ} (hz : Function.Injective z) {P : ℂ[X]}
+    {h : ℂ} (hh : h ≠ 0) (hP : P.natDegree = 6) (hD : P * (P + C (2 * h)) = ∏ j, (X - C (z j)) ^ s j) :
+    BreaksOfEquation z s := by
+  obtain ⟨α, hα⟩ := IsAlgClosed.exists_pow_nat_eq (h ^ 2) three_pos
+  have hα0 : α ≠ 0 := by
+    rintro rfl
+    exact pow_ne_zero 2 hh (by rw [← hα]; ring)
+  have hP0 : P ≠ 0 := by
+    rintro rfl
+    simp at hP
+  have hP2 : (P + C (2 * h)).natDegree = 6 := by rw [natDegree_add_C, hP]
+  have hP3 : P + C (2 * h) ≠ 0 := by
+    intro h1
+    rw [h1] at hP2
+    simp at hP2
+  have key : (C α : ℂ[X]) ^ 3 - (P + C h) ^ 2 = C (-1) * (P * (P + C (2 * h))) := by
+    rw [← C_pow, hα, C_pow, C_mul, C_neg, C_1, C_ofNat]
+    ring
+  refine ⟨hz, C α, P + C h, 1, -1, one_pos, ⟨C α⁻¹, 0, ?_⟩, ?_, ?_, ?_, by rw [key, hD]⟩
+  · rw [zero_mul, add_zero, ← C_mul, inv_mul_cancel₀ hα0, C_1]
+  · rw [natDegree_C]
+    exact Nat.zero_le _
+  · rw [natDegree_add_C, hP]
+  · rw [key, natDegree_C_mul (by norm_num), natDegree_mul hP0 hP3, hP, hP2]
+
+/-- The double ratios used for the two longest lists of strengths: they are all different. -/
+private theorem ratios_differ : Function.Injective fun n : ℕ => (((n : ℂ) + 1) / (n + 3)) ^ 2 := by
+  intro n m h
+  have h1 : ∀ k : ℕ, (k : ℂ) + 3 ≠ 0 := fun k => by exact_mod_cast Nat.succ_ne_zero (k + 2)
+  simp only [div_pow] at h
+  rw [div_eq_div_iff (pow_ne_zero 2 (h1 n)) (pow_ne_zero 2 (h1 m)), ← mul_pow, ← mul_pow] at h
+  have h2 : ((n + 1) * (m + 3)) ^ 2 = ((m + 1) * (n + 3)) ^ 2 := by exact_mod_cast h
+  have h3 : (n + 1) * (m + 3) = (m + 1) * (n + 3) := Nat.pow_left_injective two_ne_zero h2
+  nlinarith [h3]
+
+/-- The four roots `1`, `-1`, `n + 2` and `-(n + 2)` are different, and this is their double ratio. -/
+private theorem four_roots (n : ℕ) : [(1 : ℂ), -1, n + 2, -(n + 2)].Nodup ∧
+    ((1 : ℂ) - (n + 2)) * (-1 - -(n + 2)) = (((n : ℂ) + 1) / (n + 3)) ^ 2 * ((1 - -(n + 2)) * (-1 - (n + 2))) := by
+  have h1 : ∀ m : ℕ, (n : ℂ) + (m + 1 : ℕ) ≠ 0 := fun m => by exact_mod_cast (by omega : n + (m + 1) ≠ 0)
+  have a1 : (n : ℂ) + 1 ≠ 0 := by simpa using h1 0
+  have a2 : (n : ℂ) + 2 ≠ 0 := by simpa using h1 1
+  have a3 : (n : ℂ) + 3 ≠ 0 := by simpa using h1 2
+  constructor
+  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, not_false_eq_true, List.nodup_nil,
+      and_true]
+    refine ⟨⟨by norm_num, fun h => a1 ?_, fun h => a3 ?_⟩, ⟨fun h => a3 ?_, fun h => a1 ?_⟩, fun h => a2 ?_⟩
+    · linear_combination -h
+    · linear_combination h
+    · linear_combination -h
+    · linear_combination h
+    · linear_combination h / 2
+  · field_simp
+    ring
+
+/-- Twelve breaks of strength one: the equation can be adjusted. -/
+private theorem adjust_twelve {κ : Type*} [Fintype κ] (hc : Fintype.card κ = 12) {i j k l : κ}
+    (h : [i, j, k, l].Nodup) (n : ℕ) :
+    ∃ z : κ → ℂ, (BreaksOfEquation z fun _ => 1) ∧
+      (z i - z k) * (z j - z l) = (((n : ℂ) + 1) / (n + 3)) ^ 2 * ((z i - z l) * (z j - z k)) := by
+  obtain ⟨hnd, hr⟩ := four_roots n
+  obtain ⟨q, hq⟩ : ∃ q : ℂ, q = n + 2 := ⟨_, rfl⟩
+  rw [← hq] at hnd hr
+  obtain ⟨w, hw⟩ : ∃ w : ℂ, w = q ^ 6 := ⟨_, rfl⟩
+  have hw0 : w ≠ 0 := by
+    rw [hw, hq]
+    exact pow_ne_zero 6 (by exact_mod_cast (by omega : n + 2 ≠ 0))
+  have hw1 : w ≠ 1 := by
+    rw [hw, hq]
+    exact_mod_cast (Nat.one_lt_pow (by norm_num) (by omega : 1 < n + 2)).ne'
+  obtain ⟨K, hK⟩ : ∃ K : ℂ[X], K = (X ^ 6 - C 1) * (X ^ 6 - C w) := ⟨_, rfl⟩
+  have hKe : ∀ t, K.eval t = (t ^ 6 - 1) * (t ^ 6 - w) := fun t => by
+    rw [hK]
+    simp only [eval_mul, eval_sub, eval_pow, eval_X, eval_C]
+  have hKm : K.Monic := by
+    rw [hK]
+    exact (monic_X_pow_sub_C _ (by norm_num)).mul (monic_X_pow_sub_C _ (by norm_num))
+  have hKd : K.natDegree = 12 := by
+    rw [hK, natDegree_mul (X_pow_sub_C_ne_zero (by norm_num) _) (X_pow_sub_C_ne_zero (by norm_num) _),
+      natDegree_X_pow_sub_C, natDegree_X_pow_sub_C]
+  have hKs : K.Separable := by
+    rw [separable_def, isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ]
+    intro t
+    by_contra hcon
+    rw [not_or, not_not, not_not] at hcon
+    simp only [coe_aeval_eq_eval] at hcon
+    obtain ⟨h1, h2⟩ := hcon
+    rw [hKe] at h1
+    have h3 : 6 * t ^ 5 * ((t ^ 6 - w) + (t ^ 6 - 1)) = 0 := by
+      rw [hK] at h2
+      simp only [derivative_mul, derivative_sub, derivative_X_pow, derivative_C, eval_add, eval_mul, eval_sub, eval_pow,
+        eval_X, eval_C, Nat.cast_ofNat, sub_zero] at h2
+      linear_combination h2
+    have ht : t ≠ 0 := by
+      rintro rfl
+      exact hw0 (by linear_combination h1)
+    have h4 : (t ^ 6 - w) + (t ^ 6 - 1) = 0 :=
+      (mul_eq_zero.1 h3).resolve_left (mul_ne_zero (by norm_num) (pow_ne_zero 5 ht))
+    rcases mul_eq_zero.1 h1 with h5 | h5
+    · exact hw1 (by linear_combination 2 * h5 - h4)
+    · exact hw1 (by linear_combination h4 - 2 * h5)
+  obtain ⟨z, hz, hprod, -, zi, zj, zk, zl⟩ := list_roots hKm hKs (hc.trans hKd.symm) h hnd (by rw [hKe]; ring)
+    (by rw [hKe]; ring) (by rw [hKe, ← hw]; ring) (by rw [hKe, hw]; ring)
+  refine ⟨z, breaks_of_shift hz (P := X ^ 6 - C 1) (h := (1 - w) / 2) ?_ (natDegree_X_pow_sub_C) ?_, ?_⟩
+  · exact div_ne_zero (sub_ne_zero.2 hw1.symm) two_ne_zero
+  · simp only [pow_one]
+    rw [hprod, hK]
+    congr 1
+    rw [mul_div_cancel₀ _ (two_ne_zero' ℂ), C_sub]
+    ring
+  · rw [zi, zj, zk, zl]
+    exact hr
+
+/-- One break of strength four and eight of strength one: the equation can be adjusted. -/
+private theorem adjust_nine {κ : Type*} [Fintype κ] {s : κ → ℕ} {i₀ : κ} (h0 : s i₀ = 4) (h1 : ∀ m, m ≠ i₀ → s m = 1)
+    (hc : Fintype.card κ = 9) {i j k l : {m // m ≠ i₀}} (h : [i, j, k, l].Nodup) (n : ℕ) :
+    ∃ z : κ → ℂ, BreaksOfEquation z s ∧
+      (z i - z k) * (z j - z l) = (((n : ℂ) + 1) / (n + 3)) ^ 2 * ((z i - z l) * (z j - z k)) := by
+  classical
+  obtain ⟨hnd, hr⟩ := four_roots n
+  obtain ⟨q, hq⟩ : ∃ q : ℂ, q = n + 2 := ⟨_, rfl⟩
+  rw [← hq] at hnd hr
+  obtain ⟨e, he⟩ : ∃ e : ℂ, e = q ^ 4 * (q ^ 2 - 1) := ⟨_, rfl⟩
+  obtain ⟨N, hN, heN⟩ : ∃ N : ℕ, 0 < N ∧ e = N := by
+    refine ⟨(n + 2) ^ 4 * ((n + 1) * (n + 3)), by positivity, ?_⟩
+    rw [he, hq]
+    push_cast
+    ring
+  have he0 : e ≠ 0 := by
+    rw [heN]
+    exact_mod_cast hN.ne'
+  have he1 : 27 * e + 4 ≠ 0 := by
+    rw [heN]
+    exact_mod_cast (by omega : 27 * N + 4 ≠ 0)
+  obtain ⟨K, hK⟩ : ∃ K : ℂ[X], K = (X ^ 2 - C 1) * (X ^ 6 - X ^ 4 - C e) := ⟨_, rfl⟩
+  have hKe : ∀ t, K.eval t = (t ^ 2 - 1) * (t ^ 6 - t ^ 4 - e) := fun t => by
+    rw [hK]
+    simp only [eval_mul, eval_sub, eval_pow, eval_X, eval_C]
+  have hP2d : (X ^ 6 - X ^ 4 - C e : ℂ[X]).natDegree = 6 := by compute_degree!
+  have hP2m : (X ^ 6 - X ^ 4 - C e : ℂ[X]).Monic := by monicity!
+  have hKm : K.Monic := by
+    rw [hK]
+    exact (monic_X_pow_sub_C _ (by norm_num)).mul hP2m
+  have hKd : K.natDegree = 8 := by
+    rw [hK, natDegree_mul (X_pow_sub_C_ne_zero (by norm_num) _) hP2m.ne_zero, natDegree_X_pow_sub_C, hP2d]
+  have hKs : K.Separable := by
+    rw [separable_def, isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ]
+    intro t
+    by_contra hcon
+    rw [not_or, not_not, not_not] at hcon
+    simp only [coe_aeval_eq_eval] at hcon
+    obtain ⟨h2, h3⟩ := hcon
+    rw [hKe] at h2
+    have h4 : 2 * t * ((t ^ 6 - t ^ 4 - e) + (t ^ 2 - 1) * (3 * t ^ 4 - 2 * t ^ 2)) = 0 := by
+      rw [hK] at h3
+      simp only [derivative_mul, derivative_sub, derivative_X_pow, derivative_C, eval_add, eval_mul, eval_sub, eval_pow,
+        eval_X, eval_C, Nat.cast_ofNat, sub_zero] at h3
+      linear_combination h3
+    have ht : t ≠ 0 := by
+      rintro rfl
+      exact he0 (by linear_combination h2)
+    have h5 := (mul_eq_zero.1 h4).resolve_left (mul_ne_zero two_ne_zero ht)
+    rcases mul_eq_zero.1 h2 with h6 | h6
+    · exact he0 (by linear_combination (t ^ 4 + 3 * t ^ 4 - 2 * t ^ 2) * h6 - h5)
+    · have h7 : (t ^ 2 - 1) * (3 * t ^ 2 - 2) = 0 := by
+        refine mul_left_cancel₀ (pow_ne_zero 2 ht) ?_
+        linear_combination h5 - h6
+      rcases mul_eq_zero.1 h7 with h8 | h8
+      · exact he0 (by linear_combination t ^ 4 * h8 - h6)
+      · exact he1 (by linear_combination (9 * t ^ 4 - 3 * t ^ 2 - 2) * h8 - 27 * h6)
+  have hc8 : Fintype.card {m // m ≠ i₀} = K.natDegree := by
+    rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq, hc, hKd]
+  obtain ⟨z', hz', hprod, hroot, zi, zj, zk, zl⟩ := list_roots hKm hKs hc8 h hnd (by rw [hKe]; ring)
+    (by rw [hKe]; ring) (by rw [hKe, he]; ring) (by rw [hKe, he]; ring)
+  have hz0 : ∀ m, z' m ≠ 0 := fun m hm => by
+    have h2 := hroot m
+    rw [hm, hKe] at h2
+    exact he0 (by linear_combination h2)
+  obtain ⟨z, hzdef⟩ : ∃ z : κ → ℂ, z = fun m => if hm : m = i₀ then 0 else z' ⟨m, hm⟩ := ⟨_, rfl⟩
+  have z1 : z i₀ = 0 := by rw [hzdef]; simp
+  have z2 : ∀ m : {m // m ≠ i₀}, z m = z' m := fun m => by rw [hzdef]; simp [m.2]
+  have hz : Function.Injective z := by
+    intro m m' hmm
+    by_cases hm : m = i₀ <;> by_cases hm' : m' = i₀
+    · rw [hm, hm']
+    · rw [hm, z1, z2 ⟨m', hm'⟩] at hmm
+      exact absurd hmm.symm (hz0 _)
+    · rw [hm', z1, z2 ⟨m, hm⟩] at hmm
+      exact absurd hmm (hz0 _)
+    · rw [z2 ⟨m, hm⟩, z2 ⟨m', hm'⟩] at hmm
+      exact congrArg Subtype.val (hz' hmm)
+  refine ⟨z, breaks_of_shift hz (P := X ^ 4 * (X ^ 2 - C 1)) (h := -e / 2) ?_ ?_ ?_, ?_⟩
+  · exact div_ne_zero (neg_ne_zero.2 he0) two_ne_zero
+  · rw [natDegree_mul (pow_ne_zero 4 X_ne_zero) (X_pow_sub_C_ne_zero (by norm_num) _), natDegree_X_pow,
+      natDegree_X_pow_sub_C]
+  · rw [Fintype.prod_eq_mul_prod_subtype_ne (fun m => (X - C (z m)) ^ s m) i₀, h0, z1,
+      Finset.prod_congr rfl fun m _ => by rw [h1 m m.2, pow_one, z2 m], hprod, hK, mul_div_cancel₀ _ (two_ne_zero' ℂ),
+      C_neg, C_0, C_1]
+    ring
+  · rw [z2, z2, z2, z2, zi, zj, zk, zl]
+    exact hr
+
+/-- Twelve as a sum of at least four squares above zero: nine and three ones, two fours and four ones, one four and
+eight ones, or twelve ones. -/
+private theorem squares_of_twelve {κ : Type*} [Fintype κ] {g : κ → ℕ} (hg : ∀ j, 0 < g j) (h : ∑ j, g j ^ 2 = 12)
+    (h4 : Fintype.card κ ≠ 4) (hc : 4 ≤ Fintype.card κ) :
+    (Fintype.card κ = 12 ∧ ∀ j, g j = 1) ∨ (Fintype.card κ = 9 ∧ ∃ i, g i = 2 ∧ ∀ j, j ≠ i → g j = 1) ∨
+      Fintype.card κ = 6 ∧ ∃ i k, i ≠ k ∧ g i = 2 ∧ g k = 2 ∧ ∀ j, j ≠ i → j ≠ k → g j = 1 := by
+  classical
+  have h1 : ∀ i, g i ^ 2 + (Fintype.card κ - 1) ≤ 12 := fun i => by
+    rw [← h, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.card_univ,
+      ← Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_eq_sum_ones]
+    exact Nat.add_le_add_left (Finset.sum_le_sum fun j _ => Nat.one_le_pow _ _ (hg j)) _
+  have h2 : ∀ i, g i = 1 ∨ g i = 2 := fun i => by
+    have h3 : g i < 3 := by
+      by_contra hcon
+      have h5 := Nat.pow_le_pow_left (not_lt.1 hcon) 2
+      have h6 := h1 i
+      omega
+    have h7 := hg i
+    omega
+  obtain ⟨T, hT⟩ : ∃ T : Finset κ, T = Finset.univ.filter fun j => g j = 2 := ⟨_, rfl⟩
+  have hTm : ∀ j, j ∈ T ↔ g j = 2 := fun j => by simp [hT]
+  have h3 : Fintype.card κ + 3 * T.card = 12 := by
+    rw [← h, ← Finset.card_univ, Finset.card_eq_sum_ones, hT, Finset.card_filter, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rcases h2 j with h5 | h5 <;> simp [h5]
+  have h5 : ∀ j, j ∉ T → g j = 1 := fun j hj => (h2 j).resolve_right fun h6 => hj ((hTm j).2 h6)
+  rcases (by omega : T.card = 0 ∨ T.card = 1 ∨ T.card = 2) with h6 | h6 | h6
+  · refine Or.inl ⟨by omega, fun j => h5 j ?_⟩
+    rw [Finset.card_eq_zero.1 h6]
+    exact Finset.notMem_empty j
+  · obtain ⟨i, hi⟩ := Finset.card_eq_one.1 h6
+    refine Or.inr (Or.inl ⟨by omega, i, (hTm i).1 (by simp [hi]), fun j hj => h5 j ?_⟩)
+    simpa [hi] using hj
+  · obtain ⟨i, k, hik, hi⟩ := Finset.card_eq_two.1 h6
+    refine Or.inr (Or.inr ⟨by omega, i, k, hik, (hTm i).1 (by simp [hi]), (hTm k).1 (by simp [hi]), fun j hj hk =>
+      h5 j ?_⟩)
+    simp [hi, hj, hk]
+
+/-- Six breaks with the strengths four, four, one, one, one and one: the equation can be adjusted. -/
+private theorem adjust_six {κ : Type*} [Fintype κ] {s : κ → ℕ} {a b : κ} (hab : a ≠ b) (ha : s a = 4) (hb : s b = 4)
+    (h1 : ∀ m, m ≠ a → m ≠ b → s m = 1) (hc : Fintype.card κ = 6) : CanBeAdjusted s := by
+  classical
+  obtain ⟨e₀⟩ : Nonempty (κ ≃ Fin 6) := ⟨Fintype.equivFinOfCardEq hc⟩
+  obtain ⟨e₁, he₁⟩ : ∃ e₁ : κ ≃ Fin 6, e₁ a = 0 :=
+    ⟨e₀.trans (Equiv.swap (e₀ a) 0), by rw [Equiv.trans_apply, Equiv.swap_apply_left]⟩
+  obtain ⟨e, hea, heb⟩ : ∃ e : κ ≃ Fin 6, e a = 0 ∧ e b = 1 :=
+    ⟨e₁.trans (Equiv.swap (e₁ b) 1), by
+      rw [Equiv.trans_apply, he₁, Equiv.swap_apply_of_ne_of_ne (fun h => hab (e₁.injective (he₁.trans h))) (by decide)],
+      by rw [Equiv.trans_apply, Equiv.swap_apply_left]⟩
+  have hs : s = fun j => (![4, 4, 1, 1, 1, 1] : Fin 6 → ℕ) (e j) := by
+    funext j
+    by_cases hja : j = a
+    · rw [hja, ha, hea]
+      rfl
+    by_cases hjb : j = b
+    · rw [hjb, hb, heb]
+      rfl
+    have h2 : e j ≠ 0 := fun h => hja (e.injective (h.trans hea.symm))
+    have h3 : e j ≠ 1 := fun h => hjb (e.injective (h.trans heb.symm))
+    rw [h1 j hja hjb]
+    generalize e j = m at h2 h3
+    fin_cases m <;> first | rfl | exact absurd rfl h2 | exact absurd rfl h3
+  refine ⟨e.symm 0, e.symm 1, e.symm 2, e.symm 3, ?_, ?_⟩
+  · have h2 : ([0, 1, 2, 3] : List (Fin 6)).Nodup := by decide
+    exact h2.map e.symm.injective
+  · refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (n : ℂ) + 2) (fun n m h => ?_) fun n => ?_
+    · exact_mod_cast add_right_cancel h
+    · have h2 : (n : ℂ) + 2 ≠ 0 := by exact_mod_cast (by omega : n + 2 ≠ 0)
+      have h3 : (n : ℂ) + 2 ≠ 1 := by exact_mod_cast (by omega : n + 2 ≠ 1)
+      have h4 : (n : ℂ) + 3 ≠ 0 := by exact_mod_cast (by omega : n + 3 ≠ 0)
+      obtain ⟨z, hz, hr, -⟩ := six_breaks_can_be_moved.2 (n + 2) (-1) h2 h3 (by norm_num) (by norm_num)
+        (fun h => h4 (by linear_combination h)) (fun h => h4 (by linear_combination -h))
+      refine ⟨fun j => z (e j), ?_, ?_⟩
+      · rw [hs]
+        exact breaks_in_any_order e hz
+      · simpa using hr
+
+/-- Four different elements of a type with at least four. -/
+private theorem exists_four {κ : Type*} [Fintype κ] (hc : 4 ≤ Fintype.card κ) : ∃ i j k l : κ, [i, j, k, l].Nodup := by
+  obtain ⟨f⟩ : Nonempty (Fin 4 ↪ κ) := Function.Embedding.nonempty_of_card_le (by rwa [Fintype.card_fin])
+  have h : ([0, 1, 2, 3] : List (Fin 4)).Nodup := by decide
+  exact ⟨f 0, f 1, f 2, f 3, h.map f.injective⟩
+
+/-- The double ratio of the corners of a regular tetrahedron, in any order, solves `r² - r + 1 = 0`. -/
+private theorem tetrahedron_ratio {w a b c : ℂ} (ha : a - w ≠ 0) (hb : b - w ≠ 0) (hc : c - w ≠ 0) (hbc : b - c ≠ 0)
+    {r : ℝ} (h1 : ‖(a - w)⁻¹ - (b - w)⁻¹‖ = r) (h2 : ‖(b - w)⁻¹ - (c - w)⁻¹‖ = r) (h3 : ‖(a - w)⁻¹ - (c - w)⁻¹‖ = r) :
+    ((w - b) * (a - c)) ^ 2 - (w - b) * (a - c) * ((w - c) * (a - b)) + ((w - c) * (a - b)) ^ 2 = 0 := by
+  have hne : (b - w)⁻¹ - (c - w)⁻¹ ≠ 0 := by
+    intro h
+    have h4 := inv_injective (sub_eq_zero.1 h)
+    exact hbc (by linear_combination h4)
+  have h5 := (equal_sides_iff (a := (a - w)⁻¹ - (b - w)⁻¹) hne).2 ⟨h1.trans h2.symm, by
+    rw [sub_add_sub_cancel]
+    exact h3.trans h2.symm⟩
+  field_simp at h5
+  linear_combination h5
+
+/-- If one of the listed places is no break at all, it can be moved at will. -/
+private theorem adjust_no_break {κ : Type*} [Fintype κ] {s : κ → ℕ} {z : κ → ℂ} (h : BreaksOfEquation z s) {i : κ}
+    (hi : s i = 0) : CanBeAdjusted s := by
+  classical
+  obtain ⟨hz, A, B, n, c, hn, hAB, hA, hB, hdeg, hD⟩ := h
+  have h1 : BreaksOfEquation (fun j : {j // j ≠ i} => z j) fun j => s j := by
+    refine ⟨hz.comp Subtype.val_injective, A, B, n, c, hn, hAB, hA, hB, hdeg, hD.trans ?_⟩
+    rw [Fintype.prod_eq_mul_prod_subtype_ne (fun j => (X - C (z j)) ^ s j) i, hi, pow_zero, one_mul]
+  obtain ⟨m, hm, -, h2⟩ := breaks_count h1
+  obtain ⟨j, k, l, _, hnd⟩ := exists_four (κ := {j // j ≠ i}) (by omega)
+  obtain ⟨⟨hjk, hjl, -⟩, ⟨hkl, -⟩, -⟩ := four_different.1 hnd
+  have hne : ∀ {a b : {j // j ≠ i}}, a ≠ b → z a - z b ≠ 0 := fun hab =>
+    sub_ne_zero.2 fun h3 => hab (Subtype.ext (hz h3))
+  refine ⟨i, j, k, l, ?_, ?_⟩
+  · exact four_different.2 ⟨⟨j.2.symm, k.2.symm, l.2.symm⟩,
+      ⟨fun h => hjk (Subtype.ext h), fun h => hjl (Subtype.ext h)⟩, fun h => hkl (Subtype.ext h)⟩
+  · have hS : ((Set.range z)ᶜ).Infinite := (Set.finite_range z).infinite_compl
+    refine Set.infinite_of_injOn_mapsTo (f := fun w => (w - z k) * (z j - z l) / ((w - z l) * (z j - z k)))
+      (fun w hw w' hw' h3 => ?_) (fun w hw => ?_) hS
+    · have h4 : ∀ v, v ∈ (Set.range z)ᶜ → v - z l ≠ 0 := fun v hv => sub_ne_zero.2 fun h5 => hv ⟨l, h5.symm⟩
+      simp only at h3
+      rw [div_eq_div_iff (mul_ne_zero (h4 w hw) (hne hjk)) (mul_ne_zero (h4 w' hw') (hne hjk))] at h3
+      have h5 : (z j - z l) * (z j - z k) * (z k - z l) ≠ 0 := mul_ne_zero (mul_ne_zero (hne hjl) (hne hjk)) (hne hkl)
+      refine mul_left_cancel₀ h5 ?_
+      linear_combination h3
+    · have h4 : w - z l ≠ 0 := sub_ne_zero.2 fun h5 => hw ⟨l, h5.symm⟩
+      have hu : ∀ m, m ≠ i → Function.update z i w m = z m := fun m hm => Function.update_of_ne hm w z
+      refine ⟨Function.update z i w, ⟨?_, A, B, n, c, hn, hAB, hA, hB, hdeg, hD.trans ?_⟩, ?_⟩
+      · intro a b hab
+        by_cases ha : a = i <;> by_cases hb : b = i
+        · rw [ha, hb]
+        · rw [ha, Function.update_self, hu b hb] at hab
+          exact absurd ⟨b, hab.symm⟩ hw
+        · rw [hb, Function.update_self, hu a ha] at hab
+          exact absurd ⟨a, hab⟩ hw
+        · rw [hu a ha, hu b hb] at hab
+          exact hz hab
+      · congr 1
+        refine Finset.prod_congr rfl fun m _ => ?_
+        by_cases hm' : m = i
+        · rw [hm', hi, pow_zero, pow_zero]
+        · rw [hu m hm']
+      · rw [Function.update_self, hu j j.2, hu k k.2, hu l l.2]
+        rw [div_mul_cancel₀ _ (mul_ne_zero h4 (hne hjk))]
+
+/-- `four_breaks_iff` for any index set of four elements: seen from one of the four breaks, the others are the corners
+of an equilateral triangle. -/
+private theorem equal_sides_of_four_breaks {κ : Type*} [Fintype κ] {g : κ → ℕ} (hc : Fintype.card κ = 4) {z : κ → ℂ}
+    (h : BreaksOfEquation z fun j => g j ^ 2) :
+    ∃ (v : κ) (r : ℝ), ∀ a b, a ≠ v → b ≠ v → a ≠ b → ‖(z a - z v)⁻¹ - (z b - z v)⁻¹‖ = r := by
+  have e : Fin 4 ≃ κ := (Fintype.equivFinOfCardEq hc).symm
+  obtain ⟨Z, hZ⟩ : ∃ Z : Fin 4 → ℂ, ∀ j, Z j = z (e j) := ⟨fun j => z (e j), fun _ => rfl⟩
+  obtain ⟨G, hG⟩ : ∃ G : Fin 4 → ℕ, ∀ j, G j = g (e j) := ⟨fun j => g (e j), fun _ => rfl⟩
+  have h0 : BreaksOfEquation Z fun m => G m ^ 2 := by
+    have h1 := breaks_in_any_order e h
+    rw [funext hG, funext hZ]
+    exact h1
+  obtain ⟨-, w, -, -, r, -, h1⟩ := four_breaks_iff.1 h0
+  refine ⟨e w, r, fun a b ha hb hab => ?_⟩
+  have h3 := h1 (e.symm a) (e.symm b) (fun h => ha (by rw [← h, e.apply_symm_apply]))
+    (fun h => hb (by rw [← h, e.apply_symm_apply])) (e.symm.injective.ne hab)
+  rwa [hZ, hZ, hZ, e.apply_symm_apply, e.apply_symm_apply] at h3
+
+/-- Four different elements of a type with four elements are all there is. -/
+private theorem all_four {κ : Type*} [Fintype κ] (hc : Fintype.card κ = 4) {i j k l : κ} (h : [i, j, k, l].Nodup)
+    (v : κ) : v = i ∨ v = j ∨ v = k ∨ v = l := by
+  classical
+  have h1 : ([i, j, k, l] : List κ).toFinset = Finset.univ :=
+    Finset.eq_univ_of_card _ (by rw [List.toFinset_card_of_nodup h, hc]; rfl)
+  have h2 : v ∈ ([i, j, k, l] : List κ).toFinset := h1 ▸ Finset.mem_univ v
+  simpa using h2
+
+/-- Four breaks with squares for strengths: the double ratio of the four, in any order, solves `r² - r + 1 = 0`. -/
+private theorem ratio_of_four_breaks {κ : Type*} [Fintype κ] {g : κ → ℕ} (hc : Fintype.card κ = 4) {z : κ → ℂ}
+    (h : BreaksOfEquation z fun j => g j ^ 2) {i j k l : κ} (hnd : [i, j, k, l].Nodup) :
+    ((z i - z k) * (z j - z l)) ^ 2 - (z i - z k) * (z j - z l) * ((z i - z l) * (z j - z k)) +
+      ((z i - z l) * (z j - z k)) ^ 2 = 0 := by
+  obtain ⟨v, r, h2⟩ := equal_sides_of_four_breaks hc h
+  obtain ⟨⟨hij, hik, hil⟩, ⟨hjk, hjl⟩, hkl⟩ := four_different.1 hnd
+  have hz := h.1
+  have hne : ∀ {a b : κ}, a ≠ b → z a - z b ≠ 0 := fun hab => sub_ne_zero.2 fun h1 => hab (hz h1)
+  have h5 : ∀ a b c, a ≠ v → b ≠ v → c ≠ v → a ≠ b → b ≠ c → a ≠ c →
+      ((z v - z b) * (z a - z c)) ^ 2 - (z v - z b) * (z a - z c) * ((z v - z c) * (z a - z b)) +
+        ((z v - z c) * (z a - z b)) ^ 2 = 0 := fun a b c ha hb hc' hab hbc hac =>
+    tetrahedron_ratio (hne ha) (hne hb) (hne hc') (hne hbc) (h2 a b ha hb hab) (h2 b c hb hc' hbc) (h2 a c ha hc' hac)
+  clear h h2 hne hz
+  rcases all_four hc hnd v with rfl | rfl | rfl | rfl
+  · linear_combination h5 j k l hij.symm hik.symm hil.symm hjk hkl hjl
+  · linear_combination h5 i k l hij hjk.symm hjl.symm hik hkl hil
+  · linear_combination h5 l i j hkl.symm hik hjk hil.symm hij hjl.symm
+  · linear_combination h5 k i j hkl hil hjl hik.symm hij hjk.symm
+
+/-- **Let a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, break only by pinching and
+never at infinity, and let the strengths be squares that add up to twelve. If there are just four breaks, nothing is
+left to adjust; otherwise the breaks can be moved against one another while the strengths stay the same.** Four squares
+above zero that add up to twelve are nine, one, one and one. Then the breaks lie like the corners of a regular
+tetrahedron (`four_breaks_iff`), and a double ratio of these can take two values only. With more breaks the strengths
+are two fours and four ones, one four and eight ones, or twelve ones, and for each of these lists the proof gives a row
+of curves along which a double ratio takes infinitely many values. A listed place of strength zero is no break. It can
+be moved at will, so it counts as something to adjust. It is known that `s` breaks whose strengths add up to twelve
+leave `s - 4` numbers free, also for strengths that are not squares (Schütt and Shioda, arXiv 0907.0298, p. 47). -/
+theorem nothing_to_adjust_iff {κ : Type*} [Fintype κ] {g : κ → ℕ} {z : κ → ℂ}
+    (h : BreaksOfEquation z fun j => g j ^ 2) (h12 : ∑ j, g j ^ 2 = 12) :
+    ¬CanBeAdjusted (fun j => g j ^ 2) ↔ Fintype.card κ = 4 := by
+  classical
+  obtain ⟨n, hn, hsum, hcard⟩ := breaks_count h
+  have h4 : 4 ≤ Fintype.card κ := by omega
+  constructor
+  · intro hadj
+    by_contra hne
+    have hg : ∀ j, 0 < g j := fun j => by
+      by_contra hcon
+      exact hadj (adjust_no_break h (i := j) (by rw [Nat.eq_zero_of_not_pos hcon]; rfl))
+    refine hadj ?_
+    rcases squares_of_twelve hg h12 hne h4 with ⟨hc, h1⟩ | ⟨hc, i, hi, h1⟩ | ⟨hc, i, k, hik, hi, hk, h1⟩
+    · obtain ⟨i, j, k, l, hnd⟩ := exists_four h4
+      refine ⟨i, j, k, l, hnd, Set.infinite_of_injective_forall_mem ratios_differ fun m => ?_⟩
+      have h2 : (fun j => g j ^ 2) = fun _ => 1 := funext fun j => by rw [h1 j, one_pow]
+      rw [h2]
+      exact adjust_twelve hc hnd m
+    · obtain ⟨a, b, c, d, hnd⟩ := exists_four (κ := {m // m ≠ i})
+        (by rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq, hc]; decide)
+      refine ⟨a, b, c, d, by simpa using hnd.map Subtype.val_injective,
+        Set.infinite_of_injective_forall_mem ratios_differ fun m => ?_⟩
+      exact adjust_nine (s := fun j => g j ^ 2) (i₀ := i) (by simp only [hi]; rfl)
+        (fun m hm => by simp only [h1 m hm, one_pow]) hc hnd m
+    · exact adjust_six hik (by simp only [hi]; rfl) (by simp only [hk]; rfl)
+        (fun m hm hm' => by simp only [h1 m hm hm', one_pow]) hc
+  · rintro hc ⟨i, j, k, l, hnd, hinf⟩
+    obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (-3 : ℂ) two_pos
+    refine hinf (((Set.finite_singleton ((1 - s) / 2)).insert ((1 + s) / 2)).subset ?_)
+    rintro r ⟨z', hz', hr⟩
+    obtain ⟨⟨-, -, hil⟩, ⟨hjk, -⟩, -⟩ := four_different.1 hnd
+    have hne : ∀ {a b : κ}, a ≠ b → z' a - z' b ≠ 0 := fun hab => sub_ne_zero.2 fun h1 => hab (hz'.1 h1)
+    have key := ratio_of_four_breaks hc hz' hnd
+    rw [hr] at key
+    have h1 : (r - (1 + s) / 2) * (r - (1 - s) / 2) = 0 := by
+      refine mul_left_cancel₀ (pow_ne_zero 2 (mul_ne_zero (hne hil) (hne hjk))) ?_
+      linear_combination key - ((z' i - z' l) * (z' j - z' k)) ^ 2 / 4 * hs
+    rcases mul_eq_zero.1 h1 with h2 | h2
+    · exact Or.inl (sub_eq_zero.1 h2)
+    · exact Or.inr (sub_eq_zero.1 h2)
+
+/-- Four pieces that close up exactly, numbered in their order. -/
+private theorem four_in_order {κ : Type*} [Fintype κ] {p q : κ → ℤ} {l : List κ} (hl : l.Nodup) (hmem : ∀ j, j ∈ l)
+    (h : roundTrip p q l = 1) (hc : Fintype.card κ = 4) :
+    ∃ e : Fin 4 ≃ κ, roundTrip (fun m => p (e m)) (fun m => q (e m)) [0, 1, 2, 3] = 1 := by
+  classical
+  have hlen : l.length = 4 := by
+    rw [← hc, ← List.toFinset_card_of_nodup hl, ← Finset.card_univ]
+    congr 1
+    ext j
+    simp [hmem]
+  match l, hlen with
+  | [a, b, c, d], _ =>
+    refine ⟨hl.getEquivOfForallMemList _ hmem, ?_⟩
+    rw [roundTrip_map]
+    exact h
+
+/-- **Let pieces that close up exactly be all the breaks of one equation, one piece for each break, and let the
+strengths add up to twelve. If nothing in the equation is left to adjust, the number of arrows between any two of the
+pieces is a multiple of three.** A piece whose charge is `g` times a simple one has the strength `g²`. So whatever
+branes lie on the pieces, each with the charge of its piece or the opposite one, all matter between them comes in
+multiples of three copies. No mirror is needed. The number of pieces is not given. There are four of them by
+`nothing_to_adjust_iff`, and for four this is `four_pieces_all_joined`. -/
+theorem nothing_to_adjust_gives_threes {κ : Type*} [Fintype κ] {p q : κ → ℤ} {l : List κ} (hl : l.Nodup)
+    (hmem : ∀ j, j ∈ l) (h : roundTrip p q l = 1) {z : κ → ℂ} (hz : BreaksOfEquation z fun j => Int.gcd (p j) (q j) ^ 2)
+    (h12 : ∑ j, Int.gcd (p j) (q j) ^ 2 = 12) (hadj : ¬CanBeAdjusted fun j => Int.gcd (p j) (q j) ^ 2) (j k : κ) :
+    (3 : ℤ) ∣ p j * q k - q j * p k := by
+  obtain ⟨e, he⟩ := four_in_order hl hmem h ((nothing_to_adjust_iff hz h12).1 hadj)
+  obtain ⟨j, rfl⟩ := e.surjective j
+  obtain ⟨k, rfl⟩ := e.surjective k
+  by_cases hjk : j = k
+  · rw [hjk, mul_comm, sub_self]
+    exact dvd_zero _
+  by_cases h0 : ∃ a b, p (e a) * q (e b) - q (e a) * p (e b) ≠ 0
+  · exact (four_pieces_all_joined he h0 hjk).1
+  · rw [not_not.1 fun h1 => h0 ⟨j, k, h1⟩]
+    exact dvd_zero _
+
+/-- There is an equation with breaks of strength nine, one, one and one: the three of strength one can be the cube roots
+of one, and the fourth can be zero. -/
+private theorem exists_nine : ∃ z : Fin 4 → ℂ, BreaksOfEquation z ![9, 1, 1, 1] := by
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (-3 : ℂ) two_pos
+  obtain ⟨w, hw⟩ : ∃ w : ℂ, w ^ 2 + w + 1 = 0 := ⟨(-1 + s) / 2, by linear_combination hs / 4⟩
+  have h0 : w ≠ 0 := by
+    rintro rfl
+    norm_num at hw
+  have h1 : w ≠ 1 := by
+    rintro rfl
+    norm_num at hw
+  have h2 : w ^ 2 ≠ 1 := by
+    intro h
+    have h3 : w = -2 := by linear_combination hw - h
+    rw [h3] at h
+    norm_num at h
+  have h3 : w ≠ w ^ 2 := by
+    intro h
+    rcases mul_eq_zero.1 (by linear_combination -h : w * (w - 1) = 0) with h4 | h4
+    · exact h0 h4
+    · exact h1 (sub_eq_zero.1 h4)
+  refine ⟨![0, 1, w, w ^ 2], breaks_of_tetrahedron ?_ ?_⟩
+  · intro j k hjk
+    fin_cases j <;> fin_cases k <;> first
+      | rfl
+      | exact absurd hjk zero_ne_one
+      | exact absurd hjk one_ne_zero
+      | exact absurd hjk h0
+      | exact absurd hjk h0.symm
+      | exact absurd hjk h1
+      | exact absurd hjk h1.symm
+      | exact absurd hjk (pow_ne_zero 2 h0)
+      | exact absurd hjk (pow_ne_zero 2 h0).symm
+      | exact absurd hjk h2
+      | exact absurd hjk h2.symm
+      | exact absurd hjk h3
+      | exact absurd hjk h3.symm
+  · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    linear_combination 2 * w ^ 2 * (w - 1) ^ 2 * hw
+
+/-- **Let pieces that close up exactly be all the breaks of one equation, one piece for each break, with strengths that
+add up to twelve and nothing left to adjust. If the three stacks of the Standard Model with a mirror lie on three of the
+pieces and carry at least one family, they carry exactly three, and this does occur.** The stacks are those of
+`ThreeStacks`: a strong stack, a weak stack that is its own image, and a single brane or its image. `N` is the number of
+families. The number of pieces is not given. There turn out to be four, by `nothing_to_adjust_iff`, and then
+`three_stacks_and_one_empty_place` applies. The fourth piece may be empty, and nothing is asked about masses or about
+further matter.
+
+Each demand on the equation matters. If two numbers are left to adjust, one and two families fit
+(`six_places_allow_one_and_two`, where the strengths are two fours and four ones). With two full turns instead of one,
+four families fit (`two_turns_allow_four_families`). And if one break may hold several pieces, one and two families fit
+again (`shared_breaks_allow_one_and_two`). The demands are choices, made with the answer in view, and the three stacks
+are put in. So this does not explain three families. -/
+theorem nothing_to_adjust_iff_three_families {N : ℕ} (hN : N ≠ 0) :
+    (∃ (m : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin m → ℤ) (l : List (Fin m)) (z : Fin m → ℂ) (a b c : Fin m)
+      (x y : ℤ), IsMirror R ∧ (l.Nodup ∧ (∀ j, j ∈ l) ∧ roundTrip p q l = 1) ∧
+        (BreaksOfEquation z (fun j => Int.gcd (p j) (q j) ^ 2) ∧ ∑ j, Int.gcd (p j) (q j) ^ 2 = 12 ∧
+          ¬CanBeAdjusted fun j => Int.gcd (p j) (q j) ^ 2) ∧ ThreeStacks R p q a b c x y N) ↔ N = 3 := by
+  constructor
+  · rintro ⟨m, R, p, q, l, z, a, b, c, x, y, hR, ⟨hl, hmem, h⟩, ⟨hz, h12, hadj⟩, hs⟩
+    obtain ⟨e, he⟩ := four_in_order hl hmem h ((nothing_to_adjust_iff hz h12).1 hadj)
+    refine (three_stacks_and_one_empty_place hN).1 ⟨R, fun j => p (e j), fun j => q (e j), e.symm a, e.symm b, e.symm c,
+      x, y, hR, he, ?_⟩
+    obtain ⟨⟨hab, hac, hbc⟩, hs⟩ := hs
+    refine ⟨⟨e.symm.injective.ne hab, e.symm.injective.ne hac, e.symm.injective.ne hbc⟩, ?_⟩
+    simp only [e.apply_symm_apply]
+    exact hs
+  · rintro rfl
+    obtain ⟨z, hz⟩ := exists_nine
+    have h1 : (fun j : Fin 4 => (![9, 1, 1, 1] : Fin 4 → ℕ) (Equiv.swap 0 1 j)) =
+        fun j => Int.gcd ((![-1, 0, 1, 1] : Fin 4 → ℤ) j) ((![3, -3, 3, 0] : Fin 4 → ℤ) j) ^ 2 := by
+      funext j
+      fin_cases j <;> decide
+    have h2 := breaks_in_any_order (Equiv.swap 0 1) hz
+    rw [h1] at h2
+    have h3 : ∑ j : Fin 4, Int.gcd ((![-1, 0, 1, 1] : Fin 4 → ℤ) j) ((![3, -3, 3, 0] : Fin 4 → ℤ) j) ^ 2 = 12 := by
+      decide
+    refine ⟨4, !![1, 0; 0, -1], ![-1, 0, 1, 1], ![3, -3, 3, 0], [0, 1, 2, 3], _, 1, 3, 0, -1, -3,
+      ⟨by decide, by decide⟩, ⟨by decide, by decide, by decide⟩,
+      ⟨h2, h3, (nothing_to_adjust_iff h2 h3).2 (Fintype.card_fin 4)⟩, ?_⟩
+    unfold ThreeStacks
+    decide
+
+/-- **Let branes and their images fill all places as in `ten_branes_fill_all_places`, and let the places be all the
+breaks of one equation, one place for each break, with strengths that add up to twelve and nothing left to adjust. Then
+every kind of quark comes in a multiple of three copies, there are at least ten branes, images included, and ten branes
+are the stacks of the Standard Model with three families.** Here a quark is an arrow between the strong stack and a
+further brane. The first statement holds for any number of branes and for three or more colours. The other way of
+`ten_branes_fill_all_places`, six places with two copies of every kind of quark, drops out, because its equation can be
+adjusted. The weak force, hypercharge, the kinds of matter and the numbers of families and of places are not put in.
+What is put in is still a list of choices, made with the answer in view, and on the four places the strong stack shares
+its place with its image, which has the opposite charge. -/
+theorem nothing_to_adjust_and_fewest_branes {κ B : Type*} [Fintype κ] [Fintype B] {R : Matrix (Fin 2) (Fin 2) ℤ}
+    (hR : IsMirror R) {p q : κ → ℤ} {l : List κ} (hl : l.Nodup) (hmem : ∀ j, j ∈ l) (h : roundTrip p q l = 1)
+    {z : κ → ℂ} (hz : BreaksOfEquation z fun j => Int.gcd (p j) (q j) ^ 2) (h12 : ∑ j, Int.gcd (p j) (q j) ^ 2 = 12)
+    (hadj : ¬CanBeAdjusted fun j => Int.gcd (p j) (q j) ^ 2) {a : κ} {n : ℕ} (hn : 3 ≤ n) {σ : B → B} {P Q e : B → ℤ}
+    {e₀ : ℤ} (hw : LightAndHeavyQuarks R (p a) (q a) n σ P Q e e₀) {τ : κ → κ} {u : B → κ}
+    (hf : FillsPlaces R p q a σ P Q τ u) :
+    (∀ b, (3 : ℤ) ∣ p a * Q b - q a * P b) ∧ 10 ≤ 2 * n + Fintype.card B ∧
+      (2 * n + Fintype.card B = 10 → n = 3 ∧ StandardStacks R (p a) (q a) 3 σ P Q e e₀) := by
+  classical
+  have h4 := (nothing_to_adjust_iff hz h12).1 hadj
+  have hlen : l.length = 4 := by
+    rw [← h4, ← List.toFinset_card_of_nodup hl, ← Finset.card_univ]
+    congr 1
+    ext j
+    simp [hmem]
+  obtain ⟨h10, h1⟩ := ten_branes_fill_all_places hR hl hmem h hn hw hf
+  refine ⟨fun b => ?_, h10, fun hT => ?_⟩
+  · have h2 := nothing_to_adjust_gives_threes hl hmem h hz h12 hadj a (u b)
+    rcases hf.brane_place b with ⟨h3, h5⟩ | ⟨h3, h5⟩
+    · rwa [h3, h5]
+    · rw [h3, h5, show p a * -q (u b) - q a * -p (u b) = -(p a * q (u b) - q a * p (u b)) by ring]
+      exact (dvd_neg (α := ℤ)).2 h2
+  · obtain ⟨h2, -, ⟨-, -, -, h3⟩ | ⟨h3, -⟩⟩ := h1 hT
+    · exact ⟨h2, h3⟩
+    · omega
+
+/-- Two polynomials without a common root are coprime. -/
+private theorem coprime_of_no_root {a b : ℂ[X]} (h : ∀ t, a.eval t = 0 → b.eval t ≠ 0) : IsCoprime a b := by
+  rw [isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ]
+  intro t
+  simp only [coe_aeval_eq_eval]
+  by_cases h1 : a.eval t = 0
+  · exact Or.inr (h t h1)
+  · exact Or.inl h1
+
+/-- If a product of two coprime polynomials is an `n`-th power, so is each factor. -/
+private theorem power_of_coprime {a b c : ℂ[X]} {n : ℕ} (hn : 0 < n) (hab : ∀ t, a.eval t = 0 → b.eval t ≠ 0)
+    (h : a * b = c ^ n) : ∃ d : ℂ[X], a = d ^ n := by
+  obtain ⟨d, u, hu⟩ := exists_associated_pow_of_mul_eq_pow' (coprime_of_no_root hab) h
+  obtain ⟨r, -, hr⟩ := Polynomial.isUnit_iff.1 u.isUnit
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq r hn
+  exact ⟨d * C s, by rw [mul_pow, ← C_pow, hs, hr, hu]⟩
+
+/-- The first step for six breaks of strength four: `A³` splits into two cubes, and their difference is the square of
+the polynomial with the six breaks as roots, up to a factor. -/
+private theorem two_cubes {κ : Type*} [Fintype κ] {z : κ → ℂ} (h : BreaksOfEquation z fun _ => 4)
+    (hc : Fintype.card κ = 6) : ∃ (P Q : ℂ[X]) (δ : ℂ), P.natDegree ≤ 4 ∧ Q.natDegree ≤ 4 ∧ δ ≠ 0 ∧
+      (∀ t, P.eval t = 0 → Q.eval t ≠ 0) ∧ P ^ 3 - Q ^ 3 = (C δ * ∏ j, (X - C (z j))) ^ 2 := by
+  obtain ⟨n, hn, hsum, -⟩ := breaks_count h
+  rw [Finset.sum_const, Finset.card_univ, hc, smul_eq_mul] at hsum
+  obtain ⟨hz, A, B, m, c, hm, ⟨u, v, huv⟩, hA, hB, hdeg, hD⟩ := h
+  obtain ⟨D, hDd⟩ : ∃ D : ℂ[X], D = ∏ j, (X - C (z j)) := ⟨_, rfl⟩
+  rw [Finset.prod_pow, ← hDd] at hD
+  have hDm : D.Monic := hDd ▸ monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _
+  have hDn : D.natDegree = 6 := by
+    rw [hDd, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+    simp [hc]
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [hD, C_0, zero_mul, natDegree_zero] at hdeg
+    omega
+  have hm2 : m = 2 := by
+    rw [hD, natDegree_C_mul hc0, natDegree_pow, hDn] at hdeg
+    omega
+  rw [hm2] at hA hB
+  obtain ⟨γ, hγ⟩ := IsAlgClosed.exists_pow_nat_eq (-c) two_pos
+  have hγ0 : γ ≠ 0 := by
+    rintro rfl
+    exact hc0 (by linear_combination hγ)
+  obtain ⟨δ, hδ⟩ := IsAlgClosed.exists_pow_nat_eq (2 * γ) two_pos
+  have hδ0 : δ ≠ 0 := by
+    rintro rfl
+    exact mul_ne_zero two_ne_zero hγ0 (by linear_combination -hδ)
+  have hγC : (C γ : ℂ[X]) ^ 2 = -C c := by rw [← C_pow, hγ, C_neg]
+  have h1 : (B + C γ * D ^ 2) * (B - C γ * D ^ 2) = A ^ 3 := by linear_combination -hD - D ^ 4 * hγC
+  have h2 : ∀ t, B.eval t = 0 → D.eval t ≠ 0 := by
+    intro t h3 h4
+    have h5 := congrArg (eval t) hD
+    have h6 := congrArg (eval t) huv
+    simp only [eval_sub, eval_pow, eval_mul, eval_C, eval_add, eval_one] at h5 h6
+    rw [h3, h4] at h5
+    have h7 : A.eval t = 0 := (pow_eq_zero_iff three_ne_zero).1 (by linear_combination h5)
+    rw [h3, h7] at h6
+    norm_num at h6
+  have h3 : ∀ t, (B + C γ * D ^ 2).eval t = 0 → (B - C γ * D ^ 2).eval t ≠ 0 := by
+    intro t h4 h5
+    simp only [eval_sub, eval_pow, eval_mul, eval_C, eval_add] at h4 h5
+    refine h2 t (by linear_combination (h4 + h5) / 2) ?_
+    have h6 : γ * D.eval t ^ 2 = 0 := by linear_combination (h4 - h5) / 2
+    exact (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 h6).resolve_left hγ0)
+  obtain ⟨P, hP⟩ := power_of_coprime three_pos h3 h1
+  obtain ⟨Q, hQ⟩ := power_of_coprime three_pos (fun t h4 h5 => h3 t h5 h4) ((mul_comm _ _).trans h1)
+  have hd : ∀ {F : ℂ[X]}, F.natDegree ≤ 12 → ∀ {G : ℂ[X]}, F = G ^ 3 → G.natDegree ≤ 4 := by
+    intro F hF G hG
+    rw [hG, natDegree_pow] at hF
+    omega
+  have hCD : (C γ * D ^ 2).natDegree ≤ 12 := by
+    rw [natDegree_C_mul hγ0, natDegree_pow, hDn]
+  refine ⟨P, Q, δ, hd (natDegree_add_le_of_degree_le hB hCD) hP, hd (natDegree_sub_le_of_le hB hCD) hQ, hδ0,
+    fun t h4 h5 => h3 t ?_ ?_, ?_⟩
+  · rw [hP, eval_pow, h4, zero_pow three_ne_zero]
+  · rw [hQ, eval_pow, h5, zero_pow three_ne_zero]
+  · rw [← hP, ← hQ, ← hDd, mul_pow, ← C_pow, hδ, C_mul, C_ofNat]
+    ring
+
+/-- The second step: the difference of the two cubes splits into three squares whose sum is zero, with factors put
+in. -/
+private theorem three_squares {P Q D : ℂ[X]} (hP : P.natDegree ≤ 4) (hQ : Q.natDegree ≤ 4)
+    (hPQ : ∀ t, P.eval t = 0 → Q.eval t ≠ 0) (h : P ^ 3 - Q ^ 3 = D ^ 2) :
+    ∃ R S T : ℂ[X], R.natDegree ≤ 2 ∧ S.natDegree ≤ 2 ∧ R ^ 2 + S ^ 2 + T ^ 2 = 0 ∧
+      (∀ t, R.eval t = 0 → S.eval t ≠ 0) ∧ ∃ κ : ℂ, κ ≠ 0 ∧ D ^ 2 = C κ * (R * S * T) ^ 2 := by
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (-3 : ℂ) two_pos
+  obtain ⟨w, hw⟩ : ∃ w : ℂ, w ^ 2 + w + 1 = 0 := ⟨(-1 + s) / 2, by linear_combination hs / 4⟩
+  have hw0 : w ≠ 0 := by
+    rintro rfl
+    norm_num at hw
+  have hw1 : w ≠ 1 := by
+    rintro rfl
+    norm_num at hw
+  have hwC : (C w : ℂ[X]) ^ 2 + C w + 1 = 0 := by rw [← C_pow, ← C_1, ← C_add, ← C_add, hw, C_0]
+  -- two of the three factors have no common root
+  have key : ∀ {a b : ℂ}, a ≠ b → ∀ t, (P - C a * Q).eval t = 0 → (P - C b * Q).eval t ≠ 0 := by
+    intro a b hab t h1 h2
+    simp only [eval_sub, eval_mul, eval_C] at h1 h2
+    have h3 : Q.eval t = 0 :=
+      (mul_eq_zero.1 (by linear_combination h2 - h1 : (a - b) * Q.eval t = 0)).resolve_left (sub_ne_zero.2 hab)
+    exact hPQ t (by linear_combination h1 + a * h3) h3
+  have hne : ∀ {a b : ℂ[X]} (t : ℂ), a.eval t ≠ 0 → b.eval t ≠ 0 → (a * b).eval t ≠ 0 := fun t h1 h2 => by
+    rw [eval_mul]
+    exact mul_ne_zero h1 h2
+  have h12 : (1 : ℂ) ≠ w := hw1.symm
+  have h13 : (1 : ℂ) ≠ w ^ 2 := by
+    intro h1
+    have h2 : w = -2 := by linear_combination hw + h1
+    rw [h2] at hw
+    norm_num at hw
+  have h23 : w ≠ w ^ 2 := by
+    intro h1
+    rcases mul_eq_zero.1 (by linear_combination -h1 : w * (w - 1) = 0) with h2 | h2
+    · exact hw0 h2
+    · exact hw1 (sub_eq_zero.1 h2)
+  have hprod : (P - C 1 * Q) * ((P - C w * Q) * (P - C (w ^ 2) * Q)) = D ^ 2 := by
+    rw [← h, C_1, C_pow]
+    linear_combination (P * Q ^ 2 * C w - P ^ 2 * Q - Q ^ 3 * (C w - 1)) * hwC
+  obtain ⟨F, hF⟩ := power_of_coprime two_pos (fun t h1 => hne t (key h12 t h1) (key h13 t h1)) hprod
+  obtain ⟨G, hG⟩ := power_of_coprime (a := P - C w * Q) (b := (P - C 1 * Q) * (P - C (w ^ 2) * Q)) two_pos
+    (fun t h1 => hne t (key h12.symm t h1) (key h23 t h1)) ((by ring : _ = _).trans hprod)
+  obtain ⟨H, hH⟩ := power_of_coprime (a := P - C (w ^ 2) * Q) (b := (P - C 1 * Q) * (P - C w * Q)) two_pos
+    (fun t h1 => hne t (key h13.symm t h1) (key h23.symm t h1)) ((by ring : _ = _).trans hprod)
+  have hd : ∀ (a : ℂ) {G : ℂ[X]}, P - C a * Q = G ^ 2 → G.natDegree ≤ 2 := by
+    intro a G hG
+    have h1 : (P - C a * Q).natDegree ≤ 4 := natDegree_sub_le_of_le hP ((natDegree_C_mul_le _ _).trans hQ)
+    rw [hG, natDegree_pow] at h1
+    omega
+  have hs2 : (C (w ^ 2) * G : ℂ[X]).natDegree ≤ 2 := (natDegree_C_mul_le _ _).trans (hd w hG)
+  refine ⟨F, C (w ^ 2) * G, C w * H, hd 1 hF, hs2, ?_, ?_, w ^ 3, pow_ne_zero 3 hw0, ?_⟩
+  · rw [mul_pow, mul_pow, ← hF, ← hG, ← hH, C_1, C_pow]
+    linear_combination (P * (C w ^ 2 - C w + 1) - Q * (C w ^ 3 - C w + 1)) * hwC
+  · intro t h1 h2
+    rw [eval_mul, eval_C] at h2
+    have h3 := (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 hw0)
+    refine key h12 t ?_ ?_
+    · rw [hF, eval_pow, h1, zero_pow two_ne_zero]
+    · rw [hG, eval_pow, h3, zero_pow two_ne_zero]
+  · rw [← hprod, hF, hG, hH, C_pow, C_pow]
+    have h1 : (C w : ℂ[X]) ^ 3 = 1 := by linear_combination (C w - 1) * hwC
+    linear_combination (-(F ^ 2 * G ^ 2 * H ^ 2) * (C w ^ 6 + C w ^ 3 + 1)) * h1
+
+/-- Six breaks of strength four are the corners of a regular octahedron: a change of the variable carries them to zero,
+infinity and the four numbers whose fourth power is one. -/
+private theorem octahedron_of_breaks {κ : Type*} [Fintype κ] {z : κ → ℂ} (h : BreaksOfEquation z fun _ => 4)
+    (hc : Fintype.card κ = 6) : ∃ a b c d : ℂ, a * d - b * c ≠ 0 ∧
+      ∀ j, (a * z j + b) * (c * z j + d) * ((a * z j + b) ^ 4 - (c * z j + d) ^ 4) = 0 := by
+  obtain ⟨P, Q, δ, hP, hQ, hδ, hPQ, h1⟩ := two_cubes h hc
+  obtain ⟨R, S, T, hR, hS, hRST, hRS, κ', hκ, h2⟩ := three_squares hP hQ hPQ h1
+  have hI : (C Complex.I : ℂ[X]) ^ 2 = -1 := by rw [← C_pow, Complex.I_sq, C_neg, C_1]
+  have h3 : ∀ t, (R + C Complex.I * S).eval t = 0 → (R - C Complex.I * S).eval t ≠ 0 := by
+    intro t h4 h5
+    simp only [eval_sub, eval_mul, eval_C, eval_add] at h4 h5
+    refine hRS t (by linear_combination (h4 + h5) / 2) ?_
+    exact mul_left_cancel₀ Complex.I_ne_zero (by linear_combination (h4 - h5) / 2)
+  have h4 : (R + C Complex.I * S) * (R - C Complex.I * S) = (C Complex.I * T) ^ 2 := by
+    linear_combination hRST - (S ^ 2 + T ^ 2) * hI
+  obtain ⟨U, hU⟩ := power_of_coprime two_pos h3 h4
+  obtain ⟨V, hV⟩ := power_of_coprime two_pos (fun t h5 h6 => h3 t h6 h5) ((mul_comm _ _).trans h4)
+  have hCS : (C Complex.I * S : ℂ[X]).natDegree ≤ 2 := (natDegree_C_mul_le _ _).trans hS
+  have hd : ∀ {F G : ℂ[X]}, F.natDegree ≤ 2 → F = G ^ 2 → G.natDegree ≤ 1 := by
+    intro F G hF hG
+    rw [hG, natDegree_pow] at hF
+    omega
+  obtain ⟨a, b, hUe⟩ := exists_eq_X_add_C_of_natDegree_le_one (hd (natDegree_add_le_of_degree_le hR hCS) hU)
+  obtain ⟨c, d, hVe⟩ := exists_eq_X_add_C_of_natDegree_le_one (hd (natDegree_sub_le_of_le hR hCS) hV)
+  have hUt : ∀ t, U.eval t = a * t + b := fun t => by rw [hUe]; simp
+  have hVt : ∀ t, V.eval t = c * t + d := fun t => by rw [hVe]; simp
+  have hne : ∀ t, a * t + b = 0 → c * t + d ≠ 0 := by
+    intro t h5 h6
+    refine h3 t ?_ ?_
+    · rw [hU, eval_pow, hUt, h5, zero_pow two_ne_zero]
+    · rw [hV, eval_pow, hVt, h6, zero_pow two_ne_zero]
+  -- the product of the six factors is the polynomial with the six breaks as roots, up to a factor
+  have h5 : ∀ t, δ ^ 2 * (∏ j, (t - z j)) ^ 2 * 16 =
+      κ' * ((a * t + b) * (c * t + d) * ((a * t + b) ^ 4 - (c * t + d) ^ 4)) ^ 2 := by
+    intro t
+    have e1 := congrArg (eval t) h2
+    have e2 := congrArg (eval t) hU
+    have e3 := congrArg (eval t) hV
+    have e4 := congrArg (eval t) hRST
+    simp only [eval_sub, eval_mul, eval_C, eval_add, eval_pow, eval_prod, eval_X, eval_zero, hUt, hVt] at e1 e2 e3 e4
+    have hI2 := Complex.I_sq
+    obtain ⟨x, hx⟩ : ∃ x, x = a * t + b := ⟨_, rfl⟩
+    obtain ⟨y, hy⟩ : ∃ y, y = c * t + d := ⟨_, rfl⟩
+    rw [← hx] at e2 ⊢
+    rw [← hy] at e3 ⊢
+    have e5 : R.eval t = (x ^ 2 + y ^ 2) / 2 := by linear_combination (e2 + e3) / 2
+    have e6 : S.eval t = -Complex.I * (x ^ 2 - y ^ 2) / 2 := by
+      linear_combination -Complex.I / 2 * (e2 - e3) + S.eval t * hI2
+    have e8 : S.eval t ^ 2 = -(x ^ 2 - y ^ 2) ^ 2 / 4 := by
+      rw [e6]
+      linear_combination (x ^ 2 - y ^ 2) ^ 2 / 4 * hI2
+    have e7 : T.eval t ^ 2 = -(x * y) ^ 2 := by
+      rw [e5, e8] at e4
+      linear_combination e4
+    rw [mul_pow, mul_pow, mul_pow, e7, e8, e5] at e1
+    linear_combination 16 * e1
+  have h6 : ∀ j, (a * z j + b) * (c * z j + d) * ((a * z j + b) ^ 4 - (c * z j + d) ^ 4) = 0 := by
+    intro j
+    have h7 := h5 (z j)
+    rw [Finset.prod_eq_zero (Finset.mem_univ j) (sub_self _), zero_pow two_ne_zero, mul_zero, zero_mul] at h7
+    exact (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 h7.symm).resolve_left hκ)
+  refine ⟨a, b, c, d, fun hdet => ?_, h6⟩
+  -- if the two linear factors were proportional, every number would be a break
+  obtain ⟨j⟩ : Nonempty κ := Fintype.card_pos_iff.1 (by omega)
+  obtain ⟨t, ht⟩ := (Set.finite_range z).infinite_compl.nonempty
+  have h8 : (∏ i, (t - z i)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => sub_ne_zero.2 fun h9 => ht ⟨i, h9.symm⟩
+  have h9 : (a * t + b) * (c * z j + d) = (a * z j + b) * (c * t + d) := by linear_combination (t - z j) * hdet
+  have h10 : (a * t + b) * (c * t + d) * ((a * t + b) ^ 4 - (c * t + d) ^ 4) = 0 := by
+    have h7 := h6 j
+    have h12 := hne (z j)
+    obtain ⟨u, hu⟩ : ∃ u, u = a * z j + b := ⟨_, rfl⟩
+    obtain ⟨v, hv⟩ : ∃ v, v = c * z j + d := ⟨_, rfl⟩
+    obtain ⟨x, hx⟩ : ∃ x, x = a * t + b := ⟨_, rfl⟩
+    obtain ⟨y, hy⟩ : ∃ y, y = c * t + d := ⟨_, rfl⟩
+    rw [← hu, ← hv] at h7 h9 h12
+    rw [← hx, ← hy] at h9 ⊢
+    by_cases h11 : u = 0
+    · rw [h11, zero_mul] at h9
+      rw [(mul_eq_zero.1 h9).resolve_right (h12 h11), zero_mul, zero_mul]
+    · refine mul_left_cancel₀ (pow_ne_zero 6 h11) ?_
+      calc u ^ 6 * (x * y * (x ^ 4 - y ^ 4)) = u * x * (u * y) * ((u * x) ^ 4 - (u * y) ^ 4) := by ring
+        _ = u * x * (x * v) * ((u * x) ^ 4 - (x * v) ^ 4) := by rw [← h9]
+        _ = x ^ 6 * (u * v * (u ^ 4 - v ^ 4)) := by ring
+        _ = u ^ 6 * 0 := by rw [h7, mul_zero, mul_zero]
+  have h11 := h5 t
+  rw [h10, zero_pow two_ne_zero, mul_zero] at h11
+  exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hδ) (pow_ne_zero 2 h8)) (by norm_num) h11
+
+/-- The breaks of strength four of an equation with six such breaks and no others cannot be moved. -/
+private theorem octahedron_fixed : ¬CanBeAdjusted fun _ : Fin 6 => 4 := by
+  rintro ⟨i, j, k, l, hnd, hinf⟩
+  obtain ⟨⟨-, -, hil⟩, ⟨hjk, -⟩, -⟩ := four_different.1 hnd
+  obtain ⟨w, hw⟩ : ∃ w : Fin 6 → ℂ × ℂ, w = ![(0, 1), (1, 0), (1, 1), (1, -1), (1, Complex.I), (1, -Complex.I)] :=
+    ⟨_, rfl⟩
+  obtain ⟨D, hD⟩ : ∃ D : Fin 6 → Fin 6 → ℂ, ∀ m m', D m m' = (w m).1 * (w m').2 - (w m').1 * (w m).2 :=
+    ⟨_, fun _ _ => rfl⟩
+  refine hinf ((Set.finite_range fun m : (Fin 6 × Fin 6) × Fin 6 × Fin 6 =>
+    D m.1.1 m.2.1 * D m.1.2 m.2.2 / (D m.1.1 m.2.2 * D m.1.2 m.2.1)).subset ?_)
+  rintro r ⟨z, hz, hr⟩
+  obtain ⟨a, b, c, d, hdet, hj⟩ := octahedron_of_breaks hz (Fintype.card_fin 6)
+  have key : ∀ m, ∃ (e : Fin 6) (s : ℂ), a * z m + b = s * (w e).1 ∧ c * z m + d = s * (w e).2 := by
+    intro m
+    have h1 := hj m
+    generalize a * z m + b = u at h1 ⊢
+    generalize c * z m + d = v at h1 ⊢
+    have h2 : u * v * ((u - v) * (u + v) * ((v - Complex.I * u) * (v + Complex.I * u))) = 0 := by
+      linear_combination h1 - u * v * (u ^ 2 - v ^ 2) * u ^ 2 * Complex.I_sq
+    rw [hw]
+    rcases mul_eq_zero.1 h2 with h3 | h3
+    · rcases mul_eq_zero.1 h3 with h4 | h4
+      · exact ⟨0, v, by simp [h4], by simp⟩
+      · exact ⟨1, u, by simp, by simp [h4]⟩
+    · rcases mul_eq_zero.1 h3 with h4 | h4
+      · rcases mul_eq_zero.1 h4 with h5 | h5
+        · exact ⟨2, u, by simp, by simp [sub_eq_zero.1 h5]⟩
+        · exact ⟨3, u, by simp, by simpa using eq_neg_of_add_eq_zero_right h5⟩
+      · rcases mul_eq_zero.1 h4 with h5 | h5
+        · exact ⟨4, u, by simp, by simpa [mul_comm] using sub_eq_zero.1 h5⟩
+        · exact ⟨5, u, by simp, by simpa [mul_comm] using eq_neg_of_add_eq_zero_left h5⟩
+  choose e s h1 h2 using key
+  have h3 : ∀ m m', s m * s m' * D (e m) (e m') = (a * d - b * c) * (z m - z m') := by
+    intro m m'
+    rw [hD]
+    linear_combination -(c * z m' + d) * h1 m - s m * (w (e m)).1 * h2 m' + (c * z m + d) * h1 m' +
+      s m' * (w (e m')).1 * h2 m
+  have h4 : ∀ {m m'}, m ≠ m' → s m ≠ 0 ∧ s m' ≠ 0 ∧ D (e m) (e m') ≠ 0 := by
+    intro m m' hm
+    have h5 : s m * s m' * D (e m) (e m') ≠ 0 := by
+      rw [h3]
+      exact mul_ne_zero hdet (sub_ne_zero.2 fun h => hm (hz.1 h))
+    exact ⟨fun h => h5 (by rw [h, zero_mul, zero_mul]), fun h => h5 (by rw [h, mul_zero, zero_mul]),
+      fun h => h5 (by rw [h, mul_zero])⟩
+  obtain ⟨a1, a2, a3⟩ := h4 hil
+  obtain ⟨b1, b2, b3⟩ := h4 hjk
+  refine ⟨((e i, e j), e k, e l), ?_⟩
+  simp only
+  rw [div_eq_iff (mul_ne_zero a3 b3)]
+  refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero a1 a2) (mul_ne_zero b1 b2)) ?_
+  linear_combination s j * s l * D (e j) (e l) * h3 i k + (a * d - b * c) * (z i - z k) * h3 j l +
+    (a * d - b * c) ^ 2 * hr - r * s j * s k * D (e j) (e k) * h3 i l - r * (a * d - b * c) * (z i - z l) * h3 j k
+
+/-- **An equation with two full turns, whose strengths add up to twenty-four, can also have nothing left to adjust, and
+there is one on whose breaks the stacks of the Standard Model with a mirror carry four families.** It has six breaks of
+strength four. A change of the variable carries the breaks to zero, infinity and the four numbers whose fourth power is
+one, which are like the corners of a regular octahedron. So they cannot be moved against one another. The six pieces
+close up exactly. The strong stack lies on the first, the single brane on the second and the weak stack, which is its
+own image, on the third. The mirror exchanges the two numbers of a charge. It carries the strong stack to the fifth
+piece and the single brane to the fourth, and the sixth is empty. So the three of `nothing_to_adjust_iff_three_families`
+rests on asking for one full turn too, and nothing here says why there should be just one. -/
+theorem two_turns_allow_four_families :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let p : Fin 6 → ℤ := ![0, -2, 2, -4, -2, 2]
+    let q : Fin 6 → ℤ := ![-2, -4, 2, -2, 0, -2]
+    IsMirror R ∧ roundTrip p q [0, 1, 2, 3, 4, 5] = 1 ∧ ThreeStacks R p q 0 2 1 (-2) (-4) 4 ∧
+      (∃ z : Fin 6 → ℂ, BreaksOfEquation z fun j => Int.gcd (p j) (q j) ^ 2) ∧
+        ∑ j, Int.gcd (p j) (q j) ^ 2 = 24 ∧ ¬CanBeAdjusted fun j => Int.gcd (p j) (q j) ^ 2 := by
+  intro R p q
+  have h : (fun j => Int.gcd (p j) (q j) ^ 2) = fun _ => 4 := by decide +kernel
+  refine ⟨⟨by decide, by decide⟩, by decide +kernel, ?_, ?_, by rw [h]; decide, ?_⟩
+  · unfold ThreeStacks
+    decide +kernel
+  · rw [h]
+    exact exists_six_fourfold
+  · rw [h]
+    exact octahedron_fixed
+
+/-- **If several pieces may lie on one break, an equation with one full turn and nothing left to adjust has room for one
+family of the Standard Model, and for two.** The equation has breaks of strength nine, one, one and one, as in
+`nothing_to_adjust_iff`. The charges of the pieces on one break lie along one line, and their strengths add up to that
+of the break. In the first set the break of strength nine holds nine pieces with a simple charge. The weak stack lies on
+one of them, the strong stack and the single brane lie on two other breaks, and there is one family. In the second set
+the break of strength nine holds two pieces whose charge is twice a simple one and one piece with a simple charge. The
+weak stack lies on one of the first two, and there are two families. So the three of
+`nothing_to_adjust_iff_three_families` also rests on having one piece for each break. -/
+theorem shared_breaks_allow_one_and_two :
+    let R : Matrix (Fin 2) (Fin 2) ℤ := !![-1, 0; 0, 1]
+    let s : Fin 4 → ℕ := ![9, 1, 1, 1]
+    let p : Fin 12 → ℤ := ![0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 1]
+    let q : Fin 12 → ℤ := ![1, 1, 1, 1, 1, 1, 1, 1, 1, -2, 1, -1]
+    let u : Fin 12 → Fin 4 := ![0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+    let p' : Fin 6 → ℤ := ![0, 0, 0, -1, 1, 1]
+    let q' : Fin 6 → ℤ := ![2, 2, 1, -4, 1, -2]
+    let u' : Fin 6 → Fin 4 := ![0, 0, 0, 1, 2, 3]
+    ((∃ z : Fin 4 → ℂ, BreaksOfEquation z s) ∧ ∑ i, s i = 12 ∧ ¬CanBeAdjusted s) ∧ IsMirror R ∧
+      ((roundTrip p q [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] = 1 ∧ (∀ j k, u j = u k → p j * q k = q j * p k) ∧
+          ∀ i, ∑ j with u j = i, Int.gcd (p j) (q j) ^ 2 = s i) ∧ ThreeStacks R p q 11 0 9 1 (-2) 1) ∧
+        (roundTrip p' q' [0, 1, 2, 3, 4, 5] = 1 ∧ (∀ j k, u' j = u' k → p' j * q' k = q' j * p' k) ∧
+          ∀ i, ∑ j with u' j = i, Int.gcd (p' j) (q' j) ^ 2 = s i) ∧ ThreeStacks R p' q' 5 0 3 1 (-4) 2 := by
+  intro R s p q u p' q' u'
+  have h : s = fun j => (![3, 1, 1, 1] : Fin 4 → ℕ) j ^ 2 := by decide +kernel
+  have h1 : ∑ i, s i = 12 := by decide
+  obtain ⟨z, hz⟩ := exists_nine
+  refine ⟨⟨⟨z, hz⟩, h1, ?_⟩, ⟨by decide, by decide⟩, ⟨by decide +kernel, ?_⟩, by decide +kernel, ?_⟩
+  · have h2 : BreaksOfEquation z s := hz
+    rw [h] at h1 h2 ⊢
+    exact (nothing_to_adjust_iff h2 h1).2 (Fintype.card_fin 4)
+  · unfold ThreeStacks
+    decide +kernel
+  · unfold ThreeStacks
+    decide +kernel
 
 end EquationOfTenBranes
 
