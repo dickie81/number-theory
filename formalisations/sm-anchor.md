@@ -996,6 +996,18 @@ The module proves:
   (`SMAnchor.three_families_with_simple_charges`). Last, without any closing: for `N ≠ 0` the three stacks of
   `SMAnchor.ThreeStacks` can have coprime charges if and only if `N` is odd, and if besides no arrows are to run between
   the strong stack and its image, if and only if `|N| = 1` (`SMAnchor.simple_charges_odd_families`).
+- **Two full turns with a mirror** (`SMAnchor.families_apart_from_image_iff`, `SMAnchor.fewest_places_apart_from_image`,
+  `SMAnchor.two_turns_with_mirror_occurs`, `SMAnchor.families_limited_by_turns`): let the three stacks of
+  `SMAnchor.ThreeStacks` have the charges of three pieces `b, i₁, …, iₖ` as in the last item (`SMAnchor.StacksOnTrip`),
+  but let going once round turn no direction full circle more than `t` times. Let the mirror carry the piece of the
+  strong stack to another piece, and let no arrows run between the two (`SMAnchor.ApartFromImage`). For `t = 1` such
+  pieces with a natural number `N > 0` exist if and only if `N` is `1` or `2`, and for `t = 2` if and only if `N` is
+  `1`, `2`, `3`, `4`, `6` or `12` (`SMAnchor.families_apart_from_image_iff`; sets for `t = 2` are in
+  `SMAnchor.two_turns_with_mirror_occurs`). For every `t` and every whole number `N`, `N² ≤ 72 t²`
+  (`SMAnchor.families_limited_by_turns`). Now let `N ≠ 0`. For `t = 1` there are at least six pieces, and if there are
+  exactly six, `|N| = 2`. For `t = 2`, if the pieces make more than one full turn, there are at least eight. If there
+  are exactly eight, `|N| = 3`, and of the charges of the strong and of the weak stack one is coprime and the other
+  three times a coprime one (`SMAnchor.fewest_places_apart_from_image`). Both ways occur.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3077,6 +3089,23 @@ an arithmetic home and show where that home stops.
   holds, and if besides no arrows run between the strong stack and its image, so that every down antiquark can take part
   in such a mass, there is just one family (`SMAnchor.simple_charges_odd_families`). No mass and no strength of a force
   follows from any of this.
+- **If besides the strong stack has to lie apart from its image, on another place and with no strings between the two,
+  such a round trip leaves one or two families if it makes one full turn, and one, two, three, four, six or twelve if it
+  makes at most two.** The last item named the price that three families pay on a trip with one full turn. Here this
+  price is ruled out, and with one full turn three families are ruled out with it. But nothing here speaks for one full
+  turn rather than two. In F-theory, one version of string theory, a hidden space closes up into a sphere when the
+  strengths add up to `24`, which is two full turns (Vafa 1996, pp. 3 and 4). With two full turns three families fit
+  without the price, and so do one, two, four, six and twelve (`SMAnchor.families_apart_from_image_iff`,
+  `SMAnchor.two_turns_with_mirror_occurs`). So these demands do not single out three. For any number of full turns there
+  is a limit, at most 8.5 families for each of them (`SMAnchor.families_limited_by_turns`). One thing was noticed after
+  the sets had been listed: a trip with two full turns has at least eight places, and with exactly eight it has three
+  families (`SMAnchor.fewest_places_apart_from_image`). The charges of one such set, up to signs, were in this library
+  before (`SMAnchor.mirrored_three_families_alone`). Its three stacks are those of the minimal quiver Standard Model
+  (Berenstein and Pinansky 2007), where nothing has to close up. This is no prediction. The answer was known, to ask for
+  the fewest places is one more choice, and with one full turn this choice means two families. There is also a weak
+  point: with eight places the strong or the weak stack has three times a simple charge. If all three stacks have simple
+  charges and no strings run between the strong stack and its image, there is just one family, whatever else holds
+  (`SMAnchor.simple_charges_odd_families`). No mass and no strength of a force follows from any of this.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3386,6 +3415,7 @@ itself. What is proved is relative, as listed.
   in one block are coprime, after S. A. Kuleshov and D. O. Orlov). For branes at toric singular points without images an
   upper limit of three families is known, with one exception: the paper of Krippendorf, Dolan, Maharana and Quevedo
   named above, p. 4.
+- Two full turns with a mirror: the papers of Vafa, of Sen and of Berenstein and Pinansky named above.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3880,6 +3910,12 @@ No paper here uses these results; they are formalised for their own sake.
   one, a string between this stack and its image two, signs left aside, and a Higgs field nothing, so the three cannot
   add up to zero. That a pair of opposite stacks on one place is unstable, and that the mixing table is the one of
   nature's quarks, is physics and not formalised either.
+- **Two full turns with a mirror.** `SMAnchor.ApartFromImage` says only that the strong stack and its image lie on
+  different places and that no arrows run between them. What this is good for is physics and not formalised: a stack on
+  top of its opposite is unstable, and a down antiquark between the strong stack and its image gets no mass from a Higgs
+  field. A place counts as a place also if its charge is zero, and a place that the trip meets twice counts twice. That
+  a trip makes exactly two full turns is said as "at most two, and not at most one". That the strengths of the pieces
+  add up to `24` when the hidden space of F-theory closes up into a sphere is cited, not formalised.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4507,6 +4543,23 @@ No paper here uses these results; they are formalised for their own sake.
   kind. The examples were found by a program and are checked in Lean number by number. For the odd numbers: if `N` is
   even and `a` and `b` are simple, both have the same remainders on division by two, so `v = a − b` has two even
   entries.
+- **Two full turns with a mirror.** The trip is cut at the axis of the mirror. The weak stack lies on the axis, at most
+  one more place does, and the other places are pieces on one side and their images. The mirror turns the charge of the
+  strong stack round and keeps that of the weak stack. Let the first be `α` times a simple charge and the second `n`
+  times one. Between two such simple charges one or two arrows run. So there are `α n` or `2 α n` families, and the
+  charge of the single brane has the greatest common divisor `gcd(α, n)` or `gcd(2α, α − n)`. The strengths, `n²` for
+  the weak stack and twice those of the pieces on one side, add up to at most `12 t`. For `t = 1` this leaves one, two
+  and four families, and four is ruled out by the last item. For `t = 2` it leaves the six numbers and eight. If the
+  strength of the weak stack is even, half of a trip with two full turns closes up by itself, in one full turn. For
+  eight families this half would hold eight pieces with the simple charge of the weak stack, the strong stack, the
+  single brane and two more pieces of strength one. The traces then say that the square of the number of arrows between
+  these two is `384` or `−128`, and neither is a square. For the fewest places with two full turns, so for at most eight
+  places, a finite table of strengths leaves three cases. In the first the strong stack and the single brane are alone
+  on their side, and the strengths on the axis are even. Half of the trip would close up, but if one follows the charge
+  of the weak stack or that of the strong stack once round this half, it does not come back. In the second there is one
+  family, and a third piece on the side has three times a simple charge. Half of the trip and one more piece would close
+  up, so the trace of this half would be two, and `N` would be a multiple of three. The third case has eight places and
+  three families. The sets were found with small programs, and Lean checks them.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

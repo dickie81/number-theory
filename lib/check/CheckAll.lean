@@ -3602,6 +3602,10 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.five_families_without_a_demand
 #print axioms SMAnchor.three_families_with_simple_charges
 #print axioms SMAnchor.simple_charges_odd_families
+#print axioms SMAnchor.two_turns_with_mirror_occurs
+#print axioms SMAnchor.families_apart_from_image_iff
+#print axioms SMAnchor.fewest_places_apart_from_image
+#print axioms SMAnchor.families_limited_by_turns
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3334 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3338 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2046 |
+| `lib/core` | 320 | 2050 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2189,6 +2189,10 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.five_families_without_a_demand`: Five families fit if two full turns are allowed, if the mirror need not carry the round trip into itself, or if the single brane may lie on the place of the strong stack's image ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.three_families_with_simple_charges`: Let the three stacks of `StacksOnTrip` have simple charges, pairs of coprime numbers, and let the trip make one full turn. If they carry three families, the image of the brane with the hypercharge `3` has the opposite charge of the strong stack ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.simple_charges_odd_families`: Let a strong stack, a weak stack that is its own image and a single brane carry families of the Standard Model, at least one, and let all three have simple charges, pairs of coprime numbers. Then the number of families is odd, and every odd number occurs. If besides no arrows run between the strong stack and its image, there is exactly one family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_turns_with_mirror_occurs`: On a round trip with two full turns that a mirror carries into itself, as in `StacksOnTrip`, and with the strong stack apart from its image, there can be one family, two, three, four, six or twelve ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_apart_from_image_iff`: Let a strong stack, a weak stack that is its own image and a single brane lie on three different places of a round trip that closes up exactly and that a mirror carries into itself, run backwards. Let the single brane not lie on the place of the strong stack's image, and let the strong stack lie apart from its image. If the trip makes one full turn, there can be one or two families of the Standard Model. If it makes at most two full turns, there can be one, two, three, four, six or twelve. If there is at least one family, other numbers of families are not possible ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fewest_places_apart_from_image`: Let the stacks of `StacksOnTrip` carry at least one family, and let the strong stack lie apart from its image. If the trip makes only one full turn, it has at least six places, and with exactly six there are two families. If it makes two full turns, it has at least eight places. With exactly eight there are three families, and either the strong or the weak stack has three times a simple charge ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_limited_by_turns`: If the stacks of `StacksOnTrip` lie on a trip with at most `t` full turns and the strong stack lies apart from its image, the square of the number of families is at most `72 t²`. So there are at most `8.5` families for every full turn ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

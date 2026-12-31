@@ -506,6 +506,15 @@ singles the group out, and the facts that limit the answer.
   price: the strong stack lies on the place of its image with the opposite charge, or the down-type quarks get no mass
   from a Higgs field. With simple charges only the second is left, and the number of families is odd. The demands are
   choices, made with the answer in view, and the stacks of the Standard Model are put in.
+* **Two full turns with a mirror** (`families_apart_from_image_iff`, `fewest_places_apart_from_image`,
+  `two_turns_with_mirror_occurs`, `families_limited_by_turns`): let the three stacks lie on a round trip as in the last
+  item, and let the strong stack lie apart from its image, on another place and with no arrows between the two. Then
+  there can be one or two families if the trip makes one full turn, and one, two, three, four, six or twelve if it makes
+  at most two. If there is at least one family, no other numbers are possible. If it makes at most `t` full turns, there
+  are at most `8.5 t` families. A trip with one full turn has at least six places, and with exactly six it has two
+  families. A trip with two full turns has at least eight places, and with exactly eight it has three families, and one
+  of the stacks has three times a simple charge. That three shows up here was noticed after the sets had been listed.
+  The demands are choices, made with the answer in view, and the stacks of the Standard Model are put in.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -27160,22 +27169,25 @@ private theorem commutes_of_between {V W R : Matrix (Fin 2) (Fin 2) ℤ} (h1 : V
 
 /-- Half of a round trip that a mirror carries into itself. The places on the axis of the mirror have the charges of `m`
 pieces with the simple charge `f`, which the mirror keeps, and of `k` pieces with the simple charge `g`, which it keeps
-up to sign. The pieces `u` lie on one side of the axis, and `X` is what their images do. Everything closes up, and the
-strengths add up to twelve. Then half of the pieces on the axis, the pieces `u` and, if `m` and `k` are odd, the piece
-`s` of `trade_on_axis` have together the strength six and flip every sign. -/
+up to sign. The pieces `u` lie on one side of the axis, and `X` is what their images do. Everything closes up in `s`
+full turns, so the strengths add up to `12 s`. Then half of the pieces on the axis, the pieces `u` and, if `m` is odd,
+the piece `v` of `trade_on_axis` have together the strength `6 s`. They leave everything unchanged if `s` is even, and
+flip every sign if `s` is odd. -/
 private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f g : ℤ × ℤ} (hf : IsCoprime f.1 f.2)
-    (hg : IsCoprime g.1 g.2) (hRf : imageOf R f = f) (hRg : imageOf R g = g ∨ imageOf R g = -g) {m k : ℕ}
+    (hg : IsCoprime g.1 g.2) (hRf : imageOf R f = f) (hRg : imageOf R g = g ∨ imageOf R g = -g) {m k s : ℕ}
     {u : List (ℤ × ℤ)} {X : Matrix (Fin 2) (Fin 2) ℤ} (hX : roundTrip Prod.fst Prod.snd u * R * X = R)
     (hclose : planeShear m f.1 f.2 * (roundTrip Prod.fst Prod.snd u * planeShear k g.1 g.2 * X) = 1)
-    (hw : m + 2 * (u.map fun v => Int.gcd v.1 v.2 ^ 2).sum + k = 12) :
+    (hw : m + 2 * (u.map fun v => Int.gcd v.1 v.2 ^ 2).sum + k = 12 * s) :
     ∃ S : List (ℤ × ℤ),
-      roundTrip Prod.fst Prod.snd (List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))) = -1 ∧
-      ((List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))).map fun v => Int.gcd v.1 v.2 ^ 2).sum = 6 ∧
-      (m % 2 = 1 → ∃ s : ℤ × ℤ, S = [s] ∧
-        (imageOf R g = g ∧ s = f ∨
+      roundTrip Prod.fst Prod.snd (List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))) = (-1) ^ s ∧
+      ((List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))).map fun v =>
+        Int.gcd v.1 v.2 ^ 2).sum = 6 * s ∧
+      (m % 2 = 0 → S = []) ∧
+      (m % 2 = 1 → ∃ v : ℤ × ℤ, S = [v] ∧
+        (imageOf R g = g ∧ v = f ∨
           imageOf R g = -g ∧ (f.1 * g.2 - f.2 * g.1 = 1 ∨ f.1 * g.2 - f.2 * g.1 = -1) ∨
-          imageOf R g = -g ∧ ∃ t : ℤ, t * t = 1 ∧ f.1 * g.2 - f.2 * g.1 = 2 * t ∧ 2 * s.1 = f.1 + t * g.1 ∧
-            2 * s.2 = f.2 + t * g.2)) := by
+          imageOf R g = -g ∧ ∃ t : ℤ, t * t = 1 ∧ f.1 * g.2 - f.2 * g.1 = 2 * t ∧ 2 * v.1 = f.1 + t * g.1 ∧
+            2 * v.2 = f.2 + t * g.2)) := by
   obtain ⟨U, hU⟩ : ∃ U, U = roundTrip Prod.fst Prod.snd u := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, P = planeShear ((m / 2 : ℕ) : ℤ) f.1 f.2 := ⟨_, rfl⟩
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = planeShear ((k / 2 : ℕ) : ℤ) g.1 g.2 := ⟨_, rfl⟩
@@ -27194,16 +27206,26 @@ private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f
         P * (U * (Q * roundTrip Prod.fst Prod.snd S)) := fun S => by
     rw [roundTrip_append, roundTrip_append, roundTrip_append, roundTrip_replicate, roundTrip_replicate, ← hU, ← hP,
       ← hQ]
-  -- a list of strength six cannot leave everything unchanged
+  -- the strength of the list tells the sign
   have key : ∀ S : List (ℤ × ℤ),
-      ((List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))).map fun v => Int.gcd v.1 v.2 ^ 2).sum = 6 →
+      ((List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))).map fun v =>
+        Int.gcd v.1 v.2 ^ 2).sum = 6 * s →
       (P * (U * (Q * roundTrip Prod.fst Prod.snd S)) = 1 ∨ P * (U * (Q * roundTrip Prod.fst Prod.snd S)) = -1) →
-      roundTrip Prod.fst Prod.snd (List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))) = -1 := by
+      roundTrip Prod.fst Prod.snd (List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))) = (-1) ^ s := by
     intro S h6 h
     rw [htrip S]
-    refine h.resolve_left fun h1 => ?_
-    have h2 := strengths_count_turns ((htrip S).trans h1) (x := 1) (y := 0) (Or.inl one_ne_zero)
-    omega
+    rcases h with h1 | h1
+    · have h2 := strengths_count_turns ((htrip S).trans h1) (x := 1) (y := 0) (Or.inl one_ne_zero)
+      rw [h1, Even.neg_one_pow (Nat.even_iff.2 (by omega))]
+    · have h2 : roundTrip Prod.fst Prod.snd ((List.replicate (m / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S))) ++
+          [((1 : ℤ), (0 : ℤ)), (0, 1), (1, 0), (0, 1), (1, 0), (0, 1)]) = 1 := by
+        rw [roundTrip_append, (htrip S).trans h1]
+        decide
+      have h3 := strengths_count_turns h2 (x := 1) (y := 0) (Or.inl one_ne_zero)
+      rw [List.map_append, List.sum_append, h6] at h3
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h3
+      norm_num at h3
+      rw [h1, Odd.neg_one_pow (Nat.odd_iff.2 (by omega))]
   rw [← hU] at hX hclose
   have cQ : ∀ Z, Q * (R * (Q * Z)) = R * Z := fun Z => by
     calc Q * (R * (Q * Z)) = Q * R * Q * Z := by simp only [Matrix.mul_assoc]
@@ -27234,7 +27256,7 @@ private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f
       calc _ = P * (U * (Q * (R * (Q * (X * P))))) := by simp only [roundTrip, Matrix.mul_one, Matrix.mul_assoc]
         _ = P * R * P := by rw [cQ, cU, Matrix.mul_assoc]
         _ = R := hPR
-    refine ⟨[], key [] ?_ (mirror_commutes hR ?_ (commutes_of_between h1 h2)), ?_, fun h => by omega⟩
+    refine ⟨[], key [] ?_ (mirror_commutes hR ?_ (commutes_of_between h1 h2)), ?_, fun _ => rfl, fun h => by omega⟩
     · rw [hsum, List.map_nil, List.sum_nil]
       omega
     · rw [← htrip, det_roundTrip]
@@ -27242,10 +27264,10 @@ private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f
       omega
   · -- an odd number at both
     have hk : k % 2 = 1 := by omega
-    obtain ⟨s, hs, htrade, hs'⟩ := trade_on_axis hR hf hg hRf hRg
+    obtain ⟨v, hs, htrade, hs'⟩ := trade_on_axis hR hf hg hRf hRg
     have hM := mirror_after_shear hR hRf
-    have hS := shear_imageOf hM s
-    have gs : Int.gcd s.1 s.2 = 1 := Int.isCoprime_iff_gcd_eq_one.1 hs
+    have hS := shear_imageOf hM v
+    have gs : Int.gcd v.1 v.2 = 1 := Int.isCoprime_iff_gcd_eq_one.1 hs
     obtain ⟨F, hF⟩ : ∃ F, F = planeShear 1 f.1 f.2 := ⟨_, rfl⟩
     obtain ⟨F', hF'⟩ : ∃ F', F' = planeShear (-1) f.1 f.2 := ⟨_, rfl⟩
     obtain ⟨G, hG⟩ : ∃ G, G = planeShear 1 g.1 g.2 := ⟨_, rfl⟩
@@ -27262,18 +27284,18 @@ private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f
       omega
     rw [← hF, ← hF', ← hG] at htrade
     rw [← hF'] at hS hM
-    obtain ⟨S₁, hS₁⟩ : ∃ S₁, S₁ = planeShear 1 s.1 s.2 := ⟨_, rfl⟩
-    obtain ⟨S₂, hS₂⟩ : ∃ S₂, S₂ = planeShear 1 (imageOf (F' * R) s).1 (imageOf (F' * R) s).2 := ⟨_, rfl⟩
+    obtain ⟨S₁, hS₁⟩ : ∃ S₁, S₁ = planeShear 1 v.1 v.2 := ⟨_, rfl⟩
+    obtain ⟨S₂, hS₂⟩ : ∃ S₂, S₂ = planeShear 1 (imageOf (F' * R) v).1 (imageOf (F' * R) v).2 := ⟨_, rfl⟩
     rw [← hS₁, ← hS₂] at htrade hS
-    have e3 : roundTrip Prod.fst Prod.snd [s] = S₁ := by rw [hS₁]; exact Matrix.mul_one _
-    have h1 : P * (U * (Q * roundTrip Prod.fst Prod.snd [s])) * (S₂ * (F' * (Q * (X * (P * F))))) = 1 := by
+    have e3 : roundTrip Prod.fst Prod.snd [v] = S₁ := by rw [hS₁]; exact Matrix.mul_one _
+    have h1 : P * (U * (Q * roundTrip Prod.fst Prod.snd [v])) * (S₂ * (F' * (Q * (X * (P * F))))) = 1 := by
       rw [e1, e2] at hclose
       have h2 : P * F * (P * (U * (Q * (G * Q)) * X)) = 1 := by rw [← hclose]; simp only [Matrix.mul_assoc]
       calc _ = P * (U * (Q * (S₁ * S₂ * (F' * (Q * (X * (P * F))))))) := by simp only [e3, Matrix.mul_assoc]
         _ = P * (U * (Q * (G * (F * F' * (Q * (X * (P * F))))))) := by rw [← htrade]; simp only [Matrix.mul_assoc]
         _ = P * (U * (Q * (G * Q)) * X) * (P * F) := by rw [hFF, Matrix.one_mul]; simp only [Matrix.mul_assoc]
         _ = 1 := mul_eq_one_comm.1 h2
-    have h2 : P * (U * (Q * roundTrip Prod.fst Prod.snd [s])) * (F' * R) * (S₂ * (F' * (Q * (X * (P * F))))) =
+    have h2 : P * (U * (Q * roundTrip Prod.fst Prod.snd [v])) * (F' * R) * (S₂ * (F' * (Q * (X * (P * F))))) =
         F' * R := by
       calc _ = P * (U * (Q * (S₁ * (F' * R) * S₂ * (F' * (Q * (X * (P * F))))))) := by
             simp only [e3, Matrix.mul_assoc]
@@ -27282,7 +27304,8 @@ private theorem half_round {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f
         _ = F' * F * (R * F) := by rw [mul_eq_one_comm.1 hFF, Matrix.one_mul]
         _ = F' * (F * R * F) := by simp only [Matrix.mul_assoc]
         _ = F' * R := by rw [hFR]
-    refine ⟨[s], key [s] ?_ (mirror_commutes hM ?_ (commutes_of_between h1 h2)), ?_, fun _ => ⟨s, rfl, hs'⟩⟩
+    refine ⟨[v], key [v] ?_ (mirror_commutes hM ?_ (commutes_of_between h1 h2)), ?_, fun h => by omega,
+      fun _ => ⟨v, rfl, hs'⟩⟩
     · rw [hsum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, gs]
       omega
     · rw [← htrip, det_roundTrip]
@@ -27355,7 +27378,8 @@ private theorem families_off_axis {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirro
       C = imageOf R (a - (n : ℤ) • f) ∨ C = -imageOf R (a - (n : ℤ) • f)) :
     |(n : ℤ) * (a.1 * f.2 - a.2 * f.1)| ≤ 3 ∧
       (|(n : ℤ) * (a.1 * f.2 - a.2 * f.1)| = 3 → a + imageOf R a = (n : ℤ) • f) := by
-  obtain ⟨S, hflip, hsix, hodd⟩ := half_round hR hf hg hRf hRg hX hclose hw
+  obtain ⟨S, hflip, hsix, -, hodd⟩ := half_round (s := 1) hR hf hg hRf hRg hX hclose hw
+  rw [pow_one] at hflip
   have part := fun l' h => half_turn_part_trace (l' := l') h hflip hsix
   obtain ⟨V, hV⟩ : ∃ V, V = List.replicate (n ^ 2 / 2) f ++ (u ++ (List.replicate (k / 2) g ++ S)) := ⟨_, rfl⟩
   rw [← hV] at part
@@ -27742,17 +27766,25 @@ private theorem kept_pairing {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) 
   rw [hv, hw] at h
   omega
 
-/-- The steps of `one_turn_with_mirror_at_most_three`, with pairs of numbers. -/
-private theorem at_most_three_step {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ}
-    {a b c : ι} {v : ℤ × ℤ} (hac : a ≠ c) (hb : imageOf R (p b, q b) = (p b, q b)) (hv : v = (p a, q a) - (p b, q b))
-    (hvc : v = (p c, q c) ∨ v = imageOf R (p c, q c)) (hN : p a * q b - q a * p b ≠ 0) {σ : ι → ι} {l : List ι}
-    (hl : MirroredTrip R p q σ b l 1) (ha : a ∈ l) (hc : c ∈ l) (hca : c ≠ σ a) :
-    |p a * q b - q a * p b| ≤ 3 ∧ (|p a * q b - q a * p b| = 3 → σ a = a ∧ imageOf R (p a, q a) = -(p a, q a) ∨
-      σ c = c ∧ imageOf R (p c, q c) = -(p c, q c) ∨ (p a, q a) + imageOf R (p a, q a) = (p b, q b)) := by
+/-- A round trip that a mirror carries into itself, cut at the axis. The weak stack `b` lies on the first place. The
+other places are the places `u` on one side, at most one place `m` in the middle, and the images of `u` in the reverse
+order. The charge of `b` is `n` times a simple charge `f` that the mirror keeps. The middle place acts like `k` pieces
+with one simple charge `g` that the mirror keeps up to sign, and `s` is the number of full turns. -/
+private theorem sides_of_trip {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ} {σ : ι → ι}
+    {b : ι} {l : List ι} {t : ℕ} (hb : imageOf R (p b, q b) = (p b, q b)) (hb0 : 0 < Int.gcd (p b) (q b))
+    (hl : MirroredTrip R p q σ b l t) :
+    ∃ (f g : ℤ × ℤ) (n k s : ℕ) (u m : List ι),
+      (IsCoprime f.1 f.2 ∧ imageOf R f = f ∧ (p b, q b) = (n : ℤ) • f ∧ n = Int.gcd (p b) (q b)) ∧
+      (IsCoprime g.1 g.2 ∧ (imageOf R g = g ∨ imageOf R g = -g)) ∧
+      (l = u ++ (m ++ (u.map σ).reverse) ∧ m.length ≤ 1 ∧ m.map σ = m.reverse ∧ (∀ i ∈ u, σ (σ i) = i) ∧
+        ∀ i ∈ u, Int.gcd (p (σ i)) (q (σ i)) = Int.gcd (p i) (q i)) ∧
+      ((m.map fun i => Int.gcd (p i) (q i) ^ 2).sum = k ∧ s ≤ t ∧
+        ((b :: l).map fun i => Int.gcd (p i) (q i) ^ 2).sum = 12 * s ∧
+        n ^ 2 + 2 * (u.map fun i => Int.gcd (p i) (q i) ^ 2).sum + k = 12 * s) ∧
+      roundTrip p q u * R * roundTrip p q (u.map σ).reverse = R ∧
+      planeShear ((n ^ 2 : ℕ) : ℤ) f.1 f.2 *
+        (roundTrip p q u * planeShear k g.1 g.2 * roundTrip p q (u.map σ).reverse) = 1 := by
   -- the charge of the weak stack
-  have hb0 : 0 < Int.gcd (p b) (q b) := Int.gcd_pos_iff.2 (by
-    by_contra! h
-    exact hN (by rw [h.1, h.2]; ring))
   obtain ⟨f₁, f₂, hf, eb1, eb2⟩ := Int.exists_gcd_one hb0
   obtain ⟨n, hn⟩ : ∃ n, n = Int.gcd (p b) (q b) := ⟨_, rfl⟩
   have ebf : (p b, q b) = (n : ℤ) • (f₁, f₂) := by
@@ -27762,27 +27794,19 @@ private theorem at_most_three_step {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ}
   have hRf : imageOf R (f₁, f₂) = (f₁, f₂) := by
     rw [ebf, imageOf_smul] at hb
     exact smul_right_injective _ (by rw [hn]; exact_mod_cast hb0.ne' : (n : ℤ) ≠ 0) hb
-  -- one full turn
-  have htotal : ((b :: l).map fun i => Int.gcd (p i) (q i) ^ 2).sum = 12 := by
-    have h1 := strengths_count_turns hl.closes (x := 1) (y := 0) (Or.inl one_ne_zero)
-    have h2 := hl.turns 1 0
-    rw [List.map_cons, List.sum_cons] at h1 ⊢
-    have h3 : 0 < Int.gcd (p b) (q b) ^ 2 := Nat.pow_pos hb0
-    omega
   -- the two sides of the mirror and the middle
-  obtain ⟨u, m, t, rfl, hut, hm⟩ := split_middle l
+  obtain ⟨u, m, t', rfl, hut, hm⟩ := split_middle l
   have hlist := hl.reversed
   have himage := fun i hi => hl.image (i := i) hi
   rw [List.map_append, List.map_append, List.reverse_append, List.reverse_append, List.append_assoc] at hlist
   obtain ⟨l1, l2⟩ := List.append_inj hlist (by rw [List.length_map, List.length_reverse, hut])
   obtain ⟨l3, l4⟩ := List.append_inj l2 (by rw [List.length_map, List.length_reverse])
-  have ht : t = (u.map σ).reverse := by rw [l1, List.reverse_reverse]
+  obtain rfl : t' = (u.map σ).reverse := by rw [l1, List.reverse_reverse]
   have hinv : ∀ i ∈ u, σ (σ i) = i := by
-    rw [ht, List.map_reverse, List.reverse_inj, List.map_map] at l4
+    rw [List.map_reverse, List.reverse_inj, List.map_map] at l4
     have h1 : u.map (σ ∘ σ) = u.map id := by rw [l4, List.map_id]
     exact List.map_inj_left.1 h1
   have hX := trip_of_images hR (p := p) (q := q) (σ := σ) u fun i hi => himage i (List.mem_append_left _ hi)
-  rw [← ht] at hX
   obtain ⟨g, k, hg, hRg, hmid, hmk⟩ := middle_place (p := p) (q := q) hf' hRf hm l3 fun i hi =>
     himage i (List.mem_append_right _ (List.mem_append_left _ hi))
   -- the strengths on the two sides
@@ -27792,54 +27816,123 @@ private theorem at_most_three_step {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ}
     · exact h1
     · rw [← h1]
       exact (Int.gcd_neg.trans Int.neg_gcd).symm
-  obtain ⟨T, hT⟩ : ∃ T, T = (u.map fun i => Int.gcd (p i) (q i) ^ 2).sum := ⟨_, rfl⟩
-  have htT : (t.map fun i => Int.gcd (p i) (q i) ^ 2).sum = T := by
-    rw [ht, List.map_reverse, List.sum_reverse, List.map_map, hT]
+  have htT : ((u.map σ).reverse.map fun i => Int.gcd (p i) (q i) ^ 2).sum =
+      (u.map fun i => Int.gcd (p i) (q i) ^ 2).sum := by
+    rw [List.map_reverse, List.sum_reverse, List.map_map]
     exact congrArg List.sum (List.map_congr_left fun i hi => by simp only [Function.comp, hside i hi])
-  have hw : n ^ 2 + 2 * T + k = 12 := by
-    rw [List.map_cons, List.sum_cons, List.map_append, List.map_append, List.sum_append, List.sum_append, hmk, htT,
-      ← hT, ← hn] at htotal
+  have hall := strengths_count_turns hl.closes (x := 1) (y := 0) (Or.inl one_ne_zero)
+  have htotal := hall
+  rw [List.map_cons, List.sum_cons, List.map_append, List.map_append, List.sum_append, List.sum_append, hmk, htT,
+    ← hn] at htotal
+  refine ⟨(f₁, f₂), g, n, k, _, u, m, ⟨hf', hRf, ebf, hn⟩, ⟨hg, hRg⟩, ⟨rfl, hm, l3, hinv, hside⟩,
+    ⟨hmk, hl.turns 1 0, hall, by rw [← htotal]; omega⟩, hX, ?_⟩
+  have h1 : planeShear ((n ^ 2 : ℕ) : ℤ) f₁ f₂ = planeShear 1 (p b) (q b) := by
+    rw [show p b = n * f₁ from congrArg Prod.fst ebf, show q b = n * f₂ from congrArg Prod.snd ebf, Nat.cast_pow]
+    unfold planeShear
+    exact table_ext (by ring) (by ring) (by ring) (by ring)
+  have h2 : roundTrip p q (b :: (u ++ (m ++ (u.map σ).reverse))) =
+      planeShear 1 (p b) (q b) * (roundTrip p q u * (roundTrip p q m * roundTrip p q (u.map σ).reverse)) := by
+    rw [roundTrip, roundTrip_append, roundTrip_append]
+  rw [← hmid, h1, Matrix.mul_assoc, ← h2]
+  exact hl.closes
+
+/-- Where a place of a trip lies that is cut at the axis of the mirror. -/
+private theorem where_on_trip {ι : Type*} {σ : ι → ι} {u m : List ι} (hm : m.length ≤ 1) (hσ : m.map σ = m.reverse)
+    {z : ι} (hz : z ∈ u ++ (m ++ (u.map σ).reverse)) : (m = [z] ∧ σ z = z) ∨ ∃ i ∈ u, z = i ∨ z = σ i := by
+  rcases List.mem_append.1 hz with hz | hz
+  · exact .inr ⟨z, hz, .inl rfl⟩
+  rcases List.mem_append.1 hz with hz | hz
+  · left
+    obtain ⟨r, rfl⟩ : ∃ r, m = [r] := by
+      match m, hm, hz with
+      | [r], _, _ => exact ⟨r, rfl⟩
+    obtain rfl := List.mem_singleton.1 hz
+    exact ⟨rfl, by simpa using hσ⟩
+  · rw [List.mem_reverse, List.mem_map] at hz
+    obtain ⟨i, hi, rfl⟩ := hz
+    exact .inr ⟨i, hi, .inr rfl⟩
+
+/-- Two stacks that lie on different places, none on the place of the other's image, take two different places if each
+is replaced by its image where that lies on the side `u`. -/
+private theorem two_on_side {ι : Type*} {σ : ι → ι} {u : List ι} {a c i i' : ι} (hinv : ∀ i ∈ u, σ (σ i) = i)
+    (hi : i ∈ u) (hai : a = i ∨ a = σ i) (hci : c = i' ∨ c = σ i') (hac : a ≠ c) (hca : c ≠ σ a) : i ≠ i' := by
+  rintro rfl
+  rcases hai with rfl | rfl <;> rcases hci with rfl | rfl
+  · exact hac rfl
+  · exact hca rfl
+  · exact hca (hinv _ hi).symm
+  · exact hac rfl
+
+/-- The charge of a stack or of its image, whichever of the two lies on the side `u`, is that of the stack or that of
+the image, up to sign. -/
+private theorem charge_on_side {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ} {σ : ι → ι}
+    {z i : ι} (himage : imageOf R (p i, q i) = (p (σ i), q (σ i)) ∨ imageOf R (p i, q i) = -(p (σ i), q (σ i)))
+    (hz : z = i ∨ z = σ i) :
+    (p i, q i) = (p z, q z) ∨ (p i, q i) = imageOf R (p z, q z) ∨ (p i, q i) = -imageOf R (p z, q z) := by
+  rcases hz with rfl | rfl
+  · exact .inl rfl
+  · have h1 := imageOf_twice hR (p i, q i)
+    rcases himage with h2 | h2 <;> rw [h2] at h1
+    · exact .inr (.inl h1.symm)
+    · exact .inr (.inr (by rw [← h1, imageOf_neg]))
+
+/-- The charge of the single brane or of its image, whichever of the two lies on the side `u`, compared with the charge
+`v` of the brane with the hypercharge `3`. -/
+private theorem single_on_side {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {v C W : ℤ × ℤ}
+    (hvc : v = C ∨ v = imageOf R C) (h : W = C ∨ W = imageOf R C ∨ W = -imageOf R C) :
+    (W = v ∨ W = -v) ∨ W = imageOf R v ∨ W = -imageOf R v := by
+  rcases h with h | h | h <;> rcases hvc with h1 | h1
+  · exact .inl (.inl (h.trans h1.symm))
+  · exact .inr (.inl (by rw [h, h1, imageOf_twice hR]))
+  · exact .inr (.inl (by rw [h, h1]))
+  · exact .inl (.inl (h.trans h1.symm))
+  · exact .inr (.inr (by rw [h, h1]))
+  · exact .inl (.inr (by rw [h, h1]))
+
+/-- The steps of `one_turn_with_mirror_at_most_three`, with pairs of numbers. -/
+private theorem at_most_three_step {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {p q : ι → ℤ}
+    {a b c : ι} {v : ℤ × ℤ} (hac : a ≠ c) (hb : imageOf R (p b, q b) = (p b, q b)) (hv : v = (p a, q a) - (p b, q b))
+    (hvc : v = (p c, q c) ∨ v = imageOf R (p c, q c)) (hN : p a * q b - q a * p b ≠ 0) {σ : ι → ι} {l : List ι}
+    (hl : MirroredTrip R p q σ b l 1) (ha : a ∈ l) (hc : c ∈ l) (hca : c ≠ σ a) :
+    |p a * q b - q a * p b| ≤ 3 ∧ (|p a * q b - q a * p b| = 3 → σ a = a ∧ imageOf R (p a, q a) = -(p a, q a) ∨
+      σ c = c ∧ imageOf R (p c, q c) = -(p c, q c) ∨ (p a, q a) + imageOf R (p a, q a) = (p b, q b)) := by
+  have hb0 : 0 < Int.gcd (p b) (q b) := Int.gcd_pos_iff.2 (by
+    by_contra! h
+    exact hN (by rw [h.1, h.2]; ring))
+  have himage := fun i hi => hl.image (i := i) hi
+  -- the two sides of the mirror and the middle, in one full turn
+  obtain ⟨f, g, n, k, s, u, m, ⟨hf, hRf, ebf, hn⟩, ⟨hg, hRg⟩, ⟨rfl, hm, hmσ, hinv, hside⟩, ⟨hmk, hs, -, hw⟩, hX,
+    hclose⟩ := sides_of_trip hR hb hb0 hl
+  obtain rfl : s = 1 := by
+    have h1 : 0 < n ^ 2 := Nat.pow_pos (by omega)
     omega
+  obtain ⟨T, hT⟩ : ∃ T, T = (u.map fun i => Int.gcd (p i) (q i) ^ 2).sum := ⟨_, rfl⟩
   have hle : ∀ z, (∃ i ∈ u, z = i ∨ z = σ i) → Int.gcd (p z) (q z) ^ 2 ≤ T := by
     rintro z ⟨i, hi, rfl | rfl⟩
     · rw [hT]
       exact List.single_le_sum (fun _ _ => Nat.zero_le _) _ (List.mem_map_of_mem hi)
     · rw [hside i hi, hT]
       exact List.single_le_sum (fun _ _ => Nat.zero_le _) _ (List.mem_map_of_mem hi)
-  -- where a stack can sit
-  have hwhere : ∀ z ∈ u ++ (m ++ t), (m = [z] ∧ σ z = z) ∨ ∃ i ∈ u, z = i ∨ z = σ i := fun z hz => by
-    rcases List.mem_append.1 hz with hz | hz
-    · exact .inr ⟨z, hz, .inl rfl⟩
-    rcases List.mem_append.1 hz with hz | hz
-    · left
-      obtain ⟨r, rfl⟩ : ∃ r, m = [r] := by
-        match m, hm, hz with
-        | [r], _, _ => exact ⟨r, rfl⟩
-      obtain rfl := List.mem_singleton.1 hz
-      exact ⟨rfl, by simpa using l3⟩
-    · rw [ht, List.mem_reverse, List.mem_map] at hz
-      obtain ⟨i, hi, rfl⟩ := hz
-      exact .inr ⟨i, hi, .inr rfl⟩
   have hv1 : v.1 = p a - p b := congrArg Prod.fst hv
   have hv2 : v.2 = q a - q b := congrArg Prod.snd hv
   have hvg : Int.gcd v.1 v.2 = Int.gcd (p c) (q c) := by
     rcases hvc with h1 | h1 <;> rw [h1]
     exact gcd_imageOf hR _
-  rcases hwhere a ha with ⟨h1, h2⟩ | ⟨i, hi, hai⟩
+  rcases where_on_trip hm hmσ ha with ⟨h1, h2⟩ | ⟨i, hi, hai⟩
   · -- the strong stack in the middle
     have h3 := himage a ha
     rw [h2] at h3
     rcases h3 with h3 | h3
     · exact absurd (kept_pairing hR h3 hb) hN
     · rw [h1, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hmk
-      have h4 : Int.gcd (p b) (q b) ^ 2 + 2 * T + Int.gcd (p a) (q a) ^ 2 = 12 := by rw [← hn, hmk]; exact hw
+      have h4 : Int.gcd (p b) (q b) ^ 2 + 2 * T + Int.gcd (p a) (q a) ^ 2 = 12 := by rw [← hn, hmk, hT]; exact hw
       have h5 : Int.gcd v.1 v.2 ^ 2 ≤ T := by
         rw [hvg]
-        refine hle c ((hwhere c hc).resolve_left fun h5 => hac ?_)
+        refine hle c ((where_on_trip hm hmσ hc).resolve_left fun h5 => hac ?_)
         exact (List.cons.inj (h1.symm.trans h5.1)).1
       exact ⟨families_on_axis (b := (p b, q b)) (z := (p a, q a)) hR hb h3 (.inr ⟨hv1, hv2⟩) h4 h5,
         fun _ => .inl ⟨h2, h3⟩⟩
-  rcases hwhere c hc with ⟨h1, h2⟩ | ⟨i', hi', hci⟩
+  rcases where_on_trip hm hmσ hc with ⟨h1, h2⟩ | ⟨i', hi', hci⟩
   · -- the single brane in the middle
     have h3 := himage c hc
     rw [h2] at h3
@@ -27857,73 +27950,36 @@ private theorem at_most_three_step {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ}
       rw [h1, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hmk
       refine ⟨?_, fun _ => .inr (.inl ⟨h2, h3⟩)⟩
       rw [← hN']
-      have h5 : Int.gcd (p b) (q b) ^ 2 + 2 * T + Int.gcd v.1 v.2 ^ 2 = 12 := by rw [← hn, hvg, hmk]; exact hw
+      have h5 : Int.gcd (p b) (q b) ^ 2 + 2 * T + Int.gcd v.1 v.2 ^ 2 = 12 := by rw [← hn, hvg, hmk, hT]; exact hw
       have h6 : p a = v.1 + p b := by rw [hv1]; ring
       have h7 : q a = v.2 + q b := by rw [hv2]; ring
       exact families_on_axis (b := (p b, q b)) (w := (p a, q a)) hR hb h4 (.inl ⟨h6, h7⟩) h5 (hle a ⟨i, hi, hai⟩)
   -- both on the sides: go over to the pieces on the one side
-  have hii : i ≠ i' := by
-    rintro rfl
-    rcases hai with rfl | rfl <;> rcases hci with rfl | rfl
-    · exact hac rfl
-    · exact hca rfl
-    · exact hca (hinv _ hi).symm
-    · exact hac rfl
-  have hpb : p b = n * f₁ := congrArg Prod.fst ebf
-  have hqb : q b = n * f₂ := congrArg Prod.snd ebf
-  have hcharge := (as_charges p q u).1
-  have hX' : roundTrip Prod.fst Prod.snd (u.map fun j => (p j, q j)) * R * roundTrip p q t = R := by
-    rw [← hcharge]
-    exact hX
-  have hclose' : planeShear ((n ^ 2 : ℕ) : ℤ) f₁ f₂ *
-      (roundTrip Prod.fst Prod.snd (u.map fun j => (p j, q j)) * planeShear k g.1 g.2 * roundTrip p q t) = 1 := by
-    have h1 : planeShear ((n ^ 2 : ℕ) : ℤ) f₁ f₂ = planeShear 1 (p b) (q b) := by
-      rw [hpb, hqb, Nat.cast_pow]
-      unfold planeShear
-      exact table_ext (by ring) (by ring) (by ring) (by ring)
-    have h2 : roundTrip p q (b :: (u ++ (m ++ t))) =
-        planeShear 1 (p b) (q b) * (roundTrip p q u * (roundTrip p q m * roundTrip p q t)) := by
-      rw [roundTrip, roundTrip_append, roundTrip_append]
-    rw [← hcharge, ← hmid, h1, Matrix.mul_assoc, ← h2]
-    exact hl.closes
+  have hii := two_on_side hinv hi hai hci hac hca
+  have hpb : p b = n * f.1 := congrArg Prod.fst ebf
+  have hqb : q b = n * f.2 := congrArg Prod.snd ebf
+  rw [(as_charges p q u).1] at hX hclose
   have hw' : n ^ 2 + 2 * ((u.map fun j => (p j, q j)).map fun v => Int.gcd v.1 v.2 ^ 2).sum + k = 12 := by
     rw [List.map_map]
-    rw [hT] at hw
     exact hw
   have hpair := (pair_sublist hii hi hi').imp (fun h => h.map fun j => (p j, q j)) fun h => h.map fun j => (p j, q j)
-  have hback : ∀ j ∈ u, (p j, q j) = imageOf R (p (σ j), q (σ j)) ∨ (p j, q j) = -imageOf R (p (σ j), q (σ j)) :=
-    fun j hj => by
-      have h1 := imageOf_twice hR (p j, q j)
-      rcases himage j (List.mem_append_left _ hj) with h2 | h2 <;> rw [h2] at h1
-      · exact .inl h1.symm
-      · exact .inr (by rw [← h1, imageOf_neg])
-  have hCv : ((p i', q i') = v ∨ (p i', q i') = -v) ∨ (p i', q i') = imageOf R v ∨ (p i', q i') = -imageOf R v := by
-    rcases hci with rfl | rfl
-    · rcases hvc with h1 | h1
-      · exact .inl (.inl h1.symm)
-      · exact .inr (.inl (by rw [h1, imageOf_twice hR]))
-    · rcases hvc with h1 | h1
-      · rw [h1]
-        exact .inr (hback i' hi')
-      · rw [h1]
-        exact .inl (hback i' hi')
-  have hfin := fun a₁ hA hC => families_off_axis hR (a := a₁) hf' hg hRf hRg hX' hclose' hw' hpair hA hC
-  rcases hai with rfl | rfl
+  have hCv := single_on_side hR hvc (charge_on_side hR (himage i' (List.mem_append_left _ hi')) hci)
+  have hfin := fun a₁ hA => families_off_axis hR (a := a₁) hf hg hRf hRg hX hclose hw' hpair hA
+  rcases charge_on_side hR (himage i (List.mem_append_left _ hi)) hai with h0 | h0
   · -- the strong stack itself on this side
-    have h1 : (p a, q a) - (n : ℤ) • (f₁, f₂) = v := by rw [← ebf, hv]
-    obtain ⟨h2, h3⟩ := hfin (p a, q a) (.inl rfl) (by rw [h1]; exact hCv)
-    have h4 : (n : ℤ) * (p a * f₂ - q a * f₁) = p a * q b - q a * p b := by rw [hpb, hqb]; ring
+    have h1 : (p a, q a) - (n : ℤ) • f = v := by rw [← ebf, hv]
+    obtain ⟨h2, h3⟩ := hfin (p a, q a) (.inl h0) (by rw [h1]; exact hCv)
+    have h4 : (n : ℤ) * (p a * f.2 - q a * f.1) = p a * q b - q a * p b := by rw [hpb, hqb]; ring
     simp only [h4] at h2 h3
     exact ⟨h2, fun h5 => .inr (.inr (by rw [ebf]; exact h3 h5))⟩
   · -- its image on this side
-    have h1 : imageOf R (p (σ i), q (σ i)) - (n : ℤ) • (f₁, f₂) = imageOf R v := by
-      rw [hv, imageOf_sub, hb, ← ebf]
-    obtain ⟨h2, h3⟩ := hfin (imageOf R (p (σ i), q (σ i))) (hback i hi) (by
+    have h1 : imageOf R (p a, q a) - (n : ℤ) • f = imageOf R v := by rw [hv, imageOf_sub, hb, ← ebf]
+    obtain ⟨h2, h3⟩ := hfin (imageOf R (p a, q a)) h0 (by
       rw [h1, imageOf_twice hR]
       exact hCv.symm)
-    have h4 : (n : ℤ) * ((imageOf R (p (σ i), q (σ i))).1 * f₂ - (imageOf R (p (σ i), q (σ i))).2 * f₁) =
-        -(p (σ i) * q b - q (σ i) * p b) := by
-      have h5 := pairing_imageOf hR (p (σ i), q (σ i)) (p b, q b)
+    have h4 : (n : ℤ) * ((imageOf R (p a, q a)).1 * f.2 - (imageOf R (p a, q a)).2 * f.1) =
+        -(p a * q b - q a * p b) := by
+      have h5 := pairing_imageOf hR (p a, q a) (p b, q b)
       rw [hb] at h5
       rw [← h5]
       simp only [hpb, hqb]
@@ -28261,6 +28317,931 @@ theorem simple_charges_odd_families {N : ℤ} (hN : N ≠ 0) :
         decide
 
 end OneTurnWithMirror
+
+/-! ### Two full turns with a mirror
+
+Here the round trip of the last section may make two full turns. In F-theory, one version of string theory, the
+strengths of the pieces add up to `24`, which is two full turns, when a hidden space closes up into a sphere (C. Vafa,
+arXiv hep-th/9602022, pp. 3 and 4). In return one demand is added: the strong stack has to lie apart from its image
+(`ApartFromImage`). The two lie on different places, and no arrows run between them. So neither of the flaws can occur
+that three families have with one full turn.
+
+With one full turn this leaves one and two families, and with at most two full turns one, two, three, four, six and
+twelve (`families_apart_from_image_iff`). All of them occur (`two_turns_with_mirror_occurs`). So with two full turns
+three families fit without either of these two flaws, but these demands do not single them out. For any number of full
+turns there is a limit (`families_limited_by_turns`).
+
+Three does stand out if the trip has to make two full turns and to have as few places as possible. It then has eight
+places and exactly three families. With one full turn the fewest are six places, with exactly two families
+(`fewest_places_apart_from_image`). This was noticed when the sets had been listed, so it was not a prediction. To ask
+for the fewest places is one more choice, with eight places one of the stacks has three times a simple charge, and
+nothing here explains three families. No mass and no strength of a force follows. -/
+
+section TwoTurnsWithMirror
+
+open scoped Matrix
+
+/-- The strong stack `a` lies apart from its image in the mirror `R`: the two lie on different places, and no arrows run
+between them. If the stack lies on a trip as in `StacksOnTrip` and there is at least one family, its image then has the
+opposite charge. -/
+def ApartFromImage {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι → ℤ) (σ : ι → ι) (a : ι) : Prop :=
+  σ a ≠ a ∧ (R 0 0 * p a + R 0 1 * q a) * q a - (R 1 0 * p a + R 1 1 * q a) * p a = 0
+
+/-- A shear acts on a charge. -/
+private theorem shear_acts (u p q x y : ℤ) :
+    planeShear u p q *ᵥ ![x, y] = ![x + u * (p * y - q * x) * p, y + u * (p * y - q * x) * q] := by
+  unfold planeShear
+  ext i
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+
+/-- Two pieces among at most three: there is one more, whose charge may be zero. -/
+private theorem one_more {u : List (ℤ × ℤ)} {X Y : ℤ × ℤ} (h : [X, Y].Sublist u) (hu : u.length ≤ 3) :
+    ∃ z : ℤ × ℤ, (u.length = 2 → z = 0) ∧
+      (u.map fun v => Int.gcd v.1 v.2 ^ 2).sum = Int.gcd X.1 X.2 ^ 2 + Int.gcd Y.1 Y.2 ^ 2 + Int.gcd z.1 z.2 ^ 2 ∧
+      (roundTrip Prod.fst Prod.snd u = roundTrip Prod.fst Prod.snd [z, X, Y] ∨
+        roundTrip Prod.fst Prod.snd u = roundTrip Prod.fst Prod.snd [X, z, Y] ∨
+        roundTrip Prod.fst Prod.snd u = roundTrip Prod.fst Prod.snd [X, Y, z]) := by
+  match u, hu with
+  | [], _ => exact absurd h.length_le (by simp)
+  | [_], _ => exact absurd h.length_le (by simp)
+  | [v, w], _ =>
+    obtain ⟨rfl, rfl⟩ : X = v ∧ Y = w := by simpa using h.eq_of_length (by simp)
+    refine ⟨0, fun _ => rfl, by simp, .inl ?_⟩
+    simp [roundTrip, planeShear, ← Matrix.one_fin_two]
+  | [v, w, r], _ =>
+    rcases h with _ | ⟨_, h⟩ | ⟨_, h⟩
+    · obtain ⟨rfl, rfl⟩ : X = w ∧ Y = r := by simpa using h.eq_of_length (by simp)
+      exact ⟨v, by simp, by simp; ring, .inl rfl⟩
+    · have h1 : Y = w ∨ Y = r := by simpa using List.singleton_sublist.1 h
+      rcases h1 with rfl | rfl
+      · exact ⟨r, by simp, by simp; ring, .inr (.inr rfl)⟩
+      · exact ⟨w, by simp, by simp; ring, .inr (.inl rfl)⟩
+
+/-- The strong stack with the charge `a`, the single brane with the charge `a - b` or, up to sign, its image, and pieces
+on the axis of the mirror do not close up, if those with the charge of the weak stack have half its strength. Here
+`b = n f` is the charge of the weak stack, `m` is half its strength, and `g` is the simple charge of the middle place,
+which lies in the direction of `b` or of `a`. -/
+private theorem pair_needs_more {a b f g : ℤ × ℤ} {n m k ε : ℤ} (hb1 : b.1 = n * f.1) (hb2 : b.2 = n * f.2)
+    (hm : 2 * m = n ^ 2) (hN : a.1 * b.2 - a.2 * b.1 ≠ 0) (hε : ε = 1 ∨ ε = -1)
+    (hg : g.1 * b.2 - g.2 * b.1 = 0 ∨ g.1 * a.2 - g.2 * a.1 = 0) {U : Matrix (Fin 2) (Fin 2) ℤ}
+    (hU : U = planeShear 1 a.1 a.2 * planeShear 1 (a.1 - ε * b.1) (a.2 - ε * b.2) ∨
+      U = planeShear 1 (a.1 - ε * b.1) (a.2 - ε * b.2) * planeShear 1 a.1 a.2) :
+    planeShear m f.1 f.2 * (U * planeShear k g.1 g.2) ≠ 1 := by
+  intro h
+  obtain ⟨N, hN'⟩ : ∃ N, N = a.1 * b.2 - a.2 * b.1 := ⟨_, rfl⟩
+  rw [← hN'] at hN
+  have act : ∀ x y w₁ w₂ : ℤ, k * (g.1 * y - g.2 * x) = 0 → U *ᵥ ![x, y] = ![w₁, w₂] →
+      w₁ + m * (f.1 * w₂ - f.2 * w₁) * f.1 = x ∧ w₂ + m * (f.1 * w₂ - f.2 * w₁) * f.2 = y := fun x y w₁ w₂ h1 h2 => by
+    have h3 : (planeShear m f.1 f.2 * (U * planeShear k g.1 g.2)) *ᵥ ![x, y] = ![x, y] := by
+      rw [h, Matrix.one_mulVec]
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, shear_acts, h1, zero_mul, zero_mul, add_zero, add_zero, h2,
+      shear_acts] at h3
+    exact ⟨congrFun h3 0, congrFun h3 1⟩
+  -- the middle place lies in the direction of the weak stack: the charge of that stack stays where it is
+  have onb : ∀ w₁ w₂ : ℤ, g.1 * b.2 - g.2 * b.1 = 0 → U *ᵥ ![b.1, b.2] = ![w₁, w₂] → w₁ = b.1 ∧ w₂ = b.2 :=
+    fun w₁ w₂ h1 h2 => by
+      obtain ⟨h3, h4⟩ := act b.1 b.2 w₁ w₂ (by rw [h1, mul_zero]) h2
+      have h5 : f.1 * w₂ - f.2 * w₁ = 0 := by
+        linear_combination f.1 * h4 - f.2 * h3 + f.1 * hb2 - f.2 * hb1
+      rw [h5, mul_zero, zero_mul, add_zero] at h3 h4
+      exact ⟨h3, h4⟩
+  -- it lies in the direction of the strong stack: the charge of that stack moves by a known amount
+  have ona : ∀ w₁ w₂ : ℤ, g.1 * a.2 - g.2 * a.1 = 0 → U *ᵥ ![a.1, a.2] = ![w₁, w₂] →
+      2 * (a.1 * w₂ - a.2 * w₁) = N ^ 2 := fun w₁ w₂ h1 h2 => by
+    obtain ⟨h3, h4⟩ := act a.1 a.2 w₁ w₂ (by rw [h1, mul_zero]) h2
+    have h5 : f.1 * w₂ - f.2 * w₁ = f.1 * a.2 - f.2 * a.1 := by linear_combination f.1 * h4 - f.2 * h3
+    rw [h5] at h3 h4
+    rw [hN', hb1, hb2]
+    linear_combination 2 * a.1 * h4 - 2 * a.2 * h3 +
+      (f.1 * a.2 - f.2 * a.1) * (a.2 * f.1 - a.1 * f.2) * hm
+  have h2 : N ^ 2 ≠ 0 := pow_ne_zero 2 hN
+  rcases hg with hg | hg
+  · rcases hU with rfl | rfl
+    · obtain ⟨h3, h4⟩ := onb ((2 * N - ε * N ^ 2) * a.1 + (1 - ε * N) * b.1)
+        ((2 * N - ε * N ^ 2) * a.2 + (1 - ε * N) * b.2) hg (by
+          rw [← Matrix.mulVec_mulVec, shear_acts, shear_acts, hN']
+          rcases hε with rfl | rfl <;> congr 1 <;> [ring; (congr 1; ring); ring; (congr 1; ring)])
+      have h5 : ε * N ^ 2 = 0 := by linear_combination a.2 * h3 - a.1 * h4 - (1 - ε * N - 1) * hN'
+      rcases hε with rfl | rfl <;> omega
+    · obtain ⟨h3, h4⟩ := onb ((2 * N + ε * N ^ 2) * a.1 + (1 - ε * N - N ^ 2) * b.1)
+        ((2 * N + ε * N ^ 2) * a.2 + (1 - ε * N - N ^ 2) * b.2) hg (by
+          rw [← Matrix.mulVec_mulVec, shear_acts, shear_acts, hN']
+          rcases hε with rfl | rfl <;> congr 1 <;> [ring; (congr 1; ring); ring; (congr 1; ring)])
+      have h5 : N ^ 2 * (ε + N) = 0 := by
+        linear_combination a.2 * h3 - a.1 * h4 - (1 - ε * N - N ^ 2 - 1) * hN'
+      have h6 : N * (2 * N + ε * N ^ 2) = 0 := by
+        linear_combination b.2 * h3 - b.1 * h4 + (2 * N + ε * N ^ 2) * hN'
+      have h7 : N = -ε := by linear_combination (mul_eq_zero.1 h5).resolve_left h2
+      have h8 := (mul_eq_zero.1 h6).resolve_left hN
+      rw [h7] at h8
+      rcases hε with rfl | rfl <;> norm_num at h8
+  · rcases hU with rfl | rfl
+    · have h3 := ona ((1 + ε * N - N ^ 2) * a.1 - N * b.1) ((1 + ε * N - N ^ 2) * a.2 - N * b.2) hg (by
+          rw [← Matrix.mulVec_mulVec, shear_acts, shear_acts, hN']
+          rcases hε with rfl | rfl <;> congr 1 <;> [ring; (congr 1; ring); ring; (congr 1; ring)])
+      have h4 : 3 * N ^ 2 = 0 := by linear_combination -h3 + 2 * N * hN'
+      omega
+    · have h3 := ona ((1 + ε * N) * a.1 - N * b.1) ((1 + ε * N) * a.2 - N * b.2) hg (by
+          rw [← Matrix.mulVec_mulVec, shear_acts, shear_acts, hN']
+          rcases hε with rfl | rfl <;> congr 1 <;> [ring; (congr 1; ring); ring; (congr 1; ring)])
+      have h4 : 3 * N ^ 2 = 0 := by linear_combination -h3 + 2 * N * hN'
+      omega
+
+/-- Let three pieces close up with a fourth, and let one of the three have three times another charge. Then the number
+of arrows between the other two is a multiple of three. -/
+private theorem three_divides {P : Matrix (Fin 2) (Fin 2) ℤ} {X Y z v : ℤ × ℤ} (h : P * planeShear 1 v.1 v.2 = 1)
+    (hz : (3 : ℤ) ∣ z.1 ∧ (3 : ℤ) ∣ z.2)
+    (hP : P = roundTrip Prod.fst Prod.snd [z, X, Y] ∨ P = roundTrip Prod.fst Prod.snd [X, z, Y] ∨
+      P = roundTrip Prod.fst Prod.snd [X, Y, z]) : (3 : ℤ) ∣ X.1 * Y.2 - X.2 * Y.1 := by
+  have h1 : P = planeShear (-1) v.1 v.2 := by
+    calc P = P * (planeShear 1 v.1 v.2 * planeShear (-1) v.1 v.2) := by rw [planeShear_mul_neg, Matrix.mul_one]
+      _ = planeShear (-1) v.1 v.2 := by rw [← Matrix.mul_assoc, h, Matrix.one_mul]
+  have h2 : P.trace = 2 := by
+    rw [h1]
+    unfold planeShear
+    rw [Matrix.trace_fin_two_of]
+    ring
+  obtain ⟨⟨r, hr⟩, s, hs⟩ := hz
+  have h3 : (3 : ℤ) ∣ (X.1 * Y.2 - X.2 * Y.1) ^ 2 := by
+    rcases hP with rfl | rfl | rfl <;> rw [trace_three, hr, hs] at h2
+    · exact ⟨-3 * ((r * X.2 - s * X.1) ^ 2 + (Y.1 * s - Y.2 * r) ^ 2) +
+        3 * ((r * X.2 - s * X.1) * (X.1 * Y.2 - X.2 * Y.1) * (Y.1 * s - Y.2 * r)), by linear_combination -h2⟩
+    · exact ⟨-3 * ((X.1 * s - X.2 * r) ^ 2 + (r * Y.2 - s * Y.1) ^ 2) +
+        3 * ((X.1 * s - X.2 * r) * (r * Y.2 - s * Y.1) * (Y.1 * X.2 - Y.2 * X.1)), by linear_combination -h2⟩
+    · exact ⟨-3 * ((Y.1 * s - Y.2 * r) ^ 2 + (r * X.2 - s * X.1) ^ 2) +
+        3 * ((X.1 * Y.2 - X.2 * Y.1) * (Y.1 * s - Y.2 * r) * (r * X.2 - s * X.1)), by linear_combination -h2⟩
+  exact Int.prime_three.dvd_of_dvd_pow h3
+
+/-- A charge of strength zero is zero, and its piece changes nothing. -/
+private theorem shear_of_zero {v : ℤ × ℤ} (h : Int.gcd v.1 v.2 = 0) : planeShear 1 v.1 v.2 = 1 := by
+  obtain ⟨h1, h2⟩ := Int.gcd_eq_zero_iff.1 h
+  rw [h1, h2]
+  unfold planeShear
+  exact (table_ext (by ring) (by ring) (by ring) (by ring)).trans Matrix.one_fin_two.symm
+
+/-- Pieces with the strengths zero change nothing. -/
+private theorem still_of_zero : ∀ t : List (ℤ × ℤ), (t.map fun v => Int.gcd v.1 v.2 ^ 2).sum = 0 →
+    roundTrip Prod.fst Prod.snd t = 1
+  | [], _ => rfl
+  | v :: t, h => by
+    rw [List.map_cons, List.sum_cons, Nat.add_eq_zero_iff] at h
+    rw [roundTrip, shear_of_zero (pow_eq_zero_iff two_ne_zero |>.1 h.1), still_of_zero t h.2, Matrix.one_mul]
+
+/-- Pieces with strengths that add up to one act like one piece. -/
+private theorem shear_of_one : ∀ t : List (ℤ × ℤ), (t.map fun v => Int.gcd v.1 v.2 ^ 2).sum = 1 →
+    ∃ v : ℤ × ℤ, roundTrip Prod.fst Prod.snd t = planeShear 1 v.1 v.2
+  | [], h => absurd h (by simp)
+  | v :: t, h => by
+    rw [List.map_cons, List.sum_cons] at h
+    by_cases h0 : Int.gcd v.1 v.2 = 0
+    · obtain ⟨w, hw⟩ := shear_of_one t (by rw [h0] at h; omega)
+      exact ⟨w, by rw [roundTrip, shear_of_zero h0, hw, Matrix.one_mul]⟩
+    · have h1 : 1 ≤ Int.gcd v.1 v.2 ^ 2 := Nat.one_le_pow _ _ (Nat.pos_of_ne_zero h0)
+      exact ⟨v, by rw [roundTrip, still_of_zero t (by omega), Matrix.mul_one]⟩
+
+/-- Pieces with strengths that add up to two act like two pieces. -/
+private theorem shears_of_two : ∀ t : List (ℤ × ℤ), (t.map fun v => Int.gcd v.1 v.2 ^ 2).sum = 2 →
+    ∃ v w : ℤ × ℤ, roundTrip Prod.fst Prod.snd t = roundTrip Prod.fst Prod.snd [v, w]
+  | [], h => absurd h (by simp)
+  | v :: t, h => by
+    rw [List.map_cons, List.sum_cons] at h
+    by_cases h0 : Int.gcd v.1 v.2 = 0
+    · obtain ⟨w, r, hw⟩ := shears_of_two t (by rw [h0] at h; omega)
+      exact ⟨w, r, by rw [roundTrip, shear_of_zero h0, hw, Matrix.one_mul]⟩
+    · have h1 : Int.gcd v.1 v.2 ^ 2 = 1 := by
+        have h2 : Int.gcd v.1 v.2 < 2 := by
+          by_contra! h2
+          have : 2 ^ 2 ≤ Int.gcd v.1 v.2 ^ 2 := Nat.pow_le_pow_left h2 2
+          omega
+        rw [show Int.gcd v.1 v.2 = 1 by omega, one_pow]
+      obtain ⟨w, hw⟩ := shear_of_one t (by omega)
+      exact ⟨v, w, by rw [roundTrip, hw, roundTrip, roundTrip, roundTrip, Matrix.mul_one]⟩
+
+/-- Let eight pieces with the simple charge `f`, the strong stack with the charge `a`, the single brane with the charge
+`a - 4 f` or, up to sign, its image, and further pieces close up in one full turn. If both stacks have simple charges,
+there are not just two arrows between `a` and `f`. On a trip with two full turns this would be half of a trip with eight
+families. -/
+private theorem not_eight {u : List (ℤ × ℤ)} {f g a V W : ℤ × ℤ} {k : ℕ} {ε : ℤ} (hf : IsCoprime f.1 f.2)
+    (hε : ε = 1 ∨ ε = -1) (hsub : [V, W].Sublist u)
+    (hclose : roundTrip Prod.fst Prod.snd (List.replicate 8 f ++ (u ++ List.replicate k g)) = 1)
+    (hs : ((List.replicate 8 f ++ (u ++ List.replicate k g)).map fun v => Int.gcd v.1 v.2 ^ 2).sum = 12)
+    (hV : Int.gcd V.1 V.2 = 1) (hW : Int.gcd W.1 W.2 = 1)
+    (hVW : planeShear 1 V.1 V.2 * planeShear 1 W.1 W.2 =
+        planeShear 1 a.1 a.2 * planeShear 1 (a.1 - ε * (4 * f.1)) (a.2 - ε * (4 * f.2)) ∨
+      planeShear 1 V.1 V.2 * planeShear 1 W.1 W.2 =
+        planeShear 1 (a.1 - ε * (4 * f.1)) (a.2 - ε * (4 * f.2)) * planeShear 1 a.1 a.2) :
+    (a.1 * f.2 - a.2 * f.1) ^ 2 ≠ 4 := by
+  intro hM
+  obtain ⟨M, hM'⟩ : ∃ M, M = a.1 * f.2 - a.2 * f.1 := ⟨_, rfl⟩
+  rw [← hM'] at hM
+  -- all other pieces together
+  obtain ⟨t, h1, h2⟩ := exists_moved_to_end ((List.Sublist.refl (List.replicate 8 f)).append
+    (hsub.trans (List.sublist_append_left u (List.replicate k g))))
+  have h3 := h1.symm.trans hclose
+  have h4 : (t.map fun v => Int.gcd v.1 v.2 ^ 2).sum = 2 := by
+    have h5 := strengths_count_turns h3 (x := 1) (y := 0) (Or.inl one_ne_zero)
+    rw [← h2 1 0, ← strengths_count_turns hclose (x := 1) (y := 0) (Or.inl one_ne_zero), hs] at h5
+    have gf : Int.gcd f.1 f.2 = 1 := Int.isCoprime_iff_gcd_eq_one.1 hf
+    simp only [List.map_append, List.sum_append, List.map_replicate, List.sum_replicate, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil, gf, hV, hW, one_pow, smul_eq_mul, mul_one] at h5
+    omega
+  obtain ⟨v, w, h5⟩ := shears_of_two t h4
+  rw [roundTrip_append, h5, roundTrip_append, roundTrip_replicate] at h3
+  -- the two traces agree
+  obtain ⟨P, hP⟩ : ∃ P, P = roundTrip Prod.fst Prod.snd [v, w] := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = planeShear ((8 : ℕ) : ℤ) f.1 f.2 * roundTrip Prod.fst Prod.snd [V, W] := ⟨_, rfl⟩
+  have h6 : Q.trace = P.trace := by
+    have h7 : P.det = 1 := by rw [hP, det_roundTrip]
+    rw [← hP, ← hQ] at h3
+    have h8 : Q = P.adjugate := by
+      calc Q = P.adjugate * (P * Q) := by rw [← Matrix.mul_assoc, Matrix.adjugate_mul, h7, one_smul, Matrix.one_mul]
+        _ = P.adjugate := by rw [h3, Matrix.mul_one]
+    rw [h8, Matrix.adjugate_fin_two, Matrix.trace_fin_two_of, Matrix.trace_fin_two]
+    ring
+  rw [hP, trace_pair] at h6
+  obtain ⟨r, hr⟩ : ∃ r, r = v.1 * w.2 - v.2 * w.1 := ⟨_, rfl⟩
+  rw [← hr] at h6
+  have h7 : roundTrip Prod.fst Prod.snd [V, W] = planeShear 1 V.1 V.2 * planeShear 1 W.1 W.2 := by
+    simp only [roundTrip, Matrix.mul_one]
+  rw [h7] at hQ
+  have h8 : r ^ 2 = 32 * M ^ 2 - 32 * M ^ 3 ∨ r ^ 2 = 32 * M ^ 2 + 32 * M ^ 3 := by
+    have h9 : ∀ A B C : ℤ × ℤ,
+        (planeShear ((8 : ℕ) : ℤ) A.1 A.2 * (planeShear 1 B.1 B.2 * planeShear 1 C.1 C.2)).trace =
+        2 - (8 * (A.1 * B.2 - A.2 * B.1) ^ 2 + (B.1 * C.2 - B.2 * C.1) ^ 2 + 8 * (C.1 * A.2 - C.2 * A.1) ^ 2) +
+          8 * (A.1 * B.2 - A.2 * B.1) * (B.1 * C.2 - B.2 * C.1) * (C.1 * A.2 - C.2 * A.1) := fun A B C => by
+      unfold planeShear
+      rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+      push_cast
+      ring
+    rcases hVW with h10 | h10
+    · have h11 := h9 f a (a.1 - ε * (4 * f.1), a.2 - ε * (4 * f.2))
+      rw [← h10, ← hQ, h6] at h11
+      rcases hε with rfl | rfl
+      · left
+        rw [hM']
+        linear_combination -h11
+      · right
+        rw [hM']
+        linear_combination -h11
+    · have h11 := h9 f (a.1 - ε * (4 * f.1), a.2 - ε * (4 * f.2)) a
+      rw [← h10, ← hQ, h6] at h11
+      rcases hε with rfl | rfl
+      · right
+        rw [hM']
+        linear_combination -h11
+      · left
+        rw [hM']
+        linear_combination -h11
+  have h9 : M = 2 ∨ M = -2 := by
+    have : (M - 2) * (M + 2) = 0 := by linear_combination hM
+    rcases mul_eq_zero.1 this with h | h
+    · left; omega
+    · right; omega
+  have h10 : r ^ 2 ≠ 384 := fun h => by
+    have h11 : r ≤ 20 := by nlinarith
+    have h12 : -20 ≤ r := by nlinarith
+    interval_cases r <;> omega
+  have h11 := sq_nonneg r
+  rcases h9 with rfl | rfl <;> rcases h8 with h8 | h8 <;> norm_num at h8 <;> first | exact h10 h8 | omega
+
+/-- In a basis of the grid the greatest common divisor can be read off. -/
+private theorem gcd_in_basis {h f : ℤ × ℤ} {d : ℤ} (hd : d * d = 1) (hdet : h.1 * f.2 - h.2 * f.1 = d) (x y : ℤ) :
+    Int.gcd (x * h.1 + y * f.1) (x * h.2 + y * f.2) = Int.gcd x y := by
+  refine Nat.dvd_antisymm (Int.dvd_gcd ?_ ?_) (Int.dvd_gcd ?_ ?_)
+  · have h1 : x = d * f.2 * (x * h.1 + y * f.1) - d * f.1 * (x * h.2 + y * f.2) := by
+      linear_combination (-x) * hd - x * d * hdet
+    rw [h1]
+    exact dvd_sub (dvd_mul_of_dvd_right (h1 ▸ Int.gcd_dvd_left ..) _)
+      (dvd_mul_of_dvd_right (h1 ▸ Int.gcd_dvd_right ..) _)
+  · have h1 : y = d * h.1 * (x * h.2 + y * f.2) - d * h.2 * (x * h.1 + y * f.1) := by
+      linear_combination (-y) * hd - y * d * hdet
+    rw [h1]
+    exact dvd_sub (dvd_mul_of_dvd_right (h1 ▸ Int.gcd_dvd_right ..) _)
+      (dvd_mul_of_dvd_right (h1 ▸ Int.gcd_dvd_left ..) _)
+  · exact dvd_add (dvd_mul_of_dvd_left (Int.gcd_dvd_left ..) _) (dvd_mul_of_dvd_left (Int.gcd_dvd_right ..) _)
+  · exact dvd_add (dvd_mul_of_dvd_left (Int.gcd_dvd_left ..) _) (dvd_mul_of_dvd_left (Int.gcd_dvd_right ..) _)
+
+/-- Two simple charges with an even number of arrows between them differ by twice a charge. -/
+private theorem differ_by_twice {x y z w : ℤ} (h1 : ¬(Even x ∧ Even y)) (h2 : ¬(Even z ∧ Even w))
+    (h3 : Even (x * w - y * z)) : Even (x - z) ∧ Even (y - w) := by
+  simp only [Int.even_sub, Int.even_mul] at h3 ⊢
+  tauto
+
+/-- How many arrows run between two stacks, and which greatest common divisor their difference has. The first stack has
+the charge `a`, which the mirror `R` turns round, and `α` is its greatest common divisor. The second has `n` times the
+simple charge `f`, which the mirror keeps. Between `a` and `f` run either `α` arrows or twice as many. -/
+private theorem pair_numbers {R : Matrix (Fin 2) (Fin 2) ℤ} {a f : ℤ × ℤ} {n α : ℕ} {ε : ℤ}
+    (hε : ε = 1 ∨ ε = -1) (hRa : imageOf R a = -a) (hf : IsCoprime f.1 f.2) (hRf : imageOf R f = f)
+    (hα : α = Int.gcd a.1 a.2) (hN : a.1 * f.2 - a.2 * f.1 ≠ 0) :
+    0 < α ∧ (|a.1 * f.2 - a.2 * f.1| = α ∧
+        Int.gcd (a.1 - ε * (n * f.1)) (a.2 - ε * (n * f.2)) = Nat.gcd α n ∨
+      |a.1 * f.2 - a.2 * f.1| = 2 * α ∧
+        Int.gcd (a.1 - ε * (n * f.1)) (a.2 - ε * (n * f.2)) = Int.gcd (2 * α) (α - n)) := by
+  have ha0 : 0 < Int.gcd a.1 a.2 := Int.gcd_pos_iff.2 (by
+    by_contra! h
+    exact hN (by rw [h.1, h.2]; ring))
+  obtain ⟨g₁, g₂, hg, ea1, ea2⟩ := Int.exists_gcd_one ha0
+  rw [← hα] at ha0 ea1 ea2
+  have hg' : IsCoprime g₁ g₂ := Int.isCoprime_iff_gcd_eq_one.2 hg
+  have eag : a = (α : ℤ) • (g₁, g₂) := Prod.ext (ea1.trans (mul_comm _ _)) (ea2.trans (mul_comm _ _))
+  have hRg : imageOf R (g₁, g₂) = -(g₁, g₂) := by
+    rw [eag, imageOf_smul, ← smul_neg] at hRa
+    exact smul_right_injective _ (by exact_mod_cast ha0.ne' : (α : ℤ) ≠ 0) hRa
+  have h1 : g₁ * f.2 - g₂ * f.1 ∣ 2 := kept_and_turned_simple (z := (g₁, g₂)) (b := f) hg' hf hRg hRf
+  obtain ⟨e, he⟩ : ∃ e, e = g₁ * f.2 - g₂ * f.1 := ⟨_, rfl⟩
+  have h2 : a.1 * f.2 - a.2 * f.1 = α * e := by rw [ea1, ea2, he]; ring
+  rw [← he] at h1
+  have h3 := Int.le_of_dvd two_pos h1
+  have h4 := Int.le_of_dvd two_pos (neg_dvd.2 h1)
+  have h5 : e ≠ 0 := fun h => hN (by rw [h2, h, mul_zero])
+  have h6 : (α : ℤ) = |(α : ℤ)| := (abs_of_nonneg (by positivity)).symm
+  refine ⟨ha0, ?_⟩
+  rw [h2, abs_mul, ← h6]
+  have h7 : e = 1 ∨ e = -1 ∨ e = 2 ∨ e = -2 := by omega
+  -- one arrow between the simple charges: they are a basis of the grid
+  have odd : e * e = 1 → Int.gcd (a.1 - ε * (n * f.1)) (a.2 - ε * (n * f.2)) = Nat.gcd α n := fun h => by
+    have h8 := gcd_in_basis (h := (g₁, g₂)) (f := f) h he.symm (α : ℤ) (-ε * n)
+    rw [show a.1 - ε * (n * f.1) = α * g₁ + -ε * n * f.1 by rw [ea1]; ring,
+      show a.2 - ε * (n * f.2) = α * g₂ + -ε * n * f.2 by rw [ea2]; ring]
+    refine h8.trans ?_
+    rcases hε with rfl | rfl
+    · rw [neg_mul, one_mul, Int.gcd_neg, Int.gcd_natCast_natCast]
+    · rw [neg_neg, one_mul, Int.gcd_natCast_natCast]
+  -- two arrows: the two charges differ by twice a charge
+  have even : ∀ d : ℤ, d * d = 1 → e = 2 * d →
+      Int.gcd (a.1 - ε * (n * f.1)) (a.2 - ε * (n * f.2)) = Int.gcd (2 * α) (α - n) := fun d hd hed => by
+    have p1 : ¬(Even g₁ ∧ Even g₂) := fun ⟨h8, h9⟩ => by
+      have h10 := Int.dvd_coe_gcd h8.two_dvd h9.two_dvd
+      rw [hg] at h10
+      norm_num at h10
+    have p2 : ¬(Even f.1 ∧ Even f.2) := fun ⟨h8, h9⟩ => by
+      have h10 := Int.dvd_coe_gcd h8.two_dvd h9.two_dvd
+      rw [Int.isCoprime_iff_gcd_eq_one.1 hf] at h10
+      norm_num at h10
+    have p3 : Even (g₁ * f.2 - g₂ * f.1) := by
+      rw [← he, hed]
+      exact even_two_mul d
+    obtain ⟨⟨h₁, e1⟩, h₂, e2⟩ := differ_by_twice p1 p2 p3
+    have p5 : h₁ * f.2 - h₂ * f.1 = d := by
+      have : 2 * (h₁ * f.2 - h₂ * f.1) = 2 * d := by
+        rw [← hed, he]
+        linear_combination (-f.2) * e1 + f.1 * e2
+      omega
+    have h8 : ∀ x y : ℤ, Int.gcd (x * h₁ + y * f.1) (x * h₂ + y * f.2) = Int.gcd x y := fun x y =>
+      gcd_in_basis (h := (h₁, h₂)) (f := f) hd p5 x y
+    rcases hε with rfl | rfl
+    · rw [← h8 (2 * α) (α - n), show a.1 - 1 * (n * f.1) = 2 * α * h₁ + (α - n) * f.1 by
+          rw [ea1]
+          linear_combination (α : ℤ) * e1,
+        show a.2 - 1 * (n * f.2) = 2 * α * h₂ + (α - n) * f.2 by
+          rw [ea2]
+          linear_combination (α : ℤ) * e2]
+    · rw [show (α - n : ℤ) = 2 * α - (α + n) by ring, Int.gcd_self_sub_right, ← h8 (2 * α) (α + n),
+        show a.1 - -1 * (n * f.1) = 2 * α * h₁ + (α + n) * f.1 by
+          rw [ea1]
+          linear_combination (α : ℤ) * e1,
+        show a.2 - -1 * (n * f.2) = 2 * α * h₂ + (α + n) * f.2 by
+          rw [ea2]
+          linear_combination (α : ℤ) * e2]
+  rcases h7 with rfl | rfl | rfl | rfl
+  · exact .inl ⟨by norm_num, odd (by norm_num)⟩
+  · exact .inl ⟨by norm_num, odd (by norm_num)⟩
+  · exact .inr ⟨by norm_num; ring, even 1 (by norm_num) (by norm_num)⟩
+  · exact .inr ⟨by norm_num; ring, even (-1) (by norm_num) (by norm_num)⟩
+
+/-- The charges of the three stacks if no arrows run between the strong stack and its image: the mirror turns the charge
+of the strong stack round. The image of the brane with the hypercharge `3` has, up to sign, the sum of the charges of
+the other two stacks. -/
+private theorem apart_charges {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {a b c : ι} {x y N : ℤ}
+    (hR : IsMirror R) (h : ThreeStacks R p q a b c x y N) (hN : N ≠ 0)
+    (h0 : (R 0 0 * p a + R 0 1 * q a) * q a - (R 1 0 * p a + R 1 1 * q a) * p a = 0) :
+    imageOf R (p b, q b) = (p b, q b) ∧ imageOf R (p a, q a) = -(p a, q a) ∧ (x, y) = (p a, q a) - (p b, q b) ∧
+      imageOf R (x, y) = -((p a, q a) + (p b, q b)) ∧ ((x, y) = (p c, q c) ∨ (x, y) = imageOf R (p c, q c)) := by
+  obtain ⟨⟨hx, hy⟩, -⟩ := three_stacks_carry_families hR h hN
+  obtain ⟨-, ⟨hb1, hb2⟩, hxc, -, hQ, -⟩ := h
+  have hb : imageOf R (p b, q b) = (p b, q b) := Prod.ext hb1 hb2
+  have hRa : imageOf R (p a, q a) = -(p a, q a) := by
+    obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      at hb1 hb2 h0
+    have h1 := image_opposite hr (x := p a) (y := q a) (fun h => hN (by
+      have e0 : (r * p a + s * q a) * (t * p b + -r * q b) - (t * p a + -r * q a) * (r * p b + s * q b) =
+          -(p a * q b - q a * p b) := by linear_combination (-(p a * q b - q a * p b)) * hr
+      rw [h.1, h.2, hb1, hb2, hQ] at e0
+      omega)) h0
+    exact Prod.ext h1.1 h1.2
+  have hv : (x, y) = (p a, q a) - (p b, q b) := Prod.ext hx hy
+  refine ⟨hb, hRa, hv, ?_, hxc.imp (fun h => Prod.ext h.1 h.2) fun h => Prod.ext h.1 h.2⟩
+  rw [hv, imageOf_sub, hRa, hb]
+  abel
+
+/-- In this case the single brane does not lie on the place of its own image either. -/
+private theorem apart_single {R : Matrix (Fin 2) (Fin 2) ℤ} {A B C v : ℤ × ℤ} (hN : A.1 * B.2 - A.2 * B.1 ≠ 0)
+    (hv : v = A - B) (hRv : imageOf R v = -(A + B)) (hvc : v = C ∨ v = imageOf R C) :
+    ¬(imageOf R C = C ∨ imageOf R C = -C) := fun h2 => by
+  have h3 : imageOf R v = v ∨ imageOf R v = -v := by
+    rcases hvc with h4 | h4 <;> rw [h4]
+    · exact h2
+    · rcases h2 with h2 | h2
+      · exact .inl (by rw [h2, h2])
+      · exact .inr (by rw [h2, imageOf_neg, h2])
+  rw [hRv, hv] at h3
+  rcases h3 with h3 | h3
+  · have h4 : -(A.1 + B.1) = A.1 - B.1 := congrArg Prod.fst h3
+    have h5 : -(A.2 + B.2) = A.2 - B.2 := congrArg Prod.snd h3
+    exact hN (by rw [show A.1 = 0 by omega, show A.2 = 0 by omega]; ring)
+  · have h4 : -(A.1 + B.1) = -(A.1 - B.1) := congrArg Prod.fst h3
+    have h5 : -(A.2 + B.2) = -(A.2 - B.2) := congrArg Prod.snd h3
+    exact hN (by rw [show B.1 = 0 by omega, show B.2 = 0 by omega]; ring)
+
+/-- The sign of a charge makes no difference to its piece and to its strength. -/
+private theorem same_up_to_sign {z w : ℤ × ℤ} (h : z = w ∨ z = -w) :
+    planeShear 1 z.1 z.2 = planeShear 1 w.1 w.2 ∧ Int.gcd z.1 z.2 = Int.gcd w.1 w.2 := by
+  rcases h with rfl | rfl
+  · exact ⟨rfl, rfl⟩
+  · exact ⟨planeShear_neg_charge 1 w.1 w.2, Int.gcd_neg.trans Int.neg_gcd⟩
+
+/-- A trip that a mirror carries into itself, seen from one side of the mirror, if the strong stack lies apart from its
+image. The mirror turns the charge of the strong stack round, and the strong stack and the single brane, or their
+images, are two of the pieces `u` on one side. Up to signs they have the charges `a` and `a - ε b` with `ε` one or minus
+one. The strengths of the weak stack, of the middle place and, counted twice, of the pieces on the one side add up to
+twelve for each of the `s` full turns. -/
+private theorem apart_sides {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} {t : ℕ} (h : StacksOnTrip R p q σ a b c l x y N t) (hN : N ≠ 0)
+    (ha : ApartFromImage R p q σ a) :
+    ∃ (f g V W : ℤ × ℤ) (n μ s e : ℕ) (ε : ℤ) (u : List (ℤ × ℤ)) (X : Matrix (Fin 2) (Fin 2) ℤ),
+      (IsCoprime f.1 f.2 ∧ imageOf R f = f ∧ p b = n * f.1 ∧ q b = n * f.2 ∧ 0 < n) ∧
+      (IsCoprime g.1 g.2 ∧ (imageOf R g = g ∨ imageOf R g = -g)) ∧ imageOf R (p a, q a) = -(p a, q a) ∧
+      (s ≤ t ∧ ((b :: l).map fun i => Int.gcd (p i) (q i) ^ 2).sum = 12 * s ∧
+        n ^ 2 + 2 * (u.map fun v => Int.gcd v.1 v.2 ^ 2).sum + μ ^ 2 = 12 * s) ∧
+      (roundTrip Prod.fst Prod.snd u * R * X = R ∧
+        planeShear ((n ^ 2 : ℕ) : ℤ) f.1 f.2 *
+          (roundTrip Prod.fst Prod.snd u * planeShear ((μ ^ 2 : ℕ) : ℤ) g.1 g.2 * X) = 1) ∧
+      (ε = 1 ∨ ε = -1) ∧ ([V, W].Sublist u ∨ [W, V].Sublist u) ∧
+      (V = (p a, q a) ∨ V = -(p a, q a)) ∧
+      (W = (p a - ε * p b, q a - ε * q b) ∨ W = -(p a - ε * p b, q a - ε * q b)) ∧
+      l.length = 2 * u.length + e ∧ e ≤ 1 ∧ (μ ≠ 0 → e = 1) := by
+  obtain ⟨hR, h, hl, hal, hcl, hca⟩ := h
+  obtain ⟨hb, hRa, hv, hRv, hvc⟩ := apart_charges hR h hN ha.2
+  obtain ⟨⟨-, hac, -⟩, -, -, -, hQ, -⟩ := h
+  rw [← hQ] at hN
+  have hb0 : 0 < Int.gcd (p b) (q b) := Int.gcd_pos_iff.2 (by
+    by_contra! h
+    exact hN (by rw [h.1, h.2]; ring))
+  have himage := fun i hi => hl.image (i := i) hi
+  obtain ⟨f, g, n, k, s, u, m, ⟨hf, hRf, ebf, hn⟩, hg, ⟨rfl, hm, hmσ, hinv, -⟩, ⟨hmk, hst, htot, hw⟩, hX, hclose⟩ :=
+    sides_of_trip hR hb hb0 hl
+  obtain ⟨μ, e, rfl, hme, he1, hμe⟩ : ∃ μ e : ℕ, k = μ ^ 2 ∧ m.length = e ∧ e ≤ 1 ∧ (μ ≠ 0 → e = 1) := by
+    match m, hm, hmk with
+    | [], _, h => exact ⟨0, 0, by simpa using h.symm, rfl, zero_le_one, fun h => absurd rfl h⟩
+    | [r], _, h => exact ⟨Int.gcd (p r) (q r), 1, by simpa using h.symm, rfl, le_rfl, fun _ => rfl⟩
+  have hcc : σ c ≠ c := fun h1 => by
+    have h2 := himage c hcl
+    rw [h1] at h2
+    exact apart_single (A := (p a, q a)) (B := (p b, q b)) hN hv hRv hvc h2
+  -- both stacks lie on the sides
+  obtain ⟨i, hi, hai⟩ := (where_on_trip hm hmσ hal).resolve_left fun h => ha.1 h.2
+  obtain ⟨i', hi', hci⟩ := (where_on_trip hm hmσ hcl).resolve_left fun h => hcc h.2
+  have hii := two_on_side hinv hi hai hci hac hca
+  have hV : (p i, q i) = (p a, q a) ∨ (p i, q i) = -(p a, q a) := by
+    rcases charge_on_side hR (himage i (List.mem_append_left _ hi)) hai with h1 | h1 | h1
+    · exact .inl h1
+    · exact .inr (h1.trans hRa)
+    · exact .inl (h1.trans (by rw [hRa, neg_neg]))
+  have hW : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ((p i', q i') = (p a - ε * p b, q a - ε * q b) ∨
+      (p i', q i') = -(p a - ε * p b, q a - ε * q b)) := by
+    rcases single_on_side hR hvc (charge_on_side hR (himage i' (List.mem_append_left _ hi')) hci) with
+      (h1 | h1) | h1 | h1
+    · exact ⟨1, .inl rfl, .inl (by rw [h1, hv]; exact Prod.ext (by simp) (by simp))⟩
+    · exact ⟨1, .inl rfl, .inr (by rw [h1, hv]; exact Prod.ext (by simp) (by simp))⟩
+    · exact ⟨-1, .inr rfl, .inr (by rw [h1, hRv]; exact Prod.ext (by simp) (by simp))⟩
+    · exact ⟨-1, .inr rfl, .inl (by rw [h1, hRv]; exact Prod.ext (by simp) (by simp))⟩
+  obtain ⟨ε, hε, hW⟩ := hW
+  have hcharge := (as_charges p q u).1
+  have h1 : n ^ 2 + 2 * ((u.map fun j => (p j, q j)).map fun v => Int.gcd v.1 v.2 ^ 2).sum + μ ^ 2 = 12 * s := by
+    rw [List.map_map]
+    exact hw
+  have h2 : (u ++ (m ++ (u.map σ).reverse)).length = 2 * (u.map fun j => (p j, q j)).length + e := by
+    simp only [List.length_append, List.length_reverse, List.length_map, hme]
+    ring
+  have h3 := (pair_sublist hii hi hi').imp (fun h => h.map fun j => (p j, q j)) fun h => h.map fun j => (p j, q j)
+  rw [hcharge] at hX hclose
+  have h6 : p b = n * f.1 ∧ q b = n * f.2 ∧ 0 < n :=
+    ⟨congrArg Prod.fst ebf, congrArg Prod.snd ebf, by rw [hn]; exact hb0⟩
+  exact ⟨f, g, (p i, q i), (p i', q i'), n, μ, s, e, ε, u.map fun j => (p j, q j), roundTrip p q (u.map σ).reverse,
+    ⟨hf, hRf, h6⟩, hg, hRa, ⟨hst, htot, h1⟩, ⟨hX, hclose⟩, hε, h3, hV, hW, h2, he1, hμe⟩
+
+set_option synthInstance.maxSize 10000 in
+set_option synthInstance.maxHeartbeats 400000 in
+/-- The strengths on a trip with two full turns, if at most three pieces lie on one side and the strong stack lies apart
+from its image: a finite table. The numbers `α`, `n`, `δ` and `μ` belong to the strong stack, the weak stack, a third
+piece and the middle place. -/
+private theorem two_turns_table : ∀ α < 4, ∀ n < 5, ∀ δ < 4, ∀ μ < 5, 0 < α → 0 < n →
+    (n ^ 2 + 2 * (α ^ 2 + Nat.gcd α n ^ 2 + δ ^ 2) + μ ^ 2 = 24 → (δ = 0 ∧ n % 2 = 0 ∧ μ % 2 = 0) ∨
+        (α * n = 1 ∧ δ = 3 ∧ μ = 1) ∨ α * n = 3 ∧ δ ≠ 0 ∧ μ ≠ 0) ∧
+      (n ^ 2 + 2 * (α ^ 2 + Int.gcd (2 * α) (α - n) ^ 2 + δ ^ 2) + μ ^ 2 = 24 → δ = 0 ∧ n % 2 = 0 ∧ μ % 2 = 0) := by
+  decide +kernel
+
+set_option synthInstance.maxSize 4000 in
+/-- The strengths on a trip with one full turn: a finite table. The first line is for any number of pieces, the others
+are for two pieces on one side. -/
+private theorem one_turn_table : ∀ α < 4, ∀ n < 5, 0 < α → 0 < n →
+    (n ^ 2 + 2 * (α ^ 2 + Nat.gcd α n ^ 2) ≤ 12 → α * n ≤ 2) ∧ ∀ μ < 5,
+      (n ^ 2 + 2 * (α ^ 2 + Nat.gcd α n ^ 2) + μ ^ 2 = 12 → α * n = 2 ∧ μ ≠ 0) ∧
+      (n ^ 2 + 2 * (α ^ 2 + Int.gcd (2 * α) (α - n) ^ 2) + μ ^ 2 = 12 → μ ≠ 0) := by
+  decide +kernel
+
+set_option synthInstance.maxSize 4000 in
+/-- The strengths on a trip with at most two full turns and any number of pieces: a finite table. -/
+private theorem families_table : ∀ α < 4, ∀ n < 5, 0 < α → 0 < n →
+    (n ^ 2 + 2 * (α ^ 2 + Nat.gcd α n ^ 2) ≤ 24 → α * n ∈ ({1, 2, 3, 4, 6} : Finset ℕ)) ∧
+      (n ^ 2 + 2 * (α ^ 2 + Int.gcd (2 * α) (α - n) ^ 2) ≤ 24 →
+        2 * (α * n) ∈ ({2, 4, 6, 12} : Finset ℕ) ∨ α = 1 ∧ n = 4 ∧ Int.gcd (2 * α) (α - n) = 1) := by
+  decide +kernel
+
+/-- If the charge of the weak stack has an even greatest common divisor, half of a trip with two full turns closes up by
+itself, in one full turn. -/
+private theorem even_half {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {f g : ℤ × ℤ} (hf : IsCoprime f.1 f.2)
+    (hg : IsCoprime g.1 g.2) (hRf : imageOf R f = f) (hRg : imageOf R g = g ∨ imageOf R g = -g) {n μ : ℕ}
+    {u : List (ℤ × ℤ)} {X : Matrix (Fin 2) (Fin 2) ℤ} (hX : roundTrip Prod.fst Prod.snd u * R * X = R)
+    (hclose : planeShear ((n ^ 2 : ℕ) : ℤ) f.1 f.2 *
+      (roundTrip Prod.fst Prod.snd u * planeShear ((μ ^ 2 : ℕ) : ℤ) g.1 g.2 * X) = 1)
+    (hw : n ^ 2 + 2 * (u.map fun v => Int.gcd v.1 v.2 ^ 2).sum + μ ^ 2 = 12 * 2) (hn : n % 2 = 0) :
+    roundTrip Prod.fst Prod.snd (List.replicate (n ^ 2 / 2) f ++ (u ++ List.replicate (μ ^ 2 / 2) g)) = 1 ∧
+      ((List.replicate (n ^ 2 / 2) f ++ (u ++ List.replicate (μ ^ 2 / 2) g)).map fun v =>
+        Int.gcd v.1 v.2 ^ 2).sum = 12 := by
+  obtain ⟨S, h1, h2, h3, -⟩ := half_round hR hf hg hRf hRg hX hclose hw
+  obtain rfl := h3 (by rw [Nat.pow_mod, hn])
+  rw [List.append_nil] at h1 h2
+  exact ⟨h1.trans (by norm_num), h2⟩
+
+/-- The strengths of the strong stack and of the single brane, and the number of families, read off from the charges of
+`apart_sides`. -/
+private theorem apart_numbers {R : Matrix (Fin 2) (Fin 2) ℤ} {A B f V W : ℤ × ℤ} {n : ℕ} {ε N : ℤ} (hN : N ≠ 0)
+    (hQ : A.1 * B.2 - A.2 * B.1 = N) (hf : IsCoprime f.1 f.2) (hRf : imageOf R f = f) (hb1 : B.1 = n * f.1)
+    (hb2 : B.2 = n * f.2) (hRa : imageOf R A = -A) (hε : ε = 1 ∨ ε = -1) (hV : V = A ∨ V = -A)
+    (hW : W = (A.1 - ε * B.1, A.2 - ε * B.2) ∨ W = -(A.1 - ε * B.1, A.2 - ε * B.2)) :
+    ∃ α γ : ℕ, Int.gcd V.1 V.2 = α ∧ Int.gcd W.1 W.2 = γ ∧ 0 < α ∧
+      (|N| = ((α * n : ℕ) : ℤ) ∧ γ = Nat.gcd α n ∨
+        |N| = ((2 * (α * n) : ℕ) : ℤ) ∧ γ = Int.gcd (2 * α) (α - n)) := by
+  have hNf : N = n * (A.1 * f.2 - A.2 * f.1) := by rw [← hQ, hb1, hb2]; ring
+  have hM : A.1 * f.2 - A.2 * f.1 ≠ 0 := fun h2 => hN (by rw [hNf, h2, mul_zero])
+  obtain ⟨hα, hcase⟩ := pair_numbers (n := n) hε hRa hf hRf rfl hM
+  refine ⟨_, _, (same_up_to_sign hV).2, (same_up_to_sign hW).2, hα, ?_⟩
+  rw [hNf, abs_mul, Nat.abs_cast, hb1, hb2]
+  refine hcase.imp (fun h => ⟨?_, h.2⟩) fun h => ⟨?_, h.2⟩ <;> rw [h.1] <;> push_cast <;> ring
+
+/-- The strong stack and the single brane of `apart_sides` as pieces, in the order in which they lie on their side. -/
+private theorem apart_pieces {A B V W : ℤ × ℤ} {ε : ℤ} {u : List (ℤ × ℤ)}
+    (h : [V, W].Sublist u ∨ [W, V].Sublist u) (hV : V = A ∨ V = -A)
+    (hW : W = (A.1 - ε * B.1, A.2 - ε * B.2) ∨ W = -(A.1 - ε * B.1, A.2 - ε * B.2)) :
+    ∃ X Y : ℤ × ℤ, [X, Y].Sublist u ∧ (∀ F : ℤ × ℤ → ℕ, F X + F Y = F V + F W) ∧
+      (Int.gcd V.1 V.2 = 1 → Int.gcd W.1 W.2 = 1 → Int.gcd X.1 X.2 = 1 ∧ Int.gcd Y.1 Y.2 = 1) ∧
+      (ε * ε = 1 → (X.1 * Y.2 - X.2 * Y.1) ^ 2 = (A.1 * B.2 - A.2 * B.1) ^ 2) ∧
+      (planeShear 1 X.1 X.2 * planeShear 1 Y.1 Y.2 =
+          planeShear 1 A.1 A.2 * planeShear 1 (A.1 - ε * B.1) (A.2 - ε * B.2) ∨
+        planeShear 1 X.1 X.2 * planeShear 1 Y.1 Y.2 =
+          planeShear 1 (A.1 - ε * B.1) (A.2 - ε * B.2) * planeShear 1 A.1 A.2) := by
+  have h1 := (same_up_to_sign hV).1
+  have h2 := (same_up_to_sign hW).1
+  rcases h with h | h
+  · refine ⟨V, W, h, fun _ => rfl, fun h3 h4 => ⟨h3, h4⟩, fun h3 => ?_, .inl (by rw [h1, h2])⟩
+    rcases hV with h5 | h5 <;> rcases hW with h6 | h6 <;> rw [h5, h6] <;> simp only [Prod.fst_neg, Prod.snd_neg] <;>
+      linear_combination (A.1 * B.2 - A.2 * B.1) ^ 2 * h3
+  · refine ⟨W, V, h, fun _ => add_comm _ _, fun h3 h4 => ⟨h4, h3⟩, fun h3 => ?_, .inr (by rw [h1, h2])⟩
+    rcases hV with h5 | h5 <;> rcases hW with h6 | h6 <;> rw [h5, h6] <;> simp only [Prod.fst_neg, Prod.snd_neg] <;>
+      linear_combination (A.1 * B.2 - A.2 * B.1) ^ 2 * h3
+
+/-- With the strong stack apart from its image, a trip with one full turn has at most two families, and if it has at
+most six places, it has six and there are two families. -/
+private theorem apart_six {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} (h : StacksOnTrip R p q σ a b c l x y N 1) (hN : N ≠ 0)
+    (ha : ApartFromImage R p q σ a) :
+    |N| ≤ 2 ∧ (l.length ≤ 5 → l.length = 5 ∧ |N| = 2) := by
+  have hthree := (one_turn_with_mirror_at_most_three h).1
+  obtain ⟨f, g, V, W, n, μ, s, e, ε, u, X, ⟨hf, hRf, hb1, hb2, hn0⟩, -, hRa, ⟨hs, -, hw⟩, -, hε, hVW, hV, hW, hl, he,
+    hμe⟩ := apart_sides h hN ha
+  have hn1 : 0 < n ^ 2 := Nat.pow_pos hn0
+  obtain rfl : s = 1 := by omega
+  obtain ⟨α, γ, hgV, hgW, hα, hcase⟩ := apart_numbers (A := (p a, q a)) (B := (p b, q b)) hN h.2.1.2.2.2.2.1 hf hRf
+    hb1 hb2 hRa hε hV hW
+  obtain ⟨Y₁, Y₂, hsub, hF, -⟩ := apart_pieces (A := (p a, q a)) (B := (p b, q b)) hVW hV hW
+  have hF1 := hF fun v => Int.gcd v.1 v.2 ^ 2
+  simp only [hgV, hgW] at hF1
+  have hpart := (hsub.map fun v => Int.gcd v.1 v.2 ^ 2).sum_le_sum fun _ _ => Nat.zero_le _
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hpart
+  have small : ∀ r k : ℕ, r ^ 2 < k ^ 2 → r < k := fun r k h => lt_of_pow_lt_pow_left₀ 2 (Nat.zero_le _) h
+  have table := one_turn_table α (small _ _ (by omega)) n (small _ _ (by omega)) hα hn0
+  have hαn : 0 < α * n := Nat.mul_pos hα hn0
+  constructor
+  · rcases hcase with ⟨h2, h3⟩ | ⟨h2, -⟩
+    · have h4 := table.1 (by rw [← h3]; omega)
+      omega
+    · omega
+  · intro hlen
+    obtain ⟨z, hz1, hz2, -⟩ := one_more hsub (by omega)
+    have h2 : u.length = 2 := le_antisymm (by omega) hsub.length_le
+    rw [hz2, hz1 h2] at hw
+    have hsum : n ^ 2 + 2 * (α ^ 2 + γ ^ 2) + μ ^ 2 = 12 := by
+      have h3 : Int.gcd (0 : ℤ × ℤ).1 (0 : ℤ × ℤ).2 = 0 := rfl
+      rw [h3] at hw
+      omega
+    have h4 := table.2 μ (small _ _ (by omega))
+    rcases hcase with ⟨h5, h6⟩ | ⟨h5, h6⟩ <;> rw [h6] at hsum
+    · have h7 := h4.1 hsum
+      have h8 := hμe h7.2
+      omega
+    · have h8 := hμe (h4.2 hsum)
+      omega
+
+/-- With the strong stack apart from its image, a trip with two full turns and at most eight places has eight places and
+three families. -/
+private theorem apart_eight {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} (h : StacksOnTrip R p q σ a b c l x y N 2) (hN : N ≠ 0)
+    (ha : ApartFromImage R p q σ a) (h1 : ¬StacksOnTrip R p q σ a b c l x y N 1) (hlen : l.length ≤ 7) :
+    l.length = 7 ∧ |N| = 3 ∧ (Int.gcd (p a) (q a) = 3 ∧ Int.gcd (p b) (q b) = 1 ∨
+      Int.gcd (p a) (q a) = 1 ∧ Int.gcd (p b) (q b) = 3) := by
+  obtain ⟨f, g, V, W, n, μ, s, e, ε, u, X, ⟨hf, hRf, hb1, hb2, hn0⟩, ⟨hg, hRg⟩, hRa, ⟨hs, htot, hw⟩, ⟨hX, hclose⟩, hε,
+    hVW, hV, hW, hl, he, hμe⟩ := apart_sides h hN ha
+  have hn1 : 0 < n ^ 2 := Nat.pow_pos hn0
+  obtain rfl : s = 2 := by
+    have h2 : s ≠ 1 := fun h2 => h1 ⟨h.1, h.2.1, ⟨h.2.2.1.closes,
+      turns_from_strengths h.2.2.1.closes (by rw [htot, h2]), h.2.2.1.reversed, h.2.2.1.image_charge⟩, h.2.2.2⟩
+    omega
+  have hR := h.1
+  have hb : imageOf R (p b, q b) = (p b, q b) := Prod.ext h.2.1.2.1.1 h.2.1.2.1.2
+  have hQ : p a * q b - q a * p b = N := h.2.1.2.2.2.2.1
+  obtain ⟨α, γ, hgV, hgW, hα, hcase⟩ := apart_numbers (A := (p a, q a)) (B := (p b, q b)) hN hQ hf hRf hb1 hb2 hRa hε
+    hV hW
+  obtain ⟨Y₁, Y₂, hsub, hF, -, hYN, hYY⟩ := apart_pieces (A := (p a, q a)) (B := (p b, q b)) hVW hV hW
+  have hF1 := hF fun v => Int.gcd v.1 v.2 ^ 2
+  simp only [hgV, hgW] at hF1
+  -- at most one more piece on one side
+  obtain ⟨z, hz1, hz2, hz3⟩ := one_more hsub (by omega)
+  obtain ⟨δ, hδ⟩ : ∃ δ, δ = Int.gcd z.1 z.2 := ⟨_, rfl⟩
+  have hsum : n ^ 2 + 2 * (α ^ 2 + γ ^ 2 + δ ^ 2) + μ ^ 2 = 24 := by
+    rw [hz2, ← hδ] at hw
+    omega
+  have small : ∀ r k : ℕ, r ^ 2 < k ^ 2 → r < k := fun r k h => lt_of_pow_lt_pow_left₀ 2 (Nat.zero_le _) h
+  have table := two_turns_table α (small _ _ (by omega)) n (small _ _ (by omega)) δ (small _ _ (by omega)) μ
+    (small _ _ (by omega)) hα hn0
+  -- no third piece on the side
+  have key1 : ¬(δ = 0 ∧ n % 2 = 0 ∧ μ % 2 = 0) := by
+    rintro ⟨h2, h3, h4⟩
+    have h5 := (even_half hR hf hg hRf hRg hX hclose hw h3).1
+    rw [roundTrip_append, roundTrip_append, roundTrip_replicate, roundTrip_replicate] at h5
+    have h6 : planeShear 1 z.1 z.2 = 1 := shear_of_zero (hδ.symm.trans h2)
+    have h7 : roundTrip Prod.fst Prod.snd u = planeShear 1 Y₁.1 Y₁.2 * planeShear 1 Y₂.1 Y₂.2 := by
+      rcases hz3 with h7 | h7 | h7 <;> rw [h7] <;> simp only [roundTrip, h6, Matrix.one_mul, Matrix.mul_one]
+    rw [h7] at h5
+    refine pair_needs_more (a := (p a, q a)) (b := (p b, q b)) (n := n) hb1 hb2 ?_ (by rw [hQ]; exact hN) hε ?_ hYY h5
+    · obtain ⟨r, hr⟩ := Nat.dvd_of_mod_eq_zero h3
+      rw [hr, show (2 * r) ^ 2 / 2 = 2 * r ^ 2 by rw [show (2 * r) ^ 2 = 2 * (2 * r ^ 2) by ring]; omega]
+      push_cast
+      ring
+    · rcases hRg with h8 | h8
+      · exact .inl (kept_pairing hR h8 hb)
+      · right
+        have h9 := pairing_imageOf hR g (p a, q a)
+        rw [h8, hRa] at h9
+        simp only [Prod.fst_neg, Prod.snd_neg] at h9
+        linarith
+  -- a third piece with three times a simple charge
+  have key2 : ¬(α * n = 1 ∧ δ = 3 ∧ μ = 1) := by
+    rintro ⟨h2, h3, rfl⟩
+    have h4 : α = 1 := Nat.dvd_one.1 ⟨n, h2.symm⟩
+    have h5 : n = 1 := Nat.dvd_one.1 ⟨α, by rw [mul_comm, h2]⟩
+    obtain ⟨S, h6, -, -, h7⟩ := half_round hR hf hg hRf hRg hX hclose hw
+    subst h5
+    obtain ⟨v, rfl, -⟩ := h7 (by norm_num)
+    rw [show 1 ^ 2 / 2 = 0 from rfl, List.replicate_zero, List.replicate_zero, List.nil_append, List.nil_append,
+      roundTrip_append, neg_one_sq] at h6
+    simp only [roundTrip, Matrix.mul_one] at h6
+    have h8 := three_divides h6 (by
+      have h9 := Int.gcd_dvd_left z.1 z.2
+      have h10 := Int.gcd_dvd_right z.1 z.2
+      rw [← hδ, h3] at h9 h10
+      exact ⟨h9, h10⟩) hz3
+    have h9 : (3 : ℤ) ∣ |N| := (dvd_abs 3 N).2 (Int.prime_three.dvd_of_dvd_pow (n := 2) (by
+      rw [← hQ, ← hYN (by rcases hε with rfl | rfl <;> norm_num)]
+      exact dvd_pow h8 two_ne_zero))
+    rcases hcase with ⟨h11, -⟩ | ⟨h11, -⟩ <;> rw [h11, h2] at h9 <;> norm_num at h9
+  rcases hcase with ⟨h2, h3⟩ | ⟨-, h3⟩ <;> rw [h3] at hsum
+  · rcases table.1 hsum with h4 | h4 | ⟨h4, h5, h6⟩
+    · exact absurd h4 key1
+    · exact absurd h4 key2
+    · have h7 : u.length ≠ 2 := fun h7 => h5 (by rw [hδ, hz1 h7]; rfl)
+      have h8 : 2 ≤ u.length := hsub.length_le
+      have h9 := hμe h6
+      have h10 : Int.gcd (p a) (q a) = α := (same_up_to_sign hV).2.symm.trans hgV
+      have h11 : Int.gcd (p b) (q b) = n := by
+        rw [hb1, hb2, Int.gcd_mul_left, Int.isCoprime_iff_gcd_eq_one.1 hf, Int.natAbs_natCast, mul_one]
+      have h12 : α = 3 ∧ n = 1 ∨ α = 1 ∧ n = 3 := by
+        have h13 : α ≤ 3 := Nat.le_of_dvd (by norm_num) ⟨n, h4.symm⟩
+        interval_cases α <;> omega
+      rw [h10, h11]
+      exact ⟨by omega, by rw [h2, h4]; rfl, h12⟩
+  · exact absurd (table.2 hsum) key1
+
+/-- With the strong stack apart from its image, a trip with at most two full turns has one of six numbers of
+families. -/
+private theorem apart_families {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} (h : StacksOnTrip R p q σ a b c l x y N 2) (hN : N ≠ 0)
+    (ha : ApartFromImage R p q σ a) :
+    N.natAbs ∈ ({1, 2, 3, 4, 6, 12} : Finset ℕ) := by
+  obtain ⟨f, g, V, W, n, μ, s, e, ε, u, X, ⟨hf, hRf, hb1, hb2, hn0⟩, ⟨hg, hRg⟩, hRa, ⟨hs, -, hw⟩, ⟨hX, hclose⟩, hε, hVW,
+    hV, hW, -⟩ := apart_sides h hN ha
+  have hQ : p a * q b - q a * p b = N := h.2.1.2.2.2.2.1
+  obtain ⟨α, γ, hgV, hgW, hα, hcase⟩ := apart_numbers (A := (p a, q a)) (B := (p b, q b)) hN hQ hf hRf hb1 hb2 hRa hε
+    hV hW
+  obtain ⟨Y₁, Y₂, hsub, hF, hone, -, hYY⟩ := apart_pieces (A := (p a, q a)) (B := (p b, q b)) hVW hV hW
+  have hF1 := hF fun v => Int.gcd v.1 v.2 ^ 2
+  simp only [hgV, hgW] at hF1
+  have hpart := (hsub.map fun v => Int.gcd v.1 v.2 ^ 2).sum_le_sum fun _ _ => Nat.zero_le _
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hpart
+  have small : ∀ r k : ℕ, r ^ 2 < k ^ 2 → r < k := fun r k h => lt_of_pow_lt_pow_left₀ 2 (Nat.zero_le _) h
+  have table := families_table α (small _ _ (by omega)) n (small _ _ (by omega)) hα hn0
+  -- eight families do not fit
+  have key : |N| = ((2 * (α * n) : ℕ) : ℤ) → γ = 1 → ¬(α = 1 ∧ n = 4) := by
+    rintro hN8 rfl ⟨rfl, rfl⟩
+    obtain rfl : s = 2 := by omega
+    obtain ⟨h1, h2⟩ := even_half h.1 hf hg hRf hRg hX hclose hw rfl
+    obtain ⟨h3, h4⟩ := hone hgV hgW
+    have h5 := not_eight (a := (p a, q a)) hf hε hsub h1 h2 h3 h4 (by
+      rw [hb1, hb2] at hYY
+      exact hYY)
+    refine h5 ?_
+    have h6 : N ^ 2 = 64 := by rw [← sq_abs, hN8]; norm_num
+    rw [← hQ, hb1, hb2] at h6
+    push_cast at h6
+    linarith
+  rcases hcase with ⟨h2, h3⟩ | ⟨h2, h3⟩
+  · have h4 := table.1 (by rw [← h3]; omega)
+    rw [Nat.cast_injective ((Int.natCast_natAbs N).trans h2)]
+    revert h4
+    generalize α * n = r
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  · rcases table.2 (by rw [← h3]; omega) with h4 | ⟨h4, h5, h6⟩
+    · rw [Nat.cast_injective ((Int.natCast_natAbs N).trans h2)]
+      revert h4
+      generalize 2 * (α * n) = r
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      omega
+    · exact absurd ⟨h4, h5⟩ (key h2 (h3.trans h6))
+
+/-- **On a round trip with two full turns that a mirror carries into itself, as in `StacksOnTrip`, and with the strong
+stack apart from its image, there can be one family, two, three, four, six or twelve.** The place `0` holds the weak
+stack, and the image of the place `i` is `-i`, counted round. The mirror is `(x, y) ↦ (x, -y)`, and in the last set
+`(x, y) ↦ (y, x)`. The third and the fourth set have three families and only eight places. In the third the strong stack
+has three times a simple charge, in the fourth the weak stack. Up to signs the third has the charges of
+`mirrored_three_families_alone`, so it holds the stacks of the minimal quiver Standard Model of D. Berenstein and S.
+Pinansky (arXiv hep-th/0610104, p. 2). The set with four families has nine places, the others have ten. -/
+theorem two_turns_with_mirror_occurs :
+    let S : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
+    let W : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 1, 0]
+    let p₁ : Fin 10 → ℤ := ![1, 0, -1, 0, 2, 3, 2, 0, -1, 0]
+    let q₁ : Fin 10 → ℤ := ![0, 1, 1, 2, 1, 0, -1, -2, -1, -1]
+    let p₂ : Fin 10 → ℤ := ![1, -1, 0, 0, 2, 3, 2, 0, 0, -1]
+    let q₂ : Fin 10 → ℤ := ![0, 2, 2, 1, 1, 0, -1, -1, -2, -2]
+    let p₃ : Fin 8 → ℤ := ![1, -1, 0, 1, 1, 1, 0, -1]
+    let q₃ : Fin 8 → ℤ := ![0, 3, 3, 3, 0, -3, -3, -3]
+    let p₃' : Fin 8 → ℤ := ![3, -3, 0, 3, 3, 3, 0, -3]
+    let q₃' : Fin 8 → ℤ := ![0, 1, 1, 1, 0, -1, -1, -1]
+    let p₄ : Fin 9 → ℤ := ![2, 0, -2, 1, 3, 3, 1, -2, 0]
+    let q₄ : Fin 9 → ℤ := ![0, 2, 2, -2, 2, -2, 2, -2, -2]
+    let p₆ : Fin 10 → ℤ := ![3, -3, 0, 1, 5, 1, 5, 1, 0, -3]
+    let q₆ : Fin 10 → ℤ := ![0, -2, 2, 3, 1, 0, -1, -3, -2, 2]
+    let p₁₂ : Fin 10 → ℤ := ![3, 2, -5, 7, 10, 1, 3, 1, -1, -2]
+    let q₁₂ : Fin 10 → ℤ := ![3, -2, -1, 1, 3, -1, 10, 7, -5, 2]
+    (StacksOnTrip S p₁ q₁ (-·) 9 0 8 [1, 2, 3, 4, 5, 6, 7, 8, 9] (-1) (-1) 1 2 ∧ ApartFromImage S p₁ q₁ (-·) 9) ∧
+      (StacksOnTrip S p₂ q₂ (-·) 8 0 9 [1, 2, 3, 4, 5, 6, 7, 8, 9] (-1) (-2) 2 2 ∧ ApartFromImage S p₂ q₂ (-·) 8) ∧
+      (StacksOnTrip S p₃ q₃ (-·) 6 0 7 [1, 2, 3, 4, 5, 6, 7] (-1) (-3) 3 2 ∧ ApartFromImage S p₃ q₃ (-·) 6) ∧
+      (StacksOnTrip S p₃' q₃' (-·) 6 0 7 [1, 2, 3, 4, 5, 6, 7] (-3) (-1) 3 2 ∧ ApartFromImage S p₃' q₃' (-·) 6) ∧
+      (StacksOnTrip S p₄ q₄ (-·) 8 0 7 [1, 2, 3, 4, 5, 6, 7, 8] (-2) (-2) 4 2 ∧ ApartFromImage S p₄ q₄ (-·) 8) ∧
+      (StacksOnTrip S p₆ q₆ (-·) 8 0 1 [1, 2, 3, 4, 5, 6, 7, 8, 9] (-3) (-2) 6 2 ∧ ApartFromImage S p₆ q₆ (-·) 8) ∧
+      StacksOnTrip W p₁₂ q₁₂ (-·) 1 0 8 [1, 2, 3, 4, 5, 6, 7, 8, 9] (-1) (-5) 12 2 ∧
+        ApartFromImage W p₁₂ q₁₂ (-·) 1 := by
+  intro S W p₁ q₁ p₂ q₂ p₃ q₃ p₃' q₃' p₄ q₄ p₆ q₆ p₁₂ q₁₂
+  refine ⟨⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩, ⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩, ⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩,
+    ⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩, ⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩, ⟨on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩,
+    on_trip ?_ ?_ ?_ ?_ ?_, ?_⟩ <;>
+    (try unfold ApartFromImage) <;> decide +kernel
+
+/-- **Let a strong stack, a weak stack that is its own image and a single brane lie on three different places of a round
+trip that closes up exactly and that a mirror carries into itself, run backwards. Let the single brane not lie on the
+place of the strong stack's image, and let the strong stack lie apart from its image. If the trip makes one full turn,
+there can be one or two families of the Standard Model. If it makes at most two full turns, there can be one, two,
+three, four, six or twelve. If there is at least one family, other numbers of families are not possible.** The stacks
+are those of `StacksOnTrip`. How many places there are is not given, and what lies on the other places is left open.
+
+The last demand is about two flaws, and that they are flaws is physics and not formalised. If the strong stack lay on
+the place of its image, with the opposite charge, the two would be like branes on top of antibranes, which is unstable
+(A. Sen, arXiv hep-th/9805170). And if arrows ran between the two, there would be down antiquarks, or partners of them,
+that get no mass from a Higgs field, as told in `one_turn_with_mirror_at_most_three`. With one full turn the demand
+rules out three families. With two it does not, but it does not single them out either. Without it five families fit on
+a trip with two full turns (`five_families_without_a_demand`).
+
+The reason in short: the mirror turns the charge of the strong stack round and keeps that of the weak stack. If the
+first is `α` times a simple charge and the second `n` times one, there are `α n` or `2 α n` families, and the greatest
+common divisor of the charge of the single brane is known as well. The strengths of the three stacks and of the images
+of two of them add up to at most twelve for every full turn, which leaves only a few numbers. With one full turn four is
+among them, but there are at most three (`one_turn_with_mirror_at_most_three`). With two full turns eight is among them.
+There half of the trip would close up in one full turn. It would hold eight pieces with a simple charge of the weak
+stack, the strong stack, the single brane and two more pieces of strength one, and between these two the square of the
+number of arrows would be `384` or `-128`. -/
+theorem families_apart_from_image_iff {N : ℕ} (hN : N ≠ 0) :
+    ((∃ (k : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin k → ℤ) (σ : Fin k → Fin k) (a b c : Fin k)
+        (l : List (Fin k)) (x y : ℤ), StacksOnTrip R p q σ a b c l x y N 1 ∧ ApartFromImage R p q σ a) ↔
+      N ∈ ({1, 2} : Finset ℕ)) ∧
+    ((∃ (k : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin k → ℤ) (σ : Fin k → Fin k) (a b c : Fin k)
+        (l : List (Fin k)) (x y : ℤ), StacksOnTrip R p q σ a b c l x y N 2 ∧ ApartFromImage R p q σ a) ↔
+      N ∈ ({1, 2, 3, 4, 6, 12} : Finset ℕ)) := by
+  have hN' : (N : ℤ) ≠ 0 := Nat.cast_ne_zero.2 hN
+  refine ⟨⟨?_, fun h => ?_⟩, ⟨?_, fun h => ?_⟩⟩
+  · rintro ⟨k, R, p, q, σ, a, b, c, l, x, y, h, ha⟩
+    have h1 := (apart_six h hN' ha).1
+    rw [Nat.abs_cast] at h1
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  · obtain ⟨⟨h1, -⟩, ⟨h2, -⟩, -⟩ := one_turn_with_mirror_occurs
+    simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl
+    · exact ⟨_, _, _, _, _, _, _, _, _, _, _, h1, by unfold ApartFromImage; decide +kernel⟩
+    · exact ⟨_, _, _, _, _, _, _, _, _, _, _, h2, by unfold ApartFromImage; decide +kernel⟩
+  · rintro ⟨k, R, p, q, σ, a, b, c, l, x, y, h, ha⟩
+    exact apart_families h hN' ha
+  · obtain ⟨h1, h2, h3, -, h4, h6, h12⟩ := two_turns_with_mirror_occurs
+    simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl
+    exacts [⟨_, _, _, _, _, _, _, _, _, _, _, h1⟩, ⟨_, _, _, _, _, _, _, _, _, _, _, h2⟩,
+      ⟨_, _, _, _, _, _, _, _, _, _, _, h3⟩, ⟨_, _, _, _, _, _, _, _, _, _, _, h4⟩,
+      ⟨_, _, _, _, _, _, _, _, _, _, _, h6⟩, ⟨_, _, _, _, _, _, _, _, _, _, _, h12⟩]
+
+/-- **Let the stacks of `StacksOnTrip` carry at least one family, and let the strong stack lie apart from its image. If
+the trip makes only one full turn, it has at least six places, and with exactly six there are two families. If it makes
+two full turns, it has at least eight places. With exactly eight there are three families, and either the strong or the
+weak stack has three times a simple charge.** The place of the weak stack is counted, and so are places without branes.
+A place that the trip meets twice counts twice. Both happen: the second set of `one_turn_with_mirror_occurs` has six
+places, and the third and the fourth of `two_turns_with_mirror_occurs` have eight.
+
+So on a trip with two full turns as few places as possible mean three families. This was noticed after the sets had been
+listed. With one full turn the same demand means two families, and nothing here says why a trip should have two full
+turns or few places. -/
+theorem fewest_places_apart_from_image {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} (hN : N ≠ 0) (ha : ApartFromImage R p q σ a) :
+    (StacksOnTrip R p q σ a b c l x y N 1 → 6 ≤ (b :: l).length ∧ ((b :: l).length = 6 → |N| = 2)) ∧
+      (StacksOnTrip R p q σ a b c l x y N 2 → ¬StacksOnTrip R p q σ a b c l x y N 1 →
+        8 ≤ (b :: l).length ∧ ((b :: l).length = 8 → |N| = 3 ∧
+          (Int.gcd (p a) (q a) = 3 ∧ Int.gcd (p b) (q b) = 1 ∨
+            Int.gcd (p a) (q a) = 1 ∧ Int.gcd (p b) (q b) = 3))) := by
+  simp only [List.length_cons]
+  constructor
+  · intro h
+    have h1 := (apart_six h hN ha).2
+    refine ⟨?_, fun h2 => (h1 (by omega)).2⟩
+    by_contra! h2
+    have h3 := (h1 (by omega)).1
+    omega
+  · intro h h0
+    have h1 := apart_eight h hN ha h0
+    refine ⟨?_, fun h2 => (h1 (by omega)).2⟩
+    by_contra! h2
+    have h3 := (h1 (by omega)).1
+    omega
+
+/-- **If the stacks of `StacksOnTrip` lie on a trip with at most `t` full turns and the strong stack lies apart from its
+image, the square of the number of families is at most `72 t²`. So there are at most `8.5` families for every full
+turn.** This follows from the strengths alone. If the charge of the strong stack is `α` times a simple charge and that
+of the weak stack `n` times one, there are at most `2 α n` families, and `2 α² + n²` is at most `12 t`. For one full
+turn and for two the true limits are lower, two and twelve families (`families_apart_from_image_iff`). -/
+theorem families_limited_by_turns {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι} {a b c : ι}
+    {l : List ι} {x y N : ℤ} {t : ℕ} (h : StacksOnTrip R p q σ a b c l x y N t) (ha : ApartFromImage R p q σ a) :
+    N ^ 2 ≤ 72 * t ^ 2 := by
+  by_cases hN : N = 0
+  · rw [hN]
+    positivity
+  obtain ⟨f, g, V, W, n, μ, s, e, ε, u, X, ⟨hf, hRf, hb1, hb2, -⟩, -, hRa, ⟨hs, -, hw⟩, -, hε, hVW, hV, hW, -⟩ :=
+    apart_sides h hN ha
+  obtain ⟨α, γ, hgV, hgW, hα, hcase⟩ := apart_numbers (A := (p a, q a)) (B := (p b, q b)) hN h.2.1.2.2.2.2.1 hf hRf
+    hb1 hb2 hRa hε hV hW
+  obtain ⟨Y₁, Y₂, hsub, hF, -⟩ := apart_pieces (A := (p a, q a)) (B := (p b, q b)) hVW hV hW
+  have hF1 := hF fun v => Int.gcd v.1 v.2 ^ 2
+  simp only [hgV, hgW] at hF1
+  have hpart := (hsub.map fun v => Int.gcd v.1 v.2 ^ 2).sum_le_sum fun _ _ => Nat.zero_le _
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hpart
+  -- the strengths of the weak stack, of the strong stack and of its image
+  have h1 : n ^ 2 + 2 * α ^ 2 ≤ 12 * t := by omega
+  have h2 : |N| ≤ 2 * ((α : ℤ) * n) := by
+    rcases hcase with ⟨h2, -⟩ | ⟨h2, -⟩ <;> rw [h2] <;> push_cast
+    · linarith [Int.mul_nonneg (Int.natCast_nonneg α) (Int.natCast_nonneg n)]
+    · exact le_rfl
+  have h3 : (n : ℤ) ^ 2 + 2 * (α : ℤ) ^ 2 ≤ 12 * t := by exact_mod_cast h1
+  calc N ^ 2 = |N| ^ 2 := (sq_abs N).symm
+    _ ≤ (2 * ((α : ℤ) * n)) ^ 2 := pow_le_pow_left₀ (abs_nonneg N) h2 2
+    _ ≤ 72 * t ^ 2 := by nlinarith [sq_nonneg ((n : ℤ) ^ 2 - 2 * (α : ℤ) ^ 2), sq_nonneg (n : ℤ), sq_nonneg (α : ℤ)]
+
+end TwoTurnsWithMirror
 
 /-! ### The round trip as a braid of three strands
 
