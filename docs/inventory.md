@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3401 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3410 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2113 |
+| `lib/core` | 320 | 2122 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2256,6 +2256,15 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.smallest_closing_set_with_every_place_filled_iff`: Take all sets of places with light that close up exactly, in which every place holds at least one brane, strings between the places are the only matter, neither light nor the forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless. Look for as few branes as possible, and then for as few matter fields as possible. The sets found in this way are exactly those that carry three families of the Standard Model, or of its mirror image, and three pairs of fields like those of the Higgs field ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_close_with_empty_places`: Any number of families of the Standard Model closes up exactly on seven branes, with light and without an anomaly, if further places are added that hold no branes ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.smallest_closing_set_with_free_places_iff`: Take all sets of places with light that close up exactly, in which strings between the places are the only matter, neither light nor the forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless. If only the branes and then the matter fields are counted, and not the places, the smallest sets are exactly those that carry one family of the Standard Model or its mirror image and nothing else ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.higgs_stack_has_two_branes`: If one Higgs field on which light acts gives a mass to all charged strings on its stack, if there are strings on this stack, and if some matter feels the light that is left over, then the stack has exactly two branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.colours_differ_iff`: The force `SU(k)` of a stack can tell a colour from its opposite exactly if the stack has at least three branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.copies_have_the_features`: If a set of strings has the features of `FeaturesOfOurWorld`, then one or more copies of it on the same stacks have them too ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_are_the_smallest_matter_iff`: Of all sets of stacks with the features of `FeaturesOfOurWorld` and with at least `K` families of quarks, where `K` is one, two or three, those with the fewest matter fields are exactly those whose matter is `K` families of the Standard Model or of its mirror image, with all charges ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_are_the_smallest_matter_iff`: Take all sets of stacks in which strings between the stacks are the only matter, one Higgs field that feels light gives all charged matter its mass, there is a neutrino, everything free has a whole charge, the quarks feel a force that tells a colour from its opposite, their mixing can tell matter from antimatter, and the weak force has no anomaly. The sets with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image, with all charges, and nothing else ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.whole_families_are_the_smallest_iff`: For a whole number `K ≥ 1`, `K` whole families are the smallest matter with the features of `FeaturesOfOurWorld` and at least `K` families of quarks exactly if `K` is at most three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.matter_with_neutrino_masses_iff`: Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter from antimatter and couplings of the Higgs field with neutrinos and their partners can give a mass to at least `r` neutrinos, where `r` is at most three, those with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image and `r` strings that feel none of the forces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_neutrino_has_no_mass`: In the smallest matter with the features of `FeaturesOfOurWorld`, with a mixing of the quarks that can tell matter from antimatter and with a mass for at least two neutrinos from couplings of the Higgs field with neutrinos and their partners, there are three neutrinos, and a combination of them gets no mass from these couplings, whatever their strengths are ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.each_feature_is_needed`: If one of these six demands of `FeaturesOfOurWorld` is left out, fewer than 45 matter fields are enough for three families of quarks: 24 without the masses from the Higgs field, 39 without whole charges, 40 without a neutrino, 30 with two colours, 39 if the weak force may have an anomaly together with light, and 43 if the number of doublets may be odd ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

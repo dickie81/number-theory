@@ -3669,6 +3669,15 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.smallest_closing_set_with_every_place_filled_iff
 #print axioms SMAnchor.families_close_with_empty_places
 #print axioms SMAnchor.smallest_closing_set_with_free_places_iff
+#print axioms SMAnchor.higgs_stack_has_two_branes
+#print axioms SMAnchor.colours_differ_iff
+#print axioms SMAnchor.copies_have_the_features
+#print axioms SMAnchor.families_are_the_smallest_matter_iff
+#print axioms SMAnchor.three_families_are_the_smallest_matter_iff
+#print axioms SMAnchor.whole_families_are_the_smallest_iff
+#print axioms SMAnchor.matter_with_neutrino_masses_iff
+#print axioms SMAnchor.one_neutrino_has_no_mass
+#print axioms SMAnchor.each_feature_is_needed
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

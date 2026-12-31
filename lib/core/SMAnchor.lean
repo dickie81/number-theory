@@ -612,6 +612,24 @@ singles the group out, and the facts that limit the answer.
   rests on the count of the places, or on the demand that no place is empty. With further places that hold no branes any
   number of families closes up, and if places are not counted, one family is the smallest here too. The closing and the
   count of the places are choices, and that four closing pieces carry families only in threes was known before.
+* **The smallest matter with a Higgs field, a neutrino and whole charges** (`higgs_stack_has_two_branes`,
+  `colours_differ_iff`, `copies_have_the_features`, `families_are_the_smallest_matter_iff`,
+  `three_families_are_the_smallest_matter_iff`, `whole_families_are_the_smallest_iff`,
+  `matter_with_neutrino_masses_iff`, `one_neutrino_has_no_mass`, `each_feature_is_needed`): here five plain facts about
+  our world are put in, but no number of it, except that there is one Higgs field and one light. Strings between stacks
+  of branes are the only matter. A single Higgs field, on which light acts, gives all charged matter its mass. There is
+  a neutrino. Everything free has a whole charge. The quarks feel a force that can tell a colour from its opposite, and
+  their mixing can tell matter from antimatter. The weak force has no anomaly. Of all sets of this kind, those with the
+  fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image,
+  with all charges, and nothing else. The two branes of the weak force and the three of the strong one come out too. The
+  three families are no surprise, because it is known since 1973 that mixing can tell matter from antimatter only from
+  three families on (`matter_differs_iff`). But that leptons then come in as many whole families is no part of the
+  demands. For one, two or three families of quarks whole families are the smallest matter, and for no other number. If
+  the Higgs field is to give a mass to at least two neutrinos as well, in the same way as to the other matter, by
+  couplings that each join one string on its stack with one string off it, the smallest matter has two more strings,
+  which feel none of the forces, and one neutrino gets no mass from these couplings. Models of that kind are in print
+  since 2002. This is no anchor. The facts were chosen after the answer was known, each of them is needed, the Higgs
+  field is put in, and no strength of a force follows.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -37293,6 +37311,1845 @@ theorem smallest_closing_set_with_free_places_iff {k : ℕ} {p q : Fin k → ℤ
     exact one_family_of_seven h.toLastsWithLight h8 ((Int.ofNat_le.1 h9).trans_eq h4)
 
 end ClosingWithLastingMatter
+
+/-! ### The smallest matter with a Higgs field, a neutrino and whole charges
+
+In the last section but one the smallest matter came out as one family (`one_family_is_the_smallest_matter_iff`). Here
+plain facts about our world are put in, but no number of it, except that there is one Higgs field and one light. Then
+three families come out.
+
+The setting is the same. There are stacks of branes, and `n i` branes lie on the place `i`. Between them run strings,
+`m i j` from `i` to `j`, and they are the only matter. Light gives the branes of `i` the charge `l i`. New is a Higgs
+field. It ends on one stack `b`, as a string does, and it has the charge `x` under light. When it takes its value, it
+breaks a part of the forces. What is left over are the forces of the other stacks, a smaller force on `b`, and one
+mixture of light and the force of `b`. In our world this mixture is the light that we see, and before the breaking light
+is hypercharge. `chargesLeft` gives the charges of the branes under all that is left, and `matterLeft` those of the
+strings.
+
+These are the demands. The first four and the last one are facts about our world, and the fifth is a condition of the
+theory.
+
+* A single Higgs field, on which light acts, gives a mass to all matter that feels one of the forces left over
+  (`MassesFromOneHiggs`). A mass joins a string on `b` with a string off `b` that has the opposite charges.
+* There is a neutrino: some string on `b` feels none of the forces left over (`HasNeutrino`).
+* Charges are whole: some matter field feels only the light that is left over, as the electron does in our world, and
+  whatever can be put together from matter and antimatter and feels at most this light has a whole multiple of its
+  charge (`WholeCharges`).
+* Quarks are strings between `b` and a stack `a` whose force can tell a colour from its opposite (`colours`).
+* The force of `b` has no anomaly, neither by itself if it is an `SU(2)` nor together with light (`NoWeakAnomaly`).
+* The mixing of the families of quarks can tell matter from antimatter (`MixingTellsAntimatter`).
+
+The numbers then come out. The Higgs field sits on two branes (`higgs_stack_has_two_branes`): with one brane no light
+would be left over, and with three or more some strings would get no mass. A stack that tells a colour from its opposite
+has at least three (`colours_differ_iff`). Of all sets that meet the demands, those with the fewest matter fields are
+exactly those whose matter is three families of the Standard Model or of its mirror image, and nothing else
+(`three_families_are_the_smallest_matter_iff`). They have `45` matter fields, and nothing but the matter fields is
+counted.
+
+The three itself is not new. By the theorem of M. Kobayashi and T. Maskawa of 1973 mixing can tell matter from
+antimatter only from three families of quarks on (`matter_differs_iff`), and "as few as possible" then leaves three. G.
+C. Branco calls the Standard Model with three families the minimal model of the kind in which the laws themselves tell
+matter from antimatter (arXiv hep-ph/0205075, p. 4). What comes out here besides is the rest of the matter: how many
+leptons there are and which charges all fields have, and that the weak force has two branes and the strong one three.
+The demands do not say that leptons come in families, that there are as many families of leptons as of quarks, or which
+charges they have. For one, two or three families of quarks this is so in the smallest sets
+(`families_are_the_smallest_matter_iff`), and for no other number (`whole_families_are_the_smallest_iff`). From four
+families of quarks on, three doublets of leptons with their partners, nine matter fields, can make room for one doublet
+with the charges `-1` and `-2` and its two partners, four matter fields. With three families of quarks this would take
+away the last neutrino.
+
+Neutrinos have small masses. If the Higgs field is to give a mass to at least two of them in the same way, by couplings
+that each join one string on `b` with one string off it, there have to be two partners for them, strings off `b` that
+feel nothing. The smallest matter then has `47` matter fields, three families and two such partners
+(`matter_with_neutrino_masses_iff`), and one of the three neutrinos gets no mass from these couplings, whatever their
+strengths are (`one_neutrino_has_no_mass`). Models with two partners and one neutrino without a mass are in print since
+2002 (P. H. Frampton, S. L. Glashow and T. Yanagida). Here a number is put in: two neutrinos at least have a mass,
+because two different gaps between their masses are measured. A mass measured for the lightest neutrino could contradict
+the outcome. Then our world would not take as few matter fields as possible in this sense, or its neutrinos would get
+their masses in another way, for example from couplings that contain the Higgs field twice and need no partner. No
+reason is known why it should take as few as possible.
+
+This does not explain our world. The facts were chosen after the answer was known, and each is a choice. Without one of
+them fewer matter fields are enough (`each_feature_is_needed`). If in place of the last one only at least one family of
+quarks is asked for, a single family is the smallest. The Higgs field is put in, and it is not counted. Masses that come
+about in other ways do not count either. If two strings with opposite charges may have a mass of their own, without the
+Higgs field, 41 matter fields are enough (by program, not formalised). It is not asked that the ends of the strings on
+each stack are conserved. If they were, the two kinds of quarks would need two Higgs fields (by hand, not formalised).
+And no strength of a force follows, and no mass but the zero for one neutrino. -/
+
+section SmallestMatterWithHiggs
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The charges of the branes of the stack `i` under the forces that are left over when a Higgs field on the stack `b`
+takes its value. The Higgs field ends on `b` as a string does, it has the charge `x` under light, and its value points
+along the first brane of `b`. The branes of the other stacks keep their charges under the forces `SU(n k)`. On `b` the
+force `SU(n b - 1)` of the branes other than the first is left. The last number is the charge under the light that is
+left, the one mixture of light and the force of `b` that does not act on the value of the Higgs field. It is multiplied
+by `n b - 1`, so that it is a whole number. If `b` has two branes, their charges are `l b - x` and `l b + x`, and no
+other force of `b` is left. -/
+def chargesLeft (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) (i : ι) : Multiset ((∀ k, Fin (n k) → ℤ) × ℤ) :=
+  (Finset.univ : Finset (Fin (n i))).val.map fun r =>
+    if i ≠ b then (Pi.single i (stackCharge (n i) (Pi.single r 1)), ((n b : ℤ) - 1) * l i)
+    else if (r : ℕ) = 0 then (0, ((n b : ℤ) - 1) * (l b - x))
+    else (Pi.single i fun y => if (y : ℕ) = 0 then 0 else if y = r then (n b : ℤ) - 2 else -1,
+      ((n b : ℤ) - 1) * l b + x)
+
+/-- Only the strings that start or end on the stack `b`. -/
+def onStack (b : ι) (m : ι → ι → ℤ) (i j : ι) : ℤ := if i = b ∨ j = b then m i j else 0
+
+/-- Only the strings that neither start nor end on the stack `b`. -/
+def offStack (b : ι) (m : ι → ι → ℤ) (i j : ι) : ℤ := if i = b ∨ j = b then 0 else m i j
+
+/-- The charges of all strings under the forces that are left over when the Higgs field takes its value, with one entry
+for each matter field. -/
+def matterLeft (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Multiset ((∀ k, Fin (n k) → ℤ) × ℤ) :=
+  stringWeights m (chargesLeft n l b x)
+
+/-- One Higgs field on the stack `b`, with the charge `x` under light, gives a mass to all matter that feels one of the
+forces left over. A mass of this kind comes from a coupling of the Higgs field with one string on `b` and one string off
+`b`, and it joins them if their charges under the forces left over are opposite. So the two lists of charges, without
+those that are zero, must be opposite to each other. -/
+structure MassesFromOneHiggs (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Prop where
+  /-- Strings from `i` to `j` count with the opposite sign from `j` to `i`. -/
+  turned : ∀ i j, m j i = -m i j
+  /-- The stack `b` on which the Higgs field ends is not empty. -/
+  ends : n b ≠ 0
+  /-- Light acts on the Higgs field. -/
+  higgs : x ≠ 0
+  /-- The strings on `b` that feel one of the forces left over have exactly the opposite charges of the strings off `b`
+  that do so. -/
+  masses : ((matterLeft (onStack b m) n l b x).filter (· ≠ 0)).map (fun w => -w) =
+    (matterLeft (offStack b m) n l b x).filter (· ≠ 0)
+
+/-- The force of the stack `b` has no anomaly. If it is an `SU(2)`, this asks for an even number of doublets (Witten),
+and in any case it must have none together with light. For three or more branes there would be one more condition. It is
+not needed, because `higgs_stack_has_two_branes` leaves only two. -/
+structure NoWeakAnomaly (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) : Prop where
+  /-- On a stack of two branes the number of doublets is even. -/
+  even_doublets : n b = 2 → (2 : ℤ) ∣ ∑ j, m b j * n j
+  /-- The charges of the doublets under light add up to zero. -/
+  mixed : ∑ j, m b j * n j * (l j - l b) = 0
+
+/-- The charges of the `k` branes of a stack under its force `SU(k)`, for a stack of three the three colours. The force
+can tell a colour from its opposite if this list is not the same after a change of sign (`StaysMassless`). -/
+def colours (k : ℕ) : Multiset (Fin k → ℤ) :=
+  (Finset.univ : Finset (Fin k)).val.map fun r => stackCharge k (Pi.single r 1)
+
+/-- There is a neutrino: some string on the stack `b` feels none of the forces that are left over. Before the
+breaking it feels the force of `b`, as the known neutrinos feel the weak force. This matters. If a string off `b`
+that feels nothing at all counted too, 41 matter fields would be enough for three families of quarks (by program, not
+formalised). -/
+def HasNeutrino (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Prop :=
+  0 ∈ matterLeft (onStack b m) n l b x
+
+/-- Everything free has a whole charge. There is a matter field that feels only the light that is left, with a charge
+`e` that is not zero, as the electron does in our world. And whatever can be put together from matter and antimatter and
+feels at most this light has a whole multiple of `e` as its charge. Protons and atoms are put together in this way. -/
+def WholeCharges (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Prop :=
+  ∃ e ≠ 0, (0, e) ∈ matterLeft m n l b x ∧
+    ∀ q, (0, q) ∈ AddSubgroup.closure {w | w ∈ matterLeft m n l b x} → e ∣ q
+
+omit [DecidableEq ι] in
+/-- The list of the charges of all strings, sorted by the stacks where they start and end. -/
+private theorem weights_eq {M : Type*} [AddGroup M] (m : ι → ι → ℤ) (B : ι → Multiset M) :
+    stringWeights m B = ∑ i, ∑ j, (m i j).toNat • between (B i) (B j) := rfl
+
+/-- Every string is either on the stack `b` or off it. -/
+private theorem on_and_off {M : Type*} [AddGroup M] (b : ι) (m : ι → ι → ℤ) (B : ι → Multiset M) :
+    stringWeights m B = stringWeights (onStack b m) B + stringWeights (offStack b m) B := by
+  simp only [weights_eq, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  by_cases h : i = b ∨ j = b <;> simp [onStack, offStack, h]
+
+/-- The strings on one stack, sorted by their other end. -/
+private theorem on_stack {M : Type*} [AddGroup M] {b : ι} {m : ι → ι → ℤ} (h0 : m b b = 0) (B : ι → Multiset M) :
+    stringWeights (onStack b m) B =
+      ∑ j, ((m b j).toNat • between (B b) (B j) + (m j b).toNat • between (B j) (B b)) := by
+  have h1 : ∀ i, ∑ j, (onStack b m i j).toNat • between (B i) (B j) =
+      (if i = b then ∑ j, (m b j).toNat • between (B b) (B j) else 0) + (m i b).toNat • between (B i) (B b) :=
+    fun i => by
+      by_cases hi : i = b
+      · subst hi
+        rw [ite_eq_left rfl, h0, Int.toNat_zero, zero_smul, add_zero]
+        exact Finset.sum_congr rfl fun j _ => by simp [onStack]
+      · rw [ite_eq_right hi, zero_add, Finset.sum_eq_single b]
+        · simp [onStack]
+        · intro j _ hj
+          simp [onStack, hi, hj]
+        · intro h
+          exact absurd (Finset.mem_univ b) h
+  rw [weights_eq, Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ b,
+    ite_eq_left (Finset.mem_univ b), Finset.sum_add_distrib]
+
+omit [Fintype ι] in
+/-- Every stack keeps its number of branes when the forces break. -/
+private theorem left_card (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) (i : ι) : (chargesLeft n l b x i).card = n i := by
+  simp [chargesLeft]
+
+omit [Fintype ι] in
+/-- If the Higgs field sits on two branes, nothing of their force is left but light, and all other stacks keep their
+charges. -/
+private theorem left_two {n : ι → ℕ} {b : ι} (hb : n b = 2) (l : ι → ℤ) (x : ℤ) :
+    chargesLeft n l b x b = {(0, l b + x), (0, l b - x)} ∧ ∀ i, i ≠ b → chargesLeft n l b x i =
+      (Finset.univ : Finset (Fin (n i))).val.map fun r => (Pi.single i (stackCharge (n i) (Pi.single r 1)), l i) := by
+  constructor
+  · have two : ∀ {k : ℕ} (hk : k = 2) {M : Type _} (g : Fin k → M),
+        (Finset.univ : Finset (Fin k)).val.map g = {g (Fin.cast hk.symm 1), g (Fin.cast hk.symm 0)} := by
+      rintro k rfl M g
+      exact Multiset.pair_comm (g 0) (g 1)
+    unfold chargesLeft
+    rw [two hb]
+    have h1 : (fun y : Fin (n b) =>
+        if (y : ℕ) = 0 then 0 else if y = Fin.cast hb.symm 1 then (n b : ℤ) - 2 else -1) = 0 := by
+      funext y
+      have hy := y.isLt
+      have h4 : (n b : ℤ) - 2 = 0 := by omega
+      split_ifs with h2 h3
+      · rfl
+      · exact h4
+      · exact absurd (Fin.ext (by simp only [Fin.val_cast, Fin.val_one]; omega)) h3
+    simp only [ne_eq, not_true_eq_false, ite_false, Fin.val_cast, Fin.val_one, one_ne_zero, Fin.val_zero, ite_true, h1,
+      Pi.single_zero]
+    norm_num [hb]
+  · intro i ib
+    unfold chargesLeft
+    refine Multiset.map_congr rfl fun r _ => ?_
+    rw [ite_eq_left ib, hb]
+    norm_num
+
+/-- Strings that run the other way have the opposite charges. -/
+private theorem between_neg {M : Type*} [AddGroup M] (A B : Multiset M) :
+    (between A B).map (fun w => -w) = between B A := by
+  unfold between
+  rw [← Multiset.map_swap_product A B, Multiset.map_map, Multiset.map_map]
+  exact Multiset.map_congr rfl fun w _ => by simp
+
+/-- A map that respects the differences between branes can be applied to the branes instead of the strings. -/
+private theorem between_map {M N : Type*} [AddGroup M] [AddGroup N] (f : M → N) {A B : Multiset M}
+    (h : ∀ u ∈ A, ∀ v ∈ B, f (v - u) = f v - f u) : (between A B).map f = between (A.map f) (B.map f) := by
+  induction A using Multiset.induction_on with
+  | empty => simp [between]
+  | cons u A ih =>
+    have h1 := ih fun w hw => h w (Multiset.mem_cons_of_mem hw)
+    simp only [between, Multiset.map_cons, Multiset.cons_product, Multiset.map_add, Multiset.map_map] at h1 ⊢
+    rw [h1]
+    congr 1
+    exact Multiset.map_congr rfl fun v hv => h u (Multiset.mem_cons_self u A) v hv
+
+/-- A brane feels no force of its own stack only if it is alone there. -/
+private theorem brane_charge {k : ℕ} (r : Fin k) : stackCharge k (Pi.single r 1) = 0 ↔ k = 1 := by
+  constructor
+  · intro h
+    have h1 := congrFun h r
+    simp only [stackCharge, Pi.single_eq_same, mul_one, Finset.sum_pi_single', Finset.mem_univ, ite_true,
+      Pi.zero_apply] at h1
+    omega
+  · rintro rfl
+    funext y
+    have h1 : r = 0 := Subsingleton.elim _ _
+    have h2 : y = 0 := Subsingleton.elim _ _
+    subst h1 h2
+    simp [stackCharge]
+
+omit [Fintype ι] in
+/-- The charge of a single brane under the forces left over. -/
+private theorem left_single {n : ι → ℕ} {b j : ι} (hb : n b = 2) (l : ι → ℤ) (x : ℤ) (hj : j ≠ b) (nj : n j = 1) :
+    chargesLeft n l b x j = {(0, l j)} := by
+  have h1 : (chargesLeft n l b x j).card = 1 := (left_card n l b x j).trans nj
+  obtain ⟨w, hw⟩ := Multiset.card_eq_one.1 h1
+  have h2 : w ∈ chargesLeft n l b x j := by simp [hw]
+  rw [(left_two hb l x).2 j hj, Multiset.mem_map] at h2
+  obtain ⟨r, -, h3⟩ := h2
+  rw [hw, ← h3, (brane_charge r).2 nj, Pi.single_zero]
+
+omit [Fintype ι] in
+/-- A string between the weak stack and another one that feels at most the light that is left ends on a single brane. -/
+private theorem free_string {n : ι → ℕ} {l : ι → ℤ} {b j : ι} {x e : ℤ} (hb : n b = 2) (hj : j ≠ b)
+    (h : (0, e) ∈ between (chargesLeft n l b x b) (chargesLeft n l b x j)) :
+    n j = 1 ∧ (e = l j - l b - x ∨ e = l j - l b + x) := by
+  obtain ⟨⟨u, v⟩, huv, h1⟩ := Multiset.mem_map.1 h
+  obtain ⟨hu, hv⟩ := Multiset.mem_product.1 huv
+  rw [(left_two hb l x).1] at hu
+  rw [(left_two hb l x).2 j hj, Multiset.mem_map] at hv
+  obtain ⟨r, -, rfl⟩ := hv
+  have hu1 : u = (0, l b + x) ∨ u = (0, l b - x) := by simpa using hu
+  have h2 : stackCharge (n j) (Pi.single r 1) = 0 := by
+    have h3 := congrArg Prod.fst h1
+    rcases hu1 with rfl | rfl <;> simpa using h3
+  refine ⟨(brane_charge r).1 h2, ?_⟩
+  have h3 := congrArg Prod.snd h1
+  rcases hu1 with rfl | rfl
+  · simp only [Prod.snd_sub] at h3
+    left
+    linarith
+  · simp only [Prod.snd_sub] at h3
+    right
+    linarith
+
+omit [Fintype ι] in
+/-- The two parts of a string between the weak stack and a single brane. -/
+private theorem to_single {n : ι → ℕ} {b j : ι} (hb : n b = 2) (l : ι → ℤ) (x : ℤ) (hj : j ≠ b) (nj : n j = 1) :
+    between (chargesLeft n l b x b) (chargesLeft n l b x j) = {(0, l j - l b - x), (0, l j - l b + x)} := by
+  rw [left_single hb l x hj nj, (left_two hb l x).1]
+  unfold between
+  simp only [Multiset.insert_eq_cons, Multiset.cons_product, Multiset.map_add, Multiset.map_singleton,
+    Multiset.product_singleton, Prod.mk_sub_mk, sub_zero]
+  rw [show l j - (l b + x) = l j - l b - x by ring, show l j - (l b - x) = l j - l b + x by ring]
+  rfl
+
+/-- A doublet has at most one part that feels nothing, and only if it ends on a single brane with the right charge. -/
+private theorem neutral_strings {n : ι → ℕ} {b j : ι} (hb : n b = 2) (l : ι → ℤ) {x : ℤ} (hx : x ≠ 0) (hj : j ≠ b) :
+    (between (chargesLeft n l b x b) (chargesLeft n l b x j)).count 0 =
+      if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0 := by
+  by_cases nj : n j = 1
+  · rw [to_single hb l x hj nj, Multiset.insert_eq_cons, Multiset.count_cons, Multiset.count_singleton]
+    have e1 : (0 : (∀ k, Fin (n k) → ℤ) × ℤ) = (0, l j - l b + x) ↔ l j - l b = -x := by
+      rw [Prod.ext_iff]
+      constructor
+      · intro h
+        have := h.2
+        simp only [Prod.snd_zero] at this
+        linarith
+      · intro h
+        exact ⟨rfl, by simp only [Prod.snd_zero]; linarith⟩
+    have e2 : (0 : (∀ k, Fin (n k) → ℤ) × ℤ) = (0, l j - l b - x) ↔ l j - l b = x := by
+      rw [Prod.ext_iff]
+      constructor
+      · intro h
+        have := h.2
+        simp only [Prod.snd_zero] at this
+        linarith
+      · intro h
+        exact ⟨rfl, by simp only [Prod.snd_zero]; linarith⟩
+    simp only [e1, e2, nj, true_and]
+    by_cases h1 : l j - l b = x
+    · have h2 : ¬ l j - l b = -x := fun h => hx (by linarith)
+      simp [h1]
+      exact fun h => hx (by linarith)
+    · by_cases h2 : l j - l b = -x
+      · simp [h2]
+        exact fun h => hx (by linarith)
+      · simp [h1, h2]
+  · rw [ite_eq_right fun h => nj h.1]
+    refine Multiset.count_eq_zero_of_notMem fun h => nj (free_string hb hj (e := 0) h).1
+
+/-- The number of matter fields does not change when the forces break. -/
+private theorem card_left (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) :
+    (matterLeft m n l b x).card = (stringsOnStacks m n).card := by
+  rw [card_strings, matterLeft, stringWeights]
+  simp [Multiset.card_sum, left_card n l b x]
+
+/-- A list has as many entries as there are zeros and others together. -/
+private theorem card_split {M : Type*} [Zero M] [DecidableEq M] (S : Multiset M) :
+    S.card = (S.filter (· ≠ 0)).card + S.count 0 := by
+  have h1 := congrArg Multiset.card (Multiset.filter_add_not (fun w : M => w ≠ 0) S)
+  rw [Multiset.card_add] at h1
+  have h2 : S.count 0 = (S.filter fun w => ¬ w ≠ 0).card := by
+    rw [Multiset.count_eq_card_filter_eq]
+    congr 1
+    refine Multiset.filter_congr fun w _ => ?_
+    rw [not_not]
+    exact eq_comm
+  rw [h2]
+  exact h1.symm
+
+/-- The number of matter fields on the weak stack, and of those among them that feel nothing. `|m b j|` strings,
+whatever their direction, run between a brane of the weak stack and one of the stack `j`. -/
+private theorem weak_counts {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) :
+    (matterLeft (onStack b m) n l b x).card = 2 * ∑ j, (m b j).natAbs * n j ∧
+      (matterLeft (onStack b m) n l b x).count 0 =
+        ∑ j, (m b j).natAbs * if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0 := by
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have hk : ∀ j, (m b j).toNat + (m j b).toNat = (m b j).natAbs := fun j => by
+    rw [h.turned b j]
+    omega
+  unfold matterLeft
+  rw [on_stack h0]
+  constructor
+  · rw [Multiset.card_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [Multiset.card_add, Multiset.card_nsmul, between, Multiset.card_map, Multiset.card_product,
+      left_card n l b x, hb]
+    rw [← hk j]
+    ring
+  · rw [Multiset.count_sum']
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases hj : j = b
+    · subst hj
+      simp [h0]
+    · rw [Multiset.count_add, Multiset.count_nsmul, Multiset.count_nsmul, ← hk j, add_mul,
+        neutral_strings hb l h.higgs hj]
+      congr 2
+      rw [← between_neg, Multiset.count_eq_card_filter_eq, Multiset.filter_map, Multiset.card_map,
+        ← neutral_strings hb l h.higgs hj, Multiset.count_eq_card_filter_eq]
+      congr 1
+      refine Multiset.filter_congr fun w _ => ?_
+      simp only [Function.comp]
+      constructor
+      · intro h1
+        rw [← neg_neg w, ← h1, neg_zero]
+      · rintro rfl
+        simp
+
+/-- The number of all matter fields: four for every doublet, less the neutrinos, and those off the weak stack that feel
+nothing. -/
+private theorem field_count {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) :
+    (stringsOnStacks m n).card + ∑ j, (m b j).natAbs *
+        (if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) =
+      4 * ∑ j, (m b j).natAbs * n j + (matterLeft (offStack b m) n l b x).count 0 := by
+  obtain ⟨h1, h2⟩ := weak_counts h hb
+  have h3 : (stringsOnStacks m n).card =
+      (matterLeft (onStack b m) n l b x).card + (matterLeft (offStack b m) n l b x).card := by
+    rw [← card_left m n l b x, ← Multiset.card_add]
+    congr 1
+    exact on_and_off b m _
+  have h4 := card_split (matterLeft (onStack b m) n l b x)
+  have h5 := card_split (matterLeft (offStack b m) n l b x)
+  have h6 := congrArg Multiset.card h.masses
+  rw [Multiset.card_map] at h6
+  rw [← h2, h3]
+  omega
+
+/-- With at most three families of quarks and few matter fields besides the strings off the weak stack that feel
+nothing, the stack `a` has three branes, and every doublet that is no quark has a part that feels nothing. There are at
+most as many of these doublets as families of quarks. -/
+private theorem few_fields {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (ho : NoWeakAnomaly m n l b) (hb : n b = 2) (hs : 3 ≤ n a)
+    (hn : HasNeutrino m n l b x) (h1 : m a b ≠ 0)
+    (h3 : (m a b).natAbs ≤ 3)
+    (ht : (stringsOnStacks m n).card ≤ 15 * (m a b).natAbs + (matterLeft (offStack b m) n l b x).count 0) :
+    n a = 3 ∧ (∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 → n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x)) ∧
+      ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j ≤ (m a b).natAbs ∧
+        (stringsOnStacks m n).card = 12 * (m a b).natAbs + 3 * ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j +
+          (matterLeft (offStack b m) n l b x).count 0 := by
+  have e1 := field_count h hb
+  have e2 : 1 ≤ ∑ j, (m b j).natAbs * if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0 := by
+    rw [← (weak_counts h hb).2]
+    exact Multiset.one_le_count_iff_mem.2 hn
+  have e3 : 2 ∣ ∑ j, (m b j).natAbs * n j := by
+    have h4 := parity_of_sizes fun j => m b j * n j
+    have h5 : ((∑ j, (m b j).natAbs * n j : ℕ) : ℤ) = ∑ j, |m b j * n j| := by
+      rw [Nat.cast_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Nat.cast_mul, Int.natCast_natAbs, abs_mul, Nat.abs_cast]
+    have h6 := ho.even_doublets hb
+    omega
+  have kab : (m b a).natAbs = (m a b).natAbs := by rw [h.turned a b, Int.natAbs_neg]
+  have ga : (if n a = 1 ∧ (l a - l b = x ∨ l a - l b = -x) then 1 else 0) = 0 := ite_eq_right fun h4 => by omega
+  rw [← Finset.add_sum_erase Finset.univ (fun j => (m b j).natAbs * n j) (Finset.mem_univ a), kab] at e1 e3
+  rw [← Finset.add_sum_erase Finset.univ (fun j => (m b j).natAbs *
+    if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) (Finset.mem_univ a), ga, mul_zero, zero_add] at e1 e2
+  have le : ∀ j ∈ Finset.univ.erase a, ((m b j).natAbs * if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) ≤
+      (m b j).natAbs * n j := fun j _ => by
+    refine Nat.mul_le_mul_left _ ?_
+    split_ifs with h4
+    · exact h4.1.ge
+    · exact Nat.zero_le _
+  have e4 := Finset.sum_le_sum le
+  have e5 := Finset.sum_eq_sum_iff_of_le le
+  have hK : 1 ≤ (m a b).natAbs := Int.natAbs_pos.2 h1
+  generalize ∑ j ∈ Finset.univ.erase a, ((m b j).natAbs * if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) =
+    z at e1 e2 e4 e5
+  generalize ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j = D at e1 e3 e4 e5 ⊢
+  generalize (matterLeft (offStack b m) n l b x).count 0 = z' at e1 ht ⊢
+  have key : n a = 3 ∧ z = D ∧ D ≤ (m a b).natAbs := by
+    generalize (m a b).natAbs = K at *
+    generalize (stringsOnStacks m n).card = N at *
+    clear h hn h1 kab ga le e5
+    interval_cases K <;> omega
+  obtain ⟨na, hz, hD⟩ := key
+  refine ⟨na, fun j ja hj nj => ?_, hD, ?_⟩
+  · have h4 := e5.1 hz j (Finset.mem_erase.2 ⟨ja, Finset.mem_univ j⟩)
+    by_contra h5
+    rw [ite_eq_right h5, mul_zero] at h4
+    exact (Nat.mul_ne_zero (Int.natAbs_ne_zero.2 hj) nj) h4.symm
+  · rw [na] at e1
+    omega
+
+/-- If every doublet that is no quark has a part that feels nothing, all matter that feels only light has twice the
+charge of the Higgs field, up to the sign. -/
+private theorem free_matter {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) (na : n a = 3)
+    (good : ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 → n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x)) {e : ℤ} (he : e ≠ 0)
+    (hm : (0, e) ∈ matterLeft m n l b x) : e = 2 * x ∨ e = -(2 * x) := by
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have key : ∀ e ≠ 0, (0, e) ∈ matterLeft (onStack b m) n l b x → e = 2 * x ∨ e = -(2 * x) := fun e he hm => by
+    unfold matterLeft at hm
+    rw [on_stack h0, Multiset.mem_sum] at hm
+    obtain ⟨j, -, hj⟩ := hm
+    have h1 : m b j ≠ 0 ∧ ((0, e) ∈ between (chargesLeft n l b x b) (chargesLeft n l b x j) ∨
+        (0, -e) ∈ between (chargesLeft n l b x b) (chargesLeft n l b x j)) := by
+      rcases Multiset.mem_add.1 hj with h2 | h2
+      · obtain ⟨h3, h4⟩ := Multiset.mem_nsmul.1 h2
+        exact ⟨by omega, Or.inl h4⟩
+      · obtain ⟨h3, h4⟩ := Multiset.mem_nsmul.1 h2
+        have h5 := h.turned b j
+        refine ⟨by omega, Or.inr ?_⟩
+        rw [← between_neg, Multiset.mem_map] at h4
+        obtain ⟨w, hw, h6⟩ := h4
+        have h7 : w = (0, -e) := by
+          rw [← neg_neg w, h6, Prod.neg_mk, neg_zero]
+        rwa [← h7]
+    obtain ⟨h2, h3⟩ := h1
+    have jb : j ≠ b := by
+      rintro rfl
+      exact h2 h0
+    have h4 : n j = 1 := by
+      rcases h3 with h3 | h3
+      · exact (free_string hb jb h3).1
+      · exact (free_string hb jb h3).1
+    have h5 := good j (by rintro rfl; omega) h2 (by omega)
+    rcases h3 with h3 | h3
+    · have h6 := (free_string hb jb h3).2
+      omega
+    · have h6 := (free_string hb jb h3).2
+      omega
+  unfold matterLeft at hm
+  rw [on_and_off b, Multiset.mem_add] at hm
+  rcases hm with hm | hm
+  · exact key e he hm
+  · have h1 : ((0, e) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈ (matterLeft (offStack b m) n l b x).filter (· ≠ 0) :=
+      Multiset.mem_filter.2 ⟨hm, fun h2 => he (congrArg Prod.snd h2)⟩
+    rw [← h.masses, Multiset.mem_map] at h1
+    obtain ⟨w, hw, h2⟩ := h1
+    have h3 : w = (0, -e) := by rw [← neg_neg w, h2, Prod.neg_mk, neg_zero]
+    rw [h3] at hw
+    have h4 := key (-e) (neg_ne_zero.2 he) (Multiset.mem_filter.1 hw).1
+    omega
+
+/-- The charges of all branes of a stack under its own force add up to zero. -/
+private theorem brane_charges_cancel (k : ℕ) : ∑ r : Fin k, stackCharge k (Pi.single r 1) = 0 := by
+  funext y
+  rw [Finset.sum_apply]
+  simp [stackCharge, Pi.single_apply, Finset.sum_sub_distrib]
+
+/-- Three quarks of the same kind, one of each colour, feel only light together. -/
+private theorem three_quarks {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) (na : n a = 3) (h1 : m a b ≠ 0) :
+    ((0, 3 * (l a - l b - x)) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+      AddSubgroup.closure {w | w ∈ matterLeft m n l b x} := by
+  have hab : a ≠ b := by
+    rintro rfl
+    have := h.turned a a
+    omega
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have hba : m b a ≠ 0 := by
+    rw [h.turned a b]
+    exact neg_ne_zero.2 h1
+  have mem : ∀ w, w ∈ matterLeft (onStack b m) n l b x → w ∈ matterLeft m n l b x := fun w hw => by
+    unfold matterLeft at hw ⊢
+    rw [on_and_off b]
+    exact Multiset.mem_add.2 (Or.inl hw)
+  have one : ∀ r : Fin (n a), ((Pi.single a (stackCharge (n a) (Pi.single r 1)), l a) - (0, l b + x) :
+      (∀ k, Fin (n k) → ℤ) × ℤ) ∈ AddSubgroup.closure {w | w ∈ matterLeft m n l b x} := fun r => by
+    have hu : ((0, l b + x) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈ chargesLeft n l b x b := by
+      rw [(left_two hb l x).1]
+      exact Multiset.mem_cons_self _ _
+    have hv : ((Pi.single a (stackCharge (n a) (Pi.single r 1)), l a) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+        chargesLeft n l b x a := by
+      rw [(left_two hb l x).2 a hab]
+      exact Multiset.mem_map.2 ⟨r, Finset.mem_univ r, rfl⟩
+    have h2 : ((Pi.single a (stackCharge (n a) (Pi.single r 1)), l a) - (0, l b + x) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+        between (chargesLeft n l b x b) (chargesLeft n l b x a) :=
+      Multiset.mem_map.2 ⟨(_, _), Multiset.mem_product.2 ⟨hu, hv⟩, rfl⟩
+    rcases lt_or_gt_of_ne hba with h3 | h3
+    · have h4 : -((Pi.single a (stackCharge (n a) (Pi.single r 1)), l a) - (0, l b + x) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+          matterLeft m n l b x := by
+        refine mem _ ?_
+        unfold matterLeft
+        rw [on_stack h0, Multiset.mem_sum]
+        refine ⟨a, Finset.mem_univ a, Multiset.mem_add.2 (Or.inr (Multiset.mem_nsmul.2 ⟨?_, ?_⟩))⟩
+        · have := h.turned b a
+          omega
+        · rw [← between_neg]
+          exact Multiset.mem_map_of_mem _ h2
+      exact neg_mem_iff.1 (AddSubgroup.subset_closure h4)
+    · refine AddSubgroup.subset_closure (mem _ ?_)
+      unfold matterLeft
+      rw [on_stack h0, Multiset.mem_sum]
+      exact ⟨a, Finset.mem_univ a, Multiset.mem_add.2 (Or.inl (Multiset.mem_nsmul.2 ⟨by omega, h2⟩))⟩
+  have h2 := sum_mem fun r (_ : r ∈ Finset.univ) => one r
+  have h3 : ∑ r : Fin (n a), ((Pi.single a (stackCharge (n a) (Pi.single r 1)), l a) - (0, l b + x) :
+      (∀ k, Fin (n k) → ℤ) × ℤ) = (0, 3 * (l a - l b - x)) := by
+    refine Prod.ext ?_ ?_
+    · rw [Prod.fst_sum]
+      simp only [Prod.fst_sub, sub_zero]
+      have h4 := map_sum (AddMonoidHom.single (fun k => Fin (n k) → ℤ) a)
+        (fun r : Fin (n a) => stackCharge (n a) (Pi.single r 1)) Finset.univ
+      rw [brane_charges_cancel, map_zero] at h4
+      exact h4.symm
+    · rw [Prod.snd_sum]
+      simp only [Prod.snd_sub, Finset.sum_const, Finset.card_univ, Fintype.card_fin, na]
+      rw [nsmul_eq_mul]
+      push_cast
+      ring
+  rwa [h3] at h2
+
+/-- With few matter fields whole charges and the anomaly of the weak force with light fix all charges on the weak
+stack. There are as many doublets of leptons as families of quarks, each with `-3` times the charge of the doublet of
+quarks. -/
+private theorem charges_of_few {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (ho : NoWeakAnomaly m n l b) (hb : n b = 2) (hw : WholeCharges m n l b x)
+    (na : n a = 3) (h1 : m a b ≠ 0)
+    (good : ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 → n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x))
+    (hD : ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j ≤ (m a b).natAbs) :
+    ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j = (m a b).natAbs ∧
+      ∃ s y, (s = 1 ∨ s = -1) ∧ m a b = s * (m a b).natAbs ∧ l b - l a = s * y ∧ y ≠ 0 ∧ (x = 3 * y ∨ x = -(3 * y)) ∧
+        ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 →
+          n j = 1 ∧ (0 < m b j ∧ l j - l b = -(3 * y) ∨ m b j < 0 ∧ l j - l b = 3 * y) := by
+  obtain ⟨e, he, hmem, hall⟩ := hw
+  have h2 := hall _ (three_quarks h hb na h1)
+  have h3 : 2 * x ∣ 3 * (l a - l b - x) := by
+    rcases free_matter h hb na good he hmem with h4 | h4
+    · rwa [← h4]
+    · rw [← dvd_neg, ← neg_dvd] at h2
+      rw [h4, neg_neg, dvd_neg] at h2
+      exact h2
+  obtain ⟨t, ht⟩ := h3
+  obtain ⟨s, hs, hsK⟩ : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ m a b = s * (m a b).natAbs := by
+    rcases lt_or_gt_of_ne h1 with h4 | h4
+    · exact ⟨-1, Or.inr rfl, by omega⟩
+    · exact ⟨1, Or.inl rfl, by omega⟩
+  have ss : s * s = 1 := by rcases hs with rfl | rfl <;> rfl
+  have hx := h.higgs
+  have mix := ho.mixed
+  rw [← Finset.add_sum_erase Finset.univ (fun j => m b j * n j * (l j - l b)) (Finset.mem_univ a), na,
+    h.turned a b] at mix
+  have size : ∀ j ∈ Finset.univ.erase a, |m b j * n j * (l j - l b)| = ((m b j).natAbs * n j : ℕ) * |x| := by
+    intro j hj
+    rw [Nat.cast_mul, Int.natCast_natAbs, abs_mul, abs_mul, Nat.abs_cast]
+    by_cases hj1 : m b j = 0
+    · rw [hj1, abs_zero, zero_mul, zero_mul, zero_mul]
+    · by_cases hj2 : n j = 0
+      · rw [hj2, Nat.cast_zero, mul_zero, zero_mul, zero_mul]
+      · rcases (good j (Finset.ne_of_mem_erase hj) hj1 hj2).2 with h4 | h4
+        · rw [h4]
+        · rw [h4, abs_neg]
+  have h4 : |∑ j ∈ Finset.univ.erase a, m b j * n j * (l j - l b)| ≤
+      ((∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j : ℕ) : ℤ) * |x| := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    rw [Finset.sum_congr rfl size, ← Finset.sum_mul, ← Nat.cast_sum]
+  have h5 : ∑ j ∈ Finset.univ.erase a, m b j * n j * (l j - l b) = m a b * ((2 * t + 3) * x) := by
+    push_cast at mix
+    linear_combination mix + m a b * ht
+  rw [h5, abs_mul, abs_mul, ← mul_assoc] at h4
+  have h6 := le_of_mul_le_mul_right h4 (abs_pos.2 hx)
+  have hK : (0 : ℤ) < |m a b| := abs_pos.2 h1
+  have hK' : ((m a b).natAbs : ℤ) = |m a b| := Int.natCast_natAbs _
+  have hD' : ((∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j : ℕ) : ℤ) ≤ |m a b| := by
+    rw [← hK']
+    exact_mod_cast hD
+  have h7 : |2 * t + 3| ≤ 1 := by
+    have h8 : |m a b| * |2 * t + 3| ≤ |m a b| * 1 := by linarith
+    exact le_of_mul_le_mul_left h8 hK
+  have h8 : 2 * t + 3 = 1 ∨ 2 * t + 3 = -1 := by
+    have := abs_le.1 h7
+    omega
+  have h9 : |2 * t + 3| = 1 := by rcases h8 with h8 | h8 <;> rw [h8] <;> rfl
+  rw [h9, mul_one] at h6
+  have hDK : ((∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j : ℕ) : ℤ) = |m a b| := le_antisymm hD' h6
+  obtain ⟨y, hY⟩ : ∃ y, y = s * (l b - l a) := ⟨_, rfl⟩
+  have hsy : l b - l a = s * y := by rw [hY, ← mul_assoc, ss, one_mul]
+  have hx3 : x = 3 * y ∨ x = -(3 * y) := by
+    rw [hY]
+    rcases h8 with h8 | h8 <;> rcases hs with rfl | rfl
+    · right
+      linear_combination -ht - x * h8
+    · left
+      linear_combination -ht - x * h8
+    · left
+      linear_combination ht + x * h8
+    · right
+      linear_combination ht + x * h8
+  have hy : y ≠ 0 := fun h10 => hx (by rcases hx3 with h11 | h11 <;> rw [h11, h10] <;> rfl)
+  refine ⟨by exact_mod_cast hDK.trans hK'.symm, s, y, hs, hsK, hsy, hy, hx3, ?_⟩
+  have total : ∑ j ∈ Finset.univ.erase a,
+      y * (3 * y * ((m b j).natAbs * n j : ℕ) + m b j * n j * (l j - l b)) = 0 := by
+    rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, ← Nat.cast_sum, hDK, h5, ← hK']
+    have h10 : (2 * t + 3) * x = -(3 * (s * y)) := by linear_combination -ht - 3 * hsy
+    rw [h10]
+    nth_rw 2 [hsK]
+    linear_combination -(3 * y ^ 2 * ((m a b).natAbs : ℤ)) * ss
+  have term : ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 → n j = 1 ∧ (l j - l b = 3 * y ∨ l j - l b = -(3 * y)) :=
+    fun j ja hj nj => by
+      obtain ⟨h10, h11⟩ := good j ja hj nj
+      refine ⟨h10, ?_⟩
+      rcases h11 with h11 | h11 <;> rcases hx3 with h12 | h12 <;> rw [h11, h12]
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+      · exact Or.inr rfl
+      · exact Or.inl (neg_neg _)
+  have nonneg : ∀ j ∈ Finset.univ.erase a,
+      0 ≤ y * (3 * y * ((m b j).natAbs * n j : ℕ) + m b j * n j * (l j - l b)) := fun j hj => by
+    by_cases hj1 : m b j = 0
+    · simp [hj1]
+    · by_cases hj2 : n j = 0
+      · simp [hj2]
+      · obtain ⟨h10, h11⟩ := term j (Finset.ne_of_mem_erase hj) hj1 hj2
+        rw [h10, Nat.mul_one, Nat.cast_one, mul_one, Int.natCast_natAbs]
+        rcases h11 with h11 | h11 <;> rw [h11]
+        · have h12 : 0 ≤ |m b j| + m b j := by linarith [neg_abs_le (m b j)]
+          have h13 := mul_nonneg (sq_nonneg y) h12
+          linarith
+        · have h12 : 0 ≤ |m b j| - m b j := by linarith [le_abs_self (m b j)]
+          have h13 := mul_nonneg (sq_nonneg y) h12
+          linarith
+  intro j ja hj nj
+  have h10 := (Finset.sum_eq_zero_iff_of_nonneg nonneg).1 total j (Finset.mem_erase.2 ⟨ja, Finset.mem_univ j⟩)
+  obtain ⟨h11, h12⟩ := term j ja hj nj
+  have h13 := (mul_eq_zero.1 h10).resolve_left hy
+  rw [h11, Nat.mul_one, Nat.cast_one, mul_one, Int.natCast_natAbs] at h13
+  refine ⟨h11, ?_⟩
+  rcases lt_or_gt_of_ne hj with h14 | h14
+  · refine Or.inr ⟨h14, h12.resolve_right fun h15 => ?_⟩
+    rw [h15, abs_of_neg h14] at h13
+    exact mul_ne_zero hy h14.ne (by linarith)
+  · refine Or.inl ⟨h14, h12.resolve_left fun h15 => ?_⟩
+    rw [h15, abs_of_pos h14] at h13
+    exact mul_ne_zero hy h14.ne' (by linarith)
+
+/-- The strings on the weak stack, sorted into quarks and leptons, if all doublets of leptons have the same charges. -/
+private theorem on_stack_sorted {M : Type*} [AddGroup M] {m : ι → ι → ℤ} {n : ι → ℕ} {a b : ι} (h0 : m b b = 0)
+    (hm : ∀ i j, m j i = -m i j) {B : ι → Multiset M} (B0 : ∀ j, n j = 0 → B j = 0) {L : Multiset M}
+    (h1 : ∀ j, j ≠ a → n j ≠ 0 → 0 < m b j → n j = 1 ∧ between (B b) (B j) = L)
+    (h2 : ∀ j, j ≠ a → n j ≠ 0 → m b j < 0 → n j = 1 ∧ between (B j) (B b) = L) {s : ℤ}
+    (hs : s = 1 ∨ s = -1) (hK : m a b = s * (m a b).natAbs) :
+    stringWeights (onStack b m) B = (m a b).natAbs • (if s = 1 then between (B a) (B b) else between (B b) (B a)) +
+      (∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j) • L := by
+  rw [on_stack h0, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ a), Finset.sum_smul]
+  congr 1
+  · have h3 := hm a b
+    rcases hs with rfl | rfl
+    · rw [ite_eq_left rfl, show (m b a).toNat = 0 by omega, zero_smul, zero_add,
+        show (m a b).toNat = (m a b).natAbs by omega]
+    · rw [ite_eq_right (by decide), show (m a b).toNat = 0 by omega, zero_smul, add_zero,
+        show (m b a).toNat = (m a b).natAbs by omega]
+  · refine Finset.sum_congr rfl fun j hj => ?_
+    have h3 := hm b j
+    by_cases nj : n j = 0
+    · rw [B0 j nj, nj, mul_zero, zero_smul]
+      simp [between]
+    · rcases lt_trichotomy (m b j) 0 with h | h | h
+      · obtain ⟨e1, e2⟩ := h2 j (Finset.ne_of_mem_erase hj) nj h
+        rw [show (m b j).toNat = 0 by omega, zero_smul, zero_add, e2, e1, mul_one,
+          show (m j b).toNat = (m b j).natAbs by omega]
+      · rw [h, show (m j b).toNat = 0 by omega]
+        simp
+      · obtain ⟨e1, e2⟩ := h1 j (Finset.ne_of_mem_erase hj) nj h
+        rw [show (m j b).toNat = 0 by omega, zero_smul, add_zero, e2, e1, mul_one,
+          show (m b j).toNat = (m b j).natAbs by omega]
+
+/-- Reads the charges in the form of `lightWeights` off from those under the forces left over, for strings that do not
+end on the weak stack. -/
+private def readOff (s : ℤ) (a : ι) (n : ι → ℕ) (e : Fin 3 → Fin (n a)) (w : (∀ k, Fin (n k) → ℤ) × ℤ) :
+    ℤ × ℤ × ℤ × ℤ :=
+  (-s * ((w.1 a (e 0) - w.1 a (e 1)) / 3), -s * ((w.1 a (e 1) - w.1 a (e 2)) / 3), 0, w.2)
+
+/-- What `readOff` makes of the three branes of the strong stack. -/
+private theorem three_branes (s q : ℤ) {k : ℕ} (hk : k = 3) :
+    ((Finset.univ : Finset (Fin k)).val.map fun r =>
+      ((-s * ((stackCharge k (Pi.single r 1) (Fin.cast hk.symm 0) -
+          stackCharge k (Pi.single r 1) (Fin.cast hk.symm 1)) / 3),
+        -s * ((stackCharge k (Pi.single r 1) (Fin.cast hk.symm 1) -
+          stackCharge k (Pi.single r 1) (Fin.cast hk.symm 2)) / 3), 0, q) : ℤ × ℤ × ℤ × ℤ)) =
+      {(-s, 0, 0, q), (s, -s, 0, q), (0, s, 0, q)} := by
+  subst hk
+  have h1 : ∀ r y : Fin 3, stackCharge 3 (Pi.single r 1) (Fin.cast rfl y) = if r = y then 2 else -1 := by decide
+  simp only [h1]
+  have h2 : ∀ g : Fin 3 → ℤ × ℤ × ℤ × ℤ, (Finset.univ : Finset (Fin 3)).val.map g = {g 0, g 1, g 2} := fun g => rfl
+  rw [h2]
+  norm_num
+
+omit [Fintype ι] in
+/-- What `readOff` makes of all branes. -/
+private theorem read_branes {n : ι → ℕ} {a b : ι} (hb : n b = 2) (hab : a ≠ b) (na : n a = 3) (l : ι → ℤ) (x s : ℤ) :
+    (∀ i, i ≠ b → (chargesLeft n l b x i).map (readOff s a n (Fin.cast na.symm)) = lightWeights s a b n l i) ∧
+      (chargesLeft n l b x b).map (readOff s a n (Fin.cast na.symm)) = {(0, 0, 0, l b + x), (0, 0, 0, l b - x)} ∧
+        ∀ i, ∀ w ∈ chargesLeft n l b x i, 3 ∣ w.1 a (Fin.cast na.symm 0) - w.1 a (Fin.cast na.symm 1) ∧
+          3 ∣ w.1 a (Fin.cast na.symm 1) - w.1 a (Fin.cast na.symm 2) := by
+  refine ⟨fun i ib => ?_, ?_, fun i w hw => ?_⟩
+  · rw [(left_two hb l x).2 i ib, Multiset.map_map]
+    unfold lightWeights
+    by_cases ia : i = a
+    · subst ia
+      rw [ite_eq_left rfl]
+      have h1 := three_branes s (l i) na
+      refine Eq.trans ?_ (h1.trans ?_)
+      · refine Multiset.map_congr rfl fun r _ => ?_
+        simp only [Function.comp, readOff, Pi.single_eq_same]
+      · rfl
+    · rw [ite_eq_right ia, ite_eq_right ib, Multiset.map_replicate]
+      refine Eq.trans (Multiset.map_congr rfl fun r _ => ?_) (Multiset.map_const' _ (0, 0, 0, l i)) |>.trans ?_
+      · simp only [Function.comp, readOff, Pi.single_eq_of_ne (Ne.symm ia)]
+        simp
+      · simp
+  · rw [(left_two hb l x).1]
+    simp [readOff]
+  · by_cases ib : i = b
+    · rw [ib, (left_two hb l x).1] at hw
+      have h1 : w = (0, l b + x) ∨ w = (0, l b - x) := by simpa using hw
+      rcases h1 with rfl | rfl <;> simp
+    · rw [(left_two hb l x).2 i ib] at hw
+      obtain ⟨r, -, rfl⟩ := Multiset.mem_map.1 hw
+      by_cases ia : i = a
+      · subst ia
+        simp only [Pi.single_eq_same, stackCharge, na]
+        constructor
+        · exact ⟨(Pi.single r 1 : Fin (n i) → ℤ) (Fin.cast na.symm 0) -
+            (Pi.single r 1 : Fin (n i) → ℤ) (Fin.cast na.symm 1), by push_cast; ring⟩
+        · exact ⟨(Pi.single r 1 : Fin (n i) → ℤ) (Fin.cast na.symm 1) -
+            (Pi.single r 1 : Fin (n i) → ℤ) (Fin.cast na.symm 2), by push_cast; ring⟩
+      · simp [Pi.single_eq_of_ne (Ne.symm ia)]
+
+omit [Fintype ι] in
+/-- `readOff` respects the differences between branes. -/
+private theorem read_strings {n : ι → ℕ} {a b : ι} (hb : n b = 2) (hab : a ≠ b) (na : n a = 3) (l : ι → ℤ) (x s : ℤ)
+    (i j : ι) :
+    (between (chargesLeft n l b x i) (chargesLeft n l b x j)).map (readOff s a n (Fin.cast na.symm)) =
+      between ((chargesLeft n l b x i).map (readOff s a n (Fin.cast na.symm)))
+        ((chargesLeft n l b x j).map (readOff s a n (Fin.cast na.symm))) := by
+  refine between_map _ fun u hu v hv => ?_
+  obtain ⟨h1, h2⟩ := (read_branes hb hab na l x s).2.2 i u hu
+  obtain ⟨h3, h4⟩ := (read_branes hb hab na l x s).2.2 j v hv
+  simp only [readOff, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply, Prod.mk_sub_mk, sub_zero]
+  rw [show v.1 a (Fin.cast na.symm 0) - u.1 a (Fin.cast na.symm 0) - (v.1 a (Fin.cast na.symm 1) -
+      u.1 a (Fin.cast na.symm 1)) = v.1 a (Fin.cast na.symm 0) - v.1 a (Fin.cast na.symm 1) -
+      (u.1 a (Fin.cast na.symm 0) - u.1 a (Fin.cast na.symm 1)) by ring,
+    show v.1 a (Fin.cast na.symm 1) - u.1 a (Fin.cast na.symm 1) - (v.1 a (Fin.cast na.symm 2) -
+      u.1 a (Fin.cast na.symm 2)) = v.1 a (Fin.cast na.symm 1) - v.1 a (Fin.cast na.symm 2) -
+      (u.1 a (Fin.cast na.symm 1) - u.1 a (Fin.cast na.symm 2)) by ring,
+    Int.sub_ediv_of_dvd _ h1, Int.sub_ediv_of_dvd _ h2, mul_sub, mul_sub]
+
+/-- The list of one family, sorted by the charges under light: quarks, leptons, the two kinds of antiquarks and the
+positron. -/
+private theorem family_list (y : ℤ) :
+    ({(1, 0, 1), (1, 0, -1), (-1, 1, 1), (-1, 1, -1), (0, -1, 1), (0, -1, -1)} : Multiset (ℤ × ℤ × ℤ)).map (tag y) +
+        ({(0, 0, 1), (0, 0, -1)} : Multiset (ℤ × ℤ × ℤ)).map (tag (-(3 * y))) +
+      (({(-1, 0, 0), (1, -1, 0), (0, 1, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (-(4 * y))) +
+        ({(-1, 0, 0), (1, -1, 0), (0, 1, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (2 * y)) + {(0, 0, 0, 6 * y)}) =
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2) := by
+  obtain ⟨L, hL⟩ : ∃ L : Multiset (ℤ × ℤ × ℤ), L = {(0, 0, 1), (0, 0, -1)} := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E : Multiset (ℤ × ℤ × ℤ), E = {(0, 0, 0)} := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Multiset (ℤ × ℤ × ℤ), Q = {(1, 0, 1), (1, 0, -1), (-1, 1, 1), (-1, 1, -1), (0, -1, 1),
+    (0, -1, -1)} := ⟨_, rfl⟩
+  obtain ⟨U, hU⟩ : ∃ U : Multiset (ℤ × ℤ × ℤ), U = {(-1, 0, 0), (1, -1, 0), (0, 1, 0)} := ⟨_, rfl⟩
+  have scale : ∀ (k : ℤ) (W : Multiset (ℤ × ℤ × ℤ)), (W.map (tag k)).map (fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) =
+      W.map (tag (y * k)) := fun k W => by
+    rw [Multiset.map_map]
+    rfl
+  have fam : (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) = Q.map (tag 1) + L.map (tag (-3)) +
+      (U.map (tag (-4)) + U.map (tag 2) + E.map (tag 6)) := by
+    rw [hQ, hU, hL, hE]
+    decide +kernel
+  have last : ({(0, 0, 0, 6 * y)} : Multiset (ℤ × ℤ × ℤ × ℤ)) = E.map (tag (6 * y)) := by
+    rw [hE]
+    rfl
+  rw [← hQ, ← hU, ← hL, last, fam]
+  simp only [Multiset.map_add, scale]
+  rw [mul_one, show y * -4 = -(4 * y) by ring, show y * 2 = 2 * y by ring, show y * -3 = -(3 * y) by ring,
+    show y * 6 = 6 * y by ring]
+
+/-- The quarks of one family and their partners, for both directions of the strings. -/
+private theorem quark_list {s y α β x : ℤ} (hs : s = 1 ∨ s = -1) (h : β - α = s * y)
+    (hx : x = 3 * y ∨ x = -(3 * y)) {A L : Multiset (ℤ × ℤ × ℤ × ℤ)}
+    (hA : A = ({(-s, 0, 0), (s, -s, 0), (0, s, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag α))
+    (hL : L = ({(0, 0, 1), (0, 0, -1)} : Multiset (ℤ × ℤ × ℤ)).map (tag β)) :
+    (if s = 1 then between A L else between L A) = ({(1, 0, 1), (1, 0, -1), (-1, 1, 1), (-1, 1, -1), (0, -1, 1),
+        (0, -1, -1)} : Multiset (ℤ × ℤ × ℤ)).map (tag y) ∧
+      (if s = 1 then between {(0, 0, 0, β + x), (0, 0, 0, β - x)} A
+        else between A {(0, 0, 0, β + x), (0, 0, 0, β - x)}) =
+        ({(-1, 0, 0), (1, -1, 0), (0, 1, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (-(4 * y))) +
+          ({(-1, 0, 0), (1, -1, 0), (0, 1, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (2 * y)) := by
+  have pair : ({(0, 0, 0, β + x), (0, 0, 0, β - x)} : Multiset (ℤ × ℤ × ℤ × ℤ)) =
+      ({(0, 0, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (β + x)) + ({(0, 0, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (β - x)) :=
+    rfl
+  rw [pair, hA, hL]
+  unfold between
+  rcases hs with rfl | rfl
+  · rw [ite_eq_left rfl, ite_eq_left rfl, Multiset.add_product, Multiset.map_add, tagged, tagged, tagged]
+    rw [show β - α = y by linarith]
+    constructor
+    · congr 1
+    · have e1 : (({(0, 0, 0)} : Multiset (ℤ × ℤ × ℤ)) ×ˢ ({(-1, 0, 0), (1, -1, 0), (0, 1, 0)} :
+          Multiset (ℤ × ℤ × ℤ))).map (fun x => x.2 - x.1) = {(-1, 0, 0), (1, -1, 0), (0, 1, 0)} := by decide +kernel
+      rw [e1]
+      rcases hx with rfl | rfl
+      · rw [show α - (β + 3 * y) = -(4 * y) by linarith, show α - (β - 3 * y) = 2 * y by linarith]
+      · rw [show α - (β + -(3 * y)) = 2 * y by linarith, show α - (β - -(3 * y)) = -(4 * y) by linarith, add_comm]
+  · rw [ite_eq_right (by decide), ite_eq_right (by decide), Multiset.product_add, Multiset.map_add, tagged, tagged,
+      tagged]
+    rw [show α - β = y by linarith]
+    constructor
+    · congr 1
+      decide +kernel
+    · have e1 : (({(- -1, 0, 0), (-1, - -1, 0), (0, -1, 0)} : Multiset (ℤ × ℤ × ℤ)) ×ˢ ({(0, 0, 0)} :
+          Multiset (ℤ × ℤ × ℤ))).map (fun x => x.2 - x.1) = {(-1, 0, 0), (1, -1, 0), (0, 1, 0)} := by decide +kernel
+      rw [e1]
+      rcases hx with rfl | rfl
+      · rw [show β + 3 * y - α = 2 * y by linarith, show β - 3 * y - α = -(4 * y) by linarith, add_comm]
+      · rw [show β + -(3 * y) - α = -(4 * y) by linarith, show β - -(3 * y) - α = 2 * y by linarith]
+
+/-- With few matter fields the list of the charges of all strings is that of whole families, apart from strings off the
+weak stack that feel nothing. -/
+private theorem weights_of_few {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) (na : n a = 3) (h1 : m a b ≠ 0) {s y : ℤ}
+    (hs : s = 1 ∨ s = -1) (hsK : m a b = s * (m a b).natAbs) (hsy : l b - l a = s * y) (hy : y ≠ 0)
+    (hx3 : x = 3 * y ∨ x = -(3 * y))
+    (hD : ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j = (m a b).natAbs)
+    (hg : ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 →
+      n j = 1 ∧ (0 < m b j ∧ l j - l b = -(3 * y) ∨ m b j < 0 ∧ l j - l b = 3 * y)) :
+    stringWeights m (lightWeights s a b n l) = ((m a b).natAbs •
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) +
+        Multiset.replicate ((matterLeft (offStack b m) n l b x).count 0) 0 := by
+  have hab : a ≠ b := by
+    rintro rfl
+    have := h.turned a a
+    omega
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have jb : ∀ {j}, m b j ≠ 0 → j ≠ b := fun {j} hj => by
+    rintro rfl
+    exact hj h0
+  obtain ⟨L₀, hL₀⟩ : ∃ L₀ : Multiset ((∀ k, Fin (n k) → ℤ) × ℤ), L₀ = {0, (0, -(6 * y))} := ⟨_, rfl⟩
+  have pair : ({(0, -(3 * y) - x), (0, -(3 * y) + x)} : Multiset ((∀ k, Fin (n k) → ℤ) × ℤ)) = L₀ := by
+    rw [hL₀]
+    rcases hx3 with rfl | rfl
+    · rw [show -(3 * y) - 3 * y = -(6 * y) by ring, show -(3 * y) + 3 * y = 0 by ring]
+      exact Multiset.pair_comm _ _
+    · rw [show -(3 * y) - -(3 * y) = 0 by ring, show -(3 * y) + -(3 * y) = -(6 * y) by ring]
+      rfl
+  have onL := on_stack_sorted (n := n) h0 h.turned (B := chargesLeft n l b x) (L := L₀)
+    (fun j nj => Multiset.card_eq_zero.1 ((left_card n l b x j).trans nj))
+    (fun j ja nj pos => by
+      obtain ⟨n1, h2⟩ := hg j ja pos.ne' nj
+      refine ⟨n1, ?_⟩
+      rw [to_single hb l x (jb pos.ne') n1, (h2.resolve_right fun h3 => absurd h3.1 (by omega)).2, pair])
+    (fun j ja nj neg => by
+      obtain ⟨n1, h2⟩ := hg j ja neg.ne nj
+      refine ⟨n1, ?_⟩
+      rw [← between_neg, to_single hb l x (jb neg.ne) n1, (h2.resolve_left fun h3 => absurd h3.1 (by omega)).2, ← pair]
+      rw [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Prod.neg_mk, Prod.neg_mk, neg_zero,
+        show -(3 * y - x) = -(3 * y) + x by ring, show -(3 * y + x) = -(3 * y) - x by ring]
+      exact Multiset.pair_comm _ _) hs hsK
+  obtain ⟨L₁, hL₁⟩ : ∃ L₁ : Multiset (ℤ × ℤ × ℤ), L₁ = {(0, 0, 1), (0, 0, -1)} := ⟨_, rfl⟩
+  have Wa : lightWeights s a b n l a =
+      ({(-s, 0, 0), (s, -s, 0), (0, s, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (l a)) := by
+    rw [lightWeights, ite_eq_left rfl]
+    rfl
+  have Wb : lightWeights s a b n l b = L₁.map (tag (l b)) := by
+    rw [lightWeights, ite_eq_right hab.symm, ite_eq_left rfl, hL₁]
+    rfl
+  have W1 : ∀ j, j ≠ a → j ≠ b → n j = 1 →
+      lightWeights s a b n l j = ({(0, 0, 0)} : Multiset (ℤ × ℤ × ℤ)).map (tag (l j)) := fun j ja jb nj => by
+    rw [lightWeights, ite_eq_right ja, ite_eq_right jb, nj]
+    rfl
+  have onR := on_stack_sorted (n := n) h0 h.turned (B := lightWeights s a b n l) (L := L₁.map (tag (-(3 * y))))
+    (fun j nj => by
+      have ja : j ≠ a := by rintro rfl; omega
+      have jb : j ≠ b := by rintro rfl; omega
+      rw [lightWeights, ite_eq_right ja, ite_eq_right jb, nj]
+      rfl)
+    (fun j ja nj pos => by
+      obtain ⟨n1, h2⟩ := hg j ja pos.ne' nj
+      refine ⟨n1, ?_⟩
+      rw [Wb, W1 j ja (jb pos.ne') n1, between, tagged, (h2.resolve_right fun h3 => absurd h3.1 (by omega)).2, hL₁]
+      congr 1
+      decide +kernel)
+    (fun j ja nj neg => by
+      obtain ⟨n1, h2⟩ := hg j ja neg.ne nj
+      refine ⟨n1, ?_⟩
+      rw [Wb, W1 j ja (jb neg.ne) n1, between, tagged,
+        show l b - l j = -(3 * y) by linarith [(h2.resolve_left fun h3 => absurd h3.1 (by omega)).2], hL₁]
+      congr 1) hs hsK
+  have offR : stringWeights (offStack b m) (lightWeights s a b n l) =
+      (matterLeft (offStack b m) n l b x).map (readOff s a n (Fin.cast na.symm)) := by
+    have hmap : ∀ (S : Finset ι) (g : ι → Multiset ((∀ k, Fin (n k) → ℤ) × ℤ)),
+        (∑ i ∈ S, g i).map (readOff s a n (Fin.cast na.symm)) = ∑ i ∈ S, (g i).map (readOff s a n (Fin.cast na.symm)) :=
+      fun S g => map_sum (Multiset.mapAddMonoidHom (readOff s a n (Fin.cast na.symm))) g S
+    unfold matterLeft
+    rw [weights_eq, weights_eq, hmap]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hmap]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Multiset.map_nsmul]
+    by_cases hij : i = b ∨ j = b
+    · simp [offStack, hij]
+    · push Not at hij
+      rw [read_strings hb hab na, (read_branes hb hab na l x s).1 i hij.1, (read_branes hb hab na l x s).1 j hij.2]
+  have offL : matterLeft (offStack b m) n l b x =
+      ((matterLeft (onStack b m) n l b x).filter (· ≠ 0)).map (fun w => -w) +
+        Multiset.replicate ((matterLeft (offStack b m) n l b x).count 0) 0 := by
+    rw [h.masses, ← Multiset.filter_eq' (matterLeft (offStack b m) n l b x) 0]
+    have h2 := (Multiset.filter_add_not (fun w => w ≠ 0) (matterLeft (offStack b m) n l b x)).symm
+    simpa only [ne_eq, not_not] using h2
+  have Q0 : (0 : (∀ k, Fin (n k) → ℤ) × ℤ) ∉
+      if s = 1 then between (chargesLeft n l b x a) (chargesLeft n l b x b)
+        else between (chargesLeft n l b x b) (chargesLeft n l b x a) := by
+    have h2 : (0 : (∀ k, Fin (n k) → ℤ) × ℤ) ∉ between (chargesLeft n l b x b) (chargesLeft n l b x a) := fun h3 => by
+      have := (free_string hb hab (e := 0) h3).1
+      omega
+    split_ifs
+    · rw [← between_neg]
+      intro h3
+      obtain ⟨w, hw, h4⟩ := Multiset.mem_map.1 h3
+      rw [neg_eq_zero.1 h4] at hw
+      exact h2 hw
+    · exact h2
+  have L0 : L₀.filter (· ≠ 0) = {(0, -(6 * y))} := by
+    have h2 : ((0, -(6 * y)) : (∀ k, Fin (n k) → ℤ) × ℤ) ≠ 0 := fun h3 => hy (by
+      have := congrArg Prod.snd h3
+      simp only [Prod.snd_zero] at this
+      omega)
+    rw [hL₀, Multiset.insert_eq_cons, Multiset.filter_cons_of_neg (p := (· ≠ 0)) _ (not_not.2 rfl),
+      Multiset.filter_singleton, ite_eq_left h2]
+  have Q1 : (if s = 1 then between (chargesLeft n l b x a) (chargesLeft n l b x b)
+      else between (chargesLeft n l b x b) (chargesLeft n l b x a)).filter (· ≠ 0) =
+        if s = 1 then between (chargesLeft n l b x a) (chargesLeft n l b x b)
+          else between (chargesLeft n l b x b) (chargesLeft n l b x a) :=
+    Multiset.filter_eq_self.2 fun w hw hw0 => Q0 (hw0 ▸ hw)
+  have off : stringWeights (offStack b m) (lightWeights s a b n l) = (m a b).natAbs •
+      ((if s = 1 then between {(0, 0, 0, l b + x), (0, 0, 0, l b - x)} (lightWeights s a b n l a)
+        else between (lightWeights s a b n l a) {(0, 0, 0, l b + x), (0, 0, 0, l b - x)}) + {(0, 0, 0, 6 * y)}) +
+          Multiset.replicate ((matterLeft (offStack b m) n l b x).count 0) 0 := by
+    have z0 : readOff s a n (Fin.cast na.symm) 0 = 0 := by simp [readOff]
+    rw [offR, offL, Multiset.map_add, Multiset.map_replicate, z0, ← offL]
+    congr 1
+    rw [matterLeft, onL, hD, ← smul_add, Multiset.filter_nsmul, Multiset.filter_add,
+      Q1, L0, Multiset.map_nsmul, Multiset.map_nsmul, Multiset.map_add, Multiset.map_add]
+    congr 2
+    · split_ifs
+      · rw [between_neg, read_strings hb hab na, (read_branes hb hab na l x s).1 a hab,
+          (read_branes hb hab na l x s).2.1]
+      · rw [between_neg, read_strings hb hab na, (read_branes hb hab na l x s).1 a hab,
+          (read_branes hb hab na l x s).2.1]
+    · simp [readOff]
+  obtain ⟨q1, q2⟩ := quark_list hs hsy hx3 Wa (Wb.trans (by rw [hL₁]))
+  rw [on_and_off b m, onR, off, hD, ← add_assoc, ← smul_add, ← smul_add, q1, q2, hL₁, family_list]
+
+/-- With few matter fields no string ends on a further stack of two or more branes. -/
+private theorem no_other_force {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2)
+    (hg : ∀ j, j ≠ a → m b j ≠ 0 → n j ≠ 0 → n j = 1) (i j : ι) (hij : m i j ≠ 0) (hi : 1 ≤ n i) (hj : 2 ≤ n j) :
+    j = a ∨ j = b := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨ja, jb⟩ := hno
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have ne : i ≠ j := by
+    rintro rfl
+    have := h.turned i i
+    omega
+  have ib : i ≠ b := by
+    rintro rfl
+    have := hg j ja hij (by omega)
+    omega
+  have brane : ∀ k, k ≠ b → ∀ w ∈ chargesLeft n l b x k, ∃ r : Fin (n k),
+      w = (Pi.single k (stackCharge (n k) (Pi.single r 1)), l k) :=
+    fun k kb w hw => by
+      rw [(left_two hb l x).2 k kb] at hw
+      obtain ⟨r, -, rfl⟩ := Multiset.mem_map.1 hw
+      exact ⟨r, rfl⟩
+  have none : ∀ w ∈ matterLeft (onStack b m) n l b x, w.1 j = 0 := fun w hw => by
+    unfold matterLeft at hw
+    rw [on_stack h0, Multiset.mem_sum] at hw
+    obtain ⟨k, -, hk⟩ := hw
+    have key : m b k ≠ 0 ∧ ∃ u ∈ chargesLeft n l b x b, ∃ v ∈ chargesLeft n l b x k, w = v - u ∨ w = u - v := by
+      have h3 := h.turned b k
+      rcases Multiset.mem_add.1 hk with h2 | h2
+      · obtain ⟨h4, h5⟩ := Multiset.mem_nsmul.1 h2
+        obtain ⟨⟨u, v⟩, huv, rfl⟩ := Multiset.mem_map.1 h5
+        obtain ⟨hu, hv⟩ := Multiset.mem_product.1 huv
+        exact ⟨by omega, u, hu, v, hv, Or.inl rfl⟩
+      · obtain ⟨h4, h5⟩ := Multiset.mem_nsmul.1 h2
+        obtain ⟨⟨v, u⟩, huv, rfl⟩ := Multiset.mem_map.1 h5
+        obtain ⟨hv, hu⟩ := Multiset.mem_product.1 huv
+        exact ⟨by omega, u, hu, v, hv, Or.inr rfl⟩
+    obtain ⟨hk0, u, hu, v, hv, huv⟩ := key
+    have kb : k ≠ b := by
+      rintro rfl
+      exact hk0 h0
+    have u0 : u.1 = 0 := by
+      rw [(left_two hb l x).1] at hu
+      have h1 : u = (0, l b + x) ∨ u = (0, l b - x) := by simpa using hu
+      rcases h1 with rfl | rfl <;> rfl
+    have v0 : v.1 j = 0 := by
+      obtain ⟨r, rfl⟩ := brane k kb v hv
+      by_cases kj : k = j
+      · subst kj
+        have := hg k ja hk0 (by omega)
+        omega
+      · exact Pi.single_eq_of_ne (Ne.symm kj) _
+    rcases huv with rfl | rfl
+    · rw [Prod.fst_sub, Pi.sub_apply, v0, u0, Pi.zero_apply, sub_zero]
+    · rw [Prod.fst_sub, Pi.sub_apply, v0, u0, Pi.zero_apply, sub_zero]
+  have none' : ∀ w ∈ matterLeft (offStack b m) n l b x, w.1 j = 0 := fun w hw => by
+    rcases eq_or_ne w 0 with rfl | w0
+    · rfl
+    have h1 : w ∈ (matterLeft (offStack b m) n l b x).filter (· ≠ 0) := Multiset.mem_filter.2 ⟨hw, w0⟩
+    rw [← h.masses] at h1
+    obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.1 h1
+    rw [Prod.fst_neg, Pi.neg_apply, none u (Multiset.mem_filter.1 hu).1, neg_zero]
+  have r : Fin (n i) := ⟨0, by omega⟩
+  have r' : Fin (n j) := ⟨0, by omega⟩
+  have hu : ((Pi.single i (stackCharge (n i) (Pi.single r 1)), l i) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+      chargesLeft n l b x i := by
+    rw [(left_two hb l x).2 i ib]
+    exact Multiset.mem_map.2 ⟨r, Finset.mem_univ r, rfl⟩
+  have hv : ((Pi.single j (stackCharge (n j) (Pi.single r' 1)), l j) : (∀ k, Fin (n k) → ℤ) × ℤ) ∈
+      chargesLeft n l b x j := by
+    rw [(left_two hb l x).2 j jb]
+    exact Multiset.mem_map.2 ⟨r', Finset.mem_univ r', rfl⟩
+  have off : ∀ i j, i ≠ b → j ≠ b → offStack b m i j = m i j := fun i j h1 h2 => by simp [offStack, h1, h2]
+  have h3 := h.turned i j
+  have h4 : stackCharge (n j) (Pi.single r' 1) = 0 := by
+    rcases lt_or_gt_of_ne hij with h5 | h5
+    · have h6 := none' ((Pi.single i (stackCharge (n i) (Pi.single r 1)), l i) -
+          (Pi.single j (stackCharge (n j) (Pi.single r' 1)), l j)) (by
+        unfold matterLeft
+        rw [weights_eq]
+        refine Multiset.mem_sum.2 ⟨j, Finset.mem_univ j, Multiset.mem_sum.2 ⟨i, Finset.mem_univ i, ?_⟩⟩
+        rw [off j i jb ib]
+        exact Multiset.mem_nsmul.2 ⟨by omega, Multiset.mem_map.2 ⟨(_, _), Multiset.mem_product.2 ⟨hv, hu⟩, rfl⟩⟩)
+      simpa [Pi.single_eq_of_ne ne.symm] using h6
+    · have h6 := none' ((Pi.single j (stackCharge (n j) (Pi.single r' 1)), l j) -
+          (Pi.single i (stackCharge (n i) (Pi.single r 1)), l i)) (by
+        unfold matterLeft
+        rw [weights_eq]
+        refine Multiset.mem_sum.2 ⟨i, Finset.mem_univ i, Multiset.mem_sum.2 ⟨j, Finset.mem_univ j, ?_⟩⟩
+        rw [off i j ib jb]
+        exact Multiset.mem_nsmul.2 ⟨by omega, Multiset.mem_map.2 ⟨(_, _), Multiset.mem_product.2 ⟨hu, hv⟩, rfl⟩⟩)
+      simpa [Pi.single_eq_of_ne ne.symm] using h6
+  have := (brane_charge r').1 h4
+  omega
+
+/-- Four plain facts about our world and one condition of the theory: one Higgs field gives all charged matter its mass,
+the force of the stack `a` can tell a colour from its opposite, there is a neutrino, everything free has a whole charge,
+and the force of the stack `b` has no anomaly. The strings between `a` and `b` are the quarks, in `|m a b|` families. No
+number of our world is put in, except that there is one Higgs field and one light. -/
+structure FeaturesOfOurWorld (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (a b : ι) (x : ℤ) : Prop
+    extends MassesFromOneHiggs m n l b x, NoWeakAnomaly m n l b where
+  /-- The force of the stack `a` can tell a colour from its opposite. -/
+  colour : StaysMassless (colours (n a))
+  /-- There is a neutrino. -/
+  neutrino : HasNeutrino m n l b x
+  /-- Some matter feels only the light that is left over, and everything free has a whole charge. -/
+  whole : WholeCharges m n l b x
+
+/-- The mixing of the `|m a b|` families of quarks can tell matter from antimatter: there is a mixing table for them
+that cannot be made real by a choice of phases, see `matter_differs_iff`. -/
+def MixingTellsAntimatter (m : ι → ι → ℤ) (a b : ι) : Prop :=
+  ∃ V ∈ Matrix.unitaryGroup (Fin (m a b).natAbs) ℂ, ¬ CanBeMadeReal V
+
+/-- The number of neutrinos: of the strings on the stack `b` that feel none of the forces left over. -/
+def neutrinos (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : ℕ :=
+  (matterLeft (onStack b m) n l b x).count 0
+
+/-- The number of strings off the stack `b` that feel none of the forces left over. A coupling with the Higgs field can
+give a neutrino a mass only together with one of them. They are often called right-handed neutrinos. -/
+def partners (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : ℕ :=
+  (matterLeft (offStack b m) n l b x).count 0
+
+/-- Couplings that contain the Higgs field once can give a mass to at least `r` neutrinos. Each of them joins a neutrino
+with a partner. Their strengths are the numbers in the table `M`, with one row for each neutrino and one column for each
+partner. A combination of neutrinos that couples with no partner gets no mass, and the rank of `M` counts how many
+independent ones do couple. -/
+def NeutrinosCanHaveMass (r : ℕ) (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Prop :=
+  ∃ M : Matrix (Fin (neutrinos m n l b x)) (Fin (partners m n l b x)) ℂ, r ≤ M.rank
+
+/-- The matter is `K` families of the Standard Model or of its mirror image and `r` strings that feel none of the
+forces, and nothing else. There are a stack `a` of three and a stack `b` of two branes, and no string ends on another
+stack of two or more. The list of the charges of all strings under the strong force, the weak force and light is `K`
+times that of `smFamily`, where light is `6Y` times a unit `y`, together with `r` entries whose charges are all zero.
+For `s = -1` colour is turned over in `lightWeights`. -/
+def IsFamilies (K r : ℕ) (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) : Prop :=
+  ∃ s y a b, (s = 1 ∨ s = -1) ∧ y ≠ 0 ∧ n a = 3 ∧ n b = 2 ∧
+    (∀ i j, m i j ≠ 0 → 1 ≤ n i → 2 ≤ n j → j = a ∨ j = b) ∧
+      stringWeights m (lightWeights s a b n l) =
+        (K • (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) +
+          Multiset.replicate r 0
+
+/-- `K` families and `r` strings that feel nothing have `15 K + r` matter fields. -/
+private theorem families_card {K r : ℕ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : IsFamilies K r m n l) :
+    (stringsOnStacks m n).card = 15 * K + r := by
+  obtain ⟨s, y, a, b, -, -, na, nb, -, hW⟩ := h
+  have cards : ∀ j, (lightWeights s a b n l j).card = n j := fun j => by
+    rw [lightWeights, Multiset.card_map]
+    split_ifs with h1 h2
+    · rw [h1, na]
+      rfl
+    · rw [h2, nb]
+      rfl
+    · exact Multiset.card_replicate _ _
+  have h1 : (stringWeights m (lightWeights s a b n l)).card = (stringsOnStacks m n).card := by
+    rw [card_strings, stringWeights]
+    simp [Multiset.card_sum, cards]
+  have h2 : (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).card = 15 := by decide +kernel
+  rw [← h1, hW, Multiset.card_add, Multiset.card_nsmul, Multiset.card_map, h2, Multiset.card_replicate, mul_comm]
+
+/-- If the Higgs field ends on a single brane, no light is left over. -/
+private theorem no_light_left {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {b : ι} {x : ℤ} (hb : n b = 1) :
+    ∀ w ∈ matterLeft m n l b x, w.2 = 0 := by
+  have brane : ∀ i, ∀ u ∈ chargesLeft n l b x i, u.2 = 0 := fun i u hu => by
+    obtain ⟨r, -, rfl⟩ := Multiset.mem_map.1 hu
+    by_cases ib : i = b
+    · subst ib
+      have h1 : (r : ℕ) = 0 := by
+        have := r.isLt
+        omega
+      simp [h1, hb]
+    · simp [ib, hb]
+  intro w hw
+  unfold matterLeft at hw
+  rw [weights_eq] at hw
+  obtain ⟨i, -, hi⟩ := Multiset.mem_sum.1 hw
+  obtain ⟨j, -, hj⟩ := Multiset.mem_sum.1 hi
+  obtain ⟨⟨u, v⟩, huv, rfl⟩ := Multiset.mem_map.1 (Multiset.mem_nsmul.1 hj).2
+  obtain ⟨hu, hv⟩ := Multiset.mem_product.1 huv
+  rw [Prod.snd_sub, brane i u hu, brane j v hv, sub_zero]
+
+/-- **If one Higgs field on which light acts gives a mass to all charged strings on its stack, if there are strings on
+this stack, and if some matter feels the light that is left over, then the stack has exactly two branes.** With a single
+brane no light is left over, because the Higgs field feels light and breaks all of it. With three or more branes a part
+of the force of this stack is left over. Every string on it has parts that feel this force, and strings off the stack do
+not feel it. So these parts find no partner with the opposite charges. With two branes nothing of their force is left
+except for its part in the light that is left. "All charged strings" means those that feel one of the forces left over,
+and the masses are those of `MassesFromOneHiggs`. That one Higgs field breaks the whole force of an `SU(n)` only for
+`n = 2` is textbook. So the number two of the weak force need not be put in. -/
+theorem higgs_stack_has_two_branes {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {b j : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hj : m b j ≠ 0) (nj : n j ≠ 0) (hl : ∃ w ∈ matterLeft m n l b x, w.2 ≠ 0) :
+    n b = 2 := by
+  by_contra hne
+  have hw : 2 ≤ n b := by
+    have h1 := h.ends
+    have h2 : n b ≠ 1 := fun h3 => by
+      obtain ⟨w, hw, h4⟩ := hl
+      exact h4 (no_light_left h3 w hw)
+    omega
+  have h0 : m b b = 0 := by
+    have := h.turned b b
+    omega
+  have jb : j ≠ b := by
+    rintro rfl
+    exact hj h0
+  obtain ⟨r, hr⟩ : ∃ r : Fin (n b), (r : ℕ) = 1 := ⟨⟨1, by omega⟩, rfl⟩
+  obtain ⟨t⟩ : Nonempty (Fin (n j)) := ⟨⟨0, by omega⟩⟩
+  obtain ⟨u, hu, hur⟩ : ∃ u ∈ chargesLeft n l b x b, u.1 b r = (n b : ℤ) - 2 := by
+    refine ⟨_, Multiset.mem_map.2 ⟨r, Finset.mem_univ r, rfl⟩, ?_⟩
+    rw [ite_eq_right (not_not.2 rfl), ite_eq_right (by omega)]
+    simp [hr]
+  obtain ⟨v, hv, hvr⟩ : ∃ v ∈ chargesLeft n l b x j, v.1 b r = 0 := by
+    refine ⟨_, Multiset.mem_map.2 ⟨t, Finset.mem_univ t, rfl⟩, ?_⟩
+    rw [ite_eq_left jb]
+    simp [Pi.single_eq_of_ne jb.symm]
+  have off : ∀ w ∈ matterLeft (offStack b m) n l b x, w.1 b r = 0 := fun w hw => by
+    unfold matterLeft at hw
+    rw [weights_eq] at hw
+    obtain ⟨i, -, hi⟩ := Multiset.mem_sum.1 hw
+    obtain ⟨k, -, hk⟩ := Multiset.mem_sum.1 hi
+    obtain ⟨h1, h2⟩ := Multiset.mem_nsmul.1 hk
+    have h3 : i ≠ b ∧ k ≠ b := by
+      by_contra h4
+      exact h1 (by simp [offStack, show i = b ∨ k = b by tauto])
+    have h4 : ∀ i ≠ b, ∀ z ∈ chargesLeft n l b x i, z.1 b r = 0 := fun i ib z hz => by
+      obtain ⟨q, -, rfl⟩ := Multiset.mem_map.1 hz
+      rw [ite_eq_left ib]
+      simp [Pi.single_eq_of_ne ib.symm]
+    obtain ⟨⟨z, z'⟩, hz, rfl⟩ := Multiset.mem_map.1 h2
+    obtain ⟨h5, h6⟩ := Multiset.mem_product.1 hz
+    simp only [Prod.fst_sub, Pi.sub_apply]
+    rw [h4 i h3.1 z h5, h4 k h3.2 z' h6, sub_zero]
+  obtain ⟨w, hw, hwr⟩ : ∃ w ∈ matterLeft (onStack b m) n l b x, w.1 b r ≠ 0 := by
+    unfold matterLeft
+    rw [on_stack h0]
+    have ht := h.turned b j
+    rcases lt_or_gt_of_ne hj with h1 | h1
+    · refine ⟨u - v, Multiset.mem_sum.2 ⟨j, Finset.mem_univ j, Multiset.mem_add.2 (Or.inr (Multiset.mem_nsmul.2
+        ⟨by omega, Multiset.mem_map.2 ⟨(v, u), Multiset.mem_product.2 ⟨hv, hu⟩, rfl⟩⟩))⟩, ?_⟩
+      rw [Prod.fst_sub, Pi.sub_apply, Pi.sub_apply, hur, hvr]
+      omega
+    · refine ⟨v - u, Multiset.mem_sum.2 ⟨j, Finset.mem_univ j, Multiset.mem_add.2 (Or.inl (Multiset.mem_nsmul.2
+        ⟨by omega, Multiset.mem_map.2 ⟨(u, v), Multiset.mem_product.2 ⟨hu, hv⟩, rfl⟩⟩))⟩, ?_⟩
+      rw [Prod.fst_sub, Pi.sub_apply, Pi.sub_apply, hur, hvr]
+      omega
+  have h1 : w ∈ (matterLeft (onStack b m) n l b x).filter (· ≠ 0) :=
+    Multiset.mem_filter.2 ⟨hw, by rintro rfl; exact hwr rfl⟩
+  have h2 := Multiset.mem_map_of_mem (fun w => -w) h1
+  rw [h.masses] at h2
+  have h3 := off _ (Multiset.mem_filter.1 h2).1
+  rw [Prod.fst_neg, Pi.neg_apply, Pi.neg_apply, neg_eq_zero] at h3
+  exact hwr h3
+
+/-- Every family of quarks brings at least twelve matter fields, six quarks and their partners. The strings off the weak
+stack that feel nothing come on top. -/
+private theorem many_fields {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : MassesFromOneHiggs m n l b x) (hb : n b = 2) (hs : 3 ≤ n a) :
+    12 * (m a b).natAbs + partners m n l b x ≤ (stringsOnStacks m n).card := by
+  unfold partners
+  have e1 := field_count h hb
+  have kab : (m b a).natAbs = (m a b).natAbs := by rw [h.turned a b, Int.natAbs_neg]
+  have ga : (if n a = 1 ∧ (l a - l b = x ∨ l a - l b = -x) then 1 else 0) = 0 := ite_eq_right fun h4 => by omega
+  rw [← Finset.add_sum_erase Finset.univ (fun j => (m b j).natAbs * n j) (Finset.mem_univ a), kab] at e1
+  rw [← Finset.add_sum_erase Finset.univ (fun j => (m b j).natAbs *
+    if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) (Finset.mem_univ a), ga, mul_zero, zero_add] at e1
+  have e4 : ∑ j ∈ Finset.univ.erase a, ((m b j).natAbs * if n j = 1 ∧ (l j - l b = x ∨ l j - l b = -x) then 1 else 0) ≤
+      ∑ j ∈ Finset.univ.erase a, (m b j).natAbs * n j := Finset.sum_le_sum fun j _ => by
+    refine Nat.mul_le_mul_left _ ?_
+    split_ifs with h4
+    · exact h4.1.ge
+    · exact Nat.zero_le _
+  have e5 : (m a b).natAbs * 3 ≤ (m a b).natAbs * n a := Nat.mul_le_mul_left _ hs
+  omega
+
+/-- **The force `SU(k)` of a stack can tell a colour from its opposite exactly if the stack has at least three branes.**
+For two branes the opposite of one colour is the other colour (textbook). So "at least three" need not be put in as a
+number. -/
+theorem colours_differ_iff (k : ℕ) : StaysMassless (colours k) ↔ 3 ≤ k := by
+  constructor
+  · intro h
+    by_contra hk
+    refine h ?_
+    unfold colours
+    interval_cases k <;> decide +kernel
+  · intro hk h
+    have h1 := congrArg (fun W : Multiset (Fin k → ℤ) => (W.map fun w => ∑ y, w y ^ 3).sum) h
+    simp only [colours, Multiset.map_map, Function.comp_def, Pi.neg_apply, Odd.neg_pow (by decide : Odd 3),
+      Finset.sum_neg_distrib, (charge_sums _).1, Multiset.map_const', Multiset.sum_replicate, Finset.card_val,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
+    have h2 : (0 : ℤ) < k * (k * (k - 1) * (k - 2)) := by
+      have h3 : (3 : ℤ) ≤ k := by exact_mod_cast hk
+      have h4 : (0 : ℤ) < k - 1 := by linarith
+      have h5 : (0 : ℤ) < k - 2 := by linarith
+      positivity
+    linarith
+
+/-- With at least `K` families of quarks, where `K` is one, two or three, there are at least `15 K` matter fields
+besides the strings off the weak stack that feel nothing. With `15 K` of them the matter is `K` whole families and these
+strings, and there are `K` neutrinos. -/
+private theorem at_least_families {K : ℕ} (h1 : 1 ≤ K) (h3 : K ≤ 3) {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι}
+    {x : ℤ} (h : FeaturesOfOurWorld m n l a b x) (hK : K ≤ (m a b).natAbs) :
+    15 * K + partners m n l b x ≤ (stringsOnStacks m n).card ∧
+      ((stringsOnStacks m n).card = 15 * K + partners m n l b x →
+        neutrinos m n l b x = K ∧ IsFamilies K (partners m n l b x) m n l) := by
+  have hs := (colours_differ_iff _).1 h.colour
+  have hab : m a b ≠ 0 := fun h6 => by
+    rw [h6, Int.natAbs_zero] at hK
+    omega
+  have hb : n b = 2 := by
+    obtain ⟨e, he, hm, -⟩ := h.whole
+    exact higgs_stack_has_two_branes h.toMassesFromOneHiggs (j := a)
+      (by rw [h.turned a b]; exact neg_ne_zero.2 hab) (by omega) ⟨_, hm, he⟩
+  have h4 := many_fields (a := a) h.toMassesFromOneHiggs hb hs
+  by_cases h5 : (m a b).natAbs ≤ 3
+  · have key : (stringsOnStacks m n).card ≤ 15 * (m a b).natAbs + partners m n l b x →
+        (stringsOnStacks m n).card = 15 * (m a b).natAbs + partners m n l b x ∧
+          neutrinos m n l b x = (m a b).natAbs ∧ IsFamilies (m a b).natAbs (partners m n l b x) m n l := fun ht => by
+      obtain ⟨na, good, hD, hc⟩ := few_fields h.toMassesFromOneHiggs h.toNoWeakAnomaly hb hs h.neutrino hab h5 ht
+      obtain ⟨hDK, s, y, hs, hsK, hsy, hy, hx3, hg⟩ :=
+        charges_of_few h.toMassesFromOneHiggs h.toNoWeakAnomaly hb h.whole na hab good hD
+      have e1 := field_count h.toMassesFromOneHiggs hb
+      have e2 := (weak_counts h.toMassesFromOneHiggs hb).2
+      have kab : (m b a).natAbs = (m a b).natAbs := by rw [h.turned a b, Int.natAbs_neg]
+      rw [← e2, ← Finset.add_sum_erase Finset.univ (fun j => (m b j).natAbs * n j) (Finset.mem_univ a), kab, na,
+        hDK] at e1
+      unfold neutrinos partners
+      exact ⟨by omega, by omega, s, y, a, b, hs, hy, na, hb,
+        no_other_force h.toMassesFromOneHiggs hb fun j ja hj nj => (hg j ja hj nj).1,
+        weights_of_few h.toMassesFromOneHiggs hb na hab hs hsK hsy hy hx3 hDK hg⟩
+    constructor
+    · by_contra h6
+      have := (key (by omega)).1
+      omega
+    · intro h6
+      obtain ⟨h7, h8⟩ := key (by omega)
+      rwa [show K = (m a b).natAbs by omega]
+  · constructor
+    · omega
+    · intro h6
+      omega
+
+/-- If strings of two sets on the same stacks run the same way, the list of all charges is the sum of the two lists. -/
+private theorem matter_add {A B : ι → ι → ℤ} (hs : ∀ i j, 0 ≤ A i j * B i j) (K : ℕ) (n : ι → ℕ) (l : ι → ℤ) (b : ι)
+    (x : ℤ) : matterLeft (fun i j => K * A i j + B i j) n l b x = K • matterLeft A n l b x + matterLeft B n l b x := by
+  unfold matterLeft
+  rw [weights_eq, weights_eq, weights_eq, Finset.smul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.smul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_smul, ← add_smul]
+  congr 1
+  have hK := Int.natCast_nonneg K
+  rcases mul_nonneg_iff.1 (hs i j) with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rw [Int.toNat_add (mul_nonneg hK h1) h2, Int.toNat_mul hK h1, Int.toNat_natCast]
+  · rw [Int.toNat_of_nonpos h1, Int.toNat_of_nonpos h2,
+      Int.toNat_of_nonpos (add_nonpos (mul_nonpos_of_nonneg_of_nonpos hK h1) h2), mul_zero]
+
+/-- The masses and the anomalies of two sets on the same stacks, if their strings run the same way. -/
+private theorem sets_add {A B : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {b : ι} {x : ℤ} (hs : ∀ i j, 0 ≤ A i j * B i j)
+    (hA : MassesFromOneHiggs A n l b x ∧ NoWeakAnomaly A n l b)
+    (hB : MassesFromOneHiggs B n l b x ∧ NoWeakAnomaly B n l b) (K : ℕ) :
+    MassesFromOneHiggs (fun i j => K * A i j + B i j) n l b x ∧ NoWeakAnomaly (fun i j => K * A i j + B i j) n l b ∧
+      matterLeft (onStack b fun i j => K * A i j + B i j) n l b x =
+        K • matterLeft (onStack b A) n l b x + matterLeft (onStack b B) n l b x := by
+  have on : onStack b (fun i j => K * A i j + B i j) = fun i j => K * onStack b A i j + onStack b B i j := by
+    funext i j
+    unfold onStack
+    split_ifs <;> simp
+  have off : offStack b (fun i j => K * A i j + B i j) = fun i j => K * offStack b A i j + offStack b B i j := by
+    funext i j
+    unfold offStack
+    split_ifs <;> simp
+  have s1 : ∀ i j, 0 ≤ onStack b A i j * onStack b B i j := fun i j => by
+    unfold onStack
+    split_ifs
+    · exact hs i j
+    · simp
+  have s2 : ∀ i j, 0 ≤ offStack b A i j * offStack b B i j := fun i j => by
+    unfold offStack
+    split_ifs
+    · simp
+    · exact hs i j
+  refine ⟨⟨fun i j => ?_, hA.1.ends, hA.1.higgs, ?_⟩, ⟨fun hb => ?_, ?_⟩, ?_⟩
+  · rw [hA.1.turned i j, hB.1.turned i j]
+    ring
+  · rw [on, off, matter_add s1, matter_add s2, Multiset.filter_add, Multiset.filter_add, Multiset.filter_nsmul,
+      Multiset.filter_nsmul, Multiset.map_add, Multiset.map_nsmul, hA.1.masses, hB.1.masses]
+  · simp_rw [add_mul, mul_assoc]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    exact dvd_add ((hA.2.even_doublets hb).mul_left _) (hB.2.even_doublets hb)
+  · simp_rw [add_mul, mul_assoc (K : ℤ)]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hA.2.mixed, hB.2.mixed, mul_zero, add_zero]
+  · rw [on, matter_add s1]
+
+/-- **If a set of strings has the features of `FeaturesOfOurWorld`, then one or more copies of it on the same stacks
+have them too.** So these features alone do not fix the number of families. Only "as few as possible" does, together
+with a demand on the number of families of quarks. -/
+theorem copies_have_the_features {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : FeaturesOfOurWorld m n l a b x) {K : ℕ} (hK : K ≠ 0) :
+    FeaturesOfOurWorld (fun i j => K * m i j) n l a b x ∧
+      (stringsOnStacks (fun i j => K * m i j) n).card = K * (stringsOnStacks m n).card := by
+  have none : ∀ i j, 0 ≤ m i j * (0 : ι → ι → ℤ) i j := fun i j => by simp
+  have zero : ∀ M : ι → ι → ℤ, M = 0 → matterLeft M n l b x = 0 := fun M hM => by
+    rw [hM, matterLeft, weights_eq]
+    simp
+  have z1 : onStack b (0 : ι → ι → ℤ) = 0 := by
+    funext i j
+    simp [onStack]
+  have z2 : offStack b (0 : ι → ι → ℤ) = 0 := by
+    funext i j
+    simp [offStack]
+  have empty : MassesFromOneHiggs (0 : ι → ι → ℤ) n l b x ∧ NoWeakAnomaly (0 : ι → ι → ℤ) n l b :=
+    ⟨⟨by simp, h.ends, h.higgs, by rw [zero _ z1, zero _ z2]; rfl⟩, by simp, by simp⟩
+  have e1 : (fun i j => (K : ℤ) * m i j + (0 : ι → ι → ℤ) i j) = fun i j => K * m i j := by
+    funext i j
+    simp
+  have copies := matter_add none K n l b x
+  obtain ⟨h1, h2, h3⟩ := sets_add none ⟨h.toMassesFromOneHiggs, h.toNoWeakAnomaly⟩ empty K
+  rw [e1] at h1 h2 h3 copies
+  rw [zero _ z1, add_zero] at h3
+  rw [zero _ rfl, add_zero] at copies
+  obtain ⟨e, he, hm, hall⟩ := h.whole
+  refine ⟨⟨h1, h2, h.colour, ?_, e, he, ?_, fun q hq => hall q ?_⟩, ?_⟩
+  · unfold HasNeutrino
+    rw [h3]
+    exact Multiset.mem_nsmul.2 ⟨hK, h.neutrino⟩
+  · rw [copies]
+    exact Multiset.mem_nsmul.2 ⟨hK, hm⟩
+  · rw [copies] at hq
+    simpa only [Multiset.mem_nsmul, ne_eq, hK, not_false_eq_true, true_and] using hq
+  · rw [← card_left _ n l b x, copies, Multiset.card_nsmul, card_left m n l b x]
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- A test for whole charges: it is enough that `e` divides the charge under light plus `c` times one of the charges
+under a further force, for every matter field. -/
+private theorem whole_by_test {n : ι → ℕ} {S : Multiset ((∀ k, Fin (n k) → ℤ) × ℤ)} {e c : ℤ} (k : ι) (z : Fin (n k))
+    (hS : ∀ w ∈ S, e ∣ w.2 + c * w.1 k z) {q : ℤ} (hq : (0, q) ∈ AddSubgroup.closure {w | w ∈ S}) : e ∣ q := by
+  have key : ∀ w ∈ AddSubgroup.closure {w | w ∈ S}, e ∣ w.2 + c * w.1 k z := fun w hw => by
+    induction hw using AddSubgroup.closure_induction with
+    | mem w hw => exact hS w hw
+    | zero => simp
+    | add u v _ _ hu hv =>
+      have h1 := dvd_add hu hv
+      rwa [show u.2 + c * u.1 k z + (v.2 + c * v.1 k z) = (u + v).2 + c * (u + v).1 k z by
+        rw [Prod.fst_add, Prod.snd_add, Pi.add_apply, Pi.add_apply]; ring] at h1
+    | neg u _ hu =>
+      have h1 := (dvd_neg (a := e)).2 hu
+      rwa [show -(u.2 + c * u.1 k z) = (-u).2 + c * (-u).1 k z by
+        rw [Prod.fst_neg, Prod.snd_neg, Pi.neg_apply, Pi.neg_apply]; ring] at h1
+  simpa using key _ hq
+
+/-- The strings of one family on stacks of three, two, one, one and one branes. None of them ends on the last stack. -/
+private def oneFamily : Fin 5 → Fin 5 → ℤ :=
+  ![![0, 1, -1, -1, 0], ![-1, 0, 0, 1, 0], ![1, 0, 0, -1, 0], ![1, -1, 1, 0, 0], ![0, 0, 0, 0, 0]]
+
+/-- The strings of three families of quarks with one doublet of the charges `-1` and `-2` and its partners, on the same
+stacks. -/
+private def oneWideDoublet : Fin 5 → Fin 5 → ℤ :=
+  ![![0, 3, -3, -3, 0], ![-3, 0, 0, 0, -1], ![3, 0, 0, -1, 0], ![3, 0, 1, 0, 1], ![0, 1, 0, -1, 0]]
+
+/-- The kernel checks the demands for the two sets on the same stacks. The second one has no neutrino. -/
+private theorem two_sets :
+    (∀ M ∈ [oneFamily, oneWideDoublet], MassesFromOneHiggs M (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3 ∧
+      NoWeakAnomaly M (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 ∧
+        ∀ w ∈ matterLeft M (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3, 6 ∣ w.2 + 2 * w.1 0 ⟨0, by decide⟩) ∧
+      HasNeutrino oneFamily (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3 ∧
+        ¬ HasNeutrino oneWideDoublet (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3 ∧
+          (∀ M ∈ [oneFamily, oneWideDoublet],
+            (0, 6) ∈ matterLeft M (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3) ∧
+            (matterLeft oneFamily (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3).card = 15 ∧
+              (matterLeft oneWideDoublet (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3).card = 40 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro M hM
+    have hM' : M = oneFamily ∨ M = oneWideDoublet := by simpa using hM
+    rcases hM' with rfl | rfl
+    · refine ⟨⟨by decide +kernel, by decide, by decide, ?_⟩, ⟨fun _ => by decide +kernel, by decide +kernel⟩, ?_⟩
+      · unfold matterLeft
+        decide +kernel
+      · unfold matterLeft
+        decide +kernel
+    · refine ⟨⟨by decide +kernel, by decide, by decide, ?_⟩, ⟨fun _ => by decide +kernel, by decide +kernel⟩, ?_⟩
+      · unfold matterLeft
+        decide +kernel
+      · unfold matterLeft
+        decide +kernel
+  · unfold HasNeutrino matterLeft
+    decide +kernel
+  · unfold HasNeutrino matterLeft
+    decide +kernel
+  · unfold matterLeft
+    decide +kernel
+  · rw [card_left, card_strings]
+    decide +kernel
+  · rw [card_left, card_strings]
+    decide +kernel
+
+/-- One family has the features. -/
+private theorem one_family_features :
+    FeaturesOfOurWorld oneFamily (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 0 1 3 := by
+  obtain ⟨h1, h2, -, h3, -⟩ := two_sets
+  obtain ⟨h4, h5, h6⟩ := h1 oneFamily (by simp)
+  exact ⟨h4, h5, (colours_differ_iff 3).2 le_rfl, h2, 6, by decide, h3 _ (by simp), fun q hq =>
+    whole_by_test (0 : Fin 5) _ h6 hq⟩
+
+/-- Any number of families has the features. -/
+private theorem families_exist {K : ℕ} (hK : K ≠ 0) :
+    ∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ) (a b : Fin 5) (x : ℤ),
+      FeaturesOfOurWorld m n l a b x ∧ (m a b).natAbs = K ∧ (stringsOnStacks m n).card = 15 * K := by
+  obtain ⟨h1, h2⟩ := copies_have_the_features one_family_features hK
+  refine ⟨_, _, _, _, _, _, h1, ?_, ?_⟩
+  · simp [oneFamily]
+  · have h3 := two_sets.2.2.2.2.1
+    rw [card_left] at h3
+    rw [h2, h3, mul_comm]
+
+/-- For four or more families of quarks a set with five matter fields fewer than whole families has the features. It
+consists of `K - 3` whole families and the set `oneWideDoublet`. -/
+private theorem fewer_than_families {K : ℕ} (hK : 4 ≤ K) :
+    ∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ) (a b : Fin 5) (x : ℤ),
+      FeaturesOfOurWorld m n l a b x ∧ (m a b).natAbs = K ∧ (stringsOnStacks m n).card + 5 = 15 * K := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (show 3 ≤ K by omega)
+  have hk : k ≠ 0 := by omega
+  obtain ⟨h1, h2, -, h3, h4, h5⟩ := two_sets
+  obtain ⟨a1, a2, a3⟩ := h1 oneFamily (by simp)
+  obtain ⟨b1, b2, b3⟩ := h1 oneWideDoublet (by simp)
+  have same : ∀ i j, 0 ≤ oneFamily i j * oneWideDoublet i j := by decide +kernel
+  obtain ⟨c1, c2, c3⟩ := sets_add same ⟨a1, a2⟩ ⟨b1, b2⟩ k
+  have c4 := matter_add same k (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, 10] 1 3
+  refine ⟨_, _, _, 0, 1, 3, ⟨c1, c2, (colours_differ_iff 3).2 le_rfl, ?_, 6, by decide, ?_, fun q hq =>
+    whole_by_test (c := 2) (0 : Fin 5) (⟨0, by decide⟩) ?_ hq⟩, ?_, ?_⟩
+  · unfold HasNeutrino
+    rw [c3]
+    exact Multiset.mem_add.2 (Or.inl (Multiset.mem_nsmul.2 ⟨hk, h2⟩))
+  · rw [c4]
+    exact Multiset.mem_add.2 (Or.inr (h3 _ (by simp)))
+  · rw [c4]
+    intro w hw
+    rcases Multiset.mem_add.1 hw with hw | hw
+    · exact a3 w (Multiset.mem_nsmul.1 hw).2
+    · exact b3 w hw
+  · have e1 : oneFamily 0 1 = 1 := rfl
+    have e2 : oneWideDoublet 0 1 = 3 := rfl
+    rw [e1, e2]
+    omega
+  · have h6 := congrArg Multiset.card c4
+    rw [card_left, Multiset.card_add, Multiset.card_nsmul, h4, h5] at h6
+    omega
+
+/-- **Of all sets of stacks with the features of `FeaturesOfOurWorld` and with at least `K` families of quarks, where
+`K` is one, two or three, those with the fewest matter fields are exactly those whose matter is `K` families of the
+Standard Model or of its mirror image, with all charges.** Strings between the stacks are the only matter, and the
+smallest number of matter fields is `15 K`. The demands do not say that leptons come in families, how many of these
+there are, or which charges they have. For four or more families of quarks this fails
+(`whole_families_are_the_smallest_iff`). -/
+theorem families_are_the_smallest_matter_iff {K : ℕ} (h1 : 1 ≤ K) (h3 : K ≤ 3) {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ}
+    (h : ∃ a b x, FeaturesOfOurWorld m n l a b x ∧ K ≤ (m a b).natAbs) :
+    IsFamilies K 0 m n l ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ},
+        (∃ a b x, FeaturesOfOurWorld m' n' l' a b x ∧ K ≤ (m' a b).natAbs) →
+          (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card := by
+  constructor
+  · rintro hF κ _ _ m' n' l' ⟨a, b, x, h', hK⟩
+    rw [families_card hF]
+    have := (at_least_families h1 h3 h' hK).1
+    omega
+  · intro hs
+    obtain ⟨m', n', l', a', b', x', h4, h5, h6⟩ := families_exist (show K ≠ 0 by omega)
+    obtain ⟨a, b, x, h7, h8⟩ := h
+    obtain ⟨h9, h10⟩ := at_least_families h1 h3 h7 h8
+    have h11 := hs ⟨a', b', x', h4, h5.ge⟩
+    have h12 := (h10 (by omega)).2
+    rwa [show partners m n l b x = 0 by omega] at h12
+
+/-- **Take all sets of stacks in which strings between the stacks are the only matter, one Higgs field that feels light
+gives all charged matter its mass, there is a neutrino, everything free has a whole charge, the quarks feel a force that
+tells a colour from its opposite, their mixing can tell matter from antimatter, and the weak force has no anomaly. The
+sets with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its
+mirror image, with all charges, and nothing else.** They have `45` matter fields, and nothing else is counted. The
+demands contain no number of our world, except that there is one Higgs field and one light: not the two of the weak
+force, not the three colours, not the charges and not the number of families. But this is no explanation of three
+families. That mixing can tell matter from antimatter only from three families on is the theorem of M. Kobayashi and T.
+Maskawa (1973), see `matter_differs_iff`, and "as few as possible" then leaves three. The facts are taken from our world
+and were chosen after the answer was known. The Higgs field is put in and is not counted. No strength of a force and no
+mass follows. -/
+theorem three_families_are_the_smallest_matter_iff {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ}
+    (h : ∃ a b x, FeaturesOfOurWorld m n l a b x ∧ MixingTellsAntimatter m a b) :
+    IsFamilies 3 0 m n l ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ},
+        (∃ a b x, FeaturesOfOurWorld m' n' l' a b x ∧ MixingTellsAntimatter m' a b) →
+          (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card := by
+  simp only [MixingTellsAntimatter, matter_differs_iff] at h ⊢
+  exact families_are_the_smallest_matter_iff (by norm_num) le_rfl h
+
+/-- **For a whole number `K ≥ 1`, `K` whole families are the smallest matter with the features of `FeaturesOfOurWorld`
+and at least `K` families of quarks exactly if `K` is at most three.** From four families of quarks on there is a set
+with five fields fewer. In it three doublets of leptons and their partners, nine matter fields, have made room for one
+doublet with the charges `-1` and `-2`, in units in which the electron has `-1`, and its two partners, four matter
+fields. This one doublet does as much for the anomaly of the weak force with light as three doublets of leptons do. With
+exactly three families of quarks it would take the place of all doublets of leptons, and no neutrino would be left. So
+three is the largest number of families that are the smallest matter in this sense, and it is the smallest number for
+which mixing can tell matter from antimatter (`matter_differs_iff`). That both numbers are three was noticed when the
+proof was written, and it is no further test, because the same facts about our world are put in. -/
+theorem whole_families_are_the_smallest_iff {K : ℕ} (hK : K ≠ 0) {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ}
+    (h : IsFamilies K 0 m n l) :
+    (∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ},
+      (∃ a b x, FeaturesOfOurWorld m' n' l' a b x ∧ K ≤ (m' a b).natAbs) →
+        (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card) ↔ K ≤ 3 := by
+  constructor
+  · intro hs
+    by_contra h4
+    obtain ⟨m', n', l', a, b, x, h5, h6, h7⟩ := fewer_than_families (show 4 ≤ K by omega)
+    have h8 := hs ⟨a, b, x, h5, h6.ge⟩
+    rw [families_card h] at h8
+    omega
+  · rintro h3 κ _ _ m' n' l' ⟨a, b, x, h', h4⟩
+    rw [families_card h]
+    have := (at_least_families (by omega) h3 h' h4).1
+    omega
+
+/-- There is a table of rank `r` with any numbers of rows and columns that are at least `r`. -/
+private theorem rank_exists {r z w : ℕ} (h1 : r ≤ z) (h2 : r ≤ w) : ∃ M : Matrix (Fin z) (Fin w) ℂ, r ≤ M.rank := by
+  obtain ⟨P, hP⟩ : ∃ P : Matrix (Fin r) (Fin z) ℂ, P * P.transpose = 1 :=
+    ⟨(1 : Matrix (Fin z) (Fin z) ℂ).submatrix (Fin.castLE h1) id, by
+      rw [Matrix.transpose_submatrix, Matrix.transpose_one, ← Matrix.submatrix_mul _ _ _ _ _ Function.bijective_id,
+        Matrix.one_mul, Matrix.submatrix_one _ (Fin.castLE_injective h1)]⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Matrix (Fin r) (Fin w) ℂ, Q * Q.transpose = 1 :=
+    ⟨(1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE h2) id, by
+      rw [Matrix.transpose_submatrix, Matrix.transpose_one, ← Matrix.submatrix_mul _ _ _ _ _ Function.bijective_id,
+        Matrix.one_mul, Matrix.submatrix_one _ (Fin.castLE_injective h2)]⟩
+  refine ⟨P.transpose * Q, ?_⟩
+  have h3 : P * (P.transpose * Q) * Q.transpose = 1 := by
+    rw [← Matrix.mul_assoc, hP, Matrix.one_mul, hQ]
+  calc r = (1 : Matrix (Fin r) (Fin r) ℂ).rank := by rw [Matrix.rank_one, Fintype.card_fin]
+    _ = (P * (P.transpose * Q) * Q.transpose).rank := by rw [h3]
+    _ ≤ (P * (P.transpose * Q)).rank := Matrix.rank_mul_le_left _ _
+    _ ≤ (P.transpose * Q).rank := Matrix.rank_mul_le_right _ _
+
+/-- The strings of three families on stacks of three, two, one, one and one branes, and `r` strings between two single
+branes with the same charge. -/
+private def withPartners (r : ℤ) : Fin 5 → Fin 5 → ℤ :=
+  ![![0, 3, -3, -3, 0], ![-3, 0, 0, 3, 0], ![3, 0, 0, -3, 0], ![3, -3, 3, 0, r], ![0, 0, 0, -r, 0]]
+
+/-- Three families with up to three strings that feel nothing have the features, and that many neutrinos can have a
+mass. -/
+private theorem partners_exist {r : ℕ} (hr : r ≤ 3) :
+    FeaturesOfOurWorld (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 0 1 3 ∧
+      NeutrinosCanHaveMass r (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 ∧
+        (stringsOnStacks (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ)).card = 45 + r := by
+  have key : MassesFromOneHiggs (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 ∧
+      NoWeakAnomaly (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 ∧
+        (∀ w ∈ matterLeft (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3,
+          6 ∣ w.2 + 2 * w.1 0 ⟨0, by decide⟩) ∧
+          (0, 6) ∈ matterLeft (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 ∧
+            neutrinos (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 = 3 ∧
+              partners (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 = r ∧
+                (stringsOnStacks (withPartners r) (![3, 2, 1, 1, 1] : Fin 5 → ℕ)).card = 45 + r := by
+    rw [card_strings]
+    unfold neutrinos partners
+    interval_cases r <;>
+      exact ⟨⟨by decide +kernel, by decide, by decide, by unfold matterLeft; decide +kernel⟩,
+        ⟨fun _ => by decide +kernel, by decide +kernel⟩, by unfold matterLeft; decide +kernel,
+        by unfold matterLeft; decide +kernel, by unfold matterLeft; decide +kernel,
+        by unfold matterLeft; decide +kernel, by decide +kernel⟩
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := key
+  refine ⟨⟨h1, h2, (colours_differ_iff 3).2 le_rfl, ?_, 6, by decide, h4, fun q hq =>
+    whole_by_test (0 : Fin 5) _ h3 hq⟩, rank_exists (by omega) h6.ge, h7⟩
+  exact Multiset.one_le_count_iff_mem.1 (by unfold neutrinos at h5; omega)
+
+/-- **Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter
+from antimatter and couplings of the Higgs field with neutrinos and their partners can give a mass to at least `r`
+neutrinos, where `r` is at most three, those with the fewest matter fields are exactly those whose matter is three
+families of the Standard Model or of its mirror image and `r` strings that feel none of the forces.** Strings between
+the stacks are the only matter, and the smallest number of matter fields is `45 + r`. Two different gaps between the
+masses of neutrinos are measured, so at least two neutrinos have a mass. For `r = 2` there are `47` matter fields. This
+number two is put in. If neutrinos get their masses in another way, for example from couplings that contain the Higgs
+field twice, the further strings are not needed. -/
+theorem matter_with_neutrino_masses_iff {r : ℕ} (hr : r ≤ 3) {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ}
+    (h : ∃ a b x, FeaturesOfOurWorld m n l a b x ∧ MixingTellsAntimatter m a b ∧ NeutrinosCanHaveMass r m n l b x) :
+    IsFamilies 3 r m n l ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ},
+        (∃ a b x, FeaturesOfOurWorld m' n' l' a b x ∧ MixingTellsAntimatter m' a b ∧
+          NeutrinosCanHaveMass r m' n' l' b x) → (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card := by
+  simp only [MixingTellsAntimatter, matter_differs_iff] at h ⊢
+  constructor
+  · rintro hF κ _ _ m' n' l' ⟨a, b, x, h', hK, M, hM⟩
+    rw [families_card hF]
+    have h1 := (at_least_families (by norm_num) le_rfl h' hK).1
+    have h2 := hM.trans M.rank_le_width
+    omega
+  · intro hs
+    obtain ⟨h1, h2, h3⟩ := partners_exist hr
+    have h4 := hs ⟨0, 1, 3, h1, by simp [withPartners], h2⟩
+    obtain ⟨a, b, x, h5, h6, M, hM⟩ := h
+    obtain ⟨h7, h8⟩ := at_least_families (by norm_num) le_rfl h5 h6
+    have h9 := hM.trans M.rank_le_width
+    have h10 := (h8 (by omega)).2
+    rwa [show partners m n l b x = r by omega] at h10
+
+/-- **In the smallest matter with the features of `FeaturesOfOurWorld`, with a mixing of the quarks that can tell matter
+from antimatter and with a mass for at least two neutrinos from couplings of the Higgs field with neutrinos and their
+partners, there are three neutrinos, and a combination of them gets no mass from these couplings, whatever their
+strengths are.** The table of all masses of the three neutrinos and their two partners has four blocks. The neutrinos
+have no masses of their own, because the weak force acts on them, and couplings of two neutrinos with the Higgs field
+taken twice are left out. The couplings `M` with the Higgs field join neutrinos and partners. The partners may have any
+masses of their own, the table `R`. Since there are fewer partners than neutrinos, some combination `v` of the neutrinos
+couples with no partner, and the table takes it to zero. This is known for every model with three neutrinos and two
+partners (P. H. Frampton, S. L. Glashow and T. Yanagida, 2002). It is a statement about the table of masses, and quantum
+corrections can still give this neutrino a tiny mass. It says nothing about our world unless this world takes as few
+matter fields as possible in this sense and its neutrinos get their masses in this way. If both were so, a mass measured
+for the lightest neutrino could contradict it. -/
+theorem one_neutrino_has_no_mass {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : FeaturesOfOurWorld m n l a b x) (hm : MixingTellsAntimatter m a b) (h2 : NeutrinosCanHaveMass 2 m n l b x)
+    (hF : IsFamilies 3 2 m n l) :
+    neutrinos m n l b x = 3 ∧
+      ∀ (M : Matrix (Fin (neutrinos m n l b x)) (Fin (partners m n l b x)) ℂ)
+        (R : Matrix (Fin (partners m n l b x)) (Fin (partners m n l b x)) ℂ),
+        ∃ v ≠ 0, (Matrix.fromBlocks 0 M M.transpose R).mulVec (Sum.elim v 0) = 0 := by
+  simp only [MixingTellsAntimatter, matter_differs_iff] at hm
+  obtain ⟨h3, h4⟩ := at_least_families (by norm_num) le_rfl h hm
+  obtain ⟨M₀, hM₀⟩ := h2
+  have h5 := hM₀.trans M₀.rank_le_width
+  have h6 := families_card hF
+  obtain ⟨h7, -⟩ := h4 (by omega)
+  refine ⟨h7, fun M R => ?_⟩
+  have h8 : partners m n l b x < neutrinos m n l b x := by omega
+  obtain ⟨v, hv, v0⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := M.transpose.mulVecLin)
+    (by simpa using h8))
+  refine ⟨v, v0, ?_⟩
+  have h9 : M.transpose.mulVec v = 0 := LinearMap.mem_ker.1 hv
+  rw [Matrix.fromBlocks_mulVec]
+  funext i
+  rcases i with i | i <;> simp [h9]
+
+/-- **If one of these six demands of `FeaturesOfOurWorld` is left out, fewer than 45 matter fields are enough for three
+families of quarks: 24 without the masses from the Higgs field, 39 without whole charges, 40 without a neutrino, 30 with
+two colours, 39 if the weak force may have an anomaly together with light, and 43 if the number of doublets may be
+odd.** In each case all the others hold. That no set of its kind has fewer matter fields is not claimed. If in place of
+the demand on the mixing only at least one family of quarks is asked for, one family is enough
+(`families_are_the_smallest_matter_iff`). In the first example there are the doublets of three families and nothing
+else. In the second one there is only one family of leptons, with three times the usual charges if the doublets of
+quarks have the usual one. In the third one all leptons of the weak force are in one doublet with the charges `-1` and
+`-2`. In the fifth one there is one family of leptons with the usual charges. -/
+theorem each_feature_is_needed :
+    (∃ (m : Fin 3 → Fin 3 → ℤ) (n : Fin 3 → ℕ) (l : Fin 3 → ℤ) (a b : Fin 3) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 24 ∧ ((∀ i j, m j i = -m i j) ∧ n b ≠ 0 ∧ x ≠ 0) ∧
+        ¬ MassesFromOneHiggs m n l b x ∧ NoWeakAnomaly m n l b ∧ StaysMassless (colours (n a)) ∧
+          HasNeutrino m n l b x ∧ WholeCharges m n l b x) ∧
+    (∃ (m : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ) (a b : Fin 4) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 39 ∧ MassesFromOneHiggs m n l b x ∧ NoWeakAnomaly m n l b ∧
+        StaysMassless (colours (n a)) ∧ HasNeutrino m n l b x ∧ ¬ WholeCharges m n l b x) ∧
+    (∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ) (a b : Fin 5) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 40 ∧ MassesFromOneHiggs m n l b x ∧ NoWeakAnomaly m n l b ∧
+        StaysMassless (colours (n a)) ∧ ¬ HasNeutrino m n l b x ∧ WholeCharges m n l b x) ∧
+    (∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ) (a b : Fin 5) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 30 ∧ MassesFromOneHiggs m n l b x ∧ NoWeakAnomaly m n l b ∧
+        ¬ StaysMassless (colours (n a)) ∧ HasNeutrino m n l b x ∧ WholeCharges m n l b x) ∧
+    (∃ (m : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ) (a b : Fin 4) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 39 ∧ MassesFromOneHiggs m n l b x ∧
+        ((2 : ℤ) ∣ ∑ j, m b j * n j) ∧ ∑ j, m b j * n j * (l j - l b) ≠ 0 ∧
+          StaysMassless (colours (n a)) ∧ HasNeutrino m n l b x ∧ WholeCharges m n l b x) ∧
+    ∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ) (a b : Fin 5) (x : ℤ),
+      m a b = 3 ∧ (stringsOnStacks m n).card = 43 ∧ MassesFromOneHiggs m n l b x ∧
+        (¬ (2 : ℤ) ∣ ∑ j, m b j * n j) ∧ ∑ j, m b j * n j * (l j - l b) = 0 ∧
+          StaysMassless (colours (n a)) ∧ HasNeutrino m n l b x ∧ WholeCharges m n l b x := by
+  have three := (colours_differ_iff 3).2 le_rfl
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨![![0, 3, 0], ![-3, 0, -3], ![0, 3, 0]], ![3, 2, 1], ![0, 1, 4], 0, 1, 3, rfl,
+      by rw [card_strings]; decide +kernel, ⟨by decide +kernel, by decide, by decide⟩, fun h => ?_,
+      ⟨fun _ => by decide +kernel, by decide +kernel⟩, three, by unfold HasNeutrino matterLeft; decide +kernel, -6,
+      by decide, by unfold matterLeft; decide +kernel,
+      fun q hq => whole_by_test (c := 2) (0 : Fin 3) (⟨0, by decide⟩) (by unfold matterLeft; decide +kernel) hq⟩
+    have h1 := h.masses
+    unfold matterLeft at h1
+    revert h1
+    decide +kernel
+  · have h1 : MassesFromOneHiggs ![![0, 3, -3, -3], ![-3, 0, 0, -1], ![3, 0, 0, 1], ![3, 1, -1, 0]]
+        (![3, 2, 1, 1] : Fin 4 → ℕ) (![1, 0, 9, -9] : Fin 4 → ℤ) 1 9 :=
+      ⟨by decide +kernel, by decide, by decide, by unfold matterLeft; decide +kernel⟩
+    have h2 : NoWeakAnomaly ![![0, 3, -3, -3], ![-3, 0, 0, -1], ![3, 0, 0, 1], ![3, 1, -1, 0]]
+        (![3, 2, 1, 1] : Fin 4 → ℕ) (![1, 0, 9, -9] : Fin 4 → ℤ) 1 :=
+      ⟨fun _ => by decide +kernel, by decide +kernel⟩
+    refine ⟨_, _, _, 0, _, _, rfl, by rw [card_strings]; decide +kernel, h1, h2, three, ?_, fun h3 => ?_⟩
+    · unfold HasNeutrino matterLeft
+      decide +kernel
+    · have h4 := (charges_of_few h1 h2 rfl h3 (a := 0) rfl (by decide) (by decide +kernel) (by decide +kernel)).1
+      revert h4
+      decide +kernel
+  · obtain ⟨h1, -, h2, h3, -, h4⟩ := two_sets
+    obtain ⟨h5, h6, h7⟩ := h1 oneWideDoublet (by simp)
+    rw [card_left] at h4
+    exact ⟨_, _, _, 0, _, _, rfl, h4, h5, h6, three, h2, 6, by decide, h3 _ (by simp), fun q hq =>
+      whole_by_test (0 : Fin 5) _ h7 hq⟩
+  · refine ⟨![![0, 3, -3, -3, 0], ![-3, 0, 1, 1, 0], ![3, -1, 0, -1, 1], ![3, -1, 1, 0, 0], ![0, 0, -1, 0, 0]],
+      ![2, 2, 1, 1, 1], ![0, 0, 1, -1, -1], 0, 1, 1, rfl, by rw [card_strings]; decide +kernel,
+      ⟨by decide +kernel, by decide, by decide, by unfold matterLeft; decide +kernel⟩,
+      ⟨fun _ => by decide +kernel, by decide +kernel⟩, fun h => absurd ((colours_differ_iff 2).1 h) (by decide),
+      by unfold HasNeutrino matterLeft; decide +kernel, 2, by decide, by unfold matterLeft; decide +kernel,
+      fun q hq => whole_by_test (c := 1) (0 : Fin 5) (⟨0, by decide⟩) (by unfold matterLeft; decide +kernel) hq⟩
+  · exact ⟨![![0, 3, -3, -3], ![-3, 0, 0, 1], ![3, 0, 0, -1], ![3, -1, 1, 0]], ![3, 2, 1, 1], ![0, 1, 4, -2], 0, 1, 3,
+      rfl, by rw [card_strings]; decide +kernel,
+      ⟨by decide +kernel, by decide, by decide, by unfold matterLeft; decide +kernel⟩, by decide +kernel,
+      by decide +kernel, three, by unfold HasNeutrino matterLeft; decide +kernel, 6, by decide,
+      by unfold matterLeft; decide +kernel,
+      fun q hq => whole_by_test (c := 2) (0 : Fin 4) (⟨0, by decide⟩) (by unfold matterLeft; decide +kernel) hq⟩
+  · exact ⟨![![0, 3, -3, -3, 0], ![-3, 0, 0, 1, 1], ![3, 0, 0, -1, -1], ![3, -1, 1, 0, -1], ![0, -1, 1, 1, 0]],
+      ![3, 2, 1, 1, 1], ![0, 1, 4, -2, -5], 0, 1, 3, rfl, by rw [card_strings]; decide +kernel,
+      ⟨by decide +kernel, by decide, by decide, by unfold matterLeft; decide +kernel⟩, by decide +kernel,
+      by decide +kernel, three, by unfold HasNeutrino matterLeft; decide +kernel, 3, by decide,
+      by unfold matterLeft; decide +kernel,
+      fun q hq => whole_by_test (c := 2) (0 : Fin 5) (⟨0, by decide⟩) (by unfold matterLeft; decide +kernel) hq⟩
+
+end SmallestMatterWithHiggs
 
 /-! ### The round trip as a braid of three strands
 

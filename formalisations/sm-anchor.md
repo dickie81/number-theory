@@ -1204,6 +1204,47 @@ The module proves:
   general, that meet these demands and carry `SMAnchor.CarriesFamiliesWithLight u v 1`. So among all sets of this kind,
   whatever `k` is, those with the smallest `∑ n i` and then the smallest number of matter fields are exactly those with
   `u = ±1` and `v = 0` or `−u`.
+- **The smallest matter with a Higgs field, a neutrino and whole charges** (`SMAnchor.higgs_stack_has_two_branes`,
+  `SMAnchor.colours_differ_iff`, `SMAnchor.copies_have_the_features`, `SMAnchor.families_are_the_smallest_matter_iff`,
+  `SMAnchor.three_families_are_the_smallest_matter_iff`, `SMAnchor.whole_families_are_the_smallest_iff`,
+  `SMAnchor.matter_with_neutrino_masses_iff`, `SMAnchor.one_neutrino_has_no_mass`, `SMAnchor.each_feature_is_needed`):
+  let `n i ≥ 0` branes with the charge `l i` under light lie on the place `i` of a finite set of places, and let
+  `m i j = −m j i` be the net number of strings from `i` to `j`. Let `b` be a place with `n b ≥ 1` and let `x ≠ 0` be a
+  whole number. `SMAnchor.matterLeft` lists the charges of all strings under the forces that are left over when a field
+  takes its value that ends on `b`, as a string does, and has the charge `x` under light. The value points along the
+  first brane of `b`. The charges are those under `SU(n k)` for `k ≠ b`, under the group `SU(n b − 1)` of the other
+  branes of `b`, and under one mixture of light and `SU(n b)`, which is `(n b − 1) l i` for the branes of `i ≠ b`,
+  `(n b − 1) (l b − x)` for the first brane of `b` and `(n b − 1) l b + x` for its others. `SMAnchor.MassesFromOneHiggs`
+  says that the strings on `b` whose charges are not all zero have, as a list, exactly the opposite charges of the
+  strings off `b` whose charges are not all zero. If this holds, some string joins `b` with a stack that is not empty,
+  and some string has a charge under the mixture that is not zero, then `n b = 2`. The list of the charges of `k` branes
+  under `SU(k)` differs from that of the opposite ones exactly for `k ≥ 3`. `SMAnchor.FeaturesOfOurWorld` says that
+  `SMAnchor.MassesFromOneHiggs` holds and that there is a place `a` for whose `n a` branes these two lists differ. It
+  also says that `∑ⱼ m b j n j` is even if `n b = 2`, that `∑ⱼ m b j n j (l j − l b) = 0`, and that some string on `b`
+  has only charges that are zero. And it says that some string has the charge `e ≠ 0` under the mixture and no other
+  charge, and that `e` divides `q` whenever charges of strings and their opposites add up to the charge `q` under the
+  mixture and to zero otherwise. With a set of strings any number `K ≥ 1` of copies has these features too.
+  `SMAnchor.IsFamilies K r` says that there are `a` and `b` with `n a = 3` and `n b = 2`, that no string joins a brane
+  with another stack of two or more branes, and that there are a sign `s = ±1` and `y ≠ 0` such that, with the charges
+  of `SMAnchor.lightWeights` for the branes, the list of the charges of all strings under the strong force, the weak
+  force and light is `K` times the list of `SMAnchor.smFamily` with `y` times its `6Y`, together with `r` entries whose
+  charges are all zero. For `s = −1` colour is turned over in `SMAnchor.lightWeights`. Now let `K` be `1`, `2` or `3`.
+  Of the sets with these features and with `|m a b| ≥ K`, those with the smallest number of matter fields, which is
+  `15 K`, are exactly those with `SMAnchor.IsFamilies K 0`. If in place of `|m a b| ≥ K` some unitary matrix with
+  `|m a b|` rows cannot be made real by phases for its rows and columns, they are exactly those with
+  `SMAnchor.IsFamilies 3 0`. Let `K ≥ 1` be any number, and let a set have `SMAnchor.IsFamilies K 0`. Then no set with
+  these features and with `|m a b| ≥ K` has fewer matter fields if and only if `K ≤ 3`. For `K ≥ 4` a set with
+  `15 K − 5` matter fields is in the proof. Let `z` and `z'` be the numbers of strings on `b` and off `b` whose charges
+  are all zero (`SMAnchor.neutrinos`, `SMAnchor.partners`). `SMAnchor.NeutrinosCanHaveMass r` says that some complex
+  matrix with `z` rows and `z'` columns has at least the rank `r`. Let `r ≤ 3`. Of the sets with the features, with such
+  a unitary matrix for `|m a b|` and with `SMAnchor.NeutrinosCanHaveMass r`, those with the smallest number of matter
+  fields, which is `45 + r`, are exactly those with `SMAnchor.IsFamilies 3 r`. For `r = 2` such a set has `z = 3`, and
+  for all complex matrices `M` with three rows and two columns and `R` with two rows and two columns some vector `v ≠ 0`
+  with three entries is, with two zeros after it, taken to zero by the matrix with the blocks `0`, `M`, `Mᵀ` and `R`.
+  And there are sets with `m a b = 3` and fewer than `45` matter fields that have all these features but one: `24`
+  without the demand that the two lists of strings are opposite, `39` without the demand on `e`, `40` without a string
+  on `b` whose charges are zero, `30` with `n a = 2`, `39` without `∑ⱼ m b j n j (l j − l b) = 0`, and `43` with an odd
+  `∑ⱼ m b j n j`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3500,6 +3541,48 @@ an arithmetic home and show where that home stops.
   before the three families (by program, not formalised). As they stand, the sets are not our world. Nobody has seen
   three pairs of Higgs-like doublets. How they and the quarks and leptons get their masses is not asked here, and no
   strength of a force follows.
+- **Take stacks of branes with strings between them as the only matter, and let the weak force have no anomaly. Put in
+  five plain facts about our world: a single Higgs field that feels light gives all charged matter its mass, there is a
+  neutrino, everything free has a whole charge, the strong force tells a colour from its opposite, and the mixing of the
+  quarks can tell matter from antimatter. Then the smallest matter is exactly three families of the Standard Model or of
+  its mirror image. This is no anchor: that mixing needs three families is known since 1973, and the facts were chosen
+  after the answer was known.** (`SMAnchor.three_families_are_the_smallest_matter_iff`) No number of our world is put
+  in, except that there is one Higgs field and one light. That the weak force has two branes
+  (`SMAnchor.higgs_stack_has_two_branes`) and the strong force three comes out, and so do all charges. It is also no
+  part of the demands that leptons come in families, or that there are as many of these as families of quarks. This is
+  so in the smallest sets for one, two or three families of quarks (`SMAnchor.families_are_the_smallest_matter_iff`) and
+  for no other number (`SMAnchor.whole_families_are_the_smallest_iff`). From four on, one doublet with the charges `−1`
+  and `−2` and its partners is less than three doublets of leptons with theirs and does the same for the anomaly. With
+  three families of quarks this would leave no neutrino. So three is the largest number of families that are the
+  smallest matter in this sense, and the smallest number for which mixing can tell matter from antimatter. That is no
+  second reason for three, because the other facts about our world go into it, and it was noticed only when the proof
+  was written. There are four reasons why this is no anchor. First, the three comes from the theorem of M. Kobayashi and
+  T. Maskawa and from "as few as possible", and a review of 2002 already calls the Standard Model with three families
+  the minimal model in which the laws themselves tell matter from antimatter. Second, five facts are taken from our
+  world. Each of them is needed (`SMAnchor.each_feature_is_needed`), and if in place of the last one only at least one
+  family of quarks is asked for, a single family is the smallest. Third, the Higgs field is put in, it is not counted,
+  and only masses from couplings with this one field count. If two strings with opposite charges may have a mass of
+  their own, `41` matter fields are enough (by program, not formalised). If the ends of the strings on each stack are
+  conserved, the two kinds of quarks need two Higgs fields (by hand, not formalised). Fourth, no number theory is behind
+  the rule, and no strength of a force and no mass follows.
+- **Neutrinos have small masses. If the one Higgs field is to give a mass to at least two of them as well, by couplings
+  with partners that feel none of the forces, the smallest matter with the five facts about our world named in the item
+  before this one is three families of the Standard Model or of its mirror image and two such partners. Then one
+  neutrino gets no mass from these couplings, whatever their strengths are.**
+  (`SMAnchor.matter_with_neutrino_masses_iff`, `SMAnchor.one_neutrino_has_no_mass`) The two partners are what is often
+  called right-handed neutrinos. That two of them leave one neutrino without a mass is no new result. P. H. Frampton, S.
+  L. Glashow and T. Yanagida wrote such a model down in 2002, and the number two is put in here, because two different
+  gaps between the masses of neutrinos are measured. What is added here is that the rest of the matter and this zero
+  come from the same demand for as few matter fields as possible. A mass of the lightest neutrino could contradict it.
+  With the measured gaps the sum of the three masses would have to be about `0.059` or about `0.099` electronvolts,
+  depending on their order. Limits from the sky lie between about `0.05` and `0.14` electronvolts, depending on the data
+  and on what is assumed about the universe. The strictest one lies below `0.059`, which is less than the measured gaps
+  allow for any masses, and its authors put this down to the method. Some others allow `0.059` but not `0.099`, and the
+  weakest allow both. So they neither confirm this nor rule it out. The statement is about the table of masses. Quantum
+  corrections can still give this neutrino a mass, in the Standard Model of about `10⁻¹³` electronvolts. It also holds
+  only if neutrinos get their masses in this way, and not from couplings that contain the Higgs field twice and need no
+  partner, and only if nature took as few matter fields as possible. No reason for this is known. So this is no anchor
+  either, but it is a statement of this rule that can fail.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3854,6 +3937,20 @@ itself. What is proved is relative, as listed.
   forces and one family as the next to simplest); K. Intriligator and N. Seiberg, *The runaway quiver*, J. High Energy
   Phys. 02 (2006), 031, arXiv hep-th/0512347, pp. 3 and 4 (stacks of three, two and one branes with the numbers of
   strings found here, for branes at a singular point).
+- The smallest matter with a Higgs field, a neutrino and whole charges: M. Kobayashi and T. Maskawa's theorem as named
+  above; G. C. Branco, *CP violation and the search for new physics*, arXiv hep-ph/0205075, p. 4 (the Standard Model
+  with three families as the minimal model of the kind in which the laws themselves tell matter from antimatter); C. D.
+  Froggatt, D. J. Smith and H. B. Nielsen, *Could there be a fourth generation of quarks without more leptons?*, arXiv
+  hep-ph/9603436, p. 1 (the question for a fourth family, answered there with other matter that feels a further force);
+  O. Antipin, M. Heikinheimo and K. Tuominen, *The next generation*, arXiv 1002.1872, p. 4 (a doublet of leptons with
+  the hypercharge `∓3/2`, one of them with two units of charge, against the anomalies of the matter of a new strong
+  force).
+- The neutrino without a mass: P. H. Frampton, S. L. Glashow and T. Yanagida, *Cosmological sign of neutrino CP
+  violation*, Phys. Lett. B 548 (2002), 119, arXiv hep-ph/0208157, p. 1 (two right-handed neutrinos); W.-l. Guo, Z.-z.
+  Xing and S. Zhou, arXiv hep-ph/0612033, pp. 3 and 5 (with two of them one neutrino has no mass); S. Davidson, G.
+  Isidori and A. Strumia, *The smallest neutrino mass*, arXiv hep-ph/0611389, p. 1 (the quantum corrections); H. Hou, S.
+  Wang, Z.-C. Zhao and X. Zhang, arXiv 2606.17994, p. 10 (the smallest sums that the measured gaps allow, and limits
+  from the sky); D. Gorbunov and N. Nedelko, arXiv 2601.16277, abstract (further limits); the two gaps as quoted there.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4458,6 +4555,32 @@ No paper here uses these results; they are formalised for their own sake.
   in the sets with six branes, was checked by hand and is not part of the statements. In
   `SMAnchor.families_close_with_empty_places` the number of places is not given. It comes from
   `SMAnchor.further_pieces_close_any_set`.
+- **The smallest matter with a Higgs field, a neutrino and whole charges.** The setting is that of the smallest set of
+  stacks with lasting matter: finite sets of places, net numbers of strings and lists of charges, and no hidden space.
+  The Higgs field is none of the strings. It enters only through the charges that are left over when it has its value.
+  That its value leaves the forces of `SMAnchor.chargesLeft`, and that a coupling with it can join a string on its stack
+  with a string off it exactly if their charges under these forces are opposite, is textbook. The demand on the masses
+  only says that the two lists of charges fit together. Whether the masses then differ from zero depends on the
+  strengths of the couplings. "Light" is one charge `l` for each stack. In the smallest sets it is hypercharge, and the
+  light that we see is the mixture that is left over. The other forces `U(1)` of the stacks are not part of the
+  statements. The neutrino is a string on the stack of the Higgs field that feels nothing of what is left, so it feels
+  the weak force before the breaking, as the known neutrinos do. This matters: if a string off this stack that feels
+  nothing at all counted too, `41` matter fields would be enough (by program, not formalised).
+  `SMAnchor.NeutrinosCanHaveMass` asks only that the table of the couplings of the neutrinos with their partners can
+  have a certain rank. That the rank is the number of neutrinos that can get a mass in this way is textbook. The sizes
+  of the masses are left open. In `SMAnchor.one_neutrino_has_no_mass` the first block is zero because a neutrino that
+  feels the weak force has no mass of its own, and in a coupling that contains the Higgs field once it appears only
+  together with a partner (textbook). Couplings that contain the Higgs field twice could join two neutrinos without a
+  partner. They would fill this block, and they are left out here. In `SMAnchor.WholeCharges` something put together
+  from matter and antimatter is a sum of charges of strings and of their opposites, and it counts as free if it feels at
+  most the light that is left. That something with colour does not come free is physics and no part of the statement.
+  The families of quarks are the strings between one stack `a` and `b`. `SMAnchor.MixingTellsAntimatter` says that some
+  mixing table of their size cannot be made real, as in `SMAnchor.matter_differs_iff`. That such tables come from the
+  masses of the quarks is textbook. It is not asked that the strong force has no anomaly, or that light has none by
+  itself. Whole families have neither (textbook). `SMAnchor.IsFamilies` gives the list of the charges of all strings and
+  not the arrangement. The strings of the antiquarks, of the leptons and of the positrons may end on many different
+  single branes. All comparisons run over all finite sets of places. `SMAnchor.each_feature_is_needed` says only that
+  such sets exist, and not that they are the smallest of their kind.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5195,6 +5318,31 @@ No paper here uses these results; they are formalised for their own sake.
   (`SMAnchor.four_pieces_all_joined`). If no place is empty, seven branes on stacks of three, two, one and one fill four
   places, so the places need not be counted. For the last two results the four places `(u, 0)`, `(0, 1)`, `(−v, −1)` and
   `(−u − v, −1)` carry `u` families, and `SMAnchor.further_pieces_close_any_set` adds places without branes.
+- **The smallest matter with a Higgs field, a neutrino and whole charges.** If the stack `b` of the Higgs field held a
+  single brane, all charges under the light that is left would be zero. If it held three or more, a string on it would
+  feel the smaller force that is left there, and no string off `b` does. So `b` holds two. Every string on `b` then has
+  two parts. Let `T` be the number of doublets, `z` the number of their parts that feel nothing, and `z'` the number of
+  strings off `b` that feel nothing. By the demand on the masses `2 T − z` strings off `b` feel something, so there are
+  `4 T − z + z'` matter fields. Let `K` be the number of the families of quarks. Then `n a K` of the doublets are
+  quarks, and both parts of each of them feel the force of `a`. Of any other doublet at most one part feels nothing,
+  because `x ≠ 0`, and this only if the string ends on a single brane. So `D` other doublets add at least `3 D` matter
+  fields to the `4 n a K` of the quarks. There is at least one of them, because there is a neutrino, and `T` is even.
+  For `K ≤ 3` and at most `15 K + z'` matter fields this leaves only `n a = 3` and `z = D ≤ K`. So one part of each
+  other doublet feels nothing, and its other part has the charge `±2 x`. Then all free matter has the charge `±2 x`.
+  Three quarks of the same kind, one of each colour, feel only light together, so whole charges make `2 x` a divisor of
+  `3 (l a − l b − x)`. So `3 (l a − l b)` is an odd multiple of `x`. The anomaly of the weak force with light says that
+  `K` times the size of this multiple is at most `D`. Hence the multiple is `±1`, `D` is `K`, and every other doublet
+  has `−3` times the charge of a doublet of quarks. The charges off `b` follow from the masses, apart from the `z'`
+  strings that feel nothing, and the list of all strings is compared with `K` families. So there are at least
+  `15 K + z'` matter fields, and with so many there are `K` whole families, these strings and `z = K` neutrinos. A set
+  with `K ≥ 4` families of quarks has at least `12 K ≥ 48` matter fields, so it is never smaller than three whole
+  families. The set with `15 K − 5` matter fields consists of `K − 3` families and of the set of three families of
+  quarks with one doublet of the charges `−1` and `−2`, on the same five stacks. The kernel checks the demands for the
+  two sets, and they pass to the sum because the strings of both run the same way. For whole charges it is enough that
+  `6` divides the charge of every string under the light that is left plus twice one of its colour numbers. The rank of
+  a table with `z'` columns is at most `z'`, so `r` neutrinos with a mass need `z' ≥ r`, and three families with `r`
+  strings between two single branes of the same charge have a table of rank `r`. For `r = 2` the transposed table takes
+  the three-dimensional space to a two-dimensional one, so it takes some `v ≠ 0` to zero.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a
