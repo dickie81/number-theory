@@ -3303,6 +3303,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.lock_free_charges
 #print axioms SMAnchor.lock_whole_charges_iff
 #print axioms SMAnchor.lock_monopole_iff
+#print axioms SMAnchor.lock_of_six_own_partner
+#print axioms SMAnchor.lock_own_partner_iff
 #print axioms SMAnchor.eisenstein_two_norms_three_pow
 #print axioms SMAnchor.eisenstein_norm_four_pow
 #print axioms SMAnchor.eisenstein_prime_witnesses
@@ -3583,6 +3585,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.mirror_on_four_places
 #print axioms SMAnchor.ten_branes_fill_all_places
 #print axioms SMAnchor.filled_places_occur
+#print axioms SMAnchor.four_breaks_one_equation
+#print axioms SMAnchor.four_breaks_iff
+#print axioms SMAnchor.real_equation_with_four_breaks
+#print axioms SMAnchor.six_breaks_can_be_moved
+#print axioms SMAnchor.ten_branes_on_an_equation
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

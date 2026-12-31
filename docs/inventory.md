@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3315 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3322 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2027 |
+| `lib/core` | 320 | 2034 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1825,6 +1825,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.lock_free_charges`: The electric charges of states without colour ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_whole_charges_iff`: Only the whole lock keeps every state without colour at a whole charge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_monopole_iff`: The magnetic monopoles of each lock ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_of_six_own_partner`: If the whole lock of six is divided out, the electric charges can be matched with the magnetic ones, one to one and such that sums go to sums, and the charges of the force carriers go to those of their own partners ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lock_own_partner_iff`: Of the four versions of the Standard Model's group, one for each part of the lock that can be divided out, only the one with the whole lock of six allows a match of its electric with its magnetic charges, one to one and such that sums go to sums, that takes the charges made of those of force carriers to the ones made of those of their partners ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_two_norms_three_pow`: Inverting `√−3` leaves `U(2)` monomial ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_norm_four_pow`: Inverting `2` adds no element of norm one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.eisenstein_prime_witnesses`: Inverting `2`, `√−3` or `7`: an example of what each allows ([note](../formalisations/sm-anchor.md))
@@ -2170,6 +2172,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.mirror_on_four_places`: If four pieces close up exactly, arrows run between some of them, and a mirror carries their places into one another, then exactly three arrows run between any two neighbours on the way round. The mirror keeps the charge of one place, turns that of the opposite place round, and exchanges the other two ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.ten_branes_fill_all_places`: Let pieces close up exactly, and let a mirror carry their places into one another. Let a strong stack of at least three branes, further branes and the images of all of them fill every place, such that light is left over, there are quarks, and every quark can be heavy, by masses that keep the number of quarks less antiquarks. Then there are at least ten branes, images included. Ten can do this in two ways only: on four places as the stacks of the Standard Model with three families, or on six places with two copies of every kind of quark ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.filled_places_occur`: Ten branes, images included, can fill all places of pieces that close up exactly, as the stacks of the Standard Model with three families on four places, and with two copies of every kind of quark on six. With one brane more, and its image, one family of the Standard Model fits as well, beside further matter without colour ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_breaks_one_equation`: If a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B` in one variable, breaks at just four values of the variable, only by pinching and never at infinity, and if the strengths of the breaks are squares, it is always the same curve, up to a change of the variable and of the scale ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_breaks_iff`: Four different values of the variable are the only breaks of a curve `y² = x³ - 3 A x + 2 B`, with polynomials `A` and `B`, all of them pinches and none at infinity, with squares for strengths, exactly when one strength is nine, the others are one, and the four values lie like the corners of a regular tetrahedron ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.real_equation_with_four_breaks`: If a curve `y² = x³ - 3 A x + 2 B`, with real polynomials `A` and `B` in one variable, breaks at just four values of the variable, only by pinching and never at infinity, and with squares for strengths, then complex conjugation keeps the break of strength nine and one more, and exchanges the other two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.six_breaks_can_be_moved`: With six breaks of the strengths four, four, one, one, one and one, at least two numbers of the curve can be chosen freely ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.ten_branes_on_an_equation`: Let ten branes, images included, fill all places as in `ten_branes_fill_all_places`, and let the places be the breaks of an equation in which a piece whose charge is `g` times a simple one has the strength `g²`. Then either the branes are the stacks of the Standard Model with three families, and the four breaks lie like the corners of a regular tetrahedron, or every kind of quark comes in two copies, and the six breaks have the strengths four, four, one, one, one and one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))
