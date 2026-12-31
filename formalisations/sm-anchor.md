@@ -3988,16 +3988,19 @@ an arithmetic home and show where that home stops.
   on the divided torus, and there `n` families are left, or `2n` if only one of the reflections is used. In this way
   every number of families from one on can be held in place: an odd number with both reflections, twice an odd number
   with one of them, and a multiple of four without any. So the demand that the field stays as it is picks out no number.
-  On a torus without a twist it leaves less. There a search by program among the fields without mirror matter that have
-  at most eight families found such ones only with four and with eight families. In all of those that it found one of
-  the five labels does not feel the field at all, and without mirror matter the number of families on the torus is then
-  always a multiple of four (`SMAnchor.multiple_of_four_families`). For three families without mirror matter it found
-  only one field at all on such a torus, as far as energies tell fields apart, and some strings that feel it in all six
-  directions change it. If mirror matter is allowed, one field with five families can stay as well. The textbook
-  formulas, the number of families on the divided torus and what the program found are not formalised. On one known
-  curved space the program finds stable fields with the half share and without mirror matter, but they leave sixteen
-  families. That whole families are left at all has nothing to do with the hidden space: the anomalies of our own forces
-  ask for it (`SMAnchor.anomalies_leave_whole_families`).
+  All of this is about small changes only. By a large change a field of this kind could still lose its energy bit by
+  bit: it could draw together into ever smaller lumps (Taylor 1997, p. 7, there for one unit of charge on infinite
+  branes). On a torus without a twist the demand leaves less. There a search by program among the fields without mirror
+  matter that have at most eight families found such ones only with four and with eight families. In all of those that
+  it found one of the five labels does not feel the field at all, and without mirror matter the number of families on
+  the torus is then always a multiple of four (`SMAnchor.multiple_of_four_families`). For three families without mirror
+  matter it found only one field at all on such a torus, as far as energies tell fields apart, and some strings that
+  feel it in all six directions change it. On the shape of the torus that gives this field its least energy all of these
+  run between the five branes and feel none of our forces. If mirror matter is allowed, one field with five families can
+  stay as well. The textbook formulas, the number of families on the divided torus and what the program found are not
+  formalised. On one known curved space the program finds stable fields with the half share and without mirror matter,
+  but they leave sixteen families. That whole families are left at all has nothing to do with the hidden space: the
+  anomalies of our own forces ask for it (`SMAnchor.anomalies_leave_whole_families`).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4423,7 +4426,11 @@ itself. What is proved is relative, as listed.
   large mixing of leptons that go with them. C. Bachas, *A Way to Break Supersymmetry*, arXiv hep-th/9503030 (1995),
   abstract for fields of this kind in the group `SO(32)` that leave three families, eq. (3.11) (p. 8) for the squared
   masses of strings in weak constant fields in three hidden planes, and p. 9 for the negative ones and for constant
-  backgrounds without steps (Wilson lines) that can remove them.
+  backgrounds without steps (Wilson lines) that can remove them. W. Taylor, *Adhering 0-branes to 6-branes and
+  8-branes*, arXiv hep-th/9705116 (1997), p. 7 for why one unit of charge spread over infinite branes shrinks to a
+  point, pp. 7 and 8 for the field with four families in `SMAnchor.twisted_box_holds_families`, there as a field on four
+  branes that carry four units of charge, and p. 11 for why it stays as it is to second order, with some directions in
+  which its energy does not change at first.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
