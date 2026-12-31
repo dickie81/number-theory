@@ -24,6 +24,14 @@ Results that the head of `SMAnchor` does not list:
   nobody has seen a second copy, and every quark and every lepton feels both. With one light the lock has at most `30`
   elements, which is the case of the smallest light. The multiples of the smallest light that belong to strings end at
   six, and on four smaller grids stacks of three and two branes come out as well, but kinds of fields are missing.
+* **Sizes as sums, and the volume of what is left over** (`square_rule`, `two_squares_rule`, `volume_and_lock`,
+  `smallest_volume_iff`, `smallest_volume_for_each_number`): on the grid `E₈` every string has the size two. The forces
+  take fixed shares of it, and beside the smallest light the rest is the square of the charge `6Y`, divided by `30`. Of
+  twelve kinds of fields that one can think of exactly those six occur for which `6Y` comes out whole. Beside the forces
+  of the Standard Model twice there are two hypercharges, and the sum of their squares takes the place of the square.
+  The square of the volume of a cell of what is left over, times the number of elements of the lock, is one. The lock
+  has at most `36` elements, so this square is at least `1/36`, and it is `1/36` exactly for these forces. All this
+  restates tables and formulas that are known, it was found by looking, and it is no anchor.
 -/
 import SMAnchor
 import GramVolume
@@ -17055,5 +17063,787 @@ theorem largest_lock_for_each_number (k : Fin 9) :
     exact_mod_cast h5
 
 end TightestLock
+
+/-! ### Sizes as sums, and the volume of what is left over
+
+The product of a string with itself is two. Beside given forces it has two parts at right angles: the part that the
+forces feel, and the part that is left over (`LeftOver`). So their sizes add up to two. The first part depends only on
+the charges of the string under the forces, and each stack takes its own share of the two: `2/3` for a field with
+colour, `1/2` for a weak doublet, `4/5` or `6/5` for the two kinds of fields that a further stack of five has
+(`shareOfThree`, `shareOfTwo`, `shareOfFive`). From a string of the stack itself, which carries its force, the stack
+takes the whole two. Two less these shares is the size of what is left. Beside the smallest light this is the square of
+the charge `6Y`, divided by `30`. So the shares fix the hypercharge up to its sign, and a kind of field can occur only
+if thirty times the size that they leave is the square of a whole number. Of twelve kinds that one can think of six
+pass, and exactly these six occur (`square_rule`). Beside the forces of the Standard Model twice there are two
+hypercharges, and the sum of their squares takes the place of the square (`two_squares_rule`).
+
+What is left of all vectors of the grid forms a grid of its own. The square of the volume of one of its cells, times the
+number of elements of the lock, is one (`volume_and_lock`). So the tightest lock belongs to the smallest cell, and the
+smallest cell belongs to the forces of the Standard Model twice (`smallest_volume_iff`).
+
+All this is known in other words. For families of curves over the complex numbers that go round exactly once the sum is
+the formula for the size of a point, with one number for each value at which the curve pinches, and the other statement
+is the formula for the volume of the grid of all points, where points that differ by a point of finite order count as
+one. In string theory such a sum stands in the condition that a string has no mass, and other properties of the string
+can take a part of it there. These readings are not formalised. Nothing here is a reason why nature should have these
+charges: the stack of five belongs to the sum, and nobody has seen its force. -/
+
+section SizesAsSums
+
+/-- The share of a stack of three branes in the size of a vector with the charges `a` and `b` under the two strings of
+the stack. It is zero for a field without colour, `2/3` for a quark or an antiquark and two for the strings of the stack
+itself. -/
+def shareOfThree (a b : ℤ) : ℚ := 2 / 3 * (a ^ 2 + a * b + b ^ 2)
+
+/-- The share of a stack of two branes in the size of a vector with the charge `c` under the string of the stack. It is
+zero for a field that does not feel the weak force, `1/2` for a doublet and two for the strings of the stack itself. -/
+def shareOfTwo (c : ℤ) : ℚ := 1 / 2 * c ^ 2
+
+/-- The share of a stack of five branes in the size of a vector with the charges `a`, `b`, `c` and `d` under the four
+strings of the stack. It is zero for a field that does not feel its force, `4/5` for a `5` or a `5̄`, `6/5` for a `10`
+or its mirror image and two for the strings of the stack itself. -/
+def shareOfFive (a b c d : ℤ) : ℚ :=
+  1 / 5 * (4 * a ^ 2 + 6 * b ^ 2 + 6 * c ^ 2 + 4 * d ^ 2 + 6 * a * b + 4 * a * c + 2 * a * d + 8 * b * c + 4 * b * d +
+    6 * c * d)
+
+/-- The size of a vector follows from its products with eight independent vectors. -/
+private theorem size_from_charges {e : Fin 8 → Fin 8 → ℤ} {G : Matrix (Fin 8) (Fin 8) ℤ}
+    (hG : ∀ i j, gridProduct (e i) (e j) = G i j) (hd : rowDet 8 G ≠ 0) (x : Fin 8 → ℤ) (m : Fin 8 → ℚ)
+    (hm : ∀ j, ∑ i, m i * (G i j : ℚ) = (gridProduct x (e j) : ℤ)) :
+    ((gridProduct x x : ℤ) : ℚ) = ∑ i, m i * (gridProduct x (e i) : ℤ) := by
+  obtain ⟨f, hf⟩ : ∃ f : Fin 8 → Fin 8 → ℚ, ∀ i, f i = fun j => (e i j : ℚ) := ⟨_, fun _ => rfl⟩
+  have lin : ∀ (g : Fin 8 → ℚ) (w : Fin 8 → ℚ), gridProduct (∑ i, g i • f i) w = ∑ i, g i * gridProduct (f i) w :=
+    fun g w => by
+      have h1 : ∀ u : Fin 8 → ℚ, gridProduct u w = productWith w u := fun _ => rfl
+      simp only [h1, map_sum, map_smul, smul_eq_mul]
+  have ind : LinearIndependent ℚ f := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg i
+    have h1 : (G.map (Int.cast : ℤ → ℚ)).det ≠ 0 := by
+      have h2 : (G.map (Int.cast : ℤ → ℚ)).det = ((G.det : ℤ) : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) G).symm
+      rw [h2, ← rowDet_eq]
+      exact_mod_cast hd
+    refine congrFun (Matrix.eq_zero_of_vecMul_eq_zero h1 (funext fun j => ?_)) i
+    have h3 := lin g (f j)
+    rw [hg] at h3
+    have h4 : Matrix.vecMul g (G.map (Int.cast : ℤ → ℚ)) j = ∑ i, g i * (G i j : ℚ) := rfl
+    rw [h4]
+    refine Eq.trans ?_ (h3.symm.trans (map_zero (productWith (f j))))
+    exact Finset.sum_congr rfl fun i _ => by rw [hf, hf, product_cast, hG]
+  have top := ind.span_eq_top_of_card_eq_finrank' (by simp)
+  obtain ⟨z, hz⟩ : ∃ z, z = (fun j => (x j : ℚ)) - ∑ i, m i • f i := ⟨_, rfl⟩
+  have less : ∀ w, gridProduct z w = gridProduct (fun j => (x j : ℚ)) w - ∑ i, m i * gridProduct (f i) w := fun w => by
+    rw [← lin, hz]
+    exact map_sub (productWith w) _ _
+  have h2 : (⊤ : Submodule ℚ (Fin 8 → ℚ)) ≤ LinearMap.ker (productWith z) := by
+    rw [← top, Submodule.span_le]
+    rintro _ ⟨j, rfl⟩
+    refine (product_comm _ _).trans ?_
+    rw [less, hf j, product_cast, ← hm, sub_eq_zero]
+    exact Finset.sum_congr rfl fun i _ => by rw [hf, product_cast, hG]
+  have h3 := less fun j => (x j : ℚ)
+  rw [product_zero (h2 Submodule.mem_top)] at h3
+  have h4 : gridProduct (0 : Fin 8 → ℚ) (fun j => (x j : ℚ)) = 0 := map_zero (productWith fun j => (x j : ℚ))
+  rw [h4, product_cast] at h3
+  rw [sub_eq_zero.1 h3.symm]
+  exact Finset.sum_congr rfl fun i _ => by rw [hf, product_cast, product_comm]
+
+/-- The products of the seven strings of three stacks and of the light with each other. -/
+private def oneTable : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![2, -1, 0, 0, 0, 0, 0, 0; -1, 2, 0, 0, 0, 0, 0, 0; 0, 0, 2, 0, 0, 0, 0, 0; 0, 0, 0, 2, -1, 0, 0, 0;
+    0, 0, 0, -1, 2, -1, 0, 0; 0, 0, 0, 0, -1, 2, -1, 0; 0, 0, 0, 0, 0, -1, 2, 0; 0, 0, 0, 0, 0, 0, 0, 30]
+
+/-- The size of a vector is the square of its charge, divided by thirty, and one share for each stack. -/
+private theorem sum_of_shares {s : Fin 7 → Fin 8 → ℤ} {v : Fin 8 → ℤ}
+    (h1 : ∀ i j, gridProduct (s i) (s j) = threeStacks i j) (h2 : ∀ i, gridProduct (s i) v = 0)
+    (h30 : gridProduct v v = 30) (x : Fin 8 → ℤ) :
+    ((gridProduct x x : ℤ) : ℚ) = ((gridProduct x v : ℤ) : ℚ) ^ 2 / 30 +
+      shareOfThree (gridProduct x (s 0)) (gridProduct x (s 1)) + shareOfTwo (gridProduct x (s 2)) +
+      shareOfFive (gridProduct x (s 3)) (gridProduct x (s 4)) (gridProduct x (s 5)) (gridProduct x (s 6)) := by
+  obtain ⟨d, hd⟩ : ∃ d : Fin 7 → ℤ, ∀ i, gridProduct x (s i) = d i := ⟨_, fun _ => rfl⟩
+  obtain ⟨q, hq⟩ : ∃ q : ℤ, gridProduct x v = q := ⟨_, rfl⟩
+  have h3 := size_from_charges (e := ![s 0, s 1, s 2, s 3, s 4, s 5, s 6, v]) (G := oneTable) (fun i j => by
+      fin_cases i <;> fin_cases j <;> simp [h1, h2, h30, product_comm v, threeStacks, oneTable])
+    (by decide +kernel) x ![(2 * d 0 + d 1) / 3, (d 0 + 2 * d 1) / 3, d 2 / 2,
+      (4 * d 3 + 3 * d 4 + 2 * d 5 + d 6) / 5, (3 * d 3 + 6 * d 4 + 4 * d 5 + 2 * d 6) / 5,
+      (2 * d 3 + 4 * d 4 + 6 * d 5 + 3 * d 6) / 5, (d 3 + 2 * d 4 + 3 * d 5 + 4 * d 6) / 5, q / 30] (fun j => by
+      fin_cases j <;> simp [Fin.sum_univ_succ, oneTable, hd, hq] <;> ring)
+  rw [h3, shareOfThree, shareOfTwo, shareOfFive]
+  simp [Fin.sum_univ_succ, hd, hq]
+  ring
+
+/-- **On the grid `E₈`, beside the smallest light, the charges of a string under the other forces fix its hypercharge,
+and of twelve kinds of fields that one can think of exactly those six occur for which the charge `6Y` comes out whole.**
+A string has the size two. Each stack takes its share, and what is left is the square of the charge `6Y`, divided by
+`30`. Take one kind of field for each choice of "with colour or not", "weak doublet or not" and "none, a five or a ten
+of the further force". The numbers `30` times what is left are `60`, `36`, `24`, `45`, `21`, `9`, `40`, `16`, `4`, `25`,
+`1` and `-11`. Six of them are squares of whole numbers, those of `1`, `2`, `3`, `4`, `5` and `6`, and these are the
+quark doublet, the down-type antiquark, the lepton doublet, the up-type antiquark, the further kind and the positron, up
+to mirror images. The first formula holds for all vectors of the grid, and every string that feels the light belongs to
+one of the twelve kinds. The shares are the same for a field and its mirror image, so they leave the sign of `6Y` open.
+The charges under the seven strings of the stacks fix the string itself and so the sign as well. This restates the list
+of charges and derives nothing about nature: the stack of five has a force that nobody has seen. Beside other lights the
+same sum holds with other shares, but beside a stack of eight branes two kinds, one with the charge four and one with
+the charge zero, would pass and do not occur (by program, not formalised). -/
+theorem square_rule {v : Fin 8 → ℤ} (h : CarriesHypercharge v) :
+    ∃ s : Fin 7 → Fin 8 → ℤ, (∀ i j, gridProduct (s i) (s j) = threeStacks i j) ∧ (∀ i, gridProduct (s i) v = 0) ∧
+      (∀ x : Fin 8 → ℤ, ((gridProduct x x : ℤ) : ℚ) = ((gridProduct x v : ℤ) : ℚ) ^ 2 / 30 +
+        shareOfThree (gridProduct x (s 0)) (gridProduct x (s 1)) + shareOfTwo (gridProduct x (s 2)) +
+        shareOfFive (gridProduct x (s 3)) (gridProduct x (s 4)) (gridProduct x (s 5)) (gridProduct x (s 6))) ∧
+      (∀ r ∈ gridStrings, gridProduct r v ≠ 0 →
+        shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) ∈ ({0, 2 / 3} : Set ℚ) ∧
+          shareOfTwo (gridProduct r (s 2)) ∈ ({0, 1 / 2} : Set ℚ) ∧
+          shareOfFive (gridProduct r (s 3)) (gridProduct r (s 4)) (gridProduct r (s 5)) (gridProduct r (s 6)) ∈
+            ({0, 4 / 5, 6 / 5} : Set ℚ)) ∧
+      (∀ r ∈ gridStrings, ∀ r' ∈ gridStrings, (∀ i, gridProduct r (s i) = gridProduct r' (s i)) → r = r') ∧
+      ∀ a ∈ ({0, 2 / 3} : Set ℚ), ∀ b ∈ ({0, 1 / 2} : Set ℚ), ∀ c ∈ ({0, 4 / 5, 6 / 5} : Set ℚ),
+        ((∃ r ∈ gridStrings, shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) = a ∧
+            shareOfTwo (gridProduct r (s 2)) = b ∧
+            shareOfFive (gridProduct r (s 3)) (gridProduct r (s 4)) (gridProduct r (s 5)) (gridProduct r (s 6)) = c) ↔
+          ∃ n : ℤ, (n : ℚ) ^ 2 = 30 * (2 - a - b - c)) := by
+  have h30 := hypercharge_square h
+  obtain ⟨s, h1, h2, h3⟩ := h
+  have string : ∀ r ∈ gridStrings, (2 : ℚ) = ((gridProduct r v : ℤ) : ℚ) ^ 2 / 30 +
+      shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) + shareOfTwo (gridProduct r (s 2)) +
+      shareOfFive (gridProduct r (s 3)) (gridProduct r (s 4)) (gridProduct r (s 5)) (gridProduct r (s 6)) :=
+    fun r hr => by
+      rw [← sum_of_shares h1 h2 h30 r, (mem_gridStrings r).1 hr]
+      norm_num
+  refine ⟨s, h1, h2, sum_of_shares h1 h2 h30, fun r hr hv => ?_, fun r hr r' hr' hs => ?_,
+    fun a ha b hb c hc => ⟨?_, ?_⟩⟩
+  · have h4 : ∀ q ∈ matterCharges + matterCharges.map (fun q => -q) + carrierCharges, q.2.2.2 ≠ 0 →
+        (q.1 ^ 2 + q.1 * q.2.1 + q.2.1 ^ 2 = 0 ∨ q.1 ^ 2 + q.1 * q.2.1 + q.2.1 ^ 2 = 1) ∧
+          (q.2.2.1 ^ 2 = 0 ∨ q.2.2.1 ^ 2 = 1) ∧
+          (q.2.2.2 ^ 2 + 20 * (q.1 ^ 2 + q.1 * q.2.1 + q.2.1 ^ 2) + 15 * q.2.2.1 ^ 2 = 60 ∨
+            q.2.2.2 ^ 2 + 20 * (q.1 ^ 2 + q.1 * q.2.1 + q.2.1 ^ 2) + 15 * q.2.2.1 ^ 2 = 36 ∨
+            q.2.2.2 ^ 2 + 20 * (q.1 ^ 2 + q.1 * q.2.1 + q.2.1 ^ 2) + 15 * q.2.2.1 ^ 2 = 24) := by
+      decide +kernel
+    obtain ⟨h5, h6, h7⟩ := h4 _ (h3 ▸ Multiset.mem_map_of_mem _ hr) hv
+    have h8 := string r hr
+    dsimp only at h5 h6 h7
+    obtain ⟨p, hp⟩ : ∃ p : ℤ, gridProduct r (s 0) ^ 2 + gridProduct r (s 0) * gridProduct r (s 1) +
+      gridProduct r (s 1) ^ 2 = p := ⟨_, rfl⟩
+    have hp' : shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) = 2 / 3 * p := by
+      rw [← hp, shareOfThree]
+      push_cast
+      ring
+    obtain ⟨q, hq⟩ : ∃ q : ℤ, gridProduct r (s 2) ^ 2 = q := ⟨_, rfl⟩
+    have hq' : shareOfTwo (gridProduct r (s 2)) = 1 / 2 * q := by
+      rw [← hq, shareOfTwo]
+      push_cast
+      ring
+    rw [hp] at h5 h7
+    rw [hq] at h6 h7
+    rw [hp', hq'] at h8 ⊢
+    refine ⟨?_, ?_, ?_⟩
+    · rcases h5 with rfl | rfl
+      · exact Or.inl (by norm_num)
+      · exact Or.inr (by norm_num)
+    · rcases h6 with rfl | rfl
+      · exact Or.inl (by norm_num)
+      · exact Or.inr (by norm_num)
+    · rcases h7 with h9 | h9 | h9
+      · refine Or.inl ?_
+        have h10 : ((gridProduct r v : ℤ) : ℚ) ^ 2 + 20 * p + 15 * q = 60 := by exact_mod_cast h9
+        linarith
+      · refine Or.inr (Or.inl ?_)
+        have h10 : ((gridProduct r v : ℤ) : ℚ) ^ 2 + 20 * p + 15 * q = 36 := by exact_mod_cast h9
+        linarith
+      · refine Or.inr (Or.inr ?_)
+        have h10 : ((gridProduct r v : ℤ) : ℚ) ^ 2 + 20 * p + 15 * q = 24 := by exact_mod_cast h9
+        change _ = (6 / 5 : ℚ)
+        linarith
+  · have small : ∀ q ∈ matterCharges + matterCharges.map (fun q => -q) + carrierCharges,
+        q.2.2.2 ≤ 6 ∧ -6 ≤ q.2.2.2 := by
+      decide +kernel
+    have h4 := small _ (h3 ▸ Multiset.mem_map_of_mem _ hr)
+    have h5 := small _ (h3 ▸ Multiset.mem_map_of_mem _ hr')
+    dsimp only at h4 h5
+    have h6 : ∀ y, gridProduct (r - r') y = gridProduct r y - gridProduct r' y := fun y => by
+      simp only [product_eq, Pi.sub_apply]
+      ring
+    have h7 := sum_of_shares h1 h2 h30 (r - r')
+    simp only [h6, hs, sub_self] at h7
+    have h8 : (gridProduct r v - gridProduct r' v) ^ 2 = 30 * (gridProduct r (r - r') - gridProduct r' (r - r')) := by
+      have h9 : ((gridProduct r v - gridProduct r' v : ℤ) : ℚ) ^ 2 =
+          30 * ((gridProduct r (r - r') - gridProduct r' (r - r') : ℤ) : ℚ) := by
+        rw [h7]
+        simp only [shareOfThree, shareOfTwo, shareOfFive]
+        push_cast
+        ring
+      exact_mod_cast h9
+    obtain ⟨n, hn⟩ : ∃ n, gridProduct r v - gridProduct r' v = n := ⟨_, rfl⟩
+    obtain ⟨m, hm⟩ : ∃ m, gridProduct r (r - r') - gridProduct r' (r - r') = m := ⟨_, rfl⟩
+    rw [hn, hm] at h8
+    have h9 : n ≤ 12 := by omega
+    have h10 : -12 ≤ n := by omega
+    have h11 : m = 0 := by
+      interval_cases n <;> omega
+    have h12 : gridProduct (r - r') (r - r') = 0 := (h6 _).trans (hm.trans h11)
+    have h13 : gridProduct (fun i => ((r - r') i : ℚ)) (fun i => ((r - r') i : ℚ)) = 0 := by
+      rw [product_cast, h12, Int.cast_zero]
+    exact sub_eq_zero.1 (funext fun i => Int.cast_injective (α := ℚ) (by
+      rw [Pi.zero_apply, Int.cast_zero]
+      exact congrFun (product_zero h13) i))
+  · rintro ⟨r, hr, rfl, rfl, rfl⟩
+    refine ⟨gridProduct r v, ?_⟩
+    have h4 := string r hr
+    linarith
+  · have take : ∀ q ∈ matterCharges, shareOfThree q.1 q.2.1 = a → shareOfTwo q.2.2.1 = b →
+        30 * (2 - a - b - c) = (q.2.2.2 : ℚ) ^ 2 → ∃ r ∈ gridStrings,
+          shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) = a ∧ shareOfTwo (gridProduct r (s 2)) = b ∧
+          shareOfFive (gridProduct r (s 3)) (gridProduct r (s 4)) (gridProduct r (s 5)) (gridProduct r (s 6)) = c :=
+      fun q hq ha hb hc => by
+        have h4 : q ∈ matterCharges + matterCharges.map (fun q => -q) + carrierCharges :=
+          Multiset.mem_add.2 (Or.inl (Multiset.mem_add.2 (Or.inl hq)))
+        rw [← h3, Multiset.mem_map] at h4
+        obtain ⟨r, hr, rfl⟩ := h4
+        refine ⟨r, hr, ha, hb, ?_⟩
+        have h5 := string r hr
+        rw [ha, hb] at h5
+        dsimp only at hc
+        linarith
+    have no : ∀ {k n : ℤ}, (∀ m : ℕ, m ≤ 8 → (m : ℤ) ^ 2 ≠ k) → k < 81 → (n : ℚ) ^ 2 = (k : ℤ) → False :=
+      fun {k n} hk h9 hn => by
+        have h4 : n ^ 2 = k := by exact_mod_cast hn
+        refine hk n.natAbs ?_ (by rw [Int.natCast_natAbs, sq_abs]; exact h4)
+        by_contra h5
+        have h6 : (9 : ℤ) ≤ |n| := by rw [← Int.natCast_natAbs]; omega
+        nlinarith [sq_abs n]
+    rintro ⟨n, hn⟩
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> rcases hc with rfl | rfl | rfl
+    · exact (no (k := 60) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact take (0, 0, 0, 6) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact (no (k := 24) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact (no (k := 45) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact (no (k := 21) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact take (0, 0, 1, -3) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact (no (k := 40) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact take (0, 1, 0, -4) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact take (0, 1, 0, 2) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact take (0, 1, 1, 5) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact take (1, 0, 1, 1) (by decide +kernel) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo]) (by norm_num)
+    · exact (no (k := -11) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+
+/-- The products of the six strings of two copies and of the two lights with each other. -/
+private def twoTable : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![2, -1, 0, 0, 0, 0, 0, 0; -1, 2, 0, 0, 0, 0, 0, 0; 0, 0, 2, 0, 0, 0, 0, 0; 0, 0, 0, 2, -1, 0, 0, 0;
+    0, 0, 0, -1, 2, 0, 0, 0; 0, 0, 0, 0, 0, 2, 0, 0; 0, 0, 0, 0, 0, 0, 30, 0; 0, 0, 0, 0, 0, 0, 0, 30]
+
+/-- **If the forces on the grid `E₈` are those of the Standard Model twice, then of sixteen kinds of fields that one can
+think of exactly those thirteen occur for which thirty times the size that the forces leave is a sum of two squares of
+whole numbers.** Now there are two charges `6Y`, one for each copy, and the sum of their squares, divided by `30`, is
+what the four stacks leave of the size two. Take one kind of field for each choice of "with colour or not" and "weak
+doublet or not" under both copies. The numbers `30` times what is left are `60`, `45`, `45`, `40`, `40`, `30`, four
+times `25`, `20`, `10`, `10`, `5`, `5` and `-10`. Only `60`, `30` and `-10` are not sums of two squares of whole
+numbers, where zero counts as a square. The shares fix only this sum and not each of the two charges: `25` is `25 + 0`
+for two of the kinds and `16 + 9` for two others. The first formula holds for all vectors of the grid, and every string
+that feels one of the two lights belongs to one of the sixteen kinds. This restates the list of charges in `TwoCopies`
+and says nothing about nature, in which nobody has seen a second copy. -/
+theorem two_squares_rule {T : Set (Fin 8 → ℤ)} {s t : Fin 3 → Fin 8 → ℤ} {v w : Fin 8 → ℤ}
+    (h : TwoCopies T s t v w) :
+    (∀ x : Fin 8 → ℤ, ((gridProduct x x : ℤ) : ℚ) =
+        (((gridProduct x v : ℤ) : ℚ) ^ 2 + ((gridProduct x w : ℤ) : ℚ) ^ 2) / 30 +
+          shareOfThree (gridProduct x (s 0)) (gridProduct x (s 1)) + shareOfTwo (gridProduct x (s 2)) +
+          shareOfThree (gridProduct x (t 0)) (gridProduct x (t 1)) + shareOfTwo (gridProduct x (t 2))) ∧
+      (∀ r ∈ gridStrings, (gridProduct r v ≠ 0 ∨ gridProduct r w ≠ 0) →
+        shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) ∈ ({0, 2 / 3} : Set ℚ) ∧
+          shareOfTwo (gridProduct r (s 2)) ∈ ({0, 1 / 2} : Set ℚ) ∧
+          shareOfThree (gridProduct r (t 0)) (gridProduct r (t 1)) ∈ ({0, 2 / 3} : Set ℚ) ∧
+          shareOfTwo (gridProduct r (t 2)) ∈ ({0, 1 / 2} : Set ℚ)) ∧
+      ∀ a ∈ ({0, 2 / 3} : Set ℚ), ∀ b ∈ ({0, 1 / 2} : Set ℚ), ∀ c ∈ ({0, 2 / 3} : Set ℚ), ∀ d ∈ ({0, 1 / 2} : Set ℚ),
+        ((∃ r ∈ gridStrings, shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) = a ∧
+            shareOfTwo (gridProduct r (s 2)) = b ∧ shareOfThree (gridProduct r (t 0)) (gridProduct r (t 1)) = c ∧
+            shareOfTwo (gridProduct r (t 2)) = d) ↔
+          ∃ m n : ℤ, (m : ℚ) ^ 2 + (n : ℚ) ^ 2 = 30 * (2 - a - b - c - d)) := by
+  obtain ⟨⟨hs, ht, hst⟩, hc, ⟨hv, hw, hvw, hv0, hw0⟩, table, -⟩ := h
+  have v30 := hypercharge_square hv0
+  have w30 := hypercharge_square hw0
+  have own : ∀ {u : Fin 8 → ℤ}, u ∈ atRightAngles T → ∀ r ∈ Set.range s ∪ Set.range t, gridProduct r u = 0 :=
+    fun {u} hu r hr => by
+      have h1 : r ∈ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) := hc ▸ AddSubgroup.subset_closure hr
+      rw [product_comm]
+      exact h1 u hu
+  have sv : ∀ i, gridProduct (s i) v = 0 := fun i => own hv _ (Or.inl ⟨i, rfl⟩)
+  have sw : ∀ i, gridProduct (s i) w = 0 := fun i => own hw _ (Or.inl ⟨i, rfl⟩)
+  have tv : ∀ i, gridProduct (t i) v = 0 := fun i => own hv _ (Or.inr ⟨i, rfl⟩)
+  have tw : ∀ i, gridProduct (t i) w = 0 := fun i => own hw _ (Or.inr ⟨i, rfl⟩)
+  have ts : ∀ i j, gridProduct (t i) (s j) = 0 := fun i j => (product_comm _ _).trans (hst j i)
+  have sum : ∀ x : Fin 8 → ℤ, ((gridProduct x x : ℤ) : ℚ) =
+        (((gridProduct x v : ℤ) : ℚ) ^ 2 + ((gridProduct x w : ℤ) : ℚ) ^ 2) / 30 +
+          shareOfThree (gridProduct x (s 0)) (gridProduct x (s 1)) + shareOfTwo (gridProduct x (s 2)) +
+          shareOfThree (gridProduct x (t 0)) (gridProduct x (t 1)) + shareOfTwo (gridProduct x (t 2)) := fun x => by
+    obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℤ, ∀ i, gridProduct x (s i) = c i := ⟨_, fun _ => rfl⟩
+    obtain ⟨d, hd⟩ : ∃ d : Fin 3 → ℤ, ∀ i, gridProduct x (t i) = d i := ⟨_, fun _ => rfl⟩
+    obtain ⟨p, hp⟩ : ∃ p : ℤ, gridProduct x v = p := ⟨_, rfl⟩
+    obtain ⟨q, hq⟩ : ∃ q : ℤ, gridProduct x w = q := ⟨_, rfl⟩
+    have h3 := size_from_charges (e := ![s 0, s 1, s 2, t 0, t 1, t 2, v, w]) (G := twoTable) (fun i j => by
+        fin_cases i <;> fin_cases j <;>
+          simp [hs, ht, hst, ts, sv, sw, tv, tw, v30, w30, hvw, product_comm v, product_comm w, threeAndTwo, twoTable])
+      (by decide +kernel) x ![(2 * c 0 + c 1) / 3, (c 0 + 2 * c 1) / 3, c 2 / 2, (2 * d 0 + d 1) / 3,
+        (d 0 + 2 * d 1) / 3, d 2 / 2, p / 30, q / 30] (fun j => by
+        fin_cases j <;> simp [Fin.sum_univ_succ, twoTable, hc, hd, hp, hq] <;> ring)
+    rw [h3, shareOfThree, shareOfTwo, shareOfThree, shareOfTwo]
+    simp [Fin.sum_univ_succ, hc, hd, hp, hq]
+    ring
+  refine ⟨sum, fun r hr hv => ?_, fun a ha b hb c hc d hd => ⟨?_, ?_⟩⟩
+  · have h4 : ∀ q ∈ twoCopyCharges, (q.1.2.2.2 ≠ 0 ∨ q.2.2.2.2 ≠ 0) →
+        (q.1.1 ^ 2 + q.1.1 * q.1.2.1 + q.1.2.1 ^ 2 = 0 ∨ q.1.1 ^ 2 + q.1.1 * q.1.2.1 + q.1.2.1 ^ 2 = 1) ∧
+          (q.1.2.2.1 ^ 2 = 0 ∨ q.1.2.2.1 ^ 2 = 1) ∧
+          (q.2.1 ^ 2 + q.2.1 * q.2.2.1 + q.2.2.1 ^ 2 = 0 ∨ q.2.1 ^ 2 + q.2.1 * q.2.2.1 + q.2.2.1 ^ 2 = 1) ∧
+          (q.2.2.2.1 ^ 2 = 0 ∨ q.2.2.2.1 ^ 2 = 1) := by
+      decide +kernel
+    have three : ∀ {a b : ℤ}, (a ^ 2 + a * b + b ^ 2 = 0 ∨ a ^ 2 + a * b + b ^ 2 = 1) →
+        shareOfThree a b ∈ ({0, 2 / 3} : Set ℚ) := fun {a b} h => by
+      have h1 : shareOfThree a b = 2 / 3 * ((a ^ 2 + a * b + b ^ 2 : ℤ) : ℚ) := by
+        rw [shareOfThree]
+        push_cast
+        ring
+      rcases h with h | h
+      · exact Or.inl (by rw [h1, h]; norm_num)
+      · exact Or.inr (by rw [h1, h]; norm_num)
+    have two : ∀ {c : ℤ}, (c ^ 2 = 0 ∨ c ^ 2 = 1) → shareOfTwo c ∈ ({0, 1 / 2} : Set ℚ) := fun {c} h => by
+      have h1 : shareOfTwo c = 1 / 2 * ((c ^ 2 : ℤ) : ℚ) := by
+        rw [shareOfTwo]
+        push_cast
+        ring
+      rcases h with h | h
+      · exact Or.inl (by rw [h1, h]; norm_num)
+      · exact Or.inr (by rw [h1, h]; norm_num)
+    obtain ⟨h5, h6, h7, h8⟩ := h4 _ (table ▸ Multiset.mem_map_of_mem _ hr) hv
+    exact ⟨three h5, two h6, three h7, two h8⟩
+  · rintro ⟨r, hr, rfl, rfl, rfl, rfl⟩
+    refine ⟨gridProduct r v, gridProduct r w, ?_⟩
+    have h4 := sum r
+    rw [(mem_gridStrings r).1 hr] at h4
+    push_cast at h4
+    linarith
+  · have take : ∀ q ∈ twoCopyCharges, shareOfThree q.1.1 q.1.2.1 = a → shareOfTwo q.1.2.2.1 = b →
+        shareOfThree q.2.1 q.2.2.1 = c → shareOfTwo q.2.2.2.1 = d → ∃ r ∈ gridStrings,
+          shareOfThree (gridProduct r (s 0)) (gridProduct r (s 1)) = a ∧ shareOfTwo (gridProduct r (s 2)) = b ∧
+          shareOfThree (gridProduct r (t 0)) (gridProduct r (t 1)) = c ∧ shareOfTwo (gridProduct r (t 2)) = d :=
+      fun q hq h1 h2 h3 h4 => by
+        rw [← table, Multiset.mem_map] at hq
+        obtain ⟨r, hr, rfl⟩ := hq
+        exact ⟨r, hr, h1, h2, h3, h4⟩
+    have no : ∀ {k : ℤ} {m n : ℤ}, (∀ i : ℕ, i ≤ 8 → ∀ j : ℕ, j ≤ 8 → (i : ℤ) ^ 2 + (j : ℤ) ^ 2 ≠ k) → k < 81 →
+        (m : ℚ) ^ 2 + (n : ℚ) ^ 2 = (k : ℤ) → False := fun {k m n} hk h9 hn => by
+      have h4 : m ^ 2 + n ^ 2 = k := by exact_mod_cast hn
+      have small : ∀ {i j : ℤ}, i ^ 2 + j ^ 2 = k → i.natAbs ≤ 8 := fun {i j} h => by
+        by_contra h5
+        have h6 : (9 : ℤ) ≤ |i| := by rw [← Int.natCast_natAbs]; omega
+        nlinarith [sq_abs i, sq_nonneg j]
+      refine hk m.natAbs (small h4) n.natAbs (small ((add_comm _ _).trans h4)) ?_
+      rw [Int.natCast_natAbs, Int.natCast_natAbs, sq_abs, sq_abs]
+      exact h4
+    rintro ⟨m, n, hn⟩
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> rcases hc with rfl | rfl <;> rcases hd with rfl | rfl
+    · exact (no (k := 60) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact take ((0, 0, 0, 6), (0, 0, 1, -3)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 0, 0, 6), (0, 1, 0, 2)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 0, 0, 0), (0, 1, 1, 5)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 0, 1, -3), (0, 0, 0, -6)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact (no (k := 30) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+    · exact take ((0, 0, 1, -3), (0, -1, 0, 4)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 0, 1, -3), (-1, 0, -1, -1)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 1, 0, 2), (0, 0, 0, -6)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 1, 0, -4), (0, 0, 1, -3)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 1, 0, -4), (0, 1, 0, 2)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 1, 0, 2), (-1, 0, -1, -1)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((0, 1, 1, 5), (0, 0, 0, 0)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((1, 0, 1, 1), (0, 0, 1, -3)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact take ((1, 0, 1, 1), (0, 1, 0, 2)) (by decide +kernel) (by norm_num [shareOfThree])
+        (by norm_num [shareOfTwo]) (by norm_num [shareOfThree]) (by norm_num [shareOfTwo])
+    · exact (no (k := -10) (by decide) (by decide) (by rw [hn]; norm_num)).elim
+
+/-- The vectors `b` are building blocks of what is left over beside the strings `T`: none of them is a sum of multiples
+of the others, not even of broken ones, and what is left of the vectors of the grid are exactly the sums of whole
+multiples of the vectors `b`. Such building blocks always exist (`volume_and_lock`). -/
+def SpansWhatIsLeft (T : Finset (Fin 8 → ℤ)) {k : ℕ} (b : Fin k → Fin 8 → ℚ) : Prop :=
+  LinearIndependent ℚ b ∧
+    ∀ y : Fin 8 → ℚ, (∃ x : Fin 8 → ℤ, LeftOver T x y) ↔ y ∈ Submodule.span ℤ (Set.range b)
+
+/-- The square of the volume of a cell of the grid with the building blocks `b`, that is, the determinant of the table
+of their products with each other. For one building block it is its size, for two the square of the area of a
+parallelogram. If there is none, it is one. -/
+def cellSquare {k : ℕ} (b : Fin k → Fin 8 → ℚ) : ℚ := (Matrix.of fun i j => gridProduct (b i) (b j)).det
+
+/-- The sums of whole and broken multiples of the strings in `T`. This is what their forces feel. -/
+private def felt (T : Finset (Fin 8 → ℤ)) : Submodule ℚ (Fin 8 → ℚ) :=
+  Submodule.span ℚ ((fun (r : Fin 8 → ℤ) i => (r i : ℚ)) '' (T : Set (Fin 8 → ℤ)))
+
+/-- What no string of `T` feels has the product zero with all that their forces feel. -/
+private theorem felt_right {T : Finset (Fin 8 → ℤ)} {y : Fin 8 → ℚ}
+    (h : ∀ r ∈ T, gridProduct (fun i => (r i : ℚ)) y = 0) {z : Fin 8 → ℚ} (hz : z ∈ felt T) : gridProduct z y = 0 := by
+  have h1 : felt T ≤ LinearMap.ker (productWith y) := Submodule.span_le.2 (by
+    rintro _ ⟨r, hr, rfl⟩
+    exact h r hr)
+  exact h1 hz
+
+/-- Only one vector is left of each vector. -/
+private theorem left_unique {T : Finset (Fin 8 → ℤ)} {x : Fin 8 → ℤ} {y z : Fin 8 → ℚ} (hy : LeftOver T x y)
+    (hz : LeftOver T x z) : y = z := by
+  have h1 : z - y ∈ felt T := by
+    have h2 := (felt T).sub_mem hy.2 hz.2
+    convert h2 using 1
+    funext i
+    simp
+  have h3 : ∀ r ∈ T, gridProduct (fun i => (r i : ℚ)) (z - y) = 0 := fun r hr => by
+    have h4 : productWith (fun i => (r i : ℚ)) (z - y) = 0 := by
+      rw [map_sub]
+      change gridProduct z _ - gridProduct y _ = 0
+      rw [product_comm z, product_comm y, hz.1 r hr, hy.1 r hr, sub_zero]
+    exact (product_comm _ _).trans h4
+  exact (sub_eq_zero.1 (product_zero (felt_right h3 h1))).symm
+
+/-- Something is left of every vector: it can be split into a part that the forces feel and a part at right angles. -/
+private theorem left_exists (T : Finset (Fin 8 → ℤ)) (x : Fin 8 → ℤ) : ∃ y, LeftOver T x y := by
+  obtain ⟨B, hB⟩ : ∃ B : LinearMap.BilinForm ℚ (Fin 8 → ℚ), ∀ a b, B a b = gridProduct a b :=
+    ⟨Matrix.toBilin' ((CartanMatrix.E 8).map (Int.cast : ℤ → ℚ)), fun a b => Matrix.toBilin'_apply' _ a b⟩
+  have refl : B.IsRefl := fun a b hab => by rw [hB, product_comm, ← hB, hab]
+  have h1 : IsCompl (felt T) (B.orthogonal (felt T)) :=
+    (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint refl).2 (Submodule.disjoint_def.2 fun z h2 h3 =>
+      product_zero ((hB z z).symm.trans (h3 z h2)))
+  obtain ⟨w, hw, y, hy, h2⟩ := Submodule.mem_sup.1
+    ((codisjoint_iff.1 h1.codisjoint) ▸ Submodule.mem_top : (fun i => (x i : ℚ)) ∈ felt T ⊔ B.orthogonal (felt T))
+  refine ⟨y, fun r hr => (hB _ _).symm.trans (hy _ (Submodule.subset_span ⟨r, hr, rfl⟩)), ?_⟩
+  have h3 : (fun i => (x i : ℚ) - y i) = w := by
+    funext i
+    rw [← congrFun h2 i]
+    simp
+  rw [h3]
+  exact hw
+
+/-- What is left of a sum is the sum of what is left. -/
+private theorem left_sum {T : Finset (Fin 8 → ℤ)} {ι : Type*} [Fintype ι] (n : ι → ℤ) (x : ι → Fin 8 → ℤ)
+    (y : ι → Fin 8 → ℚ) (h : ∀ i, LeftOver T (x i) (y i)) :
+    LeftOver T (∑ i, n i • x i) (∑ i, n i • y i) := by
+  refine ⟨fun r hr => ?_, ?_⟩
+  · have h1 : productWith (fun i => (r i : ℚ)) (∑ i, n i • y i) = 0 := by
+      rw [map_sum]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rw [map_zsmul]
+      have h2 : productWith (fun i => (r i : ℚ)) (y i) = 0 := (product_comm _ _).trans ((h i).1 r hr)
+      rw [h2, smul_zero]
+    exact (product_comm _ _).trans h1
+  · have h1 : (fun j => ((∑ i, n i • x i) j : ℚ) - (∑ i, n i • y i) j) = ∑ i, n i • fun j => (x i j : ℚ) - y i j := by
+      funext j
+      simp only [Finset.sum_apply, Pi.smul_apply]
+      simp only [zsmul_eq_mul, smul_eq_mul]
+      push_cast
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [h1]
+    exact Submodule.sum_mem _ fun i _ => zsmul_mem (h i).2 _
+
+/-- A light beside the forces has the same product with a vector and with what is left of it. -/
+private theorem left_light {T : Finset (Fin 8 → ℤ)} {x w : Fin 8 → ℤ} {y : Fin 8 → ℚ} (h : LeftOver T x y)
+    (hw : w ∈ atRightAngles (T : Set (Fin 8 → ℤ))) :
+    gridProduct y (fun i => (w i : ℚ)) = (gridProduct x w : ℤ) := by
+  have h1 : gridProduct (fun i => (x i : ℚ) - y i) (fun i => (w i : ℚ)) = 0 :=
+    felt_right (fun r hr => by rw [product_cast]; exact_mod_cast hw r hr) h.2
+  have h2 : productWith (fun i => (w i : ℚ)) (fun i => (x i : ℚ) - y i) =
+      productWith (fun i => (w i : ℚ)) (fun i => (x i : ℚ)) - productWith (fun i => (w i : ℚ)) y :=
+    map_sub (productWith fun i => (w i : ℚ)) (fun i => (x i : ℚ)) y
+  have h3 : (0 : ℚ) = gridProduct (fun i => (x i : ℚ)) (fun i => (w i : ℚ)) - gridProduct y (fun i => (w i : ℚ)) :=
+    h1.symm.trans h2
+  rw [product_cast] at h3
+  linarith
+
+/-- There are building blocks for what is left over beside any strings. -/
+private theorem blocks_exist (T : Finset (Fin 8 → ℤ)) : ∃ (k : ℕ) (b : Fin k → Fin 8 → ℚ), SpansWhatIsLeft T b := by
+  choose y hy using fun i : Fin 8 => left_exists T (Pi.single i 1)
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : (Fin 8 → ℤ) →ₗ[ℤ] (Fin 8 → ℚ), ∀ x, ρ x = ∑ i, x i • y i :=
+    ⟨Fintype.linearCombination ℤ y, fun x => Fintype.linearCombination_apply ℤ y x⟩
+  have h1 : ∀ x, LeftOver T x (ρ x) := fun x => by
+    have h2 := left_sum x (fun i => Pi.single i 1) y hy
+    rw [← hρ] at h2
+    convert h2 using 1
+    funext j
+    simp [Finset.sum_apply, Pi.single_apply]
+  obtain ⟨k, c⟩ := Module.basisOfFiniteTypeTorsionFree' (R := ℤ) (M := LinearMap.range ρ)
+  refine ⟨k, fun i => (c i : Fin 8 → ℚ), ?_, fun z => ⟨?_, fun hz => ?_⟩⟩
+  · exact (LinearIndependent.iff_fractionRing ℤ ℚ).1
+      (c.linearIndependent.map' (LinearMap.range ρ).subtype (Submodule.ker_subtype _))
+  · rintro ⟨x, hx⟩
+    have h2 : Submodule.span ℤ (Set.range fun i => (c i : Fin 8 → ℚ)) = LinearMap.range ρ := by
+      have h3 := congrArg (Submodule.map (LinearMap.range ρ).subtype) c.span_eq
+      rw [Submodule.map_span, ← Set.range_comp, Submodule.map_top, Submodule.range_subtype] at h3
+      exact h3
+    rw [h2, left_unique hx (h1 x)]
+    exact ⟨x, rfl⟩
+  · have h2 : Submodule.span ℤ (Set.range fun i => (c i : Fin 8 → ℚ)) ≤ LinearMap.range ρ :=
+      Submodule.span_le.2 (by rintro _ ⟨i, rfl⟩; exact (c i).2)
+    obtain ⟨x, rfl⟩ := h2 hz
+    exact ⟨x, h1 x⟩
+
+/-- For given building blocks there are as many lights beside the forces that count how often each block occurs in what
+is left of a vector. -/
+private theorem blocks_and_lights {T : Finset (Fin 8 → ℤ)} {k : ℕ} {b : Fin k → Fin 8 → ℚ} (h : SpansWhatIsLeft T b) :
+    ∃ l : Fin k → Fin 8 → ℤ, (∀ i, l i ∈ atRightAngles (T : Set (Fin 8 → ℤ))) ∧
+      (∀ x, LeftOver T x (∑ i, gridProduct x (l i) • b i)) ∧
+      ∀ i, ∃ x : Fin 8 → ℤ, LeftOver T x (b i) ∧ ∀ j, gridProduct x (l j) = if i = j then 1 else 0 := by
+  choose y hy using fun i : Fin 8 => left_exists T (Pi.single i 1)
+  have hc : ∀ j, ∃ c : Fin k → ℤ, ∑ i, c i • b i = y j := fun j =>
+    (Submodule.mem_span_range_iff_exists_fun ℤ).1 ((h.2 (y j)).1 ⟨_, hy j⟩)
+  choose c hc using hc
+  have ind : LinearIndependent ℤ b := h.1.restrict_scalars' ℤ
+  have all : ∀ x, LeftOver T x (∑ i, gridProduct x (∑ j, c j i • lightOf j) • b i) := fun x => by
+    have h2 := left_sum x (fun i => Pi.single i 1) y hy
+    have h3 : ∑ i, x i • (Pi.single i 1 : Fin 8 → ℤ) = x := by
+      funext j
+      simp [Finset.sum_apply, Pi.single_apply]
+    have h4 : ∑ j, x j • y j = ∑ i, gridProduct x (∑ j, c j i • lightOf j) • b i := by
+      simp only [← hc, Finset.smul_sum, product_lights, Finset.sum_smul]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [smul_smul, mul_comm]
+    rw [h3, h4] at h2
+    exact h2
+  have zero : ∀ n : Fin k → ℤ, ∑ i, n i • b i = 0 → ∀ i, n i = 0 := Fintype.linearIndependent_iff.1 ind
+  refine ⟨fun i => ∑ j, c j i • lightOf j, fun i t ht => ?_, all, fun i => ?_⟩
+  · have h2 : LeftOver T t 0 := by
+      refine ⟨fun r _ => map_zero (productWith _) |> (product_comm _ _).trans, ?_⟩
+      have h3 : (fun i => (t i : ℚ) - (0 : Fin 8 → ℚ) i) = fun i => (t i : ℚ) := by
+        funext i
+        simp
+      rw [h3]
+      exact Submodule.subset_span ⟨t, ht, rfl⟩
+    exact zero _ (left_unique (all t) h2) i
+  · obtain ⟨x, hx⟩ := (h.2 (b i)).2 (Submodule.subset_span ⟨i, rfl⟩)
+    refine ⟨x, hx, fun j => ?_⟩
+    have h2 := left_unique (all x) hx
+    have h3 : ∑ m, (gridProduct x (∑ j, c j m • lightOf j) - if i = m then 1 else 0) • b m = 0 := by
+      simp only [sub_smul, Finset.sum_sub_distrib, h2, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
+        Finset.mem_univ, ite_true, sub_self]
+    exact sub_eq_zero.1 (zero _ h3 j)
+
+/-- **On the grid `E₈` the square of the volume of a cell of what is left over beside any forces, times the number of
+elements of the lock, is one.** So the tighter the lock between the forces and the lights, the smaller the cells of the
+grid of what is left. There are always building blocks of this grid, and their number is the number of independent
+lights beside the forces. `T` can be any finite set of vectors of the grid. For families of curves over the complex
+numbers this is the known formula for the volume of the grid of all points, if "what is left of a vector" is read as a
+point and points that differ by a point of finite order count as one (not formalised). The reason is that the grid `E₈`
+itself has cells of volume one. -/
+theorem volume_and_lock (T : Finset (Fin 8 → ℤ)) :
+    (∃ (k : ℕ) (b : Fin k → Fin 8 → ℚ), SpansWhatIsLeft T b) ∧
+      ∀ (k : ℕ) (b : Fin k → Fin 8 → ℚ), SpansWhatIsLeft T b →
+        k = Module.finrank ℤ (atRightAngles (T : Set (Fin 8 → ℤ))) ∧ cellSquare b * lockSize T = 1 := by
+  refine ⟨blocks_exist T, fun k b h => ?_⟩
+  obtain ⟨l, h1, all, h2⟩ := blocks_and_lights h
+  choose x hx hxl using h2
+  obtain ⟨G, hG⟩ : ∃ G : Matrix (Fin k) (Fin k) ℤ, ∀ i j, G i j = gridProduct (l i) (l j) :=
+    ⟨Matrix.of fun i j => gridProduct (l i) (l j), fun _ _ => rfl⟩
+  have own : ∀ {w : Fin 8 → ℤ}, w ∈ atRightAngles (T : Set (Fin 8 → ℤ)) →
+      (fun i => (w i : ℚ)) = ∑ i, gridProduct w (l i) • b i := fun {w} hw => by
+    refine left_unique (T := T) (x := w) ⟨fun r hr => ?_, ?_⟩ (all w)
+    · rw [product_cast]
+      exact_mod_cast hw r hr
+    · simp only [sub_self]
+      exact Submodule.zero_mem _
+  have pair : ∀ i j, gridProduct (b i) (fun m => (l j m : ℚ)) = if i = j then 1 else 0 := fun i j => by
+    rw [left_light (hx i) (h1 j), hxl]
+    split_ifs <;> simp
+  have inverse : G.map (Int.cast : ℤ → ℚ) * (Matrix.of fun i j => gridProduct (b i) (b j)) = 1 := by
+    ext i j
+    have h3 := congrArg (productWith (b j)) (own (h1 i))
+    rw [map_sum] at h3
+    have h4 : gridProduct (fun m => (l i m : ℚ)) (b j) = ∑ m, (G i m : ℚ) * gridProduct (b m) (b j) := by
+      refine h3.trans (Finset.sum_congr rfl fun m _ => ?_)
+      rw [map_zsmul, zsmul_eq_mul, hG]
+      rfl
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    refine h4.symm.trans ?_
+    rw [product_comm, pair]
+    simp only [eq_comm]
+  have dets : (G.det : ℚ) * cellSquare b = 1 := by
+    have h3 := congrArg Matrix.det inverse
+    rw [Matrix.det_mul, Matrix.det_one] at h3
+    rw [← h3, cellSquare]
+    congr 1
+    exact (RingHom.map_det (Int.castRingHom ℚ) G)
+  have pos : 0 < cellSquare b := by
+    refine Matrix.PosDef.det_pos (Matrix.PosDef.of_dotProduct_mulVec_pos ?_ fun c hc => ?_)
+    · ext i j
+      exact product_comm (b j) (b i)
+    · obtain ⟨z, hz⟩ : ∃ z, z = ∑ i, c i • b i := ⟨_, rfl⟩
+      have h3 : star c ⬝ᵥ (Matrix.of fun i j => gridProduct (b i) (b j)).mulVec c = gridProduct z z := by
+        have h4 : ∀ w, gridProduct z w = ∑ i, c i * gridProduct (b i) w := fun w => by
+          have h5 := congrArg (productWith w) hz
+          rw [map_sum] at h5
+          exact h5.trans (Finset.sum_congr rfl fun i _ => by rw [map_smul, smul_eq_mul]; rfl)
+        rw [h4]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [product_comm (b i) z, h4]
+        have h5 : (Matrix.of fun i j => gridProduct (b i) (b j)).mulVec c i = ∑ j, gridProduct (b i) (b j) * c j := rfl
+        rw [h5]
+        exact congrArg (c i * ·) (Finset.sum_congr rfl fun j _ => by rw [product_comm (b i), mul_comm])
+      rw [h3]
+      refine lt_of_le_of_ne (product_nonneg z) fun h4 => hc (funext fun i => ?_)
+      exact Fintype.linearIndependent_iff.1 h.1 c (hz ▸ product_zero h4.symm) i
+  obtain ⟨φ, hφ⟩ : ∃ φ : (Fin 8 → ℤ) →+ (Fin k → ℤ), ∀ w i, φ w i = gridProduct w (l i) :=
+    ⟨AddMonoidHom.mk' (fun w i => gridProduct w (l i)) fun u w => funext fun i => by
+      rw [Pi.add_apply, product_comm, product_add_right, product_comm _ u, product_comm _ w], fun _ _ => rfl⟩
+  have key : ∀ w ∈ atRightAngles (T : Set (Fin 8 → ℤ)), w = ∑ j, gridProduct (x j) w • l j := fun w hw => by
+    have h3 : ∑ j, gridProduct (x j) w • l j ∈ atRightAngles (T : Set (Fin 8 → ℤ)) :=
+      AddSubgroup.sum_mem _ fun j _ => AddSubgroup.zsmul_mem _ (h1 j) _
+    have h4 : φ w = φ (∑ j, gridProduct (x j) w • l j) := by
+      funext i
+      have h5 := congrArg (productWith fun m => (w m : ℚ)) (own (h1 i))
+      rw [map_sum] at h5
+      have h6 : ((gridProduct (l i) w : ℤ) : ℚ) = ∑ j, ((gridProduct (l i) (l j) * gridProduct (x j) w : ℤ) : ℚ) := by
+        rw [← product_cast]
+        refine h5.trans (Finset.sum_congr rfl fun j _ => ?_)
+        rw [map_zsmul, zsmul_eq_mul, Int.cast_mul, ← left_light (hx j) hw]
+        rfl
+      rw [map_sum, Finset.sum_apply, hφ, product_comm, (by exact_mod_cast h6 :
+        gridProduct (l i) w = ∑ j, gridProduct (l i) (l j) * gridProduct (x j) w)]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [map_zsmul, Pi.smul_apply, hφ, smul_eq_mul, product_comm (l i), mul_comm]
+    have h7 : (fun i => (w i : ℚ)) = fun i => ((∑ j, gridProduct (x j) w • l j) i : ℚ) := by
+      rw [own hw, own h3]
+      exact Finset.sum_congr rfl fun i _ => by rw [← hφ, ← hφ, h4]
+    exact funext fun i => Int.cast_injective (congrFun h7 i)
+  refine ⟨?_, ?_⟩
+  · have ind : LinearIndependent ℤ fun i => (⟨l i, h1 i⟩ : atRightAngles (T : Set (Fin 8 → ℤ))) := by
+      rw [Fintype.linearIndependent_iff]
+      intro n hn i
+      have h3 : ∑ j, n j • l j = 0 := by
+        have h4 := congrArg (atRightAngles (T : Set (Fin 8 → ℤ))).subtype hn
+        rw [map_sum, map_zero] at h4
+        exact h4
+      have h5 : gridProduct (x i) (∑ j, n j • l j) = n i := by
+        have h6 : ∀ s : Finset (Fin k), gridProduct (x i) (∑ j ∈ s, n j • l j) =
+            ∑ j ∈ s, n j * gridProduct (x i) (l j) := fun s => by
+            induction s using Finset.induction_on with
+            | empty => simp [product_eq]
+            | insert j s hj ih =>
+              rw [Finset.sum_insert hj, Finset.sum_insert hj, product_add_right, product_smul_right, ih]
+        rw [h6]
+        simp [hxl]
+      rw [← h5, h3]
+      simp [product_eq]
+    have span : ⊤ ≤ Submodule.span ℤ (Set.range fun i => (⟨l i, h1 i⟩ : atRightAngles (T : Set (Fin 8 → ℤ)))) := by
+      rintro ⟨w, hw⟩ -
+      refine (Submodule.mem_span_range_iff_exists_fun ℤ).2 ⟨fun j => gridProduct (x j) w, Subtype.ext ?_⟩
+      refine Eq.trans ?_ (key w hw).symm
+      exact map_sum (atRightAngles (T : Set (Fin 8 → ℤ))).subtype _ _
+    rw [Module.finrank_eq_card_basis (Module.Basis.mk ind span), Fintype.card_fin]
+  · have ne : G.det ≠ 0 := fun h3 => by
+      rw [h3, Int.cast_zero, zero_mul] at dets
+      exact zero_ne_one dets
+    have surj : Function.Surjective φ := fun n => ⟨∑ i, n i • x i, by
+      funext j
+      have h3 : ∀ i, φ (n i • x i) j = n i * if i = j then 1 else 0 := fun i => by
+        rw [map_zsmul, Pi.smul_apply, hφ, hxl, smul_eq_mul]
+      rw [map_sum, Finset.sum_apply]
+      simp only [h3, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]⟩
+    have ker : φ.ker = atRightAngles (atRightAngles (T : Set (Fin 8 → ℤ)) : Set (Fin 8 → ℤ)) := by
+      ext w
+      rw [AddMonoidHom.mem_ker]
+      constructor
+      · intro hw u hu
+        have h3 : ∑ i, gridProduct w (l i) • b i = 0 := Finset.sum_eq_zero fun i _ => by
+          rw [← hφ, hw, Pi.zero_apply, zero_smul]
+        have h4 := left_light (all w) hu
+        rw [h3] at h4
+        have h5 : gridProduct (0 : Fin 8 → ℚ) (fun i => (u i : ℚ)) = 0 := map_zero (productWith fun i => (u i : ℚ))
+        rw [product_comm]
+        exact_mod_cast (h5 ▸ h4 : (0 : ℚ) = _).symm
+      · exact fun hw => funext fun i => by rw [hφ, product_comm, hw _ (h1 i), Pi.zero_apply]
+    have range : (atRightAngles (T : Set (Fin 8 → ℤ))).map φ = G.mulVecLin.toAddMonoidHom.range := by
+      have h3 : ∀ n : Fin k → ℤ, φ (∑ j, n j • l j) = G.mulVec n := fun n => funext fun i => by
+        rw [map_sum, Finset.sum_apply]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        change _ = G i j * n j
+        rw [map_zsmul, Pi.smul_apply, hφ, hG, smul_eq_mul, product_comm, mul_comm]
+      ext n
+      constructor
+      · rintro ⟨w, hw, rfl⟩
+        exact ⟨fun j => gridProduct (x j) w, (h3 _).symm.trans (congrArg φ (key w hw).symm)⟩
+      · rintro ⟨m, rfl⟩
+        exact ⟨∑ j, m j • l j, AddSubgroup.sum_mem _ fun j _ => AddSubgroup.zsmul_mem _ (h1 j) _, h3 m⟩
+    have index : lockSize T = G.det.natAbs := by
+      rw [lockSize, ← ker, sup_comm, ← AddSubgroup.comap_map_eq, AddSubgroup.index_comap_of_surjective _ surj, range,
+        index_of_range G ne]
+    have up : 0 < G.det := by
+      have h3 : (0 : ℚ) < G.det := (mul_pos_iff_of_pos_right pos).1 (dets ▸ one_pos)
+      exact_mod_cast h3
+    have h4 : ((lockSize T : ℕ) : ℚ) = (G.det : ℚ) := by
+      rw [index, ← Int.cast_natCast, Int.natAbs_of_nonneg up.le]
+    rw [h4, mul_comm]
+    exact dets
+
+/-- **On the grid `E₈` the square of the volume of a cell of what is left over beside forces is at least `1/36`, and it
+is `1/36` exactly if the forces are those of the Standard Model twice.** The forces can be those of any strings `T`,
+with any number of lights beside them, and `b` can be any building blocks of what is left. The smallest value is reached
+with two lights. It is known for the grids of points of families of curves that go round exactly once. This is
+`tightest_lock_iff` in other words, with the same limits: nobody has seen a second copy of our forces, every quark and
+every lepton of one copy feels the other one too, every field has its mirror image, and the statement was found by
+looking at the grid. -/
+theorem smallest_volume_iff :
+    (∃ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings ∧ ∃ b : Fin 2 → Fin 8 → ℚ, SpansWhatIsLeft T b ∧
+        cellSquare b = 1 / 36) ∧
+      ∀ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings → ∀ (k : ℕ) (b : Fin k → Fin 8 → ℚ), SpansWhatIsLeft T b →
+        1 / 36 ≤ cellSquare b ∧ (cellSquare b = 1 / 36 ↔ ∃ s t v w, TwoCopies T s t v w) := by
+  refine ⟨?_, fun T hT k b hb => ?_⟩
+  · obtain ⟨⟨T, hT, h1, h2⟩, -⟩ := largest_lock_for_each_number 2
+    obtain ⟨⟨k, b, hb⟩, h3⟩ := volume_and_lock T
+    obtain ⟨h4, h5⟩ := h3 k b hb
+    obtain rfl : k = 2 := h4.trans h1
+    refine ⟨T, hT, b, hb, ?_⟩
+    rw [h2] at h5
+    exact eq_div_of_mul_eq (by norm_num) h5
+  · obtain ⟨-, h1⟩ := (volume_and_lock T).2 k b hb
+    obtain ⟨h2, h3, h4⟩ := tightest_lock_iff.2 T hT
+    have h5 : (0 : ℚ) < lockSize T := by exact_mod_cast h2
+    have h6 : (lockSize T : ℚ) ≤ 36 := by exact_mod_cast h3
+    have h7 : cellSquare b = 1 / lockSize T := eq_div_of_mul_eq h5.ne' h1
+    refine ⟨by rw [h7]; exact one_div_le_one_div_of_le h5 h6, ?_⟩
+    rw [← h4, h7]
+    constructor
+    · intro h8
+      have h9 := (div_eq_div_iff h5.ne' (by norm_num)).1 h8
+      rw [one_mul, one_mul] at h9
+      exact_mod_cast h9.symm
+    · intro h8
+      rw [h8]
+      norm_num
+
+/-- **On the grid `E₈` the smallest square of the volume of a cell of what is left over beside forces is `1/30` with one
+light, `1/36` with two and `1/24` with three.** With no light and with four to eight lights it is `1`, `1/16`, `1/8`,
+`1/4`, `1/2` and `1`, one divided by the numbers in `largestLock`. With one light it is the smallest size other than
+zero of what can be left of a vector (`smallest_light_iff`). Volumes for different numbers of lights are lengths, areas
+and so on. They can be compared only because the length of a string gives a unit. -/
+theorem smallest_volume_for_each_number (k : Fin 9) :
+    IsLeast {V : ℚ | ∃ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings ∧ ∃ b : Fin k → Fin 8 → ℚ, SpansWhatIsLeft T b ∧
+      cellSquare b = V} (1 / largestLock k) := by
+  obtain ⟨⟨T, hT, h1, h2⟩, h3⟩ := largest_lock_for_each_number k
+  constructor
+  · obtain ⟨⟨m, b, hb⟩, h4⟩ := volume_and_lock T
+    obtain ⟨h5, h6⟩ := h4 m b hb
+    obtain rfl : m = k := h5.trans h1
+    refine ⟨T, hT, b, hb, eq_div_of_mul_eq (fun h7 => ?_) (h2 ▸ h6)⟩
+    rw [h2, h7, mul_zero] at h6
+    exact zero_ne_one h6
+  · rintro _ ⟨T, hT, b, hb, rfl⟩
+    obtain ⟨h4, h5⟩ := (volume_and_lock T).2 k b hb
+    have h6 : lockSize T ≤ largestLock k := h3 ⟨T, hT, h4.symm, rfl⟩
+    have h7 : 0 < lockSize T := (tightest_lock_iff.2 T hT).1
+    rw [eq_div_of_mul_eq (by exact_mod_cast h7.ne') h5]
+    exact one_div_le_one_div_of_le (by exact_mod_cast h7) (by exact_mod_cast h6)
+
+end SizesAsSums
 
 end SMAnchor

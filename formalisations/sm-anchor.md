@@ -1356,6 +1356,30 @@ The module proves:
   `(a′, b′, c′, y′)` of the vectors of `ℤ⁸` under `s`, `v` and `t`, `w` are exactly the lists of whole numbers with
   `6 ∣ y − 3c + 2(a − b)`, `6 ∣ y′ − 3c′ + 2(a′ − b′)` and `5 ∣ y′ − 2y`. If `T^⊥` has the rank `k`, then the largest
   value of `N(T)` is `1`, `30`, `36`, `24`, `16`, `8`, `4`, `2` and `1` for `k = 0, 1, …, 8`.
+- **Sizes as sums, and the volume of what is left over** (`SMAnchor.square_rule`, `SMAnchor.two_squares_rule`,
+  `SMAnchor.volume_and_lock`, `SMAnchor.smallest_volume_iff`, `SMAnchor.smallest_volume_for_each_number`): the product,
+  the strings and the words are those of the two items before. For whole numbers let `S₃(a, b) = ⅔ (a² + ab + b²)` and
+  `S₂(c) = ½ c²`, and let `S₅` be the quadratic form of the inverse of the Cartan matrix of `A₄`
+  (`SMAnchor.shareOfThree`, `SMAnchor.shareOfTwo`, `SMAnchor.shareOfFive`). Let `v` have
+  `SMAnchor.CarriesHypercharge v`. Then there are seven strings `s₁, …, s₇` with `(sᵢ, v) = 0` whose products with each
+  other are the Cartan matrices of `A₂`, `A₁` and `A₄`, side by side, such that the following holds with `aᵢ = (x, sᵢ)`.
+  First, `(x, x) = (x, v)²/30 + S₃(a₁, a₂) + S₂(a₃) + S₅(a₄, a₅, a₆, a₇)` for all `x ∈ ℤ⁸`. Second, for every string `x`
+  with `(x, v) ≠ 0` the three shares lie in `{0, 2/3}`, `{0, 1/2}` and `{0, 4/5, 6/5}`. Third, for all `a`, `b` and `c`
+  from these three sets there is a string with the shares `a`, `b` and `c` if and only if `30 (2 − a − b − c)` is the
+  square of a whole number. Fourth, two strings with the same products with all `sᵢ` are equal. Now let
+  `SMAnchor.TwoCopies T s t v w` hold. Then
+  `(x, x) = ((x, v)² + (x, w)²)/30 + S₃((x, s₁), (x, s₂)) + S₂((x, s₃)) + S₃((x, t₁), (x, t₂)) + S₂((x, t₃))` for all
+  `x ∈ ℤ⁸`. For every string `x` that does not have the product zero with both `v` and `w` the four shares lie in
+  `{0, 2/3}`, `{0, 1/2}`, `{0, 2/3}` and `{0, 1/2}`. And for all `a`, `b`, `c` and `d` from these sets there is a string
+  with these shares if and only if `30 (2 − a − b − c − d)` is the sum of two squares of whole numbers. For the rest let
+  `T` be a finite set of vectors of `ℤ⁸`. The vectors `b₁, …, b_k ∈ ℚ⁸` are building blocks of what is left over beside
+  `T` (`SMAnchor.SpansWhatIsLeft T b`) if they are linearly independent over `ℚ` and their sums with whole coefficients
+  are exactly the vectors that are left of some `x ∈ ℤ⁸`. Let `V(b)` be the determinant of the table of the products
+  `(bᵢ, bⱼ)` (`SMAnchor.cellSquare`). There always are building blocks. For all building blocks `k` is the rank of
+  `T^⊥`, and `V(b) · N(T) = 1` with the index `N(T)` of the item before. If `T` consists of strings, then `V(b) ≥ 1/36`,
+  and `V(b) = 1/36` if and only if there are `s`, `t`, `v` and `w` with `SMAnchor.TwoCopies T s t v w`. This value is
+  reached, with two building blocks. For `k = 0, 1, …, 8` the smallest value of `V(b)` for sets `T` of strings and `k`
+  building blocks is `1`, `1/30`, `1/36`, `1/24`, `1/16`, `1/8`, `1/4`, `1/2` and `1`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3793,12 +3817,12 @@ an arithmetic home and show where that home stops.
   `3 · 2 · 3 · 2`, the product of the numbers of branes. The lock is made up of the two locks of six, one for each copy
   (by hand, not formalised). Each copy lies in a group `SU(5)` of its own. That two such groups fit side by side into
   `E₈`, and that all further strings feel both, is long known. One divided by the number of elements of the lock is the
-  square of the volume of a cell of the grid that is formed by what is left of the vectors beside the forces (known, not
-  formalised). For one light this is the size of the smallest vector, for two lights the square of an area. That it is
-  at least `1/36` for two lights is known too (K. Oguiso and T. Shioda 1991, as quoted by S. Jain 2009). No number of
-  families, no strength of a force and no mass follows. That the branes go round exactly once and that the lock is as
-  tight as possible are choices. The dictionary of multiples of the smallest light ends at six: no multiple beyond the
-  sixth belongs to a string, and if the sixth does, then the light has the smallest size
+  square of the volume of a cell of the grid that is formed by what is left of the vectors beside the forces
+  (`SMAnchor.volume_and_lock`). For one light this is the size of the smallest vector, for two lights the square of an
+  area. That it is at least `1/36` for two lights is known too (K. Oguiso and T. Shioda 1991, as quoted by S. Jain
+  2009). No number of families, no strength of a force and no mass follows. That the branes go round exactly once and
+  that the lock is as tight as possible are choices. The dictionary of multiples of the smallest light ends at six: no
+  multiple beyond the sixth belongs to a string, and if the sixth does, then the light has the smallest size
   (`SMAnchor.sixth_multiple_iff`). In other words, among all lights that are the only one left over, hypercharge is the
   one that gives a string the largest charge, six times the smallest (`SMAnchor.charges_end_at_six`). On the smaller
   grids `A₄`, `D₅`, `E₆` and `E₇` the smallest light leaves stacks of three and two branes as well
@@ -3807,6 +3831,39 @@ an arithmetic home and show where that home stops.
   three, two and `n − 3` branes are left, where `n` is the number of nodes. But kinds of fields are missing. On `E₇`
   there is no positron, on `E₆` no up-type antiquark either, on `D₅` no lepton doublet either, and on `A₄` only one kind
   of field is left. Only `E₈` has all five kinds of fields of a family.
+- **On the grid `E₈` every string has the same size, two, and the forces share it out. Beside the smallest light the
+  part that no other force takes is the square of the hypercharge `6Y`, divided by `30`. This is no anchor: it restates
+  a list of charges, one share belongs to a force that nobody has seen, and nothing follows about masses, strengths or
+  the number of families.** (`SMAnchor.square_rule`) The strong force takes `2/3` from every field with colour, the weak
+  force takes `1/2` from every doublet, and the further force of the stack of five takes `4/5` or `6/5` from the fields
+  that feel it. The strings of the stacks themselves, which carry these forces, are not meant here: their own stack
+  takes the whole two, and their charge `6Y` is zero. For the quark doublet `2 − 2/3 − 1/2 − 4/5 = 1/30` is left, so
+  `6Y` is one, up to its sign. The shares leave the sign open, because they are the same for a field and its mirror
+  image. The charges under all strings of the stacks fix the string itself, and with it the sign. One can think of
+  twelve kinds of fields: with colour or without it, a weak doublet or not, and with none, the smaller or the larger
+  share for the further force. For six of them `6Y` comes out whole, namely `1`, `2`, `3`, `4`, `5` and `6`, and exactly
+  these six occur. Five of them are the fields of a family. The other one, with the charge `5`, is known from grand
+  unification. For the charges that are measured this means that `(6Y)²`, plus `20` for a field with colour, plus `15`
+  for a weak doublet, is `36` for the quark doublet, the up-type antiquark and the positron, and `24` for the down-type
+  antiquark and the lepton doublet (N. Ardakanian 2026, Proposition 3.1, with both numbers divided by `30`; not
+  formalised). In other words, the first three fit into a `10` of the group `SU(5)` and the last two into a `5̄`, which
+  is long known. That `6Y` comes out whole is always needed, but it is not always enough. Beside a stack of eight branes
+  and one light two kinds of fields would have a whole charge, one of them the charge four and the other the charge
+  zero, and do not occur (by program, not formalised). Beside the forces of the Standard Model twice there are two
+  hypercharges, and the sum of their squares takes the place of the square (`SMAnchor.two_squares_rule`): of sixteen
+  kinds of fields that one can think of thirteen occur, exactly those for which a sum of two squares of whole numbers
+  comes out. Here the shares fix only the sum and not each hypercharge: `25` is `25 + 0` for two kinds and `16 + 9` for
+  two others. The second statement is about the grid that is formed by what is left of all vectors beside some forces.
+  The square of the volume of a cell of this grid is one divided by the number of elements of the lock
+  (`SMAnchor.volume_and_lock`). So the tighter the lock, the smaller the cells. The smallest square of a volume is
+  `1/36`, and it belongs to the forces of the Standard Model twice and to nothing else (`SMAnchor.smallest_volume_iff`),
+  with all limits that were named for the tightest lock. With one light it is `1/30`, with two `1/36`, with three `1/24`
+  and with more at least `1/16` (`SMAnchor.smallest_volume_for_each_number`). All these statements were found by looking
+  at tables, and they are known in other words. For families of curves over the complex numbers that go round exactly
+  once, the sum is the formula for the size of a point, with one number for each value at which the curve pinches, and
+  the other statement is the formula for the volume of the grid of all points, where points that differ by a point of
+  finite order count as one. In string theory such a sum stands in the condition that a string has no mass, and other
+  properties of the string can take a part of it there.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4209,6 +4266,16 @@ itself. What is proved is relative, as listed.
   F-theory GUTs*, arXiv 0906.4672 (2009), eq. (2.7) (p. 9). The list of the charges of all strings under `SU(3)`,
   `SU(2)` and hypercharge that `SMAnchor.CarriesHypercharge` states: K.-S. Choi, *SU(3) × SU(2) × U(1) Vacua in
   F-Theory*, arXiv 1007.3843 (2010), p. 9.
+- Sizes as sums, and the volume of what is left over: M. Schütt and T. Shioda, *Elliptic surfaces*, arXiv 0907.0298
+  (2009), section 11.8 and Table 4 (pp. 51 and 52), for the size of a point as a sum with one number for each pinch,
+  which is `i (n − i)/n` for a stack of `n` branes, and eq. (22) (p. 52) for the volume of the grid of all points up to
+  points of finite order. K. R. Dienes, *String Theory and the Path to Unification: A Review of Recent Developments*,
+  arXiv hep-th/9602045 (1996), eq. (4.3) and Table 1 (pp. 22 and 23), for the condition that a string has no mass, where
+  every share is half as large and all of them together with the other properties of the string add up to one, and eq.
+  (5.16) (p. 42) for the share of hypercharge. N. Ardakanian, *A localisation bound for Standard-Model representations
+  in heterotic orbifolds*, arXiv 2610.31873 (2026), Proposition 3.1 and Table 1 (p. 4), for the shares of the strong
+  force, of the weak force and of hypercharge and for their sum, which is `6/5` or `4/5` for every quark and every
+  lepton.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4889,11 +4956,11 @@ No paper here uses these results; they are formalised for their own sake.
   formalised either.
 - **The tightest lock on the grid `E₈`, and smaller grids.** `SMAnchor.lockSize` is defined as the number of copies of
   `T^⊥⊥ + T^⊥` that fill the grid. That this is the number of elements of the lock is the textbook step from charges to
-  groups and not formalised. Neither is it formalised that one divided by it is the square of the volume of a cell of
-  the grid formed by what is left of the vectors. As forces count those of all strings that feel none of the lights
-  beside `T`. If one counts only the strings that `T` itself joins, the lock can have further elements, which belong to
-  the forces alone. A program finds that `36` is the largest number then too, that only the same forces have it, and
-  that only the number without any light changes, from `1` to `16`. The lights beside two copies form a square grid, two
+  groups and not formalised. One divided by it is the square of the volume of a cell of the grid formed by what is left
+  of the vectors (`SMAnchor.volume_and_lock`). As forces count those of all strings that feel none of the lights beside
+  `T`. If one counts only the strings that `T` itself joins, the lock can have further elements, which belong to the
+  forces alone. A program finds that `36` is the largest number then too, that only the same forces have it, and that
+  only the number without any light changes, from `1` to `16`. The lights beside two copies form a square grid, two
   lights with squared length `6` at right angles, and the two hypercharges reach only every fifth of them. That is where
   the condition modulo five in `SMAnchor.TwoCopies` comes from (by program, not formalised). The number `36` counts with
   the group that belongs to all lights together. If one takes one circle for each of the two hypercharges instead, then
@@ -4909,6 +4976,14 @@ No paper here uses these results; they are formalised for their own sake.
   product of the parts is largest for `3 · 2` (by hand, not formalised). On `D₅` and `E₆` stacks of three, two and two
   and of three, three and two have the tightest lock. On `E₇` two sets of stacks share it: four, three and two, and
   three, two, two and two (by program, not formalised).
+- **Sizes as sums, and the volume of what is left over.** Kinds of fields enter `SMAnchor.square_rule` and
+  `SMAnchor.two_squares_rule` only by their shares. The shares do not tell a field from its mirror image, and the square
+  of a charge does not show its sign. The strings that feel none of the lights are not among these kinds: they belong to
+  one of the stacks, which takes the whole size two. That the shares are the numbers in the formula for points of a
+  family of curves, and twice the numbers in the condition that a string has no mass, is read off the sources and not
+  formalised. That the determinant `SMAnchor.cellSquare` is the square of the volume of a cell is textbook and not
+  formalised either. Volumes for different numbers of lights are lengths, areas and so on, and they can be compared only
+  because the length of a string gives a unit.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5763,6 +5838,23 @@ No paper here uses these results; they are formalised for their own sake.
   strings can be any six whole numbers, so the index is the determinant of the table of these six strings, `6 · 6`. For
   `SMAnchor.largest_lock_for_each_number` the number of independent lights beside `J` is the number of strings outside
   `J`.
+- **Sizes as sums, and the volume of what is left over.** The seven strings and `v` are eight vectors, and the table of
+  their products with each other has the determinant `900`. So only the zero vector has the product zero with all eight.
+  Take away from `x` the multiple `(x, v)/30` of `v` and the multiples of the strings that belong to the products
+  `(x, sᵢ)` by the inverse Cartan matrices. The rest has the product zero with all eight, so it is zero, and the formula
+  for `(x, x)` follows. For a string `(x, x) = 2`. Which shares its forces take is read off the list of charges, and the
+  twelve numbers `30 (2 − a − b − c)` are compared with the squares one by one. If two strings have the same products
+  with all `sᵢ`, the formula for their difference `d` says `30 (d, d) = (d, v)²`, and `(d, v)` lies between `−12` and
+  `12`. No square up to `144` other than zero is thirty times a whole number, so `(d, d) = 0` and `d = 0`. For two
+  copies the determinant is `32400`, and the sixteen numbers are compared with the sums of two squares. For the volume
+  write what is left of `x` as `∑ cᵢ(x) bᵢ` with whole numbers `cᵢ(x)`. The determinant of the grid is one, so every
+  function on it with whole values that respects sums is the product with a vector of the grid, and there are `ℓᵢ ∈ ℤ⁸`
+  with `cᵢ(x) = (x, ℓᵢ)`. They lie in `T^⊥`, and `(bᵢ, ℓⱼ)` is one for `i = j` and zero otherwise. Therefore every
+  element of `T^⊥` is a sum of the `ℓᵢ` with whole coefficients, and the tables of the products `(ℓᵢ, ℓⱼ)` and
+  `(bᵢ, bⱼ)` are inverse to each other. The map from `x` to the list of all `cᵢ(x)` reaches every list of `k` whole
+  numbers. It sends exactly `T^⊥⊥` to zero, and it sends `T^⊥` to the sums of the rows of the table `(ℓᵢ, ℓⱼ)`. So the
+  index `N(T)` is the determinant of this table. The last two results are `SMAnchor.tightest_lock_iff` and
+  `SMAnchor.largest_lock_for_each_number` in these words.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

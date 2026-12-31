@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3433 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3438 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2145 |
+| `lib/core` | 322 | 2150 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2459,6 +2459,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.smallest_light_on_smaller_grids`: On the grids `A₄`, `D₅`, `E₆` and `E₇` the smallest light leaves stacks of three and two branes as well, but only `E₈` has all five kinds of fields of a family ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.tightest_lock_iff`: On the grid `E₈` the lock between forces and lights has at most `36` elements, and it has `36` exactly if the forces are those of the Standard Model twice ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.largest_lock_for_each_number`: On the grid `E₈` the lock between forces and lights has at most `30` elements with one light, `36` with two and `24` with three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.square_rule`: On the grid `E₈`, beside the smallest light, the charges of a string under the other forces fix its hypercharge, and of twelve kinds of fields that one can think of exactly those six occur for which the charge `6Y` comes out whole ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_squares_rule`: If the forces on the grid `E₈` are those of the Standard Model twice, then of sixteen kinds of fields that one can think of exactly those thirteen occur for which thirty times the size that the forces leave is a sum of two squares of whole numbers ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.volume_and_lock`: On the grid `E₈` the square of the volume of a cell of what is left over beside any forces, times the number of elements of the lock, is one ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_volume_iff`: On the grid `E₈` the square of the volume of a cell of what is left over beside forces is at least `1/36`, and it is `1/36` exactly if the forces are those of the Standard Model twice ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_volume_for_each_number`: On the grid `E₈` the smallest square of the volume of a cell of what is left over beside forces is `1/30` with one light, `1/36` with two and `1/24` with three ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

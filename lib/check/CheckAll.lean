@@ -3703,6 +3703,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.smallest_light_on_smaller_grids
 #print axioms SMAnchor.tightest_lock_iff
 #print axioms SMAnchor.largest_lock_for_each_number
+#print axioms SMAnchor.square_rule
+#print axioms SMAnchor.two_squares_rule
+#print axioms SMAnchor.volume_and_lock
+#print axioms SMAnchor.smallest_volume_iff
+#print axioms SMAnchor.smallest_volume_for_each_number
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges
