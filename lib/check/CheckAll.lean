@@ -620,6 +620,8 @@ import BallWindowBridge
 import BallBalance
 import RHJoinsBall
 import SMAnchor
+import SMAnchorMatter
+import SMAnchorGrids
 #print axioms Landau.zeroFree_of_growth
 #print axioms Landau.logDerivBnd_of_growth
 #print axioms Landau.rung3_of_growth

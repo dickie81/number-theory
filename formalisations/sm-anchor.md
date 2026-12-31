@@ -1,7 +1,8 @@
 # The Standard Model's gauge group: what arithmetic fixes, and what it leaves open
 
 **Lean:** `SMAnchor.lock_kernel`, `SMAnchor.sm_lock_trivial`, `SMAnchor.lockRational_six_iff`,
-`SMAnchor.hypercharge_unique`, `SMAnchor.family_number_free` and the others listed below (`lib/core/SMAnchor.lean`):
+`SMAnchor.hypercharge_unique`, `SMAnchor.family_number_free` and the others listed below (`lib/core/SMAnchor.lean`,
+`lib/core/SMAnchorMatter.lean` and `lib/core/SMAnchorGrids.lean`):
 
 ```lean
 theorem totient_le_two_iff {n : ℕ} (hn : 0 < n) :
