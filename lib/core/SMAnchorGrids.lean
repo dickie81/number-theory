@@ -32,10 +32,30 @@ Results that the head of `SMAnchor` does not list:
   The square of the volume of a cell of what is left over, times the number of elements of the lock, is one. The lock
   has at most `36` elements, so this square is at least `1/36`, and it is `1/36` exactly for these forces. All this
   restates tables and formulas that are known, it was found by looking, and it is no anchor.
+* **The five branes used up by the hidden space** (`pair_copies_of_one`, `hidden_lights_need_three`,
+  `mixed_branes_need_three`, `pair_copies_on_any_space`, `half_bending_needs_three`, `families_from_a_field`,
+  `balance_leaves_no_anomaly`, `no_mirror_needs_three`, `three_families_pattern`, `coupling_needs_two_labels`,
+  `zero_diagonal_masses`, `even_along_three_pairs`, `multiple_of_four_families`, `balanced_field_unstable`,
+  `twisted_box_holds_families`, `anomalies_leave_whole_families`): beside the smallest light of the grid `E₈` a constant
+  field on the stack of five leaves whole families of quarks and leptons, in any number, if mirror images are
+  subtracted. If the field balances by itself and there is no mirror matter, the number is zero or at least three, and
+  each of these numbers occurs. In this bound a quark pair counts three times because of its three colours, and the five
+  labels of the stack are needed as well. This does not explain why there are three families. The bound also holds if a
+  constant field mixes some of the branes, and on curved hidden spaces if the field takes up exactly half of the
+  bending. For three families the simplest couplings, if they are equally strong both ways round, make the heaviest
+  up-type quark as heavy as the two others together, which is wrong in nature. On a torus every constant field that
+  balances by itself and is not zero has a string that feels it more strongly in one plane than in the two others
+  together. By a textbook formula it then does not stay as it is, unless a further background without steps helps. If
+  there is no mirror matter and one of the five labels does not feel the field, the number of families is a multiple of
+  four. A twist that swaps branes lifts these limits on the number of families. For every whole number `n ≥ 1` a further
+  background holds a field with `4n` families in place on a box, by the textbook formula for states without spin. For
+  odd `n` the box can be divided by two reflections with moves by half a side, which leaves `n` families, or `2n` with
+  one of them. So every number of families from one on can be held in place in this way. The demands were chosen with
+  the answer in view, and this is no anchor.
 -/
 import SMAnchor
 import GramVolume
--- heavy: this file needs about 5 GiB of private memory; scripts/build.sh runs at most two heavy modules at once
+-- heavy: this file needs about 6 GiB of private memory; scripts/build.sh runs at most two heavy modules at once
 
 namespace SMAnchor
 
@@ -17845,5 +17865,2865 @@ theorem smallest_volume_for_each_number (k : Fin 9) :
     exact one_div_le_one_div_of_le (by exact_mod_cast h7) (by exact_mod_cast h6)
 
 end SizesAsSums
+
+/-! ### The five branes used up by the hidden space
+
+Beside the smallest light two things are left that nobody has seen: the force of a stack of five branes, and a mirror
+image of every field. Both can go away if the hidden space uses up the stack of five. This is an old step of string
+theory. A field lives on the five branes in six hidden directions. It tells a string from its mirror image, and if it
+fills the whole stack, the force of the stack is no longer seen. Here the hidden space is a torus, a box in six
+directions whose opposite sides are glued together. The field is constant and has whole steps: for every two hidden
+directions it is a vector of the grid that only the stack of five feels (`FieldOnFive`). For every string the field
+gives a whole number, the copies of the string less its mirror images (`fluxCount`, `stringCopies`). That this number
+counts the copies is the index theorem (textbook, not formalised).
+
+If mirror images are subtracted, whole families of quarks and leptons are left. The further kind of field with the
+charge `6Y = 5` has as many copies as mirror images (`families_from_a_field`). How many families there are depends on
+the field, and every number occurs. Two demands change this. The field is to balance by itself (`SelfBalanced`), so that
+nothing else is needed to make up for it. And there is to be no mirror matter (`NoMirrorMatter`), a demand that is usual
+for such models. Then one and two families are impossible, and no family, three families and every larger number are
+possible (`no_mirror_needs_three`). If only the first of the two is demanded, every whole number is possible, and if
+only the second, every number from zero on. The bound also holds for fields of constant strength that mix some of the
+five branes (`mixed_branes_need_three`). For exactly three families a field that does not mix them can share them out
+over the branes in only one way (`three_families_pattern`). If a field that balances by itself runs along three fixed
+pairs of directions, the number of families is even. So without mirror matter there are then none or at least four
+(`even_along_three_pairs`).
+
+Where the three in this bound comes from can be said without hidden directions (`hidden_lights_need_three`). Each of the
+five branes gives a label, and four lights tell the labels apart. A quark pair carries one label, a lepton pair carries
+two. If the field balances by itself, these lights have no anomaly with the weak force and none with the strong force
+(`balance_leaves_no_anomaly`). If it does not, something else can cancel the anomaly (textbook, not formalised). In the
+anomaly with the weak force a quark pair counts three times as much as a lepton pair, because it comes in three colours.
+So without an anomaly and without mirror matter no label can hold more than a third of the quark pairs. The five labels,
+two of them on each lepton pair, are needed for this as well. The same bound holds if the hidden space is curved and the
+field takes up exactly half of the bending (`half_bending_needs_three`).
+
+For exactly three families the simplest couplings give wrong masses. A Higgs field can tie a quark pair to an up-type
+antiquark only if the two carry different labels (`coupling_needs_two_labels`). So the table of these couplings has
+zeros on its diagonal. If it has the same sizes on both sides of the diagonal, the heaviest up-type quark is as heavy as
+the two others together (`zero_diagonal_masses`), and that is wrong in nature.
+
+On a torus a constant field that balances by itself and is not zero does not stay as it is. Some string always feels one
+strength that is greater than the two others together (`balanced_field_unstable`). By a textbook formula (not
+formalised) its lightest state then has a negative squared mass, so it grows and changes the field. Only strings that do
+not feel the field in all six directions can be kept from this, by a further constant background without steps. For
+every whole number `n ≥ 1` there is a field with `4 n` families for which this works: by the same formula every string
+then has a positive squared mass in its states without spin, except the strings of our strong and our weak force
+(`twisted_box_holds_families`). The quarks and leptons are states of the same strings with spin one half. For them the
+formula is another one, and they stay without mass (textbook, not formalised). A search by program among the fields
+without mirror matter that have at most eight families found such ones on a torus only with four and with eight families
+(not formalised). In all of those that it found one of the five labels does not feel the field, and without mirror
+matter the number of families is then a multiple of four (`multiple_of_four_families`).
+
+These limits on the number of families, at least three, an even number or a multiple of four, hold on a torus only if it
+has no twist that swaps branes. For odd `n` the fields of `twisted_box_holds_families` and their further background are
+kept by two reflections, each together with a move by half a side in some directions, that swap four of the five branes
+in pairs. If the torus is divided by both of them, `n` of the `4 n` families are left, and if it is divided by one of
+them, `2 n` (textbook, not formalised). So every number of families from one on can be held in place on some space of
+this kind: an odd number if the torus is divided by both, twice an odd number if it is divided by one of them, and a
+multiple of four on the torus itself. None of these demands picks a number of families.
+
+This is no anchor of the Standard Model. The grid, the smallest light, the stack that is used up and the two demands
+were chosen with the answer in view, and the demand of no mirror matter was added after it had been seen that it favours
+three. From three on every number is possible. Nothing follows about strengths, and nobody has ever seen a hidden
+direction. -/
+
+section FiveUsedUp
+
+/-- The number of copies of a string less the number of its mirror images, if a constant field in six hidden directions
+has the steps `f a b` for this string. For `a < b` the number `f a b` belongs to the pair of directions `a` and `b`, and
+the other entries are not used. The number of copies is the Pfaffian of the table of steps: a sum over the fifteen ways
+to sort six directions into three pairs. That it counts the copies is the index theorem (textbook, not formalised). The
+steps are whole numbers if the field does not mix branes. For fields that mix them see `mixed_branes_need_three`. -/
+def fluxCount {R : Type*} [CommRing R] (f : Fin 6 → Fin 6 → R) : R :=
+  f 0 1 * (f 2 3 * f 4 5 - f 2 4 * f 3 5 + f 2 5 * f 3 4) -
+    f 0 2 * (f 1 3 * f 4 5 - f 1 4 * f 3 5 + f 1 5 * f 3 4) +
+    f 0 3 * (f 1 2 * f 4 5 - f 1 4 * f 2 5 + f 1 5 * f 2 4) -
+    f 0 4 * (f 1 2 * f 3 5 - f 1 3 * f 2 5 + f 1 5 * f 2 3) +
+    f 0 5 * (f 1 2 * f 3 4 - f 1 3 * f 2 4 + f 1 4 * f 2 3)
+
+/-- The part of the Pfaffian that belongs to four directions. -/
+private def fourPart {R : Type*} [CommRing R] (f : Fin 6 → Fin 6 → R) (a b c d : Fin 6) : R :=
+  f a b * f c d - f a c * f b d + f a d * f b c
+
+/-- The part of the Pfaffian of a sum of two tables that has the entries of `f` twice and those of `g` once. -/
+private def mixedPart {R : Type*} [CommRing R] (f g : Fin 6 → Fin 6 → R) : R :=
+  fourPart f 2 3 4 5 * g 0 1 - fourPart f 1 3 4 5 * g 0 2 + fourPart f 1 2 4 5 * g 0 3 - fourPart f 1 2 3 5 * g 0 4 +
+    fourPart f 1 2 3 4 * g 0 5 + fourPart f 0 3 4 5 * g 1 2 - fourPart f 0 2 4 5 * g 1 3 + fourPart f 0 2 3 5 * g 1 4 -
+    fourPart f 0 2 3 4 * g 1 5 + fourPart f 0 1 4 5 * g 2 3 - fourPart f 0 1 3 5 * g 2 4 + fourPart f 0 1 3 4 * g 2 5 +
+    fourPart f 0 1 2 5 * g 3 4 - fourPart f 0 1 2 4 * g 3 5 + fourPart f 0 1 2 3 * g 4 5
+
+/-- The copies for the sum of two tables of steps. -/
+private theorem flux_add {R : Type*} [CommRing R] (f g : Fin 6 → Fin 6 → R) : fluxCount (fun a b => f a b + g a b) =
+    fluxCount f + fluxCount g + mixedPart f g + mixedPart g f := by
+  simp only [fluxCount, mixedPart, fourPart]
+  ring
+
+/-- A string with twice the steps has eight times the copies. -/
+private theorem flux_double {R : Type*} [CommRing R] (f : Fin 6 → Fin 6 → R) :
+    fluxCount (fun a b => f a b + f a b) = 8 * fluxCount f := by
+  simp only [fluxCount]
+  ring
+
+/-- If the tables add up to zero, so do the parts that have the entries of each table once. -/
+private theorem mixed_sum {ι : Type*} [Fintype ι] {R : Type*} [CommRing R] {D : ι → Fin 6 → Fin 6 → R}
+    (h : ∀ a b, ∑ i, D i a b = 0)
+    (f : Fin 6 → Fin 6 → R) : ∑ i, mixedPart f (D i) = 0 := by
+  simp only [mixedPart, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, h]
+  ring
+
+/-- If the tables balance, the parts that have the entries of each table twice add up to zero. -/
+private theorem sum_mixed {ι : Type*} [Fintype ι] {R : Type*} [CommRing R] {D : ι → Fin 6 → Fin 6 → R}
+    (h : ∀ a b c d, a < b → b < c → c < d → ∑ i, fourPart (D i) a b c d = 0)
+    (f : Fin 6 → Fin 6 → R) : ∑ i, mixedPart (D i) f = 0 := by
+  simp only [mixedPart, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul]
+  rw [h 2 3 4 5, h 1 3 4 5, h 1 2 4 5, h 1 2 3 5, h 1 2 3 4, h 0 3 4 5, h 0 2 4 5, h 0 2 3 5, h 0 2 3 4, h 0 1 4 5,
+    h 0 1 3 5, h 0 1 3 4, h 0 1 2 5, h 0 1 2 4, h 0 1 2 3]
+  · ring
+  all_goals decide
+
+/-- **Let the steps of several branes add up to zero and balance. Then the copies on the pairs that one brane forms with
+each of the others add up to the copies on all single branes plus `n - 8` times the copies on this one, where `n` is the
+number of branes.** `D i a b` is the number of steps on the brane `i` for the hidden directions `a` and `b`. A string
+that feels the two branes `i` and `j` has the sum of their steps. The steps balance if for every four directions `a`,
+`b`, `c` and `d` the sum over all branes of `D i a b · D i c d − D i a c · D i b d + D i a d · D i b c` is zero. For
+five branes the copies on the four pairs with one brane are therefore all copies on single branes less three times those
+on this one. -/
+theorem pair_copies_of_one {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [CommRing R] {D : ι → Fin 6 → Fin 6 → R}
+    (h0 : ∀ a b, ∑ i, D i a b = 0)
+    (h1 : ∀ a b c d, a < b → b < c → c < d →
+      ∑ i, (D i a b * D i c d - D i a c * D i b d + D i a d * D i b c) = 0) (i : ι) :
+    ∑ j ∈ Finset.univ.erase i, fluxCount (fun a b => D i a b + D j a b) =
+      ∑ j, fluxCount (D j) + ((Fintype.card ι : R) - 8) * fluxCount (D i) := by
+  have h2 := Finset.add_sum_erase Finset.univ (fun j => fluxCount fun a b => D i a b + D j a b) (Finset.mem_univ i)
+  have h3 : ∑ j, fluxCount (fun a b => D i a b + D j a b) =
+      (Fintype.card ι : R) * fluxCount (D i) + ∑ j, fluxCount (D j) := by
+    simp only [flux_add, Finset.sum_add_distrib, mixed_sum h0, sum_mixed h1, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul, add_zero]
+  rw [h3, flux_double] at h2
+  linear_combination h2
+
+/-- If the steps add up to zero, the copies on all ordered pairs of branes, a brane with itself included, add up to
+twice the number of branes times the copies on all single branes. -/
+private theorem all_pairs {ι : Type*} [Fintype ι] {D : ι → Fin 6 → Fin 6 → ℤ} (h0 : ∀ a b, ∑ i, D i a b = 0) :
+    ∑ i, ∑ j, fluxCount (fun a b => D i a b + D j a b) = 2 * (Fintype.card ι : ℤ) * ∑ i, fluxCount (D i) := by
+  have h1 : ∑ i, ∑ j, mixedPart (D j) (D i) = 0 := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun j _ => mixed_sum h0 (D j)
+  simp only [flux_add, Finset.sum_add_distrib, mixed_sum h0, h1, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, add_zero, ← Finset.mul_sum]
+  ring
+
+/-- What the lights of five labels ask for, written out. -/
+private theorem five_equations {Q : Fin 5 → ℤ} {L : Fin 5 → Fin 5 → ℤ} {N : ℤ} (hQN : ∑ i, Q i = N)
+    (hLN : ∑ i, ∑ j with i < j, L i j = N)
+    (light : ∀ q : Fin 5 → ℤ, ∑ i, q i = 0 → ∑ i, 3 * q i * Q i + ∑ i, ∑ j with i < j, (q i + q j) * L i j = 0) :
+    3 * Q 0 + L 0 1 + L 0 2 + L 0 3 + L 0 4 = N ∧
+      3 * Q 1 + L 0 1 + L 1 2 + L 1 3 + L 1 4 = N ∧
+      3 * Q 2 + L 0 2 + L 1 2 + L 2 3 + L 2 4 = N ∧
+      3 * Q 3 + L 0 3 + L 1 3 + L 2 3 + L 3 4 = N ∧
+      3 * Q 4 + L 0 4 + L 1 4 + L 2 4 + L 3 4 = N := by
+  have h1 := light ![1, 0, 0, 0, -1] (by decide)
+  have h2 := light ![0, 1, 0, 0, -1] (by decide)
+  have h3 := light ![0, 0, 1, 0, -1] (by decide)
+  have h4 := light ![0, 0, 0, 1, -1] (by decide)
+  simp [Fin.sum_univ_five, Finset.sum_filter] at h1 h2 h3 h4 hQN hLN
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-- If there are three quark pairs, three labels hold one each, and all three lepton pairs carry the two other labels.
+-/
+private theorem three_split {Q : Fin 5 → ℤ} {L : Fin 5 → Fin 5 → ℤ} (hQ : ∀ i, 0 ≤ Q i) (hL : ∀ i j, i < j → 0 ≤ L i j)
+    (hQN : Q 0 + Q 1 + Q 2 + Q 3 + Q 4 = 3)
+    (h : ∀ i, 3 * Q i + ∑ j with i < j, L i j + ∑ j with j < i, L j i = 3) :
+    ∃ i j, i < j ∧ (∀ k, Q k = if k = i ∨ k = j then 0 else 1) ∧
+      ∀ k l, k < l → L k l = if k = i ∧ l = j then 3 else 0 := by
+  have c : ∀ i, Q i = 0 ∨ Q i = 1 := fun i => by
+    have h1 := h i
+    have h2 : 0 ≤ ∑ j with i < j, L i j := Finset.sum_nonneg fun j hj => hL i j (Finset.mem_filter.1 hj).2
+    have h3 : 0 ≤ ∑ j with j < i, L j i := Finset.sum_nonneg fun j hj => hL j i (Finset.mem_filter.1 hj).2
+    have h4 := hQ i
+    omega
+  have full : ∀ i, Q i = 1 → (∀ j, i < j → L i j = 0) ∧ ∀ j, j < i → L j i = 0 := fun i hi => by
+    have h1 := h i
+    have h2 : ∀ j ∈ Finset.univ.filter (i < ·), 0 ≤ L i j := fun j hj => hL i j (Finset.mem_filter.1 hj).2
+    have h3 : ∀ j ∈ Finset.univ.filter (· < i), 0 ≤ L j i := fun j hj => hL j i (Finset.mem_filter.1 hj).2
+    have h4 := Finset.sum_nonneg h2
+    have h5 := Finset.sum_nonneg h3
+    have h6 : ∑ j with i < j, L i j = 0 := by omega
+    have h7 : ∑ j with j < i, L j i = 0 := by omega
+    exact ⟨fun j hj => (Finset.sum_eq_zero_iff_of_nonneg h2).1 h6 j (Finset.mem_filter.2 ⟨Finset.mem_univ j, hj⟩),
+      fun j hj => (Finset.sum_eq_zero_iff_of_nonneg h3).1 h7 j (Finset.mem_filter.2 ⟨Finset.mem_univ j, hj⟩)⟩
+  obtain ⟨i, j, hij, hi, hj, hk⟩ : ∃ i j, i < j ∧ Q i = 0 ∧ Q j = 0 ∧ ∀ k, k ≠ i → k ≠ j → Q k = 1 := by
+    have h1 : ∀ z : Fin 5 → Bool, ∑ i, (if z i then (1 : ℤ) else 0) = 3 →
+        ∃ i j, i < j ∧ z i = false ∧ z j = false ∧ ∀ k, k ≠ i → k ≠ j → z k = true := by decide +kernel
+    have h2 : ∀ i, (if decide (Q i = 1) then (1 : ℤ) else 0) = Q i := fun i => by
+      rcases c i with h3 | h3 <;> simp [h3]
+    obtain ⟨i, j, hij, hi, hj, hk⟩ := h1 (fun i => decide (Q i = 1)) (by
+      simp only [h2, Fin.sum_univ_five]
+      exact hQN)
+    exact ⟨i, j, hij, (c i).resolve_right (of_decide_eq_false hi), (c j).resolve_right (of_decide_eq_false hj),
+      fun k h3 h4 => of_decide_eq_true (hk k h3 h4)⟩
+  have h3 : L i j = 3 := by
+    have h1 := h i
+    rw [Finset.sum_eq_single j (fun k hk' hkj => (full k (hk k (Finset.mem_filter.1 hk').2.ne' hkj)).2 i
+      (Finset.mem_filter.1 hk').2) (fun h2 => absurd (Finset.mem_filter.2 ⟨Finset.mem_univ j, hij⟩) h2),
+      Finset.sum_eq_zero (fun k hk' => (full k (hk k (Finset.mem_filter.1 hk').2.ne
+        ((Finset.mem_filter.1 hk').2.trans hij).ne)).1 i (Finset.mem_filter.1 hk').2), hi] at h1
+    omega
+  refine ⟨i, j, hij, fun k => ?_, fun k l hkl => ?_⟩
+  · split_ifs with h1
+    · rcases h1 with rfl | rfl
+      exacts [hi, hj]
+    · rw [not_or] at h1
+      exact hk k h1.1 h1.2
+  · split_ifs with h1
+    · rw [h1.1, h1.2, h3]
+    · by_cases hki : k = i ∨ k = j
+      · have h4 : l ≠ i ∧ l ≠ j := by
+          rcases hki with rfl | rfl
+          · exact ⟨hkl.ne', fun h5 => h1 ⟨rfl, h5⟩⟩
+          · exact ⟨(hij.trans hkl).ne', hkl.ne'⟩
+        exact (full l (hk l h4.1 h4.2)).2 k hkl
+      · rw [not_or] at hki
+        exact (full k (hk k hki.1 hki.2)).1 l hkl
+
+/-- If three times the quark pairs with a label and all lepton pairs with this label are `N` together, whatever the
+label is, then `N` is zero or at least three. -/
+private theorem five_labels {Q : Fin 5 → ℤ} {L : Fin 5 → Fin 5 → ℤ} {N : ℤ} (hQ : ∀ i, 0 ≤ Q i)
+    (hL : ∀ i j, i < j → 0 ≤ L i j) (hQN : ∑ i, Q i = N)
+    (h : ∀ i, 3 * Q i + ∑ j with i < j, L i j + ∑ j with j < i, L j i = N) : (N = 0 ∨ 3 ≤ N) ∧
+      (N = 3 → ∃ i j, i < j ∧ (∀ k, Q k = if k = i ∨ k = j then 0 else 1) ∧
+        ∀ k l, k < l → L k l = if k = i ∧ l = j then 3 else 0) := by
+  have h1 : ∀ i, 3 * Q i ≤ N := fun i => by
+    have h2 : 0 ≤ ∑ j with i < j, L i j := Finset.sum_nonneg fun j hj => hL i j (Finset.mem_filter.1 hj).2
+    have h3 : 0 ≤ ∑ j with j < i, L j i := Finset.sum_nonneg fun j hj => hL j i (Finset.mem_filter.1 hj).2
+    have h4 := h i
+    omega
+  rw [Fin.sum_univ_five] at hQN
+  refine ⟨?_, fun h2 => three_split hQ hL (hQN.trans h2) fun i => (h i).trans h2⟩
+  have q0 := h1 0; have q1 := h1 1; have q2 := h1 2; have q3 := h1 3; have q4 := h1 4
+  have p0 := hQ 0; have p1 := hQ 1; have p2 := hQ 2; have p3 := hQ 3; have p4 := hQ 4
+  omega
+
+/-- **Let every quark pair carry one of five labels and every lepton pair two different ones. Let there be `N` quark
+pairs and `N` lepton pairs, no mirror images, and no anomaly of the lights of the labels with the weak force. Then `N`
+is zero or at least three, and for `N = 3` there is only one pattern up to the names of the labels.** `Q i` is the
+number of quark pairs with the label `i`, and `L i j` with `i < j` is the number of lepton pairs with the labels `i` and
+`j`. A light of the labels gives the label `i` the charge `q i`, and the five charges add up to zero. A lepton pair has
+the sum of the charges of its two labels. In the anomaly a quark pair counts three times, because it comes in three
+colours. This gives `3 Q i + ∑ j, L i j = N` for every label, so no label holds more than a third of the quark pairs.
+For `N = 3` three labels hold one quark pair each, and all three lepton pairs carry the two other labels. The three
+colours, the five labels and the two labels on each lepton pair are put in here. The labels are those that the grid `E₈`
+gives to the strings of a stack of five, and a field that balances by itself leaves no such anomaly
+(`balance_leaves_no_anomaly`). In general something else can cancel it (textbook, not formalised). It is known from
+other models that anomalies which cancel only between the families can fix their number (331 models, not formalised). -/
+theorem hidden_lights_need_three {Q : Fin 5 → ℤ} {L : Fin 5 → Fin 5 → ℤ} {N : ℤ} (hQ : ∀ i, 0 ≤ Q i)
+    (hL : ∀ i j, i < j → 0 ≤ L i j) (hQN : ∑ i, Q i = N) (hLN : ∑ i, ∑ j with i < j, L i j = N)
+    (light : ∀ q : Fin 5 → ℤ, ∑ i, q i = 0 → ∑ i, 3 * q i * Q i + ∑ i, ∑ j with i < j, (q i + q j) * L i j = 0) :
+    (N = 0 ∨ 3 ≤ N) ∧
+      (N = 3 → ∃ i j, i < j ∧ (∀ k, Q k = if k = i ∨ k = j then 0 else 1) ∧
+        ∀ k l, k < l → L k l = if k = i ∧ l = j then 3 else 0) := by
+  obtain ⟨e0, e1, e2, e3, e4⟩ := five_equations hQN hLN light
+  refine five_labels hQ hL hQN fun i => ?_
+  fin_cases i <;> simp [Fin.sum_univ_five, Finset.sum_filter] <;> linarith
+
+/-- The table of the fifteen parts that belong to four directions. The part of the four directions other than `a` and
+`b` stands in the place `a`, `b`, with a sign. -/
+private def partTable {R : Type*} [CommRing R] (f : Fin 6 → Fin 6 → R) : Fin 6 → Fin 6 → R :=
+  ![![0, fourPart f 2 3 4 5, -fourPart f 1 3 4 5, fourPart f 1 2 4 5, -fourPart f 1 2 3 5, fourPart f 1 2 3 4],
+    ![0, 0, fourPart f 0 3 4 5, -fourPart f 0 2 4 5, fourPart f 0 2 3 5, -fourPart f 0 2 3 4],
+    ![0, 0, 0, fourPart f 0 1 4 5, -fourPart f 0 1 3 5, fourPart f 0 1 3 4],
+    ![0, 0, 0, 0, fourPart f 0 1 2 5, -fourPart f 0 1 2 4], ![0, 0, 0, 0, 0, fourPart f 0 1 2 3], 0]
+
+/-- The Pfaffian of this table is the square of the Pfaffian of the first one. -/
+private theorem parts_square {R : Type*} [CommRing R] (f : Fin 6 → Fin 6 → R) :
+    fluxCount (partTable f) = fluxCount f ^ 2 := by
+  simp only [fluxCount, partTable, fourPart, Matrix.cons_val]
+  ring
+
+/-- If the parts of four directions of two tables cancel in a combination with the weights `A`, `B` and `C`, and if `B²`
+is less than `A C`, the second table gives no copies. -/
+private theorem two_parts_no_copies {u w : Fin 6 → Fin 6 → ℚ} {A B C : ℚ} (hD : B ^ 2 < A * C)
+    (h : ∀ a b c d, a < b → b < c → c < d → A * (u a b * u c d - u a c * u b d + u a d * u b c) +
+      B * (u a b * w c d + w a b * u c d - (u a c * w b d + w a c * u b d) + (u a d * w b c + w a d * u b c)) +
+        C * (w a b * w c d - w a c * w b d + w a d * w b c) = 0) : fluxCount w = 0 := by
+  obtain ⟨X, hX⟩ : ∃ X : Fin 6 → Fin 6 → ℚ, X = fun a b => A * u a b + B * w a b := ⟨_, rfl⟩
+  have hq : ∀ a b c d, a < b → b < c → c < d → fourPart X a b c d = -(A * C - B ^ 2) * fourPart w a b c d :=
+    fun a b c d h1 h2 h3 => by
+      rw [hX]
+      unfold fourPart
+      linear_combination A * h a b c d h1 h2 h3
+  have h1 : fluxCount X ^ 2 = -(A * C - B ^ 2) ^ 3 * fluxCount w ^ 2 := by
+    rw [← parts_square, ← parts_square]
+    simp only [fluxCount, partTable, Matrix.cons_val]
+    rw [hq 2 3 4 5, hq 1 3 4 5, hq 1 2 4 5, hq 1 2 3 5, hq 1 2 3 4, hq 0 3 4 5, hq 0 2 4 5, hq 0 2 3 5, hq 0 2 3 4,
+      hq 0 1 4 5, hq 0 1 3 5, hq 0 1 3 4, hq 0 1 2 5, hq 0 1 2 4, hq 0 1 2 3]
+    · ring
+    all_goals decide
+  have h2 : 0 < (A * C - B ^ 2) ^ 3 := pow_pos (sub_pos.2 hD) 3
+  have h3 : (A * C - B ^ 2) ^ 3 * fluxCount w ^ 2 ≤ 0 := by nlinarith [sq_nonneg (fluxCount X)]
+  have h4 : fluxCount w ^ 2 ≤ 0 := by
+    by_contra h5
+    exact absurd (mul_pos h2 (not_le.1 h5)) (not_lt.2 h3)
+  exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h4 (sq_nonneg _))
+
+/-- If two pairs of branes feel one field each, and all five fields add up to zero and balance, the first pair has no
+copies. -/
+private theorem twice_two {u w t : Fin 6 → Fin 6 → ℚ} (h0 : ∀ a b, w a b + w a b + u a b + u a b + t a b = 0)
+    (hb : ∀ a b c d, a < b → b < c → c < d → fourPart w a b c d + fourPart w a b c d + fourPart u a b c d +
+      fourPart u a b c d + fourPart t a b c d = 0) : fluxCount w = 0 := by
+  have ht : ∀ a b, t a b = -(2 * w a b + 2 * u a b) := fun a b => by linear_combination h0 a b
+  refine two_parts_no_copies (u := u) (A := 6) (B := 4) (C := 6) (by norm_num) fun a b c d h1 h2 h3 => ?_
+  have h := hb a b c d h1 h2 h3
+  simp only [fourPart, ht] at h
+  linear_combination h
+
+/-- If three branes feel the same field, and all five fields add up to zero and balance, these three have no copies. -/
+private theorem once_three {u w t : Fin 6 → Fin 6 → ℚ} (h0 : ∀ a b, w a b + w a b + w a b + u a b + t a b = 0)
+    (hb : ∀ a b c d, a < b → b < c → c < d → fourPart w a b c d + fourPart w a b c d + fourPart w a b c d +
+      fourPart u a b c d + fourPart t a b c d = 0) : fluxCount w = 0 := by
+  have ht : ∀ a b, t a b = -(3 * w a b + u a b) := fun a b => by linear_combination h0 a b
+  refine two_parts_no_copies (u := u) (A := 2) (B := 3) (C := 12) (by norm_num) fun a b c d h1 h2 h3 => ?_
+  have h := hb a b c d h1 h2 h3
+  simp only [fourPart, ht] at h
+  linear_combination h
+
+/-- Two of the five labels can be moved to the first two places. -/
+private theorem put_first : ∀ i j : Fin 5, i ≠ j → ∃ σ : Equiv.Perm (Fin 5), σ 0 = i ∧ σ 1 = j := fun i j hij =>
+  ⟨(Equiv.swap 1 (Equiv.swap 0 i j)).trans (Equiv.swap 0 i), by revert i j; decide, by revert i j; decide⟩
+
+/-- **Let five branes feel constant fields that add up to zero and balance, and let the fields mix some of the branes or
+none. If every group of branes with the same field has a whole number of copies and there are no mirror images, the
+number of families is zero or at least three.** A field of constant strength on a torus can mix some branes. Then it
+acts in the same way on all branes of such a group (textbook, not formalised). `x i a b` is what the brane `i` feels of
+it in the directions `a` and `b`, and this can be a fraction. Only the copies on the whole group have to be a whole
+number: the number of its branes times `fluxCount (x i)` (index theorem, textbook, not formalised). A string with two
+labels feels the sum of the two fields. The families are the copies on all five branes together. If no branes are mixed,
+this is the bound of `no_mirror_needs_three`. Groups of three or more branes have no copies if the field balances, and
+two groups of two have none either. So fields that mix branes make no room for one or two families. -/
+theorem mixed_branes_need_three {x : Fin 5 → Fin 6 → Fin 6 → ℚ} (h0 : ∀ a b, ∑ i, x i a b = 0)
+    (hb : ∀ a b c d, a < b → b < c → c < d →
+      ∑ i, (x i a b * x i c d - x i a c * x i b d + x i a d * x i b c) = 0)
+    (hw : ∀ i, ∃ n : ℤ, ((Finset.univ.filter fun j => x j = x i).card : ℚ) * fluxCount (x i) = n)
+    (h1 : ∀ i, 0 ≤ fluxCount (x i)) (h2 : ∀ i j, i < j → 0 ≤ fluxCount fun a b => x i a b + x j a b) :
+    ∑ i, fluxCount (x i) = 0 ∨ 3 ≤ ∑ i, fluxCount (x i) := by
+  by_contra hn
+  push Not at hn
+  obtain ⟨n0, n3⟩ := hn
+  have share : ∀ i, 3 * fluxCount (x i) ≤ ∑ j, fluxCount (x j) := fun i => by
+    have h := pair_copies_of_one h0 hb i
+    have p : 0 ≤ ∑ j ∈ Finset.univ.erase i, fluxCount (fun a b => x i a b + x j a b) := Finset.sum_nonneg fun j hj => by
+      rcases lt_or_gt_of_ne (Finset.ne_of_mem_erase hj) with h3 | h3
+      · simpa only [add_comm] using h2 j i h3
+      · exact h2 i j h3
+    rw [h, Fintype.card_fin] at p
+    push_cast at p
+    linarith
+  -- a single brane has a whole number of copies less than one
+  have alone : ∀ i, (∀ j, x j = x i → j = i) → fluxCount (x i) = 0 := fun i h => by
+    obtain ⟨n, hi⟩ := hw i
+    have h3 : (Finset.univ.filter fun j => x j = x i) = {i} := by
+      ext j
+      simp only [Finset.mem_filter_univ, Finset.mem_singleton]
+      exact ⟨h j, fun h4 => by rw [h4]⟩
+    rw [h3, Finset.card_singleton, Nat.cast_one, one_mul] at hi
+    have h4 := h1 i
+    have h5 := share i
+    rw [hi] at h4 h5 ⊢
+    have h6 : n < 1 := by
+      have : (n : ℚ) < 1 := by linarith
+      exact_mod_cast this
+    have h7 : 0 ≤ n := by exact_mod_cast h4
+    have h8 : n = 0 := by omega
+    rw [h8, Int.cast_zero]
+  obtain ⟨i, hi⟩ : ∃ i, fluxCount (x i) ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact n0 (Finset.sum_eq_zero fun i _ => h i)
+  obtain ⟨j, hj, hij⟩ : ∃ j, x j = x i ∧ j ≠ i := by
+    by_contra h
+    push Not at h
+    exact hi (alone i h)
+  obtain ⟨σ, s0, s1⟩ := put_first i j hij.symm
+  have five : ∀ f : Fin 5 → ℚ, ∑ i, f i = f i + f j + f (σ 2) + f (σ 3) + f (σ 4) := fun f => by
+    rw [← Equiv.sum_comp σ f, Fin.sum_univ_five, s0, s1]
+  have e0 : ∀ a b, x i a b + x i a b + x (σ 2) a b + x (σ 3) a b + x (σ 4) a b = 0 := fun a b => by
+    rw [← h0 a b, five, hj]
+  have eb : ∀ a b c d, a < b → b < c → c < d → fourPart (x i) a b c d + fourPart (x i) a b c d +
+      fourPart (x (σ 2)) a b c d + fourPart (x (σ 3)) a b c d + fourPart (x (σ 4)) a b c d = 0 :=
+    fun a b c d h3 h4 h5 => by rw [← hb a b c d h3 h4 h5, five, hj]; rfl
+  have d23 : x (σ 2) ≠ x (σ 3) := fun h => hi (twice_two (u := x (σ 2)) (t := x (σ 4)) (fun a b => by
+    have h3 := e0 a b
+    rwa [← h] at h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rwa [← h] at h6)
+  have d24 : x (σ 2) ≠ x (σ 4) := fun h => hi (twice_two (u := x (σ 2)) (t := x (σ 3)) (fun a b => by
+    have h3 := e0 a b
+    rw [← h] at h3
+    linear_combination h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rw [← h] at h6
+      linear_combination h6)
+  have d34 : x (σ 3) ≠ x (σ 4) := fun h => hi (twice_two (u := x (σ 3)) (t := x (σ 2)) (fun a b => by
+    have h3 := e0 a b
+    rw [← h] at h3
+    linear_combination h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rw [← h] at h6
+      linear_combination h6)
+  have d2 : x (σ 2) ≠ x i := fun h => hi (once_three (u := x (σ 3)) (t := x (σ 4)) (fun a b => by
+    have h3 := e0 a b
+    rwa [h] at h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rwa [h] at h6)
+  have d3 : x (σ 3) ≠ x i := fun h => hi (once_three (u := x (σ 2)) (t := x (σ 4)) (fun a b => by
+    have h3 := e0 a b
+    rw [h] at h3
+    linear_combination h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rw [h] at h6
+      linear_combination h6)
+  have d4 : x (σ 4) ≠ x i := fun h => hi (once_three (u := x (σ 2)) (t := x (σ 3)) (fun a b => by
+    have h3 := e0 a b
+    rw [h] at h3
+    linear_combination h3) fun a b c d h3 h4 h5 => by
+      have h6 := eb a b c d h3 h4 h5
+      rw [h] at h6
+      linear_combination h6)
+  have every : ∀ (P : Fin 5 → Prop), P i → P j → P (σ 2) → P (σ 3) → P (σ 4) → ∀ m, P m := fun P p0 p1 p2 p3 p4 m => by
+    obtain ⟨k, rfl⟩ := σ.surjective m
+    fin_cases k
+    · exact s0 ▸ p0
+    · exact s1 ▸ p1
+    · exact p2
+    · exact p3
+    · exact p4
+  have z2 := alone (σ 2) (every _ (fun h => absurd h.symm d2) (fun h => absurd (hj.symm.trans h).symm d2) (fun _ => rfl)
+    (fun h => absurd h.symm d23) fun h => absurd h.symm d24)
+  have z3 := alone (σ 3) (every _ (fun h => absurd h.symm d3) (fun h => absurd (hj.symm.trans h).symm d3)
+    (fun h => absurd h d23) (fun _ => rfl) fun h => absurd h.symm d34)
+  have z4 := alone (σ 4) (every _ (fun h => absurd h.symm d4) (fun h => absurd (hj.symm.trans h).symm d4)
+    (fun h => absurd h d24) (fun h => absurd h d34) fun _ => rfl)
+  have h3 := share i
+  rw [five, z2, z3, z4, hj] at h3
+  exact hi (le_antisymm (by linarith) (h1 i))
+
+/-- The number of copies of a string less the number of its mirror images on a hidden space of any shape, if the field
+has the steps `x` for this string. The space enters only by two things. `C x y z` counts how often three fields with the
+steps `x`, `y` and `z` meet, and `b x` measures how much a field with the steps `x` feels the bending of the space. That
+`C x x x / 6 + b x / 12` counts the copies is the index theorem for the curved hidden spaces of string theory (textbook,
+not formalised). -/
+def copiesOn {A : Type*} [AddCommGroup A] (C : A →+ A →+ A →+ ℚ) (b : A →+ ℚ) (x : A) : ℚ := C x x x / 6 + b x / 12
+
+/-- **On a hidden space of any shape let the steps of several branes add up to zero. Then the copies on the pairs that
+one brane forms with each of the others add up to the copies on all single branes, plus `n - 8` times the copies on this
+one, plus half of what the field and the bending of the space leave over for it.** `n` is the number of branes, and what
+is left over is `∑ j, C (D i) (D j) (D j) + b (D i)`. It is zero if the space is flat and the field balances by itself,
+as in `pair_copies_of_one`. It is also zero if the field takes up exactly half of the bending
+(`half_bending_needs_three`). -/
+theorem pair_copies_on_any_space {A ι : Type*} [AddCommGroup A] [Fintype ι] [DecidableEq ι] {C : A →+ A →+ A →+ ℚ}
+    {b : A →+ ℚ} (h1 : ∀ x y z, C x y z = C y x z) (h2 : ∀ x y z, C x y z = C x z y) {D : ι → A} (h0 : ∑ i, D i = 0)
+    (i : ι) : ∑ j ∈ Finset.univ.erase i, copiesOn C b (D i + D j) = ∑ j, copiesOn C b (D j) +
+      ((Fintype.card ι : ℚ) - 8) * copiesOn C b (D i) + (∑ j, C (D i) (D j) (D j) + b (D i)) / 2 := by
+  have h3 : ∀ j, copiesOn C b (D i + D j) = copiesOn C b (D i) + copiesOn C b (D j) +
+      C (D i) (D i) (D j) / 2 + C (D i) (D j) (D j) / 2 := fun j => by
+    have e1 : C (D i) (D j) (D i) = C (D i) (D i) (D j) := h2 _ _ _
+    have e2 : C (D j) (D i) (D i) = C (D i) (D i) (D j) := (h1 _ _ _).trans e1
+    have e3 : C (D j) (D i) (D j) = C (D i) (D j) (D j) := h1 _ _ _
+    have e4 : C (D j) (D j) (D i) = C (D i) (D j) (D j) := (h2 _ _ _).trans e3
+    simp only [copiesOn, map_add, AddMonoidHom.add_apply, e1, e2, e3, e4]
+    ring
+  have h4 : ∑ j, C (D i) (D i) (D j) = 0 := by rw [← map_sum, h0, map_zero]
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at h4
+  have h5 := Finset.add_sum_erase Finset.univ (fun j => copiesOn C b (D j)) (Finset.mem_univ i)
+  have h6 := Finset.add_sum_erase Finset.univ (fun j => C (D i) (D j) (D j)) (Finset.mem_univ i)
+  have h7 : ((Finset.univ.erase i).card : ℚ) = Fintype.card ι - 1 := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Nat.cast_pred (Fintype.card_pos_iff.2 ⟨i⟩)]
+  rw [Finset.sum_congr rfl fun j _ => h3 j, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_const, nsmul_eq_mul, h7, ← Finset.sum_div, ← Finset.sum_div, ← h5, ← h6]
+  have h8 : copiesOn C b (D i) = C (D i) (D i) (D i) / 6 + b (D i) / 12 := rfl
+  linear_combination (1 / 2 : ℚ) * h4 + 6 * h8
+
+/-- **On a hidden space of any shape let the steps of a field on five branes add up to zero, let the field take up
+exactly half of the bending of the space, and let no label and no pair of labels have more mirror images than copies.
+Then the number of families is zero or at least three, and for three families there is only one pattern.** `Q i` is the
+number of copies for the label `i`, which are quark pairs, and `L i j` with `i < j` is the number of copies for two
+labels, which are lepton pairs. In string theory the fields in the two halves of `E₈ × E₈` and further branes have to
+make up for the bending of the hidden space. So `half` says, for example, that both halves take the same share and that
+there are no further branes (textbook, not formalised). If one half takes up the whole bending, a label can hold more
+than a third of the families. On one known curved space there are fields with this half share that leave no mirror
+matter and would stay as they are, with sixteen families (both by program, not formalised). So the demands do not single
+out three. -/
+theorem half_bending_needs_three {A : Type*} [AddCommGroup A] {C : A →+ A →+ A →+ ℚ} {b : A →+ ℚ}
+    (h1 : ∀ x y z, C x y z = C y x z) (h2 : ∀ x y z, C x y z = C x z y) {D : Fin 5 → A} (h0 : ∑ i, D i = 0)
+    (half : ∀ i, ∑ j, C (D i) (D j) (D j) = -b (D i)) {Q : Fin 5 → ℤ} {L : Fin 5 → Fin 5 → ℤ}
+    (hQ : ∀ i, copiesOn C b (D i) = Q i) (hL : ∀ i j, i < j → copiesOn C b (D i + D j) = L i j)
+    (hQ0 : ∀ i, 0 ≤ Q i) (hL0 : ∀ i j, i < j → 0 ≤ L i j) :
+    (∑ i, Q i = 0 ∨ 3 ≤ ∑ i, Q i) ∧
+      (∑ i, Q i = 3 → ∃ i j, i < j ∧ (∀ k, Q k = if k = i ∨ k = j then 0 else 1) ∧
+        ∀ k l, k < l → L k l = if k = i ∧ l = j then 3 else 0) := by
+  refine five_labels hQ0 hL0 rfl fun i => ?_
+  have h3 := pair_copies_on_any_space (b := b) h1 h2 h0 i
+  rw [half i, neg_add_cancel, zero_div, add_zero, Fintype.card_fin, hQ i, Finset.sum_congr rfl fun j _ => hQ j] at h3
+  have h4 : ∑ j ∈ Finset.univ.erase i, copiesOn C b (D i + D j) =
+      ((∑ j with i < j, L i j + ∑ j with j < i, L j i : ℤ) : ℚ) := by
+    have h5 : Finset.univ.erase i = Finset.univ.filter (i < ·) ∪ Finset.univ.filter (· < i) := by
+      ext j
+      simp [eq_comm, lt_or_lt_iff_ne]
+    rw [h5, Finset.sum_union (Finset.disjoint_filter.2 fun j _ h6 h7 => absurd h6 h7.asymm)]
+    push_cast
+    refine congrArg₂ _ (Finset.sum_congr rfl fun j hj => hL i j (Finset.mem_filter.1 hj).2)
+      (Finset.sum_congr rfl fun j hj => ?_)
+    rw [add_comm]
+    exact hL j i (Finset.mem_filter.1 hj).2
+  rw [h4] at h3
+  have h5 : ((∑ j with i < j, L i j + ∑ j with j < i, L j i : ℤ) : ℚ) = ((∑ j, Q j - 3 * Q i : ℤ) : ℚ) := by
+    rw [h3]
+    push_cast
+    ring
+  have h6 := Int.cast_injective h5
+  omega
+
+/-- The strings `s` belong to the stacks of three, two and five branes beside the light `v`: `s 0` and `s 1` run between
+neighbouring branes in the stack of three, `s 2` in the stack of two and `s 3` to `s 6` in the stack of five. The three
+conditions are those of `CarriesHypercharge v`, which says that there are such strings. -/
+def HyperchargeStacks (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) : Prop :=
+  (∀ i j, gridProduct (s i) (s j) = threeStacks i j) ∧ (∀ i, gridProduct (s i) v = 0) ∧
+    gridStrings.val.map (fun r => (gridProduct r (s 0), gridProduct r (s 1), gridProduct r (s 2), gridProduct r v)) =
+      matterCharges + matterCharges.map (fun x => -x) + carrierCharges
+
+/-- A constant field with whole steps that only the stack of five feels. For every two of the six hidden directions `a`
+and `b` it is a vector `F a b` of the grid which has the product zero with the light `v` and with the strings of the
+stacks of three and two. So it lies in the grid of the stack of five, and our forces do not feel it. The product of
+`F a b` with a string is the number of steps that the field has for this string. Only the fifteen vectors with `a < b`
+are used later, and `F b a` is meant to be `-F a b`. -/
+def FieldOnFive (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) : Prop :=
+  ∀ a b, gridProduct (F a b) v = 0 ∧ gridProduct (F a b) (s 0) = 0 ∧ gridProduct (F a b) (s 1) = 0 ∧
+    gridProduct (F a b) (s 2) = 0
+
+/-- The number of copies of the string `r` in the field `F` less the number of its mirror images. -/
+def stringCopies (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (r : Fin 8 → ℤ) : ℤ := fluxCount fun a b => gridProduct r (F a b)
+
+/-- The field balances by itself: for every four hidden directions the products of the field with itself cancel. The
+entries of the field can be whole numbers or real numbers. In string theory something else has to make up for it if they
+do not, for example the bending of the hidden space, a field in a second copy of `E₈` or further branes (textbook, not
+formalised). -/
+def SelfBalanced {R : Type*} [CommRing R] (F : Fin 6 → Fin 6 → Fin 8 → R) : Prop :=
+  ∀ a b c d, a < b → b < c → c < d →
+    gridProduct (F a b) (F c d) - gridProduct (F a c) (F b d) + gridProduct (F a d) (F b c) = 0
+
+/-- The charges of the vector `r` under the stacks of three and two and under the light `v`, in the order of
+`Content.weights`. -/
+def ourCharges (s : Fin 7 → Fin 8 → ℤ) (v r : Fin 8 → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+  (gridProduct r (s 0), gridProduct r (s 1), gridProduct r (s 2), gridProduct r v)
+
+/-- If mirror images are subtracted, the field `F` leaves `N` whole families of quarks and leptons and no other kind of
+field that feels our forces. A family has fifteen particles, each with its own list of charges. For each of these lists
+the copies of all strings with these charges, less their mirror images, add up to `N`. For every other string this
+number is zero, apart from the mirror images of these particles and from strings that feel none of our forces. -/
+def WholeFamilies (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (N : ℤ) : Prop :=
+  (∀ w ∈ smFamily.weights, ∑ r ∈ gridStrings with ourCharges s v r = w, stringCopies F r = N) ∧
+    ∀ r ∈ gridStrings, stringCopies F r ≠ 0 →
+      ourCharges s v r ∈ smFamily.weights ∨ -ourCharges s v r ∈ smFamily.weights ∨ ourCharges s v r = 0
+
+/-- There is no mirror matter: no string with the charges of a particle of a family has more mirror images than copies.
+The sums in `WholeFamilies` could hide such a string, because they run over all strings with the same charges. Such
+strings differ in the labels that the stack of five gives them, and these labels keep a particle and a mirror image from
+forming a pair and getting a mass (textbook, not formalised). The demand is usual for models of this kind. -/
+def NoMirrorMatter (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) : Prop :=
+  ∀ r ∈ gridStrings, ourCharges s v r ∈ smFamily.weights → 0 ≤ stringCopies F r
+
+/-- The charges of the vector `r` under the stack of five: its products with the four strings between neighbouring
+branes of this stack. -/
+def stackCharges (s : Fin 7 → Fin 8 → ℤ) (r : Fin 8 → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+  (gridProduct r (s 3), gridProduct r (s 4), gridProduct r (s 5), gridProduct r (s 6))
+
+/-- The charges of the five labels under the stack of five, one label for each of its branes. The charges of all five
+labels add up to zero. A string with two labels has the sum of their charges. -/
+def labelCharge : Fin 5 → ℤ × ℤ × ℤ × ℤ :=
+  ![(-1, 0, 0, 0), (1, -1, 0, 0), (0, 1, -1, 0), (0, 0, 1, -1), (0, 0, 0, 1)]
+
+/-- The strings of the three stacks beside the longest of the eight lights. -/
+private def firstStacks : Fin 7 → Fin 8 → ℤ :=
+  ![Pi.single 0 1, Pi.single 2 1, Pi.single 1 1, Pi.single 4 1, Pi.single 5 1, Pi.single 6 1, Pi.single 7 1]
+
+/-- The products of a vector with the four strings of the stack of five. -/
+private def fiveCharge (r : Fin 8 → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+  (2 * r 4 - r 3 - r 5, 2 * r 5 - r 4 - r 6, 2 * r 6 - r 5 - r 7, 2 * r 7 - r 6)
+
+/-- The charges under the stack of five beside the longest of the eight lights. -/
+private theorem stack_charges (r : Fin 8 → ℤ) : stackCharges firstStacks r = fiveCharge r := by
+  simp only [stackCharges, fiveCharge, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [firstStacks, product_eq] <;> ring
+
+/-- The charges of a string of the list under our forces, from its number. -/
+private def codeCharge (k : ℕ) : ℤ × ℤ × ℤ × ℤ :=
+  (2 * digit k 0 - digit k 2 - 8, 2 * digit k 2 - digit k 0 - digit k 3, 2 * digit k 1 - digit k 3 - 8, digit k 3 - 8)
+
+/-- The charges of a string of the list under the stack of five, from its number. -/
+private def codeTail (k : ℕ) : ℤ × ℤ × ℤ × ℤ :=
+  (2 * digit k 4 - digit k 3 - digit k 5, 2 * digit k 5 - digit k 4 - digit k 6,
+    2 * digit k 6 - digit k 5 - digit k 7, 2 * digit k 7 - digit k 6 - 8)
+
+/-- The number of a string gives its charges under the stack of five. -/
+private theorem code_tail (k : ℕ) : fiveCharge (decode k) = codeTail k := by
+  simp only [fiveCharge, codeTail, decode, Fin.isValue, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num <;> ring
+
+/-- The number of a string gives its charges under our forces. -/
+private theorem code_charge (k : ℕ) : ourCharges firstStacks (lightOf 3) (decode k) = codeCharge k := by
+  have h1 : ∀ i, gridProduct (decode k) (Pi.single i 1) = ![2 * decode k 0 - decode k 2, 2 * decode k 1 - decode k 3,
+      2 * decode k 2 - decode k 0 - decode k 3, 2 * decode k 3 - decode k 1 - decode k 2 - decode k 4,
+      2 * decode k 4 - decode k 3 - decode k 5, 2 * decode k 5 - decode k 4 - decode k 6,
+      2 * decode k 6 - decode k 5 - decode k 7, 2 * decode k 7 - decode k 6] i := fun i => by
+    rw [product_comm]
+    fin_cases i <;> simp [product_eq]
+  change (gridProduct (decode k) (Pi.single 0 1), gridProduct (decode k) (Pi.single 2 1),
+    gridProduct (decode k) (Pi.single 1 1), gridProduct (decode k) (lightOf 3)) = _
+  rw [h1, h1, h1, product_light]
+  simp only [codeCharge, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, rfl⟩
+  · change 2 * ((digit k 0 : ℤ) - 8) - ((digit k 2 : ℤ) - 8) = _
+    ring
+  · change 2 * ((digit k 2 : ℤ) - 8) - ((digit k 0 : ℤ) - 8) - ((digit k 3 : ℤ) - 8) = _
+    ring
+  · change 2 * ((digit k 1 : ℤ) - 8) - ((digit k 3 : ℤ) - 8) = _
+    ring
+
+/-- The charges of the strings that carry one label. -/
+private def oneLabel : Multiset (ℤ × ℤ × ℤ × ℤ) := (Finset.univ : Finset (Fin 5)).val.map labelCharge
+
+/-- The charges of the strings that carry two labels. -/
+private def twoLabels : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  (Finset.univ.filter fun p : Fin 5 × Fin 5 => p.1 < p.2).val.map fun p => labelCharge p.1 + labelCharge p.2
+
+/-- The strings with the charges of one particle of a family carry each pair of labels once, if it is a down-type
+antiquark or belongs to a lepton pair, and otherwise each label once. -/
+private theorem matter_tails : ∀ w ∈ smFamily.weights,
+    ((stringCodes.filter fun k => codeCharge k = w).map codeTail : Multiset (ℤ × ℤ × ℤ × ℤ)) =
+      if w.2.2.2 = 2 ∨ w.2.2.2 = -3 then twoLabels else oneLabel := by
+  decide +kernel
+
+/-- A string that feels our forces and is neither a particle of a family nor a mirror image does not feel the stack of
+five. -/
+private theorem other_tails : ∀ k ∈ stringCodes, codeCharge k ∈ smFamily.weights ∨ -codeCharge k ∈ smFamily.weights ∨
+    codeCharge k = 0 ∨ codeTail k = 0 := by
+  decide +kernel
+
+/-- The steps of a field on the stack of five for a string with the charges `t` under this stack. -/
+private def feel (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (t : ℤ × ℤ × ℤ × ℤ) : Fin 6 → Fin 6 → ℤ := fun a b =>
+  t.1 * F a b 4 + t.2.1 * F a b 5 + t.2.2.1 * F a b 6 + t.2.2.2 * F a b 7
+
+/-- The steps for a sum of charges are the sums of the steps. -/
+private theorem feel_add (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (t u : ℤ × ℤ × ℤ × ℤ) :
+    feel F (t + u) = fun a b => feel F t a b + feel F u a b := by
+  funext a b
+  simp only [feel, Prod.fst_add, Prod.snd_add]
+  ring
+
+/-- A vector that our forces do not feel has only entries of the stack of five. -/
+private theorem five_space {x : Fin 8 → ℤ} (h : gridProduct x (lightOf 3) = 0 ∧ gridProduct x (firstStacks 0) = 0 ∧
+    gridProduct x (firstStacks 1) = 0 ∧ gridProduct x (firstStacks 2) = 0) :
+    x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 0 ∧ x 3 = 0 := by
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  rw [product_light] at h1
+  simp [firstStacks, product_eq] at h2 h3 h4
+  refine ⟨?_, ?_, ?_, h1⟩ <;> omega
+
+/-- The copies of a string depend only on its charges under the stack of five. -/
+private theorem copies_feel {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (r : Fin 8 → ℤ) : stringCopies F r = fluxCount (feel F (fiveCharge r)) := by
+  refine congrArg fluxCount (funext fun a => funext fun b => ?_)
+  obtain ⟨h0, h1, h2, h3⟩ := five_space (hF a b)
+  rw [product_comm, product_eq, h0, h1, h2, h3]
+  simp only [feel, fiveCharge]
+  ring
+
+/-- A sum over some of the strings as a sum over their numbers. -/
+private theorem sum_over_codes (G : ℤ × ℤ × ℤ × ℤ → ℤ) {p : (Fin 8 → ℤ) → Prop} [DecidablePred p] {q : ℕ → Prop}
+    [DecidablePred q] (h : ∀ k, p (decode k) ↔ q k) : ∑ r ∈ gridStrings with p r, G (fiveCharge r) =
+      (((stringCodes.filter q).map codeTail : Multiset (ℤ × ℤ × ℤ × ℤ)).map G).sum := by
+  have h1 : (gridStrings.filter p).val = ((stringCodes.filter q).map decode : Multiset (Fin 8 → ℤ)) := by
+    rw [Finset.filter_val]
+    change Multiset.filter _ (↑(stringCodes.map decode) : Multiset (Fin 8 → ℤ)) = _
+    rw [Multiset.filter_coe, List.filter_map]
+    refine congrArg (fun l : List ℕ => (↑(l.map decode) : Multiset (Fin 8 → ℤ))) ?_
+    exact List.filter_congr fun k _ => by simp only [Function.comp, h]
+  rw [Finset.sum, h1, Multiset.map_coe, Multiset.map_coe, List.map_map, List.map_map]
+  refine congrArg _ (congrArg _ (List.map_congr_left fun k _ => ?_))
+  simp only [Function.comp, code_tail]
+
+/-- A sum over all pairs of labels. -/
+private theorem sum_two_labels (G : ℤ × ℤ × ℤ × ℤ → ℤ) :
+    (twoLabels.map G).sum = ∑ i, ∑ j with i < j, G (labelCharge i + labelCharge j) := by
+  rw [twoLabels, Multiset.map_map]
+  change ∑ p ∈ Finset.univ.filter (fun p : Fin 5 × Fin 5 => p.1 < p.2), G (labelCharge p.1 + labelCharge p.2) = _
+  rw [Finset.sum_filter, Fintype.sum_prod_type]
+  exact Finset.sum_congr rfl fun i _ => (Finset.sum_filter _ _).symm
+
+/-- A sum over all labels. -/
+private theorem sum_one_label (G : ℤ × ℤ × ℤ × ℤ → ℤ) : (oneLabel.map G).sum = ∑ i, G (labelCharge i) := by
+  rw [oneLabel, Multiset.map_map]
+  rfl
+
+/-- A sum over the strings with the charges of one particle is a sum over labels or over pairs of labels. -/
+private theorem sum_over_matter (G : ℤ × ℤ × ℤ × ℤ → ℤ) {w : ℤ × ℤ × ℤ × ℤ} (hw : w ∈ smFamily.weights) :
+    ∑ r ∈ gridStrings with ourCharges firstStacks (lightOf 3) r = w, G (fiveCharge r) =
+      if w.2.2.2 = 2 ∨ w.2.2.2 = -3 then ∑ i, ∑ j with i < j, G (labelCharge i + labelCharge j)
+        else ∑ i, G (labelCharge i) := by
+  rw [sum_over_codes G fun k => by rw [code_charge], matter_tails w hw]
+  split_ifs
+  exacts [sum_two_labels G, sum_one_label G]
+
+/-- The steps of the five labels add up to zero. -/
+private theorem labels_zero (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (a b : Fin 6) : ∑ i, feel F (labelCharge i) a b = 0 := by
+  simp [Fin.sum_univ_five, labelCharge, feel]
+
+/-- For five branes the copies on all pairs of branes are as many as those on all single branes. -/
+private theorem five_pairs {D : Fin 5 → Fin 6 → Fin 6 → ℤ} (h0 : ∀ a b, ∑ i, D i a b = 0) :
+    ∑ i, ∑ j with i < j, fluxCount (fun a b => D i a b + D j a b) = ∑ i, fluxCount (D i) := by
+  have h1 := all_pairs h0
+  have h2 : ∀ i j, fluxCount (fun a b => D i a b + D j a b) = fluxCount (fun a b => D j a b + D i a b) :=
+    fun i j => congrArg fluxCount (funext fun a => funext fun b => add_comm _ _)
+  simp only [Fin.sum_univ_five, Finset.sum_filter, flux_double, Fintype.card_fin] at h1 ⊢
+  rw [h2 1 0, h2 2 0, h2 3 0, h2 4 0, h2 2 1, h2 3 1, h2 4 1, h2 3 2, h2 4 2, h2 4 3] at h1
+  simp
+  push_cast at h1
+  linarith
+
+/-- Beside the longest of the eight lights a field on the five leaves whole families. -/
+private theorem first_families {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F) :
+    WholeFamilies firstStacks (lightOf 3) F (∑ i, fluxCount (feel F (labelCharge i))) := by
+  constructor
+  · intro w hw
+    rw [Finset.sum_congr rfl fun r _ => copies_feel hF r, sum_over_matter (fun t => fluxCount (feel F t)) hw]
+    split_ifs
+    · simp only [feel_add]
+      exact five_pairs (labels_zero F)
+    · rfl
+  · intro r hr h
+    obtain ⟨k, hk, rfl⟩ := (mem_list r).1 hr
+    rw [copies_feel hF, code_tail] at h
+    rw [code_charge]
+    rcases other_tails k hk with h1 | h1 | h1 | h1
+    · exact Or.inl h1
+    · exact Or.inr (Or.inl h1)
+    · exact Or.inr (Or.inr h1)
+    · rw [h1] at h
+      exact absurd (by simp [feel, fluxCount]) h
+
+/-- Each label and each pair of labels belongs to a string with the charges of a particle. -/
+private theorem label_strings : (∀ i, ∃ k ∈ stringCodes, codeCharge k = (0, 0, 0, 6) ∧ codeTail k = labelCharge i) ∧
+    ∀ i j, i < j → ∃ k ∈ stringCodes, codeCharge k = (0, 0, 1, -3) ∧ codeTail k = labelCharge i + labelCharge j := by
+  decide +kernel
+
+/-- Which particles carry one label and which carry two. -/
+private theorem string_labels : ∀ k ∈ stringCodes, codeCharge k ∈ smFamily.weights →
+    (((codeCharge k).2.2.2 = 2 ∨ (codeCharge k).2.2.2 = -3) ∧
+      ∃ i j, i < j ∧ codeTail k = labelCharge i + labelCharge j) ∨
+      (((codeCharge k).2.2.2 = 1 ∨ (codeCharge k).2.2.2 = -4 ∨ (codeCharge k).2.2.2 = 6) ∧
+        ∃ i, codeTail k = labelCharge i) := by
+  decide +kernel
+
+/-- The product of two vectors of the stack of five is a sum over the labels. -/
+private theorem label_product {x y : Fin 8 → ℤ} (hx : x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 0 ∧ x 3 = 0)
+    (hy : y 0 = 0 ∧ y 1 = 0 ∧ y 2 = 0 ∧ y 3 = 0) : gridProduct x y =
+      ∑ i, ((labelCharge i).1 * x 4 + (labelCharge i).2.1 * x 5 + (labelCharge i).2.2.1 * x 6 +
+        (labelCharge i).2.2.2 * x 7) * ((labelCharge i).1 * y 4 + (labelCharge i).2.1 * y 5 +
+          (labelCharge i).2.2.1 * y 6 + (labelCharge i).2.2.2 * y 7) := by
+  rw [product_eq, hx.1, hx.2.1, hx.2.2.1, hx.2.2.2, hy.2.2.2]
+  simp [Fin.sum_univ_five, labelCharge]
+  ring
+
+/-- The sum rule for a field on the five that balances by itself. -/
+private theorem first_sum_rule {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) (i : Fin 5) :
+    ∑ j ∈ Finset.univ.erase i, fluxCount (fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) =
+      ∑ j, fluxCount (feel F (labelCharge j)) - 3 * fluxCount (feel F (labelCharge i)) := by
+  rw [pair_copies_of_one (labels_zero F) (fun a b c d hab hbc hcd => ?_) i, Fintype.card_fin]
+  · push_cast
+    ring
+  · have h := hb a b c d hab hbc hcd
+    rw [label_product (five_space (hF a b)) (five_space (hF c d)), label_product (five_space (hF a c))
+      (five_space (hF b d)), label_product (five_space (hF a d)) (five_space (hF b c)), ← Finset.sum_sub_distrib,
+      ← Finset.sum_add_distrib] at h
+    exact h
+
+/-- Beside the longest of the eight lights a field that balances by itself leaves no anomaly of the labels with the weak
+force. -/
+private theorem first_labels_light {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) (q : Fin 5 → ℤ) (hq : ∑ i, q i = 0) :
+    ∑ i, 3 * q i * fluxCount (feel F (labelCharge i)) + ∑ i, ∑ j with i < j, (q i + q j) *
+      fluxCount (fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) = 0 := by
+  have h1 := first_sum_rule hF hb
+  have h2 : ∀ i j, fluxCount (fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) =
+      fluxCount (fun a b => feel F (labelCharge j) a b + feel F (labelCharge i) a b) :=
+    fun i j => congrArg fluxCount (funext fun a => funext fun b => add_comm _ _)
+  have e0 := h1 0; have e1 := h1 1; have e2 := h1 2; have e3 := h1 3; have e4 := h1 4
+  rw [Finset.sum_erase_eq_sub (Finset.mem_univ _)] at e0 e1 e2 e3 e4
+  simp only [Fin.sum_univ_five] at e0 e1 e2 e3 e4 hq
+  rw [h2 1 0] at e1
+  rw [h2 2 0, h2 2 1] at e2
+  rw [h2 3 0, h2 3 1, h2 3 2] at e3
+  rw [h2 4 0, h2 4 1, h2 4 2, h2 4 3] at e4
+  simp [Fin.sum_univ_five, Finset.sum_filter]
+  linear_combination q 0 * e0 + q 1 * e1 + q 2 * e2 + q 3 * e3 + q 4 * e4 +
+    (fluxCount (feel F (labelCharge 0)) + fluxCount (feel F (labelCharge 1)) + fluxCount (feel F (labelCharge 2)) +
+      fluxCount (feel F (labelCharge 3)) + fluxCount (feel F (labelCharge 4))) * hq
+
+/-- Beside the longest of the eight lights a field that balances by itself and leaves no mirror matter leaves no family
+or at least three, and exactly three in only one way. -/
+private theorem first_bound {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) (hm : NoMirrorMatter firstStacks (lightOf 3) F) :
+    (∑ i, fluxCount (feel F (labelCharge i)) = 0 ∨ 3 ≤ ∑ i, fluxCount (feel F (labelCharge i))) ∧
+      (∑ i, fluxCount (feel F (labelCharge i)) = 3 → ∃ i j, i < j ∧
+        (∀ k, fluxCount (feel F (labelCharge k)) = if k = i ∨ k = j then 0 else 1) ∧
+        ∀ k l, k < l → fluxCount (fun a b => feel F (labelCharge k) a b + feel F (labelCharge l) a b) =
+          if k = i ∧ l = j then 3 else 0) := by
+  refine hidden_lights_need_three (Q := fun i => fluxCount (feel F (labelCharge i)))
+    (L := fun i j => fluxCount (fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b)) (fun i => ?_)
+    (fun i j hij => ?_) rfl (five_pairs (labels_zero F)) (first_labels_light hF hb)
+  · obtain ⟨k, hk, h1, h2⟩ := label_strings.1 i
+    have h3 := hm (decode k) ((mem_list _).2 ⟨k, hk, rfl⟩) (by rw [code_charge, h1]; decide)
+    rwa [copies_feel hF, code_tail, h2] at h3
+  · obtain ⟨k, hk, h1, h2⟩ := label_strings.2 i j hij
+    have h3 := hm (decode k) ((mem_list _).2 ⟨k, hk, rfl⟩) (by rw [code_charge, h1]; decide)
+    rwa [copies_feel hF, code_tail, h2, feel_add] at h3
+
+/-- A symmetry of the grid takes the longest of the eight lights to any other light with hypercharges. -/
+private theorem standard_frame {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ),
+    (∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) ∧ σ (lightOf 3) = v := by
+  revert h
+  refine by_mirrors (P := fun v => CarriesHypercharge v → ∃ σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ),
+    (∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) ∧ σ (lightOf 3) = v) (fun v hv h => ?_) (fun i v ih h => ?_) v
+  · obtain ⟨h0, h1⟩ := hypercharge_only h
+    obtain ⟨i, hi⟩ : ∃ i, gridProduct (Pi.single i 1) v ≠ 0 := by
+      by_contra h2
+      push Not at h2
+      exact h0 (no_product h2)
+    obtain ⟨k, hk⟩ := h1 (lightOf i) fun r hr h2 => by
+      rw [product_light]
+      rw [product_sum] at h2
+      rcases string_sign ((mem_gridStrings r).1 hr) with h3 | h3
+      · exact (mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun j _ => mul_nonneg (h3 j) (hv j)).1 h2 i
+          (Finset.mem_univ i))).resolve_right hi
+      · exact (mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonpos fun j _ =>
+          mul_nonpos_of_nonpos_of_nonneg (h3 j) (hv j)).1 h2 i (Finset.mem_univ i))).resolve_right hi
+    have h3 : k * gridProduct (Pi.single i 1) v = 1 := by
+      have h4 := product_light (Pi.single i 1) i
+      rw [hk, Pi.single_eq_same, product_comm, product_smul, product_comm] at h4
+      exact h4
+    have h5 : k = 1 := by
+      have h6 := hv i
+      rcases Int.isUnit_iff.1 (IsUnit.of_mul_eq_one _ h3) with h7 | h7
+      · exact h7
+      · rw [h7] at h3
+        omega
+    rw [h5, one_smul] at hk
+    have h6 := light_square i
+    rw [hk, hypercharge_square h] at h6
+    have h7 : i = 3 := by
+      revert h6
+      clear hk h3 hi
+      revert i
+      decide
+    exact ⟨AddEquiv.refl _, fun _ _ => rfl, by rw [h7] at hk; exact hk⟩
+  · obtain ⟨σ, h1, h2⟩ := ih (hypercharge_mirror i h)
+    refine ⟨σ.trans (mirrorMap i), fun x y => ?_, ?_⟩
+    · change gridProduct (mirrorAt i (σ x)) (mirrorAt i (σ y)) = _
+      rw [mirror_product, h1]
+    · change mirrorAt i (σ (lightOf 3)) = v
+      rw [h2, mirror_twice]
+
+/-- The strings of the stacks beside the longest of the eight lights are as they should be. -/
+private theorem first_stacks : HyperchargeStacks firstStacks (lightOf 3) := by
+  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
+  have h : gridStrings.val.map (ourCharges firstStacks (lightOf 3)) =
+      (stringCodes.map codeCharge : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+    change (↑(stringCodes.map decode) : Multiset (Fin 8 → ℤ)).map _ = _
+    rw [Multiset.map_coe, List.map_map]
+    exact congrArg _ (List.map_congr_left fun k _ => code_charge k)
+  refine Eq.trans h ?_
+  decide +kernel
+
+section Move
+
+variable {σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)} (hσ : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y)
+include hσ
+
+/-- A symmetry of the grid takes strings to strings. -/
+private theorem string_moves (r : Fin 8 → ℤ) : σ r ∈ gridStrings ↔ r ∈ gridStrings := by
+  rw [mem_gridStrings, mem_gridStrings, hσ]
+
+/-- A symmetry of the grid keeps charges. -/
+private theorem charges_move (s : Fin 7 → Fin 8 → ℤ) (v r : Fin 8 → ℤ) :
+    ourCharges (fun j => σ (s j)) (σ v) (σ r) = ourCharges s v r := by
+  simp only [ourCharges, hσ]
+
+/-- A symmetry of the grid keeps copies. -/
+private theorem copies_move (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (r : Fin 8 → ℤ) :
+    stringCopies (fun a b => σ (F a b)) (σ r) = stringCopies F r := by
+  simp only [stringCopies, hσ]
+
+/-- A symmetry of the grid only rearranges the strings. -/
+private theorem strings_map : gridStrings.map σ.toEquiv.toEmbedding = gridStrings := by
+  ext r
+  rw [Finset.mem_map]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    exact (string_moves hσ a).2 ha
+  · intro hr
+    refine ⟨σ.symm r, (string_moves hσ _).1 ?_, σ.apply_symm_apply r⟩
+    rwa [σ.apply_symm_apply]
+
+/-- A sum over all strings stays the same if a symmetry rearranges them. -/
+private theorem sum_moves (f : (Fin 8 → ℤ) → ℤ) : ∑ r ∈ gridStrings, f r = ∑ r ∈ gridStrings, f (σ r) := by
+  conv_lhs => rw [← strings_map hσ, Finset.sum_map]
+  rfl
+
+/-- A symmetry of the grid keeps the charges under the stack of five. -/
+private theorem stack_moves (s : Fin 7 → Fin 8 → ℤ) (r : Fin 8 → ℤ) :
+    stackCharges (fun j => σ (s j)) (σ r) = stackCharges s r := by
+  simp only [stackCharges, hσ]
+
+/-- A symmetry of the grid takes stacks to stacks. -/
+private theorem stacks_move {s : Fin 7 → Fin 8 → ℤ} {v : Fin 8 → ℤ} (h : HyperchargeStacks s v) :
+    HyperchargeStacks (fun j => σ (s j)) (σ v) := by
+  refine ⟨fun i j => by rw [hσ]; exact h.1 i j, fun i => by rw [hσ]; exact h.2.1 i, ?_⟩
+  rw [← h.2.2]
+  have h2 : gridStrings.val.map σ = gridStrings.val := congrArg Finset.val (strings_map hσ)
+  conv_lhs => rw [← h2, Multiset.map_map]
+  refine Multiset.map_congr rfl fun r _ => ?_
+  simp only [Function.comp, hσ]
+
+/-- A symmetry of the grid takes fields on the five to fields on the five. -/
+private theorem field_moves (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) :
+    FieldOnFive (fun j => σ (s j)) (σ v) (fun a b => σ (F a b)) ↔ FieldOnFive s v F := by
+  simp only [FieldOnFive, hσ]
+
+/-- A symmetry of the grid keeps the balance. -/
+private theorem balance_moves (F : Fin 6 → Fin 6 → Fin 8 → ℤ) :
+    SelfBalanced (fun a b => σ (F a b)) ↔ SelfBalanced F := by
+  simp only [SelfBalanced, hσ]
+
+/-- A symmetry of the grid makes no mirror matter. -/
+private theorem mirror_moves (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) :
+    NoMirrorMatter (fun j => σ (s j)) (σ v) (fun a b => σ (F a b)) ↔ NoMirrorMatter s v F := by
+  constructor
+  · intro h r hr h1
+    rw [← copies_move hσ]
+    exact h _ ((string_moves hσ r).2 hr) (by rw [charges_move hσ]; exact h1)
+  · intro h r hr h1
+    obtain ⟨r, rfl⟩ := σ.surjective r
+    rw [copies_move hσ]
+    rw [charges_move hσ] at h1
+    exact h r ((string_moves hσ r).1 hr) h1
+
+/-- A symmetry of the grid keeps the number of families. -/
+private theorem families_move (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (N : ℤ) :
+    WholeFamilies (fun j => σ (s j)) (σ v) (fun a b => σ (F a b)) N ↔ WholeFamilies s v F N := by
+  have h1 : ∀ w, ∑ r ∈ gridStrings with ourCharges (fun j => σ (s j)) (σ v) r = w,
+      stringCopies (fun a b => σ (F a b)) r =
+        ∑ r ∈ gridStrings with ourCharges s v r = w, stringCopies F r := fun w => by
+    refine Finset.sum_nbij' (fun r => σ.symm r) (fun r => σ r) (fun r hr => ?_) (fun r hr => ?_)
+      (fun r _ => σ.apply_symm_apply r) (fun r _ => σ.symm_apply_apply r) fun r hr => ?_
+    · obtain ⟨r, rfl⟩ := σ.surjective r
+      rw [Finset.mem_filter, string_moves hσ, charges_move hσ] at hr
+      rw [σ.symm_apply_apply]
+      exact Finset.mem_filter.2 hr
+    · rw [Finset.mem_filter] at hr ⊢
+      rwa [string_moves hσ, charges_move hσ]
+    · obtain ⟨r, rfl⟩ := σ.surjective r
+      rw [σ.symm_apply_apply, copies_move hσ]
+  refine and_congr (forall₂_congr fun w _ => by rw [h1]) ⟨fun h r hr h2 => ?_, fun h r hr h2 => ?_⟩
+  · have h3 := h _ ((string_moves hσ r).2 hr) (by rw [copies_move hσ]; exact h2)
+    rwa [charges_move hσ] at h3
+  · obtain ⟨r, rfl⟩ := σ.surjective r
+    rw [copies_move hσ] at h2
+    rw [charges_move hσ]
+    exact h r ((string_moves hσ r).1 hr) h2
+
+end Move
+
+/-- **On the grid `E₈`, beside the smallest light, every constant field on the stack of five leaves whole families of
+quarks and leptons, if mirror images are subtracted, and no other kind of field that feels our forces is left over in
+this count.** The smallest light is any `v` with `CarriesHypercharge v` (`smallest_light_iff`), and the steps of the
+field are whole. The number `N` of families can be zero, and a negative number means mirror images. Before the field the
+strings beside this light also have a further kind of field with the charge `6Y = 5`. It does not feel the stack of
+five, so it has as many copies as mirror images. That a field of the group `SU(5)` in `E₈` leaves whole families is long
+known. -/
+theorem families_from_a_field {v : Fin 8 → ℤ} (h : CarriesHypercharge v) :
+    ∃ s, HyperchargeStacks s v ∧ ∀ F, FieldOnFive s v F → ∃ N, WholeFamilies s v F N := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun F hF => ?_⟩
+  obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+    ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+  exact ⟨_, (families_move hσ _ _ F _).2 (first_families ((field_moves hσ _ _ F).1 hF))⟩
+
+/-- The strings that feel a string of the stack of two: six for each label, two for each pair of labels, as many
+opposite ones, and twelve that do not feel the stack of five. -/
+private theorem weak_tails : ((stringCodes.filter fun k => (codeCharge k).2.2.1 ^ 2 = 1).map codeTail :
+    Multiset (ℤ × ℤ × ℤ × ℤ)) = 6 • oneLabel + 2 • twoLabels + 6 • oneLabel.map (fun t => -t) +
+      2 • twoLabels.map (fun t => -t) + 12 • {0} := by
+  decide +kernel
+
+/-- The same for a string of the stack of three. -/
+private theorem strong_tails : ((stringCodes.filter fun k => (codeCharge k).1 ^ 2 = 1).map codeTail :
+    Multiset (ℤ × ℤ × ℤ × ℤ)) = 6 • oneLabel + 2 • twoLabels + 6 • oneLabel.map (fun t => -t) +
+      2 • twoLabels.map (fun t => -t) + 12 • {0} := by
+  decide +kernel
+
+/-- All other strings do not feel this string or do not feel the stack of five. -/
+private theorem quiet_tails : ∀ k ∈ stringCodes,
+    ((codeCharge k).2.2.1 ^ 2 = 1 ∨ (codeCharge k).2.2.1 = 0 ∨ codeTail k = 0) ∧
+      ((codeCharge k).1 ^ 2 = 1 ∨ (codeCharge k).1 = 0 ∨ codeTail k = 0) := by
+  decide +kernel
+
+/-- A sum over these strings, if a string and its opposite give the same. -/
+private theorem even_sum {G : ℤ × ℤ × ℤ × ℤ → ℤ} (h : ∀ t, G (-t) = G t) (h0 : G 0 = 0) :
+    ((6 • oneLabel + 2 • twoLabels + 6 • oneLabel.map (fun t => -t) + 2 • twoLabels.map (fun t => -t) +
+      12 • {0} : Multiset (ℤ × ℤ × ℤ × ℤ)).map G).sum =
+        12 * ∑ i, G (labelCharge i) + 4 * ∑ i, ∑ j with i < j, G (labelCharge i + labelCharge j) := by
+  simp only [Multiset.map_add, Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_map,
+    Function.comp_def, h, Multiset.map_singleton, Multiset.sum_singleton, h0]
+  rw [sum_one_label, sum_two_labels]
+  simp only [nsmul_eq_mul]
+  push_cast
+  ring
+
+/-- The charge under a light of the stack of five, from the charges under the stack. -/
+private def lightCharge (u : Fin 8 → ℤ) (t : ℤ × ℤ × ℤ × ℤ) : ℤ :=
+  t.1 * u 4 + t.2.1 * u 5 + t.2.2.1 * u 6 + t.2.2.2 * u 7
+
+/-- This is the product with the light. -/
+private theorem light_charge {u : Fin 8 → ℤ} (hu : u 0 = 0 ∧ u 1 = 0 ∧ u 2 = 0 ∧ u 3 = 0) (r : Fin 8 → ℤ) :
+    gridProduct r u = lightCharge u (fiveCharge r) := by
+  rw [product_comm, product_eq, hu.1, hu.2.1, hu.2.2.1, hu.2.2.2]
+  simp only [fiveCharge, lightCharge]
+  ring
+
+/-- A string and its opposite give the same to the anomaly. -/
+private theorem light_even (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (u : Fin 8 → ℤ) (t : ℤ × ℤ × ℤ × ℤ) :
+    lightCharge u (-t) * fluxCount (feel F (-t)) = lightCharge u t * fluxCount (feel F t) := by
+  have h1 : feel F (-t) = fun a b => -feel F t a b := by
+    funext a b
+    simp only [feel, Prod.fst_neg, Prod.snd_neg]
+    ring
+  have h2 : fluxCount (fun a b => -feel F t a b) = -fluxCount (feel F t) := by
+    simp only [fluxCount]
+    ring
+  rw [h1, h2]
+  simp only [lightCharge, Prod.fst_neg, Prod.snd_neg]
+  ring
+
+/-- The anomaly as a sum over labels is zero. -/
+private theorem labels_no_anomaly {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) (u : Fin 8 → ℤ) :
+    12 * ∑ i, lightCharge u (labelCharge i) * fluxCount (feel F (labelCharge i)) + 4 * ∑ i, ∑ j with i < j,
+      lightCharge u (labelCharge i + labelCharge j) * fluxCount (feel F (labelCharge i + labelCharge j)) = 0 := by
+  have h1 := first_labels_light hF hb (fun i => lightCharge u (labelCharge i))
+    (by simp [lightCharge, Fin.sum_univ_five, labelCharge])
+  have h2 : ∀ i j, lightCharge u (labelCharge i + labelCharge j) =
+      lightCharge u (labelCharge i) + lightCharge u (labelCharge j) := fun i j => by
+    simp only [lightCharge, Prod.fst_add, Prod.snd_add]
+    ring
+  have h3 : ∑ i, 3 * lightCharge u (labelCharge i) * fluxCount (feel F (labelCharge i)) =
+      3 * ∑ i, lightCharge u (labelCharge i) * fluxCount (feel F (labelCharge i)) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => mul_assoc _ _ _
+  rw [h3] at h1
+  simp only [h2, feel_add]
+  linear_combination 4 * h1
+
+/-- Beside the longest of the eight lights a field that balances by itself leaves no anomaly of a light of the five. -/
+private theorem first_no_anomaly {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) {u : Fin 8 → ℤ} (hu : u 0 = 0 ∧ u 1 = 0 ∧ u 2 = 0 ∧ u 3 = 0) {e : (Fin 8 → ℤ) → ℤ} {c : ℕ → ℤ}
+    (he : ∀ k, e (decode k) = c k) (h1 : ((stringCodes.filter fun k => c k ^ 2 = 1).map codeTail :
+      Multiset (ℤ × ℤ × ℤ × ℤ)) = 6 • oneLabel + 2 • twoLabels + 6 • oneLabel.map (fun t => -t) +
+        2 • twoLabels.map (fun t => -t) + 12 • {0})
+    (h2 : ∀ k ∈ stringCodes, c k ^ 2 = 1 ∨ c k = 0 ∨ codeTail k = 0) :
+    ∑ r ∈ gridStrings, gridProduct r u * e r ^ 2 * stringCopies F r = 0 := by
+  have h0 : lightCharge u 0 = 0 := by simp [lightCharge]
+  have h3 : ∀ r ∈ gridStrings, gridProduct r u * e r ^ 2 * stringCopies F r ≠ 0 → e r ^ 2 = 1 := fun r hr h => by
+    obtain ⟨k, hk, rfl⟩ := (mem_list r).1 hr
+    rw [light_charge hu, he, code_tail] at h
+    rw [he]
+    rcases h2 k hk with h4 | h4 | h4
+    · exact h4
+    · exact absurd (by rw [h4, zero_pow two_ne_zero, mul_zero, zero_mul]) h
+    · exact absurd (by rw [h4, h0, zero_mul, zero_mul]) h
+  have h4 : ∀ r ∈ gridStrings.filter (fun r => e r ^ 2 = 1), gridProduct r u * e r ^ 2 * stringCopies F r =
+      (fun t => lightCharge u t * fluxCount (feel F t)) (fiveCharge r) := fun r hr => by
+    rw [(Finset.mem_filter.1 hr).2, light_charge hu, copies_feel hF, mul_one]
+  rw [← Finset.sum_filter_of_ne h3, Finset.sum_congr rfl h4,
+    sum_over_codes (fun t => lightCharge u t * fluxCount (feel F t)) (q := fun k => c k ^ 2 = 1) fun k => by rw [he k],
+    h1, even_sum (G := fun t => lightCharge u t * fluxCount (feel F t)) (light_even F u) (by rw [h0, zero_mul])]
+  exact labels_no_anomaly hF hb u
+
+/-- **If a constant field on the stack of five balances by itself, no light of this stack has an anomaly with the weak
+force or with the strong force.** A light of this stack is a vector `u` that has the product zero with the light `v` and
+with the strings of the stacks of three and two. The anomaly is a sum over all strings: the charge under `u`, times the
+square of the charge under a string of the stack of two or of three, times the number of copies. A string and its
+opposite belong to the same field, so every field is counted twice. If the field does not balance, there can be such an
+anomaly, and in string theory something else can cancel it (textbook, not formalised). So the demand of
+`hidden_lights_need_three` that there is no such anomaly follows if the field balances by itself, and it is not a law of
+its own. The converse does not hold: some fields that do not balance have no such anomaly either. -/
+theorem balance_leaves_no_anomaly {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    ∀ F, FieldOnFive s v F → SelfBalanced F → ∀ u, gridProduct u v = 0 ∧ gridProduct u (s 0) = 0 ∧
+      gridProduct u (s 1) = 0 ∧ gridProduct u (s 2) = 0 →
+        ∑ r ∈ gridStrings, gridProduct r u * gridProduct r (s 2) ^ 2 * stringCopies F r = 0 ∧
+          ∑ r ∈ gridStrings, gridProduct r u * gridProduct r (s 0) ^ 2 * stringCopies F r = 0 := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun F hF hb u hu => ?_⟩
+  obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+    ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+  obtain ⟨u, rfl⟩ := σ.surjective u
+  simp only [hσ] at hu
+  have h1 := (field_moves hσ _ _ F).1 hF
+  have h2 := (balance_moves hσ F).1 hb
+  refine ⟨(sum_moves hσ _).trans ?_, (sum_moves hσ _).trans ?_⟩ <;> simp only [hσ, copies_move hσ]
+  exacts [first_no_anomaly (e := fun r => gridProduct r (firstStacks 2)) (c := fun k => (codeCharge k).2.2.1) h1 h2
+      (five_space hu) (fun k => by rw [← code_charge]; rfl) weak_tails fun k hk => (quiet_tails k hk).1,
+    first_no_anomaly (e := fun r => gridProduct r (firstStacks 0)) (c := fun k => (codeCharge k).1) h1 h2
+      (five_space hu) (fun k => by rw [← code_charge]; rfl) strong_tails fun k hk => (quiet_tails k hk).2]
+
+/-- The copies of a string with the charges of a particle are those of its label or of its two labels. -/
+private theorem copies_by_labels {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    {r : Fin 8 → ℤ} (hr : r ∈ gridStrings) (hw : ourCharges firstStacks (lightOf 3) r ∈ smFamily.weights) :
+    (((ourCharges firstStacks (lightOf 3) r).2.2.2 = 2 ∨ (ourCharges firstStacks (lightOf 3) r).2.2.2 = -3) ∧
+      ∃ i j, i < j ∧ stackCharges firstStacks r = labelCharge i + labelCharge j ∧ stringCopies F r =
+        fluxCount fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) ∨
+      (((ourCharges firstStacks (lightOf 3) r).2.2.2 = 1 ∨ (ourCharges firstStacks (lightOf 3) r).2.2.2 = -4 ∨
+        (ourCharges firstStacks (lightOf 3) r).2.2.2 = 6) ∧
+        ∃ i, stackCharges firstStacks r = labelCharge i ∧ stringCopies F r = fluxCount (feel F (labelCharge i))) := by
+  obtain ⟨k, hk, rfl⟩ := (mem_list r).1 hr
+  rw [stack_charges, code_charge] at *
+  rcases string_labels k hk hw with ⟨h1, i, j, hij, h2⟩ | ⟨h1, i, h2⟩
+  · exact Or.inl ⟨h1, i, j, hij, by rw [code_tail, h2], by rw [copies_feel hF, code_tail, h2, feel_add]⟩
+  · exact Or.inr ⟨h1, i, by rw [code_tail, h2], by rw [copies_feel hF, code_tail, h2]⟩
+
+/-- If no label and no pair of labels has more mirror images than copies, there is no mirror matter. -/
+private theorem first_no_mirror {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (h1 : ∀ i, 0 ≤ fluxCount (feel F (labelCharge i)))
+    (h2 : ∀ i j, i < j → 0 ≤ fluxCount fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) :
+    NoMirrorMatter firstStacks (lightOf 3) F := fun r hr hw => by
+  rcases copies_by_labels hF hr hw with ⟨-, i, j, hij, -, h3⟩ | ⟨-, i, -, h3⟩
+  · rw [h3]
+    exact h2 i j hij
+  · rw [h3]
+    exact h1 i
+
+/-- The field fixes the number of families. -/
+private theorem families_unique {s : Fin 7 → Fin 8 → ℤ} {v : Fin 8 → ℤ} {F : Fin 6 → Fin 6 → Fin 8 → ℤ} {M N : ℤ}
+    (h1 : WholeFamilies s v F M) (h2 : WholeFamilies s v F N) : M = N := by
+  have h3 : ((0, 0, 0, 6) : ℤ × ℤ × ℤ × ℤ) ∈ smFamily.weights := by decide
+  rw [← h1.1 _ h3, h2.1 _ h3]
+
+/-- A field on the five from a table of its entries. -/
+private def tableField (T : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ) : Fin 6 → Fin 6 → Fin 8 → ℤ := fun a b =>
+  ![0, 0, 0, 0, (T a b).1, (T a b).2.1, (T a b).2.2.1, (T a b).2.2.2]
+
+/-- Such a field lies on the five. -/
+private theorem table_on_five (T : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ) :
+    FieldOnFive firstStacks (lightOf 3) (tableField T) := fun a b => by
+  refine ⟨by rw [product_light]; rfl, ?_, ?_, ?_⟩ <;> simp [firstStacks, product_eq, tableField]
+
+/-- The fifteen ways to choose four of six directions. -/
+private def fifteen : List (Fin 6 × Fin 6 × Fin 6 × Fin 6) :=
+  [(0, 1, 2, 3), (0, 1, 2, 4), (0, 1, 2, 5), (0, 1, 3, 4), (0, 1, 3, 5), (0, 1, 4, 5), (0, 2, 3, 4), (0, 2, 3, 5),
+    (0, 2, 4, 5), (0, 3, 4, 5), (1, 2, 3, 4), (1, 2, 3, 5), (1, 2, 4, 5), (1, 3, 4, 5), (2, 3, 4, 5)]
+
+/-- There are no others. -/
+private theorem fifteen_all : ∀ a b c d : Fin 6, a < b → b < c → c < d → (a, b, c, d) ∈ fifteen := by
+  decide +kernel
+
+/-- A field balances by itself if it does so for these fifteen choices. -/
+private theorem balance_of_fifteen {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (h : ∀ q ∈ fifteen,
+    gridProduct (F q.1 q.2.1) (F q.2.2.1 q.2.2.2) - gridProduct (F q.1 q.2.2.1) (F q.2.1 q.2.2.2) +
+      gridProduct (F q.1 q.2.2.2) (F q.2.1 q.2.2.1) = 0) : SelfBalanced F :=
+  fun a b c d h1 h2 h3 => h _ (fifteen_all a b c d h1 h2 h3)
+
+/-- A field with `3 m + 4 n` families. -/
+private def slantTable (m n : ℤ) : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, (-1, 0, -1, -1), 0, (-1, -1, -2, 0), 0, 0], ![0, 0, 0, 0, 0, (m, m, m, m)],
+    ![0, 0, 0, 0, (1, 0, -1, -1), (-m, -m, 0, 0)],
+    ![0, 0, 0, 0, (0, 1, 2, 0), (-n, -m - 2 * n, -m - n, -n)], 0, 0]
+
+/-- This field balances by itself, and it has no mirror matter if `m` and `n` are not negative. -/
+private theorem slant_table (m n : ℤ) : SelfBalanced (tableField (slantTable m n)) ∧
+    ∑ i, fluxCount (feel (tableField (slantTable m n)) (labelCharge i)) = 3 * m + 4 * n ∧
+    (0 ≤ m → 0 ≤ n → (∀ i, 0 ≤ fluxCount (feel (tableField (slantTable m n)) (labelCharge i))) ∧
+      ∀ i j, i < j → 0 ≤ fluxCount fun a b =>
+        feel (tableField (slantTable m n)) (labelCharge i) a b +
+          feel (tableField (slantTable m n)) (labelCharge j) a b) := by
+  refine ⟨balance_of_fifteen ?_, ?_, fun hm hn => ⟨fun i => ?_, fun i j hij => ?_⟩⟩
+  · simp [fifteen, product_eq, tableField, slantTable]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
+  · simp [Fin.sum_univ_five, fluxCount, feel, labelCharge, tableField, slantTable]
+    ring
+  · fin_cases i <;> simp [fluxCount, feel, labelCharge, tableField, slantTable] <;> linarith
+  · fin_cases i <;> fin_cases j <;> simp [fluxCount, feel, labelCharge, tableField, slantTable] at hij ⊢ <;> linarith
+
+/-- A field with `N` families that balances by itself. For `N = 1` it has mirror matter. -/
+private def singleTable (N : ℤ) : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, 0, (0, 1, 0, 0), 0, (1, 2, 1, 0), 0], ![0, 0, 0, (0, 1, 2, 2), 0, (N, 0, -N, 0)],
+    ![0, 0, 0, (0, 0, -1, -1), 0, (0, 0, N, 0)], ![0, 0, 0, 0, (0, 0, 1, 2), 0], 0, 0]
+
+/-- This field balances by itself. -/
+private theorem single_table (N : ℤ) : SelfBalanced (tableField (singleTable N)) ∧
+    ∑ i, fluxCount (feel (tableField (singleTable N)) (labelCharge i)) = N := by
+  refine ⟨balance_of_fifteen ?_, ?_⟩
+  · simp [fifteen, product_eq, tableField, singleTable]
+    ring
+  · simp [Fin.sum_univ_five, fluxCount, feel, labelCharge, tableField, singleTable]
+
+/-- A field with five families. -/
+private def fiveTable : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, 0, (1, 1, 1, 0), (1, 2, 1, 1), (-1, 0, 0, 0), 0], ![0, 0, (0, -1, -1, 0), (0, 0, 0, 1), (-1, 0, -1, -1), 0],
+    ![0, 0, 0, 0, 0, (0, 1, 2, 1)], ![0, 0, 0, 0, 0, (1, 1, 1, 1)], ![0, 0, 0, 0, 0, (0, 0, 0, -1)], 0]
+
+/-- This field balances by itself and has no mirror matter. -/
+private theorem five_table : SelfBalanced (tableField fiveTable) ∧
+    ∑ i, fluxCount (feel (tableField fiveTable) (labelCharge i)) = 5 ∧
+    (∀ i, 0 ≤ fluxCount (feel (tableField fiveTable) (labelCharge i))) ∧
+    ∀ i j, i < j → 0 ≤ fluxCount fun a b =>
+      feel (tableField fiveTable) (labelCharge i) a b + feel (tableField fiveTable) (labelCharge j) a b := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold SelfBalanced
+    decide +kernel
+  all_goals decide +kernel
+
+/-- Beside the longest of the eight lights zero families, three families and every larger number are possible for a
+field that balances by itself and leaves no mirror matter. -/
+private theorem first_numbers {N : ℤ} (hN : N = 0 ∨ 3 ≤ N) : ∃ F, FieldOnFive firstStacks (lightOf 3) F ∧
+    SelfBalanced F ∧ NoMirrorMatter firstStacks (lightOf 3) F ∧ WholeFamilies firstStacks (lightOf 3) F N := by
+  by_cases h5 : N = 5
+  · have h1 := table_on_five fiveTable
+    refine ⟨_, h1, five_table.1, first_no_mirror h1 five_table.2.2.1 five_table.2.2.2, ?_⟩
+    rw [h5, ← five_table.2.1]
+    exact first_families h1
+  · obtain ⟨m, n, hm, hn, h⟩ : ∃ m n : ℤ, 0 ≤ m ∧ 0 ≤ n ∧ N = 3 * m + 4 * n := by
+      rcases hN with rfl | h3
+      · exact ⟨0, 0, le_rfl, le_rfl, rfl⟩
+      · have h6 : N % 3 = 0 ∨ N % 3 = 1 ∨ N % 3 = 2 := by omega
+        rcases h6 with h6 | h6 | h6
+        · exact ⟨N / 3, 0, by omega, le_rfl, by omega⟩
+        · exact ⟨N / 3 - 1, 1, by omega, by omega, by omega⟩
+        · exact ⟨N / 3 - 2, 2, by omega, by omega, by omega⟩
+    have h1 := table_on_five (slantTable m n)
+    obtain ⟨h2, h3, h4⟩ := slant_table m n
+    refine ⟨_, h1, h2, first_no_mirror h1 (h4 hm hn).1 (h4 hm hn).2, ?_⟩
+    rw [h, ← h3]
+    exact first_families h1
+
+/-- No forces are left but ours, if the light `v` itself is switched on in the hidden directions as well, as a constant
+background without steps, so that it stays a light and changes no number of copies (textbook, not formalised). Every
+string that does not feel the field belongs to the stack of three or to the stack of two, up to its direction, or it is
+of the further kind and has the charge `5` or `-5` under `v`. The strings of the further kind feel only `v`. Without it
+they stay light, and together with our forces they form the larger force `SU(5)` (textbook, not formalised). And every
+light that the stacks of three and two do not feel and that has the product zero with the whole field is a multiple of
+`v`. The other lights of the stack of five get a mass from the field (textbook, not formalised). -/
+def OnlyOurForces (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) : Prop :=
+  (∀ r ∈ gridStrings, (∀ a b, a < b → gridProduct r (F a b) = 0) →
+    r ∈ ({s 0, s 1, s 0 + s 1, s 2} : Set (Fin 8 → ℤ)) ∨ -r ∈ ({s 0, s 1, s 0 + s 1, s 2} : Set (Fin 8 → ℤ)) ∨
+      gridProduct r v = 5 ∨ gridProduct r v = -5) ∧
+    ∀ u : Fin 8 → ℤ, gridProduct u (s 0) = 0 → gridProduct u (s 1) = 0 → gridProduct u (s 2) = 0 →
+      (∀ a b, a < b → gridProduct u (F a b) = 0) → ∃ k : ℤ, u = k • v
+
+/-- A symmetry of the grid makes no new forces. -/
+private theorem forces_move {σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)} (hσ : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y)
+    {s : Fin 7 → Fin 8 → ℤ} {v : Fin 8 → ℤ} {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (h : OnlyOurForces s v F) :
+    OnlyOurForces (fun j => σ (s j)) (σ v) (fun a b => σ (F a b)) := by
+  constructor
+  · intro r hr h1
+    obtain ⟨r, rfl⟩ := σ.surjective r
+    simp only [hσ] at h1 ⊢
+    rcases h.1 r ((string_moves hσ r).1 hr) h1 with h3 | h3 | h3
+    · refine Or.inl ?_
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h3 ⊢
+      rcases h3 with rfl | rfl | rfl | rfl <;> simp
+    · refine Or.inr (Or.inl ?_)
+      rw [← map_neg]
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h3 ⊢
+      rcases h3 with h3 | h3 | h3 | h3 <;> rw [h3] <;> simp
+    · exact Or.inr (Or.inr h3)
+  · intro u h1 h2 h3 h4
+    obtain ⟨u, rfl⟩ := σ.surjective u
+    simp only [hσ] at h1 h2 h3 h4
+    obtain ⟨k, rfl⟩ := h.2 u h1 h2 h3 h4
+    exact ⟨k, map_zsmul σ k v⟩
+
+/-- The strings that do not feel the stack of five are those of the stacks of three and two and those of the further
+kind. -/
+private theorem quiet_strings : ∀ k ∈ stringCodes, codeTail k = 0 →
+    decode k ∈ [firstStacks 0, firstStacks 1, firstStacks 0 + firstStacks 1, firstStacks 2] ∨
+      -decode k ∈ [firstStacks 0, firstStacks 1, firstStacks 0 + firstStacks 1, firstStacks 2] ∨
+        (codeCharge k).2.2.2 = 5 ∨ (codeCharge k).2.2.2 = -5 := by
+  decide +kernel
+
+/-- A vector that feels nothing of the field with three families feels nothing of the stack of five. -/
+private theorem three_table_fills {u : Fin 8 → ℤ} (h : ∀ a b, a < b →
+    gridProduct u (tableField (slantTable 1 0) a b) = 0) :
+    fiveCharge u = 0 := by
+  have h1 := h 2 5 (by decide)
+  have h2 := h 3 5 (by decide)
+  have h3 := h 1 5 (by decide)
+  have h4 := h 3 4 (by decide)
+  rw [product_comm, product_eq] at h1 h2 h3 h4
+  simp [tableField, slantTable] at h1 h2 h3 h4
+  simp only [fiveCharge, Prod.mk_eq_zero]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- The field with three families leaves only our forces. -/
+private theorem three_table_forces : OnlyOurForces firstStacks (lightOf 3) (tableField (slantTable 1 0)) := by
+  constructor
+  · intro r hr h1
+    obtain ⟨k, hk, rfl⟩ := (mem_list r).1 hr
+    have h2 := three_table_fills h1
+    rw [code_tail] at h2
+    have h3 : gridProduct (decode k) (lightOf 3) = (codeCharge k).2.2.2 := by rw [← code_charge]; rfl
+    rw [h3]
+    simpa using quiet_strings k hk h2
+  · intro u h0 h1 h2 h3
+    have h4 := three_table_fills h3
+    simp only [fiveCharge, Prod.mk_eq_zero] at h4
+    refine ⟨gridProduct (Pi.single 3 1) u, funext fun i => ?_⟩
+    have h5 : ∀ j, j ≠ 3 → gridProduct (Pi.single j 1) u = 0 := by
+      simp [firstStacks, product_eq] at h0 h1 h2
+      intro j hj
+      fin_cases j <;> simp [product_eq] at hj ⊢ <;> omega
+    rw [entry_eq u i, Finset.sum_eq_single 3 (fun j _ hj => by rw [h5 j hj, mul_zero])
+      fun h => absurd (Finset.mem_univ _) h, Pi.smul_apply, smul_eq_mul, light_symm, mul_comm]
+
+/-- A field with any number of families that does not balance by itself. -/
+private def freeTable (N : ℤ) : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, (-1, 0, 0, 0), 0, 0, 0, 0], 0, ![0, 0, 0, (-1, -1, 0, 0), 0, 0], 0, ![0, 0, 0, 0, 0, (-N, -N, -N, 0)], 0]
+
+/-- This field has no mirror matter if the number of families is not negative. -/
+private theorem free_table (N : ℤ) : ∑ i, fluxCount (feel (tableField (freeTable N)) (labelCharge i)) = N ∧
+    (0 ≤ N → (∀ i, 0 ≤ fluxCount (feel (tableField (freeTable N)) (labelCharge i))) ∧
+      ∀ i j, i < j → 0 ≤ fluxCount fun a b =>
+        feel (tableField (freeTable N)) (labelCharge i) a b + feel (tableField (freeTable N)) (labelCharge j) a b) := by
+  refine ⟨?_, fun hN => ⟨fun i => ?_, fun i j hij => ?_⟩⟩
+  · simp [Fin.sum_univ_five, fluxCount, feel, labelCharge, tableField, freeTable]
+  · fin_cases i <;> simp [fluxCount, feel, labelCharge, tableField, freeTable, hN]
+  · fin_cases i <;> fin_cases j <;> simp [fluxCount, feel, labelCharge, tableField, freeTable, hN] at hij ⊢
+
+/-- **On the grid `E₈`, beside the smallest light, let a constant field on the stack of five balance by itself and leave
+no mirror matter. Then it leaves no family of quarks and leptons or at least three, and each of these numbers is
+possible. If either of the two demands is dropped, every number of families is possible.** The first statement is the
+list of the numbers. The second gives a field with exactly three families which, together with the light `v`, leaves no
+forces but ours (`OnlyOurForces`). The third drops the demand of no mirror matter, and a negative number stands for
+mirror families. The fourth drops the demand that the field balances by itself. The factor three in the bound comes from
+the three colours, and the five labels are needed as well, see `hidden_lights_need_three`. This is no forecast and does
+not explain why there are three families: the number three was known, the demand of no mirror matter was added after it
+had been seen that it favours three, and four or more families pass as well. The bound also holds for fields that mix
+some of the branes (`mixed_branes_need_three`), but not if going round the hidden space swaps some of them
+(`twisted_box_holds_families`). On a torus such a field does not stay as it is without a further background
+(`balanced_field_unstable`). -/
+theorem no_mirror_needs_three {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    (∀ N, (∃ F, FieldOnFive s v F ∧ SelfBalanced F ∧ NoMirrorMatter s v F ∧ WholeFamilies s v F N) ↔ N = 0 ∨ 3 ≤ N) ∧
+    (∃ F, FieldOnFive s v F ∧ SelfBalanced F ∧ NoMirrorMatter s v F ∧ WholeFamilies s v F 3 ∧ OnlyOurForces s v F) ∧
+    (∀ N, ∃ F, FieldOnFive s v F ∧ SelfBalanced F ∧ WholeFamilies s v F N) ∧
+    ∀ N, 0 ≤ N → ∃ F, FieldOnFive s v F ∧ NoMirrorMatter s v F ∧ WholeFamilies s v F N := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks,
+    fun N => ⟨fun ⟨F, hF, hb, hm, hw⟩ => ?_, fun hN => ?_⟩, ?_, fun N => ?_, fun N hN => ?_⟩
+  · obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+      ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+    have h1 := (field_moves hσ _ _ F).1 hF
+    rw [families_unique ((families_move hσ _ _ F _).1 hw) (first_families h1)]
+    exact (first_bound h1 ((balance_moves hσ F).1 hb) ((mirror_moves hσ _ _ F).1 hm)).1
+  · obtain ⟨F, h1, h2, h3, h4⟩ := first_numbers hN
+    exact ⟨fun a b => σ (F a b), (field_moves hσ _ _ _).2 h1, (balance_moves hσ _).2 h2, (mirror_moves hσ _ _ _).2 h3,
+      (families_move hσ _ _ _ _).2 h4⟩
+  · have h1 := table_on_five (slantTable 1 0)
+    obtain ⟨h2, h3, h4⟩ := slant_table 1 0
+    have h5 := h4 (by norm_num) le_rfl
+    refine ⟨fun a b => σ (tableField (slantTable 1 0) a b), (field_moves hσ _ _ _).2 h1, (balance_moves hσ _).2 h2,
+      (mirror_moves hσ _ _ _).2 (first_no_mirror h1 h5.1 h5.2), (families_move hσ _ _ _ _).2 ?_,
+      forces_move hσ three_table_forces⟩
+    have h6 := first_families h1
+    rwa [h3] at h6
+  · have h1 := table_on_five (singleTable N)
+    refine ⟨fun a b => σ (tableField (singleTable N) a b), (field_moves hσ _ _ _).2 h1,
+      (balance_moves hσ _).2 (single_table N).1, (families_move hσ _ _ _ _).2 ?_⟩
+    have h2 := first_families h1
+    rwa [(single_table N).2] at h2
+  · have h1 := table_on_five (freeTable N)
+    obtain ⟨h2, h3⟩ := free_table N
+    refine ⟨fun a b => σ (tableField (freeTable N) a b), (field_moves hσ _ _ _).2 h1,
+      (mirror_moves hσ _ _ _).2 (first_no_mirror h1 (h3 hN).1 (h3 hN).2), (families_move hσ _ _ _ _).2 ?_⟩
+    have h4 := first_families h1
+    rwa [h2] at h4
+
+/-- **If a constant field on the stack of five balances by itself and leaves exactly three families and no mirror
+matter, the families share the five labels of this stack in only one way. Three labels carry one quark pair, one up-type
+antiquark and one positron each, and the two others together carry all three down-type antiquarks and all three lepton
+pairs.** The labels stand for the five branes (`labelCharge`). A string with the charges of a quark pair, an up-type
+antiquark or a positron has one label `k`, and it has one copy, or none if `k` is `i` or `j`. A string with the charges
+of a down-type antiquark or a lepton pair has two labels, and it has three copies if these are `i` and `j`, and none
+otherwise. So lights of the stack of five can tell the quark pairs of the families from each other, but not their lepton
+pairs. It is known that such charges go well with the small mixing of quarks and the large mixing of leptons (N. Haba
+and H. Murayama 2000, not formalised). Both were known before and are not forecast here. -/
+theorem three_families_pattern {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    ∀ F, FieldOnFive s v F → SelfBalanced F → NoMirrorMatter s v F → WholeFamilies s v F 3 → ∃ i j, i < j ∧
+      ∀ r ∈ gridStrings, ourCharges s v r ∈ smFamily.weights →
+        ((gridProduct r v = 1 ∨ gridProduct r v = -4 ∨ gridProduct r v = 6) ∧
+          ∃ k, stackCharges s r = labelCharge k ∧ stringCopies F r = if k = i ∨ k = j then 0 else 1) ∨
+        ((gridProduct r v = 2 ∨ gridProduct r v = -3) ∧ ∃ k l, k < l ∧
+          stackCharges s r = labelCharge k + labelCharge l ∧ stringCopies F r = if k = i ∧ l = j then 3 else 0) := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun F hF hb hm hw => ?_⟩
+  obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+    ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+  have h1 := (field_moves hσ _ _ F).1 hF
+  have h2 := families_unique (first_families h1) ((families_move hσ _ _ F _).1 hw)
+  obtain ⟨i, j, hij, h3, h4⟩ := (first_bound h1 ((balance_moves hσ F).1 hb) ((mirror_moves hσ _ _ F).1 hm)).2 h2
+  refine ⟨i, j, hij, fun r hr hr' => ?_⟩
+  obtain ⟨r, rfl⟩ := σ.surjective r
+  rw [charges_move hσ] at hr'
+  rw [copies_move hσ, stack_moves hσ, hσ]
+  rcases copies_by_labels h1 ((string_moves hσ r).1 hr) hr' with ⟨h5, k, l, hkl, h6, h7⟩ | ⟨h5, k, h6, h7⟩
+  · exact Or.inr ⟨h5, k, l, hkl, h6, by rw [h7, h4 k l hkl]⟩
+  · exact Or.inl ⟨h5, k, h6, by rw [h7, h3 k]⟩
+
+/-- A quark pair and an up-type antiquark with the same label do not add up to a string. -/
+private theorem same_tail_no_coupling : ∀ k ∈ stringCodes, (codeCharge k).2.2.2 = 1 →
+    ∀ l ∈ stringCodes, (codeCharge l).2.2.2 = -4 → codeTail k = codeTail l →
+      gridProduct (decode k) (decode l) ≠ -1 := by
+  decide +kernel
+
+/-- The strings of quark pairs and of up-type antiquarks have one label. -/
+private theorem charge_labels : ∀ k ∈ stringCodes, (codeCharge k).2.2.2 = 1 ∨ (codeCharge k).2.2.2 = -4 →
+    ∃ i, codeTail k = labelCharge i := by
+  decide +kernel
+
+/-- **On the grid `E₈`, beside the smallest light, a Higgs field can tie a quark pair to an up-type antiquark only if
+the two carry different labels of the stack of five.** The Higgs field is a string of the grid as well, and three
+strings can be tied together only if they add up to zero (textbook, not formalised). So for the string `q` of a quark
+pair and the string `u` of an up-type antiquark it is `-(q + u)`. No field in the hidden directions is needed for this.
+With exactly three families as in `three_families_pattern` each of three labels carries one quark pair and one up-type
+antiquark. Sorted by labels, the table of their couplings has zeros on its diagonal. -/
+theorem coupling_needs_two_labels {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    ∀ q ∈ gridStrings, ∀ u ∈ gridStrings, gridProduct q v = 1 → gridProduct u v = -4 → q + u ∈ gridStrings →
+      ∃ i j, i ≠ j ∧ stackCharges s q = labelCharge i ∧ stackCharges s u = labelCharge j := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun q hq u hu h1 h2 h3 => ?_⟩
+  obtain ⟨q, rfl⟩ := σ.surjective q
+  obtain ⟨u, rfl⟩ := σ.surjective u
+  rw [← map_add] at h3
+  simp only [hσ, stack_moves hσ] at h1 h2 ⊢
+  have hq' := (string_moves hσ q).1 hq
+  have hu' := (string_moves hσ u).1 hu
+  have h4 := (mem_gridStrings _).1 ((string_moves hσ (q + u)).1 h3)
+  obtain ⟨k, hk, rfl⟩ := (mem_list q).1 hq'
+  obtain ⟨l, hl, rfl⟩ := (mem_list u).1 hu'
+  have h5 : (codeCharge k).2.2.2 = 1 := by rw [← code_charge]; exact h1
+  have h6 : (codeCharge l).2.2.2 = -4 := by rw [← code_charge]; exact h2
+  obtain ⟨i, hi⟩ := charge_labels k hk (Or.inl h5)
+  obtain ⟨j, hj⟩ := charge_labels l hl (Or.inr h6)
+  refine ⟨i, j, fun h7 => ?_, by rw [stack_charges, code_tail, hi], by rw [stack_charges, code_tail, hj]⟩
+  refine same_tail_no_coupling k hk h5 l hl h6 (by rw [hi, hj, h7]) ?_
+  have e1 := (mem_gridStrings _).1 hq'
+  have e2 := (mem_gridStrings _).1 hu'
+  rw [product_eq] at h4 e1 e2 ⊢
+  simp only [Pi.add_apply] at h4
+  linarith
+
+/-- If the sum of three numbers has a square that is four times the sum of their products in pairs, one of the three
+square roots is the sum of the two others. -/
+private theorem heron {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (h : (x + y + z) ^ 2 = 4 * (x * y + x * z + y * z)) : √x = √y + √z ∨ √y = √x + √z ∨ √z = √x + √y := by
+  have h1 := Real.sq_sqrt hx
+  have h2 := Real.sq_sqrt hy
+  have h3 := Real.sq_sqrt hz
+  have p1 := Real.sqrt_nonneg x
+  have p2 := Real.sqrt_nonneg y
+  have p3 := Real.sqrt_nonneg z
+  rw [← h1, ← h2, ← h3] at h
+  have h4 : (√x + √y + √z) * ((√y + √z - √x) * ((√x + √z - √y) * (√x + √y - √z))) = 0 := by linear_combination -h
+  rcases mul_eq_zero.1 h4 with h5 | h5
+  · exact Or.inl (by linarith)
+  · rcases mul_eq_zero.1 h5 with h6 | h6
+    · exact Or.inl (by linarith)
+    · rcases mul_eq_zero.1 h6 with h7 | h7
+      · exact Or.inr (Or.inl (by linarith))
+      · exact Or.inr (Or.inr (by linarith))
+
+/-- The sum of the eigenvalues of a table of three rows, and the sum of their products in pairs. -/
+private theorem two_coefficients {H : Matrix (Fin 3) (Fin 3) ℂ} {e : Fin 3 → ℂ}
+    (h : ∀ x : ℂ, (Matrix.scalar (Fin 3) x - H).det = (x - e 0) * (x - e 1) * (x - e 2)) :
+    e 0 + e 1 + e 2 = H 0 0 + H 1 1 + H 2 2 ∧ e 0 * e 1 + e 0 * e 2 + e 1 * e 2 =
+      H 0 0 * H 1 1 - H 0 1 * H 1 0 + (H 0 0 * H 2 2 - H 0 2 * H 2 0) + (H 1 1 * H 2 2 - H 1 2 * H 2 1) := by
+  have h1 := h 0
+  have h2 := h 1
+  have h3 := h (-1)
+  simp [Matrix.det_fin_three] at h1 h2 h3
+  constructor
+  · linear_combination (1 / 2 : ℂ) * h2 + (1 / 2 : ℂ) * h3 - h1
+  · linear_combination (-1 / 2 : ℂ) * h2 + (1 / 2 : ℂ) * h3
+
+open scoped ComplexOrder in
+/-- **Let three quarks get their masses from a table of couplings with zeros on its diagonal and with entries of the
+same size on both sides of it. Then the heaviest of them is as heavy as the two others together.** The masses are the
+square roots of the eigenvalues of `M * Mᴴ`. The entries may be complex numbers, and only their sizes have to agree. A
+larger force that has the quark pair and the up-type antiquark in one piece asks for this (textbook, not formalised).
+For the up-type quarks the result is wrong in nature, because the top quark is far heavier than the two others together.
+So with the pattern of `three_families_pattern` the sizes would have to differ, or something else would have to add to
+the masses. -/
+theorem zero_diagonal_masses {M : Matrix (Fin 3) (Fin 3) ℂ} (h0 : ∀ i, M i i = 0) (h : ∀ i j, ‖M i j‖ = ‖M j i‖) :
+    ∃ i, √((Matrix.isHermitian_mul_conjTranspose_self M).eigenvalues i) =
+      ∑ j ∈ Finset.univ.erase i, √((Matrix.isHermitian_mul_conjTranspose_self M).eigenvalues j) := by
+  have hH := Matrix.isHermitian_mul_conjTranspose_self M
+  have hp : ∀ i, 0 ≤ hH.eigenvalues i := (Matrix.posSemidef_self_mul_conjTranspose M).eigenvalues_nonneg
+  obtain ⟨e, he⟩ : ∃ e, e = hH.eigenvalues := ⟨_, rfl⟩
+  obtain ⟨h1, h2⟩ := two_coefficients (H := M * M.conjTranspose) (e := fun i => (e i : ℂ)) fun x => by
+    rw [← Matrix.eval_charpoly, hH.charpoly_eq, Polynomial.eval_prod, Fin.prod_univ_three, he]
+    simp
+  have n : ∀ i j, M i j * star (M i j) = M j i * star (M j i) := fun i j => by
+    simp only [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, h i j]
+  have n1 := n 1 0
+  have n2 := n 2 0
+  have n3 := n 2 1
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_three, h0, zero_mul, mul_zero, star_zero,
+    zero_add, add_zero] at h1 h2
+  have key : ∀ A B C D F G : ℂ, D = A → F = B → G = C → (A + B + (D + C) + (F + G)) ^ 2 =
+      4 * ((A + B) * (D + C) - B * C + ((A + B) * (F + G) - A * G) + ((D + C) * (F + G) - D * F)) := by
+    rintro A B C _ _ _ rfl rfl rfl
+    ring
+  have h3 : ((e 0 : ℂ) + e 1 + e 2) ^ 2 = 4 * (e 0 * e 1 + e 0 * e 2 + e 1 * e 2) := by
+    rw [h1, h2]
+    linear_combination key _ _ _ _ _ _ n1 n2 n3
+  have h4 : (e 0 + e 1 + e 2) ^ 2 = 4 * (e 0 * e 1 + e 0 * e 2 + e 1 * e 2) := by exact_mod_cast h3
+  rw [← he] at hp ⊢
+  rcases heron (hp 0) (hp 1) (hp 2) h4 with h5 | h5 | h5
+  · exact ⟨0, by rw [Finset.sum_erase_eq_sub (Finset.mem_univ _), Fin.sum_univ_three]; linarith⟩
+  · exact ⟨1, by rw [Finset.sum_erase_eq_sub (Finset.mem_univ _), Fin.sum_univ_three]; linarith⟩
+  · exact ⟨2, by rw [Finset.sum_erase_eq_sub (Finset.mem_univ _), Fin.sum_univ_three]; linarith⟩
+
+/-- Three rows of five bits: if each row has an even sum and every two rows have an even product, the product of all
+three is even. -/
+private theorem even_bits : ∀ x : Fin 5 → ZMod 2, x 0 + x 1 + x 2 + x 3 + x 4 = 0 →
+    ∀ y : Fin 5 → ZMod 2, y 0 + y 1 + y 2 + y 3 + y 4 = 0 →
+      x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 + x 4 * y 4 = 0 →
+      ∀ z : Fin 5 → ZMod 2, z 0 + z 1 + z 2 + z 3 + z 4 = 0 →
+        x 0 * z 0 + x 1 * z 1 + x 2 * z 2 + x 3 * z 3 + x 4 * z 4 = 0 →
+        y 0 * z 0 + y 1 * z 1 + y 2 * z 2 + y 3 * z 3 + y 4 * z 4 = 0 →
+        x 0 * y 0 * z 0 + x 1 * y 1 * z 1 + x 2 * y 2 * z 2 + x 3 * y 3 * z 3 + x 4 * y 4 * z 4 = 0 := by
+  decide +kernel
+
+/-- Three rows of five whole numbers that add up to zero and are at right angles to each other have an even triple
+product. -/
+private theorem even_rows {x y z : Fin 5 → ℤ} (hx : ∑ i, x i = 0) (hy : ∑ i, y i = 0) (hz : ∑ i, z i = 0)
+    (hxy : ∑ i, x i * y i = 0) (hxz : ∑ i, x i * z i = 0) (hyz : ∑ i, y i * z i = 0) :
+    Even (∑ i, x i * y i * z i) := by
+  rw [even_iff_two_dvd]
+  refine (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).1 ?_
+  have c : ∀ w : Fin 5 → ℤ, ∑ i, w i = 0 → (w 0 : ZMod 2) + w 1 + w 2 + w 3 + w 4 = 0 := fun w hw => by
+    rw [Fin.sum_univ_five] at hw
+    exact_mod_cast congrArg (Int.cast : ℤ → ZMod 2) hw
+  have h := even_bits (fun i => x i) (c x hx) (fun i => y i) (c y hy)
+    (by have := c _ hxy; push_cast at this; exact this)
+    (fun i => z i) (c z hz) (by have := c _ hxz; push_cast at this; exact this)
+    (by have := c _ hyz; push_cast at this; exact this)
+  rw [Fin.sum_univ_five]
+  push_cast
+  exact h
+
+/-- A field with four families along three fixed pairs of directions. -/
+private def fourTable : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, (-1, -2, -1, 0), 0, 0, 0, 0], 0, ![0, 0, 0, (-1, 0, -1, 0), 0, 0], 0, ![0, 0, 0, 0, 0, (-1, 0, 1, 0)], 0]
+
+/-- This field balances by itself and has no mirror matter. -/
+private theorem four_table : SelfBalanced (tableField fourTable) ∧
+    ∑ i, fluxCount (feel (tableField fourTable) (labelCharge i)) = 4 ∧
+    (∀ i, 0 ≤ fluxCount (feel (tableField fourTable) (labelCharge i))) ∧
+    ∀ i j, i < j → 0 ≤ fluxCount fun a b =>
+      feel (tableField fourTable) (labelCharge i) a b + feel (tableField fourTable) (labelCharge j) a b := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold SelfBalanced
+    decide +kernel
+  all_goals decide +kernel
+
+/-- The field runs along three fixed pairs of hidden directions: only `F 0 1`, `F 2 3` and `F 4 5` are not zero. -/
+def AlongThreePairs (F : Fin 6 → Fin 6 → Fin 8 → ℤ) : Prop :=
+  ∀ a b, a < b → (a, b) ≠ (0, 1) → (a, b) ≠ (2, 3) → (a, b) ≠ (4, 5) → F a b = 0
+
+/-- **If a constant field on the stack of five runs along three fixed pairs of hidden directions and balances by itself,
+the number of families is even. Without mirror matter there are then none or at least four, and four are possible.** So
+a field with three families that balances by itself does not run along these three pairs only. The number of families is
+the sum over the five branes of the products of three whole numbers. For each pair of directions the five numbers add up
+to zero, and the rows for two pairs are at right angles. -/
+theorem even_along_three_pairs {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    (∀ F N, FieldOnFive s v F → SelfBalanced F → AlongThreePairs F → WholeFamilies s v F N →
+      Even N ∧ (NoMirrorMatter s v F → N = 0 ∨ 4 ≤ N)) ∧
+    ∃ F, FieldOnFive s v F ∧ SelfBalanced F ∧ AlongThreePairs F ∧ NoMirrorMatter s v F ∧ WholeFamilies s v F 4 := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun F N hF hb hp hw => ?_, ?_⟩
+  · obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+      ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+    have h1 := (field_moves hσ _ _ F).1 hF
+    have h2 := (balance_moves hσ F).1 hb
+    have hz : ∀ a b, a < b → (a, b) ≠ (0, 1) → (a, b) ≠ (2, 3) → (a, b) ≠ (4, 5) → F a b = 0 :=
+      fun a b h3 h4 h5 h6 => (map_eq_zero_iff σ σ.injective).1 (hp a b h3 h4 h5 h6)
+    have h3 : ∀ a b c d, a < b → b < c → c < d → F a c = 0 → F a d = 0 →
+        ∑ i, feel F (labelCharge i) a b * feel F (labelCharge i) c d = 0 := fun a b c d hab hbc hcd h4 h5 => by
+      have h6 := h2 a b c d hab hbc hcd
+      rw [h4, h5] at h6
+      have h7 : ∀ x : Fin 8 → ℤ, gridProduct 0 x = 0 := fun x => by simp [product_eq]
+      rw [h7, h7, sub_zero, add_zero, label_product (five_space (h1 a b)) (five_space (h1 c d))] at h6
+      exact h6
+    have h4 : Even (∑ i, fluxCount (feel F (labelCharge i))) := by
+      have h5 : ∀ i, fluxCount (feel F (labelCharge i)) =
+          feel F (labelCharge i) 0 1 * feel F (labelCharge i) 2 3 * feel F (labelCharge i) 4 5 := fun i => by
+        have h6 : ∀ a b, F a b = 0 → feel F (labelCharge i) a b = 0 := fun a b h7 => by simp [feel, h7]
+        simp only [fluxCount, h6 0 2 (hz _ _ (by decide) (by decide) (by decide) (by decide)),
+          h6 0 3 (hz _ _ (by decide) (by decide) (by decide) (by decide)),
+          h6 0 4 (hz _ _ (by decide) (by decide) (by decide) (by decide)),
+          h6 0 5 (hz _ _ (by decide) (by decide) (by decide) (by decide)),
+          h6 2 4 (hz _ _ (by decide) (by decide) (by decide) (by decide)),
+          h6 2 5 (hz _ _ (by decide) (by decide) (by decide) (by decide))]
+        ring
+      simp only [h5]
+      exact even_rows (labels_zero F 0 1) (labels_zero F 2 3) (labels_zero F 4 5)
+        (h3 0 1 2 3 (by decide) (by decide) (by decide) (hz _ _ (by decide) (by decide) (by decide) (by decide))
+          (hz _ _ (by decide) (by decide) (by decide) (by decide)))
+        (h3 0 1 4 5 (by decide) (by decide) (by decide) (hz _ _ (by decide) (by decide) (by decide) (by decide))
+          (hz _ _ (by decide) (by decide) (by decide) (by decide)))
+        (h3 2 3 4 5 (by decide) (by decide) (by decide) (hz _ _ (by decide) (by decide) (by decide) (by decide))
+          (hz _ _ (by decide) (by decide) (by decide) (by decide)))
+    rw [families_unique ((families_move hσ _ _ F _).1 hw) (first_families h1)]
+    refine ⟨h4, fun hm => ?_⟩
+    have h5 := (first_bound h1 h2 ((mirror_moves hσ _ _ F).1 hm)).1
+    obtain ⟨n, hn⟩ := h4
+    omega
+  · have h1 := table_on_five fourTable
+    obtain ⟨h2, h3, h4, h5⟩ := four_table
+    refine ⟨fun a b => σ (tableField fourTable a b), (field_moves hσ _ _ _).2 h1, (balance_moves hσ _).2 h2,
+      fun a b hab h6 h7 h8 => ?_, (mirror_moves hσ _ _ _).2 (first_no_mirror h1 h4 h5),
+      (families_move hσ _ _ _ _).2 ?_⟩
+    · refine (map_eq_zero_iff σ σ.injective).2 ?_
+      revert a b
+      decide +kernel
+    · rw [← h3]
+      exact first_families h1
+
+/-- If the steps of four branes add up to zero and balance, and no pair of them has more mirror images than copies, all
+four have the same number of copies. -/
+private theorem four_share {D : Fin 4 → Fin 6 → Fin 6 → ℤ} (h0 : ∀ a b, ∑ i, D i a b = 0)
+    (h1 : ∀ a b c d, a < b → b < c → c < d →
+      ∑ i, (D i a b * D i c d - D i a c * D i b d + D i a d * D i b c) = 0)
+    (h2 : ∀ i j, i < j → 0 ≤ fluxCount fun a b => D i a b + D j a b) (i : Fin 4) :
+    ∑ j, fluxCount (D j) = 4 * fluxCount (D i) := by
+  have odd : ∀ f g : Fin 6 → Fin 6 → ℤ, (∀ a b, f a b + g a b = 0) → fluxCount f + fluxCount g = 0 := fun f g h => by
+    have h3 : ∀ a b, g a b = -f a b := fun a b => by linarith [h a b]
+    simp only [fluxCount, h3]
+    ring
+  have s : ∀ a b, D 0 a b + D 1 a b + D 2 a b + D 3 a b = 0 := fun a b => by
+    rw [← h0 a b, Fin.sum_univ_four]
+  have p01 := odd (fun a b => D 0 a b + D 1 a b) (fun a b => D 2 a b + D 3 a b) fun a b => by linarith [s a b]
+  have p02 := odd (fun a b => D 0 a b + D 2 a b) (fun a b => D 1 a b + D 3 a b) fun a b => by linarith [s a b]
+  have p03 := odd (fun a b => D 0 a b + D 3 a b) (fun a b => D 1 a b + D 2 a b) fun a b => by linarith [s a b]
+  have q01 := h2 0 1 (by decide)
+  have q02 := h2 0 2 (by decide)
+  have q03 := h2 0 3 (by decide)
+  have q12 := h2 1 2 (by decide)
+  have q13 := h2 1 3 (by decide)
+  have q23 := h2 2 3 (by decide)
+  have h := pair_copies_of_one h0 h1 i
+  have c : ∑ j ∈ Finset.univ.erase i, fluxCount (fun a b => D i a b + D j a b) = 0 := by
+    refine Finset.sum_eq_zero fun j hj => ?_
+    have hc : ∀ i j, fluxCount (fun a b => D i a b + D j a b) = fluxCount (fun a b => D j a b + D i a b) :=
+      fun i j => by simp only [add_comm]
+    have hj := Finset.ne_of_mem_erase hj
+    fin_cases i <;> fin_cases j <;> first
+      | exact absurd rfl hj
+      | (simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk]; first | omega | (rw [hc]; omega))
+  rw [c, Fintype.card_fin] at h
+  push_cast at h
+  linarith
+
+/-- If one of the five labels does not feel a field that balances by itself and leaves no mirror matter, the four others
+share the quark pairs equally. -/
+private theorem first_quiet {F : Fin 6 → Fin 6 → Fin 8 → ℤ} (hF : FieldOnFive firstStacks (lightOf 3) F)
+    (hb : SelfBalanced F) (hm : NoMirrorMatter firstStacks (lightOf 3) F) {k : Fin 5}
+    (hk : ∀ a b, a < b → feel F (labelCharge k) a b = 0) :
+    (4 : ℤ) ∣ ∑ i, fluxCount (feel F (labelCharge i)) := by
+  -- the entries that are used
+  obtain ⟨D, hD⟩ : ∃ D : Fin 5 → Fin 6 → Fin 6 → ℤ, D = fun i a b => if a < b then feel F (labelCharge i) a b else 0 :=
+    ⟨_, rfl⟩
+  have e1 : ∀ i, fluxCount (feel F (labelCharge i)) = fluxCount (D i) := fun i => by
+    rw [hD]
+    rfl
+  have e2 : ∀ i j, fluxCount (fun a b => feel F (labelCharge i) a b + feel F (labelCharge j) a b) =
+      fluxCount fun a b => D i a b + D j a b := fun i j => by
+    rw [hD]
+    rfl
+  have z : ∀ a b, D k a b = 0 := fun a b => by
+    rw [hD]
+    change (if a < b then _ else _) = _
+    split_ifs with h
+    · exact hk a b h
+    · rfl
+  have s : ∀ a b, ∑ i, D i a b = 0 := fun a b => by
+    rw [hD]
+    change ∑ i, (if a < b then _ else _) = _
+    split_ifs
+    · exact labels_zero F a b
+    · simp
+  have bal : ∀ a b c d, a < b → b < c → c < d →
+      ∑ i, (D i a b * D i c d - D i a c * D i b d + D i a d * D i b c) = 0 := fun a b c d hab hbc hcd => by
+    have h := hb a b c d hab hbc hcd
+    rw [label_product (five_space (hF a b)) (five_space (hF c d)), label_product (five_space (hF a c))
+      (five_space (hF b d)), label_product (five_space (hF a d)) (five_space (hF b c)), ← Finset.sum_sub_distrib,
+      ← Finset.sum_add_distrib] at h
+    rw [← h, hD]
+    simp only [hab, hbc, hcd, hab.trans hbc, hbc.trans hcd, (hab.trans hbc).trans hcd, ite_true]
+    rfl
+  have sgn : ∀ i j, i < j → 0 ≤ fluxCount fun a b => D i a b + D j a b := fun i j hij => by
+    obtain ⟨k, hk, h1, h2⟩ := label_strings.2 i j hij
+    have h3 := hm (decode k) ((mem_list _).2 ⟨k, hk, rfl⟩) (by rw [code_charge, h1]; decide)
+    rwa [copies_feel hF, code_tail, h2, feel_add, e2] at h3
+  have h := four_share (D := fun i => D (k.succAbove i))
+    (fun a b => by have h := s a b; rwa [Fin.sum_univ_succAbove _ k, z, zero_add] at h)
+    (fun a b c d hab hbc hcd => by
+      have h := bal a b c d hab hbc hcd
+      rw [Fin.sum_univ_succAbove _ k] at h
+      simpa only [z, mul_zero, sub_zero, add_zero, zero_add] using h)
+    (fun i j hij => sgn _ _ (Fin.succAbove_lt_succAbove_iff.2 hij)) 0
+  simp only [e1]
+  rw [Fin.sum_univ_succAbove _ k, h, show fluxCount (D k) = 0 by simp [fluxCount, z], zero_add]
+  exact dvd_mul_right _ _
+
+/-- **Let a constant field on the stack of five balance by itself and leave no mirror matter. If some quark pair does
+not feel it, the number of families is a multiple of four.** Such a quark pair has one of the five labels, and no string
+that has this label alone feels the field. The four other labels then have the same number of quark pairs each. The
+strings that do not feel the field are then at least those of the larger force `SO(10)` (textbook, not formalised). A
+search by program looked for fields without mirror matter and with at most eight families that stay as they are on a
+torus, with a further background as in `twisted_box_holds_families`. All that it found are of this kind (not
+formalised). The number is the one on the torus itself. If the torus is divided by twists that swap branes, a half or a
+quarter of it is left. -/
+theorem multiple_of_four_families {v : Fin 8 → ℤ} (h : CarriesHypercharge v) : ∃ s, HyperchargeStacks s v ∧
+    ∀ F N, FieldOnFive s v F → SelfBalanced F → NoMirrorMatter s v F → WholeFamilies s v F N →
+      (∃ q ∈ gridStrings, gridProduct q v = 1 ∧ ∀ a b, a < b → gridProduct q (F a b) = 0) → 4 ∣ N := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun F N hF hb hm hw ⟨q, hq, hq1, hq0⟩ => ?_⟩
+  obtain ⟨F, rfl⟩ : ∃ G : Fin 6 → Fin 6 → Fin 8 → ℤ, F = fun a b => σ (G a b) :=
+    ⟨fun a b => σ.symm (F a b), by simp only [AddEquiv.apply_symm_apply]⟩
+  obtain ⟨q, rfl⟩ := σ.surjective q
+  have h1 := (field_moves hσ _ _ F).1 hF
+  obtain ⟨k, hk, rfl⟩ := (mem_list _).1 ((string_moves hσ q).1 hq)
+  rw [hσ] at hq1
+  obtain ⟨i, hi⟩ := charge_labels k hk (Or.inl (by rw [← code_charge]; exact hq1))
+  rw [families_unique ((families_move hσ _ _ F _).1 hw) (first_families h1)]
+  refine first_quiet h1 ((balance_moves hσ F).1 hb) ((mirror_moves hσ _ _ F).1 hm) (k := i) fun a b hab => ?_
+  have h2 := hq0 a b hab
+  rw [hσ] at h2
+  rw [← h2, ← hi, ← code_tail]
+  obtain ⟨x0, x1, x2, x3⟩ := five_space (h1 a b)
+  rw [product_comm, product_eq, x0, x1, x2, x3]
+  simp only [feel, fiveCharge]
+  ring
+
+/-- The strings of the grid `E₈` without negative entries. Each digit of such a number is an entry. -/
+private def upwardCodes : List ℕ := [
+  0x1, 0x10, 0x11, 0x100, 0x110, 0x111, 0x1000, 0x1100, 0x1110, 0x1111, 0x10000, 0x11000, 0x11100, 0x11110, 0x11111,
+  0x100000, 0x110000, 0x111000, 0x111100, 0x111110, 0x111111, 0x1000000, 0x1010000, 0x1011000, 0x1011100, 0x1011110,
+  0x1011111, 0x1110000, 0x1111000, 0x1111100, 0x1111110, 0x1111111, 0x1121000, 0x1121100, 0x1121110, 0x1121111,
+  0x1122100, 0x1122110, 0x1122111, 0x1122210, 0x1122211, 0x1122221, 0x10000000, 0x10100000, 0x10110000, 0x10111000,
+  0x10111100, 0x10111110, 0x10111111, 0x11110000, 0x11111000, 0x11111100, 0x11111110, 0x11111111, 0x11121000,
+  0x11121100, 0x11121110, 0x11121111, 0x11122100, 0x11122110, 0x11122111, 0x11122210, 0x11122211, 0x11122221,
+  0x11221000, 0x11221100, 0x11221110, 0x11221111, 0x11222100, 0x11222110, 0x11222111, 0x11222210, 0x11222211,
+  0x11222221, 0x11232100, 0x11232110, 0x11232111, 0x11232210, 0x11232211, 0x11232221, 0x11233210, 0x11233211,
+  0x11233221, 0x11233321, 0x12232100, 0x12232110, 0x12232111, 0x12232210, 0x12232211, 0x12232221, 0x12233210,
+  0x12233211, 0x12233221, 0x12233321, 0x12243210, 0x12243211, 0x12243221, 0x12243321, 0x12244321, 0x12343210,
+  0x12343211, 0x12343221, 0x12343321, 0x12344321, 0x12354321, 0x13354321, 0x22343210, 0x22343211, 0x22343221,
+  0x22343321, 0x22344321, 0x22354321, 0x22454321, 0x23354321, 0x23454321, 0x23464321, 0x23465321, 0x23465421,
+  0x23465431, 0x23465432]
+
+/-- All 240 strings are these 120 and their mirror images. -/
+private theorem codes_split : (stringCodes : Multiset ℕ) =
+    ((upwardCodes.map fun c => c + 0x88888888 : List ℕ) : Multiset ℕ) +
+      ((upwardCodes.map fun c => 0x88888888 - c : List ℕ) : Multiset ℕ) := by
+  decide +kernel
+
+/-- The digits of the numbers of a string and of its mirror image in the list of all strings. -/
+private theorem upward_digits : ∀ c ∈ upwardCodes, ∀ j : Fin 8, digit (c + 0x88888888) j = digit c j + 8 ∧
+    digit (0x88888888 - c) j + digit c j = 8 := by
+  decide +kernel
+
+set_option maxRecDepth 4000 in
+/-- The sums of products of four entries over these 120 strings, for entries in order. -/
+private theorem fourth_sums : ∀ i j k l : Fin 8, i ≤ j → j ≤ k → k ≤ l →
+    (upwardCodes.map fun c => digit c i * digit c j * digit c k * digit c l).sum =
+      6 * ((lightOf i j).toNat * (lightOf k l).toNat + (lightOf i k).toNat * (lightOf j l).toNat +
+        (lightOf i l).toNat * (lightOf j k).toNat) := by
+  decide +kernel
+
+/-- A statement about four things that can be put in order holds for every order if it holds for one and swaps of
+neighbours keep it. -/
+private theorem sort_four {α : Type*} [LinearOrder α] {P : α → α → α → α → Prop}
+    (h1 : ∀ a b c d, P a b c d → P b a c d) (h2 : ∀ a b c d, P a b c d → P a c b d)
+    (h3 : ∀ a b c d, P a b c d → P a b d c) (h : ∀ a b c d, a ≤ b → b ≤ c → c ≤ d → P a b c d) (a b c d : α) :
+    P a b c d := by
+  have s3 : ∀ a b c d, a ≤ b → b ≤ c → P a b c d := fun a b c d hab hbc => by
+    rcases le_total c d with h4 | h4
+    · exact h a b c d hab hbc h4
+    · refine h3 _ _ _ _ ?_
+      rcases le_total b d with h5 | h5
+      · exact h a b d c hab h5 h4
+      · refine h2 _ _ _ _ ?_
+        rcases le_total a d with h6 | h6
+        · exact h a d b c h6 h5 hbc
+        · exact h1 _ _ _ _ (h d a b c h6 hab hbc)
+  have s2 : ∀ a b c d, a ≤ b → P a b c d := fun a b c d hab => by
+    rcases le_total b c with h4 | h4
+    · exact s3 a b c d hab h4
+    · refine h2 _ _ _ _ ?_
+      rcases le_total a c with h5 | h5
+      · exact s3 a c b d h5 h4
+      · exact h1 _ _ _ _ (s3 c a b d h5 hab)
+  rcases le_total a b with h4 | h4
+  · exact s2 a b c d h4
+  · exact h1 _ _ _ _ (s2 b a c d h4)
+
+/-- The same sums for entries in any order. -/
+private theorem fourth_all (i j k l : Fin 8) :
+    (upwardCodes.map fun c => digit c i * digit c j * digit c k * digit c l).sum =
+      6 * ((lightOf i j).toNat * (lightOf k l).toNat + (lightOf i k).toNat * (lightOf j l).toNat +
+        (lightOf i l).toNat * (lightOf j k).toNat) := by
+  have s : ∀ i j, lightOf i j = lightOf j i := by decide
+  refine sort_four (P := fun i j k l : Fin 8 =>
+    (upwardCodes.map fun c => digit c i * digit c j * digit c k * digit c l).sum =
+      6 * ((lightOf i j).toNat * (lightOf k l).toNat + (lightOf i k).toNat * (lightOf j l).toNat +
+        (lightOf i l).toNat * (lightOf j k).toNat)) (fun i j k l h => ?_) (fun i j k l h => ?_) (fun i j k l h => ?_)
+      (fun i j k l h1 h2 h3 => fourth_sums i j k l h1 h2 h3) i j k l
+  · rw [s j i]
+    have e : ∀ c, digit c j * digit c i * digit c k * digit c l = digit c i * digit c j * digit c k * digit c l :=
+      fun c => by ring
+    simp only [e]
+    rw [h]
+    ring
+  · rw [s k j]
+    have e : ∀ c, digit c i * digit c k * digit c j * digit c l = digit c i * digit c j * digit c k * digit c l :=
+      fun c => by ring
+    simp only [e]
+    rw [h]
+    ring
+  · rw [s l k]
+    have e : ∀ c, digit c i * digit c j * digit c l * digit c k = digit c i * digit c j * digit c k * digit c l :=
+      fun c => by ring
+    simp only [e]
+    rw [h]
+    ring
+
+/-- A sum over all strings is twice the sum over these 120, if a string and its mirror image give the same. -/
+private theorem sum_upward {f : (Fin 8 → ℤ) → ℝ} (h : ∀ r, f (-r) = f r) :
+    ∑ r ∈ gridStrings, f r = 2 * (upwardCodes.map fun c => f fun j => (digit c j : ℤ)).sum := by
+  have h1 : ∑ r ∈ gridStrings, f r = ((stringCodes : Multiset ℕ).map fun c => f (decode c)).sum := by
+    change (Multiset.map f (↑(stringCodes.map decode) : Multiset (Fin 8 → ℤ))).sum = _
+    rw [Multiset.map_coe, Multiset.map_coe, List.map_map]
+    rfl
+  rw [h1, codes_split, Multiset.map_add, Multiset.sum_add, Multiset.map_coe, Multiset.map_coe, List.map_map,
+    List.map_map, Multiset.sum_coe, Multiset.sum_coe, two_mul]
+  refine congrArg₂ _ (congrArg _ (List.map_congr_left fun c hc => congrArg f (funext fun j => ?_)))
+    (congrArg _ (List.map_congr_left fun c hc => ?_))
+  · have h2 := (upward_digits c hc j).1
+    simp only [decode, h2]
+    push_cast
+    ring
+  · rw [← h]
+    refine congrArg f (funext fun j => ?_)
+    have h2 := (upward_digits c hc j).2
+    simp only [decode, Pi.neg_apply]
+    omega
+
+/-- The products of a vector with the eight strings of the diagram. -/
+private def stepsOf (x : Fin 8 → ℝ) : Fin 8 → ℝ := ((CartanMatrix.E 8).map (Int.cast : ℤ → ℝ)).mulVec x
+
+/-- These products give back the entries of the vector. -/
+private theorem steps_entry (x : Fin 8 → ℝ) (i : Fin 8) : x i = ∑ j, (lightOf i j : ℝ) * stepsOf x j := by
+  fin_cases i <;> simp [stepsOf, lightOf, CartanMatrix.E_eight_eq, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;>
+    ring
+
+/-- The product of two vectors from their products with the eight strings. -/
+private theorem product_steps (x y : Fin 8 → ℝ) :
+    gridProduct x y = ∑ i, ∑ j, stepsOf x i * stepsOf y j * (lightOf i j : ℝ) := by
+  have h : gridProduct x y = ∑ i, x i * stepsOf y i := rfl
+  have s : ∀ i j, lightOf i j = lightOf j i := by decide
+  rw [h, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [steps_entry x i, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun j _ => by rw [s i j]; ring
+
+/-- A product of four sums as one sum. -/
+private theorem four_sums {ι : Type*} [Fintype ι] (A B C D : ι → ℝ) :
+    (∑ i, A i) * (∑ i, B i) * ((∑ i, C i) * ∑ i, D i) =
+      ∑ m : ι × ι × ι × ι, A m.1 * B m.2.1 * (C m.2.2.1 * D m.2.2.2) := by
+  simp only [Fintype.sum_prod_type, ← Finset.mul_sum, ← Finset.sum_mul]
+
+/-- A product of two double sums as one sum. -/
+private theorem pair_sums {ι : Type*} [Fintype ι] (A B : ι → ι → ℝ) :
+    (∑ i, ∑ j, A i j) * (∑ i, ∑ j, B i j) = ∑ m : ι × ι × ι × ι, A m.1 m.2.1 * B m.2.2.1 m.2.2.2 := by
+  simp only [Fintype.sum_prod_type, ← Finset.mul_sum, ← Finset.sum_mul]
+
+/-- Two sums can be taken in either order, here for a sum over a list. -/
+private theorem list_sums {κ : Type*} [Fintype κ] (l : List ℕ) (P : κ → ℝ) (h : ℕ → κ → ℝ) :
+    (l.map fun c => ∑ m, P m * h c m).sum = ∑ m, P m * (l.map fun c => h c m).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih, mul_add, Finset.sum_add_distrib]
+
+/-- The sums of products of four entries, as real numbers. -/
+private theorem fourth_real (i j k l : Fin 8) :
+    (upwardCodes.map fun c => (digit c i : ℝ) * digit c j * (digit c k * digit c l)).sum =
+      6 * (lightOf i j * lightOf k l + lightOf i k * lightOf j l + lightOf i l * lightOf j k : ℝ) := by
+  have h := congrArg (Nat.cast : ℕ → ℝ) (fourth_all i j k l)
+  have p : ∀ i j, (((lightOf i j).toNat : ℕ) : ℝ) = (lightOf i j : ℝ) := fun i j => by
+    have h1 : ∀ i j, 0 ≤ lightOf i j := by decide
+    exact_mod_cast Int.toNat_of_nonneg (h1 i j)
+  push_cast at h
+  simp only [p, List.map_map, Function.comp_def] at h
+  rw [← h]
+  refine congrArg _ (List.map_congr_left fun c _ => ?_)
+  push_cast
+  ring
+
+/-- The product of a string with a vector that has real entries. -/
+private def pull (r : Fin 8 → ℤ) (x : Fin 8 → ℝ) : ℝ := ∑ i, (r i : ℝ) * stepsOf x i
+
+/-- The sum over all strings of the product of their products with four vectors. -/
+private theorem fourth_moment (x y z w : Fin 8 → ℝ) :
+    ∑ r ∈ gridStrings, pull r x * pull r y * (pull r z * pull r w) =
+      12 * (gridProduct x y * gridProduct z w + gridProduct x z * gridProduct y w +
+        gridProduct x w * gridProduct y z) := by
+  rw [sum_upward (f := fun r => pull r x * pull r y * (pull r z * pull r w)) (fun r => by
+    simp only [pull, Pi.neg_apply, Int.cast_neg, neg_mul, Finset.sum_neg_distrib, mul_neg, neg_neg])]
+  have h1 : ∀ c : ℕ, pull (fun j => (digit c j : ℤ)) x * pull (fun j => (digit c j : ℤ)) y *
+      (pull (fun j => (digit c j : ℤ)) z * pull (fun j => (digit c j : ℤ)) w) =
+        ∑ m : Fin 8 × Fin 8 × Fin 8 × Fin 8, stepsOf x m.1 * stepsOf y m.2.1 * (stepsOf z m.2.2.1 * stepsOf w m.2.2.2) *
+          ((digit c m.1 : ℝ) * digit c m.2.1 * (digit c m.2.2.1 * digit c m.2.2.2)) := fun c => by
+    simp only [pull, Int.cast_natCast]
+    rw [four_sums]
+    exact Finset.sum_congr rfl fun m _ => by ring
+  simp only [h1, list_sums, fourth_real]
+  have e2 := Fintype.sum_equiv (⟨fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2), fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2),
+    fun _ => rfl, fun _ => rfl⟩ : (Fin 8 × Fin 8 × Fin 8 × Fin 8) ≃ (Fin 8 × Fin 8 × Fin 8 × Fin 8))
+    (fun m => stepsOf x m.1 * stepsOf z m.2.1 * (lightOf m.1 m.2.1 : ℝ) *
+      (stepsOf y m.2.2.1 * stepsOf w m.2.2.2 * (lightOf m.2.2.1 m.2.2.2 : ℝ)))
+    (fun m => stepsOf x m.1 * stepsOf z m.2.2.1 * (lightOf m.1 m.2.2.1 : ℝ) *
+      (stepsOf y m.2.1 * stepsOf w m.2.2.2 * (lightOf m.2.1 m.2.2.2 : ℝ))) (fun _ => rfl)
+  have e3 := Fintype.sum_equiv (⟨fun m => (m.1, m.2.2.1, m.2.2.2, m.2.1), fun m => (m.1, m.2.2.2, m.2.1, m.2.2.1),
+    fun _ => rfl, fun _ => rfl⟩ : (Fin 8 × Fin 8 × Fin 8 × Fin 8) ≃ (Fin 8 × Fin 8 × Fin 8 × Fin 8))
+    (fun m => stepsOf x m.1 * stepsOf w m.2.1 * (lightOf m.1 m.2.1 : ℝ) *
+      (stepsOf y m.2.2.1 * stepsOf z m.2.2.2 * (lightOf m.2.2.1 m.2.2.2 : ℝ)))
+    (fun m => stepsOf x m.1 * stepsOf w m.2.2.2 * (lightOf m.1 m.2.2.2 : ℝ) *
+      (stepsOf y m.2.1 * stepsOf z m.2.2.1 * (lightOf m.2.1 m.2.2.1 : ℝ))) (fun _ => rfl)
+  simp only [product_steps, pair_sums]
+  rw [e2, e3, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun m _ => by ring
+
+/-- If six numbers stay the same list when all signs are changed, they are three numbers and their negatives. -/
+private theorem mirrored_six {e : Fin 6 → ℝ}
+    (h : Multiset.map e Finset.univ.val = Multiset.map (fun i => -e i) Finset.univ.val) :
+    ∃ x y z : ℝ, 0 ≤ z ∧ z ≤ y ∧ y ≤ x ∧ Multiset.map e Finset.univ.val = {x, y, z, -z, -y, -x} := by
+  have m1 : Monotone (e ∘ Tuple.sort e) := Tuple.monotone_sort e
+  have m2 : Monotone (fun i => -(e ∘ Tuple.sort e) (Fin.rev i)) := fun i j hij => neg_le_neg (m1 (Fin.rev_le_rev.2 hij))
+  have p : ∀ (g : Fin 6 → ℝ) (σ : Equiv.Perm (Fin 6)), Multiset.map (fun i => g (σ i)) Finset.univ.val =
+      Multiset.map g Finset.univ.val := fun g σ => by
+    change Multiset.map (g ∘ σ) _ = _
+    rw [← Multiset.map_map, Multiset.map_univ_val_equiv]
+  have hp : (List.ofFn (e ∘ Tuple.sort e)).Perm (List.ofFn fun i => -(e ∘ Tuple.sort e) (Fin.rev i)) := by
+    rw [← Multiset.coe_eq_coe, ← Fin.univ_val_map, ← Fin.univ_val_map]
+    exact (p e _).trans (h.trans (p (fun i => -e i) (Fin.revPerm.trans (Tuple.sort e))).symm)
+  have h1 := List.ofFn_injective (hp.eq_of_pairwise' m1.sortedLE_ofFn.pairwise m2.sortedLE_ofFn.pairwise)
+  obtain ⟨u, hu⟩ : ∃ u : Fin 6 → ℝ, u = e ∘ Tuple.sort e := ⟨_, rfl⟩
+  rw [← hu] at h1 m1
+  have h2 : ∀ i, u i = -u (Fin.rev i) := fun i => congrFun h1 i
+  have a0 : u 0 = -u 5 := h2 0
+  have a1 : u 1 = -u 4 := h2 1
+  have a2 : u 2 = -u 3 := h2 2
+  refine ⟨u 5, u 4, u 3, ?_, m1 (by decide), m1 (by decide), ?_⟩
+  · have := m1 (show (2 : Fin 6) ≤ 3 by decide)
+    linarith
+  · rw [← p e (Tuple.sort e)]
+    change Multiset.map (e ∘ Tuple.sort e) Finset.univ.val = _
+    rw [← hu, Fin.univ_val_map]
+    simp only [List.ofFn_succ, List.ofFn_zero]
+    change ((u 0 ::ₘ u 1 ::ₘ u 2 ::ₘ u 3 ::ₘ u 4 ::ₘ u 5 ::ₘ 0 : Multiset ℝ)) = _
+    rw [a0, a1, a2]
+    change _ = u 5 ::ₘ u 4 ::ₘ u 3 ::ₘ -u 3 ::ₘ -u 4 ::ₘ -u 5 ::ₘ 0
+    ext t
+    simp only [Multiset.count_cons]
+    ring
+
+/-- The traces of the second and of the fourth power of a Hermitian table are sums of powers of its eigenvalues. -/
+private theorem trace_powers {n : Type*} [Fintype n] [DecidableEq n] {H : Matrix n n ℂ} (hH : H.IsHermitian) :
+    (H * H).trace = ∑ i, (hH.eigenvalues i : ℂ) ^ 2 ∧ (H * H * (H * H)).trace = ∑ i, (hH.eigenvalues i : ℂ) ^ 4 := by
+  obtain ⟨U, D, V, hD, hU, h⟩ : ∃ U D V : Matrix n n ℂ, D = Matrix.diagonal (fun i => (hH.eigenvalues i : ℂ)) ∧
+      V * U = 1 ∧ H = U * D * V := ⟨_, _, _, rfl, Unitary.coe_star_mul_self hH.eigenvectorUnitary, by
+        conv_lhs => rw [hH.spectral_theorem, Unitary.conjStarAlgAut_apply]
+        rfl⟩
+  have t : ∀ M : Matrix n n ℂ, (U * M * V).trace = M.trace := fun M => by
+    rw [Matrix.trace_mul_comm, ← mul_assoc, hU, one_mul]
+  have m : ∀ M N : Matrix n n ℂ, U * M * V * (U * N * V) = U * (M * N) * V := fun M N => by
+    calc U * M * V * (U * N * V) = U * M * (V * U) * N * V := by simp only [mul_assoc]
+      _ = U * (M * N) * V := by rw [hU, mul_one]; simp only [mul_assoc]
+  constructor
+  · conv_lhs => rw [h, m, t, hD, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  · conv_lhs => rw [h, m, m, t, hD, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
+    exact Finset.sum_congr rfl fun i _ => by ring
+
+open Polynomial in
+/-- An antisymmetric table with six rows has three strengths. They give its characteristic polynomial and the traces of
+its second and of its fourth power. -/
+private theorem strengths_of {f : Matrix (Fin 6) (Fin 6) ℝ} (hf : f.transpose = -f) :
+    ∃ x y z : ℝ, 0 ≤ z ∧ z ≤ y ∧ y ≤ x ∧
+      f.charpoly = (X ^ 2 + C (x ^ 2)) * (X ^ 2 + C (y ^ 2)) * (X ^ 2 + C (z ^ 2)) ∧
+      (f * f).trace = -(2 * (x ^ 2 + y ^ 2 + z ^ 2)) ∧ (f * f * (f * f)).trace = 2 * (x ^ 4 + y ^ 4 + z ^ 4) := by
+  obtain ⟨g, hg⟩ : ∃ g : Matrix (Fin 6) (Fin 6) ℂ, g = f.map Complex.ofReal := ⟨_, rfl⟩
+  have gt : g.transpose = -g := by
+    ext i j
+    have h := congrFun (congrFun hf i) j
+    rw [Matrix.transpose_apply, Matrix.neg_apply] at h
+    simp [hg, h]
+  have gs : g.conjTranspose = -g := by
+    rw [← gt, hg]
+    ext i j
+    simp
+  have hH : (Complex.I • g).IsHermitian := by
+    unfold Matrix.IsHermitian
+    rw [Matrix.conjTranspose_smul, gs]
+    simp
+  have ev : ∀ t : ℂ, (Complex.I • g).charpoly.eval t = ∏ i, (t - (hH.eigenvalues i : ℂ)) := fun t => by
+    rw [hH.charpoly_eq, eval_prod]
+    simp
+  have even : ∀ t : ℂ, (Complex.I • g).charpoly.eval (-t) = (Complex.I • g).charpoly.eval t := fun t => by
+    have h : (Matrix.scalar (Fin 6) t - Complex.I • g).transpose = -(Matrix.scalar (Fin 6) (-t) - Complex.I • g) := by
+      rw [Matrix.transpose_sub, Matrix.transpose_smul, gt]
+      ext i j
+      rcases eq_or_ne i j with rfl | hij
+      · simp [Matrix.scalar_apply, add_comm]
+      · simp [Matrix.scalar_apply, hij]
+    rw [Matrix.eval_charpoly, Matrix.eval_charpoly, ← Matrix.det_transpose (Matrix.scalar (Fin 6) t - _), h,
+      Matrix.det_neg, Fintype.card_fin]
+    ring
+  have hp : ∏ i, (X - C (hH.eigenvalues i : ℂ)) = ∏ i, (X - C (((-hH.eigenvalues i : ℝ)) : ℂ)) := by
+    refine funext fun t => ?_
+    rw [eval_prod, eval_prod]
+    have h := (even t).symm
+    rw [ev, ev] at h
+    simp only [eval_sub, eval_X, eval_C, h]
+    have h6 : ∏ i, (-t - (hH.eigenvalues i : ℂ)) = (-1) ^ 6 * ∏ i, (t - ((-hH.eigenvalues i : ℝ) : ℂ)) := by
+      have : ∀ i, -t - (hH.eigenvalues i : ℂ) = -1 * (t - ((-hH.eigenvalues i : ℝ) : ℂ)) := fun i => by push_cast; ring
+      simp only [this]
+      rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    rw [h6]
+    ring
+  have hr : ∀ e : Fin 6 → ℝ,
+      (∏ i, (X - C (e i : ℂ))).roots = Multiset.map Complex.ofReal (Multiset.map e Finset.univ.val) := fun e => by
+      rw [roots_prod _ _ (Finset.prod_ne_zero_iff.2 fun i _ => X_sub_C_ne_zero _)]
+      simp
+  have hm := congrArg roots hp
+  rw [hr, hr (fun i => -hH.eigenvalues i)] at hm
+  obtain ⟨x, y, z, hz, hy, hx, hs⟩ := mirrored_six (Multiset.map_injective Complex.ofReal_injective hm)
+  have hq : ∀ φ : ℝ → ℂ, ∏ i, φ (hH.eigenvalues i) = φ x * (φ y * (φ z * (φ (-z) * (φ (-y) * φ (-x))))) := fun φ => by
+    have h : (Multiset.map φ (Multiset.map hH.eigenvalues Finset.univ.val)).prod =
+        φ x * (φ y * (φ z * (φ (-z) * (φ (-y) * φ (-x))))) := by rw [hs]; simp
+    rw [← h, Multiset.map_map]
+    rfl
+  have ha : ∀ φ : ℝ → ℂ, ∑ i, φ (hH.eigenvalues i) = φ x + (φ y + (φ z + (φ (-z) + (φ (-y) + φ (-x))))) := fun φ => by
+    have h : (Multiset.map φ (Multiset.map hH.eigenvalues Finset.univ.val)).sum =
+        φ x + (φ y + (φ z + (φ (-z) + (φ (-y) + φ (-x))))) := by rw [hs]; simp
+    rw [← h, Multiset.map_map]
+    rfl
+  have h2 : Complex.I • g * (Complex.I • g) = -(g * g) := by
+    rw [smul_mul_smul_comm, Complex.I_mul_I, neg_one_smul]
+  have h4 : Complex.I • g * (Complex.I • g) * (Complex.I • g * (Complex.I • g)) = g * g * (g * g) := by
+    rw [h2, neg_mul_neg]
+  have cm : ∀ M N : Matrix (Fin 6) (Fin 6) ℝ,
+      M.map Complex.ofReal * N.map Complex.ofReal = (M * N).map Complex.ofReal := fun M N =>
+     (Matrix.map_mul (f := Complex.ofRealHom)).symm
+  have ct : ∀ M : Matrix (Fin 6) (Fin 6) ℝ, (M.map Complex.ofReal).trace = (M.trace : ℝ) := fun M => by
+    simp [Matrix.trace]
+  have t := trace_powers hH
+  refine ⟨x, y, z, hz, hy, hx, ?_, ?_, ?_⟩
+  · refine Polynomial.funext fun t => Complex.ofReal_injective ?_
+    have h : (Matrix.scalar (Fin 6) t - f).map Complex.ofReal =
+        (-Complex.I) • (Matrix.scalar (Fin 6) (Complex.I * t) - Complex.I • g) := by
+      ext i j
+      rcases eq_or_ne i j with rfl | hij
+      · simp [Matrix.scalar_apply, hg, mul_sub, ← mul_assoc]
+      · simp [Matrix.scalar_apply, hg, hij, ← mul_assoc]
+    have h1 : ((f.charpoly.eval t : ℝ) : ℂ) = ((Matrix.scalar (Fin 6) t - f).map Complex.ofReal).det := by
+      rw [Matrix.eval_charpoly]
+      exact Complex.ofRealHom.map_det _
+    rw [h1, h, Matrix.det_smul, ← Matrix.eval_charpoly, ev, hq (fun u => Complex.I * t - u), Fintype.card_fin]
+    simp only [eval_mul, eval_add, eval_pow, eval_X, eval_C]
+    push_cast
+    have i2 : Complex.I ^ 2 = -1 := Complex.I_sq
+    have i6 : (-Complex.I) ^ 6 = -1 := by
+      rw [show (-Complex.I) ^ 6 = (Complex.I ^ 2) ^ 3 by ring, i2]
+      norm_num
+    have hu : ∀ u : ℂ, (Complex.I * t - u) * (Complex.I * t - -u) = -((t : ℂ) ^ 2 + u ^ 2) := fun u => by
+      linear_combination (t : ℂ) ^ 2 * i2
+    calc _ = (-Complex.I) ^ 6 * (((Complex.I * t - x) * (Complex.I * t - -x)) *
+          ((Complex.I * t - y) * (Complex.I * t - -y)) * ((Complex.I * t - z) * (Complex.I * t - -z))) := by ring
+      _ = _ := by rw [hu, hu, hu, i6]; ring
+  · refine Complex.ofReal_injective ?_
+    have h := t.1
+    rw [h2, Matrix.trace_neg, ha (fun u => (u : ℂ) ^ 2), hg, cm, ct] at h
+    push_cast at h ⊢
+    linear_combination -h
+  · refine Complex.ofReal_injective ?_
+    have h := t.2
+    rw [h4, ha (fun u => (u : ℂ) ^ 4), hg, cm, cm, ct] at h
+    push_cast at h ⊢
+    linear_combination h
+
+/-- The size of a vector with real entries, as a sum of squares. -/
+private theorem real_square (x : Fin 8 → ℝ) : gridProduct x x =
+    2 * (x 0 - x 2 / 2) ^ 2 + 2 * (x 1 - x 3 / 2) ^ 2 + 3 / 2 * (x 2 - 2 / 3 * x 3) ^ 2 +
+      5 / 6 * (x 3 - 6 / 5 * x 4) ^ 2 + 4 / 5 * (x 4 - 5 / 4 * x 5) ^ 2 + 3 / 4 * (x 5 - 4 / 3 * x 6) ^ 2 +
+      2 / 3 * (x 6 - 3 / 2 * x 7) ^ 2 + 1 / 2 * x 7 ^ 2 := by
+  rw [product_eq]
+  ring
+
+/-- A vector with real entries is zero if its size is not positive. -/
+private theorem real_zero {x : Fin 8 → ℝ} (h : gridProduct x x ≤ 0) : x = 0 := by
+  rw [real_square] at h
+  have a0 := sq_nonneg (x 0 - x 2 / 2)
+  have a1 := sq_nonneg (x 1 - x 3 / 2)
+  have a2 := sq_nonneg (x 2 - 2 / 3 * x 3)
+  have a3 := sq_nonneg (x 3 - 6 / 5 * x 4)
+  have a4 := sq_nonneg (x 4 - 5 / 4 * x 5)
+  have a5 := sq_nonneg (x 5 - 4 / 3 * x 6)
+  have a6 := sq_nonneg (x 6 - 3 / 2 * x 7)
+  have a7 := sq_nonneg (x 7)
+  have z : ∀ {u : ℝ}, 0 ≤ u ^ 2 → u ^ 2 ≤ 0 → u = 0 := fun h1 h2 => pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h2 h1)
+  have e7 := z a7 (by linarith)
+  have e6 := z a6 (by linarith)
+  have e5 := z a5 (by linarith)
+  have e4 := z a4 (by linarith)
+  have e3 := z a3 (by linarith)
+  have e2 := z a2 (by linarith)
+  have e1 := z a1 (by linarith)
+  have e0 := z a0 (by linarith)
+  funext i
+  fin_cases i <;> simp <;> linarith
+
+/-- Sums over four directions of products of a field with itself, if the field balances. -/
+private theorem curvature_sums {K : Fin 6 → Fin 6 → Fin 6 → Fin 6 → ℝ} (h1 : ∀ a b c d, K a b c d = K c d a b)
+    (h2 : ∀ a b c d, K b a c d = -K a b c d) (h3 : ∀ a b c d, K a b c d - K a c b d + K a d b c = 0) :
+    4 * ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6, (K m.1 m.2.1 m.2.1 m.2.2.1 * K m.2.2.1 m.2.2.2 m.2.2.2 m.1 +
+        K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.2.1 m.2.2.1 m.2.2.2 m.1 +
+        K m.1 m.2.1 m.2.2.2 m.1 * K m.2.1 m.2.2.1 m.2.2.1 m.2.2.2) -
+      ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6, (K m.1 m.2.1 m.2.1 m.1 * K m.2.2.1 m.2.2.2 m.2.2.2 m.2.2.1 +
+        K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.2.1 m.1 m.2.2.2 m.2.2.1 +
+        K m.1 m.2.1 m.2.2.2 m.2.2.1 * K m.2.1 m.1 m.2.2.1 m.2.2.2) =
+      8 * ∑ a, ∑ c, (∑ b, K a b c b) ^ 2 - (∑ a, ∑ b, K a b a b) ^ 2 := by
+  have h4 : ∀ a b c d, K a b d c = -K a b c d := fun a b c d => by rw [h1, h2, h1]
+  let ι := Fin 6 × Fin 6 × Fin 6 × Fin 6
+  -- the sum of all squares
+  obtain ⟨n, hn⟩ : ∃ n, n = ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 ^ 2 := ⟨_, rfl⟩
+  have n1 : ∑ m : ι, K m.1 m.2.2.1 m.2.1 m.2.2.2 ^ 2 = n := by
+    rw [hn]
+    exact Fintype.sum_equiv ⟨fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2), fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2),
+      fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
+  have n2 : ∑ m : ι, K m.1 m.2.2.2 m.2.1 m.2.2.1 ^ 2 = n := by
+    rw [hn]
+    exact Fintype.sum_equiv ⟨fun m => (m.1, m.2.2.2, m.2.1, m.2.2.1), fun m => (m.1, m.2.2.1, m.2.2.2, m.2.1),
+      fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
+  have n3 : ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.1 m.2.2.2 m.2.1 m.2.2.1 = -n / 2 := by
+    have h : ∑ m : ι, K m.1 m.2.2.1 m.2.1 m.2.2.2 ^ 2 = ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 ^ 2 +
+        ∑ m : ι, K m.1 m.2.2.2 m.2.1 m.2.2.1 ^ 2 +
+          2 * ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.1 m.2.2.2 m.2.1 m.2.2.1 := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun m _ => ?_
+      rw [show K m.1 m.2.2.1 m.2.1 m.2.2.2 = K m.1 m.2.1 m.2.2.1 m.2.2.2 + K m.1 m.2.2.2 m.2.1 m.2.2.1 by
+        linarith [h3 m.1 m.2.1 m.2.2.1 m.2.2.2]]
+      ring
+    rw [n1, n2, ← hn] at h
+    linarith
+  have s : ∀ a c, ∑ b, K a b c b = ∑ b, K c b a b := fun a c => Finset.sum_congr rfl fun b _ => h1 _ _ _ _
+  have t1 : ∑ m : ι, K m.1 m.2.1 m.2.1 m.2.2.1 * K m.2.2.1 m.2.2.2 m.2.2.2 m.1 =
+      ∑ a, ∑ c, (∑ b, K a b c b) ^ 2 := by
+    have h : ∀ a c, (∑ b, K a b c b) ^ 2 = ∑ b, ∑ d, K a b b c * K c d d a := fun a c => by
+      rw [sq]
+      nth_rewrite 2 [s a c]
+      rw [Finset.sum_mul_sum]
+      exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun d _ => by rw [h4 a b c b, h4 c d a d]; ring
+    simp only [h, ι, Fintype.sum_prod_type]
+    exact Finset.sum_congr rfl fun a _ => Finset.sum_comm
+  have t3 : ∑ m : ι, K m.1 m.2.1 m.2.2.2 m.1 * K m.2.1 m.2.2.1 m.2.2.1 m.2.2.2 =
+      ∑ a, ∑ c, (∑ b, K a b c b) ^ 2 := by
+    rw [← t1]
+    refine Fintype.sum_equiv ⟨fun m => (m.2.1, m.2.2.1, m.2.2.2, m.1), fun m => (m.2.2.2, m.1, m.2.1, m.2.2.1),
+      fun _ => rfl, fun _ => rfl⟩ _ _ fun m => ?_
+    change _ = K m.2.1 m.2.2.1 m.2.2.1 m.2.2.2 * K m.2.2.2 m.1 m.1 m.2.1
+    rw [h1 m.2.2.2 m.1 m.1 m.2.1, h1 m.1 m.2.1 m.2.2.2 m.1, h1 m.2.2.2 m.1 m.1 m.2.1]
+    ring
+  have t0 : ∑ m : ι, K m.1 m.2.1 m.2.1 m.1 * K m.2.2.1 m.2.2.2 m.2.2.2 m.2.2.1 = (∑ a, ∑ b, K a b a b) ^ 2 := by
+    rw [sq, pair_sums (fun a b => K a b a b)]
+    exact Finset.sum_congr rfl fun m _ => by rw [h4 m.1 m.2.1 m.1 m.2.1, h4 m.2.2.1 m.2.2.2 m.2.2.1 m.2.2.2]; ring
+  have t2 : ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.2.1 m.2.2.1 m.2.2.2 m.1 = n / 2 := by
+    rw [show n / 2 = -(-n / 2) by ring, ← n3, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun m _ => by rw [h1 m.2.1 m.2.2.1 m.2.2.2 m.1, h2 m.1 m.2.2.2]; ring
+  have t4 : ∑ m : ι, K m.1 m.2.1 m.2.2.1 m.2.2.2 * K m.2.1 m.1 m.2.2.2 m.2.2.1 = n := by
+    rw [hn]
+    exact Finset.sum_congr rfl fun m _ => by rw [h2 m.1 m.2.1, h4 m.1 m.2.1 m.2.2.1 m.2.2.2]; ring
+  have t5 : ∑ m : ι, K m.1 m.2.1 m.2.2.2 m.2.2.1 * K m.2.1 m.1 m.2.2.1 m.2.2.2 = n := by
+    rw [hn]
+    exact Finset.sum_congr rfl fun m _ => by rw [h2 m.1 m.2.1, h4 m.1 m.2.1 m.2.2.1 m.2.2.2]; ring
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, t1, t2, t3, t0,
+    t4, t5]
+  ring
+
+/-- The product with the opposite of a vector. -/
+private theorem product_minus (x y : Fin 8 → ℝ) : gridProduct (-x) y = -gridProduct x y := by
+  simp only [product_eq, Pi.neg_apply]
+  ring
+
+open Polynomial in
+/-- The statement for a field that is written in directions at right angles. -/
+private theorem real_field_unstable {x : Fin 6 → Fin 6 → Fin 8 → ℝ} (hx : ∀ a b, x b a = -x a b)
+    (hb : ∀ a b c d, gridProduct (x a b) (x c d) - gridProduct (x a c) (x b d) + gridProduct (x a d) (x b c) = 0)
+    (h0 : ∃ a b, x a b ≠ 0) : ∃ r ∈ gridStrings, ∃ u v w : ℝ, 0 ≤ v ∧ 0 ≤ w ∧ v + w < u ∧
+      (Matrix.of fun a b => pull r (x a b)).charpoly =
+        (X ^ 2 + C (u ^ 2)) * (X ^ 2 + C (v ^ 2)) * (X ^ 2 + C (w ^ 2)) := by
+  obtain ⟨f, hf⟩ : ∃ f : (Fin 8 → ℤ) → Matrix (Fin 6) (Fin 6) ℝ, f = fun r => Matrix.of fun a b => pull r (x a b) :=
+    ⟨_, rfl⟩
+  have fe : ∀ r a b, f r a b = pull r (x a b) := fun r a b => by rw [hf]; rfl
+  have hK := curvature_sums (K := fun a b c d => gridProduct (x a b) (x c d)) (fun _ _ _ _ => product_comm _ _)
+    (fun a b c d => by rw [hx a b, product_minus]) hb
+  have s2 : ∑ r ∈ gridStrings, (f r * f r).trace ^ 2 = 12 * ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6,
+      (gridProduct (x m.1 m.2.1) (x m.2.1 m.1) * gridProduct (x m.2.2.1 m.2.2.2) (x m.2.2.2 m.2.2.1) +
+        gridProduct (x m.1 m.2.1) (x m.2.2.1 m.2.2.2) * gridProduct (x m.2.1 m.1) (x m.2.2.2 m.2.2.1) +
+        gridProduct (x m.1 m.2.1) (x m.2.2.2 m.2.2.1) * gridProduct (x m.2.1 m.1) (x m.2.2.1 m.2.2.2)) := by
+    have h : ∀ r, (f r * f r).trace ^ 2 = ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6,
+        pull r (x m.1 m.2.1) * pull r (x m.2.1 m.1) * (pull r (x m.2.2.1 m.2.2.2) * pull r (x m.2.2.2 m.2.2.1)) :=
+      fun r => by
+        have h : (f r * f r).trace = ∑ a, ∑ b, pull r (x a b) * pull r (x b a) := by
+          simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, fe]
+        rw [h, sq, pair_sums]
+    simp only [h]
+    rw [Finset.sum_comm, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun m _ => fourth_moment _ _ _ _
+  have s4 : ∑ r ∈ gridStrings, (f r * f r * (f r * f r)).trace = 12 * ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6,
+      (gridProduct (x m.1 m.2.1) (x m.2.1 m.2.2.1) * gridProduct (x m.2.2.1 m.2.2.2) (x m.2.2.2 m.1) +
+        gridProduct (x m.1 m.2.1) (x m.2.2.1 m.2.2.2) * gridProduct (x m.2.1 m.2.2.1) (x m.2.2.2 m.1) +
+        gridProduct (x m.1 m.2.1) (x m.2.2.2 m.1) * gridProduct (x m.2.1 m.2.2.1) (x m.2.2.1 m.2.2.2)) := by
+    have h : ∀ r, (f r * f r * (f r * f r)).trace = ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6,
+        pull r (x m.1 m.2.1) * pull r (x m.2.1 m.2.2.1) * (pull r (x m.2.2.1 m.2.2.2) * pull r (x m.2.2.2 m.1)) :=
+      fun r => by
+        simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, fe, Fintype.sum_prod_type]
+        refine Finset.sum_congr rfl fun a _ => ?_
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun c _ => by rw [Finset.sum_mul_sum]
+    simp only [h]
+    rw [Finset.sum_comm, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun m _ => fourth_moment _ _ _ _
+  obtain ⟨S, hS⟩ : ∃ S : Fin 6 → Fin 6 → ℝ, S = fun a c => ∑ b, gridProduct (x a b) (x c b) := ⟨_, rfl⟩
+  have pos : 0 < ∑ a, S a a := by
+    have p : ∀ a b, 0 ≤ gridProduct (x a b) (x a b) := fun a b => by
+      rw [real_square]
+      positivity
+    obtain ⟨a, b, hab⟩ := h0
+    have h1 : 0 < gridProduct (x a b) (x a b) := by
+      by_contra h
+      exact hab (real_zero (not_lt.1 h))
+    have h2 : gridProduct (x a b) (x a b) ≤ S a a := by
+      rw [hS]
+      exact Finset.single_le_sum (f := fun b => gridProduct (x a b) (x a b)) (fun b _ => p a b) (Finset.mem_univ b)
+    have h3 : S a a ≤ ∑ a, S a a := Finset.single_le_sum (f := fun a => S a a) (fun a _ => by
+      rw [hS]
+      exact Finset.sum_nonneg fun b _ => p a b) (Finset.mem_univ a)
+    linarith
+  have sq1 : (∑ a, S a a) ^ 2 ≤ 6 * ∑ a, ∑ c, S a c ^ 2 := by
+    have h1 := sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin 6))) (f := fun a => S a a)
+    have h2 : ∑ a, S a a ^ 2 ≤ ∑ a, ∑ c, S a c ^ 2 := Finset.sum_le_sum fun a _ =>
+      Finset.single_le_sum (f := fun c => S a c ^ 2) (fun c _ => sq_nonneg _) (Finset.mem_univ a)
+    rw [Finset.card_univ, Fintype.card_fin] at h1
+    push_cast at h1
+    linarith
+  have lt : ∑ r ∈ gridStrings, (f r * f r).trace ^ 2 < ∑ r ∈ gridStrings, 4 * (f r * f r * (f r * f r)).trace := by
+    rw [← Finset.mul_sum, s2, s4]
+    have h1 : (∑ a, ∑ b, gridProduct (x a b) (x a b)) = ∑ a, S a a := by rw [hS]
+    have h2 : ∑ a, ∑ c, (∑ b, gridProduct (x a b) (x c b)) ^ 2 = ∑ a, ∑ c, S a c ^ 2 := by rw [hS]
+    simp only [h1, h2] at hK
+    have h3 : 0 < (∑ a, S a a) ^ 2 := by positivity
+    linarith
+  obtain ⟨r, hr, hlt⟩ := Finset.exists_lt_of_sum_lt lt
+  have ht : (f r).transpose = -f r := by
+    ext a b
+    rw [Matrix.transpose_apply, Matrix.neg_apply, fe, fe, hx a b]
+    simp only [pull, stepsOf, Matrix.mulVec_neg, Pi.neg_apply, mul_neg, Finset.sum_neg_distrib]
+  obtain ⟨u, v, w, hw, hv, hu, hc, t2, t4⟩ := strengths_of ht
+  rw [show f r = Matrix.of fun a b => pull r (x a b) by rw [hf]] at hc
+  suffices hn : v + w < u from ⟨r, hr, u, v, w, hw.trans hv, hw, hn, hc⟩
+  rw [t2, t4] at hlt
+  by_contra hn
+  have n1 : 0 ≤ v + w - u := by linarith
+  have n2 : 0 ≤ (u + v + w) * (v + w - u) * ((u - v + w) * (u + v - w)) :=
+    mul_nonneg (mul_nonneg (by linarith) n1) (mul_nonneg (by linarith) (by linarith))
+  have n3 : (-(2 * (u ^ 2 + v ^ 2 + w ^ 2))) ^ 2 - 4 * (2 * (u ^ 4 + v ^ 4 + w ^ 4)) =
+      4 * ((u + v + w) * (v + w - u) * ((u - v + w) * (u + v - w))) := by ring
+  linarith
+
+/-- What the string `r` feels of the constant field `F`: the antisymmetric table with the product of `r` and `F a b` in
+the place `a`, `b` for `a < b`. Only the fifteen vectors with `a < b` are used. -/
+def feltTable (F : Fin 6 → Fin 6 → Fin 8 → ℝ) (r : Fin 8 → ℤ) : Matrix (Fin 6) (Fin 6) ℝ := Matrix.of fun a b =>
+  if a < b then gridProduct (fun i => (r i : ℝ)) (F a b) else
+    if b < a then -gridProduct (fun i => (r i : ℝ)) (F b a) else 0
+
+/-- The field with a sign for the order of the two directions. -/
+private def signedField (F : Fin 6 → Fin 6 → Fin 8 → ℝ) (a b : Fin 6) : Fin 8 → ℝ :=
+  if a < b then F a b else if b < a then -F b a else 0
+
+/-- It changes its sign if the two directions are swapped. -/
+private theorem signed_swap (F : Fin 6 → Fin 6 → Fin 8 → ℝ) (a b : Fin 6) : signedField F b a = -signedField F a b := by
+  unfold signedField
+  rcases lt_trichotomy a b with h | rfl | h
+  · simp [h, h.not_gt]
+  · simp
+  · simp [h, h.not_gt]
+
+/-- It balances for every four directions, in any order. -/
+private theorem signed_balance {F : Fin 6 → Fin 6 → Fin 8 → ℝ} (hF : SelfBalanced F) (a b c d : Fin 6) :
+    gridProduct (signedField F a b) (signedField F c d) - gridProduct (signedField F a c) (signedField F b d) +
+      gridProduct (signedField F a d) (signedField F b c) = 0 := by
+  have m1 : ∀ a b y, gridProduct (signedField F b a) y = -gridProduct (signedField F a b) y := fun a b y => by
+    rw [signed_swap, product_minus]
+  have m2 : ∀ a b y, gridProduct y (signedField F b a) = -gridProduct y (signedField F a b) := fun a b y => by
+    rw [product_comm, m1, product_comm]
+  have z : ∀ a, signedField F a a = 0 := fun a => by simp [signedField]
+  have z1 : ∀ y : Fin 8 → ℝ, gridProduct 0 y = 0 := fun y => by simp [product_eq]
+  have z2 : ∀ y : Fin 8 → ℝ, gridProduct y 0 = 0 := fun y => by simp [product_eq]
+  refine sort_four (P := fun a b c d : Fin 6 => gridProduct (signedField F a b) (signedField F c d) -
+    gridProduct (signedField F a c) (signedField F b d) + gridProduct (signedField F a d) (signedField F b c) = 0)
+    (fun a b c d h => ?_) (fun a b c d h => ?_) (fun a b c d h => ?_) (fun a b c d h1 h2 h3 => ?_) a b c d
+  · rw [m1 a b, product_comm (signedField F b c), product_comm (signedField F b d)]
+    linarith
+  · rw [m2 b c]
+    linarith
+  · rw [m2 c d]
+    linarith
+  · rcases h1.eq_or_lt with rfl | h1
+    · rw [z, z1, product_comm (signedField F a c)]
+      ring
+    rcases h2.eq_or_lt with rfl | h2
+    · rw [z, z2]
+      ring
+    rcases h3.eq_or_lt with rfl | h3
+    · rw [z, z2]
+      ring
+    have h := hF a b c d h1 h2 h3
+    simpa only [signedField, h1, h2, h3, h1.trans h2, h2.trans h3, (h1.trans h2).trans h3, ite_true] using h
+
+/-- The field in other directions, which are combinations of the first ones. -/
+private def turnedField (E : Matrix (Fin 6) (Fin 6) ℝ) (T : Fin 6 → Fin 6 → Fin 8 → ℝ) (a b : Fin 6) : Fin 8 → ℝ :=
+  ∑ p : Fin 6 × Fin 6, (E a p.1 * E b p.2) • T p.1 p.2
+
+/-- The product of a combination of vectors with a vector. -/
+private theorem product_sum_left {κ : Type*} [Fintype κ] (w : κ → ℝ) (y : κ → Fin 8 → ℝ) (z : Fin 8 → ℝ) :
+    gridProduct (∑ m, w m • y m) z = ∑ m, w m * gridProduct (y m) z := by
+  simp only [gridProduct, sum_dotProduct, smul_dotProduct, smul_eq_mul]
+
+/-- The product of a vector with a combination of vectors. -/
+private theorem product_sum_right {κ : Type*} [Fintype κ] (w : κ → ℝ) (y : κ → Fin 8 → ℝ) (z : Fin 8 → ℝ) :
+    gridProduct z (∑ m, w m • y m) = ∑ m, w m * gridProduct z (y m) := by
+  rw [product_comm, product_sum_left]
+  exact Finset.sum_congr rfl fun m _ => by rw [product_comm]
+
+/-- The products of the field in other directions. -/
+private theorem turned_product (E : Matrix (Fin 6) (Fin 6) ℝ) (T : Fin 6 → Fin 6 → Fin 8 → ℝ) (a b c d : Fin 6) :
+    gridProduct (turnedField E T a b) (turnedField E T c d) = ∑ m : Fin 6 × Fin 6 × Fin 6 × Fin 6,
+      E a m.1 * E b m.2.1 * (E c m.2.2.1 * E d m.2.2.2) * gridProduct (T m.1 m.2.1) (T m.2.2.1 m.2.2.2) := by
+  unfold turnedField
+  rw [product_sum_left]
+  simp only [product_sum_right]
+  simp only [Fintype.sum_prod_type, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun s _ =>
+    Finset.sum_congr rfl fun t _ => by ring
+
+/-- A field that balances does so in other directions as well. -/
+private theorem turned_balance (E : Matrix (Fin 6) (Fin 6) ℝ) {T : Fin 6 → Fin 6 → Fin 8 → ℝ} (hT : ∀ a b c d,
+    gridProduct (T a b) (T c d) - gridProduct (T a c) (T b d) + gridProduct (T a d) (T b c) = 0) (a b c d : Fin 6) :
+    gridProduct (turnedField E T a b) (turnedField E T c d) - gridProduct (turnedField E T a c) (turnedField E T b d) +
+      gridProduct (turnedField E T a d) (turnedField E T b c) = 0 := by
+  have e2 := Fintype.sum_equiv (⟨fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2), fun m => (m.1, m.2.2.1, m.2.1, m.2.2.2),
+    fun _ => rfl, fun _ => rfl⟩ : (Fin 6 × Fin 6 × Fin 6 × Fin 6) ≃ (Fin 6 × Fin 6 × Fin 6 × Fin 6))
+    (fun m => E a m.1 * E c m.2.1 * (E b m.2.2.1 * E d m.2.2.2) * gridProduct (T m.1 m.2.1) (T m.2.2.1 m.2.2.2))
+    (fun m => E a m.1 * E c m.2.2.1 * (E b m.2.1 * E d m.2.2.2) * gridProduct (T m.1 m.2.2.1) (T m.2.1 m.2.2.2))
+    (fun _ => rfl)
+  have e3 := Fintype.sum_equiv (⟨fun m => (m.1, m.2.2.1, m.2.2.2, m.2.1), fun m => (m.1, m.2.2.2, m.2.1, m.2.2.1),
+    fun _ => rfl, fun _ => rfl⟩ : (Fin 6 × Fin 6 × Fin 6 × Fin 6) ≃ (Fin 6 × Fin 6 × Fin 6 × Fin 6))
+    (fun m => E a m.1 * E d m.2.1 * (E b m.2.2.1 * E c m.2.2.2) * gridProduct (T m.1 m.2.1) (T m.2.2.1 m.2.2.2))
+    (fun m => E a m.1 * E d m.2.2.2 * (E b m.2.1 * E c m.2.2.1) * gridProduct (T m.1 m.2.2.2) (T m.2.1 m.2.2.1))
+    (fun _ => rfl)
+  rw [turned_product, turned_product, turned_product, e2, e3, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_eq_zero fun m _ => ?_
+  linear_combination E a m.1 * E b m.2.1 * (E c m.2.2.1 * E d m.2.2.2) * hT m.1 m.2.1 m.2.2.1 m.2.2.2
+
+/-- The entries of the field in other directions. -/
+private theorem turned_entry (E : Matrix (Fin 6) (Fin 6) ℝ) (T : Fin 6 → Fin 6 → Fin 8 → ℝ) (a b : Fin 6) (i : Fin 8) :
+    turnedField E T a b i = (E * Matrix.of (fun p q => T p q i) * E.transpose) a b := by
+  simp only [turnedField, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mul_apply, Matrix.of_apply,
+    Matrix.transpose_apply, Fintype.sum_prod_type, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun p _ => by ring
+
+/-- What a string feels of the field in other directions. -/
+private theorem turned_pull (E : Matrix (Fin 6) (Fin 6) ℝ) (F : Fin 6 → Fin 6 → Fin 8 → ℝ) (r : Fin 8 → ℤ) :
+    (Matrix.of fun a b => pull r (turnedField E (signedField F) a b)) = E * feltTable F r * E.transpose := by
+  have h : ∀ p q, gridProduct (fun i => (r i : ℝ)) (signedField F p q) = feltTable F r p q := fun p q => by
+    unfold signedField feltTable
+    rw [Matrix.of_apply]
+    split_ifs
+    · rfl
+    · rw [product_comm, product_minus, product_comm]
+    · simp [product_eq]
+  ext a b
+  rw [Matrix.of_apply]
+  change gridProduct (fun i => (r i : ℝ)) (turnedField E (signedField F) a b) = _
+  unfold turnedField
+  rw [product_sum_right]
+  simp only [h, Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_prod_type, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun p _ => by ring
+
+open Polynomial in
+/-- **Let a constant field on the grid `E₈` balance by itself, and let it not be zero. Then on a six-dimensional torus
+of any shape there is a string that feels the field more strongly in one plane than in the two other planes together.**
+The field is a vector `F a b` with real entries for every two of the six hidden directions. So this covers every field
+of `FieldOnFive`, fields that mix branes, and also fields that our own forces feel. The table `E` stands for the shape:
+its rows are six directions of length one at right angles, written in the directions of the space. In these directions
+the string `r` feels the table `E * feltTable F r * Eᵀ`. After a turn this table has one entry for each of three planes
+at right angles, and the sizes of these three entries are the strengths `x`, `y` and `z`. The characteristic polynomial
+shows them (textbook). In a weak field the squared mass of the lightest state of such a string is proportional to
+`y + z - x` (textbook, C. Bachas 1995, not formalised). Here this is negative. So the state grows, and the field does
+not stay as it is. There is one way out. If a string does not feel the field in all six directions, a further constant
+background without steps can make it heavy, as for the fields of `twisted_box_holds_families`. If a torus is divided by
+a twist, the field comes from one on the torus, and the same is true (textbook). A field in a second copy of `E₈` that
+makes up for the first is not covered either. -/
+theorem balanced_field_unstable {F : Fin 6 → Fin 6 → Fin 8 → ℝ} (hF : SelfBalanced F) (h0 : ∃ a b, a < b ∧ F a b ≠ 0)
+    {E : Matrix (Fin 6) (Fin 6) ℝ} (hE : E.det ≠ 0) :
+    ∃ r ∈ gridStrings, ∃ x y z : ℝ, 0 ≤ y ∧ 0 ≤ z ∧ y + z < x ∧
+      (E * feltTable F r * E.transpose).charpoly = (X ^ 2 + C (x ^ 2)) * (X ^ 2 + C (y ^ 2)) * (X ^ 2 + C (z ^ 2)) := by
+  have h := real_field_unstable (x := turnedField E (signedField F)) (fun a b => ?_)
+    (turned_balance E (signed_balance hF)) ?_
+  · simpa only [turned_pull] using h
+  · funext i
+    unfold turnedField
+    simp only [Finset.sum_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, Fintype.sum_prod_type]
+    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun q _ => ?_
+    rw [signed_swap F p q, Pi.neg_apply]
+    ring
+  · by_contra hn
+    push Not at hn
+    obtain ⟨a, b, hab, hF0⟩ := h0
+    refine hF0 (funext fun i => ?_)
+    have h1 : E * Matrix.of (fun p q => signedField F p q i) * E.transpose = 0 := by
+      ext c d
+      rw [← turned_entry, hn, Pi.zero_apply, Matrix.zero_apply]
+    have u : IsUnit E := (Matrix.isUnit_iff_isUnit_det E).2 (isUnit_iff_ne_zero.2 hE)
+    have ut : IsUnit E.transpose :=
+      (Matrix.isUnit_iff_isUnit_det _).2 (by rwa [Matrix.det_transpose, isUnit_iff_ne_zero])
+    have h3 : signedField F a b i = 0 :=
+      congrFun (congrFun ((u.mul_right_eq_zero).1 ((ut.mul_left_eq_zero).1 h1)) a) b
+    simpa only [signedField, hab, ite_true, Pi.zero_apply] using h3
+
+/-- The three planes: each has two of the six directions. -/
+private def cubePlane : Fin 3 → Fin 6 × Fin 6 := ![(0, 1), (2, 3), (4, 5)]
+
+/-- The product of two vectors with whole entries, as a real number. -/
+private theorem cast_product (x y : Fin 8 → ℤ) :
+    gridProduct (fun i => (x i : ℝ)) (fun i => (y i : ℝ)) = ((gridProduct x y : ℤ) : ℝ) := by
+  simp only [product_eq]
+  push_cast
+  ring
+
+/-- **What the textbook formula gives for the squared mass of a string in a state without spin, divided by `2π`, if the
+hidden space is a box with the sides `ℓ` whose opposite sides are glued together.** The field `F` runs along the pairs
+of directions `0 1`, `2 3` and `4 5`, and each pair is a plane. In each plane the string `r` feels a whole number of
+steps. The strength is this number divided by the area. The first part of the formula is the sum of the sizes of the
+three strengths, less twice the size for the plane `p` in which the string is polarised, so that it has no spin in our
+own directions. In the two directions of a plane in which it feels no steps the string can have any whole numbers `k` of
+waves. A further constant background `A` without steps shifts these numbers. The shifted numbers are divided by the
+sides, and their squares give the second part. The formula is for weak fields (C. Bachas 1995). Here it is a definition,
+and that it gives the lowest squared masses is not formalised. For states with spin one half, such as the quarks and
+leptons, the formula is another one. -/
+noncomputable def massOnBox (ℓ : Fin 6 → ℝ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (A : Fin 6 → Fin 8 → ℝ) (r : Fin 8 → ℤ)
+    (k : Fin 6 → ℤ) (p : Fin 3) : ℝ :=
+  let pair : Fin 3 → Fin 6 × Fin 6 := ![(0, 1), (2, 3), (4, 5)]
+  let step : Fin 3 → ℤ := fun q => |gridProduct r (F (pair q).1 (pair q).2)|
+  let strength : Fin 3 → ℝ := fun q => step q / (ℓ (pair q).1 * ℓ (pair q).2)
+  let wave : Fin 6 → ℝ := fun a => (k a + gridProduct (fun i => (r i : ℝ)) (A a)) / ℓ a
+  ∑ q, strength q - 2 * strength p +
+    2 * Real.pi * ∑ q, if step q = 0 then wave (pair q).1 ^ 2 + wave (pair q).2 ^ 2 else 0
+
+/-- **A twist keeps a field and a further background if it changes them only by a symmetry of the grid.** The twist
+reverses the directions `a` with `E a = -1` and moves the box by `h a` half sides in each direction `a`. A string `r`
+that goes once round the direction `a` at the place `x` picks up the phase `(r, A a) + ∑ b, x b * (r, F b a)`, counted
+in turns and with the sides as units (textbook). The twist takes this way to another closed way. The condition says that
+`τ r` picks up the same phase on the first way as `r` does on the second, up to whole turns. The symmetry `τ` of the
+grid leaves the light `v` and the strings of our strong and our weak force alone. So if no point stays in its place, the
+box can be divided by the twist together with its field, and going round the divided space turns `r` into `τ r` (not
+formalised). -/
+def KeptByTwist (s : Fin 7 → Fin 8 → ℤ) (v : Fin 8 → ℤ) (F : Fin 6 → Fin 6 → Fin 8 → ℤ) (A : Fin 6 → Fin 8 → ℝ)
+    (E h : Fin 6 → ℤ) : Prop :=
+  ∃ τ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ), (∀ x y, gridProduct (τ x) (τ y) = gridProduct x y) ∧
+    τ v = v ∧ τ (s 0) = s 0 ∧ τ (s 1) = s 1 ∧ τ (s 2) = s 2 ∧
+    ∀ r a, (∀ b, gridProduct (τ r) (F a b) = E a * E b * gridProduct r (F a b)) ∧
+      ∃ k : ℤ, gridProduct (fun i => (τ r i : ℝ)) (A a) =
+        E a * (gridProduct (fun i => (r i : ℝ)) (A a) + ∑ b, (h b : ℝ) / 2 * (gridProduct r (F b a) : ℤ)) + k
+
+/-- The part of the field that grows with the number `n`: it runs along the directions `0` and `1`. -/
+private def longTable : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![![0, (-1, -2, -1, 0), 0, 0, 0, 0], ![(1, 2, 1, 0), 0, 0, 0, 0, 0], 0, 0, 0, 0]
+
+/-- The part of the field that does not depend on `n`. -/
+private def shortTable : Fin 6 → Fin 6 → ℤ × ℤ × ℤ × ℤ :=
+  ![0, 0, ![0, 0, 0, (-1, 0, -1, 0), 0, 0], ![0, 0, (1, 0, 1, 0), 0, 0, 0], ![0, 0, 0, 0, 0, (-1, 0, 1, 0)],
+    ![0, 0, 0, 0, (1, 0, -1, 0), 0]]
+
+/-- The field for the number `n`. -/
+private def boxField (n : ℤ) (a b : Fin 6) : Fin 8 → ℤ := n • tableField longTable a b + tableField shortTable a b
+
+/-- The further background, in steps of one eighth. It is the same for every number `n`. -/
+private def boxLift : Fin 6 → Fin 8 → ℤ :=
+  ![![40, 60, 80, 120, 96, 76, 52, 32], ![0, 0, 0, 0, 0, 0, 4, 8], ![60, 90, 120, 180, 143, 106, 73, 32],
+    ![0, 0, 0, 0, 0, 4, 4, 8], ![20, 30, 40, 60, 46, 32, 22, 4], ![0, 0, 0, 0, 0, 4, 8, 0]]
+
+/-- This field balances by itself, leaves `4 n` families and has no mirror matter. -/
+private theorem box_table {n : ℤ} (hn : 0 ≤ n) : FieldOnFive firstStacks (lightOf 3) (boxField n) ∧
+    SelfBalanced (boxField n) ∧ ∑ i, fluxCount (feel (boxField n) (labelCharge i)) = 4 * n ∧
+    (∀ i, 0 ≤ fluxCount (feel (boxField n) (labelCharge i))) ∧
+    ∀ i j, i < j → 0 ≤ fluxCount fun a b =>
+      feel (boxField n) (labelCharge i) a b + feel (boxField n) (labelCharge j) a b := by
+  refine ⟨fun a b => ?_, balance_of_fifteen ?_, ?_, fun i => ?_, fun i j hij => ?_⟩
+  · have h1 := table_on_five longTable a b
+    have h2 := table_on_five shortTable a b
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [product_comm, boxField, product_add_right, product_smul_right] <;>
+      simp only [product_comm (lightOf 3), product_comm (firstStacks _), h1, h2, mul_zero, add_zero]
+  · simp [fifteen, product_eq, boxField, tableField, longTable, shortTable]
+    ring
+  · simp [Fin.sum_univ_five, fluxCount, feel, labelCharge, boxField, tableField, longTable, shortTable]
+    ring
+  · fin_cases i <;> simp [fluxCount, feel, labelCharge, boxField, tableField, longTable, shortTable, hn] <;> linarith
+  · fin_cases i <;> fin_cases j <;>
+      simp [fluxCount, feel, labelCharge, boxField, tableField, longTable, shortTable] at hij ⊢ <;> linarith
+
+/-- The symmetry of the grid for the first twist: it swaps the labels `0` and `1` and the labels `2` and `3`. -/
+private def swapFirst : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ) := (mirrorMap 6).trans (mirrorMap 4)
+
+/-- The symmetry of the grid for the second twist: it swaps the labels `0` and `2` and the labels `1` and `3`. -/
+private def swapSecond : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ) :=
+  ((mirrorMap 5).trans (mirrorMap 6)).trans ((mirrorMap 4).trans (mirrorMap 5))
+
+/-- The first symmetry can be moved from one factor of a product to the other. -/
+private theorem swap_first (x y : Fin 8 → ℤ) :
+    gridProduct (swapFirst x) y = gridProduct x (mirrorAt 6 (mirrorAt 4 y)) := by
+  change gridProduct (mirrorAt 4 (mirrorAt 6 x)) y = _
+  rw [← mirror_flip, ← mirror_flip]
+
+/-- The second symmetry can be moved from one factor of a product to the other. -/
+private theorem swap_second (x y : Fin 8 → ℤ) :
+    gridProduct (swapSecond x) y = gridProduct x (mirrorAt 5 (mirrorAt 6 (mirrorAt 4 (mirrorAt 5 y)))) := by
+  change gridProduct (mirrorAt 5 (mirrorAt 4 (mirrorAt 6 (mirrorAt 5 x)))) y = _
+  rw [← mirror_flip, ← mirror_flip, ← mirror_flip, ← mirror_flip]
+
+/-- The whole turns by which the background changes under the first twist. -/
+private def firstShift : Fin 6 → Fin 8 → ℤ :=
+  ![![0, 0, 0, 0, 0, -1, 0, 0], 0, ![0, 0, 0, 0, 0, 0, -1, 0], ![0, 0, 0, 0, 0, 1, 1, 2], ![0, 0, 0, 0, 0, 0, -1, 0],
+    ![0, 0, 0, 0, 0, 1, 1, 0]]
+
+/-- The whole turns by which the background changes under the second twist. -/
+private def secondShift : Fin 6 → Fin 8 → ℤ :=
+  ![0, ![0, 0, 0, 0, 0, 0, 1, 2], ![0, 0, 0, 0, 0, 0, -1, 0], 0, 0, ![0, 0, 0, 0, 0, 0, 1, 0]]
+
+/-- What a twist does to the two parts of the field and to the background. -/
+private def TwistTable (T : (Fin 8 → ℤ) → Fin 8 → ℤ) (E h : Fin 6 → ℤ) (X : Fin 6 → Fin 8 → ℤ) : Prop :=
+  (∀ a b, T (tableField longTable a b) = (E a * E b) • tableField longTable a b) ∧
+    (∀ a b, T (tableField shortTable a b) = (E a * E b) • tableField shortTable a b) ∧
+    ∀ a, T (boxLift a) = E a • (boxLift a + (4 : ℤ) • ∑ b, h b • boxField 1 b a) + (8 : ℤ) • X a
+
+/-- The first twist keeps them. -/
+private theorem first_twist : TwistTable (fun y => mirrorAt 6 (mirrorAt 4 y)) ![1, 1, 1, -1, 1, -1] ![0, 1, 1, 0, 1, 0]
+    firstShift := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- The second twist keeps them. -/
+private theorem second_twist : TwistTable (fun y => mirrorAt 5 (mirrorAt 6 (mirrorAt 4 (mirrorAt 5 y))))
+    ![1, -1, 1, 1, 1, -1] ![1, 0, 0, 1, 1, 1] secondShift := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- So the twists keep the field and the background for every odd number `n`. Then the field differs from the one for
+`n = 1` by an even number of steps, and a move by half a side adds only whole turns. -/
+private theorem twist_products {τ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)} {T : (Fin 8 → ℤ) → Fin 8 → ℤ}
+    (hT : ∀ x y, gridProduct (τ x) y = gridProduct x (T y)) (hadd : ∀ x y, T (x + y) = T x + T y)
+    (hsmul : ∀ (c : ℤ) x, T (c • x) = c • T x) {E h : Fin 6 → ℤ} {X : Fin 6 → Fin 8 → ℤ} (hX : TwistTable T E h X)
+    {n j : ℤ} (hj : n = 2 * j + 1) (r : Fin 8 → ℤ) (a : Fin 6) :
+    (∀ b, gridProduct (τ r) (boxField n a b) = E a * E b * gridProduct r (boxField n a b)) ∧
+      gridProduct (τ r) (boxLift a) = E a * (gridProduct r (boxLift a) +
+        4 * ∑ b, h b * gridProduct r (boxField n b a)) +
+          8 * (gridProduct r (X a) - j * (E a * ∑ b, h b * gridProduct r (tableField longTable b a))) := by
+  obtain ⟨h1, h2, h3⟩ := hX
+  refine ⟨fun b => ?_, ?_⟩
+  · rw [hT, boxField, hadd, hsmul, h1, h2]
+    simp only [product_add_right, product_smul_right]
+    ring
+  · rw [hT, h3, hj]
+    simp only [boxField, product_add_right, product_smul_right, Fin.sum_univ_six]
+    ring
+
+/-- A symmetry of the grid takes a field that a twist keeps to a field that the same twist keeps. -/
+private theorem twist_moves {σ τ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)} (hσ : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y)
+    (hτ : ∀ x y, gridProduct (τ x) (τ y) = gridProduct x y) {s : Fin 7 → Fin 8 → ℤ} {v : Fin 8 → ℤ} (hv : τ v = v)
+    (h0 : τ (s 0) = s 0) (h1 : τ (s 1) = s 1) (h2 : τ (s 2) = s 2) {F : Fin 6 → Fin 6 → Fin 8 → ℤ}
+    {L : Fin 6 → Fin 8 → ℤ} {A : Fin 6 → Fin 8 → ℝ} {E h : Fin 6 → ℤ}
+    (hA : ∀ x a, gridProduct (fun i => ((σ x i : ℤ) : ℝ)) (A a) = 1 / 8 * ((gridProduct x (L a) : ℤ) : ℝ))
+    (hE : ∀ r a, (∀ b, gridProduct (τ r) (F a b) = E a * E b * gridProduct r (F a b)) ∧ ∃ k : ℤ,
+      gridProduct (τ r) (L a) = E a * (gridProduct r (L a) + 4 * ∑ b, h b * gridProduct r (F b a)) + 8 * k) :
+    KeptByTwist (fun j => σ (s j)) (σ v) (fun a b => σ (F a b)) A E h := by
+  refine ⟨(σ.symm.trans τ).trans σ, fun x y => ?_, ?_, ?_, ?_, ?_, fun r a => ?_⟩
+  · simp only [AddEquiv.trans_apply, hσ, hτ]
+    rw [← hσ, σ.apply_symm_apply, σ.apply_symm_apply]
+  · simp only [AddEquiv.trans_apply, σ.symm_apply_apply, hv]
+  · simp only [AddEquiv.trans_apply, σ.symm_apply_apply, h0]
+  · simp only [AddEquiv.trans_apply, σ.symm_apply_apply, h1]
+  · simp only [AddEquiv.trans_apply, σ.symm_apply_apply, h2]
+  · obtain ⟨r, rfl⟩ := σ.surjective r
+    obtain ⟨h3, k, h4⟩ := hE r a
+    simp only [AddEquiv.trans_apply, σ.symm_apply_apply, hσ, hA]
+    refine ⟨h3, k, ?_⟩
+    rw [h4]
+    push_cast
+    simp only [Fin.sum_univ_six]
+    ring
+
+/-- The distance of a whole number to the next multiple of eight. -/
+private def eighthGap (c : ℤ) : ℤ := min (c % 8) (8 - c % 8)
+
+/-- No sum with a multiple of eight has a smaller square than this distance. -/
+private theorem eighth_gap (k c : ℤ) : (eighthGap c : ℝ) ^ 2 ≤ 64 * ((k : ℝ) + 1 / 8 * c) ^ 2 := by
+  have h1 : 0 ≤ eighthGap c := le_min (by omega) (by omega)
+  have h2 : eighthGap c ≤ |8 * k + c| := by
+    unfold eighthGap
+    rcases le_or_gt 0 (8 * k + c) with h | h
+    · rw [abs_of_nonneg h]
+      exact (min_le_left _ _).trans (by omega)
+    · rw [abs_of_neg h]
+      exact (min_le_right _ _).trans (by omega)
+  have h3 : ((eighthGap c ^ 2 : ℤ) : ℝ) ≤ ((|8 * k + c| ^ 2 : ℤ) : ℝ) := Int.cast_le.2 (pow_le_pow_left₀ h1 h2 2)
+  rw [sq_abs] at h3
+  push_cast at h3
+  linarith [show 64 * ((k : ℝ) + 1 / 8 * c) ^ 2 = (8 * k + c) ^ 2 by ring]
+
+/-- The size of what a string feels of the field for `n = 1` in one plane. -/
+private def boxStep (k : ℕ) (q : Fin 3) : ℤ := |gridProduct (decode k) (boxField 1 (cubePlane q).1 (cubePlane q).2)|
+
+/-- What a string feels of the further background in one direction, in eighths. -/
+private def boxPhase (k : ℕ) (a : Fin 6) : ℤ := gridProduct (decode k) (boxLift a)
+
+/-- The list of all strings: the strings of our strong and our weak force feel nothing of the further background, and
+for every other string the formula gives at least one, even with `6` in the place of `2π` and without the waves in the
+direction `1`. -/
+private theorem box_test : ∀ k ∈ stringCodes,
+    (decode k = firstStacks 0 ∨ decode k = -firstStacks 0 ∨ decode k = firstStacks 1 ∨ decode k = -firstStacks 1 ∨
+      decode k = firstStacks 0 + firstStacks 1 ∨ decode k = -(firstStacks 0 + firstStacks 1) ∨
+      decode k = firstStacks 2 ∨ decode k = -firstStacks 2) ∧
+      (∀ a, gridProduct (decode k) (boxLift a) = 0) ∨
+    ∀ p, 64 ≤ 64 * (boxStep k 0 + boxStep k 1 + boxStep k 2 - 2 * boxStep k p) +
+      6 * ((if boxStep k 0 = 0 then eighthGap (boxPhase k 0) ^ 2 else 0) +
+        (if boxStep k 1 = 0 then eighthGap (boxPhase k 2) ^ 2 + eighthGap (boxPhase k 3) ^ 2 else 0) +
+        if boxStep k 2 = 0 then eighthGap (boxPhase k 4) ^ 2 + eighthGap (boxPhase k 5) ^ 2 else 0) := by
+  decide +kernel
+
+/-- The step from whole numbers with `6` to the formula with `2π`. -/
+private theorem box_bound {t : Fin 3 → ℤ} {n c : Fin 6 → ℤ} {p : Fin 3} {z : ℝ} (hz : 0 ≤ z)
+    (h : 64 ≤ 64 * (t 0 + t 1 + t 2 - 2 * t p) + 6 * ((if t 0 = 0 then eighthGap (c 0) ^ 2 else 0) +
+        (if t 1 = 0 then eighthGap (c 2) ^ 2 + eighthGap (c 3) ^ 2 else 0) +
+        if t 2 = 0 then eighthGap (c 4) ^ 2 + eighthGap (c 5) ^ 2 else 0)) :
+    1 ≤ ((t 0 : ℝ) + t 1 + t 2) - 2 * t p + 2 * Real.pi *
+      ((if t 0 = 0 then ((n 0 : ℝ) + 1 / 8 * c 0) ^ 2 + z else 0) +
+        (if t 1 = 0 then ((n 2 : ℝ) + 1 / 8 * c 2) ^ 2 + ((n 3 : ℝ) + 1 / 8 * c 3) ^ 2 else 0) +
+        if t 2 = 0 then ((n 4 : ℝ) + 1 / 8 * c 4) ^ 2 + ((n 5 : ℝ) + 1 / 8 * c 5) ^ 2 else 0) := by
+  have g := fun a => eighth_gap (n a) (c a)
+  have b0 : ((if t 0 = 0 then eighthGap (c 0) ^ 2 else 0 : ℤ) : ℝ) ≤
+      64 * (if t 0 = 0 then ((n 0 : ℝ) + 1 / 8 * c 0) ^ 2 + z else 0) := by
+    split_ifs
+    · push_cast
+      linarith [g 0]
+    · simp
+  have b : ∀ (q : Fin 3) (a a' : Fin 6), ((if t q = 0 then eighthGap (c a) ^ 2 + eighthGap (c a') ^ 2 else 0 : ℤ) : ℝ) ≤
+      64 * (if t q = 0 then ((n a : ℝ) + 1 / 8 * c a) ^ 2 + ((n a' : ℝ) + 1 / 8 * c a') ^ 2 else 0) := fun q a a' => by
+    split_ifs
+    · push_cast
+      linarith [g a, g a']
+    · simp
+  have z0 : 0 ≤ if t 0 = 0 then ((n 0 : ℝ) + 1 / 8 * c 0) ^ 2 + z else 0 := by
+    split_ifs
+    · positivity
+    · exact le_rfl
+  have z' : ∀ (q : Fin 3) (a a' : Fin 6),
+      0 ≤ if t q = 0 then ((n a : ℝ) + 1 / 8 * c a) ^ 2 + ((n a' : ℝ) + 1 / 8 * c a') ^ 2 else 0 := fun q a a' => by
+    split_ifs
+    · positivity
+    · exact le_rfl
+  have b1 := b 1 2 3
+  have b2 := b 2 4 5
+  have z1 := z' 1 2 3
+  have z2 := z' 2 4 5
+  generalize (if t 0 = 0 then ((n 0 : ℝ) + 1 / 8 * c 0) ^ 2 + z else 0) = e0 at *
+  generalize (if t 1 = 0 then ((n 2 : ℝ) + 1 / 8 * c 2) ^ 2 + ((n 3 : ℝ) + 1 / 8 * c 3) ^ 2 else 0) = e1 at *
+  generalize (if t 2 = 0 then ((n 4 : ℝ) + 1 / 8 * c 4) ^ 2 + ((n 5 : ℝ) + 1 / 8 * c 5) ^ 2 else 0) = e2 at *
+  generalize (if t 0 = 0 then eighthGap (c 0) ^ 2 else 0) = g0 at *
+  generalize (if t 1 = 0 then eighthGap (c 2) ^ 2 + eighthGap (c 3) ^ 2 else 0) = g1 at *
+  generalize (if t 2 = 0 then eighthGap (c 4) ^ 2 + eighthGap (c 5) ^ 2 else 0) = g2 at *
+  have h2 : ((64 : ℤ) : ℝ) ≤ _ := Int.cast_le.2 h
+  have h3 : 0 ≤ (Real.pi - 3) * (e0 + e1 + e2) := mul_nonneg (by linarith [Real.pi_gt_three]) (by linarith)
+  push_cast at h2
+  linarith
+
+/-- The field changes its sign with the order of the two directions, and it runs along three pairs of directions. -/
+private theorem box_tables : (∀ a b, tableField longTable b a = -tableField longTable a b) ∧
+    (∀ a b, tableField shortTable b a = -tableField shortTable a b) ∧
+    ∀ a b, a < b → (a, b) ≠ (0, 1) → (a, b) ≠ (2, 3) → (a, b) ≠ (4, 5) →
+      tableField longTable a b = 0 ∧ tableField shortTable a b = 0 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- In the first plane the steps are `n` times those for `n = 1`, and in the two others they are the same. -/
+private theorem box_steps (n : ℤ) (x : Fin 8 → ℤ) (q : Fin 3) :
+    gridProduct x (boxField n (cubePlane q).1 (cubePlane q).2) =
+      ![n, 1, 1] q * gridProduct x (boxField 1 (cubePlane q).1 (cubePlane q).2) := by
+  fin_cases q <;> simp [boxField, cubePlane, tableField, longTable, shortTable, product_eq]
+  ring
+
+/-- **Beside the smallest light of the grid `E₈` there is, for every whole number `n ≥ 1`, a constant field on the stack
+of five that balances by itself and leaves `4 n` families and no mirror matter on a box with the sides
+`1, n, 1, 1, 1, 1`. A further constant background without steps gives every string a positive squared mass by the
+textbook formula `massOnBox`, except the strings of our strong and our weak force. If `n` is odd, two reflections with
+moves by half a side keep the field and the background.** The formula is for states without spin. The quarks and leptons
+are states of the same strings with spin one half, and they stay without mass (textbook, not formalised). So these
+fields use the way out that `balanced_field_unstable` leaves open. The first reflection reverses the directions `3` and
+`5` and moves the box by half a side in the directions `1`, `2` and `4`. The second one reverses the directions `1` and
+`5` and moves the box by half a side in the directions `0`, `3`, `4` and `5`. Under each of them and under both together
+no point stays in its place, so for odd `n` the box can be divided by them, and field and background go along (by hand).
+Each of the two swaps four of the five branes in pairs. Therefore the box divided by both has `n` families, and divided
+by one of them it has `2 n` (textbook, not formalised). There `no_mirror_needs_three` and `multiple_of_four_families` do
+not limit the number. So every number of families from one on can be held in place on some space of this kind, and none
+is singled out: an odd number on the box divided by both reflections, twice an odd number on the box divided by one of
+them, and a multiple of four on the box itself. For `n = 1` the box is a cube. The field has the same strength in the
+three planes, so no change of the shape alone lowers its energy (textbook, not formalised). Beside `v` one more light
+stays without mass. Nothing at this level holds the further background at its values, and something else has to hold the
+size of the hidden space. -/
+theorem twisted_box_holds_families {v : Fin 8 → ℤ} (h : CarriesHypercharge v) {n : ℕ} (hn : 1 ≤ n) :
+    ∃ s, HyperchargeStacks s v ∧ ∃ F A, (∀ a b, F b a = -F a b) ∧ FieldOnFive s v F ∧ SelfBalanced F ∧
+      AlongThreePairs F ∧ NoMirrorMatter s v F ∧ WholeFamilies s v F (4 * n) ∧
+      (∀ r ∈ gridStrings,
+        (r = s 0 ∨ r = -s 0 ∨ r = s 1 ∨ r = -s 1 ∨ r = s 0 + s 1 ∨ r = -(s 0 + s 1) ∨ r = s 2 ∨ r = -s 2) ∧
+            (∀ a, gridProduct (fun i => (r i : ℝ)) (A a) = 0) ∨
+          ∀ k p, 1 ≤ massOnBox ![1, n, 1, 1, 1, 1] F A r k p) ∧
+      (Odd n → KeptByTwist s v F A ![1, 1, 1, -1, 1, -1] ![0, 1, 1, 0, 1, 0] ∧
+        KeptByTwist s v F A ![1, -1, 1, 1, 1, -1] ![1, 0, 0, 1, 1, 1]) := by
+  obtain ⟨σ, hσ, rfl⟩ := standard_frame h
+  obtain ⟨h1, h2, h3, h4, h5⟩ := box_table (n := (n : ℤ)) (by omega)
+  obtain ⟨t1, t2, t3⟩ := box_tables
+  have hA : ∀ x a, gridProduct (fun i => ((σ x i : ℤ) : ℝ)) (((1 : ℝ) / 8) • fun i => ((σ (boxLift a) i : ℤ) : ℝ)) =
+      1 / 8 * ((gridProduct x (boxLift a) : ℤ) : ℝ) := fun x a => by
+    rw [product_smul_right, cast_product, hσ]
+  refine ⟨fun j => σ (firstStacks j), stacks_move hσ first_stacks, fun a b => σ (boxField n a b),
+    fun a => ((1 : ℝ) / 8) • fun i => ((σ (boxLift a) i : ℤ) : ℝ), fun a b => ?_, (field_moves hσ _ _ _).2 h1,
+    (balance_moves hσ _).2 h2, fun a b hab h6 h7 h8 => ?_, (mirror_moves hσ _ _ _).2 (first_no_mirror h1 h4 h5),
+    (families_move hσ _ _ _ _).2 (h3 ▸ first_families h1), fun r hr => ?_, fun ⟨j, hj⟩ => ⟨?_, ?_⟩⟩
+  · change σ (boxField n b a) = -σ (boxField n a b)
+    rw [← map_neg, boxField, boxField, t1, t2, smul_neg, neg_add]
+  · change σ (boxField n a b) = 0
+    rw [boxField, (t3 a b hab h6 h7 h8).1, (t3 a b hab h6 h7 h8).2, smul_zero, add_zero, map_zero]
+  · obtain ⟨r, rfl⟩ := σ.surjective r
+    obtain ⟨k, hk, rfl⟩ := (mem_list _).1 ((string_moves hσ r).1 hr)
+    rcases box_test k hk with ⟨h6, h7⟩ | h6
+    · refine Or.inl ⟨?_, fun a => ?_⟩
+      · simpa only [← map_add, ← map_neg, σ.injective.eq_iff] using h6
+      · rw [hA, h7 a, Int.cast_zero, mul_zero]
+    · refine Or.inr fun m p => ?_
+      have hn' : (n : ℝ) ≠ 0 := by
+        have : n ≠ 0 := by omega
+        exact_mod_cast this
+      have e1 : ∀ q : Fin 3, ((|gridProduct (decode k) (boxField n (cubePlane q).1 (cubePlane q).2)| : ℤ) : ℝ) /
+          ((![1, (n : ℝ), 1, 1, 1, 1] : Fin 6 → ℝ) (cubePlane q).1 *
+            (![1, (n : ℝ), 1, 1, 1, 1] : Fin 6 → ℝ) (cubePlane q).2) = boxStep k q := fun q => by
+        rw [box_steps, abs_mul, boxStep]
+        generalize |gridProduct (decode k) (boxField 1 (cubePlane q).1 (cubePlane q).2)| = u
+        fin_cases q <;> simp [cubePlane]
+        field_simp
+      have e2 : ∀ q : Fin 3, |gridProduct (decode k) (boxField n (cubePlane q).1 (cubePlane q).2)| = 0 ↔
+          boxStep k q = 0 := fun q => by
+        rw [box_steps, abs_mul, boxStep]
+        generalize |gridProduct (decode k) (boxField 1 (cubePlane q).1 (cubePlane q).2)| = u
+        fin_cases q <;> simp
+        omega
+      have h7 : massOnBox ![1, n, 1, 1, 1, 1] (fun a b => σ (boxField n a b))
+          (fun a => ((1 : ℝ) / 8) • fun i => ((σ (boxLift a) i : ℤ) : ℝ)) (σ (decode k)) m p =
+          ∑ q, (boxStep k q : ℝ) - 2 * boxStep k p + 2 * Real.pi * ∑ q, if boxStep k q = 0 then
+            (((m (cubePlane q).1 : ℝ) + 1 / 8 * boxPhase k (cubePlane q).1) /
+              (![1, (n : ℝ), 1, 1, 1, 1] : Fin 6 → ℝ) (cubePlane q).1) ^ 2 +
+            (((m (cubePlane q).2 : ℝ) + 1 / 8 * boxPhase k (cubePlane q).2) /
+              (![1, (n : ℝ), 1, 1, 1, 1] : Fin 6 → ℝ) (cubePlane q).2) ^ 2 else 0 := by
+        simp only [← e1, ← e2, massOnBox, boxPhase, hσ, hA]
+        rfl
+      rw [h7, Fin.sum_univ_three, Fin.sum_univ_three]
+      have h8 := box_bound (n := m) (sq_nonneg (((m 1 : ℝ) + 1 / 8 * boxPhase k 1) / n)) (h6 p)
+      simpa [cubePlane] using h8
+  · refine twist_moves hσ (τ := swapFirst) (fun x y => ?_) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) hA fun r a => ?_
+    · change gridProduct (mirrorAt 4 (mirrorAt 6 x)) (mirrorAt 4 (mirrorAt 6 y)) = _
+      rw [mirror_product, mirror_product]
+    · have h6 := twist_products swap_first (fun x y => ?_) (fun c x => ?_) first_twist (n := n) (j := j)
+        (by exact_mod_cast hj) r a
+      · exact ⟨h6.1, _, h6.2⟩
+      · change mirrorMap 6 (mirrorMap 4 (x + y)) = mirrorMap 6 (mirrorMap 4 x) + mirrorMap 6 (mirrorMap 4 y)
+        rw [map_add, map_add]
+      · change mirrorMap 6 (mirrorMap 4 (c • x)) = c • mirrorMap 6 (mirrorMap 4 x)
+        rw [map_zsmul, map_zsmul]
+  · refine twist_moves hσ (τ := swapSecond) (fun x y => ?_) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) hA fun r a => ?_
+    · change gridProduct (mirrorAt 5 (mirrorAt 4 (mirrorAt 6 (mirrorAt 5 x))))
+        (mirrorAt 5 (mirrorAt 4 (mirrorAt 6 (mirrorAt 5 y)))) = _
+      rw [mirror_product, mirror_product, mirror_product, mirror_product]
+    · have h6 := twist_products swap_second (fun x y => ?_) (fun c x => ?_) second_twist (n := n) (j := j)
+        (by exact_mod_cast hj) r a
+      · exact ⟨h6.1, _, h6.2⟩
+      · change mirrorMap 5 (mirrorMap 6 (mirrorMap 4 (mirrorMap 5 (x + y)))) =
+          mirrorMap 5 (mirrorMap 6 (mirrorMap 4 (mirrorMap 5 x))) +
+            mirrorMap 5 (mirrorMap 6 (mirrorMap 4 (mirrorMap 5 y)))
+        rw [map_add, map_add, map_add, map_add]
+      · change mirrorMap 5 (mirrorMap 6 (mirrorMap 4 (mirrorMap 5 (c • x)))) =
+          c • mirrorMap 5 (mirrorMap 6 (mirrorMap 4 (mirrorMap 5 x)))
+        rw [map_zsmul, map_zsmul, map_zsmul, map_zsmul]
+
+/-- **Let the anomalies of our forces cancel. Then the six kinds of fields that the strings beside the smallest light of
+the grid `E₈` have come in whole families, and the further kind with the charge `6Y = 5` has as many copies as mirror
+images.** The entries `n 0` to `n 5` are the net numbers of the kinds with `6Y = 1` to `6`: the quark doublet, the
+down-type antiquark, the mirror image of the lepton doublet, the mirror image of the up-type antiquark, the further kind
+`(3̄, 2)` and the positron. A net number counts copies less mirror images. The five equations are the anomalies of the
+strong force alone, of the strong force with the light, of the weak force with the light, of the light alone and of
+gravity with the light. No hidden directions and no field are needed here. Without the further kind this is
+`sm_complete_families`. -/
+theorem anomalies_leave_whole_families {n : Fin 6 → ℤ} (h1 : 2 * n 0 - n 1 + n 3 - 2 * n 4 = 0)
+    (h2 : 2 * n 0 + 2 * n 1 + 4 * n 3 + 10 * n 4 = 0) (h3 : 3 * n 0 + 3 * n 2 + 15 * n 4 = 0)
+    (h4 : 6 * n 0 + 24 * n 1 + 54 * n 2 + 192 * n 3 + 750 * n 4 + 216 * n 5 = 0)
+    (h5 : 6 * n 0 + 6 * n 1 + 6 * n 2 + 12 * n 3 + 30 * n 4 + 6 * n 5 = 0) :
+    n = ![n 0, n 0, -n 0, -n 0, 0, n 0] := by
+  funext i
+  fin_cases i <;> simp <;> omega
+
+end FiveUsedUp
 
 end SMAnchor

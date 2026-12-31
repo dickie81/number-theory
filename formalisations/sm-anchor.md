@@ -1380,6 +1380,75 @@ The module proves:
   and `V(b) = 1/36` if and only if there are `s`, `t`, `v` and `w` with `SMAnchor.TwoCopies T s t v w`. This value is
   reached, with two building blocks. For `k = 0, 1, …, 8` the smallest value of `V(b)` for sets `T` of strings and `k`
   building blocks is `1`, `1/30`, `1/36`, `1/24`, `1/16`, `1/8`, `1/4`, `1/2` and `1`.
+- **The five branes used up by the hidden space** (`SMAnchor.pair_copies_of_one`, `SMAnchor.hidden_lights_need_three`,
+  `SMAnchor.mixed_branes_need_three`, `SMAnchor.pair_copies_on_any_space`, `SMAnchor.half_bending_needs_three`,
+  `SMAnchor.families_from_a_field`, `SMAnchor.balance_leaves_no_anomaly`, `SMAnchor.no_mirror_needs_three`,
+  `SMAnchor.three_families_pattern`, `SMAnchor.coupling_needs_two_labels`, `SMAnchor.zero_diagonal_masses`,
+  `SMAnchor.even_along_three_pairs`, `SMAnchor.multiple_of_four_families`, `SMAnchor.balanced_field_unstable`,
+  `SMAnchor.twisted_box_holds_families`, `SMAnchor.anomalies_leave_whole_families`): the product, the strings and the
+  words are those of the items before. For numbers `f_ab` with `1 ≤ a < b ≤ 6` let `Pf(f)` be the Pfaffian of the
+  antisymmetric table with these entries (`SMAnchor.fluxCount`). Let `D₁, …, D_n` be such tables with the sum zero, and
+  let `∑ᵢ (Dᵢ,ab Dᵢ,cd − Dᵢ,ac Dᵢ,bd + Dᵢ,ad Dᵢ,bc) = 0` for all `a < b < c < d`. Then
+  `∑_{j ≠ i} Pf(Dᵢ + Dⱼ) = ∑ⱼ Pf(Dⱼ) + (n − 8) Pf(Dᵢ)` for every `i`. Next let `Qᵢ` for `1 ≤ i ≤ 5` and `Lᵢⱼ` for
+  `1 ≤ i < j ≤ 5` be whole numbers, none of them negative, with `∑ Qᵢ = ∑ Lᵢⱼ = N`, and let
+  `∑ 3 qᵢ Qᵢ + ∑ (qᵢ + qⱼ) Lᵢⱼ = 0` for all whole numbers `q₁, …, q₅` with the sum zero. Then `N = 0` or `N ≥ 3`. If
+  `N = 3`, there are `i < j` with `Lᵢⱼ = 3` and `Qᵢ = Qⱼ = 0`, the three other `Q` are one, and all other `L` are zero.
+  For fields that mix branes let `x₁, …, x₅` be tables of fractions with the sum zero that balance in the same way as
+  the `Dᵢ`, and let `mᵢ` be the number of `j` with `xⱼ = xᵢ`. If every `mᵢ Pf(xᵢ)` is a whole number, and if no `Pf(xᵢ)`
+  and no `Pf(xᵢ + xⱼ)` with `i < j` is negative, then `∑ Pf(xᵢ)` is zero or at least three. For curved spaces let `A` be
+  an abelian group, let `C(x, y, z)` for `x, y, z ∈ A` be a rational number that is symmetric and additive in each
+  place, let `b : A → ℚ` be additive, and let `χ(x) = C(x, x, x)/6 + b(x)/12` (`SMAnchor.copiesOn`). If `D₁, …, D_n ∈ A`
+  have the sum zero, then `∑_{j ≠ i} χ(Dᵢ + Dⱼ) = ∑ⱼ χ(Dⱼ) + (n − 8) χ(Dᵢ) + ½ (∑ⱼ C(Dᵢ, Dⱼ, Dⱼ) + b(Dᵢ))`. Now let
+  `n = 5`, let `∑ⱼ C(Dᵢ, Dⱼ, Dⱼ) = −b(Dᵢ)` for every `i`, and let all `Qᵢ = χ(Dᵢ)` and all `Lᵢⱼ = χ(Dᵢ + Dⱼ)` be whole
+  numbers, none of them negative. Then for `N = ∑ Qᵢ` the statement about `N`, `Q` and `L` holds again. On the grid let
+  `v` have `SMAnchor.CarriesHypercharge v`. Then there are seven strings `s₁, …, s₇` as in the definition of this word
+  (`SMAnchor.HyperchargeStacks`) such that the following holds. A field `F` on the five has a vector `F_ab ∈ ℤ⁸` with
+  `(F_ab, v) = (F_ab, s₁) = (F_ab, s₂) = (F_ab, s₃) = 0` for all `a` and `b` (`SMAnchor.FieldOnFive`). The number of a
+  string `r` is `n(r) = Pf((r, F_ab))` (`SMAnchor.stringCopies`), and its charges are
+  `((r, s₁), (r, s₂), (r, s₃), (r, v))`. For every field `F` on the five there is a whole number `N` with the following
+  two properties (`SMAnchor.WholeFamilies`). For each of the fifteen lists of charges of a family the sum of `n(r)` over
+  all strings `r` with these charges is `N`. And every other string with `n(r) ≠ 0` has the negative of one of these
+  lists or only charges zero. The field balances by itself if `(F_ab, F_cd) − (F_ac, F_bd) + (F_ad, F_bc) = 0` for all
+  `a < b < c < d` (`SMAnchor.SelfBalanced`). Then the sums of `(r, u) (r, s₃)² n(r)` and of `(r, u) (r, s₁)² n(r)` over
+  all strings `r` are zero for every `u ∈ ℤ⁸` with `(u, v) = (u, s₁) = (u, s₂) = (u, s₃) = 0`. The field leaves no
+  mirror matter if `n(r) ≥ 0` for every string `r` with the charges of a particle of a family
+  (`SMAnchor.NoMirrorMatter`). A field on the five with both properties and with `N` families exists if and only if
+  `N = 0` or `N ≥ 3`. For `N = 3` there is one that also has the following two properties (`SMAnchor.OnlyOurForces`). A
+  string `r` with `(r, F_ab) = 0` for all `a < b` is `±s₁`, `±s₂`, `±(s₁ + s₂)` or `±s₃`, or it has `(r, v) = ±5`. And
+  every `u ∈ ℤ⁸` that has the product zero with `s₁`, `s₂`, `s₃` and all `F_ab` with `a < b` is a whole multiple of `v`.
+  If the field only has to balance by itself, every whole number `N` occurs, and if it only has to leave no mirror
+  matter, every `N ≥ 0`. Let `ℓ₁, …, ℓ₅` be `(−1, 0, 0, 0)`, `(1, −1, 0, 0)`, `(0, 1, −1, 0)`, `(0, 0, 1, −1)` and
+  `(0, 0, 0, 1)` (`SMAnchor.labelCharge`), and for a string `r` let `t(r) = ((r, s₄), (r, s₅), (r, s₆), (r, s₇))`
+  (`SMAnchor.stackCharges`). Let `F` balance by itself and leave no mirror matter and exactly three families. Then there
+  are `i < j` such that the following holds for every string `r` with the charges of a particle of a family. If `(r, v)`
+  is `1`, `−4` or `6`, then `t(r) = ℓ_k` for some `k`, and `n(r)` is `0` if `k` is `i` or `j`, and `1` otherwise. If
+  `(r, v)` is `2` or `−3`, then `t(r) = ℓ_k + ℓ_m` for some `k < m`, and `n(r)` is `3` if `k = i` and `m = j`, and `0`
+  otherwise. If `q`, `u` and `q + u` are strings with `(q, v) = 1` and `(u, v) = −4`, then `t(q) = ℓ_i` and `t(u) = ℓ_j`
+  for some `i ≠ j`. For a complex `3 × 3` table `M` with `M_ii = 0` and `|M_ij| = |M_ji|` for all `i` and `j`, one of
+  the square roots of the three eigenvalues of `M Mᴴ` is the sum of the two others. Let `F` balance by itself and let
+  `F_ab = 0` for all `a < b` other than `(1, 2)`, `(3, 4)` and `(5, 6)` (`SMAnchor.AlongThreePairs`). Then `N` is even.
+  If there is no mirror matter as well, then `N = 0` or `N ≥ 4`, and `N = 4` occurs. Now let a field `F` on the five
+  balance by itself and leave `N` families and no mirror matter, and let there be a string `q` with `(q, v) = 1` and
+  `(q, F_ab) = 0` for all `a < b`. Then `4` divides `N`. Next let `F_ab ∈ ℝ⁸` for `a < b` be vectors that need not lie
+  on the five, let them balance as before, and let them not all be zero. For a string `r` let `f_r` be the antisymmetric
+  table with the entries `(r, F_ab)` for `a < b` (`SMAnchor.feltTable`). Then for every real `6 × 6` table `E` with
+  `det E ≠ 0` there are a string `r` and numbers `y, z ≥ 0` and `x > y + z` such that `E f_r Eᵀ` has the characteristic
+  polynomial `(X² + x²)(X² + y²)(X² + z²)`. For every whole number `n ≥ 1` there are a field `F` on the five and vectors
+  `A₁, …, A₆ ∈ ℝ⁸` as follows. `F_ba = −F_ab` for all `a` and `b`. `F` balances by itself and leaves `4n` families and
+  no mirror matter, and `F_ab = 0` for all `a < b` other than `(1, 2)`, `(3, 4)` and `(5, 6)`. Let
+  `ℓ = (1, n, 1, 1, 1, 1)`. For a string `r` let `t₁`, `t₂` and `t₃` be the sizes of its products with `F₁₂`, `F₃₄` and
+  `F₅₆`, divided by `ℓ₁ℓ₂`, `ℓ₃ℓ₄` and `ℓ₅ℓ₆`. For `p ∈ {1, 2, 3}` and whole numbers `k₁, …, k₆` let
+  `m(r, k, p) = t₁ + t₂ + t₃ − 2 t_p + 2π ∑ ((k_a + (r, A_a)) / ℓ_a)²`, where the sum has the directions `2q − 1` and
+  `2q` for every `q` with `t_q = 0` (`SMAnchor.massOnBox`). Then every string `r` has `m(r, k, p) ≥ 1` for all `k` and
+  `p`, or it is `±s₁`, `±s₂`, `±(s₁ + s₂)` or `±s₃` and has the product zero with all `A_a`. If `n` is odd, the
+  following holds as well. For the signs `e = (1, 1, 1, −1, 1, −1)` and the numbers `h = (0, 1, 1, 0, 1, 0)` there is a
+  symmetry `τ` of the grid that keeps all products and the vectors `v`, `s₁`, `s₂` and `s₃`, such that for every
+  `r ∈ ℤ⁸` and all `a` and `b` the product `(τr, F_ab)` is `e_a e_b (r, F_ab)` and the difference of `(τr, A_a)` and
+  `e_a ((r, A_a) + ½ ∑_b h_b (r, F_ba))` is a whole number (`SMAnchor.KeptByTwist`). The same is true for the signs
+  `e = (1, −1, 1, 1, 1, −1)` and the numbers `h = (1, 0, 0, 1, 1, 1)`. Last, let `n₁, …, n₆` be whole numbers with
+  `2n₁ − n₂ + n₄ − 2n₅ = 0`, `2n₁ + 2n₂ + 4n₄ + 10n₅ = 0`, `3n₁ + 3n₃ + 15n₅ = 0`,
+  `6n₁ + 24n₂ + 54n₃ + 192n₄ + 750n₅ + 216n₆ = 0` and `6n₁ + 6n₂ + 6n₃ + 12n₄ + 30n₅ + 6n₆ = 0`. Then
+  `(n₁, …, n₆) = n₁ · (1, 1, −1, −1, 0, 1)`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3864,6 +3933,71 @@ an arithmetic home and show where that home stops.
   the other statement is the formula for the volume of the grid of all points, where points that differ by a point of
   finite order count as one. In string theory such a sum stands in the condition that a string has no mass, and other
   properties of the string can take a part of it there.
+- **A constant field on the five branes beside the smallest light of the grid `E₈` leaves whole families of quarks and
+  leptons, in any number, if mirror images are subtracted. If the field balances by itself and there is no mirror
+  matter, there are no families or at least three, but only if the hidden space has no twist that swaps branes. This is
+  no anchor: the demands were chosen with the answer in view, every number from three on is possible, the simplest
+  couplings give wrong masses, the field does not stay as it is without help, and nothing follows about strengths.**
+  (`SMAnchor.families_from_a_field`, `SMAnchor.no_mirror_needs_three`) Beside the smallest light two things had stayed
+  that nobody has seen, the force of a stack of five branes and a mirror image of every field. String theory has long
+  known what can be done about it: the hidden space uses up the stack of five. A field lives on these branes in the
+  hidden directions. It treats a string and its mirror image differently, and if it fills the whole stack, the force of
+  the stack is gone. What is left are whole families, if mirror images are subtracted. The further kind of field with
+  the charge `6Y = 5` does not feel the field and has as many copies as mirror images. It is heavy only if the smallest
+  light itself is switched on in the hidden directions as well, as a constant background without steps, so that it stays
+  a light and changes no number of copies. Without that this kind even carries a force, and together with our forces it
+  makes the larger force `SU(5)` (textbook, not formalised). The field can be chosen freely, and with it the number of
+  families, which can also be zero. Two demands cut this down. First, the field balances by itself, so that nothing else
+  has to make up for it, such as the bending of the hidden space, a field in a second copy of `E₈` or further branes.
+  Second, there is no mirror matter, not even for a single string. Builders of such models ask for the second one too,
+  because otherwise particles are left that nobody has seen. If the hidden space is a torus, a box in six directions
+  whose opposite sides are glued together, the two demands together rule out one and two families. Each of them alone
+  rules out no number. The factor three behind this has a plain reason (`SMAnchor.hidden_lights_need_three`). Each of
+  the five branes gives a label. A quark pair carries one label, a lepton pair carries two, and four lights tell the
+  labels apart. Each of these lights could have an anomaly with the weak force. In it a quark pair counts three times,
+  because it comes in three colours. If the field balances by itself, these anomalies vanish
+  (`SMAnchor.balance_leaves_no_anomaly`). If there is no mirror matter as well, no label can hold more than a third of
+  the quark pairs. If the field does not balance, something else can cancel the anomalies, and the bound is lost. The
+  colours alone do not give the bound. The five labels, two of them on each lepton pair, are needed as well, and nothing
+  here explains why there are three families. If there are exactly three, only one pattern is left
+  (`SMAnchor.three_families_pattern`). Their quark pairs carry three different labels, and all three lepton pairs carry
+  the two others. It is known that such a pattern goes well with the small mixing of quarks and the large mixing of
+  leptons. But these facts were known beforehand, so this is no forecast. The masses of the up-type quarks come out
+  wrong at first. A Higgs field can tie a quark pair to an up-type antiquark only if the two carry different labels
+  (`SMAnchor.coupling_needs_two_labels`). If it does so with the same strength the other way round, the heaviest up-type
+  quark is as heavy as the two others together (`SMAnchor.zero_diagonal_masses`). In nature it is far heavier. If a
+  field that balances by itself runs along three fixed pairs of directions, the number of families is even, and without
+  mirror matter there are none or at least four (`SMAnchor.even_along_three_pairs`). On a curved hidden space the bound
+  holds as well if the field takes up exactly half of the bending (`SMAnchor.half_bending_needs_three`). In the string
+  theory with two copies of `E₈` this is so, for example, if both copies take the same share and there are no further
+  branes. There are more limits. The demand of no mirror matter was added after it had been seen that it favours three.
+  It makes no difference to the bound if a field of constant strength mixes some of the five branes on a torus
+  (`SMAnchor.mixed_branes_need_three`). Fields that mix branes and change their strength from place to place are not
+  covered, and neither are fields that mix branes on curved spaces. The torus also must not have a twist. It can be
+  divided by two reflections, each together with a move by half a side in some directions, so that no point stays in its
+  place and going round swaps four of the five branes. Then every number of families is possible, also one and two
+  (`SMAnchor.twisted_box_holds_families`). A constant field that balances by itself and is not zero does not stay as it
+  is on a torus, whatever the shape of the torus. Some string always feels it more strongly in one plane than in the two
+  others together (`SMAnchor.balanced_field_unstable`), and by a textbook formula the squared mass of its lightest state
+  is then negative. There is one way out: a further constant background without steps, which can make a string heavy if
+  it does not feel the field in all six directions. For every whole number `n ≥ 1` there is a field with `4n` families
+  for which this works (`SMAnchor.twisted_box_holds_families`): by the same formula every string then has a positive
+  squared mass in its states without spin, except the strings of our strong and our weak force, which stay without mass.
+  The quarks and leptons are states of the same strings with spin one half. For them the formula is another one, and
+  they stay without mass as well. For odd `n` the two reflections keep the field and the background. So they also work
+  on the divided torus, and there `n` families are left, or `2n` if only one of the reflections is used. In this way
+  every number of families from one on can be held in place: an odd number with both reflections, twice an odd number
+  with one of them, and a multiple of four without any. So the demand that the field stays as it is picks out no number.
+  On a torus without a twist it leaves less. There a search by program among the fields without mirror matter that have
+  at most eight families found such ones only with four and with eight families. In all of those that it found one of
+  the five labels does not feel the field at all, and without mirror matter the number of families on the torus is then
+  always a multiple of four (`SMAnchor.multiple_of_four_families`). For three families without mirror matter it found
+  only one field at all on such a torus, as far as energies tell fields apart, and some strings that feel it in all six
+  directions change it. If mirror matter is allowed, one field with five families can stay as well. The textbook
+  formulas, the number of families on the divided torus and what the program found are not formalised. On one known
+  curved space the program finds stable fields with the half share and without mirror matter, but they leave sixteen
+  families. That whole families are left at all has nothing to do with the hidden space: the anomalies of our own forces
+  ask for it (`SMAnchor.anomalies_leave_whole_families`).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4276,6 +4410,20 @@ itself. What is proved is relative, as listed.
   in heterotic orbifolds*, arXiv 2610.31873 (2026), Proposition 3.1 and Table 1 (p. 4), for the shares of the strong
   force, of the weak force and of hypercharge and for their sum, which is `6/5` or `4/5` for every quark and every
   lepton.
+- The five branes used up by the hidden space: L. B. Anderson, J. Gray, A. Lukas and E. Palti, *Heterotic Line Bundle
+  Standard Models*, arXiv 1202.1757 (2012), p. 3 for fields of this kind in `E₈` on curved hidden spaces, which leave
+  the group `SU(5)` and further lights, eq. (2.3) (p. 6) for the labels, one for a `10` and two for a `5̄`, and p. 43
+  for the demand that no pair of labels has more mirror images than copies. V. Bouchard and R. Donagi, *An SU(5)
+  Heterotic Standard Model*, arXiv hep-th/0512149 (2005), abstract, for a field of the group `SU(5)` on a curved hidden
+  space that leaves exactly the fields of the Standard Model with supersymmetry. C. Corianò and D. Melle, *The SU(3)_C ×
+  SU(3)_L × U(1)_X (331) Model: Addressing the Fermion Families Problem within Horizontal Anomalies Cancellation*, arXiv
+  2404.05821 (2024), abstract, for models in which the anomalies cancel only between the families, so that their number
+  has to be three. N. Haba and H. Murayama, *Anarchy and Hierarchy*, arXiv hep-ph/0009174 (2000), abstract and eq. (29),
+  for charges that tell apart the `10` of the families and not the `5̄`, and for the small mixing of quarks and the
+  large mixing of leptons that go with them. C. Bachas, *A Way to Break Supersymmetry*, arXiv hep-th/9503030 (1995),
+  abstract for fields of this kind in the group `SO(32)` that leave three families, eq. (3.11) (p. 8) for the squared
+  masses of strings in weak constant fields in three hidden planes, and p. 9 for the negative ones and for constant
+  backgrounds without steps (Wilson lines) that can remove them.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4984,6 +5132,46 @@ No paper here uses these results; they are formalised for their own sake.
   formalised. That the determinant `SMAnchor.cellSquare` is the square of the volume of a cell is textbook and not
   formalised either. Volumes for different numbers of lights are lengths, areas and so on, and they can be compared only
   because the length of a string gives a unit.
+- **The five branes used up by the hidden space.** `SMAnchor.stringCopies` and `SMAnchor.copiesOn` are numbers that are
+  computed from products. That they count the copies of a string less its mirror images is the index theorem, for a
+  constant field on a torus and for a field on a curved hidden space of string theory. It is textbook and not
+  formalised. The same is true for the following steps. The steps of a constant field on a torus are whole. A field that
+  does not balance has to be made up for by the bending of the space, by a field in a second copy of `E₈` or by further
+  branes. A string of the stack that feels the field carries no force that can be seen, and a light whose product with
+  the field is not zero is heavy. A Higgs field is a string too, and three strings can be tied together only if they add
+  up to zero. The masses that a table `M` of couplings gives are the square roots of the eigenvalues of `M Mᴴ`.
+  `SMAnchor.OnlyOurForces` leaves room for the strings of the further kind, which do not feel the field. They are heavy
+  only if the light `v` is switched on in the hidden directions as well, as a constant background without steps, so that
+  it stays a light and changes no number of copies. `SMAnchor.balance_leaves_no_anomaly` adds up over all 240 strings,
+  so it counts every field twice, once as a string and once as its opposite. `SMAnchor.SelfBalanced` is the condition
+  for a torus. On a curved one the condition of `SMAnchor.half_bending_needs_three` takes its place, and that it stands
+  for an equal share of two copies of `E₈` is not formalised either. `SMAnchor.NoMirrorMatter` is about net numbers: it
+  forbids a string with more mirror images than copies, but not a string with some of both. It is asked for every single
+  string, and this is more than `SMAnchor.WholeFamilies` says, where all strings with the same charges are added up. In
+  the results about the grid a field is a table of vectors with whole entries, so it does not mix the five branes. The
+  one exception is `SMAnchor.balanced_field_unstable`: there the entries are real numbers, and fields of constant
+  strength that mix branes are covered. A field of constant strength that mixes some of them acts in the same way on all
+  branes of such a group, and only the copies on the whole group have to be a whole number. This is textbook and not
+  formalised, and `SMAnchor.mixed_branes_need_three` starts from it. Fields that mix branes are not covered on curved
+  hidden spaces, and also not on a torus if their strength changes from place to place. `SMAnchor.KeptByTwist` says that
+  a reflection with moves by half a side changes a field and a background only by a symmetry of the grid. That the torus
+  can be divided by the two reflections of `SMAnchor.twisted_box_holds_families` without fixed points, that the field
+  and the background go along with this, that the divided space has spinors, that going round it swaps the branes, and
+  that it has `n` families, or `2n` if only one of the reflections is used, is textbook or by hand and not formalised.
+  `SMAnchor.balanced_field_unstable` is a statement about numbers. That the three strengths of a string in planes at
+  right angles can be read off the characteristic polynomial is textbook. So is the formula that the squared mass of its
+  lightest state is proportional to `y + z − x` in a weak field, and that a negative one makes the state grow.
+  `SMAnchor.massOnBox` is the same formula on a box with given sides, together with the waves that a string can have in
+  the directions in which it does not feel the field. It is for the states without spin. For the states with spin one
+  half, such as the quarks and leptons, the formula is another one, and they stay without mass. A further background
+  without steps shifts these waves. The formula is a definition here, and that it gives the squared masses is not
+  formalised either. In `SMAnchor.twisted_box_holds_families` one light beside `v` stays without mass as well. The
+  strings of our strong and our weak force have no mass for any polarisation in the hidden directions. So beside the
+  force carriers they leave massless fields without spin, as on every torus (textbook, not formalised). The further
+  background is chosen, and at this level nothing holds it at its values. Gravity and the size of the hidden space are
+  left out. `SMAnchor.WholeFamilies` says nothing about the strings that feel none of our forces. The results name one
+  choice of the seven strings of the stacks. Every other choice comes from it by mirrors inside the stacks, which only
+  rearrange the particles of a family, or by turning the order of the five branes round (textbook, not formalised).
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5855,6 +6043,53 @@ No paper here uses these results; they are formalised for their own sake.
   numbers. It sends exactly `T^⊥⊥` to zero, and it sends `T^⊥` to the sums of the rows of the table `(ℓᵢ, ℓⱼ)`. So the
   index `N(T)` is the determinant of this table. The last two results are `SMAnchor.tightest_lock_iff` and
   `SMAnchor.largest_lock_for_each_number` in these words.
+- **The five branes used up by the hidden space.** The Pfaffian of a sum is
+  `Pf(D + E) = Pf(D) + P(D, E) + P(E, D) + Pf(E)`, where `P(D, E)` collects the products of two entries of `D` with one
+  of `E`. Take `D = Dᵢ` and add up over all `E = Dⱼ`. The terms `P(Dᵢ, Dⱼ)` add up to zero because the tables have the
+  sum zero, and the terms `P(Dⱼ, Dᵢ)` because the tables balance. The term for `j = i` is `Pf(2 Dᵢ) = 8 Pf(Dᵢ)`. On a
+  curved space `χ(Dᵢ + Dⱼ)` is expanded in the same way. For five labels the sum rule gives `3 Qᵢ + ∑ⱼ Lᵢⱼ = N` for
+  every `i`. The anomalies give the same: with the charge `1` for one label and `−1` for the last they say that
+  `3 Qᵢ + ∑ⱼ Lᵢⱼ` is the same number for every label, and all five add up to `5N`. Therefore `3 Qᵢ ≤ N`. For `N = 1` and
+  `N = 2` all `Qᵢ` would be zero, but their sum is `N`. For `N = 3` every `Qᵢ` is zero or one, so three of them are one.
+  These three labels have no room left on their pairs, and all three lepton pairs carry the two others. For fields that
+  mix branes let `P(f)` be the table of the fifteen parts of `f` that belong to four directions. Then
+  `Pf(P(f)) = Pf(f)²`. If three or more branes feel the same field, or if two pairs of branes feel one field each, let
+  `w` be the field of such a brane. Then the balance says `P(X) = −c P(w)` for a combination `X` of two of the fields
+  and a number `c > 0`. So `Pf(X)² = −c³ Pf(w)²`, and `Pf(w)` is zero. What is left is at most one pair of branes with
+  the same field. Each of the other branes has a whole number of copies that is at most a third of all, so for fewer
+  than three families it has none. Then each brane of the pair has half of all copies, and this is more than a third. On
+  the grid a chain of mirrors takes the light `v` to the longest of the eight lights, and strings, charges, copies and
+  balance stay the same. There the list of the 240 strings is read off. The strings with the charges of one particle
+  carry every label once or every pair of labels once. Every other string that feels our forces is the mirror image of
+  such a string or does not feel the stack of five. So the copies of the strings are `Pf(Dᵢ)` and `Pf(Dᵢ + Dⱼ)` for the
+  steps `Dᵢ` on the five labels, and the sum rule applies. For the anomalies the strings with `(r, s₃)² = 1` are sorted
+  by labels: six for each label, two for each pair of labels, as many opposite ones, and twelve that do not feel the
+  stack of five. All other strings give nothing. For a light with the charge `uᵢ` on the label `i` the sum is therefore
+  `4 ∑ᵢ uᵢ (3 Qᵢ + ∑ⱼ Lᵢⱼ) = 4 N ∑ᵢ uᵢ = 0`. With `s₁` in the place of `s₃` the counts are the same. The numbers from
+  three on come from fields with `3m + 4n` families and from one field with five. For three pairs of directions the
+  number of families is `∑ᵢ xᵢ yᵢ zᵢ` for three rows of five whole numbers. Each row has the sum zero, and every two of
+  them are at right angles. That the number is even is checked with all rows of zeros and ones. For the strings that
+  feel too much in one plane the sum over all 240 strings is used:
+  `∑ (r, x)(r, y)(r, z)(r, w) = 12 ((x, y)(z, w) + (x, z)(y, w) + (x, w)(y, z))`. For the entries of the strings it is
+  read off the list. For a field that balances it gives `∑ (4 tr f_r⁴ − (tr f_r²)²) = 12 (8 tr S² − (tr S)²)`, where `S`
+  is the `6 × 6` table with the entries `∑_b (F_ab, F_cb)`. This is at least `4 (tr S)²`, because `tr S²` is at least a
+  sixth of `(tr S)²`, and it is positive for a field that is not zero. For one string with the strengths `x ≥ y ≥ z` the
+  term is `−4 (x + y + z)(y + z − x)(x + z − y)(x + y − z)`. So for some string `y + z − x` is negative. Other
+  directions of the hidden space only change the vectors `F_ab`, and the field still balances. The fields with `4n`
+  families are written down as `n` times one table plus another, and one further background in steps of one eighth
+  serves for all of them, because on the box the strengths do not depend on `n`. So one way through the list of the
+  strings is enough, with the smaller number `6` in the place of `2π` and without the waves along the side `n`. What the
+  two reflections do is checked for the two tables and the background. For odd `n` the field differs from the one for
+  `n = 1` by an even number of steps, so a move by half a side adds only whole turns. For the multiple of four let the
+  label `5` be the one that does not feel the field. Then `D₁ + D₂ = −(D₃ + D₄)`, so the copies on these two pairs of
+  labels are opposite numbers. None of them is negative, so both are zero, and the same is true for the other ways to
+  sort four labels into two pairs. The sum rule for four tables then says `N = 4 Pf(Dᵢ)` for each of the four labels.
+  For the couplings all pairs of a string of a quark pair and a string of an up-type antiquark are read off the list. If
+  the two have the same label, their product is not `−1`, and their sum is no string. For the masses let `a`, `b` and
+  `c` be the squares of the sizes of the three pairs of entries. The eigenvalues of `M Mᴴ` have the sum `2(a + b + c)`,
+  and their products in pairs have the sum `(a + b + c)²`. So for the square roots `x`, `y` and `z` of the eigenvalues
+  `(x + y + z)(y + z − x)(x + z − y)(x + y − z) = 0`. The anomalies of our forces are five linear equations for six
+  numbers, and they are solved directly.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

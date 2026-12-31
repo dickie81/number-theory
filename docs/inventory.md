@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3438 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3454 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2150 |
+| `lib/core` | 322 | 2166 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2464,6 +2464,22 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.volume_and_lock`: On the grid `E₈` the square of the volume of a cell of what is left over beside any forces, times the number of elements of the lock, is one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.smallest_volume_iff`: On the grid `E₈` the square of the volume of a cell of what is left over beside forces is at least `1/36`, and it is `1/36` exactly if the forces are those of the Standard Model twice ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.smallest_volume_for_each_number`: On the grid `E₈` the smallest square of the volume of a cell of what is left over beside forces is `1/30` with one light, `1/36` with two and `1/24` with three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.pair_copies_of_one`: Let the steps of several branes add up to zero and balance. Then the copies on the pairs that one brane forms with each of the others add up to the copies on all single branes plus `n - 8` times the copies on this one, where `n` is the number of branes ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.hidden_lights_need_three`: Let every quark pair carry one of five labels and every lepton pair two different ones. Let there be `N` quark pairs and `N` lepton pairs, no mirror images, and no anomaly of the lights of the labels with the weak force. Then `N` is zero or at least three, and for `N = 3` there is only one pattern up to the names of the labels ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.mixed_branes_need_three`: Let five branes feel constant fields that add up to zero and balance, and let the fields mix some of the branes or none. If every group of branes with the same field has a whole number of copies and there are no mirror images, the number of families is zero or at least three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.pair_copies_on_any_space`: On a hidden space of any shape let the steps of several branes add up to zero. Then the copies on the pairs that one brane forms with each of the others add up to the copies on all single branes, plus `n - 8` times the copies on this one, plus half of what the field and the bending of the space leave over for it ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.half_bending_needs_three`: On a hidden space of any shape let the steps of a field on five branes add up to zero, let the field take up exactly half of the bending of the space, and let no label and no pair of labels have more mirror images than copies. Then the number of families is zero or at least three, and for three families there is only one pattern ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_from_a_field`: On the grid `E₈`, beside the smallest light, every constant field on the stack of five leaves whole families of quarks and leptons, if mirror images are subtracted, and no other kind of field that feels our forces is left over in this count ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balance_leaves_no_anomaly`: If a constant field on the stack of five balances by itself, no light of this stack has an anomaly with the weak force or with the strong force ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_mirror_needs_three`: On the grid `E₈`, beside the smallest light, let a constant field on the stack of five balance by itself and leave no mirror matter. Then it leaves no family of quarks and leptons or at least three, and each of these numbers is possible. If either of the two demands is dropped, every number of families is possible ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_pattern`: If a constant field on the stack of five balances by itself and leaves exactly three families and no mirror matter, the families share the five labels of this stack in only one way. Three labels carry one quark pair, one up-type antiquark and one positron each, and the two others together carry all three down-type antiquarks and all three lepton pairs ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.coupling_needs_two_labels`: On the grid `E₈`, beside the smallest light, a Higgs field can tie a quark pair to an up-type antiquark only if the two carry different labels of the stack of five ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.zero_diagonal_masses`: Let three quarks get their masses from a table of couplings with zeros on its diagonal and with entries of the same size on both sides of it. Then the heaviest of them is as heavy as the two others together ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.even_along_three_pairs`: If a constant field on the stack of five runs along three fixed pairs of hidden directions and balances by itself, the number of families is even. Without mirror matter there are then none or at least four, and four are possible ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.multiple_of_four_families`: Let a constant field on the stack of five balance by itself and leave no mirror matter. If some quark pair does not feel it, the number of families is a multiple of four ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.balanced_field_unstable`: Let a constant field on the grid `E₈` balance by itself, and let it not be zero. Then on a six-dimensional torus of any shape there is a string that feels the field more strongly in one plane than in the two other planes together ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twisted_box_holds_families`: Beside the smallest light of the grid `E₈` there is, for every whole number `n ≥ 1`, a constant field on the stack of five that balances by itself and leaves `4 n` families and no mirror matter on a box with the sides `1, n, 1, 1, 1, 1`. A further constant background without steps gives every string a positive squared mass by the textbook formula `massOnBox`, except the strings of our strong and our weak force. If `n` is odd, two reflections with moves by half a side keep the field and the background ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.anomalies_leave_whole_families`: Let the anomalies of our forces cancel. Then the six kinds of fields that the strings beside the smallest light of the grid `E₈` have come in whole families, and the further kind with the charge `6Y = 5` has as many copies as mirror images ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
