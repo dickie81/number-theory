@@ -585,6 +585,33 @@ singles the group out, and the facts that limit the answer.
   antisymmetric in the families, so that one of three up-type quarks has no mass and the two others are equally heavy.
   With a phase in the couplings the heaviest mass is still the sum of the two others. The rule was put together after
   all this was known.
+* **The smallest set of stacks with lasting matter and light** (`matter_lasts_iff`,
+  `six_branes_with_lasting_matter_iff`, `seven_branes_with_light`, `families_with_light_pass`,
+  `one_family_is_the_smallest_iff`, `one_family_has_the_fewest_carriers_iff`, `strings_of_families_with_light`,
+  `fourteen_fields_on_eight_branes`, `light_alone_keeps_matter_massless`, `families_with_light_are_locked`,
+  `lasting_matter_needs_fourteen_fields`, `one_family_is_the_smallest_matter_iff`): here no number of our world is put
+  in. There are stacks of branes, and strings between them are the only matter. Neither light nor the forces `SU(n)` of
+  the stacks have an anomaly, light acts on some matter, and the forces `SU(n)` alone keep some matter massless. Then at
+  least seven branes are needed, and with seven they are stacks of three, two, one and one. Of these sets, those with
+  the fewest matter fields carry exactly one family of the Standard Model or its mirror image, with all hypercharges and
+  with the lock of six. The same comes out if the force carriers are counted in place of the branes. If light has to act
+  on all matter, only the matter fields need counting. At least fifteen are needed, and the sets with fifteen are
+  exactly those whose matter is one family or its mirror image, with its charges fixed by Fermat's last theorem for
+  cubes. All this was put together after the answer was known, and it has choices. If light has to act on some matter
+  only and the matter fields are counted first, a set with eight branes and fourteen fields is smaller. If light counts
+  among the forces that keep matter massless, three single branes are enough. Any number of families meets the demands,
+  and only the words "as few as possible" leave one.
+* **The smallest closing sets with lasting matter and light** (`smallest_closing_set`, `both_doublet_numbers_close`,
+  `smallest_closing_set_iff`, `strings_are_matter_fields`, `smallest_closing_set_with_light`,
+  `families_with_light_close`, `smallest_closing_set_with_light_iff`,
+  `smallest_closing_set_with_every_place_filled_iff`, `families_close_with_empty_places`,
+  `smallest_closing_set_with_free_places_iff`): now the stacks also have to lie on places that close up exactly. At
+  least four places are needed. If the places and the branes are as few as possible, and then the matter fields too, the
+  sets carry three copies of the quark fields and three weak doublets without light, and with light three families of
+  the Standard Model and three pairs of fields like those of the Higgs field, or the mirror image of this. The three
+  rests on the count of the places, or on the demand that no place is empty. With further places that hold no branes any
+  number of families closes up, and if places are not counted, one family is the smallest here too. The closing and the
+  count of the places are choices, and that four closing pieces carry families only in threes was known before.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -34152,6 +34179,3120 @@ theorem equal_numbers_on_three_places_iff {k r : ℕ} :
       nlinarith
 
 end FewestPlaces
+
+/-! ### The smallest set of stacks with lasting matter and light
+
+In this section no number of our world is put in, and the setting is simpler than in the last ones. There is no point,
+no mirror and no closing rule, only stacks of branes and strings between them. Only the second example in
+`light_alone_keeps_matter_massless` also closes up exactly. There may be any finite number of places. On the place `i`
+lie `n i` branes, or none, and `m i j` strings run from `i` to `j`, where a negative number stands for strings from `j`
+to `i`. Only net numbers are given, because strings that run both ways could form pairs and get a mass. A string between
+two stacks has one end on a brane of each, so it stands for `n i * n j` matter fields. This is all the matter there is.
+
+How small can such a set be if some matter still has to stay massless (`StaysMassless`)? First ask this for the forces
+`SU(n i)` of the stacks, and let these have no anomaly. Then some matter has to stay massless exactly if strings run
+between a stack of at least three branes and another stack of at least two (`matter_lasts_iff`). Three is the smallest
+number of branes whose charges under `SU(n)` are not the same after a change of sign, and two is the smallest number for
+which this force exists. So at least six branes are needed, and with six they are stacks of three, two and one
+(`six_branes_with_lasting_matter_iff`).
+
+Now let there also be light: a force that gives every stack a charge, acts on some of the strings and has no anomaly,
+neither by itself nor together with the other forces (`LastsWithLight`). Then at least seven branes are needed, and with
+seven they are stacks of three, two, one and one (`seven_branes_with_light`). If the forces of our world came from
+stacks of branes, a stack of three would fit the strong force and a stack of two the weak force, and hypercharge would
+be one mixture of the charges of all stacks. Nothing says that nature is like this. Of the sets with seven branes, those
+with the fewest matter fields carry exactly one family of the Standard Model or its mirror image, with all hypercharges
+(`one_family_is_the_smallest_iff`, `strings_of_families_with_light`). The same sets come first if the force carriers are
+counted in place of the branes (`one_family_has_the_fewest_carriers_iff`). And whatever is built from these strings and
+feels neither the strong nor the weak force has a whole multiple of the positron's charge
+(`families_with_light_are_locked`).
+
+The branes need not be counted if light has to act on all matter (`LightActsOnAll`), as hypercharge does in a family
+without a right-handed neutrino. Then at least fifteen matter fields are needed, and the sets with fifteen are exactly
+those whose matter is one family or its mirror image (`one_family_is_the_smallest_matter_iff`). Nothing is counted there
+but the matter fields. The charges come from number theory. The anomaly of light by itself becomes an equation between
+three cubes, and by Fermat's last theorem for cubes one of them is zero. N. Lohitsiri and D. Tong found this for one
+family that is put in (SciPost Phys. 8 (2020), 009), see also `hypercharge_unique_rat`. This step needs number theory
+only because it is not asked that light has no anomaly together with gravity. If that is asked as well, as is usual,
+simple algebra gives the same charges (by hand). Without light at least fourteen fields are needed
+(`lasting_matter_needs_fourteen_fields`).
+
+This does not explain our world. The rules have choices, and they were put together after the answer was known. In the
+first rule the branes are counted before the matter fields. The other way round a set with eight branes and fourteen
+fields comes before one family (`fourteen_fields_on_eight_branes`). The second rule shuts this set out because light
+does not act on all of its matter. But this demand is a choice too, and the light that we see does not act on neutrinos.
+In both rules light does not count among the forces that keep matter massless. If it did, three single branes would be
+enough (`light_alone_keeps_matter_massless`). And in both rules strings between different stacks are the only matter.
+With a mirror there can also be strings from a stack to its own image and to those of other stacks. Then the first rule
+needs only four branes, three on one stack and one alone (by hand, not formalised). The second rule stands. If light
+acts on all matter, one family or its mirror image is the smallest, whatever the other forces and the kinds of matter
+are, as long as no second force of the kind of light counts among those that keep matter massless (by hand, not
+formalised). But our world has three families and a Higgs field, and the smallest sets have one family and no Higgs
+field. Any number of families meets the same demands (`families_with_light_pass`), and more than one is just not the
+smallest.
+
+If the forces of the Standard Model are put in, much of this is known. The smallest matter on which all of them act,
+with no anomaly and no mass term, then has fourteen fields, and hypercharge does not act on its left-handed quarks (C.
+D. Froggatt, D. J. Smith and H. B. Nielsen, arXiv hep-ph/9605251, appendix A.3; see `weyl_ge_fourteen`). If Witten's
+`SU(2)` anomaly is left aside, twelve are enough (J. Herms and M. Ruhdorfer, arXiv 2408.11089, p. 3). P. H. Frampton and
+R. N. Mohapatra put in the strong force and hypercharge, ask among other things that no field has the hypercharge zero,
+and find fifteen as the smallest number (arXiv hep-ph/9312230). Here the forces are not put in, but it is put in that
+matter consists of strings between stacks. The arrangement of three, two and one branes is in print as well, for branes
+at a singular point (K. Intriligator and N. Seiberg, arXiv hep-th/0512347, pp. 3 and 4). -/
+
+section LastingMatter
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The charges of a string from the brane `x.1` of the stack `i` to the brane `x.2` of the stack `j` under the forces
+`SU(n k)` of all stacks `k`, each written as in `stackCharge`. The string has the number `-1` at its start and `1` at
+its end. -/
+def stringOn (n : ι → ℕ) (i j : ι) (x : Fin (n i) × Fin (n j)) : ∀ k, Fin (n k) → ℤ := fun k =>
+  stackCharge (n k) ((Pi.single j (Pi.single x.2 1) - Pi.single i (Pi.single x.1 1) : ∀ k, Fin (n k) → ℤ) k)
+
+/-- The charges of all strings between the stacks under the forces `SU(n k)`, with one entry for each matter field. If
+`a i j` is positive, so many strings run from every brane of `i` to every brane of `j`. If it is negative, they run from
+`j` to `i` and are counted there. -/
+def stringsOnStacks (a : ι → ι → ℤ) (n : ι → ℕ) : Multiset (∀ k, Fin (n k) → ℤ) :=
+  ∑ i, ∑ j, (a i j).toNat • (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j)
+
+/-- A list over all elements of a finite type can be written over another type of the same size. -/
+private theorem map_univ_equiv {α β γ : Type*} [Fintype α] [Fintype β] (e : α ≃ β) (f : β → γ) :
+    (Finset.univ : Finset α).val.map (fun x => f (e x)) = (Finset.univ : Finset β).val.map f := by
+  rw [← Finset.map_univ_equiv e, Finset.map_val, Multiset.map_map]
+  rfl
+
+omit [Fintype ι] in
+/-- A string that runs the other way has the opposite charges. -/
+private theorem stringOn_neg (n : ι → ℕ) (i j : ι) (x : Fin (n i) × Fin (n j)) :
+    -stringOn n i j x = stringOn n j i x.swap := by
+  funext k y
+  simp only [stringOn, stackCharge, Pi.neg_apply, Pi.sub_apply, Prod.fst_swap, Prod.snd_swap, Finset.sum_sub_distrib]
+  ring
+
+omit [Fintype ι] in
+/-- The charges of a string on the stack where it ends, on the stack where it starts, and on all others. -/
+private theorem stringOn_at {n : ι → ℕ} {i j : ι} (hij : i ≠ j) (x : Fin (n i) × Fin (n j)) :
+    stringOn n i j x j = stackCharge (n j) (Pi.single x.2 1) ∧
+      stringOn n i j x i = -stackCharge (n i) (Pi.single x.1 1) ∧
+        ∀ k, k ≠ i → k ≠ j → stringOn n i j x k = 0 := by
+  refine ⟨?_, ?_, fun k hi hj => ?_⟩
+  · funext y
+    simp [stringOn, stackCharge, Pi.single_eq_of_ne hij.symm]
+  · funext y
+    simp only [stringOn, stackCharge, Pi.neg_apply, Pi.sub_apply, Pi.single_eq_of_ne hij, Pi.single_eq_same,
+      Pi.zero_apply, zero_sub, Finset.sum_neg_distrib]
+    ring
+  · funext y
+    simp [stringOn, stackCharge, Pi.single_eq_of_ne hi, Pi.single_eq_of_ne hj]
+
+/-- The sums of the cubes and of the squares of the charges of one brane. -/
+private theorem charge_sums {n : ℕ} (x : Fin n) :
+    ∑ y, stackCharge n (Pi.single x 1) y ^ 3 = (n : ℤ) * (n - 1) * (n - 2) ∧
+      ∑ y, stackCharge n (Pi.single x 1) y ^ 2 = (n : ℤ) * (n - 1) := by
+  have h1 : ∀ y, stackCharge n (Pi.single x 1) y = n * (Pi.single x 1 : Fin n → ℤ) y - 1 := fun y => by
+    simp [stackCharge]
+  have h2 : ∀ y, stackCharge n (Pi.single x 1) y ^ 3 = (((n : ℤ) - 1) ^ 3 + 1) * (Pi.single x 1 : Fin n → ℤ) y - 1 :=
+    fun y => by
+      rw [h1]
+      rcases eq_or_ne y x with rfl | h
+      · rw [Pi.single_eq_same]
+        ring
+      · rw [Pi.single_eq_of_ne h]
+        ring
+  have h3 : ∀ y, stackCharge n (Pi.single x 1) y ^ 2 = (((n : ℤ) - 1) ^ 2 - 1) * (Pi.single x 1 : Fin n → ℤ) y + 1 :=
+    fun y => by
+      rw [h1]
+      rcases eq_or_ne y x with rfl | h
+      · rw [Pi.single_eq_same]
+        ring
+      · rw [Pi.single_eq_of_ne h]
+        ring
+  constructor
+  · simp_rw [h2]
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_pi_single' x (1 : ℤ) Finset.univ]
+    simp
+    ring
+  · simp_rw [h3]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_pi_single' x (1 : ℤ) Finset.univ]
+    simp
+    ring
+
+/-- On a stack of at most two branes the opposite of a brane has the charges of the other brane. -/
+private theorem flip_two {n : ℕ} (hn : n ≤ 2) (x : Fin n) :
+    stackCharge n (Pi.single x.rev 1) = -stackCharge n (Pi.single x 1) := by
+  interval_cases n
+  · exact x.elim0
+  · revert x
+    decide
+  · revert x
+    decide
+
+/-- The list of the opposite charges is that of the strings run the other way. -/
+private theorem strings_neg (a : ι → ι → ℤ) (n : ι → ℕ) :
+    (stringsOnStacks a n).map (fun w => -w) =
+      ∑ i, ∑ j, (a j i).toNat • (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j) := by
+  have h : ∀ (s : Finset ι) (f : ι → Multiset (∀ k, Fin (n k) → ℤ)), (∑ i ∈ s, f i).map (fun w => -w) =
+      ∑ i ∈ s, (f i).map (fun w => -w) := fun s f =>
+    map_sum (Multiset.mapAddMonoidHom fun w : (∀ k, Fin (n k) → ℤ) => -w) f s
+  rw [stringsOnStacks, h]
+  simp_rw [h]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
+  rw [Multiset.map_nsmul, Multiset.map_map]
+  congr 1
+  rw [← map_univ_equiv (Equiv.prodComm (Fin (n i)) (Fin (n j)))]
+  exact Multiset.map_congr rfl fun x _ => stringOn_neg n i j x
+
+/-- If the list of charges is the same after a change of sign, no strings run between a stack of at least three branes
+and another of at least two. The test adds up the cubes of the charges on `i` times the squares of those on `j`. -/
+private theorem no_arrow_of_symmetric {a : ι → ι → ℤ} {n : ι → ℕ} (ha : ∀ i j, a j i = -a i j)
+    (h : (stringsOnStacks a n).map (fun w => -w) = stringsOnStacks a n) {i j : ι} (hi : 3 ≤ n i) (hj : 2 ≤ n j) :
+    a i j = 0 := by
+  rcases eq_or_ne i j with rfl | hij
+  · have := ha i i
+    omega
+  obtain ⟨F, hF⟩ : ∃ F : (∀ k, Fin (n k) → ℤ) → ℤ, F = fun w => (∑ y, w i y ^ 3) * ∑ y, w j y ^ 2 := ⟨_, rfl⟩
+  obtain ⟨Φ, hΦ⟩ : ∃ Φ : Multiset (∀ k, Fin (n k) → ℤ) →+ ℤ, ∀ W, Φ W = (W.map F).sum :=
+    ⟨Multiset.sumAddMonoidHom.comp (Multiset.mapAddMonoidHom F), fun _ => rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c : ℤ, c = (n i * n j : ℕ) * ((n i : ℤ) * (n i - 1) * (n i - 2) * (n j * (n j - 1))) := ⟨_, rfl⟩
+  have odd : ∀ w, F (-w) = -F w := fun w => by
+    have h3 : ∀ y : ℤ, (-y) ^ 3 = -(y ^ 3) := fun y => by ring
+    simp only [hF, Pi.neg_apply, h3, neg_sq, Finset.sum_neg_distrib, neg_mul]
+  have zero : Φ (stringsOnStacks a n) = 0 := by
+    have h1 : Φ ((stringsOnStacks a n).map fun w => -w) = -Φ (stringsOnStacks a n) := by
+      rw [hΦ, hΦ, Multiset.map_map, ← Multiset.sum_map_neg]
+      exact congrArg Multiset.sum (Multiset.map_congr rfl fun w _ => odd w)
+    rw [h] at h1
+    omega
+  have value : ∀ k l, Φ ((a k l).toNat • (Finset.univ : Finset (Fin (n k) × Fin (n l))).val.map (stringOn n k l)) =
+      (if k = i then if l = j then -(((a i j).toNat : ℤ) * c) else 0 else 0) +
+        if k = j then if l = i then ((a j i).toNat : ℤ) * c else 0 else 0 := fun k l => by
+    rw [map_nsmul, hΦ, Multiset.map_map]
+    change _ • ∑ x, F (stringOn n k l x) = _
+    rcases eq_or_ne k l with rfl | hkl
+    · have h0 : a k k = 0 := by
+        have := ha k k
+        omega
+      rw [h0]
+      rcases eq_or_ne k i with rfl | hki
+      · simp [hij]
+      · simp [hki]
+    · by_cases h1 : k = i ∧ l = j
+      · obtain ⟨rfl, rfl⟩ := h1
+        have h2 : ∀ x, F (stringOn n k l x) = -((n k : ℤ) * (n k - 1) * (n k - 2) * (n l * (n l - 1))) := fun x => by
+          obtain ⟨e1, e2, -⟩ := stringOn_at hkl x
+          simp only [hF, e1, e2, Pi.neg_apply]
+          rw [← (charge_sums x.1).1, ← (charge_sums x.2).2, ← neg_mul, ← Finset.sum_neg_distrib]
+          congr 1
+          exact Finset.sum_congr rfl fun y _ => by ring
+        simp only [h2, Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, ite_true, hkl,
+          ite_false,
+          add_zero, nsmul_eq_mul]
+        rw [hc]
+        ring
+      · by_cases h3 : k = j ∧ l = i
+        · obtain ⟨rfl, rfl⟩ := h3
+          have h2 : ∀ x, F (stringOn n k l x) = (n l : ℤ) * (n l - 1) * (n l - 2) * (n k * (n k - 1)) := fun x => by
+            obtain ⟨e1, e2, -⟩ := stringOn_at hkl x
+            simp only [hF, e1, e2, Pi.neg_apply, neg_sq]
+            rw [(charge_sums x.2).1, (charge_sums x.1).2]
+          simp only [h2, Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, ite_true, hkl,
+            ite_false, zero_add, nsmul_eq_mul]
+          rw [hc]
+          push_cast
+          ring
+        · have h2 : ∀ x, F (stringOn n k l x) = 0 := fun x => by
+            obtain ⟨-, -, e3⟩ := stringOn_at hkl x
+            simp only [hF]
+            by_cases h4 : i = k ∨ i = l
+            · have h5 : j ≠ k ∧ j ≠ l := by
+                rcases h4 with rfl | rfl
+                · exact ⟨hij.symm, fun h6 => h1 ⟨rfl, h6.symm⟩⟩
+                · exact ⟨fun h6 => h3 ⟨h6.symm, rfl⟩, hij.symm⟩
+              rw [e3 j h5.1 h5.2]
+              simp
+            · push Not at h4
+              rw [e3 i h4.1 h4.2]
+              simp
+          have h4 : ¬(k = i ∧ l = j) := h1
+          rw [Finset.sum_eq_zero fun x _ => h2 x, smul_zero, ← ite_and, ← ite_and, ite_eq_right h1, ite_eq_right h3,
+            add_zero]
+  have total : Φ (stringsOnStacks a n) = -(a i j * c) := by
+    rw [stringsOnStacks, map_sum]
+    simp_rw [map_sum, value, Finset.sum_add_distrib]
+    simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    have h5 : ((a i j).toNat : ℤ) - (a j i).toNat = a i j := by
+      rw [ha i j]
+      omega
+    linear_combination -c * h5
+  have hc0 : 0 < c := by
+    rw [hc]
+    have h6 : (3 : ℤ) ≤ n i := by exact_mod_cast hi
+    have h7 : (2 : ℤ) ≤ n j := by exact_mod_cast hj
+    have h8 : (0 : ℤ) < (n i * n j : ℕ) := by
+      push_cast
+      nlinarith
+    have h9 : 0 < (n i : ℤ) * (n i - 1) * (n i - 2) := by
+      apply mul_pos (mul_pos _ _) <;> linarith
+    have h10 : 0 < (n j : ℤ) * (n j - 1) := by apply mul_pos <;> linarith
+    exact mul_pos h8 (mul_pos h9 h10)
+  have h11 : a i j * c = 0 := by linarith
+  exact (mul_eq_zero.1 h11).resolve_right hc0.ne'
+
+omit [Fintype ι] in
+/-- One arrow between two stacks of at most two branes has the same weights in both directions. -/
+private theorem small_arrow {n : ι → ℕ} {i j : ι} (hij : i ≠ j) (hi : n i ≤ 2) (hj : n j ≤ 2) :
+    (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j) =
+      (Finset.univ : Finset (Fin (n j) × Fin (n i))).val.map (stringOn n j i) := by
+  rw [← map_univ_equiv ((Equiv.prodComm (Fin (n i)) (Fin (n j))).trans (Equiv.prodCongr Fin.revPerm Fin.revPerm))]
+  refine Multiset.map_congr rfl fun x _ => ?_
+  obtain ⟨e1, e2, e3⟩ := stringOn_at hij x
+  obtain ⟨f1, f2, f3⟩ := stringOn_at hij.symm (x.2.rev, x.1.rev)
+  change stringOn n i j x = stringOn n j i (x.2.rev, x.1.rev)
+  funext k
+  by_cases h1 : k = i
+  · subst h1
+    rw [e2, f1, flip_two hi]
+  · by_cases h2 : k = j
+    · subst h2
+      rw [e1, f2, flip_two hj, neg_neg]
+    · rw [e3 k h1 h2, f3 k h2 h1]
+
+/-- The weights of one string that ends on the stack `i` (`s = 1`) or starts there (`s = -1`), without its other end. -/
+private def oneEnd (n : ι → ℕ) (s : ℤ) (i : ι) (x : Fin (n i)) : ∀ k, Fin (n k) → ℤ :=
+  Pi.single i (s • stackCharge (n i) (Pi.single x 1))
+
+omit [Fintype ι] in
+/-- One arrow between a stack and a stack of at most one brane. -/
+private theorem arrow_to_single {n : ι → ℕ} {i j : ι} (hij : i ≠ j) (hj : n j ≤ 1) :
+    (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j) =
+        n j • (Finset.univ : Finset (Fin (n i))).val.map (oneEnd n (-1) i) ∧
+      (Finset.univ : Finset (Fin (n j) × Fin (n i))).val.map (stringOn n j i) =
+        n j • (Finset.univ : Finset (Fin (n i))).val.map (oneEnd n 1 i) := by
+  have zero : ∀ y : Fin (n j), stackCharge (n j) (Pi.single y 1) = 0 := by
+    clear * - hj
+    revert hj
+    generalize n j = m
+    intro hj
+    interval_cases m
+    · exact fun y => y.elim0
+    · decide
+  suffices goal : ∀ m : ℕ, m = n j → (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j) =
+        m • (Finset.univ : Finset (Fin (n i))).val.map (oneEnd n (-1) i) ∧
+      (Finset.univ : Finset (Fin (n j) × Fin (n i))).val.map (stringOn n j i) =
+        m • (Finset.univ : Finset (Fin (n i))).val.map (oneEnd n 1 i) from goal _ rfl
+  intro m hm
+  obtain rfl | rfl : m = 0 ∨ m = 1 := by omega
+  · have : IsEmpty (Fin (n j)) := by
+      rw [← hm]
+      infer_instance
+    rw [zero_smul, zero_smul]
+    constructor <;> simp [Finset.univ_eq_empty]
+  · have hu : Unique (Fin (n j)) := by
+      rw [← hm]
+      infer_instance
+    rw [one_smul, one_smul]
+    constructor
+    · rw [← map_univ_equiv (Equiv.prodUnique (Fin (n i)) (Fin (n j)))]
+      refine Multiset.map_congr rfl fun x _ => ?_
+      obtain ⟨e1, e2, e3⟩ := stringOn_at hij x
+      funext k
+      by_cases h2 : k = i
+      · subst h2
+        simp [oneEnd, e2]
+      · by_cases h3 : k = j
+        · subst h3
+          rw [e1, zero, oneEnd, Pi.single_eq_of_ne h2]
+        · rw [e3 k h2 h3, oneEnd, Pi.single_eq_of_ne h2]
+    · rw [← map_univ_equiv (Equiv.uniqueProd (Fin (n i)) (Fin (n j)))]
+      refine Multiset.map_congr rfl fun x _ => ?_
+      obtain ⟨e1, e2, e3⟩ := stringOn_at hij.symm x
+      funext k
+      by_cases h2 : k = i
+      · subst h2
+        simp [oneEnd, e1]
+      · by_cases h3 : k = j
+        · subst h3
+          rw [e2, zero, oneEnd, Pi.single_eq_of_ne h2, neg_zero]
+        · rw [e3 k h3 h2, oneEnd, Pi.single_eq_of_ne h2]
+
+/-- If no strings run between a stack of at least three branes and another of at least two, the list of charges is the
+same after a change of sign. -/
+private theorem symmetric_of_no_arrow {a : ι → ι → ℤ} {n : ι → ℕ} (ha : ∀ i j, a j i = -a i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, a i j * n j = 0) (h : ∀ i j, 3 ≤ n i → 2 ≤ n j → a i j = 0) :
+    (stringsOnStacks a n).map (fun w => -w) = stringsOnStacks a n := by
+  classical
+  rw [strings_neg, stringsOnStacks]
+  ext w
+  obtain ⟨c, hc⟩ : ∃ c : ι → ι → ℤ, ∀ i j, c i j =
+      (Multiset.count w ((Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j)) : ℤ) :=
+    ⟨_, fun _ _ => rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g : ι → ℤ, ∀ i, g i = if 3 ≤ n i then
+      (Multiset.count w ((Finset.univ : Finset (Fin (n i))).val.map (oneEnd n (-1) i)) : ℤ) -
+        Multiset.count w ((Finset.univ : Finset (Fin (n i))).val.map (oneEnd n 1 i)) else 0 := ⟨_, fun _ => rfl⟩
+  have step : ∀ i j, a i j * (c i j - c j i) = g i * (a i j * n j) - g j * (a i j * n i) := fun i j => by
+    rcases eq_or_ne i j with rfl | hij
+    · ring
+    by_cases hi : 3 ≤ n i
+    · by_cases hj : 2 ≤ n j
+      · rw [h i j hi hj]
+        ring
+      · obtain ⟨e1, e2⟩ := arrow_to_single hij (by omega : n j ≤ 1)
+        have h3 : g j = 0 := by rw [hg, ite_eq_right (by omega)]
+        rw [hc, hc, e1, e2, h3, hg, ite_eq_left hi, Multiset.count_nsmul, Multiset.count_nsmul]
+        push_cast
+        ring
+    · have h3 : g i = 0 := by rw [hg, ite_eq_right hi]
+      by_cases hj : 3 ≤ n j
+      · by_cases hi2 : 2 ≤ n i
+        · have := h j i hj hi2
+          have h4 : a i j = 0 := by rw [ha j i, this, neg_zero]
+          rw [h4]
+          ring
+        · obtain ⟨e1, e2⟩ := arrow_to_single hij.symm (by omega : n i ≤ 1)
+          rw [hc, hc, e1, e2, h3, hg, ite_eq_left hj, Multiset.count_nsmul, Multiset.count_nsmul]
+          push_cast
+          ring
+      · have h4 : g j = 0 := by rw [hg, ite_eq_right hj]
+        rw [hc, hc, small_arrow hij (by omega) (by omega), h3, h4]
+        ring
+  have swap : ∑ i, ∑ j, a i j * c j i = -∑ i, ∑ j, a i j * c i j := by
+    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [ha i j]
+    ring
+  have left : ∑ i, ∑ j, g i * (a i j * n j) = 0 := by
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [← Finset.mul_sum]
+    by_cases hi : 3 ≤ n i
+    · rw [hb i hi, mul_zero]
+    · rw [hg, ite_eq_right hi, zero_mul]
+  have right : ∑ i, ∑ j, g j * (a i j * n i) = 0 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [← Finset.mul_sum]
+    by_cases hi : 3 ≤ n i
+    · have : ∑ j, a j i * n j = -∑ j, a i j * n j := by
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [ha i j]
+        ring
+      rw [this, hb i hi, neg_zero, mul_zero]
+    · rw [hg, ite_eq_right hi, zero_mul]
+  have total : ∑ i, ∑ j, a i j * c i j = 0 := by
+    have h1 : ∑ i, ∑ j, a i j * (c i j - c j i) = 0 := by
+      simp_rw [step, Finset.sum_sub_distrib]
+      rw [left, right, sub_zero]
+    simp_rw [mul_sub, Finset.sum_sub_distrib] at h1
+    rw [swap] at h1
+    omega
+  have hcount : ∀ b : ι → ι → ℤ, (Multiset.count w (∑ i, ∑ j,
+      (b i j).toNat • (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j)) : ℤ) =
+        ∑ i, ∑ j, ((b i j).toNat : ℤ) * c i j := fun b => by
+    simp_rw [Multiset.count_sum', Multiset.count_nsmul]
+    push_cast
+    simp_rw [hc]
+  have key : (Multiset.count w (∑ i, ∑ j,
+      (a j i).toNat • (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j)) : ℤ) =
+        Multiset.count w (∑ i, ∑ j,
+          (a i j).toNat • (Finset.univ : Finset (Fin (n i) × Fin (n j))).val.map (stringOn n i j)) := by
+    rw [hcount a, hcount fun i j => a j i, ← sub_eq_zero, ← Finset.sum_sub_distrib]
+    simp_rw [← Finset.sum_sub_distrib, ← sub_mul]
+    rw [← neg_eq_zero, ← Finset.sum_neg_distrib, ← total]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have h5 : ((a i j).toNat : ℤ) - (a j i).toNat = a i j := by
+      rw [ha i j]
+      omega
+    linear_combination c i j * h5
+  exact_mod_cast key
+
+/-- **Let strings between stacks of branes be all the matter, and let as many of them end as start on every stack of
+three or more branes. Then the forces `SU(n)` of the stacks keep some matter massless exactly if strings run between a
+stack of at least three branes and another stack of at least two.** The numbers of strings are net numbers. That as many
+end as start on a stack of three or more branes says that its force has no anomaly. Such a string feels two forces at
+once, and one of them tells a brane from its opposite. Strings from a large stack to single branes alone balance, so
+they can form pairs, and for two branes the charges are the same after a change of sign. Forces like light are not
+considered here. That all matter can get a mass if there are no such strings is not claimed, only that the charges do
+not forbid it (`StaysMassless`). -/
+theorem matter_lasts_iff {a : ι → ι → ℤ} {n : ι → ℕ} (ha : ∀ i j, a j i = -a i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, a i j * n j = 0) :
+    StaysMassless (stringsOnStacks a n) ↔ ∃ i j, 3 ≤ n i ∧ 2 ≤ n j ∧ a i j ≠ 0 := by
+  constructor
+  · intro h
+    by_contra h1
+    push Not at h1
+    exact h (symmetric_of_no_arrow ha hb h1)
+  · rintro ⟨i, j, hi, hj, hij⟩ h
+    exact hij (no_arrow_of_symmetric ha h hi hj)
+
+/-- A sum over all places, split into three of them and the rest. -/
+private theorem sum_on_three {M : Type*} [AddCommMonoid M] {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (f : ι → M) : ∑ l, f l = f i + f j + f k + ∑ l ∈ Finset.univ \ {i, j, k}, f l := by
+  rw [← Finset.sum_sdiff (Finset.subset_univ {i, j, k}), add_comm, Finset.sum_insert (by simp [hij, hik]),
+    Finset.sum_pair hjk]
+  simp only [add_assoc]
+
+/-- A stack of at least three branes with strings to another stack has strings to a third one as well. -/
+private theorem third_stack {a : ι → ι → ℤ} {n : ι → ℕ} (ha : ∀ i j, a j i = -a i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, a i j * n j = 0) {i j : ι} (hi : 3 ≤ n i) (hj : 2 ≤ n j) (hij : a i j ≠ 0) :
+    ∃ k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ 1 ≤ n k := by
+  have self : ∀ l, a l l = 0 := fun l => by
+    have := ha l l
+    omega
+  have hne : i ≠ j := fun h => hij (h ▸ self i)
+  obtain ⟨k, hkj, hk⟩ : ∃ k, k ≠ j ∧ a i k * n k ≠ 0 := by
+    by_contra h
+    push Not at h
+    have h1 := hb i hi
+    rw [Finset.sum_eq_single j (fun k _ hkj => h k hkj) (fun h2 => absurd (Finset.mem_univ j) h2)] at h1
+    rcases mul_eq_zero.1 h1 with h2 | h2
+    · exact hij h2
+    · have : n j = 0 := by exact_mod_cast h2
+      omega
+  refine ⟨k, hne, fun h => hk (by rw [← h, self, zero_mul]), hkj.symm, Nat.one_le_iff_ne_zero.2 fun h => hk ?_⟩
+  rw [h, Nat.cast_zero, mul_zero]
+
+/-- **Let strings between stacks of branes be all the matter, and let as many of them end as start on every stack of
+three or more branes. If the forces `SU(n)` of the stacks keep some matter massless, there are at least six branes, and
+with six they are stacks of three, two and one. If `K` strings then run from the stack of three to that of two, `2 K`
+run from the single brane to the stack of three.** Every set of this form with `K` other than zero is one. How many
+strings run between the stack of two and the single brane is left open. The arrangement is in print, with these numbers
+for `K = 1` (K. Intriligator and N. Seiberg, arXiv hep-th/0512347, pp. 3 and 4). There is no light yet. -/
+theorem six_branes_with_lasting_matter_iff {a : ι → ι → ℤ} {n : ι → ℕ} (ha : ∀ i j, a j i = -a i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, a i j * n j = 0) :
+    (StaysMassless (stringsOnStacks a n) → 6 ≤ ∑ i, n i) ∧
+      (StaysMassless (stringsOnStacks a n) ∧ ∑ i, n i = 6 ↔
+        ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ (n i = 3 ∧ n j = 2 ∧ n k = 1 ∧ ∀ l, l ≠ i → l ≠ j → l ≠ k → n l = 0) ∧
+          a i j ≠ 0 ∧ a k i = 2 * a i j) := by
+  have self : ∀ l, a l l = 0 := fun l => by
+    have := ha l l
+    omega
+  rw [matter_lasts_iff ha hb]
+  constructor
+  · rintro ⟨i, j, hi, hj, hij⟩
+    obtain ⟨k, h1, h2, h3, h4⟩ := third_stack ha hb hi hj hij
+    rw [sum_on_three h1 h2 h3]
+    omega
+  · constructor
+    · rintro ⟨⟨i, j, hi, hj, hij⟩, h6⟩
+      obtain ⟨k, h1, h2, h3, h4⟩ := third_stack ha hb hi hj hij
+      rw [sum_on_three h1 h2 h3] at h6
+      have rest : ∑ l ∈ Finset.univ \ {i, j, k}, n l = 0 := by omega
+      have h0 : ∀ l, l ≠ i → l ≠ j → l ≠ k → n l = 0 := fun l e1 e2 e3 =>
+        Finset.sum_eq_zero_iff.1 rest l (by simp [e1, e2, e3])
+      have ei : n i = 3 := by omega
+      have ej : n j = 2 := by omega
+      have ek : n k = 1 := by omega
+      refine ⟨i, j, k, h1, h2, h3, ⟨ei, ej, ek, h0⟩, hij, ?_⟩
+      have h5 := hb i hi
+      rw [sum_on_three h1 h2 h3, Finset.sum_eq_zero, self, ej, ek] at h5
+      · have := ha i k
+        push_cast at h5
+        linarith
+      · intro l hl
+        have hl' : l ≠ i ∧ l ≠ j ∧ l ≠ k := by simpa using hl
+        rw [h0 l hl'.1 hl'.2.1 hl'.2.2, Nat.cast_zero, mul_zero]
+    · rintro ⟨i, j, k, h1, h2, h3, ⟨ei, ej, ek, h0⟩, hij, -⟩
+      refine ⟨⟨i, j, ei.ge, ej.ge, hij⟩, ?_⟩
+      have h5 : ∑ l ∈ Finset.univ \ {i, j, k}, n l = 0 := Finset.sum_eq_zero fun l hl => by
+        have hl' : l ≠ i ∧ l ≠ j ∧ l ≠ k := by simpa using hl
+        exact h0 l hl'.1 hl'.2.1 hl'.2.2
+      rw [sum_on_three h1 h2 h3, ei, ej, ek, h5]
+
+/-- Stacks with lasting matter and light. The stack `i` has `n i` branes, or none, and `m i j` strings run from `i` to
+`j`. Light gives the branes of the stack `i` the charge `l i`, and a string from `i` to `j` has the charge `l j - l i`.
+The forces here are the `SU(n i)` and this one light. None of them has an anomaly, light acts on some matter, and the
+forces `SU(n i)` alone keep some matter massless. Every stack has one more force of the kind of light. Nothing is asked
+of these. They may have an anomaly, and then they are heavy (textbook). Light can be any force of this kind. In the
+smallest sets it turns out to be hypercharge, up to its unit. It is not the light that we see, which is left over after
+the Higgs field has broken the weak force. That light has no anomaly together with gravity is not asked. In the smallest
+sets this holds by itself, because the hypercharges of a family add up to zero. -/
+structure LastsWithLight (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) : Prop where
+  /-- Strings from `j` to `i` are counted as strings from `i` to `j` with a minus sign. -/
+  turned : ∀ i j, m j i = -m i j
+  /-- On every stack of three or more branes as many strings end as start, so its force `SU(n i)` has no anomaly. -/
+  no_anomaly : ∀ i, 3 ≤ n i → ∑ j, m i j * n j = 0
+  /-- On every stack of two branes the number of doublets is even (Witten's `SU(2)` anomaly). -/
+  even_doublets : ∀ i, n i = 2 → (2 : ℤ) ∣ ∑ j, m i j * n j
+  /-- Light has no anomaly together with the force `SU(n i)` of a stack. -/
+  mixed : ∀ i, 2 ≤ n i → ∑ j, m i j * n j * (l j - l i) = 0
+  /-- Light has no anomaly by itself. In this sum every string is counted twice. -/
+  cubed : ∑ i, ∑ j, m i j * (n i * n j) * (l j - l i) ^ 3 = 0
+  /-- Light acts on some string. -/
+  acts : ∃ i j, m i j ≠ 0 ∧ 1 ≤ n i ∧ 1 ≤ n j ∧ l i ≠ l j
+  /-- The forces `SU(n i)` alone keep some matter massless. -/
+  lasts : StaysMassless (stringsOnStacks m n)
+
+/-- **Let strings between stacks of branes be all the matter, let there be light, let neither light nor the forces
+`SU(n)` have an anomaly, and let the forces `SU(n)` alone keep some matter massless. Then there are at least seven
+branes and at least fifteen force carriers. If there are seven branes or fifteen force carriers, the stacks hold three,
+two, one and one, and strings run between the first two.** The demands are those of `LastsWithLight`. A stack of `n`
+branes has `n²` force carriers. On fewer than four stacks the demands on light would give all of them the same charge,
+and light would act on nothing. So it is light that needs the second single brane. Nothing is said here about the
+matter. -/
+theorem seven_branes_with_light {a : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight a n l) :
+    7 ≤ ∑ i, n i ∧ 15 ≤ ∑ i, n i ^ 2 ∧ (∑ i, n i = 7 ∨ ∑ i, n i ^ 2 = 15 →
+      ∃ i j k m, (i ≠ j ∧ i ≠ k ∧ i ≠ m ∧ j ≠ k ∧ j ≠ m ∧ k ≠ m) ∧ (n i = 3 ∧ n j = 2 ∧ n k = 1 ∧ n m = 1) ∧
+        (∀ x, x ≠ i → x ≠ j → x ≠ k → x ≠ m → n x = 0) ∧ a i j ≠ 0) := by
+  have ha := h.turned
+  have hb := h.no_anomaly
+  have self : ∀ l, a l l = 0 := fun l => by
+    have := ha l l
+    omega
+  obtain ⟨i, j, hi, hj, hij⟩ := (matter_lasts_iff ha hb).1 h.lasts
+  obtain ⟨k, h1, h2, h3, h4⟩ := third_stack ha hb hi hj hij
+  obtain ⟨m, hm, hmi, hmj, hmk⟩ : ∃ m, 1 ≤ n m ∧ m ≠ i ∧ m ≠ j ∧ m ≠ k := by
+    by_contra hno
+    push Not at hno
+    have h0 : ∀ x ∈ Finset.univ \ {i, j, k}, n x = 0 := fun x hx => by
+      have hx' : x ≠ i ∧ x ≠ j ∧ x ≠ k := by simpa using hx
+      by_contra h5
+      exact hx'.2.2 (hno x (by omega) hx'.1 hx'.2.1)
+    have e1 := hb i hi
+    have e2 := h.mixed i (by omega)
+    have e3 := h.mixed j hj
+    rw [sum_on_three h1 h2 h3, Finset.sum_eq_zero fun x hx => by rw [h0 x hx, Nat.cast_zero, mul_zero], self] at e1
+    rw [sum_on_three h1 h2 h3, Finset.sum_eq_zero fun x hx => by rw [h0 x hx, Nat.cast_zero, mul_zero, zero_mul],
+      self] at e2
+    rw [sum_on_three h1 h2 h3, Finset.sum_eq_zero fun x hx => by rw [h0 x hx, Nat.cast_zero, mul_zero, zero_mul],
+      self, ha i j] at e3
+    have hn : ∀ {x : ι}, 1 ≤ n x → (n x : ℤ) ≠ 0 := fun {x} hx h5 => by
+      have : n x = 0 := by exact_mod_cast h5
+      omega
+    have l1 : l j = l k := by
+      have h5 : a i j * n j * (l j - l k) = 0 := by linear_combination e2 - (l k - l i) * e1
+      have h6 := (mul_eq_zero.1 h5).resolve_left (mul_ne_zero hij (hn (by omega)))
+      linarith
+    have l2 : l i = l j := by
+      have h5 : a i j * n i * (l i - l j) = 0 := by linear_combination -e3 - a j k * n k * l1
+      have h6 := (mul_eq_zero.1 h5).resolve_left (mul_ne_zero hij (hn (by omega)))
+      linarith
+    obtain ⟨x, y, -, hx, hy, hxy⟩ := h.acts
+    have all : ∀ x, 1 ≤ n x → l x = l i := fun x hx => by
+      by_cases x1 : x = i
+      · rw [x1]
+      · by_cases x2 : x = j
+        · rw [x2, l2]
+        · rw [hno x hx x1 x2, ← l1, l2]
+    exact hxy ((all x hx).trans (all y hy).symm)
+  have split : ∀ f : ι → ℕ, ∑ x, f x = f i + f j + f k + (f m + ∑ x ∈ (Finset.univ \ {i, j, k}).erase m, f x) := by
+    intro f
+    rw [sum_on_three h1 h2 h3, Finset.add_sum_erase _ _ (by simp [hmi, hmj, hmk])]
+  have s1 : 9 ≤ n i ^ 2 := by nlinarith
+  have s2 : 4 ≤ n j ^ 2 := by nlinarith
+  have s3 : 1 ≤ n k ^ 2 := Nat.one_le_pow _ _ h4
+  have s4 : 1 ≤ n m ^ 2 := Nat.one_le_pow _ _ hm
+  rw [split n, split fun x => n x ^ 2]
+  refine ⟨by omega, by omega, fun h7 => ⟨i, j, k, m, ⟨h1, h2, hmi.symm, h3, hmj.symm, hmk.symm⟩, ?_⟩⟩
+  rcases h7 with h7 | h7
+  · refine ⟨⟨by omega, by omega, by omega, by omega⟩, fun x x1 x2 x3 x4 => ?_, hij⟩
+    have rest : ∑ x ∈ (Finset.univ \ {i, j, k}).erase m, n x = 0 := by omega
+    exact Finset.sum_eq_zero_iff.1 rest x (by simp [x1, x2, x3, x4])
+  · have t1 : n i ^ 2 = 9 := by omega
+    have t2 : n j ^ 2 = 4 := by omega
+    have t3 : n k ^ 2 = 1 := by omega
+    have t4 : n m ^ 2 = 1 := by omega
+    refine ⟨⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩, fun x x1 x2 x3 x4 => ?_, hij⟩
+    have rest : ∑ x ∈ (Finset.univ \ {i, j, k}).erase m, n x ^ 2 = 0 := by omega
+    exact pow_eq_zero_iff two_ne_zero |>.1 (Finset.sum_eq_zero_iff.1 rest x (by simp [x1, x2, x3, x4]))
+
+/-- The number of matter fields. -/
+private theorem card_strings (m : ι → ι → ℤ) (n : ι → ℕ) :
+    (stringsOnStacks m n).card = ∑ i, ∑ j, (m i j).toNat * (n i * n j) := by
+  unfold stringsOnStacks
+  simp [Multiset.card_sum]
+
+/-- Twice the number of matter fields, as a sum over all pairs of stacks. -/
+private theorem two_card_strings {m : ι → ι → ℤ} (n : ι → ℕ) (hm : ∀ i j, m j i = -m i j) :
+    2 * ((stringsOnStacks m n).card : ℤ) = ∑ i, ∑ j, |m i j| * ((n i : ℤ) * n j) := by
+  rw [card_strings]
+  push_cast
+  have h1 : ∑ i, ∑ j, ((m i j).toNat : ℤ) * ((n i : ℤ) * n j) = ∑ i, ∑ j, ((m j i).toNat : ℤ) * ((n i : ℤ) * n j) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  rw [two_mul]
+  nth_rewrite 2 [h1]
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [hm i j, ← add_mul]
+  congr 1
+  rcases le_total 0 (m i j) with h2 | h2
+  · rw [abs_of_nonneg h2]
+    omega
+  · rw [abs_of_nonpos h2]
+    omega
+
+/-- A sum over all places if only four of them count. -/
+private theorem sum_on_four {M : Type*} [AddCommMonoid M] {a b c d : ι}
+    (hne : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d) {f : ι → M}
+    (h0 : ∀ x, x ≠ a → x ≠ b → x ≠ c → x ≠ d → f x = 0) : ∑ x, f x = f a + f b + f c + f d := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hne
+  rw [← Finset.sum_subset (Finset.subset_univ {a, b, c, d}) fun x _ hx => by
+    have hx' : x ≠ a ∧ x ≠ b ∧ x ≠ c ∧ x ≠ d := by simpa using hx
+    exact h0 x hx'.1 hx'.2.1 hx'.2.2.1 hx'.2.2.2, Finset.sum_insert (by simp [h1, h2, h3]),
+    Finset.sum_insert (by simp [h4, h5]), Finset.sum_pair h6]
+  simp only [add_assoc]
+
+/-- The stacks `a`, `b`, `c` and `d` hold `3`, `2`, `1` and `1` branes, all other places are empty, and the strings are
+those of `u` families of the Standard Model, without right-handed neutrinos and perhaps with further weak doublets.
+There are `u` strings from `a` to `b` (the left-handed quarks), `u` from `c` to `a` and `u` from `d` to `a` (the
+antiquarks of both kinds), and `u` from `d` to `c` (the positron). Weak doublets run from `b` to `c`, `v` of them, and
+from `b` to `d`, `u + v` of them. For `v = 0` the electrons and neutrinos are the strings from `b` to `d`, and for
+`v = -u` they are the strings from `c` to `b`. Light gives the left-handed quarks the charge `y`, and the charges of all
+strings are `6Y` times `y`. If `u` is negative, there are `-u` mirror images of a family. What the strings are for each
+`u` and `v` is shown in `strings_of_families_with_light`. -/
+def CarriesFamiliesWithLight (u v y : ℤ) (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (a b c d : ι) : Prop :=
+  ((n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1) ∧ ∀ x, x ≠ a → x ≠ b → x ≠ c → x ≠ d → n x = 0) ∧
+    (m a b = u ∧ m c a = u ∧ m d a = u ∧ m d c = u ∧ m b c = v ∧ m b d = u + v) ∧
+      l b - l a = y ∧ l c - l b = 3 * y ∧ l b - l d = 3 * y
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- The four stacks are different places. -/
+private theorem families_apart {u v y : ℤ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b c d : ι} (hy : y ≠ 0)
+    (h : CarriesFamiliesWithLight u v y m n l a b c d) : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d := by
+  obtain ⟨⟨⟨na, nb, nc, nd⟩, -⟩, -, l1, l2, l3⟩ := h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rintro rfl <;> omega
+
+/-- The numbers of matter fields and of branes of `CarriesFamiliesWithLight`. -/
+private theorem families_count {u v y : ℤ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b c d : ι} (hy : y ≠ 0)
+    (hm : ∀ i j, m j i = -m i j) (h : CarriesFamiliesWithLight u v y m n l a b c d) :
+    ((stringsOnStacks m n).card : ℤ) = 13 * |u| + 2 * |v| + 2 * |u + v| ∧ ∑ j, n j = 7 := by
+  have hne := families_apart hy h
+  obtain ⟨⟨⟨na, nb, nc, nd⟩, n0⟩, ⟨h1, h2, h3, h4, h5, h6⟩, -⟩ := h
+  have self : ∀ i, |m i i| = 0 := fun i => by
+    have := hm i i
+    rw [abs_eq_zero]
+    omega
+  have flip : ∀ i j, |m j i| = |m i j| := fun i j => by rw [hm i j, abs_neg]
+  constructor
+  · have key := two_card_strings n hm
+    have inner : ∀ i, ∑ j, |m i j| * ((n i : ℤ) * n j) = |m i a| * ((n i : ℤ) * n a) + |m i b| * ((n i : ℤ) * n b) +
+        |m i c| * ((n i : ℤ) * n c) + |m i d| * ((n i : ℤ) * n d) := fun i => sum_on_four hne fun x x1 x2 x3 x4 => by
+      rw [n0 x x1 x2 x3 x4, Nat.cast_zero, mul_zero, mul_zero]
+    simp_rw [inner] at key
+    rw [sum_on_four hne fun x x1 x2 x3 x4 => by
+      rw [n0 x x1 x2 x3 x4, Nat.cast_zero, zero_mul, zero_mul, zero_mul, zero_mul, mul_zero, mul_zero, mul_zero,
+        mul_zero, add_zero, add_zero, add_zero]] at key
+    rw [na, nb, nc, nd, self, self, self, self, flip a b, flip c a, flip d a, flip d c, flip b c, flip b d, h1, h2, h3,
+      h4, h5, h6] at key
+    push_cast at key
+    linarith
+  · rw [sum_on_four hne n0, na, nb, nc, nd]
+
+/-- The finite step: with stacks of three, two, one and one and at most fifteen matter fields, light and its anomalies
+leave only one family. -/
+private theorem light_on_seven {K α β γ δ ε A C D : ℤ} (hK : K ≠ 0) (h0 : 2 * K + α + β = 0)
+    (ev : (2 : ℤ) ∣ 3 * K + γ + δ) (hc : 6 * |K| + 3 * |α| + 3 * |β| + 2 * |γ| + 2 * |δ| + |ε| ≤ 15)
+    (c1 : α * C + β * D = 0) (c2 : 3 * K * A = γ * C + δ * D)
+    (c3 : 6 * K * (-A) ^ 3 + 3 * α * (C - A) ^ 3 + 3 * β * (D - A) ^ 3 + 2 * γ * C ^ 3 + 2 * δ * D ^ 3 +
+      ε * (D - C) ^ 3 = 0)
+    (act : A ≠ 0 ∨ α ≠ 0 ∧ C ≠ A ∨ β ≠ 0 ∧ D ≠ A ∨ γ ≠ 0 ∧ C ≠ 0 ∨ δ ≠ 0 ∧ D ≠ 0 ∨ ε ≠ 0 ∧ C ≠ D) :
+    (K = 1 ∨ K = -1) ∧ A ≠ 0 ∧ α = -K ∧ β = -K ∧
+      (ε = -K ∧ δ = K + γ ∧ (γ = 0 ∨ γ = -K) ∧ C = -(3 * A) ∧ D = 3 * A ∨
+        ε = K ∧ γ = K + δ ∧ (δ = 0 ∨ δ = -K) ∧ D = -(3 * A) ∧ C = 3 * A) := by
+  have b1 := Int.one_le_abs hK
+  have b2 : 2 * |K| ≤ |α| + |β| := by
+    have h1 : 2 * K = -(α + β) := by linarith
+    rw [← abs_two, ← abs_mul, h1, abs_neg]
+    exact abs_add_le α β
+  have p1 := le_abs_self K
+  have p2 := neg_abs_le K
+  have p3 := le_abs_self α
+  have p4 := neg_abs_le α
+  have p5 := le_abs_self β
+  have p6 := neg_abs_le β
+  have p7 := le_abs_self γ
+  have p8 := neg_abs_le γ
+  have p9 := le_abs_self δ
+  have p10 := neg_abs_le δ
+  have p11 := le_abs_self ε
+  have p12 := neg_abs_le ε
+  have q3 := abs_nonneg γ
+  have q4 := abs_nonneg δ
+  have q5 := abs_nonneg ε
+  have b3 : |K| = 1 := by omega
+  have k1 : K = 1 ∨ K = -1 := eq_or_eq_neg_of_abs_eq b3
+  have b4 : 1 ≤ |γ| + |δ| := by
+    by_contra h1
+    have h2 : γ = 0 := by omega
+    have h3 : δ = 0 := by omega
+    rw [h2, h3] at ev
+    rcases k1 with rfl | rfl <;> norm_num at ev
+  have b5 : |α| + |β| = 2 := by omega
+  have b6 : |γ| + |δ| = 1 := by omega
+  have b7 : |ε| ≤ 1 := by omega
+  have g1 : γ = 0 ∧ (δ = 1 ∨ δ = -1) ∨ δ = 0 ∧ (γ = 1 ∨ γ = -1) := by
+    have h1 : |γ| = 0 ∧ |δ| = 1 ∨ |δ| = 0 ∧ |γ| = 1 := by omega
+    exact h1.imp (fun h2 => ⟨abs_eq_zero.1 h2.1, eq_or_eq_neg_of_abs_eq h2.2⟩)
+      fun h2 => ⟨abs_eq_zero.1 h2.1, eq_or_eq_neg_of_abs_eq h2.2⟩
+  have e1 : ε = 0 ∨ ε = 1 ∨ ε = -1 := by omega
+  have a1 : α = -K ∧ β = -K ∨ α = -(2 * K) ∧ β = 0 ∨ α = 0 ∧ β = -(2 * K) := by
+    clear p1 p2 p7 p8 p9 p10 p11 p12 q3 q4 q5 b1 b2 b3 b4 b6 b7 hc ev e1 g1 act c1 c2 c3
+    rcases k1 with rfl | rfl <;> omega
+  clear p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 q3 q4 q5 b1 b2 b3 b4 b5 b6 b7 hc h0 ev
+  rcases a1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · have hD : D = -C := by
+      rcases k1 with rfl | rfl <;> linarith
+    subst hD
+    have hC : C ≠ 0 := by
+      rintro rfl
+      have hA : A = 0 := by rcases k1 with rfl | rfl <;> linarith
+      subst hA
+      simp at act
+    have h2 : 8 * (γ - δ - ε) * C ^ 3 = 0 := by
+      linear_combination c3 - 6 * C ^ 2 * c2
+    have h3 : ε = γ - δ := by
+      have := (mul_eq_zero.1 h2).resolve_right (pow_ne_zero 3 hC)
+      omega
+    subst h3
+    have hA : A ≠ 0 := by
+      rintro rfl
+      refine hC ?_
+      rcases g1 with ⟨rfl, rfl | rfl⟩ | ⟨rfl, rfl | rfl⟩ <;> linarith
+    refine ⟨k1, hA, rfl, rfl, ?_⟩
+    rcases k1 with rfl | rfl <;> rcases g1 with ⟨rfl, rfl | rfl⟩ | ⟨rfl, rfl | rfl⟩ <;> omega
+  · exfalso
+    have hC : C = 0 := by rcases k1 with rfl | rfl <;> linarith
+    subst hC
+    have h2 : (2 * δ + ε) * D ^ 3 = 0 := by linear_combination c3
+    rcases mul_eq_zero.1 h2 with h3 | h3
+    · have h4 : δ = 0 := by omega
+      have h5 : ε = 0 := by omega
+      subst h4 h5
+      have hA : A = 0 := by rcases k1 with rfl | rfl <;> linarith
+      subst hA
+      simp at act
+    · have hD : D = 0 := pow_eq_zero_iff three_ne_zero |>.1 h3
+      subst hD
+      have hA : A = 0 := by rcases k1 with rfl | rfl <;> linarith
+      subst hA
+      simp at act
+  · exfalso
+    have hD : D = 0 := by rcases k1 with rfl | rfl <;> linarith
+    subst hD
+    have h2 : (2 * γ - ε) * C ^ 3 = 0 := by linear_combination c3
+    rcases mul_eq_zero.1 h2 with h3 | h3
+    · have h4 : γ = 0 := by omega
+      have h5 : ε = 0 := by omega
+      subst h4 h5
+      have hA : A = 0 := by rcases k1 with rfl | rfl <;> linarith
+      subst hA
+      simp at act
+    · have hC : C = 0 := pow_eq_zero_iff three_ne_zero |>.1 h3
+      subst hC
+      have hA : A = 0 := by rcases k1 with rfl | rfl <;> linarith
+      subst hA
+      simp at act
+
+/-- Seven branes with at most fifteen matter fields carry one family. -/
+private theorem one_family_of_seven {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l)
+    (h7 : ∑ j, n j = 7) (h15 : (stringsOnStacks m n).card ≤ 15) :
+    ∃ u v y a b c d, (u = 1 ∨ u = -1) ∧ (v = 0 ∨ v = -u) ∧ y ≠ 0 ∧ CarriesFamiliesWithLight u v y m n l a b c d := by
+  obtain ⟨i, j, k, x, hne, ⟨ni, nj, nk, nx⟩, n0, hK⟩ := (seven_branes_with_light h).2.2 (Or.inl h7)
+  have hm := h.turned
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have flip : ∀ i j, |m j i| = |m i j| := fun i j => by rw [hm i j, abs_neg]
+  have z0 : ∀ z, z ≠ i → z ≠ j → z ≠ k → z ≠ x → (n z : ℤ) = 0 := fun z z1 z2 z3 z4 => by
+    rw [n0 z z1 z2 z3 z4, Nat.cast_zero]
+  have e0 := h.no_anomaly i (by omega)
+  have ev := h.even_doublets j nj
+  have ma := h.mixed i (by omega)
+  have mb := h.mixed j (by omega)
+  have cu := h.cubed
+  have cd := two_card_strings n hm
+  rw [sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero]] at e0 ev
+  rw [sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero, zero_mul]] at ma mb
+  have in3 : ∀ r, ∑ w, m r w * ((n r : ℤ) * n w) * (l w - l r) ^ 3 = m r i * ((n r : ℤ) * n i) * (l i - l r) ^ 3 +
+      m r j * ((n r : ℤ) * n j) * (l j - l r) ^ 3 + m r k * ((n r : ℤ) * n k) * (l k - l r) ^ 3 +
+        m r x * ((n r : ℤ) * n x) * (l x - l r) ^ 3 := fun r => sum_on_four hne fun z z1 z2 z3 z4 => by
+    rw [z0 z z1 z2 z3 z4, mul_zero, mul_zero, zero_mul]
+  have in1 : ∀ r, ∑ w, |m r w| * ((n r : ℤ) * n w) = |m r i| * ((n r : ℤ) * n i) + |m r j| * ((n r : ℤ) * n j) +
+      |m r k| * ((n r : ℤ) * n k) + |m r x| * ((n r : ℤ) * n x) := fun r => sum_on_four hne fun z z1 z2 z3 z4 => by
+    rw [z0 z z1 z2 z3 z4, mul_zero, mul_zero]
+  simp_rw [in3] at cu
+  simp_rw [in1] at cd
+  rw [sum_on_four hne fun z z1 z2 z3 z4 => by
+    rw [z0 z z1 z2 z3 z4]
+    ring] at cu cd
+  rw [ni, nj, nk, nx] at e0 ev ma mb cu cd
+  rw [flip i j, flip i k, flip i x, flip j k, flip j x, flip k x, self, self, self, self, abs_zero] at cd
+  rw [hm i j, hm i k, hm i x, hm j k, hm j x, hm k x, self, self, self, self] at cu
+  rw [self] at e0 ma
+  rw [hm i j, self] at ev mb
+  push_cast at e0 ev ma mb cu cd
+  have h15' : ((stringsOnStacks m n).card : ℤ) ≤ 15 := by exact_mod_cast h15
+  have act : l i - l j ≠ 0 ∨ m i k ≠ 0 ∧ l k - l j ≠ l i - l j ∨ m i x ≠ 0 ∧ l x - l j ≠ l i - l j ∨
+      m j k ≠ 0 ∧ l k - l j ≠ 0 ∨ m j x ≠ 0 ∧ l x - l j ≠ 0 ∨ m k x ≠ 0 ∧ l k - l j ≠ l x - l j := by
+    obtain ⟨r, s, hrs, hr, hs, hl⟩ := h.acts
+    have occ : ∀ z, 1 ≤ n z → z = i ∨ z = j ∨ z = k ∨ z = x := fun z hz => by
+      by_contra hno
+      push Not at hno
+      have := n0 z hno.1 hno.2.1 hno.2.2.1 hno.2.2.2
+      omega
+    have turn : ∀ {r s : ι}, m r s ≠ 0 → m s r ≠ 0 := fun {r s} h1 h2 => h1 (by rw [hm s r, h2, neg_zero])
+    by_contra hno
+    push Not at hno
+    obtain ⟨t1, t2, t3, t4, t5, t6⟩ := hno
+    rcases occ r hr with rfl | rfl | rfl | rfl <;> rcases occ s hs with rfl | rfl | rfl | rfl <;>
+      first
+      | exact hrs (self _)
+      | exact hl (by have := t2 hrs; omega)
+      | exact hl (by have := t2 (turn hrs); omega)
+      | exact hl (by have := t3 hrs; omega)
+      | exact hl (by have := t3 (turn hrs); omega)
+      | exact hl (by have := t4 hrs; omega)
+      | exact hl (by have := t4 (turn hrs); omega)
+      | exact hl (by have := t5 hrs; omega)
+      | exact hl (by have := t5 (turn hrs); omega)
+      | exact hl (by have := t6 hrs; omega)
+      | exact hl (by have := t6 (turn hrs); omega)
+      | exact hl (by omega)
+  obtain ⟨hu, hA, hα, hβ, h5⟩ := light_on_seven (K := m i j) (α := m i k) (β := m i x) (γ := m j k) (δ := m j x)
+    (ε := m k x) (A := l i - l j) (C := l k - l j) (D := l x - l j) hK (by linarith)
+    (by
+      obtain ⟨t, ht⟩ := ev
+      exact ⟨t + 3 * m i j, by linarith⟩) (by linarith) (by linear_combination ma - (l j - l i) * e0)
+    (by linear_combination -mb) (by
+      have h2 : 2 * (6 * m i j * (-(l i - l j)) ^ 3 + 3 * m i k * ((l k - l j) - (l i - l j)) ^ 3 +
+        3 * m i x * ((l x - l j) - (l i - l j)) ^ 3 + 2 * m j k * (l k - l j) ^ 3 + 2 * m j x * (l x - l j) ^ 3 +
+          m k x * ((l x - l j) - (l k - l j)) ^ 3) = 0 := by linear_combination cu
+      omega) act
+  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := hne
+  rcases h5 with ⟨h6, h7, h8, h9, h10⟩ | ⟨h6, h7, h8, h9, h10⟩
+  · refine ⟨m i j, m j k, l j - l i, i, j, k, x, hu, h8, fun h0 => hA (by omega), ⟨⟨ni, nj, nk, nx⟩, n0⟩,
+      ⟨rfl, by rw [hm i k, hα, neg_neg], by rw [hm i x, hβ, neg_neg], by rw [hm k x, h6, neg_neg], rfl, h7⟩,
+      rfl, ?_, ?_⟩
+    · omega
+    · omega
+  · refine ⟨m i j, m j x, l j - l i, i, j, x, k, hu, h8, fun h0 => hA (by omega), ⟨⟨ni, nj, nx, nk⟩,
+      fun z z1 z2 z3 z4 => n0 z z1 z2 z4 z3⟩, ⟨rfl, by rw [hm i x, hβ, neg_neg], by rw [hm i k, hα, neg_neg], h6,
+        rfl, h7⟩, rfl, ?_, ?_⟩
+    · omega
+    · omega
+
+/-- One family has fifteen matter fields and seven branes. -/
+private theorem one_family_count {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {u v y : ℤ} {a b c d : ι}
+    (h : LastsWithLight m n l) (hu : u = 1 ∨ u = -1) (hv : v = 0 ∨ v = -u) (hy : y ≠ 0)
+    (hC : CarriesFamiliesWithLight u v y m n l a b c d) : (stringsOnStacks m n).card = 15 ∧ ∑ j, n j = 7 := by
+  obtain ⟨h1, h2⟩ := families_count hy h.turned hC
+  refine ⟨?_, h2⟩
+  have h3 : ((stringsOnStacks m n).card : ℤ) = 15 := by
+    rw [h1]
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> norm_num
+  exact_mod_cast h3
+
+/-- **Stacks of three, two, one and one brane that carry any number of families of the Standard Model, as in
+`CarriesFamiliesWithLight`, have no anomaly, light acts on their strings, and the forces `SU(n)` alone keep some matter
+massless.** So the demands of `LastsWithLight` do not single out a number of families, not one and not three. Only the
+demand for few matter fields does that in `one_family_is_the_smallest_iff`. -/
+theorem families_with_light_pass {u v y : ℤ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b c d : ι} (hu : u ≠ 0)
+    (hy : y ≠ 0) (hm : ∀ i j, m j i = -m i j) (h : CarriesFamiliesWithLight u v y m n l a b c d) :
+    LastsWithLight m n l := by
+  have hne := families_apart hy h
+  obtain ⟨⟨⟨na, nb, nc, nd⟩, n0⟩, ⟨h1, h2, h3, h4, h5, h6⟩, l1, l2, l3⟩ := h
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have z0 : ∀ z, z ≠ a → z ≠ b → z ≠ c → z ≠ d → (n z : ℤ) = 0 := fun z z1 z2 z3 z4 => by
+    rw [n0 z z1 z2 z3 z4, Nat.cast_zero]
+  have ea : l a = l b - y := by linarith
+  have ec : l c = l b + 3 * y := by linarith
+  have ed : l d = l b - 3 * y := by linarith
+  have three : ∀ i, 3 ≤ n i → i = a := fun i hi => by
+    by_contra i1
+    by_cases i2 : i = b
+    · rw [i2] at hi; omega
+    by_cases i3 : i = c
+    · rw [i3] at hi; omega
+    by_cases i4 : i = d
+    · rw [i4] at hi; omega
+    have := n0 i i1 i2 i3 i4
+    omega
+  have two : ∀ i, 2 ≤ n i → i = a ∨ i = b := fun i hi => by
+    by_contra i0
+    push Not at i0
+    by_cases i3 : i = c
+    · rw [i3] at hi; omega
+    by_cases i4 : i = d
+    · rw [i4] at hi; omega
+    have := n0 i i0.1 i0.2 i3 i4
+    omega
+  have anom : ∀ i, 3 ≤ n i → ∑ j, m i j * n j = 0 := fun i hi => by
+    rw [three i hi, sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero], self, h1, hm c a, h2,
+      hm d a, h3, nb, nc, nd]
+    push_cast
+    ring
+  refine ⟨hm, anom, fun i hi => ?_, fun i hi => ?_, ?_, ⟨a, b, ?_, by omega, by omega, by omega⟩,
+    (matter_lasts_iff hm anom).2 ⟨a, b, na.ge, nb.ge, by rw [h1]; exact hu⟩⟩
+  · have hib : i = b := (two i hi.ge).resolve_left fun h0 => by rw [h0] at hi; omega
+    rw [hib, sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero], self, hm a b, h1, h5, h6, na,
+      nc, nd]
+    exact ⟨v - u, by push_cast; ring⟩
+  · rcases two i hi with rfl | rfl
+    · rw [sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero, zero_mul], self, h1, hm c i, h2,
+        hm d i, h3, nb, nc, nd, ea, ec, ed]
+      push_cast
+      ring
+    · rw [sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero, zero_mul], self, hm a i, h1, h5, h6,
+        na, nc, nd, ea, ec, ed]
+      push_cast
+      ring
+  · have inner : ∀ r, ∑ w, m r w * ((n r : ℤ) * n w) * (l w - l r) ^ 3 =
+        m r a * ((n r : ℤ) * n a) * (l a - l r) ^ 3 + m r b * ((n r : ℤ) * n b) * (l b - l r) ^ 3 +
+        m r c * ((n r : ℤ) * n c) * (l c - l r) ^ 3 + m r d * ((n r : ℤ) * n d) * (l d - l r) ^ 3 := fun r =>
+      sum_on_four hne fun z z1 z2 z3 z4 => by rw [z0 z z1 z2 z3 z4, mul_zero, mul_zero, zero_mul]
+    simp_rw [inner]
+    rw [sum_on_four hne fun z z1 z2 z3 z4 => by
+      rw [z0 z z1 z2 z3 z4]
+      ring, self, self, self, self, hm a b, hm c a, hm d a, hm b c, hm b d, hm d c, h1, h2, h3, h4, h5, h6, na, nb, nc,
+      nd, ea, ec, ed]
+    push_cast
+    ring
+  · rw [h1]
+    exact hu
+
+/-- Under the demands of `LastsWithLight` it is the same to have seven branes or fifteen force carriers. -/
+private theorem seven_iff_fifteen {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l) :
+    ∑ j, n j = 7 ↔ ∑ j, n j ^ 2 = 15 := by
+  have key : ∑ j, n j = 7 ∨ ∑ j, n j ^ 2 = 15 → ∑ j, n j = 7 ∧ ∑ j, n j ^ 2 = 15 := fun h0 => by
+    obtain ⟨i, j, k, x, hne, ⟨ni, nj, nk, nx⟩, n0, -⟩ := (seven_branes_with_light h).2.2 h0
+    rw [sum_on_four hne n0, sum_on_four hne fun z z1 z2 z3 z4 => by
+      rw [n0 z z1 z2 z3 z4, zero_pow two_ne_zero], ni, nj, nk, nx]
+    exact ⟨rfl, rfl⟩
+  exact ⟨fun h0 => (key (Or.inl h0)).2, fun h0 => (key (Or.inr h0)).1⟩
+
+/-- One family on four places meets the demands. -/
+private theorem one_family_exists : ∃ (m : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ), LastsWithLight m n l ∧
+    (stringsOnStacks m n).card = 15 ∧ ∑ j, n j = 7 := by
+  have h3 : CarriesFamiliesWithLight 1 0 1 ![![0, 1, -1, -1], ![-1, 0, 0, 1], ![1, 0, 0, -1], ![1, -1, 1, 0]]
+      (![3, 2, 1, 1] : Fin 4 → ℕ) (![-1, 0, 3, -3] : Fin 4 → ℤ) 0 1 2 3 := by
+    unfold CarriesFamiliesWithLight
+    decide +kernel
+  have h2 := families_with_light_pass one_ne_zero one_ne_zero (by decide +kernel) h3
+  exact ⟨_, _, _, h2, one_family_count h2 (Or.inl rfl) (Or.inl rfl) one_ne_zero h3⟩
+
+/-- **Take all sets of stacks with light in which strings between the stacks are the only matter, neither light nor the
+forces `SU(n)` have an anomaly, and the forces `SU(n)` alone keep some matter massless. Look for as few branes as
+possible, and then for as few matter fields as possible. The sets found in this way are exactly those that carry one
+family of the Standard Model or its mirror image and nothing else.** They have seven branes and fifteen matter fields.
+No number of our world is among the hypotheses, neither three colours nor the hypercharges, which are fixed up to their
+unit `y`. The electron and the neutrino can be strings from `b` to `d` (`v = 0`) or from `c` to `b` (`v = -u`). But the
+rule was put together after the answer was known, and it contains choices. If the matter fields are counted first, other
+sets win (`fourteen_fields_on_eight_branes`), unless light has to act on all matter
+(`one_family_is_the_smallest_matter_iff`). If light counts among the forces that keep matter massless, three single
+branes are enough (`light_alone_keeps_matter_massless`). If there are strings to mirror images, four branes are enough
+(by hand, not formalised). And our world has three families and a Higgs field, which this set does not have. -/
+theorem one_family_is_the_smallest_iff {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l) :
+    (∃ u v y a b c d, (u = 1 ∨ u = -1) ∧ (v = 0 ∨ v = -u) ∧ y ≠ 0 ∧ CarriesFamiliesWithLight u v y m n l a b c d) ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ}, LastsWithLight m' n' l' →
+        ∑ j, n j ≤ ∑ j, n' j ∧
+          (∑ j, n j = ∑ j, n' j → (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card) := by
+  constructor
+  · rintro ⟨u, v, y, a, b, c, d, hu, hv, hy, hC⟩ κ _ _ m' n' l' h'
+    obtain ⟨h1, h2⟩ := one_family_count h hu hv hy hC
+    refine ⟨h2.trans_le (seven_branes_with_light h').1, fun h3 => ?_⟩
+    rw [h1]
+    by_contra h4
+    obtain ⟨u', v', y', a', b', c', d', hu', hv', hy', hC'⟩ := one_family_of_seven h' (h3.symm.trans h2) (by omega)
+    have := (one_family_count h' hu' hv' hy' hC').1
+    omega
+  · intro h1
+    obtain ⟨m', n', l', h2, h4, h5⟩ := one_family_exists
+    obtain ⟨h6, h7⟩ := h1 h2
+    have h8 : ∑ j, n j = 7 := le_antisymm (h6.trans_eq h5) (seven_branes_with_light h).1
+    exact one_family_of_seven h h8 ((h7 (h8.trans h5.symm)).trans_eq h4)
+
+/-- **Take all sets of stacks with light in which strings between the stacks are the only matter, neither light nor the
+forces `SU(n)` have an anomaly, and the forces `SU(n)` alone keep some matter massless. Look for as few force carriers
+as possible, and then for as few matter fields as possible. The sets found in this way are exactly those that carry one
+family of the Standard Model or its mirror image and nothing else.** A stack of `n` branes has `n²` force carriers, so
+there are fifteen: eight of the strong force, three of the weak force and four that are of the kind of light, one for
+each stack. Of these four, one is hypercharge, one touches no string, and two have an anomaly together with the strong
+or the weak force (by hand). If those three are not counted, further single branes cost nothing, and the set of
+`fourteen_fields_on_eight_branes` has as many force carriers and fewer matter fields. -/
+theorem one_family_has_the_fewest_carriers_iff {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l) :
+    (∃ u v y a b c d, (u = 1 ∨ u = -1) ∧ (v = 0 ∨ v = -u) ∧ y ≠ 0 ∧ CarriesFamiliesWithLight u v y m n l a b c d) ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ}, LastsWithLight m' n' l' →
+        ∑ j, n j ^ 2 ≤ ∑ j, n' j ^ 2 ∧
+          (∑ j, n j ^ 2 = ∑ j, n' j ^ 2 → (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card) := by
+  constructor
+  · rintro ⟨u, v, y, a, b, c, d, hu, hv, hy, hC⟩ κ _ _ m' n' l' h'
+    have h7 := (one_family_count h hu hv hy hC).2
+    have h15 := (seven_iff_fifteen h).1 h7
+    refine ⟨h15.trans_le (seven_branes_with_light h').2.1, fun h1 =>
+      ((one_family_is_the_smallest_iff h).1 ⟨u, v, y, a, b, c, d, hu, hv, hy, hC⟩ h').2 ?_⟩
+    rw [h7, (seven_iff_fifteen h').2 (h1.symm.trans h15)]
+  · intro h1
+    obtain ⟨m', n', l', h2, h4, h5⟩ := one_family_exists
+    obtain ⟨h6, h7⟩ := h1 h2
+    have h15 := (seven_iff_fifteen h2).1 h5
+    have h8 : ∑ j, n j ^ 2 = 15 := le_antisymm (h6.trans_eq h15) (seven_branes_with_light h).2.1
+    exact one_family_of_seven h ((seven_iff_fifteen h).2 h8) ((h7 (h8.trans h15.symm)).trans_eq h4)
+
+/-- The charges of all strings if the branes of the stack `i` have the charges listed in `B i`. A string has the charges
+of the brane at its end minus those of the brane at its start, and `m i j` strings run from each brane of `i` to each
+brane of `j` if this number is positive. -/
+def stringWeights {ι M : Type*} [Fintype ι] [AddGroup M] (m : ι → ι → ℤ) (B : ι → Multiset M) : Multiset M :=
+  ∑ i, ∑ j, (m i j).toNat • (B i ×ˢ B j).map fun x => x.2 - x.1
+
+/-- Charges for the branes of `CarriesFamiliesWithLight`, written as in `Content.weights`: two numbers for the strong
+force, one for the weak force and `6Y`. For `s = 1` the three branes of `a` have the charges of an antitriplet with
+`6Y = -1`, the two of `b` those of a doublet, and the single branes have only hypercharge, `6Y = 3` and `6Y = -3`. For
+`s = -1` colour and hypercharge are turned over, for the mirror image of a family. -/
+def braneWeights (s : ℤ) (a b c d : ι) : ι → Multiset (ℤ × ℤ × ℤ × ℤ) := fun j =>
+  if j = a then {(-s, 0, 0, -s), (s, -s, 0, -s), (0, s, 0, -s)} else if j = b then {(0, 0, 1, 0), (0, 0, -1, 0)}
+  else if j = c then {(0, 0, 0, 3 * s)} else if j = d then {(0, 0, 0, -(3 * s))} else 0
+
+/-- The charges of one string between any two branes of two stacks. -/
+private def between {M : Type*} [AddGroup M] (A B : Multiset M) : Multiset M := (A ×ˢ B).map fun x => x.2 - x.1
+
+/-- The strings of the four stacks, sorted into families and pairs of doublets. -/
+private theorem sort_strings {M : Type*} [AddCommMonoid M] (Q U D E H L : M) {u v : ℤ} (hu : 0 ≤ u) :
+    u.toNat • Q + (v.toNat • H + (u + v).toNat • L) + (u.toNat • U + (-v).toNat • L) +
+      (u.toNat • D + (-(u + v)).toNat • H + u.toNat • E) =
+    u.toNat • (Q + U + D + E + L) + (v.toNat + (-(u + v)).toNat) • (H + L) := by
+  have key : (u + v).toNat + (-v).toNat = u.toNat + v.toNat + (-(u + v)).toNat := by omega
+  calc _ = u.toNat • (Q + U + D + E) + (v.toNat + (-(u + v)).toNat) • H + ((u + v).toNat + (-v).toNat) • L := by
+        simp only [add_smul, smul_add]
+        abel
+    _ = _ := by
+        rw [key]
+        simp only [add_smul, smul_add]
+        abel
+
+/-- The charges of all strings between four stacks with the charges of `braneWeights`. -/
+private theorem weights_add_up {s u : ℤ} (hs : s = 1 ∨ s = -1) (hu : 0 ≤ s * u) (v : ℤ)
+    {A B C D : Multiset (ℤ × ℤ × ℤ × ℤ)} (hA : A = {(-s, 0, 0, -s), (s, -s, 0, -s), (0, s, 0, -s)})
+    (hB : B = {(0, 0, 1, 0), (0, 0, -1, 0)}) (hC : C = {(0, 0, 0, 3 * s)}) (hD : D = {(0, 0, 0, -(3 * s))}) :
+    (0 : ℤ).toNat • between A A + u.toNat • between A B + (-u).toNat • between A C + (-u).toNat • between A D +
+      ((-u).toNat • between B A + (0 : ℤ).toNat • between B B + v.toNat • between B C + (u + v).toNat • between B D) +
+      (u.toNat • between C A + (-v).toNat • between C B + (0 : ℤ).toNat • between C C + (-u).toNat • between C D) +
+      (u.toNat • between D A + (-(u + v)).toNat • between D B + u.toNat • between D C + (0 : ℤ).toNat • between D D) =
+    (s * u).toNat • (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) + ((s * v).toNat + (-(s * (u + v))).toNat) •
+      (Content.weights ⟨[], [3, -3], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = (Content.weights ⟨[], [], [], [], [1], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  obtain ⟨U, hU⟩ : ∃ Q, Q = (Content.weights ⟨[], [], [], [-4], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  obtain ⟨V, hV⟩ : ∃ Q, Q = (Content.weights ⟨[], [], [], [2], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ Q, Q = (Content.weights ⟨[6], [], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  obtain ⟨H, hH⟩ : ∃ Q, Q = (Content.weights ⟨[], [3], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  obtain ⟨L, hL⟩ : ∃ Q, Q = (Content.weights ⟨[], [-3], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := ⟨_, rfl⟩
+  have hF : (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) = Q + U + V + E + L := by
+    rw [hQ, hU, hV, hE, hL]
+    decide +kernel
+  have hP : (Content.weights ⟨[], [3, -3], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) = H + L := by
+    rw [hH, hL]
+    decide +kernel
+  rw [hF, hP]
+  rcases hs with rfl | rfl
+  · rw [one_mul] at hu
+    rw [show between A B = Q by rw [hA, hB, hQ]; decide +kernel,
+      show between C A = U by rw [hA, hC, hU]; decide +kernel,
+      show between D A = V by rw [hA, hD, hV]; decide +kernel, show between D C = E by rw [hC, hD, hE]; decide +kernel,
+      show between B C = H by rw [hB, hC, hH]; decide +kernel, show between B D = L by rw [hB, hD, hL]; decide +kernel,
+      show between C B = L by rw [hB, hC, hL]; decide +kernel, show between D B = H by rw [hB, hD, hH]; decide +kernel,
+      show (-u).toNat = 0 by omega, Int.toNat_zero]
+    simp only [zero_smul, zero_add, add_zero, one_mul]
+    exact sort_strings Q U V E H L hu
+  · rw [show between B A = Q by rw [hA, hB, hQ]; decide +kernel,
+      show between A C = U by rw [hA, hC, hU]; decide +kernel,
+      show between A D = V by rw [hA, hD, hV]; decide +kernel, show between C D = E by rw [hC, hD, hE]; decide +kernel,
+      show between C B = H by rw [hB, hC, hH]; decide +kernel, show between D B = L by rw [hB, hD, hL]; decide +kernel,
+      show between B C = L by rw [hB, hC, hL]; decide +kernel, show between B D = H by rw [hB, hD, hH]; decide +kernel,
+      show u.toNat = 0 by omega, Int.toNat_zero]
+    have key := sort_strings Q U V E H L (u := -u) (v := -v) (by omega)
+    rw [show -u + -v = -(u + v) by ring, neg_neg, neg_neg] at key
+    rw [show -1 * u = -u by ring, show -1 * v = -v by ring, show -(-1 * (u + v)) = u + v by ring, ← key]
+    simp only [zero_smul, zero_add, add_zero]
+    abel
+
+/-- **Let stacks of three, two, one and one brane carry strings as in `CarriesFamiliesWithLight`, with `u` strings from
+the stack of three to that of two and `v` from the stack of two to the first single brane. Then all strings together
+are, charge by charge, `|u|` families of the Standard Model or of its mirror image and pairs of weak doublets with
+opposite hypercharge, like the Higgs fields in theories with supersymmetry. There are no such pairs if `v` lies between
+`0` and `-u`.** Let `s` be the sign of `u`. Then the charges of `braneWeights` have one entry for each brane, light
+gives every string its `6Y` times `s * y`, and the list of the charges of all strings under the strong force, the weak
+force and hypercharge is `|u|` times that of `smFamily` and as many times that of a doublet with `6Y = 3` and one with
+`6Y = -3` as the statement says. For one family with `v = 0` or `v = -u` nothing else is left. For three families with
+`v = u` or `v = -2 * u` there are three pairs. -/
+theorem strings_of_families_with_light {s u v y : ℤ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b c d : ι}
+    (hs : s = 1 ∨ s = -1) (hu : 0 ≤ s * u) (hy : y ≠ 0) (hm : ∀ i j, m j i = -m i j)
+    (h : CarriesFamiliesWithLight u v y m n l a b c d) :
+    (∀ j, (braneWeights s a b c d j).card = n j) ∧
+      (∀ i j, ∀ w ∈ braneWeights s a b c d i, ∀ x ∈ braneWeights s a b c d j,
+        l j - l i = s * y * (x.2.2.2 - w.2.2.2)) ∧
+      stringWeights m (braneWeights s a b c d) = (s * u).toNat • (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) +
+        ((s * v).toNat + (-(s * (u + v))).toNat) •
+          (Content.weights ⟨[], [3, -3], [], [], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  have hne := families_apart hy h
+  obtain ⟨⟨⟨na, nb, nc, nd⟩, n0⟩, ⟨h1, h2, h3, h4, h5, h6⟩, l1, l2, l3⟩ := h
+  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := hne
+  have ea : braneWeights s a b c d a = {(-s, 0, 0, -s), (s, -s, 0, -s), (0, s, 0, -s)} := by simp [braneWeights]
+  have eb : braneWeights s a b c d b = {(0, 0, 1, 0), (0, 0, -1, 0)} := by simp [braneWeights, n1.symm]
+  have ec : braneWeights s a b c d c = {(0, 0, 0, 3 * s)} := by simp [braneWeights, n2.symm, n4.symm]
+  have ed : braneWeights s a b c d d = {(0, 0, 0, -(3 * s))} := by simp [braneWeights, n3.symm, n5.symm, n6.symm]
+  have e0 : ∀ x, x ≠ a → x ≠ b → x ≠ c → x ≠ d → braneWeights s a b c d x = 0 := fun x x1 x2 x3 x4 => by
+    simp [braneWeights, x1, x2, x3, x4]
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have cases4 : ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d ∨ j ≠ a ∧ j ≠ b ∧ j ≠ c ∧ j ≠ d := fun j => by
+    by_cases x1 : j = a
+    · exact Or.inl x1
+    · by_cases x2 : j = b
+      · exact Or.inr (Or.inl x2)
+      · by_cases x3 : j = c
+        · exact Or.inr (Or.inr (Or.inl x3))
+        · by_cases x4 : j = d
+          · exact Or.inr (Or.inr (Or.inr (Or.inl x4)))
+          · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨x1, x2, x3, x4⟩)))
+  have hyp : ∀ j, ∀ w ∈ braneWeights s a b c d j, l j - l b = s * y * w.2.2.2 := fun j w hw => by
+    have ss : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
+    rcases cases4 j with rfl | rfl | rfl | rfl | ⟨x1, x2, x3, x4⟩
+    · have hw' : w.2.2.2 = -s := by
+        rw [ea] at hw
+        simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hw
+        rcases hw with rfl | rfl | rfl <;> rfl
+      rw [hw']
+      linear_combination -l1 + y * ss
+    · have hw' : w.2.2.2 = 0 := by
+        rw [eb] at hw
+        simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hw
+        rcases hw with rfl | rfl <;> rfl
+      rw [hw']
+      ring
+    · rw [ec, Multiset.mem_singleton] at hw
+      rw [hw]
+      linear_combination l2 - 3 * y * ss
+    · rw [ed, Multiset.mem_singleton] at hw
+      rw [hw]
+      linear_combination -l3 + 3 * y * ss
+    · rw [e0 j x1 x2 x3 x4] at hw
+      simp at hw
+  refine ⟨fun j => ?_, fun i j w hw x hx => ?_, ?_⟩
+  · rcases cases4 j with rfl | rfl | rfl | rfl | ⟨x1, x2, x3, x4⟩
+    · rw [ea, na]
+      rfl
+    · rw [eb, nb]
+      rfl
+    · rw [ec, nc]
+      rfl
+    · rw [ed, nd]
+      rfl
+    · rw [e0 j x1 x2 x3 x4, n0 j x1 x2 x3 x4]
+      rfl
+  · linear_combination hyp j x hx - hyp i w hw
+  · unfold stringWeights
+    have inner : ∀ i, ∑ j, (m i j).toNat •
+        (braneWeights s a b c d i ×ˢ braneWeights s a b c d j).map (fun x => x.2 - x.1) =
+        (m i a).toNat • (braneWeights s a b c d i ×ˢ braneWeights s a b c d a).map (fun x => x.2 - x.1) +
+        (m i b).toNat • (braneWeights s a b c d i ×ˢ braneWeights s a b c d b).map (fun x => x.2 - x.1) +
+        (m i c).toNat • (braneWeights s a b c d i ×ˢ braneWeights s a b c d c).map (fun x => x.2 - x.1) +
+        (m i d).toNat • (braneWeights s a b c d i ×ˢ braneWeights s a b c d d).map (fun x => x.2 - x.1) := fun i =>
+      sum_on_four ⟨n1, n2, n3, n4, n5, n6⟩ fun x x1 x2 x3 x4 => by
+        rw [e0 x x1 x2 x3 x4, Multiset.product_zero, Multiset.map_zero, smul_zero]
+    simp_rw [inner]
+    rw [sum_on_four ⟨n1, n2, n3, n4, n5, n6⟩ fun x x1 x2 x3 x4 => by
+      simp only [e0 x x1 x2 x3 x4, Multiset.zero_product, Multiset.map_zero, smul_zero, add_zero]]
+    rw [self, self, self, self, hm a b, hm c a, hm d a, hm b c, hm b d, hm d c, h1, h2, h3, h4, h5, h6, ea, eb, ec, ed]
+    exact weights_add_up hs hu v rfl rfl rfl rfl
+
+/-- **There is a set of stacks with light, with eight branes and fourteen matter fields, in which neither light nor
+the forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless.** One family has fifteen.
+So the rule of `one_family_is_the_smallest_iff` gives something else if the matter fields are counted before the
+branes. In the example of the proof the stacks hold three, two, one, one and one brane. Light does not act on the
+left-handed quarks and on the weak doublet, and it gives the two antiquarks opposite charges. This is the content
+`exotic` of `exotic_fourteen`. No set of this kind has fewer than fourteen matter fields
+(`lasting_matter_needs_fourteen_fields`). -/
+theorem fourteen_fields_on_eight_branes : ∃ (m : Fin 5 → Fin 5 → ℤ) (n : Fin 5 → ℕ) (l : Fin 5 → ℤ),
+    LastsWithLight m n l ∧ ∑ j, n j = 8 ∧ (stringsOnStacks m n).card = 14 :=
+  ⟨![![0, 1, -1, -1, 0], ![-1, 0, 0, 0, 1], ![1, 0, 0, 0, 0], ![1, 0, 0, 0, 0], ![0, -1, 0, 0, 0]], ![3, 2, 1, 1, 1],
+    ![0, 0, -1, 1, 0],
+    { turned := by decide +kernel
+      no_anomaly := by decide +kernel
+      even_doublets := by decide +kernel
+      mixed := by decide +kernel
+      cubed := by decide +kernel
+      acts := ⟨0, 2, by decide, by decide, by decide, by decide⟩
+      lasts := (matter_lasts_iff (by decide +kernel) (by decide +kernel)).2 ⟨0, 1, by decide, by decide, by decide⟩ },
+    by decide, by
+      rw [card_strings]
+      decide +kernel⟩
+
+/-- **Light alone can keep matter massless on three single branes without any anomaly, and also on four single branes
+that close up exactly.** So the rule of `one_family_is_the_smallest_iff` needs the words "the forces `SU(n)` alone". If
+light counted as well, the smallest sets would have neither a strong nor a weak force. In the first example of the proof
+there are five strings with the charge `1`, one with `3` and four with `-2`. Their charges and the cubes of their
+charges add up to zero, so light has no anomaly with gravity either. -/
+theorem light_alone_keeps_matter_massless :
+    (∃ (m : Fin 3 → Fin 3 → ℤ) (l : Fin 3 → ℤ), (∀ i j, m j i = -m i j) ∧ ∑ i, ∑ j, m i j * (l j - l i) = 0 ∧
+        ∑ i, ∑ j, m i j * (l j - l i) ^ 3 = 0 ∧ StaysMassless (stringWeights m fun j => {l j})) ∧
+      ∃ p q l : Fin 4 → ℤ, roundTrip p q [0, 1, 2, 3] = 1 ∧ ∑ i, ∑ j, (p i * q j - q i * p j) * (l j - l i) = 0 ∧
+        ∑ i, ∑ j, (p i * q j - q i * p j) * (l j - l i) ^ 3 = 0 ∧
+          StaysMassless (stringWeights (fun i j => p i * q j - q i * p j) fun j => {l j}) := by
+  refine ⟨⟨![![0, 5, 1], ![-5, 0, -4], ![-1, 4, 0]], ![0, 1, 3], by decide +kernel, by decide +kernel,
+    by decide +kernel, ?_⟩, ⟨![1, -1, 0, 1], ![0, 3, 3, 3], ![0, -2, 8, 0], by decide +kernel, by decide +kernel,
+    by decide +kernel, ?_⟩⟩ <;>
+  · unfold StaysMassless
+    decide +kernel
+
+/-- **On stacks that carry families as in `CarriesFamiliesWithLight`, whatever is built from the strings and feels
+neither the strong nor the weak force has a whole multiple of the positron's charge, and all these multiples occur.**
+Take something built from strings, with `N j` more ends than starts on the stack `j`. Then `∑ N j = 0`, and its charge
+is `∑ N j * l j`. It can be free, that is, feel none of the forces `SU(n j)`, only if each `n j` divides `N j`. The
+charge of the positron, the string from `d` to `c`, is `6 * y`. This is the lock of six. It is the same for every number
+of families, as in `family_light_charges`, so it says nothing about that number. Strings to further branes are not
+covered. -/
+theorem families_with_light_are_locked {u v y : ℤ} {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b c d : ι} (hy : y ≠ 0)
+    (h : CarriesFamiliesWithLight u v y m n l a b c d) (x : ℤ) :
+    (∃ N : ι → ℤ, (∀ j, (n j : ℤ) ∣ N j) ∧ ∑ j, N j = 0 ∧ ∑ j, N j * l j = x) ↔ 6 * y ∣ x := by
+  have hne := families_apart hy h
+  obtain ⟨⟨⟨na, nb, nc, nd⟩, n0⟩, -, l1, l2, l3⟩ := h
+  constructor
+  · rintro ⟨N, hN, h0, rfl⟩
+    have hN0 : ∀ z, z ≠ a → z ≠ b → z ≠ c → z ≠ d → N z = 0 := fun z z1 z2 z3 z4 => by
+      have := hN z
+      rwa [n0 z z1 z2 z3 z4, Nat.cast_zero, zero_dvd_iff] at this
+    rw [sum_on_four hne hN0] at h0
+    rw [sum_on_four hne fun z z1 z2 z3 z4 => by rw [hN0 z z1 z2 z3 z4, zero_mul]]
+    obtain ⟨g, hg⟩ := hN a
+    obtain ⟨r, hr⟩ := hN b
+    rw [na] at hg
+    rw [nb] at hr
+    push_cast at hg hr
+    have hd : N d = -(3 * g) - 2 * r - N c := by linarith
+    have ea : l a = l b - y := by linarith
+    have ec : l c = l b + 3 * y := by linarith
+    have ed : l d = l b - 3 * y := by linarith
+    rw [hd, hg, hr, ea, ec, ed]
+    exact ⟨g + r + N c, by ring⟩
+  · rintro ⟨t, rfl⟩
+    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hne
+    refine ⟨fun j => if j = c then t else if j = d then -t else 0, fun j => ?_, ?_, ?_⟩
+    · by_cases x3 : j = c
+      · rw [x3, nc, Nat.cast_one]
+        exact one_dvd _
+      · by_cases x4 : j = d
+        · rw [x4, nd, Nat.cast_one]
+          exact one_dvd _
+        · simp [x3, x4]
+    · rw [sum_on_four ⟨h1, h2, h3, h4, h5, h6⟩ fun z _ _ z3 z4 => by simp [z3, z4]]
+      simp [h2, h3, h4, h5, h6.symm]
+    · rw [sum_on_four ⟨h1, h2, h3, h4, h5, h6⟩ fun z _ _ z3 z4 => by simp [z3, z4]]
+      simp only [h2, h3, h4, h5, h6.symm, ite_true, ite_false, zero_mul, zero_add]
+      linear_combination t * l2 + t * l3
+
+/-- Light acts on all matter: no string between two stacks with branes has the charge zero. Hypercharge does so in a
+family without a right-handed neutrino. The light that we see does not, because neutrinos do not feel it. -/
+def LightActsOnAll (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) : Prop :=
+  ∀ i j, m i j ≠ 0 → 1 ≤ n i → 1 ≤ n j → l i ≠ l j
+
+/-- Charges for the branes if the stack `a` holds three branes and `b` two: two numbers for the strong force, one for
+the weak force and the charge under light. For `s = 1` the branes of `a` have the charges of an antitriplet of the
+strong force, and for `s = -1` those of a triplet. The two of `b` have those of a weak doublet, and the branes of all
+other stacks have only the charge under light, `l j` for the stack `j`. -/
+def lightWeights (s : ℤ) (a b : ι) (n : ι → ℕ) (l : ι → ℤ) : ι → Multiset (ℤ × ℤ × ℤ × ℤ) := fun j =>
+  (if j = a then {(-s, 0, 0), (s, -s, 0), (0, s, 0)} else if j = b then {(0, 0, 1), (0, 0, -1)}
+    else Multiset.replicate (n j) (0, 0, 0) : Multiset (ℤ × ℤ × ℤ)).map fun x => (x.1, x.2.1, x.2.2, l j)
+
+/-- A double sum over all places, split into the rows and columns of two of them and the rest. -/
+private theorem split_two {M : Type*} [AddCommMonoid M] {a b : ι} (hab : a ≠ b) {F : ι → ι → M} (h0 : ∀ i, F i i = 0) :
+    ∑ i, ∑ j, F i j = ∑ j, F a j + ∑ i, F i a +
+      (∑ j, (if j = a then 0 else F b j) + ∑ i, (if i = a then 0 else F i b)) +
+        ∑ i, ∑ j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else F i j) := by
+  have key : ∀ i j, F i j = (if i = a then F a j else 0) + (if j = a then F i a else 0) +
+      ((if i = b then (if j = a then 0 else F b j) else 0) + (if j = b then (if i = a then 0 else F i b) else 0)) +
+      (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else F i j) := fun i j => by
+    by_cases i1 : i = a
+    · subst i1
+      by_cases j1 : j = i
+      · subst j1
+        simp [h0, hab]
+      · by_cases j2 : j = b
+        · subst j2
+          simp [hab, hab.symm]
+        · simp [hab, j1, j2]
+    · by_cases i2 : i = b
+      · subst i2
+        by_cases j1 : j = a
+        · subst j1
+          simp [i1, Ne.symm i1]
+        · by_cases j2 : j = i
+          · subst j2
+            simp [h0, j1]
+          · simp [i1, j1, j2]
+      · by_cases j1 : j = a
+        · subst j1
+          simp [i1, i2, hab]
+        · by_cases j2 : j = b
+          · subst j2
+            simp [i1, i2, j1]
+          · simp [i1, i2, j1, j2]
+  have row : ∀ (c : ι) (f : ι → M), ∑ i, ∑ j, (if i = c then f j else 0) = ∑ j, f j := fun c f => by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun j _ => by rw [Finset.sum_ite_eq' Finset.univ c fun _ => f j]; simp
+  have col : ∀ (c : ι) (f : ι → M), ∑ i, ∑ j, (if j = c then f i else 0) = ∑ i, f i := fun c f =>
+    Finset.sum_congr rfl fun i _ => by rw [Finset.sum_ite_eq' Finset.univ c fun _ => f i]; simp
+  rw [Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => key i j]
+  simp only [Finset.sum_add_distrib]
+  rw [row a, col a, row b fun j => if j = a then 0 else F b j, col b fun i => if i = a then 0 else F i b]
+
+/-- If the sizes of some whole numbers add up to more than zero, one unit can be taken from one of them so that this sum
+gets smaller by one. -/
+private theorem take_one {κ : Type*} [Fintype κ] [DecidableEq κ] {g : κ → ℤ} {N : ℤ} (hN : 0 ≤ N)
+    (h : ∑ j, |g j| = N + 1) : ∃ c t, (t = 1 ∨ t = -1) ∧ ∑ j, |g j - if j = c then t else 0| = N := by
+  obtain ⟨c, hc⟩ : ∃ c, g c ≠ 0 := by
+    by_contra h0
+    push Not at h0
+    rw [Finset.sum_eq_zero fun j _ => by rw [h0 j, abs_zero]] at h
+    omega
+  have key : ∀ t : ℤ, (t = 1 ∨ t = -1) → 0 < t * g c → ∑ j, |g j - if j = c then t else 0| = N := fun t ht h1 => by
+    have h2 : ∀ j, |g j - if j = c then t else 0| = |g j| - if j = c then 1 else 0 := fun j => by
+      split_ifs with hj
+      · subst hj
+        rcases ht with rfl | rfl
+        · rw [abs_of_nonneg (by omega), abs_of_pos (by omega)]
+        · rw [abs_of_nonpos (by omega), abs_of_neg (by omega)]
+          ring
+      · rw [sub_zero, sub_zero]
+    simp_rw [h2]
+    rw [Finset.sum_sub_distrib, h, Finset.sum_ite_eq' Finset.univ c fun _ => (1 : ℤ)]
+    simp
+  rcases lt_or_gt_of_ne hc with h1 | h1
+  · exact ⟨c, -1, Or.inr rfl, key (-1) (Or.inr rfl) (by omega)⟩
+  · exact ⟨c, 1, Or.inl rfl, key 1 (Or.inl rfl) (by omega)⟩
+
+/-- If the sizes add up to zero, all numbers are zero. -/
+private theorem none_left {κ : Type*} [Fintype κ] {g : κ → ℤ} (h : ∑ j, |g j| = 0) : ∀ j, g j = 0 := fun j =>
+  abs_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun j _ => abs_nonneg (g j)).1 h j (Finset.mem_univ j))
+
+/-- If the sizes add up to one, one number is `1` or `-1` and the others are zero. -/
+private theorem one_left {κ : Type*} [Fintype κ] [DecidableEq κ] {g : κ → ℤ} (h : ∑ j, |g j| = 1) :
+    ∃ c t, (t = 1 ∨ t = -1) ∧ ∀ j, g j = if j = c then t else 0 := by
+  obtain ⟨c, t, ht, h1⟩ := take_one le_rfl (h.trans (zero_add 1).symm)
+  exact ⟨c, t, ht, fun j => sub_eq_zero.1 (none_left h1 j)⟩
+
+/-- If the sizes add up to two, the numbers are made of two units, at one place or at two. -/
+private theorem two_left {κ : Type*} [Fintype κ] [DecidableEq κ] {g : κ → ℤ} (h : ∑ j, |g j| = 2) :
+    ∃ c d t r, (t = 1 ∨ t = -1) ∧ (r = 1 ∨ r = -1) ∧
+      ∀ j, g j = (if j = c then t else 0) + if j = d then r else 0 := by
+  obtain ⟨c, t, ht, h1⟩ := take_one zero_le_one (h.trans one_add_one_eq_two.symm)
+  obtain ⟨d, r, hr, h2⟩ := one_left h1
+  exact ⟨c, d, t, r, ht, hr, fun j => by rw [← h2 j]; ring⟩
+
+/-- The sum of the sizes is even or odd together with the sum of the numbers. -/
+private theorem parity_of_sizes {κ : Type*} [Fintype κ] (g : κ → ℤ) : (2 : ℤ) ∣ ∑ j, |g j| - ∑ j, g j := by
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.dvd_sum fun j _ => ?_
+  rcases abs_cases (g j) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h]
+  · rw [sub_self]
+    exact dvd_zero 2
+  · exact ⟨-g j, by ring⟩
+
+/-- With at most fifteen matter fields the two stacks that strings join hold three and two branes, one string joins
+them, and the sizes of the other numbers on these two stacks are given. -/
+private theorem rows_of_fifteen {m : ι → ι → ℤ} {n : ι → ℕ} (hm : ∀ i j, m j i = -m i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, m i j * n j = 0) (he : ∀ i, n i = 2 → (2 : ℤ) ∣ ∑ j, m i j * n j) {a b : ι}
+    (ha : 3 ≤ n a) (hb2 : 2 ≤ n b) (hab : m a b ≠ 0) (hT : (stringsOnStacks m n).card ≤ 15) :
+    n a = 3 ∧ n b = 2 ∧ |m a b| = 1 ∧ ∑ j, |m a j * n j| = 4 ∧ ∑ j, |if j = a then 0 else m b j * n j| = 1 ∧
+      ∑ i, ∑ j, |if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j)| =
+        2 * ((stringsOnStacks m n).card : ℤ) - 28 := by
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have ne : a ≠ b := by
+    rintro rfl
+    exact hab (self a)
+  obtain ⟨X, hX⟩ : ∃ X, X = ∑ j, |m a j * n j| := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = ∑ j, |if j = a then 0 else m b j * n j| := ⟨_, rfl⟩
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = ∑ i, ∑ j, |if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j)| :=
+    ⟨_, rfl⟩
+  obtain ⟨T, hT'⟩ : ∃ T : ℤ, T = (stringsOnStacks m n).card := ⟨_, rfl⟩
+  have total : 2 * T = 2 * n a * X + 2 * n b * Y + Z := by
+    have pull : ∀ c x, |m c x| * ((n c : ℤ) * n x) = n c * |m c x * n x| := fun c x => by
+      rw [abs_mul, Nat.abs_cast]
+      ring
+    have flip : ∀ c x, |m x c| * ((n x : ℤ) * n c) = n c * |m c x * n x| := fun c x => by
+      rw [hm c x, abs_neg, abs_mul, Nat.abs_cast]
+      ring
+    rw [hT', two_card_strings n hm, split_two ne fun i => by rw [self, abs_zero, zero_mul], hX, hY, hZ]
+    have r1 : ∑ j, |m a j| * ((n a : ℤ) * n j) = n a * ∑ j, |m a j * n j| := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun x _ => pull a x
+    have r2 : ∑ i, |m i a| * ((n i : ℤ) * n a) = n a * ∑ j, |m a j * n j| := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun x _ => flip a x
+    have r3 : ∑ j, (if j = a then 0 else |m b j| * ((n b : ℤ) * n j)) =
+        n b * ∑ j, |if j = a then 0 else m b j * n j| := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      split_ifs
+      · simp
+      · exact pull b x
+    have r4 : ∑ i, (if i = a then 0 else |m i b| * ((n i : ℤ) * n b)) =
+        n b * ∑ j, |if j = a then 0 else m b j * n j| := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      split_ifs
+      · simp
+      · exact flip b x
+    have r5 : ∑ i, ∑ j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else |m i j| * ((n i : ℤ) * n j)) =
+        ∑ i, ∑ j, |if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j)| := by
+      refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => ?_
+      split_ifs
+      · simp
+      · rw [abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast]
+    rw [r1, r2, r3, r4, r5]
+    ring
+  have Y0 : 0 ≤ Y := hY ▸ Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have Z0 : 0 ≤ Z := hZ ▸ Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have X1 : 2 * (|m a b| * n b) ≤ X := by
+    have h1 := Finset.add_sum_erase Finset.univ (fun j => m a j * (n j : ℤ)) (Finset.mem_univ b)
+    have h2 := Finset.add_sum_erase Finset.univ (fun j => |m a j * (n j : ℤ)|) (Finset.mem_univ b)
+    have h3 := Finset.abs_sum_le_sum_abs (fun j => m a j * (n j : ℤ)) (Finset.univ.erase b)
+    rw [hb a ha] at h1
+    rw [eq_neg_of_add_eq_zero_right h1, abs_neg] at h3
+    rw [← hX] at h2
+    rw [abs_mul, Nat.abs_cast] at h2 h3
+    linarith
+  have K1 : 1 ≤ |m a b| := Int.one_le_abs hab
+  have T15 : T ≤ 15 := by
+    rw [hT']
+    exact_mod_cast hT
+  have na : (3 : ℤ) ≤ n a := by exact_mod_cast ha
+  have nb : (2 : ℤ) ≤ n b := by exact_mod_cast hb2
+  have q1 : (n b : ℤ) ≤ |m a b| * n b := by nlinarith
+  have q2 : n a * X ≤ 15 := by nlinarith
+  have na3 : (n a : ℤ) = 3 := by nlinarith
+  rw [na3] at q2 total
+  have nb2 : (n b : ℤ) = 2 := by omega
+  rw [nb2] at X1 total
+  have K2 : |m a b| = 1 := by omega
+  have na3' : n a = 3 := by exact_mod_cast na3
+  have nb2' : n b = 2 := by exact_mod_cast nb2
+  have X2 : (2 : ℤ) ∣ X := by
+    have h1 := parity_of_sizes fun j => m a j * (n j : ℤ)
+    rwa [hb a ha, sub_zero, ← hX] at h1
+  have X4 : X = 4 := by omega
+  have Y1 : ¬(2 : ℤ) ∣ Y := by
+    have h1 := parity_of_sizes fun j => if j = a then 0 else m b j * (n j : ℤ)
+    rw [← hY] at h1
+    have h2 := he b nb2'
+    have h3 : ∑ j, m b j * (n j : ℤ) = m b a * n a + ∑ j, (if j = a then 0 else m b j * (n j : ℤ)) := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a), ← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+        ite_eq_left rfl, zero_add]
+      congr 1
+      exact Finset.sum_congr rfl fun j hj => by rw [ite_eq_right (Finset.ne_of_mem_erase hj)]
+    rw [h3, na3, hm a b] at h2
+    rcases abs_eq (zero_le_one) |>.1 K2 with h4 | h4 <;> rw [h4] at h2 <;> omega
+  rw [← hX, ← hY, ← hZ, ← hT']
+  refine ⟨na3', nb2', K2, X4, ?_, ?_⟩ <;> omega
+
+/-- How the strings run in the smallest sets. The stacks `a` and `b` hold three and two branes, and one string joins
+them. Two strings join `a` with the single branes `c` and `d`, one joins `b` with the single brane `e`, and for `r = 1`
+one more joins the single branes `f` and `g`. The numbers `s` and `t` are signs. The single branes need not be
+different. -/
+private def SmallShape (m : ι → ι → ℤ) (n : ι → ℕ) (s t r : ℤ) (a b c d e f g : ι) : Prop :=
+  (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1 ∧ n e = 1) ∧ (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧
+    (a ≠ b ∧ c ≠ a ∧ c ≠ b ∧ d ≠ a ∧ d ≠ b ∧ e ≠ a ∧ e ≠ b ∧ f ≠ a ∧ f ≠ b ∧ g ≠ a ∧ g ≠ b) ∧
+      (∀ j, m a j * n j = (if j = b then 2 * s else 0) - (if j = c then s else 0) - if j = d then s else 0) ∧
+      (∀ j, j ≠ a → m b j * n j = if j = e then t else 0) ∧
+      (∀ i j, i ≠ a → i ≠ b → j ≠ a → j ≠ b → m i j * ((n i : ℤ) * n j) =
+        (if i = f then if j = g then r else 0 else 0) - if i = g then if j = f then r else 0 else 0) ∧
+      ((stringsOnStacks m n).card = 14 ∧ r = 0 ∨ (stringsOnStacks m n).card = 15 ∧ r = 1 ∧ f ≠ g ∧ n f = 1 ∧ n g = 1)
+
+/-- Every set with at most fifteen matter fields and with lasting matter has this shape. -/
+private theorem shape_of_fifteen {m : ι → ι → ℤ} {n : ι → ℕ} (hm : ∀ i j, m j i = -m i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, m i j * n j = 0) (he : ∀ i, n i = 2 → (2 : ℤ) ∣ ∑ j, m i j * n j) {a b : ι}
+    (ha : 3 ≤ n a) (hb2 : 2 ≤ n b) (hab : m a b ≠ 0) (hT : (stringsOnStacks m n).card ≤ 15) :
+    ∃ s t r c d e f g, SmallShape m n s t r a b c d e f g := by
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have ne : a ≠ b := by
+    rintro rfl
+    exact hab (self a)
+  obtain ⟨na, nb, K1, X4, Y1, Z1⟩ := rows_of_fifteen hm hb he ha hb2 hab hT
+  obtain ⟨s, hs⟩ : ∃ s, s = m a b := ⟨_, rfl⟩
+  rw [← hs] at K1
+  have hs1 : s = 1 ∨ s = -1 := (abs_eq zero_le_one).1 K1
+  have unit : ∀ {x : ℤ} {k : ℕ} {z : ℤ}, (z = 1 ∨ z = -1) → x * k = z → k = 1 := fun {x k z} hz h => by
+    have h1 : (k : ℤ) ∣ z := ⟨x, by rw [← h]; ring⟩
+    have h2 : (k : ℤ) ∣ 1 := by
+      rcases hz with rfl | rfl
+      · exact h1
+      · exact (dvd_neg.1 h1)
+    exact Nat.dvd_one.1 (by exact_mod_cast h2)
+  -- the row of `a`
+  have rowa : ∃ c d, ∀ j,
+      m a j * n j = (if j = b then 2 * s else 0) - (if j = c then s else 0) - if j = d then s else 0 := by
+    have h1 : ∑ j, |m a j * (n j : ℤ) - if j = b then 2 * s else 0| = 2 := by
+      have h2 : ∀ j, |m a j * (n j : ℤ) - if j = b then 2 * s else 0| = |m a j * n j| - if j = b then 2 else 0 :=
+        fun j => by
+          split_ifs with hj
+          · rw [hj, nb, ← hs]
+            rcases hs1 with h | h <;> rw [h] <;> norm_num
+          · rw [sub_zero, sub_zero]
+      simp_rw [h2]
+      rw [Finset.sum_sub_distrib, X4, Finset.sum_ite_eq' Finset.univ b fun _ => (2 : ℤ)]
+      simp
+    obtain ⟨c, d, t, r, ht, hr, h2⟩ := two_left h1
+    have h3 : ∑ j, (m a j * (n j : ℤ) - if j = b then 2 * s else 0) = t + r := by
+      rw [Finset.sum_congr rfl fun j _ => h2 j, Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ c fun _ => t,
+        Finset.sum_ite_eq' Finset.univ d fun _ => r]
+      simp
+    rw [Finset.sum_sub_distrib, hb a ha, Finset.sum_ite_eq' Finset.univ b fun _ => 2 * s,
+      ite_eq_left (Finset.mem_univ b)] at h3
+    have ht' : t = -s := by omega
+    have hr' : r = -s := by omega
+    refine ⟨c, d, fun j => ?_⟩
+    have h4 := h2 j
+    rw [ht', hr'] at h4
+    split_ifs at h4 ⊢ <;> linarith
+  obtain ⟨c, d, ra⟩ := rowa
+  -- the row of `b`
+  obtain ⟨e, t, ht, rb'⟩ := one_left Y1
+  have rb : ∀ j, j ≠ a → m b j * n j = if j = e then t else 0 := fun j hj => by
+    have := rb' j
+    rwa [ite_eq_right hj] at this
+  have s0 : s ≠ 0 := by omega
+  have t0 : t ≠ 0 := by omega
+  have ca : c ≠ a := by
+    rintro rfl
+    have := ra c
+    rw [self, zero_mul, ite_eq_right ne, ite_eq_left rfl] at this
+    split_ifs at this <;> omega
+  have da : d ≠ a := by
+    rintro rfl
+    have := ra d
+    rw [self, zero_mul, ite_eq_right ne, ite_eq_left rfl] at this
+    split_ifs at this <;> omega
+  have bb := ra b
+  rw [← hs, nb, ite_eq_left rfl] at bb
+  have cb : c ≠ b := by
+    rintro rfl
+    rw [ite_eq_left rfl] at bb
+    split_ifs at bb <;> push_cast at bb <;> omega
+  have db : d ≠ b := by
+    rintro rfl
+    rw [ite_eq_left rfl, ite_eq_right cb.symm] at bb
+    push_cast at bb
+    omega
+  have ea : e ≠ a := by
+    rintro rfl
+    have := rb' e
+    rw [ite_eq_left rfl, ite_eq_left rfl] at this
+    exact t0 this.symm
+  have eb : e ≠ b := by
+    rintro rfl
+    have := rb e ne.symm
+    rw [self, zero_mul, ite_eq_left rfl] at this
+    exact t0 this.symm
+  -- the rest
+  obtain ⟨R, hR⟩ : ∃ R : ι × ι → ℤ, R = fun x => if x.1 = a ∨ x.1 = b ∨ x.2 = a ∨ x.2 = b then 0 else
+    m x.1 x.2 * ((n x.1 : ℤ) * n x.2) := ⟨_, rfl⟩
+  have Rsum : ∑ x, |R x| = 2 * ((stringsOnStacks m n).card : ℤ) - 28 := by
+    rw [← Z1, Fintype.sum_prod_type, hR]
+  have Rswap : ∀ x, R x.swap = -R x := fun x => by
+    rw [hR]
+    simp only [Prod.fst_swap, Prod.snd_swap]
+    by_cases h1 : x.1 = a ∨ x.1 = b ∨ x.2 = a ∨ x.2 = b
+    · rw [ite_eq_left h1, ite_eq_left (by tauto), neg_zero]
+    · rw [ite_eq_right h1, ite_eq_right (by tauto), hm x.1 x.2]
+      ring
+  have Rat : ∀ i j, i ≠ a → i ≠ b → j ≠ a → j ≠ b → m i j * ((n i : ℤ) * n j) = R (i, j) := fun i j i1 i2 j1 j2 => by
+    rw [hR]
+    simp only
+    rw [ite_eq_right (by tauto)]
+  have Rin : ∀ x, R x ≠ 0 → x.1 ≠ a ∧ x.1 ≠ b ∧ x.2 ≠ a ∧ x.2 ≠ b := fun x hx => by
+    by_contra h1
+    refine hx ?_
+    rw [hR]
+    simp only
+    rw [ite_eq_left (by tauto)]
+  have Rnn : 0 ≤ ∑ x, |R x| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have rest : ∃ r f g, (f ≠ a ∧ f ≠ b ∧ g ≠ a ∧ g ≠ b) ∧
+      (∀ i j, R (i, j) = (if i = f then if j = g then r else 0 else 0) - if i = g then if j = f then r else 0 else 0) ∧
+      ((stringsOnStacks m n).card = 14 ∧ r = 0 ∨
+        (stringsOnStacks m n).card = 15 ∧ r = 1 ∧ f ≠ g ∧ n f = 1 ∧ n g = 1) := by
+    have h1 : (stringsOnStacks m n).card = 14 ∨ (stringsOnStacks m n).card = 15 := by omega
+    rcases h1 with h1 | h1
+    · rw [h1] at Rsum
+      have h2 := none_left (Rsum.trans (by norm_num))
+      exact ⟨0, c, c, ⟨ca, cb, ca, cb⟩, fun i j => by rw [h2]; simp, Or.inl ⟨h1, rfl⟩⟩
+    · rw [h1] at Rsum
+      obtain ⟨x, y, z, w, hz, hw, h2⟩ := two_left (Rsum.trans (by norm_num))
+      have key : ∀ f g : ι, R (f, g) = 1 → (∀ i j, R (i, j) =
+          (if i = f then if j = g then 1 else 0 else 0) - if i = g then if j = f then 1 else 0 else 0) →
+          ∃ r f g, (f ≠ a ∧ f ≠ b ∧ g ≠ a ∧ g ≠ b) ∧ (∀ i j, R (i, j) =
+            (if i = f then if j = g then r else 0 else 0) - if i = g then if j = f then r else 0 else 0) ∧
+            ((stringsOnStacks m n).card = 14 ∧ r = 0 ∨
+              (stringsOnStacks m n).card = 15 ∧ r = 1 ∧ f ≠ g ∧ n f = 1 ∧ n g = 1) := fun f g h3 h4 => by
+        have h5 := Rin (f, g) (by rw [h3]; exact one_ne_zero)
+        have h6 := Rat f g h5.1 h5.2.1 h5.2.2.1 h5.2.2.2
+        rw [h3] at h6
+        refine ⟨1, f, g, h5, h4, Or.inr ⟨h1, rfl, ?_, ?_, ?_⟩⟩
+        · rintro rfl
+          rw [self, zero_mul] at h6
+          exact zero_ne_one h6
+        · exact unit (Or.inl rfl) (x := m f g * n g) (by rw [← h6]; ring)
+        · exact unit (Or.inl rfl) (x := m f g * n f) (by rw [← h6]; ring)
+      have hy : y = x.swap ∧ w = -z := by
+        have h3 := Rswap x
+        rw [h2, h2, ite_eq_left rfl] at h3
+        by_cases hxy : y = x
+        · exfalso
+          have h4 : z + w = 0 := by
+            rw [hxy, ite_eq_left rfl] at h3
+            split_ifs at h3 <;> omega
+          have h5 : ∑ p, |R p| = 0 := Finset.sum_eq_zero fun p _ => by
+            rw [h2, hxy]
+            split_ifs
+            · rw [h4, abs_zero]
+            · rw [add_zero, abs_zero]
+          omega
+        · rw [ite_eq_right (Ne.symm hxy)] at h3
+          by_cases h4 : x.swap = y
+          · refine ⟨h4.symm, ?_⟩
+            rw [ite_eq_left h4] at h3
+            split_ifs at h3 with h5
+            · exact absurd (h4.symm.trans h5) hxy
+            · omega
+          · rw [ite_eq_right h4] at h3
+            split_ifs at h3 <;> omega
+      obtain ⟨x1, x2⟩ := x
+      obtain ⟨rfl, rfl⟩ := hy
+      have h12 : x1 ≠ x2 := by
+        rintro rfl
+        have h3 := h2 (x1, x1)
+        have h4 := Rswap (x1, x1)
+        rw [Prod.swap_prod_mk] at h4
+        have h5 : ∑ p, |R p| = 0 := Finset.sum_eq_zero fun p _ => by
+          rw [h2, Prod.swap_prod_mk]
+          split_ifs
+          · rw [add_neg_cancel, abs_zero]
+          · rw [add_zero, abs_zero]
+        omega
+      rcases hz with rfl | rfl
+      · refine key x1 x2 ?_ fun i j => ?_
+        · rw [h2, Prod.swap_prod_mk, ite_eq_left rfl, ite_eq_right fun h3 => h12 (Prod.mk.inj h3).1, add_zero]
+        · rw [h2, Prod.swap_prod_mk]
+          simp only [Prod.mk.injEq, ite_and]
+          split_ifs <;> norm_num
+      · refine key x2 x1 ?_ fun i j => ?_
+        · rw [h2, Prod.swap_prod_mk, ite_eq_right fun h3 => h12 (Prod.mk.inj h3).2, ite_eq_left rfl, neg_neg, zero_add]
+        · rw [h2, Prod.swap_prod_mk]
+          simp only [Prod.mk.injEq, ite_and]
+          split_ifs <;> norm_num
+  obtain ⟨r, f, g, ⟨fa, fb, ga, gb⟩, hRfg, hlast⟩ := rest
+  have r01 : r = 0 ∨ r = 1 := by
+    rcases hlast with ⟨-, h1⟩ | ⟨-, h1, -⟩
+    · exact Or.inl h1
+    · exact Or.inr h1
+  have single : ∀ x, x ≠ a → x ≠ b → (m a x * n x = -s ∨ m a x * n x = -(2 * s)) → n x = 1 := fun x xa xb hx => by
+    rcases hx with hx | hx
+    · exact unit (z := -s) (by omega) hx
+    · by_contra h1
+      have h2 : (n x : ℤ) ∣ 2 := by
+        have h3 : (n x : ℤ) ∣ -(2 * s) := ⟨m a x, by rw [← hx]; ring⟩
+        rcases hs1 with h4 | h4 <;> rw [h4] at h3
+        · exact (dvd_neg.1 h3)
+        · exact h3
+      have h3 : n x ∣ 2 := by exact_mod_cast h2
+      have h4 : n x = 2 := ((Nat.dvd_prime Nat.prime_two).1 h3).resolve_left h1
+      have h5 : m a x = -s := by
+        rw [h4] at hx
+        push_cast at hx
+        omega
+      have h6 := he x h4
+      have h7 : ∑ j, m x j * (n j : ℤ) = 3 * s := by
+        rw [Finset.sum_eq_single a]
+        · rw [hm a x, h5, na]
+          push_cast
+          ring
+        · intro j _ ja
+          by_cases jb : j = b
+          · have h8 := rb x xa
+            rw [h4] at h8
+            rw [jb, hm b x]
+            have h9 : m b x = 0 := by
+              push_cast at h8
+              split_ifs at h8 <;> omega
+            rw [h9, neg_zero, zero_mul]
+          · have h8 := (Rat x j xa xb ja jb).trans (hRfg x j)
+            rw [h4, show m x j * (((2 : ℕ) : ℤ) * n j) = 2 * (m x j * n j) by push_cast; ring] at h8
+            obtain ⟨z, hz⟩ : ∃ z, z = m x j * (n j : ℤ) := ⟨_, rfl⟩
+            rw [← hz] at h8 ⊢
+            split_ifs at h8 <;> omega
+        · simp
+      rw [h7] at h6
+      omega
+  refine ⟨s, t, r, c, d, e, f, g, ⟨na, nb, ?_, ?_, ?_⟩, hs1, ht, ⟨ne, ca, cb, da, db, ea, eb, fa, fb, ga, gb⟩, ra, rb,
+    fun i j i1 i2 j1 j2 => (Rat i j i1 i2 j1 j2).trans (hRfg i j), hlast⟩
+  · refine single c ca cb ?_
+    rw [ra c, ite_eq_right cb, ite_eq_left rfl]
+    split_ifs
+    · exact Or.inr (by ring)
+    · exact Or.inl (by ring)
+  · refine single d da db ?_
+    rw [ra d, ite_eq_right db, ite_eq_left rfl]
+    split_ifs
+    · exact Or.inr (by ring)
+    · exact Or.inl (by ring)
+  · have h1 := rb e ea
+    rw [ite_eq_left rfl] at h1
+    exact unit ht h1
+
+/-- A sum over the strings on the stack `a`. -/
+private theorem sum_first {s : ℤ} {r : ι → ℤ} {b c d : ι}
+    (hr : ∀ j, r j = (if j = b then 2 * s else 0) - (if j = c then s else 0) - if j = d then s else 0) (F : ι → ℤ) :
+    ∑ j, r j * F j = 2 * s * F b - s * F c - s * F d := by
+  simp_rw [hr, sub_mul, ite_mul, zero_mul]
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ b fun j => 2 * s * F j,
+    Finset.sum_ite_eq' Finset.univ c fun j => s * F j, Finset.sum_ite_eq' Finset.univ d fun j => s * F j]
+  simp
+
+/-- What the demands on light say about a set of this shape. -/
+private theorem light_of_shape {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l) {s t r : ℤ}
+    {a b c d e f g : ι} (hS : SmallShape m n s t r a b c d e f g) :
+    2 * (l b - l a) = (l c - l a) + (l d - l a) ∧ 3 * s * (l b - l a) + t * (l e - l b) = 0 ∧
+      3 * (2 * s * (l b - l a) ^ 3 - s * (l c - l a) ^ 3 - s * (l d - l a) ^ 3) + 2 * t * (l e - l b) ^ 3 +
+        r * (l g - l f) ^ 3 = 0 := by
+  obtain ⟨⟨na, nb, nc, nd, ne'⟩, hs, ht, ⟨ne, ca, cb, da, db, ea, eb, fa, fb, ga, gb⟩, ra, rb, rest, -⟩ := hS
+  have hm := h.turned
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  have s0 : s ≠ 0 := by omega
+  have mab : m a b = s := by
+    have h1 := ra b
+    rw [nb, ite_eq_left rfl, ite_eq_right cb.symm, ite_eq_right db.symm] at h1
+    push_cast at h1
+    omega
+  have e1 := h.mixed a (by omega)
+  rw [sum_first ra fun j => l j - l a] at e1
+  have second : ∀ F : ι → ℤ, ∑ j, (if j = a then 0 else m b j * n j * F j) = t * F e := fun F => by
+    rw [Finset.sum_congr rfl fun j _ => show (if j = a then 0 else m b j * (n j : ℤ) * F j) =
+      if j = e then t * F j else 0 by
+      by_cases ja : j = a
+      · rw [ite_eq_left ja, ite_eq_right (ja ▸ ea.symm)]
+      · rw [ite_eq_right ja, rb j ja, ite_mul, zero_mul], Finset.sum_ite_eq' Finset.univ e fun j => t * F j]
+    simp
+  have e2 := h.mixed b (by omega)
+  have e2' : ∑ j, m b j * (n j : ℤ) * (l j - l b) = m b a * n a * (l a - l b) +
+      ∑ j, (if j = a then 0 else m b j * n j * (l j - l b)) := by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a), ← Finset.add_sum_erase _ _ (Finset.mem_univ a),
+      ite_eq_left rfl, zero_add]
+    congr 1
+    exact Finset.sum_congr rfl fun j hj => by rw [ite_eq_right (Finset.ne_of_mem_erase hj)]
+  rw [e2', second fun j => l j - l b, hm a b, mab, na] at e2
+  have e3 := h.cubed
+  rw [split_two ne fun i => by rw [self, zero_mul, zero_mul]] at e3
+  have r1 : ∑ j, m a j * ((n a : ℤ) * n j) * (l j - l a) ^ 3 =
+      3 * (2 * s * (l b - l a) ^ 3 - s * (l c - l a) ^ 3 - s * (l d - l a) ^ 3) := by
+    rw [← sum_first ra fun j => (l j - l a) ^ 3, Finset.mul_sum, na]
+    exact Finset.sum_congr rfl fun j _ => by push_cast; ring
+  have r2 : ∑ i, m i a * ((n i : ℤ) * n a) * (l a - l i) ^ 3 =
+      3 * (2 * s * (l b - l a) ^ 3 - s * (l c - l a) ^ 3 - s * (l d - l a) ^ 3) := by
+    rw [← sum_first ra fun j => (l j - l a) ^ 3, Finset.mul_sum, na]
+    exact Finset.sum_congr rfl fun j _ => by rw [hm a j]; push_cast; ring
+  have r3 : ∑ j, (if j = a then 0 else m b j * ((n b : ℤ) * n j) * (l j - l b) ^ 3) = 2 * (t * (l e - l b) ^ 3) := by
+    rw [← second fun j => (l j - l b) ^ 3, Finset.mul_sum, nb]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs
+    · rw [mul_zero]
+    · push_cast
+      ring
+  have r4 : ∑ i, (if i = a then 0 else m i b * ((n i : ℤ) * n b) * (l b - l i) ^ 3) = 2 * (t * (l e - l b) ^ 3) := by
+    rw [← second fun j => (l j - l b) ^ 3, Finset.mul_sum, nb]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs
+    · rw [mul_zero]
+    · rw [hm b j]
+      push_cast
+      ring
+  have r5 : ∑ i, ∑ j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j) * (l j - l i) ^ 3) =
+      2 * (r * (l g - l f) ^ 3) := by
+    have h1 : ∀ i j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j) * (l j - l i) ^ 3) =
+        (if i = f then if j = g then r * (l g - l f) ^ 3 else 0 else 0) -
+          if i = g then if j = f then r * (l f - l g) ^ 3 else 0 else 0 := fun i j => by
+      by_cases h2 : i = a ∨ i = b ∨ j = a ∨ j = b
+      · rw [ite_eq_left h2]
+        have h3 : ¬(i = f ∧ j = g) := by
+          rintro ⟨rfl, rfl⟩
+          tauto
+        have h4 : ¬(i = g ∧ j = f) := by
+          rintro ⟨rfl, rfl⟩
+          tauto
+        rw [← ite_and, ← ite_and, ite_eq_right h3, ite_eq_right h4, sub_zero]
+      · rw [ite_eq_right h2]
+        push Not at h2
+        rw [rest i j h2.1 h2.2.1 h2.2.2.1 h2.2.2.2]
+        rw [sub_mul]
+        congr 1
+        · split_ifs with x1 x2
+          · rw [x1, x2]
+          · rw [zero_mul]
+          · rw [zero_mul]
+        · split_ifs with x1 x2
+          · rw [x1, x2]
+          · rw [zero_mul]
+          · rw [zero_mul]
+    simp_rw [h1]
+    simp only [Finset.sum_sub_distrib]
+    rw [Finset.sum_congr rfl fun i _ => show (∑ j, if i = f then if j = g then r * (l g - l f) ^ 3 else 0 else 0) =
+      if i = f then r * (l g - l f) ^ 3 else 0 by split_ifs <;> simp,
+      Finset.sum_congr rfl fun i _ => show (∑ j, if i = g then if j = f then r * (l f - l g) ^ 3 else 0 else 0) =
+        if i = g then r * (l f - l g) ^ 3 else 0 by split_ifs <;> simp]
+    simp
+    ring
+  rw [r1, r2, r3, r4, r5] at e3
+  refine ⟨?_, ?_, by linarith⟩
+  · have h1 : s * (2 * (l b - l a) - (l c - l a) - (l d - l a)) = 0 := by linear_combination e1
+    have h2 := (mul_eq_zero.1 h1).resolve_left s0
+    linarith
+  · push_cast at e2
+    linear_combination e2
+
+/-- The step from number theory: by Fermat's last theorem for cubes the strings of the two antiquarks have the
+charges `4 * q` and `-(2 * q)`, in one order or the other, if light gives the left-handed quarks a charge `q` other
+than zero. -/
+private theorem charges_by_fermat {s t q C D E W : ℤ} (hs : s = 1 ∨ s = -1) (ht : t = 1 ∨ t = -1) (hq : q ≠ 0)
+    (h1 : 2 * q = C + D) (h2 : 3 * s * q + t * E = 0)
+    (h3 : 3 * (2 * s * q ^ 3 - s * C ^ 3 - s * D ^ 3) + 2 * t * E ^ 3 + W ^ 3 = 0) :
+    (C = 4 * q ∧ D = -(2 * q) ∨ C = -(2 * q) ∧ D = 4 * q) ∧ W = 6 * s * q := by
+  have ss : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
+  have hE : E = -(3 * s * t * q) := by
+    rcases ht with rfl | rfl
+    · linarith
+    · linarith
+  have hD : D = 2 * q - C := by linarith
+  have key : (2 * C + D) ^ 3 + (C + 2 * D) ^ 3 = (s * W) ^ 3 := by
+    have h4 : (s * W) ^ 3 = s * W ^ 3 := by
+      rcases hs with rfl | rfl <;> ring
+    have h5 : W ^ 3 = -(3 * (2 * s * q ^ 3 - s * C ^ 3 - s * D ^ 3) + 2 * t * E ^ 3) := by linarith
+    rw [h4, h5, hE, hD]
+    rcases hs with rfl | rfl <;> rcases ht with rfl | rfl <;> ring
+  have flt := fermatLastTheoremFor_iff_int.1 fermatLastTheoremThree
+  have cube : ∀ {x z : ℤ}, x ^ 3 = z ^ 3 → x = z := fun {x z} h => (Odd.pow_inj (by decide : Odd 3)).1 h
+  have hW : ∀ {z : ℤ}, s * W = z → W = s * z := fun {z} h => by rw [← h, ← mul_assoc, ss, one_mul]
+  by_cases w1 : 2 * C + D = 0
+  · rw [w1] at key
+    have h6 : W = s * (C + 2 * D) := hW (cube (by rw [← key]; ring))
+    have h7 : C = -(2 * q) := by linarith
+    have h8 : D = 4 * q := by linarith
+    refine ⟨Or.inr ⟨h7, h8⟩, ?_⟩
+    rw [h6, h7, h8]
+    ring
+  · by_cases w2 : C + 2 * D = 0
+    · rw [w2] at key
+      have h6 : W = s * (2 * C + D) := hW (cube (by rw [← key]; ring))
+      have h7 : C = 4 * q := by linarith
+      have h8 : D = -(2 * q) := by linarith
+      refine ⟨Or.inl ⟨h7, h8⟩, ?_⟩
+      rw [h6, h7, h8]
+      ring
+    · by_cases w3 : s * W = 0
+      · rw [w3] at key
+        have h6 : 2 * C + D = -(C + 2 * D) := cube (by linear_combination key)
+        exact absurd (by linarith : q = 0) hq
+      · exact absurd key (flt _ _ _ w1 w2 w3)
+
+/-- The strings on the stack `a`, sorted by their direction. -/
+private theorem toNat_first {M : Type*} [AddCommMonoid M] {n : ι → ℕ} {r : ι → ℤ} {b c d : ι} (nb : n b = 2)
+    (nc : n c = 1) (nd : n d = 1) (cb : c ≠ b) (db : d ≠ b)
+    (hr : ∀ j, r j * n j = (if j = b then 2 else 0) - (if j = c then 1 else 0) - if j = d then 1 else 0) {H : ι → M}
+    (h0 : ∀ j, n j = 0 → H j = 0) :
+    ∑ j, (r j).toNat • H j = H b ∧ ∑ j, (-r j).toNat • H j = H c + H d := by
+  have rb : r b = 1 := by
+    have h1 := hr b
+    rw [nb, ite_eq_left rfl, ite_eq_right cb.symm, ite_eq_right db.symm] at h1
+    push_cast at h1
+    omega
+  constructor
+  · rw [Finset.sum_eq_single b, rb]
+    · exact one_smul ℕ (H b)
+    · intro j _ jb
+      by_cases hj : n j = 0
+      · rw [h0 j hj, smul_zero]
+      · have h1 := hr j
+        rw [ite_eq_right jb] at h1
+        have h2 : (0 : ℤ) < n j := by exact_mod_cast Nat.pos_of_ne_zero hj
+        have h3 : r j ≤ 0 := by
+          by_contra h3
+          have h4 := mul_pos (not_le.1 h3) h2
+          split_ifs at h1 <;> omega
+        rw [Int.toNat_of_nonpos h3, zero_smul]
+    · simp
+  · have key : ∀ j, (-r j).toNat • H j = (if j = c then H j else 0) + if j = d then H j else 0 := fun j => by
+      by_cases hj : n j = 0
+      · rw [h0 j hj, smul_zero]
+        simp
+      · by_cases jb : j = b
+        · rw [jb, rb, ite_eq_right cb.symm, ite_eq_right db.symm, add_zero]
+          exact zero_smul ℕ (H b)
+        · have h1 := hr j
+          rw [ite_eq_right jb] at h1
+          by_cases jc : j = c
+          · have h2 : n j = 1 := jc ▸ nc
+            rw [h2, ite_eq_left jc] at h1
+            rw [ite_eq_left jc]
+            by_cases jd : j = d
+            · rw [ite_eq_left jd] at h1 ⊢
+              rw [show (-r j).toNat = 2 by push_cast at h1; omega, two_smul]
+            · rw [ite_eq_right jd] at h1 ⊢
+              rw [show (-r j).toNat = 1 by push_cast at h1; omega, one_smul, add_zero]
+          · rw [ite_eq_right jc] at h1 ⊢
+            by_cases jd : j = d
+            · have h2 : n j = 1 := jd ▸ nd
+              rw [h2, ite_eq_left jd] at h1
+              rw [ite_eq_left jd, show (-r j).toNat = 1 by push_cast at h1; omega, one_smul, zero_add]
+            · rw [ite_eq_right jd] at h1 ⊢
+              have h2 : r j = 0 := (mul_eq_zero.1 (h1.trans (by norm_num))).resolve_right (by exact_mod_cast hj)
+              rw [h2, add_zero]
+              exact zero_smul ℕ (H j)
+    simp_rw [key]
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ c H, Finset.sum_ite_eq' Finset.univ d H]
+    simp
+
+/-- The strings on the stack `b`, sorted by their direction. -/
+private theorem toNat_second {M : Type*} [AddCommMonoid M] {n : ι → ℕ} {r : ι → ℤ} {a e : ι} (ne : n e = 1) (ea : e ≠ a)
+    (hr : ∀ j, j ≠ a → r j * n j = if j = e then 1 else 0) {H : ι → M} (h0 : ∀ j, n j = 0 → H j = 0) :
+    ∑ j, (if j = a then 0 else (r j).toNat • H j) = H e ∧ ∑ j, (if j = a then 0 else (-r j).toNat • H j) = 0 := by
+  have re : r e = 1 := by
+    have h1 := hr e ea
+    rw [ne, ite_eq_left rfl] at h1
+    push_cast at h1
+    omega
+  have r0 : ∀ j, j ≠ a → j ≠ e → n j ≠ 0 → r j = 0 := fun j ja je hj => by
+    have h1 := hr j ja
+    rw [ite_eq_right je] at h1
+    exact (mul_eq_zero.1 h1).resolve_right (by exact_mod_cast hj)
+  constructor
+  · rw [Finset.sum_eq_single e, ite_eq_right ea, re]
+    · exact one_smul ℕ (H e)
+    · intro j _ je
+      split_ifs with ja
+      · rfl
+      · by_cases hj : n j = 0
+        · rw [h0 j hj, smul_zero]
+        · rw [r0 j ja je hj]
+          exact zero_smul ℕ (H j)
+    · simp
+  · refine Finset.sum_eq_zero fun j _ => ?_
+    split_ifs with ja
+    · rfl
+    · by_cases hj : n j = 0
+      · rw [h0 j hj, smul_zero]
+      · by_cases je : j = e
+        · rw [je, re]
+          exact zero_smul ℕ (H e)
+        · rw [r0 j ja je hj]
+          exact zero_smul ℕ (H j)
+
+/-- The last string, sorted by its direction. -/
+private theorem toNat_last {M : Type*} [AddCommMonoid M] {m : ι → ι → ℤ} {n : ι → ℕ} {a b f g : ι}
+    (hfg : f ≠ a ∧ f ≠ b ∧ g ≠ a ∧ g ≠ b) (nf : n f = 1) (ng : n g = 1) (ne : f ≠ g)
+    (hr : ∀ i j, i ≠ a → i ≠ b → j ≠ a → j ≠ b → m i j * ((n i : ℤ) * n j) =
+      (if i = f then if j = g then 1 else 0 else 0) - if i = g then if j = f then 1 else 0 else 0) {G : ι → ι → M}
+    (h0 : ∀ i j, n i = 0 ∨ n j = 0 → G i j = 0) :
+    ∑ i, ∑ j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else (m i j).toNat • G i j) = G f g := by
+  have key : ∀ i j, (if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else (m i j).toNat • G i j) =
+      if i = f then if j = g then G i j else 0 else 0 := fun i j => by
+    by_cases h1 : i = f ∧ j = g
+    · obtain ⟨rfl, rfl⟩ := h1
+      rw [ite_eq_right (by tauto), ite_eq_left rfl, ite_eq_left rfl]
+      have h2 := hr i j hfg.1 hfg.2.1 hfg.2.2.1 hfg.2.2.2
+      rw [nf, ng, ite_eq_left rfl, ite_eq_left rfl, ite_eq_right ne] at h2
+      rw [show m i j = 1 by push_cast at h2; omega]
+      exact one_smul ℕ (G i j)
+    · rw [← ite_and, ite_eq_right h1]
+      split_ifs with h2
+      · rfl
+      · push Not at h2
+        by_cases h3 : n i = 0 ∨ n j = 0
+        · rw [h0 i j h3, smul_zero]
+        · push Not at h3
+          have h4 := hr i j h2.1 h2.2.1 h2.2.2.1 h2.2.2.2
+          rw [← ite_and, ite_eq_right h1] at h4
+          have h5 : (0 : ℤ) < (n i : ℤ) * n j := by
+            exact_mod_cast Nat.mul_pos (Nat.pos_of_ne_zero h3.1) (Nat.pos_of_ne_zero h3.2)
+          have h6 : m i j ≤ 0 := by
+            by_contra h6
+            have h7 := mul_pos (not_le.1 h6) h5
+            split_ifs at h4 <;> omega
+          rw [Int.toNat_of_nonpos h6, zero_smul]
+  simp_rw [key]
+  rw [Finset.sum_congr rfl fun i _ => show (∑ j, if i = f then if j = g then G i j else 0 else 0) =
+    if i = f then G i g else 0 by split_ifs <;> simp]
+  simp
+
+/-- Puts the charge `k` under light next to the other charges. -/
+private def tag (α : ℤ) (x : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ × ℤ := (x.1, x.2.1, x.2.2, α)
+
+/-- The charges of a string if all branes of a stack have the same charge under light. -/
+private theorem tagged (A B : Multiset (ℤ × ℤ × ℤ)) (α β : ℤ) :
+    (A.map (tag α) ×ˢ B.map (tag β)).map (fun x => x.2 - x.1) =
+      ((A ×ˢ B).map fun x => x.2 - x.1).map (tag (β - α)) := by
+  induction A using Multiset.induction_on with
+  | empty => simp
+  | cons x A ih =>
+    rw [Multiset.map_cons, Multiset.cons_product, Multiset.cons_product, Multiset.map_add, ih, Multiset.map_add,
+      Multiset.map_add]
+    simp only [Multiset.map_map]
+    rfl
+
+/-- The strings of a set of this shape with fifteen fields have, charge by charge, the charges of one family. -/
+private theorem weights_of_shape {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (hm : ∀ i j, m j i = -m i j) {s t y : ℤ}
+    {a b c d e f g : ι} (hS : SmallShape m n s t 1 a b c d e f g) (h1 : l b - l a = s * y)
+    (h2 : l c - l a = 4 * (s * y) ∧ l d - l a = -(2 * (s * y)) ∨ l c - l a = -(2 * (s * y)) ∧ l d - l a = 4 * (s * y))
+    (h3 : t * (l e - l b) = -(3 * y)) (h4 : l g - l f = 6 * y) :
+    stringWeights m (lightWeights s a b n l) =
+      (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2) := by
+  obtain ⟨⟨na, nb, nc, nd, n5⟩, hs, ht, ⟨ne, ca, cb, da, db, ea, eb, fa, fb, ga, gb⟩, ra, rb, rest, hlast⟩ := hS
+  obtain ⟨-, -, fg, nf, ng⟩ := hlast.resolve_left fun h => one_ne_zero h.2
+  have self : ∀ i, m i i = 0 := fun i => by
+    have := hm i i
+    omega
+  obtain ⟨A, hA⟩ : ∃ A : Multiset (ℤ × ℤ × ℤ), A = {(-s, 0, 0), (s, -s, 0), (0, s, 0)} := ⟨_, rfl⟩
+  obtain ⟨L, hL⟩ : ∃ L : Multiset (ℤ × ℤ × ℤ), L = {(0, 0, 1), (0, 0, -1)} := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E : Multiset (ℤ × ℤ × ℤ), E = {(0, 0, 0)} := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Multiset (ℤ × ℤ × ℤ), Q = {(1, 0, 1), (1, 0, -1), (-1, 1, 1), (-1, 1, -1), (0, -1, 1),
+    (0, -1, -1)} := ⟨_, rfl⟩
+  obtain ⟨U, hU⟩ : ∃ U : Multiset (ℤ × ℤ × ℤ), U = {(-1, 0, 0), (1, -1, 0), (0, 1, 0)} := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = lightWeights s a b n l := ⟨_, rfl⟩
+  have Ba : B a = A.map (tag (l a)) := by
+    rw [hB, lightWeights, ite_eq_left rfl, hA]
+    rfl
+  have Bb : B b = L.map (tag (l b)) := by
+    rw [hB, lightWeights, ite_eq_right ne.symm, ite_eq_left rfl, hL]
+    rfl
+  have B1 : ∀ x, x ≠ a → x ≠ b → n x = 1 → B x = E.map (tag (l x)) := fun x xa xb nx => by
+    rw [hB, lightWeights, ite_eq_right xa, ite_eq_right xb, nx, hE]
+    rfl
+  have B0 : ∀ x, n x = 0 → B x = 0 := fun x nx => by
+    rw [hB, lightWeights, ite_eq_right (by rintro rfl; omega), ite_eq_right (by rintro rfl; omega), nx]
+    rfl
+  obtain ⟨G, hG⟩ : ∃ G : ι → ι → Multiset (ℤ × ℤ × ℤ × ℤ), G = fun i j => (B i ×ˢ B j).map fun x => x.2 - x.1 :=
+    ⟨_, rfl⟩
+  have G0 : ∀ i j, n i = 0 ∨ n j = 0 → G i j = 0 := fun i j h => by
+    rw [hG]
+    rcases h with h | h
+    · simp only [B0 i h, Multiset.zero_product, Multiset.map_zero]
+    · simp only [B0 j h, Multiset.product_zero, Multiset.map_zero]
+  have Gab : G a b = ((A ×ˢ L).map fun x => x.2 - x.1).map (tag (l b - l a)) := by
+    rw [hG]
+    simp only
+    rw [Ba, Bb, tagged]
+  have Gba : G b a = ((L ×ˢ A).map fun x => x.2 - x.1).map (tag (l a - l b)) := by
+    rw [hG]
+    simp only
+    rw [Ba, Bb, tagged]
+  have Gax : ∀ x, x ≠ a → x ≠ b → n x = 1 → G a x = ((A ×ˢ E).map fun x => x.2 - x.1).map (tag (l x - l a)) :=
+    fun x xa xb nx => by
+      rw [hG]
+      simp only
+      rw [Ba, B1 x xa xb nx, tagged]
+  have Gxa : ∀ x, x ≠ a → x ≠ b → n x = 1 → G x a = ((E ×ˢ A).map fun x => x.2 - x.1).map (tag (l a - l x)) :=
+    fun x xa xb nx => by
+      rw [hG]
+      simp only
+      rw [Ba, B1 x xa xb nx, tagged]
+  have Gbe : G b e = L.map (tag (l e - l b)) := by
+    rw [hG]
+    simp only
+    rw [Bb, B1 e ea eb n5, tagged, hL, hE]
+    congr 1
+    decide +kernel
+  have Geb : G e b = L.map (tag (l b - l e)) := by
+    rw [hG]
+    simp only
+    rw [Bb, B1 e ea eb n5, tagged, hL, hE]
+    congr 1
+  have Gfg : G f g = E.map (tag (l g - l f)) := by
+    rw [hG]
+    simp only
+    rw [B1 f fa fb nf, B1 g ga gb ng, tagged, hE]
+    congr 1
+  have scale : ∀ (k : ℤ) (W : Multiset (ℤ × ℤ × ℤ)), (W.map (tag k)).map (fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) =
+      W.map (tag (y * k)) := fun k W => by
+    rw [Multiset.map_map]
+    rfl
+  have fam : (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) = Q.map (tag 1) + (U.map (tag (-4)) + U.map (tag 2)) +
+      L.map (tag (-3)) + E.map (tag 6) := by
+    rw [hQ, hU, hL, hE]
+    decide +kernel
+  have goal : ∀ {X Y V : Multiset (ℤ × ℤ × ℤ × ℤ)}, X = Q.map (tag y) →
+      Y = U.map (tag (-(4 * y))) + U.map (tag (2 * y)) → V = L.map (tag (-(3 * y))) →
+      X + Y + V + G f g =
+        (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2) :=
+    fun {X Y V} h5 h6 h7 => by
+      rw [h5, h6, h7, Gfg, h4, fam]
+      simp only [Multiset.map_add, scale]
+      rw [mul_one, show y * -4 = -(4 * y) by ring, show y * 2 = 2 * y by ring, show y * -3 = -(3 * y) by ring,
+        show y * 6 = 6 * y by ring]
+  have start : stringWeights m B = ∑ i, ∑ j, (m i j).toNat • G i j := by
+    rw [stringWeights, hG]
+  have last := toNat_last ⟨fa, fb, ga, gb⟩ nf ng fg rest G0
+  have weak : ∑ j, (if j = a then 0 else (m b j).toNat • G b j) + ∑ i, (if i = a then 0 else (m i b).toNat • G i b) =
+      L.map (tag (-(3 * y))) := by
+    have flip : ∀ i, (if i = a then 0 else (m i b).toNat • G i b) = if i = a then 0 else (-m b i).toNat • G i b :=
+      fun i => by rw [hm b i]
+    simp_rw [flip]
+    rcases ht with rfl | rfl
+    · rw [(toNat_second n5 ea rb fun j hj => G0 b j (Or.inr hj)).1,
+        (toNat_second n5 ea rb fun j hj => G0 j b (Or.inl hj)).2, add_zero, Gbe,
+        show l e - l b = -(3 * y) by linarith]
+    · have rb' : ∀ j, j ≠ a → -m b j * (n j : ℤ) = if j = e then 1 else 0 := fun j hj => by
+        rw [neg_mul, rb j hj]
+        split_ifs <;> norm_num
+      have h5 := (toNat_second n5 ea rb' (H := fun j => G b j) fun j hj => G0 b j (Or.inr hj)).2
+      have h6 := (toNat_second n5 ea rb' (H := fun j => G j b) fun j hj => G0 j b (Or.inl hj)).1
+      simp only [neg_neg] at h5
+      rw [h5, h6, zero_add, Geb, show l b - l e = -(3 * y) by linarith]
+  have flip : ∀ i, (m i a).toNat • G i a = (-m a i).toNat • G i a := fun i => by rw [hm a i]
+  rw [← hB, start, split_two ne fun i => by rw [self]; exact zero_smul ℕ (G i i), last, weak]
+  simp_rw [flip]
+  rcases hs with rfl | rfl
+  · have ra' : ∀ j, m a j * n j = (if j = b then 2 else 0) - (if j = c then 1 else 0) - if j = d then 1 else 0 := ra
+    rw [(toNat_first nb nc nd cb db ra' fun j hj => G0 a j (Or.inr hj)).1,
+      (toNat_first nb nc nd cb db ra' fun j hj => G0 j a (Or.inl hj)).2]
+    refine goal ?_ ?_ rfl
+    · rw [Gab, h1, one_mul, hA, hL, hQ]
+      congr 1
+    · have hEA : (E ×ˢ A).map (fun x => x.2 - x.1) = U := by
+        rw [hE, hA, hU]
+        decide +kernel
+      rw [Gxa c ca cb nc, Gxa d da db nd, hEA]
+      rcases h2 with ⟨h5, h6⟩ | ⟨h5, h6⟩
+      · rw [show l a - l c = -(4 * y) by linarith, show l a - l d = 2 * y by linarith]
+      · rw [show l a - l c = 2 * y by linarith, show l a - l d = -(4 * y) by linarith, add_comm]
+  · have ra' : ∀ j, -m a j * n j = (if j = b then 2 else 0) - (if j = c then 1 else 0) - if j = d then 1 else 0 :=
+      fun j => by
+        rw [neg_mul, ra j]
+        split_ifs <;> norm_num
+    have h5 := (toNat_first nb nc nd cb db ra' (H := fun j => G a j) fun j hj => G0 a j (Or.inr hj)).2
+    have h6 := (toNat_first nb nc nd cb db ra' (H := fun j => G j a) fun j hj => G0 j a (Or.inl hj)).1
+    simp only [neg_neg] at h5
+    rw [h5, h6, add_comm (G a c + G a d)]
+    refine goal ?_ ?_ rfl
+    · rw [Gba, show l a - l b = y by linarith, hA, hL, hQ]
+      congr 1
+      decide +kernel
+    · have hAE : (A ×ˢ E).map (fun x => x.2 - x.1) = U := by
+        rw [hE, hA, hU]
+        decide +kernel
+      rw [Gax c ca cb nc, Gax d da db nd, hAE]
+      rcases h2 with ⟨h5, h6⟩ | ⟨h5, h6⟩
+      · rw [show l c - l a = -(4 * y) by linarith, show l d - l a = 2 * y by linarith]
+      · rw [show l c - l a = 2 * y by linarith, show l d - l a = -(4 * y) by linarith, add_comm]
+
+/-- **Let strings between stacks of branes be all the matter, let the forces `SU(n)` of the stacks have no anomaly, and
+let them keep some matter massless. Then there are at least fourteen matter fields.** Fourteen are enough
+(`fourteen_fields_on_eight_branes`). As far as the forces `SU(n)` go, they are then those of one family without the
+positron, or their mirror image (this is in the proof and not in the statement). No anomaly means here that as many
+strings end as start on every stack of three or more branes, and that the number of doublets on every stack of two is
+even (Witten's `SU(2)` anomaly). If that number could be odd, twelve fields would be enough (by hand). Light is not
+asked for. If it has to act on all matter, fifteen are needed (`one_family_is_the_smallest_matter_iff`). -/
+theorem lasting_matter_needs_fourteen_fields {m : ι → ι → ℤ} {n : ι → ℕ} (hm : ∀ i j, m j i = -m i j)
+    (hb : ∀ i, 3 ≤ n i → ∑ j, m i j * n j = 0) (he : ∀ i, n i = 2 → (2 : ℤ) ∣ ∑ j, m i j * n j)
+    (h : StaysMassless (stringsOnStacks m n)) : 14 ≤ (stringsOnStacks m n).card := by
+  obtain ⟨a, b, ha, hb2, hab⟩ := (matter_lasts_iff hm hb).1 h
+  by_contra h1
+  have h2 := (rows_of_fifteen hm hb he ha hb2 hab (by omega)).2.2.2.2.2
+  have h3 : 0 ≤ ∑ i, ∑ j, |if i = a ∨ i = b ∨ j = a ∨ j = b then 0 else m i j * ((n i : ℤ) * n j)| :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+  omega
+
+/-- If light acts on all matter, there are at least fifteen fields, and with fifteen the matter is one family. -/
+private theorem light_on_all_counts {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l)
+    (hl : LightActsOnAll m n l) :
+    15 ≤ (stringsOnStacks m n).card ∧ ((stringsOnStacks m n).card = 15 → ∃ s y a b, (s = 1 ∨ s = -1) ∧ y ≠ 0 ∧
+      n a = 3 ∧ n b = 2 ∧ stringWeights m (lightWeights s a b n l) =
+        (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) := by
+  obtain ⟨a, b, ha, hb2, hab⟩ := (matter_lasts_iff h.turned h.no_anomaly).1 h.lasts
+  have key : (stringsOnStacks m n).card ≤ 15 → (stringsOnStacks m n).card = 15 ∧ ∃ s y a b, (s = 1 ∨ s = -1) ∧ y ≠ 0 ∧
+      n a = 3 ∧ n b = 2 ∧ stringWeights m (lightWeights s a b n l) =
+        (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2) := fun hT => by
+    obtain ⟨s, t, r, c, d, e, f, g, hS⟩ := shape_of_fifteen h.turned h.no_anomaly h.even_doublets ha hb2 hab hT
+    obtain ⟨e1, e2, e3⟩ := light_of_shape h hS
+    have hq : l b - l a ≠ 0 := sub_ne_zero.2 (hl a b hab (by omega) (by omega)).symm
+    obtain ⟨hn, hs, ht, -, -, -, -, hlast⟩ := id hS
+    have ss : s * s = 1 := by rcases hs with h4 | h4 <;> rw [h4] <;> norm_num
+    have tt : t * t = 1 := by rcases ht with h4 | h4 <;> rw [h4] <;> norm_num
+    have r3 : (r * (l g - l f)) ^ 3 = r * (l g - l f) ^ 3 := by
+      rcases hlast with ⟨-, h4⟩ | ⟨-, h4, -⟩ <;> rw [h4] <;> ring
+    obtain ⟨h5, h6⟩ := charges_by_fermat hs ht hq e1 e2 (r3.symm ▸ e3)
+    have s0 : s ≠ 0 := by rintro rfl; norm_num at ss
+    rcases hlast with ⟨-, h7⟩ | ⟨h15, h7, -⟩
+    · rw [h7, zero_mul] at h6
+      exact absurd h6.symm (mul_ne_zero (mul_ne_zero (by norm_num) s0) hq)
+    · subst h7
+      rw [one_mul] at h6
+      have hy : s * (s * (l b - l a)) = l b - l a := by rw [← mul_assoc, ss, one_mul]
+      refine ⟨h15, s, s * (l b - l a), a, b, hs, mul_ne_zero s0 hq, hn.1, hn.2.1,
+        weights_of_shape h.turned hS hy.symm ?_ ?_ ?_⟩
+      · rw [hy]
+        exact h5
+      · linear_combination e2
+      · rw [h6]
+        ring
+  refine ⟨?_, fun h1 => (key h1.le).2⟩
+  by_contra h1
+  have := (key (by omega)).1
+  omega
+
+/-- One family meets the demands, and light acts on all of it. -/
+private theorem one_family_all_charged : ∃ (m : Fin 4 → Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ),
+    LastsWithLight m n l ∧ LightActsOnAll m n l ∧ (stringsOnStacks m n).card = 15 := by
+  have h3 : CarriesFamiliesWithLight 1 0 1 ![![0, 1, -1, -1], ![-1, 0, 0, 1], ![1, 0, 0, -1], ![1, -1, 1, 0]]
+      (![3, 2, 1, 1] : Fin 4 → ℕ) (![-1, 0, 3, -3] : Fin 4 → ℤ) 0 1 2 3 := by
+    unfold CarriesFamiliesWithLight
+    decide +kernel
+  have h2 := families_with_light_pass one_ne_zero one_ne_zero (by decide +kernel) h3
+  refine ⟨_, _, _, h2, ?_, (one_family_count h2 (Or.inl rfl) (Or.inl rfl) one_ne_zero h3).1⟩
+  unfold LightActsOnAll
+  decide +kernel
+
+/-- **Take all sets of stacks with light in which strings between the stacks are the only matter, neither light nor the
+forces `SU(n)` have an anomaly, the forces `SU(n)` alone keep some matter massless, and light acts on all matter. The
+sets with the fewest matter fields are exactly those whose matter is one family of the Standard Model or its mirror
+image, with all hypercharges.** They have fifteen matter fields. Nothing else is counted, neither the branes nor the
+forces, and no number of our world is among the hypotheses. The statement compares the charges of all strings under the
+strong force, the weak force and light with those of `smFamily`, where light is `6Y` times a unit `y`. For `s = -1`
+colour is turned over in `lightWeights`, so the matter is the mirror image of a family. The strings of the antiquarks,
+of the leptons' doublet and of the positron may end on up to five different single branes. The charges come from
+Fermat's last theorem for cubes (`fermatLastTheoremThree` in Mathlib), as N. Lohitsiri and D. Tong found for one family
+that is put in (SciPost Phys. 8 (2020), 009). If light also had to have no anomaly together with gravity, simple algebra
+would do in its place (by hand). One family also closes up exactly if empty places are added
+(`families_close_with_empty_places`), so the closing would change nothing here. But the rule was put together after the
+answer was known. That light acts on all matter is a choice. Without it fourteen fields are enough
+(`fourteen_fields_on_eight_branes`). And our world has three families and a Higgs field. Any number of families meets
+the demands (`families_with_light_pass`), and more than one is just not the smallest. -/
+theorem one_family_is_the_smallest_matter_iff {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} (h : LastsWithLight m n l)
+    (hl : LightActsOnAll m n l) :
+    (∃ s y a b, (s = 1 ∨ s = -1) ∧ y ≠ 0 ∧ n a = 3 ∧ n b = 2 ∧ stringWeights m (lightWeights s a b n l) =
+        (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)).map fun w => (w.1, w.2.1, w.2.2.1, y * w.2.2.2)) ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ}, LastsWithLight m' n' l' →
+        LightActsOnAll m' n' l' → (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card := by
+  constructor
+  · rintro ⟨s, y, a, b, -, -, na, nb, hW⟩ κ _ _ m' n' l' h' hl'
+    have cards : ∀ j, (lightWeights s a b n l j).card = n j := fun j => by
+      rw [lightWeights, Multiset.card_map]
+      split_ifs with h1 h2
+      · rw [h1, na]
+        rfl
+      · rw [h2, nb]
+        rfl
+      · exact Multiset.card_replicate _ _
+    have h1 : (stringWeights m (lightWeights s a b n l)).card = (stringsOnStacks m n).card := by
+      rw [card_strings, stringWeights]
+      simp [Multiset.card_sum, cards]
+    rw [← h1, hW, Multiset.card_map]
+    exact (light_on_all_counts h' hl').1
+  · intro h1
+    obtain ⟨m', n', l', h2, h3, h4⟩ := one_family_all_charged
+    obtain ⟨h5, h6⟩ := light_on_all_counts h hl
+    exact h6 (le_antisymm ((h1 h2 h3).trans_eq h4) h5)
+
+end LastingMatter
+
+/-! ### The smallest closing sets with lasting matter and light
+
+Now let the numbers of strings come from charges, as in the sections on pieces that close up exactly. The place `i` has
+the charge `(p i, q i)`, a pair of whole numbers, and `p i * q j - q i * p j` strings run from `i` to `j`. A round trip
+past all places changes nothing (`roundTrip`). Places may be empty, but they count in the round trip. Earlier sections
+also asked that the charges of all branes add up to zero. Here only the weaker demand is made that the forces `SU(n i)`,
+and later light too, have no anomaly.
+
+Again let the forces `SU(n i)` keep some matter massless. Then at least four places and at least six branes are needed
+(`smallest_closing_set`). Look for as few places and as few branes as possible, which can be had at the same time, and
+then for as few matter fields as possible. The sets found in this way carry three copies of the quark fields of one
+family, or of their mirror image, and three further weak doublets (`smallest_closing_set_iff`). The three comes from an
+equation. Let `K` strings run between the stack of three branes and that of two, and `T` between the stack of two and
+the single brane. The strong force has no anomaly, so `2 K` strings run between the stack of three and the single brane.
+Closing up then says `5 K² + T² = 2 K² T`. In positive whole numbers this has only the solutions `K = 3` with `T = 3` or
+`T = 15`.
+
+With light as well at least seven branes are needed (`smallest_closing_set_with_light`). The sets found in the same way
+carry three families of the Standard Model, or of its mirror image, with all hypercharges, and three pairs of fields
+like those of the Higgs field (`smallest_closing_set_with_light_iff`).
+
+The three rests on the count of the places. It also comes out if the places are not counted but each of them has to hold
+a brane (`smallest_closing_set_with_every_place_filled_iff`). Each of these two demands is enough by itself, but with
+neither of them the three does not come out. Empty places bring no matter and no force, and any set closes up if enough
+of them are added. So any number of families closes up on seven branes (`families_close_with_empty_places`). If only the
+branes and then the matter fields are counted, one family is the smallest set that closes up
+(`smallest_closing_set_with_free_places_iff`), just as it is without the closing (`one_family_is_the_smallest_iff`). And
+with more branes, eight places that all hold some can carry any number of families too
+(`any_number_of_families_on_eight_pieces`).
+
+This does not explain our world either. That places close up exactly, and that they are as few as possible or all
+filled, are choices. It was known from earlier sections that four pieces that close up carry families only in threes, so
+the three is no surprise here. The demand that all charges add up to zero was replaced by the weaker one after it had
+been tried. Sets with four places, seven branes and `165` matter fields are left out only because they have more fields.
+In the set with six branes, and in one of the two kinds with seven, the charges of all branes do not add up to zero (by
+hand). In a closed hidden space something else would have to carry the rest. How the three pairs and the quarks and
+leptons get their masses is not asked, and no strength of a force follows. Nobody has seen hidden directions. -/
+
+section ClosingWithLastingMatter
+
+/-- Places that close up exactly and carry lasting matter. The place `i` has the charge `(p i, q i)` and `n i` branes,
+or none, and `p i * q j - q i * p j` strings run from `i` to `j`. -/
+structure ClosesWithLastingMatter {k : ℕ} (p q : Fin k → ℤ) (n : Fin k → ℕ) : Prop where
+  /-- A round trip past all places, in their order, changes nothing. -/
+  closes : roundTrip p q (List.finRange k) = 1
+  /-- On every stack of three or more branes as many strings end as start, so its force has no anomaly. -/
+  no_anomaly : ∀ i, 3 ≤ n i → ∑ j, (p i * q j - q i * p j) * n j = 0
+  /-- The forces `SU(n i)` keep some matter massless. -/
+  lasts : StaysMassless (stringsOnStacks (fun i j => p i * q j - q i * p j) n)
+
+/-- The stacks `a`, `b` and `c` hold `3`, `2` and `1` branes, and all other places are empty. The strings are the quark
+fields of `u` families and `t` weak doublets: `u` strings from `a` to `b` (the left-handed quarks), `2 * u` from `c` to
+`a` (the antiquarks, whose two kinds look alike without light) and `t` from `b` to `c`. If `u` is negative, the quark
+fields are those of `-u` mirror images, and if `t` is negative, the doublets run the other way. -/
+def CarriesQuarks {ι : Type*} (u t : ℤ) (p q : ι → ℤ) (n : ι → ℕ) (a b c : ι) : Prop :=
+  (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ ∀ j, j ≠ a → j ≠ b → j ≠ c → n j = 0) ∧
+    p a * q b - q a * p b = u ∧ p c * q a - q c * p a = 2 * u ∧ p b * q c - q b * p c = t
+
+/-- The equation behind the three families of quark fields. -/
+private theorem five_and_square {X T : ℤ} (hX : 0 < X) (hT : 0 ≤ T)
+    (h : X ^ 2 + T ^ 2 + (2 * X) ^ 2 = X * T * (2 * X)) : X = 3 ∧ (T = 3 ∨ T = 15) := by
+  obtain ⟨r, rfl⟩ : X ∣ T := by
+    refine (Int.pow_dvd_pow_iff two_ne_zero).1 ⟨2 * T - 5, ?_⟩
+    linear_combination h
+  have h1 : r * (2 * X - r) = 5 := by
+    have h2 : X ^ 2 * (r * (2 * X - r) - 5) = 0 := by linear_combination -h
+    have h3 := (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 hX.ne')
+    linarith
+  have hr : 0 ≤ r := by
+    by_contra h2
+    push Not at h2
+    nlinarith
+  have h5 : r ≤ 5 := Int.le_of_dvd (by norm_num) ⟨_, h1.symm⟩
+  interval_cases r
+  · omega
+  · constructor <;> omega
+  · omega
+  · omega
+  · omega
+  · constructor <;> omega
+
+/-- **Let places close up exactly, let strings between them be all the matter, let no force `SU(n)` with `n ≥ 3` have an
+anomaly, and let the forces `SU(n)` keep some matter massless. Then there are at least four places and at least six
+branes. With four places and six branes the stacks hold three, two, one and no brane, and the strings are the quark
+fields of three families, or of three mirror images, and three or fifteen further weak doublets.** The numbers of
+strings come from the charges of the places, as in `ClosesWithLastingMatter`. The three is the only solution of the
+equation `5 K² + T² = 2 K² T` for the numbers of strings, with `T = 3` or `T = 15`. There is no light here, so the two
+kinds of antiquarks look alike. -/
+theorem smallest_closing_set {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} (h : ClosesWithLastingMatter p q n) :
+    4 ≤ k ∧ 6 ≤ ∑ j, n j ∧ (k = 4 → ∑ j, n j = 6 → ∃ a b c u t, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+      CarriesQuarks u t p q n a b c ∧ |u| = 3 ∧ (|t| = 3 ∨ |t| = 15)) := by
+  have ha : ∀ i j, p j * q i - q j * p i = -(p i * q j - q i * p j) := fun i j => by ring
+  have key := six_branes_with_lasting_matter_iff ha h.no_anomaly
+  obtain ⟨i, j, -, -, hij⟩ := (matter_lasts_iff ha h.no_anomaly).1 h.lasts
+  have h4 := (fewest_pieces_close h.closes (List.mem_finRange i) (List.mem_finRange j) hij).1
+  rw [List.length_finRange] at h4
+  refine ⟨h4, key.1 h.lasts, fun hk h6 => ?_⟩
+  subst hk
+  obtain ⟨a, b, c, hab, hac, hbc, hn, hu, hca⟩ := key.2.1 ⟨h.lasts, h6⟩
+  have h7 := triple_sizes h.closes hab hbc hac
+  have h8 : |p a * q c - q a * p c| = 2 * |p a * q b - q a * p b| := by
+    rw [← abs_neg, ← ha a c, hca, abs_mul, abs_two]
+  rw [← sq_abs (p a * q b - q a * p b), ← sq_abs (p b * q c - q b * p c), ← sq_abs (p a * q c - q a * p c), h8] at h7
+  obtain ⟨h9, h10⟩ := five_and_square (abs_pos.2 hu) (abs_nonneg _) h7
+  exact ⟨a, b, c, _, _, hab, hac, hbc, ⟨hn, rfl, hca, rfl⟩, h9, h10⟩
+
+/-- The number of matter fields of `CarriesQuarks`. -/
+private theorem quark_fields {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {a b c : Fin 4} {u t : ℤ} (hab : a ≠ b) (hac : a ≠ c)
+    (hbc : b ≠ c) (h : CarriesQuarks u t p q n a b c) : matterFields p q n = 12 * |u| + 2 * |t| := by
+  obtain ⟨⟨na, nb, nc, n0⟩, h1, h2, h3⟩ := h
+  have ha : ∀ i j, |p j * q i - q j * p i| = |p i * q j - q i * p j| := fun i j => by
+    rw [← abs_neg]
+    congr 1
+    ring
+  have self : ∀ i, |p i * q i - q i * p i| = 0 := fun i => by rw [mul_comm, sub_self, abs_zero]
+  have zero : ∀ x ∈ Finset.univ \ {a, b, c}, n x = 0 := fun x hx => by
+    have hx' : x ≠ a ∧ x ≠ b ∧ x ≠ c := by simpa using hx
+    exact n0 x hx'.1 hx'.2.1 hx'.2.2
+  have h4 := two_matterFields p q n
+  have inner : ∀ j, ∑ k, |p j * q k - q j * p k| * ((n j : ℤ) * n k) = |p j * q a - q j * p a| * ((n j : ℤ) * 3) +
+      |p j * q b - q j * p b| * ((n j : ℤ) * 2) + |p j * q c - q j * p c| * ((n j : ℤ) * 1) := fun j => by
+    rw [sum_on_three hab hac hbc, Finset.sum_eq_zero fun x hx => by rw [zero x hx, Nat.cast_zero, mul_zero, mul_zero],
+      na, nb, nc, add_zero]
+    norm_num
+  simp_rw [inner] at h4
+  rw [sum_on_three hab hac hbc, Finset.sum_eq_zero fun x hx => by
+    rw [zero x hx, Nat.cast_zero, zero_mul, zero_mul, zero_mul, mul_zero, mul_zero, mul_zero, add_zero, add_zero],
+    na, nb, nc, self, self, self, ha a b, ha b c, h1, h2, h3, ha c a, h2, abs_mul, abs_two] at h4
+  push_cast at h4
+  linarith
+
+/-- **Four places with stacks of three, two, one and no brane can close up exactly and carry the quark fields of three
+families with three further weak doublets, and also with fifteen.** So both cases of `smallest_closing_set` occur. -/
+theorem both_doublet_numbers_close :
+    (∃ (p q : Fin 4 → ℤ) (n : Fin 4 → ℕ), ClosesWithLastingMatter p q n ∧ ∃ a b c, CarriesQuarks 3 3 p q n a b c) ∧
+      ∃ (p q : Fin 4 → ℤ) (n : Fin 4 → ℕ), ClosesWithLastingMatter p q n ∧ ∃ a b c, CarriesQuarks 3 15 p q n a b c := by
+  constructor
+  · refine ⟨![0, -1, -2, 1], ![3, -2, -1, -1], ![1, 0, 3, 2], ⟨by decide +kernel, by decide +kernel, ?_⟩, 2, 3, 0, ?_⟩
+    · exact (matter_lasts_iff (fun i j => by ring) (by decide +kernel)).2 ⟨2, 3, by decide, by decide, by decide⟩
+    · unfold CarriesQuarks
+      decide +kernel
+  · refine ⟨![-1, -3, 1, -1], ![-1, 0, -2, 5], ![0, 1, 3, 2], ⟨by decide +kernel, by decide +kernel, ?_⟩, 2, 3, 1, ?_⟩
+    · exact (matter_lasts_iff (fun i j => by ring) (by decide +kernel)).2 ⟨2, 3, by decide, by decide, by decide⟩
+    · unfold CarriesQuarks
+      decide +kernel
+
+/-- The three stacks of `CarriesQuarks` are different places. -/
+private theorem quarks_apart {ι : Type*} {u t : ℤ} {p q : ι → ℤ} {n : ι → ℕ} {a b c : ι}
+    (h : CarriesQuarks u t p q n a b c) : a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+  obtain ⟨⟨na, nb, nc, -⟩, -⟩ := h
+  refine ⟨?_, ?_, ?_⟩ <;> rintro rfl <;> omega
+
+/-- The stacks of `CarriesQuarks` hold six branes. -/
+private theorem quarks_six {k : ℕ} {u t : ℤ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {a b c : Fin k}
+    (h : CarriesQuarks u t p q n a b c) : ∑ j, n j = 6 := by
+  obtain ⟨hab, hac, hbc⟩ := quarks_apart h
+  obtain ⟨⟨na, nb, nc, n0⟩, -⟩ := h
+  have h5 : ∑ l ∈ Finset.univ \ {a, b, c}, n l = 0 := Finset.sum_eq_zero fun l hl => by
+    have hl' : l ≠ a ∧ l ≠ b ∧ l ≠ c := by simpa using hl
+    exact n0 l hl'.1 hl'.2.1 hl'.2.2
+  rw [sum_on_three hab hac hbc, na, nb, nc, h5]
+
+/-- **Take all sets of places that close up exactly, in which strings between the places are the only matter, no force
+`SU(n)` with `n ≥ 3` has an anomaly and the forces `SU(n)` keep some matter massless. The smallest of them have as few
+places and as few branes as possible, and then as few matter fields as possible. They are exactly the sets on four
+places that carry the quark fields of three families, or of three mirror images, and three further weak doublets.** No
+set of this kind has fewer places, and none has fewer branes, so these two counts do not compete. There are `42` matter
+fields, and they are what the strong or the weak force acts on in three families. One of the four places is empty. The
+closing rule and the count of the places are choices that were made knowing the answer. With more places, which may be
+empty, one copy closes up as well (`further_pieces_close_any_set`). -/
+theorem smallest_closing_set_iff {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} (h : ClosesWithLastingMatter p q n) :
+    (k = 4 ∧ ∃ a b c u t, CarriesQuarks u t p q n a b c ∧ |u| = 3 ∧ |t| = 3) ↔
+      ∀ {k' : ℕ} {p' q' : Fin k' → ℤ} {n' : Fin k' → ℕ}, ClosesWithLastingMatter p' q' n' →
+        k ≤ k' ∧ ∑ j, n j ≤ ∑ j, n' j ∧
+          (k = k' → ∑ j, n j = ∑ j, n' j → matterFields p q n ≤ matterFields p' q' n') := by
+  constructor
+  · rintro ⟨rfl, a, b, c, u, t, hq, hu, ht⟩ k' p' q' n' h'
+    obtain ⟨h4, h6, h7⟩ := smallest_closing_set h'
+    obtain ⟨hab, hac, hbc⟩ := quarks_apart hq
+    refine ⟨h4, (quarks_six hq).trans_le h6, ?_⟩
+    rintro rfl h8
+    obtain ⟨a', b', c', u', t', hab', hac', hbc', hq', hu', ht'⟩ := h7 rfl (h8.symm.trans (quarks_six hq))
+    rw [quark_fields hab hac hbc hq, quark_fields hab' hac' hbc' hq', hu, ht, hu']
+    rcases ht' with h9 | h9
+    · rw [h9]
+    · rw [h9]
+      norm_num
+  · intro h1
+    obtain ⟨⟨p', q', n', h', a', b', c', hq'⟩, -⟩ := both_doublet_numbers_close
+    obtain ⟨h4, h6, h7⟩ := h1 h'
+    obtain ⟨g4, g6, g7⟩ := smallest_closing_set h
+    obtain rfl : k = 4 := by omega
+    rw [quarks_six hq'] at h6 h7
+    obtain ⟨a, b, c, u, t, hab, hac, hbc, hq, hu, ht⟩ := g7 rfl (by omega)
+    refine ⟨rfl, a, b, c, u, t, hq, hu, ht.resolve_right fun h9 => ?_⟩
+    have h8 := h7 rfl (quarks_six hq)
+    obtain ⟨hab', hac', hbc'⟩ := quarks_apart hq'
+    rw [quark_fields hab hac hbc hq, quark_fields hab' hac' hbc' hq', hu, h9] at h8
+    norm_num at h8
+
+/-- Places that close up exactly and carry lasting matter and light: the demands of `LastsWithLight` with
+`p i * q j - q i * p j` strings from `i` to `j`, and the closing rule. -/
+structure ClosesWithLight {k : ℕ} (p q : Fin k → ℤ) (n : Fin k → ℕ) (l : Fin k → ℤ) : Prop
+    extends LastsWithLight (fun i j => p i * q j - q i * p j) n l where
+  /-- A round trip past all places, in their order, changes nothing. -/
+  closes : roundTrip p q (List.finRange k) = 1
+
+/-- The strings and the charges of light as they come out of the closing rule, with a sign `τ` for the two kinds. -/
+private def Twisted {ι : Type*} (u τ y : ℤ) (p q : ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (a b c d : ι) : Prop :=
+  (∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) ∧ (n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1) ∧
+    (p a * q b - q a * p b = u ∧ p c * q a - q c * p a = u ∧ p d * q a - q d * p a = u ∧
+      p b * q c - q b * p c = τ * u ∧ p b * q d - q b * p d = 2 * (τ * u) ∧ p d * q c - q d * p c = τ * u) ∧
+    l b - l a = y ∧ l c - l b = 3 * τ * y ∧ l b - l d = 3 * τ * y
+
+/-- If the numbers of strings come from charges, the anomaly of light by itself splits into simple factors. -/
+private theorem cubic_splits {K α β γ δ ε A C D : ℤ} (h1 : 2 * K + α + β = 0) (h2 : K * ε - α * δ + β * γ = 0)
+    (hα : α ≠ 0) (hβ : β ≠ 0) (hK : K ≠ 0) (hD : D ≠ 0) (e1 : α * C + β * D = 0) (e2 : 3 * K * A = γ * C + δ * D)
+    (e3 : 6 * K * (-A) ^ 3 + 3 * α * (C - A) ^ 3 + 3 * β * (D - A) ^ 3 + 2 * γ * C ^ 3 + 2 * δ * D ^ 3 +
+      ε * (D - C) ^ 3 = 0) : α = β ∨ γ + δ = 3 * K := by
+  have hα' : (α : ℚ) ≠ 0 := by exact_mod_cast hα
+  have hβ' : (β : ℚ) ≠ 0 := by exact_mod_cast hβ
+  have hK' : (K : ℚ) ≠ 0 := by exact_mod_cast hK
+  have hD' : (D : ℚ) ≠ 0 := by exact_mod_cast hD
+  have h1' : 2 * (K : ℚ) + α + β = 0 := by exact_mod_cast h1
+  have h2' : (K : ℚ) * ε - α * δ + β * γ = 0 := by exact_mod_cast h2
+  have e1' : (α : ℚ) * C + β * D = 0 := by exact_mod_cast e1
+  have e2' : 3 * (K : ℚ) * A = γ * C + δ * D := by exact_mod_cast e2
+  have e3' : 6 * (K : ℚ) * (-A) ^ 3 + 3 * α * (C - A) ^ 3 + 3 * β * (D - A) ^ 3 + 2 * γ * C ^ 3 + 2 * δ * D ^ 3 +
+      ε * (D - C) ^ 3 = 0 := by exact_mod_cast e3
+  obtain ⟨s, hs⟩ : ∃ s : ℚ, (D : ℚ) = -α * s := ⟨-D / α, by field_simp⟩
+  have hs0 : s ≠ 0 := by
+    rintro rfl
+    exact hD' (by rw [hs, mul_zero])
+  have hC : (C : ℚ) = β * s := by
+    have h3 : (α : ℚ) * (C - β * s) = 0 := by rw [hs] at e1'; linear_combination e1'
+    linarith [(mul_eq_zero.1 h3).resolve_left hα']
+  have hA : (A : ℚ) = -ε * s / 3 := by
+    have h3 : (K : ℚ) * (3 * A + ε * s) = 0 := by rw [hs, hC] at e2'; linear_combination e2' + s * h2'
+    linarith [(mul_eq_zero.1 h3).resolve_left hK']
+  rw [hs, hC, hA] at e3'
+  have h4 : (2 * s ^ 3 * α * β) * ((β - α) * (γ + δ - 3 * K)) = 0 := by
+    linear_combination e3' + s ^ 3 * (3 * α - ε) * (3 * β + ε) * (3 * α - 3 * β + ε) / 9 * h1' -
+      2 * s ^ 3 * (α ^ 2 - α * β + β ^ 2) * h2'
+  have h5 : (2 * s ^ 3 * α * β) ≠ 0 := mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (pow_ne_zero 3 hs0)) hα') hβ'
+  rcases mul_eq_zero.1 ((mul_eq_zero.1 h4).resolve_left h5) with h6 | h6
+  · left
+    have : (α : ℚ) = β := by linarith
+    exact_mod_cast this
+  · right
+    have : (γ : ℚ) + δ = 3 * K := by linarith
+    exact_mod_cast this
+
+/-- The equation for the stack of two and one of the single branes. -/
+private theorem two_and_square {X T : ℤ} (hX : 0 < X) (hT : 0 ≤ T) (h : X ^ 2 + T ^ 2 + X ^ 2 = X * T * X) :
+    X = 3 ∧ (T = 3 ∨ T = 6) := by
+  obtain ⟨r, rfl⟩ : X ∣ T := by
+    refine (Int.pow_dvd_pow_iff two_ne_zero).1 ⟨T - 2, ?_⟩
+    linear_combination h
+  have h1 : r * (X - r) = 2 := by
+    have h2 : X ^ 2 * (r * (X - r) - 2) = 0 := by linear_combination -h
+    have h3 := (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 hX.ne')
+    linarith
+  have hr : 0 ≤ r := by
+    by_contra h2
+    push Not at h2
+    nlinarith
+  have h5 : r ≤ 2 := Int.le_of_dvd (by norm_num) ⟨_, h1.symm⟩
+  interval_cases r
+  · omega
+  · constructor <;> omega
+  · constructor <;> omega
+
+/-- The numbers of strings fix the charges of light up to their unit. -/
+private theorem light_of_families {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ} {a b c d : Fin 4} {u τ : ℤ}
+    (h : ClosesWithLight p q n l) (hu : u ≠ 0) (hτ : τ = 1 ∨ τ = -1)
+    (hall : ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d) (hn : n a = 3 ∧ n b = 2 ∧ n c = 1 ∧ n d = 1)
+    (har : p a * q b - q a * p b = u ∧ p c * q a - q c * p a = u ∧ p d * q a - q d * p a = u ∧
+      p b * q c - q b * p c = τ * u ∧ p b * q d - q b * p d = 2 * (τ * u) ∧ p d * q c - q d * p c = τ * u) :
+    ∃ y, y ≠ 0 ∧ Twisted u τ y p q n l a b c d := by
+  obtain ⟨na, nb, nc, nd⟩ := hn
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := har
+  have hab : a ≠ b := by rintro rfl; omega
+  have hac : a ≠ c := by rintro rfl; omega
+  have had : a ≠ d := by rintro rfl; omega
+  have hbc : b ≠ c := by rintro rfl; omega
+  have hbd : b ≠ d := by rintro rfl; omega
+  have hcd : c ≠ d := by
+    rintro rfl
+    have : τ * u = 0 := by rw [← h6]; ring
+    rcases hτ with rfl | rfl <;> omega
+  have ma : ∑ j, (p a * q j - q a * p j) * (n j : ℤ) * (l j - l a) = 0 := h.mixed a (by omega)
+  have mb : ∑ j, (p b * q j - q b * p j) * (n j : ℤ) * (l j - l b) = 0 := h.mixed b (by omega)
+  rw [sum_over_four hall hab hac had hbc hbd hcd, na, nb, nc, nd] at ma mb
+  have h2' : p a * q c - q a * p c = -u := by rw [← h2]; ring
+  have h3' : p a * q d - q a * p d = -u := by rw [← h3]; ring
+  have h1' : p b * q a - q b * p a = -u := by rw [← h1]; ring
+  rw [h1, h2', h3'] at ma
+  rw [h1', h4, h5] at mb
+  push_cast at ma mb
+  have e1 : (l c - l b) + (l d - l b) = 0 := by
+    have : u * ((l c - l b) + (l d - l b)) = 0 := by linear_combination -ma
+    exact (mul_eq_zero.1 this).resolve_left hu
+  have e2 : 3 * (l a - l b) = τ * (l d - l b) := by
+    have : u * (3 * (l a - l b) - τ * (l d - l b)) = 0 := by linear_combination -mb + τ * u * e1
+    linarith [(mul_eq_zero.1 this).resolve_left hu]
+  refine ⟨l b - l a, fun h0 => ?_, hall, ⟨na, nb, nc, nd⟩, ⟨h1, h2, h3, h4, h5, h6⟩, rfl, ?_, ?_⟩
+  · have e3 : l a = l b := by linarith
+    have e4 : l d = l b := by
+      rw [e3] at e2
+      rcases hτ with rfl | rfl <;> linarith
+    have e5 : l c = l b := by linarith
+    have all : ∀ j, l j = l b := fun j => by
+      rcases hall j with rfl | rfl | rfl | rfl
+      exacts [e3, rfl, e5, e4]
+    obtain ⟨i, j, -, -, -, hij⟩ := h.acts
+    exact hij ((all i).trans (all j).symm)
+  · rcases hτ with rfl | rfl <;> linarith
+  · rcases hτ with rfl | rfl <;> linarith
+
+/-- Four different places out of four are all places. -/
+private theorem four_of_four : ∀ a b c d : Fin 4, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+    ∀ j, j = a ∨ j = b ∨ j = c ∨ j = d := by
+  decide +kernel
+
+/-- The finite step from the sizes of the numbers of strings to their signs. -/
+private theorem signs_of_sizes {K γ δ ε : ℤ} (hK3 : |K| = 3) (hγ : |γ| = 3 ∨ |γ| = 6) (hδ : |δ| = 3 ∨ |δ| = 6)
+    (hε' : |ε| = 3 ∨ |ε| = 6) (hε : ε = γ - δ) (ev : (2 : ℤ) ∣ 3 * K + γ + δ) :
+    ∃ τ : ℤ, (τ = 1 ∨ τ = -1) ∧
+      (γ = τ * K ∧ δ = 2 * (τ * K) ∧ -ε = τ * K ∨ δ = τ * K ∧ γ = 2 * (τ * K) ∧ ε = τ * K) := by
+  have k3 : K = 3 ∨ K = -3 := eq_or_eq_neg_of_abs_eq hK3
+  have g3 : γ = 3 ∨ γ = -3 ∨ γ = 6 ∨ γ = -6 := by
+    rcases hγ with h | h <;> rcases eq_or_eq_neg_of_abs_eq h with h | h <;> simp [h]
+  have d3 : δ = 3 ∨ δ = -3 ∨ δ = 6 ∨ δ = -6 := by
+    rcases hδ with h | h <;> rcases eq_or_eq_neg_of_abs_eq h with h | h <;> simp [h]
+  have s3 : ε = 3 ∨ ε = -3 ∨ ε = 6 ∨ ε = -6 := by
+    rcases hε' with h | h <;> rcases eq_or_eq_neg_of_abs_eq h with h | h <;> simp [h]
+  clear hK3 hγ hδ hε'
+  rcases k3 with rfl | rfl <;> rcases g3 with rfl | rfl | rfl | rfl <;> rcases d3 with rfl | rfl | rfl | rfl <;>
+    first
+    | (exfalso; omega)
+    | exact ⟨1, by norm_num, by omega⟩
+    | exact ⟨-1, by norm_num, by omega⟩
+
+/-- Seven branes whose charges add up to zero. -/
+private theorem seven_if_balanced {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ} (h : ClosesWithLight p q n l)
+    (h7 : ∑ j, n j = 7) (hn : ∀ j, 1 ≤ n j) (hne : ∃ j k, p j * q k - q j * p k ≠ 0)
+    (hP : ∑ j, (n j : ℤ) * p j = 0) (hQ : ∑ j, (n j : ℤ) * q j = 0) :
+    (∃ a b c d u τ y, |u| = 3 ∧ (τ = 1 ∨ τ = -1) ∧ y ≠ 0 ∧ Twisted u τ y p q n l a b c d) ∨
+      matterFields p q n = 165 := by
+  rcases lists_below_ten_branes h.closes hne hP hQ hn with ⟨⟨u, a', b', c', d', hu, hall', hn', har'⟩, -⟩ |
+    ⟨⟨e, he⟩, -⟩ | ⟨-, h165⟩ | ⟨h10, -⟩
+  · left
+    have hu0 : u ≠ 0 := by
+      rintro rfl
+      norm_num at hu
+    obtain ⟨r1, r2, r3, r4, r5, r6⟩ := har'
+    obtain ⟨y, hy, hC⟩ := light_of_families h hu0 (Or.inl rfl) hall' hn'
+      ⟨r1, r2, r3, by rw [one_mul, r4], by rw [one_mul, r5], by rw [one_mul, r6]⟩
+    exact ⟨a', b', c', d', u, 1, y, hu, Or.inl rfl, hy, hC⟩
+  · exfalso
+    have h6 : ∑ j, n j = 6 := by
+      rw [← Equiv.sum_comp e]
+      simp_rw [he]
+      decide
+    omega
+  · exact Or.inr h165
+  · omega
+
+/-- What is left with four places and seven branes. -/
+private theorem seven_closing {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ} (h : ClosesWithLight p q n l)
+    (h7 : ∑ j, n j = 7) :
+    (∃ a b c d u τ y, |u| = 3 ∧ (τ = 1 ∨ τ = -1) ∧ y ≠ 0 ∧ Twisted u τ y p q n l a b c d) ∨
+      matterFields p q n = 165 := by
+  have ha : ∀ i j, p j * q i - q j * p i = -(p i * q j - q i * p j) := fun i j => by ring
+  obtain ⟨a, b, c, d, ⟨hab, hac, had, hbc, hbd, hcd⟩, ⟨na, nb, nc, nd⟩, -, hK⟩ :=
+    (seven_branes_with_light h.toLastsWithLight).2.2 (Or.inl h7)
+  replace hK : p a * q b - q a * p b ≠ 0 := hK
+  have hall := four_of_four a b c d hab hac had hbc hbd hcd
+  have hsum : ∀ f : Fin 4 → ℤ, ∑ j, f j = f a + f b + f c + f d := sum_over_four hall hab hac had hbc hbd hcd
+  have hne : ∃ j k, p j * q k - q j * p k ≠ 0 := ⟨a, b, hK⟩
+  have join : ∀ j k, j ≠ k → p j * q k - q j * p k ≠ 0 := fun j k hjk h0 =>
+    (four_pieces_all_joined h.closes hne hjk).2 (h0 ▸ dvd_zero _)
+  have self : ∀ i, p i * q i - q i * p i = 0 := fun i => by ring
+  have e0 : ∑ j, (p a * q j - q a * p j) * (n j : ℤ) = 0 := h.no_anomaly a (by omega)
+  have ma : ∑ j, (p a * q j - q a * p j) * (n j : ℤ) * (l j - l a) = 0 := h.mixed a (by omega)
+  have mb : ∑ j, (p b * q j - q b * p j) * (n j : ℤ) * (l j - l b) = 0 := h.mixed b (by omega)
+  have ev : (2 : ℤ) ∣ ∑ j, (p b * q j - q b * p j) * (n j : ℤ) := h.even_doublets b nb
+  have cu : ∑ i, ∑ j, (p i * q j - q i * p j) * ((n i : ℤ) * n j) * (l j - l i) ^ 3 = 0 := h.cubed
+  simp_rw [hsum] at e0 ma mb ev cu
+  rw [na, nb, nc, nd] at e0 ma mb ev cu
+  rw [ha a b, ha a c, ha a d, ha b c, ha b d, ha c d, self, self, self, self] at cu
+  rw [self] at e0 ma
+  rw [ha a b, self] at mb ev
+  have pl : (p a * q b - q a * p b) * (p c * q d - q c * p d) - (p a * q c - q a * p c) * (p b * q d - q b * p d) +
+      (p a * q d - q a * p d) * (p b * q c - q b * p c) = 0 := by ring
+  have tb := triple_sizes h.closes hab hbc hac
+  have td := triple_sizes h.closes hab hbd had
+  have jac := join a c hac
+  have jad := join a d had
+  have jbc := join b c hbc
+  have jbd := join b d hbd
+  have jcd := join c d hcd
+  have hdc : p d * q c - q d * p c = -(p c * q d - q c * p d) := ha c d
+  have hca : p c * q a - q c * p a = -(p a * q c - q a * p c) := ha a c
+  have hda : p d * q a - q d * p a = -(p a * q d - q a * p d) := ha a d
+  have hP : (p b * q c - q b * p c) + (p b * q d - q b * p d) = 3 * (p a * q b - q a * p b) →
+      ∑ j, (n j : ℤ) * p j = 0 ∧ ∑ j, (n j : ℤ) * q j = 0 := fun h0 => by
+    simp_rw [hsum]
+    rw [na, nb, nc, nd]
+    push_cast at e0 ⊢
+    have e1 : p a * (3 * q a + 2 * q b + q c + q d) - q a * (3 * p a + 2 * p b + p c + p d) = 0 := by
+      linear_combination e0
+    have e2 : p b * (3 * q a + 2 * q b + q c + q d) - q b * (3 * p a + 2 * p b + p c + p d) = 0 := by
+      linear_combination h0
+    constructor
+    · refine (mul_eq_zero.1 (?_ : (p a * q b - q a * p b) * _ = 0)).resolve_left hK
+      linear_combination p b * e1 - p a * e2
+    · refine (mul_eq_zero.1 (?_ : (p a * q b - q a * p b) * _ = 0)).resolve_left hK
+      linear_combination q b * e1 - q a * e2
+  have balanced : (p b * q c - q b * p c) + (p b * q d - q b * p d) = 3 * (p a * q b - q a * p b) →
+      (∃ a b c d u τ y, |u| = 3 ∧ (τ = 1 ∨ τ = -1) ∧ y ≠ 0 ∧ Twisted u τ y p q n l a b c d) ∨
+        matterFields p q n = 165 := fun h0 =>
+    seven_if_balanced h h7 (fun j => by rcases hall j with rfl | rfl | rfl | rfl <;> omega) hne (hP h0).1 (hP h0).2
+  have tc := triple_sizes h.closes hac hcd had
+  obtain ⟨K, eK⟩ : ∃ K, K = p a * q b - q a * p b := ⟨_, rfl⟩
+  obtain ⟨α, eα⟩ : ∃ α, α = p a * q c - q a * p c := ⟨_, rfl⟩
+  obtain ⟨β, eβ⟩ : ∃ β, β = p a * q d - q a * p d := ⟨_, rfl⟩
+  obtain ⟨γ, eγ⟩ : ∃ γ, γ = p b * q c - q b * p c := ⟨_, rfl⟩
+  obtain ⟨δ, eδ⟩ : ∃ δ, δ = p b * q d - q b * p d := ⟨_, rfl⟩
+  obtain ⟨ε, eε⟩ : ∃ ε, ε = p c * q d - q c * p d := ⟨_, rfl⟩
+  rw [← eK, ← eα, ← eβ] at e0
+  rw [← eK, ← eα, ← eβ] at ma
+  rw [← eK, ← eγ, ← eδ] at mb ev
+  rw [← eK, ← eα, ← eβ, ← eγ, ← eδ, ← eε] at cu pl
+  rw [← eK, ← eα, ← eγ] at tb
+  rw [← eK, ← eβ, ← eδ] at td
+  rw [← eα, ← eβ, ← eε] at tc
+  rw [← eK] at hK
+  rw [← eα] at jac
+  rw [← eβ] at jad
+  rw [← eε] at jcd
+  rw [← eK, ← eγ, ← eδ] at balanced
+  push_cast at e0 ma mb cu ev
+  have c0 : 2 * K + α + β = 0 := by linear_combination e0
+  have c1 : α * (l c - l b) + β * (l d - l b) = 0 := by linear_combination ma - (l b - l a) * e0
+  have c2 : 3 * K * (l a - l b) = γ * (l c - l b) + δ * (l d - l b) := by linear_combination -mb
+  have c3 : 6 * K * (-(l a - l b)) ^ 3 + 3 * α * ((l c - l b) - (l a - l b)) ^ 3 +
+      3 * β * ((l d - l b) - (l a - l b)) ^ 3 + 2 * γ * (l c - l b) ^ 3 + 2 * δ * (l d - l b) ^ 3 +
+        ε * ((l d - l b) - (l c - l b)) ^ 3 = 0 := by
+    have h2 : 2 * (6 * K * (-(l a - l b)) ^ 3 + 3 * α * ((l c - l b) - (l a - l b)) ^ 3 +
+      3 * β * ((l d - l b) - (l a - l b)) ^ 3 + 2 * γ * (l c - l b) ^ 3 + 2 * δ * (l d - l b) ^ 3 +
+        ε * ((l d - l b) - (l c - l b)) ^ 3) = 0 := by linear_combination cu
+    omega
+  have hD : l d - l b ≠ 0 := fun h0 => by
+    rw [h0, mul_zero, add_zero] at c1
+    have h1 := (mul_eq_zero.1 c1).resolve_left jac
+    rw [h0, h1, mul_zero, mul_zero, add_zero] at c2
+    have h2 := (mul_eq_zero.1 c2).resolve_left (mul_ne_zero three_ne_zero hK)
+    have all : ∀ j, l j = l b := fun j => by rcases hall j with rfl | rfl | rfl | rfl <;> linarith
+    obtain ⟨i, j, -, -, -, hij⟩ := h.acts
+    exact hij ((all i).trans (all j).symm)
+  rcases cubic_splits c0 pl jac jad hK hD c1 c2 c3 with h8 | h8
+  · left
+    have hα : α = -K := by omega
+    have hβ : β = -K := by omega
+    have hε : ε = γ - δ := by
+      have h9 : K * (ε + δ - γ) = 0 := by rw [hα, hβ] at pl; linear_combination pl
+      have h10 := (mul_eq_zero.1 h9).resolve_left hK
+      omega
+    rw [hα, abs_neg] at tb
+    rw [hβ, abs_neg] at td
+    rw [hα, hβ, abs_neg] at tc
+    obtain ⟨hK3, hγ⟩ := two_and_square (X := |K|) (T := |γ|) (abs_pos.2 hK) (abs_nonneg _) (by
+      rw [sq_abs, sq_abs]
+      linear_combination tb)
+    obtain ⟨-, hδ⟩ := two_and_square (X := |K|) (T := |δ|) (abs_pos.2 hK) (abs_nonneg _) (by
+      rw [sq_abs, sq_abs]
+      linear_combination td)
+    obtain ⟨-, hε'⟩ := two_and_square (X := |K|) (T := |ε|) (abs_pos.2 hK) (abs_nonneg _) (by
+      rw [sq_abs, sq_abs]
+      linear_combination tc)
+    have hτ := signs_of_sizes hK3 hγ hδ hε' hε (by omega)
+    obtain ⟨τ, hτ1, ⟨g1, g2, g3⟩ | ⟨g1, g2, g3⟩⟩ := hτ
+    · obtain ⟨y, hy, hC⟩ := light_of_families h hK hτ1 hall ⟨na, nb, nc, nd⟩
+        ⟨eK.symm, by rw [hca, ← eα, hα, neg_neg], by rw [hda, ← eβ, hβ, neg_neg], by rw [← eγ, g1], by rw [← eδ, g2],
+          by rw [hdc, ← eε, g3]⟩
+      exact ⟨a, b, c, d, K, τ, y, hK3, hτ1, hy, hC⟩
+    · obtain ⟨y, hy, hC⟩ := light_of_families h hK hτ1 (fun j => (hall j).imp_right fun h1 => h1.imp_right Or.symm)
+        ⟨na, nb, nd, nc⟩ ⟨eK.symm, by rw [hda, ← eβ, hβ, neg_neg], by rw [hca, ← eα, hα, neg_neg], by rw [← eδ, g1],
+          by rw [← eγ, g2], by rw [← eε, g3]⟩
+      exact ⟨a, b, d, c, K, τ, y, hK3, hτ1, hy, hC⟩
+  · exact balanced h8
+
+/-- Both kinds are families as in `CarriesFamiliesWithLight`. -/
+private theorem families_of_twisted {u τ y : ℤ} {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ} {a b c d : Fin 4}
+    (hτ : τ = 1 ∨ τ = -1) (h : Twisted u τ y p q n l a b c d) :
+    ∃ v c' d', (v = u ∨ v = -(2 * u)) ∧
+      CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c' d' := by
+  obtain ⟨hall, ⟨na, nb, nc, nd⟩, ⟨h1, h2, h3, h4, h5, h6⟩, l1, l2, l3⟩ := h
+  rcases hτ with rfl | rfl
+  · refine ⟨u, c, d, Or.inl rfl, ⟨⟨na, nb, nc, nd⟩, fun x x1 x2 x3 x4 => ?_⟩, ⟨h1, h2, h3, ?_, ?_, ?_⟩, l1, ?_, ?_⟩
+    · rcases hall x with h0 | h0 | h0 | h0 <;> contradiction
+    · exact h6.trans (one_mul u)
+    · exact h4.trans (one_mul u)
+    · exact h5.trans (by ring)
+    · linarith
+    · linarith
+  · refine ⟨-(2 * u), d, c, Or.inr rfl, ⟨⟨na, nb, nd, nc⟩, fun x x1 x2 x3 x4 => ?_⟩,
+      ⟨h1, h3, h2, ?_, ?_, ?_⟩, l1, ?_, ?_⟩
+    · rcases hall x with h0 | h0 | h0 | h0 <;> contradiction
+    · change p c * q d - q c * p d = u
+      linear_combination -h6
+    · exact h5.trans (by ring)
+    · exact h4.trans (by ring)
+    · linarith
+    · linarith
+
+/-- **If the numbers of strings between stacks come from charges, the list `stringsOnStacks` has as many entries as
+`matterFields` counts.** So the counts in this section and in the sections on pieces that close up exactly are the
+same. -/
+theorem strings_are_matter_fields {k : ℕ} (p q : Fin k → ℤ) (n : Fin k → ℕ) :
+    ((stringsOnStacks (fun i j => p i * q j - q i * p j) n).card : ℤ) = matterFields p q n := by
+  have h1 := two_card_strings (m := fun i j => p i * q j - q i * p j) n fun i j => by
+    ring
+  have h2 := Finset.sum_sum_Ioi_add_eq_sum_sum_off_diag (α := Fin k) fun i j =>
+    |p i * q j - q i * p j| * ((n i : ℤ) * n j)
+  have h3 : ∑ i : Fin k, ∑ j ∈ Finset.Ioi i, (|p j * q i - q j * p i| * ((n j : ℤ) * n i) +
+      |p i * q j - q i * p j| * ((n i : ℤ) * n j)) = 2 * matterFields p q n := by
+    unfold matterFields
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← abs_neg, show -(p j * q i - q j * p i) = p i * q j - q i * p j by ring]
+    ring
+  have h4 : ∑ i : Fin k, ∑ j ∈ {i}ᶜ, |p j * q i - q j * p i| * ((n j : ℤ) * n i) =
+      ∑ i, ∑ j, |p i * q j - q i * p j| * ((n i : ℤ) * n j) := by
+    rw [Finset.sum_comm (f := fun i j => |p i * q j - q i * p j| * ((n i : ℤ) * n j))]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_sum_compl {i} fun j => |p j * q i - q j * p i| * ((n j : ℤ) * n i), Finset.sum_singleton,
+      mul_comm (p i) (q i), sub_self, abs_zero, zero_mul, zero_add]
+  linarith
+
+/-- Both kinds have `57` matter fields and seven branes. -/
+private theorem closing_family_fields {u v y : ℤ} {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ} {a b c d : Fin 4}
+    (hu : |u| = 3) (hv : v = u ∨ v = -(2 * u)) (hy : y ≠ 0)
+    (h : CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c d) :
+    matterFields p q n = 57 ∧ ∑ j, n j = 7 := by
+  obtain ⟨h1, h2⟩ := families_count hy (fun i j => by ring) h
+  refine ⟨?_, h2⟩
+  rw [← strings_are_matter_fields, h1]
+  rcases hv with rfl | rfl
+  · rw [← two_mul, abs_mul, abs_two, hu]
+    norm_num
+  · rw [show u + -(2 * u) = -u by ring, abs_neg, abs_neg, abs_mul, abs_two, hu]
+    norm_num
+
+/-- **Let places with light close up exactly, let strings between them be all the matter, let neither light nor the
+forces `SU(n)` have an anomaly, and let the forces `SU(n)` alone keep some matter massless. Then there are at least four
+places and at least seven branes. With four places and seven branes the stacks carry three families of the Standard
+Model, or of its mirror image, and three pairs of fields like those of the Higgs field, `57` matter fields in all, or
+there are `165` matter fields.** The three families come in two kinds, `v = u` and `v = -2 * u`. They have the same
+charges under the strong force, the weak force and hypercharge, and differ in how the weak doublets are spread over the
+two single branes. In the first kind, that of `CarriesFamilies`, the charges of all branes add up to zero. In the second
+they do not (by hand). That is not asked here, only that neither light nor the forces `SU(n)` have an anomaly. -/
+theorem smallest_closing_set_with_light {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {l : Fin k → ℤ}
+    (h : ClosesWithLight p q n l) :
+    4 ≤ k ∧ 7 ≤ ∑ j, n j ∧ (k = 4 → ∑ j, n j = 7 →
+      (∃ u v y a b c d, |u| = 3 ∧ (v = u ∨ v = -(2 * u)) ∧ y ≠ 0 ∧
+          CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c d) ∧ matterFields p q n = 57 ∨
+        matterFields p q n = 165) := by
+  refine ⟨(smallest_closing_set ⟨h.closes, h.no_anomaly, h.lasts⟩).1, (seven_branes_with_light h.toLastsWithLight).1,
+    fun hk h7 => ?_⟩
+  subst hk
+  refine (seven_closing h h7).imp_left fun ⟨a, b, c, d, u, τ, y, hu, hτ, hy, hC⟩ => ?_
+  obtain ⟨v, c', d', hv, hC'⟩ := families_of_twisted hτ hC
+  exact ⟨⟨u, v, y, a, b, c', d', hu, hv, hy, hC'⟩, (closing_family_fields hu hv hy hC').1⟩
+
+/-- **Four places with seven branes and light can close up exactly without an anomaly and carry three families of the
+Standard Model, in both kinds that `smallest_closing_set_with_light` leaves open. They can also have `165` matter
+fields.** So all cases of that statement occur. -/
+theorem families_with_light_close :
+    (∀ v : ℤ, v = 3 ∨ v = -6 → ∃ (p q : Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ), ClosesWithLight p q n l ∧
+        ∃ a b c d, CarriesFamiliesWithLight 3 v 1 (fun i j => p i * q j - q i * p j) n l a b c d) ∧
+      ∃ (p q : Fin 4 → ℤ) (n : Fin 4 → ℕ) (l : Fin 4 → ℤ), ClosesWithLight p q n l ∧ ∑ j, n j = 7 ∧
+        matterFields p q n = 165 := by
+  have mk : ∀ {p q : Fin 4 → ℤ} {n : Fin 4 → ℕ} {l : Fin 4 → ℤ}, roundTrip p q (List.finRange 4) = 1 →
+      (∀ i, 3 ≤ n i → ∑ j, (p i * q j - q i * p j) * n j = 0) →
+      (∀ i, n i = 2 → (2 : ℤ) ∣ ∑ j, (p i * q j - q i * p j) * n j) →
+      (∀ i, 2 ≤ n i → ∑ j, (p i * q j - q i * p j) * n j * (l j - l i) = 0) →
+      ∑ i, ∑ j, (p i * q j - q i * p j) * (n i * n j) * (l j - l i) ^ 3 = 0 →
+      (∃ i j, 3 ≤ n i ∧ 2 ≤ n j ∧ p i * q j - q i * p j ≠ 0 ∧ l i ≠ l j) → ClosesWithLight p q n l :=
+    fun h1 h2 h3 h4 h5 ⟨i, j, hi, hj, hij, hl⟩ =>
+      { turned := fun i j => by ring
+        no_anomaly := h2
+        even_doublets := h3
+        mixed := h4
+        cubed := h5
+        acts := ⟨i, j, hij, by omega, by omega, hl⟩
+        lasts := (matter_lasts_iff (fun i j => by ring) h2).2 ⟨i, j, hi, hj, hij⟩
+        closes := h1 }
+  constructor
+  · rintro v (rfl | rfl)
+    · refine ⟨![0, -1, -2, 1], ![3, -2, -1, -1], ![2, 1, 1, 3], ![0, 3, -3, -1], mk (by decide +kernel)
+        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+        ⟨3, 0, by decide, by decide, by decide, by decide⟩, 3, 0, 1, 2, ?_⟩
+      unfold CarriesFamiliesWithLight
+      decide +kernel
+    · refine ⟨![0, 1, -2, -1], ![3, 2, -1, 1], ![1, 1, 2, 3], ![3, -3, 0, -1], mk (by decide +kernel)
+        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+        ⟨3, 2, by decide, by decide, by decide, by decide⟩, 3, 2, 0, 1, ?_⟩
+      unfold CarriesFamiliesWithLight
+      decide +kernel
+  · exact ⟨![-5, 0, -1, 2], ![-1, 3, -8, 1], ![1, 2, 1, 3], ![15, 0, 3, 13], mk (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      ⟨3, 1, by decide, by decide, by decide, by decide⟩, by decide, by decide +kernel⟩
+
+/-- **Take all sets of places with light that close up exactly, in which strings between the places are the only matter,
+neither light nor the forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless. The
+smallest of them have as few places and as few branes as possible, and then as few matter fields as possible. They are
+exactly the sets on four places that carry three families of the Standard Model, or of its mirror image, and three pairs
+of fields like those of the Higgs field.** No set of this kind has fewer places, and none has fewer branes, so these two
+counts do not compete. But the count of the places decides about the number of families. If it is left out, and places
+may be empty, one family is the smallest (`smallest_closing_set_with_free_places_iff`). The closing rule is a choice
+too, and it was made knowing the answer. Nobody has seen the three pairs of doublets, and what gives them a mass is not
+asked here. -/
+theorem smallest_closing_set_with_light_iff {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {l : Fin k → ℤ}
+    (h : ClosesWithLight p q n l) :
+    (k = 4 ∧ ∃ u v y a b c d, |u| = 3 ∧ (v = u ∨ v = -(2 * u)) ∧ y ≠ 0 ∧
+        CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c d) ↔
+      ∀ {k' : ℕ} {p' q' : Fin k' → ℤ} {n' : Fin k' → ℕ} {l' : Fin k' → ℤ}, ClosesWithLight p' q' n' l' →
+        k ≤ k' ∧ ∑ j, n j ≤ ∑ j, n' j ∧
+          (k = k' → ∑ j, n j = ∑ j, n' j → matterFields p q n ≤ matterFields p' q' n') := by
+  constructor
+  · rintro ⟨rfl, u, v, y, a, b, c, d, hu, hv, hy, hC⟩ k' p' q' n' l' h'
+    obtain ⟨h4, h6, h7⟩ := smallest_closing_set_with_light h'
+    obtain ⟨f1, f2⟩ := closing_family_fields hu hv hy hC
+    refine ⟨h4, f2.trans_le h6, ?_⟩
+    rintro rfl h8
+    rw [f1]
+    rcases h7 rfl (h8.symm.trans f2) with ⟨-, h9⟩ | h9 <;> rw [h9]
+    norm_num
+  · intro h1
+    obtain ⟨p', q', n', l', h', a', b', c', d', hC'⟩ := families_with_light_close.1 3 (Or.inl rfl)
+    obtain ⟨h4, h6, h7⟩ := h1 h'
+    obtain ⟨g4, g6, g7⟩ := smallest_closing_set_with_light h
+    obtain ⟨f1, f2⟩ := closing_family_fields (by norm_num) (Or.inl rfl) one_ne_zero hC'
+    obtain rfl : k = 4 := by omega
+    rw [f2] at h6
+    have h8 : ∑ j, n j = 7 := by omega
+    refine ⟨rfl, ((g7 rfl h8).resolve_right fun h9 => ?_).1⟩
+    have h10 := h7 rfl (h8.trans f2.symm)
+    rw [h9, f1] at h10
+    norm_num at h10
+
+/-- If the stacks hold three, two, one and one brane and no place is empty, there are four places. -/
+private theorem four_places_of_filled {k : ℕ} {n : Fin k → ℕ} (hn : ∀ j, 1 ≤ n j) {a b c d : Fin k}
+    (hne : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)
+    (h0 : ∀ x, x ≠ a → x ≠ b → x ≠ c → x ≠ d → n x = 0) : k = 4 := by
+  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := hne
+  have h1 : (Finset.univ : Finset (Fin k)) = {a, b, c, d} := by
+    ext x
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+    by_contra h2
+    push Not at h2
+    have h3 := h0 x h2.1 h2.2.1 h2.2.2.1 h2.2.2.2
+    have h4 := hn x
+    omega
+  have h2 := congrArg Finset.card h1
+  rwa [Finset.card_univ, Fintype.card_fin, Finset.card_insert_of_notMem (by simp [hab, hac, had]),
+    Finset.card_insert_of_notMem (by simp [hbc, hbd]), Finset.card_pair hcd] at h2
+
+/-- **Take all sets of places with light that close up exactly, in which every place holds at least one brane, strings
+between the places are the only matter, neither light nor the forces `SU(n)` have an anomaly and the forces `SU(n)`
+alone keep some matter massless. Look for as few branes as possible, and then for as few matter fields as possible. The
+sets found in this way are exactly those that carry three families of the Standard Model, or of its mirror image, and
+three pairs of fields like those of the Higgs field.** The places are not counted here. That none of them is empty takes
+the part of that count, since seven branes on stacks of three, two, one and one fill just four places. There are `57`
+matter fields. With more branes other numbers of families fit as well, and with eleven branes on eight places every
+number does (`any_number_of_families_on_eight_pieces`). So this demand is a choice, like the closing rule itself. -/
+theorem smallest_closing_set_with_every_place_filled_iff {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {l : Fin k → ℤ}
+    (h : ClosesWithLight p q n l) (hn : ∀ j, 1 ≤ n j) :
+    (∃ u v y a b c d, |u| = 3 ∧ (v = u ∨ v = -(2 * u)) ∧ y ≠ 0 ∧
+        CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c d) ↔
+      ∀ {k' : ℕ} {p' q' : Fin k' → ℤ} {n' : Fin k' → ℕ} {l' : Fin k' → ℤ}, ClosesWithLight p' q' n' l' →
+        (∀ j, 1 ≤ n' j) → ∑ j, n j ≤ ∑ j, n' j ∧
+          (∑ j, n j = ∑ j, n' j → matterFields p q n ≤ matterFields p' q' n') := by
+  have four : ∀ {k' : ℕ} {p' q' : Fin k' → ℤ} {n' : Fin k' → ℕ} {l' : Fin k' → ℤ}, ClosesWithLight p' q' n' l' →
+      (∀ j, 1 ≤ n' j) → ∑ j, n' j = 7 → k' = 4 := fun h' hn' h7 => by
+    obtain ⟨a, b, c, d, hne, -, h0, -⟩ := (seven_branes_with_light h'.toLastsWithLight).2.2 (Or.inl h7)
+    exact four_places_of_filled hn' hne h0
+  constructor
+  · rintro ⟨u, v, y, a, b, c, d, hu, hv, hy, hC⟩ k' p' q' n' l' h' hn'
+    obtain rfl := four_places_of_filled hn (families_apart hy hC) hC.1.2
+    obtain ⟨f1, f2⟩ := closing_family_fields hu hv hy hC
+    refine ⟨f2.trans_le (smallest_closing_set_with_light h').2.1, fun h8 => ?_⟩
+    have h9 := h8.symm.trans f2
+    obtain rfl := four h' hn' h9
+    rw [f1]
+    rcases (smallest_closing_set_with_light h').2.2 rfl h9 with ⟨-, h10⟩ | h10 <;> rw [h10]
+    norm_num
+  · intro h1
+    obtain ⟨p', q', n', l', h', a', b', c', d', hC'⟩ := families_with_light_close.1 3 (Or.inl rfl)
+    obtain ⟨f1, f2⟩ := closing_family_fields (by norm_num) (Or.inl rfl) one_ne_zero hC'
+    have hn' : ∀ j, 1 ≤ n' j := fun j => by
+      obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := families_apart one_ne_zero hC'
+      obtain ⟨⟨na, nb, nc, nd⟩, -⟩ := hC'.1
+      rcases four_of_four a' b' c' d' hab hac had hbc hbd hcd j with rfl | rfl | rfl | rfl <;> omega
+    obtain ⟨h6, h7⟩ := h1 h' hn'
+    have h8 : ∑ j, n j = 7 := le_antisymm (h6.trans_eq f2) (smallest_closing_set_with_light h).2.1
+    obtain rfl := four h hn h8
+    refine (((smallest_closing_set_with_light h).2.2 rfl h8).resolve_right fun h9 => ?_).1
+    have h10 := h7 (h8.trans f2.symm)
+    rw [h9, f1] at h10
+    norm_num at h10
+
+/-- **Any number of families of the Standard Model closes up exactly on seven branes, with light and without an anomaly,
+if further places are added that hold no branes.** The strings are those of `CarriesFamiliesWithLight` for any `u` other
+than zero and any `v`, so for one family with `u = 1` and `v = 0` there are fifteen matter fields and nothing else. Four
+places with fitting charges always exist, and any set closes up if enough places are added
+(`further_pieces_close_any_set`). So the closing by itself says nothing about the number of families. -/
+theorem families_close_with_empty_places {u : ℤ} (hu : u ≠ 0) (v : ℤ) :
+    ∃ (k : ℕ) (p q : Fin k → ℤ) (n : Fin k → ℕ) (l : Fin k → ℤ), ClosesWithLight p q n l ∧
+      ∃ a b c d, CarriesFamiliesWithLight u v 1 (fun i j => p i * q j - q i * p j) n l a b c d := by
+  obtain ⟨k, r, s, -, hc⟩ := further_pieces_close_any_set ![u, 0, -v, -u - v] ![0, 1, -1, -1] (List.finRange 4)
+  let e := (finSumFinEquiv (m := 4) (n := k)).symm
+  have he : ∀ i : Fin 4, e (Fin.castAdd k i) = Sum.inl i := fun i => finSumFinEquiv_symm_apply_castAdd i
+  have he' : ∀ i : Fin k, e (Fin.natAdd 4 i) = Sum.inr i := fun i => finSumFinEquiv_symm_apply_natAdd i
+  have hl : (List.finRange (4 + k)).map e = (List.finRange 4).map .inl ++ (List.finRange k).map .inr := by
+    rw [← List.ofFn_eq_map, List.ofFn_add, ← List.ofFn_eq_map, ← List.ofFn_eq_map]
+    exact congrArg₂ _ (congrArg _ (funext he)) (congrArg _ (funext he'))
+  have hC : CarriesFamiliesWithLight u v 1
+      (fun i j => (Sum.elim ![u, 0, -v, -u - v] r) (e i) * (Sum.elim ![0, 1, -1, -1] s) (e j) -
+        (Sum.elim ![0, 1, -1, -1] s) (e i) * (Sum.elim ![u, 0, -v, -u - v] r) (e j))
+      (fun i => (Sum.elim ![3, 2, 1, 1] fun _ => 0 : Fin 4 ⊕ Fin k → ℕ) (e i))
+      (fun i => (Sum.elim ![-1, 0, 3, -3] fun _ => 0 : Fin 4 ⊕ Fin k → ℤ) (e i))
+      (Fin.castAdd k 0) (Fin.castAdd k 1) (Fin.castAdd k 2) (Fin.castAdd k 3) := by
+    refine ⟨⟨?_, fun x => ?_⟩, ?_, ?_⟩
+    · simp only [he]
+      exact ⟨rfl, rfl, rfl, rfl⟩
+    · refine Fin.addCases (fun i => ?_) (fun i => ?_) x
+      · fin_cases i
+        · exact fun h0 => absurd rfl h0
+        · exact fun _ h0 => absurd rfl h0
+        · exact fun _ _ h0 => absurd rfl h0
+        · exact fun _ _ _ h0 => absurd rfl h0
+      · intro _ _ _ _
+        change (Sum.elim ![3, 2, 1, 1] fun _ => 0 : Fin 4 ⊕ Fin k → ℕ) (e (Fin.natAdd 4 i)) = 0
+        rw [he']
+        rfl
+    · simp only [he, Sum.elim_inl]
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [add_comm]
+    · simp only [he, Sum.elim_inl]
+      exact ⟨rfl, rfl, rfl⟩
+  refine ⟨4 + k, _, _, _, _, ⟨families_with_light_pass hu one_ne_zero (fun i j => by ring) hC, ?_⟩, _, _, _, _, hC⟩
+  rw [roundTrip_map, hl]
+  exact hc
+
+/-- **Take all sets of places with light that close up exactly, in which strings between the places are the only matter,
+neither light nor the forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless. If only the
+branes and then the matter fields are counted, and not the places, the smallest sets are exactly those that carry one
+family of the Standard Model or its mirror image and nothing else.** This is the answer without the closing as well
+(`one_family_is_the_smallest_iff`). Three families come first if as few places as possible are asked for
+(`smallest_closing_set_with_light_iff`), or if no place may be empty
+(`smallest_closing_set_with_every_place_filled_iff`). In the earlier sections they came first by branes when no place
+was empty and all charges added up to zero (`other_numbers_need_nine_branes`). -/
+theorem smallest_closing_set_with_free_places_iff {k : ℕ} {p q : Fin k → ℤ} {n : Fin k → ℕ} {l : Fin k → ℤ}
+    (h : ClosesWithLight p q n l) :
+    (∃ u v y a b c d, (u = 1 ∨ u = -1) ∧ (v = 0 ∨ v = -u) ∧ y ≠ 0 ∧
+        CarriesFamiliesWithLight u v y (fun i j => p i * q j - q i * p j) n l a b c d) ↔
+      ∀ {k' : ℕ} {p' q' : Fin k' → ℤ} {n' : Fin k' → ℕ} {l' : Fin k' → ℤ}, ClosesWithLight p' q' n' l' →
+        ∑ j, n j ≤ ∑ j, n' j ∧ (∑ j, n j = ∑ j, n' j → matterFields p q n ≤ matterFields p' q' n') := by
+  constructor
+  · intro h1 k' p' q' n' l' h'
+    obtain ⟨h2, h3⟩ := (one_family_is_the_smallest_iff h.toLastsWithLight).1 h1 h'.toLastsWithLight
+    refine ⟨h2, fun h4 => ?_⟩
+    rw [← strings_are_matter_fields, ← strings_are_matter_fields]
+    exact_mod_cast h3 h4
+  · intro h1
+    obtain ⟨k', p', q', n', l', h2, a, b, c, d, h3⟩ := families_close_with_empty_places one_ne_zero 0
+    obtain ⟨h4, h5⟩ := one_family_count h2.toLastsWithLight (Or.inl rfl) (Or.inl rfl) one_ne_zero h3
+    obtain ⟨h6, h7⟩ := h1 h2
+    have h8 : ∑ j, n j = 7 := le_antisymm (h6.trans_eq h5) (seven_branes_with_light h.toLastsWithLight).1
+    have h9 := h7 (h8.trans h5.symm)
+    rw [← strings_are_matter_fields, ← strings_are_matter_fields] at h9
+    exact one_family_of_seven h.toLastsWithLight h8 ((Int.ofNat_le.1 h9).trans_eq h4)
+
+end ClosingWithLastingMatter
 
 /-! ### The round trip as a braid of three strands
 

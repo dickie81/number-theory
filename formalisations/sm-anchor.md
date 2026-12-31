@@ -1144,6 +1144,66 @@ The module proves:
   `m + 2n ≤ 11` only for `n = 5`, `m = 1` and `A = 3`. If `A = 0` and `m` is even, then `m + 2n ≤ 10` only for `n = 2`,
   `m = 6` and `S = 3`. The equation `(k + 4)² + k(k − 1)/2 = r² + (r + 4)(r + 5)/2` holds exactly for `r = k + 1`, and
   so does `3((k + 4)(k + 3)/2 + (k + 4)k) = 3(r(r + 1)/2 + r(r + 4))`.
+- **The smallest set of stacks with lasting matter and light** (`SMAnchor.matter_lasts_iff`,
+  `SMAnchor.six_branes_with_lasting_matter_iff`, `SMAnchor.seven_branes_with_light`,
+  `SMAnchor.families_with_light_pass`, `SMAnchor.one_family_is_the_smallest_iff`,
+  `SMAnchor.one_family_has_the_fewest_carriers_iff`, `SMAnchor.strings_of_families_with_light`,
+  `SMAnchor.fourteen_fields_on_eight_branes`, `SMAnchor.light_alone_keeps_matter_massless`,
+  `SMAnchor.families_with_light_are_locked`, `SMAnchor.lasting_matter_needs_fourteen_fields`,
+  `SMAnchor.one_family_is_the_smallest_matter_iff`): let `n i ≥ 0` branes lie on the place `i` of a finite set of
+  places, and let `m i j = −m j i` be the net number of strings from `i` to `j`. A string from a brane of `i` to a brane
+  of `j` has the charges `e_y − e_x` under the groups `SU(n i)` (`SMAnchor.stringOn`), and `SMAnchor.stringsOnStacks`
+  lists these charges for all strings. Let `∑ⱼ m i j n j = 0` for every `i` with `n i ≥ 3`. Then this list differs from
+  the list of the opposite charges (`SMAnchor.StaysMassless`) exactly if `m i j ≠ 0` for some `i` and `j` with `n i ≥ 3`
+  and `n j ≥ 2`. If so, there are at least six branes. There are exactly six if and only if the ranks are `3`, `2` and
+  `1` on three places `i`, `j` and `k` and zero elsewhere, with `m i j ≠ 0` and `m k i = 2 m i j`. Now give the branes
+  of `i` the charge `l i` as well (`SMAnchor.LastsWithLight`). Let `∑ⱼ m i j n j` be zero for `n i ≥ 3` and even for
+  `n i = 2`, let `∑ⱼ m i j n j (l j − l i) = 0` for `n i ≥ 2`, let `∑ᵢ ∑ⱼ m i j n i n j (l j − l i)³ = 0`, let some
+  string have `l i ≠ l j`, and let the list of the charges under the groups `SU(n i)` differ from that of the opposite
+  ones. Then `∑ n i ≥ 7` and `∑ (n i)² ≥ 15`. If there is equality in one of them, the ranks are `3, 2, 1, 1` on four
+  places and zero elsewhere, with strings between the first two. Let `SMAnchor.CarriesFamiliesWithLight u v y` say that
+  the ranks are `3, 2, 1, 1` on `a`, `b`, `c` and `d` and zero elsewhere, that `m a b = m c a = m d a = m d c = u`,
+  `m b c = v` and `m b d = u + v`, and that `l b − l a = y` and `l c − l b = l b − l d = 3 y`. For `u ≠ 0` and `y ≠ 0`
+  such sets meet all demands. Those with `u = ±1`, with `v = 0` or `v = −u` and with `y ≠ 0` are exactly the sets with
+  the smallest number of branes and then of matter fields, which are seven and fifteen, and exactly those with the
+  smallest `∑ (n i)²` and then the smallest number of matter fields. Let `s = ±1` with `s u ≥ 0`, and give the branes
+  the charges of `SMAnchor.braneWeights`, which for `s = −1` have colour and hypercharge turned over. Then the list of
+  the charges of all strings under the strong force, the weak force and `6Y` is `|u|` times that of `SMAnchor.smFamily`
+  and `max(s v, 0) + max(−s (u + v), 0)` times that of `(1,2)₃ + (1,2)₋₃`, and light gives every string `s y` times its
+  `6Y`. The numbers `∑ N j l j` for whole numbers `N j` with `n j ∣ N j` and `∑ N j = 0` are exactly the multiples of
+  `6 y`. There is also a set on five places with `∑ n i = 8` and fourteen matter fields that meets all demands. No set
+  has fewer: if `∑ⱼ m i j n j` is zero for `n i ≥ 3` and even for `n i = 2`, and if the list of the charges under the
+  groups `SU(n i)` differs from that of the opposite ones, it has at least `14` entries, with or without light. Now let
+  light act on all matter as well, so that `l i ≠ l j` whenever `m i j`, `n i` and `n j` are not zero
+  (`SMAnchor.LightActsOnAll`). Then the sets with the smallest number of matter fields, which is `15`, are exactly the
+  following. There are places `a` and `b` with `n a = 3` and `n b = 2`, a sign `s = ±1` and `y ≠ 0` such that, with the
+  charges of `SMAnchor.lightWeights` for the branes, the list of the charges of all strings under the strong force, the
+  weak force and light is the list of `SMAnchor.smFamily` with `y` times its `6Y`. For `s = −1` colour is turned over in
+  `SMAnchor.lightWeights`. Three single branes have strings such that `∑ m i j (l j − l i)` and `∑ m i j (l j − l i)³`
+  are zero and the list of the charges `l j − l i` of the strings differs from that of the opposite ones, and so do four
+  single branes on places that close up exactly.
+- **The smallest closing sets with lasting matter and light** (`SMAnchor.smallest_closing_set`,
+  `SMAnchor.both_doublet_numbers_close`, `SMAnchor.smallest_closing_set_iff`, `SMAnchor.strings_are_matter_fields`,
+  `SMAnchor.smallest_closing_set_with_light`, `SMAnchor.families_with_light_close`,
+  `SMAnchor.smallest_closing_set_with_light_iff`, `SMAnchor.smallest_closing_set_with_every_place_filled_iff`,
+  `SMAnchor.families_close_with_empty_places`, `SMAnchor.smallest_closing_set_with_free_places_iff`): let `k` places
+  with the charges `(p i, q i)` close up exactly in their order, let `n i ≥ 0` branes lie on them, and let
+  `m i j = p i q j − q i p j`. The list `SMAnchor.stringsOnStacks` then has `SMAnchor.matterFields` entries. First let
+  `∑ⱼ m i j n j = 0` for `n i ≥ 3`, and let the list of the charges under the groups `SU(n i)` differ from that of the
+  opposite ones (`SMAnchor.ClosesWithLastingMatter`). Then `k ≥ 4` and `∑ n i ≥ 6`. For `k = 4` and `∑ n i = 6` the
+  ranks are `3`, `2`, `1` and `0`, and with `u` and `t` as in `SMAnchor.CarriesQuarks`, the numbers of strings between
+  the stacks, `|u| = 3` and `|t| = 3` or `15`. Both occur. The sets with `k = 4`, `|u| = 3` and `|t| = 3` are exactly
+  those that have the smallest `k`, the smallest `∑ n i` and, among the sets with both, the smallest number of matter
+  fields, `42`. Now let the demands of `SMAnchor.LastsWithLight` hold and let the places close up exactly
+  (`SMAnchor.ClosesWithLight`). Then `k ≥ 4` and `∑ n i ≥ 7`. For `k = 4` and `∑ n i = 7` either
+  `SMAnchor.CarriesFamiliesWithLight u v y` holds with `|u| = 3`, with `v = u` or `v = −2u` and with `y ≠ 0`, and there
+  are `57` matter fields, or there are `165`. All these cases occur. The first are exactly the sets that have the
+  smallest `k`, the smallest `∑ n i` and, among the sets with both, the smallest number of matter fields. Among the sets
+  with `n i ≥ 1` for all `i` they are exactly those with the smallest `∑ n i` and then the smallest number of matter
+  fields, whatever `k` is. For every `u ≠ 0` and every `v` there are places that close up exactly, more than four in
+  general, that meet these demands and carry `SMAnchor.CarriesFamiliesWithLight u v 1`. So among all sets of this kind,
+  whatever `k` is, those with the smallest `∑ n i` and then the smallest number of matter fields are exactly those with
+  `u = ±1` and `v = 0` or `−u`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3367,6 +3427,79 @@ an arithmetic home and show where that home stops.
   (2013) give evidence that the two are one theory, seen from the electric and from the magnetic side. The numbers of
   force carriers and of matter fields agree, and they do so only for partners of this kind
   (`SMAnchor.equal_numbers_on_three_places_iff`). Hidden directions have never been seen.
+- **Take stacks of branes with strings between them as the only matter, and with light. Let neither light nor the forces
+  `SU(n)` have an anomaly, and let the forces `SU(n)` alone keep some matter massless. Of these sets, those with the
+  fewest branes and then the fewest matter fields carry exactly one family of the Standard Model or its mirror image.
+  This is no anchor: the rule was put together after the answer was known, and our world has three families.** No number
+  of our world is put in here, not three colours, not the hypercharges, not the lock and not the number of families
+  (`SMAnchor.one_family_is_the_smallest_iff`, `SMAnchor.strings_of_families_with_light`,
+  `SMAnchor.families_with_light_are_locked`). Counting the force carriers in place of the branes gives the same
+  (`SMAnchor.one_family_has_the_fewest_carriers_iff`). The ranks have a plain reason. A string can feel two forces at
+  once, and for matter that has to stay massless one of them must tell a brane from its opposite, which `SU(n)` does for
+  `n ≥ 3` only, and the other must exist, which takes `n ≥ 2` (`SMAnchor.matter_lasts_iff`). A single brane is then
+  needed for the anomaly of the strong force, and light needs one more. The output is that of the yardstick rule above,
+  "smallest matter, then fewest force carriers": the group of the Standard Model with its lock, and one family. Like
+  that rule it uses no arithmetic. So it is one more yardstick: a rule from arithmetic that yields only this does no
+  better. It is no anchor for several reasons. The first is that one family is not three. Any number of families meets
+  the demands (`SMAnchor.families_with_light_pass`), and the smallest set has no Higgs field and no right-handed
+  neutrino. The second is that each demand is a choice, and that the answer changes with it. If the matter fields are
+  counted before the branes, a set with fourteen fields on eight branes comes first, in which light acts only on the
+  antiquarks (`SMAnchor.fourteen_fields_on_eight_branes`). The next item shuts it out by one more demand. It also comes
+  first if only those force carriers are counted that no anomaly makes heavy, because then further single branes cost
+  nothing (by hand). If light counts among the forces that keep matter massless, three single branes are enough, without
+  a strong and without a weak force (`SMAnchor.light_alone_keeps_matter_massless`). With a mirror four branes are
+  enough, three on one stack and one alone (by hand, not formalised). The third is that no strength of a force, no mass
+  and nothing that could be tested follows. No source was found that says this for the smallest set of stacks.
+- **Take stacks of branes with strings between them as the only matter, and with light that acts on all of it. Let
+  neither light nor the forces `SU(n)` have an anomaly, and let the forces `SU(n)` alone keep some matter massless. Then
+  only the matter fields need counting: the sets with the fewest are exactly those whose matter is one family of the
+  Standard Model or its mirror image. This is no anchor: the rule was put together after the answer was known, and our
+  world has three families.** Neither the branes nor the forces are counted here
+  (`SMAnchor.one_family_is_the_smallest_matter_iff`). The charges come from number theory: the anomaly of light by
+  itself becomes an equation between three cubes, and Fermat's last theorem for cubes leaves only the hypercharges. N.
+  Lohitsiri and D. Tong found this for one family that is put in, see `SMAnchor.hypercharge_unique_rat`. So number
+  theory fixes the charges here, but not the forces and not the number of families. And it is needed only because it is
+  not asked that light has no anomaly together with gravity. If that is asked as well, as is usual, simple algebra gives
+  the same charges (by hand). That light acts on all matter is one more choice. Hypercharge does so in a family without
+  a right-handed neutrino, but the light that we see does not act on neutrinos. Without this demand fourteen fields are
+  enough, and no set has fewer (`SMAnchor.fourteen_fields_on_eight_branes`,
+  `SMAnchor.lasting_matter_needs_fourteen_fields`). The strings are not needed for this rule. Whatever the other forces
+  and the kinds of matter are, fewer than fifteen fields are never enough if light acts on all of them, and with fifteen
+  the matter is one family or its mirror image, as long as no second force of the kind of light counts among those that
+  keep matter massless (by hand, not formalised). The matter of `SU(5)` has fifteen fields too, but no light without an
+  anomaly acts on it. If the forces of the Standard Model are put in, much of this is known. The smallest matter on
+  which all of them act, with no anomaly and no mass term, is the set with fourteen fields (Froggatt, Smith and Nielsen
+  1996, `SMAnchor.weyl_ge_fourteen`), or one with twelve if the weak doublets may be odd in number (Herms and Ruhdorfer
+  2024, p. 3). In both, hypercharge does not act on the left-handed quarks. A lecture of 2007 names the set with twelve
+  fields as the simplest matter for these forces and one family as the next to simplest (R. Barbieri, p. 54). It does
+  not mention the set with fourteen. Frampton and Mohapatra (1994) put in the strong force and hypercharge, ask among
+  other things that no field has the hypercharge zero, and find fifteen as the smallest number. No source was found that
+  says it without putting in the strong force.
+- **Take stacks of branes with light, with strings between them as the only matter, such that neither light nor the
+  forces `SU(n)` have an anomaly and the forces `SU(n)` alone keep some matter massless, and let them lie on places that
+  close up exactly. The sets with the fewest places and branes and then the fewest matter fields carry three families of
+  the Standard Model or of its mirror image. If the places are not counted and may be empty, the smallest sets carry one
+  family. So this does not derive the three families of our world.** With four places and seven branes, the fewest of
+  both, the sets with the fewest matter fields carry, besides the three families, three pairs of fields like those of
+  the Higgs field (`SMAnchor.smallest_closing_set_with_light_iff`). Without light the fewest are four places and six
+  branes, and one place is empty. Of these sets, those with the fewest matter fields carry three copies of the quark
+  fields, or of their mirror image, and three weak doublets. That is all that the strong or the weak force acts on in
+  three families (`SMAnchor.smallest_closing_set_iff`). Compared with the items above on pieces that close up exactly,
+  less is put in. The ranks come out, the hypercharges come out, places may be empty, and in place of a balance of all
+  charges only the anomalies are asked for. But that four pieces that close up carry families only in threes was known
+  from those items, and the closing was chosen knowing it. And it is the count of the places that decides, or in its
+  place the demand that no place is empty (`SMAnchor.smallest_closing_set_with_every_place_filled_iff`). With further
+  places that hold no branes, any number of families closes up on seven branes
+  (`SMAnchor.families_close_with_empty_places`), and if only branes and matter fields are counted, one family is the
+  smallest set that closes up (`SMAnchor.smallest_closing_set_with_free_places_iff`). Nothing says that nature closes
+  up, that it counts places or that it fills them. The weaker demand on the charges was put in after the stricter one
+  had been tried. With it there is a second kind of three families, in which the charges of all branes do not add up to
+  zero. The same holds for the sets with six branes. In a closed hidden space something else would have to carry the
+  rest. Sets with four places, seven branes and `165` matter fields are left out only because they have more fields
+  (`SMAnchor.families_with_light_close`). If the number of weak doublets could be odd, a set with `54` fields would come
+  before the three families (by program, not formalised). As they stand, the sets are not our world. Nobody has seen
+  three pairs of Higgs-like doublets. How they and the quarks and leptons get their masses is not asked here, and no
+  strength of a force follows.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3711,6 +3844,16 @@ itself. What is proved is relative, as listed.
   *New N = 1 dualities from orientifold transitions. Part I. Field theory*, J. High Energy Phys. 10 (2013), 007, arXiv
   1210.7799, pp. 10 to 13 (the two kinds of sets and which belong together) and pp. 17 to 21 (the two smallest); the
   paper of Franco, Hanany, Krefl, Park, Uranga and Vegh named above, p. 22 (the rule on signs for this point).
+- The smallest set of stacks with lasting matter and light: N. Lohitsiri and D. Tong's paper named above (the
+  hypercharges of one family from Fermat's last theorem for cubes); P. H. Frampton and R. N. Mohapatra's paper named
+  above (fifteen as the smallest number if no field has the hypercharge zero, with the strong force and hypercharge put
+  in); C. D. Froggatt, D. J. Smith and H. B. Nielsen's paper named above, appendix A.3 (the set with fourteen fields, if
+  the forces of the Standard Model are put in); J. Herms and M. Ruhdorfer, *How common are grand unified theories?*,
+  arXiv 2408.11089, p. 3 (the same forces, with Witten's anomaly left aside: twelve fields); R. Barbieri, *Ten lectures
+  on the electroweak interactions*, arXiv 0706.0684, p. 54 (the set with twelve fields as the simplest matter for these
+  forces and one family as the next to simplest); K. Intriligator and N. Seiberg, *The runaway quiver*, J. High Energy
+  Phys. 02 (2006), 031, arXiv hep-th/0512347, pp. 3 and 4 (stacks of three, two and one branes with the numbers of
+  strings found here, for branes at a singular point).
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4282,6 +4425,39 @@ No paper here uses these results; they are formalised for their own sake.
   others 2000, p. 53). A point with three places that do not look alike, without a mirror, is not examined in Lean. The
   `25` force carriers of `SMAnchor.equal_numbers_on_three_places_iff` include that of the `U(1)` of the stack, which
   gets a mass.
+- **The smallest set of stacks with lasting matter and light.** Lean has finite sets of places, whole numbers of branes
+  and of strings, and lists of charges, and no hidden space. The numbers of strings are net numbers. Strings that run
+  both ways could get a mass in pairs, and they are not counted as matter. `SMAnchor.StaysMassless` says that the list
+  of the charges is not the same after a change of sign. Then a mass for all matter is impossible as long as the forces
+  last. The converse is not claimed. The demands are the usual conditions for forces without an anomaly (textbook): as
+  many strings end as start on a stack of three or more branes, the number of doublets on a stack of two is even
+  (Witten's `SU(2)` anomaly), light has no anomaly together with the force of a stack and none by itself. That light has
+  none together with gravity is not asked. For families and pairs of doublets it holds by itself, because their
+  hypercharges add up to zero. "Light" is one charge `l` for each stack, up to its unit. The other forces `U(1)` of the
+  stacks are not part of the statements. Those with an anomaly are heavy (textbook), and the demands only touch the one
+  that is taken as light. In the smallest sets it is hypercharge, and not the light that we see, which is left over
+  after the Higgs field has broken the weak force. The number of force carriers in
+  `SMAnchor.one_family_has_the_fewest_carriers_iff` is `n²` for a stack of `n` branes, so heavy ones are counted too.
+  Both comparisons run over all finite sets of places. In `SMAnchor.families_with_light_are_locked` something built from
+  strings is only the list of the numbers `N j` of ends minus starts on each stack. That it can be free only if `n j`
+  divides `N j` is textbook: the centre of `SU(n j)` must act on it as one. In `SMAnchor.strings_of_families_with_light`
+  and `SMAnchor.one_family_is_the_smallest_matter_iff` the two charges of the strong force are written with respect to
+  simple roots, as in `SMAnchor.Content.weights`. The second of these statements gives the list of the charges of all
+  strings and not the arrangement. The strings of the antiquarks, of the leptons' doublet and of the positron may end on
+  up to five different single branes, and there may be branes that no string touches. The statements
+  `SMAnchor.fourteen_fields_on_eight_branes` and `SMAnchor.light_alone_keeps_matter_massless` say only that such sets
+  exist. The ranks `3, 2, 1, 1, 1`, that light acts there only on the antiquarks, and the charges `1`, `3` and `−2` of
+  the strings between three single branes are those of the examples in the proofs.
+- **The smallest closing sets with lasting matter and light.** The closing is `SMAnchor.roundTrip`, in the order of the
+  places. A place without branes counts as a place and in the round trip, and so does one with the charge zero. In
+  `SMAnchor.ClosesWithLastingMatter` Witten's condition is not asked, but the sets with four places and six branes meet
+  it. "Smallest" in `SMAnchor.smallest_closing_set_iff` and `SMAnchor.smallest_closing_set_with_light_iff` means that no
+  other set has fewer places, that none has fewer branes, and that none with equally many of both has fewer matter
+  fields. In `SMAnchor.smallest_closing_set_with_every_place_filled_iff` the places are not compared, only the branes
+  and then the matter fields. That the charges of all branes add up to zero for `v = u` and not for `v = −2u`, and never
+  in the sets with six branes, was checked by hand and is not part of the statements. In
+  `SMAnchor.families_close_with_empty_places` the number of places is not given. It comes from
+  `SMAnchor.further_pieces_close_any_set`.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4982,6 +5158,43 @@ No paper here uses these results; they are formalised for their own sake.
   `a² b² + b² c² + c² a² = s²`, whatever `r` is. The square of the first is then four times the second, and this says
   that `(a + b + c)(b + c − a)(a + c − b)(a + b − c) = 0`. For the numbers of force carriers and of matter fields both
   equations come down to `(k + 1)(k + 4) = r(r + 3)`.
+- **The smallest set of stacks with lasting matter and light.** To tell the list of charges from its opposite, add up
+  over the list the sum of the cubes of the charges on `i` times the sum of the squares of those on `j`. For a string
+  between `i` and `j` this is `n i (n i − 1) (n i − 2) n j (n j − 1)` up to its sign, and for all other strings it is
+  zero. So the sum over a list that is its own opposite is zero, and then no strings run between `i` and `j`, unless
+  `n i ≤ 2` or `n j ≤ 1`. For the converse, the opposite of a brane on a stack of two is the other brane, and on a stack
+  of three or more all strings run to single branes, as many as come back. With light, the demands on the first two
+  stacks make all charges equal if there are only three stacks. For seven branes and at most fifteen matter fields one
+  string runs between the stacks of three and two, and each of the other numbers of strings can only be `0`, `1` or `2`
+  in size. The anomaly of light by itself then leaves only one family, in which all numbers are `0` or `1` in size. For
+  the count of the matter fields alone, let `a` hold at least three branes and `b` at least two, and let strings join
+  them. As many strings end as start on `a`, so its strings to all stacks are at least `2 · 2` for each of its branes.
+  If `a` holds four or more branes, or `b` three or more, or if more than one string joins them, these are sixteen
+  fields or more. Otherwise `a` holds three branes, `b` two, and one string joins them. This gives three doublets on
+  `b`, so its strings to the other stacks are odd in number, and there is at least one for each of its branes. That
+  makes at least `3 · 4 + 2 · 1 = 14` fields. With at most fifteen, two strings join `a` with single branes, one joins
+  `b` with a single brane, and at most one more runs between single branes. Let `q`, `C` and `D` be the charges under
+  light of the string from `a` to `b` and of those from `a` to the two single branes. The demands on light with the two
+  forces give `2 q = C + D`, and that on light by itself then says `(2 C + D)³ + (C + 2 D)³ = W³` for the charge `W` of
+  the last string, up to its sign. Without that string `W` is zero, and then `q` is zero too, so light does not act on
+  all matter. With it `W` is not zero, so by Fermat's last theorem for cubes (`fermatLastTheoremThree` in Mathlib)
+  `2 C + D` or `C + 2 D` is zero, and all charges are fixed by `q`. For `SMAnchor.strings_of_families_with_light` the
+  list of the strings is sorted by the four stacks, and the kernel compares the charges for each pair of stacks. For the
+  sets with fifteen fields it is sorted by the stacks `a` and `b` and the one string that touches neither.
+- **The smallest closing sets with lasting matter and light.** For three of four pieces that close up exactly the
+  numbers of strings between them satisfy `x² + y² + z² = x y z`. For the stacks of three, two and one branes they are
+  `K`, `T` and `2 K`, so `(T − K²)² = K² (K² − 5)`. Then `K² − 5` is a square, and `K = 3`. With light, let `α` and `β`
+  be the numbers of strings from the stack of three to the two single branes, `γ` and `δ` those from the stack of two to
+  them, and `K` those from the stack of three to that of two, with signs. The demands on light with the two forces give
+  its charges. Because the numbers of strings come from the charges of the places, the anomaly of light by itself then
+  becomes a product with the factors `α`, `β`, `β − α` and `γ + δ − 3 K`. The closing rule is not needed for this step.
+  If the last one is zero, the charges of all branes add up to zero, and `SMAnchor.lists_below_ten_branes` gives the
+  answer. If `α = β`, both are `−K`. The equation then says `K² (g − 2) = g²` for the size `g` of each of the three
+  other numbers, so `|K| = 3` and `g = 3` or `6`, and only two cases have an even number of doublets and close up. None
+  of the six numbers is zero, because four pieces that close up exactly with an arrow between two of them are all joined
+  (`SMAnchor.four_pieces_all_joined`). If no place is empty, seven branes on stacks of three, two, one and one fill four
+  places, so the places need not be counted. For the last two results the four places `(u, 0)`, `(0, 1)`, `(−v, −1)` and
+  `(−u − v, −1)` carry `u` families, and `SMAnchor.further_pieces_close_any_set` adds places without branes.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a
