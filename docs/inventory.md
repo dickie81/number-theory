@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3410 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3420 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2122 |
+| `lib/core` | 322 | 2132 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2038,6 +2038,14 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.higgs_fields_stay_apart`: On the four stacks of the families every allowed product of the two Higgs fields contains each of them as often as its complex conjugate, and no single Higgs field gives a mass to a pair of matter particles with their charges ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.outside_effect_leaves_two_charges`: If something outside the four stacks of the families supplies the charge of a product of the two Higgs fields, the electron can get its mass from the Higgs field of the down-type quarks as well, and every charge that all terms then keep is made up of two: the number of quarks less the number of antiquarks, and the hypercharge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.doublets_left_over`: If stacks balance and `N` quark doublets run from a stack of `m` branes to the weak stack, then `m N` doublets, less those that arrive, run on from there to the other stacks, and no single string makes up for the charges of two doublets that leave ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_families_give_a_curve_and_a_point`: For three families two numbers made from the tables of squared masses, less their averages, are the coordinates of a point on a second curve, and this curve depends only on the plane curve of the two tables ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.such_a_curve_can_be_elliptic`: There are tables of squared masses for three families, less their averages, for which this second curve is an elliptic curve and matter differs from antimatter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.antimatter_has_the_same_curve`: Matter and antimatter have the same plane curve, for any number of families ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.antimatter_is_the_opposite_point`: For three families antimatter is the opposite point: the first of the two numbers is the same as for matter, and the second changes its sign ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.curve_and_point_know_everything`: For three families two pairs of tables of squared masses agree up to the choice of the basis exactly if they have the same plane curve and the same two numbers ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.matter_is_like_antimatter_iff`: For three families matter and antimatter have the same masses and the same mixing exactly if C. Jarlskog's determinant is zero, that is, if the point on the curve is its own opposite ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.alike_iff_mixing_can_be_made_real`: If no two quarks of the same charge have the same mass, matter and antimatter have the same tables of squared masses, up to the choice of the basis, exactly if the mixing table can be made real ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.curve_knows_everything_iff`: The plane curve alone fixes the squared masses and the mixing exactly if there are at most two families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.like_arrows_le`: At an orbifold point whose group keeps a supersymmetry, at most as many like arrows run between two kinds of brane as there are complex directions ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.orbifold_families`: At a cyclic orbifold point of three complex directions whose group keeps a supersymmetry, three families occur only for the group of order three ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.yukawa_charges`: Families ([note](../formalisations/sm-anchor.md))
@@ -2475,6 +2483,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.matter_with_neutrino_masses_iff`: Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter from antimatter and couplings of the Higgs field with neutrinos and their partners can give a mass to at least `r` neutrinos, where `r` is at most three, those with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image and `r` strings that feel none of the forces ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_neutrino_has_no_mass`: In the smallest matter with the features of `FeaturesOfOurWorld`, with a mixing of the quarks that can tell matter from antimatter and with a mass for at least two neutrinos from couplings of the Higgs field with neutrinos and their partners, there are three neutrinos, and a combination of them gets no mass from these couplings, whatever their strengths are ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.each_feature_is_needed`: If one of these six demands of `FeaturesOfOurWorld` is left out, fewer than 45 matter fields are enough for three families of quarks: 24 without the masses from the Higgs field, 39 without whole charges, 40 without a neutrino, 30 with two colours, 39 if the weak force may have an anomaly together with light, and 43 if the number of doublets may be odd ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_matter_with_dark_matter_iff`: Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter from antimatter and in which there is dark matter beside at least two neutrinos with a mass, in the sense of `DarkMatterBesideNeutrinos`, those with the fewest matter fields are exactly those whose matter is three families of the Standard Model or of its mirror image and three strings that feel none of the forces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`: In the smallest matter of `smallest_matter_with_dark_matter_iff` there are three neutrinos and three strings that feel nothing, and as long as one of these three has no coupling with the Higgs field, a combination of the neutrinos gets no mass from these couplings, whatever the strengths of the others are ([note](../formalisations/sm-anchor.md))
 
 #### `SelectionLemma`: The selection lemma
 

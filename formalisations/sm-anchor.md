@@ -816,6 +816,29 @@ The module proves:
   if they hold fewer than ten branes they carry three families, or three copies of the mirror image, in the sense of
   `SMAnchor.CarriesFamilies` (`SMAnchor.stack_rule_gives_three`). There are pieces that obey it for `N = 3` and for no
   other `N` (`SMAnchor.stack_rule_iff`).
+- **The quarks as a curve and a point on it** (`SMAnchor.three_families_give_a_curve_and_a_point`,
+  `SMAnchor.such_a_curve_can_be_elliptic`, `SMAnchor.antimatter_has_the_same_curve`,
+  `SMAnchor.antimatter_is_the_opposite_point`, `SMAnchor.curve_and_point_know_everything`,
+  `SMAnchor.matter_is_like_antimatter_iff`, `SMAnchor.alike_iff_mixing_can_be_made_real`,
+  `SMAnchor.curve_knows_everything_iff`): let `A` and `B` be Hermitian `n × n` tables of complex numbers. Call the
+  function `det (z + x A + y B)` of three complex numbers their plane curve (`SMAnchor.massCurve`), and say that two
+  pairs of tables agree up to the basis if one unitary table turns both tables of the first pair into those of the
+  second (`SMAnchor.SameUpToBasis`). Let `w = tr (A²) tr (B²) / 2 − tr (A² B²)` (`SMAnchor.evenNumber`) and
+  `v = det (A B − B A)` (`SMAnchor.oddNumber`). If `n = 3` and both traces are zero, there are numbers `r`, `s`, `t`,
+  `k`, `l`, `m` and `p` such that the plane curve is `z³ + (r x² + s x y + t y²) z + k x³ + l x² y + m x y² + p y³`, and
+  `X = w`, `Y = v / 2` solve the equation `Y² = X³ + a₂ X² + a₄ X + a₆` of `SMAnchor.pointCurve`, whose coefficients are
+  fixed polynomials in these seven numbers (`SMAnchor.three_families_give_a_curve_and_a_point`). There are two such
+  tables for which this equation describes an elliptic curve and `v ≠ 0` (`SMAnchor.such_a_curve_can_be_elliptic`). The
+  complex conjugate tables have the same plane curve, for every `n` (`SMAnchor.antimatter_has_the_same_curve`). For
+  `n = 3` they have the same `w` and `−v` in place of `v`, and `w` is real and `v` is `i` times a real number
+  (`SMAnchor.antimatter_is_the_opposite_point`). For `n = 3` two pairs of Hermitian tables agree up to the basis if and
+  only if they have the same plane curve, the same `w` and the same `v` (`SMAnchor.curve_and_point_know_everything`),
+  and a pair agrees with its complex conjugate up to the basis if and only if `v = 0`
+  (`SMAnchor.matter_is_like_antimatter_iff`). For every `n` let `A` be diagonal with different real entries, and let
+  `B = V D V†` with a unitary `V` and a diagonal `D` with different real entries. This pair agrees with its complex
+  conjugate up to the basis if and only if `V` can be made real by phases for its rows and columns
+  (`SMAnchor.alike_iff_mixing_can_be_made_real`). That any two pairs of Hermitian `n × n` tables with the same plane
+  curve agree up to the basis holds if and only if `n ≤ 2` (`SMAnchor.curve_knows_everything_iff`).
 - **The masses that the four stacks allow** (`SMAnchor.masses_on_four_stacks`, `SMAnchor.neutrino_mass_on_four_stacks`,
   `SMAnchor.higgs_fields_stay_apart`, `SMAnchor.outside_effect_leaves_two_charges`): give a string from the stack `i` to
   the stack `j` the charge one under `i` and minus one under `j`, and take the four stacks of
@@ -1246,6 +1269,18 @@ The module proves:
   without the demand that the two lists of strings are opposite, `39` without the demand on `e`, `40` without a string
   on `b` whose charges are zero, `30` with `n a = 2`, `39` without `∑ⱼ m b j n j (l j − l b) = 0`, and `43` with an odd
   `∑ⱼ m b j n j`.
+- **Dark matter beside the smallest matter** (`SMAnchor.smallest_matter_with_dark_matter_iff`,
+  `SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`): in the setting of the item before this one, say that there is
+  dark matter beside neutrinos with a mass if there is a table `M` of complex numbers with one row for each neutrino and
+  one column for each string off `b` that feels nothing, such that the rank of `M` is at least two and one of its
+  columns is zero (`SMAnchor.DarkMatterBesideNeutrinos`). Take the sets with the features `SMAnchor.FeaturesOfOurWorld`
+  for which some unitary table with `|m a b|` rows cannot be made real and for which such an `M` exists. Those with the
+  fewest matter fields are exactly those with `SMAnchor.IsFamilies 3 3`: their matter is three families of the Standard
+  Model or of its mirror image and three strings that feel none of the forces, `48` matter fields
+  (`SMAnchor.smallest_matter_with_dark_matter_iff`). Such a set has three neutrinos and three strings off `b` that feel
+  nothing, and for every table `M` of this size with a column of zeros and every table `R` there is a `v ≠ 0` such that
+  the table with the blocks `0`, `M`, `Mᵀ` and `R` takes `(v, 0)` to zero
+  (`SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3061,6 +3096,32 @@ an arithmetic home and show where that home stops.
   everything between them comes in alike copies are choices, and they were made with the three in view. In two full
   turns there would be room for four alike copies as well (`SMAnchor.alike_copies_least_strength`). No mass and no
   strength of a force follows.
+- **For three families the masses and the mixing of the quarks are the same thing as a plane cubic curve together with
+  one point on a second curve that belongs to it. Antimatter has the same curves and the opposite point. For one or two
+  families the plane curve alone would be enough. This is a translation, and it explains none of the numbers.**
+  (`SMAnchor.curve_and_point_know_everything`, `SMAnchor.antimatter_is_the_opposite_point`,
+  `SMAnchor.curve_knows_everything_iff`) Six masses, three angles and one phase sit in two Hermitian tables, those of
+  the squared masses of the up-type and of the down-type quarks. The equation of the plane curve has nine free real
+  numbers, and the place of the point is the tenth, because its two coordinates are linked by an equation. They are made
+  from the tables less their averages, and the coefficients of the equation depend only on the plane curve
+  (`SMAnchor.three_families_give_a_curve_and_a_point`). Two of the nine numbers are the averages, and to take them off
+  only shifts the plane curve. Not every plane cubic and not every point comes from such tables. The statement is that
+  two pairs of tables with the same curve and the same point have the same masses and the same mixing. If the
+  discriminant of this equation is not zero, it is that of an elliptic curve. For the measured masses and the measured
+  mixing it is not zero (computed, not formalised). If matter is exchanged for antimatter, the point goes to its
+  opposite. So matter is like antimatter, as far as the masses and the mixing of the quarks go, exactly if the point is
+  its own opposite, which means that its second coordinate is zero (`SMAnchor.matter_is_like_antimatter_iff`). For `n`
+  families the plane curve leaves `(n − 1) (n − 2) / 2` numbers open in a count of the free numbers. This is also the
+  number of phases that M. Kobayashi and T. Maskawa counted, and the genus of a smooth plane curve of degree `n` (not
+  formalised). The parts of this picture are known. The equation is in print as a relation among numbers that do not
+  depend on the basis (M. P. Bento, J. P. Silva and A. Trautner 2023), that the point is its own opposite exactly if
+  matter is like antimatter is in other words the well-known statement on C. Jarlskog's determinant, and that
+  determinants like this one belong to plane curves with further data on them is known in geometry. No source was found
+  that puts the parts together. Nothing here says which curve or which point nature has, or why there are three
+  families. For the measured plane curve the possible points form a closed loop on the second curve, and at two places
+  of this loop matter is like antimatter. A guess that was written down beforehand, that the point lies midway between
+  these two places in the curve's own measure of length, does not fit the measured numbers (computed, not formalised).
+  So this is no anchor.
 - **On the four stacks that carry the families here, the electron can share a Higgs field with the up-type quarks, if
   there is no supersymmetry, but not with the down-type quarks.** A mass comes from two matter fields and a Higgs field
   whose charges under all four stacks add up to zero. The up-type quarks have one such Higgs field and the down-type
@@ -3584,6 +3645,20 @@ an arithmetic home and show where that home stops.
   only if neutrinos get their masses in this way, and not from couplings that contain the Higgs field twice and need no
   partner, and only if nature took as few matter fields as possible. No reason for this is known. So this is no anchor
   either, but it is a statement of this rule that can fail.
+- **Put in one more fact, that there is dark matter, and take it to be a matter field that feels none of the forces and
+  has no coupling with the Higgs field. Then the smallest matter of the item before this one gets one more such field
+  and nothing else, and one neutrino still gets no mass from the couplings with the Higgs field.**
+  (`SMAnchor.smallest_matter_with_dark_matter_iff`, `SMAnchor.one_neutrino_has_no_mass_beside_dark_matter`) What dark
+  matter is made of is not known. That it is a field of this kind is a choice, and so is the count of one such field.
+  The matter that comes out is that of models in print. T. Asaka, S. Blanchet and M. Shaposhnikov take three
+  right-handed neutrinos, of which one is the dark matter with a very small coupling, and find a mass of less than about
+  `10⁻⁵` electronvolts for the lightest neutrino (2005). L. Boyle, K. Finn and N. Turok give this one no coupling at all
+  and find zero (2018). A mass of the lightest neutrino larger than the tiny one that quantum corrections can give, or a
+  particle of the dark matter that feels the weak force, would contradict this rule, the first of them only if neutrinos
+  get their masses in this way. No reason is known why nature should take as few matter fields as possible. The dark
+  matter does not help to fix the number of families. The demand that gives three is about the mixing of the quarks.
+  That matter won over antimatter after the Big Bang would not do in its place, because with two heavy partners of the
+  neutrinos this can happen with a single family as well (by hand, not formalised). So this is no anchor either.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3846,6 +3921,13 @@ itself. What is proved is relative, as listed.
   (56)); Particle Data Group, review *CKM quark-mixing matrix* (2025), pp. 12 and 13 (the fit with three families, and
   the value of this number). The limit from above for branes at toric singular points: the paper of Krippendorf, Dolan,
   Maharana and Quevedo named above, p. 4.
+- The quarks as a curve and a point on it: M. P. Bento, J. P. Silva and A. Trautner, *The basis invariant flavor
+  puzzle*, arXiv 2308.00019 (2023), pp. 5 and 6, eqs. (2.11) and (2.14) (C. Jarlskog's determinant, up to a factor, as
+  the only basic number that does not depend on the basis and tells matter from antimatter, and the relation between its
+  square and eight others); A. Beauville, *Determinantal hypersurfaces*, arXiv math/9910030 (1999), p. 1 (to write the
+  equation of a curve as a determinant is the same as to choose a line bundle of a certain type on it); D. Plaumann and
+  C. Vinzant, *Determinantal representations of hyperbolic plane curves: an elementary approach*, arXiv 1207.7047
+  (2012), p. 1 (the same with Hermitian tables, and which plane curves have such an equation).
 - The masses on four stacks: I. Antoniadis, E. Kiritsis and T. N. Tomaras, *A D-brane alternative to unification*, arXiv
   hep-ph/0004214 (2000), p. 7, eqs. (11) and (12) (the two versions of the model); H. E. Logan and D. MacLennan,
   *Charged Higgs phenomenology in the flipped two Higgs doublet model*, arXiv 1002.4916 (2010), abstract; CMS
@@ -3952,6 +4034,10 @@ itself. What is proved is relative, as listed.
   Isidori and A. Strumia, *The smallest neutrino mass*, arXiv hep-ph/0611389, p. 1 (the quantum corrections); H. Hou, S.
   Wang, Z.-C. Zhao and X. Zhang, arXiv 2606.17994, p. 10 (the smallest sums that the measured gaps allow, and limits
   from the sky); D. Gorbunov and N. Nedelko, arXiv 2601.16277, abstract (further limits); the two gaps as quoted there.
+- Dark matter beside the smallest matter: T. Asaka, S. Blanchet and M. Shaposhnikov, *The νMSM, dark matter and neutrino
+  masses*, arXiv hep-ph/0503065 (2005), abstract (at least three right-handed neutrinos, and the limit for the lightest
+  neutrino); L. Boyle, K. Finn and N. Turok, *CPT-symmetric universe*, arXiv 1803.08928 (2018), abstract (one stable
+  right-handed neutrino as the dark matter, and a lightest neutrino without a mass).
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4373,6 +4459,22 @@ No paper here uses these results; they are formalised for their own sake.
   of opposite charge are not seen, and that such pairs are heavy is assumed. That a string with one end on the weak
   stack is a doublet of the weak force, that a forbidden mass is zero or very small, and which masses have been
   excluded, is physics and not formalised.
+- **The quarks as a curve and a point on it.** The statements are about pairs of Hermitian tables. That the masses and
+  the mixing of the quarks are such a pair, that its basis has no meaning, and that antimatter has the complex conjugate
+  tables is textbook and not formalised. "The same plane curve" means the same equation, so a part of a curve that
+  counts twice is counted twice. For real `x` and `y` the values of `x A + y B` are the numbers `−z` on the curve.
+  `SMAnchor.pointCurve` is a curve in the sense of the library's `WeierstrassCurve` and may have a singular point, and
+  `SMAnchor.such_a_curve_can_be_elliptic` shows by one example that it need not have one. That the points of such a
+  curve other than a singular one can be added, and that `(X, −Y)` is then the opposite of `(X, Y)`, is in the library
+  and is not used here. At a singular point `Y = 0`, and "its own opposite" means only this. If two quarks of the same
+  charge have the same mass, the point is such a singular one (by hand, not formalised). Only in the first two results
+  are the averages of the squared masses taken off, and only there is the point meant that lies on the second curve. The
+  results on pairs of tables compare the same two numbers with the averages left in. This makes no difference, because
+  the plane curve fixes the averages and with them the change of the first number (by hand, not formalised). The words
+  "ten numbers", the counts of free numbers and the genus are not part of the statements. The same holds for the tables
+  of the charged leptons and the neutrinos, but if neutrinos are their own antiparticles there are two more phases,
+  which these tables do not show. Matter can differ from antimatter in other ways too, by a second Higgs field for
+  example, and this is not covered.
 - **Masses as tables, and what is left out.** In `SMAnchor.equal_numbers_of_charge`,
   `SMAnchor.families_leave_light_doublets` and `SMAnchor.odd_families_leave_a_massless_quark` a mass is an entry of a
   table, and the only thing asked of it is that it keeps a charge. That the masses of particles form such a table, that
@@ -4582,6 +4684,11 @@ No paper here uses these results; they are formalised for their own sake.
   not the arrangement. The strings of the antiquarks, of the leptons and of the positrons may end on many different
   single branes. All comparisons run over all finite sets of places. `SMAnchor.each_feature_is_needed` says only that
   such sets exist, and not that they are the smallest of their kind.
+- **Dark matter beside the smallest matter.** That a field which feels none of the forces and has no coupling with the
+  Higgs field would be dark, would last and would have come out of the Big Bang in the right amount is physics and not
+  formalised. The statements only say which matter fields there are and that one column of the table of couplings is
+  zero. If all three strings that feel nothing have couplings, all three neutrinos can get a mass, and nothing is said
+  about that case.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5102,6 +5209,24 @@ No paper here uses these results; they are formalised for their own sake.
   charge are even. If every stack has an image of its own, the strengths of the stacks alone add up to an even number.
   For three families the other conditions leave a charge on only three stacks, those of three and of two branes and one
   single brane, and all three strengths are odd.
+- **The quarks as a curve and a point on it.** One unitary table makes `A` diagonal. Then the determinant, the traces
+  and the commutator are short polynomials in the entries. Let `T` and `T'` be the products `B₀₁ B₁₂ B₂₀` and
+  `B₀₂ B₂₁ B₁₀`. The number `v` is `T − T'` times the product of the three differences of the entries of `A`. If the
+  three entries differ, the curve and `w` fix the products of opposite entries of `B`, `T T'` is the product of these
+  three, and `T + T'` can be read off the curve once they are known. So the equation is
+  `(T − T')² = (T + T')² − 4 T T'`, times the square of the product of the three differences, in other letters. The
+  kernel checks it as an identity of polynomials, so it also holds if entries agree. The complex conjugate tables are
+  the transposed ones. This changes neither determinants nor traces, but it turns `A B − B A` into the transposed table
+  with the opposite sign, which changes the sign of a determinant with three rows. Now let two pairs have the same curve
+  and the same two numbers. The curve fixes the values of both tables, so both first tables can be made the same
+  diagonal table. If its three entries differ, a few points of the curve give three linear equations for the diagonal
+  entries of `B`, and with `w` three more for the products of opposite entries. Then `v` gives `T`, and two phases turn
+  one second table into the other. If exactly two entries agree, take the upper left block of `B` and the table of the
+  products of the two entries beside it. Both are Hermitian with two rows, and they have the same curve for both pairs.
+  For two families the curve is enough, by the same steps without `w` and `v`, and the unitary table found there is
+  completed by one phase. If all three entries agree, only the values of `B` count. For three or more families take a
+  mixing table that cannot be made real (`SMAnchor.matter_differs_iff`) and different masses. This pair and its complex
+  conjugate have the same curve and do not agree up to the basis.
 - **Masses for every known particle, and for every further one.** If the determinant is not zero, one of the products in
   its expansion is not zero. It belongs to a permutation, and this pairs every row with a column of the opposite charge.
   For the doublets, `SMAnchor.doublets_left_over` counts how many more of them leave the weak stack than arrive there,
@@ -5344,6 +5469,12 @@ No paper here uses these results; they are formalised for their own sake.
   a table with `z'` columns is at most `z'`, so `r` neutrinos with a mass need `z' ≥ r`, and three families with `r`
   strings between two single branes of the same charge have a table of rank `r`. For `r = 2` the transposed table takes
   the three-dimensional space to a two-dimensional one, so it takes some `v ≠ 0` to zero.
+- **Dark matter beside the smallest matter.** A table with a column of zeros is a product through its other columns, so
+  its rank is at most the number of these. For the rank two at least three strings off `b` must feel nothing, and the
+  count `15 K + z'` of the item before this one gives at least `48` matter fields, with three families and three such
+  strings if there are no more. The example has three strings between single branes of the same charge and a table that
+  is zero in the third column. The transposed table takes the three-dimensional space to one of at most two dimensions,
+  so it takes some `v ≠ 0` to zero.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

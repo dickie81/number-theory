@@ -418,6 +418,17 @@ singles the group out, and the facts that limit the answer.
   zero, and the branes can bind, like branes parting only to bind, so that light is left beside a strong force whose
   matter can be heavy, then fewer than ten branes leave only the four stacks of the Standard Model's families or of
   their mirror image.
+* **The quarks as a curve and a point on it** (`three_families_give_a_curve_and_a_point`,
+  `such_a_curve_can_be_elliptic`, `antimatter_has_the_same_curve`, `antimatter_is_the_opposite_point`,
+  `curve_and_point_know_everything`, `matter_is_like_antimatter_iff`, `alike_iff_mixing_can_be_made_real`,
+  `curve_knows_everything_iff`): the masses of the quarks and their mixing come from two tables, those of the squared
+  masses of the up-type and of the down-type quarks. All mixtures of the two tables together draw a plane curve. For
+  three families this is a cubic, and two more numbers, made from the tables less their averages, are the coordinates of
+  a point on a second curve that depends only on the first one. The second curve can be an elliptic curve. Antimatter
+  has the same curves and the opposite point. The plane curve and the point together are the same thing as all masses
+  and the mixing, and matter is like antimatter in these exactly if the point is its own opposite. For one or two
+  families the plane curve alone would be enough, and for no other number. This is a translation. It says nothing about
+  which curve or which point nature has, and nothing about the number of families.
 * **The masses that the four stacks allow** (`masses_on_four_stacks`, `neutrino_mass_on_four_stacks`,
   `higgs_fields_stay_apart`): a single Higgs field can give the electron its mass only as the complex conjugate of one
   that serves the up-type quarks, that is with all charges reversed, the down-type quarks need another one, and every
@@ -630,6 +641,13 @@ singles the group out, and the facts that limit the answer.
   which feel none of the forces, and one neutrino gets no mass from these couplings. Models of that kind are in print
   since 2002. This is no anchor. The facts were chosen after the answer was known, each of them is needed, the Higgs
   field is put in, and no strength of a force follows.
+* **Dark matter beside the smallest matter** (`smallest_matter_with_dark_matter_iff`,
+  `one_neutrino_has_no_mass_beside_dark_matter`): put in one more fact, that there is dark matter, and take it to be a
+  matter field that feels none of the forces and has no coupling with the Higgs field. Then the smallest matter with at
+  least two neutrinos with a mass from such couplings has `48` matter fields: three families of the Standard Model or of
+  its mirror image and three strings that feel none of the forces. One neutrino still gets no mass from these couplings.
+  That dark matter is of this kind is a choice. Models with three such strings, of which one is the dark matter, are in
+  print since 2005 with a very small coupling and since 2018 with none.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -14936,6 +14954,1037 @@ theorem doublets_left_over {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι 
     split_ifs at h1 <;> omega
 
 end BothSides
+
+/-! ### The quarks as a curve and a point on it
+
+The masses of the quarks and the way they mix are ten numbers: six masses, three angles and one phase. All ten sit in
+two tables, one for the quarks of up type and one for those of down type. Each is a table of masses times its own
+conjugate transposed. So both are Hermitian, and their values are the squared masses. The basis in which they are
+written down has no meaning. One unitary table may turn both of them at the same time (`SameUpToBasis`). This section
+translates the two tables into geometry.
+
+Mix the two tables, `x` parts of the first and `y` parts of the second, and add `z` times the table of one. The triples
+`(x, y, z)` for which the determinant is zero form a plane curve (`massCurve`). Its degree is the number of families, so
+for three families it is a cubic. For real `x` and `y` it lists the values of all mixtures of the two tables, up to the
+sign.
+
+For three families two more numbers can be made from the tables. Here `A` and `B` are the two tables less their
+averages, which only shifts the curve. The first number is `tr (A²) tr (B²) / 2 - tr (A² B²)` (`evenNumber`), and the
+second is the determinant of `A B - B A` (`oddNumber`), which is C. Jarlskog's determinant. These two are not free. They
+are the coordinates of a point on a second curve, and this second curve depends only on the plane cubic
+(`three_families_give_a_curve_and_a_point`). It is an elliptic curve if its discriminant is not zero, and that happens,
+also with matter that differs from antimatter (`such_a_curve_can_be_elliptic`).
+
+Antimatter has the complex conjugate tables. It has the same curve (`antimatter_has_the_same_curve`) and the opposite
+point (`antimatter_is_the_opposite_point`). The curve and the point together know everything: two pairs of tables agree
+up to the basis exactly if both are the same (`curve_and_point_know_everything`). So as far as masses and mixing go,
+matter is like antimatter exactly if the point is its own opposite, which here means that its second coordinate is zero
+(`matter_is_like_antimatter_iff`). If no two quarks of the same charge have the same mass, that is so exactly if the
+mixing table can be made real (`alike_iff_mixing_can_be_made_real`).
+
+The plane curve alone knows everything exactly if there are at most two families (`curve_knows_everything_iff`). One can
+also count. For `n` families the two tables have `2 n²` free real numbers, and the choice of the basis takes away
+`n² - 1` of them, so `n² + 1` are left. The curve has `n (n + 3) / 2`, so `(n - 1) (n - 2) / 2` are left over. This is
+the number of phases of M. Kobayashi and T. Maskawa, and it is the genus of a smooth plane curve of the degree `n` as
+well (not formalised).
+
+All this is a translation. The curve has nine free numbers and the point has one more, because its two coordinates are
+linked by an equation. So nothing comes out about the masses, the angles or the phase, and nothing here says why there
+are three families. The relation between the numbers is in print as a relation among invariants (M. P. Bento, J. P.
+Silva and A. Trautner, arXiv 2308.00019, eq. (2.14)), and that determinants of this kind belong to plane curves with
+further data on them is known mathematics (A. Beauville, arXiv math/9910030). No source was found that puts the two
+together. The same holds for the masses and the mixing of the leptons, except that two further phases are not seen if
+neutrinos are their own antiparticles. -/
+
+section QuarkCurve
+
+/-- The plane curve of two tables `A` and `B`: it consists of the points `(x, y, z)` at which this number is zero, the
+determinant of `z + x A + y B`. If `A` and `B` are the tables of the squared masses of two kinds of quarks and `x` and
+`y` are real, the values of the mixture `x A + y B` are the numbers `-z` on the curve. "The same curve" always means the
+same equation, so a part of a curve that counts twice is counted twice. -/
+def massCurve {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (x y z : ℂ) : ℂ :=
+  (z • (1 : Matrix (Fin n) (Fin n) ℂ) + x • A + y • B).det
+
+/-- The determinant of `A B - B A`. For three families this is C. Jarlskog's determinant. It changes its sign if matter
+is exchanged for antimatter (`antimatter_is_the_opposite_point`). -/
+def oddNumber {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : ℂ := (A * B - B * A).det
+
+/-- The number `tr (A²) tr (B²) / 2 - tr (A² B²)`. For three families it is the same for matter and antimatter
+(`antimatter_is_the_opposite_point`). -/
+noncomputable def evenNumber {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : ℂ :=
+  (A ^ 2).trace * (B ^ 2).trace / 2 - (A ^ 2 * B ^ 2).trace
+
+/-- The tables `A` and `B` differ from `A'` and `B'` only by the choice of the basis: one unitary table `U` turns `A`
+into `A'` and `B` into `B'`. Quarks with such tables have the same masses and mix in the same way. -/
+def SameUpToBasis {n : ℕ} (A B A' B' : Matrix (Fin n) (Fin n) ℂ) : Prop :=
+  ∃ U ∈ Matrix.unitaryGroup (Fin n) ℂ, A' = U * A * U.conjTranspose ∧ B' = U * B * U.conjTranspose
+
+/-- A plane cubic without a term `z ^ 2`. The numbers `r`, `s` and `t` belong to the terms with `z`, and `k`, `l`, `m`
+and `p` to those without. -/
+def planeCubic (r s t k l m p x y z : ℂ) : ℂ :=
+  z ^ 3 + (r * x ^ 2 + s * x * y + t * y ^ 2) * z + (k * x ^ 3 + l * x ^ 2 * y + m * x * y ^ 2 + p * y ^ 3)
+
+/-- The curve on which the point of two tables lies, with the equation `Y ^ 2 = X ^ 3 + a₂ X ^ 2 + a₄ X + a₆`. Its
+coefficients are made from those of a plane cubic. It is an elliptic curve if its discriminant is not zero. -/
+noncomputable def pointCurve (r s t k l m p : ℂ) : WeierstrassCurve ℂ where
+  a₁ := 0
+  a₂ := (s ^ 2 - 4 * r * t) / 4
+  a₃ := 0
+  a₄ := (2 * r * (m ^ 2 - 3 * l * p) + 2 * t * (l ^ 2 - 3 * k * m) - s * (l * m - 9 * k * p)) / 2
+  a₆ := (l ^ 2 * m ^ 2 - 4 * k * m ^ 3 - 4 * l ^ 3 * p + 18 * k * l * m * p - 27 * k ^ 2 * p ^ 2) / 4 -
+    (k ^ 2 * t ^ 3 - k * l * s * t ^ 2 - 2 * k * m * r * t ^ 2 + k * m * s ^ 2 * t + 3 * k * p * r * s * t -
+      k * p * s ^ 3 + l ^ 2 * r * t ^ 2 - l * m * r * s * t - 2 * l * p * r ^ 2 * t + l * p * r * s ^ 2 +
+      m ^ 2 * r ^ 2 * t - m * p * r ^ 2 * s + p ^ 2 * r ^ 3)
+
+/-- The relation `SameUpToBasis` can be turned round. -/
+private theorem basis_symm {n : ℕ} {A B A' B' : Matrix (Fin n) (Fin n) ℂ} (h : SameUpToBasis A B A' B') :
+    SameUpToBasis A' B' A B := by
+  obtain ⟨U, hU, rfl, rfl⟩ := h
+  have h1 : U.conjTranspose * U = 1 := Matrix.mem_unitaryGroup_iff'.1 hU
+  have h2 : ∀ X : Matrix (Fin n) (Fin n) ℂ,
+      X = U.conjTranspose * (U * X * U.conjTranspose) * U.conjTranspose.conjTranspose := fun X => by
+    rw [Matrix.conjTranspose_conjTranspose]
+    calc X = (U.conjTranspose * U) * X * (U.conjTranspose * U) := by rw [h1, Matrix.one_mul, Matrix.mul_one]
+      _ = _ := by simp only [Matrix.mul_assoc]
+  exact ⟨U.conjTranspose, Unitary.star_mem hU, h2 A, h2 B⟩
+
+/-- Two changes of the basis make one. -/
+private theorem basis_trans {n : ℕ} {A B A' B' C D : Matrix (Fin n) (Fin n) ℂ} (h : SameUpToBasis A B A' B')
+    (h' : SameUpToBasis A' B' C D) : SameUpToBasis A B C D := by
+  obtain ⟨U, hU, rfl, rfl⟩ := h
+  obtain ⟨V, hV, rfl, rfl⟩ := h'
+  exact ⟨V * U, mul_mem hV hU, by rw [Matrix.conjTranspose_mul]; simp only [Matrix.mul_assoc],
+    by rw [Matrix.conjTranspose_mul]; simp only [Matrix.mul_assoc]⟩
+
+/-- If both tables are turned by `U` and its inverse `V`, the plane curve, the two numbers and the traces stay. -/
+private theorem same_after_turn {n : ℕ} {U V : Matrix (Fin n) (Fin n) ℂ} (h : V * U = 1)
+    (A B : Matrix (Fin n) (Fin n) ℂ) :
+    massCurve (U * A * V) (U * B * V) = massCurve A B ∧ oddNumber (U * A * V) (U * B * V) = oddNumber A B ∧
+      evenNumber (U * A * V) (U * B * V) = evenNumber A B ∧ (U * A * V).trace = A.trace ∧
+        (U * B * V).trace = B.trace := by
+  have h' : U * V = 1 := mul_eq_one_comm.1 h
+  have hm : ∀ X Y : Matrix (Fin n) (Fin n) ℂ, U * X * V * (U * Y * V) = U * (X * Y) * V := fun X Y => by
+    calc U * X * V * (U * Y * V) = U * X * (V * U) * Y * V := by simp only [Matrix.mul_assoc]
+      _ = U * (X * Y) * V := by rw [h, Matrix.mul_one, Matrix.mul_assoc U X Y]
+  have ht : ∀ X : Matrix (Fin n) (Fin n) ℂ, (U * X * V).trace = X.trace := fun X => by
+    rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, h, Matrix.one_mul]
+  have hd : ∀ X : Matrix (Fin n) (Fin n) ℂ, (U * X * V).det = X.det := fun X => by
+    rw [Matrix.det_mul, Matrix.det_mul, mul_right_comm, ← Matrix.det_mul, h', Matrix.det_one, one_mul]
+  refine ⟨?_, ?_, ?_, ht A, ht B⟩
+  · funext x y z
+    unfold massCurve
+    rw [← hd (z • (1 : Matrix (Fin n) (Fin n) ℂ) + x • A + y • B)]
+    congr 1
+    rw [Matrix.mul_add, Matrix.mul_add, Matrix.add_mul, Matrix.add_mul]
+    simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, h']
+  · unfold oddNumber
+    rw [hm, hm, ← Matrix.sub_mul, ← Matrix.mul_sub, hd]
+  · unfold evenNumber
+    rw [pow_two, pow_two, hm, hm, hm, ht, ht, ht, ← pow_two, ← pow_two]
+
+/-- Tables that agree up to the basis have the same plane curve and the same two numbers. -/
+private theorem basis_same {n : ℕ} {A B A' B' : Matrix (Fin n) (Fin n) ℂ} (h : SameUpToBasis A B A' B') :
+    massCurve A' B' = massCurve A B ∧ oddNumber A' B' = oddNumber A B ∧ evenNumber A' B' = evenNumber A B := by
+  obtain ⟨U, hU, rfl, rfl⟩ := h
+  obtain ⟨h1, h2, h3, -⟩ := same_after_turn (Matrix.mem_unitaryGroup_iff'.1 hU) A B
+  exact ⟨h1, h2, h3⟩
+
+/-- The plane curve if the first table is diagonal. -/
+private theorem diagonal_curve (v : Fin 3 → ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ) (x y z : ℂ) :
+    massCurve (Matrix.diagonal v) B x y z =
+      (z + x * v 0 + y * B 0 0) * (z + x * v 1 + y * B 1 1) * (z + x * v 2 + y * B 2 2) -
+        (z + x * v 0 + y * B 0 0) * (y ^ 2 * (B 1 2 * B 2 1)) - (z + x * v 1 + y * B 1 1) * (y ^ 2 * (B 0 2 * B 2 0)) -
+        (z + x * v 2 + y * B 2 2) * (y ^ 2 * (B 0 1 * B 1 0)) +
+        y ^ 3 * (B 0 1 * B 1 2 * B 2 0 + B 0 2 * B 2 1 * B 1 0) := by
+  unfold massCurve
+  rw [Matrix.det_fin_three]
+  simp
+  ring
+
+/-- The second number if the first table is diagonal: the product of the three differences of its entries, times the
+difference of the products of three entries of the second table round the diagonal in the two ways. -/
+private theorem diagonal_odd (v : Fin 3 → ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ) :
+    oddNumber (Matrix.diagonal v) B = (v 0 - v 1) * (v 1 - v 2) * (v 2 - v 0) *
+      (B 0 1 * B 1 2 * B 2 0 - B 0 2 * B 2 1 * B 1 0) := by
+  unfold oddNumber
+  rw [Matrix.det_fin_three]
+  simp only [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
+  ring
+
+/-- The first number if the first table is diagonal. -/
+private theorem diagonal_even (v : Fin 3 → ℂ) (B : Matrix (Fin 3) (Fin 3) ℂ) :
+    evenNumber (Matrix.diagonal v) B =
+      (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) * (B 0 0 ^ 2 + B 1 1 ^ 2 + B 2 2 ^ 2 +
+        2 * (B 0 1 * B 1 0 + B 1 2 * B 2 1 + B 0 2 * B 2 0)) / 2 -
+      (v 0 ^ 2 * (B 0 0 ^ 2 + B 0 1 * B 1 0 + B 0 2 * B 2 0) + v 1 ^ 2 * (B 1 1 ^ 2 + B 0 1 * B 1 0 + B 1 2 * B 2 1) +
+        v 2 ^ 2 * (B 2 2 ^ 2 + B 1 2 * B 2 1 + B 0 2 * B 2 0)) := by
+  unfold evenNumber
+  rw [Matrix.diagonal_pow, Matrix.trace_diagonal, Matrix.trace_fin_three, Matrix.trace_fin_three]
+  simp only [Matrix.diagonal_mul]
+  simp only [pow_two B, Matrix.mul_apply, Fin.sum_univ_three, Pi.pow_apply]
+  ring
+
+/-- The algebra behind `three_families_give_a_curve_and_a_point`. The first table is diagonal with the entries `u`, `v`
+and `-u - v`, the second has `d`, `e` and `-d - e` on the diagonal, `a`, `b` and `c` are the products of two opposite
+entries of it, and `T` and `T'` those of three entries round the diagonal. -/
+private theorem curve_identity {u v d e a b c T T' r s t k l m p w y : ℂ} (h : T * T' = a * b * c)
+    (hr : r = u * v + u * (-u - v) + v * (-u - v)) (hs : s = -(u * d + v * e + (-u - v) * (-d - e)))
+    (ht : t = d * e + d * (-d - e) + e * (-d - e) - (a + b + c)) (hk : k = u * v * (-u - v))
+    (hl : l = v * (-u - v) * d + u * (-u - v) * e + u * v * (-d - e))
+    (hm : m = u * (e * (-d - e) - b) + v * (d * (-d - e) - c) + (-u - v) * (d * e - a))
+    (hp : p = d * e * (-d - e) + T + T' - d * b - e * c - (-d - e) * a)
+    (hw : w = 2 * r * t - (u ^ 2 * (d ^ 2 + a + c) + v ^ 2 * (e ^ 2 + a + b) + (-u - v) ^ 2 * ((-d - e) ^ 2 + b + c)))
+    (hy : y = (u - v) * (v - (-u - v)) * ((-u - v) - u) * (T - T')) :
+    y ^ 2 =
+      4 * w ^ 3 - (4 * r * t - s ^ 2) * w ^ 2 +
+        2 * (2 * r * (m ^ 2 - 3 * l * p) + 2 * t * (l ^ 2 - 3 * k * m) - s * (l * m - 9 * k * p)) * w +
+        (l ^ 2 * m ^ 2 - 4 * k * m ^ 3 - 4 * l ^ 3 * p + 18 * k * l * m * p - 27 * k ^ 2 * p ^ 2) -
+        4 * (k ^ 2 * t ^ 3 - k * l * s * t ^ 2 - 2 * k * m * r * t ^ 2 + k * m * s ^ 2 * t + 3 * k * p * r * s * t -
+          k * p * s ^ 3 + l ^ 2 * r * t ^ 2 - l * m * r * s * t - 2 * l * p * r ^ 2 * t + l * p * r * s ^ 2 +
+          m ^ 2 * r ^ 2 * t - m * p * r ^ 2 * s + p ^ 2 * r ^ 3) := by
+  subst hw hy hp hm hl hk ht hs hr
+  linear_combination (-4 * ((u - v) * (v - (-u - v)) * ((-u - v) - u)) ^ 2) * h
+
+/-- The point lies on the curve if the first table is diagonal. -/
+private theorem point_of_diagonal {v : Fin 3 → ℂ} {B : Matrix (Fin 3) (Fin 3) ℂ} (hv : (Matrix.diagonal v).trace = 0)
+    (hB : B.trace = 0) {r s t k l m p : ℂ} (h : massCurve (Matrix.diagonal v) B = planeCubic r s t k l m p) :
+    (pointCurve r s t k l m p).toAffine.Equation (evenNumber (Matrix.diagonal v) B)
+      (oddNumber (Matrix.diagonal v) B / 2) := by
+  have h : ∀ x y z, massCurve (Matrix.diagonal v) B x y z =
+      z ^ 3 + (r * x ^ 2 + s * x * y + t * y ^ 2) * z + (k * x ^ 3 + l * x ^ 2 * y + m * x * y ^ 2 + p * y ^ 3) :=
+    fun x y z => congrFun (congrFun (congrFun h x) y) z
+  have hv' : v 2 = -v 0 - v 1 := by
+    rw [Matrix.trace_diagonal, Fin.sum_univ_three] at hv
+    linear_combination hv
+  have hB' : B 2 2 = -B 0 0 - B 1 1 := by
+    rw [Matrix.trace_fin_three] at hB
+    linear_combination hB
+  have hc := diagonal_curve v B
+  have e1 := (hc 1 0 0).symm.trans (h 1 0 0)
+  have e2 := (hc 0 1 0).symm.trans (h 0 1 0)
+  have e3 := (hc 1 0 1).symm.trans (h 1 0 1)
+  have e4 := (hc 0 1 1).symm.trans (h 0 1 1)
+  have e5 := (hc 1 1 0).symm.trans (h 1 1 0)
+  have e6 := (hc 1 (-1) 0).symm.trans (h 1 (-1) 0)
+  have e7 := (hc 1 1 1).symm.trans (h 1 1 1)
+  have ho := diagonal_odd v B
+  have he := diagonal_even v B
+  rw [hv', hB'] at e1 e2 e3 e4 e5 e6 e7 he
+  rw [hv'] at ho
+  have hr : r = v 0 * v 1 + v 0 * (-v 0 - v 1) + v 1 * (-v 0 - v 1) := by linear_combination -e3 + e1
+  have ht : t = B 0 0 * B 1 1 + B 0 0 * (-B 0 0 - B 1 1) + B 1 1 * (-B 0 0 - B 1 1) -
+      (B 0 1 * B 1 0 + B 1 2 * B 2 1 + B 0 2 * B 2 0) := by linear_combination -e4 + e2
+  have key := curve_identity (r := r) (s := s) (t := t) (k := k) (l := l) (m := m) (p := p)
+    (w := evenNumber (Matrix.diagonal v) B) (y := oddNumber (Matrix.diagonal v) B)
+    (T := B 0 1 * B 1 2 * B 2 0) (T' := B 0 2 * B 2 1 * B 1 0) (a := B 0 1 * B 1 0)
+    (b := B 1 2 * B 2 1) (c := B 0 2 * B 2 0) (by ring) hr (by linear_combination -e7 + e5 + e3 - e1 + e4 - e2) ht
+    (by linear_combination -e1) (by linear_combination -(e5 - e6) / 2 + e2) (by linear_combination -(e5 + e6) / 2 + e1)
+    (by linear_combination -e2) (by rw [he, hr, ht]; ring) ho
+  rw [WeierstrassCurve.Affine.equation_iff]
+  simp only [pointCurve]
+  linear_combination key / 4
+
+/-- If the first table is diagonal and both traces are zero, the plane curve is a cubic without a term `z ^ 2`. -/
+private theorem cubic_of_diagonal {v : Fin 3 → ℂ} {B : Matrix (Fin 3) (Fin 3) ℂ} (hv : (Matrix.diagonal v).trace = 0)
+    (hB : B.trace = 0) : ∃ r s t k l m p : ℂ, massCurve (Matrix.diagonal v) B = planeCubic r s t k l m p := by
+  have hv' : v 2 = -v 0 - v 1 := by
+    rw [Matrix.trace_diagonal, Fin.sum_univ_three] at hv
+    linear_combination hv
+  have hB' : B 2 2 = -B 0 0 - B 1 1 := by
+    rw [Matrix.trace_fin_three] at hB
+    linear_combination hB
+  refine ⟨v 0 * v 1 + (v 0 + v 1) * v 2, v 0 * B 1 1 + v 1 * B 0 0 + (v 0 + v 1) * B 2 2 + v 2 * (B 0 0 + B 1 1),
+    B 0 0 * B 1 1 + (B 0 0 + B 1 1) * B 2 2 - (B 0 1 * B 1 0 + B 1 2 * B 2 1 + B 0 2 * B 2 0), v 0 * v 1 * v 2,
+    v 1 * v 2 * B 0 0 + v 0 * v 2 * B 1 1 + v 0 * v 1 * B 2 2,
+    v 0 * (B 1 1 * B 2 2 - B 1 2 * B 2 1) + v 1 * (B 0 0 * B 2 2 - B 0 2 * B 2 0) +
+      v 2 * (B 0 0 * B 1 1 - B 0 1 * B 1 0),
+    B 0 0 * B 1 1 * B 2 2 + B 0 1 * B 1 2 * B 2 0 + B 0 2 * B 2 1 * B 1 0 - B 0 0 * (B 1 2 * B 2 1) -
+      B 1 1 * (B 0 2 * B 2 0) - B 2 2 * (B 0 1 * B 1 0), ?_⟩
+  funext x y z
+  rw [diagonal_curve, planeCubic, hv', hB']
+  ring
+
+/-- **For three families two numbers made from the tables of squared masses, less their averages, are the coordinates of
+a point on a second curve, and this curve depends only on the plane curve of the two tables.** Let `A` and `B` be the
+tables of the two kinds of quarks less their averages, so that both traces are zero. Then their plane curve is a cubic
+without a term `z ^ 2`. If this is `planeCubic r s t k l m p`, the number `evenNumber A B` and half of `oddNumber A B`
+solve the equation of `pointCurve r s t k l m p`. For the proof the first table is made diagonal. Then the products of
+three entries of the second table round the diagonal, taken in the two ways, are two numbers `T` and `T'`. The second
+number is `T - T'` times the product of the three differences of the diagonal entries of the first table. If these
+entries differ, the curve and the first number fix `T + T'` and `T T'`. So the relation is
+`(T - T')² = (T + T')² - 4 T T'`, times the square of that product. It is checked as an identity of polynomials, so it
+holds as well if entries agree. In other words it is in print as a relation among the invariants of the two tables (M.
+P. Bento, J. P. Silva and A. Trautner, arXiv 2308.00019, eq. (2.14)). -/
+theorem three_families_give_a_curve_and_a_point {A B : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.IsHermitian)
+    (tA : A.trace = 0) (tB : B.trace = 0) :
+    (∃ r s t k l m p : ℂ, massCurve A B = planeCubic r s t k l m p) ∧
+      ∀ {r s t k l m p : ℂ}, massCurve A B = planeCubic r s t k l m p →
+        (pointCurve r s t k l m p).toAffine.Equation (evenNumber A B) (oddNumber A B / 2) := by
+  obtain ⟨U, e, hU, hAU, -⟩ := exists_unitary_diagonal hA
+  have hU' : U.conjTranspose * U = 1 := mul_eq_one_comm.1 hU
+  have hBU : B = U * (U.conjTranspose * B * U) * U.conjTranspose := by
+    calc B = (U * U.conjTranspose) * B * (U * U.conjTranspose) := by rw [hU, Matrix.one_mul, Matrix.mul_one]
+      _ = _ := by simp only [Matrix.mul_assoc]
+  obtain ⟨h1, h2, h3, h4, h5⟩ := same_after_turn hU' (Matrix.diagonal fun i => (e i : ℂ)) (U.conjTranspose * B * U)
+  rw [← hAU, ← hBU] at h1 h2 h3
+  rw [← hAU] at h4
+  rw [← hBU] at h5
+  rw [h1, h2, h3]
+  exact ⟨cubic_of_diagonal (h4.symm.trans tA) (h5.symm.trans tB),
+    fun h => point_of_diagonal (h4.symm.trans tA) (h5.symm.trans tB) h⟩
+
+/-- **There are tables of squared masses for three families, less their averages, for which this second curve is an
+elliptic curve and matter differs from antimatter.** In the example the first table is diagonal with the entries `1`,
+`0` and `-1`. The second has zeros on the diagonal and above it the entries `1` and `1` in the first row and `2 i` in
+the second. The plane curve is `z ^ 3 - (x ^ 2 + 6 y ^ 2) z - 3 x y ^ 2`, and the second curve is
+`Y ^ 2 = (X - 6) (X - 3) (X + 3)`. The point is `X = 5`, `Y = -4 i`. -/
+theorem such_a_curve_can_be_elliptic :
+    ∃ (A B : Matrix (Fin 3) (Fin 3) ℂ) (r s t k l m p : ℂ), (A.IsHermitian ∧ B.IsHermitian) ∧
+      (A.trace = 0 ∧ B.trace = 0) ∧ massCurve A B = planeCubic r s t k l m p ∧
+        (pointCurve r s t k l m p).IsElliptic ∧ oddNumber A B ≠ 0 := by
+  refine ⟨Matrix.diagonal ![1, 0, -1], !![0, 1, 1; 1, 0, 2 * Complex.I; 1, -(2 * Complex.I), 0], -1, 0, -6, 0, 0, -3, 0,
+    ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ⟨?_⟩, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  · rw [Matrix.trace_fin_three]
+    simp
+  · simp [Matrix.trace_fin_three]
+  · funext x y z
+    rw [diagonal_curve, planeCubic]
+    simp
+    linear_combination (4 * y ^ 2 * (z + x)) * Complex.I_mul_I
+  · rw [isUnit_iff_ne_zero]
+    norm_num [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈,
+      pointCurve]
+  · rw [diagonal_odd]
+    norm_num [Complex.I_ne_zero]
+
+/-- The complex conjugate of a Hermitian table is the transposed one. -/
+private theorem conj_is_transpose {n : ℕ} {M : Matrix (Fin n) (Fin n) ℂ} (hM : M.IsHermitian) :
+    M.map (starRingEnd ℂ) = M.transpose := by
+  ext i j
+  exact hM.apply j i
+
+/-- The complex conjugate of a Hermitian table is Hermitian. -/
+private theorem conj_hermitian {n : ℕ} {M : Matrix (Fin n) (Fin n) ℂ} (hM : M.IsHermitian) :
+    (M.map (starRingEnd ℂ)).IsHermitian := by
+  ext i j
+  exact congrArg (starRingEnd ℂ) (hM.apply i j)
+
+/-- **Matter and antimatter have the same plane curve, for any number of families.** The tables of antimatter are the
+complex conjugate ones. The complex conjugate of a Hermitian table is the transposed one, and a table and its transposed
+have the same determinant. -/
+theorem antimatter_has_the_same_curve {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian)
+    (hB : B.IsHermitian) : massCurve (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) = massCurve A B := by
+  funext x y z
+  unfold massCurve
+  rw [conj_is_transpose hA, conj_is_transpose hB,
+    ← Matrix.det_transpose (z • (1 : Matrix (Fin n) (Fin n) ℂ) + x • A + y • B)]
+  simp [Matrix.transpose_add, Matrix.transpose_smul]
+
+/-- **For three families antimatter is the opposite point: the first of the two numbers is the same as for matter, and
+the second changes its sign.** The opposite of a point `(X, Y)` on a curve `Y ^ 2 = X ^ 3 + a₂ X ^ 2 + a₄ X + a₆` is the
+point `(X, -Y)`. If the curve has no singular point, its points can be added, and the two add up to zero. Besides, the
+first number is always real, and the second is always `i` times a real number. -/
+theorem antimatter_is_the_opposite_point {A B : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    (evenNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) = evenNumber A B ∧
+      oddNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) = -oddNumber A B) ∧
+      (evenNumber A B).im = 0 ∧ (oddNumber A B).re = 0 := by
+  have h1 : evenNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) = evenNumber A B := by
+    rw [conj_is_transpose hA, conj_is_transpose hB]
+    unfold evenNumber
+    rw [← Matrix.transpose_pow, ← Matrix.transpose_pow, ← Matrix.transpose_mul, Matrix.trace_transpose,
+      Matrix.trace_transpose, Matrix.trace_transpose, Matrix.trace_mul_comm (B ^ 2)]
+  have h2 : oddNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) = -oddNumber A B := by
+    rw [conj_is_transpose hA, conj_is_transpose hB]
+    unfold oddNumber
+    rw [← Matrix.transpose_mul, ← Matrix.transpose_mul, ← Matrix.transpose_sub, Matrix.det_transpose,
+      ← neg_sub (A * B), Matrix.det_neg]
+    norm_num [Fintype.card_fin]
+  have h3 : starRingEnd ℂ (evenNumber A B) = evenNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) := by
+    have ht : ∀ X : Matrix (Fin 3) (Fin 3) ℂ, starRingEnd ℂ X.trace = (X.map (starRingEnd ℂ)).trace := fun X =>
+      AddMonoidHom.map_trace (starRingEnd ℂ).toAddMonoidHom X
+    unfold evenNumber
+    rw [← Matrix.map_pow, ← Matrix.map_pow, ← Matrix.map_mul, map_sub, map_div₀, map_mul, map_ofNat, ht, ht, ht]
+  have h4 : starRingEnd ℂ (oddNumber A B) = oddNumber (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) := by
+    unfold oddNumber
+    rw [RingHom.map_det, map_sub, map_mul, map_mul]
+    rfl
+  refine ⟨⟨h1, h2⟩, Complex.conj_eq_iff_im.1 (h3.trans h1), ?_⟩
+  have h5 := congrArg Complex.re (h4.trans h2)
+  rw [Complex.conj_re, Complex.neg_re] at h5
+  linarith
+
+/-- The plane curve fixes the characteristic polynomials of both tables. -/
+private theorem charpoly_of_curve {n : ℕ} {A B A' B' : Matrix (Fin n) (Fin n) ℂ} (h : massCurve A B = massCurve A' B') :
+    A.charpoly = A'.charpoly ∧ B.charpoly = B'.charpoly := by
+  have e : ∀ (X Y : Matrix (Fin n) (Fin n) ℂ) (z : ℂ), X.charpoly.eval z = massCurve X Y (-1) 0 z := fun X Y z => by
+    rw [Matrix.eval_charpoly]
+    unfold massCurve
+    congr 1
+    rw [zero_smul, add_zero, neg_one_smul, ← sub_eq_add_neg, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
+  have e' : ∀ (X Y : Matrix (Fin n) (Fin n) ℂ) (z : ℂ), Y.charpoly.eval z = massCurve X Y 0 (-1) z := fun X Y z => by
+    rw [Matrix.eval_charpoly]
+    unfold massCurve
+    congr 1
+    rw [zero_smul, add_zero, neg_one_smul, ← sub_eq_add_neg, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
+  exact ⟨Polynomial.funext fun z => by rw [e A B, e A' B', h], Polynomial.funext fun z => by rw [e' A B, e' A' B', h]⟩
+
+/-- In a fitting basis the first of two Hermitian tables is diagonal. -/
+private theorem turned {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ M : Matrix (Fin n) (Fin n) ℂ, M.IsHermitian ∧
+      SameUpToBasis A B (Matrix.diagonal fun i => (hA.eigenvalues i : ℂ)) M := by
+  have h := hA.spectral_theorem
+  rw [Unitary.conjStarAlgAut_apply] at h
+  set U : Matrix (Fin n) (Fin n) ℂ := (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℂ)
+  have hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ := hA.eigenvectorUnitary.2
+  have h1 : U * U.conjTranspose = 1 := Matrix.mem_unitaryGroup_iff.1 hU
+  refine ⟨U.conjTranspose * B * U, Matrix.isHermitian_conjTranspose_mul_mul U hB, basis_symm ⟨U, hU, h, ?_⟩⟩
+  calc B = (U * U.conjTranspose) * B * (U * U.conjTranspose) := by rw [h1, Matrix.one_mul, Matrix.mul_one]
+    _ = _ := by simp only [Matrix.mul_assoc]
+
+/-- If the first table is a number times the table of one, only the values of the second table count. -/
+private theorem scalar_case {n : ℕ} (c : ℂ) {M M' : Matrix (Fin n) (Fin n) ℂ} (hM : M.IsHermitian)
+    (hM' : M'.IsHermitian) (h : M.charpoly = M'.charpoly) :
+    SameUpToBasis (c • (1 : Matrix (Fin n) (Fin n) ℂ)) M (c • (1 : Matrix (Fin n) (Fin n) ℂ)) M' := by
+  have key : ∀ {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.IsHermitian), SameUpToBasis (c • (1 : Matrix (Fin n) (Fin n) ℂ)) X
+      (c • (1 : Matrix (Fin n) (Fin n) ℂ)) (Matrix.diagonal fun i => (hX.eigenvalues i : ℂ)) := fun {X} hX => by
+    obtain ⟨-, -, U, hU, h1, -⟩ := turned hX hX
+    refine ⟨U, hU, ?_, h1⟩
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
+      show U * U.conjTranspose = 1 from Matrix.mem_unitaryGroup_iff.1 hU]
+  have h2 := key hM'
+  rw [← (hM.eigenvalues_eq_eigenvalues_iff hM').2 h] at h2
+  exact basis_trans (key hM) (basis_symm h2)
+
+/-- Phases of the quark fields leave a diagonal table as it is and multiply the entries of the other one. -/
+private theorem same_by_phases {n : ℕ} (e : Fin n → ℂ) {M M' : Matrix (Fin n) (Fin n) ℂ} (d : Fin n → ℂ)
+    (hd : ∀ i, ‖d i‖ = 1) (h : ∀ i j, M' i j = d i * M i j * starRingEnd ℂ (d j)) :
+    SameUpToBasis (Matrix.diagonal e) M (Matrix.diagonal e) M' := by
+  have h1 : ∀ i, d i * starRingEnd ℂ (d i) = 1 := fun i => size_one (hd i)
+  have hc : (Matrix.diagonal d).conjTranspose = Matrix.diagonal fun i => starRingEnd ℂ (d i) := by
+    rw [Matrix.diagonal_conjTranspose]
+    rfl
+  refine ⟨Matrix.diagonal d, Matrix.mem_unitaryGroup_iff.2 ?_, ?_, ?_⟩
+  · change Matrix.diagonal d * (Matrix.diagonal d).conjTranspose = 1
+    rw [hc, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    congr 1
+    funext i
+    exact h1 i
+  · rw [hc, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+    congr 1
+    funext i
+    linear_combination (-(e i)) * h1 i
+  · rw [hc]
+    ext i j
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul, h i j]
+
+/-- Two numbers of the same size differ by a phase. -/
+private theorem phase_between {u v : ℂ} (h : ‖u‖ = ‖v‖) : ∃ d : ℂ, ‖d‖ = 1 ∧ v = d * u := by
+  by_cases hu : u = 0
+  · refine ⟨1, norm_one, ?_⟩
+    rw [hu, norm_zero] at h
+    rw [hu, mul_zero, norm_eq_zero.1 h.symm]
+  · refine ⟨v / u, ?_, (div_mul_cancel₀ v hu).symm⟩
+    rw [norm_div, ← h, div_self (norm_ne_zero_iff.2 hu)]
+
+/-- The product of a number with its conjugate fixes its size. -/
+private theorem size_of_product {u v : ℂ} (h : u * starRingEnd ℂ u = v * starRingEnd ℂ v) : ‖u‖ = ‖v‖ := by
+  rw [Complex.mul_conj, Complex.mul_conj, Complex.ofReal_inj, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq] at h
+  exact (sq_eq_sq₀ (norm_nonneg u) (norm_nonneg v)).1 h
+
+/-- For two families the plane curve knows everything. -/
+private theorem curve_two {A B A' B' : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (hA' : A'.IsHermitian) (hB' : B'.IsHermitian) (h : massCurve A B = massCurve A' B') : SameUpToBasis A B A' B' := by
+  obtain ⟨M, hM, h1⟩ := turned hA hB
+  obtain ⟨M', hM', h2⟩ := turned hA' hB'
+  rw [← (hA.eigenvalues_eq_eigenvalues_iff hA').2 (charpoly_of_curve h).1] at h2
+  generalize hA.eigenvalues = e at h1 h2
+  have hc : massCurve (Matrix.diagonal fun i => (e i : ℂ)) M = massCurve (Matrix.diagonal fun i => (e i : ℂ)) M' := by
+    rw [(basis_same h1).1, (basis_same h2).1, h]
+  refine basis_trans h1 (basis_trans ?_ (basis_symm h2))
+  by_cases h01 : e 0 = e 1
+  · have hs : (Matrix.diagonal fun i => (e i : ℂ)) = (e 0 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+      rw [Matrix.smul_one_eq_diagonal]
+      congr 1
+      funext i
+      fin_cases i
+      · rfl
+      · exact congrArg _ h01.symm
+    rw [hs]
+    exact scalar_case _ hM hM' (charpoly_of_curve hc).2
+  · have hf : ∀ (N : Matrix (Fin 2) (Fin 2) ℂ) (x y z : ℂ), massCurve (Matrix.diagonal fun i => (e i : ℂ)) N x y z =
+        (z + x * e 0 + y * N 0 0) * (z + x * e 1 + y * N 1 1) - y ^ 2 * (N 0 1 * N 1 0) := fun N x y z => by
+      unfold massCurve
+      rw [Matrix.det_fin_two]
+      simp
+      ring
+    have g : ∀ x y z : ℂ, (z + x * e 0 + y * M 0 0) * (z + x * e 1 + y * M 1 1) - y ^ 2 * (M 0 1 * M 1 0) =
+        (z + x * e 0 + y * M' 0 0) * (z + x * e 1 + y * M' 1 1) - y ^ 2 * (M' 0 1 * M' 1 0) := fun x y z => by
+      rw [← hf, ← hf, hc]
+    have g1 := g 0 1 0
+    have g2 := g 0 1 1
+    have g3 := g 1 1 0
+    have h01' : (e 0 : ℂ) - e 1 ≠ 0 := sub_ne_zero.2 fun hh => h01 (Complex.ofReal_injective hh)
+    have k1 : M' 1 1 = M 1 1 := by
+      have : ((e 0 : ℂ) - e 1) * (M' 1 1 - M 1 1) = 0 := by linear_combination -g3 + g1 + e 1 * (g2 - g1)
+      exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_left h01')
+    have k0 : M' 0 0 = M 0 0 := by linear_combination -g2 + g1 - k1
+    have k2 : M 0 1 * starRingEnd ℂ (M 0 1) = M' 0 1 * starRingEnd ℂ (M' 0 1) := by
+      rw [show starRingEnd ℂ (M 0 1) = M 1 0 from hM.apply 1 0, show starRingEnd ℂ (M' 0 1) = M' 1 0 from hM'.apply 1 0]
+      rw [k0, k1] at g1
+      linear_combination -g1
+    obtain ⟨d, hd, k3⟩ := phase_between (size_of_product k2)
+    have k4 : M' 1 0 = starRingEnd ℂ d * M 1 0 := by
+      rw [← hM.apply 1 0, ← hM'.apply 1 0, k3]
+      exact map_mul (starRingEnd ℂ) d (M 0 1)
+    refine same_by_phases _ ![d, 1] (fun i => ?_) fun i j => ?_
+    · fin_cases i
+      · exact hd
+      · exact norm_one
+    · fin_cases i <;> fin_cases j <;> simp [k0, k1, k3, k4]
+      · linear_combination (-(M 0 0)) * size_one hd
+      · ring
+
+/-- For three families it is enough to find two phases that fit three of the entries off the diagonal. -/
+private theorem same_by_two_phases (e : Fin 3 → ℂ) {M M' : Matrix (Fin 3) (Fin 3) ℂ} (hM : M.IsHermitian)
+    (hM' : M'.IsHermitian) (h0 : ∀ i, M' i i = M i i) {d1 d2 : ℂ} (h1 : ‖d1‖ = 1) (h2 : ‖d2‖ = 1)
+    (k1 : M' 0 1 = M 0 1 * starRingEnd ℂ d1) (k2 : M' 1 2 = d1 * M 1 2 * starRingEnd ℂ d2) (k3 : M' 2 0 = d2 * M 2 0) :
+    SameUpToBasis (Matrix.diagonal e) M (Matrix.diagonal e) M' := by
+  have c : ∀ {N : Matrix (Fin 3) (Fin 3) ℂ}, N.IsHermitian → ∀ i j, N i j = starRingEnd ℂ (N j i) := fun hN i j =>
+    (hN.apply i j).symm
+  have k1' : M' 1 0 = d1 * M 1 0 := by
+    rw [c hM' 1 0, c hM 1 0, k1, map_mul, Complex.conj_conj, mul_comm]
+  have k2' : M' 2 1 = d2 * M 2 1 * starRingEnd ℂ d1 := by
+    rw [c hM' 2 1, c hM 2 1, k2, map_mul, map_mul, Complex.conj_conj]
+    ring
+  have k3' : M' 0 2 = M 0 2 * starRingEnd ℂ d2 := by
+    rw [c hM' 0 2, c hM 0 2, k3, map_mul, mul_comm]
+  refine same_by_phases e ![1, d1, d2] (fun i => ?_) fun i j => ?_
+  · fin_cases i
+    · exact norm_one
+    · exact h1
+    · exact h2
+  · fin_cases i <;> fin_cases j <;> simp [h0, k1, k2, k3, k1', k2', k3']
+    · linear_combination (-(M 1 1)) * size_one h1
+    · linear_combination (-(M 2 2)) * size_one h2
+
+/-- For three families two tables differ only by phases if they agree in the diagonal entries, in the products of
+opposite entries and in one product of three entries round the diagonal. -/
+private theorem same_by_sizes (e : Fin 3 → ℂ) {M M' : Matrix (Fin 3) (Fin 3) ℂ} (hM : M.IsHermitian)
+    (hM' : M'.IsHermitian) (h0 : ∀ i, M' i i = M i i) (ha : M' 0 1 * M' 1 0 = M 0 1 * M 1 0)
+    (hb : M' 1 2 * M' 2 1 = M 1 2 * M 2 1) (hc : M' 0 2 * M' 2 0 = M 0 2 * M 2 0)
+    (ht : M' 0 1 * M' 1 2 * M' 2 0 = M 0 1 * M 1 2 * M 2 0) :
+    SameUpToBasis (Matrix.diagonal e) M (Matrix.diagonal e) M' := by
+  have c : ∀ {N : Matrix (Fin 3) (Fin 3) ℂ}, N.IsHermitian → ∀ i j, N i j = starRingEnd ℂ (N j i) := fun hN i j =>
+    (hN.apply i j).symm
+  rw [c hM' 1 0, c hM 1 0] at ha
+  rw [c hM' 2 1, c hM 2 1] at hb
+  rw [c hM' 0 2, c hM 0 2, mul_comm, mul_comm (starRingEnd ℂ (M 2 0))] at hc
+  obtain ⟨a, na, ka⟩ := phase_between (size_of_product ha.symm)
+  obtain ⟨b, nb, kb⟩ := phase_between (size_of_product hb.symm)
+  obtain ⟨g, ng, kg⟩ := phase_between (size_of_product hc.symm)
+  have sa := size_one na
+  have sb := size_one nb
+  have sg := size_one ng
+  have na' : ‖starRingEnd ℂ a‖ = 1 := by rw [Complex.norm_conj, na]
+  have k1 : M' 0 1 = M 0 1 * starRingEnd ℂ (starRingEnd ℂ a) := by rw [Complex.conj_conj, ka, mul_comm]
+  by_cases z1 : M 0 1 = 0
+  · refine same_by_two_phases e hM hM' h0 (d1 := b * g) (d2 := g) (by rw [norm_mul, nb, ng, one_mul]) ng ?_ ?_ kg
+    · rw [ka, z1, mul_zero, zero_mul]
+    · rw [kb]
+      linear_combination (-(b * M 1 2)) * sg
+  by_cases z3 : M 2 0 = 0
+  · refine same_by_two_phases e hM hM' h0 (d1 := starRingEnd ℂ a) (d2 := starRingEnd ℂ a * starRingEnd ℂ b) na'
+      (by rw [norm_mul, na', Complex.norm_conj, nb, one_mul]) k1 ?_ (by rw [kg, z3, mul_zero, mul_zero])
+    rw [kb, map_mul, Complex.conj_conj, Complex.conj_conj]
+    linear_combination (-(b * M 1 2)) * sa
+  · refine same_by_two_phases e hM hM' h0 (d1 := starRingEnd ℂ a) (d2 := g) na' ng k1 ?_ kg
+    by_cases z2 : M 1 2 = 0
+    · rw [kb, z2, mul_zero, mul_zero, zero_mul]
+    · have h1 : a * b * g = 1 := by
+        rw [ka, kb, kg] at ht
+        have hne : M 0 1 * M 1 2 * M 2 0 ≠ 0 := mul_ne_zero (mul_ne_zero z1 z2) z3
+        exact mul_right_cancel₀ hne (by linear_combination ht)
+      rw [kb]
+      linear_combination (starRingEnd ℂ a * starRingEnd ℂ g * M 1 2) * h1 -
+        (b * M 1 2 * (g * starRingEnd ℂ g)) * sa - (b * M 1 2) * sg
+
+/-- Curve and point know everything if the first table has three different values. -/
+private theorem curve_three_distinct {v : Fin 3 → ℂ} (h01 : v 0 - v 1 ≠ 0) (h02 : v 0 - v 2 ≠ 0) (h12 : v 1 - v 2 ≠ 0)
+    {M M' : Matrix (Fin 3) (Fin 3) ℂ} (hM : M.IsHermitian) (hM' : M'.IsHermitian)
+    (hc : massCurve (Matrix.diagonal v) M' = massCurve (Matrix.diagonal v) M)
+    (he : evenNumber (Matrix.diagonal v) M' = evenNumber (Matrix.diagonal v) M)
+    (ho : oddNumber (Matrix.diagonal v) M' = oddNumber (Matrix.diagonal v) M) :
+    SameUpToBasis (Matrix.diagonal v) M (Matrix.diagonal v) M' := by
+  have g : ∀ x y z : ℂ, massCurve (Matrix.diagonal v) M' x y z = massCurve (Matrix.diagonal v) M x y z :=
+    fun x y z => by rw [hc]
+  simp only [diagonal_curve] at g
+  rw [diagonal_even, diagonal_even] at he
+  rw [diagonal_odd, diagonal_odd] at ho
+  have g1 := g 0 1 0
+  have g2 := g 0 1 1
+  have g3 := g 0 1 (-1)
+  have g4 := g 1 1 0
+  have g5 := g 1 (-1) 0
+  have g6 := g 1 1 1
+  have t1 : M' 0 0 + M' 1 1 + M' 2 2 = M 0 0 + M 1 1 + M 2 2 := by linear_combination (g2 + g3) / 2 - g1
+  have t2 : v 0 * M' 0 0 + v 1 * M' 1 1 + v 2 * M' 2 2 = v 0 * M 0 0 + v 1 * M 1 1 + v 2 * M 2 2 := by
+    linear_combination -(g6 - g4) + (g2 - g3) / 2 + (1 + v 0 + v 1 + v 2) * t1
+  have t3 : v 1 * v 2 * M' 0 0 + v 0 * v 2 * M' 1 1 + v 0 * v 1 * M' 2 2 =
+      v 1 * v 2 * M 0 0 + v 0 * v 2 * M 1 1 + v 0 * v 1 * M 2 2 := by
+    linear_combination (g4 - g5) / 2 - g1
+  have h10 : v 1 - v 0 ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 h01
+  have d0 : M' 0 0 = M 0 0 := mul_left_cancel₀ (mul_ne_zero h01 h02) (by
+    linear_combination t3 - v 0 * (v 1 + v 2) * t1 + v 0 * t2)
+  have d1 : M' 1 1 = M 1 1 := mul_left_cancel₀ (mul_ne_zero h10 h12) (by
+    linear_combination t3 - v 1 * (v 0 + v 2) * t1 + v 1 * t2)
+  have d2 : M' 2 2 = M 2 2 := by linear_combination t1 - d0 - d1
+  rw [d0, d1, d2] at g1 g2 g3 g4 g5 he
+  have t4 : M' 1 2 * M' 2 1 + M' 0 2 * M' 2 0 + M' 0 1 * M' 1 0 = M 1 2 * M 2 1 + M 0 2 * M 2 0 + M 0 1 * M 1 0 := by
+    linear_combination -(g2 - g3) / 2
+  have t5 : v 0 * (M' 1 2 * M' 2 1) + v 1 * (M' 0 2 * M' 2 0) + v 2 * (M' 0 1 * M' 1 0) =
+      v 0 * (M 1 2 * M 2 1) + v 1 * (M 0 2 * M 2 0) + v 2 * (M 0 1 * M 1 0) := by
+    linear_combination -(g4 + g5) / 2
+  have t6 : v 0 ^ 2 * (M' 1 2 * M' 2 1) + v 1 ^ 2 * (M' 0 2 * M' 2 0) + v 2 ^ 2 * (M' 0 1 * M' 1 0) =
+      v 0 ^ 2 * (M 1 2 * M 2 1) + v 1 ^ 2 * (M 0 2 * M 2 0) + v 2 ^ 2 * (M 0 1 * M 1 0) := by
+    linear_combination he
+  have kb : M' 1 2 * M' 2 1 = M 1 2 * M 2 1 := mul_left_cancel₀ (mul_ne_zero h01 h02) (by
+    linear_combination t6 - (v 1 + v 2) * t5 + v 1 * v 2 * t4)
+  have kc : M' 0 2 * M' 2 0 = M 0 2 * M 2 0 := mul_left_cancel₀ (mul_ne_zero h10 h12) (by
+    linear_combination t6 - (v 0 + v 2) * t5 + v 0 * v 2 * t4)
+  have ka : M' 0 1 * M' 1 0 = M 0 1 * M 1 0 := by linear_combination t4 - kb - kc
+  have h20 : v 2 - v 0 ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 h02
+  have t7 := mul_left_cancel₀ (mul_ne_zero (mul_ne_zero h01 h12) h20) ho
+  have kt : M' 0 1 * M' 1 2 * M' 2 0 = M 0 1 * M 1 2 * M 2 0 := by
+    linear_combination (g1 + t7 + M 0 0 * kb + M 1 1 * kc + M 2 2 * ka) / 2
+  exact same_by_sizes v hM hM' (fun i => by fin_cases i <;> assumption) ka kb kc kt
+
+/-- Two pairs of numbers differ by one phase if all products of an entry with a conjugate entry agree. -/
+private theorem same_projector {x y : Fin 2 → ℂ} (h : ∀ i j, y i * starRingEnd ℂ (y j) = x i * starRingEnd ℂ (x j)) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ i, y i = c * x i := by
+  by_cases hx : ∀ j, x j = 0
+  · refine ⟨1, norm_one, fun i => ?_⟩
+    have h1 := size_of_product (h i i)
+    rw [hx i, norm_zero] at h1
+    rw [hx i, mul_zero, norm_eq_zero.1 h1]
+  · push Not at hx
+    obtain ⟨j, hj⟩ := hx
+    have h1 := size_of_product (h j j)
+    have hy : starRingEnd ℂ (y j) ≠ 0 := fun hh => hj (norm_eq_zero.1 (by
+      rw [← h1, ← Complex.norm_conj, hh, norm_zero]))
+    refine ⟨starRingEnd ℂ (x j) / starRingEnd ℂ (y j), ?_, fun i => ?_⟩
+    · rw [norm_div, Complex.norm_conj, Complex.norm_conj, h1, div_self (norm_ne_zero_iff.2 hj)]
+    · rw [div_mul_eq_mul_div, eq_div_iff hy, h i j, mul_comm]
+
+/-- The curve knows everything if exactly two values of the first table agree. The part of the second table for these
+two and the products of its two entries beside them are two Hermitian tables for two families, and `curve_two` is used
+for them. -/
+private theorem curve_three_double {p q : ℂ} (hpq : p - q ≠ 0) {M M' : Matrix (Fin 3) (Fin 3) ℂ} (hM : M.IsHermitian)
+    (hM' : M'.IsHermitian) (hc : massCurve (Matrix.diagonal ![p, p, q]) M' = massCurve (Matrix.diagonal ![p, p, q]) M) :
+    SameUpToBasis (Matrix.diagonal ![p, p, q]) M (Matrix.diagonal ![p, p, q]) M' := by
+  have g : ∀ x y z : ℂ, massCurve (Matrix.diagonal ![p, p, q]) M' x y z =
+      massCurve (Matrix.diagonal ![p, p, q]) M x y z := fun x y z => by rw [hc]
+  simp only [diagonal_curve, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at g
+  have g1 := g 0 1 0
+  have g2 := g 0 1 1
+  have g3 := g 0 1 (-1)
+  have g4 := g 1 1 0
+  have g5 := g 1 (-1) 0
+  have g6 := g 1 1 1
+  have t1 : M' 0 0 + M' 1 1 + M' 2 2 = M 0 0 + M 1 1 + M 2 2 := by linear_combination (g2 + g3) / 2 - g1
+  have t2 : p * M' 0 0 + p * M' 1 1 + q * M' 2 2 = p * M 0 0 + p * M 1 1 + q * M 2 2 := by
+    linear_combination -(g6 - g4) + (g2 - g3) / 2 + (1 + p + p + q) * t1
+  have d2 : M' 2 2 = M 2 2 := mul_left_cancel₀ hpq (by linear_combination p * t1 - t2)
+  have t3 : M' 0 0 + M' 1 1 = M 0 0 + M 1 1 := by linear_combination t1 - d2
+  rw [d2] at g1 g2 g3 g4 g5
+  have s1 : M' 0 0 * M' 1 1 - M' 0 1 * M' 1 0 - (M' 1 2 * M' 2 1 + M' 0 2 * M' 2 0) =
+      M 0 0 * M 1 1 - M 0 1 * M 1 0 - (M 1 2 * M 2 1 + M 0 2 * M 2 0) := by
+    linear_combination (g2 - g3) / 2 - M 2 2 * t3
+  have s2 : q * (M' 0 0 * M' 1 1 - M' 0 1 * M' 1 0) - p * (M' 1 2 * M' 2 1 + M' 0 2 * M' 2 0) =
+      q * (M 0 0 * M 1 1 - M 0 1 * M 1 0) - p * (M 1 2 * M 2 1 + M 0 2 * M 2 0) := by
+    linear_combination (g4 + g5) / 2 - p * M 2 2 * t3
+  have s3 : M' 1 2 * M' 2 1 + M' 0 2 * M' 2 0 = M 1 2 * M 2 1 + M 0 2 * M 2 0 :=
+    mul_left_cancel₀ hpq (by linear_combination q * s1 - s2)
+  have s4 : M' 0 0 * M' 1 1 - M' 0 1 * M' 1 0 = M 0 0 * M 1 1 - M 0 1 * M 1 0 := by linear_combination s1 + s3
+  have s5 : M' 0 0 * (M' 1 2 * M' 2 1) + M' 1 1 * (M' 0 2 * M' 2 0) - M' 0 1 * M' 1 2 * M' 2 0 -
+      M' 0 2 * M' 2 1 * M' 1 0 =
+      M 0 0 * (M 1 2 * M 2 1) + M 1 1 * (M 0 2 * M 2 0) - M 0 1 * M 1 2 * M 2 0 - M 0 2 * M 2 1 * M 1 0 := by
+    linear_combination -g1 + M 2 2 * s4
+  let P : Matrix (Fin 3) (Fin 3) ℂ → Matrix (Fin 2) (Fin 2) ℂ := fun N => !![N 0 0, N 0 1; N 1 0, N 1 1]
+  let R : Matrix (Fin 3) (Fin 3) ℂ → Matrix (Fin 2) (Fin 2) ℂ := fun N =>
+    !![N 0 2 * N 2 0, N 0 2 * N 2 1; N 1 2 * N 2 0, N 1 2 * N 2 1]
+  have c : ∀ {N : Matrix (Fin 3) (Fin 3) ℂ}, N.IsHermitian → ∀ i j, starRingEnd ℂ (N i j) = N j i := fun hN i j =>
+    hN.apply j i
+  have hP : ∀ {N : Matrix (Fin 3) (Fin 3) ℂ}, N.IsHermitian → (P N).IsHermitian := fun {N} hN => by
+    ext i j
+    fin_cases i <;> fin_cases j <;> exact c hN _ _
+  have hR : ∀ {N : Matrix (Fin 3) (Fin 3) ℂ}, N.IsHermitian → (R N).IsHermitian := fun {N} hN => by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [R, c hN, mul_comm]
+  have hcurve : massCurve (P M) (R M) = massCurve (P M') (R M') := by
+    funext x y z
+    unfold massCurve
+    rw [Matrix.det_fin_two, Matrix.det_fin_two]
+    simp [P, R]
+    linear_combination (-(z * x)) * t3 - z * y * s3 - x ^ 2 * s4 - x * y * s5
+  obtain ⟨W, hW, e1, e2⟩ := curve_two (hP hM) (hR hM) (hP hM') (hR hM') hcurve
+  have hW1 : W * W.conjTranspose = 1 := Matrix.mem_unitaryGroup_iff.1 hW
+  have w : ∀ i j, W i 0 * starRingEnd ℂ (W j 0) + W i 1 * starRingEnd ℂ (W j 1) = (1 : Matrix (Fin 2) (Fin 2) ℂ) i j :=
+    fun i j => by
+      rw [← hW1, Matrix.mul_apply, Fin.sum_univ_two]
+      rfl
+  have f : ∀ (N : Matrix (Fin 2) (Fin 2) ℂ) i j, (W * N * W.conjTranspose) i j =
+      (W i 0 * N 0 0 + W i 1 * N 1 0) * starRingEnd ℂ (W j 0) +
+        (W i 0 * N 0 1 + W i 1 * N 1 1) * starRingEnd ℂ (W j 1) := fun N i j => by
+      rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
+      rfl
+  have p1 : ∀ i j, P M' i j = _ := fun i j => (congrFun (congrFun e1 i) j).trans (f (P M) i j)
+  have r1 : ∀ i j, R M' i j = _ := fun i j => (congrFun (congrFun e2 i) j).trans (f (R M) i j)
+  obtain ⟨a, ha, hv⟩ := same_projector (x := fun i => W i 0 * M 0 2 + W i 1 * M 1 2) (y := ![M' 0 2, M' 1 2])
+      (fun i j => by
+    have h1 : (![M' 0 2, M' 1 2] : Fin 2 → ℂ) i * starRingEnd ℂ ((![M' 0 2, M' 1 2] : Fin 2 → ℂ) j) = R M' i j := by
+      fin_cases i <;> fin_cases j <;> simp [R, c hM']
+    rw [h1, r1 i j, map_add, map_mul, map_mul, c hM, c hM]
+    simp [R]
+    ring)
+  have v0 : M' 0 2 = a * (W 0 0 * M 0 2 + W 0 1 * M 1 2) := hv 0
+  have v1 : M' 1 2 = a * (W 1 0 * M 0 2 + W 1 1 * M 1 2) := hv 1
+  have v0' : M' 2 0 = starRingEnd ℂ a * (starRingEnd ℂ (W 0 0) * M 2 0 + starRingEnd ℂ (W 0 1) * M 2 1) := by
+    rw [← c hM' 0 2, v0, map_mul, map_add, map_mul, map_mul, c hM, c hM]
+  have v1' : M' 2 1 = starRingEnd ℂ a * (starRingEnd ℂ (W 1 0) * M 2 0 + starRingEnd ℂ (W 1 1) * M 2 1) := by
+    rw [← c hM' 1 2, v1, map_mul, map_add, map_mul, map_mul, c hM, c hM]
+  have sa := size_one ha
+  have w00 := w 0 0
+  have w01 := w 0 1
+  have w10 := w 1 0
+  have w11 := w 1 1
+  have p00 := p1 0 0
+  have p01 := p1 0 1
+  have p10 := p1 1 0
+  have p11 := p1 1 1
+  simp [P] at p00 p01 p10 p11
+  simp at w00 w01 w10 w11
+  let U : Matrix (Fin 3) (Fin 3) ℂ := !![W 0 0, W 0 1, 0; W 1 0, W 1 1, 0; 0, 0, starRingEnd ℂ a]
+  have hU : ∀ N : Matrix (Fin 3) (Fin 3) ℂ, U * N * U.conjTranspose = !![
+      (W 0 0 * N 0 0 + W 0 1 * N 1 0) * starRingEnd ℂ (W 0 0) + (W 0 0 * N 0 1 + W 0 1 * N 1 1) * starRingEnd ℂ (W 0 1),
+      (W 0 0 * N 0 0 + W 0 1 * N 1 0) * starRingEnd ℂ (W 1 0) + (W 0 0 * N 0 1 + W 0 1 * N 1 1) * starRingEnd ℂ (W 1 1),
+      (W 0 0 * N 0 2 + W 0 1 * N 1 2) * a;
+      (W 1 0 * N 0 0 + W 1 1 * N 1 0) * starRingEnd ℂ (W 0 0) + (W 1 0 * N 0 1 + W 1 1 * N 1 1) * starRingEnd ℂ (W 0 1),
+      (W 1 0 * N 0 0 + W 1 1 * N 1 0) * starRingEnd ℂ (W 1 0) + (W 1 0 * N 0 1 + W 1 1 * N 1 1) * starRingEnd ℂ (W 1 1),
+      (W 1 0 * N 0 2 + W 1 1 * N 1 2) * a;
+      starRingEnd ℂ a * (N 2 0 * starRingEnd ℂ (W 0 0) + N 2 1 * starRingEnd ℂ (W 0 1)),
+      starRingEnd ℂ a * (N 2 0 * starRingEnd ℂ (W 1 0) + N 2 1 * starRingEnd ℂ (W 1 1)),
+      starRingEnd ℂ a * N 2 2 * a] := fun N => by
+    have h1 : ∀ i j, (U * N * U.conjTranspose) i j =
+        (U i 0 * N 0 0 + U i 1 * N 1 0 + U i 2 * N 2 0) * starRingEnd ℂ (U j 0) +
+          (U i 0 * N 0 1 + U i 1 * N 1 1 + U i 2 * N 2 1) * starRingEnd ℂ (U j 1) +
+          (U i 0 * N 0 2 + U i 1 * N 1 2 + U i 2 * N 2 2) * starRingEnd ℂ (U j 2) := fun i j => by
+      rw [Matrix.mul_apply, Fin.sum_univ_three, Matrix.mul_apply, Matrix.mul_apply, Matrix.mul_apply,
+        Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three]
+      rfl
+    ext i j
+    rw [h1]
+    fin_cases i <;> fin_cases j <;> simp [U]
+    all_goals ring
+  refine ⟨U, Matrix.mem_unitaryGroup_iff.2 ?_, ?_, ?_⟩
+  · have h1 := hU 1
+    rw [Matrix.mul_one] at h1
+    change U * U.conjTranspose = 1
+    rw [h1]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [w00, w01, w10, w11]
+    linear_combination sa
+  · rw [hU]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+    · linear_combination (-p) * w00
+    · linear_combination (-p) * w01
+    · linear_combination (-p) * w10
+    · linear_combination (-p) * w11
+    · linear_combination (-q) * sa
+  · rw [hU]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [p00, p01, p10, p11, v0, v1, v0', v1', d2]
+    all_goals first | ring1 | exact Or.inl (by ring1) | linear_combination (-(M 2 2)) * sa
+
+/-- The numbering of the families is a choice of the basis. -/
+private theorem renumbered {n : ℕ} (σ : Equiv.Perm (Fin n)) (e : Fin n → ℂ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    SameUpToBasis (Matrix.diagonal e) M (Matrix.diagonal (e ∘ σ)) (M.submatrix σ σ) := by
+  have key : ∀ X : Matrix (Fin n) (Fin n) ℂ, (1 : Matrix (Fin n) (Fin n) ℂ).submatrix σ id * X *
+      ((1 : Matrix (Fin n) (Fin n) ℂ).submatrix σ id).conjTranspose = X.submatrix σ σ := fun X => by
+    rw [Matrix.conjTranspose_submatrix, Matrix.conjTranspose_one]
+    ext i j
+    simp [Matrix.mul_apply, Matrix.one_apply]
+  refine ⟨(1 : Matrix (Fin n) (Fin n) ℂ).submatrix σ id, Matrix.mem_unitaryGroup_iff.2 ?_, ?_, (key M).symm⟩
+  · have h1 := key 1
+    rw [Matrix.mul_one, Matrix.submatrix_one_equiv] at h1
+    exact h1
+  · rw [key, Matrix.submatrix_diagonal_equiv]
+
+/-- For three families curve and point know everything. -/
+private theorem curve_three {A B A' B' : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (hA' : A'.IsHermitian) (hB' : B'.IsHermitian) (h : massCurve A B = massCurve A' B')
+    (hev : evenNumber A B = evenNumber A' B') (hodd : oddNumber A B = oddNumber A' B') : SameUpToBasis A B A' B' := by
+  obtain ⟨M, hM, h1⟩ := turned hA hB
+  obtain ⟨M', hM', h2⟩ := turned hA' hB'
+  rw [← (hA.eigenvalues_eq_eigenvalues_iff hA').2 (charpoly_of_curve h).1] at h2
+  generalize hA.eigenvalues = e at h1 h2
+  obtain ⟨c1, o1, w1⟩ := basis_same h1
+  obtain ⟨c2, o2, w2⟩ := basis_same h2
+  refine basis_trans h1 (basis_trans ?_ (basis_symm h2))
+  by_cases hi : Function.Injective e
+  · have hne : ∀ {i j : Fin 3}, i ≠ j → (e i : ℂ) - e j ≠ 0 := fun hij =>
+      sub_ne_zero.2 fun hh => hij (hi (Complex.ofReal_injective hh))
+    exact curve_three_distinct (hne (by decide)) (hne (by decide)) (hne (by decide)) hM hM' (by rw [c1, c2, h])
+      (by rw [w1, w2, hev]) (by rw [o1, o2, hodd])
+  · obtain ⟨i, j, hij, hne⟩ : ∃ i j, e i = e j ∧ i ≠ j := by
+      simpa [Function.Injective] using hi
+    have two : ∀ i j : Fin 3, i ≠ j → ∃ σ : Equiv.Perm (Fin 3), σ 0 = i ∧ σ 1 = j := by decide
+    obtain ⟨σ, s0, s1⟩ := two i j hne
+    have r1 := renumbered σ (fun i => (e i : ℂ)) M
+    have r2 := renumbered σ (fun i => (e i : ℂ)) M'
+    have hN : (M.submatrix σ σ).IsHermitian := hM.submatrix σ
+    have hN' : (M'.submatrix σ σ).IsHermitian := hM'.submatrix σ
+    have hd : (Matrix.diagonal ((fun i => (e i : ℂ)) ∘ σ)) =
+        Matrix.diagonal ![(e i : ℂ), (e i : ℂ), (e (σ 2) : ℂ)] := by
+      congr 1
+      funext k
+      fin_cases k
+      · exact congrArg (fun t => (e t : ℂ)) s0
+      · exact (congrArg (fun t => (e t : ℂ)) s1).trans (congrArg _ hij.symm)
+      · rfl
+    have hc : massCurve (Matrix.diagonal ((fun i => (e i : ℂ)) ∘ σ)) (M'.submatrix σ σ) =
+        massCurve (Matrix.diagonal ((fun i => (e i : ℂ)) ∘ σ)) (M.submatrix σ σ) := by
+      rw [(basis_same r1).1, (basis_same r2).1, c1, c2, h]
+    refine basis_trans r1 (basis_trans ?_ (basis_symm r2))
+    rw [hd] at hc ⊢
+    by_cases h2 : (e i : ℂ) - e (σ 2) = 0
+    · have hs : Matrix.diagonal ![(e i : ℂ), (e i : ℂ), (e (σ 2) : ℂ)] =
+          (e i : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+        rw [Matrix.smul_one_eq_diagonal]
+        congr 1
+        funext k
+        fin_cases k
+        · rfl
+        · rfl
+        · exact (sub_eq_zero.1 h2).symm
+      rw [hs]
+      exact scalar_case _ hN hN' (charpoly_of_curve hc.symm).2
+    · exact curve_three_double h2 hN hN' hc
+
+/-- **For three families two pairs of tables of squared masses agree up to the choice of the basis exactly if they have
+the same plane curve and the same two numbers.** So the ten numbers of the quarks, six masses, three angles and one
+phase, are the same thing as the plane curve together with one point. This holds for all Hermitian tables, also if some
+masses agree. The averages are not taken off here. For the proof the first tables are made diagonal. If their three
+values differ, the curve fixes the diagonal entries of the second table, the first number then fixes the sizes of its
+other entries, and the second number the product of three of them round the diagonal. What is left are the phases of the
+quark fields. If two of the values agree and the third differs, everything reduces to two tables for two families, for
+which the curve is enough. If all three agree, only the values of the second table count. -/
+theorem curve_and_point_know_everything {A B A' B' : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (hA' : A'.IsHermitian) (hB' : B'.IsHermitian) :
+    SameUpToBasis A B A' B' ↔ massCurve A B = massCurve A' B' ∧ evenNumber A B = evenNumber A' B' ∧
+      oddNumber A B = oddNumber A' B' :=
+  ⟨fun h => ⟨(basis_same h).1.symm, (basis_same h).2.2.symm, (basis_same h).2.1.symm⟩,
+    fun h => curve_three hA hB hA' hB' h.1 h.2.1 h.2.2⟩
+
+/-- **For three families matter and antimatter have the same masses and the same mixing exactly if C. Jarlskog's
+determinant is zero, that is, if the point on the curve is its own opposite.** The same mixing means the same tables up
+to the choice of the basis. That the determinant decides this is well known. It is a statement about the masses and the
+mixing of the quarks and not about other ways in which matter could differ from antimatter. -/
+theorem matter_is_like_antimatter_iff {A B : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    SameUpToBasis A B (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) ↔ oddNumber A B = 0 := by
+  obtain ⟨⟨h1, h2⟩, -⟩ := antimatter_is_the_opposite_point hA hB
+  rw [curve_and_point_know_everything hA hB (conj_hermitian hA) (conj_hermitian hB), h1, h2,
+    antimatter_has_the_same_curve hA hB]
+  exact ⟨fun h => self_eq_neg.1 h.2.2, fun h => ⟨rfl, rfl, self_eq_neg.2 h⟩⟩
+
+/-- The entries of a diagonal table that is turned by `V`. -/
+private theorem turned_diagonal_apply {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℝ) (i j : Fin n) :
+    (V * Matrix.diagonal (fun k => (d k : ℂ)) * V.conjTranspose) i j = ∑ k, V i k * d k * starRingEnd ℂ (V j k) := by
+  rw [Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.mul_diagonal]
+  rfl
+
+/-- **If no two quarks of the same charge have the same mass, matter and antimatter have the same tables of squared
+masses, up to the choice of the basis, exactly if the mixing table can be made real.** Here `u` and `d` are the squared
+masses and `V` is the mixing table, for any number of families. So `matter_differs_iff`, which is about mixing tables,
+and the statements about curves are about the same thing. -/
+theorem alike_iff_mixing_can_be_made_real {n : ℕ} {u d : Fin n → ℝ} (hu : Function.Injective u)
+    (hd : Function.Injective d) {V : Matrix (Fin n) (Fin n) ℂ} (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) :
+    SameUpToBasis (Matrix.diagonal fun i => (u i : ℂ)) (V * Matrix.diagonal (fun i => (d i : ℂ)) * V.conjTranspose)
+      ((Matrix.diagonal fun i => (u i : ℂ)).map (starRingEnd ℂ))
+      ((V * Matrix.diagonal (fun i => (d i : ℂ)) * V.conjTranspose).map (starRingEnd ℂ)) ↔ CanBeMadeReal V := by
+  have hreal : ∀ v : Fin n → ℝ, (Matrix.diagonal fun i => (v i : ℂ)).map (starRingEnd ℂ) =
+      Matrix.diagonal fun i => (v i : ℂ) := fun v => by
+    rw [Matrix.diagonal_map (map_zero _)]
+    congr 1
+    funext i
+    exact Complex.conj_ofReal _
+  have hmap : (V * Matrix.diagonal (fun i => (d i : ℂ)) * V.conjTranspose).map (starRingEnd ℂ) =
+      V.map (starRingEnd ℂ) * Matrix.diagonal (fun i => (d i : ℂ)) * (V.map (starRingEnd ℂ)).conjTranspose := by
+    rw [Matrix.map_mul, Matrix.map_mul, hreal]
+    rfl
+  have hV1 : V * V.conjTranspose = 1 := Matrix.mem_unitaryGroup_iff.1 hV
+  have hV2 : V.conjTranspose * V = 1 := Matrix.mem_unitaryGroup_iff'.1 hV
+  have hdiag : ∀ {v : Fin n → ℝ}, Function.Injective v → ∀ {X : Matrix (Fin n) (Fin n) ℂ},
+      X * Matrix.diagonal (fun i => (v i : ℂ)) = Matrix.diagonal (fun i => (v i : ℂ)) * X →
+        X = Matrix.diagonal fun i => X i i := fun {v} hv {X} h => by
+      ext i j
+      by_cases hij : i = j
+      · rw [hij, Matrix.diagonal_apply_eq]
+      · rw [Matrix.diagonal_apply_ne _ hij]
+        have h1 := congrFun (congrFun h i) j
+        rw [Matrix.mul_diagonal, Matrix.diagonal_mul] at h1
+        have h2 : ((v j : ℂ) - v i) * X i j = 0 := by linear_combination h1
+        exact (mul_eq_zero.1 h2).resolve_left (sub_ne_zero.2 fun hh => hij (hv (Complex.ofReal_injective hh)).symm)
+  have hsize : ∀ {X : Matrix (Fin n) (Fin n) ℂ} {x : Fin n → ℂ}, X * X.conjTranspose = 1 → X = Matrix.diagonal x →
+      ∀ i, ‖x i‖ = 1 := fun {X x} h1 h2 i => by
+    have h3 := congrFun (congrFun h1 i) i
+    rw [h2, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply_eq,
+      Matrix.one_apply_eq] at h3
+    have h4 : ‖x i‖ = ‖(1 : ℂ)‖ := size_of_product (by rw [map_one, mul_one]; exact h3)
+    rw [h4, norm_one]
+  rw [hreal, hmap]
+  set W := V.map (starRingEnd ℂ) with hW
+  have hW1 : W * W.conjTranspose = 1 := by
+    have h1 := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X.map (starRingEnd ℂ)) hV1
+    simp only [Matrix.map_mul] at h1
+    rw [Matrix.map_one _ (map_zero _) (map_one _)] at h1
+    exact h1
+  have hW2 : W.conjTranspose * W = 1 := mul_eq_one_comm.1 hW1
+  constructor
+  · rintro ⟨U, hU, e1, e2⟩
+    have hU1 : U * U.conjTranspose = 1 := Matrix.mem_unitaryGroup_iff.1 hU
+    have hU2 : U.conjTranspose * U = 1 := Matrix.mem_unitaryGroup_iff'.1 hU
+    have c1 : U * Matrix.diagonal (fun i => (u i : ℂ)) = Matrix.diagonal (fun i => (u i : ℂ)) * U := by
+      conv_rhs => rw [e1]
+      rw [Matrix.mul_assoc, hU2, Matrix.mul_one]
+    have k1 := hdiag hu c1
+    set X := (U * V).conjTranspose * W with hX
+    have hUV : (U * V) * (U * V).conjTranspose = 1 := by
+      rw [Matrix.conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc V, hV1, Matrix.one_mul, hU1]
+    have hUV' : (U * V).conjTranspose * (U * V) = 1 := mul_eq_one_comm.1 hUV
+    have hWX : W = U * V * X := by rw [hX, ← Matrix.mul_assoc, hUV, Matrix.one_mul]
+    have c2 : X * Matrix.diagonal (fun i => (d i : ℂ)) = Matrix.diagonal (fun i => (d i : ℂ)) * X := by
+      have h1 : W * Matrix.diagonal (fun i => (d i : ℂ)) =
+          U * V * Matrix.diagonal (fun i => (d i : ℂ)) * (U * V).conjTranspose * W := by
+        calc W * Matrix.diagonal (fun i => (d i : ℂ)) =
+              W * Matrix.diagonal (fun i => (d i : ℂ)) * W.conjTranspose * W := by
+              rw [Matrix.mul_assoc _ _ W, hW2, Matrix.mul_one]
+          _ = _ := by rw [e2, Matrix.conjTranspose_mul]; simp only [Matrix.mul_assoc]
+      calc X * Matrix.diagonal (fun i => (d i : ℂ)) =
+            (U * V).conjTranspose * (W * Matrix.diagonal (fun i => (d i : ℂ))) := by rw [hX, Matrix.mul_assoc]
+        _ = ((U * V).conjTranspose * (U * V)) * Matrix.diagonal (fun i => (d i : ℂ)) * ((U * V).conjTranspose * W) := by
+            rw [h1]; simp only [Matrix.mul_assoc]
+        _ = _ := by rw [hUV', Matrix.one_mul]
+    have k2 := hdiag hd c2
+    have hX1 : X * X.conjTranspose = 1 := by
+      have h1 : X.conjTranspose = W.conjTranspose * (U * V) := by
+        rw [hX, Matrix.conjTranspose_mul _ W, Matrix.conjTranspose_conjTranspose]
+      calc X * X.conjTranspose = (U * V).conjTranspose * (W * W.conjTranspose) * (U * V) := by
+            rw [h1, hX]; simp only [Matrix.mul_assoc]
+        _ = 1 := by rw [hW1, Matrix.mul_one, hUV']
+    have s1 := hsize hU1 k1
+    have s2 := hsize hX1 k2
+    have hent : ∀ i j, starRingEnd ℂ (V i j) = U i i * V i j * X j j := fun i j => by
+      have h1 : (U * V * X) i j = U i i * V i j * X j j := by
+        conv_lhs => rw [k1, k2]
+        rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+      rw [← h1, ← hWX]
+      rfl
+    have hroot : ∀ x : ℂ, ‖x‖ = 1 → ∃ y : ℂ, ‖y‖ = 1 ∧ x = y * y := fun x hx => by
+      obtain ⟨y, hy⟩ := IsAlgClosed.exists_pow_nat_eq x (by norm_num : 0 < 2)
+      refine ⟨y, ?_, by rw [← hy, pow_two]⟩
+      have h1 : ‖y‖ ^ 2 = 1 := by rw [← norm_pow, hy, hx]
+      exact (pow_eq_one_iff_of_nonneg (norm_nonneg y) two_ne_zero).1 h1
+    choose a ha1 ha2 using fun i => hroot (U i i) (s1 i)
+    choose b hb1 hb2 using fun i => hroot (X i i) (s2 i)
+    refine ⟨a, b, ha1, hb1, fun i j => Complex.conj_eq_iff_im.1 ?_⟩
+    rw [map_mul, map_mul, hent i j, ha2 i, hb2 j]
+    linear_combination (a i * V i j * b j * (b j * starRingEnd ℂ (b j))) * size_one (ha1 i) +
+      (a i * V i j * b j) * size_one (hb1 j)
+  · rintro ⟨a, b, ha, hb, h⟩
+    have hent : ∀ i j, starRingEnd ℂ (V i j) = a i ^ 2 * V i j * b j ^ 2 := fun i j => by
+      have h1 := Complex.conj_eq_iff_im.2 (h i j)
+      rw [map_mul, map_mul] at h1
+      linear_combination (a i * b j) * h1 - (starRingEnd ℂ (V i j) * (b j * starRingEnd ℂ (b j))) * size_one (ha i) -
+        starRingEnd ℂ (V i j) * size_one (hb j)
+    have hphase : ∀ {c : Fin n → ℂ}, (∀ i, ‖c i‖ = 1) → ∀ i, c i ^ 2 * starRingEnd ℂ (c i ^ 2) = 1 := fun {c} hc i => by
+      rw [map_pow]
+      linear_combination (c i * starRingEnd ℂ (c i) + 1) * size_one (hc i)
+    refine ⟨Matrix.diagonal fun i => a i ^ 2, Matrix.mem_unitaryGroup_iff.2 ?_, ?_, ?_⟩
+    · change Matrix.diagonal (fun i => a i ^ 2) * (Matrix.diagonal fun i => a i ^ 2).conjTranspose = 1
+      rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+      congr 1
+      funext i
+      exact hphase ha i
+    · rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+      congr 1
+      funext i
+      have h1 : a i ^ 2 * star (a i ^ 2) = 1 := hphase ha i
+      change (u i : ℂ) = a i ^ 2 * u i * star (a i ^ 2)
+      linear_combination (-(u i : ℂ)) * h1
+    · ext i j
+      rw [turned_diagonal_apply, Matrix.diagonal_conjTranspose, Matrix.mul_diagonal, Matrix.diagonal_mul,
+        turned_diagonal_apply, Finset.mul_sum, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have h1 : W i k = a i ^ 2 * V i k * b k ^ 2 := hent i k
+      have h2 : starRingEnd ℂ (W j k) = starRingEnd ℂ (a j ^ 2) * starRingEnd ℂ (V j k) * starRingEnd ℂ (b k ^ 2) := by
+        rw [show W j k = a j ^ 2 * V j k * b k ^ 2 from hent j k, map_mul, map_mul]
+      change W i k * d k * starRingEnd ℂ (W j k) =
+        a i ^ 2 * (V i k * d k * starRingEnd ℂ (V j k)) * starRingEnd ℂ (a j ^ 2)
+      rw [h1, h2]
+      linear_combination (a i ^ 2 * V i k * d k * starRingEnd ℂ (a j ^ 2) * starRingEnd ℂ (V j k)) * hphase hb k
+
+/-- **The plane curve alone fixes the squared masses and the mixing exactly if there are at most two families.** For one
+or two families two pairs of Hermitian tables with the same curve agree up to the choice of the basis. From three
+families on, and for no smaller number, there is a mixing table that cannot be made real (`matter_differs_iff`), and
+with such a table antimatter has the same curve as matter without being like it, if no two quarks of the same charge
+have the same mass. So from three families on something besides the curve is needed. For three families one point is
+enough (`curve_and_point_know_everything`). -/
+theorem curve_knows_everything_iff (n : ℕ) :
+    (∀ A B A' B' : Matrix (Fin n) (Fin n) ℂ, A.IsHermitian → B.IsHermitian → A'.IsHermitian → B'.IsHermitian →
+      massCurve A B = massCurve A' B' → SameUpToBasis A B A' B') ↔ n ≤ 2 := by
+  constructor
+  · intro h
+    by_contra! hn
+    obtain ⟨V, hV, hr⟩ := (matter_differs_iff n).2 hn
+    have hinj : Function.Injective fun i : Fin n => ((i : ℕ) : ℝ) := fun i j hij =>
+      Fin.ext (Nat.cast_injective (R := ℝ) hij)
+    have hA : (Matrix.diagonal fun i : Fin n => (((i : ℕ) : ℝ) : ℂ)).IsHermitian := by
+      rw [Matrix.IsHermitian, Matrix.diagonal_conjTranspose]
+      congr 1
+      funext i
+      exact Complex.conj_ofReal _
+    have hB := Matrix.isHermitian_mul_mul_conjTranspose V hA
+    exact hr ((alike_iff_mixing_can_be_made_real hinj hinj hV).1
+      (h _ _ _ _ hA hB (conj_hermitian hA) (conj_hermitian hB) (antimatter_has_the_same_curve hA hB).symm))
+  · intro hn A B A' B' hA hB hA' hB' h
+    interval_cases n
+    · exact ⟨1, one_mem _, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+    · have h1 := congrFun (congrFun (congrFun h 1) 0) 0
+      have h2 := congrFun (congrFun (congrFun h 0) 1) 0
+      unfold massCurve at h1 h2
+      rw [Matrix.det_fin_one, Matrix.det_fin_one] at h1 h2
+      have e1 : A' = A := by
+        ext i j
+        fin_cases i
+        fin_cases j
+        simpa using h1.symm
+      have e2 : B' = B := by
+        ext i j
+        fin_cases i
+        fin_cases j
+        simpa using h2.symm
+      exact ⟨1, one_mem _, by rw [e1, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one],
+        by rw [e2, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]⟩
+    · exact curve_two hA hB hA' hB' h
+
+end QuarkCurve
 
 /-! ### A published upper limit on the number of families, from geometry -/
 

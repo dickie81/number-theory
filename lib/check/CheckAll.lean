@@ -3559,6 +3559,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.three_families_from_both_sides
 #print axioms SMAnchor.stack_rule_gives_three
 #print axioms SMAnchor.stack_rule_iff
+#print axioms SMAnchor.three_families_give_a_curve_and_a_point
+#print axioms SMAnchor.such_a_curve_can_be_elliptic
+#print axioms SMAnchor.antimatter_has_the_same_curve
+#print axioms SMAnchor.antimatter_is_the_opposite_point
+#print axioms SMAnchor.curve_and_point_know_everything
+#print axioms SMAnchor.matter_is_like_antimatter_iff
+#print axioms SMAnchor.alike_iff_mixing_can_be_made_real
+#print axioms SMAnchor.curve_knows_everything_iff
 #print axioms SMAnchor.masses_on_four_stacks
 #print axioms SMAnchor.neutrino_mass_on_four_stacks
 #print axioms SMAnchor.higgs_fields_stay_apart
@@ -3680,6 +3688,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.matter_with_neutrino_masses_iff
 #print axioms SMAnchor.one_neutrino_has_no_mass
 #print axioms SMAnchor.each_feature_is_needed
+#print axioms SMAnchor.smallest_matter_with_dark_matter_iff
+#print axioms SMAnchor.one_neutrino_has_no_mass_beside_dark_matter
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges

@@ -3182,6 +3182,15 @@ the outcome. Then our world would not take as few matter fields as possible in t
 their masses in another way, for example from couplings that contain the Higgs field twice and need no partner. No
 reason is known why it should take as few as possible.
 
+Dark matter can be put in as one more fact. Let it be a matter field that feels none of the forces, not even the weak
+force, so that it is not one of the neutrinos, and that has no coupling with the Higgs field. Let there be at least two
+neutrinos that get a mass from such couplings beside it (`DarkMatterBesideNeutrinos`). Then the smallest matter has `48`
+matter fields, three families and three strings that feel nothing (`smallest_matter_with_dark_matter_iff`), and one of
+the three neutrinos still gets no mass from the couplings (`one_neutrino_has_no_mass_beside_dark_matter`). That dark
+matter is of this kind is a choice, and the forces left over do not show whether it is. Models with three such strings,
+of which one is the dark matter, are in print since 2005 with a very small coupling (T. Asaka, S. Blanchet and M.
+Shaposhnikov) and since 2018 with none (L. Boyle, K. Finn and N. Turok).
+
 This does not explain our world. The facts were chosen after the answer was known, and each is a choice. Without one of
 them fewer matter fields are enough (`each_feature_is_needed`). If in place of the last one only at least one family of
 quarks is asked for, a single family is the smallest. The Higgs field is put in, and it is not counted. Masses that come
@@ -4961,6 +4970,151 @@ theorem each_feature_is_needed :
       by decide +kernel, three, by unfold HasNeutrino matterLeft; decide +kernel, 3, by decide,
       by unfold matterLeft; decide +kernel,
       fun q hq => whole_by_test (c := 2) (0 : Fin 5) (⟨0, by decide⟩) (by unfold matterLeft; decide +kernel) hq⟩
+
+/-- There is dark matter beside neutrinos with a mass. The table `M` holds the strengths of the couplings with the Higgs
+field, with one row for each neutrino and one column for each partner. Its rank is at least two, so at least two
+neutrinos get a mass from it. One of the partners, `d`, has no coupling at all. It is a string off the stack `b`, so it
+feels neither the weak force nor any of the forces left over, and nothing of the Higgs field. It stands for the dark
+matter. That dark matter is a field of this kind is a choice. -/
+def DarkMatterBesideNeutrinos (m : ι → ι → ℤ) (n : ι → ℕ) (l : ι → ℤ) (b : ι) (x : ℤ) : Prop :=
+  ∃ (M : Matrix (Fin (neutrinos m n l b x)) (Fin (partners m n l b x)) ℂ) (d : Fin (partners m n l b x)),
+    (∀ i, M i d = 0) ∧ 2 ≤ M.rank
+
+/-- The rank of a table is at most the number of its columns less the number of those that are zero. -/
+private theorem rank_with_idle {z w : ℕ} (M : Matrix (Fin z) (Fin w) ℂ) (D : Finset (Fin w))
+    (hD : ∀ j ∈ D, ∀ i, M i j = 0) : M.rank + D.card ≤ w := by
+  classical
+  have h1 : M = (M.submatrix id (Subtype.val : {j // j ∉ D} → Fin w)) *
+      (Matrix.of fun (k : {j // j ∉ D}) (j : Fin w) => if (k : Fin w) = j then (1 : ℂ) else 0) := by
+    ext i j
+    rw [Matrix.mul_apply]
+    by_cases hj : j ∈ D
+    · rw [hD j hj i, Finset.sum_eq_zero]
+      rintro ⟨k, hk⟩ -
+      have : k ≠ j := fun h => hk (h ▸ hj)
+      simp [this]
+    · rw [Finset.sum_eq_single (⟨j, hj⟩ : {j // j ∉ D})]
+      · simp
+      · rintro ⟨k, hk⟩ - hne
+        have : k ≠ j := fun h => hne (Subtype.ext h)
+        simp [this]
+      · simp
+  have h2 : M.rank ≤ Fintype.card {j // j ∉ D} := by
+    rw [h1]
+    exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_le_card_width _)
+  have h3 : Fintype.card {j // j ∉ D} = w - D.card := by
+    rw [Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_coe]
+  have h4 := D.card_le_univ
+  rw [Fintype.card_fin] at h4
+  omega
+
+/-- With at least two rows and at least three columns there is a table of the rank two or more with a column of
+zeros. -/
+private theorem idle_exists {z w : ℕ} (h1 : 2 ≤ z) (h2 : 3 ≤ w) :
+    ∃ (M : Matrix (Fin z) (Fin w) ℂ) (d : Fin w), (∀ i, M i d = 0) ∧ 2 ≤ M.rank := by
+  obtain ⟨A, hA⟩ := rank_exists h1 (le_refl 2)
+  have h3 : (1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE (by omega : 2 ≤ w)) id *
+      ((1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE (by omega : 2 ≤ w)) id).transpose = 1 := by
+    rw [Matrix.transpose_submatrix, Matrix.transpose_one, ← Matrix.submatrix_mul _ _ _ _ _ Function.bijective_id,
+      Matrix.one_mul, Matrix.submatrix_one _ (Fin.castLE_injective _)]
+  refine ⟨A * (1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE (by omega : 2 ≤ w)) id, ⟨2, by omega⟩,
+    fun i => ?_, ?_⟩
+  · rw [Matrix.mul_apply, Finset.sum_eq_zero]
+    intro k _
+    have : Fin.castLE (by omega : 2 ≤ w) k ≠ ⟨2, by omega⟩ := fun h => by
+      have := congrArg Fin.val h
+      simp only [Fin.val_castLE] at this
+      omega
+    rw [Matrix.submatrix_apply, id, Matrix.one_apply_ne this, mul_zero]
+  · calc 2 ≤ A.rank := hA
+      _ = (A * (1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE (by omega : 2 ≤ w)) id *
+          ((1 : Matrix (Fin w) (Fin w) ℂ).submatrix (Fin.castLE (by omega : 2 ≤ w)) id).transpose).rank := by
+        rw [Matrix.mul_assoc, h3, Matrix.mul_one]
+      _ ≤ _ := Matrix.rank_mul_le_left _ _
+
+/-- Three families with three strings that feel nothing meet all demands, also the one of dark matter. -/
+private theorem dark_matter_exists :
+    FeaturesOfOurWorld (withPartners 3) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 0 1 3 ∧
+      DarkMatterBesideNeutrinos (withPartners 3) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3 ∧
+        (stringsOnStacks (withPartners 3) (![3, 2, 1, 1, 1] : Fin 5 → ℕ)).card = 48 := by
+  obtain ⟨h1, ⟨M, hM⟩, h3⟩ := partners_exist (r := 3) le_rfl
+  obtain ⟨M', d, hd, hM'⟩ := idle_exists
+    (z := neutrinos (withPartners 3) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3)
+    (w := partners (withPartners 3) (![3, 2, 1, 1, 1] : Fin 5 → ℕ) ![0, 1, 4, -2, -2] 1 3)
+    ((by norm_num : 2 ≤ 3).trans (hM.trans M.rank_le_height)) (hM.trans M.rank_le_width)
+  exact ⟨h1, ⟨M', d, hd, hM'⟩, h3⟩
+
+/-- **Of all sets of stacks with the features of `FeaturesOfOurWorld` in which the mixing of the quarks can tell matter
+from antimatter and in which there is dark matter beside at least two neutrinos with a mass, in the sense of
+`DarkMatterBesideNeutrinos`, those with the fewest matter fields are exactly those whose matter is three families of the
+Standard Model or of its mirror image and three strings that feel none of the forces.** Strings between the stacks are
+the only matter, and the smallest number of matter fields is `48`. Two of the three further strings are the partners of
+the neutrinos with a mass, and the third is the dark matter. Here dark matter is a string off the stack `b`, so it does
+not feel the weak force. It feels none of the forces left over either and has no coupling with the Higgs field. All this
+is a choice. Both numbers, two neutrinos with a mass and one field for the dark matter, are put in. Models with this
+matter are in print since 2005, there with a very small coupling of the dark matter, and since 2018 with none. -/
+theorem smallest_matter_with_dark_matter_iff {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ}
+    (h : ∃ a b x, FeaturesOfOurWorld m n l a b x ∧ MixingTellsAntimatter m a b ∧ DarkMatterBesideNeutrinos m n l b x) :
+    IsFamilies 3 3 m n l ↔
+      ∀ {κ : Type} [Fintype κ] [DecidableEq κ] {m' : κ → κ → ℤ} {n' : κ → ℕ} {l' : κ → ℤ},
+        (∃ a b x, FeaturesOfOurWorld m' n' l' a b x ∧ MixingTellsAntimatter m' a b ∧
+          DarkMatterBesideNeutrinos m' n' l' b x) → (stringsOnStacks m n).card ≤ (stringsOnStacks m' n').card := by
+  simp only [MixingTellsAntimatter, matter_differs_iff] at h ⊢
+  constructor
+  · rintro hF κ _ _ m' n' l' ⟨a, b, x, h', hK, M, d, hd, hM⟩
+    rw [families_card hF]
+    have h1 := (at_least_families (by norm_num) le_rfl h' hK).1
+    have h2 := rank_with_idle M {d} (by simpa using hd)
+    rw [Finset.card_singleton] at h2
+    omega
+  · intro hs
+    obtain ⟨h1, h2, h3⟩ := dark_matter_exists
+    have h4 := hs ⟨0, 1, 3, h1, by simp [withPartners], h2⟩
+    obtain ⟨a, b, x, h5, h6, M, d, hd, hM⟩ := h
+    obtain ⟨h7, h8⟩ := at_least_families (by norm_num) le_rfl h5 h6
+    have h9 := rank_with_idle M {d} (by simpa using hd)
+    rw [Finset.card_singleton] at h9
+    have h10 := (h8 (by omega)).2
+    rwa [show partners m n l b x = 3 by omega] at h10
+
+/-- **In the smallest matter of `smallest_matter_with_dark_matter_iff` there are three neutrinos and three strings that
+feel nothing, and as long as one of these three has no coupling with the Higgs field, a combination of the neutrinos
+gets no mass from these couplings, whatever the strengths of the others are.** So dark matter of this kind does not take
+away the neutrino without a mass of `one_neutrino_has_no_mass`. The table of all masses has four blocks, as there: the
+couplings `M`, any masses `R` of the three partners of their own, and zero for the neutrinos. Of the three columns of
+`M` one is zero, so `M` has at most the rank two, and some combination `v` of the three neutrinos couples with no
+partner. L. Boyle, K. Finn and N. Turok name the same outcome in 2018, and with a coupling that is very small instead of
+zero T. Asaka, S. Blanchet and M. Shaposhnikov give a very small limit for this mass in 2005. All that was said at
+`one_neutrino_has_no_mass` about its meaning holds here too. -/
+theorem one_neutrino_has_no_mass_beside_dark_matter {m : ι → ι → ℤ} {n : ι → ℕ} {l : ι → ℤ} {a b : ι} {x : ℤ}
+    (h : FeaturesOfOurWorld m n l a b x) (hm : MixingTellsAntimatter m a b) (h2 : DarkMatterBesideNeutrinos m n l b x)
+    (hF : IsFamilies 3 3 m n l) :
+    (neutrinos m n l b x = 3 ∧ partners m n l b x = 3) ∧
+      ∀ (M : Matrix (Fin (neutrinos m n l b x)) (Fin (partners m n l b x)) ℂ)
+        (R : Matrix (Fin (partners m n l b x)) (Fin (partners m n l b x)) ℂ), (∃ d, ∀ i, M i d = 0) →
+        ∃ v ≠ 0, (Matrix.fromBlocks 0 M M.transpose R).mulVec (Sum.elim v 0) = 0 := by
+  simp only [MixingTellsAntimatter, matter_differs_iff] at hm
+  obtain ⟨h3, h4⟩ := at_least_families (by norm_num) le_rfl h hm
+  obtain ⟨M₀, d₀, hd₀, hM₀⟩ := h2
+  have h5 := rank_with_idle M₀ {d₀} (by simpa using hd₀)
+  rw [Finset.card_singleton] at h5
+  have h6 := families_card hF
+  obtain ⟨h7, -⟩ := h4 (by omega)
+  refine ⟨⟨h7, by omega⟩, fun M R ⟨d, hd⟩ => ?_⟩
+  have h8 := rank_with_idle M {d} (by simpa using hd)
+  rw [Finset.card_singleton] at h8
+  have h9 : M.transpose.mulVecLin.ker ≠ ⊥ := fun h10 => by
+    have h11 := LinearMap.finrank_range_add_finrank_ker M.transpose.mulVecLin
+    rw [h10, finrank_bot, add_zero, Module.finrank_fin_fun] at h11
+    have h12 : M.transpose.rank = neutrinos m n l b x := h11
+    rw [Matrix.rank_transpose] at h12
+    omega
+  obtain ⟨v, hv, v0⟩ := (Submodule.ne_bot_iff _).1 h9
+  refine ⟨v, v0, ?_⟩
+  have h9 : M.transpose.mulVec v = 0 := LinearMap.mem_ker.1 hv
+  rw [Matrix.fromBlocks_mulVec]
+  funext i
+  rcases i with i | i <;> simp [h9]
 
 end SmallestMatterWithHiggs
 
