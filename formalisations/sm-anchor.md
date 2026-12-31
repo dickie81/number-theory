@@ -973,6 +973,29 @@ The module proves:
   share a break and their strengths are added up, twelve pieces that close up exactly can share the four breaks of the
   strengths `9, 1, 1, 1`, and so can six. The three stacks with `N = 1` lie on the twelve and those with `N = 2` on the
   six (`SMAnchor.shared_breaks_allow_one_and_two`).
+- **One full turn with a mirror** (`SMAnchor.one_turn_with_mirror_at_most_three`,
+  `SMAnchor.one_turn_with_mirror_occurs`, `SMAnchor.one_turn_mirror_and_mixing_iff`,
+  `SMAnchor.five_families_without_a_demand`, `SMAnchor.three_families_with_simple_charges`,
+  `SMAnchor.simple_charges_odd_families`): let the pieces `b, i₁, …, iₖ` close up exactly in this order, and let going
+  once round them turn no direction full circle more than once. Let a mirror `R` carry the charge of `iⱼ` to that of
+  `iₖ₊₁₋ⱼ` for every `j`, up to the sign (`SMAnchor.MirroredTrip`). Let the three stacks of `SMAnchor.ThreeStacks` have
+  the charges of three of these pieces, the weak stack that of `b`, and let the piece of the single brane be neither
+  that of the strong stack nor the one to which `R` carries it (`SMAnchor.StacksOnTrip`). Then `|N| ≤ 3`. If `|N| = 3`,
+  then `R` carries the piece of the strong stack to itself and turns its charge round, or it does so with the piece of
+  the single brane, or the image of the brane with the hypercharge `3` has the opposite charge of the strong stack. If
+  besides arrows run between this image and the strong stack, in the same direction as between this brane and the strong
+  stack, the first of the three holds (`SMAnchor.one_turn_with_mirror_at_most_three`). All of `N = 1`, `N = 2` and
+  `N = 3` occur. For `N = 3` each of the three cases occurs. For `N = 1` and `N = 2` there are examples where `R` turns
+  the charge of the strong stack round and carries neither this stack's piece nor that of the single brane to itself
+  (`SMAnchor.one_turn_with_mirror_occurs`). For a natural number `N` there are such pieces with the three stacks and
+  also a unitary table with `N` rows that cannot be made real if and only if `N = 3`
+  (`SMAnchor.one_turn_mirror_and_mixing_iff`). The case `N = 5` occurs as soon as one demand is dropped: if two full
+  turns are allowed, or if `R` has to give only the images of the three stacks, or if the single brane may have the
+  piece to which `R` carries that of the strong stack (`SMAnchor.five_families_without_a_demand`). If the three stacks
+  have coprime charges and `|N| = 3`, only the last of the three cases is possible
+  (`SMAnchor.three_families_with_simple_charges`). Last, without any closing: for `N ≠ 0` the three stacks of
+  `SMAnchor.ThreeStacks` can have coprime charges if and only if `N` is odd, and if besides no arrows are to run between
+  the strong stack and its image, if and only if `|N| = 1` (`SMAnchor.simple_charges_odd_families`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3028,6 +3051,32 @@ an arithmetic home and show where that home stops.
   Standard Model are put in. No mass and no strength of a force follows. The equations are known as well: those with six
   breaks and two full turns have all been written down (Beukers and Montanus, as reported by Schütt and Shioda 2009, p.
   66).
+- **If a strong stack, a weak stack that is its own image and a single brane lie on three different places of a round
+  trip with one full turn that a mirror carries into itself, and the single brane does not lie on the place of the
+  strong stack's image, they carry at most three families, however many places there are.** The items above fixed the
+  number of places, or left nothing in an equation to adjust. Here neither is asked. The places close up exactly in one
+  full turn, and the mirror that gives every stack its image also carries the whole round trip into itself, run
+  backwards. What lies on the other places is left open. Then at most three families fit
+  (`SMAnchor.one_turn_with_mirror_at_most_three`), and one, two and three do (`SMAnchor.one_turn_with_mirror_occurs`).
+  This is a limit from above. A limit from below is known: the mixing of the quarks can tell matter from antimatter only
+  if there are at least three families (Kobayashi and Maskawa 1973; `SMAnchor.matter_differs_iff`), and that it does has
+  been measured. Both together leave exactly three (`SMAnchor.one_turn_mirror_and_mixing_iff`). This does not explain
+  three families. The answer was known when the question was asked, and the three stacks are put in. One full turn, the
+  mirror of the round trip and the place of the single brane are choices, and nothing here says why any of them should
+  hold. If one of them is dropped, five families fit (`SMAnchor.five_families_without_a_demand`). There is also a price,
+  and only three families have to pay it. Either the strong stack lies on the place of its own image with the opposite
+  charge, like branes on top of antibranes. In string theory such a pair is unstable (Sen 1998). Or all down antiquarks
+  are strings between the strong stack and its image. Then the charge of the strong stack forbids the down-type quarks a
+  mass from a Higgs field, and only effects that break this charge could give them one. Wijnholt (2007, p. 6) calls such
+  models "problematic at the level of interactions" and sets them aside. This second possibility comes in two ways, and
+  in one of them the single brane lies on the place of its own image with the opposite charge. For one family and for
+  two there are examples without either flaw. Where the strong stack or the single brane lies on the place of its own
+  image, it or the weak stack also has three times a simple charge. If all three stacks have simple charges, only the
+  other of these two ways is left, so that no down-type quark gets such a mass
+  (`SMAnchor.three_families_with_simple_charges`). With simple charges the number of families is odd, whatever else
+  holds, and if besides no arrows run between the strong stack and its image, so that every down antiquark can take part
+  in such a mass, there is just one family (`SMAnchor.simple_charges_odd_families`). No mass and no strength of a force
+  follows from any of this.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3330,6 +3379,13 @@ itself. What is proved is relative, as listed.
 - The equation behind ten branes: the survey of Schütt and Shioda named above, Theorem 9.2 with the table of four breaks
   (p. 44), which credits R. Miranda and U. Persson, *On extremal rational elliptic surfaces*, Math. Z. 193 (1986), 537,
   section 10.6 (p. 47) for the number of free numbers, and section 12.14 (p. 66) for two full turns and six breaks.
+- One full turn with a mirror: the papers of Kobayashi and Maskawa and of Sen named above; M. Wijnholt, *Geometry of
+  particle physics*, arXiv hep-th/0703047 (2007), p. 6, footnote 5 (models whose right-handed quarks are strings between
+  the strong stack and its image are "problematic at the level of interactions"); C. P. Herzog and J. Walcher,
+  *Dibaryons from exceptional collections*, arXiv hep-th/0306298 (2003), p. 35 (the rank and the degree of the sheaves
+  in one block are coprime, after S. A. Kuleshov and D. O. Orlov). For branes at toric singular points without images an
+  upper limit of three families is known, with one exception: the paper of Krippendorf, Dolan, Maharana and Quevedo
+  named above, p. 4.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3813,6 +3869,17 @@ No paper here uses these results; they are formalised for their own sake.
   equation are two demands in Lean. The pieces close up in some order, and there is an equation whose breaks have the
   strengths of the pieces. That going round all breaks of an equation changes nothing, and that it gives charges to its
   breaks, is known and not formalised.
+- **One full turn with a mirror.** `SMAnchor.MirroredTrip` is a statement about a list of charges that begins with that
+  of the weak stack. A round trip has no beginning, so this is no loss. The mirror is asked to carry the list into
+  itself, run backwards. So, if every place is met once, at most one place besides that of the weak stack is its own
+  image. An equation with real coefficients can have more breaks on the real line, and seen from one value of the dial
+  the charges of these breaks need not go over into themselves. For such trips a program found at most three families as
+  well, with charges up to eight (computed, not formalised). That a mirror reverses the way round is known (Degtyarev
+  and Salepci 2013, p. 7) and not formalised. A stack has the charge of its place, whose sign is free in the closing.
+  What the cases say about masses is told in words: under the abelian charge of the strong stack a quark doublet counts
+  one, a string between this stack and its image two, signs left aside, and a Higgs field nothing, so the three cannot
+  add up to zero. That a pair of opposite stacks on one place is unstable, and that the mixing table is the one of
+  nature's quarks, is physics and not formalised either.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4419,6 +4486,27 @@ No paper here uses these results; they are formalised for their own sake.
   these three add up to zero. Such a sum splits once more, into two squares `U²` and `V²` of polynomials of degree one
   at most, and the roots of `D` are those of `U V (U⁴ − V⁴)`. So `U/V` carries the six breaks to `0`, `∞` and the four
   numbers whose fourth power is one.
+- **One full turn with a mirror.** The strengths of all pieces add up to twelve (`SMAnchor.strengths_count_turns`). A
+  piece whose charge is `g` times a simple one does the same as `g²` pieces with the simple charge. Two simple pieces
+  that the mirror keeps or turns round can be traded for one piece and its image. If their charges agree up to the sign,
+  this is plain. If not, one is kept and one turned round, at most two arrows run between them, and the new piece can be
+  written down in each case. After all trades the round trip is a row of pieces followed by its mirror image. What the
+  row does commutes with the mirror and has determinant one, so it is `1` or `−1`. Its strengths add up to six, which is
+  no multiple of twelve, so it is `−1`. The row met twice then closes up exactly in one full turn, and this makes the
+  trace of any part of the row at least `−2`. For two pieces with `n` arrows the trace is `2 − n²`, so `n` is at most
+  two. Let the strong stack have the charge `a`, the weak stack `b` and the single brane `v = a − b`. If `a` and `v`, up
+  to signs, are both in the row, there are at most two families. If `a` and the image of `v` are, there are at most two
+  as well, unless this image is `−a`. In that case the row meets `a` twice and a third piece `s`, and `b` is `s` plus
+  the image of `s`, or `s` itself, or twice `s`, up to the sign. The trace of the three pieces is `2 − 2n²`, with `n`
+  arrows between `a` and `s`, so `n` is at most one. Then `|N|` is `2n + 1`, `|2n − 1|`, `n` or `2n`, at most three. If
+  the strong stack or the single brane lies on the axis, its image has the opposite charge. If this charge is `g` times
+  a simple one and `b` is `h` times a simple one, there are `gh` or `2gh` families. Then `g² + h² + 2T = 12`, where `T`
+  is at least the strength of the third stack, and going through the few cases leaves at most three. The number of
+  arrows from the image of the brane with the hypercharge `3` to the strong stack is `N` if the strong stack lies on the
+  axis, `−N` if the single brane does, and zero in the third case. So only the first case leaves down antiquarks of this
+  kind. The examples were found by a program and are checked in Lean number by number. For the odd numbers: if `N` is
+  even and `a` and `b` are simple, both have the same remainders on division by two, so `v = a − b` has two even
+  entries.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a
