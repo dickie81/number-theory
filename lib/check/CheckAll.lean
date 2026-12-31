@@ -620,6 +620,7 @@ import BallWindowBridge
 import BallBalance
 import RHJoinsBall
 import SMAnchor
+import SMAnchorLimits
 import SMAnchorMatter
 import SMAnchorGrids
 #print axioms Landau.zeroFree_of_growth
@@ -3993,6 +3994,19 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.demand_side_by_side
 #print axioms SMAnchor.demands_without_a_cap
 #print axioms SMAnchor.demands_that_count
+#print axioms SMAnchor.every_data_has_a_rule
+#print axioms SMAnchor.few_data_have_short_rules
+#print axioms SMAnchor.one_text_is_never_ruled_out
+#print axioms SMAnchor.no_rule_cannot_be_proved
+#print axioms SMAnchor.true_but_never_proved
+#print axioms SMAnchor.each_length_has_a_method
+#print axioms SMAnchor.no_test_for_rules
+#print axioms SMAnchor.no_method_finds_shortest_rules
+#print axioms SMAnchor.search_finds_a_rule
+#print axioms SMAnchor.time_limit_settles_it
+#print axioms SMAnchor.search_has_no_deadline
+#print axioms SMAnchor.one_language_is_shortest
+#print axioms SMAnchor.measured_values_meet_demands
 
 /-! ### What `cglDensity` uses
 

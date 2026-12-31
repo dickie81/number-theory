@@ -2,7 +2,7 @@
 
 **Lean:** `SMAnchor.lock_kernel`, `SMAnchor.sm_lock_trivial`, `SMAnchor.lockRational_six_iff`,
 `SMAnchor.hypercharge_unique`, `SMAnchor.family_number_free` and the others listed below (`lib/core/SMAnchor.lean`,
-`lib/core/SMAnchorMatter.lean` and `lib/core/SMAnchorGrids.lean`):
+`lib/core/SMAnchorMatter.lean`, `lib/core/SMAnchorGrids.lean` and `lib/core/SMAnchorLimits.lean`):
 
 ```lean
 theorem totient_le_two_iff {n : ℕ} (hn : 0 < n) :
@@ -2141,6 +2141,29 @@ The module proves:
   `U ⊆ ℝ^k` contains a point with a rule and a point without. If a measurement assigns an outcome to each point, a
   finite set of outcomes each predicted by one of `m` rules has at most `m` elements, and a finite set of outcomes each
   predicted by a rule of at most `L` letters in a two-letter alphabet has fewer than `2^{L+1}`.
+- **What a proof can say about rules** (`SMAnchor.every_data_has_a_rule`, `SMAnchor.few_data_have_short_rules`,
+  `SMAnchor.one_text_is_never_ruled_out`, `SMAnchor.no_rule_cannot_be_proved`, `SMAnchor.true_but_never_proved`,
+  `SMAnchor.each_length_has_a_method`, `SMAnchor.no_test_for_rules`, `SMAnchor.no_method_finds_shortest_rules`,
+  `SMAnchor.search_finds_a_rule`, `SMAnchor.search_has_no_deadline`, `SMAnchor.time_limit_settles_it`,
+  `SMAnchor.one_language_is_shortest`, `SMAnchor.measured_values_meet_demands`): let `read` be a partial function from
+  the texts in a two-letter alphabet to `ℕ`, and let a computable map take every program to a text with the same result.
+  Let it be computable whether `d` fits `w`, for `w, d ∈ ℕ`, and let some `d` fit every `w`. Write `N(w, L)` for the
+  sentence that no text of at most `L` letters gives a `d` that fits `w`. For every `w` there is a text that fits, so
+  `N(w, L)` is false for all large `L`. For every computable list of true sentences "the text `t` does not fit `w`"
+  there is a text that gives nothing at all and that the list does not contain for any `w`. In every computable list of
+  true sentences `N(w, L)` the numbers `L` are bounded. If every `d` fits at most `m ≥ 1` numbers `w`, then `N(w, L)` is
+  false for fewer than `m · 2^{L+1}` numbers `w`. If every `d` fits only finitely many `w`, then for every single `L`
+  some computable list of true sentences contains all true `N(w, L)`. If some `d` fits `w`, no computable test tells of
+  every text whether it fits `w`. No computable map takes every `d` to a shortest text with the result `d`. If `read` is
+  a partial computable function, a partial computable function takes `(w, L)` to a text of at most `L` letters that fits
+  `w` if there is one, and gives nothing if there is none. However the steps of `read` are counted in a computable way,
+  no computable function of `(w, L)` bounds the number of steps after which such a text has shown up if there is one,
+  provided that every `d` fits only finitely many `w`. For some such count of steps it is decidable whether a text of at
+  most `L` letters gives within `k` steps a `d` that fits `w`. Among the partial computable `read` that meet the demand
+  there is one such that for every other partial computable `read'` some number `c` has this property: every text `t`
+  has a text of at most `c` more letters that means for `read` what `t` means for `read'`. For this `read` some number
+  `c` is such that every `d` is the result of a text with at most `c` letters more than `d` has binary digits. For every
+  `e` the test "`d` and `w` differ by at most `e`" meets the demands, and every `d` fits at most `2e + 1` numbers `w`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4043,6 +4066,27 @@ an arithmetic home and show where that home stops.
   are predicted by a rule of at most `L` binary letters (`SMAnchor.short_rules_predict_few`), so a rule counts for
   something when it is much shorter than the outcome it predicts, in a language fixed before the outcome is known. The
   counting is the standard argument of the incompressibility method (Buhrman, Jiang, Li and Vitányi 1998, §2).
+- **If a short rule fits the measured numbers, a search finds one. If none does, a proof of that may be out of reach.**
+  (`SMAnchor.search_finds_a_rule`, `SMAnchor.no_rule_cannot_be_proved`) That no rule fits at all is false, because
+  writing the numbers down is a rule too (`SMAnchor.every_data_has_a_rule`). What can be true is that no shorter rule
+  fits. A method of proof that never errs proves sentences of this kind only up to a certain length. If there are
+  infinitely many possible data and every result fits only finitely many of them, the sentences beyond that length are
+  nevertheless true for all but finitely many data (`SMAnchor.true_but_never_proved`). This is Chaitin's theorem, here
+  for data with errors. That one can never prove a theory of the world to be the shortest has been said before (Barrow,
+  quoted by Chaitin 2002, section VII; Lloyd 2013, pp. 6–8). The length belongs to the method. A stronger method can go
+  further, and for every single length some method gets there (`SMAnchor.each_length_has_a_method`). For our own world
+  the theorem does not settle the question. The numbers of the Standard Model hold only about 350 bits (our count from
+  the tables of the Particle Data Group 2026, between 320 and 390 for different ranges allowed beforehand; not
+  formalised). In the language of `SMAnchor.one_language_is_shortest` it takes about 350 letters and a fixed number more
+  to write them down, and it is not known whether a method such as Lean gets that far. In practice the trouble starts
+  early: for a certain machine with only six states it is an open problem whether it ever stops (The bbchallenge
+  Collaboration 2025). The search finds some text that fits, natural or not, and no computable recipe tells for all data
+  and lengths how long it takes (`SMAnchor.search_has_no_deadline`). To let every program count as a rule is the widest
+  choice. For a narrower kind of rule the question can be easier, and with a limit on the running time it can be settled
+  in principle (`SMAnchor.time_limit_settles_it`). What can be proved, too, is that given principles leave something
+  open: two worlds that both obey them show it. That is `SMAnchor.group_leaves_open` for the forces with their families
+  and one Higgs field, which fix neither the number of families nor the strengths nor the masses. Nothing here says that
+  a short rule exists, or that none does.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -4551,6 +4595,19 @@ itself. What is proved is relative, as listed.
   imaginary quadratic fields*, arXiv 0809.0799 (2008), p. 3 (Lemma 1).
 - What a rule is worth: H. Buhrman, T. Jiang, M. Li and P. Vitányi, *New applications of the incompressibility method:
   Part II*, arXiv cs/9809060 (1998), §2 (the counting argument of `SMAnchor.short_rules_predict_few`).
+- What a proof can say about rules: G. J. Chaitin, *On the intelligibility of the universe and the notions of
+  simplicity, complexity and irreducibility*, arXiv math/0210035 (2002), section VII, with J. D. Barrow's remark that a
+  compression of the world can never be proved to be the ultimate one; S. Lloyd, *Uncomputability and physical law*,
+  arXiv 1312.4456 (2013), pp. 6–8. J. D. Hamkins, *The modal logic of arithmetic potentialism and the universal
+  algorithm*, arXiv 1801.04599 (2018), Theorem 14 and its proof, for Woodin's universal algorithm, of which the text of
+  `SMAnchor.one_text_is_never_ruled_out` is a simple case. Earlier proofs of this kind that a computer has checked: E.
+  Catt and M. Norrish, *On the formalisation of Kolmogorov complexity*, Certified Programs and Proofs (2021), 291–299,
+  abstract (that no method finds shortest texts, and the invariance theorem); T. Coquand, *Auto formalisation of Chaitin
+  and of the surprise incompleteness Theorem*, arXiv 2606.12462 (2026), abstract. D. Larchey-Wendling and Y. Forster,
+  *Hilbert's Tenth Problem in Coq*, arXiv 2003.04604 (2020), abstract, for equations in whole numbers. The bbchallenge
+  Collaboration, *Determination of the fifth Busy Beaver value*, arXiv 2509.12337 (2025), section 1.2, for the machine
+  with six states ("Antihydra"). The measured numbers: Particle Data Group 2026, tables of the quarks, the leptons and
+  the physical constants, and review *CKM quark-mixing matrix*, eq. (12.26).
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5179,6 +5236,12 @@ No paper here uses these results; they are formalised for their own sake.
   left out. `SMAnchor.WholeFamilies` says nothing about the strings that feel none of our forces. The results name one
   choice of the seven strings of the stacks. Every other choice comes from it by mirrors inside the stacks, which only
   rearrange the particles of a family, or by turning the order of the five branes round (textbook, not formalised).
+- **What a proof can say about rules.** Programs are Mathlib's `Nat.Partrec.Code`, started on `0`, and the result is a
+  single whole number. That a table of fractions can be packed into one number is not part of the statements. The list
+  of proved sentences is any computable function `ℕ → Option (ℕ × ℕ)` whose sentences are true. That a proof checker
+  such as Lean gives such a function, if what it accepts is true, is not formalised, nor is any value of the bound. That
+  equations in whole numbers can serve as the language, if the result of an equation is the value of its first unknown
+  in the first solution that a fixed search finds, is not formalised either.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6144,6 +6207,17 @@ No paper here uses these results; they are formalised for their own sake.
   Mathlib's `addOrderOf_dvd_iff_nsmul_eq_zero`.
 - **Any finite data.** A product of rationals vanishes exactly when one factor does, and a sum of squares exactly
   when each square does.
+- **What a proof can say about rules.** Kleene's recursion theorem gives a program that searches a list of sentences
+  "the text `t` does not fit `w`" for one about its own text, and in that case gives a result that fits `w`. If the
+  sentences are true it never stops, and no sentence is about its text. A sentence `N(w, L)` contains one such sentence
+  for every text of at most `L` letters, so `L` stays below the length of this text. A method that finds shortest texts
+  would prove for every `d` that no text with fewer letters gives `d`. Then the lengths of the shortest texts would be
+  bounded, but different numbers need different texts. The search goes through all pairs of a text and a number of
+  steps. A computable bound on the number of steps would turn it into a proof of `N(w, L)` whenever that is true, for
+  lengths without a bound. For each single `L` only finitely many `w` have a rule, and the list leaves these out. In the
+  shortest language a text of `k` ones, a zero and `u` means what the program number `k` gives for the text `u`, so a
+  text of another language gets longer by `k + 1` letters, where `k` is the number of the program that reads this
+  language.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

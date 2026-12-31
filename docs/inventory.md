@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3454 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3467 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2166 |
+| `lib/core` | 323 | 2179 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2480,6 +2480,22 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.balanced_field_unstable`: Let a constant field on the grid `E₈` balance by itself, and let it not be zero. Then on a six-dimensional torus of any shape there is a string that feels the field more strongly in one plane than in the two other planes together ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.twisted_box_holds_families`: Beside the smallest light of the grid `E₈` there is, for every whole number `n ≥ 1`, a constant field on the stack of five that balances by itself and leaves `4 n` families and no mirror matter on a box with the sides `1, n, 1, 1, 1, 1`. A further constant background without steps gives every string a positive squared mass by the textbook formula `massOnBox`, except the strings of our strong and our weak force. If `n` is odd, two reflections with moves by half a side keep the field and the background ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.anomalies_leave_whole_families`: Let the anomalies of our forces cancel. Then the six kinds of fields that the strings beside the smallest light of the grid `E₈` have come in whole families, and the further kind with the charge `6Y = 5` has as many copies as mirror images ([note](../formalisations/sm-anchor.md))
+
+#### `SMAnchorLimits`: The Standard Model's gauge group: can it be proved that no rule fits?
+
+- `SMAnchor.every_data_has_a_rule`: For all data there is a rule: a text that writes down a result that fits ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.few_data_have_short_rules`: If every result fits at most `m` of the possible data, fewer than `m * 2 ^ (L + 1)` of these data have a rule of at most `L` letters ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_text_is_never_ruled_out`: For every method of proof that never errs there is a text that gives no result at all, while the method does not rule it out for any data ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_rule_cannot_be_proved`: A method of proof that never errs proves "no rule of at most `L` letters fits the data" only up to a certain length `B`, the same for all data ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.true_but_never_proved`: If every result fits only finitely many of the data, there is for every method of proof that never errs a length beyond which "no rule of at most `L` letters fits the data" is true for all but finitely many data, while the method proves it for none ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.each_length_has_a_method`: If every result fits only finitely many of the data, there is for each single length `L` a method that never errs and proves every true sentence "no rule of at most `L` letters fits the data" ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_test_for_rules`: No mechanical test tells for every text whether it is a rule that fits the data ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_method_finds_shortest_rules`: No mechanical method finds for every number a shortest text that gives it ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.search_finds_a_rule`: If a rule of at most `L` letters fits the data, a patient search finds one; if none fits, the search never ends ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.time_limit_settles_it`: With a limit on the running time it can be settled in principle whether a rule of at most `L` letters fits ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.search_has_no_deadline`: If every result fits only finitely many of the data, no computable recipe tells for all data and all lengths how long a search for a rule has to go on ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_language_is_shortest`: There is a language in which every text of another language gets longer by at most a fixed number of letters ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.measured_values_meet_demands`: Measured whole numbers with a fixed error meet the demands made here on the data ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
