@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3428 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3433 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 322 | 2140 |
+| `lib/core` | 322 | 2145 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2454,6 +2454,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.lock_of_the_smallest_light`: Take a light of the grid `E₈` that leaves stacks of three, two and five branes and under which the other strings have the hypercharges of quarks and leptons, of one further kind of field and of their mirror images. Under the forces of the stacks of three and two and under this light the vectors of the grid have exactly the charges that the lock of six allows ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.only_light_lengths`: A light of the grid `E₈` that is the only one left over beside the forces of the strings that do not feel it has the product `2`, `4`, `6`, `8`, `12`, `14`, `20` or `30` with itself, and each of these eight numbers occurs ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.longest_light_iff`: Among the lights of the grid `E₈` that are the only one left over beside the forces of the strings that do not feel them, the longest are exactly those that leave stacks of three, two and five branes and under which the other strings have the hypercharges of quarks and leptons, of one further kind of field and of their mirror images ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.sixth_multiple_iff`: If something is left of a vector of the grid `E₈` beside some forces, then at most its first six multiples are left of strings, and the sixth exactly if the size is `1/30` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.charges_end_at_six`: Under a light that is the only one left over no string of the grid `E₈` has a charge beyond six, and only hypercharge reaches six ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.smallest_light_on_smaller_grids`: On the grids `A₄`, `D₅`, `E₆` and `E₇` the smallest light leaves stacks of three and two branes as well, but only `E₈` has all five kinds of fields of a family ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tightest_lock_iff`: On the grid `E₈` the lock between forces and lights has at most `36` elements, and it has `36` exactly if the forces are those of the Standard Model twice ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.largest_lock_for_each_number`: On the grid `E₈` the lock between forces and lights has at most `30` elements with one light, `36` with two and `24` with three ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

@@ -1327,6 +1327,35 @@ The module proves:
   `v ≠ 0` and if every `w ∈ ℤ⁸` that has the product zero with all strings `r` with `(r, v) = 0` is a whole multiple of
   `v`. For these lights `(v, v)` takes exactly the values `2`, `4`, `6`, `8`, `12`, `14`, `20` and `30`, and those with
   `(v, v) = 30` are exactly the `v` with `SMAnchor.CarriesHypercharge v`.
+- **The tightest lock on the grid `E₈`, and smaller grids** (`SMAnchor.sixth_multiple_iff`,
+  `SMAnchor.charges_end_at_six`, `SMAnchor.smallest_light_on_smaller_grids`, `SMAnchor.tightest_lock_iff`,
+  `SMAnchor.largest_lock_for_each_number`): the product, the strings and the words are those of the item on the smallest
+  light on the grid `E₈`. Let `T` be a set of strings, and let `y ≠ 0` be what is left of some `x ∈ ℤ⁸`. If `m ≥ 0` is a
+  whole number and `m y` is left of a string, then `m ≤ 6`. The vector `6 y` is left of a string if and only if
+  `(y, y) = 1/30`, and then each of `0`, `y`, `2y`, …, `6y` is left of a string. If `v` is the only light, then
+  `|(r, v)| ≤ 6` for all strings `r`, and `(r, v) = 6` holds for some string `r` if and only if
+  `SMAnchor.CarriesHypercharge v`. For `k = 0, 1, 2, 3, 4` the smaller grid number `k` consists of the vectors of `ℤ⁸`
+  whose last `4 − k` entries are zero. With the product of `E₈` these are the root lattices `A₄`, `D₅`, `E₆`, `E₇` and
+  `E₈`. Let `T` and `x` lie on such a grid, and let `y ≠ 0`. Then `(y, y)` is at least `5/6`, `1/3`, `1/6`, `1/12` and
+  `1/30` for the five grids, and these values are reached. If one is reached, there are strings `s₁`, `s₂`, `s₃` on this
+  grid with `(sᵢ, y) = 0` whose products with each other are the Cartan matrices of `A₂` and `A₁`, side by side. Every
+  vector `r` of the grid has a whole number `c(r)` with `(r, y) = c(r) (y, y)`. And the lists
+  `((r, s₁), (r, s₂), (r, s₃), c(r))` for the strings `r` of the grid are the following, each exactly as often as
+  listed, where the numbers belong to `A₄`, `D₅`, `E₆`, `E₇` and `E₈` in this order: `1`, `2`, `3`, `4`, `5` copies of
+  `(3, 2)₁`, `0`, `1`, `3`, `6`, `10` copies of `(3̄, 1)₂`, `0`, `0`, `1`, `4`, `10` copies of `(1, 2)₋₃`, `0`, `0`,
+  `0`, `1`, `5` copies of `(3̄, 1)₋₄`, for `E₈` alone one `(3̄, 2)₅` and five `(1, 1)₆`, the opposites of all these, the
+  six strings of `SU(3)` and the two of `SU(2)` with `c = 0`, and `k (k + 1)` times only zeros. For a set `W` of vectors
+  let `W^⊥` be the set of all `x ∈ ℤ⁸` with `(w, x) = 0` for all `w ∈ W` (`SMAnchor.atRightAngles`). For a set `T` of
+  strings let `N(T)` be the index of `T^⊥⊥ + T^⊥` in `ℤ⁸` (`SMAnchor.lockSize`). Then `1 ≤ N(T) ≤ 36`, and `36` is
+  reached. Moreover `N(T) = 36` if and only if there are `s`, `t`, `v` and `w` with `SMAnchor.TwoCopies T s t v w`,
+  which means the following. The products of the three strings `s` with each other are the Cartan matrices of `A₂` and
+  `A₁`, side by side, those of the three strings `t` are the same, and all `(sᵢ, tⱼ)` are zero. The sums of these six
+  strings and of their opposites are exactly the elements of `T^⊥⊥`. The vectors `v` and `w` lie in `T^⊥`, `(v, w) = 0`,
+  and both have `SMAnchor.CarriesHypercharge`. The charges of the `240` strings under `s`, `v` and `t`, `w` are those of
+  the list `SMAnchor.twoCopyCharges`, each exactly as often as listed. And the charges `(a, b, c, y)` and
+  `(a′, b′, c′, y′)` of the vectors of `ℤ⁸` under `s`, `v` and `t`, `w` are exactly the lists of whole numbers with
+  `6 ∣ y − 3c + 2(a − b)`, `6 ∣ y′ − 3c′ + 2(a′ − b′)` and `5 ∣ y′ − 2y`. If `T^⊥` has the rank `k`, then the largest
+  value of `N(T)` is `1`, `30`, `36`, `24`, `16`, `8`, `4`, `2` and `1` for `k = 0, 1, …, 8`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3752,6 +3781,32 @@ an arithmetic home and show where that home stops.
   to the down-type antiquark, the third to the lepton doublet, the fourth to the up-type antiquark, the fifth to the
   further kind and the sixth to the positron, up to mirror images. N. D. Elkies shows that a point has the smallest size
   exactly if its first six multiples are integral points (Theorem 1, not formalised).
+- **Ask on the grid `E₈` for the tightest lock between forces and lights, with any number of lights. It has `36`
+  elements, and exactly the forces of the Standard Model taken twice have it, each copy with its own hypercharge. This
+  is no anchor: nobody has seen a second copy, every quark and every lepton of one copy feels the other one too, every
+  field has its mirror image, and the statement was found by looking at the grid.** (`SMAnchor.tightest_lock_iff`) The
+  lock consists of those elements of the groups of the forces and of the lights, taken together, that no string of the
+  grid feels. In the Standard Model it is the lock of six. With one light it has at most `30` elements, for stacks of
+  three, two and five branes, and this is the case of the smallest light. With two lights it has at most `36`, for
+  stacks of three, two, three and two, and with more lights at most `24` (`SMAnchor.largest_lock_for_each_number`). So
+  "exactly one light" is no longer put in here, but the price is a second copy of the forces. The number `36` is
+  `3 · 2 · 3 · 2`, the product of the numbers of branes. The lock is made up of the two locks of six, one for each copy
+  (by hand, not formalised). Each copy lies in a group `SU(5)` of its own. That two such groups fit side by side into
+  `E₈`, and that all further strings feel both, is long known. One divided by the number of elements of the lock is the
+  square of the volume of a cell of the grid that is formed by what is left of the vectors beside the forces (known, not
+  formalised). For one light this is the size of the smallest vector, for two lights the square of an area. That it is
+  at least `1/36` for two lights is known too (K. Oguiso and T. Shioda 1991, as quoted by S. Jain 2009). No number of
+  families, no strength of a force and no mass follows. That the branes go round exactly once and that the lock is as
+  tight as possible are choices. The dictionary of multiples of the smallest light ends at six: no multiple beyond the
+  sixth belongs to a string, and if the sixth does, then the light has the smallest size
+  (`SMAnchor.sixth_multiple_iff`). In other words, among all lights that are the only one left over, hypercharge is the
+  one that gives a string the largest charge, six times the smallest (`SMAnchor.charges_end_at_six`). On the smaller
+  grids `A₄`, `D₅`, `E₆` and `E₇` the smallest light leaves stacks of three and two branes as well
+  (`SMAnchor.smallest_light_on_smaller_grids`). That lies in the shape of these grids: the diagram of the strings that
+  span them has one node from which arms of two, one and `n − 4` further nodes start, and without this node stacks of
+  three, two and `n − 3` branes are left, where `n` is the number of nodes. But kinds of fields are missing. On `E₇`
+  there is no positron, on `E₆` no up-type antiquark either, on `D₅` no lepton doublet either, and on `A₄` only one kind
+  of field is left. Only `E₈` has all five kinds of fields of a family.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4143,6 +4198,17 @@ itself. What is proved is relative, as listed.
   *Mordell–Weil Lattice via String Junctions*, arXiv hep-th/9909122 (1999), whose Table 2 lists `A₄ ⊕ A₂ ⊕ A₁` with
   `1/30` as No. 56 (p. 15). That the group of the Standard Model fits into the series of the groups `Eₙ`: K.-S. Choi,
   *On the Standard Model Group in F-theory*, arXiv 1309.7297 (2013), p. 2.
+- The tightest lock on the grid `E₈`, and smaller grids: S. Jain, *Minimal Regulators for Rank-2 Subgroups of Rational
+  and K3 Elliptic Surfaces*, Experimental Mathematics 18 (2009), 429–447, of which only the abstract was read, for the
+  smallest value `1/36` of the square of the volume for two lights, which is quoted there from K. Oguiso and T. Shioda
+  (1991). The stacks that belong to it, twice three and twice two branes, and the grid of the lights stand as No. 40 in
+  their table, as printed in R. D. Costa, *Geometric and arithmetic aspects of rational elliptic surfaces*, arXiv
+  2302.05485 (2022), pp. 62 and 79. That at most the first six multiples of a point in a row are integral points: N. D.
+  Elkies, arXiv math/0608593 (2006), Lemma 4 (p. 11) and p. 14. Two groups `SU(5)` side by side in `E₈`, with the list
+  of all strings: J. Marsano, N. Saulina and S. Schäfer-Nameki, *Monodromies, Fluxes, and Compact Three-Generation
+  F-theory GUTs*, arXiv 0906.4672 (2009), eq. (2.7) (p. 9). The list of the charges of all strings under `SU(3)`,
+  `SU(2)` and hypercharge that `SMAnchor.CarriesHypercharge` states: K.-S. Choi, *SU(3) × SU(2) × U(1) Vacua in
+  F-Theory*, arXiv 1007.3843 (2010), p. 9.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4821,6 +4887,28 @@ No paper here uses these results; they are formalised for their own sake.
   the five and the ten copies form a `5` and a `10` of its force `SU(5)` is known and not formalised. That the charges
   under `SU(3)`, `SU(2)` and `v` make up the group `S(U(2) × U(3))` is the textbook step from charges to a group and not
   formalised either.
+- **The tightest lock on the grid `E₈`, and smaller grids.** `SMAnchor.lockSize` is defined as the number of copies of
+  `T^⊥⊥ + T^⊥` that fill the grid. That this is the number of elements of the lock is the textbook step from charges to
+  groups and not formalised. Neither is it formalised that one divided by it is the square of the volume of a cell of
+  the grid formed by what is left of the vectors. As forces count those of all strings that feel none of the lights
+  beside `T`. If one counts only the strings that `T` itself joins, the lock can have further elements, which belong to
+  the forces alone. A program finds that `36` is the largest number then too, that only the same forces have it, and
+  that only the number without any light changes, from `1` to `16`. The lights beside two copies form a square grid, two
+  lights with squared length `6` at right angles, and the two hypercharges reach only every fifth of them. That is where
+  the condition modulo five in `SMAnchor.TwoCopies` comes from (by program, not formalised). The number `36` counts with
+  the group that belongs to all lights together. If one takes one circle for each of the two hypercharges instead, then
+  `180` elements are felt by no string, five times as many, because five elements of these two circles are felt by no
+  string already on their own (by program and by hand, not formalised). Which stack of two belongs to which stack of
+  three is not fixed: both ways to pair them are possible, each with its own hypercharges (by program, not formalised).
+  That each copy lies in a group `SU(5)` of its own is read off the list of charges and not formalised. On the smaller
+  grids the charges are counted in units of the smallest one and then read as `6Y`. That unit has no meaning of its own
+  there: the only kind of field on `A₄` can be read as the quark doublet, but also as the `X` and `Y` particles of grand
+  unification with the group `SU(5)`. The smaller grids are formed by the strings of `E₈` that do not feel a further
+  stack of two, three, four or five branes (by program, not formalised). On `A₄`, the strings of a stack of five branes,
+  the tightest lock gives the forces of the Standard Model exactly once, because among all ways to split five the
+  product of the parts is largest for `3 · 2` (by hand, not formalised). On `D₅` and `E₆` stacks of three, two and two
+  and of three, three and two have the tightest lock. On `E₇` two sets of stacks share it: four, three and two, and
+  three, two, two and two (by program, not formalised).
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -5651,6 +5739,30 @@ No paper here uses these results; they are formalised for their own sake.
   table shows its condition for the eight strings that span the grid, and it carries over to sums. In the other
   direction the charges of the quark doublet, the down-type antiquark, the lepton doublet and the positron already span
   all charges that the lock allows.
+- **The tightest lock on the grid `E₈`, and smaller grids.** The mirrors are those of the proof on the smallest light,
+  and `u`, `ωᵢ` and the entries mean the same as there. For the multiples let `u` have a positive product with the
+  string number `i`, and let `m y` be left of a string `r`. Then `ωᵢ` is felt by no string of `T`, so
+  `(r, ωᵢ) = m (y, ωᵢ) = m (x, ωᵢ)`, that is `rᵢ = m xᵢ` with a positive whole number `xᵢ`. The entries of a string are
+  at most six, and only the entry number `3` reaches six, where the numbers run from `0` to `7`. So `m ≤ 6`, and for
+  `m = 6` the number `3` is the only one with a positive product, so `u` is a multiple of the light `ω₃` with the
+  squared length `30`. For the charges take all strings that do not feel `v` as `T`. Then `(r, v)` times `v/(v, v)` is
+  left of `r`, and `v/(v, v)` itself is left of a vector with the charge one. On the smaller grids the proof on the
+  smallest light is repeated with the mirrors of the first `k + 4` strings only. Their lights are multiplied by `5 − k`,
+  so that they lie on the grid. Then `(5 − k)² ≤ (y, y) · 6 (k + 1) (5 − k)`, and the charges are checked by
+  computation. For the lock: among the lights beside `T` there is one that is felt by every string that feels any of
+  them. To find it, add lights one after the other, and multiply the sum so far by a large number each time, so that no
+  string loses a charge that it has already. Move this light with the mirrors until it has no negative product with the
+  eight strings that span the grid. Then a string does not feel it exactly if only those of the eight strings occur in
+  it that do not feel it either. Let `J` be the set of their numbers. So the lights beside `T` become the lights beside
+  the strings in `J`. A vector feels none of the lights beside `J` exactly if its entries outside `J` are zero, and the
+  lights beside `J` are the sums of the `ωᵢ` with `i` outside `J`. So the index is the determinant of the products of
+  the strings in `J`. The `256` determinants are computed, and only two of them are `36`. For these two sets the charges
+  of the `240` strings are computed for given hypercharges, and the mirrors carry the result to every `T` with `36`. The
+  charges of all vectors follow by solving for the products of a vector with the eight strings, which can be any eight
+  whole numbers. In the other direction the last condition of `SMAnchor.TwoCopies` shows that the products with the six
+  strings can be any six whole numbers, so the index is the determinant of the table of these six strings, `6 · 6`. For
+  `SMAnchor.largest_lock_for_each_number` the number of independent lights beside `J` is the number of strings outside
+  `J`.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

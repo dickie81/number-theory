@@ -16,6 +16,14 @@ Results that the head of `SMAnchor` does not list:
   strings have the hypercharges of quarks and leptons, of one further kind of field and of their mirror images, and the
   lock of six comes with them. This is not the Standard Model: the stack of five has a force of its own, and quarks and
   leptons come in five and ten copies, with all their mirror images.
+* **The tightest lock on the grid `E₈`, and smaller grids** (`tightest_lock_iff`, `largest_lock_for_each_number`,
+  `sixth_multiple_iff`, `charges_end_at_six`, `smallest_light_on_smaller_grids`): the lock consists of those elements of
+  the groups of the forces and of the lights, taken together, that no string of the grid feels. In the Standard Model it
+  has six elements. On the grid `E₈` it has at most `36`, for any number of lights, and it has `36` exactly if the
+  forces are those of the Standard Model twice, each copy with its own hypercharge. This is not the Standard Model:
+  nobody has seen a second copy, and every quark and every lepton feels both. With one light the lock has at most `30`
+  elements, which is the case of the smallest light. The multiples of the smallest light that belong to strings end at
+  six, and on four smaller grids stacks of three and two branes come out as well, but kinds of fields are missing.
 -/
 import SMAnchor
 import GramVolume
@@ -15443,5 +15451,1609 @@ theorem longest_light_iff (v : Fin 8 → ℤ) : OnlyLight v ∧ gridProduct v v 
   ⟨fun h => (only_light h.1).2 h.2, fun h => ⟨hypercharge_only h, hypercharge_square h⟩⟩
 
 end SmallestLight
+
+/-! ### How far the smallest light reaches, the smaller grids and the tightest lock
+
+This section goes on with the grid `E₈` of the section before. It answers three questions.
+
+How many multiples of the smallest vector belong to strings? Of what is left of a vector at most the first six multiples
+are left of strings, and the sixth is left of one exactly if the size is `1/30` (`sixth_multiple_iff`). In terms of
+charges: under a light that is the only one left over no string has a charge beyond six, and only hypercharge reaches
+six (`charges_end_at_six`).
+
+What happens on smaller grids? The first seven, six, five and four of the eight strings that span the grid `E₈` span the
+grids `E₇`, `E₆`, `D₅` and `A₄`. On each of them the smallest light leaves stacks of three and two branes as well. But
+only `E₈` has all five kinds of fields of a family (`smallest_light_on_smaller_grids`).
+
+What if more than one light may be left over? Then one can ask for the tightest lock between the forces and the lights
+instead of the smallest light. The lock consists of those elements of the groups of the forces and of the lights, taken
+together, that no vector of the grid feels. It has at most `36` elements, and it has `36` exactly if the forces are
+those of the Standard Model twice, each copy with its own hypercharge and its own lock of six (`tightest_lock_iff`).
+With one light it has at most `30` elements, and with three or more lights at most `24`
+(`largest_lock_for_each_number`).
+
+This is not the Standard Model either. Nobody has seen a second copy of our forces. Every quark and every lepton of one
+copy feels the other copy too, and every field has its mirror image. No strength and no mass follows. The grid, "exactly
+once" and "as tight as possible" are choices, and the statement was found by looking at the grid and not forecast. That
+two groups `SU(5)`, each of them with room for our forces, fit into `E₈` is long known. -/
+
+section TightestLock
+
+/-- The entries of a string are at most six, and only the entry number `3` reaches six. -/
+private theorem entry_six : ∀ r ∈ gridStrings, ∀ i, r i ≤ 6 ∧ (r i = 6 → i = 3) := by decide +kernel
+
+/-- The step behind the two results on the number six. Take the lights that are felt only by strings that also feel `u`.
+Let a string `r` have `m` times the charges of a vector `x` under all of them, and let `x` have a positive charge where
+`u` has one. Then `m` is at most six, and for `m = 6` the vector `u` is a multiple of a light that acts as hypercharge.
+-/
+private theorem chain_end (m : ℤ) (u : Fin 8 → ℤ) : ∀ x r : Fin 8 → ℤ, gridProduct r r = 2 → u ≠ 0 →
+    (∀ z, (∀ s, gridProduct s s = 2 → gridProduct s u = 0 → gridProduct s z = 0) →
+      gridProduct r z = m * gridProduct x z ∧ (0 < gridProduct u z → 0 < gridProduct x z)) →
+      m ≤ 6 ∧ (m = 6 → ∃ v : Fin 8 → ℤ, ∃ k : ℤ, CarriesHypercharge v ∧ u = k • v ∧ gridProduct x v = 1) := by
+  refine by_mirrors (P := fun u => ∀ x r : Fin 8 → ℤ, gridProduct r r = 2 → u ≠ 0 →
+    (∀ z, (∀ s, gridProduct s s = 2 → gridProduct s u = 0 → gridProduct s z = 0) →
+      gridProduct r z = m * gridProduct x z ∧ (0 < gridProduct u z → 0 < gridProduct x z)) →
+      m ≤ 6 ∧ (m = 6 → ∃ v : Fin 8 → ℤ, ∃ k : ℤ, CarriesHypercharge v ∧ u = k • v ∧ gridProduct x v = 1))
+    (fun u hc x r hr hu hz => ?_) (fun i u ih x r hr hu hz => ?_) u
+  · have key : ∀ i, gridProduct (Pi.single i 1) u ≠ 0 → r i = m * x i ∧ 0 < x i := fun i hi => by
+      have h1 : 0 < gridProduct u (lightOf i) := by
+        rw [product_light, entry_eq u i]
+        have pos : ∀ j, 0 < lightOf i j := fun j => by have := light_two i j; omega
+        exact Finset.sum_pos' (fun j _ => mul_nonneg (pos j).le (hc j))
+          ⟨i, Finset.mem_univ i, mul_pos (pos i) ((hc i).lt_of_ne' hi)⟩
+      obtain ⟨h2, h3⟩ := hz (lightOf i) fun s hs h => by
+        rw [product_light]
+        rw [product_sum] at h
+        have h1 : ∀ j, s j * gridProduct (Pi.single j 1) u = 0 := by
+          rcases string_sign hs with h1 | h1
+          · exact fun j => (Finset.sum_eq_zero_iff_of_nonneg fun j _ => mul_nonneg (h1 j) (hc j)).1 h j
+              (Finset.mem_univ j)
+          · exact fun j => (Finset.sum_eq_zero_iff_of_nonpos fun j _ =>
+              mul_nonpos_of_nonpos_of_nonneg (h1 j) (hc j)).1 h j (Finset.mem_univ j)
+        exact (mul_eq_zero.1 (h1 i)).resolve_right hi
+      rw [product_light, product_light] at h2
+      have h4 := h3 h1
+      rw [product_light] at h4
+      exact ⟨h2, h4⟩
+    have six := entry_six r ((mem_gridStrings r).2 hr)
+    obtain ⟨i, hi⟩ : ∃ i, gridProduct (Pi.single i 1) u ≠ 0 := by
+      by_contra h
+      push Not at h
+      exact hu (no_product h)
+    obtain ⟨h1, h2⟩ := key i hi
+    have h3 := (six i).1
+    refine ⟨by nlinarith, fun hm => ?_⟩
+    have only : ∀ j, gridProduct (Pi.single j 1) u ≠ 0 → j = 3 ∧ x j = 1 := fun j hj => by
+      obtain ⟨h4, h5⟩ := key j hj
+      have h6 := (six j).1
+      have h7 : x j = 1 := by rw [h4, hm] at h6; omega
+      exact ⟨(six j).2 (by rw [h4, hm, h7]; norm_num), h7⟩
+    obtain rfl := (only i hi).1
+    refine ⟨lightOf 3, gridProduct (Pi.single 3 1) u, hypercharge_light, funext fun j => ?_, ?_⟩
+    · rw [entry_eq u j, Finset.sum_eq_single 3 (fun k _ hk => ?_) fun h => absurd (Finset.mem_univ _) h, Pi.smul_apply,
+        smul_eq_mul, light_symm j 3, mul_comm]
+      have h4 : gridProduct (Pi.single k 1) u = 0 := by
+        by_contra h
+        exact hk (only k h).1
+      rw [h4, mul_zero]
+    · rw [product_light]
+      exact (only 3 hi).2
+  · obtain ⟨h1, h2⟩ := ih (mirrorAt i x) (mirrorAt i r) (by rw [mirror_product]; exact hr) (fun h => hu (by
+        rw [← mirror_twice i u, h]
+        simp [mirrorAt, product_eq])) fun z hz' => by
+      rw [← mirror_flip, ← mirror_flip, ← mirror_flip]
+      refine hz _ fun s hs h => ?_
+      rw [mirror_flip]
+      exact hz' _ (by rw [mirror_product]; exact hs) (by rw [mirror_product]; exact h)
+    refine ⟨h1, fun hm => ?_⟩
+    obtain ⟨v, k, h3, h4, h5⟩ := h2 hm
+    refine ⟨mirrorAt i v, k, hypercharge_mirror i h3, ?_, ?_⟩
+    · have h6 : mirrorAt i (k • v) = k • mirrorAt i v := by
+        conv_lhs => rw [mirrorAt, product_comm, product_smul, product_comm]
+        conv_rhs => rw [mirrorAt, smul_sub, smul_smul]
+      rw [← mirror_twice i u, h4, h6]
+    · rw [mirror_flip]
+      exact h5
+
+/-- If `v` is the only light that no string of `T` feels, then the strings of `T` span everything that has the product
+zero with `v`. -/
+private theorem joined_span {T : Finset (Fin 8 → ℤ)} {v : Fin 8 → ℤ}
+    (hT : ∀ w : Fin 8 → ℤ, (∀ r ∈ T, gridProduct r w = 0) → ∃ k : ℤ, w = k • v) {z : Fin 8 → ℚ}
+    (hz : gridProduct z (fun i => (v i : ℚ)) = 0) :
+    z ∈ Submodule.span ℚ ((fun (r : Fin 8 → ℤ) i => (r i : ℚ)) '' (T : Set (Fin 8 → ℤ))) := by
+  by_contra h
+  obtain ⟨f, h1, h2⟩ := Submodule.exists_dual_map_eq_bot_of_notMem h inferInstance
+  obtain ⟨w, hw⟩ : ∃ w : Fin 8 → ℚ, w = fun i => ∑ j, f (Pi.single j 1) * (lightOf j i : ℚ) := ⟨_, rfl⟩
+  have h3 : ∀ x, gridProduct x w = f x := fun x => by
+    have h4 : gridProduct x w = ∑ j, x j * f (Pi.single j 1) := by
+      rw [hw]
+      simp only [product_eq, Fin.sum_univ_eight, lightOf]
+      simp
+      ring
+    rw [h4]
+    conv_rhs => rw [← Finset.univ_sum_single x, map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have h5 : (Pi.single j (x j) : Fin 8 → ℚ) = x j • Pi.single j 1 := by
+      rw [← Pi.single_smul, smul_eq_mul, mul_one]
+    rw [h5, map_smul, smul_eq_mul]
+  obtain ⟨N, hN, u, hu⟩ := cleared w
+  have h6 : ∀ x : Fin 8 → ℚ, gridProduct x (fun i => (u i : ℚ)) = N * f x := fun x => by
+    rw [hu, product_comm, product_smul, product_comm, h3]
+  obtain ⟨k, rfl⟩ := hT u fun r hr => by
+    have h7 : f (fun i => (r i : ℚ)) = 0 := by
+      have h8 : f (fun i => (r i : ℚ)) ∈ (Submodule.span ℚ ((fun (r : Fin 8 → ℤ) i => (r i : ℚ)) ''
+          (T : Set (Fin 8 → ℤ)))).map f := Submodule.mem_map_of_mem (Submodule.subset_span ⟨r, hr, rfl⟩)
+      rw [h2] at h8
+      exact (Submodule.mem_bot ℚ).1 h8
+    have h9 := h6 fun i => (r i : ℚ)
+    rw [product_cast, h7, mul_zero] at h9
+    exact_mod_cast h9
+  have h10 := h6 z
+  have h11 : gridProduct z (fun i => ((k • v) i : ℚ)) = k * gridProduct z (fun i => (v i : ℚ)) := by
+    simp only [product_eq, Pi.smul_apply, smul_eq_mul]
+    push_cast
+    ring
+  rw [h11, hz, mul_zero] at h10
+  exact h1 ((mul_eq_zero.1 h10.symm).resolve_left hN.ne')
+
+/-- **If something is left of a vector of the grid `E₈` beside some forces, then at most its first six multiples are
+left of strings, and the sixth exactly if the size is `1/30`.** Here `y` is what is left of some vector `x` of the grid
+beside the strings `T` (`LeftOver`), and it is not zero. If `m` times `y` is left of a string, then `m` is at most six.
+Six times `y` is left of a string exactly if the product of `y` with itself is `1/30`, the smallest possible value. Then
+each of the multiples from zero to six is left of a string. -/
+theorem sixth_multiple_iff {T : Finset (Fin 8 → ℤ)} (hT : T ⊆ gridStrings) {x : Fin 8 → ℤ} {y : Fin 8 → ℚ}
+    (h : LeftOver T x y) (hy : y ≠ 0) :
+    (∀ m : ℕ, (∃ r ∈ gridStrings, LeftOver T r fun i => m * y i) → m ≤ 6) ∧
+      ((∃ r ∈ gridStrings, LeftOver T r fun i => 6 * y i) ↔ gridProduct y y = 1 / 30) ∧
+      (gridProduct y y = 1 / 30 → ∀ m : ℕ, m ≤ 6 → ∃ r ∈ gridStrings, LeftOver T r fun i => m * y i) := by
+  have all : gridProduct y y = 1 / 30 → ∀ m : ℕ, m ≤ 6 → ∃ r ∈ gridStrings, LeftOver T r fun i => m * y i := by
+    intro hy2 m hm
+    obtain ⟨v, h1, h2, h3⟩ := ((smallest_light_iff.2 T x y hT h hy).2).1 hy2
+    obtain ⟨r, hr, h4⟩ := ((each_field_has_its_multiple h1).2 m).2 (by
+      rw [abs_of_nonneg (by positivity)]
+      exact_mod_cast hm)
+    refine ⟨r, hr, fun s hs => ?_, joined_span h3 ?_⟩
+    · have h5 : gridProduct (fun i => (s i : ℚ)) (fun i => (m : ℚ) * y i) = m * gridProduct (fun i => (s i : ℚ)) y := by
+        simp only [product_eq (fun i => (s i : ℚ))]
+        ring
+      rw [h5, h.1 s hs, mul_zero]
+    · have h5 : gridProduct (fun i => (r i : ℚ) - (m : ℚ) * y i) (fun i => (v i : ℚ)) =
+          (gridProduct r v : ℤ) - (m : ℚ) / 30 * (gridProduct v v : ℤ) := by
+        rw [h2, ← product_cast v v, ← product_cast r v]
+        simp only [product_eq _ fun i => (v i : ℚ)]
+        ring
+      rw [h5, hypercharge_square h1, h4]
+      push_cast
+      ring
+  obtain ⟨N, hN, u, hu⟩ := cleared y
+  have hu0 : u ≠ 0 := by
+    rintro rfl
+    refine hy (funext fun i => ?_)
+    have h1 := congrFun hu i
+    simp only [Pi.zero_apply, Int.cast_zero, Pi.smul_apply, smul_eq_mul] at h1
+    exact (mul_eq_zero.1 h1.symm).resolve_left hN.ne'
+  have hc : ∀ s : Fin 8 → ℤ, ((gridProduct s u : ℤ) : ℚ) = N * gridProduct (fun i => (s i : ℚ)) y := fun s => by
+    rw [← product_cast, hu, product_comm, product_smul, product_comm]
+  have left : ∀ {z : Fin 8 → ℤ}, (∀ s, gridProduct s s = 2 → gridProduct s u = 0 → gridProduct s z = 0) →
+      ∀ {a : Fin 8 → ℤ} {b : Fin 8 → ℚ}, LeftOver T a b →
+        ((gridProduct a z : ℤ) : ℚ) = gridProduct b (fun i => (z i : ℚ)) := fun {z} hz {a b} hab => by
+    have h3 : Submodule.span ℚ ((fun (r : Fin 8 → ℤ) i => (r i : ℚ)) '' (T : Set (Fin 8 → ℤ))) ≤
+        LinearMap.ker (productWith fun i => (z i : ℚ)) := Submodule.span_le.2 (by
+      rintro _ ⟨r, hr, rfl⟩
+      change gridProduct (fun i => (r i : ℚ)) (fun i => (z i : ℚ)) = 0
+      have h4 : gridProduct r u = 0 := by
+        have h5 := hc r
+        rw [h.1 r hr, mul_zero] at h5
+        exact_mod_cast h5
+      rw [product_cast, hz r ((mem_gridStrings r).1 (hT hr)) h4, Int.cast_zero])
+    have h4 : gridProduct (fun i => (a i : ℚ) - b i) (fun i => (z i : ℚ)) = 0 := h3 hab.2
+    have h5 : gridProduct (fun i => (a i : ℚ) - b i) (fun i => (z i : ℚ)) =
+        gridProduct (fun i => (a i : ℚ)) (fun i => (z i : ℚ)) - gridProduct b (fun i => (z i : ℚ)) := by
+      simp only [product_eq]
+      ring
+    rw [h5, product_cast] at h4
+    linarith
+  have ends : ∀ m : ℕ, (∃ r ∈ gridStrings, LeftOver T r fun i => m * y i) → (m : ℤ) ≤ 6 ∧ ((m : ℤ) = 6 →
+      ∃ v : Fin 8 → ℤ, ∃ k : ℤ, CarriesHypercharge v ∧ u = k • v ∧ gridProduct x v = 1) := by
+    rintro m ⟨r, hr, h1⟩
+    refine chain_end m u x r ((mem_gridStrings r).1 hr) hu0 fun z hz => ?_
+    have h2 := left hz h
+    have h3 := left hz h1
+    have h4 : gridProduct (fun i => (m : ℚ) * y i) (fun i => (z i : ℚ)) = m * gridProduct y (fun i => (z i : ℚ)) := by
+      simp only [product_eq]
+      ring
+    rw [h4, ← h2] at h3
+    refine ⟨by exact_mod_cast h3, fun h5 => ?_⟩
+    have h6 : ((gridProduct u z : ℤ) : ℚ) = N * (gridProduct x z : ℤ) := by
+      rw [h2, ← product_cast, hu, product_smul]
+    have h7 : (0 : ℚ) < (gridProduct u z : ℤ) := by exact_mod_cast h5
+    rw [h6] at h7
+    exact_mod_cast (mul_pos_iff_of_pos_left hN).1 h7
+  refine ⟨fun m hm => by exact_mod_cast (ends m hm).1, ⟨fun hm => ?_, fun hy2 => by simpa using all hy2 6 le_rfl⟩, all⟩
+  · obtain ⟨v, k, h1, h2, h3⟩ := (ends 6 (by simpa using hm)).2 rfl
+    have hk : k ≠ 0 := by
+      rintro rfl
+      exact hu0 (by rw [h2, zero_smul])
+    have h4 := left (z := v) (fun s _ hs => by
+      rw [h2, product_comm, product_smul, product_comm] at hs
+      exact (mul_eq_zero.1 hs).resolve_left hk) h
+    have h5 : ∀ i, N * y i = k * v i := fun i => by
+      have h6 := congrFun hu i
+      rw [h2] at h6
+      simp only [Pi.smul_apply, smul_eq_mul, Int.cast_mul] at h6
+      exact h6.symm
+    have h6 : N * gridProduct y (fun i => (v i : ℚ)) = k * 30 := by
+      have h7 : N * gridProduct y (fun i => (v i : ℚ)) = gridProduct (N • y) (fun i => (v i : ℚ)) :=
+        (product_smul _ _ _).symm
+      have h8 : N • y = (k : ℚ) • fun i => (v i : ℚ) := funext fun i => h5 i
+      rw [h7, h8, product_smul, product_cast, hypercharge_square h1]
+      norm_num
+    rw [← h4, h3, Int.cast_one, mul_one] at h6
+    have h7 : N * N * gridProduct y y = k * k * 30 := by
+      have h8 : N * N * gridProduct y y = gridProduct (N • y) (N • y) := by
+        rw [product_smul, product_comm y (N • y), product_smul]
+        ring
+      have h9 : N • y = (k : ℚ) • fun i => (v i : ℚ) := funext fun i => h5 i
+      rw [h8, h9, product_smul, product_comm _ ((k : ℚ) • _), product_smul, product_cast, hypercharge_square h1]
+      push_cast
+      ring
+    have h8 : (k : ℚ) ≠ 0 := by exact_mod_cast hk
+    rw [h6] at h7
+    have h9 : (k : ℚ) * k * (900 * gridProduct y y - 30) = 0 := by linear_combination h7
+    have h10 := (mul_eq_zero.1 h9).resolve_left (mul_ne_zero h8 h8)
+    linarith
+
+/-- If a light is the only one left over, then its charge times a fixed vector is left of every vector. -/
+private theorem left_of_light {v : Fin 8 → ℤ} (h : OnlyLight v) (x : Fin 8 → ℤ) :
+    LeftOver (gridStrings.filter fun r => gridProduct r v = 0) x
+      fun i => (gridProduct x v : ℤ) * ((v i : ℚ) / (gridProduct v v : ℤ)) := by
+  have hv : ((gridProduct v v : ℤ) : ℚ) ≠ 0 := by
+    have := product_pos h.1
+    exact_mod_cast (by omega : gridProduct v v ≠ 0)
+  refine ⟨fun r hr => ?_, joined_span (v := v) (fun w hw => h.2 w fun r hr hrv => hw r ?_) ?_⟩
+  · have h1 : gridProduct (fun i => (r i : ℚ)) (fun i => (gridProduct x v : ℤ) * ((v i : ℚ) / (gridProduct v v : ℤ))) =
+        (gridProduct x v : ℤ) / (gridProduct v v : ℤ) * (gridProduct r v : ℤ) := by
+      rw [← product_cast r v]
+      simp only [product_eq (fun i => (r i : ℚ))]
+      ring
+    rw [h1, (Finset.mem_filter.1 hr).2, Int.cast_zero, mul_zero]
+  · exact Finset.mem_filter.2 ⟨hr, hrv⟩
+  · obtain ⟨q, hq⟩ : ∃ q : ℚ, q = (gridProduct x v : ℤ) / (gridProduct v v : ℤ) := ⟨_, rfl⟩
+    have h1 : gridProduct (fun i => (x i : ℚ) - (gridProduct x v : ℤ) * ((v i : ℚ) / (gridProduct v v : ℤ)))
+        (fun i => (v i : ℚ)) = (gridProduct x v : ℤ) - q * (gridProduct v v : ℤ) := by
+      have h2 : (fun i => (x i : ℚ) - (gridProduct x v : ℤ) * ((v i : ℚ) / (gridProduct v v : ℤ))) =
+          fun i => (x i : ℚ) - q * v i := funext fun i => by rw [hq]; ring
+      rw [h2, ← product_cast v v, ← product_cast x v]
+      simp only [product_eq _ fun i => (v i : ℚ)]
+      ring
+    rw [h1, hq, div_mul_cancel₀ _ hv, sub_self]
+
+/-- **Under a light that is the only one left over no string of the grid `E₈` has a charge beyond six, and only
+hypercharge reaches six.** The light `v` can be any vector with `OnlyLight v`. All its charges are then whole numbers
+without a common factor. The charges of the strings lie between `-6` and `6`, and some string has the charge `6` exactly
+if `v` acts as hypercharge (`CarriesHypercharge`). -/
+theorem charges_end_at_six {v : Fin 8 → ℤ} (h : OnlyLight v) :
+    (∀ r ∈ gridStrings, |gridProduct r v| ≤ 6) ∧
+      ((∃ r ∈ gridStrings, gridProduct r v = 6) ↔ CarriesHypercharge v) := by
+  obtain ⟨x, hx⟩ : ∃ x, gridProduct x v = 1 := by
+    obtain ⟨w, h1, -, ⟨r, h3⟩, -⟩ := light_between h.1
+    obtain ⟨k, rfl⟩ := h.2 w fun r hr => h1 r ((mem_gridStrings r).1 hr)
+    exact ⟨k • r, by rw [product_smul, ← h3, product_comm r (k • v), product_smul, product_comm v r]⟩
+  have hv : ((gridProduct v v : ℤ) : ℚ) ≠ 0 := by
+    have := product_pos h.1
+    exact_mod_cast (by omega : gridProduct v v ≠ 0)
+  have h0 : LeftOver (gridStrings.filter fun r => gridProduct r v = 0) x
+      fun i => (v i : ℚ) / (gridProduct v v : ℤ) := by
+    simpa [hx] using left_of_light h x
+  have hy : (fun i => (v i : ℚ) / (gridProduct v v : ℤ)) ≠ 0 := fun h1 => h.1 (funext fun i => by
+    have h2 := congrFun h1 i
+    simp only [Pi.zero_apply, div_eq_zero_iff, hv, or_false] at h2
+    exact_mod_cast h2)
+  obtain ⟨h1, h2, -⟩ := sixth_multiple_iff (Finset.filter_subset _ _) h0 hy
+  have flip : ∀ r ∈ gridStrings, -r ∈ gridStrings ∧ gridProduct (-r) v = -gridProduct r v := fun r hr => by
+    have h3 : ∀ z : Fin 8 → ℤ, gridProduct (-r) z = -gridProduct r z := fun z => by
+      rw [← neg_one_smul ℤ r, product_smul, neg_one_mul]
+    refine ⟨(mem_gridStrings _).2 ?_, h3 v⟩
+    rw [h3, product_comm, h3, neg_neg]
+    exact (mem_gridStrings r).1 hr
+  have small : ∀ r ∈ gridStrings, gridProduct r v ≤ 6 := fun r hr => by
+    by_contra h3
+    have h4 := h1 (gridProduct r v).toNat ⟨r, hr, by
+      have h5 := left_of_light h r
+      have h6 : (((gridProduct r v).toNat : ℕ) : ℚ) = (gridProduct r v : ℤ) := by
+        exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ gridProduct r v)
+      rw [h6]
+      exact h5⟩
+    omega
+  refine ⟨fun r hr => abs_le.2 ⟨?_, small r hr⟩, ?_⟩
+  · have h3 := small (-r) (flip r hr).1
+    rw [(flip r hr).2] at h3
+    omega
+  · rw [← longest_light_iff v, and_iff_right h]
+    have h3 : gridProduct (fun i => (v i : ℚ) / (gridProduct v v : ℤ)) (fun i => (v i : ℚ) / (gridProduct v v : ℤ)) =
+        1 / (gridProduct v v : ℤ) := by
+      obtain ⟨q, hq⟩ : ∃ q : ℚ, q = 1 / (gridProduct v v : ℤ) := ⟨_, rfl⟩
+      have h4 : (fun i => (v i : ℚ) / (gridProduct v v : ℤ)) = q • fun i => (v i : ℚ) := funext fun i => by
+        rw [Pi.smul_apply, smul_eq_mul, hq]
+        ring
+      rw [h4, product_smul, product_comm, product_smul, product_cast, hq]
+      field_simp
+    rw [h3] at h2
+    constructor
+    · rintro ⟨r, hr, h4⟩
+      have h5 := left_of_light h r
+      rw [h4] at h5
+      have h6 := h2.1 ⟨r, hr, by simpa using h5⟩
+      have h7 : ((gridProduct v v : ℤ) : ℚ) = 30 := by
+        field_simp at h6
+        linarith
+      exact_mod_cast h7
+    · intro h4
+      exact ((each_field_has_its_multiple ((longest_light_iff v).1 ⟨h, h4⟩)).2 6).2 (by norm_num)
+
+/-- A factor can be taken out of the second vector. -/
+private theorem product_smul_right {R : Type*} [CommRing R] (a : R) (x y : Fin 8 → R) :
+    gridProduct x (a • y) = a * gridProduct x y := by
+  rw [product_comm x (a • y), product_smul, product_comm y x]
+
+/-- The product with a sum. -/
+private theorem product_add_right {R : Type*} [CommRing R] (x y z : Fin 8 → R) :
+    gridProduct x (y + z) = gridProduct x y + gridProduct x z := by
+  simp only [product_eq, Pi.add_apply]
+  ring
+
+/-- The products with each other of the strings of a stack of three branes (the first two) and of a stack of two (the
+third). -/
+def threeAndTwo : Fin 3 → Fin 3 → ℤ := ![![2, -1, 0], ![-1, 2, 0], ![0, 0, 2]]
+
+/-- The smaller grids. A vector of the grid `E₈` lies on the grid number `k` if only the first `k + 4` of the eight
+strings that span the grid occur in it, that is, if it does not feel the last `4 - k` of the eight lights. For `k = 0,
+1, 2, 3, 4` these are the grids `A₄`, `D₅`, `E₆`, `E₇` and `E₈`. -/
+def OnSmallerGrid (k : Fin 5) (x : Fin 8 → ℤ) : Prop := ∀ i : Fin 8, (k : ℕ) + 4 ≤ i → x i = 0
+
+/-- It can be checked whether a vector lies on a smaller grid. -/
+instance instOnSmallerGrid (k : Fin 5) : DecidablePred (OnSmallerGrid k) := fun x =>
+  inferInstanceAs (Decidable (∀ i : Fin 8, (k : ℕ) + 4 ≤ i → x i = 0))
+
+/-- The smallest sizes on the grids `A₄`, `D₅`, `E₆`, `E₇` and `E₈`. -/
+def smallestSize : Fin 5 → ℚ := ![5 / 6, 1 / 3, 1 / 6, 1 / 12, 1 / 30]
+
+/-- How often each kind of field occurs on each of the five grids. The kinds are, in this order: the quark doublet, the
+down-type antiquark, the lepton doublet, the up-type antiquark, the further kind with `6Y = 5`, and the positron. -/
+def copiesOnGrid : Fin 5 → Fin 6 → ℕ :=
+  ![![1, 0, 0, 0, 0, 0], ![2, 1, 0, 0, 0, 0], ![3, 3, 1, 0, 0, 0], ![4, 6, 4, 1, 0, 0], ![5, 10, 10, 5, 1, 5]]
+
+/-- The charges of these fields under the stack of three, the stack of two and the light. The charges under the light
+are counted in units of the smallest one and then read as `6Y`. -/
+def matterOnGrid (k : Fin 5) : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  ∑ i, copiesOnGrid k i • (((![⟨[], [], [], [], [1], []⟩, ⟨[], [], [], [2], [], []⟩, ⟨[], [-3], [], [], [], []⟩,
+    ⟨[], [], [], [-4], [], []⟩, ⟨[], [], [], [], [], [5]⟩, ⟨[6], [], [], [], [], []⟩] : Fin 6 → Content) i).weights :
+      Multiset (ℤ × ℤ × ℤ × ℤ))
+
+/-- The charges of the strings that do not feel the light: the six of the stack of three, the two of the stack of two
+and `k (k + 1)` further strings, which feel none of the three. That is the number of strings of a stack of `k + 1`
+branes. -/
+def carriersOnGrid (k : Fin 5) : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  {(2, -1, 0, 0), (-1, 2, 0, 0), (1, 1, 0, 0), (-2, 1, 0, 0), (1, -2, 0, 0), (-1, -1, 0, 0), (0, 0, 2, 0),
+    (0, 0, -2, 0)} + (k * (k + 1) : ℕ) • {(0, 0, 0, 0)}
+
+/-- The lights of the five grids. The light number `i` of the grid number `k` has the product `5 - k` with the string
+number `i` and zero with the other strings that span this grid. It lies on the grid itself, which is why the product is
+not one. The rows for strings that do not belong to the grid are zero. -/
+private def gridLight : Fin 5 → Fin 8 → Fin 8 → ℤ := ![
+  ![![4, 1, 3, 2, 0, 0, 0, 0], ![1, 4, 2, 3, 0, 0, 0, 0], ![3, 2, 6, 4, 0, 0, 0, 0], ![2, 3, 4, 6, 0, 0, 0, 0],
+    0, 0, 0, 0],
+  ![![4, 2, 4, 4, 2, 0, 0, 0], ![2, 5, 4, 6, 3, 0, 0, 0], ![4, 4, 8, 8, 4, 0, 0, 0], ![4, 6, 8, 12, 6, 0, 0, 0],
+    ![2, 3, 4, 6, 5, 0, 0, 0], 0, 0, 0],
+  ![![4, 3, 5, 6, 4, 2, 0, 0], ![3, 6, 6, 9, 6, 3, 0, 0], ![5, 6, 10, 12, 8, 4, 0, 0], ![6, 9, 12, 18, 12, 6, 0, 0],
+    ![4, 6, 8, 12, 10, 5, 0, 0], ![2, 3, 4, 6, 5, 4, 0, 0], 0, 0],
+  ![![4, 4, 6, 8, 6, 4, 2, 0], ![4, 7, 8, 12, 9, 6, 3, 0], ![6, 8, 12, 16, 12, 8, 4, 0], ![8, 12, 16, 24, 18, 12, 6, 0],
+    ![6, 9, 12, 18, 15, 10, 5, 0], ![4, 6, 8, 12, 10, 8, 4, 0], ![2, 3, 4, 6, 5, 4, 3, 0], 0],
+  lightOf]
+
+/-- The light `v` gives the strings of the grid number `k` the charges that belong to the smallest size, all multiplied
+by `5 - k`. -/
+private def CarriesSmaller (k : Fin 5) (v : Fin 8 → ℤ) : Prop :=
+  ∃ s : Fin 3 → Fin 8 → ℤ, (∀ i, OnSmallerGrid k (s i)) ∧ (∀ i j, gridProduct (s i) (s j) = threeAndTwo i j) ∧
+    (∀ i, gridProduct (s i) v = 0) ∧ (gridStrings.filter (OnSmallerGrid k)).val.map (fun r =>
+      (gridProduct r (s 0), gridProduct r (s 1), gridProduct r (s 2), gridProduct r v)) =
+      (matterOnGrid k + (matterOnGrid k).map (fun c => -c) + carriersOnGrid k).map
+        fun c => (c.1, c.2.1, c.2.2.1, (5 - (k : ℤ)) * c.2.2.2)
+
+/-- The charges of the strings of each grid under its light number `3`, checked by computation. -/
+private theorem smaller_table : ∀ k : Fin 5, (gridStrings.filter (OnSmallerGrid k)).val.map
+    (fun r => (gridProduct r (Pi.single 0 1), gridProduct r (Pi.single 2 1), gridProduct r (Pi.single 1 1),
+      gridProduct r (gridLight k 3))) =
+      (matterOnGrid k + (matterOnGrid k).map (fun c => -c) + carriersOnGrid k).map
+        fun c => (c.1, c.2.1, c.2.2.1, (5 - (k : ℤ)) * c.2.2.2) := by
+  decide +kernel
+
+/-- On the smallest grid the light number `2` gives the same charges. -/
+private theorem other_table : (gridStrings.filter (OnSmallerGrid 0)).val.map
+    (fun r => (gridProduct r (Pi.single 1 1), gridProduct r (Pi.single 3 1), gridProduct r (Pi.single 0 1),
+      gridProduct r (gridLight 0 2))) =
+      (matterOnGrid 0 + (matterOnGrid 0).map (fun c => -c) + carriersOnGrid 0).map
+        fun c => (c.1, c.2.1, c.2.2.1, (5 - ((0 : Fin 5) : ℤ)) * c.2.2.2) := by
+  decide +kernel
+
+/-- What the computation shows for the lights of the five grids. They lie on their grid, have the products named at
+`gridLight` and positive entries, and their product with themselves is at most `6 (k + 1) (5 - k)`. Only the light
+number `3` reaches this, and on the smallest grid also the number `2`. -/
+private theorem smaller_facts : ∀ (k : Fin 5) (i : Fin 8), (i : ℕ) < k + 4 →
+    OnSmallerGrid k (gridLight k i) ∧
+    (∀ j : Fin 8, (j : ℕ) < k + 4 → gridProduct (Pi.single j 1) (gridLight k i) = if j = i then 5 - (k : ℤ) else 0) ∧
+    (∀ j : Fin 8, (j : ℕ) < k + 4 → 0 < gridLight k i j) ∧
+    gridProduct (gridLight k i) (gridLight k i) ≤ 6 * (k + 1) * (5 - (k : ℤ)) ∧
+    (gridProduct (gridLight k i) (gridLight k i) = 6 * (k + 1) * (5 - (k : ℤ)) → i = 3 ∨ k = 0 ∧ i = 2) := by
+  decide +kernel
+
+/-- The mirrors of the strings that span a smaller grid keep this grid. -/
+private theorem below_mirror {k : Fin 5} {i : Fin 8} (hi : (i : ℕ) < k + 4) {x : Fin 8 → ℤ} (h : OnSmallerGrid k x) :
+    OnSmallerGrid k (mirrorAt i x) := fun j hj => by
+  have h1 : j ≠ i := fun h2 => by rw [h2] at hj; omega
+  rw [mirrorAt, Pi.sub_apply, Pi.smul_apply, Pi.single_eq_of_ne h1, h j hj, smul_zero, sub_zero]
+
+/-- What holds for all vectors of a smaller grid that have no negative product with the strings that span it, and is
+kept by their mirrors, holds for all vectors of this grid. -/
+private theorem by_smaller_mirrors {k : Fin 5} {P : (Fin 8 → ℤ) → Prop}
+    (h1 : ∀ v, OnSmallerGrid k v → (∀ i : Fin 8, (i : ℕ) < k + 4 → 0 ≤ gridProduct (Pi.single i 1) v) → P v)
+    (h2 : ∀ i : Fin 8, (i : ℕ) < k + 4 → ∀ v, P (mirrorAt i v) → P v)
+    {v : Fin 8 → ℤ} (hv : OnSmallerGrid k v) : P v := by
+  induction h : (240 * gridProduct v v - ∑ i, v i).toNat using Nat.strong_induction_on generalizing v with
+  | _ N ih =>
+    by_cases h3 : ∀ i : Fin 8, (i : ℕ) < k + 4 → 0 ≤ gridProduct (Pi.single i 1) v
+    · exact h1 v hv h3
+    · push Not at h3
+      obtain ⟨i, hi', hi⟩ := h3
+      refine h2 i hi' v (ih _ ?_ (below_mirror hi' hv) rfl)
+      have h4 : ∑ j, mirrorAt i v j = ∑ j, v j - gridProduct (Pi.single i 1) v := by
+        simp [mirrorAt, Finset.sum_sub_distrib, Pi.single_apply]
+      have h5 : ∑ j, mirrorAt i v j ≤ 240 * gridProduct v v := by
+        have h6 := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => entry_le (mirrorAt i v) j
+        rw [mirror_product] at h6
+        simp at h6
+        linarith
+      rw [mirror_product]
+      omega
+
+/-- These mirrors carry the charges along. -/
+private theorem smaller_mirror {k : Fin 5} {i : Fin 8} (hi : (i : ℕ) < k + 4) {v : Fin 8 → ℤ} (h : CarriesSmaller k v) :
+    CarriesSmaller k (mirrorAt i v) := by
+  obtain ⟨s, h0, h1, h2, h3⟩ := h
+  have h4 : (gridStrings.filter (OnSmallerGrid k)).val.map (mirrorAt i) =
+      (gridStrings.filter (OnSmallerGrid k)).val := by
+    have h5 : (gridStrings.filter (OnSmallerGrid k)).map
+        ⟨mirrorAt i, Function.Involutive.injective (mirror_twice i)⟩ = gridStrings.filter (OnSmallerGrid k) := by
+      ext r
+      rw [Finset.mem_map]
+      constructor
+      · rintro ⟨a, ha, rfl⟩
+        rw [Finset.mem_filter, mem_gridStrings] at ha ⊢
+        exact ⟨(mirror_product i a a).trans ha.1, below_mirror hi ha.2⟩
+      · intro hr
+        refine ⟨mirrorAt i r, ?_, mirror_twice i r⟩
+        rw [Finset.mem_filter, mem_gridStrings] at hr ⊢
+        exact ⟨(mirror_product i r r).trans hr.1, below_mirror hi hr.2⟩
+    exact congrArg Finset.val h5
+  refine ⟨fun j => mirrorAt i (s j), fun j => below_mirror hi (h0 j), fun j l => by
+    rw [mirror_product]; exact h1 j l, fun j => by rw [mirror_product]; exact h2 j, ?_⟩
+  rw [← h3]
+  conv_rhs => rw [← h4, Multiset.map_map]
+  refine Multiset.map_congr rfl fun r _ => ?_
+  simp only [Function.comp, mirror_flip]
+
+/-- The light number `3` of each grid has the charges of `CarriesSmaller`. -/
+private theorem smaller_hyper (k : Fin 5) : CarriesSmaller k (gridLight k 3) :=
+  ⟨![Pi.single 0 1, Pi.single 2 1, Pi.single 1 1], by revert k; decide +kernel, by decide +kernel,
+    by revert k; decide +kernel, smaller_table k⟩
+
+/-- So has the light number `2` of the smallest grid. -/
+private theorem other_hyper : CarriesSmaller 0 (gridLight 0 2) :=
+  ⟨![Pi.single 1 1, Pi.single 3 1, Pi.single 0 1], by decide +kernel, by decide +kernel, by decide +kernel, other_table⟩
+
+/-- Under a light of its grid a vector has `5 - k` times one of its entries as its charge. -/
+private theorem smaller_product {k : Fin 5} {i : Fin 8} (hi : (i : ℕ) < k + 4) {x : Fin 8 → ℤ}
+    (hx : OnSmallerGrid k x) :
+    gridProduct x (gridLight k i) = (5 - (k : ℤ)) * x i := by
+  rw [product_sum, Finset.sum_eq_single i (fun j _ hj => ?_) fun h => absurd (Finset.mem_univ i) h,
+    (smaller_facts k i hi).2.1 i hi, ite_eq_left rfl, mul_comm]
+  by_cases h : (j : ℕ) < k + 4
+  · rw [(smaller_facts k i hi).2.1 j h, ite_eq_right hj, mul_zero]
+  · rw [hx j (by omega), zero_mul]
+
+/-- For every vector `u` of a smaller grid that is not zero there is a light of this grid that has a positive product
+with `u` and is felt only by strings of the grid that also feel `u`. Its product with itself is bounded, and if it
+reaches the bound, it has the charges of `CarriesSmaller`. -/
+private theorem smaller_between {k : Fin 5} {u : Fin 8 → ℤ} (hu : OnSmallerGrid k u) (hu0 : u ≠ 0) :
+    ∃ v : Fin 8 → ℤ, OnSmallerGrid k v ∧
+      (∀ r, gridProduct r r = 2 → OnSmallerGrid k r → gridProduct r u = 0 → gridProduct r v = 0) ∧ 0 < gridProduct u v ∧
+      (∀ x, OnSmallerGrid k x → 5 - (k : ℤ) ∣ gridProduct x v) ∧
+      gridProduct v v ≤ 6 * (k + 1) * (5 - (k : ℤ)) ∧
+      (gridProduct v v = 6 * (k + 1) * (5 - (k : ℤ)) → CarriesSmaller k v) := by
+  revert hu0
+  refine by_smaller_mirrors (k := k) (P := fun u => u ≠ 0 → ∃ v : Fin 8 → ℤ, OnSmallerGrid k v ∧
+      (∀ r, gridProduct r r = 2 → OnSmallerGrid k r → gridProduct r u = 0 → gridProduct r v = 0) ∧ 0 < gridProduct u v ∧
+      (∀ x, OnSmallerGrid k x → 5 - (k : ℤ) ∣ gridProduct x v) ∧
+      gridProduct v v ≤ 6 * (k + 1) * (5 - (k : ℤ)) ∧
+      (gridProduct v v = 6 * (k + 1) * (5 - (k : ℤ)) → CarriesSmaller k v))
+    (fun u hu hc hu0 => ?_) (fun i hi u h hu => ?_) hu
+  · obtain ⟨i, hi, hi'⟩ : ∃ i : Fin 8, (i : ℕ) < k + 4 ∧ gridProduct (Pi.single i 1) u ≠ 0 := by
+      by_contra h
+      push Not at h
+      have h1 : gridProduct u u = 0 := by
+        rw [product_sum]
+        refine Finset.sum_eq_zero fun i _ => ?_
+        by_cases h2 : (i : ℕ) < k + 4
+        · rw [h i h2, mul_zero]
+        · rw [hu i (by omega), zero_mul]
+      have h2 := product_pos hu0
+      omega
+    obtain ⟨f1, f2, f3, f4, f5⟩ := smaller_facts k i hi
+    refine ⟨gridLight k i, f1, fun r hr hr' h => ?_, ?_, fun x hx => ?_, f4, fun h => ?_⟩
+    · rw [smaller_product hi hr']
+      rw [product_sum] at h
+      have h0 : ∀ j, 0 ≤ gridProduct (Pi.single j 1) u ∨ r j = 0 := fun j => by
+        by_cases h2 : (j : ℕ) < k + 4
+        · exact Or.inl (hc j h2)
+        · exact Or.inr (hr' j (by omega))
+      have h1 : ∀ j, r j * gridProduct (Pi.single j 1) u = 0 := by
+        rcases string_sign hr with h1 | h1
+        · exact fun j => (Finset.sum_eq_zero_iff_of_nonneg fun j _ => by
+            rcases h0 j with h3 | h3
+            · exact mul_nonneg (h1 j) h3
+            · rw [h3, zero_mul]).1 h j (Finset.mem_univ j)
+        · exact fun j => (Finset.sum_eq_zero_iff_of_nonpos fun j _ => by
+            rcases h0 j with h3 | h3
+            · exact mul_nonpos_of_nonpos_of_nonneg (h1 j) h3
+            · rw [h3, zero_mul]).1 h j (Finset.mem_univ j)
+      rw [(mul_eq_zero.1 (h1 i)).resolve_right hi', mul_zero]
+    · rw [product_comm, product_sum]
+      refine Finset.sum_pos' (fun j _ => ?_) ⟨i, Finset.mem_univ i, mul_pos (f3 i hi) ((hc i hi).lt_of_ne' hi')⟩
+      by_cases h2 : (j : ℕ) < k + 4
+      · exact mul_nonneg (f3 j h2).le (hc j h2)
+      · rw [f1 j (by omega), zero_mul]
+    · exact ⟨x i, smaller_product hi hx⟩
+    · rcases f5 h with rfl | ⟨rfl, rfl⟩
+      · exact smaller_hyper k
+      · exact other_hyper
+  · obtain ⟨v, h0, h1, h2, h3, h4, h5⟩ := h fun h0 => hu (by
+      rw [← mirror_twice i u, h0]
+      simp [mirrorAt, product_eq])
+    refine ⟨mirrorAt i v, below_mirror hi h0, fun r hr hr' h => ?_, ?_, fun x hx => ?_, ?_, fun h => ?_⟩
+    · rw [mirror_flip]
+      exact h1 _ (by rw [mirror_product]; exact hr) (below_mirror hi hr') (by rw [mirror_product]; exact h)
+    · rw [mirror_flip]
+      exact h2
+    · rw [mirror_flip]
+      exact h3 _ (below_mirror hi hx)
+    · rw [mirror_product]
+      exact h4
+    · rw [mirror_product] at h
+      exact smaller_mirror hi (h5 h)
+
+/-- The stacks and the fields that belong to the smallest size on the grid number `k`. There are strings `s` of a stack
+of three and of a stack of two on this grid that do not feel `y`. Every vector `r` of the grid has a whole number `c r`
+as its charge: its product with `y` is `c r` times that of `y` with itself. And the charges of the strings of this grid
+under `s` and `y` are exactly those of `matterOnGrid`, of their mirror images and of `carriersOnGrid`. -/
+def SmallestOnGrid (k : Fin 5) (y : Fin 8 → ℚ) : Prop :=
+  ∃ (s : Fin 3 → Fin 8 → ℤ) (c : (Fin 8 → ℤ) → ℤ), (∀ i, OnSmallerGrid k (s i)) ∧
+    (∀ i j, gridProduct (s i) (s j) = threeAndTwo i j) ∧ (∀ i, gridProduct (fun j => (s i j : ℚ)) y = 0) ∧
+    (∀ r, OnSmallerGrid k r → gridProduct (fun j => (r j : ℚ)) y = c r * gridProduct y y) ∧
+    (gridStrings.filter (OnSmallerGrid k)).val.map (fun r => (gridProduct r (s 0), gridProduct r (s 1),
+      gridProduct r (s 2), c r)) = matterOnGrid k + (matterOnGrid k).map (fun c => -c) + carriersOnGrid k
+
+/-- The five smallest sizes by one formula. -/
+private theorem smallest_sizes (k : Fin 5) : smallestSize k * (6 * ((k : ℚ) + 1)) = 5 - (k : ℚ) := by
+  fin_cases k <;> simp [smallestSize] <;> norm_num
+
+/-- The largest entry of the light number `3`. -/
+private theorem branch_entry : ∀ k : Fin 5, gridLight k 3 3 = 6 * (k + 1) := by decide
+
+/-- A light that reaches the bound, divided by `6 (k + 1)`, has the smallest size. -/
+private theorem smaller_given {k : Fin 5} {v : Fin 8 → ℤ} (h1 : CarriesSmaller k v)
+    (h2 : ∀ x, OnSmallerGrid k x → 5 - (k : ℤ) ∣ gridProduct x v)
+    (h3 : gridProduct v v = 6 * (k + 1) * (5 - (k : ℤ))) :
+    gridProduct ((1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ)) ((1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ)) =
+        smallestSize k ∧
+      SmallestOnGrid k ((1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ)) := by
+  have b0 : (0 : ℚ) < 6 * ((k : ℚ) + 1) := by positivity
+  have hk : (k : ℤ) < 5 := by have := k.2; omega
+  have size : gridProduct ((1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ))
+      ((1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ)) = smallestSize k := by
+    rw [product_smul, product_smul_right, product_cast, h3, ← mul_left_inj' b0.ne', smallest_sizes]
+    push_cast
+    field_simp
+  obtain ⟨s, h0, h4, h5, h6⟩ := h1
+  refine ⟨size, s, fun r => gridProduct r v / (5 - (k : ℤ)), h0, h4, fun i => ?_, fun r hr => ?_, ?_⟩
+  · rw [product_smul_right, product_cast, h5, Int.cast_zero, mul_zero]
+  · obtain ⟨c, hc⟩ := h2 r hr
+    have h7 : gridProduct r v / (5 - (k : ℤ)) = c := by
+      rw [hc]
+      exact Int.mul_ediv_cancel_left _ (by omega)
+    change _ = ((gridProduct r v / (5 - (k : ℤ)) : ℤ) : ℚ) * _
+    rw [h7, size, product_smul_right, product_cast, hc, ← mul_left_inj' b0.ne', mul_assoc (c : ℚ), smallest_sizes]
+    push_cast
+    field_simp
+  · have h7 := congrArg (Multiset.map fun c : ℤ × ℤ × ℤ × ℤ => (c.1, c.2.1, c.2.2.1, c.2.2.2 / (5 - (k : ℤ)))) h6
+    rw [Multiset.map_map, Multiset.map_map] at h7
+    refine h7.trans ((Multiset.map_congr rfl fun c _ => ?_).trans (Multiset.map_id _))
+    simp only [Function.comp, id]
+    rw [Int.mul_ediv_cancel_left _ (by omega)]
+
+/-- **On the grids `A₄`, `D₅`, `E₆` and `E₇` the smallest light leaves stacks of three and two branes as well, but only
+`E₈` has all five kinds of fields of a family.** Take only strings and vectors of the grid number `k` (`OnSmallerGrid`).
+What is left of a vector beside such strings is zero or has at least the size `smallestSize k`, that is `5/6`, `1/3`,
+`1/6`, `1/12` and `1/30` on the five grids. The smallest size is reached. Wherever it is reached, the strings of the
+grid have the charges listed in `SmallestOnGrid`. The charges under the light are counted in units of the smallest one
+and then read as `6Y`. On `A₄` only the charges of the quark doublet occur, on `D₅` those of the down-type antiquark
+come in, on `E₆` those of the lepton doublet, on `E₇` those of the up-type antiquark, and on `E₈` those of the positron
+and of one further kind. -/
+theorem smallest_light_on_smaller_grids (k : Fin 5) :
+    (∃ T x y, T ⊆ gridStrings ∧ (∀ r ∈ T, OnSmallerGrid k r) ∧ OnSmallerGrid k x ∧ LeftOver T x y ∧
+        gridProduct y y = smallestSize k) ∧
+      ∀ (T : Finset (Fin 8 → ℤ)) (x : Fin 8 → ℤ) (y : Fin 8 → ℚ), T ⊆ gridStrings → (∀ r ∈ T, OnSmallerGrid k r) →
+        OnSmallerGrid k x → LeftOver T x y → y ≠ 0 →
+          smallestSize k ≤ gridProduct y y ∧ (gridProduct y y = smallestSize k → SmallestOnGrid k y) := by
+  have b0 : (0 : ℚ) < 6 * ((k : ℚ) + 1) := by positivity
+  have hk : (k : ℤ) < 5 := by have := k.2; omega
+  have a0 : (0 : ℚ) < 5 - (k : ℚ) := by exact_mod_cast (show (0 : ℤ) < 5 - (k : ℤ) by omega)
+  constructor
+  · have h3 : ((3 : Fin 8) : ℕ) < k + 4 := by change 3 < _; omega
+    obtain ⟨f1, f2, -, -, -⟩ := smaller_facts k 3 h3
+    have f6 := branch_entry k
+    have f7 : gridProduct (gridLight k 3) (gridLight k 3) = 6 * (k + 1) * (5 - (k : ℤ)) := by
+      rw [smaller_product h3 f1, f6]
+      ring
+    refine ⟨(Finset.univ.filter fun j : Fin 8 => (j : ℕ) < k + 4 ∧ j ≠ 3).image fun j => Pi.single j 1, Pi.single 3 1,
+      (1 / (6 * ((k : ℚ) + 1))) • fun i => (gridLight k 3 i : ℚ), ?_, ?_, ?_, ⟨?_, ?_⟩,
+      (smaller_given (smaller_hyper k) (fun x hx => ⟨x 3, smaller_product h3 hx⟩) f7).1⟩
+    · intro r hr
+      obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hr
+      exact (mem_gridStrings _).2 (single_two j)
+    · intro r hr i hi
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hr
+      rw [Finset.mem_filter] at hj
+      exact Pi.single_eq_of_ne (fun h => by rw [h] at hi; omega) _
+    · intro i hi
+      exact Pi.single_eq_of_ne (fun h => by rw [h] at hi; change _ ≤ 3 at hi; omega) _
+    · intro r hr
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hr
+      rw [Finset.mem_filter] at hj
+      rw [product_smul_right, product_cast, f2 j hj.2.1, ite_eq_right hj.2.2, Int.cast_zero, mul_zero]
+    · have h1 : (fun i => ((Pi.single 3 1 : Fin 8 → ℤ) i : ℚ) -
+          ((1 / (6 * ((k : ℚ) + 1))) • fun i => (gridLight k 3 i : ℚ)) i) =
+          ∑ j ∈ Finset.univ.filter fun j : Fin 8 => (j : ℕ) < k + 4 ∧ j ≠ 3,
+            (-(1 / (6 * ((k : ℚ) + 1)) * (gridLight k 3 j : ℚ))) • fun i => ((Pi.single j 1 : Fin 8 → ℤ) i : ℚ) := by
+        funext i
+        rw [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+        by_cases hi : (i : ℕ) < k + 4 ∧ i ≠ 3
+        · rw [Finset.sum_eq_single i (fun j _ hj => by
+            rw [Pi.smul_apply, Pi.single_eq_of_ne hj.symm, Int.cast_zero, smul_zero]) fun h => absurd (by simp [hi]) h,
+            Pi.single_eq_of_ne hi.2, Pi.smul_apply, Pi.single_eq_same]
+          simp
+        · rw [Finset.sum_eq_zero fun j hj => by
+            rw [Finset.mem_filter] at hj
+            rw [Pi.smul_apply, Pi.single_eq_of_ne (fun h => hi (by rw [h]; exact hj.2)), Int.cast_zero, smul_zero]]
+          by_cases h3' : i = 3
+          · subst h3'
+            rw [Pi.single_eq_same, f6]
+            push_cast
+            field_simp
+            ring
+          · rw [Pi.single_eq_of_ne h3', f1 i (by omega)]
+            simp
+      rw [h1]
+      exact Submodule.sum_mem _ fun j hj => Submodule.smul_mem _ _ (Submodule.subset_span
+        ⟨Pi.single j 1, Finset.mem_coe.2 (Finset.mem_image_of_mem _ hj), rfl⟩)
+  · intro T x y hT hT' hx h hy
+    obtain ⟨N, hN, u, hu⟩ := cleared y
+    have hu0 : u ≠ 0 := by
+      rintro rfl
+      refine hy (funext fun i => ?_)
+      have h1 := congrFun hu i
+      simp only [Pi.zero_apply, Int.cast_zero, Pi.smul_apply, smul_eq_mul] at h1
+      exact (mul_eq_zero.1 h1.symm).resolve_left hN.ne'
+    have hy' : ∀ i : Fin 8, (k : ℕ) + 4 ≤ i → y i = 0 := fun i hi => by
+      have h1 : (x i : ℚ) - y i = 0 := by
+        refine Submodule.span_induction (p := fun z _ => z i = 0) ?_ rfl ?_ ?_ h.2
+        · rintro _ ⟨r, hr, rfl⟩
+          change (r i : ℚ) = 0
+          rw [hT' r hr i hi, Int.cast_zero]
+        · intro a b _ _ ha hb
+          rw [Pi.add_apply, ha, hb, add_zero]
+        · intro a b _ hb
+          rw [Pi.smul_apply, hb, smul_zero]
+      rw [hx i hi, Int.cast_zero, zero_sub, neg_eq_zero] at h1
+      exact h1
+    have hu' : OnSmallerGrid k u := fun i hi => by
+      have h1 := congrFun hu i
+      simp only [Pi.smul_apply, smul_eq_mul, hy' i hi, mul_zero] at h1
+      exact_mod_cast h1
+    obtain ⟨v, v0, h1, h2, h3, h4, h5⟩ := smaller_between hu' hu0
+    have h6 : gridProduct (fun i => (x i : ℚ) - y i) (fun i => (v i : ℚ)) = 0 := by
+      refine Submodule.span_induction (p := fun z _ => gridProduct z (fun i => (v i : ℚ)) = 0) ?_ ?_ ?_ ?_ h.2
+      · rintro _ ⟨r, hr, rfl⟩
+        have h7 : gridProduct (fun i => (u i : ℚ)) (fun i => (r i : ℚ)) = 0 := by
+          rw [hu, product_smul, product_comm, h.1 r hr, mul_zero]
+        rw [product_cast, Int.cast_eq_zero, product_comm] at h7
+        change gridProduct (fun i => (r i : ℚ)) _ = 0
+        rw [product_cast, h1 r ((mem_gridStrings r).1 (hT hr)) (hT' r hr) h7, Int.cast_zero]
+      · simp [product_eq]
+      · intro a b _ _ ha hb
+        have h7 : gridProduct (a + b) (fun i => (v i : ℚ)) = gridProduct a (fun i => (v i : ℚ)) +
+            gridProduct b (fun i => (v i : ℚ)) := by
+          simp only [product_eq, Pi.add_apply]
+          ring
+        rw [h7, ha, hb, add_zero]
+      · intro a b _ hb
+        rw [product_smul, hb, mul_zero]
+    obtain ⟨m, hm⟩ := h3 x hx
+    have h7 : gridProduct y (fun i => (v i : ℚ)) = (5 - (k : ℚ)) * m := by
+      have h8 : gridProduct (fun i => (x i : ℚ) - y i) (fun i => (v i : ℚ)) =
+          gridProduct (fun i => (x i : ℚ)) (fun i => (v i : ℚ)) - gridProduct y (fun i => (v i : ℚ)) := by
+        simp only [product_eq]
+        ring
+      rw [h8, product_cast, hm] at h6
+      push_cast at h6
+      linarith
+    have h8 : 1 ≤ m := by
+      have h9 : (0 : ℚ) < (gridProduct u v : ℤ) := by exact_mod_cast h2
+      rw [← product_cast, hu, product_smul, h7] at h9
+      have h10 : 0 < m := by exact_mod_cast (mul_pos_iff_of_pos_left a0).1 ((mul_pos_iff_of_pos_left hN).1 h9)
+      omega
+    have h8' : (1 : ℚ) ≤ m := by exact_mod_cast h8
+    have h9 : (1 : ℚ) ≤ (m : ℚ) ^ 2 := one_le_pow₀ h8'
+    have h10 := cauchy y fun i => (v i : ℚ)
+    rw [h7, product_cast, mul_pow] at h10
+    have h11 : ((gridProduct v v : ℤ) : ℚ) ≤ 6 * ((k : ℚ) + 1) * (5 - (k : ℚ)) := by exact_mod_cast h4
+    have h12 := product_nonneg y
+    have h13 := smallest_sizes k
+    have h14 : (5 - (k : ℚ)) ^ 2 * (m : ℚ) ^ 2 ≤ gridProduct y y * (6 * ((k : ℚ) + 1) * (5 - (k : ℚ))) :=
+      h10.trans (mul_le_mul_of_nonneg_left h11 h12)
+    have h15 : (5 - (k : ℚ)) * (m : ℚ) ^ 2 ≤ gridProduct y y * (6 * ((k : ℚ) + 1)) := by
+      refine le_of_mul_le_mul_right ?_ a0
+      linarith
+    have h16 : smallestSize k * (6 * ((k : ℚ) + 1)) ≤ gridProduct y y * (6 * ((k : ℚ) + 1)) := by
+      rw [h13]
+      nlinarith
+    refine ⟨le_of_mul_le_mul_right h16 b0, fun h17 => ?_⟩
+    have h18 : (m : ℚ) ^ 2 = 1 := by
+      rw [h17, h13] at h15
+      nlinarith
+    have h19 : (m : ℚ) = 1 := by nlinarith
+    have h20 : ((gridProduct v v : ℤ) : ℚ) = 6 * ((k : ℚ) + 1) * (5 - (k : ℚ)) := by
+      refine le_antisymm h11 ?_
+      rw [h18, h17, mul_one] at h10
+      have h21 : (0 : ℚ) < smallestSize k := by
+        by_contra h22
+        nlinarith
+      refine le_of_mul_le_mul_left ?_ h21
+      calc smallestSize k * (6 * ((k : ℚ) + 1) * (5 - (k : ℚ)))
+          = (smallestSize k * (6 * ((k : ℚ) + 1))) * (5 - (k : ℚ)) := by ring
+        _ = (5 - (k : ℚ)) ^ 2 := by rw [h13]; ring
+        _ ≤ _ := h10
+    have h21 : gridProduct v v = 6 * (k + 1) * (5 - (k : ℤ)) := by exact_mod_cast h20
+    obtain ⟨h22, h23⟩ := smaller_given (h5 h21) h3 h21
+    have h24 : y = (1 / (6 * ((k : ℚ) + 1))) • fun i => (v i : ℚ) := by
+      refine sub_eq_zero.1 (product_zero ?_)
+      have h25 := product_sub y y (fun i => (v i : ℚ)) (fun i => (v i : ℚ)) (1 / (6 * ((k : ℚ) + 1)))
+        (1 / (6 * ((k : ℚ) + 1)))
+      have h26 : 1 / (6 * ((k : ℚ) + 1)) * (6 * ((k : ℚ) + 1)) = 1 := by field_simp
+      have h27 : smallestSize k = (5 - (k : ℚ)) * (1 / (6 * ((k : ℚ) + 1))) := by
+        rw [← h13]
+        field_simp
+      rw [h25, product_comm (fun i => (v i : ℚ)) y, h7, h19, product_cast, h20, h17, h27]
+      linear_combination (5 - (k : ℚ)) * (1 / (6 * ((k : ℚ) + 1))) * h26
+    rw [h24]
+    exact h23
+
+/-- The vectors of the grid that have the product zero with everything in `W`. If `W` is a set of strings, these are the
+lights that are left over beside their forces. If `W` is this set of lights, they are the vectors that feel none of
+them. -/
+def atRightAngles (W : Set (Fin 8 → ℤ)) : AddSubgroup (Fin 8 → ℤ) where
+  carrier := {x | ∀ w ∈ W, gridProduct w x = 0}
+  zero_mem' := fun w _ => by simp [product_eq]
+  add_mem' := fun {a b} ha hb w hw => by
+    have h1 : gridProduct w (a + b) = gridProduct w a + gridProduct w b := by
+      simp only [product_eq, Pi.add_apply]
+      ring
+    rw [h1, ha w hw, hb w hw, add_zero]
+  neg_mem' := fun {a} ha w hw => by
+    have h1 : gridProduct w (-a) = -gridProduct w a := by
+      simp only [product_eq, Pi.neg_apply]
+      ring
+    rw [h1, ha w hw, neg_zero]
+
+/-- The number of elements of the lock beside the strings `T`. It is the lock between the lights that are left over
+beside `T` and the forces of all strings that feel none of these lights. The sums of such a light and of a vector that
+feels no such light form a part of the grid, and the number says how many copies of this part fill the grid. That these
+are as many as the lock has elements is known and not formalised. -/
+noncomputable def lockSize (T : Set (Fin 8 → ℤ)) : ℕ :=
+  (atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) ⊔ atRightAngles T).index
+
+/-- When a vector is one of the strings that do not feel `u`. -/
+private theorem mem_deaf {r u : Fin 8 → ℤ} :
+    r ∈ (deafTo u : Set (Fin 8 → ℤ)) ↔ gridProduct r r = 2 ∧ gridProduct r u = 0 := by
+  rw [Finset.mem_coe, deafTo, Finset.mem_filter, mem_gridStrings]
+
+/-- Among the lights beside `T` there is one that is felt by every string that feels any of them. -/
+private theorem loudest_light (T : Set (Fin 8 → ℤ)) : ∃ u ∈ atRightAngles T, ∀ r ∈ gridStrings, gridProduct r u = 0 →
+    r ∈ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) := by
+  classical
+  have key : ∀ A : Finset (Fin 8 → ℤ), (∀ r ∈ A, r ∉ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ))) →
+      ∃ u ∈ atRightAngles T, ∀ r ∈ A, gridProduct r u ≠ 0 := by
+    intro A
+    induction A using Finset.induction_on with
+    | empty => exact fun _ => ⟨0, zero_mem _, by simp⟩
+    | insert a A ha ih =>
+      intro h
+      obtain ⟨u, hu, h1⟩ := ih fun r hr => h r (Finset.mem_insert_of_mem hr)
+      obtain ⟨w, hw, h3⟩ : ∃ w ∈ atRightAngles T, gridProduct a w ≠ 0 := by
+        by_contra h4
+        push Not at h4
+        exact h a (Finset.mem_insert_self a A) fun w hw => by rw [product_comm]; exact h4 w hw
+      have hN : ∀ r ∈ insert a A, |gridProduct r w| < ∑ r ∈ insert a A, |gridProduct r w| + 1 := fun r hr => by
+        have := Finset.single_le_sum (f := fun r => |gridProduct r w|) (fun _ _ => abs_nonneg _) hr
+        linarith
+      obtain ⟨N, hN'⟩ : ∃ N, N = ∑ r ∈ insert a A, |gridProduct r w| + 1 := ⟨_, rfl⟩
+      rw [← hN'] at hN
+      refine ⟨N • u + w, add_mem (zsmul_mem hu N) hw, fun r hr h5 => ?_⟩
+      rw [product_add_right, product_smul_right] at h5
+      by_cases h7 : gridProduct r u = 0
+      · rw [h7, mul_zero, zero_add] at h5
+        rcases Finset.mem_insert.1 hr with rfl | h8
+        · exact h3 h5
+        · exact h1 r h8 h7
+      · have h8 := hN r hr
+        have h9 : |N * gridProduct r u| = |gridProduct r w| := by rw [eq_neg_of_add_eq_zero_left h5, abs_neg]
+        have h10 : 1 ≤ |gridProduct r u| := Int.one_le_abs h7
+        have h11 : 0 ≤ |gridProduct r w| := abs_nonneg _
+        rw [abs_mul, abs_of_pos (by linarith : 0 < N)] at h9
+        nlinarith
+  obtain ⟨u, hu, h⟩ := key (gridStrings.filter fun r => r ∉ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)))
+    fun r hr => (Finset.mem_filter.1 hr).2
+  refine ⟨u, hu, fun r hr h1 => ?_⟩
+  by_contra h2
+  exact h r (Finset.mem_filter.2 ⟨hr, h2⟩) h1
+
+/-- So the lights beside `T` are the lights beside all strings that do not feel one suitable vector. -/
+private theorem same_lights {T : Set (Fin 8 → ℤ)} (hT : ∀ r ∈ T, r ∈ gridStrings) :
+    ∃ u, atRightAngles T = atRightAngles (deafTo u : Set (Fin 8 → ℤ)) := by
+  obtain ⟨u, hu, h⟩ := loudest_light T
+  refine ⟨u, le_antisymm (fun w hw r hr => ?_) fun w hw r hr => ?_⟩
+  · obtain ⟨h1, h2⟩ := mem_deaf.1 hr
+    rw [product_comm]
+    exact h r ((mem_gridStrings r).2 h1) h2 w hw
+  · exact hw r (mem_deaf.2 ⟨(mem_gridStrings r).1 (hT r hr), hu r hr⟩)
+
+/-- A mirror as a symmetry of the grid. -/
+private def mirrorMap (i : Fin 8) : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ) where
+  toFun := mirrorAt i
+  invFun := mirrorAt i
+  left_inv := mirror_twice i
+  right_inv := mirror_twice i
+  map_add' x y := by
+    simp only [mirrorAt, product_add_right, add_smul]
+    abel
+
+/-- Some of the eight strings that span the grid. -/
+private def faceStrings (J : Finset (Fin 8)) : Set (Fin 8 → ℤ) := {r | ∃ i ∈ J, r = Pi.single i 1}
+
+/-- Up to a symmetry of the grid, the lights beside the strings that do not feel `u` are the lights beside some of the
+eight strings that span the grid. -/
+private theorem lights_of_a_face (u : Fin 8 → ℤ) : ∃ σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ), ∃ J : Finset (Fin 8),
+    (∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) ∧
+      atRightAngles (deafTo u : Set (Fin 8 → ℤ)) =
+        (atRightAngles (faceStrings J)).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) := by
+  refine by_mirrors (P := fun u => ∃ σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ), ∃ J : Finset (Fin 8),
+    (∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) ∧
+      atRightAngles (deafTo u : Set (Fin 8 → ℤ)) = (atRightAngles (faceStrings J)).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)))
+    (fun u hu => ?_) (fun i u ih => ?_) u
+  · refine ⟨AddEquiv.refl _, Finset.univ.filter fun i => gridProduct (Pi.single i 1) u = 0, fun _ _ => rfl, ?_⟩
+    have h1 : (atRightAngles (faceStrings (Finset.univ.filter fun i => gridProduct (Pi.single i 1) u = 0))).map
+        ((AddEquiv.refl (Fin 8 → ℤ) : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)) : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) =
+        atRightAngles (faceStrings (Finset.univ.filter fun i => gridProduct (Pi.single i 1) u = 0)) := by
+      ext x
+      simp
+    rw [h1]
+    refine le_antisymm (fun w hw r hr => ?_) fun w hw r hr => ?_
+    · obtain ⟨i, hi, rfl⟩ := hr
+      exact hw _ (mem_deaf.2 ⟨single_two i, (Finset.mem_filter.1 hi).2⟩)
+    · obtain ⟨h0, h2⟩ := mem_deaf.1 hr
+      rw [product_sum]
+      rw [product_sum] at h2
+      have h3 : ∀ j, r j * gridProduct (Pi.single j 1) u = 0 := by
+        rcases string_sign h0 with h3 | h3
+        · exact fun j => (Finset.sum_eq_zero_iff_of_nonneg fun j _ => mul_nonneg (h3 j) (hu j)).1 h2 j
+            (Finset.mem_univ j)
+        · exact fun j => (Finset.sum_eq_zero_iff_of_nonpos fun j _ =>
+            mul_nonpos_of_nonpos_of_nonneg (h3 j) (hu j)).1 h2 j (Finset.mem_univ j)
+      refine Finset.sum_eq_zero fun j _ => ?_
+      rcases mul_eq_zero.1 (h3 j) with h4 | h4
+      · rw [h4, zero_mul]
+      · rw [hw _ ⟨j, Finset.mem_filter.2 ⟨Finset.mem_univ j, h4⟩, rfl⟩, mul_zero]
+  · obtain ⟨σ, J, h1, h2⟩ := ih
+    refine ⟨σ.trans (mirrorMap i), J, fun x y => ?_, ?_⟩
+    · change gridProduct (mirrorAt i (σ x)) (mirrorAt i (σ y)) = _
+      rw [mirror_product, h1]
+    · have h3 : atRightAngles (deafTo u : Set (Fin 8 → ℤ)) =
+          (atRightAngles (deafTo (mirrorAt i u) : Set (Fin 8 → ℤ))).map (mirrorMap i : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) := by
+        ext w
+        rw [AddSubgroup.mem_map]
+        constructor
+        · intro hw
+          refine ⟨mirrorAt i w, fun r hr => ?_, mirror_twice i w⟩
+          obtain ⟨h4, h5⟩ := mem_deaf.1 hr
+          rw [mirror_flip]
+          exact hw _ (mem_deaf.2 ⟨by rw [mirror_product]; exact h4, by rw [← mirror_flip]; exact h5⟩)
+        · rintro ⟨w, hw, rfl⟩ r hr
+          obtain ⟨h4, h5⟩ := mem_deaf.1 hr
+          change gridProduct r (mirrorAt i w) = 0
+          rw [mirror_flip]
+          exact hw _ (mem_deaf.2 ⟨by rw [mirror_product]; exact h4, by rw [mirror_product]; exact h5⟩)
+      rw [h3, h2, AddSubgroup.map_map]
+      rfl
+
+/-- The determinant, expanded along the first row, zeros left out. This form can be evaluated quickly. -/
+private def rowDet : (n : ℕ) → Matrix (Fin n) (Fin n) ℤ → ℤ
+  | 0, _ => 1
+  | n + 1, M => ∑ j : Fin (n + 1),
+      if M 0 j = 0 then 0 else (-1) ^ (j : ℕ) * M 0 j * rowDet n (M.submatrix Fin.succ j.succAbove)
+
+/-- It is the determinant. -/
+private theorem rowDet_eq : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℤ), rowDet n M = M.det
+  | 0, M => by simp [rowDet]
+  | n + 1, M => by
+    rw [rowDet, Matrix.det_succ_row_zero]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [rowDet_eq n]
+    split_ifs with h
+    · rw [h]; ring
+    · rfl
+
+/-- The table of the products of some of the eight strings, filled up with ones. -/
+private def faceTable (J : Finset (Fin 8)) : Matrix (Fin 8) (Fin 8) ℤ :=
+  fun i j => if j ∈ J then gridProduct (Pi.single i 1) (Pi.single j 1) else if i = j then 1 else 0
+
+/-- The largest number of elements of the lock beside zero, one, two and up to eight independent lights. -/
+def largestLock : Fin 9 → ℕ := ![1, 30, 36, 24, 16, 8, 4, 2, 1]
+
+/-- The determinants of all `256` choices among the eight strings, checked by computation. They are positive, for each
+number of lights at most as large as `largestLock` says, and `36` for two choices only. -/
+private theorem face_locks : ∀ J : Finset (Fin 8), 0 < rowDet 8 (faceTable J) ∧
+    (∀ k : Fin 9, Jᶜ.card = k → rowDet 8 (faceTable J) ≤ largestLock k) ∧
+      (rowDet 8 (faceTable J) = 36 → J = {0, 1, 2, 4, 6, 7} ∨ J = {0, 1, 2, 4, 5, 7}) := by
+  decide +kernel
+
+/-- For each number of lights a choice of strings with the largest determinant. -/
+private def largestFace : Fin 9 → Finset (Fin 8) :=
+  ![Finset.univ, {0, 1, 2, 4, 5, 6, 7}, {0, 1, 2, 4, 5, 7}, {0, 1, 2, 4, 6}, {0, 1, 4, 6}, {0, 1, 4}, {0, 1}, {0}, ∅]
+
+/-- These choices reach the numbers of `largestLock`. -/
+private theorem face_locks_reached : ∀ k : Fin 9, (largestFace k)ᶜ.card = k ∧
+    rowDet 8 (faceTable (largestFace k)) = largestLock k := by
+  decide +kernel
+
+/-- No determinant is larger than `36`. -/
+private theorem face_bound (J : Finset (Fin 8)) : rowDet 8 (faceTable J) ≤ 36 := by
+  have h : Jᶜ.card < 9 := Nat.lt_succ_of_le (Finset.card_le_univ _)
+  refine ((face_locks J).2.1 ⟨_, h⟩ rfl).trans ?_
+  exact_mod_cast (by decide : ∀ k : Fin 9, largestLock k ≤ 36) _
+
+/-- The whole-number sums of the columns of a table form a part of the grid, and as many copies of it fill the grid as
+the determinant says. -/
+private theorem index_of_range {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (h : A.det ≠ 0) :
+    (A.mulVecLin.toAddMonoidHom.range).index = A.det.natAbs := by
+  have inj : Function.Injective A.mulVecLin.toAddMonoidHom := by
+    rw [injective_iff_map_eq_zero]
+    exact fun v hv => Matrix.eq_zero_of_mulVec_eq_zero h hv
+  rw [AddSubgroup.index_eq_natAbs_det (Pi.basisFun ℤ (Fin n)) _
+    ((Pi.basisFun ℤ (Fin n)).map (AddMonoidHom.ofInjective inj).toIntLinearEquiv), Pi.basisFun_det]
+  congr 1
+  rw [← Matrix.det_transpose]
+  change Matrix.det _ = Matrix.det _
+  congr 1
+  ext i j
+  change (A.mulVec (Pi.basisFun ℤ (Fin n) i)) j = A.transpose i j
+  simp
+
+/-- The chosen strings and the lights that belong to the others, as the columns of a table. -/
+private def faceColumns (J : Finset (Fin 8)) : Matrix (Fin 8) (Fin 8) ℤ :=
+  fun i j => if j ∈ J then (Pi.single j 1 : Fin 8 → ℤ) i else lightOf j i
+
+/-- The products of the eight strings with these columns. -/
+private theorem face_product (J : Finset (Fin 8)) :
+    faceTable Finset.univ * faceColumns J = faceTable J := by
+  ext i j
+  have h1 : (faceTable Finset.univ * faceColumns J) i j =
+      gridProduct (Pi.single i 1) (fun k => faceColumns J k j) := by
+    rw [product_comm, product_sum, Matrix.mul_apply]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [faceTable, ite_eq_left (Finset.mem_univ k), product_comm, mul_comm]
+  rw [h1]
+  by_cases hj : j ∈ J
+  · have h2 : (fun k => faceColumns J k j) = Pi.single j 1 := funext fun k => by simp [faceColumns, hj]
+    rw [h2]
+    simp [faceTable, hj]
+  · have h2 : (fun k => faceColumns J k j) = lightOf j := funext fun k => by simp [faceColumns, hj]
+    rw [h2, product_light]
+    simp [faceTable, hj, Pi.single_apply, eq_comm]
+
+/-- The determinant of these columns. -/
+private theorem face_det (J : Finset (Fin 8)) : (faceColumns J).det = rowDet 8 (faceTable J) := by
+  have h1 : (faceTable Finset.univ).det = 1 := by
+    rw [← rowDet_eq]
+    decide +kernel
+  rw [rowDet_eq, ← face_product J, Matrix.det_mul, h1, one_mul]
+
+/-- A light beside the chosen strings has the product zero with each of them. -/
+private theorem right_face (J : Finset (Fin 8)) (w : Fin 8 → ℤ) :
+    w ∈ atRightAngles (faceStrings J) ↔ ∀ i ∈ J, gridProduct (Pi.single i 1) w = 0 :=
+  ⟨fun h i hi => h _ ⟨i, hi, rfl⟩, by rintro h _ ⟨i, hi, rfl⟩; exact h i hi⟩
+
+/-- A vector feels none of the lights beside the chosen strings exactly if only the chosen strings occur in it. -/
+private theorem right_right_face (J : Finset (Fin 8)) (x : Fin 8 → ℤ) :
+    x ∈ atRightAngles (atRightAngles (faceStrings J) : Set (Fin 8 → ℤ)) ↔ ∀ i ∉ J, x i = 0 := by
+  constructor
+  · intro h i hi
+    have h1 := h (lightOf i) ((right_face J _).2 fun j hj => by
+      rw [product_light, Pi.single_eq_of_ne (show i ≠ j from fun h2 => hi (by rw [h2]; exact hj))])
+    rwa [product_comm, product_light] at h1
+  · intro h w hw
+    rw [product_comm, product_sum]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    by_cases hi : i ∈ J
+    · rw [(right_face J w).1 hw i hi, mul_zero]
+    · rw [h i hi, zero_mul]
+
+/-- The columns span exactly the sums that `lockSize` speaks of. -/
+private theorem face_reach (J : Finset (Fin 8)) :
+    atRightAngles (atRightAngles (faceStrings J) : Set (Fin 8 → ℤ)) ⊔ atRightAngles (faceStrings J) =
+      (faceColumns J).mulVecLin.toAddMonoidHom.range := by
+  refine le_antisymm (sup_le (fun x hx => ?_) fun w hw => ?_) ?_
+  · refine ⟨x, funext fun i => ?_⟩
+    change ((faceColumns J).mulVec x) i = x i
+    rw [Matrix.mulVec, dotProduct, Finset.sum_eq_single i]
+    · by_cases hi : i ∈ J
+      · simp [faceColumns, hi]
+      · rw [(right_right_face J x).1 hx i hi, mul_zero]
+    · intro k _ hk
+      by_cases hk' : k ∈ J
+      · simp [faceColumns, hk', hk.symm]
+      · rw [(right_right_face J x).1 hx k hk', mul_zero]
+    · exact fun h => absurd (Finset.mem_univ i) h
+  · refine ⟨fun j => gridProduct (Pi.single j 1) w, funext fun i => ?_⟩
+    change ((faceColumns J).mulVec fun j => gridProduct (Pi.single j 1) w) i = w i
+    rw [Matrix.mulVec, dotProduct, entry_eq w i]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases hj : j ∈ J
+    · rw [(right_face J w).1 hw j hj, mul_zero, mul_zero]
+    · simp [faceColumns, hj, light_symm i j]
+  · rintro _ ⟨c, rfl⟩
+    change (faceColumns J).mulVec c ∈ _
+    have h1 : (faceColumns J).mulVec c = ∑ j, c j • fun i => faceColumns J i j := funext fun i => by
+      rw [Matrix.mulVec, dotProduct, Finset.sum_apply]
+      exact Finset.sum_congr rfl fun j _ => by rw [Pi.smul_apply, smul_eq_mul, mul_comm]
+    rw [h1]
+    refine sum_mem fun j _ => zsmul_mem ?_ (c j)
+    by_cases hj : j ∈ J
+    · refine AddSubgroup.mem_sup_left ((right_right_face J _).2 fun i hi => ?_)
+      simp [faceColumns, hj, show i ≠ j from fun h => hi (h ▸ hj)]
+    · refine AddSubgroup.mem_sup_right ((right_face J _).2 fun i hi => ?_)
+      have h2 : (fun k => faceColumns J k j) = lightOf j := funext fun k => by simp [faceColumns, hj]
+      rw [h2, product_light, Pi.single_eq_of_ne (show j ≠ i from fun h => hj (by rw [h]; exact hi))]
+
+/-- So the lock beside the chosen strings has as many elements as the determinant says. -/
+private theorem face_lock (J : Finset (Fin 8)) : (lockSize (faceStrings J) : ℤ) = rowDet 8 (faceTable J) := by
+  have h4 := (face_locks J).1
+  rw [lockSize, face_reach, index_of_range _ (by rw [face_det]; exact h4.ne'), face_det]
+  exact Int.natAbs_of_nonneg h4.le
+
+/-- Up to a symmetry of the grid, every set of strings has the lights and the lock of some of the eight strings. -/
+private theorem lock_of_a_face {T : Set (Fin 8 → ℤ)} (hT : ∀ r ∈ T, r ∈ gridStrings) :
+    ∃ σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ), ∃ J : Finset (Fin 8), (∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) ∧
+      atRightAngles T = (atRightAngles (faceStrings J)).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) ∧
+      atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) =
+        (atRightAngles (atRightAngles (faceStrings J) : Set (Fin 8 → ℤ))).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) ∧
+      (lockSize T : ℤ) = rowDet 8 (faceTable J) := by
+  obtain ⟨u, hu⟩ := same_lights hT
+  obtain ⟨σ, J, h1, h2⟩ := lights_of_a_face u
+  rw [← hu] at h2
+  have h3 : atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) =
+      (atRightAngles (atRightAngles (faceStrings J) : Set (Fin 8 → ℤ))).map
+        (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) := by
+    rw [h2]
+    ext x
+    rw [AddSubgroup.mem_map]
+    constructor
+    · intro hx
+      refine ⟨σ.symm x, fun w hw => ?_, σ.apply_symm_apply x⟩
+      rw [← h1, σ.apply_symm_apply]
+      exact hx _ ⟨w, hw, rfl⟩
+    · rintro ⟨x, hx, rfl⟩ _ ⟨w, hw, rfl⟩
+      exact (h1 w x).trans (hx w hw)
+  refine ⟨σ, J, h1, h2, h3, ?_⟩
+  rw [← face_lock J, lockSize, h3, h2, ← AddSubgroup.map_sup, AddSubgroup.index_map_equiv, lockSize]
+
+/-- The charges of the vector `r` under a stack of three and a stack of two, given by the strings `s`, and under the
+light `v`. -/
+def chargesUnder (s : Fin 3 → Fin 8 → ℤ) (v r : Fin 8 → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+  (gridProduct r (s 0), gridProduct r (s 1), gridProduct r (s 2), gridProduct r v)
+
+/-- The charges of a positron, an up-type antiquark and a quark doublet. Together they are a `10` of the group `SU(5)`.
+-/
+def tenCharges : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  ((⟨[6], [], [], [-4], [1], []⟩ : Content).weights : Multiset (ℤ × ℤ × ℤ × ℤ))
+
+/-- The charges of a lepton doublet and a down-type antiquark. Together they are a `5̄` of the group `SU(5)`. -/
+def fiveCharges : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  ((⟨[], [-3], [], [2], [], []⟩ : Content).weights : Multiset (ℤ × ℤ × ℤ × ℤ))
+
+/-- The charges of the twenty strings that feel only one of two copies, under this copy: six belong to its stack of
+three, two to its stack of two, and twelve have the charges of the `X` and `Y` particles of grand unification. -/
+def oneCopyCharges : Multiset (ℤ × ℤ × ℤ × ℤ) :=
+  {(2, -1, 0, 0), (-1, 2, 0, 0), (1, 1, 0, 0), (-2, 1, 0, 0), (1, -2, 0, 0), (-1, -1, 0, 0), (0, 0, 2, 0),
+    (0, 0, -2, 0)} + ((⟨[], [], [], [], [-5], [5]⟩ : Content).weights : Multiset (ℤ × ℤ × ℤ × ℤ))
+
+/-- The charges of the `240` strings under two copies of the forces of the Standard Model. Twenty strings feel only the
+first copy, and twenty feel only the second. The other `200` feel both. Up to mirror images they have the charges of a
+field of `tenCharges` under one copy and those of a field of `fiveCharges` under the other. -/
+def twoCopyCharges : Multiset ((ℤ × ℤ × ℤ × ℤ) × ℤ × ℤ × ℤ × ℤ) :=
+  oneCopyCharges.map (fun c => (c, 0)) + oneCopyCharges.map (fun c => (0, c)) +
+    (tenCharges ×ˢ fiveCharges + fiveCharges ×ˢ tenCharges.map fun c => -c) +
+      (tenCharges ×ˢ fiveCharges + fiveCharges ×ˢ tenCharges.map fun c => -c).map fun c => -c
+
+/-- The strings of the stacks of the first copy. -/
+private def faceA : Fin 3 → Fin 8 → ℤ := ![Pi.single 0 1, Pi.single 2 1, Pi.single 1 1]
+/-- The strings of the stacks of the second copy, for the first of the two choices with `36`. -/
+private def faceB : Fin 3 → Fin 8 → ℤ := ![Pi.single 6 1, Pi.single 7 1, Pi.single 4 1]
+/-- The strings of the stacks of the second copy, for the second choice. -/
+private def faceC : Fin 3 → Fin 8 → ℤ := ![Pi.single 4 1, Pi.single 5 1, Pi.single 7 1]
+/-- The hypercharge of the second copy, for the first choice. -/
+private def lightB : Fin 8 → ℤ := ![0, 0, 0, 0, 3, 6, 4, 2]
+/-- The hypercharge of the second copy, for the second choice. -/
+private def lightC : Fin 8 → ℤ := ![0, 0, 0, 0, -2, -4, -6, -3]
+
+/-- The charges of the `240` strings for the first choice, checked by computation. -/
+private theorem copies_table_B : gridStrings.val.map
+    (fun r => (chargesUnder faceA (lightOf 3) r, chargesUnder faceB lightB r)) = twoCopyCharges := by decide +kernel
+
+/-- The charges of the `240` strings for the second choice, checked by computation. -/
+private theorem copies_table_C : gridStrings.val.map
+    (fun r => (chargesUnder faceA (lightOf 3) r, chargesUnder faceC lightC r)) = twoCopyCharges := by decide +kernel
+
+/-- The light of the second copy acts as hypercharge, for the first choice. -/
+private theorem hypercharge_B : CarriesHypercharge lightB :=
+  ⟨![Pi.single 6 1, Pi.single 7 1, Pi.single 4 1, Pi.single 0 1, Pi.single 2 1, ![-2, -3, -4, -5, -4, -3, -2, -1],
+    Pi.single 1 1], by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- The light of the second copy acts as hypercharge, for the second choice. -/
+private theorem hypercharge_C : CarriesHypercharge lightC :=
+  ⟨![Pi.single 4 1, Pi.single 5 1, Pi.single 7 1, Pi.single 0 1, Pi.single 2 1, ![-2, -3, -4, -5, -4, -3, -2, -1],
+    Pi.single 1 1], by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- Beside the strings `T` the forces are those of the Standard Model twice. The strings `s` belong to a stack of three
+and a stack of two, the strings `t` to another two such stacks, and they have the product zero with each other. There
+are no further forces: every vector that feels none of the lights beside `T` is a sum of these six strings and their
+opposites. The vectors `v` and `w` are two of these lights with the product zero. Each acts as hypercharge, `v` for the
+first copy and `w` for the second. The strings have the charges of `twoCopyCharges`. And the charges of all vectors of
+the grid are exactly those that obey the lock of six for each copy and one more condition: the hypercharge number of the
+second copy is twice that of the first, up to a multiple of five. -/
+def TwoCopies (T : Set (Fin 8 → ℤ)) (s t : Fin 3 → Fin 8 → ℤ) (v w : Fin 8 → ℤ) : Prop :=
+  ((∀ i j, gridProduct (s i) (s j) = threeAndTwo i j) ∧ (∀ i j, gridProduct (t i) (t j) = threeAndTwo i j) ∧
+      ∀ i j, gridProduct (s i) (t j) = 0) ∧
+    atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) = AddSubgroup.closure (Set.range s ∪ Set.range t) ∧
+    (v ∈ atRightAngles T ∧ w ∈ atRightAngles T ∧ gridProduct v w = 0 ∧ CarriesHypercharge v ∧ CarriesHypercharge w) ∧
+    gridStrings.val.map (fun r => (chargesUnder s v r, chargesUnder t w r)) = twoCopyCharges ∧
+    ∀ c d : Fin 4 → ℤ, (∃ x : Fin 8 → ℤ,
+        c = ![gridProduct x (s 0), gridProduct x (s 1), gridProduct x (s 2), gridProduct x v] ∧
+          d = ![gridProduct x (t 0), gridProduct x (t 1), gridProduct x (t 2), gridProduct x w]) ↔
+      c ∈ lockCharges 6 ∧ d ∈ lockCharges 6 ∧ 5 ∣ d 3 - 2 * c 3
+
+/-- There is a vector with any given whole numbers as its products with the eight strings. -/
+private theorem with_products (g : Fin 8 → ℤ) : ∃ x : Fin 8 → ℤ, (∀ i, gridProduct x (Pi.single i 1) = g i) ∧
+    ∀ k, x k = ∑ i, lightOf k i * g i := by
+  refine ⟨fun k => ∑ i, lightOf k i * g i, fun i => ?_, fun k => rfl⟩
+  simp only [product_eq, lightOf, Fin.sum_univ_eight]
+  fin_cases i <;> simp <;> ring
+
+/-- A vector that feels none of the lights beside the chosen strings is a sum of these strings and their opposites. -/
+private theorem face_closure (J : Finset (Fin 8)) : atRightAngles (atRightAngles (faceStrings J) : Set (Fin 8 → ℤ)) =
+    AddSubgroup.closure (faceStrings J) := by
+  refine le_antisymm (fun x hx => ?_) ((AddSubgroup.closure_le _).2 fun r hr w hw => ?_)
+  · rw [← Finset.univ_sum_single x]
+    refine sum_mem fun i _ => ?_
+    by_cases hi : i ∈ J
+    · have h1 : (Pi.single i (x i) : Fin 8 → ℤ) = x i • Pi.single i 1 := by
+        rw [← Pi.single_smul, smul_eq_mul, mul_one]
+      rw [h1]
+      exact zsmul_mem (AddSubgroup.subset_closure (show Pi.single i 1 ∈ faceStrings J from ⟨i, hi, rfl⟩)) _
+    · rw [(right_right_face J x).1 hx i hi, Pi.single_zero]
+      exact zero_mem _
+  · rw [product_comm]
+    exact hw r hr
+
+/-- The six strings of the first choice. -/
+private theorem faceB_strings : faceStrings {0, 1, 2, 4, 6, 7} = Set.range faceA ∪ Set.range faceB := by
+  ext r
+  simp only [faceStrings, Set.mem_ofPred_eq, Finset.mem_insert, Finset.mem_singleton, Set.mem_union, Set.mem_range,
+    Fin.exists_fin_succ, IsEmpty.exists_iff, faceA, faceB, exists_eq_or_imp, exists_eq_left]
+  simp [eq_comm]
+  tauto
+
+/-- The six strings of the second choice. -/
+private theorem faceC_strings : faceStrings {0, 1, 2, 4, 5, 7} = Set.range faceA ∪ Set.range faceC := by
+  ext r
+  simp only [faceStrings, Set.mem_ofPred_eq, Finset.mem_insert, Finset.mem_singleton, Set.mem_union, Set.mem_range,
+    Fin.exists_fin_succ, IsEmpty.exists_iff, faceA, faceC, exists_eq_or_imp, exists_eq_left]
+  simp [eq_comm]
+  tauto
+
+/-- The first choice gives two copies. -/
+private theorem copies_B : TwoCopies (faceStrings {0, 1, 2, 4, 6, 7}) faceA faceB (lightOf 3) lightB := by
+  refine ⟨⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, ?_, ⟨?_, ?_, by decide +kernel, hypercharge_light,
+    hypercharge_B⟩, copies_table_B, fun c d => ⟨?_, ?_⟩⟩
+  · rw [face_closure, faceB_strings]
+  · exact (right_face _ _).2 (by decide +kernel)
+  · exact (right_face _ _).2 (by decide +kernel)
+  · rintro ⟨x, rfl, rfl⟩
+    change (6 : ℤ) ∣ gridProduct x (lightOf 3) - 3 * gridProduct x (Pi.single 1 1) +
+      2 * (gridProduct x (Pi.single 0 1) - gridProduct x (Pi.single 2 1)) ∧
+      (6 : ℤ) ∣ gridProduct x lightB - 3 * gridProduct x (Pi.single 4 1) +
+        2 * (gridProduct x (Pi.single 6 1) - gridProduct x (Pi.single 7 1)) ∧
+      (5 : ℤ) ∣ gridProduct x lightB - 2 * gridProduct x (lightOf 3)
+    have h1 : gridProduct x lightB = 3 * gridProduct x (Pi.single 4 1) + 6 * gridProduct x (Pi.single 5 1) +
+        4 * gridProduct x (Pi.single 6 1) + 2 * gridProduct x (Pi.single 7 1) := by
+      simp only [product_eq, lightB]
+      simp
+      ring
+    rw [h1, product_light]
+    simp only [product_eq]
+    simp
+    refine ⟨by omega, by omega, by omega⟩
+  · rintro ⟨h1, h2, h3⟩
+    replace h1 : (6 : ℤ) ∣ c 3 - 3 * c 2 + 2 * (c 0 - c 1) := h1
+    replace h2 : (6 : ℤ) ∣ d 3 - 3 * d 2 + 2 * (d 0 - d 1) := h2
+    obtain ⟨p, hp⟩ : ∃ p, 6 * p = d 3 - 3 * d 2 - 4 * d 0 - 2 * d 1 := by
+      obtain ⟨n, hn⟩ := h2
+      exact ⟨n - d 0, by linarith⟩
+    obtain ⟨q, hq⟩ : ∃ q, 30 * q = c 3 - (10 * c 0 + 20 * c 1 + 15 * c 2 + 24 * d 2 + 18 * p + 12 * d 0 + 6 * d 1) := by
+      have h4 : (30 : ℤ) ∣ c 3 - (10 * c 0 + 20 * c 1 + 15 * c 2 + 24 * d 2 + 18 * p + 12 * d 0 + 6 * d 1) := by omega
+      obtain ⟨q, hq⟩ := h4
+      exact ⟨q, hq.symm⟩
+    obtain ⟨x, h4, h5⟩ := with_products ![c 0, c 2, c 1, q, d 2, p, d 0, d 1]
+    refine ⟨x, funext fun i => ?_, funext fun i => ?_⟩
+    · fin_cases i
+      · exact (h4 0).symm
+      · exact (h4 2).symm
+      · exact (h4 1).symm
+      · change c 3 = gridProduct x (lightOf 3)
+        rw [product_light, h5]
+        simp [Fin.sum_univ_eight, lightOf]
+        linarith
+    · fin_cases i
+      · exact (h4 6).symm
+      · exact (h4 7).symm
+      · exact (h4 4).symm
+      · change d 3 = gridProduct x lightB
+        have h6 : gridProduct x lightB = 3 * gridProduct x (Pi.single 4 1) + 6 * gridProduct x (Pi.single 5 1) +
+            4 * gridProduct x (Pi.single 6 1) + 2 * gridProduct x (Pi.single 7 1) := by
+          simp only [product_eq, lightB]
+          simp
+          ring
+        rw [h6, h4, h4, h4, h4]
+        simp
+        linarith
+
+/-- The second choice gives two copies. -/
+private theorem copies_C : TwoCopies (faceStrings {0, 1, 2, 4, 5, 7}) faceA faceC (lightOf 3) lightC := by
+  refine ⟨⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, ?_, ⟨?_, ?_, by decide +kernel, hypercharge_light,
+    hypercharge_C⟩, copies_table_C, fun c d => ⟨?_, ?_⟩⟩
+  · rw [face_closure, faceC_strings]
+  · exact (right_face _ _).2 (by decide +kernel)
+  · exact (right_face _ _).2 (by decide +kernel)
+  · rintro ⟨x, rfl, rfl⟩
+    change (6 : ℤ) ∣ gridProduct x (lightOf 3) - 3 * gridProduct x (Pi.single 1 1) +
+      2 * (gridProduct x (Pi.single 0 1) - gridProduct x (Pi.single 2 1)) ∧
+      (6 : ℤ) ∣ gridProduct x lightC - 3 * gridProduct x (Pi.single 7 1) +
+        2 * (gridProduct x (Pi.single 4 1) - gridProduct x (Pi.single 5 1)) ∧
+      (5 : ℤ) ∣ gridProduct x lightC - 2 * gridProduct x (lightOf 3)
+    have h1 : gridProduct x lightC = -(2 * gridProduct x (Pi.single 4 1) + 4 * gridProduct x (Pi.single 5 1) +
+        6 * gridProduct x (Pi.single 6 1) + 3 * gridProduct x (Pi.single 7 1)) := by
+      simp only [product_eq, lightC]
+      simp
+      ring
+    rw [h1, product_light]
+    simp only [product_eq]
+    simp
+    refine ⟨by omega, by omega, by omega⟩
+  · rintro ⟨h1, h2, h3⟩
+    replace h1 : (6 : ℤ) ∣ c 3 - 3 * c 2 + 2 * (c 0 - c 1) := h1
+    replace h2 : (6 : ℤ) ∣ d 3 - 3 * d 2 + 2 * (d 0 - d 1) := h2
+    obtain ⟨p, hp⟩ : ∃ p, 6 * p = -d 3 - 3 * d 2 - 2 * d 0 - 4 * d 1 := by
+      obtain ⟨n, hn⟩ := h2
+      exact ⟨-n - d 2 - d 1, by linarith⟩
+    obtain ⟨q, hq⟩ : ∃ q, 30 * q = c 3 - (10 * c 0 + 20 * c 1 + 15 * c 2 + 24 * d 0 + 18 * d 1 + 12 * p + 6 * d 2) := by
+      have h4 : (30 : ℤ) ∣ c 3 - (10 * c 0 + 20 * c 1 + 15 * c 2 + 24 * d 0 + 18 * d 1 + 12 * p + 6 * d 2) := by omega
+      obtain ⟨q, hq⟩ := h4
+      exact ⟨q, hq.symm⟩
+    obtain ⟨x, h4, h5⟩ := with_products ![c 0, c 2, c 1, q, d 0, d 1, p, d 2]
+    refine ⟨x, funext fun i => ?_, funext fun i => ?_⟩
+    · fin_cases i
+      · exact (h4 0).symm
+      · exact (h4 2).symm
+      · exact (h4 1).symm
+      · change c 3 = gridProduct x (lightOf 3)
+        rw [product_light, h5]
+        simp [Fin.sum_univ_eight, lightOf]
+        linarith
+    · fin_cases i
+      · exact (h4 4).symm
+      · exact (h4 5).symm
+      · exact (h4 7).symm
+      · change d 3 = gridProduct x lightC
+        have h6 : gridProduct x lightC = -(2 * gridProduct x (Pi.single 4 1) +
+            4 * gridProduct x (Pi.single 5 1) + 6 * gridProduct x (Pi.single 6 1) +
+              3 * gridProduct x (Pi.single 7 1)) := by
+          simp only [product_eq, lightC]
+          simp
+          ring
+        rw [h6, h4, h4, h4, h4]
+        simp
+        linarith
+
+/-- A symmetry of the grid takes the strings to the strings. -/
+private theorem strings_moved (σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)) (h : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) :
+    gridStrings.val.map σ = gridStrings.val := by
+  have h1 : gridStrings.map ⟨σ, σ.injective⟩ = gridStrings := by
+    ext r
+    rw [Finset.mem_map]
+    constructor
+    · rintro ⟨a, ha, rfl⟩
+      rw [mem_gridStrings] at ha ⊢
+      exact (h a a).trans ha
+    · intro hr
+      refine ⟨σ.symm r, ?_, σ.apply_symm_apply r⟩
+      rw [mem_gridStrings] at hr ⊢
+      rw [← h, σ.apply_symm_apply, hr]
+  exact congrArg Finset.val h1
+
+/-- It takes a light that acts as hypercharge to another one. -/
+private theorem hypercharge_moved {σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)}
+    (h : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y) {v : Fin 8 → ℤ} (hv : CarriesHypercharge v) :
+    CarriesHypercharge (σ v) := by
+  obtain ⟨s, h1, h2, h3⟩ := hv
+  refine ⟨fun j => σ (s j), fun j k => by rw [h]; exact h1 j k, fun j => by rw [h]; exact h2 j, ?_⟩
+  rw [← h3]
+  conv_lhs => rw [← strings_moved σ h, Multiset.map_map]
+  refine Multiset.map_congr rfl fun r _ => ?_
+  simp only [Function.comp, h]
+
+/-- It takes two copies to two copies. -/
+private theorem copies_moved {T : Set (Fin 8 → ℤ)} {F : Set (Fin 8 → ℤ)} {s t : Fin 3 → Fin 8 → ℤ} {v w : Fin 8 → ℤ}
+    (hF : TwoCopies F s t v w) {σ : (Fin 8 → ℤ) ≃+ (Fin 8 → ℤ)} (h : ∀ x y, gridProduct (σ x) (σ y) = gridProduct x y)
+    (h2 : atRightAngles T = (atRightAngles F).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)))
+    (h3 : atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) =
+      (atRightAngles (atRightAngles F : Set (Fin 8 → ℤ))).map (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ))) :
+    TwoCopies T (fun i => σ (s i)) (fun i => σ (t i)) (σ v) (σ w) := by
+  obtain ⟨⟨a1, a2, a3⟩, a4, ⟨a5, a6, a7, a8, a9⟩, a10, a11⟩ := hF
+  refine ⟨⟨fun i j => by rw [h, a1], fun i j => by rw [h, a2], fun i j => by rw [h, a3]⟩, ?_,
+    ⟨?_, ?_, by rw [h, a7], hypercharge_moved h a8, hypercharge_moved h a9⟩, ?_, fun c d => ?_⟩
+  · rw [h3, a4, AddMonoidHom.map_closure, Set.image_union, ← Set.range_comp, ← Set.range_comp]
+    rfl
+  · rw [h2]
+    exact ⟨v, a5, rfl⟩
+  · rw [h2]
+    exact ⟨w, a6, rfl⟩
+  · rw [← a10]
+    conv_lhs => rw [← strings_moved σ h, Multiset.map_map]
+    refine Multiset.map_congr rfl fun r _ => ?_
+    simp only [Function.comp, chargesUnder, h]
+  · rw [← a11 c d]
+    constructor
+    · rintro ⟨x, h4, h5⟩
+      obtain ⟨y, rfl⟩ := σ.surjective x
+      exact ⟨y, by rw [h4]; simp only [h], by rw [h5]; simp only [h]⟩
+    · rintro ⟨x, h4, h5⟩
+      exact ⟨σ x, by rw [h4]; simp only [h], by rw [h5]; simp only [h]⟩
+
+/-- The products of the six strings of two copies with each other. -/
+private def twiceTable : Matrix (Fin 6) (Fin 6) ℤ :=
+  !![2, -1, 0, 0, 0, 0; -1, 2, 0, 0, 0, 0; 0, 0, 2, 0, 0, 0; 0, 0, 0, 2, -1, 0; 0, 0, 0, -1, 2, 0; 0, 0, 0, 0, 0, 2]
+
+/-- Beside two copies the lock has `36` elements. -/
+private theorem lock_of_two_copies {T : Set (Fin 8 → ℤ)} {s t : Fin 3 → Fin 8 → ℤ} {v w : Fin 8 → ℤ}
+    (h : TwoCopies T s t v w) :
+    lockSize T = 36 := by
+  obtain ⟨⟨a1, a2, a3⟩, a4, -, -, a11⟩ := h
+  obtain ⟨S, hS⟩ : ∃ S : Fin 6 → Fin 8 → ℤ, S = ![s 0, s 1, s 2, t 0, t 1, t 2] := ⟨_, rfl⟩
+  have table : ∀ i j, gridProduct (S i) (S j) = twiceTable i j := by
+    intro i j
+    rw [hS]
+    fin_cases i <;> fin_cases j <;> simp [twiceTable, a1, a2, a3, threeAndTwo, product_comm (t _) (s _)]
+  have range_S : Set.range S = Set.range s ∪ Set.range t := by
+    rw [hS]
+    ext r
+    simp only [Set.mem_union, Set.mem_range, Fin.exists_fin_succ, IsEmpty.exists_iff]
+    simp
+    tauto
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : (Fin 8 → ℤ) →+ (Fin 6 → ℤ), ∀ x i, ψ x i = gridProduct (S i) x :=
+    ⟨{ toFun := fun x i => gridProduct (S i) x
+       map_zero' := funext fun i => by simp [product_eq]
+       map_add' := fun x y => funext fun i => product_add_right _ _ _ }, fun _ _ => rfl⟩
+  have ker : ψ.ker = atRightAngles T := by
+    ext x
+    rw [AddMonoidHom.mem_ker]
+    constructor
+    · intro hx r hr
+      have h1 : atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) ≤ atRightAngles {x} := by
+        rw [a4, ← range_S, AddSubgroup.closure_le]
+        rintro _ ⟨i, rfl⟩ _ rfl
+        rw [product_comm, ← hψ, hx]
+        rfl
+      have h2 := h1 (show r ∈ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) from fun y hy => by
+        rw [product_comm]; exact hy r hr) x rfl
+      rwa [product_comm] at h2
+    · intro hx
+      funext i
+      have h1 : S i ∈ atRightAngles (atRightAngles T : Set (Fin 8 → ℤ)) := by
+        rw [a4, ← range_S]
+        exact AddSubgroup.subset_closure ⟨i, rfl⟩
+      rw [hψ, product_comm]
+      exact h1 x hx
+  have onto : Function.Surjective ψ := by
+    intro g
+    obtain ⟨A, hA⟩ : ∃ A, A = 2 * (3 * g 2 - 2 * (g 0 - g 1)) - 3 * g 5 + 2 * (g 3 - g 4) := ⟨_, rfl⟩
+    obtain ⟨x, h1, h2⟩ := (a11 ![g 0, g 1, g 2, 3 * g 2 - 2 * (g 0 - g 1)]
+      ![g 3, g 4, g 5, 2 * (3 * g 2 - 2 * (g 0 - g 1)) + 5 * A]).2 ⟨by
+        change (6 : ℤ) ∣ 3 * g 2 - 2 * (g 0 - g 1) - 3 * g 2 + 2 * (g 0 - g 1)
+        exact ⟨0, by ring⟩, by
+        change (6 : ℤ) ∣ 2 * (3 * g 2 - 2 * (g 0 - g 1)) + 5 * A - 3 * g 5 + 2 * (g 3 - g 4)
+        exact ⟨A, by rw [hA]; ring⟩, by
+        change (5 : ℤ) ∣ 2 * (3 * g 2 - 2 * (g 0 - g 1)) + 5 * A - 2 * (3 * g 2 - 2 * (g 0 - g 1))
+        exact ⟨A, by ring⟩⟩
+    refine ⟨x, funext fun i => ?_⟩
+    rw [hψ, product_comm, hS]
+    fin_cases i
+    · exact (congrFun h1 0).symm
+    · exact (congrFun h1 1).symm
+    · exact (congrFun h1 2).symm
+    · exact (congrFun h2 0).symm
+    · exact (congrFun h2 1).symm
+    · exact (congrFun h2 2).symm
+  have image : (atRightAngles (atRightAngles T : Set (Fin 8 → ℤ))).map ψ =
+      twiceTable.mulVecLin.toAddMonoidHom.range := by
+    have col : ∀ j, ψ (S j) = twiceTable.mulVec (Pi.single j 1) := fun j => funext fun i => by
+      rw [hψ, table]
+      simp
+    rw [a4, ← range_S, AddMonoidHom.map_closure]
+    refine le_antisymm ((AddSubgroup.closure_le _).2 ?_) ?_
+    · rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
+      exact ⟨Pi.single j 1, (col j).symm⟩
+    · rintro _ ⟨c, rfl⟩
+      change twiceTable.mulVec c ∈ _
+      have h1 : twiceTable.mulVec c = ∑ j, c j • ψ (S j) := by
+        simp only [col]
+        conv_lhs => rw [← Finset.univ_sum_single c, Matrix.mulVec_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← Matrix.mulVec_smul]
+        congr 1
+        rw [← Pi.single_smul, smul_eq_mul, mul_one]
+      rw [h1]
+      exact sum_mem fun j _ => zsmul_mem (AddSubgroup.subset_closure
+        (show ψ (S j) ∈ ψ '' Set.range S from ⟨S j, ⟨j, rfl⟩, rfl⟩)) _
+  have det : twiceTable.det = 36 := by
+    rw [← rowDet_eq]
+    decide +kernel
+  rw [lockSize, ← ker, ← AddSubgroup.comap_map_eq, AddSubgroup.index_comap_of_surjective _ onto, ker, image,
+    index_of_range _ (by rw [det]; norm_num), det]
+  rfl
+
+/-- Some of the eight strings, as a finite set of strings. -/
+private theorem face_image (J : Finset (Fin 8)) :
+    (Finset.image (fun i => Pi.single i 1) J : Finset (Fin 8 → ℤ)) ⊆ gridStrings ∧
+    ((Finset.image (fun i => Pi.single i 1) J : Finset (Fin 8 → ℤ)) : Set (Fin 8 → ℤ)) = faceStrings J := by
+  constructor
+  · intro r hr
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hr
+    exact (mem_gridStrings _).2 (single_two i)
+  · ext r
+    simp only [Finset.coe_image, Set.mem_image, faceStrings]
+    exact ⟨fun ⟨i, hi, h⟩ => ⟨i, hi, h.symm⟩, fun ⟨i, hi, h⟩ => ⟨i, hi, h.symm⟩⟩
+
+/-- **On the grid `E₈` the lock between forces and lights has at most `36` elements, and it has `36` exactly if the
+forces are those of the Standard Model twice.** The strings `T` can be any strings, with any number of lights left over
+beside them. `lockSize T` counts the elements of the lock, and `TwoCopies` says what the two copies are: stacks of
+three, two, three and two branes, two lights that act as hypercharge, one for each copy, and no other force. It also
+gives the charges of all `240` strings and of all vectors. The `36` is reached. It is the product of the numbers of
+branes of the four stacks, six for each copy. The two hypercharges do not span all lights beside `T`, which is why their
+charges obey one more condition, modulo five. The lock consists of those elements of the groups of the forces and of all
+these lights, taken together, that no string feels (known, not formalised). This is not the Standard Model and no anchor
+of it: nobody has seen a second copy, every quark and every lepton of one copy feels the other one too, every field has
+its mirror image, and the statement was found by looking at the grid. -/
+theorem tightest_lock_iff :
+    (∃ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings ∧ lockSize T = 36) ∧
+      ∀ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings →
+        0 < lockSize T ∧ lockSize T ≤ 36 ∧ (lockSize T = 36 ↔ ∃ s t v w, TwoCopies T s t v w) := by
+  constructor
+  · obtain ⟨h1, h2⟩ := face_image {0, 1, 2, 4, 6, 7}
+    exact ⟨_, h1, by rw [h2]; exact lock_of_two_copies copies_B⟩
+  · intro T hT
+    obtain ⟨σ, J, h1, h2, h3, h4⟩ := lock_of_a_face (T := (T : Set (Fin 8 → ℤ))) fun r hr => hT hr
+    obtain ⟨h5, -, h7⟩ := face_locks J
+    have h6 := face_bound J
+    rw [← h4] at h5 h6 h7
+    refine ⟨by exact_mod_cast h5, by exact_mod_cast h6, fun h8 => ?_, ?_⟩
+    · rcases h7 (by exact_mod_cast h8) with rfl | rfl
+      · exact ⟨_, _, _, _, copies_moved copies_B h1 h2 h3⟩
+      · exact ⟨_, _, _, _, copies_moved copies_C h1 h2 h3⟩
+    · rintro ⟨s, t, v, w, h8⟩
+      exact lock_of_two_copies h8
+
+/-- The charge of a vector under a sum of multiples of the eight lights. -/
+private theorem product_lights (a x : Fin 8 → ℤ) : gridProduct x (∑ j, a j • lightOf j) = ∑ j, a j * x j := by
+  have h : ∀ s : Finset (Fin 8), gridProduct x (∑ j ∈ s, a j • lightOf j) = ∑ j ∈ s, a j * x j := fun s => by
+    induction s using Finset.induction_on with
+    | empty => simp [product_eq]
+    | insert j s hj ih => rw [Finset.sum_insert hj, Finset.sum_insert hj, product_add_right, product_smul_right,
+        product_light, ih]
+  exact h Finset.univ
+
+/-- The number of independent lights beside the chosen strings is the number of the strings that were not chosen. -/
+private theorem face_rank (J : Finset (Fin 8)) : Module.finrank ℤ (atRightAngles (faceStrings J)) = Jᶜ.card := by
+  have mem : ∀ c : {i // i ∈ Jᶜ} → ℤ, ∑ j : Fin 8, (if h : j ∈ Jᶜ then c ⟨j, h⟩ else 0) • lightOf j ∈
+      atRightAngles (faceStrings J) := fun c =>
+    sum_mem fun j _ => by
+      by_cases h : j ∈ Jᶜ
+      · exact zsmul_mem ((right_face J _).2 fun i hi => by
+          rw [product_light, Pi.single_eq_of_ne (show j ≠ i from fun h2 =>
+            Finset.mem_compl.1 h (by rw [h2]; exact hi))]) _
+      · rw [dite_eq_right h, zero_smul]
+        exact zero_mem _
+  let e : atRightAngles (faceStrings J) ≃+ ({i // i ∈ Jᶜ} → ℤ) :=
+    { toFun := fun w i => gridProduct (Pi.single (i : Fin 8) 1) (w : Fin 8 → ℤ)
+      invFun := fun c => ⟨∑ j : Fin 8, (if h : j ∈ Jᶜ then c ⟨j, h⟩ else 0) • lightOf j, mem c⟩
+      left_inv := fun w => Subtype.ext (funext fun k => by
+        rw [entry_eq (w : Fin 8 → ℤ) k]
+        change (∑ j : Fin 8, (if h : j ∈ Jᶜ then gridProduct (Pi.single j 1) (w : Fin 8 → ℤ) else 0) • lightOf j) k = _
+        rw [Finset.sum_apply]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Pi.smul_apply, smul_eq_mul, mul_comm, light_symm]
+        by_cases h : j ∈ Jᶜ
+        · rw [dite_eq_left h]
+        · rw [dite_eq_right h, (right_face J _).1 w.2 j (by simpa using h)])
+      right_inv := fun c => funext fun i => by
+        change gridProduct (Pi.single (i : Fin 8) 1)
+          (∑ j : Fin 8, (if h : j ∈ Jᶜ then c ⟨j, h⟩ else 0) • lightOf j) = c i
+        rw [product_lights, Finset.sum_eq_single (i : Fin 8) (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
+          fun h => absurd (Finset.mem_univ _) h, Pi.single_eq_same, mul_one, dite_eq_left i.2]
+      map_add' := fun x y => funext fun i => product_add_right _ _ _ }
+  rw [LinearEquiv.finrank_eq e.toIntLinearEquiv, Module.finrank_pi, Fintype.card_coe]
+
+/-- **On the grid `E₈` the lock between forces and lights has at most `30` elements with one light, `36` with two and
+`24` with three.** For four, five, six, seven and eight independent lights the largest numbers are `16`, `8`, `4`, `2`
+and `1` (`largestLock`). Without any light the number is `1`: then every string feels none of the lights, and `lockSize`
+counts all of them as strings of the forces. Each of these numbers is reached. -/
+theorem largest_lock_for_each_number (k : Fin 9) :
+    IsGreatest {N : ℕ | ∃ T : Finset (Fin 8 → ℤ), T ⊆ gridStrings ∧
+      Module.finrank ℤ (atRightAngles (T : Set (Fin 8 → ℤ))) = k ∧ lockSize T = N} (largestLock k) := by
+  constructor
+  · obtain ⟨h1, h2⟩ := face_locks_reached k
+    obtain ⟨h3, h4⟩ := face_image (largestFace k)
+    refine ⟨_, h3, ?_, ?_⟩
+    · rw [h4, face_rank, h1]
+    · rw [h4]
+      exact_mod_cast (face_lock _).trans h2
+  · rintro N ⟨T, hT, h1, rfl⟩
+    obtain ⟨σ, J, -, h2, -, h3⟩ := lock_of_a_face (T := (T : Set (Fin 8 → ℤ))) fun r hr => hT hr
+    have h4 : Jᶜ.card = k := by
+      rw [← h1, h2, ← face_rank J]
+      exact LinearEquiv.finrank_eq ((atRightAngles (faceStrings J)).equivMapOfInjective
+        (σ : (Fin 8 → ℤ) →+ (Fin 8 → ℤ)) σ.injective).toIntLinearEquiv
+    have h5 := (face_locks J).2.1 k h4
+    rw [← h3] at h5
+    exact_mod_cast h5
+
+end TightestLock
 
 end SMAnchor
