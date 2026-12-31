@@ -1100,6 +1100,50 @@ The module proves:
   (`SMAnchor.filled_without_mirror_staying_together_iff`). If other pieces are allowed besides those named, pieces as in
   `SMAnchor.StacksWithoutMirror` with `n = 3` and `m = 2` can stay together with `4`, `5` and `6` arrows from `s` to
   `b`, and as many between `v` and `w` (`SMAnchor.more_families_staying_together_without_mirror`).
+- **Stacks that bind** (`SMAnchor.bound_stacks_carry_all_families`, `SMAnchor.three_stacks_are_bound_stacks`,
+  `SMAnchor.families_on_bound_stacks_iff`): let `R`, `s`, `b` and `c` be as in `SMAnchor.FourthColour`, with the charges
+  `zᵢ`, and let `K` be the sum of `zᵢ ∧ b` over `s`. Then the three charges `∑ zᵢ`, `b` and `c + ∑ zᵢ`
+  (`SMAnchor.boundCharge`) meet the demands of `SMAnchor.ThreeStacks` with `K` families, and `∑ zᵢ` is parallel to its
+  image. The other way round, let `a`, `b` and `c` be as in `SMAnchor.ThreeStacks` with `N ≥ 1` families, let `R` be a
+  mirror, let `b` be a pair of coprime numbers, and let `a` be parallel to its image. Then there are charges as in
+  `SMAnchor.FourthColour` with `∑ zᵢ = a`, with the same `b`, with `c + ∑ zᵢ` equal to the charge of the single brane or
+  of its image, whichever has the hypercharge `3`, and with `K = N`. The number of charges in `s` is the greatest common
+  divisor of the two numbers of `a`. If the charges in `SMAnchor.FourthColour` belong to one point as in
+  `SMAnchor.families_staying_together_with_mirror_iff`, then `K` can be `1`, `2` or `3` for the three charges after they
+  have bound, and no other number. If every place is filled as in
+  `SMAnchor.families_filling_a_point_and_staying_together_iff`, only `K = 3` is left.
+- **The point with the fewest places** (`SMAnchor.three_places_at_least`, `SMAnchor.three_places_with_mirror`,
+  `SMAnchor.branes_on_three_places_iff`, `SMAnchor.fewest_branes_with_lasting_matter_iff`,
+  `SMAnchor.three_families_on_three_places`, `SMAnchor.three_places_alike`, `SMAnchor.fewest_branes_without_mirror_iff`,
+  `SMAnchor.three_families_without_mirror`, `SMAnchor.heaviest_mass_is_the_sum`,
+  `SMAnchor.fewest_branes_on_three_places_iff`, `SMAnchor.equal_numbers_on_three_places_iff`): a list of places that is
+  not empty and meets `SMAnchor.StayTogether` has at least three entries. First let it have three, `b`, `a'` and `a` in
+  this order, let them lie at one point with a mirror `R` as in `SMAnchor.PointWithMirror`, and let `R b = b`. Then nine
+  steps are left, the numbers of `SMAnchor.StayTogether` are `N_a = N_a' = 1` and `N_b = 1` or `2`, and
+  `a ∧ b = b ∧ a' = 3` and `a' ∧ a = 3 N_b`. Now let `n`, `m`, `A` and `S` be natural numbers with `A + S = a' ∧ a` and
+  `A (n − 4) + S (n + 4) = m (a ∧ b)` (`SMAnchor.BranesOnThreePlaces`). Such charges exist exactly in five cases:
+  `(A, S) = (3, 0)` with `n = m + 4`, `(0, 3)` with `m = n + 4`, `(6, 0)` with `2n = m + 8`, `(0, 6)` with `m = 2n + 8`,
+  and `(3, 3)` with `m = 2n`. The charges of all strings under `SU(n)` and under the force of the kept place are `A`
+  times those of `Λ²`, `S` times those of `Sym²`, and three times those of the dual of `ℂⁿ` with the vector of `SO(m)`
+  or `Sp(m)` (`SMAnchor.mirrorWeights`). With `m + 2n ≤ 11` this list differs from the list of the opposite charges
+  (`SMAnchor.StaysMassless`) only for `n = 5`, `m = 1`, `A = 3` and `S = 0`. In this case let `n = x + y` with `x ≥ y`
+  and with `x² + y² − 1` as small as possible. Then `x = 3` and `y = 2`, and `A` copies of the weights of `Λ²` with `3m`
+  copies of those of the dual of `ℂ⁵` are, with multiplicity, three copies of the weights of one Standard Model family
+  as in `SMAnchor.wedge_content`. Next let `a`, `b` and `c` meet `SMAnchor.StayTogether` without a mirror, with
+  `a ∧ b = b ∧ c = c ∧ a = k`. Then `k = 3`, and the three numbers `N` are equal. Let `x`, `y` and `z` branes lie there,
+  with as many strings ending as starting on every stack: `k y = k z`, `k z = k x` and `k x = k y`
+  (`SMAnchor.BranesOnPlacesAlike`). With `x + y + z ≤ 9` the list of the charges under the three groups `SU` differs
+  from that of the opposite charges only for `x = y = z = 3`. Under a map to the charges of the Standard Model that
+  depends only on the charges under the three copies of `SU(3)` (`SMAnchor.forcesInside`), the strings of this set are
+  three copies of the weights of one family and three copies of the weights of
+  `(1,1)₀ + (1,1)₀ + (1,2)₃ + (1,2)₋₃ + (3,1)₋₂ + (3̄,1)₂`, with the index `6Y`, and the list of these further weights
+  is its own opposite. Let `|q| = 1`, let `h i j k` be `1` for the even orders of `0, 1, 2`, `−q` for the odd ones and
+  else `0`, and let `M` be the table with the entries `∑ h i j k v k` (`SMAnchor.massTable`). If `a ≤ b ≤ c` are the
+  masses, so that `a²`, `b²` and `c²` are the eigenvalues of `Mᴴ M`, then `c = a + b`, and `q³ = 1` gives `a = 0` and
+  `b = c`. Last, let every place at the point with a mirror hold a brane, so that `n ≥ 1` and `m ≥ 1`. If `S = 0`, then
+  `m + 2n ≤ 11` only for `n = 5`, `m = 1` and `A = 3`. If `A = 0` and `m` is even, then `m + 2n ≤ 10` only for `n = 2`,
+  `m = 6` and `S = 3`. The equation `(k + 4)² + k(k − 1)/2 = r² + (r + 4)(r + 5)/2` holds exactly for `r = k + 1`, and
+  so does `3((k + 4)(k + 3)/2 + (k + 4)k) = 3(r(r + 1)/2 + r(r + 4))`.
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3275,6 +3319,54 @@ an arithmetic home and show where that home stops.
   simplest such point they come from the three complex directions of the hidden space (Aldazabal, Ibáñez, Quevedo and
   Uranga 2000). There all families share one strong force. In all examples here every family has its own, and nothing
   says what merges them. Hidden directions have never been seen, and no mass and no strength of a force follows.
+- **Take three families with the leptons as a fourth colour, each with a strong stack of its own. If all strong stacks
+  bind into one, and the branes of the leptons bind with the single brane, the charges add up, and three stacks with one
+  strong force and three families are left. That they bind is assumed, not shown.** No family is lost, and none is won
+  (`SMAnchor.bound_stacks_carry_all_families`). So from stacks that fill one point with a mirror and can stay together,
+  as in the last item, exactly three families come with one strong force, and one, two or three if places may be empty
+  (`SMAnchor.families_on_bound_stacks_iff`). The three stacks that arise for three families are those of the minimal
+  quiver of Berenstein and Pinansky (2006). Their strong stack has three times a simple charge, which was a weak point
+  of that set. It can now be read as three strong stacks with simple charges that have bound, and every set of three
+  stacks of this kind can be read in this way (`SMAnchor.three_stacks_are_bound_stacks`). Binding equal branes to get
+  three families from one is known as well (Wijnholt 2009, pp. 22 to 24). There it takes a superpotential with terms of
+  order four and eight that are tuned for it. Three was known beforehand, and no mass and no strength of a force
+  follows.
+- **The point with the fewest places gives three families, with a mirror and without, if as few branes lie there as
+  possible and if some matter still has to stay massless. With a mirror the force is `SU(5)`. Without one, and if the
+  places look alike, the forces are three copies of `SU(3)`. As they stand, neither set is our world.** No number of our
+  world is put in here, not three colours, not the strings of one family and not the number of families. Every quark and
+  lepton that we know would be massless if the Higgs field did not break the weak force. The rule asks for matter of
+  this kind, for as few places as possible in the sense of `SMAnchor.StayTogether`, and for as few branes as possible
+  (`SMAnchor.fewest_branes_with_lasting_matter_iff`, `SMAnchor.fewest_branes_without_mirror_iff`). As for all branes at
+  a point, the strings on every stack have to balance. The two answers do not depend on the kind of the strings, and
+  places may be empty. If the stack of five is then split into two parts with as few force carriers as possible, it
+  leaves the group of the Standard Model, `S(U(3) × U(2))`, with three families and no other matter
+  (`SMAnchor.three_families_on_three_places`). So this rule goes one step further than the yardstick rule above,
+  "smallest matter, then fewest force carriers", which gives one family. The three copies of `SU(3)` contain the forces
+  of the Standard Model too. Under these the matter is three families and further fields that can all get a mass, among
+  them three pairs of fields like those of the Higgs field (`SMAnchor.three_families_without_mirror`). It is no anchor
+  all the same. First, the results were known beforehand. The set with `SU(5)` is in print since 1998 (Lykken, Poppitz
+  and Trivedi), and Banks (2010, p. 49) names the other one. There are three families because the hidden space has three
+  complex directions that look alike. Second, the rule was put together afterwards, and each step is a choice: a mirror
+  or places that look alike, as few places and branes as possible, matter that has to stay massless, and the split of
+  the five into two parts and not more. With more parts fewer force carriers would be left, for example eight for two,
+  two and one. In the three copies of `SU(3)` the place of the forces of the Standard Model is chosen by hand too. If
+  the three places need not look alike, eight branes are enough, for example with `SU(4) × SU(2) × SU(2)` and three
+  families (by hand, not formalised). Third, where the two sets can be tested they fail. The set with `SU(5)` has no
+  Higgs field, so nothing splits `SU(5)` and nothing gives masses, and it has a coupling that violates baryon and lepton
+  number (Lykken, Poppitz and Trivedi 1999, p. 11). Such a coupling lets protons decay unless something suppresses it
+  (textbook). In the other set the couplings are antisymmetric in the three families (Aldazabal, Ibáñez, Quevedo and
+  Uranga 2000, pp. 52 and 53). So one up-type quark has no mass and the two others are equally heavy. At related points
+  the couplings get a phase, and then the heaviest mass is exactly the sum of the two others
+  (`SMAnchor.heaviest_mass_is_the_sum`). So the heaviest quark would be at most twice as heavy as the next one, while in
+  our world the top quark is more than a hundred times heavier than the charm quark. With such a phase and a tilted
+  hidden space, whose three directions mix, other patterns are possible (p. 53). No strength of a force that fits
+  follows either: with a single strength at high energies, as in `SU(5)`, the measured ones are missed unless further
+  light particles exist (textbook). At the point with a mirror the set with `SU(5)` has a partner with ten branes, two
+  on the stack and six on the kept place, whose charges come in opposite pairs. García-Etxebarria, Heidenreich and Wrase
+  (2013) give evidence that the two are one theory, seen from the electric and from the magnetic side. The numbers of
+  force carriers and of matter fields agree, and they do so only for partners of this kind
+  (`SMAnchor.equal_numbers_on_three_places_iff`). Hidden directions have never been seen.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3606,6 +3698,19 @@ itself. What is proved is relative, as listed.
   for a mirror at such a point: the paper of Franco, Hanany, Krefl, Park, Uranga and Vegh named above, pp. 8 to 15.
   Three families from the three complex directions, and the same point with a mirror: the paper of Aldazabal, Ibáñez,
   Quevedo and Uranga named below, pp. 22 and 29.
+- Stacks that bind: M. Wijnholt's paper named above, pp. 22 to 24 (three equal branes bind into one with three times the
+  charge); D. Berenstein and S. Pinansky's paper named above, p. 2 (the three stacks with three families).
+- The point with the fewest places: J. D. Lykken, E. Poppitz and S. P. Trivedi's paper named below, p. 8 (eleven branes
+  and `SU(5)` with three families), p. 10 (three because of the three complex directions) and p. 11 (why it is not
+  realistic); T. Banks, *TASI lectures on holographic space-time, SUSY and gravitational effective field theory*, arXiv
+  1007.4001, p. 49 (three copies of `SU(3)` with three families from three free branes at this point, which are the nine
+  branes counted here, and that the pattern of the couplings comes out wrong); G. Aldazabal, L. E. Ibáñez, F. Quevedo
+  and A. M. Uranga, *D-branes at singularities: a bottom-up approach to the string embedding of the Standard Model*, J.
+  High Energy Phys. 08 (2000), 002, arXiv hep-th/0005067, pp. 52 and 53 (the couplings are antisymmetric in the
+  families, or get a phase, and what a tilted hidden space changes); I. García-Etxebarria, B. Heidenreich and T. Wrase,
+  *New N = 1 dualities from orientifold transitions. Part I. Field theory*, J. High Energy Phys. 10 (2013), 007, arXiv
+  1210.7799, pp. 10 to 13 (the two kinds of sets and which belong together) and pp. 17 to 21 (the two smallest); the
+  paper of Franco, Hanany, Krefl, Park, Uranga and Vegh named above, p. 22 (the rule on signs for this point).
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -4142,6 +4247,41 @@ No paper here uses these results; they are formalised for their own sake.
   then the numbers of branes of this set do not balance (by hand and with a small program, not formalised). So no known
   point is named here that carries this set together with its mirror. For the sets without a mirror no known point was
   looked for.
+- **Stacks that bind.** Lean adds up charges and nothing else. That bound branes have the sum of the charges is
+  textbook. Whether stacks bind, and which strings of opposite directions stay light when they do, depends on the
+  superpotential, which does not occur in Lean. The arrows after they have bound are net numbers, as everywhere here. In
+  `SMAnchor.families_on_bound_stacks_iff` the demand to stay together is made of the stacks at the point, before they
+  bind, and not of the three stacks afterwards.
+- **The point with the fewest places.** That the places with three arrows are those of `ℂ³` divided by a group of order
+  three, with a mirror and without, and that those with six arrows are the same point after a duality step at the kept
+  place, was worked out by hand and is not formalised. In `SMAnchor.BranesOnThreePlaces` the two sorts of strings are
+  only numbers `A` and `S`, and their share in the anomaly, `n − 4` and `n + 4`, is textbook. Lean asks for this balance
+  for stacks of one or two branes and for empty places as well, and in the same way in `SMAnchor.BranesOnPlacesAlike`.
+  For `SU(2)` alone there is no such anomaly. The demand is the usual one for branes at a point (textbook). The set with
+  `SU(5)` does not depend on it, but the ten branes with symmetric strings and the nine branes without a mirror do. For
+  the nine branes, four, two and two branes on places that look alike would else be the smaller set. Which force lies on
+  the kept place is not part of the statements. By the usual rule for mirrors at this point (Franco and others 2007, p.
+  22, table 5) it is `SO(m)` with three antisymmetric strings and `Sp(m)` with three symmetric ones, so that `m` is even
+  in the second case. The charges of the vector of `SO(m)` and of `Sp(m)` are written in the same way in
+  `SMAnchor.mirrorWeights`. The rule also allows strings of both sorts, but then the anomaly does not vanish for any
+  numbers of branes, unless further branes are added. With six strings Lean also has three of each sort with `m = 2n`.
+  By a duality step this case leads back to three strings with the wrong force on the kept place, so the rule leaves it
+  out (by hand, not formalised). In `SMAnchor.fewest_branes_with_lasting_matter_iff` it is allowed, and it makes no
+  difference. That stacks need at least three places holds in the sense of `SMAnchor.StayTogether`, which is modelled on
+  a point to which a small surface has shrunk. At a point where as many strings run one way as the other, such as
+  `ℂ²/ℤ₂`, two places are enough (textbook). `SMAnchor.StaysMassless` says that the charges are not the same after a
+  change of sign. Then a mass for all matter is impossible as long as the forces last. The converse is not claimed: that
+  all strings of the smaller sets could get a mass was checked by hand, for the forces that the rule on signs allows.
+  The forces `U(1)` of the stacks are left out in the lists of charges, because they have anomalies or touch no string
+  (textbook; Lykken, Poppitz and Trivedi 1999, p. 8). `SMAnchor.three_families_on_three_places` and
+  `SMAnchor.three_families_without_mirror` compare weights with multiplicity. That they determine the matter is
+  textbook, and so is the way in which the forces of the Standard Model lie in three copies of `SU(3)`. In
+  `SMAnchor.heaviest_mass_is_the_sum` the couplings are put in. They hold for the simplest superpotential, at the energy
+  of the strings and before corrections. If the phase `q` is not `1`, the kinetic terms of the fields must not mix the
+  three directions, or else other patterns are possible. For `q = 1` the pattern does not depend on this (Aldazabal and
+  others 2000, p. 53). A point with three places that do not look alike, without a mirror, is not examined in Lean. The
+  `25` force carriers of `SMAnchor.equal_numbers_on_three_places_iff` include that of the `U(1)` of the stack, which
+  gets a mass.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4825,6 +4965,23 @@ No paper here uses these results; they are formalised for their own sake.
   there is no mirror, the two demands force both single branes to come right after the weak stack, before all strong
   stacks, and they keep the charge of the second one small. Of the list of the last item only sets with one colour are
   then left. The examples were found with small programs, and Lean checks them.
+- **Stacks that bind.** The charges of all strong stacks are turned over by the mirror, so their sum is too, and it
+  stays apart from its image. The single brane has the charge of the weak stack with the opposite sign. So the demands
+  on the three bound stacks are sums of those on the stacks before. For the converse the charge of the strong stack is a
+  whole multiple `g` of a pair of coprime numbers. Take `g` stacks with this pair as charge, and a single brane with the
+  charge of the weak stack with the opposite sign. The demand on hypercharge and the number of up antiquarks say that
+  the brane with the hypercharge `3` has the charge of the strong stack minus that of the weak one. This is what the
+  single brane has after it has bound with the `g` branes of the leptons.
+- **The point with the fewest places.** With one or two places the equations for the loop of a free brane give `Nᵢ² = 0`
+  or `Nᵢ² + Nⱼ² = 0`. With three places and a mirror, `SMAnchor.arrows_into_weak_stack_at_one_point` says that
+  `N_a (a ∧ b) = 3`, and the loop gives one more equation, `N_b² + 2 N_a² = 3 N_b`. Its solutions are `N_a = 1` with
+  `N_b = 1` or `2`. The rest is a short list of cases, and for each of them the kernel compares the list of the charges
+  with that of the opposite charges. With three places that look alike the loop closes only if all three numbers `N` are
+  equal, and then it gives `3 N² = k N²`. The squares of the masses are the roots of the polynomial
+  `det (x − Mᴴ M) = x (x − s)² − r` with `s = ∑ |v k|²` and `r = |1 − q³|² |v 0 v 1 v 2|²`. So `a² + b² + c² = 2 s` and
+  `a² b² + b² c² + c² a² = s²`, whatever `r` is. The square of the first is then four times the second, and this says
+  that `(a + b + c)(b + c − a)(a + c − b)(a + b − c) = 0`. For the numbers of force carriers and of matter fields both
+  equations come down to `(k + 1)(k + 4) = r(r + 3)`.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

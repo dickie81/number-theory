@@ -561,6 +561,30 @@ singles the group out, and the facts that limit the answer.
   also with a stack on every place, a case that the last entry leaves out. The mirror, the weak stack on it, the three
   colours and the strings of one family are put in, three families were known beforehand, and in all examples every
   family has a strong force of its own.
+* **Stacks that bind** (`bound_stacks_carry_all_families`, `three_stacks_are_bound_stacks`,
+  `families_on_bound_stacks_iff`): in the examples of the last two entries with the leptons as a fourth colour, every
+  family has a strong stack of its own. Let these stacks bind into one, and let the branes of the leptons bind with the
+  single brane. Then the charges add up, and three stacks with one strong force and as many families as before are left.
+  Every set of three stacks that carries families, with a simple charge for the weak stack and with the strong stack
+  apart from its image, comes from strong stacks with simple charges in this way. If the stacks start at one point with
+  a mirror and can stay together there, one, two or three families are left, and exactly three if a stack sat on every
+  place. Nothing here says that the stacks do bind.
+* **The point with the fewest places** (`three_places_at_least`, `three_places_with_mirror`,
+  `branes_on_three_places_iff`, `fewest_branes_with_lasting_matter_iff`, `three_families_on_three_places`,
+  `three_places_alike`, `fewest_branes_without_mirror_iff`, `three_families_without_mirror`, `heaviest_mass_is_the_sum`,
+  `fewest_branes_on_three_places_iff`, `equal_numbers_on_three_places_iff`): here no number of our world is put in.
+  Stacks that can stay together at one point, in the sense of the last entry but one, need at least three places. Take
+  three, let the strings on every stack balance, and put as few branes there as possible for which the charges alone
+  keep some matter massless as long as the forces last. With a mirror that keeps the charge of one place, these are
+  eleven branes, and they carry three families of `SU(5)`. If this stack of five is split into two parts with as few
+  force carriers as possible, the group `S(U(3) × U(2))` and exactly three families of the Standard Model are left.
+  Without a mirror, and if the three places look alike, these are nine branes, and the forces are three copies of
+  `SU(3)`. Under the forces of the Standard Model inside them the matter is three families and further fields that can
+  all get a mass. Both sets are known, and there are three families because the hidden space has three complex
+  directions. As they stand, they are not our world. The first has no Higgs field. In the second the couplings are
+  antisymmetric in the families, so that one of three up-type quarks has no mass and the two others are equally heavy.
+  With a phase in the couplings the heaviest mass is still the sum of the two others. The rule was put together after
+  all this was known.
 * **The round trip as a braid of three strands** (`trivial_table_iff`, `same_braid_iff`, `piece_is_one_braid`,
   `closing_is_full_twists`, `closing_loops_wind_evenly`, `odd_families_give_three_loops`, `loops_of_few_families`):
   every piece can be drawn as a braid of three strands. Two of them are brought next to each other, cross once for every
@@ -33254,6 +33278,880 @@ theorem more_families_staying_together_without_mirror {K : ℕ} (hK : K = 4 ∨ 
     all_goals decide +kernel
 
 end StacksStayingTogether
+
+/-! ### Stacks that bind
+
+In the examples of the last two sections with the leptons as a fourth colour, every family has a strong stack of its
+own, and so a strong force of its own. We know only one strong force. So let the stacks bind: all strong stacks become
+one, and the branes of the leptons, one from each strong stack, join the single brane. When branes bind, their charges
+add up, and so do the numbers of arrows that run from them to the other stacks.
+
+The result is always a set of three stacks as in `ThreeStacks`. It has one strong force, and as many families as all
+strong stacks together had before (`bound_stacks_carry_all_families`). The other way round, take three stacks that carry
+families, with a simple charge for the weak stack and with the strong stack apart from its image. They always come from
+strong stacks with simple charges in this way (`three_stacks_are_bound_stacks`). So a strong stack with three times a
+simple charge can be read as three strong stacks with simple charges that have bound. If the stacks start at one point
+with a mirror, as in the last section, one, two or three families are left after they have bound, and exactly three if a
+stack sat on every place (`families_on_bound_stacks_iff`).
+
+Both ends of this are known. The three stacks with three families are in print since 2006 (D. Berenstein and S.
+Pinansky, arXiv hep-th/0610104, p. 2). And M. Wijnholt binds three equal branes at one point to a single one with three
+times the charge, to get three families from one (arXiv hep-th/0703047, pp. 22 to 24). This takes terms of order four
+and eight in the superpotential, tuned for it. Nothing here says that the stacks bind, or what makes them do so. That
+they bind is one more thing that is put in, besides the mirror, the weak stack on it and the strings of one family.
+Three families were known beforehand, and no mass and no strength of a force follows. -/
+
+section StacksThatBind
+
+open scoped Matrix
+
+/-- The charges of the three stacks that come from those of `FourthColour` when they bind. The strong stacks in `s`
+become one stack, on the place `0`, and its charge is the sum of theirs. The weak stack `b` stays as it is, on the place
+`1`. The branes of the leptons, one from each strong stack, bind with the single brane `c`, on the place `2`. Both
+numbers of a charge are found in this way, so the function takes the list `z` of the first or of the second ones. -/
+def boundCharge {ι : Type*} (z : ι → ℤ) (s : Finset ι) (b c : ι) : Fin 3 → ℤ :=
+  ![∑ i ∈ s, z i, z b, z c + ∑ i ∈ s, z i]
+
+/-- **Let the leptons be a fourth colour, let all strong stacks bind into one, and let the branes of the leptons bind
+with the single brane. Then three stacks with one strong force are left, and they carry as many families as all strong
+stacks together did before.** The stacks are those of `FourthColour`, and the charges after they have bound are those of
+`boundCharge`. The three stacks meet all demands of `ThreeStacks`, so the strings are those of whole families and
+hypercharge has no anomaly. No arrows run between the bound strong stack and its image. Whether the stacks do bind is
+not asked. That depends on more than the charges. -/
+theorem bound_stacks_carry_all_families {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι}
+    {s : Finset ι} {b c : ι} (h : FourthColour R p q σ s b c) :
+    ThreeStacks R (boundCharge p s b c) (boundCharge q s b c) 0 1 2 (boundCharge p s b c 2) (boundCharge q s b c 2)
+      (∑ i ∈ s, (p i * q b - q i * p b)) ∧
+    (R 0 0 * boundCharge p s b c 0 + R 0 1 * boundCharge q s b c 0) * boundCharge q s b c 0 -
+      (R 1 0 * boundCharge p s b c 0 + R 1 1 * boundCharge q s b c 0) * boundCharge p s b c 0 = 0 := by
+  have hb : imageOf R (p b, q b) = (p b, q b) := Prod.ext h.weak.1.1 h.weak.1.2
+  have hs : ∀ i ∈ s, R 0 0 * p i + R 0 1 * q i = -p i ∧ R 1 0 * p i + R 1 1 * q i = -q i := fun i hi => by
+    have h1 := turned_if_apart h.mirror (v := (p i, q i)) hb (h.quarks i hi).1.ne' (h.apart i hi)
+    exact ⟨congrArg Prod.fst h1, congrArg Prod.snd h1⟩
+  have hc : R 0 0 * p c + R 0 1 * q c = p c ∧ R 1 0 * p c + R 1 1 * q c = q c := by
+    obtain ⟨r, t, hrt⟩ := h.simple.1
+    have h1 := h.leptons
+    have h2 : p c = (r * p c + t * q c) * p b := by linear_combination (-p c) * hrt + t * h1
+    have h3 : q c = (r * p c + t * q c) * q b := by linear_combination (-q c) * hrt - r * h1
+    exact ⟨by linear_combination R 0 0 * h2 + R 0 1 * h3 - h2 + (r * p c + t * q c) * h.weak.1.1,
+      by linear_combination R 1 0 * h2 + R 1 1 * h3 - h3 + (r * p c + t * q c) * h.weak.1.2⟩
+  obtain ⟨A, hA⟩ : ∃ A, A = ∑ i ∈ s, p i := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = ∑ i ∈ s, q i := ⟨_, rfl⟩
+  have h1 : R 0 0 * A + R 0 1 * B = -A := by
+    rw [hA, hB, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i hi => (hs i hi).1
+  have h2 : R 1 0 * A + R 1 1 * B = -B := by
+    rw [hA, hB, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i hi => (hs i hi).2
+  have h3 : A * q b - B * p b = ∑ i ∈ s, (p i * q b - q i * p b) := by
+    rw [hA, hB, Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  have h4 : p c * B - q c * A = ∑ i ∈ s, (p i * q b - q i * p b) := by
+    rw [hA, hB, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i hi => (h.quarks i hi).2
+  have hP : boundCharge p s b c = ![A, p b, p c + A] := by rw [hA]; rfl
+  have hQ : boundCharge q s b c = ![B, q b, q c + B] := by rw [hB]; rfl
+  rw [hP, hQ, ← h3]
+  refine ⟨⟨⟨by decide, by decide, by decide⟩, h.weak.1, .inl ⟨rfl, rfl⟩, ⟨?_, ?_⟩, rfl, ?_⟩, ?_⟩
+  · change 3 * -1 * (A - (R 0 0 * A + R 0 1 * B)) + 1 * 3 * (p c + A - (R 0 0 * (p c + A) + R 0 1 * (q c + B))) = 0
+    linear_combination (-3) * hc.1
+  · change 3 * -1 * (B - (R 1 0 * A + R 1 1 * B)) + 1 * 3 * (q c + B - (R 1 0 * (p c + A) + R 1 1 * (q c + B))) = 0
+    linear_combination (-3) * hc.2
+  · change (p c + A) * B - (q c + B) * A = A * q b - B * p b
+    linear_combination h4 - h3
+  · change (R 0 0 * A + R 0 1 * B) * B - (R 1 0 * A + R 1 1 * B) * A = 0
+    linear_combination B * h1 - A * h2
+
+/-- **Take three stacks and their images in a mirror. If they carry families, if the weak stack has a simple charge and
+if the strong stack lies apart from its image, then their charges are those of strong stacks with simple charges and
+with the leptons as a fourth colour, after all strong stacks have bound into one and the branes of the leptons have
+bound with the single brane.** The three stacks are those of `ThreeStacks`: the strong stack `a`, the weak stack `b` and
+a single brane, `c` or its image, with the charge `(x, y)`. The stacks before they have bound are those of
+`FourthColour`. There are as many strong stacks as the greatest common divisor of the two numbers in the charge of `a`
+says. So three families on a strong stack with three times a simple charge come from three strong stacks with one family
+each. -/
+theorem three_stacks_are_bound_stacks {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {a b c : ι} {x y : ℤ}
+    {N : ℕ} (hN : N ≠ 0) (hR : IsMirror R) (h : ThreeStacks R p q a b c x y N) (hb : IsCoprime (p b) (q b))
+    (hap : (R 0 0 * p a + R 0 1 * q a) * q a - (R 1 0 * p a + R 1 1 * q a) * p a = 0) :
+    ∃ (n : ℕ) (P Q : Fin n ⊕ Fin 3 → ℤ) (σ : Fin n ⊕ Fin 3 → Fin n ⊕ Fin 3) (s : Finset (Fin n ⊕ Fin 3))
+      (b' c' : Fin n ⊕ Fin 3), FourthColour R P Q σ s b' c' ∧ boundCharge P s b' c' = ![p a, p b, x] ∧
+        boundCharge Q s b' c' = ![q a, q b, y] ∧ ∑ i ∈ s, (P i * Q b' - Q i * P b') = N ∧
+          s.card = Int.gcd (p a) (q a) := by
+  obtain ⟨-, hRb, -, hY, hQ, hU⟩ := h
+  have hN' : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
+  have hxy : x = p a - p b ∧ y = q a - q b := by
+    obtain ⟨r, t, u, rfl, hr⟩ := mirror_form hR
+    exact three_stacks_step hr hRb hY hQ hU hN'.ne'
+  have hbi : imageOf R (p b, q b) = (p b, q b) := Prod.ext hRb.1 hRb.2
+  have ha := turned_if_apart hR (v := (p a, q a)) hbi
+    (by change p a * q b - q a * p b ≠ 0; rw [hQ]; exact hN'.ne') hap
+  have ha1 : R 0 0 * p a + R 0 1 * q a = -p a := congrArg Prod.fst ha
+  have ha2 : R 1 0 * p a + R 1 1 * q a = -q a := congrArg Prod.snd ha
+  -- the strong charge is a multiple of a simple one
+  have hg : 0 < Int.gcd (p a) (q a) := by
+    refine Nat.pos_of_ne_zero fun h0 => ?_
+    obtain ⟨h1, h2⟩ := Int.gcd_eq_zero_iff.1 h0
+    rw [h1, h2] at hQ
+    simp only [zero_mul, sub_zero] at hQ
+    omega
+  obtain ⟨e₁, e₂, he, h1, h2⟩ := Int.exists_gcd_one hg
+  obtain ⟨g, hgdef⟩ : ∃ g, g = Int.gcd (p a) (q a) := ⟨_, rfl⟩
+  rw [← hgdef] at h1 h2 hg
+  have hg' : (0 : ℤ) < g := by exact_mod_cast hg
+  have hepos : 0 < e₁ * q b - e₂ * p b := by
+    rw [h1, h2] at hQ
+    have h3 : (g : ℤ) * (e₁ * q b - e₂ * p b) = N := by linear_combination hQ
+    exact (mul_pos_iff_of_pos_left hg').1 (by rw [h3]; exact hN')
+  have hsum : ∀ (e v : ℤ), ∑ i ∈ Finset.univ.map ⟨Sum.inl, Sum.inl_injective⟩,
+      Sum.elim (fun _ : Fin g => e) ![v, -v, v] i = e * g := fun e v => by
+    rw [Finset.sum_map]
+    simp only [Function.Embedding.coeFn_mk, Sum.elim_inl, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul]
+    ring
+  refine ⟨g, Sum.elim (fun _ => e₁) ![p b, -p b, p b], Sum.elim (fun _ => e₂) ![q b, -q b, q b],
+    Sum.map id ![0, 2, 1], Finset.univ.map ⟨Sum.inl, Sum.inl_injective⟩, .inr 0, .inr 1,
+    ⟨hR, ?_, ?_, ⟨hRb, ?_⟩, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · exact ⟨.inl ⟨0, hg⟩, by simp⟩
+  · refine ⟨hb, (IsCoprime.neg_neg_iff _ _).2 hb, ?_⟩
+    exact Finset.forall_mem_map.2 fun i _ => Int.isCoprime_iff_gcd_eq_one.2 he
+  · simp
+  · refine Finset.forall_mem_map.2 fun i _ => ⟨hepos, ?_⟩
+    change -p b * e₂ - -q b * e₁ = e₁ * q b - e₂ * p b
+    ring
+  · change -p b * q b - -q b * p b = 0
+    ring
+  · refine Finset.forall_mem_map.2 fun i _ => ?_
+    change (R 0 0 * e₁ + R 0 1 * e₂) * e₂ - (R 1 0 * e₁ + R 1 1 * e₂) * e₁ = 0
+    have h3 : R 0 0 * e₁ + R 0 1 * e₂ = -e₁ := by
+      refine mul_left_cancel₀ hg'.ne' ?_
+      rw [h1, h2] at ha1
+      linear_combination ha1
+    have h4 : R 1 0 * e₁ + R 1 1 * e₂ = -e₂ := by
+      refine mul_left_cancel₀ hg'.ne' ?_
+      rw [h1, h2] at ha2
+      linear_combination ha2
+    rw [h3, h4]
+    ring
+  · unfold boundCharge
+    rw [hsum, ← h1, hxy.1]
+    change ![p a, p b, -p b + p a] = ![p a, p b, p a - p b]
+    rw [show -p b + p a = p a - p b by ring]
+  · unfold boundCharge
+    rw [hsum, ← h2, hxy.2]
+    change ![q a, q b, -q b + q a] = ![q a, q b, q a - q b]
+    rw [show -q b + q a = q a - q b by ring]
+  · rw [Finset.sum_map]
+    change ∑ _i : Fin g, (e₁ * q b - e₂ * p b) = N
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rw [h1, h2] at hQ
+    linear_combination hQ
+  · rw [Finset.card_map, Finset.card_univ, Fintype.card_fin, hgdef]
+
+/-- **Let stacks with simple charges and with the leptons as a fourth colour lie at one point with a mirror that keeps
+the weak stack and no other place, let every strong stack lie apart from its image, and let the stacks be able to stay
+together. If they bind to three stacks with one strong force, these carry one, two or three families, and no other
+number. If every place at the point held a stack or the image of one, they carry exactly three.** The stacks at the
+point are those of `families_staying_together_with_mirror_iff` and, with every place filled, of
+`families_filling_a_point_and_staying_together_iff`. The three stacks with three families are in print (D. Berenstein
+and S. Pinansky, arXiv hep-th/0610104, p. 2). -/
+theorem families_on_bound_stacks_iff {K : ℕ} :
+    ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n))
+        (b c : Fin n) (l : List (Fin n)) (k : ℕ), FourthColour R p q σ s b c ∧ PointWithMirror R p q σ b l k ∧
+          (c ∈ l ∧ ∀ i ∈ s, i ∈ l ∧ c ≠ i ∧ c ≠ σ i ∧ σ i ∉ s) ∧ (∀ i ∈ l, σ i ≠ i) ∧ StayTogether p q N (b :: l) ∧
+            ThreeStacks R (boundCharge p s b c) (boundCharge q s b c) 0 1 2 (boundCharge p s b c 2)
+              (boundCharge q s b c 2) K) ↔ K = 1 ∨ K = 2 ∨ K = 3) ∧
+    ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n))
+        (b c : Fin n) (l : List (Fin n)) (k : ℤ), FourthColour R p q σ s b c ∧ FilledWithMirror R p q σ s b c l k ∧
+          0 < k ∧ StayTogether p q N (b :: l) ∧
+            ThreeStacks R (boundCharge p s b c) (boundCharge q s b c) 0 1 2 (boundCharge p s b c 2)
+              (boundCharge q s b c 2) K) ↔ K = 3) := by
+  have key : ∀ {n : ℕ} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : Fin n → ℤ} {σ : Fin n → Fin n} {s : Finset (Fin n)}
+      {b c : Fin n}, FourthColour R p q σ s b c →
+        (ThreeStacks R (boundCharge p s b c) (boundCharge q s b c) 0 1 2 (boundCharge p s b c 2)
+          (boundCharge q s b c 2) K ↔ ∑ i ∈ s, (p i * q b - q i * p b) = K) := fun h => by
+    have h1 := (bound_stacks_carry_all_families h).1
+    refine ⟨fun h2 => ?_, fun h2 => h2 ▸ h1⟩
+    exact h1.2.2.2.2.1.symm.trans h2.2.2.2.2.1
+  constructor
+  · rw [← families_staying_together_with_mirror_iff.1]
+    constructor
+    · rintro ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h4, h5⟩
+      exact ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h4, (key h).1 h5⟩
+    · rintro ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h4, h5⟩
+      exact ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h4, (key h).2 h5⟩
+  · rw [← families_filling_a_point_and_staying_together_iff.1]
+    constructor
+    · rintro ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h5⟩
+      exact ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, (key h).1 h5⟩
+    · rintro ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, h5⟩
+      exact ⟨n, R, p, q, N, σ, s, b, c, l, k, h, h1, h2, h3, (key h).2 h5⟩
+
+end StacksThatBind
+
+/-! ### The point with the fewest places
+
+In the last sections the stacks of our forces and the strings of one family were put in. In this section no number of
+our world is put in. It asks how few places a point can have if stacks can stay together there. And it asks what lies on
+them if there are as few branes as possible and if some matter still has to stay massless.
+
+There are at least three places (`three_places_at_least`). As in the section on stacks that can stay together, this is
+about a point to which a small surface has shrunk. Points where as many strings run one way as the other are left out,
+and there fewer places are enough.
+
+First let there be three places and a mirror that keeps the charge of one of them. The two others are then images of
+each other, and one of them is called the stack here. Three arrows run from the stack to the kept place and three from
+there to the image of the stack. From the image to the stack there are three or six (`three_places_with_mirror`). Now
+let `n` branes lie on the stack, as many on its image and `m` on the kept place. The strings between the stack and its
+image are antisymmetric or symmetric in the `n` branes, and the strings on the stack have to balance, so that its force
+has no anomaly. If there are three strings between the stack and its image, only two kinds of sets are left. All three
+are antisymmetric and `n = m + 4`, or all three are symmetric and `m = n + 4` (`branes_on_three_places_iff`). By the
+usual rule for mirrors at this point the force on the kept place is `SO(m)` for the first kind and `Sp(m)` for the
+second, and for `Sp(m)` the number `m` has to be even (S. Franco and others, arXiv 0707.0298, p. 22). If six strings run
+between the stack and its image, a duality step at the kept place leads back to three (by hand, not formalised).
+
+A mass joins two fields with opposite charges. So if the charges of all strings are not the same after a change of sign,
+some matter has to stay massless as long as the forces last (`StaysMassless`). The quarks and leptons that we know are
+of this kind. They have masses only because the Higgs field breaks the weak force. Ask for this and for as few branes as
+possible. Then exactly one set is left, whatever the kind of the strings and even if places may be empty. It has five
+branes on the stack, five on its image and one on the kept place, and it carries three families of `SU(5)`
+(`fewest_branes_with_lasting_matter_iff`). Of all ways to split the stack of five into two parts, that into three and
+two has the fewest force carriers (`fewest_carriers`). It leaves the group `S(U(3) × U(2))` of the Standard Model, and
+the matter is then exactly three of its families (`three_families_on_three_places`).
+
+Now let there be no mirror, and let the three places look alike, so that equally many arrows run from each place to the
+next. Then these are three arrows each (`three_places_alike`). If on every stack as many strings end as start, the
+fewest branes for which some matter has to stay massless are nine, three on each place, and the forces are three copies
+of `SU(3)` (`fewest_branes_without_mirror_iff`). They contain the forces of the Standard Model, and under these the
+strings are three families and further fields that can all get a mass (`three_families_without_mirror`). If the three
+places need not look alike, other numbers of arrows occur, for example three, three and six. There eight branes are
+enough, and they carry three families of `SU(4) × SU(2) × SU(2)` (by hand, not formalised).
+
+This is no explanation. Both sets are known. That with `SU(5)` is in print since 1998 (J. D. Lykken, E. Poppitz and S.
+P. Trivedi, arXiv hep-th/9806080, p. 8), and T. Banks names that with three copies of `SU(3)` in his lectures of 2010
+(arXiv 1007.4001, p. 49). There are three families because the hidden space has three complex directions, which all look
+alike (Lykken, Poppitz and Trivedi, pp. 8 and 10). The rule was put together after all this was known. It chooses as few
+places and branes as possible, places that look alike or a mirror, matter that has to stay massless, and the split of
+the five into two parts and not more. In the three copies of `SU(3)` the place of the forces of the Standard Model is
+chosen by hand.
+
+And as they stand the two sets are not our world. That with `SU(5)` has no Higgs field, neither to split `SU(5)` nor to
+give masses, and it has a coupling that violates baryon and lepton number (p. 11). Such a coupling lets protons decay
+unless something suppresses it (textbook). That with three copies of `SU(3)` has fields like those of the Higgs field.
+But the couplings of its strings are antisymmetric in the three families (G. Aldazabal, L. E. Ibáñez, F. Quevedo and A.
+M. Uranga, arXiv hep-th/0005067, pp. 52 and 53). So one of the three up-type quarks has no mass and the two others are
+equally heavy. A phase in the couplings, which occurs at related points, does not help much: the heaviest mass is then
+the sum of the two others (`heaviest_mass_is_the_sum`). In our world the top quark is more than a hundred times heavier
+than the charm quark. Other patterns are possible if the shape of the hidden space is changed as well. Nobody has seen
+hidden directions.
+
+Last, let every place at the point with a mirror hold a brane. If all strings between the stack and its image are
+antisymmetric, the smallest set is that with `SU(5)`. If all are symmetric and the number of branes on the kept place is
+even, as `Sp(m)` needs it, the smallest set has two branes on the stack, two on its image and six on the kept place
+(`fewest_branes_on_three_places_iff`). These two sets belong together. I. García-Etxebarria, B. Heidenreich and T. Wrase
+give evidence that they are one theory, seen from the electric and from the magnetic side (arXiv 1210.7799, pp. 17 to
+21), and that this holds for every set of the first kind with `n` odd, whose partner is the set of the second kind with
+`n - 3` branes on the stack (pp. 11 to 13). Exactly these partners have equal numbers of force carriers and equal
+numbers of matter fields (`equal_numbers_on_three_places_iff`). -/
+
+section FewestPlaces
+
+open scoped Matrix
+
+/-- **Stacks that can stay together at one point, in the sense of `StayTogether`, need at least three places.** With one
+place or two, a free brane cannot leave at least one brane at every place and have its first charge again at the end.
+`StayTogether` is modelled on a point to which a small surface has shrunk. Points where as many strings run one way as
+the other, such as `ℂ²/ℤ₂`, are not of this kind, and there two places are enough (textbook). -/
+theorem three_places_at_least {ι : Type*} {p q N : ι → ℤ} {l : List ι} (hl : l ≠ []) (h : StayTogether p q N l) :
+    3 ≤ l.length := by
+  obtain ⟨u, -, hs⟩ := h.splits
+  match l, hl, hs with
+  | [i], _, ⟨⟨h1, h2⟩, h3⟩ =>
+    have e1 : N i * p i = 0 := by
+      have h4 := congrArg Prod.fst h3
+      simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul] at h4
+      linarith
+    have e2 : N i * q i = 0 := by
+      have h4 := congrArg Prod.snd h3
+      simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h4
+      linarith
+    have h5 : N i * N i = 0 := by linear_combination N i * h2 + u.1 * e2 - u.2 * e1
+    nlinarith
+  | [i, j], _, ⟨⟨h1, h2⟩, ⟨h1', h2'⟩, h3⟩ =>
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at h2'
+    have e1 : N i * p i + N j * p j = 0 := by
+      have h4 := congrArg Prod.fst h3
+      simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul] at h4
+      linarith
+    have e2 : N i * q i + N j * q j = 0 := by
+      have h4 := congrArg Prod.snd h3
+      simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h4
+      linarith
+    have h5 : N i * N i + N j * N j = 0 := by
+      linear_combination N i * h2 + N j * h2' + u.1 * e2 - u.2 * e1 + (N j * q j) * e1 - (N j * p j) * e2
+    nlinarith
+  | _ :: _ :: _ :: _, _, _ => simp
+
+/-- Between the image of a place and the kept place run as many arrows as between the place and the kept one. They run
+the other way if the mirror carries the charge to that of the image with the same sign, and else the same way. -/
+private theorem arrows_seen_in_mirror {R : Matrix (Fin 2) (Fin 2) ℤ} (hR : IsMirror R) {b a a' : ℤ × ℤ}
+    (hb : R 0 0 * b.1 + R 0 1 * b.2 = b.1 ∧ R 1 0 * b.1 + R 1 1 * b.2 = b.2)
+    (h : R 0 0 * a.1 + R 0 1 * a.2 = a'.1 ∧ R 1 0 * a.1 + R 1 1 * a.2 = a'.2 ∨
+      R 0 0 * a.1 + R 0 1 * a.2 = -a'.1 ∧ R 1 0 * a.1 + R 1 1 * a.2 = -a'.2) :
+    a'.1 * b.2 - a'.2 * b.1 = -(a.1 * b.2 - a.2 * b.1) ∨ a'.1 * b.2 - a'.2 * b.1 = a.1 * b.2 - a.2 * b.1 := by
+  obtain ⟨r, s, t, rfl, hr⟩ := mirror_form hR
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_fin_one] at h hb
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · left
+    rw [← h1, ← h2]
+    linear_combination (-(r * a.1 + s * a.2)) * hb.2 + (t * a.1 + -r * a.2) * hb.1 - (a.1 * b.2 - a.2 * b.1) * hr
+  · right
+    have h1' : a'.1 = -(r * a.1 + s * a.2) := by linarith
+    have h2' : a'.2 = -(t * a.1 + -r * a.2) := by linarith
+    rw [h1', h2']
+    linear_combination (r * a.1 + s * a.2) * hb.2 - (t * a.1 + -r * a.2) * hb.1 + (a.1 * b.2 - a.2 * b.1) * hr
+
+/-- **Let a point have three places, let a mirror carry them into each other and keep the charge of one of them, let all
+charges be simple, and let the stacks be able to stay together. Then three arrows run from one of the two other places
+to the kept one and three from there to the last one, and from the last one back to the first there are three or six.**
+The kept place is `b`, and the two others are `a` and its image `a'`. They are met in the order `b`, `a'`, `a` on the
+trip. A free brane splits into one brane at `a`, one at `a'` and one or two at `b`, and the number of arrows from `a'`
+to `a` is three times the last of these numbers. What lies on the places is left open. With three arrows this is the
+simplest point of all, `ℂ³/ℤ₃`, with a mirror. With six it is the same point after a duality step at the kept place
+(both by hand, not formalised). -/
+theorem three_places_with_mirror {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q N : ι → ℤ} {σ : ι → ι}
+    {b a a' : ι} {k : ℕ} (hR : IsMirror R)
+    (hb : R 0 0 * p b + R 0 1 * q b = p b ∧ R 1 0 * p b + R 1 1 * q b = q b) (hl : PointWithMirror R p q σ b [a', a] k)
+    (h : StayTogether p q N [b, a', a]) :
+    k = 9 ∧ (N a = 1 ∧ N a' = 1 ∧ (N b = 1 ∨ N b = 2)) ∧
+      p a * q b - q a * p b = 3 ∧ p b * q a' - q b * p a' = 3 ∧ p a' * q a - q a' * p a = 3 * N b := by
+  have hsum := arrows_into_weak_stack_at_one_point hR hb hl h
+  obtain ⟨u, hu, ⟨hN, hNu⟩, ⟨hN', hNu'⟩, ⟨hNa, hNau⟩, hend⟩ := h.splits
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at hNu' hNau
+  have e1 : N b * p b + N a' * p a' + N a * p a = 0 := by
+    have h4 := congrArg Prod.fst hend
+    simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul] at h4
+    linarith
+  have e2 : N b * q b + N a' * q a' + N a * q a = 0 := by
+    have h4 := congrArg Prod.snd hend
+    simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h4
+    linarith
+  have hk : k = 9 := by
+    have h1 := hl.twelve
+    simp only [List.length_cons, List.length_nil] at h1
+    omega
+  obtain ⟨hσ', hσ⟩ : σ a' = a ∧ σ a = a' := by
+    have h1 := hl.reversed
+    simpa using h1
+  have him := hl.image_charge a (by simp)
+  rw [hσ] at him
+  obtain ⟨K, hK⟩ : ∃ K, K = p a * q b - q a * p b := ⟨_, rfl⟩
+  have hKa : N a' * (p a' * q b - q a' * p b) + N a * K = 0 := by rw [hK]; linear_combination q b * e1 - p b * e2
+  -- as many arrows run from the kept place to the image as from the stack to the kept place
+  have hK0 : K ≠ 0 := fun h0 => by
+    have h1 : N a' * (p a' * q b - q a' * p b) = 0 := by rw [h0] at hKa; linarith
+    have h2 : p a' * q b - q a' * p b = 0 := (mul_eq_zero.1 h1).resolve_left hN'.ne'
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h2, ← hK, h0, max_self, mul_zero, add_zero]
+      at hsum
+    omega
+  obtain ⟨hK1, hNN⟩ : p a' * q b - q a' * p b = -K ∧ N a' = N a := by
+    rcases arrows_seen_in_mirror hR (b := (p b, q b)) (a := (p a, q a)) (a' := (p a', q a')) hb him with h3 | h3
+    · have h3' : p a' * q b - q a' * p b = -K := by rw [hK]; exact h3
+      refine ⟨h3', ?_⟩
+      rw [h3'] at hKa
+      have h4 : (N a - N a') * K = 0 := by linear_combination hKa
+      have h5 := (mul_eq_zero.1 h4).resolve_right hK0
+      linarith
+    · have h3' : p a' * q b - q a' * p b = K := by rw [hK]; exact h3
+      rw [h3'] at hKa
+      have h4 : (N a' + N a) * K = 0 := by linear_combination hKa
+      rcases mul_eq_zero.1 h4 with h5 | h5
+      · omega
+      · exact absurd h5 hK0
+  have hne : a' ≠ a := fun h0 => by
+    rw [h0, ← hK] at hK1
+    omega
+  have h3 : N a * |K| = 3 := by
+    have h1 : N a' * max (-K) 0 + N a * max K 0 = N a * |K| := by
+      rw [hNN, ← mul_add]
+      rcases le_total 0 K with h0 | h0
+      · rw [max_eq_right (by linarith), max_eq_left h0, abs_of_nonneg h0, zero_add]
+      · rw [max_eq_left (by linarith), max_eq_right h0, abs_of_nonpos h0, add_zero]
+    rcases hsum with h2 | ⟨⟨i, hi, hii⟩, -⟩
+    · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hK1, ← hK, add_zero] at h2
+      rw [← h1, h2]
+    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
+      rcases hi with rfl | rfl
+      · exact absurd (hσ'.symm.trans hii).symm hne
+      · exact absurd (hσ.symm.trans hii) hne
+  -- the loop of the free brane gives one equation for the numbers of branes
+  have hq : N b * N b + 2 * (N a * N a) = N b * (N a * K) := by
+    have h4 : N a = u.1 * q a - u.2 * p a := by
+      linear_combination hNau + q a * e1 - p a * e2
+    have h5 : N a' = u.1 * q a' - u.2 * p a' + N b * K := by
+      linear_combination hNu' - N b * hK1
+    rw [hNN] at h5 e1 e2
+    linear_combination N b * hNu + N a * h4 + N a * h5 + u.1 * e2 - u.2 * e1
+  have hKpos : 0 < K := by
+    by_contra h0
+    have h1 : N b * (N a * K) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hN.le (mul_nonpos_of_nonneg_of_nonpos hNa.le (not_lt.1 h0))
+    nlinarith
+  rw [abs_of_pos hKpos] at h3
+  rw [h3] at hq
+  have hb3 : N b < 3 := by nlinarith
+  have hNa1 : N a = 1 := by
+    have h1 : N a * N a = 1 := by
+      have h2 : N b = 1 ∨ N b = 2 := by omega
+      rcases h2 with h2 | h2 <;> rw [h2] at hq <;> omega
+    nlinarith
+  have hK3 : K = 3 := by rw [hNa1] at h3; linarith
+  refine ⟨hk, ⟨hNa1, hNN.trans hNa1, by omega⟩, hK ▸ hK3, by linarith, ?_⟩
+  have h6 : N a' * (p a' * q a - q a' * p a) = N b * K := by
+    rw [hK]; linear_combination q a * e1 - p a * e2
+  rw [hNN, hNa1, hK3] at h6
+  linarith
+
+/-- Branes on the three places of one point with a mirror. The mirror keeps the charge of the place `b`, on which `m`
+branes lie. On the place `a`, the stack, there are `n` branes, and as many on its image `a'`. The strings from the image
+to the stack are antisymmetric or symmetric in the `n` branes: `A` of them are of the first sort and `S` of the second,
+and all arrows from `a'` to `a` are counted in this way. The strings on the stack balance: an antisymmetric string
+counts `n - 4` and a symmetric one `n + 4`, and every arrow from `a` to `b` takes `m` off. Places may be empty. -/
+structure BranesOnThreePlaces {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : ι → ℤ) (σ : ι → ι) (b a a' : ι)
+    (n m A S : ℕ) : Prop where
+  /-- `R` is a mirror. -/
+  mirror : IsMirror R
+  /-- The mirror keeps the charge of `b`. -/
+  kept : R 0 0 * p b + R 0 1 * q b = p b ∧ R 1 0 * p b + R 1 1 * q b = q b
+  /-- The places lie at one point, and the mirror carries `a` and `a'` into each other. With three places nine steps are
+  left. -/
+  point : PointWithMirror R p q σ b [a', a] 9
+  /-- The stacks can stay together. -/
+  together : StayTogether p q N [b, a', a]
+  /-- Every arrow from the image to the stack is an antisymmetric or a symmetric string. -/
+  strings : (A : ℤ) + S = p a' * q a - q a' * p a
+  /-- The strings on the stack balance. For three or more branes this says that the force has no anomaly. It is asked
+  for smaller stacks too, as is usual for branes at a point (textbook). -/
+  balance : (A : ℤ) * (n - 4) + S * (n + 4) = m * (p a * q b - q a * p b)
+
+/-- The numbers of strings and of branes on three places, as listed in `branes_on_three_places_iff`. -/
+private theorem numbers_on_three_places {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q N : ι → ℤ} {σ : ι → ι}
+    {b a a' : ι} {n m A S : ℕ} (h : BranesOnThreePlaces R p q N σ b a a' n m A S) :
+    (A = 3 ∧ S = 0 ∧ n = m + 4 ∨ A = 0 ∧ S = 3 ∧ m = n + 4) ∨
+      A = 6 ∧ S = 0 ∧ 2 * n = m + 8 ∨ A = 0 ∧ S = 6 ∧ m = 2 * n + 8 ∨ A = 3 ∧ S = 3 ∧ m = 2 * n := by
+  obtain ⟨-, ⟨-, -, hNb⟩, hK, -, hI⟩ := three_places_with_mirror h.mirror h.kept h.point h.together
+  have h1 := h.strings
+  have h2 := h.balance
+  rw [hI] at h1
+  rw [hK] at h2
+  rcases hNb with h3 | h3 <;> rw [h3] at h1
+  · have h4 : A ≤ 3 := by omega
+    obtain rfl : S = 3 - A := by omega
+    interval_cases A <;> norm_num at h2 <;> omega
+  · have h4 : A ≤ 6 := by omega
+    obtain rfl : S = 6 - A := by omega
+    interval_cases A <;> norm_num at h2 <;> omega
+
+/-- **Let a point have three places and a mirror that keeps the charge of one of them, let the stacks be able to stay
+together, and let the strings on the stack balance, so that its force has no anomaly. If three strings run from the
+image of the stack to the stack, all three are antisymmetric and the stack has four branes more than the kept place, or
+all three are symmetric and it has four less. All these numbers occur.** The places are those of `BranesOnThreePlaces`:
+`0` is the kept place with `m` branes, `2` holds the stack of `n` branes and `1` its image. If six strings run there,
+all six are antisymmetric and `2 n = m + 8`, or all six are symmetric and `m = 2 n + 8`, or there are three of each sort
+and `m = 2 n`. All these numbers occur as well. -/
+theorem branes_on_three_places_iff {n m A S : ℕ} :
+    (∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 3 → ℤ) (σ : Fin 3 → Fin 3),
+        BranesOnThreePlaces R p q N σ 0 2 1 n m A S) ↔
+      (A = 3 ∧ S = 0 ∧ n = m + 4 ∨ A = 0 ∧ S = 3 ∧ m = n + 4) ∨
+        A = 6 ∧ S = 0 ∧ 2 * n = m + 8 ∨ A = 0 ∧ S = 6 ∧ m = 2 * n + 8 ∨ A = 3 ∧ S = 3 ∧ m = 2 * n := by
+  constructor
+  · rintro ⟨R, p, q, N, σ, h⟩
+    exact numbers_on_three_places h
+  · rintro (h | h)
+    · refine ⟨!![0, 1; 1, 0], ![1, -2, 1], ![1, 1, -2], 1, ![0, 2, 1], ⟨?_, ?_⟩, ⟨?_, ?_⟩, point_of 0 1 ?_ ?_ ?_ ?_,
+        stay_of (0, -1) ?_ ?_, ?_, ?_⟩
+      any_goals decide +kernel
+      · change (A : ℤ) + S = -2 * -2 - 1 * 1
+        omega
+      · change (A : ℤ) * (n - 4) + S * (n + 4) = m * (1 * 1 - -2 * 1)
+        rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> push_cast <;> ring
+    · refine ⟨!![-1, 0; 0, 1], ![0, -3, 3], ![1, -1, -1], ![2, 1, 1], ![0, 2, 1], ⟨?_, ?_⟩, ⟨?_, ?_⟩,
+        point_of 2 (-1) ?_ ?_ ?_ ?_, stay_of (2, -1) ?_ ?_, ?_, ?_⟩
+      any_goals decide +kernel
+      · change (A : ℤ) + S = -3 * -1 - -1 * 3
+        omega
+      · change (A : ℤ) * (n - 4) + S * (n + 4) = m * (3 * 1 - -1 * 0)
+        rcases h with ⟨rfl, rfl, h⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+        · push_cast
+          linarith [(by exact_mod_cast h : (2 : ℤ) * n = m + 8)]
+        · push_cast; ring
+        · push_cast; ring
+
+/-- The charges of a string under the force `SU(n)` of a stack of `n` branes. The number `w i` says how often the string
+ends on the brane `i`, with a sign for its direction. For `SU(n)` only the differences of these numbers count. The
+function multiplies the numbers by `n` and takes their sum off. For `n ≥ 1` two lists then give the same charges exactly
+if they differ by the same number everywhere. -/
+def stackCharge (n : ℕ) (w : Fin n → ℤ) : Fin n → ℤ := fun i => n * w i - ∑ j, w j
+
+/-- Some matter has to stay massless as long as the forces last: the list `W` of the charges of all fields is not the
+same after a change of sign. A mass joins two fields with opposite charges, or a field with itself if its own charges
+come in opposite pairs. So if all matter could get a mass without breaking a force, the list would be the same. The
+quarks and leptons that we know are of this kind. They have masses only because the Higgs field breaks the weak force.
+That masses are possible whenever the list is the same is not claimed. -/
+def StaysMassless {V : Type*} [AddCommGroup V] (W : Multiset V) : Prop :=
+  W.map (fun w => -w) ≠ W
+
+/-- The charges of all strings on the three places of `BranesOnThreePlaces`, under the force `SU(n)` of the stack and
+under that of the `m` branes on the kept place. There are `A` antisymmetric strings, with the charges `eᵢ + eⱼ` for
+`i < j`, and `S` symmetric ones, with those for `i ≤ j`. Three strings run from the stack to the kept place, each with
+the charges `-eᵢ` on the stack and those of the vector of `SO(m)` or `Sp(m)` on the kept place. These come in opposite
+pairs, and for odd `m` one of them is zero. The force `U(1)` of the stack is left out, because its charge has an anomaly
+(textbook). -/
+def mirrorWeights (n m A S : ℕ) : Multiset ((Fin n → ℤ) × (Fin m → ℤ)) :=
+  A • (((Finset.univ : Finset (Fin n × Fin n)).filter fun x => x.1 < x.2).val.map fun x =>
+      (stackCharge n (Pi.single x.1 1 + Pi.single x.2 1), 0)) +
+    S • (((Finset.univ : Finset (Fin n × Fin n)).filter fun x => x.1 ≤ x.2).val.map fun x =>
+      (stackCharge n (Pi.single x.1 1 + Pi.single x.2 1), 0)) +
+    3 • ((Finset.univ : Finset (Fin n × Fin m)).val.map fun x =>
+      (stackCharge n (-Pi.single x.1 1), Pi.single x.2 1 - Pi.single x.2.rev 1))
+
+/-- **Let a point have three places and a mirror that keeps the charge of one of them, let the stacks be able to stay
+together, and let the strings on the stack balance, so that its force has no anomaly. Then at most eleven branes, for
+which the charges alone keep some matter massless, are possible in exactly one way: five branes on the stack, five on
+its image and one on the kept place, with three antisymmetric strings between the stack and its image. They carry three
+families of `SU(5)`.** Places may be empty, and the kind of the strings is left open. The branes on the stack, on its
+image and on the kept place are counted, so there are `m + 2 n`. The three antisymmetric strings are three `10` of
+`SU(5)`, and the three arrows from the stack to the one brane on the kept place are three `5̄`. The five comes from the
+mirror, which asks for four branes more on the stack than on the kept place. With four branes on the stack and none on
+the kept place all strings could get a mass, because the `6` of `SU(4)` is its own opposite. This set is in print (J. D.
+Lykken, E. Poppitz and S. P. Trivedi, arXiv hep-th/9806080, p. 8). -/
+theorem fewest_branes_with_lasting_matter_iff {n m A S : ℕ} :
+    ((∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 3 → ℤ) (σ : Fin 3 → Fin 3),
+        BranesOnThreePlaces R p q N σ 0 2 1 n m A S) ∧ m + 2 * n ≤ 11 ∧ StaysMassless (mirrorWeights n m A S)) ↔
+      n = 5 ∧ m = 1 ∧ A = 3 ∧ S = 0 := by
+  rw [branes_on_three_places_iff]
+  constructor
+  · rintro ⟨h, hle, hW⟩
+    rcases h with (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩) | ⟨rfl, rfl, h⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · have hm : m = 0 ∨ m = 1 := by omega
+      rcases hm with rfl | rfl
+      · exact absurd (by decide +kernel) hW
+      · exact ⟨rfl, rfl, rfl, rfl⟩
+    · have hn : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+      rcases hn with rfl | rfl | rfl <;> exact absurd (by decide +kernel) hW
+    · obtain rfl : m = 0 := by omega
+      obtain rfl : n = 4 := by omega
+      exact absurd (by decide +kernel) hW
+    · obtain rfl : n = 0 := by omega
+      exact absurd (by decide +kernel) hW
+    · have hn : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+      rcases hn with rfl | rfl | rfl <;> exact absurd (by decide +kernel) hW
+  · rintro ⟨rfl, rfl, rfl, rfl⟩
+    refine ⟨by norm_num, by norm_num, ?_⟩
+    unfold StaysMassless
+    decide +kernel
+
+/-- **Let a point have three places and a mirror that keeps the charge of one of them, let the stacks be able to stay
+together, let the strings on the stack balance, let the charges alone keep some matter massless, and let there be as few
+branes as possible. Split the stack into two parts so that as few force carriers as possible are left. Then the forces
+on the stack are those of the Standard Model, `S(U(3) × U(2))`, and the matter is exactly three of its families.** The
+stack is split into `a` and `b ≤ a` branes. The matter consists of `A` antisymmetric strings, each with the ten weights
+`eᵢ + eⱼ`, and of the `3 m` strings from the stack to the kept place, each with the five weights `-eᵢ`. One of each is
+one family, as in `wedge_content`. No number of the Standard Model is among the hypotheses, but that the stack is split
+into two parts and not more is a choice. The `11` there stands for "as few branes as possible": by
+`fewest_branes_with_lasting_matter_iff` no smaller number would do. But the rule was put together after the answer was
+known, and `SU(5)` with three families at this point is in print since 1998. The set has no Higgs field, so nothing says
+what splits the stack, and it has a coupling that violates baryon and lepton number (J. D. Lykken, E. Poppitz and S. P.
+Trivedi, arXiv hep-th/9806080, pp. 8 and 11). Such a coupling lets protons decay unless something suppresses it
+(textbook). -/
+theorem three_families_on_three_places {n m A S a b : ℕ}
+    (h : ∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 3 → ℤ) (σ : Fin 3 → Fin 3),
+      BranesOnThreePlaces R p q N σ 0 2 1 n m A S) (hfew : m + 2 * n ≤ 11) (hW : StaysMassless (mirrorWeights n m A S))
+    (hab : a + b = n ∧ b ≤ a) (hleast : ∀ x y : ℕ, x + y = n → a ^ 2 + b ^ 2 - 1 ≤ x ^ 2 + y ^ 2 - 1) :
+    (n = 5 ∧ m = 1 ∧ S = 0 ∧ a = 3 ∧ b = 2) ∧
+      A • ((Finset.univ : Finset (Fin 5 × Fin 5)).filter fun x => x.1 < x.2).val.map
+          (fun x => fiveWeights x.1 + fiveWeights x.2) +
+        (3 * m) • (Finset.univ : Finset (Fin 5)).val.map (fun i => -fiveWeights i) =
+      3 • (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) := by
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := fewest_branes_with_lasting_matter_iff.1 ⟨h, hfew, hW⟩
+  have h1 := hleast 3 2 rfl
+  have h2 : a ≤ 5 := by omega
+  obtain rfl : b = 5 - a := by omega
+  refine ⟨⟨rfl, rfl, rfl, ?_⟩, ?_⟩
+  · clear h hW
+    interval_cases a <;> omega
+  · rw [mul_one, ← smul_add, wedge_content.2]
+
+/-- **Let three places at one point look alike, so that as many arrows run from the first to the second as from the
+second to the third and from the third to the first. If stacks can stay together there, these are three arrows each.** A
+free brane splits into equally many branes at each place. This is the simplest point without a mirror, `ℂ³/ℤ₃` (by hand,
+not formalised). There the three arrows are the three complex directions of the hidden space, which all look alike. What
+lies on the places is left open, and so are points whose three places do not look alike. -/
+theorem three_places_alike {ι : Type*} {p q N : ι → ℤ} {a b c : ι} {k : ℤ} (h : StayTogether p q N [a, b, c])
+    (hab : p a * q b - q a * p b = k) (hbc : p b * q c - q b * p c = k) (hca : p c * q a - q c * p a = k) :
+    k = 3 ∧ N a = N b ∧ N b = N c := by
+  obtain ⟨u, -, ⟨hN, hNu⟩, ⟨hN', hNu'⟩, ⟨hNc, hNcu⟩, hend⟩ := h.splits
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at hNu' hNcu
+  have e1 : N a * p a + N b * p b + N c * p c = 0 := by
+    have h4 := congrArg Prod.fst hend
+    simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul] at h4
+    linarith
+  have e2 : N a * q a + N b * q b + N c * q c = 0 := by
+    have h4 := congrArg Prod.snd hend
+    simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h4
+    linarith
+  -- the three numbers are equal, unless no arrows run at all
+  have h1 : k * (N a - N c) = 0 := by linear_combination q b * e1 - p b * e2 - N a * hab + N c * hbc
+  have h2 : k * (N b - N c) = 0 := by linear_combination p a * e2 - q a * e1 - N b * hab + N c * hca
+  have h3 : N a * N a + N b * N b + N c * N c = k * (N a * N b + N b * N c - N a * N c) := by
+    linear_combination N a * hNu + N b * hNu' + N c * hNcu + u.1 * e2 - u.2 * e1 + N a * N b * hab +
+      N b * N c * hbc - N a * N c * hca
+  have hk : k ≠ 0 := by
+    rintro rfl
+    rw [zero_mul] at h3
+    nlinarith
+  have h4 : N a = N c := by
+    have := (mul_eq_zero.1 h1).resolve_left hk
+    linarith
+  have h5 : N b = N c := by
+    have := (mul_eq_zero.1 h2).resolve_left hk
+    linarith
+  refine ⟨?_, h4.trans h5.symm, h5⟩
+  rw [h4, h5] at h3
+  have h6 : N c * N c * (k - 3) = 0 := by linear_combination -h3
+  have h7 : 0 < N c * N c := mul_pos (by omega) (by omega)
+  have := (mul_eq_zero.1 h6).resolve_left h7.ne'
+  linarith
+
+/-- Branes on three places of one point that look alike, without a mirror. There are `x` branes on `a`, `y` on `b`
+and `z` on `c`. From each place `k` arrows run to the next, in the order `a`, `b`, `c` and back to `a`. Places may be
+empty. -/
+structure BranesOnPlacesAlike {ι : Type*} (p q N : ι → ℤ) (a b c : ι) (k x y z : ℕ) : Prop where
+  /-- The stacks can stay together. -/
+  together : StayTogether p q N [a, b, c]
+  /-- From each place `k` arrows run to the next. -/
+  alike : p a * q b - q a * p b = k ∧ p b * q c - q b * p c = k ∧ p c * q a - q c * p a = k
+  /-- On each stack as many strings end as start. For three or more branes this says that the force has no anomaly. It
+  is asked for smaller stacks and for empty places too, as is usual for branes at a point (textbook). -/
+  balance : k * y = k * z ∧ k * z = k * x ∧ k * x = k * y
+
+/-- All strings on three places that look alike. Each runs from a brane on one place to a brane on the next, and there
+are `k` for each such pair of branes. A string has the number `-1` at its start and `1` at its end. -/
+def alikeStrings (k x y z : ℕ) : Multiset ((Fin x → ℤ) × (Fin y → ℤ) × (Fin z → ℤ)) :=
+  k • ((Finset.univ : Finset (Fin x × Fin y)).val.map fun i => (-Pi.single i.1 1, Pi.single i.2 1, 0)) +
+    k • ((Finset.univ : Finset (Fin y × Fin z)).val.map fun i => (0, -Pi.single i.1 1, Pi.single i.2 1)) +
+    k • ((Finset.univ : Finset (Fin z × Fin x)).val.map fun i => (Pi.single i.2 1, 0, -Pi.single i.1 1))
+
+/-- The charges of these strings under the forces `SU(x)`, `SU(y)` and `SU(z)` of the three stacks. The forces `U(1)`
+are left out. With three branes on each place one of them touches no string, and the two others have anomalies
+(textbook). -/
+def alikeWeights (k x y z : ℕ) : Multiset ((Fin x → ℤ) × (Fin y → ℤ) × (Fin z → ℤ)) :=
+  (alikeStrings k x y z).map fun w => (stackCharge x w.1, stackCharge y w.2.1, stackCharge z w.2.2)
+
+/-- **Let three places at one point look alike, let stacks be able to stay together there, and let as many strings end
+as start on every stack. Then at most nine branes, for which the charges alone keep some matter massless, are possible
+in exactly one way: three branes on each place. The forces are three copies of `SU(3)`.** Places may be empty. For three
+or more branes the balance says that the force has no anomaly. It is asked for stacks of one or two branes and for empty
+places too, as is usual for branes at a point (textbook), although the force `SU(2)` alone would not need it. Without
+this, four, two and two branes would do as well. With it all three stacks have equally many branes. With one brane on
+each place no charge is left, and with two all strings could get a mass, because the doublet of `SU(2)` is its own
+opposite. -/
+theorem fewest_branes_without_mirror_iff {k x y z : ℕ} :
+    ((∃ p q N : Fin 3 → ℤ, BranesOnPlacesAlike p q N 0 1 2 k x y z) ∧ x + y + z ≤ 9 ∧
+      StaysMassless (alikeWeights k x y z)) ↔ k = 3 ∧ x = 3 ∧ y = 3 ∧ z = 3 := by
+  constructor
+  · rintro ⟨⟨p, q, N, h⟩, hle, hW⟩
+    have hk := (three_places_alike h.together h.alike.1 h.alike.2.1 h.alike.2.2).1
+    obtain rfl : k = 3 := by exact_mod_cast hk
+    obtain ⟨h1, h2, -⟩ := h.balance
+    obtain rfl : y = z := by omega
+    obtain rfl : y = x := by omega
+    by_contra hne
+    have h3 : y = 0 ∨ y = 1 ∨ y = 2 := by omega
+    refine hW ?_
+    clear h hW
+    rcases h3 with rfl | rfl | rfl <;> decide +kernel
+  · rintro ⟨rfl, rfl, rfl, rfl⟩
+    refine ⟨⟨![1, -2, 1], ![1, 1, -2], 1, stay_of (0, -1) ?_ ?_, ?_, ?_⟩, by norm_num, ?_⟩
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · norm_num
+    · unfold StaysMassless
+      decide +kernel
+
+/-- How the forces of the Standard Model lie in three copies of `SU(3)`. The first copy is the strong force. The weak
+force turns the first two branes of the third stack into each other. Hypercharge, as `6Y`, adds up the numbers
+`-4, 2, 2` on the three branes of the second stack and `-1, -1, 2` on those of the third. The four numbers of the result
+are those of `Content.weights`. -/
+def forcesInside (w : (Fin 3 → ℤ) × (Fin 3 → ℤ) × (Fin 3 → ℤ)) : ℤ × ℤ × ℤ × ℤ :=
+  (w.1 0 - w.1 1, w.1 1 - w.1 2, w.2.2 0 - w.2.2 1,
+    -4 * w.2.1 0 + 2 * w.2.1 1 + 2 * w.2.1 2 - w.2.2 0 - w.2.2 1 + 2 * w.2.2 2)
+
+/-- **Take three places with three branes each, and three arrows from each place to the next. Under the forces of the
+Standard Model inside the three copies of `SU(3)` the strings are exactly three families and further fields whose
+charges come in opposite pairs.** So all further fields could get a mass without breaking a force of the Standard Model.
+For each family they are a quark with the charge of a down-type quark and its opposite, two weak doublets with opposite
+hypercharge, like the Higgs fields in theories with supersymmetry, and two fields without any charge. The last part of
+the statement says that `forcesInside` depends only on the charges under the three copies of `SU(3)`. That the forces of
+the Standard Model lie there in this way is textbook, and that three families come from three free branes at `ℂ³/ℤ₃` is
+in print (T. Banks, arXiv 1007.4001, p. 49). Each free brane splits into one brane on every place, so these are the nine
+branes counted here. -/
+theorem three_families_without_mirror :
+    (alikeStrings 3 3 3 3).map forcesInside =
+        3 • (smFamily.weights : Multiset (ℤ × ℤ × ℤ × ℤ)) +
+          3 • (Content.weights ⟨[0, 0], [3, -3], [-2], [2], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ)) ∧
+      ¬ StaysMassless (3 • (Content.weights ⟨[0, 0], [3, -3], [-2], [2], [], []⟩ : Multiset (ℤ × ℤ × ℤ × ℤ))) ∧
+      ∀ (w : (Fin 3 → ℤ) × (Fin 3 → ℤ) × (Fin 3 → ℤ)) (r s t : ℤ),
+        forcesInside (w.1 + fun _ => r, w.2.1 + fun _ => s, w.2.2 + fun _ => t) = forcesInside w := by
+  refine ⟨by decide +kernel, ?_, fun w r s t => ?_⟩
+  · unfold StaysMassless
+    rw [not_not]
+    decide +kernel
+  · simp only [forcesInside, Pi.add_apply, Prod.mk.injEq]
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- The table of the masses of three particles that get them from three Higgs fields with the values `v`. The coupling
+of the families `i` and `j` to the Higgs field `k` is `1` for the even orders of `0, 1, 2`, `-q` for the odd ones, and
+else `0`, all up to a common factor. The entry in row `i` and column `j` is the sum over `k` of these couplings times
+`v k`. For `q = 1` the couplings are antisymmetric in the families. -/
+def massTable (q : ℂ) (v : Fin 3 → ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  !![0, v 2, -(q * v 1); -(q * v 2), 0, v 0; v 1, -(q * v 0), 0]
+
+/-- The polynomial whose roots are the squares of the three masses. The phase `q` enters only through its last term. -/
+private theorem mass_table_polynomial {q : ℂ} (hq : ‖q‖ = 1) (v : Fin 3 → ℂ) (x : ℂ) :
+    (x • (1 : Matrix (Fin 3) (Fin 3) ℂ) - (massTable q v)ᴴ * massTable q v).det =
+      x * (x - ((∑ i, ‖v i‖ ^ 2 : ℝ) : ℂ)) ^ 2 - ((‖1 - q ^ 3‖ ^ 2 * ‖v 0 * v 1 * v 2‖ ^ 2 : ℝ) : ℂ) := by
+  have h : ((∑ i, ‖v i‖ ^ 2 : ℝ) : ℂ) = ∑ i, v i * star (v i) := by
+    push_cast
+    exact Finset.sum_congr rfl fun i _ => (Complex.mul_conj' (v i)).symm
+  have h' : ((‖1 - q ^ 3‖ ^ 2 * ‖v 0 * v 1 * v 2‖ ^ 2 : ℝ) : ℂ) =
+      (1 - q ^ 3) * star (1 - q ^ 3) * (v 0 * v 1 * v 2 * star (v 0 * v 1 * v 2)) := by
+    push_cast
+    rw [← Complex.mul_conj', ← Complex.mul_conj']
+    rfl
+  have hq0 : q ≠ 0 := by
+    rintro rfl
+    simp at hq
+  have hq' : (starRingEnd ℂ) q = q⁻¹ := by
+    refine eq_inv_of_mul_eq_one_right ?_
+    have h1 := Complex.mul_conj' q
+    rw [hq] at h1
+    simpa using h1
+  rw [h, h', Matrix.det_fin_three]
+  simp [massTable, Matrix.mul_apply, Fin.sum_univ_three]
+  rw [hq']
+  field_simp
+  ring
+
+/-- **Let three families get their masses from three Higgs fields. Number the families and the Higgs fields by
+`0, 1, 2`, so that a coupling has three numbers, two for the families and one for the Higgs field. Let a coupling be
+zero if two of its numbers are equal, let all couplings with an even order of `0, 1, 2` be the same, and let those with
+an odd order be the same up to a sign and a phase `q`. Then the heaviest mass is the sum of the two others. If the
+couplings are antisymmetric, one of the three particles has no mass and the two others are equally heavy.** The table is
+`massTable`, and the masses `a ≤ b ≤ c` are the roots of the eigenvalues of `Mᴴ M`, so they always exist. The strings at
+the point `ℂ³/ℤ₃` have such couplings with `q = 1`. At points `ℂ³/(ℤ₃ × ℤ_M × ℤ_M)` with what is called discrete torsion
+the same strings occur, with `q` a root of unity (G. Aldazabal, L. E. Ibáñez, F. Quevedo and A. M. Uranga, arXiv
+hep-th/0005067, pp. 52 and 53). So the statement is about the three up-type quarks of `three_families_without_mirror`.
+The heaviest could be at most twice as heavy as the next one. In our world the top quark is more than a hundred times
+heavier than the charm quark, so that set is not our world as it stands. Other patterns are possible if `q` is not `1`
+and the hidden space is tilted as well, so that its three directions mix (p. 53). That the pattern is wrong at the
+simplest level is known: "the implied structure of standard model Yukawa couplings comes out wrong" (T. Banks, arXiv
+1007.4001, p. 49). -/
+theorem heaviest_mass_is_the_sum {q : ℂ} (hq : ‖q‖ = 1) (v : Fin 3 → ℂ) {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hbc : b ≤ c) (h : ∀ x : ℂ, (x • (1 : Matrix (Fin 3) (Fin 3) ℂ) - (massTable q v)ᴴ * massTable q v).det =
+      (x - (a : ℂ) ^ 2) * (x - (b : ℂ) ^ 2) * (x - (c : ℂ) ^ 2)) :
+    c = a + b ∧ (q ^ 3 = 1 → a = 0 ∧ b = c) := by
+  obtain ⟨s, hs⟩ : ∃ s : ℝ, s = ∑ i, ‖v i‖ ^ 2 := ⟨_, rfl⟩
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, r = ‖1 - q ^ 3‖ ^ 2 * ‖v 0 * v 1 * v 2‖ ^ 2 := ⟨_, rfl⟩
+  have h1 : ∀ x : ℝ, x * (x - s) ^ 2 - r = (x - a ^ 2) * (x - b ^ 2) * (x - c ^ 2) := fun x => by
+    have h2 := h x
+    rw [mass_table_polynomial hq, ← hs, ← hr] at h2
+    exact_mod_cast h2
+  have e0 := h1 0
+  have e1 := h1 1
+  have e2 := h1 (-1)
+  have h3 : a ^ 2 + b ^ 2 + c ^ 2 = 2 * s := by linear_combination (e1 + e2 - 2 * e0) / 2
+  have h4 : a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2 = s ^ 2 := by linear_combination (e2 - e1) / 2
+  have h5 : (a + b + c) * (b + c - a) * (a + c - b) * (a + b - c) = 0 := by
+    linear_combination 4 * h4 - (a ^ 2 + b ^ 2 + c ^ 2 + 2 * s) * h3
+  have h9 : c = a + b := by
+    rcases mul_eq_zero.1 h5 with h6 | h6
+    · rcases mul_eq_zero.1 h6 with h7 | h7
+      · rcases mul_eq_zero.1 h7 with h8 | h8 <;> linarith
+      · linarith
+    · linarith
+  refine ⟨h9, fun h10 => ?_⟩
+  have h11 : r = 0 := by rw [hr, h10]; simp
+  have h12 : (a * b * c) ^ 2 = 0 := by linear_combination h11 + e0
+  have h13 : a = 0 := by
+    rcases mul_eq_zero.1 (pow_eq_zero_iff (two_ne_zero)|>.1 h12) with h14 | h14
+    · rcases mul_eq_zero.1 h14 with h15 | h15
+      · exact h15
+      · linarith
+    · linarith
+  exact ⟨h13, by linarith⟩
+
+/-- **Let a point have three places and a mirror that keeps the charge of one of them, let the stacks be able to stay
+together, let every place hold a brane, and let the strings on the stack balance, so that its force has no anomaly. If
+all strings between the stack and its image are antisymmetric, at least eleven branes are needed, and with eleven the
+stack has five and carries three families of `SU(5)`. If all of them are symmetric and the kept place has an even number
+of branes, at least ten are needed, and with ten the stack has two and the kept place six.** The branes on the stack, on
+its image and on the kept place are counted. In the second set the charges come in opposite pairs
+(`fewest_branes_with_lasting_matter_iff`), so they do not forbid masses. That all its strings could get a mass was
+checked by hand. -/
+theorem fewest_branes_on_three_places_iff {n m A S : ℕ} :
+    ((0 < n ∧ 0 < m) ∧ (∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 3 → ℤ) (σ : Fin 3 → Fin 3),
+        BranesOnThreePlaces R p q N σ 0 2 1 n m A 0) ∧ m + 2 * n ≤ 11 ↔ n = 5 ∧ m = 1 ∧ A = 3) ∧
+      ((0 < n ∧ 0 < m) ∧ (∃ (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin 3 → ℤ) (σ : Fin 3 → Fin 3),
+        BranesOnThreePlaces R p q N σ 0 2 1 n m 0 S) ∧ Even m ∧ m + 2 * n ≤ 10 ↔ n = 2 ∧ m = 6 ∧ S = 3) := by
+  rw [branes_on_three_places_iff, branes_on_three_places_iff]
+  constructor
+  · constructor
+    · rintro ⟨h0, h1, h2⟩
+      omega
+    · rintro ⟨rfl, rfl, rfl⟩
+      norm_num
+  · constructor
+    · rintro ⟨h0, h1, ⟨r, rfl⟩, h2⟩
+      omega
+    · rintro ⟨rfl, rfl, rfl⟩
+      exact ⟨by norm_num, by norm_num, ⟨3, rfl⟩, by norm_num⟩
+
+/-- **Take two sets on a point with three places and a mirror, one with three antisymmetric strings between the stack
+and its image and one with three symmetric strings. They have equal numbers of force carriers exactly if the stack of
+the second has three branes less than that of the first, and equal numbers of matter fields exactly in the same case.**
+The first set has `k` branes on the kept place and `k + 4` on the stack, and its forces are `U(k + 4)` and `SO(k)`. The
+second has `r` branes on the stack and `r + 4` on the kept place, and its forces are `U(r)` and `Sp(r + 4)`. The two
+smallest sets of `fewest_branes_on_three_places_iff` are such a pair, with `k = 1` and `r = 2`, and both have `25` force
+carriers and `45` matter fields. For `k` odd there is evidence that the two sets of such a pair are one theory, seen
+from the electric and from the magnetic side (I. García-Etxebarria, B. Heidenreich and T. Wrase, arXiv 1210.7799, pp. 11
+to 13). Equal numbers fit this, but they do not prove it. -/
+theorem equal_numbers_on_three_places_iff {k r : ℕ} :
+    ((k + 4) ^ 2 + k.choose 2 = r ^ 2 + (r + 5).choose 2 ↔ r = k + 1) ∧
+      (3 * ((k + 4).choose 2 + (k + 4) * k) = 3 * ((r + 1).choose 2 + r * (r + 4)) ↔ r = k + 1) := by
+  have h2 : ∀ x : ℕ, 2 * ((x + 1).choose 2) = (x + 1) * x := fun x => by
+    rw [Nat.choose_two_right, Nat.add_sub_cancel]
+    exact Nat.mul_div_cancel' (Nat.even_mul_succ_self x |>.two_dvd.trans (by rw [mul_comm]))
+  have e1 := h2 (k + 3)
+  have e2 := h2 (r + 4)
+  have e3 := h2 r
+  have e4 : 2 * k.choose 2 + k = k * k := by
+    rcases k with - | k
+    · rfl
+    · rw [h2 k]; ring
+  constructor
+  · constructor
+    · intro h
+      nlinarith
+    · rintro rfl
+      nlinarith
+  · constructor
+    · intro h
+      nlinarith
+    · rintro rfl
+      nlinarith
+
+end FewestPlaces
 
 /-! ### The round trip as a braid of three strands
 
