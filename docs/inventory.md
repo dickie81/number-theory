@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3338 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3344 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 320 | 2050 |
+| `lib/core` | 320 | 2056 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2193,6 +2193,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.families_apart_from_image_iff`: Let a strong stack, a weak stack that is its own image and a single brane lie on three different places of a round trip that closes up exactly and that a mirror carries into itself, run backwards. Let the single brane not lie on the place of the strong stack's image, and let the strong stack lie apart from its image. If the trip makes one full turn, there can be one or two families of the Standard Model. If it makes at most two full turns, there can be one, two, three, four, six or twelve. If there is at least one family, other numbers of families are not possible ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fewest_places_apart_from_image`: Let the stacks of `StacksOnTrip` carry at least one family, and let the strong stack lie apart from its image. If the trip makes only one full turn, it has at least six places, and with exactly six there are two families. If it makes two full turns, it has at least eight places. With exactly eight there are three families, and either the strong or the weak stack has three times a simple charge ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.families_limited_by_turns`: If the stacks of `StacksOnTrip` lie on a trip with at most `t` full turns and the strong stack lies apart from its image, the square of the number of families is at most `72 t²`. So there are at most `8.5` families for every full turn ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strong_stacks_carry_families`: Let strong stacks, a weak stack that is its own image and a single brane lie on a round trip as in `StrongStacksOnTrip`. Then all strong stacks have the same charge and their images the opposite one. Either every strong stack carries exactly one family of quarks, or every one carries exactly two and the number of strong stacks is even. For every family of quarks the single brane brings one family of leptons ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strong_stacks_limited_by_turns`: Let all stacks have simple charges, let the strong stacks lie apart from their images and carry families, and let one single brane on a place of its own bring all leptons, as in `StrongStacksOnTrip`. A round trip with one full turn then has room for at most three strong stacks, and each of them carries exactly one family. A trip with at most two full turns has room for at most eight strong stacks, and one with at most `t` full turns for at most `6 t - 2` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_strong_stacks_on_one_turn`: On a round trip with one full turn that a mirror carries into itself, and with simple charges only, there can be one strong stack, two or three, with one family each ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.families_on_several_strong_stacks_iff`: Let strong stacks, a weak stack that is its own image and a single brane lie on different places of a round trip that closes up exactly and that a mirror carries into itself, run backwards. Let all of them have simple charges, and let no image of a strong stack lie on a place of these stacks. Let every strong stack carry at least one family of quarks and have no arrows to its own image, and let the single brane bring all leptons, so that hypercharge has no anomaly. If the trip makes one full turn, there can be one, two or three families in all, and no other number. If it makes at most two full turns, there can be any number of families from one to eight, twelve or sixteen, and no other number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.four_families_with_leptons_as_a_fourth_colour`: If each strong stack gets a fourth brane, so that leptons are a fourth colour, four families fit on a round trip with one full turn that a mirror carries into itself ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.quark_masses_keep_the_strong_stack`: A mass term made of a quark doublet on one strong stack, an antiquark on another one and Higgs fields never keeps the charges of all stacks ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.trivial_table_iff`: A braid of three strands leaves every charge unchanged exactly when it is an even number of full twists ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.same_braid_iff`: A braid of three strands is fixed by what it does to the charges and by its number of crossings, a reversed crossing counted as minus one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.piece_is_one_braid`: To every charge belongs exactly one braid of three strands that acts as the piece does and has as many crossings, counted with sign, as the piece has strength ([note](../formalisations/sm-anchor.md))

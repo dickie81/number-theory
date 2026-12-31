@@ -1008,6 +1008,28 @@ The module proves:
   exactly six, `|N| = 2`. For `t = 2`, if the pieces make more than one full turn, there are at least eight. If there
   are exactly eight, `|N| = 3`, and of the charges of the strong and of the weak stack one is coprime and the other
   three times a coprime one (`SMAnchor.fewest_places_apart_from_image`). Both ways occur.
+- **One strong stack for each family** (`SMAnchor.families_on_several_strong_stacks_iff`,
+  `SMAnchor.strong_stacks_limited_by_turns`, `SMAnchor.strong_stacks_carry_families`,
+  `SMAnchor.three_strong_stacks_on_one_turn`, `SMAnchor.four_families_with_leptons_as_a_fourth_colour`,
+  `SMAnchor.quark_masses_keep_the_strong_stack`): let `b, i₁, …, iₖ` be pieces on a round trip as in the last two items,
+  which a mirror `R` carries into itself and on which no direction is turned full circle more than `t` times. Let `s` be
+  a set of `K ≥ 1` of the pieces `i₁, …, iₖ` and `c` one that is not in `s`, and let the charges of `b`, of `c` and of
+  the pieces in `s` be pairs of coprime numbers. Let `R` keep the charge of `b`, and let it carry no piece in `s` to `c`
+  or to a piece in `s`. Let no arrows run between a piece in `s` and its image, at least one from each piece in `s` to
+  `b`, and as many from `v` to this piece, where `v` is the charge of `c` or its image under `R`. Let hypercharge have
+  no anomaly, as in `SMAnchor.ThreeStacks` (all this is `SMAnchor.StrongStacksOnTrip`). Then all pieces in `s` have one
+  charge `e`, their images have `-e`, and for a number `n`, which is `1`, or `2` with `K` even, `n` arrows run from each
+  piece in `s` to `b`, and `n` from `v` and `n` from the image of `v` to each piece in `s`. From `v` to `b` run `K n`
+  arrows and from the image of `v` to `v` twice as many (`SMAnchor.strong_stacks_carry_families`, where the balance of
+  the charges is shown as well). For `t = 1`, `K ≤ 3` and `n = 1`; for `t = 2`, `K ≤ 8`; and for every `t`,
+  `K ≤ 6 t − 2` (`SMAnchor.strong_stacks_limited_by_turns`). Such pieces with `N` arrows from the pieces in `s` to `b`,
+  all counted together, exist for `t = 1` if and only if `N` is `1`, `2` or `3`, and for `t = 2` if and only if
+  `1 ≤ N ≤ 8`, `N = 12` or `N = 16` (`SMAnchor.families_on_several_strong_stacks_iff`; sets for `t = 1` are in
+  `SMAnchor.three_strong_stacks_on_one_turn`). Four pieces in `s` fit for `t = 1` if the demand on hypercharge is
+  dropped and no arrows run between `b` and `v`. With a fourth brane on each piece in `s` hypercharge then has no
+  anomaly again (`SMAnchor.four_families_with_leptons_as_a_fourth_colour`). And for `i` in `s` and any piece `j` whole
+  numbers `m` and `n` with `eᵢ − eⱼ + m e_b + n e_c = 0` for the unit vectors exist if and only if `i = j`
+  (`SMAnchor.quark_masses_keep_the_strong_stack`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3106,6 +3128,27 @@ an arithmetic home and show where that home stops.
   point: with eight places the strong or the weak stack has three times a simple charge. If all three stacks have simple
   charges and no strings run between the strong stack and its image, there is just one family, whatever else holds
   (`SMAnchor.simple_charges_odd_families`). No mass and no strength of a force follows from any of this.
+- **Let a round trip with one full turn, which a mirror carries into itself, hold one weak stack that is its own image,
+  one single brane that brings the leptons and any number of strong stacks, all with simple charges and on places of
+  their own. If every strong stack carries families and lies apart from its image, there are at most three strong
+  stacks, with exactly one family each.** The last item ruled out three families on one full turn, if the strong stack
+  lies apart from its image. One strong stack for each family is a way around this. Three families then fit on one full
+  turn and four do not. No strong stack lies on its opposite, no charge forbids a quark or an electron its mass from a
+  Higgs field, and no stack needs more than a simple charge (`SMAnchor.strong_stacks_limited_by_turns`,
+  `SMAnchor.three_strong_stacks_on_one_turn`). But there is a new price: such a theory has one strong force for each
+  family, and we know only one. Theories of this kind are in print. Agrawal and Howe (2018) give each family of quarks a
+  strong force of its own and add fields that merge the three, to explain why the strong force treats matter and
+  antimatter alike. Here nothing says what merges them. Three is not singled out either. One and two families fit as
+  well. With at most two full turns every number from one to eight fits, and so do twelve and sixteen
+  (`SMAnchor.families_on_several_strong_stacks_iff`). And if the leptons sit on a fourth brane of each strong stack
+  instead, as a fourth colour, four families fit on one full turn
+  (`SMAnchor.four_families_with_leptons_as_a_fourth_colour`). As long as the strong forces are not merged, the quarks of
+  different strong stacks do not mix, because a mass term that keeps the charges of all stacks joins a quark and an
+  antiquark of the same strong stack (`SMAnchor.quark_masses_keep_the_strong_stack`). For electrons and neutrinos these
+  charges set no such limit. In nature quarks mix little and neutrinos much (Particle Data Group 2025, reviews 12 and
+  14). This was known before the question was asked, so it is no prediction. The number of families was known too, and
+  the mirror, the one full turn and the simple charges are choices. No mass and no strength of a force follows from any
+  of this.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3416,6 +3459,12 @@ itself. What is proved is relative, as listed.
   upper limit of three families is known, with one exception: the paper of Krippendorf, Dolan, Maharana and Quevedo
   named above, p. 4.
 - Two full turns with a mirror: the papers of Vafa, of Sen and of Berenstein and Pinansky named above.
+- One strong stack for each family: P. Agrawal and K. Howe, *A flavorful factoring of the strong CP problem*, J. High
+  Energy Phys. 12 (2018), 035, arXiv 1712.05803, abstract, pp. 5 and 6 (each family of quarks has a strong force of its
+  own, and fields that belong to two of them merge the three into one) and p. 9 (what a mixing of the quarks then
+  needs). The measured mixing: Particle Data Group 2025, review 12, *CKM quark-mixing matrix*, p. 12, eq. (12.27), and
+  review 14, *Neutrino masses, mixing, and oscillations*, p. 37, table 14.7. That single branes at one point have simple
+  charges: the paper of Herzog and Walcher named above.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3916,6 +3965,14 @@ No paper here uses these results; they are formalised for their own sake.
   field. A place counts as a place also if its charge is zero, and a place that the trip meets twice counts twice. That
   a trip makes exactly two full turns is said as "at most two, and not at most one". That the strengths of the pieces
   add up to `24` when the hidden space of F-theory closes up into a sphere is cited, not formalised.
+- **One strong stack for each family.** `SMAnchor.StrongStacksOnTrip` asks that every strong stack brings at least one
+  quark doublet and as many up antiquarks. Sets with a strong stack that brings none, or some of the opposite hand, are
+  not covered. A family is counted by its quark doublets. With more than one strong stack there is more than one strong
+  force, so such a set is not yet the Standard Model. That something merges these forces into one is an assumption. That
+  a mass term has to keep the charges of all stacks is physics and not formalised, and
+  `SMAnchor.quark_masses_keep_the_strong_stack` is about sums of unit vectors. With leptons as a fourth colour one, two,
+  three and four families fit on one full turn, and no more. Of this only the set with four is formalised, the rest was
+  done by hand and with a small program (not formalised).
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4560,6 +4617,19 @@ No paper here uses these results; they are formalised for their own sake.
   family, and a third piece on the side has three times a simple charge. Half of the trip and one more piece would close
   up, so the trace of this half would be two, and `N` would be a multiple of three. The third case has eight places and
   three families. The sets were found with small programs, and Lean checks them.
+- **One strong stack for each family.** The mirror turns the charge of every strong stack round and keeps that of the
+  weak stack. So all strong stacks have the same simple charge, and one or two arrows run from each of them to the weak
+  stack. Because hypercharge has no anomaly, the charge of the single brane or of its image is that of all `K` strong
+  stacks together less that of the weak stack. It is simple, so with two arrows `K` is even. The trip is cut at the axis
+  of the mirror, and the pieces on the axis are traded for pairs of images. What is left is a row of pieces, followed by
+  its mirror image. The strengths in the row add up to `6` for every full turn, and it holds the strong stacks, the
+  single brane and one more piece of strength one. With one full turn the row makes half a full turn, so every part of
+  it has a trace of at least `−2`. The strong stacks with the single brane somewhere between them have the trace
+  `2 − K`, or `2 − 4K` with two arrows. This leaves `K ≤ 4` and one arrow. For `K = 4` there is no room for other
+  pieces, and the trace of the row would have to be `−2`. But it is not `−2`, wherever the single brane stands among the
+  strong stacks. With two full turns the row makes one full turn, and its strengths leave `K ≤ 10`. For `K = 10` no
+  other piece is left and for `K = 9` one of strength one, and in both cases a trace would have to be `2` and is not.
+  The sets were found with small programs, and Lean checks them.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a

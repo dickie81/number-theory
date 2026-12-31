@@ -3606,6 +3606,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.families_apart_from_image_iff
 #print axioms SMAnchor.fewest_places_apart_from_image
 #print axioms SMAnchor.families_limited_by_turns
+#print axioms SMAnchor.strong_stacks_carry_families
+#print axioms SMAnchor.strong_stacks_limited_by_turns
+#print axioms SMAnchor.three_strong_stacks_on_one_turn
+#print axioms SMAnchor.families_on_several_strong_stacks_iff
+#print axioms SMAnchor.four_families_with_leptons_as_a_fourth_colour
+#print axioms SMAnchor.quark_masses_keep_the_strong_stack
 #print axioms SMAnchor.like_arrows_le
 #print axioms SMAnchor.orbifold_families
 #print axioms SMAnchor.yukawa_charges
