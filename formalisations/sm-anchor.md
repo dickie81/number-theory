@@ -1030,6 +1030,77 @@ The module proves:
   anomaly again (`SMAnchor.four_families_with_leptons_as_a_fourth_colour`). And for `i` in `s` and any piece `j` whole
   numbers `m` and `n` with `eᵢ − eⱼ + m e_b + n e_c = 0` for the unit vectors exist if and only if `i = j`
   (`SMAnchor.quark_masses_keep_the_strong_stack`).
+- **All stacks at one point** (`SMAnchor.families_at_one_point_with_mirror_iff`,
+  `SMAnchor.families_filling_a_point_with_mirror_iff`, `SMAnchor.families_and_colours_filling_a_point_iff`,
+  `SMAnchor.point_fits_on_one_turn`, `SMAnchor.strong_stacks_at_one_point`,
+  `SMAnchor.strong_stacks_filling_a_point_with_mirror`, `SMAnchor.fourth_colour_filling_a_point_with_mirror`,
+  `SMAnchor.stacks_without_mirror_carry_families`, `SMAnchor.stacks_filling_a_point`,
+  `SMAnchor.further_colour_filling_a_point`, `SMAnchor.eight_families_with_a_further_colour`,
+  `SMAnchor.four_families_at_one_point_without_mirror`, `SMAnchor.one_strong_stack_at_one_point`,
+  `SMAnchor.families_on_one_strong_stack_at_one_point_iff`): let `b, i₁, …, iₘ` be pieces whose charges are pairs of
+  coprime numbers. Let one trip round them be a shear by `k ≥ 1` steps along such a pair `d`, the other way than a
+  single piece, and let the number of pieces and `k` be twelve together (`SMAnchor.AtOnePoint`). Let a mirror `R` keep
+  the charge of `b` and carry `i₁, …, iₘ` into each other in the reverse order. Then `k` further pieces with pairs of
+  coprime numbers can be put in so that the trip closes up, no direction is turned full circle more than once, and `R`
+  carries the trip into itself (`SMAnchor.point_fits_on_one_turn`). Now let `s`, `K`, `c` and the arrows be as in the
+  last item, on such a trip and not on a closed one. Then `K ≤ 3`, and one arrow runs from each piece in `s` to `b`
+  (`SMAnchor.strong_stacks_at_one_point`). Such pieces with `N` arrows from the pieces in `s` to `b`, all counted
+  together, exist if and only if `N` is `1`, `2` or `3` (`SMAnchor.families_at_one_point_with_mirror_iff`). For one
+  strong stack `a` as in `SMAnchor.ThreeStacks`, which may have arrows to its image, and with `c` not on the place of
+  the image of `a`, `|N|` is `1` or `3` if `N ≠ 0`, and both occur (`SMAnchor.one_strong_stack_at_one_point`,
+  `SMAnchor.families_on_one_strong_stack_at_one_point_iff`). Next let every piece but `b` be `c`, one in `s` or an image
+  of one of these, each met once (`SMAnchor.FilledWithMirror`, which does not ask for the sum twelve). Then the sum
+  twelve follows, one arrow runs from each piece in `s` to `b`, and `K` is `2` or `3`
+  (`SMAnchor.strong_stacks_filling_a_point_with_mirror`). If the demand on hypercharge is replaced by two others, that
+  no arrows run between `b` and `c` and that `c` is not its own image, and if `k ≥ 1`, then `K` is `3` or `4`
+  (`SMAnchor.fourth_colour_filling_a_point_with_mirror`). If besides no piece outside `s` is met between two pieces in
+  `s` (`SMAnchor.SideBySide`), `K` is `3` both times. All these numbers occur
+  (`SMAnchor.families_filling_a_point_with_mirror_iff`). Without a mirror let `v` and `w` be two more pieces and `n ≥ 1`
+  and `m` whole numbers. Let at least one arrow run from each piece `i` in `s` to `b`, and as many from `v` and from `w`
+  to `i`, and let `n` times the charges of the pieces in `s`, `m` times the charge of `b` and the charges of `v` and `w`
+  add up to zero (`SMAnchor.StacksWithoutMirror`). If the charges of the pieces in `s` are pairs of coprime numbers,
+  they are all the same, `m = 2`, and as many arrows run from `w` to `v` as from `b` to `w` less those from `b` to `v`
+  (`SMAnchor.stacks_without_mirror_carry_families`, which also says when hypercharge has no anomaly). Let all charges be
+  pairs of coprime numbers, let every piece but `b` be one in `s` or one of `v ≠ w`, each met once, and let the trip be
+  a shear by `k` steps back (`SMAnchor.StacksFillPoint`). If as many arrows run between `v` and `w`, in either
+  direction, as from the pieces in `s` to `b`, then one arrow runs from each piece in `s` to `b`, pieces and `k` are
+  twelve together, and `(K, n)` is one of `(3, 3)`, `(2, 3)`, `(2, 4)`, `(8, 2)`, `(3, 1)` and `(8, 1)`
+  (`SMAnchor.stacks_filling_a_point`). All six occur, and if no piece outside `s` is met between two pieces in `s`,
+  exactly `(3, 3)` and `(3, 1)` (`SMAnchor.families_and_colours_filling_a_point_iff`). If no arrows run between `v` and
+  `w` and `n ≥ 3`, then `K = 8`, and somewhere a piece outside `s` is met between two in `s`
+  (`SMAnchor.further_colour_filling_a_point`). Such pieces exist for every `n ≥ 1`
+  (`SMAnchor.eight_families_with_a_further_colour`). On a trip as in `SMAnchor.AtOnePoint` with eleven pieces, of which
+  four are none of those named, `n = 3` and `K = 4` occurs (`SMAnchor.four_families_at_one_point_without_mirror`).
+- **Which stacks can stay together at one point** (`SMAnchor.arrows_into_weak_stack_at_one_point`,
+  `SMAnchor.families_staying_together_at_one_point`, `SMAnchor.families_staying_together_with_mirror_iff`,
+  `SMAnchor.families_filling_a_point_and_staying_together_iff`, `SMAnchor.filled_without_mirror_staying_together_iff`,
+  `SMAnchor.more_families_staying_together_without_mirror`,
+  `SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`): let pieces with the charges `z₁, …, zₘ`
+  lie on places in this order, and write `u ∧ z = u₁z₂ − u₂z₁`, so that `zᵢ ∧ zⱼ` arrows run from the piece `i` to the
+  piece `j`. Two things are asked for (`SMAnchor.StayTogether`). First, there is a pair `u₀` of coprime numbers for
+  which `Nᵢ = uᵢ₋₁ ∧ zᵢ` and `uᵢ = uᵢ₋₁ + Nᵢ zᵢ` give `Nᵢ ≥ 1` for every `i`, and `uₘ = u₀` (`SMAnchor.SplitsAlong`).
+  Second, take for any piece the pieces after it and then those before it, in this order. They are a run of pieces whose
+  arrows to it all have one direction, followed by a run with the other direction, where no arrows are allowed in both
+  (`SMAnchor.WellSplit`). Now let such pieces lie at one point as in `SMAnchor.AtOnePoint`, and let a mirror keep the
+  charge of the first piece `b` and carry the others into each other in the reverse order. Then the sum of
+  `Nᵢ · max(zᵢ ∧ b, 0)` over the other pieces is `3` if none of them is its own image, and else `2`, `3` or `4`
+  (`SMAnchor.arrows_into_weak_stack_at_one_point`). Let `s` be a set of these pieces with `zᵢ ∧ b ≥ 1` for each. Then at
+  most four arrows run from `s` to `b`. If no piece but `b` is its own image, there are at most three. If there are
+  three in this case, no arrows run between `b` and a piece that is neither in `s` nor the image of one in `s`. And if
+  `s` is not empty and as many arrows run to `b` from a second set of this kind, which shares no piece with `s`, there
+  is only one (`SMAnchor.families_staying_together_at_one_point`). Next let `s`, `c` and the arrows be as in the last
+  item, with no piece but `b` its own image. With the demands for a fourth colour the number of arrows from `s` to `b`
+  can be `1`, `2` or `3`, and with the demand on hypercharge only `1`
+  (`SMAnchor.families_staying_together_with_mirror_iff`). If besides every piece but `b` is `c`, one in `s` or an image
+  of one of these, then with the demands for a fourth colour the number can only be `3`, and with the demand on
+  hypercharge there are no such pieces (`SMAnchor.families_filling_a_point_and_staying_together_iff`). If `c` is its own
+  image too, four pieces in `s` with one arrow each to `b` and one each from `c` can stay together
+  (`SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`). Without a mirror let pieces as in
+  `SMAnchor.StacksFillPoint` stay together. If as many arrows run between `v` and `w`, in either direction, as from `s`
+  to `b`, there are three, and `n = 1`, and such pieces exist. If no arrows run between `v` and `w`, then `n = 1` as
+  well (`SMAnchor.filled_without_mirror_staying_together_iff`). If other pieces are allowed besides those named, pieces
+  as in `SMAnchor.StacksWithoutMirror` with `n = 3` and `m = 2` can stay together with `4`, `5` and `6` arrows from `s`
+  to `b`, and as many between `v` and `w` (`SMAnchor.more_families_staying_together_without_mirror`).
 - **Like arrows at an orbifold point** (`SMAnchor.like_arrows_le`, `SMAnchor.orbifold_families`): natural numbers with
   `x > 0`, `m x ≤ d y` and `m y ≤ d x` have `m ≤ d`. Here `d` stands for the number of complex hidden directions, on
   which a finite group acts that keeps a supersymmetry; `x` and `y` are the dimensions of two of its irreducible
@@ -3149,6 +3220,63 @@ an arithmetic home and show where that home stops.
   14). This was known before the question was asked, so it is no prediction. The number of families was known too, and
   the mirror, the one full turn and the simple charges are choices. No mass and no strength of a force follows from any
   of this.
+- **Let all stacks sit at one point of a hidden space of a known kind, with simple charges only: any number of strong
+  stacks with three colours, each with whole families of quarks, one weak stack, and single branes that bring all
+  leptons, two of them, or one if there is a mirror. Let all charges balance, and let a mirror, if there is one, keep
+  the weak stack and carry every strong stack to another place, with no strings between the two. As far as the charges
+  go, at most three families then fit with a mirror. If every place holds a stack, two or three fit, with or without a
+  mirror, and if the strong stacks also lie side by side, exactly three.** In the last item the one full turn was a
+  choice. Here it follows. The papers read for this describe points of a hidden space to which a small surface has
+  shrunk. Such a point has at most eleven places for stacks, and with a mirror everything on them also fits on a trip
+  with one full turn (`SMAnchor.point_fits_on_one_turn`). Most of the limit can then be counted. Every strong stack
+  needs two places, for itself and for its image, the single brane needs two as well and the weak stack one. So there
+  are at most four strong stacks, and four would need all eleven places, which does not work out
+  (`SMAnchor.strong_stacks_at_one_point`). One, two and three families all occur if places may be empty. If every place
+  holds a stack, no mirror is needed, and the number of colours can be left open as well. With at least two colours,
+  three families then come with three colours, two with three or four, and eight with two
+  (`SMAnchor.families_and_colours_filling_a_point_iff`). If the strong stacks have to lie side by side, so that no other
+  stack comes between two of them, only three families with three colours are left. This explains neither number. The
+  strings of one family are put in, both numbers were known beforehand, and the demand that the strong stacks lie side
+  by side was added after the lists were known. The place of the leptons matters too. As a fourth colour they leave
+  three or four families, if there is a mirror, every place holds a stack and the single brane is not its own image
+  (`SMAnchor.fourth_colour_filling_a_point_with_mirror`), and again exactly three if the strong stacks lie side by side.
+  As one more colour without a mirror, with at least two colours and a stack on every place, they leave only eight, and
+  never side by side (`SMAnchor.further_colour_filling_a_point`). If neither a mirror nor a stack on every place is
+  asked for, four families fit (`SMAnchor.four_families_at_one_point_without_mirror`). A single strong stack at such a
+  point, with a mirror, carries one family or three, and three only at the price named above, that no down-type quark
+  can get a mass from a Higgs field (`SMAnchor.one_strong_stack_at_one_point`). That few families fit at one point is
+  known. For the toric points, which come up again in a later item, the limit is three in their toric descriptions, with
+  one exception, but there all families share one strong force. Here the price of the last item stays: every family has
+  a strong force of its own, and nothing says what merges these forces into one. Hidden directions have never been seen,
+  and nothing here shows that nature has such a point. No mass and no strength of a force follows from any of this. And
+  all of it looks at the charges only. Of the sets with a stack on every place and at least two colours, all but one
+  kind could not stay together at one point, as the next item says.
+- **Stacks at one point of a hidden space also have to be able to stay there together. Here this means two things. A
+  brane that is free to leave splits there into at least one brane at every place. And on the way from any place once
+  round all others, the arrows between it and them change their direction at most once. Let all charges be simple, and
+  let a mirror carry the places into each other and keep the weak stack and no other place. Then exactly three arrows
+  end on the weak stack, each counted with the number of branes into which the free brane splits at its start.** Both
+  demands come from papers on branes at a point to which a small surface has shrunk. The first is assumed there, because
+  a place without a brane would have no force of its own. The second follows there if no string pulls branes at two
+  different places together. The limit for families follows at once. Every family of quarks needs at least one of the
+  three arrows. If its leptons are a fourth colour, they come along on the same arrow, and at most three families fit.
+  If the leptons come from other places, they need at least one more arrow for each family, and only one family fits
+  (`SMAnchor.families_staying_together_at_one_point`). So fewer sets are left than in the last item, where only the
+  charges counted. If a stack sits on every place and there are at least two colours, only one kind of all the sets
+  there is left. It has three families, a mirror and the leptons as a fourth colour
+  (`SMAnchor.families_filling_a_point_and_staying_together_iff`, `SMAnchor.filled_without_mirror_staying_together_iff`).
+  The families then use up all three arrows. So no Higgs field shows up among the strings at the point, as far as this
+  count can tell, because two strings of opposite directions cancel in it. The limit needs the mirror, and it needs the
+  weak stack alone on it. Without a mirror, and with places that stay empty, four, five and six families can stay
+  together (`SMAnchor.more_families_staying_together_without_mirror`), and with a mirror four can if the single brane is
+  its own image too, also with a stack on every place, a case that the last item leaves out
+  (`SMAnchor.four_families_staying_together_if_two_stacks_are_their_own_images`). None of this explains three families.
+  The mirror, the weak stack on it, the three colours and the strings of one family are put in, one and two families can
+  stay together as well if places are empty, and three was known beforehand. That one point can hold three families is
+  known too. At the simplest such point they come from the three complex directions of the hidden space (Aldazabal,
+  Ibáñez, Quevedo and Uranga 2000). There all families share one strong force. In all examples here every family has its
+  own, and nothing says what merges them. Hidden directions have never been seen, and no mass and no strength of a force
+  follows.
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -3465,6 +3593,21 @@ itself. What is proved is relative, as listed.
   needs). The measured mixing: Particle Data Group 2025, review 12, *CKM quark-mixing matrix*, p. 12, eq. (12.27), and
   review 14, *Neutrino masses, mixing, and oscillations*, p. 37, table 14.7. That single branes at one point have simple
   charges: the paper of Herzog and Walcher named above.
+- All stacks at one point: T. Hauer and A. Iqbal, *Del Pezzo surfaces and affine 7-brane backgrounds*, J. High Energy
+  Phys. 01 (2000), 043, arXiv hep-th/9910054, pp. 5 and 6 (the projective plane blown up at `N` points has `N + 3`
+  branes, and one trip round them leaves a shear by `9 − N` steps); M. Wijnholt, *Geometry of particle physics*, Adv.
+  Theor. Math. Phys. 13 (2009), 947–990, arXiv hep-th/0703047, p. 8 (which surfaces can shrink to such a point) and pp.
+  14 to 22 (mirrors there, and a model with eight places that holds one family and gets three by binding branes). That
+  single branes there have simple charges: the paper of Herzog and Walcher named above. The limit at toric points: the
+  paper of Krippendorf, Dolan, Maharana and Quevedo named above.
+- Which stacks can stay together at one point: P. S. Aspinwall and I. V. Melnikov, *D-branes on vanishing del Pezzo
+  surfaces*, J. High Energy Phys. 12 (2004), 042, arXiv hep-th/0405134, p. 1 (a brane at such a point splits into
+  others, each with a multiplicity), pp. 3 and 15 (when a string pulls two of them together) and p. 16 (the
+  multiplicities); C. P. Herzog, *Seiberg duality is an exceptional mutation*, J. High Energy Phys. 08 (2004), 064,
+  arXiv hep-th/0405118, p. 16 (well split), p. 20 (lemma 5.5) and p. 21 (no place without a brane). The rule on signs
+  for a mirror at such a point: the paper of Franco, Hanany, Krefl, Park, Uranga and Vegh named above, pp. 8 to 15.
+  Three families from the three complex directions, and the same point with a mirror: the paper of Aldazabal, Ibáñez,
+  Quevedo and Uranga named below, pp. 22 and 29.
 - Three families at three points: S. A. Abel and C. Muñoz, *Quark and lepton masses and mixing angles from superstring
   constructions*, arXiv hep-ph/0212258 (2002), eqs. (19) and (20) and section 3.1 (the table with equal side couplings,
   for fixed points of a threefold symmetry, and why its mixing is too small); N. Chamoun, S. Khalil and E. Lashin,
@@ -3973,6 +4116,34 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.quark_masses_keep_the_strong_stack` is about sums of unit vectors. With leptons as a fourth colour one, two,
   three and four families fit on one full turn, and no more. Of this only the set with four is formalised, the rest was
   done by hand and with a small program (not formalised).
+- **All stacks at one point.** `SMAnchor.AtOnePoint` asks only for simple charges, for the shear that one trip leaves
+  and for the sum twelve. No surface occurs in Lean, and it was not checked whether one belongs to every set that serves
+  as an example. Where the charges on such a surface are simple, it has all these properties and more, so the limits
+  hold for it too, but a set that occurs here may be missing there. Which of the sets can stay together at one point is
+  the subject of the next item. `SMAnchor.StacksFillPoint` and `SMAnchor.FilledWithMirror` do not ask for the sum
+  twelve, because it follows. The mirror and the simple charges are taken over from published examples. That the strong
+  stacks lie side by side is a demand on the order of the places, and nothing says that nature asks for it. In
+  `SMAnchor.families_and_colours_filling_a_point_iff` a set with one colour has no strong force. The set with three
+  families and three colours carries, besides the families, three pairs of fields like a pair of Higgs fields, and the
+  charges of the stacks forbid a mass term that joins the two fields of a pair (by hand, not formalised). With leptons
+  as a fourth colour, a mirror and empty places nothing is shown here from the charges alone.
+- **Which stacks can stay together at one point.** `SMAnchor.StayTogether` asks for less than the papers do. There the
+  demand is that no string pulls branes at two different places together, and that every place is well split is only a
+  consequence, which also fixes the direction that comes first. So the limits hold for the points of the papers too, as
+  far as their charges are simple and their mirrors are as here, but a set that occurs here may be missing there. That a
+  free brane is a loop with a charge that the trip leaves unchanged, and that the numbers `Nᵢ` found from it are those
+  of the papers, was worked out by hand and is not formalised. These numbers say how a free brane splits. They are not
+  the numbers of branes that carry our forces, which are chosen freely (three or four, two and one). Arrows are counted
+  as the difference of the two directions, so a pair of strings of opposite directions is not seen. The arrows of the
+  set with three families that fills a point are those of a known point, `ℂ³` divided by a group of order nine that is a
+  product of two cyclic groups of order three, after one duality step at the weak stack (checked with a small program,
+  not formalised, and without regard to the mirror). With the mirror the set does not fit there, if the usual rule for
+  such points holds (Franco and others 2007, pp. 8 to 15). Before that step a mirror that keeps one place of this point
+  also keeps three strings, each between a strong stack and its image. The rule ties the kinds of these strings to the
+  kind of force on the kept place. With a weak force of the kind used here at least one of the three is symmetric, and
+  then the numbers of branes of this set do not balance (by hand and with a small program, not formalised). So no known
+  point is named here that carries this set together with its mirror. For the sets without a mirror no known point was
+  looked for.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -4630,6 +4801,32 @@ No paper here uses these results; they are formalised for their own sake.
   strong stacks. With two full turns the row makes one full turn, and its strengths leave `K ≤ 10`. For `K = 10` no
   other piece is left and for `K = 9` one of strength one, and in both cases a trace would have to be `2` and is not.
   The sets were found with small programs, and Lean checks them.
+- **All stacks at one point.** With a mirror, `k` further pieces of one simple charge undo the shear that the trip
+  leaves. If no place lies in the middle between the two halves of the trip, the further pieces can be carried there,
+  and their charge then lies on an axis of the mirror. If one place lies in the middle, `k` is even, and half of the
+  further pieces go to each side of the weak stack. So twelve pieces with simple charges close up, which is one full
+  turn, and the limits of the items above apply. If a stack sits on every place, the strong stacks have one charge `e`,
+  and with the charge `b` of the weak stack every single brane, and every image of one, has a charge of the form
+  `±(μ e + b)`. Such a trip has the trace `X + Y + Z − X Y Z`, where the three numbers belong to the three stretches of
+  strong stacks between the weak stack and the two single branes, or between it, the single brane and its image. The
+  trace has to be `2`, and the sum of the three numbers is at least `−5`, because there is at least one strong stack. So
+  one of the numbers is zero, or two of them are `1`. With simple charges only one arrow then runs from each strong
+  stack to the weak stack. In the first case there are eight strong stacks, images counted. In both cases the place of
+  the leptons and the balance of the charges then leave only the few numbers named. With a mirror and the leptons as a
+  fourth colour the demand that at least one step is left is needed too. The sets were found with small programs, and
+  Lean checks them.
+- **Which stacks can stay together at one point.** A free brane is drawn as a loop round all places. At every place its
+  charge changes by as many branes as arrows run from it to this place, and after one round it is the same again, so it
+  is a charge that the trip leaves unchanged. The mirror, followed by a change of sign, carries the loop into itself.
+  Now count the arrows from the loop to the weak stack. Just beside the weak stack their number is positive. In the
+  middle of the trip it is negative, because a loop that closes has to go round to the other side. The mirror fixes the
+  direction of the loop at both ends, and all charges of the loop are coprime pairs. So the two numbers can only be `1`
+  or `2` and `−1` or `−2`. If no place but that of the weak stack is its own image, a parity argument leaves only `1`
+  and `−2` or `2` and `−1`. So between the two ends lie three steps. Because the weak stack is well split, the loop
+  makes these steps in one go, and they are exactly the arrows into the weak stack. If every place holds a stack and
+  there is no mirror, the two demands force both single branes to come right after the weak stack, before all strong
+  stacks, and they keep the charge of the second one small. Of the list of the last item only sets with one colour are
+  then left. The examples were found with small programs, and Lean checks them.
 - **The partner of a group.** For the lock of six the rule for `f` is whole on all allowed charges, symmetric, and takes
   the three charges of carriers to `a`, `b` and `c`. It loses nothing, because these three and one more charge read off
   all four numbers of a list, and it reaches every additive map, because four charges generate all allowed ones. For a
