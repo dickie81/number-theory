@@ -16,8 +16,9 @@ zeros of a function and about the unit ball of all states. Two parts say what th
 missing neutrino mass means for a rare decay of nuclei. Two more are about a ball that gains one direction after the
 other: by one and the same rule at every tick, or with every new direction tied only to the one before, when the masses
 are the zeros of a polynomial that builds itself. That part also looks at the primes among these masses and at a ball
-that has no favourite among its states. The last part asks how high the powers of an energy have to be if it is to be
-lowest at given masses and mixings.
+that has no favourite among its states. A further part asks how high the powers of an energy have to be if it is to be
+lowest at given masses and mixings. After it comes a part on how small the whole numbers of a polynomial can be if it is
+to have the masses of electron, muon and tau as its zeros.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -203,6 +204,14 @@ Results that the head of `SMAnchor` does not list:
   of them zero, and for any sizes of the mixing. So below these heights no such energy holds these numbers, and from
   there on there is one for any numbers, with the numbers put into it by hand. Whether an energy whose own numbers are
   simple could hold the numbers of our world is not answered here.
+* **How simple the function can be** (`small_numbers_keep_zeros_together`, `electron_and_tau_need_a_large_number`,
+  `three_leptons_need_a_larger_number`, `energy_for_three_leptons_has_large_numbers`, `large_numbers_fit_any_masses`):
+  suppose that the masses are zeros of a polynomial whose coefficients are whole numbers, not all of them zero. The unit
+  of mass is free. Two zeros that are not zero are never further apart than a factor `(1 + H) ^ 2` if no coefficient is
+  larger than `H` in size. So for the electron and the tau one coefficient has at least the size 58, and for electron,
+  muon and tau as the three zeros of a polynomial of degree three at least the size 90. The energy with twelfth powers
+  that is lowest at these three masses needs far larger whole numbers. With large enough whole numbers a polynomial
+  comes as near as one likes to any masses.
 -/
 import SMAnchor
 
@@ -20491,5 +20500,397 @@ theorem sixteenth_powers_can_fix_masses_and_mixing {u d : Fin 3 → ℝ} (up : 0
     simp only [same]
 
 end HowHighThePowers
+
+/-! ### How simple a function can be whose zeros are the masses
+
+Suppose that the masses are the zeros of a function, and that this function is meant to be as simple as possible. This
+section takes the plainest meaning of simple. The function is a polynomial, its coefficients are whole numbers, and it
+is the simpler the smaller they are. Other meanings are possible, and nothing is said about them here. The unit of mass
+is free, so only the ratios of the masses count. They are taken for particles at rest. The muon has 206.77 times the
+mass of the electron, and the tau 3477.4 times the mass of the electron and 16.82 times the mass of the muon.
+
+Masses so far apart need numbers of a certain size. If all coefficients of a polynomial are whole numbers of size at
+most `H` and not all of them are zero, two of its zeros that are not zero differ in size by a factor below `(1 + H) ^ 2`
+(`small_numbers_keep_zeros_together`). So such a polynomial that has the masses of the electron and the tau among its
+zeros, in whatever unit and with whatever signs, has a coefficient of size at least 58, and one that has the squares of
+these masses among its zeros has one of size at least 3477 (`electron_and_tau_need_a_large_number`). This holds for
+every degree. If the degree is three and the third zero belongs to the muon, these sizes are at least 90 and 8000
+(`three_leptons_need_a_larger_number`).
+
+The last section built an energy with twelfth powers that is lowest at three given masses
+(`twelfth_powers_can_fix_three_masses`). It contains three numbers of its own, the values that the traces should have.
+If these are whole numbers in some unit and the masses are those of electron, muon and tau, they are at least 829,
+686,000 and 568,000,000 (`energy_for_three_leptons_has_large_numbers`). Written with the digits 0 and 1 they have at
+least 60 digits together, while the two measured ratios are known to about 38 such digits. So in this form the energy is
+a longer text than the two ratios that it gives. Nothing is proved about how many digits are needed if the three numbers
+are fractions.
+
+On the other hand, with large enough whole numbers a polynomial has its zeros as near as one likes to any different
+numbers (`large_numbers_fit_any_masses`). So it says nothing by itself if some polynomial fits. A fit would be a sign of
+something only if the numbers in the polynomial had clearly fewer digits than the measured digits that it gets right,
+with everything counted that was tried.
+
+How the proofs go. The first coefficient of a polynomial with whole numbers has at least the size one. So by Cauchy's
+bound no zero is larger than `1 + H` in size. The same polynomial with its coefficients in the reverse order has the
+inverse numbers as its zeros, so no zero but zero itself is smaller than `1 / (1 + H)`. For degree three, write `c` for
+the sum of the products of pairs of zeros times the first coefficient `a`, and `d` for the product of all zeros times
+`a`. Then `c ^ 3` is at least `a * d ^ 2` times a number that depends only on the ratios of the zeros, and `a` and `d`
+have at least the size one. For the energy, six times the product of the three squares is a whole number that is not
+zero. For large whole numbers, multiply the polynomial with the given zeros by a large number and round its coefficients
+down. Divided by the large number it is nearly the old one, so near each of the old zeros its values still change their
+sign.
+-/
+
+section HowSimpleTheFunction
+
+open Polynomial Filter
+open scoped Topology
+
+/-- Cauchy's bound for whole numbers: if all coefficients of a polynomial are whole numbers of size at most `H`, no zero
+of it has a size of `1 + H` or more -/
+private theorem zero_near {p : Polynomial ℤ} (hp : p ≠ 0) {H : ℕ} (small : ∀ k, |p.coeff k| ≤ H) {x : ℂ}
+    (hx : aeval x p = 0) : ‖x‖ < 1 + H := by
+  have inj : Function.Injective (Int.castRingHom ℂ) := Int.cast_injective
+  have q0 : p.map (Int.castRingHom ℂ) ≠ 0 := (Polynomial.map_ne_zero_iff inj).2 hp
+  have root : (p.map (Int.castRingHom ℂ)).IsRoot x := by
+    rw [IsRoot.def, eval_map]
+    simpa [aeval_def] using hx
+  have size : ∀ n : ℤ, |n| ≤ H → ‖(n : ℂ)‖₊ ≤ (H : NNReal) := by
+    intro n hn
+    rw [← NNReal.coe_le_coe, coe_nnnorm, Complex.norm_intCast, NNReal.coe_natCast]
+    have : ((|n| : ℤ) : ℝ) ≤ ((H : ℤ) : ℝ) := Int.cast_le.2 hn
+    simpa using this
+  have lead : 1 ≤ ‖(p.map (Int.castRingHom ℂ)).leadingCoeff‖₊ := by
+    rw [leadingCoeff_map_of_injective inj, ← NNReal.coe_le_coe, coe_nnnorm, eq_intCast, Complex.norm_intCast]
+    have : ((1 : ℤ) : ℝ) ≤ ((|p.leadingCoeff| : ℤ) : ℝ) := Int.cast_le.2 (Int.one_le_abs (leadingCoeff_ne_zero.2 hp))
+    simpa using this
+  have bound : cauchyBound (p.map (Int.castRingHom ℂ)) ≤ 1 + H := by
+    rw [cauchyBound, add_comm]
+    refine add_le_add le_rfl ((div_le_self (by simp) lead).trans (Finset.sup_le fun k _ => ?_))
+    rw [coeff_map, eq_intCast]
+    exact size _ (small k)
+  have := (IsRoot.norm_lt_cauchyBound q0 root).trans_le bound
+  exact_mod_cast this
+
+/-- **If all coefficients of a polynomial are whole numbers of size at most `H` and not all of them are zero, two of its
+zeros that are not zero differ in size by a factor below `(1 + H) ^ 2`.** The zeros may be complex numbers, and the
+degree does not matter. The two halves of the bound are Cauchy's: no zero has a size of `1 + H` or more, and, with the
+coefficients in the reverse order, none but zero itself has a size of `1 / (1 + H)` or less. -/
+theorem small_numbers_keep_zeros_together {p : Polynomial ℤ} (hp : p ≠ 0) {H : ℕ} (small : ∀ k, |p.coeff k| ≤ H)
+    {x y : ℂ} (hx : aeval x p = 0) (hy : aeval y p = 0) (nonzero : y ≠ 0) : ‖x‖ < (1 + H) ^ 2 * ‖y‖ := by
+  have far := zero_near hp small hx
+  have rev : ∀ k, |p.reverse.coeff k| ≤ H := fun k => by
+    rw [coeff_reverse]
+    exact small _
+  have back : aeval y⁻¹ p.reverse = 0 := by
+    let _ := invertibleOfNonzero nonzero
+    have := (eval₂_reverse_eq_zero_iff (algebraMap ℤ ℂ) y p).2 (by simpa [aeval_def] using hy)
+    rw [invOf_eq_inv] at this
+    simpa [aeval_def] using this
+  have near := zero_near (fun h => hp (reverse_eq_zero.1 h)) rev back
+  have py : 0 < ‖y‖ := norm_pos_iff.2 nonzero
+  rw [norm_inv, inv_lt_iff_one_lt_mul₀ py] at near
+  have h1 : (0 : ℝ) < 1 + H := by positivity
+  calc ‖x‖ < 1 + H := far
+    _ = (1 + H) * 1 := (mul_one _).symm
+    _ ≤ (1 + H) * ((1 + H) * ‖y‖) := by
+        refine mul_le_mul_of_nonneg_left ?_ h1.le
+        linarith
+    _ = (1 + H) ^ 2 * ‖y‖ := by ring
+
+/-- **A polynomial with whole numbers as coefficients, not all of them zero, that has the masses of the electron and the
+tau among its zeros, in whatever unit and with whatever signs, has a coefficient of size at least 58. If it has the
+squares of these masses among its zeros, it has one of size at least 3477.** The degree does not matter, and further
+zeros are allowed. All that is used is that the tau is at least 3477 times as heavy as the electron. The measured ratio
+is 3477.4, with an error of 0.2. -/
+theorem electron_and_tau_need_a_large_number {p : Polynomial ℤ} (hp : p ≠ 0) {e t : ℝ} (he : e ≠ 0)
+    (ratio : 3477 * |e| ≤ |t|) :
+    (aeval e p = 0 → aeval t p = 0 → ∃ k, 58 ≤ |p.coeff k|) ∧
+      (aeval (e ^ 2) p = 0 → aeval (t ^ 2) p = 0 → ∃ k, 3477 ≤ |p.coeff k|) := by
+  have up : ∀ s : ℝ, aeval s p = 0 → aeval (s : ℂ) p = 0 := fun s hs => by
+    have := Polynomial.aeval_algebraMap_apply ℂ s p
+    rw [hs, map_zero] at this
+    simpa using this
+  have pe : 0 < |e| := abs_pos.2 he
+  constructor
+  · intro h1 h2
+    by_contra! none
+    have := small_numbers_keep_zeros_together (H := 57) hp (fun k => by have := none k; push_cast; omega) (up t h2)
+      (up e h1) (by exact_mod_cast he)
+    rw [Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs] at this
+    norm_num at this
+    linarith
+  · intro h1 h2
+    by_contra! none
+    have := small_numbers_keep_zeros_together (H := 3476) hp (fun k => by have := none k; push_cast; omega)
+      (up _ h2) (up _ h1) (by exact_mod_cast pow_ne_zero 2 he)
+    rw [Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_pow] at this
+    norm_num at this
+    have h3 := mul_self_le_mul_self (by positivity) ratio
+    have h4 : 3477 * |e| * (3477 * |e|) = 12089529 * e ^ 2 := by rw [← sq_abs e]; ring
+    have h5 : |t| * |t| = t ^ 2 := by rw [← sq_abs t]; ring
+    linarith
+
+/-- **If the masses of electron, muon and tau, in whatever unit and with whatever signs, are the three zeros of a
+polynomial of degree three with whole numbers as coefficients, one of these has at least the size 90. If the zeros are
+the squares of these masses, one has at least the size 8000.** It is the coefficient `c` in front of the variable. All
+that is used is that the muon is at least 206.7 times and the tau at least 3477 times as heavy as the electron. So also
+the best polynomial of this kind is not very simple. Whether one of them fits the measured masses within their errors is
+another question. -/
+theorem three_leptons_need_a_larger_number {a b c d : ℤ} (ha : a ≠ 0) {x y z : ℝ} (hx : x ≠ 0)
+    (muon : 206.7 * |x| ≤ |y|) (tau : 3477 * |x| ≤ |z|) :
+    ((∀ t : ℝ, a * t ^ 3 + b * t ^ 2 + c * t + d = a * ((t - x) * (t - y) * (t - z))) → 90 ≤ |c|) ∧
+      ((∀ t : ℝ, a * t ^ 3 + b * t ^ 2 + c * t + d = a * ((t - x ^ 2) * (t - y ^ 2) * (t - z ^ 2))) → 8000 ≤ |c|) := by
+  have px : 0 < |x| := abs_pos.2 hx
+  have py : 0 < |y| := lt_of_lt_of_le (by positivity) muon
+  have pz : 0 < |z| := lt_of_lt_of_le (by positivity) tau
+  have a1 : (1 : ℝ) ≤ |(a : ℝ)| := by exact_mod_cast Int.one_le_abs ha
+  -- the last two coefficients are made of the zeros
+  have vieta : ∀ u v w : ℝ, (∀ t : ℝ, a * t ^ 3 + b * t ^ 2 + c * t + d = a * ((t - u) * (t - v) * (t - w))) →
+      (c : ℝ) = a * (u * v + u * w + v * w) ∧ (d : ℝ) = -(a * (u * v * w)) := by
+    intro u v w h
+    have h0 := h 0
+    have h1 := h 1
+    have h2 := h (-1)
+    have h3 := h 2
+    constructor
+    · linear_combination h1 - h2 / 3 - h3 / 6 - h0 / 2
+    · linear_combination h0
+  -- the third power of `c` is large, because `a` and `d` are at least one in size
+  have large : ∀ u v w K : ℝ, 0 < |u * v * w| → (∀ t : ℝ, a * t ^ 3 + b * t ^ 2 + c * t + d =
+      a * ((t - u) * (t - v) * (t - w))) → 0 ≤ K → K * |u * v * w| ^ 2 ≤ |u * v + u * w + v * w| ^ 3 →
+      K ≤ |(c : ℝ)| ^ 3 := by
+    intro u v w K pos h hK big
+    obtain ⟨hc, hd⟩ := vieta u v w h
+    have d0 : d ≠ 0 := by
+      intro h0
+      rw [h0, Int.cast_zero] at hd
+      have : (a : ℝ) * (u * v * w) ≠ 0 := mul_ne_zero (by exact_mod_cast ha) (abs_pos.1 pos)
+      exact this (by linarith)
+    have d1 : (1 : ℝ) ≤ |(d : ℝ)| := by exact_mod_cast Int.one_le_abs d0
+    have hd' : |(d : ℝ)| = |(a : ℝ)| * |u * v * w| := by rw [hd, abs_neg, abs_mul]
+    rw [hc, abs_mul, mul_pow]
+    calc K = K * 1 * 1 ^ 2 := by ring
+      _ ≤ K * |(a : ℝ)| * |(d : ℝ)| ^ 2 := by gcongr
+      _ = |(a : ℝ)| ^ 3 * (K * |u * v * w| ^ 2) := by rw [hd']; ring
+      _ ≤ |(a : ℝ)| ^ 3 * |u * v + u * w + v * w| ^ 3 := by gcongr
+  have back : ∀ n : ℤ, 0 ≤ n → ((n : ℝ)) ^ 3 < |(c : ℝ)| ^ 3 → n + 1 ≤ |c| := by
+    intro n hn h
+    have h1 := lt_of_pow_lt_pow_left₀ 3 (abs_nonneg _) h
+    have : n < |c| := by exact_mod_cast h1
+    omega
+  have p3 : 0 < |x * y * z| := by rw [abs_mul, abs_mul]; positivity
+  constructor
+  · intro h
+    have big : 707000 * |x * y * z| ^ 2 ≤ |x * y + x * z + y * z| ^ 3 := by
+      have low : |y| * |z| * 0.99487 ≤ |x * y + x * z + y * z| := by
+        have h1 : |y * z| ≤ |x * y + x * z + y * z| + (|x * y| + |x * z|) := by
+          calc |y * z| = |x * y + x * z + y * z - (x * y + x * z)| := by congr 1; ring
+            _ ≤ |x * y + x * z + y * z| + |x * y + x * z| := abs_sub _ _
+            _ ≤ _ := by gcongr; exact abs_add_le _ _
+        rw [abs_mul, abs_mul, abs_mul] at h1
+        nlinarith [mul_le_mul_of_nonneg_right muon pz.le, mul_le_mul_of_nonneg_right tau py.le]
+      have h2 : 206.7 * |x| * (3477 * |x|) ≤ |y| * |z| := mul_le_mul muon tau (by positivity) py.le
+      calc 707000 * |x * y * z| ^ 2 = 707000 * (|x| * |x|) * (|y| * |z|) ^ 2 := by rw [abs_mul, abs_mul]; ring
+        _ ≤ 0.99487 ^ 3 * (206.7 * |x| * (3477 * |x|)) * (|y| * |z|) ^ 2 := by
+            refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+            nlinarith [mul_pos px px]
+        _ ≤ 0.99487 ^ 3 * (|y| * |z|) * (|y| * |z|) ^ 2 := by gcongr
+        _ = (|y| * |z| * 0.99487) ^ 3 := by ring
+        _ ≤ _ := by gcongr
+    have := back 89 (by norm_num) (lt_of_lt_of_le (by norm_num) (large x y z _ p3 h (by norm_num) big))
+    simpa using this
+  · intro h
+    have big : 516000000000 * |x ^ 2 * y ^ 2 * z ^ 2| ^ 2 ≤ |x ^ 2 * y ^ 2 + x ^ 2 * z ^ 2 + y ^ 2 * z ^ 2| ^ 3 := by
+      have h2 : 206.7 * |x| * (3477 * |x|) ≤ |y| * |z| := mul_le_mul muon tau (by positivity) py.le
+      have h3 : (206.7 * |x| * (3477 * |x|)) ^ 2 ≤ (|y| * |z|) ^ 2 := by gcongr
+      have h4 : (|y| * |z|) ^ 2 ≤ |x ^ 2 * y ^ 2 + x ^ 2 * z ^ 2 + y ^ 2 * z ^ 2| := by
+        have h5 := mul_nonneg (sq_nonneg x) (sq_nonneg y)
+        have h6 := mul_nonneg (sq_nonneg x) (sq_nonneg z)
+        refine le_trans ?_ (le_abs_self _)
+        rw [mul_pow, sq_abs, sq_abs]
+        linarith
+      calc 516000000000 * |x ^ 2 * y ^ 2 * z ^ 2| ^ 2 = 516000000000 * |x| ^ 4 * ((|y| * |z|) ^ 2) ^ 2 := by
+            rw [abs_of_nonneg (by positivity), mul_pow |y|, sq_abs, sq_abs, show |x| ^ 4 = (|x| ^ 2) ^ 2 by ring,
+              sq_abs]
+            ring
+        _ ≤ (206.7 * |x| * (3477 * |x|)) ^ 2 * ((|y| * |z|) ^ 2) ^ 2 := by
+            refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+            nlinarith [pow_pos px 4]
+        _ ≤ (|y| * |z|) ^ 2 * ((|y| * |z|) ^ 2) ^ 2 := by gcongr
+        _ = ((|y| * |z|) ^ 2) ^ 3 := by ring
+        _ ≤ _ := by gcongr
+    have p4 : 0 < |x ^ 2 * y ^ 2 * z ^ 2| := by
+      rw [show x ^ 2 * y ^ 2 * z ^ 2 = (x * y * z) ^ 2 by ring, abs_pow]; positivity
+    have := back 7999 (by norm_num) (lt_of_lt_of_le (by norm_num) (large _ _ _ _ p4 h (by norm_num) big))
+    simpa using this
+
+open Matrix in
+/-- **If the energy with twelfth powers that is lowest at the masses of electron, muon and tau contains only whole
+numbers, in whatever unit, its three numbers are at least 829, 686,000 and 568,000,000.** This is the energy of
+`twelfth_powers_can_fix_three_masses`: the sum of the squares of the three `powerTraces`, each minus one of the numbers
+`c`. It is zero at a table with the masses `m` if the traces have these values. All that is used is that the tau is at
+least 16.8 times as heavy as the muon and at least 3477 times as heavy as the electron. If the three numbers are
+fractions, they become whole numbers in another unit, and the bounds hold for those whole numbers. The fractions
+themselves can be smaller. -/
+theorem energy_for_three_leptons_has_large_numbers {c : Fin 3 → ℤ} {U R : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1)
+    (hR : R * Rᴴ = 1) {m : Fin 3 → ℝ} (pos : ∀ i, 0 < m i) (muon : 16.8 * m 1 ≤ m 2) (electron : 3477 * m 0 ≤ m 2)
+    (lowest : ∀ i, powerTraces (U * diagonalMasses m * Rᴴ) i = c i) :
+    829 ≤ c 0 ∧ 686000 ≤ c 1 ∧ 568000000 ≤ c 2 := by
+  have p0 := pos 0
+  have p1 := pos 1
+  have p2 := pos 2
+  rw [traces_of_masses hU hR] at lowest
+  have h0 : m 0 ^ 2 + m 1 ^ 2 + m 2 ^ 2 = c 0 := by simpa [Fin.sum_univ_three] using lowest 0
+  have h1 : (m 0 ^ 2) ^ 2 + (m 1 ^ 2) ^ 2 + (m 2 ^ 2) ^ 2 = c 1 := by simpa [Fin.sum_univ_three] using lowest 1
+  have h2 : (m 0 ^ 2) ^ 3 + (m 1 ^ 2) ^ 3 + (m 2 ^ 2) ^ 3 = c 2 := by simpa [Fin.sum_univ_three] using lowest 2
+  -- six times the product of the squares is a whole number, and it is not zero
+  have whole : 6 * (m 0 ^ 2 * m 1 ^ 2 * m 2 ^ 2) = ((c 0 ^ 3 - 3 * c 0 * c 1 + 2 * c 2 : ℤ) : ℝ) := by
+    have h3 := product_from_sums fun i => m i ^ 2
+    simp only [Fin.sum_univ_three] at h3
+    rw [h0, h1, h2] at h3
+    rw [h3]
+    push_cast
+    ring
+  have one : 1 ≤ 6 * (m 0 ^ 2 * m 1 ^ 2 * m 2 ^ 2) := by
+    have h3 : 0 < 6 * (m 0 ^ 2 * m 1 ^ 2 * m 2 ^ 2) := by positivity
+    rw [whole] at h3 ⊢
+    exact_mod_cast Int.cast_pos.1 h3
+  -- so the heaviest mass is large in this unit
+  have heavy : 568600000 ≤ (m 2 ^ 2) ^ 3 := by
+    have h3 : (3477 * m 0) ^ 2 * (16.8 * m 1) ^ 2 ≤ m 2 ^ 2 * m 2 ^ 2 := by gcongr
+    have h4 : (3477 * m 0) ^ 2 * (16.8 * m 1) ^ 2 * m 2 ^ 2 ≤ m 2 ^ 2 * m 2 ^ 2 * m 2 ^ 2 := by gcongr
+    nlinarith
+  have high : 828.4 < m 2 ^ 2 := by
+    by_contra! h3
+    have : (m 2 ^ 2) ^ 3 ≤ 828.4 ^ 3 := by gcongr
+    norm_num at this
+    linarith
+  have square : 686000 < (m 2 ^ 2) ^ 2 := by nlinarith
+  refine ⟨?_, ?_, ?_⟩
+  · have : (828 : ℝ) < c 0 := by rw [← h0]; nlinarith [pow_pos p0 2, pow_pos p1 2]
+    have : (828 : ℤ) < c 0 := by exact_mod_cast this
+    omega
+  · have : (686000 : ℝ) < c 1 := by rw [← h1]; linarith [pow_pos (pow_pos p0 2) 2, pow_pos (pow_pos p1 2) 2]
+    have : (686000 : ℤ) < c 1 := by exact_mod_cast this
+    omega
+  · have : (568000000 : ℝ) < c 2 := by rw [← h2]; linarith [pow_pos (pow_pos p0 2) 3, pow_pos (pow_pos p1 2) 3]
+    have : (568000000 : ℤ) < c 2 := by exact_mod_cast this
+    omega
+
+/-- **With large enough whole numbers as coefficients a polynomial has its zeros as near as one likes to any given
+different numbers.** For `n` different numbers `x` and every distance `ε` there is a polynomial of degree `n` with whole
+numbers as coefficients that has `n` different zeros, each of them closer than `ε` to its partner. So any list of
+different masses can be matched, and a match says nothing by itself. -/
+theorem large_numbers_fit_any_masses {n : ℕ} {x : Fin n → ℝ} (different : Function.Injective x) {ε : ℝ} (hε : 0 < ε) :
+    ∃ p : Polynomial ℤ, p.natDegree = n ∧ ∃ y : Fin n → ℝ, Function.Injective y ∧ (∀ i, |y i - x i| < ε) ∧
+      ∀ i, aeval (y i) p = 0 := by
+  -- a distance `δ` that is small against `ε` and against all gaps
+  obtain ⟨δ, pos, small, gaps⟩ : ∃ δ : ℝ, 0 < δ ∧ δ < ε ∧ ∀ i j, i ≠ j → 2 * δ < |x i - x j| := by
+    have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < ε := Ioo_mem_nhdsGT hε
+    have h2 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ i j, i ≠ j → 2 * δ < |x i - x j| := by
+      refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
+      by_cases hij : i = j
+      · exact Eventually.of_forall fun _ h => absurd hij h
+      · have gap : 0 < |x i - x j| / 2 := by
+          have := abs_pos.2 (sub_ne_zero.2 (different.ne hij))
+          positivity
+        filter_upwards [Ioo_mem_nhdsGT gap] with δ h _
+        have := h.2
+        linarith
+    obtain ⟨δ, h3, h4⟩ := (h1.and h2).exists
+    exact ⟨δ, h3.1, h3.2, h4⟩
+  -- the polynomial with exactly these zeros, and its approximations with whole numbers
+  set q : ℝ[X] := ∏ i, (X - C (x i)) with hq
+  have monic : q.Monic := monic_prod_of_monic _ _ fun i _ => monic_X_sub_C _
+  have degree : q.natDegree = n := by
+    rw [hq, natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]
+    simp
+  let p : ℕ → ℤ[X] := fun N => ∑ k ∈ Finset.range (n + 1), monomial k ⌊(N : ℝ) * q.coeff k⌋
+  have value : ∀ (N : ℕ) (t : ℝ), aeval t (p N) = ∑ k ∈ Finset.range (n + 1), (⌊(N : ℝ) * q.coeff k⌋ : ℝ) * t ^ k := by
+    intro N t
+    simp [p, aeval_monomial]
+  have limit : ∀ t : ℝ, Tendsto (fun N : ℕ => aeval t (p N) / N) atTop (𝓝 (q.eval t)) := by
+    intro t
+    have h1 : q.eval t = ∑ k ∈ Finset.range (n + 1), q.coeff k * t ^ k := by
+      rw [eval_eq_sum_range, degree]
+    rw [h1]
+    have h2 : (fun N : ℕ => aeval t (p N) / N) =
+        fun N : ℕ => ∑ k ∈ Finset.range (n + 1), (⌊(N : ℝ) * q.coeff k⌋ : ℝ) / N * t ^ k := by
+      funext N
+      rw [value, Finset.sum_div]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    rw [h2]
+    refine tendsto_finsetSum _ fun k _ => Tendsto.mul_const _ ?_
+    have h3 : Tendsto (fun N : ℕ => q.coeff k - 1 / (N : ℝ)) atTop (𝓝 (q.coeff k)) := by
+      simpa using (tendsto_const_nhds (x := q.coeff k)).sub (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ))
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h3 tendsto_const_nhds ?_ ?_
+    · filter_upwards [eventually_gt_atTop 0] with N hN
+      have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+      rw [le_div_iff₀ hN', sub_mul, one_div, inv_mul_cancel₀ hN'.ne']
+      have := Int.sub_one_lt_floor ((N : ℝ) * q.coeff k)
+      linarith
+    · filter_upwards [eventually_gt_atTop 0] with N hN
+      have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+      rw [div_le_iff₀ hN', mul_comm]
+      exact Int.floor_le _
+  -- on both sides of each wanted zero the values have different signs
+  have signs : ∀ i, q.eval (x i - δ) * q.eval (x i + δ) < 0 := by
+    intro i
+    have h1 : q.eval (x i - δ) * q.eval (x i + δ) = ∏ j, ((x i - x j) ^ 2 - δ ^ 2) := by
+      rw [hq, eval_prod, eval_prod, ← Finset.prod_mul_distrib]
+      exact Finset.prod_congr rfl fun j _ => by simp only [eval_sub, eval_X, eval_C]; ring
+    rw [h1, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+    refine mul_neg_of_neg_of_pos (by rw [sub_self]; nlinarith) (Finset.prod_pos fun j hj => ?_)
+    have h2 := gaps i j (Finset.ne_of_mem_erase hj).symm
+    have h3 : δ ^ 2 < |x i - x j| ^ 2 := by gcongr; linarith
+    rw [sq_abs] at h3
+    linarith
+  obtain ⟨N, hN, change⟩ : ∃ N : ℕ, 0 < N ∧ ∀ i, aeval (x i - δ) (p N) * aeval (x i + δ) (p N) < 0 := by
+    have h1 : ∀ᶠ N : ℕ in atTop, ∀ i, aeval (x i - δ) (p N) / N * (aeval (x i + δ) (p N) / N) < 0 :=
+      eventually_all.2 fun i => ((limit _).mul (limit _)).eventually (gt_mem_nhds (signs i))
+    obtain ⟨N, h2, h3⟩ := ((eventually_gt_atTop 0).and h1).exists
+    refine ⟨N, h2, fun i => ?_⟩
+    have h4 := h3 i
+    have hN' : (0 : ℝ) < N := by exact_mod_cast h2
+    rw [div_mul_div_comm, div_neg_iff] at h4
+    rcases h4 with h4 | h4
+    · exact absurd h4.2 (not_lt.2 (by positivity))
+    · exact h4.1
+  -- so there is a zero in between
+  have zero : ∀ i, ∃ y ∈ Set.Icc (x i - δ) (x i + δ), aeval y (p N) = 0 := by
+    intro i
+    have cont : ContinuousOn (fun t : ℝ => aeval t (p N)) (Set.Icc (x i - δ) (x i + δ)) := by
+      fun_prop
+    have le : x i - δ ≤ x i + δ := by linarith
+    rcases mul_neg_iff.1 (change i) with h | h
+    · exact intermediate_value_Icc' le cont ⟨h.2.le, h.1.le⟩
+    · exact intermediate_value_Icc le cont ⟨h.1.le, h.2.le⟩
+  choose y near hy using zero
+  have close : ∀ i, |y i - x i| ≤ δ := fun i => abs_le.2 ⟨by linarith [(near i).1], by linarith [(near i).2]⟩
+  refine ⟨p N, ?_, y, ?_, fun i => (close i).trans_lt small, hy⟩
+  · have coeff : ∀ k, (p N).coeff k = if k ∈ Finset.range (n + 1) then ⌊(N : ℝ) * q.coeff k⌋ else 0 := by
+      intro k
+      simp only [p, finsetSum_coeff, coeff_monomial]
+      rw [Finset.sum_ite_eq' (Finset.range (n + 1)) k]
+    refine le_antisymm ?_ ?_
+    · refine natDegree_le_iff_coeff_eq_zero.2 fun k hk => ?_
+      rw [coeff, ite_eq_right (by simp; omega)]
+    · refine le_natDegree_of_ne_zero ?_
+      have lead : q.coeff n = 1 := by
+        have := monic.coeff_natDegree
+        rwa [degree] at this
+      rw [coeff, ite_eq_left (by simp), lead, mul_one, Int.floor_natCast]
+      exact_mod_cast hN.ne'
+  · intro i j hij
+    by_contra h
+    have h1 := gaps i j h
+    have h2 : |x i - x j| ≤ |y i - x i| + |y j - x j| := by
+      calc |x i - x j| = |(y j - x j) - (y i - x i)| := by rw [hij]; congr 1; ring
+        _ ≤ |y j - x j| + |y i - x i| := abs_sub _ _
+        _ = _ := add_comm _ _
+    linarith [close i, close j]
+
+end HowSimpleTheFunction
 
 end SMAnchor

@@ -2536,6 +2536,20 @@ The module proves:
   `R`. If `g` may also contain the two parts of `det A`, the first of these two statements holds with 7 instead of 10.
   The second holds with 8 instead of 12, where the zeros of `g` are those tables `U D_m Rᴴ` whose determinant is the
   product of the three numbers.
+- **How simple a function can be whose zeros are the masses** (`SMAnchor.small_numbers_keep_zeros_together`,
+  `SMAnchor.electron_and_tau_need_a_large_number`, `SMAnchor.three_leptons_need_a_larger_number`,
+  `SMAnchor.energy_for_three_leptons_has_large_numbers`, `SMAnchor.large_numbers_fit_any_masses`): let `p` be a
+  polynomial in one variable that is not zero, with whole numbers as coefficients, none of them larger in size than `H`.
+  If `x` and `y ≠ 0` are complex zeros of `p`, then `|x| < (1 + H)² |y|`. Let `e ≠ 0` and `t` be real numbers with
+  `|t| ≥ 3477 |e|`. If `e` and `t` are zeros of `p`, some coefficient of `p` has at least the size 58, and if `e²` and
+  `t²` are zeros of `p`, some coefficient has at least the size 3477. Let `a ≠ 0, b, c, d` be whole numbers and
+  `x ≠ 0, y, z` real numbers with `|y| ≥ 206.7 |x|` and `|z| ≥ 3477 |x|`. If
+  `a X³ + b X² + c X + d = a (X − x)(X − y)(X − z)`, then `|c| ≥ 90`. If the same equation holds with `x², y², z²` in
+  place of `x, y, z`, then `|c| ≥ 8000`. Let `m₁, m₂, m₃` be positive numbers with `m₃ ≥ 16.8 m₂` and `m₃ ≥ 3477 m₁`,
+  let `D_m` be their diagonal table, and let `U` and `R` be unitary. If the traces `tr P, tr P², tr P³` with `P = A Aᴴ`
+  have whole numbers `c₁, c₂, c₃` as their values at `A = U D_m Rᴴ`, then `c₁ ≥ 829`, `c₂ ≥ 686,000` and
+  `c₃ ≥ 568,000,000`. For `n` different real numbers `x_i` and every `ε > 0` there is a polynomial of degree `n` with
+  whole numbers as coefficients that has `n` different real zeros `y_i` with `|y_i − x_i| < ε`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4927,6 +4941,27 @@ an arithmetic home and show where that home stops.
   higher powers of the two tables do not help: a quark without a mass stays without one (Fong and Nardi 2013, who cite
   an earlier proof). With further fields beside the two tables the count is another one: the same authors report such an
   energy with realistic masses and mixing of the quarks. No mass is explained here.
+- **If the masses of the electron and the tau are among the zeros of a polynomial with whole numbers as coefficients,
+  not all of them zero, one of these numbers has at least the size 58, whatever the unit of mass is.**
+  (`SMAnchor.small_numbers_keep_zeros_together`, `SMAnchor.electron_and_tau_need_a_large_number`,
+  `SMAnchor.three_leptons_need_a_larger_number`, `SMAnchor.energy_for_three_leptons_has_large_numbers`,
+  `SMAnchor.large_numbers_fit_any_masses`) The thought behind this is that the masses could be the zeros of a function
+  that is as simple as possible. The plainest meaning of simple is taken here: a polynomial whose coefficients are small
+  whole numbers. This is a choice. Functions of other kinds are not covered, and neither are polynomials with other
+  simple numbers such as `π` or square roots. The masses are those of particles at rest. If the degree is three and the
+  third zero is the mass of the muon, one of the numbers has at least the size 90. If the zeros are the squares of the
+  masses, as in the energy with twelfth powers above, these sizes are 3477 and 8000. This energy itself is not simple
+  either. If its own three numbers are whole numbers in some unit, they are at least 829, 686,000 and 568,000,000 for
+  the masses of electron, muon and tau. These are more digits than are known of the two ratios of these masses. So in
+  this form the energy is a longer text than the two ratios that it gives. Nothing is said about how many digits are
+  needed if its three numbers are fractions. With large whole numbers, on the other hand, some polynomial comes as near
+  as one likes to any masses. So it says nothing by itself if one fits. A fit would be a sign of something only if the
+  numbers in the polynomial had clearly fewer digits than the measured digits that it gets right, with everything
+  counted that was tried. The counting behind this is the one of `SMAnchor.short_rules_predict_few`. A search by a
+  program (not formalised) went through the polynomials of degree three with a first and a last coefficient of size up
+  to 38. None of them has zeros whose two ratios agree with those of electron, muon and tau within two standard errors.
+  The same holds for the squares of the masses with a first and a last coefficient up to 5. By chance one would expect a
+  hit in about one of ten such double searches. So this excludes these polynomials, but it says little about others.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -5032,6 +5067,12 @@ is a choice. The list is not complete, and a rule may belong to none of them.
   equally strongly to all states with a definite mass, and this strength and the value of the new direction are the same
   at every step, one list is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not
   fit into it without a further particle between the muon and the tau (`SMAnchor.no_favourite_leaves_no_big_gap`).
+- *A polynomial with small whole numbers.* If the masses of the electron and the tau are among the zeros of a polynomial
+  with whole numbers as coefficients, not all of them zero, one of these has at least the size 58, whatever the unit of
+  mass is (`SMAnchor.electron_and_tau_need_a_large_number`). For electron, muon and tau as the zeros of a polynomial of
+  degree three it has at least the size 90 (`SMAnchor.three_leptons_need_a_larger_number`). With large enough whole
+  numbers some polynomial comes as near as one likes to any masses (`SMAnchor.large_numbers_fit_any_masses`), so that
+  one fits says nothing by itself.
 
 The four entries from *standing still* to *powers of one or two basic numbers* are about the change of the numbers with
 the energy. They hold to first order in the Standard Model and above the masses of all particles, and the last three of
@@ -5071,11 +5112,13 @@ them if the neutrinos have no mass or are their own antiparticles.
   the families alike and is lowest at these masses (`SMAnchor.any_masses_from_some_energy`). With sixteenth powers there
   is one for any three different masses of each kind, none of them zero, and any sizes of the mixing
   (`SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`). But the masses have been put into the energies that are built
-  there by hand. Whether an energy whose own numbers are simple could be lowest at the masses of our world is open. So
-  the question is where the numbers in the energy come from. With at most fourth powers and the determinants an energy
-  can also rest at any three different masses of each kind, none of them zero, if its numbers are chosen for these
-  masses, but then without mixing (`SMAnchor.determinants_let_any_masses_rest`). Further fields beside the tables change
-  the count of the powers.
+  there by hand. Whether an energy whose own numbers are simple could be lowest at the masses of our world is open. The
+  energy with twelfth powers that was built here is not simple for electron, muon and tau: if its own three numbers are
+  whole numbers in some unit, they are at least 829, 686,000 and 568,000,000
+  (`SMAnchor.energy_for_three_leptons_has_large_numbers`). So the question is where the numbers in the energy come from.
+  With at most fourth powers and the determinants an energy can also rest at any three different masses of each kind,
+  none of them zero, if its numbers are chosen for these masses, but then without mixing
+  (`SMAnchor.determinants_let_any_masses_rest`). Further fields beside the tables change the count of the powers.
 - *The shape of a hidden space.* The result on tones is about one wave on a flat space. On curved spaces of three or
   more dimensions every finite list of masses can be the beginning of the list of tones (Colin de Verdière, as named in
   the sources). Or each particle has its own place in the hidden space, and its mass measures how much its wave overlaps
@@ -5462,6 +5505,14 @@ question is another one. There are rules that give them, and all of these were f
   about invariants; no source was looked up for it. Two searches found no source for the turning points themselves, from
   ten to twelve, from seven to eight and from fourteen to sixteen. They follow from the list of the traces by a short
   calculation.
+- How simple a function can be whose zeros are the masses: the bound for the size of the zeros of a polynomial is
+  Cauchy's. It is taken from Mathlib, where it has the name `Polynomial.cauchyBound`. The masses of electron, muon and
+  tau (`105.6583755 MeV` for the muon, `1776.93 ± 0.09 MeV` for the tau) are those of the Particle Data Group 2026,
+  table of leptons. The idea that masses are the zeros of a polynomial with whole numbers is old. A. S. Eddington,
+  *Theory of the Stern–Gerlach effect*, Nature 137, 1029 (1936), took the masses of proton and electron as the two zeros
+  of `10 m² − 136 m m₀ + m₀²`. This gives the ratio `1847.6` (I. T. Durham, *Sir Arthur Eddington and the foundations of
+  modern physics*, arXiv quant-ph/0603146, p. 214), and the measured ratio is `1836.15`. Two searches found no earlier
+  work that asks for polynomials with whole numbers that have the masses of electron, muon and tau as zeros.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -6574,6 +6625,17 @@ No paper here uses these results; they are formalised for their own sake.
   is lower or the same is left open. In the statement with sixteenth powers the sizes of the entries of the mixing are
   fixed. A world and its mirror image, with matter and antimatter exchanged, have the same energy. Energies with
   logarithms, with roots, with endlessly many powers or with further fields are not covered.
+- **How simple a function can be whose zeros are the masses.** The measured masses enter the Lean statements only
+  through three lower bounds for their ratios: 206.7 for muon to electron, 3477 for tau to electron and 16.8 for tau to
+  muon. The unit is free because the statements hold for all numbers with such ratios. The zeros may have any sign,
+  because the sign of the mass of such a particle has no meaning by itself. For degree three the polynomial is given by
+  its four coefficients, and the equation is demanded for every real number in place of the variable. The energy with
+  twelfth powers is the sum of the squares of the three traces, each minus one of the numbers `c`. In the statement
+  these numbers are the values of the traces at the wanted table, and there the energy is zero. If the numbers in the
+  energy are fractions, they become whole numbers in another unit, and the bounds hold for those. Nothing is proved
+  about how many digits the fractions themselves need. How many digits are known of the measured ratios is not part of
+  the Lean statements. They are about 38 digits if only 0 and 1 are used, and the three numbers of the energy need at
+  least 60. The search for polynomials that fit is not formalised.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7819,6 +7881,18 @@ No paper here uses these results; they are formalised for their own sake.
   polynomial of degree three. The first two traces and the determinant fix them as well. And the four mixed traces
   together with the sums of the rows and columns fix the squares of the sizes of the mixing, again by Vandermonde's
   determinant.
+- **How simple a function can be whose zeros are the masses.** The first coefficient of `p` has at least the size one,
+  so Cauchy's bound gives `|x| < 1 + H`. The polynomial with the coefficients in the reverse order has the zero `1/y`,
+  and so `1/|y| < 1 + H`. For degree three one has `c = a (xy + xz + yz)` and `d = −a xyz`, and therefore
+  `|c|³ = |a| d² |xy + xz + yz|³ / (xyz)²`. Here `|a|` and `|d|` are at least one. The last factor is at least
+  `206.7 · 3477 · (1 − 1/3477 − 1/206.7)³`, which is more than `89³`. For the squares of the masses it is at least
+  `(206.7 · 3477)²`, which is more than `7999³`. For the energy `6 m₁² m₂² m₃² = c₁³ − 3 c₁ c₂ + 2 c₃` is a whole number
+  and positive, so it is at least one. With the two ratios it follows that `m₃⁶` is at least `3477² · 16.8² / 6`, and
+  the three traces are larger than `m₃²`, `m₃⁴` and `m₃⁶`. For the last statement let `q` be the polynomial with the
+  zeros `x_i` and the first coefficient one. Let `p_N` have the coefficients of `N q`, each rounded down to a whole
+  number. For every `t` the values `p_N(t)/N` approach `q(t)`. Choose `δ > 0` smaller than `ε` and than half of each gap
+  between two of the `x_i`. Then `q` has different signs at `x_i − δ` and `x_i + δ`. For large `N` the same is true for
+  `p_N`, and so `p_N` has a zero in between.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

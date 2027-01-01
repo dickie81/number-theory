@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3585 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3590 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2297 |
+| `lib/core` | 323 | 2302 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2614,6 +2614,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.eighth_powers_can_fix_three_masses`: With eighth powers an energy of one kind of quark alone that treats the three families alike can be built for any three masses that are not zero, if it notices the determinant of their table ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fourteenth_powers_leave_the_mixing_open`: With at most fourteenth powers an energy of the two tables of the quarks that treats the three families alike, and matter and antimatter alike, never fixes the mixing of a world in which matter and antimatter differ ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`: With sixteenth powers an energy of the two tables of the quarks that treats the three families alike, and matter and antimatter alike, can be built for any three different masses of each kind, none of them zero, and for any sizes of the mixing ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.small_numbers_keep_zeros_together`: If all coefficients of a polynomial are whole numbers of size at most `H` and not all of them are zero, two of its zeros that are not zero differ in size by a factor below `(1 + H) ^ 2` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.electron_and_tau_need_a_large_number`: A polynomial with whole numbers as coefficients, not all of them zero, that has the masses of the electron and the tau among its zeros, in whatever unit and with whatever signs, has a coefficient of size at least 58. If it has the squares of these masses among its zeros, it has one of size at least 3477 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_leptons_need_a_larger_number`: If the masses of electron, muon and tau, in whatever unit and with whatever signs, are the three zeros of a polynomial of degree three with whole numbers as coefficients, one of these has at least the size 90. If the zeros are the squares of these masses, one has at least the size 8000 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.energy_for_three_leptons_has_large_numbers`: If the energy with twelfth powers that is lowest at the masses of electron, muon and tau contains only whole numbers, in whatever unit, its three numbers are at least 829, 686,000 and 568,000,000 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.large_numbers_fit_any_masses`: With large enough whole numbers as coefficients a polynomial has its zeros as near as one likes to any given different numbers ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
