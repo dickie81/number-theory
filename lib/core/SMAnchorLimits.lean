@@ -10,8 +10,8 @@ numbers with their errors are a test which says of every result whether it fits.
 Kolmogorov, Rice and Chaitin; here it is written out for data with errors. The second part of the module asks a narrower
 question: which kinds of rule cannot fix the masses and mixings? The third part asks which numbers made of the masses
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
-between them, also together with the strengths of the forces, can stay right there. The last part collects five small
-facts about masses as the zeros of a function.
+between them, also together with the strengths of the forces, can stay right there, and what such rules can fix.
+One more part collects five small facts about masses as the zeros of a function.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -97,6 +97,15 @@ Results that the head of `SMAnchor` does not list:
   mass or are their own antiparticles. The electron, the muon and the tau must have three different masses, and the weak
   and the strong force must not change in step. If one of these two demands fails, there are exceptions, and they are
   given. Each world like ours has one list of masses and one of sizes of mixings only.
+* **What a rule can fix, and basic numbers** (`steady_rules_fix_no_product`, `no_products_hold_together`,
+  `every_number_needs_a_basic_one`, `every_size_needs_a_basic_one`, `strengths_keep_no_product`,
+  `strengths_need_basic_numbers`, `lepton_ratios_keep_no_product`): a rule of any kind that is right at every energy,
+  and that either does not name the mixing of the quarks or names nothing else, fixes no product of powers of these
+  numbers, for example no ratio of two masses. So whoever writes masses and strengths as fixed powers of basic numbers
+  at every energy needs at least as many basic numbers as there are masses and strengths to write. The same holds for
+  the sizes of the mixing. All this is again to first order in the Standard Model and under the same demands on the
+  world and on the neutrinos. One single world is enough in two cases: along its history no product of powers of the
+  three strengths keeps its value, and none of the mass ratios of the electron, the muon and the tau.
 * **Electrons and neutrinos** (`lepton_gaps_keep_their_ratio`, `lepton_gap_ratio_is_steady`,
   `lepton_mass_numbers_follow_one_ratio`, `koide_number_grows`, `neutrino_table_only_stretches`,
   `massless_neutrino_stays_massless`, `weighted_neutrino_table_only_scales`, `supersymmetric_neutrinos_keep_ratios`): if
@@ -9237,12 +9246,12 @@ Beside the demands of `LikeOurs` two more are needed, and each of them is there 
 strength of the weak force is `√(42 / 19)` times that of the strong one, about 1.49 times, it stays so, because then the
 two change in step. In our world neither is the case.
 
-Four things are not covered. A product that happens to keep its value along the history of one single world is not
+Three things are not covered. A product that happens to keep its value along the history of one single world is not
 excluded: right at every energy means right for all worlds of an open set that obey the rule at one energy. A rule that
 is meant for one energy only, for example that the bottom quark and the tau are equally heavy at one very high energy,
-is not touched. Several products that keep their values only together are not covered. And the number that says how
-strongly the mixing of the quarks tells matter from antimatter is not among the factors. As before the neutrinos have no
-mass or are their own antiparticles, and their masses do not occur.
+is not touched. And the number that says how strongly the mixing of the quarks tells matter from antimatter is not among
+the factors. Several products that keep their values only together are treated in the last section of this module. As
+before the neutrinos have no mass or are their own antiparticles, and their masses do not occur.
 
 The proof follows the history of a world with both tables in diagonal form. The turnings that bring them there, the
 masses, the strengths and the Higgs field's own number obey equations of their own (`lift_runs`), and every world with
@@ -10579,16 +10588,21 @@ noncomputable def PowerRule.product (r : PowerRule) (u d : Fin 3 → ℝ) (V : M
   (∏ i, u i ^ r.up i) * (∏ i, d i ^ r.down i) * (∏ i, ∏ j, ‖V i j‖ ^ r.mixing i j) * (∏ i, x.2.1 i ^ r.leptons i) *
     (∏ i, x.2.2.1 i ^ r.strengths i) * |x.2.2.2| ^ r.higgs
 
-/-- The rule "the product of powers with the exponents `r` is equal to `K`" is right at every energy for the worlds in
-`W`: if a world obeys it at one energy, it obeys it at every energy, as long as it stays in `W`. The world changes with
-the energy by the equations of first order of the Standard Model, for neutrinos that have no mass or are their own
-antiparticles (`AllNumbersRun`). Only histories are meant in which no quark is massless and no two quarks of one kind
-are equally heavy (`HasMasses`). -/
-def PowerRule.RightAtEveryEnergy (r : PowerRule) (W : Set AllNumbers) (K : ℝ) : Prop :=
+/-- A rule `P` may say anything about the masses `u` and `d` of the quarks, their mixing `V` and the world `x`. It is
+right at every energy for the worlds in `W` if each world that obeys it at one energy obeys it at every energy, as long
+as it stays in `W`. The world changes with the energy by the equations of first order of the Standard Model, for
+neutrinos that have no mass or are their own antiparticles (`AllNumbersRun`). Only histories are meant in which no quark
+is massless and no two quarks of one kind are equally heavy (`HasMasses`). -/
+def StaysRight (W : Set AllNumbers) (P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop) :
+    Prop :=
   ∀ (x : ℝ → AllNumbers) (u d : ℝ → Fin 3 → ℝ) (V : ℝ → Matrix (Fin 3) (Fin 3) ℂ) (t₁ t₂ : ℝ),
     (∀ t ∈ Set.Ioo t₁ t₂, x t ∈ W ∧ AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t)) →
-      ∀ t₀ ∈ Set.Ioo t₁ t₂, r.product (u t₀) (d t₀) (V t₀) (x t₀) = K →
-        ∀ t ∈ Set.Ioo t₁ t₂, r.product (u t) (d t) (V t) (x t) = K
+      ∀ t₀ ∈ Set.Ioo t₁ t₂, P (u t₀) (d t₀) (V t₀) (x t₀) → ∀ t ∈ Set.Ioo t₁ t₂, P (u t) (d t) (V t) (x t)
+
+/-- The rule "the product of powers with the exponents `r` is equal to `K`" is right at every energy for the worlds in
+`W`. -/
+def PowerRule.RightAtEveryEnergy (r : PowerRule) (W : Set AllNumbers) (K : ℝ) : Prop :=
+  StaysRight W fun u d V x => r.product u d V x = K
 
 /-- C. Jarlskog's number of a mixing `V`, the imaginary part of `V₀₀ V₁₁ V₀₁* V₁₀*`. For masses that are all different
 it is zero exactly if the mixing does not tell matter from antimatter (textbook). -/
@@ -10649,6 +10663,13 @@ private theorem regular_near {W : Set AllNumbers} (hW : IsOpen W) {s₀ : Lift} 
     eventually_all.2 fun i => (h2 3 i).continuousAt.eventually_const_lt (h.strengths i)] with s a1 a2 a3 a4 a5 a6 a7
     using ⟨a1, a2, a3, a4, a5, a6, a7⟩
 
+/-- the logarithm of a product of powers of positive numbers -/
+private theorem log_powers {n : Type*} [Fintype n] {v a : n → ℝ} (hv : ∀ i, 0 < v i) :
+    0 < ∏ i, v i ^ a i ∧ Real.log (∏ i, v i ^ a i) = ∑ i, a i * Real.log (v i) := by
+  refine ⟨Finset.prod_pos fun i _ => Real.rpow_pos_of_pos (hv i) _, ?_⟩
+  rw [Real.log_prod fun i _ => (Real.rpow_pos_of_pos (hv i) _).ne']
+  exact Finset.sum_congr rfl fun i _ => Real.log_rpow (hv i) _
+
 private theorem value_positive {W : Set AllNumbers} {s : Lift} (h : s.Regular W) (hl : s.2.2 ≠ 0) (r : PowerRule) :
     0 < s.value r := by
   have h1 := h.up.pos
@@ -10668,11 +10689,8 @@ private theorem log_of_value {W : Set AllNumbers} {s : Lift} (h : s.Regular W) (
     Real.log (s.value r) = s.logValue r := by
   have h3 : ∀ i j, 0 < ‖s.mixing i j‖ := fun i j => norm_pos_iff.2 (h.mixing i j)
   have h6 := abs_pos.2 hl
-  have single : ∀ {v a : Fin 3 → ℝ}, (∀ i, 0 < v i) → 0 < ∏ i, v i ^ a i ∧ Real.log (∏ i, v i ^ a i) = logSum a v := by
-    intro v a hv
-    refine ⟨Finset.prod_pos fun i _ => Real.rpow_pos_of_pos (hv i) _, ?_⟩
-    rw [Real.log_prod fun i _ => (Real.rpow_pos_of_pos (hv i) _).ne', logSum]
-    exact Finset.sum_congr rfl fun i _ => Real.log_rpow (hv i) _
+  have single : ∀ {v a : Fin 3 → ℝ}, (∀ i, 0 < v i) → 0 < ∏ i, v i ^ a i ∧ Real.log (∏ i, v i ^ a i) = logSum a v :=
+    fun hv => log_powers hv
   have double : 0 < ∏ i, ∏ j, ‖s.mixing i j‖ ^ r.mixing i j ∧ Real.log (∏ i, ∏ j, ‖s.mixing i j‖ ^ r.mixing i j) =
       ∑ i, ∑ j, r.mixing i j * Real.log ‖s.mixing i j‖ := by
     refine ⟨Finset.prod_pos fun i _ => (single (h3 i)).1, ?_⟩
@@ -10776,15 +10794,22 @@ private theorem value_moves {W : Set AllNumbers} {s : ℝ → Lift} {t : ℝ} (h
     Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-/-- A history through a regular world that obeys the rule: for a while its worlds stay regular and obey the rule. -/
-private theorem history_keeps {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
-    (right : r.RightAtEveryEnergy W K) {s₀ : Lift} (reg : s₀.Regular W) (turns : s₀.Turns) (rule : s₀.value r = K) :
-    ∃ s : ℝ → Lift, s 0 = s₀ ∧ HasDerivAt s (s 0).change 0 ∧
-      ∀ᶠ t in 𝓝 (0 : ℝ), (s t).Regular W ∧ (s t).Turns ∧ (s t).value r = K := by
-  obtain ⟨s, h0, ε, hε, hs⟩ := lift_history reg.up reg.down turns
+/-- a regular world with unitary turnings that obeys a rule, whatever the rule looks like -/
+private structure Lift.Obeys (P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop)
+    (W : Set AllNumbers) (s : Lift) : Prop where
+  regular : s.Regular W
+  turns : s.Turns
+  holds : P (s.2.1 0) (s.2.1 1) s.mixing s.world
+
+/-- A history through such a world: if the rule is right at every energy, the worlds obey it for a while. -/
+private theorem obeying_history {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P) {s₀ : Lift}
+    (h : s₀.Obeys P W) :
+    ∃ s : ℝ → Lift, s 0 = s₀ ∧ HasDerivAt s (s 0).change 0 ∧ ∀ᶠ t in 𝓝 (0 : ℝ), (s t).Obeys P W := by
+  obtain ⟨s, h0, ε, hε, hs⟩ := lift_history h.regular.up h.regular.down h.turns
   have zero : (0 : ℝ) ∈ Set.Ioo (-ε) ε := ⟨by linarith, hε⟩
   have h1 : ∀ᶠ t in 𝓝 (0 : ℝ), (s t).Regular W :=
-    (hs 0 zero).1.continuousAt.eventually (by rw [h0]; exact regular_near hW reg)
+    (hs 0 zero).1.continuousAt.eventually (by rw [h0]; exact regular_near hW h.regular)
   obtain ⟨δ, hδ, near⟩ := Metric.eventually_nhds_iff.1 h1
   have small : ∀ t ∈ Set.Ioo (-min ε δ) (min ε δ), t ∈ Set.Ioo (-ε) ε ∧ (s t).Regular W := fun t ht =>
     ⟨⟨by linarith [ht.1, min_le_left ε δ], by linarith [ht.2, min_le_left ε δ]⟩, near (by
@@ -10797,21 +10822,23 @@ private theorem history_keeps {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRul
       obtain ⟨b1, b2⟩ := hs t a1
       exact ⟨a2.world, lift_runs b1 b2 a2.up a2.down, a2.up, a2.down, _, _, _, _, b2 0, b2 1, b2 2, b2 3, rfl, rfl,
         rfl⟩)
-    0 zero' (by rw [h0]; exact rule)
+    0 zero' (by rw [h0]; exact h.holds)
   refine ⟨s, h0, (hs 0 zero).1, ?_⟩
   filter_upwards [Ioo_mem_nhds zero'.1 zero'.2] with t ht
   exact ⟨(small t ht).2, (hs t (small t ht).1).2, h2 t ht⟩
 
-/-- **The equation at one moment.** In every regular world that obeys the rule the rate of its product vanishes. -/
-private theorem rate_vanishes {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
-    (right : r.RightAtEveryEnergy W K) {s₀ : Lift} (reg : s₀.Regular W) (hl : s₀.2.2 ≠ 0) (turns : s₀.Turns)
-    (rule : s₀.value r = K) : s₀.rate r = 0 := by
-  obtain ⟨s, h0, hs, near⟩ := history_keeps hW right reg turns rule
-  have h1 := value_moves hs (by rw [h0]; exact reg) (by rw [h0]; exact hl) r
+/-- **The equation at one moment.** If a rule that is right at every energy fixes a product of powers, then the rate of
+this product vanishes in every regular world that obeys the rule. -/
+private theorem rate_vanishes {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    {r : PowerRule} {K : ℝ} (fixes : ∀ s : Lift, s.Obeys P W → s.value r = K) {s₀ : Lift} (h : s₀.Obeys P W)
+    (hl : s₀.2.2 ≠ 0) : s₀.rate r = 0 := by
+  obtain ⟨s, h0, hs, near⟩ := obeying_history hW right h
+  have h1 := value_moves hs (by rw [h0]; exact h.regular) (by rw [h0]; exact hl) r
   have h2 : HasDerivAt (fun x => (s x).logValue r) 0 0 :=
     (hasDerivAt_const (0 : ℝ) (Real.log K)).congr_of_eventuallyEq (by
       filter_upwards [near, (higgs_moves hs).continuousAt.eventually_ne (by rw [h0]; exact hl)] with t ht ht'
-      rw [← log_of_value ht.1 ht', ht.2.2])
+      rw [← log_of_value ht.regular ht', fixes _ ht])
   have h3 := h1.unique h2
   rwa [h0] at h3
 
@@ -10867,7 +10894,7 @@ private theorem rate_near {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {
     (right : r.RightAtEveryEnergy W K) {s : Lift} (reg : s.Regular W) (hl : s.2.2 ≠ 0) (turns : s.Turns)
     (rule : s.value r = K) : ∀ᶠ z in 𝓝 s.numbers, r.sizes z = r.sizes s.numbers → (s.put z).rate r = 0 := by
   filter_upwards [rule_near hW reg hl rule] with z hz h1
-  exact rate_vanishes hW right hz.1 hl (fun n => turns n) (hz.2 h1)
+  exact rate_vanishes hW right (fun _ h => h.holds) ⟨hz.1, fun n => turns n, hz.2 h1⟩ hl
 
 /-- the Higgs field's own number has no exponent -/
 private theorem no_higgs {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
@@ -10897,7 +10924,7 @@ private theorem no_higgs {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K
     simp only [ContinuousAt, mul_zero, zero_div, Real.exp_zero, mul_one] at h5
     rw [hy] at h5 ⊢
     exact h5
-  have base := rate_vanishes hW right reg hl turns rule
+  have base := rate_vanishes hW right (fun _ h => h.holds) ⟨reg, turns, rule⟩ hl
   have h1 := speeds_separate (ι := Fin 3 ⊕ (Fin 3 ⊕ Unit))
     (A := Sum.elim (fun k => y k ^ 2 * (r.leptonPull k + 4 * r.higgs)) (Sum.elim
       (fun k => -(4 * r.higgs / s.2.2) * y k ^ 4) fun _ =>
@@ -10968,14 +10995,14 @@ private theorem no_higgs_at_zero {W : Set AllNumbers} (hW : IsOpen W) {r : Power
   have K0 : K = 0 := rule.symm.trans (flat s hl)
   have rest : ∀ s' : Lift, s'.Regular W → s'.Turns → s'.2.2 = 0 → s'.higgsMove = 0 := by
     intro s' reg' turns' h0
-    obtain ⟨p, p0, hp, near⟩ := history_keeps hW right reg' turns' ((flat s' h0).trans K0.symm)
+    obtain ⟨p, p0, hp, near⟩ := obeying_history hW right ⟨reg', turns', (flat s' h0).trans K0.symm⟩
     have h1 := higgs_moves hp
     have h2 : HasDerivAt (fun x => (p x).2.2) 0 0 :=
       (hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq (by
         filter_upwards [near] with t ht
         by_contra h3
-        have h4 := value_positive ht.1 h3 r
-        rw [ht.2.2, K0] at h4
+        have h4 := value_positive ht.regular h3 r
+        rw [show (p t).value r = K from ht.holds, K0] at h4
         exact lt_irrefl _ h4)
     have h3 := h1.unique h2
     rwa [p0] at h3
@@ -11169,14 +11196,15 @@ private theorem rows_differ_evenly {V : Matrix (Fin 3) (Fin 3) ℂ} (h1 : V * V�
     · rfl
   rw [← hf, ← hf, all j, all j']
 
-/-- a rule in which only the mixing has exponents -/
-private def PowerRule.OnlyMixing (r : PowerRule) : Prop :=
+/-- The product names only the sizes of the entries of the mixing: all other exponents are zero. -/
+def PowerRule.OnlyMixing (r : PowerRule) : Prop :=
   r.up = 0 ∧ r.down = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0
 
-private theorem only_mixing_sizes {r : PowerRule} (h : r.OnlyMixing)
-    (z : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) : r.sizes z = 0 := by
-  obtain ⟨h1, h2, h3, h4, -⟩ := h
-  simp only [PowerRule.sizes, logSum, h1, h2, h3, h4, Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero]
+private theorem only_mixing_product {r : PowerRule} (h : r.OnlyMixing) (u d : Fin 3 → ℝ)
+    (V : Matrix (Fin 3) (Fin 3) ℂ) (x : AllNumbers) : r.product u d V x = ∏ i, ∏ j, ‖V i j‖ ^ r.mixing i j := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  simp only [PowerRule.product, h1, h2, h3, h4, h5, Pi.zero_apply, Real.rpow_zero, Finset.prod_const_one, one_mul,
+    mul_one]
 
 private theorem only_mixing_rate {r : PowerRule} (h : r.OnlyMixing) (s : Lift) :
     s.rate r = ∑ i, ∑ j, r.mixing i j * sizeMove s.mixing (s.2.1 0) (s.2.1 1) i j := by
@@ -11196,18 +11224,26 @@ private theorem only_mixing_rate {r : PowerRule} (h : r.OnlyMixing) (s : Lift) :
   rw [Lift.rate, e1, e2, h5, zero_mul, add_zero, sizes_sorted, restRate]
   simp only [e3, e4, mul_zero, Finset.sum_const_zero, add_zero]
 
-/-- in every regular world that obeys such a rule two rows of the weights differ by the same amount in each column -/
-private theorem rows_even_in_worlds {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
-    (right : r.RightAtEveryEnergy W K) (only : r.OnlyMixing) {s : Lift} (reg : s.Regular W) (hl : s.2.2 ≠ 0)
-    (turns : s.Turns) (rule : s.value r = K) {i k : Fin 3} (hik : i ≠ k) (j j' : Fin 3) :
+/-- a rule about the mixing alone holds for all masses and strengths near by -/
+private theorem put_obeys {W : Set AllNumbers} (hW : IsOpen W) {Q : Matrix (Fin 3) (Fin 3) ℂ → Prop} {s : Lift}
+    (h : s.Obeys (fun _ _ V _ => Q V) W) : ∀ᶠ z in 𝓝 s.numbers, (s.put z).Obeys (fun _ _ V _ => Q V) W := by
+  have h1 : ∀ᶠ z in 𝓝 s.numbers, (s.put z).Regular W :=
+    (put_continuous s).continuousAt.eventually (by rw [put_numbers]; exact regular_near hW h.regular)
+  exact h1.mono fun z hz => ⟨hz, fun n => h.turns n, h.holds⟩
+
+/-- If such a rule fixes a product, two rows of the weights differ by the same amount in each column. -/
+private theorem rows_even_in_worlds {W : Set AllNumbers} (hW : IsOpen W) {Q : Matrix (Fin 3) (Fin 3) ℂ → Prop}
+    (right : StaysRight W fun _ _ V _ => Q V) {r : PowerRule} {K : ℝ} (only : r.OnlyMixing)
+    (fixes : ∀ s : Lift, s.Obeys (fun _ _ V _ => Q V) W → s.value r = K) {s : Lift}
+    (h : s.Obeys (fun _ _ V _ => Q V) W) (hl : s.2.2 ≠ 0) {i k : Fin 3} (hik : i ≠ k) (j j' : Fin 3) :
     r.mixing i j / ‖s.mixing i j‖ ^ 2 - r.mixing k j / ‖s.mixing k j‖ ^ 2 =
       r.mixing i j' / ‖s.mixing i j'‖ ^ 2 - r.mixing k j' / ‖s.mixing k j'‖ ^ 2 := by
-  refine rows_differ_evenly (mixing_unitary turns).1 reg.odd reg.up reg.down ?_ hik j j'
+  refine rows_differ_evenly (mixing_unitary h.turns).1 h.regular.odd h.regular.up h.regular.down ?_ hik j j'
   have h1 : Tendsto (fun z : (Fin 3 → ℝ) × (Fin 3 → ℝ) => (z.1, z.2, s.2.1 2, s.2.1 3)) (𝓝 (s.2.1 0, s.2.1 1))
       (𝓝 s.numbers) :=
     (continuous_fst.tendsto _).prodMk_nhds ((continuous_snd.tendsto _).prodMk_nhds tendsto_const_nhds)
-  filter_upwards [h1.eventually (rate_near hW right reg hl turns rule)] with z hz
-  have h2 := hz (by rw [only_mixing_sizes only, only_mixing_sizes only])
+  filter_upwards [h1.eventually (put_obeys hW h)] with z hz
+  have h2 := rate_vanishes hW right fixes hz hl
   rw [only_mixing_rate only] at h2
   exact h2
 
@@ -11221,12 +11257,14 @@ private theorem corners_sum (F : Fin 3 → Fin 3 → ℝ) (i k j j' : Fin 3) :
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   ring
 
-/-- the mixing has no exponents -/
-private theorem no_mixing {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
-    (right : r.RightAtEveryEnergy W K) (only : r.OnlyMixing) {s₀ : Lift} (reg : s₀.Regular W) (hl : s₀.2.2 ≠ 0)
-    (turns : s₀.Turns) (rule : s₀.value r = K) : r.mixing = 0 := by
+/-- **A rule about the mixing alone fixes no product of powers of the sizes of the mixing.** -/
+private theorem no_mixing {W : Set AllNumbers} (hW : IsOpen W) {Q : Matrix (Fin 3) (Fin 3) ℂ → Prop}
+    (right : StaysRight W fun _ _ V _ => Q V) {r : PowerRule} {K : ℝ} (only : r.OnlyMixing)
+    (fixes : ∀ s : Lift, s.Obeys (fun _ _ V _ => Q V) W → s.value r = K) {s₀ : Lift}
+    (h₀ : s₀.Obeys (fun _ _ V _ => Q V) W) (hl : s₀.2.2 ≠ 0) : r.mixing = 0 := by
   obtain ⟨V, hV⟩ : ∃ V, V = s₀.mixing := ⟨_, rfl⟩
-  have size : ∀ i j, ‖V i j‖ ^ 2 ≠ 0 := fun i j => pow_ne_zero 2 (norm_ne_zero_iff.2 (by rw [hV]; exact reg.mixing i j))
+  have size : ∀ i j, ‖V i j‖ ^ 2 ≠ 0 := fun i j =>
+    pow_ne_zero 2 (norm_ne_zero_iff.2 (by rw [hV]; exact h₀.regular.mixing i j))
   have pair : ∀ i k, i ≠ k → ∀ j, r.mixing i j / ‖V i j‖ ^ 2 / ‖V i j‖ ^ 2 +
       r.mixing k j / ‖V k j‖ ^ 2 / ‖V k j‖ ^ 2 = 0 := by
     intro i k hik j
@@ -11235,19 +11273,18 @@ private theorem no_mixing {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {
       revert j j'
       decide
     have h3 := rows_differ_evenly (V := V) (w := fun a b => corners i k j j' a b * (r.mixing a b / ‖V a b‖ ^ 2))
-      (by rw [hV]; exact (mixing_unitary turns).1) (by rw [hV]; exact reg.odd) reg.up reg.down (by
+      (by rw [hV]; exact (mixing_unitary h₀.turns).1) (by rw [hV]; exact h₀.regular.odd) h₀.regular.up
+      h₀.regular.down (by
         have h4 : Tendsto (fun z : (Fin 3 → ℝ) × (Fin 3 → ℝ) => (z.1, z.2, s₀.2.1 2, s₀.2.1 3))
             (𝓝 (s₀.2.1 0, s₀.2.1 1)) (𝓝 s₀.numbers) :=
           (continuous_fst.tendsto _).prodMk_nhds ((continuous_snd.tendsto _).prodMk_nhds tendsto_const_nhds)
-        filter_upwards [h4.eventually (rule_near hW reg hl rule)] with z hz
-        obtain ⟨reg₁, rule₁⟩ := hz
-        obtain ⟨s, h0, hs, near⟩ := history_keeps hW right reg₁ (fun n => turns n)
-          (rule₁ (by rw [only_mixing_sizes only, only_mixing_sizes only]))
+        filter_upwards [h4.eventually (put_obeys hW h₀)] with z hz
+        obtain ⟨s, h0, hs, near⟩ := obeying_history hW right hz
         have m0 : (s 0).mixing = V := by rw [h0, hV]; rfl
         have d1 : ∀ a b, HasDerivAt (fun t => Real.exp (-2 * Real.log ‖(s t).mixing a b‖))
             (1 / ‖V a b‖ ^ 2 * (-2 * sizeMove V z.1 z.2 a b)) 0 := by
           intro a b
-          have h5 : (s 0).mixing a b ≠ 0 := by rw [h0]; exact reg₁.mixing a b
+          have h5 : (s 0).mixing a b ≠ 0 := by rw [h0]; exact hz.regular.mixing a b
           have h6 := (size_moves hs h5).const_mul (-2)
           refine h6.exp.congr_deriv ?_
           have h7 : Real.exp (-2 * Real.log ‖(s 0).mixing a b‖) = 1 / ‖V a b‖ ^ 2 := by
@@ -11269,7 +11306,7 @@ private theorem no_mixing {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {
             filter_upwards [near, (higgs_moves hs).continuousAt.eventually_ne (by rw [h0]; exact hl)] with t ht ht'
             have e : ∀ a b, r.mixing a b * Real.exp (-2 * Real.log ‖(s t).mixing a b‖) =
                 r.mixing a b / ‖(s t).mixing a b‖ ^ 2 := fun a b => by
-              have h5 : 0 < ‖(s t).mixing a b‖ := norm_pos_iff.2 (ht.1.mixing a b)
+              have h5 : 0 < ‖(s t).mixing a b‖ := norm_pos_iff.2 (ht.regular.mixing a b)
               have h6 : -2 * Real.log ‖(s t).mixing a b‖ = Real.log (1 / ‖(s t).mixing a b‖ ^ 2) := by
                 rw [one_div, Real.log_inv, Real.log_pow]
                 push_cast
@@ -11277,7 +11314,7 @@ private theorem no_mixing {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {
               rw [h6, Real.exp_log (by positivity), mul_one_div]
             simp only [e]
             rw [corners_sum fun a b => r.mixing a b / ‖(s t).mixing a b‖ ^ 2]
-            have h7 := rows_even_in_worlds hW right only ht.1 ht' ht.2.1 ht.2.2 hik j j'
+            have h7 := rows_even_in_worlds hW right only fixes ht ht' hik j j'
             linarith)
         have h5 := d2.unique d3
         have h6 : (-2 : ℝ) * ∑ a, ∑ b, corners i k j j' a b * (r.mixing a b / ‖V a b‖ ^ 2) *
@@ -11606,6 +11643,53 @@ theorem worlds_like_ours_have_masses {x : AllNumbers} (ours : LikeOurs x) :
     simp only [Matrix.mul_assoc]
   rw [h3, mul_diagonal, diagonal_mul, norm_mul, norm_mul, hψ, Pi.star_apply, norm_star, hφ, one_mul, mul_one]
 
+/-- A world like ours, written with the turnings that bring its tables into diagonal form. -/
+private theorem lift_of_world {x : AllNumbers} (ours : LikeOurs x) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) : ∃ s : Lift, s.Turns ∧ (∀ W : Set AllNumbers, x ∈ W → s.Regular W) ∧
+      s.2 = (![u, d, x.2.1, x.2.2.1], x.2.2.2) ∧ s.mixing = V ∧ s.world = x := by
+  obtain ⟨up, down, U, U', R, R', h1, h2, h3, h4, rfl, h5, h6⟩ := masses
+  have odd := (ours.odd h1 h2 h3 h4 h5 h6).2.2
+  obtain ⟨s, hs⟩ : ∃ s : Lift, s = (![fun i j => U i j, fun i j => U' i j, fun i j => R i j, fun i j => R' i j],
+    ![u, d, x.2.1, x.2.2.1], x.2.2.2) := ⟨_, rfl⟩
+  have turns : s.Turns := fun n => by
+    rw [hs]
+    fin_cases n
+    · exact h1
+    · exact h2
+    · exact h3
+    · exact h4
+  have world : s.world = x := by
+    rw [hs]
+    exact Prod.ext (Prod.ext h5.symm h6.symm) rfl
+  have mix : s.mixing = Uᴴ * U' := by rw [hs]; rfl
+  refine ⟨s, turns, fun W hx => ?_, by rw [hs], mix, world⟩
+  have e := entries_nonzero (mixing_unitary turns).1 (by rw [mix]; exact odd)
+  refine ⟨by rw [world]; exact hx, ?_, ?_, e, by rw [mix]; exact odd, ?_, ?_⟩ <;> rw [hs]
+  · exact up
+  · exact down
+  · exact ours.leptons
+  · exact ours.forces
+
+/-- in an open set of worlds the Higgs field's own number of a world can be changed to one that is not zero -/
+private theorem number_can_be_moved {W : Set AllNumbers} (hW : IsOpen W) {x : AllNumbers} (hx : x ∈ W) :
+    ∃ l : ℝ, l ≠ 0 ∧ ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W := by
+  have h1 : ∀ᶠ l in 𝓝 x.2.2.2, ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W :=
+    (show ContinuousAt (fun l : ℝ => ((x.1, x.2.1, x.2.2.1, l) : AllNumbers)) x.2.2.2 by fun_prop).eventually_mem
+      (hW.mem_nhds hx)
+  by_cases l0 : x.2.2.2 = 0
+  · obtain ⟨l, hl, hl'⟩ := ((h1.filter_mono nhdsWithin_le_nhds).and
+      (self_mem_nhdsWithin : {x.2.2.2}ᶜ ∈ 𝓝[≠] x.2.2.2)).exists
+    exact ⟨l, fun h => hl' (h.trans l0.symm), hl⟩
+  · exact ⟨_, l0, hx⟩
+
+private theorem three_different {y : Fin 3 → ℝ} (h01 : y 0 ≠ y 1) (h02 : y 0 ≠ y 2) (h12 : y 1 ≠ y 2) :
+    Function.Injective y := by
+  intro i k hik
+  by_contra h8
+  fin_cases i <;> fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk] at hik h8 <;>
+    first | exact h8 trivial | exact h01 hik | exact h01 hik.symm | exact h02 hik | exact h02 hik.symm |
+      exact h12 hik | exact h12 hik.symm
+
 /-- **Rules that only multiply are never right at every energy, to first order in the Standard Model and in worlds like
 ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not
 change in step, if the neutrinos have no mass or are their own antiparticles: a product of powers of masses, sizes of
@@ -11617,64 +11701,41 @@ the worlds in `W`, and if one world `x` in `W` obeys it that is like ours, then 
 Like ours means `LikeOurs`, which already asks for different masses of the muon and the tau. Without the two further
 demands, that the electron has another mass than both and that the weak and the strong force do not change in step,
 there are exceptions (`two_products_can_be_right`). A product that happens to keep its value in one single world is not
-excluded, and several products that keep their values only together are not covered. -/
+excluded. Several products that keep their values only together are treated in `no_products_hold_together`, as far as
+possible. -/
 theorem no_product_is_right_at_every_energy {W : Set AllNumbers} (hW : IsOpen W) {r : PowerRule} {K : ℝ}
     (right : r.RightAtEveryEnergy W K) {x : AllNumbers} (hx : x ∈ W) (ours : LikeOurs x)
     (electron : x.2.1 0 ≠ x.2.1 1 ∧ x.2.1 0 ≠ x.2.1 2) (apart : 19 / 6 * x.2.2.1 1 ^ 2 ≠ 7 * x.2.2.1 2 ^ 2)
     {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V) (rule : r.product u d V x = K) :
     r.up = 0 ∧ r.down = 0 ∧ r.mixing = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
-  obtain ⟨up, down, U, U', R, R', h1, h2, h3, h4, rfl, h5, h6⟩ := masses
-  have odd := (ours.odd h1 h2 h3 h4 h5 h6).2.2
-  have different : Function.Injective x.2.1 := by
-    have h7 := ours.different
-    intro i k hik
-    by_contra h8
-    fin_cases i <;> fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk] at hik h8 <;>
-      first | exact h8 trivial | exact electron.1 hik | exact electron.1 hik.symm | exact electron.2 hik |
-        exact electron.2 hik.symm | exact h7 hik | exact h7 hik.symm
-  -- the same world with another value of the Higgs field's own number
-  obtain ⟨s, hs⟩ : ∃ s : ℝ → Lift, ∀ l, s l = (![fun i j => U i j, fun i j => U' i j, fun i j => R i j,
-    fun i j => R' i j], ![u, d, x.2.1, x.2.2.1], l) := ⟨_, fun _ => rfl⟩
-  have turns : ∀ l, (s l).Turns := fun l n => by
-    rw [hs]
-    fin_cases n
-    · exact h1
-    · exact h2
-    · exact h3
-    · exact h4
-  have world : ∀ l, (s l).world = (x.1, x.2.1, x.2.2.1, l) := fun l => by
-    rw [hs]
-    exact Prod.ext (Prod.ext h5.symm h6.symm) rfl
-  have mix : ∀ l, (s l).mixing = Uᴴ * U' := fun l => by rw [hs]; rfl
-  have regular : ∀ l, ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W → (s l).Regular W := fun l hl => by
-    have e := entries_nonzero (mixing_unitary (turns l)).1 (by rw [mix]; exact odd)
-    refine ⟨by rw [world]; exact hl, ?_, ?_, e, by rw [mix]; exact odd, ?_, ?_⟩ <;> rw [hs]
-    · exact up
-    · exact down
-    · exact ours.leptons
-    · exact ours.forces
-  have value : ∀ l, (s l).value r = r.product u d (Uᴴ * U') (x.1, x.2.1, x.2.2.1, l) := fun l => by
-    rw [Lift.value, world, mix, hs]
-    rfl
-  have number : ∀ l, (s l).2.2 = l := fun l => by rw [hs]
-  have finish : ∀ l, l ≠ 0 → ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W → (s l).value r = K →
+  have different := three_different electron.1 electron.2 ours.different
+  have finish : ∀ l : ℝ, l ≠ 0 → ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W →
+      r.product u d V (x.1, x.2.1, x.2.2.1, l) = K →
       r.up = 0 ∧ r.down = 0 ∧ r.mixing = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
     intro l l0 hl h
-    have hl' : (s l).2.2 ≠ 0 := by rw [number]; exact l0
-    have a1 := no_higgs hW right (regular l hl) hl' (turns l) h
-    obtain ⟨a2, a3, a4, a5⟩ := no_masses hW right (regular l hl) hl' (turns l) h (by rw [hs]; exact different)
-      (by rw [hs]; exact apart)
-    exact ⟨a2, a3, no_mixing hW right ⟨a2, a3, a4, a5, a1⟩ (regular l hl) hl' (turns l) h, a4, a5, a1⟩
+    obtain ⟨s, turns, reg, e, mix, world⟩ := lift_of_world (x := (x.1, x.2.1, x.2.2.1, l))
+      ⟨ours.up, ours.down, ours.mixing, ours.leptons, ours.different, ours.forces⟩
+      ⟨masses.up, masses.down, masses.tables⟩
+    have hl' : s.2.2 ≠ 0 := by rw [e]; exact l0
+    have value : s.value r = K := by rw [Lift.value, world, mix, e]; exact h
+    have a1 := no_higgs hW right (reg W hl) hl' turns value
+    obtain ⟨a2, a3, a4, a5⟩ := no_masses hW right (reg W hl) hl' turns value (by rw [e]; exact different)
+      (by rw [e]; exact apart)
+    have only : r.OnlyMixing := ⟨a2, a3, a4, a5, a1⟩
+    refine ⟨a2, a3, no_mixing (Q := fun V => ∏ i, ∏ j, ‖V i j‖ ^ r.mixing i j = K) hW ?_ only (K := K) (fun s' h' => ?_)
+      ⟨reg W hl, turns, ?_⟩ hl', a4, a5, a1⟩
+    · simpa only [PowerRule.RightAtEveryEnergy, only_mixing_product only] using right
+    · exact (only_mixing_product only _ _ _ _).trans h'.holds
+    · exact (only_mixing_product only _ _ _ _).symm.trans value
   by_cases l0 : x.2.2.2 = 0
-  · have a1 := no_higgs_at_zero hW right (regular _ hx) ((number _).trans l0) (turns _) ((value _).trans rule)
-    have h7 : ∀ᶠ l in 𝓝[≠] x.2.2.2, ((x.1, x.2.1, x.2.2.1, l) : AllNumbers) ∈ W :=
-      (show ContinuousAt (fun l : ℝ => ((x.1, x.2.1, x.2.2.1, l) : AllNumbers)) x.2.2.2 by fun_prop).eventually_mem
-        (hW.mem_nhds hx) |>.filter_mono nhdsWithin_le_nhds
-    obtain ⟨l, hl, hl'⟩ := (h7.and self_mem_nhdsWithin).exists
-    refine finish l (fun h => hl' (h.trans l0.symm)) hl ?_
-    rw [value, ← rule]
+  · obtain ⟨s, turns, reg, e, mix, world⟩ := lift_of_world ours masses
+    have a1 := no_higgs_at_zero hW right (reg W hx) (by rw [e]; exact l0) turns
+      (by rw [Lift.value, world, mix, e]; exact rule)
+    obtain ⟨l, hl', hl⟩ := number_can_be_moved hW hx
+    refine finish l hl' hl ?_
+    rw [← rule]
     simp only [PowerRule.product, a1, Real.rpow_zero]
-  · exact finish _ l0 hx ((value _).trans rule)
+  · exact finish _ l0 hx rule
 
 /-- **To first order in the Standard Model no product of powers of masses, sizes of mixings and strengths keeps its
 value in all worlds close to a world like ours when the energy changes, if the neutrinos have no mass or are their own
@@ -11712,7 +11773,8 @@ theorem two_products_can_be_right :
       { up := 0, down := 0, mixing := 0, leptons := 0, strengths := ![0, 1, -1], higgs := 0 }
       {x | ∀ n, 0 < x.2.2.1 n} √(42 / 19) := by
   refine ⟨fun i k x u d V t₁ t₂ h t₀ ht₀ h0 t ht => ?_, fun x u d V t₁ t₂ h t₀ ht₀ h0 t ht => ?_⟩
-  · have e : ∀ s ∈ Set.Ioo t₁ t₂, PowerRule.product
+  · beta_reduce at h0 ⊢
+    have e : ∀ s ∈ Set.Ioo t₁ t₂, PowerRule.product
         { up := 0, down := 0, mixing := 0, leptons := Pi.single i 1 - Pi.single k 1, strengths := 0, higgs := 0 }
         (u s) (d s) (V s) (x s) = (x s).2.1 i / (x s).2.1 k := by
       intro s hs
@@ -11749,7 +11811,8 @@ theorem two_products_can_be_right :
     rcases le_total t₀ t with h3 | h3
     · exact (keeps t₀ t h3 ht₀ ht).1 h0
     · exact (keeps t t₀ h3 ht ht₀).2 h0
-  · have e : ∀ s, PowerRule.product
+  · beta_reduce at h0 ⊢
+    have e : ∀ s, PowerRule.product
         { up := 0, down := 0, mixing := 0, leptons := 0, strengths := ![0, 1, -1], higgs := 0 }
         (u s) (d s) (V s) (x s) = (x s).2.2.1 1 / (x s).2.2.1 2 := by
       intro s
@@ -11962,5 +12025,1448 @@ theorem koide_is_about_zeros (r : Fin 3 → ℝ) (six : r 0 + r 1 + r 2 = 6) :
     linarith
 
 end MassesAsZeros
+
+/-! ### What a rule can fix, and basic numbers
+
+The section on rules that only multiply treats one product at a time. Here a rule may say anything about the numbers of
+a world: several products at once, sums and differences, or whatever else. Only one thing is asked of it: a world that
+obeys it at one energy obeys it at every energy (`StaysRight`). Does such a rule fix a product of powers of masses and
+strengths, so that the product has the same value in all worlds near ours that obey the rule? To first order in the
+Standard Model and in worlds like ours it does not, if the rule either does not name the mixing of the quarks or names
+nothing else (`steady_rules_fix_no_product`). So no rule of this kind says how many times heavier the muon is than the
+electron. Several products cannot keep their values together either, if all of them are about masses and strengths or
+all of them about the sizes of the mixing (`no_products_hold_together`).
+
+This answers a question about basic numbers. Could all masses and strengths be fixed powers of one number, or of a few,
+at every energy (`ArePowers`)? The basic numbers may change with the energy in any way, and only the exponents and the
+factors in front are fixed. If there are fewer basic numbers than masses and strengths, some product of powers of the
+masses and strengths no longer contains any basic number, and the rule fixes it. So there are never fewer: each mass and
+each strength needs a basic number of its own (`every_number_needs_a_basic_one`). The same holds for the sizes of the
+nine entries of the quarks' mixing, although they depend on four numbers only (`every_size_needs_a_basic_one`).
+
+For the strengths of the three forces, and for the mass ratios of the electron, the muon and the tau, one single world
+is enough. Along its history no product of powers of the three strengths keeps its value if the weak and the strong
+force do not change in step (`strengths_keep_no_product`), and no product of powers of these mass ratios if the three
+masses are different (`lepton_ratios_keep_no_product`). So the three strengths of such a world need three basic numbers
+(`strengths_need_basic_numbers`). In particular not even a rule that names the mixing of the quarks fixes the ratio of
+two strengths, or of two of these three masses.
+
+Three things are not covered. Rules that tie the mixing of the quarks to masses or strengths may fix a product, as far
+as this section knows. Rules for one energy are not touched; the old idea that all masses are roughly powers of one
+small number is meant for one energy. And only powers are treated: with other functions one basic number is always
+enough in one world, the energy itself.
+
+The proof looks at all worlds that obey the rule. Each of them has a history that stays among them, and if the rule does
+not name the mixing, the mixing can be turned a little. So what vanishes in all these worlds has a rate that vanishes as
+well (`stays_zero`, `stays_zero_turned`). And if a sum over the squares of the sizes of the mixing keeps its value under
+all small turnings, two rows of its weights differ by the same amount in every column (`rectangle`). Step by step this
+leaves no exponent for the mixing (`no_mixing_beside`), equal exponents for the quarks of one kind (`quarks_alike`),
+none for the Higgs field's own number (`no_higgs_no_total`), and none for the masses and the strengths (`nothing_left`).
+If the rule names only the mixing, all masses and strengths can be changed at will, which leaves no exponent for them
+(`only_mixing_left`), and `no_mixing` does the rest.
+-/
+
+section WhatRulesFix
+
+open Matrix Filter Topology
+
+/-- what is zero in all regular worlds that obey a rule does not change along their histories, if the rule is right at
+every energy -/
+private theorem stays_zero {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    {f : Lift → ℝ} (hf : ∀ s : Lift, s.Obeys P W → f s = 0) {s₀ : Lift} (h : s₀.Obeys P W) {f' : ℝ}
+    (hd : ∀ s : ℝ → Lift, s 0 = s₀ → HasDerivAt s (s 0).change 0 → HasDerivAt (fun t => f (s t)) f' 0) : f' = 0 := by
+  obtain ⟨s, h0, hs, near⟩ := obeying_history hW right h
+  exact (hd s h0 hs).unique ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq (near.mono fun t ht => hf _ ht))
+
+/-- a rule that does not name the mixing of the quarks: it may name their masses and all the other numbers -/
+private abbrev Plain (Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop) :
+    (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop := fun u d _ x => Q u d x.2
+
+/-- the turning of two neighbouring rows into each other, with the phase `x + i y` -/
+private noncomputable def tilt (first : Bool) (x y c e : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  if first then !![(c : ℂ), e * (x + y * Complex.I), 0; -(e * (x - y * Complex.I)), c, 0; 0, 0, 1]
+  else !![1, 0, 0; 0, (c : ℂ), e * (x + y * Complex.I); 0, -(e * (x - y * Complex.I)), c]
+
+private theorem tilt_unitary (first : Bool) {x y c e : ℝ} (h1 : x ^ 2 + y ^ 2 = 1) (h2 : c ^ 2 + e ^ 2 = 1) :
+    tilt first x y c e * (tilt first x y c e)ᴴ = 1 := by
+  have i2 : Complex.I ^ 2 = -1 := Complex.I_sq
+  have h1' : (x : ℂ) ^ 2 + (y : ℂ) ^ 2 = 1 := by exact_mod_cast h1
+  have h2' : (c : ℂ) ^ 2 + (e : ℂ) ^ 2 = 1 := by exact_mod_cast h2
+  ext a b
+  cases first <;> fin_cases a <;> fin_cases b <;>
+    simp [tilt, mul_apply, Fin.sum_univ_three, conjTranspose_apply]
+  all_goals
+    first
+    | ring1
+    | linear_combination h2' + (e : ℂ) ^ 2 * h1' - (e : ℂ) ^ 2 * (y : ℂ) ^ 2 * i2
+
+/-- the upper one of the two rows -/
+private def upper (first : Bool) : Fin 3 := if first then 0 else 1
+
+/-- the lower one of the two rows -/
+private def lower (first : Bool) : Fin 3 := if first then 1 else 2
+
+private theorem tilted_sizes (V : Matrix (Fin 3) (Fin 3) ℂ) (first : Bool) {x y c e : ℝ} (h1 : x ^ 2 + y ^ 2 = 1)
+    (h2 : c ^ 2 + e ^ 2 = 1) (M : Fin 3 → Fin 3 → ℝ) :
+    ∑ i, ∑ j, ‖((tilt first x y c e)ᴴ * V) i j‖ ^ 2 * M i j = ∑ i, ∑ j, ‖V i j‖ ^ 2 * M i j +
+      e ^ 2 * ∑ j, (‖V (lower first) j‖ ^ 2 - ‖V (upper first) j‖ ^ 2) * (M (upper first) j - M (lower first) j) +
+      2 * (c * e) * ∑ j, (M (lower first) j - M (upper first) j) *
+        (x * (star (V (upper first) j) * V (lower first) j).re -
+          y * (star (V (upper first) j) * V (lower first) j).im) := by
+  rw [Finset.sum_comm, Finset.sum_comm (f := fun i j => ‖V i j‖ ^ 2 * M i j), Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  cases first
+  · simp only [upper, lower, Bool.false_eq_true, ite_false, Fin.sum_univ_three, mul_apply, conjTranspose_apply, tilt,
+      Complex.sq_norm, Complex.normSq_apply]
+    simp
+    linear_combination (M 1 j * ((V 1 j).re ^ 2 + (V 1 j).im ^ 2) + M 2 j * ((V 2 j).re ^ 2 + (V 2 j).im ^ 2)) * h2 +
+      e ^ 2 * (M 1 j * ((V 2 j).re ^ 2 + (V 2 j).im ^ 2) + M 2 j * ((V 1 j).re ^ 2 + (V 1 j).im ^ 2)) * h1
+  · simp only [upper, lower, ite_true, Fin.sum_univ_three, mul_apply, conjTranspose_apply, tilt,
+      Complex.sq_norm, Complex.normSq_apply]
+    simp
+    linear_combination (M 0 j * ((V 0 j).re ^ 2 + (V 0 j).im ^ 2) + M 1 j * ((V 1 j).re ^ 2 + (V 1 j).im ^ 2)) * h2 +
+      e ^ 2 * (M 0 j * ((V 1 j).re ^ 2 + (V 1 j).im ^ 2) + M 1 j * ((V 0 j).re ^ 2 + (V 0 j).im ^ 2)) * h1
+
+/-- the world whose first turning is changed like this, by the angle `θ` -/
+private noncomputable def Lift.tilted (s : Lift) (first : Bool) (x y θ : ℝ) : Lift :=
+  (Function.update s.1 0 fun a b => (s.turning 0 * tilt first x y (Real.cos θ) (Real.sin θ)) a b, s.2)
+
+private theorem tilted_mixing (s : Lift) (first : Bool) (x y θ : ℝ) :
+    (s.tilted first x y θ).mixing = (tilt first x y (Real.cos θ) (Real.sin θ))ᴴ * s.mixing := by
+  change (s.turning 0 * tilt first x y (Real.cos θ) (Real.sin θ))ᴴ * s.turning 1 = _
+  rw [conjTranspose_mul, Matrix.mul_assoc]
+  rfl
+
+private theorem tilted_zero (s : Lift) (first : Bool) (x y : ℝ) : s.tilted first x y 0 = s := by
+  have h1 : tilt first x y (Real.cos 0) (Real.sin 0) = 1 := by
+    rw [Real.cos_zero, Real.sin_zero]
+    ext a b
+    cases first <;> fin_cases a <;> fin_cases b <;> simp [tilt]
+  refine Prod.ext ?_ rfl
+  rw [Lift.tilted, h1, Matrix.mul_one]
+  exact Function.update_eq_self 0 s.1
+
+private theorem tilted_continuous (s : Lift) (first : Bool) (x y : ℝ) : Continuous (s.tilted first x y) := by
+  have h1 : ∀ a b, Continuous fun θ : ℝ => tilt first x y (Real.cos θ) (Real.sin θ) a b := fun a b => by
+    cases first <;> fin_cases a <;> fin_cases b <;> simp [tilt] <;> fun_prop
+  refine Continuous.prodMk (Continuous.update continuous_const 0 ?_) continuous_const
+  refine continuous_pi fun a => continuous_pi fun b => ?_
+  simp only [mul_apply]
+  exact continuous_finsetSum _ fun k _ => continuous_const.mul (h1 k b)
+
+/-- a small turning of the mixing keeps every rule that does not name the mixing -/
+private theorem tilted_obeys {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+    {s : Lift} (h : s.Obeys (Plain Q) W) (first : Bool) {x y : ℝ} (h1 : x ^ 2 + y ^ 2 = 1) :
+    ∀ᶠ θ in 𝓝 (0 : ℝ), (s.tilted first x y θ).Obeys (Plain Q) W := by
+  have h2 : ∀ᶠ θ in 𝓝 (0 : ℝ), (s.tilted first x y θ).Regular W :=
+    (tilted_continuous s first x y).continuousAt.eventually (by rw [tilted_zero]; exact regular_near hW h.regular)
+  filter_upwards [h2] with θ hθ
+  refine ⟨hθ, fun n => ?_, h.holds⟩
+  by_cases hn : n = 0
+  · subst hn
+    have h3 := tilt_unitary first h1 (Real.cos_sq_add_sin_sq θ)
+    change s.turning 0 * tilt first x y (Real.cos θ) (Real.sin θ) *
+      (s.turning 0 * tilt first x y (Real.cos θ) (Real.sin θ))ᴴ = 1
+    rw [conjTranspose_mul]
+    calc _ = s.turning 0 * (tilt first x y (Real.cos θ) (Real.sin θ) *
+          (tilt first x y (Real.cos θ) (Real.sin θ))ᴴ) * (s.turning 0)ᴴ := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [h3, Matrix.mul_one, h.turns 0]
+  · have h3 : (s.tilted first x y θ).turning n = s.turning n := congrArg of (Function.update_of_ne hn _ s.1)
+    rw [h3]
+    exact h.turns n
+
+/-- three real weights for the sides of an open triangle, each of them turned by the same angle: if the weighted sum
+vanishes for every angle, the weights are equal -/
+private theorem even_weights {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1) (odd : oddMixing V ≠ 0) {i k : Fin 3}
+    (hik : i ≠ k) {f : Fin 3 → ℝ} (key : ∀ x y : ℝ, x ^ 2 + y ^ 2 = 1 →
+      ∑ j, f j * (x * (star (V i j) * V k j).re - y * (star (V i j) * V k j).im) = 0) (j : Fin 3) : f j = f 2 := by
+  obtain ⟨z, hz⟩ : ∃ z : Fin 3 → ℂ, ∀ j, z j = star (V i j) * V k j := ⟨_, fun _ => rfl⟩
+  have closed := triangle_closes hV hik
+  have opened := triangles_open hV odd hik
+  simp only [← hz] at closed opened key
+  have e1 := key 1 0 (by norm_num)
+  have e2 := key 0 1 (by norm_num)
+  have c1 := congrArg Complex.re closed
+  have c2 := congrArg Complex.im closed
+  simp only [Complex.add_re, Complex.add_im, Complex.zero_re, Complex.zero_im] at c1 c2
+  simp only [Fin.sum_univ_three, one_mul, zero_mul, sub_zero, zero_sub] at e1 e2
+  have area : (z 0).im * (z 1).re - (z 0).re * (z 1).im ≠ 0 := by
+    intro h1
+    refine opened ?_
+    rw [Complex.mul_im, Complex.star_def, Complex.conj_re, Complex.conj_im]
+    linarith
+  have r2 : (z 2).re = -((z 0).re + (z 1).re) := by linarith
+  have i2 : (z 2).im = -((z 0).im + (z 1).im) := by linarith
+  rw [r2] at e1
+  rw [i2] at e2
+  have f0 : f 0 = f 2 := by
+    have h1 : (f 0 - f 2) * ((z 0).im * (z 1).re - (z 0).re * (z 1).im) = 0 := by
+      linear_combination -(z 1).re * e2 - (z 1).im * e1
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h1).resolve_right area)
+  have f1 : f 1 = f 2 := by
+    have h1 : (f 1 - f 2) * ((z 0).im * (z 1).re - (z 0).re * (z 1).im) = 0 := by
+      linear_combination (z 0).re * e2 + (z 0).im * e1
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h1).resolve_right area)
+  fin_cases j
+  · exact f0
+  · exact f1
+  · rfl
+
+/-- **The rectangle rule.** If a sum over the squares of the sizes of the mixing, with fixed weights, is the same in all
+worlds that obey a rule without the mixing and have the same masses and strengths, then two rows of the weights differ
+by the same amount in every column. -/
+private theorem rectangle {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+    {s : Lift} (h : s.Obeys (Plain Q) W) {c : ℝ} {M : Fin 3 → Fin 3 → ℝ}
+    (hM : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2 = s.2 → c + ∑ i, ∑ j, ‖s'.mixing i j‖ ^ 2 * M i j = 0)
+    (i k j l : Fin 3) :
+    M i j - M k j = M i l - M k l := by
+  have step : ∀ first j, M (lower first) j - M (upper first) j = M (lower first) 2 - M (upper first) 2 := by
+    intro first
+    obtain ⟨f, hf⟩ : ∃ f : Fin 3 → ℝ, ∀ j, f j = M (lower first) j - M (upper first) j := ⟨_, fun _ => rfl⟩
+    have hne : upper first ≠ lower first := by cases first <;> decide
+    intro j
+    rw [← hf, ← hf]
+    refine even_weights (mixing_unitary h.turns).1 h.regular.odd hne (fun x y h1 => ?_) j
+    obtain ⟨ε, hε, near⟩ := Metric.eventually_nhds_iff.1 (tilted_obeys hW h first h1)
+    obtain ⟨θ, h2, h3, h4⟩ : ∃ θ : ℝ, 0 < θ ∧ θ < ε ∧ θ < Real.pi / 2 :=
+      ⟨min ε (Real.pi / 2) / 2, by have := lt_min hε (half_pos Real.pi_pos); linarith, by
+        have := lt_min hε (half_pos Real.pi_pos); linarith [min_le_left ε (Real.pi / 2)], by
+        have := lt_min hε (half_pos Real.pi_pos); linarith [min_le_right ε (Real.pi / 2)]⟩
+    have a1 := hM _ (near (y := θ) (by rwa [Real.dist_eq, sub_zero, abs_of_pos h2])) rfl
+    have a2 := hM _ (near (y := -θ) (by rwa [Real.dist_eq, sub_zero, abs_neg, abs_of_pos h2])) rfl
+    rw [tilted_mixing, tilted_sizes _ _ h1 (Real.cos_sq_add_sin_sq _)] at a1 a2
+    rw [Real.cos_neg, Real.sin_neg] at a2
+    simp only [← hf] at a1 a2
+    have h5 : (4 * (Real.cos θ * Real.sin θ)) * ∑ j, f j * (x * (star (s.mixing (upper first) j) *
+        s.mixing (lower first) j).re - y * (star (s.mixing (upper first) j) * s.mixing (lower first) j).im) = 0 := by
+      linear_combination a1 - a2
+    have h6 : 0 < Real.cos θ := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], h4⟩
+    have h7 : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h2 (by linarith [Real.pi_pos])
+    exact (mul_eq_zero.1 h5).resolve_left (by positivity)
+  have s0 := step true
+  have s1 := step false
+  simp only [upper, lower, ite_true, Bool.false_eq_true, ite_false] at s0 s1
+  have a0 := s0 j
+  have a1 := s1 j
+  have b0 := s0 l
+  have b1 := s1 l
+  fin_cases i <;> fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk] <;> linarith
+
+/-- the numbers by which the three strengths change, to first order in the Standard Model -/
+private noncomputable def pace : Fin 3 → ℝ := ![41 / 10, -19 / 6, -7]
+
+/-- the weighted sum of the powers of three masses or strengths -/
+private def powerSum (z : (Fin 4 → Fin 3 → ℝ) × ℝ) (n : Fin 4) (a : Fin 3 → ℝ) (m : ℕ) : ℝ := ∑ i, a i * z.1 n i ^ m
+
+/-- the sum of the squares of all masses -/
+private def squareTotal (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  3 * powerSum z 0 1 2 + 3 * powerSum z 1 1 2 + powerSum z 2 1 2
+
+/-- the sum of the fourth powers of all masses -/
+private def fourthTotal (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  3 * powerSum z 0 1 4 + 3 * powerSum z 1 1 4 + powerSum z 2 1 4
+
+private noncomputable def upPart (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  squareTotal z - (17 / 20 * z.1 3 0 ^ 2 + 9 / 4 * z.1 3 1 ^ 2 + 8 * z.1 3 2 ^ 2)
+
+private noncomputable def downPart (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  squareTotal z - (1 / 4 * z.1 3 0 ^ 2 + 9 / 4 * z.1 3 1 ^ 2 + 8 * z.1 3 2 ^ 2)
+
+private noncomputable def leptonCommon (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  squareTotal z - 9 / 4 * z.1 3 0 ^ 2 - 9 / 4 * z.1 3 1 ^ 2
+
+private noncomputable def higgsPart (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  12 * z.2 ^ 2 - (9 / 5 * z.1 3 0 ^ 2 + 9 * z.1 3 1 ^ 2) * z.2 + 27 / 100 * z.1 3 0 ^ 4 +
+    9 / 10 * z.1 3 0 ^ 2 * z.1 3 1 ^ 2 + 9 / 4 * z.1 3 1 ^ 4 + 4 * squareTotal z * z.2 - 4 * fourthTotal z
+
+/-- powers of the masses of both kinds of quarks, summed with the squares of the sizes of the mixing -/
+private noncomputable def Lift.meet (s : Lift) (m n : ℕ) : ℝ :=
+  ∑ i, ∑ j, ‖s.mixing i j‖ ^ 2 * (s.2.1 0 i ^ m * s.2.1 1 j ^ n)
+
+private theorem parts_of_lift (s : Lift) : s.upCommon = upPart s.2 ∧ s.downCommon = downPart s.2 ∧
+    s.total = squareTotal s.2 ∧ s.higgsMove = higgsPart s.2 := by
+  have h1 : s.total = squareTotal s.2 := by
+    simp only [Lift.total, squareTotal, powerSum, Pi.one_apply, one_mul]
+  have h2 : s.fourth = fourthTotal s.2 := by
+    simp only [Lift.fourth, fourthTotal, powerSum, Pi.one_apply, one_mul]
+  exact ⟨by rw [Lift.upCommon, upPart, h1], by rw [Lift.downCommon, downPart, h1], h1,
+    by rw [Lift.higgsMove, higgsPart, h1, h2]⟩
+
+private theorem up_sums_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (a : Fin 3 → ℝ) (m : ℕ) :
+    HasDerivAt (fun x => powerSum (s x).2 0 a m) (m * (3 / 2 * powerSum (s t).2 0 a (m + 2) -
+      3 / 2 * ∑ i, ∑ j, ‖(s t).mixing i j‖ ^ 2 * (a i * (s t).2.1 0 i ^ m * (s t).2.1 1 j ^ 2) +
+        upPart (s t).2 * powerSum (s t).2 0 a m)) t := by
+  refine (HasDerivAt.fun_sum fun i _ => ((number_moves h 0 i).fun_pow m).const_mul (a i)).congr_deriv ?_
+  have h1 : ∀ i, (s t).change.2.1 0 i = (3 / 2 * ((s t).2.1 0 i ^ 2 -
+      ∑ l, ‖(s t).mixing i l‖ ^ 2 * (s t).2.1 1 l ^ 2) + upPart (s t).2) * (s t).2.1 0 i := fun i => by
+    rw [← (seen_diagonal (s t) i).1, ← (parts_of_lift (s t)).1]; rfl
+  simp only [h1, powerSum, Fin.sum_univ_three]
+  rcases m with _ | m
+  · simp
+  · rw [Nat.add_sub_cancel]
+    push_cast
+    ring
+
+private theorem down_sums_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (a : Fin 3 → ℝ) (m : ℕ) :
+    HasDerivAt (fun x => powerSum (s x).2 1 a m) (m * (3 / 2 * powerSum (s t).2 1 a (m + 2) -
+      3 / 2 * ∑ i, ∑ j, ‖(s t).mixing i j‖ ^ 2 * ((s t).2.1 0 i ^ 2 * (a j * (s t).2.1 1 j ^ m)) +
+        downPart (s t).2 * powerSum (s t).2 1 a m)) t := by
+  refine (HasDerivAt.fun_sum fun i _ => ((number_moves h 1 i).fun_pow m).const_mul (a i)).congr_deriv ?_
+  have h1 : ∀ i, (s t).change.2.1 1 i = (3 / 2 * ((s t).2.1 1 i ^ 2 -
+      ∑ l, ‖(s t).mixing l i‖ ^ 2 * (s t).2.1 0 l ^ 2) + downPart (s t).2) * (s t).2.1 1 i := fun i => by
+    rw [← (seen_diagonal (s t) i).2, ← (parts_of_lift (s t)).2.1]; rfl
+  simp only [h1, powerSum, Fin.sum_univ_three]
+  rcases m with _ | m
+  · simp
+  · rw [Nat.add_sub_cancel]
+    push_cast
+    ring
+
+private theorem lepton_sums_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (a : Fin 3 → ℝ) (m : ℕ) :
+    HasDerivAt (fun x => powerSum (s x).2 2 a m) (m * (3 / 2 * powerSum (s t).2 2 a (m + 2) +
+      leptonCommon (s t).2 * powerSum (s t).2 2 a m)) t := by
+  refine (HasDerivAt.fun_sum fun i _ => ((number_moves h 2 i).fun_pow m).const_mul (a i)).congr_deriv ?_
+  have h1 : ∀ i, (s t).change.2.1 2 i =
+      (3 / 2 * (s t).2.1 2 i ^ 2 + leptonCommon (s t).2) * (s t).2.1 2 i := fun i => by
+    rw [leptonCommon, ← (parts_of_lift (s t)).2.2.1]; rfl
+  simp only [h1, powerSum, Fin.sum_univ_three]
+  rcases m with _ | m
+  · simp
+  · rw [Nat.add_sub_cancel]
+    push_cast
+    ring
+
+private theorem strength_moves {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (i : Fin 3) (m : ℕ) :
+    HasDerivAt (fun x => (s x).2.1 3 i ^ m) (m * pace i * (s t).2.1 3 i ^ (m + 2)) t := by
+  refine ((number_moves h 3 i).fun_pow m).congr_deriv ?_
+  change m * (s t).2.1 3 i ^ (m - 1) * (pace i * (s t).2.1 3 i ^ 3) = _
+  rcases m with _ | m
+  · simp
+  · rw [Nat.add_sub_cancel]
+    ring
+
+private theorem strength_sums_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (a : Fin 3 → ℝ) (m : ℕ) :
+    HasDerivAt (fun x => powerSum (s x).2 3 a m) (m * powerSum (s t).2 3 (pace * a) (m + 2)) t := by
+  refine (HasDerivAt.fun_sum fun i _ => (strength_moves h i m).const_mul (a i)).congr_deriv ?_
+  rw [powerSum, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by rw [Pi.mul_apply]; ring
+
+private theorem number_of_higgs_moves {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) :
+    HasDerivAt (fun x => (s x).2.2) (higgsPart (s t).2) t := by
+  rw [← (parts_of_lift (s t)).2.2.2]
+  exact higgs_moves h
+
+/-- the sums over the masses of one kind, without weights -/
+private theorem plain_sums_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (m : ℕ) :
+    HasDerivAt (fun x => powerSum (s x).2 0 1 m) (m * (3 / 2 * powerSum (s t).2 0 1 (m + 2) -
+      3 / 2 * (s t).meet m 2 + upPart (s t).2 * powerSum (s t).2 0 1 m)) t ∧
+    HasDerivAt (fun x => powerSum (s x).2 1 1 m) (m * (3 / 2 * powerSum (s t).2 1 1 (m + 2) -
+      3 / 2 * (s t).meet 2 m + downPart (s t).2 * powerSum (s t).2 1 1 m)) t := by
+  constructor
+  · refine (up_sums_move h 1 m).congr_deriv ?_
+    simp only [Lift.meet, Pi.one_apply, one_mul]
+  · refine (down_sums_move h 1 m).congr_deriv ?_
+    simp only [Lift.meet, Pi.one_apply, one_mul]
+
+private theorem square_total_moves {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) :
+    HasDerivAt (fun x => squareTotal (s x).2) (9 * powerSum (s t).2 0 1 4 + 9 * powerSum (s t).2 1 1 4 +
+      3 * powerSum (s t).2 2 1 4 + 6 * upPart (s t).2 * powerSum (s t).2 0 1 2 +
+      6 * downPart (s t).2 * powerSum (s t).2 1 1 2 + 2 * leptonCommon (s t).2 * powerSum (s t).2 2 1 2 -
+      18 * (s t).meet 2 2) t := by
+  refine ((((plain_sums_move h 2).1.const_mul 3).fun_add ((plain_sums_move h 2).2.const_mul 3)).fun_add
+    (lepton_sums_move h 1 2)).congr_deriv ?_
+  norm_num
+  ring
+
+private theorem fourth_total_moves {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) :
+    HasDerivAt (fun x => fourthTotal (s x).2) (18 * powerSum (s t).2 0 1 6 + 18 * powerSum (s t).2 1 1 6 +
+      6 * powerSum (s t).2 2 1 6 + 12 * upPart (s t).2 * powerSum (s t).2 0 1 4 +
+      12 * downPart (s t).2 * powerSum (s t).2 1 1 4 + 4 * leptonCommon (s t).2 * powerSum (s t).2 2 1 4 -
+      18 * (s t).meet 4 2 - 18 * (s t).meet 2 4) t := by
+  refine ((((plain_sums_move h 4).1.const_mul 3).fun_add ((plain_sums_move h 4).2.const_mul 3)).fun_add
+    (lepton_sums_move h 1 4)).congr_deriv ?_
+  norm_num
+  ring
+
+/-- the change of `squareTotal` without the part that belongs to the mixing -/
+private noncomputable def squareTurn (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  9 * powerSum z 0 1 4 + 9 * powerSum z 1 1 4 + 3 * powerSum z 2 1 4 + 6 * upPart z * powerSum z 0 1 2 +
+    6 * downPart z * powerSum z 1 1 2 + 2 * leptonCommon z * powerSum z 2 1 2
+
+/-- the change of `higgsPart` without the part that belongs to the mixing -/
+private noncomputable def higgsTurn (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  24 * z.2 * higgsPart z - (18 / 5 * (pace 0 * z.1 3 0 ^ 4) + 18 * (pace 1 * z.1 3 1 ^ 4)) * z.2 -
+    (9 / 5 * z.1 3 0 ^ 2 + 9 * z.1 3 1 ^ 2) * higgsPart z + 27 / 25 * (pace 0 * z.1 3 0 ^ 6) +
+    9 / 5 * (pace 0 * z.1 3 0 ^ 4 * z.1 3 1 ^ 2 + z.1 3 0 ^ 2 * (pace 1 * z.1 3 1 ^ 4)) +
+    9 * (pace 1 * z.1 3 1 ^ 6) + 4 * squareTurn z * z.2 + 4 * squareTotal z * higgsPart z -
+    4 * (18 * powerSum z 0 1 6 + 18 * powerSum z 1 1 6 + 6 * powerSum z 2 1 6 + 12 * upPart z * powerSum z 0 1 4 +
+      12 * downPart z * powerSum z 1 1 4 + 4 * leptonCommon z * powerSum z 2 1 4)
+
+private theorem higgs_part_moves {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) :
+    HasDerivAt (fun x => higgsPart (s x).2) (higgsTurn (s t).2 - 72 * (s t).2.2 * (s t).meet 2 2 +
+      72 * (s t).meet 4 2 + 72 * (s t).meet 2 4) t := by
+  have l := number_of_higgs_moves h
+  have g := strength_moves h
+  refine (((((((l.fun_pow 2).const_mul 12).fun_sub ((((g 0 2).const_mul (9 / 5)).fun_add
+    ((g 1 2).const_mul 9)).fun_mul l)).fun_add ((g 0 4).const_mul (27 / 100))).fun_add
+      (((g 0 2).const_mul (9 / 10)).fun_mul (g 1 2))).fun_add ((g 1 4).const_mul (9 / 4))).fun_add
+        (((square_total_moves h).const_mul 4).fun_mul l)).fun_sub ((fourth_total_moves h).const_mul 4)
+    |>.congr_deriv ?_
+  rw [higgsTurn, squareTurn]
+  push_cast
+  ring
+
+/-- **Three sums that keep the balance of the mixing have no weight.** -/
+private theorem meets_vanish {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+    {s : Lift} (h : s.Obeys (Plain Q) W) {c α β γ : ℝ}
+    (hm : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2 = s.2 →
+      c + α * s'.meet 2 2 + β * s'.meet 4 2 + γ * s'.meet 2 4 = 0) : α = 0 ∧ β = 0 ∧ γ = 0 := by
+  have h1 := rectangle hW h (c := c) (M := fun i j => α * (s.2.1 0 i ^ 2 * s.2.1 1 j ^ 2) +
+    β * (s.2.1 0 i ^ 4 * s.2.1 1 j ^ 2) + γ * (s.2.1 0 i ^ 2 * s.2.1 1 j ^ 4)) (fun s' h' e => by
+      refine Eq.trans ?_ (hm s' h' e)
+      simp only [Lift.meet, e, Fin.sum_univ_three]
+      ring)
+  have h2 : ∀ i k j l, i ≠ k → j ≠ l →
+      α + β * (s.2.1 0 i ^ 2 + s.2.1 0 k ^ 2) + γ * (s.2.1 1 j ^ 2 + s.2.1 1 l ^ 2) = 0 := by
+    intro i k j l hik hjl
+    have h3 : (s.2.1 0 i ^ 2 - s.2.1 0 k ^ 2) * ((s.2.1 1 j ^ 2 - s.2.1 1 l ^ 2) *
+        (α + β * (s.2.1 0 i ^ 2 + s.2.1 0 k ^ 2) + γ * (s.2.1 1 j ^ 2 + s.2.1 1 l ^ 2))) = 0 := by
+      linear_combination h1 i k j l
+    exact (mul_eq_zero.1 ((mul_eq_zero.1 h3).resolve_left (sub_ne_zero.2 (h.regular.up.squares hik)))).resolve_left
+      (sub_ne_zero.2 (h.regular.down.squares hjl))
+  have a := h2 0 1 0 1 (by decide) (by decide)
+  have b := h2 1 2 0 1 (by decide) (by decide)
+  have c := h2 0 1 1 2 (by decide) (by decide)
+  have hβ : β = 0 := by
+    have h3 : β * (s.2.1 0 0 ^ 2 - s.2.1 0 2 ^ 2) = 0 := by linear_combination a - b
+    exact (mul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 (h.regular.up.squares (by decide)))
+  have hγ : γ = 0 := by
+    have h3 : γ * (s.2.1 1 0 ^ 2 - s.2.1 1 2 ^ 2) = 0 := by linear_combination a - c
+    exact (mul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 (h.regular.down.squares (by decide)))
+  rw [hβ, hγ] at a
+  exact ⟨by linarith, hβ, hγ⟩
+
+/-- If a rule without the mixing is right at every energy and some regular world obeys it, then a regular world in which
+the Higgs field's own number is not zero obeys it. -/
+private theorem number_not_always_zero {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+    (right : StaysRight W (Plain Q)) {s : Lift} (h : s.Obeys (Plain Q) W) :
+    ∃ s' : Lift, s'.Obeys (Plain Q) W ∧ s'.2.2 ≠ 0 := by
+  by_contra hne
+  have flat : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2.2 = 0 := fun s' h' => by
+    by_contra h1
+    exact hne ⟨s', h', h1⟩
+  have rest : ∀ s' : Lift, s'.Obeys (Plain Q) W → higgsPart s'.2 = 0 := fun s' h' =>
+    stays_zero hW right (f := fun s => s.2.2) flat h' fun p p0 hp => by
+      rw [← p0]
+      exact number_of_higgs_moves hp
+  have h1 := meets_vanish hW h (c := higgsTurn s.2) (α := 0) (β := 72) (γ := 72) fun s' h' e => by
+    have h2 := stays_zero hW right (f := fun s => higgsPart s.2) rest h' fun p p0 hp => by
+      have h3 := higgs_part_moves hp
+      rw [p0] at h3
+      exact h3
+    rw [flat s' h', mul_zero, zero_mul, sub_zero, e] at h2
+    rw [zero_mul, add_zero]
+    exact h2
+  exact absurd h1.2.1 (by norm_num)
+
+/-- the rate of a rule that does not name the mixing -/
+private theorem plain_rate {r : PowerRule} (h0 : r.mixing = 0) (s : Lift) : s.rate r =
+    ∑ k, s.2.1 0 k ^ 2 * r.upPull s.mixing k + ∑ l, s.2.1 1 l ^ 2 * r.downPull s.mixing l +
+      (∑ k, s.2.1 2 k ^ 2 * r.leptonPull k + ∑ l, s.2.1 3 l ^ 2 * r.strengthPull l) +
+        r.higgs * (higgsPart s.2 / s.2.2) := by
+  rw [Lift.rate, quarkRate, restRate, (parts_of_lift s).2.2.2]
+  simp only [tug, downWeights, upWeights, h0, Pi.zero_apply, zero_div, zero_mul, Finset.sum_const_zero, mul_zero,
+    add_zero]
+
+/-- three different numbers, none of them zero: weights whose first three sums of powers vanish are zero -/
+private theorem three_powers {s B : Fin 3 → ℝ} (h0 : ∀ i, B i ≠ 0) (hB : Function.Injective B)
+    (h1 : ∑ i, s i * B i = 0) (h2 : ∑ i, s i * B i ^ 2 = 0) (h3 : ∑ i, s i * B i ^ 3 = 0) : s = 0 := by
+  have h := Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero (v := fun i => s i * B i) hB (fun n => by
+    fin_cases n
+    · simpa using h1
+    · refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) h2
+      simp only [pow_one]
+      ring
+    · refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) h3
+      simp only
+      ring)
+  exact funext fun i => (mul_eq_zero.1 (congrFun h i)).resolve_right (h0 i)
+
+/-- a function that is zero on a stretch has the derivative zero there -/
+private theorem zero_on_stretch {f : ℝ → ℝ} {f' t₁ t₂ t : ℝ} (h : ∀ s ∈ Set.Ioo t₁ t₂, f s = 0)
+    (ht : t ∈ Set.Ioo t₁ t₂) (hf : HasDerivAt f f' t) : f' = 0 :=
+  hf.unique ((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq
+    (Filter.eventually_of_mem (Ioo_mem_nhds ht.1 ht.2) fun s hs => h s hs))
+
+private theorem pace_nonzero (i : Fin 3) : pace i ≠ 0 := by
+  fin_cases i <;> norm_num [pace]
+
+/-- the three numbers by which the strengths change are different, if the weak and the strong force are not in step -/
+private theorem paces_apart {g : Fin 3 → ℝ} (pos : ∀ i, 0 < g i) (apart : 19 / 6 * g 1 ^ 2 ≠ 7 * g 2 ^ 2) :
+    (∀ i, pace i * g i ^ 2 ≠ 0) ∧ Function.Injective fun i => pace i * g i ^ 2 := by
+  have p := fun i => pow_pos (pos i) 2
+  have p0 := p 0
+  have p1 := p 1
+  have p2 := p 2
+  refine ⟨fun i => mul_ne_zero (pace_nonzero i) (p i).ne', fun i k hik => ?_⟩
+  by_contra hne
+  fin_cases i <;> fin_cases k <;>
+    simp only [pace, Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk, cons_val_zero, cons_val_one, cons_val] at hik hne <;>
+    first | exact hne trivial | nlinarith | exact apart (by linarith)
+
+/-- how the square of the size of one entry changes when two neighbouring rows are turned into each other -/
+private theorem tilted_size_moves (s : Lift) (first : Bool) {x y : ℝ} (h1 : x ^ 2 + y ^ 2 = 1) (i j : Fin 3) :
+    HasDerivAt (fun θ => ‖(s.tilted first x y θ).mixing i j‖ ^ 2)
+      (2 * (((if lower first = i then 1 else 0) - if upper first = i then 1 else 0) *
+        (x * (star (s.mixing (upper first) j) * s.mixing (lower first) j).re -
+          y * (star (s.mixing (upper first) j) * s.mixing (lower first) j).im))) 0 := by
+  have h2 : ∀ N : Fin 3 → Fin 3 → ℝ, ∑ a, ∑ b, N a b * (if a = i ∧ b = j then (1 : ℝ) else 0) = N i j := fun N => by
+    rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
+    · simp
+    · intro b _ hb
+      simp [hb]
+    · simp
+    · intro a _ ha
+      exact Finset.sum_eq_zero fun b _ => by simp [ha]
+    · simp
+  have h3 := fun θ => tilted_sizes s.mixing first h1 (Real.cos_sq_add_sin_sq θ)
+    fun a b => if a = i ∧ b = j then 1 else 0
+  simp only [h2 fun a b => ‖s.mixing a b‖ ^ 2] at h3
+  have h4 := fun θ => (congrArg (fun N : Matrix (Fin 3) (Fin 3) ℂ => ‖N i j‖ ^ 2) (tilted_mixing s first x y θ)).trans
+    ((h2 fun a b => ‖((tilt first x y (Real.cos θ) (Real.sin θ))ᴴ * s.mixing) a b‖ ^ 2).symm.trans (h3 θ))
+  have h5 := (((Real.hasDerivAt_sin 0).fun_pow 2).mul_const (∑ b, (‖s.mixing (lower first) b‖ ^ 2 -
+    ‖s.mixing (upper first) b‖ ^ 2) * ((if upper first = i ∧ b = j then (1 : ℝ) else 0) -
+      if lower first = i ∧ b = j then 1 else 0))).const_add (‖s.mixing i j‖ ^ 2)
+  have h6 := (((Real.hasDerivAt_cos 0).fun_mul (Real.hasDerivAt_sin 0)).const_mul 2).mul_const
+    (∑ b, ((if lower first = i ∧ b = j then (1 : ℝ) else 0) - if upper first = i ∧ b = j then 1 else 0) *
+      (x * (star (s.mixing (upper first) b) * s.mixing (lower first) b).re -
+        y * (star (s.mixing (upper first) b) * s.mixing (lower first) b).im))
+  refine ((h5.fun_add h6).congr_of_eventuallyEq (Eventually.of_forall h4)).congr_deriv ?_
+  have h7 : ∑ b, ((if lower first = i ∧ b = j then (1 : ℝ) else 0) - if upper first = i ∧ b = j then 1 else 0) *
+      (x * (star (s.mixing (upper first) b) * s.mixing (lower first) b).re -
+        y * (star (s.mixing (upper first) b) * s.mixing (lower first) b).im) =
+      ((if lower first = i then 1 else 0) - if upper first = i then 1 else 0) *
+        (x * (star (s.mixing (upper first) j) * s.mixing (lower first) j).re -
+          y * (star (s.mixing (upper first) j) * s.mixing (lower first) j).im) := by
+    rw [Finset.sum_eq_single j (fun b _ hb => by simp [hb]) (by simp)]
+    simp only [and_true]
+  rw [h7, Real.sin_zero, Real.cos_zero, show 2 - 1 = 1 from rfl, pow_one]
+  ring
+
+/-- turning two neighbouring rows into each other leaves the third row as it is -/
+private theorem tilted_other_row (s : Lift) (x y θ : ℝ) (j : Fin 3) :
+    (s.tilted false x y θ).mixing 0 j = s.mixing 0 j := by
+  rw [tilted_mixing, mul_apply, Fin.sum_univ_three]
+  simp [tilt]
+
+section turned
+
+variable {W : Set AllNumbers} {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+
+/-- what is zero in all regular worlds that obey a rule without the mixing does not change when the mixing is turned -/
+private theorem stays_zero_turned (hW : IsOpen W) {f : Lift → ℝ}
+    (hf : ∀ s : Lift, s.Obeys (Plain Q) W → f s = 0) {s : Lift} (h : s.Obeys (Plain Q) W) (first : Bool) {x y : ℝ}
+    (h1 : x ^ 2 + y ^ 2 = 1) {f' : ℝ}
+    (hd : HasDerivAt (fun θ => f (s.tilted first x y θ)) f' 0) : f' = 0 :=
+  hd.unique ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq
+    ((tilted_obeys hW h first h1).mono fun _ hθ => hf _ hθ))
+
+/-- If such a rule fixes a product, two neighbouring rows of the weights of the mixing differ by the same amount in each
+column. -/
+private theorem weights_even (hW : IsOpen W) {r : PowerRule} {K : ℝ}
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K) (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift}
+    (h : s.Obeys (Plain Q) W) (first : Bool) (j : Fin 3) :
+    r.mixing (lower first) j / ‖s.mixing (lower first) j‖ ^ 2 -
+        r.mixing (upper first) j / ‖s.mixing (upper first) j‖ ^ 2 =
+      r.mixing (lower first) 2 / ‖s.mixing (lower first) 2‖ ^ 2 -
+        r.mixing (upper first) 2 / ‖s.mixing (upper first) 2‖ ^ 2 := by
+  refine even_weights (f := fun j => r.mixing (lower first) j / ‖s.mixing (lower first) j‖ ^ 2 -
+    r.mixing (upper first) j / ‖s.mixing (upper first) j‖ ^ 2) (mixing_unitary h.turns).1 h.regular.odd
+    (i := upper first) (k := lower first) (by cases first <;> decide) (fun x y h1 => ?_) j
+  have size : ∀ a b, ‖s.mixing a b‖ ^ 2 ≠ 0 := fun a b => pow_ne_zero 2 (norm_ne_zero_iff.2 (h.regular.mixing a b))
+  have h2 := fun a b => (((tilted_size_moves s first h1 a b).log (by rw [tilted_zero]; exact size a b)).div_const
+    2).const_mul (r.mixing a b)
+  have h3 := stays_zero_turned hW (f := fun s => s.logValue r - Real.log K) (fun s' h' => by
+    rw [← log_of_value h'.regular (number _ h'.regular.world), fixes s' h', sub_self]) h first h1
+    (((HasDerivAt.fun_sum (u := Finset.univ) fun a _ => HasDerivAt.fun_sum (u := Finset.univ) fun b _ =>
+      h2 a b).const_add (s.logValue r - Real.log K - ∑ a, ∑ b, r.mixing a b * Real.log ‖s.mixing a b‖)
+      ).congr_of_eventuallyEq (Eventually.of_forall fun θ => by
+        simp only [Real.log_pow, Lift.logValue, show (s.tilted first x y θ).2 = s.2 from rfl]
+        push_cast
+        simp only [mul_div_cancel_left₀ _ (two_ne_zero (α := ℝ))]
+        ring))
+  rw [Finset.sum_comm] at h3
+  refine Eq.trans (Finset.sum_congr rfl fun b _ => ?_) h3
+  rw [tilted_zero]
+  cases first
+  · simp [upper, lower, Fin.sum_univ_three]
+    ring
+  · simp [upper, lower, Fin.sum_univ_three]
+    ring
+
+/-- A row of weights is zero if the differences between its columns do not feel the turning of this row into its
+neighbour. -/
+private theorem row_vanishes (hW : IsOpen W) {w : Fin 3 → ℝ} {c : Lift → Fin 3 → ℝ} {first : Bool} {i : Fin 3}
+    (hi : i = lower first ∨ i = upper first)
+    (even : ∀ s : Lift, s.Obeys (Plain Q) W → ∀ j, w j / ‖s.mixing i j‖ ^ 2 - w 2 / ‖s.mixing i 2‖ ^ 2 = c s j)
+    (same : ∀ (s : Lift) (x y θ : ℝ) (j : Fin 3), c (s.tilted first x y θ) j = c s j) {s : Lift}
+    (h : s.Obeys (Plain Q) W) : w = 0 := by
+  obtain ⟨z, hz⟩ : ∃ z : Fin 3 → ℂ, ∀ j, z j = star (s.mixing (upper first) j) * s.mixing (lower first) j :=
+    ⟨_, fun _ => rfl⟩
+  have size : ∀ a b, ‖s.mixing a b‖ ^ 2 ≠ 0 := fun a b => pow_ne_zero 2 (norm_ne_zero_iff.2 (h.regular.mixing a b))
+  obtain ⟨q, hq⟩ : ∃ q : Fin 3 → ℝ, ∀ j, q j = w j / (‖s.mixing i j‖ ^ 2) ^ 2 := ⟨_, fun _ => rfl⟩
+  have key : ∀ x y : ℝ, x ^ 2 + y ^ 2 = 1 → ∀ j, q j * (x * (z j).re - y * (z j).im) =
+      q 2 * (x * (z 2).re - y * (z 2).im) := by
+    intro x y h1 j
+    have h2 := fun j =>
+      ((tilted_size_moves s first h1 i j).fun_inv (by rw [tilted_zero]; exact size i j)).const_mul (w j)
+    have h3 := stays_zero_turned hW (f := fun s => w j / ‖s.mixing i j‖ ^ 2 - w 2 / ‖s.mixing i 2‖ ^ 2 - c s j)
+      (fun s' h' => sub_eq_zero.2 (even s' h' j)) h first h1
+      ((((h2 j).fun_sub (h2 2)).sub_const (c s j)).congr_of_eventuallyEq (Eventually.of_forall fun θ => by
+        simp only [same, div_eq_mul_inv]))
+    rw [tilted_zero] at h3
+    simp only [← hz] at h3
+    rw [hq, hq]
+    have h4 : lower first ≠ upper first := by cases first <;> decide
+    rcases hi with rfl | rfl
+    · rw [ite_eq_left rfl, ite_eq_right h4.symm] at h3
+      linear_combination -(1 / 2) * h3
+    · rw [ite_eq_left rfl, ite_eq_right h4] at h3
+      linear_combination (1 / 2) * h3
+  have opened := triangles_open (mixing_unitary h.turns).1 h.regular.odd
+    (show upper first ≠ lower first by cases first <;> decide)
+  simp only [← hz] at opened
+  have a0 := key 1 0 (by norm_num) 0
+  have a1 := key 1 0 (by norm_num) 1
+  have b0 := key 0 1 (by norm_num) 0
+  have b1 := key 0 1 (by norm_num) 1
+  have area : (z 0).im * (z 1).re - (z 0).re * (z 1).im ≠ 0 := by
+    intro h1
+    refine opened ?_
+    rw [Complex.mul_im, Complex.star_def, Complex.conj_re, Complex.conj_im]
+    linarith
+  have q0 : q 0 = 0 := (mul_eq_zero.1 (show q 0 * ((z 0).im * (z 1).re - (z 0).re * (z 1).im) = 0 by
+    linear_combination -(z 1).re * (b0 - b1) - (z 1).im * (a0 - a1))).resolve_right area
+  have q1 : q 1 = 0 := (mul_eq_zero.1 (show q 1 * ((z 0).im * (z 1).re - (z 0).re * (z 1).im) = 0 by
+    linear_combination -(z 0).im * (a0 - a1) - (z 0).re * (b0 - b1))).resolve_right area
+  have q2 : q 2 = 0 := by
+    by_contra h1
+    rw [q0] at a0 b0
+    have h2 : z 2 = 0 := Complex.ext
+      ((mul_eq_zero.1 (show q 2 * (z 2).re = 0 by linear_combination -a0)).resolve_left h1)
+      ((mul_eq_zero.1 (show q 2 * (z 2).im = 0 by linear_combination b0)).resolve_left h1)
+    rw [hz] at h2
+    exact mul_ne_zero (star_ne_zero.2 (h.regular.mixing _ _)) (h.regular.mixing _ _) h2
+  have all : ∀ j, q j = 0 → w j = 0 := fun j h1 => by
+    rw [hq] at h1
+    exact (div_eq_zero_iff.1 h1).resolve_right (pow_ne_zero 2 (size i j))
+  funext j
+  fin_cases j
+  · exact all 0 q0
+  · exact all 1 q1
+  · exact all 2 q2
+
+/-- A rule without the mixing, right at every energy, fixes no product in which the mixing has an exponent. -/
+private theorem no_mixing_beside (hW : IsOpen W) {r : PowerRule} {K : ℝ}
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K) (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift}
+    (h : s.Obeys (Plain Q) W) : r.mixing = 0 := by
+  have even := fun (s' : Lift) (h' : s'.Obeys (Plain Q) W) => weights_even hW fixes number h'
+  have m1 : r.mixing 1 = 0 := row_vanishes hW (first := false) (i := 1) (Or.inr rfl)
+    (c := fun s j => r.mixing 0 j / ‖s.mixing 0 j‖ ^ 2 - r.mixing 0 2 / ‖s.mixing 0 2‖ ^ 2) (fun s' h' j => by
+      have h1 := even s' h' true j
+      simp only [upper, lower, ite_true] at h1
+      linarith) (fun s' x y θ j => by simp only [tilted_other_row]) h
+  have m0 : r.mixing 0 = 0 := row_vanishes hW (first := true) (i := 0) (Or.inr rfl) (c := fun _ _ => 0)
+    (fun s' h' j => by
+      have h1 := even s' h' true j
+      simp only [upper, lower, ite_true, m1, Pi.zero_apply, zero_div] at h1
+      linarith) (fun _ _ _ _ _ => rfl) h
+  have m2 : r.mixing 2 = 0 := row_vanishes hW (first := false) (i := 2) (Or.inl rfl) (c := fun _ _ => 0)
+    (fun s' h' j => by
+      have h1 := even s' h' false j
+      simp only [upper, lower, Bool.false_eq_true, ite_false, m1, Pi.zero_apply, zero_div] at h1
+      linarith) (fun _ _ _ _ _ => rfl) h
+  funext i
+  fin_cases i
+  · exact m0
+  · exact m1
+  · exact m2
+
+end turned
+
+section steps
+
+variable {W : Set AllNumbers} {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+  {r : PowerRule} {K : ℝ}
+
+/-- the first relation between the exponents of the quarks -/
+private theorem quark_rectangle (hW : IsOpen W) (right : StaysRight W (Plain Q)) (free : r.mixing = 0)
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K) {s : Lift}
+    (h : s.Obeys (Plain Q) W) (hl : s.2.2 ≠ 0) (i k j l : Fin 3) :
+    (r.up i - r.up k) * (s.2.1 1 j ^ 2 - s.2.1 1 l ^ 2) +
+      (r.down j - r.down l) * (s.2.1 0 i ^ 2 - s.2.1 0 k ^ 2) = 0 := by
+  have h1 := rectangle hW h
+    (c := ∑ k, s.2.1 0 k ^ 2 * (3 / 2 * r.up k + 3 * r.total) +
+      ∑ l, s.2.1 1 l ^ 2 * (3 / 2 * r.down l + 3 * r.total) +
+      (∑ k, s.2.1 2 k ^ 2 * r.leptonPull k + ∑ l, s.2.1 3 l ^ 2 * r.strengthPull l) +
+        r.higgs * (higgsPart s.2 / s.2.2))
+    (M := fun i j => -(3 / 2) * (r.up i * s.2.1 1 j ^ 2 + r.down j * s.2.1 0 i ^ 2)) (fun s' h' e => by
+      have h2 := rate_vanishes hW right fixes h' (by rw [e]; exact hl)
+      rw [plain_rate free, e] at h2
+      refine Eq.trans ?_ h2
+      simp only [PowerRule.upPull, PowerRule.downPull, Fin.sum_univ_three]
+      ring) i k j l
+  linear_combination -(2 / 3) * h1
+
+/-- the quarks of one kind have equal exponents -/
+private theorem quarks_alike (hW : IsOpen W) (right : StaysRight W (Plain Q)) (free : r.mixing = 0)
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K)
+    (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift} (h : s.Obeys (Plain Q) W) :
+    (∀ i, r.up i = r.up 0) ∧ ∀ j, r.down j = r.down 0 := by
+  have nonzero : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2.2 ≠ 0 := fun s' h' => number _ h'.regular.world
+  have rect := fun (s' : Lift) (h' : s'.Obeys (Plain Q) W) => quark_rectangle hW right free fixes h' (nonzero s' h')
+  obtain ⟨a, ha⟩ : ∃ a : Fin 3 → ℝ, a = ![r.up 1 - r.up 2, r.up 2 - r.up 0, r.up 0 - r.up 1] :=
+    ⟨_, rfl⟩
+  have a0 : a 0 = r.up 1 - r.up 2 := by rw [ha]; rfl
+  have a1 : a 1 = r.up 2 - r.up 0 := by rw [ha]; rfl
+  have a2 : a 2 = r.up 0 - r.up 1 := by rw [ha]; rfl
+  have flat : ∀ s' : Lift, s'.Obeys (Plain Q) W → powerSum s'.2 0 a 2 = 0 := fun s' h' => by
+    have e1 := rect s' h' 0 1 0 1
+    have e2 := rect s' h' 1 2 0 1
+    have h1 : powerSum s'.2 0 a 2 * (s'.2.1 1 0 ^ 2 - s'.2.1 1 1 ^ 2) = 0 := by
+      rw [powerSum, Fin.sum_univ_three, a0, a1, a2]
+      linear_combination (s'.2.1 0 0 ^ 2 - s'.2.1 0 1 ^ 2) * e2 - (s'.2.1 0 1 ^ 2 - s'.2.1 0 2 ^ 2) * e1
+    exact (mul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 (h'.regular.down.squares (by decide)))
+  have h1 := rectangle hW h (c := 2 * (3 / 2 * powerSum s.2 0 a 4 + upPart s.2 * powerSum s.2 0 a 2))
+    (M := fun i j => -3 * (a i * s.2.1 0 i ^ 2 * s.2.1 1 j ^ 2)) (fun s' h' e => by
+      have h2 := stays_zero hW right (f := fun s => powerSum s.2 0 a 2) flat h' fun p p0 hp => by
+        have h3 := up_sums_move hp a 2
+        rw [p0] at h3
+        exact h3
+      rw [e] at h2
+      refine Eq.trans ?_ h2
+      simp only [Fin.sum_univ_three]
+      push_cast
+      ring)
+  have h2 : ∀ i k, a i * s.2.1 0 i ^ 2 = a k * s.2.1 0 k ^ 2 := fun i k => by
+    have h3 : (a i * s.2.1 0 i ^ 2 - a k * s.2.1 0 k ^ 2) * (s.2.1 1 0 ^ 2 - s.2.1 1 1 ^ 2) = 0 := by
+      linear_combination -(1 / 3) * h1 i k 0 1
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 (h.regular.down.squares (by decide))))
+  have p := fun i => pow_pos (h.regular.up.pos i) 2
+  have p0 := p 0
+  have p1 := p 1
+  have p2 := p 2
+  have h3 : a 0 * s.2.1 0 0 ^ 2 = 0 := by
+    have h4 : a 0 * s.2.1 0 0 ^ 2 * (s.2.1 0 1 ^ 2 * s.2.1 0 2 ^ 2 + s.2.1 0 0 ^ 2 * s.2.1 0 2 ^ 2 +
+        s.2.1 0 0 ^ 2 * s.2.1 0 1 ^ 2) = 0 := by
+      have h5 : a 0 + a 1 + a 2 = 0 := by rw [a0, a1, a2]; ring
+      linear_combination s.2.1 0 0 ^ 2 * s.2.1 0 1 ^ 2 * s.2.1 0 2 ^ 2 * h5 +
+        s.2.1 0 0 ^ 2 * s.2.1 0 2 ^ 2 * h2 0 1 + s.2.1 0 0 ^ 2 * s.2.1 0 1 ^ 2 * h2 0 2
+    exact (mul_eq_zero.1 h4).resolve_right (by positivity)
+  have h4 : ∀ i, a i = 0 := fun i => (mul_eq_zero.1 ((h2 i 0).trans h3)).resolve_right (p i).ne'
+  have b0 := h4 0
+  have b1 := h4 1
+  have b2 := h4 2
+  rw [a0] at b0
+  rw [a1] at b1
+  rw [a2] at b2
+  refine ⟨fun i => ?_, fun j => ?_⟩
+  · fin_cases i
+    · rfl
+    · exact (sub_eq_zero.1 b2).symm
+    · exact sub_eq_zero.1 b1
+  · have h5 := rect s h 0 1 j 0
+    rw [b2, zero_mul, zero_add] at h5
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h5).resolve_right (sub_ne_zero.2 (h.regular.up.squares (by decide))))
+
+/-- the part of the rate in which neither the mixing nor the Higgs field's own number occur -/
+private noncomputable def PowerRule.evenRate (r : PowerRule) (z : (Fin 4 → Fin 3 → ℝ) × ℝ) : ℝ :=
+  3 / 2 * (r.up 0 - r.down 0) * (powerSum z 0 1 2 - powerSum z 1 1 2) + r.total * squareTotal z +
+    3 / 2 * powerSum z 2 r.leptons 2 + powerSum z 3 r.strengthPull 2
+
+/-- if the quarks of one kind have equal exponents, the mixing drops out of the rate -/
+private theorem even_rate {r : PowerRule} (h0 : r.mixing = 0) (hu : ∀ i, r.up i = r.up 0)
+    (hd : ∀ j, r.down j = r.down 0)
+    {s : Lift} (turns : s.Turns) : s.rate r = r.evenRate s.2 + r.higgs * (higgsPart s.2 / s.2.2) := by
+  obtain ⟨rows, columns⟩ := sizes_add_up (mixing_unitary turns).1
+  have e1 : ∀ k, r.upPull s.mixing k = 3 / 2 * (r.up 0 - r.down 0) + 3 * r.total := fun k => by
+    rw [PowerRule.upPull, hu k]
+    simp only [hd _]
+    rw [← Finset.sum_mul, rows k, one_mul]
+  have e2 : ∀ k, r.downPull s.mixing k = 3 / 2 * (r.down 0 - r.up 0) + 3 * r.total := fun k => by
+    rw [PowerRule.downPull, hd k]
+    simp only [hu _]
+    rw [← Finset.sum_mul, columns k, one_mul]
+  rw [plain_rate h0]
+  simp only [e1, e2, PowerRule.evenRate, squareTotal, powerSum, PowerRule.leptonPull, Pi.one_apply, one_mul,
+    Fin.sum_univ_three]
+  ring
+
+/-- the Higgs field's own number has no exponent, and the exponents of all masses add up to zero -/
+private theorem no_higgs_no_total (hW : IsOpen W) (right : StaysRight W (Plain Q)) (free : r.mixing = 0)
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K)
+    (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift} (h : s.Obeys (Plain Q) W) :
+    r.higgs = 0 ∧ r.total = 0 := by
+  have nonzero : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2.2 ≠ 0 := fun s' h' => number _ h'.regular.world
+  obtain ⟨hu, hd⟩ := quarks_alike hW right free fixes number h
+  have flat : ∀ s' : Lift, s'.Obeys (Plain Q) W →
+      s'.2.2 * r.evenRate s'.2 + r.higgs * higgsPart s'.2 = 0 := fun s' h' => by
+    have h1 := rate_vanishes hW right fixes h' (nonzero s' h')
+    rw [even_rate free hu hd h'.turns] at h1
+    have h2 := nonzero s' h'
+    field_simp at h1
+    linear_combination h1
+  have moves : ∀ {p : ℝ → Lift} {t : ℝ}, HasDerivAt p (p t).change t → HasDerivAt (fun x => r.evenRate (p x).2)
+      (3 / 2 * (r.up 0 - r.down 0) * (3 * powerSum (p t).2 0 1 4 + 2 * upPart (p t).2 * powerSum (p t).2 0 1 2 -
+        3 * powerSum (p t).2 1 1 4 - 2 * downPart (p t).2 * powerSum (p t).2 1 1 2) +
+        r.total * (squareTurn (p t).2 - 18 * (p t).meet 2 2) +
+        3 * (3 / 2 * powerSum (p t).2 2 r.leptons 4 + leptonCommon (p t).2 * powerSum (p t).2 2 r.leptons 2) +
+        2 * powerSum (p t).2 3 (pace * r.strengthPull) 4) t := by
+    intro p t hp
+    refine (((((plain_sums_move hp 2).1.fun_sub (plain_sums_move hp 2).2).const_mul
+      (3 / 2 * (r.up 0 - r.down 0))).fun_add ((square_total_moves hp).const_mul r.total)).fun_add
+        ((lepton_sums_move hp r.leptons 2).const_mul (3 / 2))).fun_add (strength_sums_move hp r.strengthPull 2)
+      |>.congr_deriv ?_
+    rw [squareTurn]
+    push_cast
+    ring
+  have h1 := meets_vanish hW h
+    (c := higgsPart s.2 * r.evenRate s.2 + s.2.2 * (3 / 2 * (r.up 0 - r.down 0) * (3 * powerSum s.2 0 1 4 +
+      2 * upPart s.2 * powerSum s.2 0 1 2 - 3 * powerSum s.2 1 1 4 - 2 * downPart s.2 * powerSum s.2 1 1 2) +
+        r.total * squareTurn s.2 +
+        3 * (3 / 2 * powerSum s.2 2 r.leptons 4 + leptonCommon s.2 * powerSum s.2 2 r.leptons 2) +
+        2 * powerSum s.2 3 (pace * r.strengthPull) 4) + r.higgs * higgsTurn s.2)
+    (α := -18 * s.2.2 * r.total - 72 * r.higgs * s.2.2) (β := 72 * r.higgs) (γ := 72 * r.higgs)
+    fun s' h' e => by
+      have h2 := stays_zero hW right (f := fun s => s.2.2 * r.evenRate s.2 + r.higgs * higgsPart s.2) flat h'
+        fun p p0 hp => by
+          have h3 := ((number_of_higgs_moves hp).fun_mul (moves hp)).fun_add
+            ((higgs_part_moves hp).const_mul r.higgs)
+          rw [p0] at h3
+          exact h3
+      rw [e] at h2
+      refine Eq.trans ?_ h2
+      ring
+  have h2 : r.higgs = 0 := by linarith [h1.2.1]
+  refine ⟨h2, ?_⟩
+  have h3 := h1.1
+  rw [h2, mul_zero, zero_mul, sub_zero] at h3
+  exact (mul_eq_zero.1 h3).resolve_left (mul_ne_zero (by norm_num) (nonzero s h))
+
+/-- the two kinds of quarks have the same exponents, and the leptons leave nothing at this step -/
+private theorem quarks_even (hW : IsOpen W) (right : StaysRight W (Plain Q)) (free : r.mixing = 0)
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K)
+    (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift} (h : s.Obeys (Plain Q) W) :
+    r.up 0 = r.down 0 ∧ powerSum s.2 2 r.leptons 2 = 0 := by
+  have nonzero : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2.2 ≠ 0 := fun s' h' => number _ h'.regular.world
+  obtain ⟨hu, hd⟩ := quarks_alike hW right free fixes number h
+  obtain ⟨hh, ht⟩ := no_higgs_no_total hW right free fixes number h
+  have flat : ∀ s' : Lift, s'.Obeys (Plain Q) W → r.evenRate s'.2 = 0 := fun s' h' => by
+    have h1 := rate_vanishes hW right fixes h' (nonzero s' h')
+    rwa [even_rate free hu hd h'.turns, hh, zero_mul, add_zero] at h1
+  -- the change of this rate does not contain the mixing either
+  have flat₂ : ∀ s' : Lift, s'.Obeys (Plain Q) W → 3 / 2 * (r.up 0 - r.down 0) * (3 * (powerSum s'.2 0 1 4 -
+      powerSum s'.2 1 1 4) + 2 * upPart s'.2 * powerSum s'.2 0 1 2 - 2 * downPart s'.2 * powerSum s'.2 1 1 2) +
+        3 * (3 / 2 * powerSum s'.2 2 r.leptons 4 + leptonCommon s'.2 * powerSum s'.2 2 r.leptons 2) +
+          2 * powerSum s'.2 3 (pace * r.strengthPull) 4 = 0 := fun s' h' => by
+    have h2 := stays_zero hW right (f := fun s => r.evenRate s.2) flat h' fun p p0 hp => by
+      have h3 := (((((plain_sums_move hp 2).1.fun_sub (plain_sums_move hp 2).2).const_mul
+        (3 / 2 * (r.up 0 - r.down 0))).fun_add ((square_total_moves hp).const_mul r.total)).fun_add
+          ((lepton_sums_move hp r.leptons 2).const_mul (3 / 2))).fun_add
+            (strength_sums_move hp r.strengthPull 2)
+      rw [p0] at h3
+      exact h3
+    refine Eq.trans ?_ h2
+    rw [ht]
+    push_cast
+    ring
+  have h1 := meets_vanish hW h
+    (c := 3 / 2 * (r.up 0 - r.down 0) * (3 * (6 * powerSum s.2 0 1 6 + 4 * upPart s.2 * powerSum s.2 0 1 4 -
+        6 * powerSum s.2 1 1 6 - 4 * downPart s.2 * powerSum s.2 1 1 4) +
+      2 * (squareTurn s.2 - (17 / 10 * (pace 0 * s.2.1 3 0 ^ 4) + 9 / 2 * (pace 1 * s.2.1 3 1 ^ 4) +
+        16 * (pace 2 * s.2.1 3 2 ^ 4))) * powerSum s.2 0 1 2 +
+      2 * upPart s.2 * (3 * powerSum s.2 0 1 4 + 2 * upPart s.2 * powerSum s.2 0 1 2) -
+      2 * (squareTurn s.2 - (1 / 2 * (pace 0 * s.2.1 3 0 ^ 4) + 9 / 2 * (pace 1 * s.2.1 3 1 ^ 4) +
+        16 * (pace 2 * s.2.1 3 2 ^ 4))) * powerSum s.2 1 1 2 -
+      2 * downPart s.2 * (3 * powerSum s.2 1 1 4 + 2 * downPart s.2 * powerSum s.2 1 1 2)) +
+      3 * (3 / 2 * (6 * powerSum s.2 2 r.leptons 6 + 4 * leptonCommon s.2 * powerSum s.2 2 r.leptons 4) +
+        (squareTurn s.2 - 9 / 2 * (pace 0 * s.2.1 3 0 ^ 4) - 9 / 2 * (pace 1 * s.2.1 3 1 ^ 4)) *
+          powerSum s.2 2 r.leptons 2 + leptonCommon s.2 * (3 * powerSum s.2 2 r.leptons 4 +
+            2 * leptonCommon s.2 * powerSum s.2 2 r.leptons 2)) +
+      8 * powerSum s.2 3 (pace * (pace * r.strengthPull)) 6)
+    (α := 3 / 2 * (r.up 0 - r.down 0) * (-36 * (powerSum s.2 0 1 2 - powerSum s.2 1 1 2) +
+      18 / 5 * s.2.1 3 0 ^ 2) - 54 * powerSum s.2 2 r.leptons 2)
+    (β := -27 * (r.up 0 - r.down 0)) (γ := 27 * (r.up 0 - r.down 0)) fun s' h' e => by
+      have h2 := stays_zero hW right (f := fun s => 3 / 2 * (r.up 0 - r.down 0) * (3 * (powerSum s.2 0 1 4 -
+        powerSum s.2 1 1 4) + 2 * upPart s.2 * powerSum s.2 0 1 2 - 2 * downPart s.2 * powerSum s.2 1 1 2) +
+          3 * (3 / 2 * powerSum s.2 2 r.leptons 4 + leptonCommon s.2 * powerSum s.2 2 r.leptons 2) +
+            2 * powerSum s.2 3 (pace * r.strengthPull) 4) flat₂ h' fun p p0 hp => by
+          have g := strength_moves hp
+          have up := (square_total_moves hp).fun_sub ((((g 0 2).const_mul (17 / 20)).fun_add
+            ((g 1 2).const_mul (9 / 4))).fun_add ((g 2 2).const_mul 8))
+          have down := (square_total_moves hp).fun_sub ((((g 0 2).const_mul (1 / 4)).fun_add
+            ((g 1 2).const_mul (9 / 4))).fun_add ((g 2 2).const_mul 8))
+          have lep := ((square_total_moves hp).fun_sub ((g 0 2).const_mul (9 / 4))).fun_sub ((g 1 2).const_mul (9 / 4))
+          have q2 := plain_sums_move hp 2
+          have q4 := plain_sums_move hp 4
+          have h3 := (((((((q4.1.fun_sub q4.2).const_mul 3).fun_add ((up.const_mul 2).fun_mul q2.1)).fun_sub
+            ((down.const_mul 2).fun_mul q2.2)).const_mul (3 / 2 * (r.up 0 - r.down 0))).fun_add
+              (((lepton_sums_move hp r.leptons 4).const_mul (3 / 2)).fun_add
+                (lep.fun_mul (lepton_sums_move hp r.leptons 2)) |>.const_mul 3)).fun_add
+                  ((strength_sums_move hp (pace * r.strengthPull) 4).const_mul 2))
+          rw [p0] at h3
+          exact h3
+      rw [e] at h2
+      refine Eq.trans ?_ h2
+      simp only [squareTurn, upPart, downPart, leptonCommon]
+      push_cast
+      ring
+  have h2 : r.up 0 - r.down 0 = 0 := by linarith [h1.2.1]
+  refine ⟨sub_eq_zero.1 h2, ?_⟩
+  have h3 := h1.1
+  rw [h2] at h3
+  linarith
+
+/-- neither the masses nor the strengths have exponents -/
+private theorem nothing_left (hW : IsOpen W) (right : StaysRight W (Plain Q)) (free : r.mixing = 0)
+    (fixes : ∀ s : Lift, s.Obeys (Plain Q) W → s.value r = K)
+    (number : ∀ x ∈ W, x.2.2.2 ≠ 0) {s : Lift} (h : s.Obeys (Plain Q) W) (different : Function.Injective (s.2.1 2))
+    (apart : 19 / 6 * s.2.1 3 1 ^ 2 ≠ 7 * s.2.1 3 2 ^ 2) :
+    r.up = 0 ∧ r.down = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
+  have nonzero : ∀ s' : Lift, s'.Obeys (Plain Q) W → s'.2.2 ≠ 0 := fun s' h' => number _ h'.regular.world
+  obtain ⟨hu, hd⟩ := quarks_alike hW right free fixes number h
+  obtain ⟨hh, ht⟩ := no_higgs_no_total hW right free fixes number h
+  have ud := (quarks_even hW right free fixes number h).1
+  have l2 : ∀ s' : Lift, s'.Obeys (Plain Q) W → powerSum s'.2 2 r.leptons 2 = 0 := fun s' h' =>
+    (quarks_even hW right free fixes number h').2
+  have l4 : ∀ s' : Lift, s'.Obeys (Plain Q) W → powerSum s'.2 2 r.leptons 4 = 0 := fun s' h' => by
+    have h1 := stays_zero hW right (f := fun s => powerSum s.2 2 r.leptons 2) l2 h' fun p p0 hp => by
+      have h3 := lepton_sums_move hp r.leptons 2
+      rw [p0] at h3
+      exact h3
+    rw [l2 s' h'] at h1
+    push_cast at h1
+    linarith
+  have l6 : powerSum s.2 2 r.leptons 6 = 0 := by
+    have h1 := stays_zero hW right (f := fun s => powerSum s.2 2 r.leptons 4) l4 h fun p p0 hp => by
+      have h3 := lepton_sums_move hp r.leptons 4
+      rw [p0] at h3
+      exact h3
+    rw [l4 s h] at h1
+    push_cast at h1
+    linarith
+  have hy : r.leptons = 0 := by
+    refine three_powers (B := fun k => s.2.1 2 k ^ 2) (fun k => pow_ne_zero 2 (h.regular.leptons k).ne')
+      (fun i k hik => different ((pow_left_inj₀ (h.regular.leptons i).le (h.regular.leptons k).le two_ne_zero).1 hik))
+      (l2 s h) ?_ ?_
+    · refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) (l4 s h)
+      rw [← pow_mul]
+    · refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) l6
+      rw [← pow_mul]
+  have u0 : r.up 0 = 0 := by
+    have h1 := ht
+    rw [PowerRule.total, hy] at h1
+    simp only [Fin.sum_univ_three, hu 1, hu 2, hd 1, hd 2, Pi.zero_apply, ← ud] at h1
+    linarith
+  have hup : r.up = 0 := funext fun i => (hu i).trans u0
+  have hdown : r.down = 0 := funext fun i => (hd i).trans (ud.symm.trans u0)
+  have pull : r.strengthPull = pace * r.strengths := by
+    funext i
+    rw [PowerRule.strengthPull, ht, hup, hdown, hy]
+    fin_cases i
+    · simp [pace]
+    · simp [pace]
+      ring
+    · simp [pace]
+  have g2 : ∀ s' : Lift, s'.Obeys (Plain Q) W → powerSum s'.2 3 (pace * r.strengths) 2 = 0 := fun s' h' => by
+    have h1 := rate_vanishes hW right fixes h' (nonzero s' h')
+    rw [even_rate free hu hd h'.turns, hh, zero_mul, add_zero, PowerRule.evenRate, ud, sub_self, mul_zero, zero_mul,
+      zero_add, ht, zero_mul, zero_add, l2 s' h', mul_zero, zero_add, pull] at h1
+    exact h1
+  have g4 : ∀ s' : Lift, s'.Obeys (Plain Q) W → powerSum s'.2 3 (pace * (pace * r.strengths)) 4 = 0 := fun s' h' => by
+    have h1 := stays_zero hW right (f := fun s => powerSum s.2 3 (pace * r.strengths) 2) g2 h' fun p p0 hp => by
+      have h3 := strength_sums_move hp (pace * r.strengths) 2
+      rw [p0] at h3
+      exact h3
+    push_cast at h1
+    linarith
+  have g6 : powerSum s.2 3 (pace * (pace * (pace * r.strengths))) 6 = 0 := by
+    have h1 := stays_zero hW right (f := fun s => powerSum s.2 3 (pace * (pace * r.strengths)) 4) g4 h
+      fun p p0 hp => by
+        have h3 := strength_sums_move hp (pace * (pace * r.strengths)) 4
+        rw [p0] at h3
+        exact h3
+    push_cast at h1
+    linarith
+  obtain ⟨a1, a2⟩ := paces_apart h.regular.strengths apart
+  refine ⟨hup, hdown, hy, three_powers a1 a2 ?_ ?_ ?_, hh⟩
+  · refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) (g2 s h)
+    simp only [Pi.mul_apply]
+    ring
+  · refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) (g4 s h)
+    simp only [Pi.mul_apply]
+    ring
+  · refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) g6
+    simp only [Pi.mul_apply]
+    ring
+
+end steps
+
+/-- a rule that is right at every energy is so in every smaller set of worlds -/
+private theorem stays_right_smaller {W W' : Set AllNumbers}
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    (h : W' ⊆ W) : StaysRight W' P :=
+  fun x u d V t₁ t₂ hx => right x u d V t₁ t₂ fun t ht => ⟨h (hx t ht).1, (hx t ht).2⟩
+
+/-- the numbers of a regular world are the masses and the mixing of its tables -/
+private theorem lift_has_masses {W : Set AllNumbers} {s : Lift} (reg : s.Regular W) (turns : s.Turns) :
+    HasMasses s.world (s.2.1 0) (s.2.1 1) s.mixing :=
+  ⟨reg.up, reg.down, _, _, _, _, turns 0, turns 1, turns 2, turns 3, rfl, rfl, rfl⟩
+
+/-- the statement for rules that do not name the mixing -/
+private theorem rules_without_mixing_fix_no_product {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop}
+    (right : StaysRight W fun u d _ x => Q u d x.2) {r : PowerRule} {K : ℝ}
+    (fixes : ∀ y ∈ W, LikeOurs y → y.2.2.2 ≠ 0 → ∀ u d V, HasMasses y u d V → Q u d y.2 → r.product u d V y = K)
+    {x : AllNumbers} (hx : x ∈ W) (ours : LikeOurs x)
+    (electron : x.2.1 0 ≠ x.2.1 1 ∧ x.2.1 0 ≠ x.2.1 2) (apart : 19 / 6 * x.2.2.1 1 ^ 2 ≠ 7 * x.2.2.1 2 ^ 2)
+    {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V) (rule : Q u d x.2) :
+    r.up = 0 ∧ r.down = 0 ∧ r.mixing = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
+  -- the worlds of `W` that meet all demands
+  obtain ⟨W₀, hW₀⟩ : ∃ W₀ : Set AllNumbers, W₀ = {y | y ∈ W ∧ LikeOurs y ∧ (y.2.1 0 ≠ y.2.1 1 ∧ y.2.1 0 ≠ y.2.1 2) ∧
+      19 / 6 * y.2.2.1 1 ^ 2 ≠ 7 * y.2.2.1 2 ^ 2} := ⟨_, rfl⟩
+  have open₀ : IsOpen W₀ := by
+    rw [hW₀]
+    exact hW.inter (likeOurs_open.inter (((isOpen_ne_fun (by fun_prop) (by fun_prop)).inter
+      (isOpen_ne_fun (by fun_prop) (by fun_prop))).inter (isOpen_ne_fun (by fun_prop) (by fun_prop))))
+  have inside : ∀ y ∈ W₀, y ∈ W ∧ LikeOurs y ∧ (y.2.1 0 ≠ y.2.1 1 ∧ y.2.1 0 ≠ y.2.1 2) ∧
+      19 / 6 * y.2.2.1 1 ^ 2 ≠ 7 * y.2.2.1 2 ^ 2 := fun y hy => by rwa [hW₀] at hy
+  have right₀ : StaysRight W₀ (Plain Q) := stays_right_smaller right fun y hy => (inside y hy).1
+  obtain ⟨s, turns, reg, e, mix, world⟩ := lift_of_world ours masses
+  obtain ⟨s', h', l'⟩ := number_not_always_zero open₀ right₀ (s := s)
+    ⟨reg W₀ (by rw [hW₀]; exact ⟨hx, ours, electron, apart⟩), turns, by
+      change Q (s.2.1 0) (s.2.1 1) (s.2.1 2, s.2.1 3, s.2.2)
+      rw [e]
+      exact rule⟩
+  have open₁ : IsOpen (W₀ ∩ {y | y.2.2.2 ≠ 0}) := open₀.inter (isOpen_ne_fun (by fun_prop) continuous_const)
+  obtain ⟨-, ours', electron', apart'⟩ := inside _ h'.regular.world
+  have fixes₁ : ∀ s : Lift, s.Obeys (Plain Q) (W₀ ∩ {y | y.2.2.2 ≠ 0}) → s.value r = K := fun s hs =>
+    fixes _ (inside _ hs.regular.world.1).1 (inside _ hs.regular.world.1).2.1 hs.regular.world.2 _ _ _
+      (lift_has_masses hs.regular hs.turns) hs.holds
+  have h₁ : s'.Obeys (Plain Q) (W₀ ∩ {y | y.2.2.2 ≠ 0}) :=
+    ⟨⟨⟨h'.regular.world, l'⟩, h'.regular.up, h'.regular.down, h'.regular.mixing, h'.regular.odd, h'.regular.leptons,
+      h'.regular.strengths⟩, h'.turns, h'.holds⟩
+  have free := no_mixing_beside open₁ fixes₁ (fun y hy => hy.2) h₁
+  obtain ⟨h1, h2, h3, h4, h5⟩ := nothing_left open₁ (stays_right_smaller right₀ Set.inter_subset_left) free fixes₁
+    (fun y hy => hy.2) h₁ (three_different electron'.1 electron'.2 ours'.different) apart'
+  exact ⟨h1, h2, free, h3, h4, h5⟩
+
+/-- A rule about the mixing alone fixes no product in which a mass, a strength or the Higgs field's own number has an
+exponent. -/
+private theorem only_mixing_left {W : Set AllNumbers} (hW : IsOpen W) {Q : Matrix (Fin 3) (Fin 3) ℂ → Prop}
+    {r : PowerRule} {K : ℝ}
+    (fixes : ∀ s : Lift, s.Obeys (fun _ _ V _ => Q V) W → s.value r = K) (number : ∀ x ∈ W, x.2.2.2 ≠ 0)
+    {s : Lift} (h : s.Obeys (fun _ _ V _ => Q V) W) : r.OnlyMixing := by
+  -- each number grows at the speed of its own exponent
+  obtain ⟨a, ha⟩ : ∃ a : Fin 4 → Fin 3 → ℝ, a = ![r.up, r.down, r.leptons, r.strengths] := ⟨_, rfl⟩
+  obtain ⟨p, hp⟩ : ∃ p : ℝ → Lift, p = fun t => (s.1, fun n i => s.2.1 n i * Real.exp (a n i * t),
+    s.2.2 * Real.exp (r.higgs * t)) := ⟨_, rfl⟩
+  have p0 : p 0 = s := by
+    rw [hp]
+    simp only [mul_zero, Real.exp_zero, mul_one]
+  have near : ∀ᶠ t in 𝓝 (0 : ℝ), (p t).Regular W :=
+    (show Continuous p by rw [hp]; fun_prop).continuousAt.eventually (by rw [p0]; exact regular_near hW h.regular)
+  have same : ∀ t, (p t).Regular W → (p t).logValue r = Real.log K := fun t ht => by
+    rw [← log_of_value ht (number _ ht.world), fixes _ ⟨ht, by rw [hp]; exact h.turns, by rw [hp]; exact h.holds⟩]
+  have grows : ∀ (b : Fin 3 → ℝ) (v : Fin 3 → ℝ) (t : ℝ), (∀ i, 0 < v i) →
+      logSum b (fun i => v i * Real.exp (b i * t)) = logSum b v + t * ∑ i, b i ^ 2 := fun b v t hv => by
+    rw [logSum, logSum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Real.log_mul (hv i).ne' (Real.exp_ne_zero _), Real.log_exp]
+    ring
+  have step : ∀ t, (p t).logValue r = s.logValue r + t * (∑ i, r.up i ^ 2 + ∑ i, r.down i ^ 2 +
+      ∑ i, r.leptons i ^ 2 + ∑ i, r.strengths i ^ 2 + r.higgs ^ 2) := fun t => by
+    have e1 := grows r.up (s.2.1 0) t h.regular.up.pos
+    have e2 := grows r.down (s.2.1 1) t h.regular.down.pos
+    have e3 := grows r.leptons (s.2.1 2) t h.regular.leptons
+    have e4 := grows r.strengths (s.2.1 3) t h.regular.strengths
+    have l0 : s.2.2 ≠ 0 := number _ h.regular.world
+    rw [hp, ha]
+    change logSum r.up (fun i => s.2.1 0 i * Real.exp (r.up i * t)) +
+      logSum r.down (fun i => s.2.1 1 i * Real.exp (r.down i * t)) +
+      ∑ i, ∑ j, r.mixing i j * Real.log ‖s.mixing i j‖ +
+      logSum r.leptons (fun i => s.2.1 2 i * Real.exp (r.leptons i * t)) +
+      logSum r.strengths (fun i => s.2.1 3 i * Real.exp (r.strengths i * t)) +
+      r.higgs * Real.log |s.2.2 * Real.exp (r.higgs * t)| = _
+    rw [e1, e2, e3, e4, abs_mul, abs_of_pos (Real.exp_pos _), Real.log_mul (abs_ne_zero.2 l0) (Real.exp_ne_zero _),
+      Real.log_exp, Lift.logValue]
+    ring
+  obtain ⟨t, ht, t0⟩ := ((near.filter_mono nhdsWithin_le_nhds).and
+    (self_mem_nhdsWithin : {(0 : ℝ)}ᶜ ∈ 𝓝[≠] (0 : ℝ))).exists
+  have h1 : t * (∑ i, r.up i ^ 2 + ∑ i, r.down i ^ 2 + ∑ i, r.leptons i ^ 2 + ∑ i, r.strengths i ^ 2 +
+      r.higgs ^ 2) = 0 := by
+    have h2 := same t ht
+    have h3 := same 0 (by rw [p0]; exact h.regular)
+    rw [step] at h2 h3
+    linarith
+  have h2 := (mul_eq_zero.1 h1).resolve_left t0
+  have pos : ∀ b : Fin 3 → ℝ, 0 ≤ ∑ i, b i ^ 2 := fun b => Finset.sum_nonneg fun i _ => sq_nonneg _
+  have zero : ∀ b : Fin 3 → ℝ, ∑ i, b i ^ 2 = 0 → b = 0 := fun b hb => funext fun i =>
+    pow_eq_zero_iff two_ne_zero |>.1 ((Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (b i)).1 hb i
+      (Finset.mem_univ i))
+  have q1 := pos r.up
+  have q2 := pos r.down
+  have q3 := pos r.leptons
+  have q4 := pos r.strengths
+  have q5 := sq_nonneg r.higgs
+  exact ⟨zero _ (by linarith), zero _ (by linarith), zero _ (by linarith), zero _ (by linarith),
+    pow_eq_zero_iff two_ne_zero |>.1 (by linarith)⟩
+
+/-- the statement for rules that name nothing but the mixing -/
+private theorem rules_about_mixing_fix_no_product {W : Set AllNumbers} (hW : IsOpen W)
+    {Q : Matrix (Fin 3) (Fin 3) ℂ → Prop} (right : StaysRight W fun _ _ V _ => Q V) {r : PowerRule} {K : ℝ}
+    (fixes : ∀ y ∈ W, LikeOurs y → y.2.2.2 ≠ 0 → ∀ u d V, HasMasses y u d V → Q V → r.product u d V y = K)
+    {x : AllNumbers} (hx : x ∈ W) (ours : LikeOurs x) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) (rule : Q V) :
+    r.up = 0 ∧ r.down = 0 ∧ r.mixing = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
+  have open₁ : IsOpen ((W ∩ {y | LikeOurs y}) ∩ {y | y.2.2.2 ≠ 0}) :=
+    (hW.inter likeOurs_open).inter (isOpen_ne_fun (by fun_prop) continuous_const)
+  obtain ⟨l, l0, hl⟩ := number_can_be_moved (hW.inter likeOurs_open) ⟨hx, ours⟩
+  obtain ⟨s, turns, reg, -, mix, -⟩ := lift_of_world hl.2 (u := u) (d := d) (V := V)
+    ⟨masses.up, masses.down, masses.tables⟩
+  have h : s.Obeys (fun _ _ V _ => Q V) ((W ∩ {y | LikeOurs y}) ∩ {y | y.2.2.2 ≠ 0}) :=
+    ⟨reg _ ⟨hl, l0⟩, turns, by rw [mix]; exact rule⟩
+  have fixes₁ : ∀ s : Lift, s.Obeys (fun _ _ V _ => Q V) ((W ∩ {y | LikeOurs y}) ∩ {y | y.2.2.2 ≠ 0}) →
+      s.value r = K := fun s hs => fixes _ hs.regular.world.1.1 hs.regular.world.1.2 hs.regular.world.2 _ _ _
+        (lift_has_masses hs.regular hs.turns) hs.holds
+  have only := only_mixing_left open₁ fixes₁ (fun y hy => hy.2) h
+  obtain ⟨h1, h2, h3, h4, h5⟩ := id only
+  exact ⟨h1, h2, no_mixing open₁ (stays_right_smaller right fun y hy => hy.1.1) only fixes₁ h h.regular.world.2, h3, h4,
+    h5⟩
+
+/-- **To first order in the Standard Model a rule of any kind that is right at every energy fixes no product of powers
+of masses, sizes of mixings and strengths, if it either does not name the mixing of the quarks or names nothing else, in
+worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong
+force do not change in step, and if the neutrinos have no mass or are their own antiparticles: a product that has the
+same value in all worlds near by that obey the rule has no exponent other than zero.** Here `W` is an open set of
+worlds, for example all those close to ours, `P` is the rule and `r` are the exponents. The rule may consist of several
+equations, with sums and differences, or of any other statements. It only has to be right at every energy as soon as it
+is right at one (`StaysRight`), and one world like ours in `W` must obey it. It is enough to know the value of the
+product in those worlds of `W` that are like ours and in which the Higgs field's own number is not zero. So a rule of
+this kind never says how many times heavier the muon is than the electron, or how many times stronger one force is than
+another. Rules of this kind exist: that one of the last three of the `fiveNumbers` has a certain value is one. The first
+two of them tie the mixing of the quarks to their masses, and rules that tie the mixing to other numbers are not
+covered. -/
+theorem steady_rules_fix_no_product {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop}
+    (kind : (∃ Q : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ → Prop, P = fun u d _ x => Q u d x.2) ∨
+      ∃ Q : Matrix (Fin 3) (Fin 3) ℂ → Prop, P = fun _ _ V _ => Q V)
+    (right : StaysRight W P) {r : PowerRule} {K : ℝ}
+    (fixes : ∀ y ∈ W, LikeOurs y → y.2.2.2 ≠ 0 → ∀ u d V, HasMasses y u d V → P u d V y → r.product u d V y = K)
+    {x : AllNumbers} (hx : x ∈ W) (ours : LikeOurs x) (electron : x.2.1 0 ≠ x.2.1 1 ∧ x.2.1 0 ≠ x.2.1 2)
+    (apart : 19 / 6 * x.2.2.1 1 ^ 2 ≠ 7 * x.2.2.1 2 ^ 2) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) (rule : P u d V x) :
+    r.up = 0 ∧ r.down = 0 ∧ r.mixing = 0 ∧ r.leptons = 0 ∧ r.strengths = 0 ∧ r.higgs = 0 := by
+  rcases kind with ⟨Q, rfl⟩ | ⟨Q, rfl⟩
+  · exact rules_without_mixing_fix_no_product hW right fixes hx ours electron apart masses rule
+  · exact rules_about_mixing_fix_no_product hW right fixes hx ours masses rule
+
+/-- **Several rules that only multiply are not right at every energy together either, to first order in the Standard
+Model and in worlds like ours in which the electron, the muon and the tau have three different masses and the weak and
+the strong force do not change in step, if the neutrinos have no mass or are their own antiparticles and if either none
+of the rules names the mixing of the quarks or all of them name only the sizes of its entries: unless all exponents in
+all of them are zero.** Any number of rules is allowed. Together means that a world which obeys all of them at one
+energy obeys all of them at every energy. One rule alone may also tie masses to the mixing
+(`no_product_is_right_at_every_energy`). Several rules that tie them together, or of which some are about masses and
+others about the mixing, are not covered. -/
+theorem no_products_hold_together {W : Set AllNumbers} (hW : IsOpen W) {ι : Type*} {r : ι → PowerRule} {K : ι → ℝ}
+    (kind : (∀ n, (r n).mixing = 0) ∨ ∀ n, (r n).OnlyMixing)
+    (right : StaysRight W fun u d V x => ∀ n, (r n).product u d V x = K n) {x : AllNumbers} (hx : x ∈ W)
+    (ours : LikeOurs x) (electron : x.2.1 0 ≠ x.2.1 1 ∧ x.2.1 0 ≠ x.2.1 2)
+    (apart : 19 / 6 * x.2.2.1 1 ^ 2 ≠ 7 * x.2.2.1 2 ^ 2) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) (rule : ∀ n, (r n).product u d V x = K n) (n : ι) :
+    (r n).up = 0 ∧ (r n).down = 0 ∧ (r n).mixing = 0 ∧ (r n).leptons = 0 ∧ (r n).strengths = 0 ∧ (r n).higgs = 0 := by
+  refine steady_rules_fix_no_product hW (kind.imp (fun free => ?_) fun only => ?_) right (fun _ _ _ _ _ _ _ _ h => h n)
+    hx ours electron apart masses rule
+  · refine ⟨fun u d y => ∀ n, (r n).product u d 0 (0, y) = K n, ?_⟩
+    funext u d V x
+    simp only [PowerRule.product, free, Pi.zero_apply, Real.rpow_zero]
+  · refine ⟨fun V => ∀ n, ∏ i, ∏ j, ‖V i j‖ ^ (r n).mixing i j = K n, ?_⟩
+    funext u d V x
+    simp only [only_mixing_product (only _)]
+
+/-- Each of the numbers `v` is a fixed number times a product of fixed powers of `m` basic numbers. The factors `c` and
+the exponents `e` are fixed. The basic numbers `z` may be any positive numbers. -/
+def ArePowers {n : Type*} {m : ℕ} (c : n → ℝ) (e : n → Fin m → ℝ) (v : n → ℝ) : Prop :=
+  ∃ z : Fin m → ℝ, (∀ k, 0 < z k) ∧ ∀ i, v i = c i * ∏ k, z k ^ e i k
+
+/-- with fewer basic numbers than numbers some product of powers of the numbers does not depend on the basic ones -/
+private theorem fewer_basic_numbers {n : Type*} [Fintype n] {m : ℕ} (e : n → Fin m → ℝ) (h : m < Fintype.card n) :
+    ∃ s : n → ℝ, s ≠ 0 ∧ ∀ k, ∑ i, s i * e i k = 0 := by
+  have h1 := LinearMap.ker_ne_bot_of_finrank_lt (f := Matrix.vecMulLinear (of e)) (by
+    rw [Module.finrank_pi, Module.finrank_pi, Fintype.card_fin]
+    exact h)
+  obtain ⟨s, hs, h0⟩ := (Submodule.ne_bot_iff _).1 h1
+  exact ⟨s, h0, fun k => congrFun (LinearMap.mem_ker.1 hs) k⟩
+
+/-- the value of such a product -/
+private theorem powers_give_product {n : Type*} [Fintype n] {m : ℕ} {c : n → ℝ} {e : n → Fin m → ℝ} {v : n → ℝ}
+    (hv : ∀ i, 0 < v i) (h : ArePowers c e v) {s : n → ℝ} (hs : ∀ k, ∑ i, s i * e i k = 0) :
+    ∏ i, v i ^ s i = ∏ i, c i ^ s i := by
+  obtain ⟨z, hz, h1⟩ := h
+  have h2 : ∀ i, 0 < ∏ k, z k ^ e i k := fun i => Finset.prod_pos fun k _ => Real.rpow_pos_of_pos (hz k) _
+  have hc : ∀ i, 0 < c i := fun i => by
+    have h3 := hv i
+    rw [h1 i] at h3
+    exact pos_of_mul_pos_left h3 (h2 i).le
+  have a := log_powers (v := v) (a := s) hv
+  have b := log_powers (v := c) (a := s) hc
+  refine Real.log_injOn_pos a.1 b.1 ?_
+  rw [a.2, b.2]
+  have h3 : ∀ i, s i * Real.log (v i) = s i * Real.log (c i) + ∑ k, s i * e i k * Real.log (z k) := fun i => by
+    rw [h1 i, Real.log_mul (hc i).ne' (h2 i).ne', (log_powers (v := z) (a := e i) hz).2, mul_add, Finset.mul_sum]
+    simp only [mul_assoc]
+  simp only [h3, Finset.sum_add_distrib]
+  rw [Finset.sum_comm]
+  simp only [← Finset.sum_mul, hs, zero_mul, Finset.sum_const_zero, add_zero]
+
+/-- Thirteen numbers of a world: the masses `u` and `d` of the six quarks, the masses of the electron, the muon and the
+tau, the strengths of the three forces and the absolute value of the Higgs field's own number. -/
+def thirteenNumbers (u d : Fin 3 → ℝ) (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) : Fin 4 × Fin 3 ⊕ Unit → ℝ :=
+  Sum.elim (fun i => ![u, d, y.1, y.2.1] i.1 i.2) fun _ => |y.2.2|
+
+/-- the product in which each of these numbers has the exponent `w` -/
+private def thirteenPowers (w : Fin 4 × Fin 3 ⊕ Unit → ℝ) : PowerRule where
+  up i := w (.inl (0, i))
+  down i := w (.inl (1, i))
+  mixing := 0
+  leptons i := w (.inl (2, i))
+  strengths i := w (.inl (3, i))
+  higgs := w (.inr ())
+
+private theorem thirteenPowers_product (w : Fin 4 × Fin 3 ⊕ Unit → ℝ) (u d : Fin 3 → ℝ) (V : Matrix (Fin 3) (Fin 3) ℂ)
+    (x : AllNumbers) : (thirteenPowers w).product u d V x = ∏ i, thirteenNumbers u d x.2 i ^ w i := by
+  rw [Fintype.prod_sum_type, Fintype.prod_prod_type, Fin.prod_univ_four, Finset.univ_unique (α := Unit),
+    Finset.prod_singleton]
+  simp only [PowerRule.product, thirteenPowers, Pi.zero_apply, Real.rpow_zero, Finset.prod_const_one, mul_one]
+  rfl
+
+/-- **To first order in the Standard Model, whoever writes masses and strengths as fixed powers of basic numbers at
+every energy needs at least as many basic numbers as there are masses and strengths to write, in worlds like ours in
+which the electron, the muon and the tau have three different masses and the weak and the strong force do not change in
+step, if the neutrinos have no mass or are their own antiparticles.** The list `pick` says which of the thirteen numbers
+are written in this way: masses, strengths, the Higgs field's own number, or some of each kind. The factors in front and
+the exponents are fixed, and the basic numbers may change with the energy in any way. The rule says that there are such
+basic numbers, `m` of them. If it is right at every energy for the worlds of an open set `W`, and if one world like ours
+in `W` obeys it, then there are at most `m` numbers on the list. With as many basic numbers as there are numbers on the
+list it works, because one can take the numbers themselves, as long as the Higgs field's own number, if it is on the
+list, is not zero. That all masses are powers of one small number at one energy is not touched, and neither are other
+functions than powers. -/
+theorem every_number_needs_a_basic_one {W : Set AllNumbers} (hW : IsOpen W) {n : Type*} [Fintype n]
+    {pick : n → Fin 4 × Fin 3 ⊕ Unit} (once : Function.Injective pick) {m : ℕ} {c : n → ℝ} {e : n → Fin m → ℝ}
+    (right : StaysRight W fun u d _ x => ArePowers c e fun i => thirteenNumbers u d x.2 (pick i)) {x : AllNumbers}
+    (hx : x ∈ W) (ours : LikeOurs x) (electron : x.2.1 0 ≠ x.2.1 1 ∧ x.2.1 0 ≠ x.2.1 2)
+    (apart : 19 / 6 * x.2.2.1 1 ^ 2 ≠ 7 * x.2.2.1 2 ^ 2) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) (rule : ArePowers c e fun i => thirteenNumbers u d x.2 (pick i)) :
+    Fintype.card n ≤ m := by
+  by_contra hm
+  obtain ⟨s, s0, hs⟩ := fewer_basic_numbers e (not_le.1 hm)
+  have positive : ∀ y : AllNumbers, LikeOurs y → y.2.2.2 ≠ 0 → ∀ u d V, HasMasses y u d V →
+      ∀ i, 0 < thirteenNumbers u d y.2 i := by
+    rintro y ours number u d V masses (⟨n, k⟩ | -)
+    · have pu : ∀ k, 0 < u k := Rising.pos masses.up
+      have pd : ∀ k, 0 < d k := Rising.pos masses.down
+      fin_cases n
+      · exact pu k
+      · exact pd k
+      · exact ours.leptons k
+      · exact ours.forces k
+    · exact abs_pos.2 number
+  obtain ⟨h1, h2, -, h4, h5, h6⟩ := rules_without_mixing_fix_no_product hW
+    (Q := fun u d y => ArePowers c e fun i => thirteenNumbers u d y (pick i)) right
+    (r := thirteenPowers (Function.extend pick s 0)) (K := ∏ i, c i ^ s i) (fun y _ ours number u d V masses h => by
+      rw [thirteenPowers_product, ← powers_give_product (fun i => positive y ours number u d V masses (pick i)) h hs]
+      refine (Fintype.prod_of_injective pick once _ _ (fun i hi => ?_) fun i => ?_).symm
+      · rw [Function.extend_apply' _ _ _ hi, Pi.zero_apply, Real.rpow_zero]
+      · rw [once.extend_apply]) hx ours electron apart masses rule
+  have all : ∀ j, Function.extend pick s 0 j = 0 := by
+    rintro (⟨k, i⟩ | -)
+    · fin_cases k
+      · exact congrFun h1 i
+      · exact congrFun h2 i
+      · exact congrFun h4 i
+      · exact congrFun h5 i
+    · exact h6
+  exact s0 (funext fun i => by rw [← once.extend_apply s 0 i]; exact all _)
+
+/-- **To first order in the Standard Model, whoever writes sizes of entries of the quarks' mixing as fixed powers of
+basic numbers at every energy needs at least as many basic numbers as there are sizes to write, in worlds like ours and
+if the neutrinos have no mass or are their own antiparticles.** The list `pick` says which of the nine sizes are meant.
+The nine sizes depend on four numbers only, but not by powers: for all nine one needs nine basic numbers. The rest is as
+in `every_number_needs_a_basic_one`. -/
+theorem every_size_needs_a_basic_one {W : Set AllNumbers} (hW : IsOpen W) {n : Type*} [Fintype n]
+    {pick : n → Fin 3 × Fin 3} (once : Function.Injective pick) {m : ℕ} {c : n → ℝ} {e : n → Fin m → ℝ}
+    (right : StaysRight W fun _ _ V _ => ArePowers c e fun i => ‖V (pick i).1 (pick i).2‖) {x : AllNumbers}
+    (hx : x ∈ W) (ours : LikeOurs x) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V)
+    (rule : ArePowers c e fun i => ‖V (pick i).1 (pick i).2‖) : Fintype.card n ≤ m := by
+  by_contra hm
+  obtain ⟨s, s0, hs⟩ := fewer_basic_numbers e (not_le.1 hm)
+  obtain ⟨w, hw⟩ : ∃ w : Fin 3 × Fin 3 → ℝ, w = Function.extend pick s 0 := ⟨_, rfl⟩
+  have only : PowerRule.OnlyMixing ⟨0, 0, fun i j => w (i, j), 0, 0, 0⟩ := ⟨rfl, rfl, rfl, rfl, rfl⟩
+  have h1 := rules_about_mixing_fix_no_product hW (Q := fun V => ArePowers c e fun i => ‖V (pick i).1 (pick i).2‖) right
+    (r := ⟨0, 0, fun i j => w (i, j), 0, 0, 0⟩) (K := ∏ i, c i ^ s i) (fun y hy ours _ u d V masses h => by
+      obtain ⟨s', -, reg, -, mix, -⟩ := lift_of_world ours masses
+      have positive : ∀ i, 0 < ‖V (pick i).1 (pick i).2‖ := fun i => by
+        rw [← mix]
+        exact norm_pos_iff.2 ((reg W hy).mixing _ _)
+      rw [only_mixing_product only, ← powers_give_product positive h hs,
+        ← Fintype.prod_prod_type' fun i j => ‖V i j‖ ^ w (i, j)]
+      refine (Fintype.prod_of_injective pick once _ _ (fun i hi => ?_) fun i => ?_).symm
+      · rw [hw, Function.extend_apply' _ _ _ hi, Pi.zero_apply, Real.rpow_zero]
+      · rw [hw, once.extend_apply]) hx ours masses rule
+  refine s0 (funext fun i => ?_)
+  rw [← once.extend_apply s 0 i, ← hw]
+  exact congrFun (congrFun h1.2.2.1 (pick i).1) (pick i).2
+
+/-- three sums of powers that belong to a product of powers of the strengths that keeps its value -/
+private theorem strength_sums_vanish {g : ℝ → Fin 3 → ℝ} {t₁ t₂ : ℝ} (h : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i, 0 < g t i ∧
+      HasDerivAt (fun s => g s i) (![41 / 10, -19 / 6, -7] i * g t i ^ 3) t) {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂)
+    {s : Fin 3 → ℝ} {K : ℝ} (keeps : ∀ t ∈ Set.Ioo t₁ t₂, ∏ i, g t i ^ s i = K) :
+    ∑ i, s i * (pace i * g t₀ i ^ 2) = 0 ∧ ∑ i, s i * (pace i * g t₀ i ^ 2) ^ 2 = 0 ∧
+      ∑ i, s i * (pace i * g t₀ i ^ 2) ^ 3 = 0 := by
+  have moves : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i, HasDerivAt (fun x => pace i * g x i ^ 2) (2 * (pace i * g t i ^ 2) ^ 2) t := by
+    intro t ht i
+    refine (((h t ht i).2.fun_pow 2).const_mul (pace i)).congr_deriv ?_
+    change pace i * (((2 : ℕ) : ℝ) * g t i ^ (2 - 1) * (pace i * g t i ^ 3)) = _
+    push_cast
+    ring
+  have s1 : ∀ t ∈ Set.Ioo t₁ t₂, ∑ i, s i * (pace i * g t i ^ 2) = 0 := by
+    intro t ht
+    refine zero_on_stretch (f := fun x => ∑ i, s i * Real.log (g x i) - Real.log K) (fun x hx => ?_) ht ?_
+    · rw [← keeps x hx, (log_powers fun i => (h x hx i).1).2, sub_self]
+    · refine (HasDerivAt.fun_sum fun i _ => (((h t ht i).2.log (h t ht i).1.ne').const_mul (s i))).sub_const _
+        |>.congr_deriv (Finset.sum_congr rfl fun i _ => ?_)
+      have p := (h t ht i).1.ne'
+      change s i * (pace i * g t i ^ 3 / g t i) = _
+      field_simp
+  have s2 : ∀ t ∈ Set.Ioo t₁ t₂, ∑ i, s i * (pace i * g t i ^ 2) ^ 2 = 0 := by
+    intro t ht
+    have h1 := zero_on_stretch s1 ht (HasDerivAt.fun_sum fun i _ => (moves t ht i).const_mul (s i))
+    have h2 : (2 : ℝ) * ∑ i, s i * (pace i * g t i ^ 2) ^ 2 = 0 := by
+      rw [← h1, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    exact (mul_eq_zero.1 h2).resolve_left two_ne_zero
+  refine ⟨s1 t₀ ht₀, s2 t₀ ht₀, ?_⟩
+  have h1 := zero_on_stretch s2 ht₀ (HasDerivAt.fun_sum fun i _ => ((moves t₀ ht₀ i).fun_pow 2).const_mul (s i))
+  have h2 : (4 : ℝ) * ∑ i, s i * (pace i * g t₀ i ^ 2) ^ 3 = 0 := by
+    rw [← h1, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by push_cast; ring
+  exact (mul_eq_zero.1 h2).resolve_left four_ne_zero
+
+/-- **To first order in the Standard Model no product of powers of the strengths of the three forces keeps its value
+along the history of any single world in which the weak and the strong force do not change in step, unless all its
+exponents are zero.** The strengths are `g t 0` for hypercharge, `g t 1` for the weak force and `g t 2` for the strong
+one, each with its own law of first order, on a stretch of energies above the masses of all particles. Here one world is
+enough, also ours: in our world the two forces do not change in step. If they do, their quotient keeps its value
+(`two_products_can_be_right`). -/
+theorem strengths_keep_no_product {g : ℝ → Fin 3 → ℝ} {t₁ t₂ : ℝ} (h : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i, 0 < g t i ∧
+      HasDerivAt (fun s => g s i) (![41 / 10, -19 / 6, -7] i * g t i ^ 3) t)
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂) (apart : 19 / 6 * g t₀ 1 ^ 2 ≠ 7 * g t₀ 2 ^ 2) {s : Fin 3 → ℝ} {K : ℝ}
+    (keeps : ∀ t ∈ Set.Ioo t₁ t₂, ∏ i, g t i ^ s i = K) : s = 0 := by
+  obtain ⟨a1, a2⟩ := paces_apart (fun i => (h t₀ ht₀ i).1) apart
+  obtain ⟨s1, s2, s3⟩ := strength_sums_vanish h ht₀ keeps
+  exact three_powers a1 a2 s1 s2 s3
+
+/-- **To first order in the Standard Model the strengths of the three forces of one single world are never fixed powers
+of one basic number at all energies, and not of two either if the weak and the strong force do not change in step.** The
+basic numbers may change with the energy in any way, and the factors in front and the exponents are fixed (`ArePowers`).
+This holds in our world too, where the weak and the strong force do not change in step. So its three strengths need
+three basic numbers. -/
+theorem strengths_need_basic_numbers {g : ℝ → Fin 3 → ℝ} {t₁ t₂ : ℝ} (h : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i, 0 < g t i ∧
+      HasDerivAt (fun s => g s i) (![41 / 10, -19 / 6, -7] i * g t i ^ 3) t) {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂)
+    {m : ℕ} {c : Fin 3 → ℝ} {e : Fin 3 → Fin m → ℝ} (powers : ∀ t ∈ Set.Ioo t₁ t₂, ArePowers c e (g t)) :
+    2 ≤ m ∧ (19 / 6 * g t₀ 1 ^ 2 ≠ 7 * g t₀ 2 ^ 2 → 3 ≤ m) := by
+  have keeps : ∀ s : Fin 3 → ℝ, (∀ k, ∑ i, s i * e i k = 0) → ∀ t ∈ Set.Ioo t₁ t₂, ∏ i, g t i ^ s i = ∏ i, c i ^ s i :=
+    fun s hs t ht => powers_give_product (fun i => (h t ht i).1) (powers t ht) hs
+  refine ⟨?_, fun apart => ?_⟩
+  · by_contra hm
+    obtain ⟨s, s0, hs⟩ := fewer_basic_numbers (fun i : Fin 2 => e i.castSucc)
+      (by rw [Fintype.card_fin]; exact not_le.1 hm)
+    obtain ⟨s1, s2, -⟩ := strength_sums_vanish h ht₀ (keeps ![s 0, s 1, 0] fun k => by
+      have h1 := hs k
+      rw [Fin.sum_univ_two] at h1
+      rw [Fin.sum_univ_three]
+      simpa using h1)
+    rw [Fin.sum_univ_three] at s1 s2
+    have p0 : 0 < pace 0 * g t₀ 0 ^ 2 := mul_pos (by norm_num [pace]) (pow_pos (h t₀ ht₀ 0).1 2)
+    have p1 : pace 1 * g t₀ 1 ^ 2 < 0 := mul_neg_of_neg_of_pos (by norm_num [pace]) (pow_pos (h t₀ ht₀ 1).1 2)
+    have e1 : s 0 * (pace 0 * g t₀ 0 ^ 2) + s 1 * (pace 1 * g t₀ 1 ^ 2) = 0 := by simpa using s1
+    have e2 : s 0 * (pace 0 * g t₀ 0 ^ 2) ^ 2 + s 1 * (pace 1 * g t₀ 1 ^ 2) ^ 2 = 0 := by simpa using s2
+    have h0 : s 0 = 0 := by
+      have h1 : s 0 * (pace 0 * g t₀ 0 ^ 2 * (pace 0 * g t₀ 0 ^ 2 - pace 1 * g t₀ 1 ^ 2)) = 0 := by
+        linear_combination e2 - pace 1 * g t₀ 1 ^ 2 * e1
+      exact (mul_eq_zero.1 h1).resolve_right (mul_pos p0 (by linarith)).ne'
+    have h1 : s 1 = 0 := by
+      rw [h0, zero_mul, zero_add] at e1
+      exact (mul_eq_zero.1 e1).resolve_right p1.ne
+    exact s0 (funext fun i => by fin_cases i; exacts [h0, h1])
+  · by_contra hm
+    obtain ⟨s, s0, hs⟩ := fewer_basic_numbers e (by rw [Fintype.card_fin]; exact not_le.1 hm)
+    exact s0 (strengths_keep_no_product h ht₀ apart (keeps s hs))
+
+/-- **To first order in the Standard Model no product of powers of the mass ratios of the electron, the muon and the tau
+keeps its value along the history of any single world in which these three masses are different, if the neutrinos have
+no mass or are their own antiparticles, unless all its exponents are zero.** A product of powers of ratios is a product
+of powers of the three masses whose exponents add up to zero. In the law of change the part `c` that is common to the
+three masses may be any function of the energy. So the statement does not depend on the strengths, the quarks or the
+Higgs field's own number. -/
+theorem lepton_ratios_keep_no_product {y : ℝ → Fin 3 → ℝ} {c : ℝ → ℝ} {t₁ t₂ : ℝ}
+    (h : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i, 0 < y t i ∧ HasDerivAt (fun s => y s i) ((3 / 2 * y t i ^ 2 + c t) * y t i) t)
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂) (different : Function.Injective (y t₀)) {p : Fin 3 → ℝ} (ratio : ∑ i, p i = 0)
+    {K : ℝ} (keeps : ∀ t ∈ Set.Ioo t₁ t₂, ∏ i, y t i ^ p i = K) : p = 0 := by
+  have moves : ∀ t ∈ Set.Ioo t₁ t₂, ∀ i,
+      HasDerivAt (fun x => y x i ^ 2) (3 * (y t i ^ 2) ^ 2 + 2 * c t * y t i ^ 2) t := by
+    intro t ht i
+    refine ((h t ht i).2.fun_pow 2).congr_deriv ?_
+    push_cast
+    ring
+  have s1 : ∀ t ∈ Set.Ioo t₁ t₂, ∑ i, p i * y t i ^ 2 = 0 := by
+    intro t ht
+    have h1 := zero_on_stretch (f := fun x => ∑ i, p i * Real.log (y x i) - Real.log K) (fun x hx => by
+      rw [← keeps x hx, (log_powers fun i => (h x hx i).1).2, sub_self]) ht
+      ((HasDerivAt.fun_sum fun i _ => (((h t ht i).2.log (h t ht i).1.ne').const_mul (p i))).sub_const _)
+    have h2 : (3 / 2 : ℝ) * ∑ i, p i * y t i ^ 2 + c t * ∑ i, p i = 0 := by
+      rw [← h1, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have q := (h t ht i).1.ne'
+      field_simp
+    rw [ratio, mul_zero, add_zero] at h2
+    exact (mul_eq_zero.1 h2).resolve_left (by norm_num)
+  have s2 : ∀ t ∈ Set.Ioo t₁ t₂, ∑ i, p i * (y t i ^ 2) ^ 2 = 0 := by
+    intro t ht
+    have h1 := zero_on_stretch s1 ht (HasDerivAt.fun_sum fun i _ => (moves t ht i).const_mul (p i))
+    have h2 : (3 : ℝ) * ∑ i, p i * (y t i ^ 2) ^ 2 + 2 * c t * ∑ i, p i * y t i ^ 2 = 0 := by
+      rw [← h1, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [s1 t ht, mul_zero, add_zero] at h2
+    exact (mul_eq_zero.1 h2).resolve_left three_ne_zero
+  have s3 : ∑ i, p i * (y t₀ i ^ 2) ^ 3 = 0 := by
+    have h1 := zero_on_stretch s2 ht₀ (HasDerivAt.fun_sum fun i _ => ((moves t₀ ht₀ i).fun_pow 2).const_mul (p i))
+    have h2 : (6 : ℝ) * ∑ i, p i * (y t₀ i ^ 2) ^ 3 + 4 * c t₀ * ∑ i, p i * (y t₀ i ^ 2) ^ 2 = 0 := by
+      rw [← h1, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by push_cast; ring
+    rw [s2 t₀ ht₀, mul_zero, add_zero] at h2
+    exact (mul_eq_zero.1 h2).resolve_left (by norm_num)
+  refine three_powers (fun i => pow_ne_zero 2 (h t₀ ht₀ i).1.ne') (fun i k hik => different ?_) (s1 t₀ ht₀)
+    (s2 t₀ ht₀) s3
+  exact (pow_left_inj₀ (h t₀ ht₀ i).1.le (h t₀ ht₀ k).1.le two_ne_zero).1 hik
+
+end WhatRulesFix
 
 end SMAnchor

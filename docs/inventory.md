@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3525 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3532 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2237 |
+| `lib/core` | 323 | 2244 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2554,6 +2554,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.electron_muon_tau_are_no_flat_tones`: If the electron and the muon were two tones of one wave on a flat closed space, then at least fifteen further tones of this wave would lie between the muon and the tau ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.swaps_allow_two_signs`: If every rearrangement of `n` things that are alike multiplies by a number, and one after the other by the product, then there are two ways only: no rearrangement changes anything, or each swap of two things gives a minus sign ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.koide_is_about_zeros`: For three numbers with the sum 6, Koide's relation says exactly that they are the zeros of a polynomial `x³ - 6 x² + 6 x - c` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.steady_rules_fix_no_product`: To first order in the Standard Model a rule of any kind that is right at every energy fixes no product of powers of masses, sizes of mixings and strengths, if it either does not name the mixing of the quarks or names nothing else, in worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not change in step, and if the neutrinos have no mass or are their own antiparticles: a product that has the same value in all worlds near by that obey the rule has no exponent other than zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_products_hold_together`: Several rules that only multiply are not right at every energy together either, to first order in the Standard Model and in worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not change in step, if the neutrinos have no mass or are their own antiparticles and if either none of the rules names the mixing of the quarks or all of them name only the sizes of its entries: unless all exponents in all of them are zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.every_number_needs_a_basic_one`: To first order in the Standard Model, whoever writes masses and strengths as fixed powers of basic numbers at every energy needs at least as many basic numbers as there are masses and strengths to write, in worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not change in step, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.every_size_needs_a_basic_one`: To first order in the Standard Model, whoever writes sizes of entries of the quarks' mixing as fixed powers of basic numbers at every energy needs at least as many basic numbers as there are sizes to write, in worlds like ours and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strengths_keep_no_product`: To first order in the Standard Model no product of powers of the strengths of the three forces keeps its value along the history of any single world in which the weak and the strong force do not change in step, unless all its exponents are zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.strengths_need_basic_numbers`: To first order in the Standard Model the strengths of the three forces of one single world are never fixed powers of one basic number at all energies, and not of two either if the weak and the strong force do not change in step ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_ratios_keep_no_product`: To first order in the Standard Model no product of powers of the mass ratios of the electron, the muon and the tau keeps its value along the history of any single world in which these three masses are different, if the neutrinos have no mass or are their own antiparticles, unless all its exponents are zero ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

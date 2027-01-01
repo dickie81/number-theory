@@ -4065,6 +4065,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.electron_muon_tau_are_no_flat_tones
 #print axioms SMAnchor.swaps_allow_two_signs
 #print axioms SMAnchor.koide_is_about_zeros
+#print axioms SMAnchor.steady_rules_fix_no_product
+#print axioms SMAnchor.no_products_hold_together
+#print axioms SMAnchor.every_number_needs_a_basic_one
+#print axioms SMAnchor.every_size_needs_a_basic_one
+#print axioms SMAnchor.strengths_keep_no_product
+#print axioms SMAnchor.strengths_need_basic_numbers
+#print axioms SMAnchor.lepton_ratios_keep_no_product
 
 /-! ### What `cglDensity` uses
 

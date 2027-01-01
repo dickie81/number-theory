@@ -2328,6 +2328,31 @@ The module proves:
   enough, whatever the product is there. On the set of all points with positive `y_i` the rule `y_i / y_k = 1` is right
   at every energy, for all `i` and `k`, and on the set of all points with positive `g_i` the rule `g₁ / g₂ = √(42/19)`
   is.
+- **What a rule that is right at every energy can fix, and how many basic numbers masses and strengths need**
+  (`SMAnchor.steady_rules_fix_no_product`, `SMAnchor.no_products_hold_together`,
+  `SMAnchor.every_number_needs_a_basic_one`, `SMAnchor.every_size_needs_a_basic_one`,
+  `SMAnchor.strengths_keep_no_product`, `SMAnchor.strengths_need_basic_numbers`,
+  `SMAnchor.lepton_ratios_keep_no_product`): let `M`, the law of change, the numbers `u`, `d`, `V` of a point
+  `x = (A, B, y, g, λ)` and the products of powers be as in the item on products of powers. A rule `P` is any statement
+  about `u`, `d`, `V` and `x`. It is right at every energy on an open set `W` in `M` (`SMAnchor.StaysRight`) if for
+  every interval and every curve in `W` that obeys the law on it and whose points have such numbers the following holds:
+  if `P` is true at one point of the interval, it is true on the whole interval. Let `P` be right at every energy on
+  `W`, and let it be either a statement about `u, d, y, g, λ` only or a statement about `V` only. Let `r` be a list of
+  twenty-two exponents, and let its product have one and the same value `K` at all points like ours in `W` with `λ ≠ 0`
+  at which `P` is true. If `P` is true at some point like ours in `W` with `y₀ ≠ y₁`, `y₀ ≠ y₂` and
+  `19/6 · g₁² ≠ 7 · g₂²`, then all exponents in `r` are zero. A special case: `P` says that any number of products have
+  certain values, and either none of them has an exponent for a `|V_ij|` or all of them have only such exponents. If
+  this is right at every energy on `W` and true at a point as above, then all exponents in all of the products are zero.
+  Numbers `v_i` are fixed powers of `m` basic numbers (`SMAnchor.ArePowers`), for given real `c_i` and `e_ik`, if there
+  are positive `z₁, …, z_m` with `v_i = c_i ∏ z_k^(e_ik)` for all `i`. Take `n` of the thirteen numbers `u_i`, `d_i`,
+  `y_i`, `g_i` and `|λ|` (`SMAnchor.thirteenNumbers`). If the rule that these are fixed powers of `m` basic numbers is
+  right at every energy on `W` and true at a point as above, then `n ≤ m`. The same holds for `n` of the nine numbers
+  `|V_ij|`, and there every point like ours in `W` will do. Now take one single curve. Let `g₀, g₁, g₂` be positive with
+  `g_i′ = b_i g_i³` on an interval. If a product `g₀^(s₀) g₁^(s₁) g₂^(s₂)` is constant there and `19/6 · g₁² ≠ 7 · g₂²`
+  at one point, then `s₀ = s₁ = s₂ = 0`. If `g₀, g₁, g₂` are fixed powers of `m` basic numbers at every point of the
+  interval, then `m ≥ 2`, and `m ≥ 3` if `19/6 · g₁² ≠ 7 · g₂²` at one point. Let `y₀, y₁, y₂` be positive with
+  `y_i′ = (3/2 y_i² + c) y_i` on an interval, for any function `c`, and all different at one point. If a product
+  `y₀^(p₀) y₁^(p₁) y₂^(p₂)` with `p₀ + p₁ + p₂ = 0` is constant there, then `p₀ = p₁ = p₂ = 0`.
 - **Five small facts about masses as the zeros of a function** (`SMAnchor.loop_tones_are_whole_numbers`,
   `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.electron_muon_tau_are_no_flat_tones`, `SMAnchor.swaps_allow_two_signs`,
   `SMAnchor.koide_is_about_zeros`): for a real number `k`, `exp(i k (x + 2π)) = exp(i k x)` holds for all real `x` if
@@ -4444,15 +4469,15 @@ an arithmetic home and show where that home stops.
   product that happens to keep its value in one single world is not excluded. A rule such as "the bottom quark is as
   heavy as the tau" is not right at every energy, so it has to say at which energy it holds. Rules of this kind for one
   energy are not touched. The statement is about one product at a time. Several products that keep their values only
-  together are not covered. Nor is a product that also contains the number that says how strongly the mixing of the
-  quarks tells matter from antimatter; a program found none of that kind either (not formalised). And nearly right is
-  another matter: in our world the top quark, the bottom quark, the tau and the strengths of the forces cause nearly all
-  of the change, and many products hardly notice it. Between the energy that belongs to the mass of the top quark and
-  the Planck energy the ratio of the masses of the down and the strange quark changes by about `0.02 %`, and so does the
-  entry `V_us` of the mixing (with a program, not formalised). That the small entries `V_ub`, `V_cb`, `V_td` and `V_ts`
-  change by nearly the same factor is in print since 1992 (Barger, Berger and Ohmann). Grossman, Ismail, Ruderman and
-  Tsai (2022) looked for products of entries of the mixing that are nearly one at some energy. They found nineteen and
-  left open whether these mean something or are accidents.
+  together are the subject of a later item. A product that also contains the number that says how strongly the mixing of
+  the quarks tells matter from antimatter is not covered; a program found none of that kind either (not formalised). And
+  nearly right is another matter: in our world the top quark, the bottom quark, the tau and the strengths of the forces
+  cause nearly all of the change, and many products hardly notice it. Between the energy that belongs to the mass of the
+  top quark and the Planck energy the ratio of the masses of the down and the strange quark changes by about `0.02 %`,
+  and so does the entry `V_us` of the mixing (with a program, not formalised). That the small entries `V_ub`, `V_cb`,
+  `V_td` and `V_ts` change by nearly the same factor is in print since 1992 (Barger, Berger and Ohmann). Grossman,
+  Ismail, Ruderman and Tsai (2022) looked for products of entries of the mixing that are nearly one at some energy. They
+  found nineteen and left open whether these mean something or are accidents.
 - **Two kinds of product can be right at every energy, to first order in the Standard Model and if the neutrinos have no
   mass or are their own antiparticles: two of the electron, the muon and the tau that are equally heavy at one energy
   are so at every energy, and the strength of the weak force stays `√(42/19)` times that of the strong one if it is so
@@ -4460,6 +4485,55 @@ an arithmetic home and show where that home stops.
   holds in our world: the three masses are far apart, and the weak force is the weaker one of the two at all energies
   that have been reached. To first order neither can begin to hold at a higher energy, because then it would hold at the
   energies already reached as well.
+- **To first order in the Standard Model a rule of any kind that is right at every energy fixes no product of powers of
+  masses, sizes of mixings and strengths, if it either does not name the mixing of the quarks or names nothing else, in
+  worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong
+  force do not change in step, and if the neutrinos have no mass or are their own antiparticles.**
+  (`SMAnchor.steady_rules_fix_no_product`, `SMAnchor.no_products_hold_together`) The rule may contain sums and
+  differences, several equations at once, or anything else that can be said about the masses of the quarks, of the
+  electron, the muon and the tau, about the strengths and about the Higgs field's own number. It is only asked that a
+  world near ours which obeys it at one energy obeys it at every energy. Such rules exist: for example that the number
+  made of the masses of the electron, the muon and the tau, or one of the two numbers made of the strengths, among the
+  five numbers of the items above, has a certain value. They tie ratios to each other. But no such rule says how many
+  times heavier the muon is than the electron, how many times heavier one quark is than another, or how many times
+  stronger one force is than another. Among the worlds near ours that obey the rule these ratios have different values.
+  In particular several products cannot keep their values together either, if all of them are about masses and strengths
+  or all of them about the sizes of the mixing. Within the limits named here a rule that gives the ratio of two quark
+  masses must therefore name an energy, or be about particles at rest, each at its own energy, or tie the mixing of the
+  quarks to masses or strengths. Whether a rule of the last kind can do it is not known here; a single product cannot
+  (`SMAnchor.no_product_is_right_at_every_energy`). For the ratio of two strengths, or of two of the masses of the
+  electron, the muon and the tau, not even such a rule can do it, because these ratios change with the energy in every
+  single world of this kind (see the item on single worlds below). The change can be very small: the ratio of the masses
+  of the muon and the electron stays the same to within one part in a million from the energy that belongs to the mass
+  of the top quark up to the Planck energy (with a program, not formalised). So a rule can be nearly right at every
+  energy.
+- **To first order in the Standard Model, whoever writes masses and strengths as fixed powers of basic numbers at every
+  energy needs at least as many basic numbers as there are masses and strengths to write, in worlds like ours in which
+  the electron, the muon and the tau have three different masses and the weak and the strong force do not change in
+  step, if the neutrinos have no mass or are their own antiparticles.** (`SMAnchor.every_number_needs_a_basic_one`,
+  `SMAnchor.every_size_needs_a_basic_one`) The question was whether all masses and all strengths could be powers of one
+  basic number, or of a few. The basic numbers may change with the energy in any way. Only the exponents and the factors
+  in front must be the same at every energy and in all worlds near ours that obey the rule. Nothing is saved then: two
+  masses need two basic numbers, three need three, and so on. For the sizes of the nine entries of the quarks' mixing it
+  is the same, although they depend on four numbers only, and there the demands on the three masses and the two forces
+  are not needed. What is not touched is the old idea behind the question, because it is meant for one energy and only
+  roughly: that the ratios of the masses and the small entries of the quarks' mixing are powers of one number of about
+  `0.22`, with factors left open. In 1979 C. D. Froggatt and H. B. Nielsen read this number as a measure of how strongly
+  a symmetry is broken (as told by Feruglio 2015). Other functions than powers are not excluded either. If any function
+  is allowed, one basic number is always enough for one world, because the energy itself is such a number. A rule of
+  this kind would have to say which functions are meant.
+- **To first order in the Standard Model the strengths of the three forces of one single world are never fixed powers of
+  one basic number at all energies, and not of two either if the weak and the strong force do not change in step.**
+  (`SMAnchor.strengths_need_basic_numbers`, `SMAnchor.strengths_keep_no_product`,
+  `SMAnchor.lepton_ratios_keep_no_product`) Here one world is enough, and ours is of this kind. Its weak and its strong
+  force both get weaker with rising energy, but not in step, and hypercharge gets stronger. So its three strengths need
+  three basic numbers. If the weak and the strong force did change in step, two would be enough. In the same way no
+  product of powers of the mass ratios of the electron, the muon and the tau keeps its value in one single world in
+  which these three masses are different, if the neutrinos have no mass or are their own antiparticles. In 1984 J. Kubo,
+  K. Sibold and W. Zimmermann began to express other strengths and masses of the Standard Model by the strength of the
+  strong force. They met two obstacles, as Kubo tells (1999): one cannot assume that all strengths behave alike at high
+  energies, and the masses of the quarks are too far apart. In the end they did it for the top quark and the Higgs field
+  only, and by power series instead of single powers.
 - **If the electron and the muon were two tones of one wave on a flat closed space, then at least fifteen further tones
   of this wave would lie between the muon and the tau.** (`SMAnchor.electron_muon_tau_are_no_flat_tones`,
   `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.loop_tones_are_whole_numbers`) In physics the mass of a particle is a
@@ -5074,6 +5148,12 @@ itself. What is proved is relative, as listed.
   T.-H. Tsai, *CKM substructure from the weak to the Planck scale*, arXiv 2201.10561v1 (2022), abstract: products of
   entries of the mixing with whole-number exponents that are nearly one at some energy. No source is known here for the
   statement that no product of powers is right at every energy.
+- What a rule can fix, and basic numbers: F. Feruglio, *Pieces of the flavour puzzle*, arXiv 1503.04071 (2015), section
+  2: ratios of masses and entries of the quarks' mixing as rough powers of `0.22`, with the masses taken at the energy
+  that belongs to the Z particle, and the symmetry of C. D. Froggatt and H. B. Nielsen (1979) behind them. J. Kubo,
+  *Applications of the reduction of couplings*, arXiv hep-ph/9903482v1 (1999), pp. 2 and 3: the attempt of 1984, its two
+  obstacles, and the restriction to the top quark and the Higgs field. No source is known here for the statements that a
+  rule of this kind fixes no product, or that masses and strengths need as many basic numbers as there are of them.
 - Masses as the zeros of a function: X. He, *Prescription of finite Dirichlet eigenvalues and area on surface with
   boundary*, arXiv 2308.04190v3 (2024), introduction, for the theorem of Y. Colin de Verdière: on every closed smooth
   manifold of dimension three or more any finite list `0 = a₁ < a₂ ≤ … ≤ a_N` is the beginning of the list of
@@ -5790,6 +5870,17 @@ No paper here uses these results; they are formalised for their own sake.
   empty space, which changes with the energy too. This factor is not among those allowed here; it drops out of a product
   in which the exponents of all masses add up to zero. `SMAnchor.two_products_can_be_right` also covers histories of
   worlds that are not like ours.
+- **What a rule can fix, and basic numbers.** A rule is any property of the numbers of a world, also one that makes no
+  sense in physics. It may not contain the energy: a rule that gives a ratio as a function of the energy names an
+  energy, because it needs a unit for it. A rule that does not name the mixing may speak about `u`, `d`, `y`, `g` and
+  `λ`, and not about the tables `A` and `B` themselves. A rule about the mixing alone may speak about the phases of `V`
+  as well. These are not determined by the point, and a rule that is right at every energy must be right for every
+  choice of them. The value `K` of the product is asked only of worlds like ours with `λ ≠ 0`. In the statements about
+  basic numbers nothing is asked about how these depend on the energy, not even that they do so without jumps. They are
+  positive, and the exponents are any real numbers. In the statements about one single world the law is written down for
+  the three strengths alone, and for the three masses alone with a common part that may be any function; that these are
+  parts of the law of first order is printed and can be read off from `SMAnchor.AllNumbersRun`. A product in which
+  powers of strengths and powers of mass ratios stand together is not treated there.
 - **Masses as the zeros of a function.** That the mass of a particle is a zero of a function, that the tones of a hidden
   space look like masses from outside, and that the tones of a flat closed space are the lengths of the vectors of a
   shifted grid is textbook and not formalised. In the theorems `Λ` is any additive subgroup of any real space with an
@@ -6884,6 +6975,30 @@ No paper here uses these results; they are formalised for their own sake.
   change gives `w_ij/|V_ij|⁴ + w_kj/|V_kj|⁴ = 0` for every two rows `i ≠ k`, and with three rows all `w_ij` are zero.
   For the two exceptions: `y_i²/y_k² − 1` changes at the rate `3 y_i²` times itself, and `42/g₁² − 19/g₂²` does not
   change.
+- **What a rule can fix, and basic numbers.** Let `S` be the set of the lists `(U, U′, R, R′, u, d, y, g, λ)` of the
+  item before whose point lies in `W` and obeys the rule. Histories of lists in `S` stay in `S` for a short time. So if
+  a quantity vanishes on `S`, its rate vanishes there as well. Let the rule not name the mixing. Then `S` contains with
+  every list also those in which two neighbouring rows of `V` are turned into each other by a small angle, with any
+  phase. From this follows the rule of rectangles: if `c + Σ |V_ij|² M_ij` vanishes for all of these, then `M_ij − M_kj`
+  is the same for all columns `j`, because the three numbers `V_ij* V_kj` are the sides of a triangle that is not flat.
+  First the exponents `w_ij` of the `|V_ij|`: the product keeps its value under these turnings, so
+  `w_ij/|V_ij|² − w_kj/|V_kj|²` is the same for all columns `j` if `i` and `k` are neighbours, and this must remain so
+  under further turnings, which leaves only `w = 0`. Next, `λ` is not zero on all of `S`: otherwise its rate would
+  vanish on `S` and the rate of this rate as well, and the latter contains the mixing with a factor that is not zero,
+  against the rule of rectangles. Where `λ ≠ 0`, the rate of the product vanishes. With the exponents `p_i` of the `u_i`
+  and `q_j` of the `d_j` the rule of rectangles gives `(p_i − p_k)(d_j² − d_l²) + (q_j − q_l)(u_i² − u_k²) = 0`. So a
+  weighted sum of the `u_i²` vanishes on `S` whose weights are the differences of the `p_i`, and its rate shows that
+  these differences are zero; likewise for the `q_j`. Now the rate of the product no longer contains the mixing, but the
+  rate of this rate does, through `λ` and through the part that is common to all masses. This gives the exponent zero
+  for `λ` and the sum zero for the exponents of all nine masses. Two rates further on one finds `p = q` and
+  `Σ e_k y_k² = 0` for the exponents `e_k` of the `y_k`, then `Σ e_k y_k⁴ = Σ e_k y_k⁶ = 0`, and so `e = 0` because the
+  `y_k` are different. Hence `p = q = 0`. The same three steps with the numbers `b_i g_i²` leave no exponent for the
+  strengths. If the rule names the mixing alone, then `u`, `d`, `y`, `g` and `λ` can be changed at will, so they have no
+  exponents, and the rest is as in the item before. For the basic numbers: if `m < n`, there are exponents `s_i`, not
+  all zero, with `Σ s_i e_ik = 0` for all `k`. Then `∏ v_i^(s_i) = ∏ c_i^(s_i)` whenever the `v_i` are powers of basic
+  numbers as in the rule, so the rule fixes a product. In one single world `Σ s_i b_i g_i²` is the rate of
+  `Σ s_i log g_i`, and the rate of `Σ s_i (b_i g_i²)^n` is `2n Σ s_i (b_i g_i²)^(n+1)`. So three sums of powers vanish,
+  and three different numbers that are not zero allow this only for `s = 0`.
 - **Masses as the zeros of a function.** The wave comes back to its value exactly if `exp(2πi k) = 1`. In the flat space
   take `k_n = v + n (w − v)`. Then `|k_n|² = |v|² + 2 n ⟨v, w − v⟩ + n² |w − v|²` is larger for `n = 1` than for
   `n = 0`, so it rises with every further step, and `|k_n|` is at most `|v| + n (|v| + |w|)`. For `n = 2, …, 16` this
