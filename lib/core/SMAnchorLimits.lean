@@ -13,8 +13,10 @@ and mixings of the quarks, and of the electrons and neutrinos, can be the same a
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
 world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
 zeros of a function and about the unit ball of all states. Two parts say what the law of change leaves open and what a
-missing neutrino mass means for a rare decay of nuclei. The last one is about a ball that gains its directions by one
-and the same rule at every tick.
+missing neutrino mass means for a rare decay of nuclei. The last two are about a ball that gains one direction after the
+other: by one and the same rule at every tick, or with every new direction tied only to the one before, when the masses
+are the zeros of a polynomial that builds itself. That part also looks at the primes among these masses and at a ball
+that has no favourite among its states.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -171,6 +173,24 @@ Results that the head of `SMAnchor` does not list:
   fade but repeat, several masses can run away, in any ratios. If every tick brings a value of its own, the masses
   follow these values, up to the stretch of the band. If a rule without negative masses is multiplied by a factor whose
   size never grows from tick to tick, the masses follow the square of this factor.
+* **A polynomial that builds itself** (`masses_are_zeros_of_a_growing_polynomial`, `linked_ticks_give_different_masses`,
+  `every_tick_moves_every_mass`, `a_mass_stays_within_the_next_tie`, `a_special_first_tick_leaves_a_steady_mass`,
+  `any_different_masses_from_linked_ticks`, `famous_polynomials_build_themselves`, `simplest_ties_know_the_primes`): if
+  a ball gains one direction per tick and every new one is tied only to the one before, its masses are exactly the zeros
+  of a polynomial that each tick makes from the last two. If no tie is zero, all masses of a tick are different, and
+  none of them is still there at the next tick. But at every later tick there is a mass at most the size of the next tie
+  away, and a mass that comes from a special first tick can nearly stand still. Every list of different masses is
+  possible. If every new direction has the value 2 and the tie −1 to the one before, the product of all masses after `n`
+  ticks is `n + 1`, and `n + 1` is a prime number exactly if all these masses are there for the first time. In this ball
+  each tick also splits a prime, or the number 1, into its new masses (`each_tick_splits_a_prime`).
+* **A ball without a favourite** (`no_favourite_leaves_one_function`, `square_root_ties_have_no_favourite`,
+  `masses_rest_like_equal_charges`, `no_favourite_leaves_no_big_gap`): suppose that every new direction is tied equally
+  strongly to all states with a definite mass that are already there, and that this strength and the value of the new
+  direction are the same at every tick. Then only one function is left, up to the unit and the middle. Its zeros are
+  those of Hermite's polynomials. They sit like equal charges at rest, so there are no big gaps, and electron, muon and
+  tau are not among them without further particles in between. There are no big gaps either if every prime has its
+  particle and the mass is how often, on average per tick, the prime divides the number of the tick
+  (`primes_per_tick_leave_no_big_gap`).
 -/
 import SMAnchor
 
@@ -17755,5 +17775,1476 @@ theorem fading_rule_gives_a_ladder (real : ∀ k, c (-k) = starRingEnd ℂ (c k)
     · rw [out V _ oV x xV i hi, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
 
 end SameRuleAtEveryTick
+
+/-! ### A polynomial that builds itself
+
+Suppose again that the ball of all states gains one direction per tick, and that the expected mass of every old state
+stays as it was. In this section every new direction is tied only to the one before. That is a choice. Each tick `k`
+then brings two numbers: the value `a k` of its own direction and the tie `b k` to the next one. They can be different
+at every tick, so this is not one and the same rule as in the last section, and the ties reach back only one tick.
+
+The masses after `n` ticks are then exactly the zeros of a polynomial that builds itself: each tick makes the next one
+from the last two (`masses_are_zeros_of_a_growing_polynomial`). If the rule is made of whole numbers, so is the
+polynomial, and two well-known families of polynomials arise in this way (`famous_polynomials_build_themselves`).
+
+What does the growth do to the masses? If no tie is zero, all masses of a tick are different
+(`linked_ticks_give_different_masses`), and none of them is still there at the next tick
+(`every_tick_moves_every_mass`). But at every later tick there is a mass at most the size of the next tie away
+(`a_mass_stays_within_the_next_tie`). And a mass that comes from a special first tick can nearly stand still
+(`a_special_first_tick_leaves_a_steady_mass`).
+
+This way of building does not choose the masses: every list of different numbers is possible
+(`any_different_masses_from_linked_ticks`). In the simplest ball, where every new direction has the value 2 and the tie
+−1 to the one before, the masses say something about whole numbers: they tell which numbers are prime
+(`simplest_ties_know_the_primes`).
+
+All of this is textbook mathematics (V. Totik, *Orthogonal polynomials*, arXiv math/0512424, pages 79, 80, 85 and 86).
+Nothing here says that anything in nature gains directions, that particles are the zeros of such a polynomial or that
+they have to do with prime numbers.
+
+How the proofs go. The determinant of the table is expanded along its last row, where only two entries are not zero.
+That gives the rule for the polynomials. A state with a definite mass is fixed by its first entry, because every row
+gives the next entry from the two before. So no mass belongs to two independent states. Two polynomials in a row have no
+common zero, because then all earlier ones would be zero there too, and the first one is 1. That the masses of two ticks
+alternate comes from counting directions, as in the section on a ball that gains directions. A state of today, continued
+by zeros, is changed by later ticks only at one place. To find a rule for given masses, take the table with these masses
+on the diagonal and a state that has the same part in all directions, apply the table to it again and again, and make
+the results perpendicular one after the other.
+-/
+
+section GrowingPolynomial
+
+open scoped InnerProductSpace
+open Matrix Polynomial
+
+/-- a table that is zero except on its diagonal and right next to it -/
+private def threeLines {R : Type*} [Zero R] (d u l : ℕ → R) (n : ℕ) : Matrix (Fin n) (Fin n) R :=
+  .of fun i j => if (i : ℕ) = j then d i else if (i : ℕ) + 1 = j then u i else if (j : ℕ) + 1 = i then l j else 0
+
+/-- the polynomial that builds itself: it starts with `1` and `X - a 0`, and each later one is `X - a (n + 1)` times the
+last one minus `q n` times the one before -/
+noncomputable def growingPolynomial {R : Type*} [CommRing R] (a q : ℕ → R) : ℕ → R[X]
+  | 0 => 1
+  | 1 => X - C (a 0)
+  | n + 2 => (X - C (a (n + 1))) * growingPolynomial a q (n + 1) - C (q n) * growingPolynomial a q n
+
+/-- the table of a ball that gains one direction per tick, with every new direction tied only to the one before: `a k`
+is the value of the direction from tick `k`, and `b k` ties it to the next one. The entry the other way round is the
+mirror image of `b k`, and all other entries are zero. -/
+def chainTable (a : ℕ → ℝ) (b : ℕ → ℂ) (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
+  threeLines (fun k => (a k : ℂ)) b (fun k => starRingEnd ℂ (b k)) n
+
+/-- the determinant of such a table comes from those of the two smaller ones -/
+private theorem three_lines_det {R : Type*} [CommRing R] (d u l : ℕ → R) (n : ℕ) :
+    (threeLines d u l (n + 2)).det =
+      d (n + 1) * (threeLines d u l (n + 1)).det - u n * l n * (threeLines d u l n).det := by
+  have big : (threeLines d u l (n + 2)).submatrix Fin.castSucc Fin.castSucc = threeLines d u l (n + 1) := by
+    ext i j
+    simp [threeLines]
+  have lastRow : ∀ j : Fin n, threeLines d u l (n + 2) (Fin.last (n + 1)) j.castSucc.castSucc = 0 := fun j => by
+    have := j.isLt
+    simp only [threeLines, of_apply, Fin.val_last, Fin.val_castSucc]
+    split_ifs <;> first | omega | rfl
+  have lastColumn : ∀ i : Fin n, threeLines d u l (n + 2) i.castSucc.castSucc (Fin.last (n + 1)) = 0 := fun i => by
+    have := i.isLt
+    simp only [threeLines, of_apply, Fin.val_last, Fin.val_castSucc]
+    split_ifs <;> first | omega | rfl
+  have minor : ((threeLines d u l (n + 2)).submatrix Fin.castSucc (Fin.last n).castSucc.succAbove).det =
+      u n * (threeLines d u l n).det := by
+    have skip : ((Fin.last n).castSucc.succAbove (Fin.last n) : Fin (n + 2)) = Fin.last (n + 1) := by
+      rw [Fin.succAbove_castSucc_self]
+      rfl
+    have keep : ∀ j : Fin n, ((Fin.last n).castSucc.succAbove j.castSucc : Fin (n + 2)) = j.castSucc.castSucc :=
+      fun j => Fin.succAbove_of_castSucc_lt _ _ (Fin.castSucc_lt_castSucc_iff.2 (Fin.castSucc_lt_last j))
+    have small : ((threeLines d u l (n + 2)).submatrix Fin.castSucc (Fin.last n).castSucc.succAbove).submatrix
+        Fin.castSucc Fin.castSucc = threeLines d u l n := by
+      ext i j
+      rw [submatrix_apply, submatrix_apply, keep]
+      simp [threeLines]
+    rw [det_succ_column _ (Fin.last n), Fin.sum_univ_castSucc, Finset.sum_eq_zero fun i _ => ?_, zero_add,
+      Fin.succAbove_last, small, submatrix_apply, skip, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
+    · congr 1
+      simp [threeLines]
+    · rw [submatrix_apply, skip, lastColumn, mul_zero, zero_mul]
+  rw [det_succ_row _ (Fin.last (n + 1)), Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
+    Finset.sum_eq_zero fun j _ => by rw [lastRow, mul_zero, zero_mul], Fin.succAbove_last, big, minor]
+  have e1 : threeLines d u l (n + 2) (Fin.last (n + 1)) (Fin.last n).castSucc = l n := by
+    simp only [threeLines, of_apply, Fin.val_last, Fin.val_castSucc]
+    split_ifs <;> first | omega | rfl
+  have e2 : threeLines d u l (n + 2) (Fin.last (n + 1)) (Fin.last (n + 1)) = d (n + 1) := by simp [threeLines]
+  rw [e1, e2, Fin.val_last, Fin.val_castSucc, Fin.val_last, ← two_mul, pow_mul, neg_one_sq, one_pow,
+    show n + 1 + n = 2 * n + 1 by ring, pow_succ, pow_mul, neg_one_sq, one_pow]
+  ring
+
+/-- the polynomial that belongs to such a table builds itself -/
+private theorem growing_polynomial_is_charpoly {R : Type*} [CommRing R] (a u l : ℕ → R) : ∀ n,
+    (threeLines a u l n).charpoly = growingPolynomial a (fun k => u k * l k) n
+  | 0 => by simp [growingPolynomial]
+  | 1 => by
+    rw [Matrix.charpoly, det_unique, charmatrix_apply]
+    simp [growingPolynomial, threeLines]
+  | n + 2 => by
+    have change : ∀ m, charmatrix (threeLines a u l m) =
+        threeLines (fun k => X - C (a k)) (fun k => -C (u k)) (fun k => -C (l k)) m := fun m => by
+      ext i j : 2
+      rw [charmatrix_apply]
+      simp only [threeLines, of_apply, diagonal_apply]
+      by_cases h : i = j
+      · subst h
+        simp
+      · have h1 : (i : ℕ) ≠ j := fun e => h (Fin.ext e)
+        rw [ite_eq_right h, ite_eq_right h1, ite_eq_right h1]
+        split_ifs <;> simp
+    rw [growingPolynomial, ← growing_polynomial_is_charpoly a u l (n + 1), ← growing_polynomial_is_charpoly a u l n,
+      Matrix.charpoly, Matrix.charpoly, Matrix.charpoly, change, change, change, three_lines_det, neg_mul_neg, C_mul]
+
+/-- this table is equal to its own mirror image -/
+private theorem chain_table_real (a : ℕ → ℝ) (b : ℕ → ℂ) (n : ℕ) : (chainTable a b n).IsHermitian := by
+  ext i j
+  rw [conjTranspose_apply, chainTable]
+  simp only [threeLines, of_apply, Complex.star_def]
+  by_cases h : (i : ℕ) = j
+  · have h1 : i = j := Fin.ext h
+    subst h1
+    simp
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
+    by_cases h2 : (i : ℕ) + 1 = j
+    · rw [ite_eq_left h2, ite_eq_right (by omega), ite_eq_left h2, Complex.conj_conj]
+    · rw [ite_eq_right h2]
+      by_cases h3 : (j : ℕ) + 1 = i
+      · rw [ite_eq_left h3, ite_eq_right h2, ite_eq_left h3]
+      · rw [ite_eq_right h3, ite_eq_right h3, ite_eq_right h2, map_zero]
+
+/-- changing the kind of number before or after building gives the same polynomial -/
+private theorem growing_polynomial_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (a q : ℕ → R) : ∀ n,
+    (growingPolynomial a q n).map f = growingPolynomial (fun k => f (a k)) (fun k => f (q k)) n
+  | 0 => by simp [growingPolynomial]
+  | 1 => by simp [growingPolynomial]
+  | n + 2 => by
+    rw [growingPolynomial, growingPolynomial, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_mul,
+      growing_polynomial_map f a q (n + 1), growing_polynomial_map f a q n]
+    simp
+
+/-- the masses are the zeros of the characteristic polynomial -/
+private theorem mass_iff_charpoly {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (E : ℝ) :
+    IsMassOf A E ↔ A.charpoly.eval (E : ℂ) = 0 := by
+  rw [Matrix.eval_charpoly, ← exists_mulVec_eq_zero_iff]
+  refine exists_congr fun v => and_congr_right fun _ => ?_
+  rw [sub_mulVec, sub_eq_zero, scalar_apply, diagonal_const_mulVec, eq_comm]
+
+/-- **If a ball gains one direction per tick and every new direction is tied only to the one before, its masses after
+`n` ticks are exactly the zeros of a polynomial that builds itself: each tick makes the next one from the last two.**
+The ticks are numbered from zero. Tick `k` brings the value `a k`, and `b k` ties it to the next one. The polynomials
+are `P 0 = 1`, `P 1 = x - a 0` and `P (n + 2) = (x - a (n + 1)) * P (n + 1) - |b n| ^ 2 * P n` (`growingPolynomial`). So
+the function whose zeros are the masses changes at every tick. The rule, that is all `a k` and `b k`, has to be put in.
+This is textbook knowledge (V. Totik, *Orthogonal polynomials*, arXiv math/0512424, page 86). -/
+theorem masses_are_zeros_of_a_growing_polynomial (a : ℕ → ℝ) (b : ℕ → ℂ) (n : ℕ) (E : ℝ) :
+    IsMassOf (chainTable a b n) E ↔ (growingPolynomial a (fun k => ‖b k‖ ^ 2) n).eval E = 0 := by
+  have h1 : (chainTable a b n).charpoly = (growingPolynomial a (fun k => ‖b k‖ ^ 2) n).map Complex.ofRealHom := by
+    rw [growing_polynomial_map, chainTable, growing_polynomial_is_charpoly]
+    congr 1
+    ext k
+    rw [Complex.mul_conj']
+    simp
+  have h2 : (chainTable a b n).charpoly.eval (E : ℂ) = ((growingPolynomial a (fun k => ‖b k‖ ^ 2) n).eval E : ℝ) := by
+    rw [h1, Polynomial.eval_map]
+    exact Polynomial.eval₂_at_apply Complex.ofRealHom E
+  rw [← Complex.ofReal_eq_zero, ← h2, mass_iff_charpoly]
+
+/-- a state with a definite mass whose first entry is zero is zero -/
+private theorem first_entry_fixes {a : ℕ → ℝ} {b : ℕ → ℂ} {n : ℕ} (hb : ∀ k, k + 1 < n → b k ≠ 0) {E : ℂ}
+    {v : Fin n → ℂ} (hv : chainTable a b n *ᵥ v = E • v) (first : ∀ i : Fin n, (i : ℕ) = 0 → v i = 0) : v = 0 := by
+  have all : ∀ k : ℕ, ∀ i : Fin n, (i : ℕ) ≤ k → v i = 0 := fun k => by
+    induction k with
+    | zero => exact fun i hi => first i (by omega)
+    | succ k ih =>
+      intro i hi
+      rcases Nat.lt_or_ge (i : ℕ) (k + 1) with h | h
+      · exact ih i (by omega)
+      · have hk : k < n := by have := i.isLt; omega
+        have row := congrFun hv ⟨k, hk⟩
+        rw [Pi.smul_apply, ih ⟨k, hk⟩ le_rfl, smul_zero, mulVec, dotProduct, Finset.sum_eq_single i] at row
+        · refine (mul_eq_zero.1 row).resolve_left ?_
+          simp only [chainTable, threeLines, of_apply]
+          rw [ite_eq_right (by omega), ite_eq_left (by omega)]
+          exact hb k (by have := i.isLt; omega)
+        · intro j _ hj
+          rcases Nat.lt_or_ge k (j : ℕ) with h1 | h1
+          · have h2 : (j : ℕ) ≠ i := fun e => hj (Fin.ext e)
+            simp only [chainTable, threeLines, of_apply]
+            rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), zero_mul]
+          · rw [ih j h1, mul_zero]
+        · exact fun h1 => absurd (Finset.mem_univ i) h1
+  exact funext fun i => all i i le_rfl
+
+/-- the masses in order of size, each with its state -/
+private theorem list_of_masses {a : ℕ → ℝ} {b : ℕ → ℂ} {n : ℕ} (hb : ∀ k, k + 1 < n → b k ≠ 0) :
+    ∃ (e : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n))) (m : Fin n → ℝ), StrictMono m ∧
+      (∀ j, Matrix.toEuclideanLin (chainTable a b n) (e j) = (m j : ℂ) • e j) ∧
+        ∀ E, IsMassOf (chainTable a b n) E ↔ ∃ j, E = m j := by
+  have hT := Matrix.isSymmetric_toEuclideanLin_iff.2 (chain_table_real a b n)
+  set e := hT.eigenvectorBasis finrank_euclideanSpace_fin with he
+  set m := hT.eigenvalues finrank_euclideanSpace_fin with hm
+  have own : ∀ i, Matrix.toEuclideanLin (chainTable a b n) (e i) = (m i : ℂ) • e i :=
+    hT.apply_eigenvectorBasis finrank_euclideanSpace_fin
+  have keep : ∀ i, chainTable a b n *ᵥ (e i).ofLp = (m i : ℂ) • (e i).ofLp := fun i =>
+    congrArg WithLp.ofLp (own i)
+  have some : ∀ i, (e i).ofLp ≠ 0 := fun i h => by
+    have h1 := e.orthonormal.1 i
+    rw [show e i = 0 from WithLp.ofLp_injective 2 h, norm_zero] at h1
+    exact zero_ne_one h1
+  have inj : Function.Injective m := fun i j h => by
+    by_contra hij
+    have hn : 0 < n := lt_of_le_of_lt (Nat.zero_le _) i.isLt
+    have mix : ((e j).ofLp ⟨0, hn⟩) • e i - ((e i).ofLp ⟨0, hn⟩) • e j = 0 := WithLp.ofLp_injective 2
+      (first_entry_fixes hb (E := (m i : ℂ)) (by
+        rw [WithLp.ofLp_sub, WithLp.ofLp_smul, WithLp.ofLp_smul, mulVec_sub, mulVec_smul, mulVec_smul, keep, keep, ← h,
+          smul_sub, smul_comm (m i : ℂ), smul_comm (m i : ℂ)]) fun k hk => by
+        rw [show k = ⟨0, hn⟩ from Fin.ext hk, WithLp.ofLp_sub, WithLp.ofLp_smul, WithLp.ofLp_smul, Pi.sub_apply,
+          Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_comm, sub_self])
+    have h1 := congrArg (fun z => ⟪e j, z⟫_ℂ) mix
+    simp only [inner_sub_right, inner_smul_right, e.inner_eq_ite, inner_zero_right, ite_true, mul_one,
+      ite_eq_right (Ne.symm hij), mul_zero, zero_sub, neg_eq_zero] at h1
+    exact some i (first_entry_fixes hb (keep i) fun k hk => by rw [show k = ⟨0, hn⟩ from Fin.ext hk, h1])
+  refine ⟨e.reindex Fin.revPerm, fun j => m (Fin.rev j), Monotone.strictMono_of_injective (fun i j h =>
+    hT.eigenvalues_antitone finrank_euclideanSpace_fin (Fin.rev_le_rev.2 h)) (inj.comp Fin.rev_injective),
+    fun j => by rw [OrthonormalBasis.reindex_apply]; exact own _, fun E => ?_⟩
+  constructor
+  · rintro ⟨v, v0, hv⟩
+    by_contra! none
+    refine v0 (show (WithLp.toLp 2 v : EuclideanSpace ℂ (Fin n)).ofLp = 0 from ?_)
+    have part : ∀ j, ⟪e j, WithLp.toLp 2 v⟫_ℂ = 0 := fun j => by
+      have h1 := hT (e j) (WithLp.toLp 2 v)
+      rw [own, inner_smul_left, Complex.conj_ofReal, show Matrix.toEuclideanLin (chainTable a b n) (WithLp.toLp 2 v) =
+        (E : ℂ) • WithLp.toLp 2 v from WithLp.ofLp_injective 2 hv, inner_smul_right] at h1
+      have h2 : ((m j - E : ℝ) : ℂ) * ⟪e j, WithLp.toLp 2 v⟫_ℂ = 0 := by
+        push_cast
+        rw [sub_mul, h1, sub_self]
+      refine (mul_eq_zero.1 h2).resolve_left fun h3 => none (Fin.rev j) ?_
+      rw [Fin.rev_rev]
+      exact (sub_eq_zero.1 (Complex.ofReal_eq_zero.1 h3)).symm
+    have h3 := e.sum_sq_norm_inner_right (WithLp.toLp 2 v)
+    simp only [part, norm_zero, zero_pow two_ne_zero, Finset.sum_const_zero] at h3
+    rw [norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h3.symm)]
+    rfl
+  · rintro ⟨j, rfl⟩
+    exact ⟨_, some _, keep _⟩
+
+/-- **If a ball gains one direction per tick, every new direction is tied only to the one before, and no tie is zero,
+there are `n` different masses after `n` ticks.** `m` lists them in order of size. There are as many masses as
+directions, so no mass belongs to two independent states. This is textbook knowledge (V. Totik, *Orthogonal
+polynomials*, arXiv math/0512424, page 86). -/
+theorem linked_ticks_give_different_masses {a : ℕ → ℝ} {b : ℕ → ℂ} {n : ℕ} (hb : ∀ k, k + 1 < n → b k ≠ 0) :
+    ∃ m : Fin n → ℝ, StrictMono m ∧ ∀ E, IsMassOf (chainTable a b n) E ↔ ∃ j, E = m j :=
+  let ⟨_, m, up, _, all⟩ := list_of_masses hb
+  ⟨m, up, all⟩
+
+/-- the highest power in each of these polynomials is the number of ticks, and the number in front of it is 1 -/
+private theorem growing_polynomial_monic {R : Type*} [CommRing R] [Nontrivial R] (a q : ℕ → R) : ∀ n,
+    (growingPolynomial a q n).Monic ∧ (growingPolynomial a q n).natDegree = n
+  | 0 => ⟨monic_one, natDegree_one⟩
+  | 1 => ⟨monic_X_sub_C _, natDegree_X_sub_C _⟩
+  | n + 2 => by
+    obtain ⟨h1, h2⟩ := growing_polynomial_monic a q (n + 1)
+    obtain ⟨h3, h4⟩ := growing_polynomial_monic a q n
+    have h5 : ((X - C (a (n + 1))) * growingPolynomial a q (n + 1)).natDegree = n + 2 := by
+      rw [(monic_X_sub_C _).natDegree_mul h1, natDegree_X_sub_C, h2]
+      ring
+    have h6 : (C (q n) * growingPolynomial a q n).natDegree <
+        ((X - C (a (n + 1))) * growingPolynomial a q (n + 1)).natDegree := by
+      rw [h5]
+      exact lt_of_le_of_lt (natDegree_C_mul_le _ _) (by omega)
+    rw [growingPolynomial]
+    refine ⟨((monic_X_sub_C _).mul h1).sub_of_left (degree_lt_degree h6), ?_⟩
+    rw [natDegree_sub_eq_left_of_natDegree_lt h6, h5]
+
+/-- two of these polynomials in a row have no zero in common -/
+private theorem no_common_zero {a q : ℕ → ℝ} {E : ℝ} : ∀ {n : ℕ}, (∀ k < n, q k ≠ 0) →
+    (growingPolynomial a q n).eval E = 0 → (growingPolynomial a q (n + 1)).eval E ≠ 0
+  | 0, _, h, _ => by simp [growingPolynomial] at h
+  | n + 1, hq, h, h1 => by
+    rw [growingPolynomial, eval_sub, eval_mul, h, mul_zero, zero_sub, neg_eq_zero, eval_mul, eval_C] at h1
+    exact no_common_zero (fun k hk => hq k (by omega)) ((mul_eq_zero.1 h1).resolve_left (hq n (by omega))) h
+
+/-- a state of the first `n` ticks, seen after one more tick -/
+private noncomputable def oneMoreTick (n : ℕ) : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin (n + 1)) where
+  toFun x := WithLp.toLp 2 (Fin.snoc (α := fun _ => ℂ) x.ofLp 0)
+  map_add' x y := by
+    ext i
+    refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
+  map_smul' c x := by
+    ext i
+    refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
+
+/-- its length and its expected mass stay as they were -/
+private theorem one_more_tick_keeps (a : ℕ → ℝ) (b : ℕ → ℂ) {n : ℕ} (x : EuclideanSpace ℂ (Fin n)) :
+    ‖oneMoreTick n x‖ = ‖x‖ ∧ ⟪oneMoreTick n x, Matrix.toEuclideanLin (chainTable a b (n + 1)) (oneMoreTick n x)⟫_ℂ =
+      ⟪x, Matrix.toEuclideanLin (chainTable a b n) x⟫_ℂ := by
+  have old : ∀ i : Fin n, (oneMoreTick n x).ofLp i.castSucc = x.ofLp i := fun i => by simp [oneMoreTick]
+  have new : (oneMoreTick n x).ofLp (Fin.last n) = 0 := by simp [oneMoreTick]
+  constructor
+  · rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, Fin.sum_univ_castSucc]
+    simp only [old, new, norm_zero, zero_pow two_ne_zero, add_zero]
+  · rw [PiLp.inner_apply, PiLp.inner_apply, Fin.sum_univ_castSucc, new, inner_zero_left, add_zero]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [old, Matrix.toLpLin_apply, Matrix.toLpLin_apply]
+    congr 1
+    change ∑ j, chainTable a b (n + 1) i.castSucc j * (oneMoreTick n x).ofLp j = ∑ j, chainTable a b n i j * x.ofLp j
+    rw [Fin.sum_univ_castSucc, new, mul_zero, add_zero]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [old]
+    simp [chainTable, threeLines]
+
+/-- **If a ball gains one direction per tick, every new direction is tied only to the one before, and no tie is zero, no
+mass is still there at the next tick: the old and the new masses alternate.** `m` lists the `n` masses before the tick,
+and `m'` lists the `n + 1` masses after it, both in order of size. Every old mass lies strictly between two new
+neighbours. So there is one new mass in every gap between the old ones, one below all of them and one above. This is
+textbook knowledge (V. Totik, *Orthogonal polynomials*, arXiv math/0512424, pages 79 and 80).
+`new_masses_sit_between_the_old` says what is left of it for other ties. -/
+theorem every_tick_moves_every_mass {a : ℕ → ℝ} {b : ℕ → ℂ} {n : ℕ} (hb : ∀ k < n, b k ≠ 0) :
+    ∃ (m : Fin n → ℝ) (m' : Fin (n + 1) → ℝ), (∀ E, IsMassOf (chainTable a b n) E ↔ ∃ j, E = m j) ∧
+      (∀ E, IsMassOf (chainTable a b (n + 1)) E ↔ ∃ j, E = m' j) ∧
+        ∀ j : Fin n, m' j.castSucc < m j ∧ m j < m' j.succ := by
+  obtain ⟨e, m, up, own, all⟩ := list_of_masses (a := a) (b := b) (n := n) fun k hk => hb k (by omega)
+  obtain ⟨e', m', up', own', all'⟩ := list_of_masses (a := a) (b := b) (n := n + 1) fun k hk => hb k (by omega)
+  have hT := Matrix.isSymmetric_toEuclideanLin_iff.2 (chain_table_real a b n)
+  have hT' := Matrix.isSymmetric_toEuclideanLin_iff.2 (chain_table_real a b (n + 1))
+  have inj : Function.Injective (oneMoreTick n) := (injective_iff_map_eq_zero _).2 fun x hx =>
+    norm_eq_zero.1 (by rw [← (one_more_tick_keeps a b x).1, hx, norm_zero])
+  have differ : ∀ i j, m' i ≠ m j := fun i j h => by
+    have h1 := (masses_are_zeros_of_a_growing_polynomial a b n (m j)).1 ((all _).2 ⟨j, rfl⟩)
+    have h2 := (masses_are_zeros_of_a_growing_polynomial a b (n + 1) (m j)).1 ((all' _).2 ⟨i, h.symm⟩)
+    exact no_common_zero (fun k hk => pow_ne_zero 2 (norm_ne_zero_iff.2 (hb k hk))) h1 h2
+  refine ⟨m, m', all, all', fun j => ⟨lt_of_le_of_ne ?_ (differ _ _), lt_of_le_of_ne ?_ (differ _ _).symm⟩⟩
+  · obtain ⟨U, dU, oU⟩ := part_of_list e' (Finset.Ici j.castSucc)
+    obtain ⟨V, dV, oV⟩ := part_of_list e (Finset.Iic j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V.map (oneMoreTick n)) (by
+      rw [← (Submodule.equivMapOfInjective (oneMoreTick n) inj V).finrank_eq, dU, dV, finrank_euclideanSpace_fin,
+        Fin.card_Ici, Fin.card_Iic, Fin.val_castSucc]
+      omega)
+    obtain ⟨y, yV, rfl⟩ := Submodule.mem_map.1 xV
+    have h1 := (height_between _ hT' own' (oU _ xU) (m' j.castSucc)).1 fun i hi => up'.monotone (Finset.mem_Ici.1 hi)
+    have h2 := (height_between _ hT own (oV _ yV) (m j)).2 fun i hi => up.monotone (Finset.mem_Iic.1 hi)
+    rw [(one_more_tick_keeps a b y).2, (one_more_tick_keeps a b y).1] at h1
+    rw [(one_more_tick_keeps a b y).1] at pos
+    exact le_of_mul_le_mul_right (h1.trans h2) pos
+  · obtain ⟨U, dU, oU⟩ := part_of_list e' (Finset.Iic j.succ)
+    obtain ⟨V, dV, oV⟩ := part_of_list e (Finset.Ici j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V.map (oneMoreTick n)) (by
+      rw [← (Submodule.equivMapOfInjective (oneMoreTick n) inj V).finrank_eq, dU, dV, finrank_euclideanSpace_fin,
+        Fin.card_Ici, Fin.card_Iic, Fin.val_succ]
+      omega)
+    obtain ⟨y, yV, rfl⟩ := Submodule.mem_map.1 xV
+    have h1 := (height_between _ hT' own' (oU _ xU) (m' j.succ)).2 fun i hi => up'.monotone (Finset.mem_Iic.1 hi)
+    have h2 := (height_between _ hT own (oV _ yV) (m j)).1 fun i hi => up.monotone (Finset.mem_Ici.1 hi)
+    rw [(one_more_tick_keeps a b y).2, (one_more_tick_keeps a b y).1] at h1
+    rw [(one_more_tick_keeps a b y).1] at pos
+    exact le_of_mul_le_mul_right (h2.trans h1) pos
+
+/-- **If a ball gains one direction per tick and every new direction is tied only to the one before, then for every mass
+of today there is at every later tick a mass that differs from it by at most the size of the next tie.** Here the ball
+has `n + 1` directions today and gains `m` more, and `b n` is the tie between the last one of today and the first new
+one. How large the later ties are does not matter. So in this sense the masses settle down if the ties fade. Which one
+of the later masses it is, is not said. -/
+theorem a_mass_stays_within_the_next_tie (a : ℕ → ℝ) (b : ℕ → ℂ) (n m : ℕ) {E : ℝ}
+    (now : IsMassOf (chainTable a b (n + 1)) E) :
+    ∃ E', IsMassOf (chainTable a b (n + 1 + m)) E' ∧ |E' - E| ≤ ‖b n‖ := by
+  obtain ⟨v, v0, hv⟩ := now
+  set w : Fin (n + 1 + m) → ℂ := Fin.append v 0 with hw
+  have old : ∀ i, w (Fin.castAdd m i) = v i := fun i => Fin.append_left _ _ i
+  have new : ∀ i, w (Fin.natAdd (n + 1) i) = 0 := fun i => Fin.append_right _ _ i
+  have size : ∑ i, ‖w i‖ ^ 2 = ∑ i, ‖v i‖ ^ 2 := by
+    rw [Fin.sum_univ_add]
+    simp only [old, new, norm_zero, zero_pow two_ne_zero, Finset.sum_const_zero, add_zero]
+  have pos : 0 < ∑ i, ‖w i‖ ^ 2 := by
+    rw [size]
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 v0
+    exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i, Finset.mem_univ _, pow_pos (norm_pos_iff.2 hi) 2⟩
+  have row : ∀ i, (chainTable a b (n + 1 + m) *ᵥ w) i =
+      ∑ j : Fin (n + 1), chainTable a b (n + 1 + m) i (Fin.castAdd m j) * v j := fun i => by
+    rw [mulVec, dotProduct, Fin.sum_univ_add]
+    simp only [old, new, mul_zero, Finset.sum_const_zero, add_zero]
+  have first : ∀ i : Fin (n + 1), (chainTable a b (n + 1 + m) *ᵥ w) (Fin.castAdd m i) = E * v i := fun i => by
+    have h1 := congrFun hv i
+    rw [Pi.smul_apply, smul_eq_mul, mulVec, dotProduct] at h1
+    rw [row, ← h1]
+    exact Finset.sum_congr rfl fun j _ => by simp [chainTable, threeLines]
+  have later : ∀ i : Fin m, (chainTable a b (n + 1 + m) *ᵥ w) (Fin.natAdd (n + 1) i) =
+      if (i : ℕ) = 0 then starRingEnd ℂ (b n) * v (Fin.last n) else 0 := fun i => by
+    rw [row, Fin.sum_univ_castSucc, Finset.sum_eq_zero fun j _ => ?_, zero_add]
+    · simp only [chainTable, threeLines, of_apply, Fin.val_natAdd, Fin.val_castAdd, Fin.val_last]
+      split_ifs <;> first | omega | rfl | rw [zero_mul]
+    · have hj := j.isLt
+      simp only [chainTable, threeLines, of_apply, Fin.val_natAdd, Fin.val_castAdd, Fin.val_castSucc]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), zero_mul]
+  refine near_mass (chain_table_real a b _) pos (norm_nonneg (b n)) ?_
+  rw [size, Fin.sum_univ_add]
+  simp only [first, old, sub_self, norm_zero, zero_pow two_ne_zero, Finset.sum_const_zero, zero_add, later, new,
+    mul_zero, sub_zero]
+  have last : ∑ i : Fin m, ‖if (i : ℕ) = 0 then starRingEnd ℂ (b n) * v (Fin.last n) else 0‖ ^ 2 ≤
+      ‖b n‖ ^ 2 * ‖v (Fin.last n)‖ ^ 2 := by
+    rcases m with _ | m
+    · simpa using by positivity
+    · rw [Fin.sum_univ_succ]
+      simp [mul_pow]
+  exact last.trans (mul_le_mul_of_nonneg_left (Finset.single_le_sum (f := fun i => ‖v i‖ ^ 2) (fun _ _ => sq_nonneg _)
+    (Finset.mem_univ (Fin.last n))) (sq_nonneg _))
+
+/-- one row of the table applied to a list of numbers -/
+private theorem chain_row (a : ℕ → ℝ) (b : ℕ → ℂ) (n : ℕ) (w : ℕ → ℂ) (i : Fin n) :
+    (chainTable a b n *ᵥ fun j : Fin n => w j) i = a i * w i + (if (i : ℕ) + 1 < n then b i * w (i + 1) else 0) +
+      if 1 ≤ (i : ℕ) then starRingEnd ℂ (b (i - 1)) * w (i - 1) else 0 := by
+  have pickOne : ∀ (u : ℕ → ℂ) (k : ℕ), ∑ j : Fin n, (if (j : ℕ) = k then u j else 0) = if k < n then u k else 0 :=
+    fun u k => by
+      rw [Fin.sum_univ_eq_sum_range (fun j => if j = k then u j else 0) n, Finset.sum_ite_eq']
+      simp only [Finset.mem_range]
+  have h1 : ∀ j : Fin n, chainTable a b n i j * w j = ((if (j : ℕ) = i then a i * w j else 0) +
+      if (j : ℕ) = i + 1 then b i * w j else 0) +
+        if (j : ℕ) = i - 1 then (if 1 ≤ (i : ℕ) then starRingEnd ℂ (b j) * w j else 0) else 0 := fun j => by
+    simp only [chainTable, threeLines, of_apply]
+    by_cases h2 : (i : ℕ) = j
+    · rw [ite_eq_left h2, ite_eq_left h2.symm, ite_eq_right (by omega), add_zero]
+      by_cases h3 : 1 ≤ (i : ℕ)
+      · rw [ite_eq_right (by omega), add_zero]
+      · rw [ite_eq_right h3, ite_self, add_zero]
+    · rw [ite_eq_right h2, ite_eq_right (Ne.symm h2), zero_add]
+      by_cases h3 : (i : ℕ) + 1 = j
+      · rw [ite_eq_left h3, ite_eq_left h3.symm, ite_eq_right (by omega), add_zero]
+      · rw [ite_eq_right h3, ite_eq_right (Ne.symm h3), zero_add]
+        by_cases h4 : (j : ℕ) + 1 = i
+        · rw [ite_eq_left h4, ite_eq_left (by omega), ite_eq_left (by omega)]
+        · rw [ite_eq_right h4, zero_mul]
+          by_cases h5 : 1 ≤ (i : ℕ)
+          · rw [ite_eq_right (by omega)]
+          · rw [ite_eq_right h5, ite_self]
+  have hi := i.isLt
+  rw [mulVec, dotProduct, Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    pickOne (fun j => a i * w j), pickOne (fun j => b i * w j),
+    pickOne (fun j => if 1 ≤ (i : ℕ) then starRingEnd ℂ (b j) * w j else 0), ite_eq_left hi,
+    ite_eq_left (show (i : ℕ) - 1 < n by omega)]
+
+/-- **A mass can nearly stand still while the ball grows: if every new direction is tied only to the one before, by 1,
+and all directions have the value 0 except the first one, with a value `A` of size above 1, then after `n` ticks there
+is a mass at most `1 / |A| ^ n` away from `A + 1 / A`.** In the formula the number of ticks is `n + 1`, so that there is
+at least one. By `every_tick_moves_every_mass` no mass stays exactly the same, so this one keeps moving, but less and
+less. `A` is put in by hand, and this is only one example. In a long row of atoms it is the state that an unusual atom
+at the end holds (S. Longhi, arXiv 1406.6380, section 2.1). -/
+theorem a_special_first_tick_leaves_a_steady_mass {A : ℝ} (hA : 1 < |A|) (n : ℕ) :
+    ∃ E, IsMassOf (chainTable (fun k => if k = 0 then A else 0) (fun _ => 1) (n + 1)) E ∧
+      |E - (A + A⁻¹)| ≤ |A|⁻¹ ^ (n + 1) := by
+  have A0 : A ≠ 0 := fun h => by rw [h, abs_zero] at hA; exact absurd hA (by norm_num)
+  have Ac : (A : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 A0
+  have one : (1 : ℝ) ≤ ∑ i : Fin (n + 1), ‖((A : ℂ)⁻¹) ^ (i : ℕ)‖ ^ 2 := by
+    refine le_trans ?_ (Finset.single_le_sum (f := fun i : Fin (n + 1) => ‖((A : ℂ)⁻¹) ^ (i : ℕ)‖ ^ 2)
+      (fun _ _ => sq_nonneg _) (Finset.mem_univ 0))
+    simp
+  refine near_mass (chain_table_real _ _ _) (v := fun i : Fin (n + 1) => ((A : ℂ)⁻¹) ^ (i : ℕ)) (by linarith)
+    (by positivity) ?_
+  have row : ∀ i : Fin (n + 1), (chainTable (fun k => if k = 0 then A else 0) (fun _ => 1) (n + 1) *ᵥ
+      fun i : Fin (n + 1) => ((A : ℂ)⁻¹) ^ (i : ℕ)) i - ((A + A⁻¹ : ℝ) : ℂ) * ((A : ℂ)⁻¹) ^ (i : ℕ) =
+        if i = Fin.last n then -((A : ℂ)⁻¹) ^ (n + 1) else 0 := fun i => by
+    have hi := i.isLt
+    have h1 : (A : ℂ) * (A : ℂ)⁻¹ = 1 := mul_inv_cancel₀ Ac
+    rw [chain_row _ _ _ (fun k => ((A : ℂ)⁻¹) ^ k)]
+    rw [Complex.ofReal_add, Complex.ofReal_inv, map_one]
+    generalize (A : ℂ)⁻¹ = q at h1 ⊢
+    have whole : i = Fin.last n ↔ ¬ (i : ℕ) + 1 < (n + 1) := by
+      rw [Fin.ext_iff, Fin.val_last]
+      omega
+    rcases Nat.eq_zero_or_pos (i : ℕ) with h2 | h2
+    · rw [h2, ite_eq_left rfl, ite_eq_right (show ¬ 1 ≤ 0 by omega)]
+      by_cases h3 : i = Fin.last n
+      · have h4 : n = 0 := by rw [h3, Fin.val_last] at h2; exact h2
+        rw [ite_eq_left h3, ite_eq_right (show ¬ 0 + 1 < (n + 1) by omega), h4]
+        ring
+      · rw [ite_eq_right h3, ite_eq_left (show 0 + 1 < (n + 1) by rw [whole, not_not, h2] at h3; exact h3)]
+        ring
+    · obtain ⟨k, hk⟩ : ∃ k, (i : ℕ) = k + 1 := ⟨i - 1, by omega⟩
+      rw [hk, ite_eq_right (Nat.succ_ne_zero k), ite_eq_left (show 1 ≤ k + 1 by omega), Nat.add_sub_cancel,
+        Complex.ofReal_zero]
+      by_cases h3 : i = Fin.last n
+      · have h4 : n = k + 1 := by rw [h3, Fin.val_last] at hk; exact hk
+        rw [ite_eq_left h3, ite_eq_right (show ¬ k + 1 + 1 < (n + 1) by omega), h4]
+        linear_combination (-(q ^ k)) * h1
+      · rw [ite_eq_right h3, ite_eq_left (show k + 1 + 1 < (n + 1) by rw [whole, not_not, hk] at h3; exact h3)]
+        linear_combination (-(q ^ k)) * h1
+  simp only [row]
+  rw [Finset.sum_eq_single (Fin.last n) (fun i _ hi => by rw [ite_eq_right hi, norm_zero, zero_pow two_ne_zero])
+    fun h => absurd (Finset.mem_univ _) h, ite_eq_left rfl, norm_neg, norm_pow, norm_inv, Complex.norm_real,
+    Real.norm_eq_abs]
+  exact le_mul_of_one_le_right (sq_nonneg _) one
+
+/-- the masses do not depend on the basis in which the table is written -/
+private theorem masses_in_any_basis {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {n : ℕ}
+    (e : OrthonormalBasis (Fin n) ℂ F) (D : F →ₗ[ℂ] F) {A : Matrix (Fin n) (Fin n) ℂ}
+    (hA : ∀ i j, A i j = ⟪e i, D (e j)⟫_ℂ) (E : ℝ) : IsMassOf A E ↔ ∃ x, x ≠ 0 ∧ D x = (E : ℂ) • x := by
+  have key : ∀ x, A *ᵥ (e.repr x).ofLp = (e.repr (D x)).ofLp := fun x => by
+    ext i
+    have h1 : D x = ∑ j, ⟪e j, x⟫_ℂ • D (e j) := by
+      conv_lhs => rw [← e.sum_repr x, map_sum]
+      exact Finset.sum_congr rfl fun j _ => by rw [map_smul, e.repr_apply_apply]
+    rw [e.repr_apply_apply, h1, inner_sum, mulVec, dotProduct]
+    exact Finset.sum_congr rfl fun j _ => by rw [inner_smul_right, hA, e.repr_apply_apply, mul_comm]
+  constructor
+  · rintro ⟨v, v0, hv⟩
+    refine ⟨e.repr.symm (WithLp.toLp 2 v), fun h => v0 ?_, e.repr.injective (WithLp.ofLp_injective 2 ?_)⟩
+    · have h1 := (e.repr.symm.map_eq_zero_iff).1 h
+      exact congrArg WithLp.ofLp h1
+    · rw [← key, LinearIsometryEquiv.apply_symm_apply, map_smul, LinearIsometryEquiv.apply_symm_apply]
+      exact hv
+  · rintro ⟨x, x0, hx⟩
+    refine ⟨(e.repr x).ofLp, fun h => x0 (e.repr.map_eq_zero_iff.1 (WithLp.ofLp_injective 2 h)), ?_⟩
+    rw [key, hx, map_smul]
+    rfl
+
+/-- **Every finite list of different numbers is the list of masses of a ball that gains one direction per tick, with
+every new direction tied only to the one before and no tie zero.** So this way of building does not choose the masses.
+The rule that the proof finds depends on the whole list, and the list is complete only after as many ticks as it has
+numbers. This is known: every symmetric table with different masses has this form in a suitable basis (V. Totik,
+*Orthogonal polynomials*, arXiv math/0512424, page 86, for all bounded self-adjoint operators with a cyclic vector). -/
+theorem any_different_masses_from_linked_ticks {n : ℕ} {m : Fin n → ℝ} (diff : Function.Injective m) :
+    ∃ (a : ℕ → ℝ) (b : ℕ → ℂ), (∀ k, b k ≠ 0) ∧ ∀ E, IsMassOf (chainTable a b n) E ↔ ∃ j, E = m j := by
+  classical
+  set f : ℕ → EuclideanSpace ℂ (Fin n) := fun k => WithLp.toLp 2 fun i => (m i : ℂ) ^ k with hf
+  set D : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n) :=
+    Matrix.toEuclideanLin (Matrix.diagonal fun i => (m i : ℂ)) with hD
+  have act : ∀ x i, (D x).ofLp i = m i * x.ofLp i := fun x i => by
+    rw [hD, Matrix.toLpLin_apply]
+    change (diagonal (fun i => (m i : ℂ)) *ᵥ x.ofLp) i = _
+    rw [Matrix.mulVec_diagonal]
+  have sym : D.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.2 (Matrix.isHermitian_diagonal_of_self_adjoint _
+    (funext fun i => Complex.conj_ofReal _))
+  have step : ∀ k, D (f k) = f (k + 1) := fun k => WithLp.ofLp_injective 2 (funext fun i => by
+    rw [act]
+    exact (pow_succ' _ _).symm)
+  have ind : LinearIndependent ℂ fun k : Fin n => f k := by
+    have h1 : ((Matrix.vandermonde fun i => (m i : ℂ)).det) ≠ 0 :=
+      Matrix.det_vandermonde_ne_zero_iff.2 (Complex.ofReal_injective.comp diff)
+    have h2 := Matrix.linearIndependent_cols_of_det_ne_zero h1
+    exact h2.map' (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).symm.toLinearMap (LinearEquiv.ker _)
+  set g := InnerProductSpace.gramSchmidt ℂ f with hg
+  have some : ∀ k < n, g k ≠ 0 := fun k hk => InnerProductSpace.gramSchmidt_ne_zero_coe k (by
+    have h1 := ind.comp (fun i : Set.Iic k => (⟨i, lt_of_le_of_lt i.2 hk⟩ : Fin n)) fun i j h =>
+      Subtype.ext (congrArg Fin.val h)
+    exact h1)
+  have low : ∀ k, ∀ x ∈ Submodule.span ℂ (g '' Set.Iio k), D x ∈ Submodule.span ℂ (g '' Set.Iio (k + 1)) := by
+    intro k x hx
+    rw [InnerProductSpace.span_gramSchmidt_Iio] at hx ⊢
+    refine (Submodule.map_span_le D _ _).2 ?_ (Submodule.mem_map_of_mem hx)
+    rintro _ ⟨j, hj, rfl⟩
+    rw [step]
+    exact Submodule.subset_span ⟨j + 1, Nat.succ_lt_succ hj, rfl⟩
+  have orth : ∀ k, ∀ x ∈ Submodule.span ℂ (g '' Set.Iio k), ⟪g k, x⟫_ℂ = 0 := by
+    intro k x hx
+    induction hx using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨j, hj, rfl⟩ := hy
+      exact InnerProductSpace.gramSchmidt_orthogonal ℂ f (ne_of_gt hj)
+    | zero => exact inner_zero_right _
+    | add y z _ _ hy hz => rw [inner_add_right, hy, hz, add_zero]
+    | smul c y _ hy => rw [inner_smul_right, hy, mul_zero]
+  have mem : ∀ k, g k ∈ Submodule.span ℂ (g '' Set.Iio (k + 1)) := fun k =>
+    Submodule.subset_span ⟨k, Nat.lt_succ_self k, rfl⟩
+  have wide : ∀ {k l : ℕ}, k ≤ l → Submodule.span ℂ (g '' Set.Iio k) ≤ Submodule.span ℂ (g '' Set.Iio l) := fun h =>
+    Submodule.span_mono (Set.image_mono (Set.Iio_subset_Iio h))
+  have far : ∀ i j, j + 1 < i → ⟪g i, D (g j)⟫_ℂ = 0 := fun i j h => orth i _ (wide h (low _ _ (mem j)))
+  have lead : ∀ k, f k - g k ∈ Submodule.span ℂ (g '' Set.Iio k) := fun k => by
+    rw [sub_eq_iff_eq_add'.2 (InnerProductSpace.gramSchmidt_def'' ℂ f k)]
+    exact Submodule.sum_mem _ fun i hi =>
+      Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, Finset.mem_Iio.1 hi, rfl⟩)
+  have next : ∀ k, ⟪g (k + 1), D (g k)⟫_ℂ = (‖g (k + 1)‖ : ℂ) ^ 2 := fun k => by
+    have h1 := orth _ _ (low _ _ (lead k))
+    have h2 := orth _ _ (lead (k + 1))
+    rw [map_sub, inner_sub_right, step, sub_eq_zero] at h1
+    rw [inner_sub_right, sub_eq_zero] at h2
+    rw [← h1, h2, inner_self_eq_norm_sq_to_K]
+    rfl
+  have size : ∀ k < n, (‖g k‖ : ℂ) ≠ 0 := fun k hk => Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (some k hk))
+  have unit : Orthonormal ℂ fun k : Fin n => ((‖g k‖ : ℂ)⁻¹) • g k := by
+    refine ⟨fun k => ?_, fun k l hkl => ?_⟩
+    · rw [norm_smul, norm_inv, Complex.norm_real, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 (some k k.isLt))]
+    · beta_reduce
+      rw [inner_smul_left, inner_smul_right,
+        InnerProductSpace.gramSchmidt_orthogonal ℂ f fun h => hkl (Fin.ext h), mul_zero, mul_zero]
+  obtain ⟨e, he⟩ : ∃ e : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)),
+      ∀ k, e k = ((‖g k‖ : ℂ)⁻¹) • g k := by
+    obtain ⟨e, h1⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq (ι := Fin n) (𝕜 := ℂ)
+      (E := EuclideanSpace ℂ (Fin n)) (by rw [finrank_euclideanSpace_fin, Fintype.card_fin]) (s := Set.univ)
+      (v := fun k : Fin n => ((‖g k‖ : ℂ)⁻¹) • g k) (unit.comp _ Subtype.val_injective)
+    exact ⟨e, fun k => h1 k (Set.mem_univ _)⟩
+  have entry : ∀ i j : ℕ, ⟪((‖g i‖ : ℂ)⁻¹) • g i, D (((‖g j‖ : ℂ)⁻¹) • g j)⟫_ℂ =
+      (‖g i‖ : ℂ)⁻¹ * (‖g j‖ : ℂ)⁻¹ * ⟪g i, D (g j)⟫_ℂ := fun i j => by
+    rw [map_smul, inner_smul_left, inner_smul_right, map_inv₀, Complex.conj_ofReal, mul_assoc]
+  have swap : ∀ x y, starRingEnd ℂ ⟪x, D y⟫_ℂ = ⟪y, D x⟫_ℂ := fun x y => by rw [inner_conj_symm, sym]
+  refine ⟨fun k => (⟪((‖g k‖ : ℂ)⁻¹) • g k, D (((‖g k‖ : ℂ)⁻¹) • g k)⟫_ℂ).re, fun k => if k + 1 < n then
+    ⟪((‖g k‖ : ℂ)⁻¹) • g k, D (((‖g (k + 1)‖ : ℂ)⁻¹) • g (k + 1))⟫_ℂ else 1, fun k => ?_, fun E => ?_⟩
+  · beta_reduce
+    split_ifs with h
+    · rw [← swap, entry, next]
+      exact (_root_.map_ne_zero _).2 (mul_ne_zero (mul_ne_zero (inv_ne_zero (size _ h))
+        (inv_ne_zero (size _ (by omega)))) (pow_ne_zero 2 (size _ h)))
+    · exact one_ne_zero
+  · rw [masses_in_any_basis e D (fun i j => ?_)]
+    · constructor
+      · rintro ⟨x, x0, hx⟩
+        by_contra! none
+        refine x0 (WithLp.ofLp_injective 2 (funext fun i => ?_))
+        have h1 := congrArg (fun z : EuclideanSpace ℂ (Fin n) => z.ofLp i) hx
+        simp only [act, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul] at h1
+        refine (mul_eq_zero.1 (show ((m i : ℂ) - E) * x.ofLp i = 0 by rw [sub_mul, h1, sub_self])).resolve_left ?_
+        exact fun h => none i (Complex.ofReal_injective (sub_eq_zero.1 h)).symm
+      · rintro ⟨j, rfl⟩
+        refine ⟨EuclideanSpace.single j 1, fun h => ?_, WithLp.ofLp_injective 2 (funext fun i => ?_)⟩
+        · have h1 := congrArg (fun z : EuclideanSpace ℂ (Fin n) => z.ofLp j) h
+          simp at h1
+        · rw [act, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul]
+          rcases eq_or_ne i j with rfl | h
+          · rfl
+          · simp [h]
+    · rw [he, he, chainTable, threeLines, of_apply]
+      beta_reduce
+      split_ifs with h1 h2 h3 h4 h5
+      · rw [← h1]
+        exact Complex.conj_eq_iff_re.1 (swap _ _)
+      · rw [h2]
+      · omega
+      · rw [swap, h4]
+      · omega
+      · rcases lt_trichotomy (i : ℕ) j with h | h | h
+        · rw [← swap, entry, far _ _ (by omega), mul_zero, map_zero]
+        · exact absurd h h1
+        · rw [entry, far _ _ (by omega), mul_zero]
+
+/-- the slope of one of Hermite's polynomials is a multiple of the one before -/
+private theorem hermite_slope (n : ℕ) : derivative (hermite (n + 1)) = C ((n : ℤ) + 1) * hermite n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [hermite_succ (n + 1), derivative_sub, derivative_mul, derivative_X, one_mul, ih, derivative_C_mul,
+      hermite_succ n]
+    push_cast
+    simp only [map_add, map_natCast, map_one]
+    ring
+
+/-- **If the own values and the squares of the ties are whole numbers, the polynomial that builds itself after `n` ticks
+has whole coefficients and starts with `x ^ n`. With the own values 0 and the ties 1 it is a polynomial of Chebyshev,
+and with the own values 0 and the squares 1, 2, 3, … of the ties one of Hermite.** Here `q k` is the square of the size
+of the tie with the number `k`. Of the several families that carry Chebyshev's name it is the one with
+`S n (2 cos t) * sin t = sin ((n + 1) t)`, and of the two that carry Hermite's name it is the one that starts with
+`x ^ n`. These are textbook facts. -/
+theorem famous_polynomials_build_themselves :
+    (∀ (a q : ℕ → ℤ) (n : ℕ), growingPolynomial (fun k => (a k : ℝ)) (fun k => (q k : ℝ)) n =
+      (growingPolynomial a q n).map (Int.castRingHom ℝ) ∧ (growingPolynomial a q n).Monic ∧
+        (growingPolynomial a q n).natDegree = n) ∧
+    (∀ n : ℕ, growingPolynomial (fun _ => 0) (fun _ => 1) n = Polynomial.Chebyshev.S ℤ n) ∧
+    ∀ n : ℕ, growingPolynomial (fun _ => 0) (fun k => (k : ℤ) + 1) n = hermite n := by
+  refine ⟨fun a q n => ⟨(growing_polynomial_map (Int.castRingHom ℝ) a q n).symm, growing_polynomial_monic a q n⟩,
+    fun n => ?_, fun n => ?_⟩
+  · induction n using Nat.twoStepInduction with
+    | zero => simp [growingPolynomial]
+    | one => simp [growingPolynomial]
+    | more n h1 h2 =>
+      rw [growingPolynomial, h1, h2]
+      have h3 := Polynomial.Chebyshev.S_add_two ℤ (n : ℤ)
+      push_cast at h3 ⊢
+      rw [h3, map_zero, sub_zero, map_one, one_mul]
+  · induction n using Nat.twoStepInduction with
+    | zero => simp [growingPolynomial]
+    | one => simp [growingPolynomial]
+    | more n h1 h2 => rw [growingPolynomial, h1, h2, hermite_succ (n + 1), hermite_slope, map_zero, sub_zero]
+
+/-- with the simplest ties every new direction is tied only to the one before -/
+private theorem simplest_rule_is_a_chain (n : ℕ) : sameRule equalLinks n = chainTable (fun _ => 2) (fun _ => -1) n := by
+  ext i j
+  simp only [sameRule, equalLinks, chainTable, threeLines, of_apply]
+  by_cases h : (i : ℕ) = j
+  · rw [ite_eq_left h, ite_eq_left (by omega)]
+    norm_num
+  · rw [ite_eq_right h, ite_eq_right (by omega)]
+    by_cases h1 : (i : ℕ) + 1 = j
+    · rw [ite_eq_left h1, ite_eq_left (by omega)]
+    · rw [ite_eq_right h1]
+      by_cases h2 : (j : ℕ) + 1 = i
+      · rw [ite_eq_left h2, ite_eq_left (by omega)]
+        simp
+      · rw [ite_eq_right h2, ite_eq_right (by omega)]
+
+/-- two masses of the simplest rule are equal only if they belong to the same fraction of half a turn -/
+private theorem same_fraction {n l k j : ℕ} (hk : k ∈ Finset.Icc 1 n) (hj : j ∈ Finset.Icc 1 l)
+    (h : 2 - 2 * Real.cos (k * Real.pi / (n + 1)) = 2 - 2 * Real.cos (j * Real.pi / (l + 1))) :
+    k * (l + 1) = j * (n + 1) := by
+  have angle : ∀ {n k : ℕ}, k ∈ Finset.Icc 1 n → k * Real.pi / ((n : ℝ) + 1) ∈ Set.Icc 0 Real.pi := fun {n k} hk => by
+    have n1 : (0 : ℝ) < n + 1 := by positivity
+    have k2 : (k : ℝ) ≤ n + 1 := by exact_mod_cast (Finset.mem_Icc.1 hk).2.trans (Nat.le_succ n)
+    refine ⟨by positivity, ?_⟩
+    rw [div_le_iff₀ n1, mul_comm]
+    exact mul_le_mul_of_nonneg_left k2 Real.pi_pos.le
+  have h1 := Real.injOn_cos (angle hk) (angle hj) (by linarith)
+  have n1 : (n : ℝ) + 1 ≠ 0 := by positivity
+  have l1 : (l : ℝ) + 1 ≠ 0 := by positivity
+  rw [div_eq_div_iff n1 l1] at h1
+  have h2 : ((k : ℝ) * (l + 1)) * Real.pi = (j * (n + 1)) * Real.pi := by linarith
+  exact_mod_cast mul_right_cancel₀ Real.pi_ne_zero h2
+
+/-- if the zeros are all different, the polynomial is the product of the distances to them -/
+private theorem growing_polynomial_is_product {a q : ℕ → ℝ} {n : ℕ} {m : Fin n → ℝ} (diff : Function.Injective m)
+    (zero : ∀ j, (growingPolynomial a q n).eval (m j) = 0) : growingPolynomial a q n = ∏ j, (X - C (m j)) := by
+  obtain ⟨h1, h2⟩ := growing_polynomial_monic a q n
+  refine eq_of_monic_of_dvd_of_natDegree_le (monic_prod_of_monic _ _ fun j _ => monic_X_sub_C _) h1
+    (Fintype.prod_dvd_of_coprime (pairwise_coprime_X_sub_C diff) fun j => dvd_iff_isRoot.2 (zero j)) ?_
+  rw [h2, natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C _]
+  simp
+
+/-- at zero the polynomial of the simplest rule gives the number of ticks plus one, up to the sign -/
+private theorem simplest_rule_counts (n : ℕ) :
+    (growingPolynomial (fun _ => (2 : ℝ)) (fun _ => 1) n).eval 0 = (-1) ^ n * (n + 1) := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [growingPolynomial]
+  | one => simp [growingPolynomial]; norm_num
+  | more n h1 h2 =>
+    rw [growingPolynomial, eval_sub, eval_mul, eval_mul, h1, h2, eval_sub, eval_X, eval_C, eval_C]
+    push_cast
+    ring
+
+/-- the product of all masses of the simplest rule -/
+private theorem product_of_the_masses (n : ℕ) :
+    ∏ k ∈ Finset.Icc 1 n, (2 - 2 * Real.cos (k * Real.pi / (n + 1))) = n + 1 := by
+  have move : ∏ k ∈ Finset.Icc 1 n, (2 - 2 * Real.cos (k * Real.pi / (n + 1))) =
+      ∏ j : Fin n, (2 - 2 * Real.cos (((j : ℕ) + 1 : ℕ) * Real.pi / (n + 1))) := by
+    rw [Fin.prod_univ_eq_prod_range (fun j : ℕ => 2 - 2 * Real.cos ((j + 1 : ℕ) * Real.pi / (n + 1))) n,
+      show Finset.Icc 1 n = Finset.Ico 1 (n + 1) by ext; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega,
+      Finset.prod_Ico_eq_prod_range]
+    exact Finset.prod_congr rfl fun j _ => by rw [add_comm 1 j]
+  have small : ∀ i : Fin n, (i : ℕ) + 1 ∈ Finset.Icc 1 n := fun i => Finset.mem_Icc.2 ⟨by omega, i.isLt⟩
+  have one : (fun _ : ℕ => ‖(-1 : ℂ)‖ ^ 2) = fun _ => (1 : ℝ) := by simp
+  have h1 := growing_polynomial_is_product (a := fun _ => 2) (q := fun _ => 1) (n := n)
+    (m := fun j : Fin n => 2 - 2 * Real.cos (((j : ℕ) + 1 : ℕ) * Real.pi / (n + 1)))
+    (fun i j h => Fin.ext (Nat.succ_injective (Nat.eq_of_mul_eq_mul_right (Nat.succ_pos n)
+      (same_fraction (small i) (small j) h)))) fun j => by
+        rw [← one]
+        refine (masses_are_zeros_of_a_growing_polynomial (fun _ => 2) (fun _ => -1) n _).1 ?_
+        rw [← simplest_rule_is_a_chain]
+        exact (equal_links_end_as_squares.2.1 n _).2 ⟨_, small j, rfl⟩
+  have h2 := simplest_rule_counts n
+  rw [h1, eval_prod] at h2
+  simp only [eval_sub, eval_X, eval_C, zero_sub] at h2
+  rw [Finset.prod_neg, Finset.card_univ, Fintype.card_fin] at h2
+  rw [move]
+  exact mul_left_cancel₀ (pow_ne_zero n (by norm_num : (-1 : ℝ) ≠ 0)) h2
+
+/-- **If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the product
+of all masses after `n` ticks is `n + 1`, and `n + 1` is a prime number exactly if none of these masses has been there
+at an earlier tick.** The masses are `2 - 2 cos (k π / (n + 1))` with `k = 1, …, n` (`equal_links_end_as_squares`). So
+only the fraction `k / (n + 1)` counts, and the mass with the number `k` has been there before exactly if this fraction
+can be reduced. That is the second part of the statement, which speaks of numbers without a common divisor. After no
+tick at all there is no mass, so `n` has to be at least 1 here. This says something about whole numbers and nothing
+about particles. -/
+theorem simplest_ties_know_the_primes {n : ℕ} (hn : 1 ≤ n) :
+    ∏ k ∈ Finset.Icc 1 n, (2 - 2 * Real.cos (k * Real.pi / (n + 1))) = n + 1 ∧
+    (∀ k ∈ Finset.Icc 1 n, (∃ l < n, IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / (n + 1)))) ↔
+      ¬ Nat.Coprime k (n + 1)) ∧
+    ((n + 1).Prime ↔ ∀ E, IsMassOf (sameRule equalLinks n) E → ∀ l < n, ¬ IsMassOf (sameRule equalLinks l) E) := by
+  have list := equal_links_end_as_squares.2.1
+  have before : ∀ k ∈ Finset.Icc 1 n,
+      (∃ l < n, IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / (n + 1)))) ↔
+        ¬ Nat.Coprime k (n + 1) := by
+    intro k hk
+    obtain ⟨k1, k2⟩ := Finset.mem_Icc.1 hk
+    constructor
+    · rintro ⟨l, hl, h⟩ cop
+      obtain ⟨j, hj, h1⟩ := (list l _).1 h
+      have h2 := same_fraction hk hj h1
+      have h3 : n + 1 ∣ l + 1 := cop.symm.dvd_of_dvd_mul_left ⟨j, by rw [h2, mul_comm]⟩
+      exact absurd (Nat.le_of_dvd (Nat.succ_pos l) h3) (by omega)
+    · intro h
+      obtain ⟨k', hk'⟩ := Nat.gcd_dvd_left k (n + 1)
+      obtain ⟨N, hN⟩ := Nat.gcd_dvd_right k (n + 1)
+      set g := Nat.gcd k (n + 1) with hg
+      have g1 : 1 < g := by
+        rcases Nat.lt_or_ge 1 g with h1 | h1
+        · exact h1
+        · have h2 : 0 < g := Nat.gcd_pos_of_pos_right _ (Nat.succ_pos n)
+          exact absurd (by omega : g = 1) h
+      have k'1 : 0 < k' := Nat.pos_of_ne_zero fun h1 => by
+        rw [h1, mul_zero] at hk'
+        omega
+      have small : k' < N := by
+        by_contra! h1
+        have := Nat.mul_le_mul_left g h1
+        omega
+      have N1 : N < n + 1 := by
+        rw [hN]
+        exact lt_mul_of_one_lt_left (by omega) g1
+      refine ⟨N - 1, by omega, (list _ _).2 ⟨k', Finset.mem_Icc.2 ⟨k'1, by omega⟩, ?_⟩⟩
+      have h4 : ((N - 1 : ℕ) : ℝ) + 1 = N := by
+        rw [Nat.cast_sub (by omega)]
+        push_cast
+        ring
+      have h5 : (k : ℝ) = g * k' := by exact_mod_cast hk'
+      have h6 : (n : ℝ) + 1 = g * N := by exact_mod_cast hN
+      have h7 : (g : ℝ) ≠ 0 := by
+        have : g ≠ 0 := by omega
+        exact_mod_cast this
+      rw [h4, h5, h6, mul_assoc, mul_div_mul_left _ _ h7]
+  refine ⟨product_of_the_masses n, before, fun prime E h l hl h1 => ?_, fun fresh => ?_⟩
+  · obtain ⟨k, hk, rfl⟩ := (list n E).1 h
+    obtain ⟨k1, k2⟩ := Finset.mem_Icc.1 hk
+    exact (before k hk).1 ⟨l, hl, h1⟩ ((Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd prime).2 fun h2 =>
+      absurd (Nat.le_of_dvd k1 h2) (by omega))))
+  · by_contra h
+    have h1 := Nat.minFac_prime (show n + 1 ≠ 1 by omega)
+    have h2 := Nat.minFac_dvd (n + 1)
+    have h3 : Nat.minFac (n + 1) < n + 1 := lt_of_le_of_ne (Nat.minFac_le (Nat.succ_pos n)) fun e => h (e ▸ h1)
+    have hk : Nat.minFac (n + 1) ∈ Finset.Icc 1 n := Finset.mem_Icc.2 ⟨h1.one_lt.le, by omega⟩
+    obtain ⟨l, hl, h4⟩ := (before _ hk).2 fun cop => h1.one_lt.ne' (cop.eq_one_of_dvd h2)
+    exact fresh _ ((list n _).2 ⟨_, hk, rfl⟩) l hl h4
+
+/-! ### Primes in the simplest growing ball
+
+Could the mass of a particle have to do with how often its prime is a factor of the number of the tick? In the simplest
+ball of this section, with the value 2 at every tick and the tie −1, primes and masses do have to do with each other.
+The product of all masses after `n` ticks is `n + 1`, and the masses that are there for the first time multiply to a
+prime or to 1 (`simplest_ties_know_the_primes`, `each_tick_splits_a_prime`).
+
+But primes lie too close together for the particles that we know. If every prime had its particle, and the mass of the
+particle were how often the prime divides the number of the tick, on average per tick, there would be at least seven
+further particles between the electron and the muon and at least four between the muon and the tau
+(`primes_per_tick_leave_no_big_gap`). All of this is textbook mathematics, and nothing here says that particles are
+primes.
+
+How the proofs go. The masses after `n` ticks belong to the fractions `k / (n + 1)`. Sorted by the lowest denominators
+`d` of these fractions, they make the product `n + 1` into a product over the divisors of `n + 1`. The same is true for
+the rule "the prime for its powers, and 1 otherwise", so the two agree, one number after the other. The gaps between
+primes come from Bertrand's postulate, which is in Mathlib: there is always a prime between a number and its double.
+-/
+
+/-- the product of all masses of the simplest rule, sorted by the lowest denominators of their fractions -/
+private theorem split_by_denominator (n : ℕ) : ∏ d ∈ (n + 1).divisors, ∏ j ∈ Finset.Icc 1 (d - 1) with Nat.Coprime j d,
+    (2 - 2 * Real.cos (j * Real.pi / d)) = n + 1 := by
+  refine Eq.trans (Finset.prod_congr rfl fun d hd => ?_) ((Finset.prod_fiberwise_of_maps_to (s := Finset.Icc 1 n)
+    (t := (n + 1).divisors) (g := fun k => (n + 1) / Nat.gcd k (n + 1)) (fun k _ => Nat.mem_divisors.2
+      ⟨Nat.div_dvd_of_dvd (Nat.gcd_dvd_right _ _), Nat.succ_ne_zero n⟩)
+        fun k => 2 - 2 * Real.cos (k * Real.pi / (n + 1))).trans (product_of_the_masses n))
+  obtain ⟨c, hc⟩ := Nat.dvd_of_mem_divisors hd
+  have c0 : 0 < c := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at hc; omega
+  have d0 : 0 < d := Nat.pos_of_ne_zero fun h => by rw [h, zero_mul] at hc; omega
+  refine Finset.prod_nbij' (fun j => j * c) (fun k => k / c) (fun j hj => ?_) (fun k hk => ?_) (fun j _ => ?_)
+    (fun k hk => ?_) fun j hj => ?_
+  · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hj
+    obtain ⟨h3, h4⟩ := Finset.mem_Icc.1 h1
+    have h5 : j * c < d * c := Nat.mul_lt_mul_of_pos_right (by omega) c0
+    refine Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨Nat.mul_pos h3 c0, by omega⟩, ?_⟩
+    rw [hc, Nat.gcd_mul_right, h2.gcd_eq_one, one_mul, Nat.mul_div_cancel _ c0]
+  · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hk
+    obtain ⟨h3, h4⟩ := Finset.mem_Icc.1 h1
+    have g : Nat.gcd k (n + 1) = c := by
+      have h5 := Nat.mul_div_cancel' (Nat.gcd_dvd_right k (n + 1))
+      rw [h2] at h5
+      exact Nat.eq_of_mul_eq_mul_right d0 (by rw [h5, hc, mul_comm])
+    have h5 : c ∣ k := g ▸ Nat.gcd_dvd_left k (n + 1)
+    obtain ⟨j, rfl⟩ := h5
+    have h6 : c * j < c * d := by rw [mul_comm c d, ← hc]; omega
+    refine Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨?_, ?_⟩, ?_⟩
+    · rw [Nat.mul_div_cancel_left _ c0]
+      exact Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at h3; omega
+    · rw [Nat.mul_div_cancel_left _ c0]
+      have := Nat.lt_of_mul_lt_mul_left h6
+      omega
+    · rw [Nat.mul_div_cancel_left _ c0]
+      rw [hc, mul_comm d c, Nat.gcd_mul_left] at g
+      exact Nat.eq_of_mul_eq_mul_left c0 (by rw [g, mul_one])
+  · exact Nat.mul_div_cancel _ c0
+  · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hk
+    have g : Nat.gcd k (n + 1) = c := by
+      have h5 := Nat.mul_div_cancel' (Nat.gcd_dvd_right k (n + 1))
+      rw [h2] at h5
+      exact Nat.eq_of_mul_eq_mul_right d0 (by rw [h5, hc, mul_comm])
+    exact Nat.div_mul_cancel (g ▸ Nat.gcd_dvd_left k (n + 1))
+  · have h1 : (n : ℝ) + 1 = d * c := by exact_mod_cast hc
+    have h2 : (c : ℝ) ≠ 0 := by exact_mod_cast c0.ne'
+    rw [h1]
+    push_cast
+    rw [show (j : ℝ) * c * Real.pi = j * Real.pi * c by ring, mul_div_mul_right _ _ h2]
+
+/-- the masses that belong to the fractions with the lowest denominator `N` multiply to a prime or to 1 -/
+private theorem new_masses_multiply (N : ℕ) (hN : 1 ≤ N) : ∏ j ∈ Finset.Icc 1 (N - 1) with Nat.Coprime j N,
+    (2 - 2 * Real.cos (j * Real.pi / N)) = if IsPrimePow N then (N.minFac : ℝ) else 1 := by
+  obtain ⟨G, hG⟩ : ∃ G : ℕ → ℝ, ∀ N, G N = ∏ j ∈ Finset.Icc 1 (N - 1) with Nat.Coprime j N,
+    (2 - 2 * Real.cos (j * Real.pi / N)) := ⟨_, fun _ => rfl⟩
+  have pos : ∀ N, 0 < G N := fun N => by
+    rw [hG]
+    refine Finset.prod_pos fun j hj => ?_
+    obtain ⟨h1, h2⟩ := Finset.mem_Icc.1 (Finset.mem_filter.1 hj).1
+    have j0 : (0 : ℝ) < j := by exact_mod_cast h1
+    have jN : (j : ℝ) < N := by exact_mod_cast (show j < N by omega)
+    have N0 : (0 : ℝ) < N := j0.trans jN
+    have h3 := Real.cos_lt_cos_of_nonneg_of_le_pi (x := 0) (y := j * Real.pi / N) le_rfl
+      (by rw [div_le_iff₀ N0, mul_comm]; exact mul_le_mul_of_nonneg_left jN.le Real.pi_pos.le)
+      (by have := Real.pi_pos; positivity)
+    rw [Real.cos_zero] at h3
+    linarith
+  have logs : ∀ N, 1 ≤ N → Real.log (G N) = ArithmeticFunction.vonMangoldt N := fun N => by
+    induction N using Nat.strong_induction_on with
+    | _ N ih =>
+      intro hN
+      have h1 : ∑ d ∈ N.divisors, Real.log (G d) = Real.log N := by
+        rw [← Real.log_prod fun d _ => (pos d).ne']
+        obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
+        simp only [hG]
+        rw [split_by_denominator n]
+        push_cast
+        rfl
+      rw [← ArithmeticFunction.vonMangoldt_sum, ← Nat.insert_self_properDivisors (by omega : N ≠ 0),
+        Finset.sum_insert Nat.self_notMem_properDivisors, Finset.sum_insert Nat.self_notMem_properDivisors,
+        Finset.sum_congr rfl fun d hd => ih d (Nat.mem_properDivisors.1 hd).2
+          (Nat.pos_of_mem_properDivisors hd)] at h1
+      linarith
+  rw [← hG, ← Real.exp_log (pos N), logs N hN, ArithmeticFunction.vonMangoldt_apply]
+  split_ifs
+  · exact Real.exp_log (by exact_mod_cast Nat.minFac_pos N)
+  · exact Real.exp_zero
+
+/-- **If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses
+that are there for the first time after `n` ticks multiply to the prime `p` if `n + 1` is a power of `p`, and to 1
+otherwise. From then on they are there again at every `(n + 1)`-th tick and at no other.** The product runs over the
+numbers `k` that have no common divisor with `n + 1`. By `simplest_ties_know_the_primes` these belong to the masses that
+are there for the first time. `(n + 1).minFac` is the smallest prime that divides `n + 1`, so it is `p` if `n + 1` is a
+power of `p`. For example, 2 stays whole, 3 is split into 1 and 3, and 5 into about 0.38, 1.38, 2.62 and 3.62. This is a
+textbook fact about the roots of one in other words. It says something about whole numbers and nothing about particles.
+-/
+theorem each_tick_splits_a_prime (n : ℕ) :
+    (∏ k ∈ Finset.Icc 1 n with Nat.Coprime k (n + 1), (2 - 2 * Real.cos (k * Real.pi / (n + 1))) =
+      if IsPrimePow (n + 1) then ((n + 1).minFac : ℝ) else 1) ∧
+    ∀ k ∈ Finset.Icc 1 n, Nat.Coprime k (n + 1) → ∀ l : ℕ,
+      (IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / (n + 1))) ↔ n + 1 ∣ l + 1) := by
+  refine ⟨by exact_mod_cast new_masses_multiply (n + 1) (Nat.succ_pos n), fun k hk cop l => ?_⟩
+  obtain ⟨k1, k2⟩ := Finset.mem_Icc.1 hk
+  rw [equal_links_end_as_squares.2.1 l _]
+  constructor
+  · rintro ⟨j, hj, h⟩
+    exact cop.symm.dvd_of_dvd_mul_left ⟨j, by rw [same_fraction hk hj h, mul_comm]⟩
+  · rintro ⟨c, hc⟩
+    have c0 : 0 < c := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at hc; omega
+    have h1 : k * c < (n + 1) * c := Nat.mul_lt_mul_of_pos_right (by omega) c0
+    refine ⟨k * c, Finset.mem_Icc.2 ⟨Nat.mul_pos k1 c0, by omega⟩, ?_⟩
+    have h2 : (l : ℝ) + 1 = (n + 1) * c := by exact_mod_cast hc
+    have h3 : (c : ℝ) ≠ 0 := by exact_mod_cast c0.ne'
+    rw [h2]
+    push_cast
+    rw [show (k : ℝ) * c * Real.pi = k * Real.pi * c by ring, mul_div_mul_right _ _ h3]
+
+/-- **If every prime had its particle, and the mass of the particle were how often, on average per tick, the prime
+divides the number of the tick, at least `k` further particles would lie between any two whose masses differ by more
+than a factor of `2 ^ k`.** For `c = 0` every prime counts once per tick. A prime `r` divides every `r`-th whole number,
+so the mass would be `1 / r`. For `c = 1` it counts as often as it divides, for example three times in 8 = 2 · 2 · 2. On
+average that is `1 / r + 1 / r ^ 2 + … = 1 / (r - 1)` per tick. The muon is about 207 times as heavy as the electron,
+and the tau is about 17 times as heavy as the muon. That is more than `2 ^ 7` and `2 ^ 4`, so there would be at least
+seven and four further particles between them. No such particles have been seen. The reason is that there is always a
+prime between a number and its double (Bertrand's postulate). If one may pick a prime for every known particle and leave
+out all others, any masses can be matched as closely as one likes, which explains nothing (not formalised). -/
+theorem primes_per_tick_leave_no_big_gap {p q : ℕ} (hp : p.Prime) (hq : q.Prime) {c : ℝ} (hc : c ∈ Set.Icc 0 1)
+    (k : ℕ) (far : 2 ^ k * (1 / (q - c)) < 1 / (p - c)) :
+    (k : ℕ∞) ≤ {m : ℝ | (∃ r : ℕ, r.Prime ∧ m = 1 / (r - c)) ∧ 1 / (q - c) < m ∧ m < 1 / (p - c)}.encard := by
+  obtain ⟨c0, c1⟩ := hc
+  have pos : ∀ {r : ℕ}, r.Prime → (0 : ℝ) < r - c := fun hr => by
+    have h1 : (2 : ℝ) ≤ _ := Nat.cast_le.2 hr.two_le
+    linarith
+  rw [mul_one_div, div_lt_div_iff₀ (pos hq) (pos hp), one_mul] at far
+  have primes : ∀ k : ℕ, ∃ s : Finset ℕ, ∃ t : ℕ, t.Prime ∧ p ≤ t ∧ (t : ℝ) - c ≤ 2 ^ k * (p - c) ∧ s.card = k ∧
+      ∀ r ∈ s, r.Prime ∧ p < r ∧ r ≤ t := fun k => by
+    induction k with
+    | zero => exact ⟨∅, p, hp, le_rfl, by simp, rfl, by simp⟩
+    | succ k ih =>
+      obtain ⟨s, t, ht, h0, h1, h2, h3⟩ := ih
+      obtain ⟨r, h4, h5, h6⟩ := Nat.exists_prime_lt_and_le_two_mul t ht.ne_zero
+      have h7 : r ≠ 2 * t := fun h => (Nat.not_prime_mul (by norm_num) ht.ne_one) (h ▸ h4)
+      have h8 : (r : ℝ) + 1 ≤ 2 * t := by exact_mod_cast (show r + 1 ≤ 2 * t by omega)
+      have h9 : r ∉ s := fun h => absurd (h3 r h).2.2 (by omega)
+      refine ⟨insert r s, r, h4, by omega, by rw [pow_succ]; linarith, by rw [Finset.card_insert_of_notMem h9, h2],
+        fun u hu => ?_⟩
+      rcases Finset.mem_insert.1 hu with rfl | h
+      · exact ⟨h4, by omega, le_rfl⟩
+      · exact ⟨(h3 u h).1, (h3 u h).2.1, by have := (h3 u h).2.2; omega⟩
+  obtain ⟨s, t, ht, -, h1, h2, h3⟩ := primes k
+  have inj : Function.Injective fun r : ℕ => 1 / ((r : ℝ) - c) := fun r u h => by
+    have h4 : ((r : ℝ) - c)⁻¹ = ((u : ℝ) - c)⁻¹ := by simpa only [one_div] using h
+    exact_mod_cast sub_left_injective (inv_injective h4)
+  have sub : ((s.image fun r : ℕ => 1 / ((r : ℝ) - c) : Finset ℝ) : Set ℝ) ⊆
+      {m : ℝ | (∃ r : ℕ, r.Prime ∧ m = 1 / (r - c)) ∧ 1 / (q - c) < m ∧ m < 1 / (p - c)} := by
+    intro m hm
+    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hm)
+    obtain ⟨h4, h5, h6⟩ := h3 r hr
+    have h7 : (p : ℝ) < r := by exact_mod_cast h5
+    have h8 : (r : ℝ) ≤ t := by exact_mod_cast h6
+    exact ⟨⟨r, h4, rfl⟩, one_div_lt_one_div_of_lt (pos h4) (by linarith),
+      one_div_lt_one_div_of_lt (pos hp) (by linarith)⟩
+  refine le_trans ?_ (Set.encard_le_encard sub)
+  rw [Set.encard_coe_eq_coe_finsetCard, Finset.card_image_of_injective s inj, h2]
+
+/-! ### A ball without a favourite
+
+The rule of the growing ball has to be put in. Is there one that puts in as little as possible? Suppose that a new
+direction has no favourite among the states with a definite mass that are already there: it is tied to each of them with
+the same strength. And suppose that this strength and the value of the new direction are the same at every tick
+(`HasNoFavourite`). That is a second, separate condition.
+
+Then only one function is left, up to the unit and the middle: each tick multiplies the polynomial of the masses by the
+variable and subtracts its slope, and this gives Hermite's polynomials (`no_favourite_leaves_one_function`). Such a ball
+exists. One example is the ball in which every new direction is tied only to the one before, by the square root of the
+number of directions that are already there, times the unit (`square_root_ties_have_no_favourite`). Its masses sit like
+equal charges that push each other away and are pulled towards the middle (`masses_rest_like_equal_charges`). So they
+are spread too evenly: there is no gap like the one between the muon and the tau (`no_favourite_leaves_no_big_gap`).
+
+"Without a favourite" and "the same at every tick" are choices. The zeros of Hermite's polynomials, also as places where
+charges rest, are textbook knowledge. If the new entries of the table come in by chance, all independent and with the
+same spread around zero, the same polynomials come out on average (W. Van Assche, arXiv 1904.07518v2, page 13).
+
+How the proofs go. In a basis of states with definite masses the new table is zero except on its diagonal and in its
+last row and column. Its determinant gives the step "multiply by the variable and subtract the slope". In the ball with
+the growing ties the last direction has the same share `1 / n` in every state with a definite mass after `n` ticks: for
+a state `x` whose rows say `√(k + 1) x (k + 1) = y x k - √k x (k - 1)`, the sums of the first squares can be written
+down in closed form. At a zero of a polynomial of Hermite the bend is the zero times the slope, and written with the
+differences to the other zeros this is the balance of pull and push. For two neighbours, subtract one balance from the
+other. All terms have the same sign except for the push of the two on each other, so one further term is enough to bound
+the gap.
+-/
+
+/-- a ball that gains one direction per tick and has no favourite among its states with a definite mass: `T n` is its
+table after `n` ticks. Every new direction has the value `a`, and the square of its tie to every state that has a
+definite mass and the length one is `g`. Both are the same at every tick. -/
+structure HasNoFavourite (a g : ℝ) (T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ) : Prop where
+  /-- every table is equal to its own mirror image -/
+  mirror : ∀ n, (T n).IsHermitian
+  /-- the old part of the table stays -/
+  keeps : ∀ n (i j : Fin n), T (n + 1) i.castSucc j.castSucc = T n i j
+  /-- every new direction has the value `a` -/
+  own : ∀ n, T (n + 1) (Fin.last n) (Fin.last n) = a
+  /-- every new direction is tied to all old states with a definite mass equally -/
+  even : ∀ n (E : ℝ) (v : Fin n → ℂ), T n *ᵥ v = (E : ℂ) • v → ∑ i, ‖v i‖ ^ 2 = 1 →
+    ‖∑ i, starRingEnd ℂ (v i) * T (n + 1) i.castSucc (Fin.last n)‖ ^ 2 = g
+
+/-- the slope of a product of distances -/
+private theorem slope_of_product {ι K : Type*} [DecidableEq ι] [Field K] (s : Finset ι) (m : ι → K) {x : K}
+    (hx : ∀ j ∈ s, x ≠ m j) : (derivative (∏ j ∈ s, (X - C (m j)))).eval x =
+      (∏ j ∈ s, (x - m j)) * ∑ j ∈ s, (x - m j)⁻¹ := by
+  rw [derivative_prod_finset, eval_finsetSum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  rw [derivative_X_sub_C, mul_one, eval_prod, ← Finset.mul_prod_erase _ (fun j => x - m j) hj]
+  simp only [eval_sub, eval_X, eval_C]
+  rw [mul_comm (x - m j), mul_assoc, mul_inv_cancel₀ (sub_ne_zero.2 (hx j hj)), mul_one]
+
+/-- one more tick without a favourite multiplies the polynomial of the masses by the variable and subtracts its slope -/
+private theorem tick_without_favourite {n : ℕ} {T : Matrix (Fin n) (Fin n) ℂ} (hT : T.IsHermitian)
+    {T' : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} (hT' : T'.IsHermitian)
+    (keeps : ∀ i j : Fin n, T' i.castSucc j.castSucc = T i j) {a g : ℝ} (own : T' (Fin.last n) (Fin.last n) = a)
+    (even : ∀ (E : ℝ) (v : Fin n → ℂ), T *ᵥ v = (E : ℂ) • v → ∑ i, ‖v i‖ ^ 2 = 1 →
+      ‖∑ i, starRingEnd ℂ (v i) * T' i.castSucc (Fin.last n)‖ ^ 2 = g) :
+    T'.charpoly = (X - C (a : ℂ)) * T.charpoly - C (g : ℂ) * derivative T.charpoly := by
+  classical
+  obtain ⟨e, he⟩ : ∃ e : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)),
+      ∀ j, T *ᵥ (e j).ofLp = (hT.eigenvalues j : ℂ) • (e j).ofLp :=
+    ⟨hT.eigenvectorBasis, fun j => hT.mulVec_eigenvectorBasis j⟩
+  have product : T.charpoly = ∏ j, (X - C (hT.eigenvalues j : ℂ)) := hT.charpoly_eq
+  generalize hT.eigenvalues = m at he product
+  have points : ∀ x : ℂ, (∀ j, x ≠ m j) →
+      T'.charpoly.eval x = ((X - C (a : ℂ)) * T.charpoly - C (g : ℂ) * derivative T.charpoly).eval x := by
+    intro x hx
+    have old : T.charpoly.eval x = ∏ j, (x - m j) := by
+      rw [product, eval_prod]
+      simp only [eval_sub, eval_X, eval_C]
+    have slope : (derivative T.charpoly).eval x = (∏ j, (x - m j)) * ∑ j, (x - (m j : ℂ))⁻¹ := by
+      rw [product]
+      exact slope_of_product Finset.univ (fun j => (m j : ℂ)) fun j _ => hx j
+    have full : ∏ j, (x - (m j : ℂ)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => sub_ne_zero.2 (hx j)
+    obtain ⟨A, hA⟩ : ∃ A : Matrix (Fin n) (Fin n) ℂ, A = scalar (Fin n) x - T := ⟨_, rfl⟩
+    have detA : A.det = ∏ j, (x - (m j : ℂ)) := by rw [← old, Matrix.eval_charpoly, hA]
+    let _ : Invertible A := A.invertibleOfIsUnitDet (by rw [detA]; exact isUnit_iff_ne_zero.2 full)
+    obtain ⟨c, hc⟩ : ∃ c : Fin n → ℂ, ∀ i, c i = T' i.castSucc (Fin.last n) := ⟨_, fun _ => rfl⟩
+    obtain ⟨s, hs⟩ : ∃ s : Fin n → ℂ, ∀ j, s j = ∑ i, starRingEnd ℂ ((e j).ofLp i) * c i := ⟨_, fun _ => rfl⟩
+    have size : ∀ j, s j * starRingEnd ℂ (s j) = g := fun j => by
+      have h1 := even (m j) (e j).ofLp (he j) (by rw [← EuclideanSpace.norm_sq_eq, e.orthonormal.1 j, one_pow])
+      simp only [← hc] at h1
+      rw [Complex.mul_conj', hs, ← h1]
+      push_cast
+      rfl
+    have mirrored : ∀ j, starRingEnd ℂ (s j) = ∑ i, (e j).ofLp i * starRingEnd ℂ (c i) := fun j => by
+      rw [hs, map_sum]
+      exact Finset.sum_congr rfl fun i _ => by rw [map_mul, Complex.conj_conj]
+    obtain ⟨w, hw⟩ : ∃ w : Fin n → ℂ, w = ∑ j, (s j * (x - m j)⁻¹) • (e j).ofLp := ⟨_, rfl⟩
+    have sumc : ∑ j, s j • (e j).ofLp = c := by
+      have h1 := e.sum_repr (WithLp.toLp 2 c)
+      have h2 : ∀ j, e.repr (WithLp.toLp 2 c) j = s j := fun j => by
+        rw [e.repr_apply_apply, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm, hs]
+        rfl
+      have h3 := congrArg WithLp.ofLp h1
+      rw [WithLp.ofLp_sum] at h3
+      refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) h3
+      rw [h2, WithLp.ofLp_smul]
+    have Aw : A *ᵥ w = c := by
+      rw [← sumc, hw, mulVec_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [mulVec_smul, hA, sub_mulVec, he, scalar_apply, diagonal_const_mulVec, ← sub_smul, smul_smul, mul_assoc,
+        inv_mul_cancel₀ (sub_ne_zero.2 (hx j)), mul_one]
+    have solved : ⅟A *ᵥ c = w := by rw [← Aw, mulVec_mulVec, invOf_mul_self, one_mulVec]
+    have cw : ∑ i, starRingEnd ℂ (c i) * w i = g * ∑ j, (x - (m j : ℂ))⁻¹ := by
+      have h1 : ∀ i, starRingEnd ℂ (c i) * w i =
+          ∑ j, starRingEnd ℂ (c i) * (s j * (x - m j)⁻¹ * (e j).ofLp i) := fun i => by
+        rw [hw, Finset.sum_apply, Finset.mul_sum]
+        rfl
+      rw [Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_comm, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [← size j, mirrored, Finset.mul_sum, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have blocks : (scalar (Fin (n + 1)) x - T').submatrix (finSumFinEquiv : Fin n ⊕ Fin 1 ≃ Fin (n + 1))
+        finSumFinEquiv = fromBlocks A (of fun i _ => -c i) (of fun _ j => -starRingEnd ℂ (c j))
+          (of fun _ _ => x - a) := by
+      ext i j
+      rcases i with i | i <;> rcases j with j | j
+      · change (scalar (Fin (n + 1)) x - T') i.castSucc j.castSucc = A i j
+        rw [hA, Matrix.sub_apply, Matrix.sub_apply, keeps]
+        simp [scalar_apply, diagonal_apply]
+      · obtain rfl : j = 0 := Subsingleton.elim _ _
+        change (scalar (Fin (n + 1)) x - T') i.castSucc (Fin.last n) = -c i
+        rw [hc, Matrix.sub_apply, scalar_apply, diagonal_apply_ne _ (Fin.castSucc_lt_last i).ne, zero_sub]
+      · obtain rfl : i = 0 := Subsingleton.elim _ _
+        change (scalar (Fin (n + 1)) x - T') (Fin.last n) j.castSucc = -starRingEnd ℂ (c j)
+        rw [hc, Matrix.sub_apply, scalar_apply, diagonal_apply_ne _ (Fin.castSucc_lt_last j).ne', zero_sub,
+          ← hT'.apply]
+        rfl
+      · obtain rfl : i = 0 := Subsingleton.elim _ _
+        obtain rfl : j = 0 := Subsingleton.elim _ _
+        change (scalar (Fin (n + 1)) x - T') (Fin.last n) (Fin.last n) = x - a
+        rw [Matrix.sub_apply, own, scalar_apply, diagonal_apply_eq]
+    have corner : ((of fun (_ : Fin 1) j => -starRingEnd ℂ (c j)) * ⅟A * (of fun i (_ : Fin 1) => -c i)) 0 0 =
+        g * ∑ j, (x - (m j : ℂ))⁻¹ := by
+      rw [Matrix.mul_assoc, Matrix.mul_apply, ← cw, ← solved]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Matrix.mul_apply, mulVec, dotProduct]
+      simp only [of_apply, mul_neg, Finset.sum_neg_distrib, neg_mul, neg_neg]
+    rw [Matrix.eval_charpoly, ← det_submatrix_equiv_self (finSumFinEquiv : Fin n ⊕ Fin 1 ≃ Fin (n + 1)), blocks,
+      det_fromBlocks₁₁, detA, det_fin_one, Matrix.sub_apply, corner, of_apply, eval_sub, eval_mul, eval_mul, eval_sub,
+      eval_X, eval_C, eval_C, old, slope]
+    ring
+  refine eq_of_infinite_eval_eq _ _ (Set.Infinite.mono (s := (Set.range fun j => ((m j : ℝ) : ℂ))ᶜ) (fun x hx => ?_)
+    (Set.finite_range _).infinite_compl)
+  exact points x fun j h => hx ⟨j, h.symm⟩
+
+/-- without a favourite the polynomial of the masses is one of Hermite's, up to the unit and the middle -/
+private theorem no_favourite_polynomial {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ}
+    (h : HasNoFavourite a g T) (n : ℕ) : (T n).charpoly.comp (C ((√g : ℝ) : ℂ) * X + C (a : ℂ)) =
+      C ((√g : ℝ) : ℂ) ^ n * (hermite n).map (Int.castRingHom ℂ) := by
+  induction n with
+  | zero => simp [Matrix.charpoly]
+  | succ n ih =>
+    have root : C ((√g : ℝ) : ℂ) * C ((√g : ℝ) : ℂ) = C (g : ℂ) := by
+      rw [← C_mul, ← Complex.ofReal_mul, Real.mul_self_sqrt hg.le]
+    have step := tick_without_favourite (h.mirror n) (h.mirror (n + 1)) (h.keeps n) (h.own n) (h.even n)
+    have slope := congrArg derivative ih
+    rw [derivative_comp, ← C_pow, derivative_C_mul, derivative_map, derivative_add, derivative_C_mul, derivative_X,
+      derivative_C, mul_one, add_zero, C_pow] at slope
+    rw [step, sub_comp, mul_comp, mul_comp, C_comp, sub_comp, X_comp, C_comp, ih, hermite_succ, Polynomial.map_sub,
+      Polynomial.map_mul, map_X]
+    linear_combination (derivative (T n).charpoly).comp (C ((√g : ℝ) : ℂ) * X + C (a : ℂ)) * root -
+      C ((√g : ℝ) : ℂ) * slope
+
+/-- **If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states
+with a definite mass, its masses after `n` ticks are exactly the numbers `a + √g * z`, where `z` runs through the zeros
+of the `n`-th polynomial of Hermite. So only the middle `a` and the unit `√g` are left to choose.** `HasNoFavourite`
+says what this means: every new direction is tied equally strongly to all states with a definite mass, and this strength
+and the value `a` of the new direction are the same at every tick. Each tick then turns the polynomial `P` of the masses
+into `(x - a) * P - g * P'`, where `P'` is its slope. The same polynomials come out on average if the entries of the
+table come in by chance, all independent and with the same spread around zero (W. Van Assche, arXiv 1904.07518v2, page
+13). -/
+theorem no_favourite_leaves_one_function {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ}
+    (h : HasNoFavourite a g T) (n : ℕ) (E : ℝ) :
+    IsMassOf (T n) E ↔ aeval ((E - a) / √g) (hermite n) = 0 := by
+  have hr : √g ≠ 0 := (Real.sqrt_pos.2 hg).ne'
+  have h1 := congrArg (eval (((E - a) / √g : ℝ) : ℂ)) (no_favourite_polynomial hg h n)
+  have h2 : (C ((√g : ℝ) : ℂ) * X + C (a : ℂ)).eval (((E - a) / √g : ℝ) : ℂ) = (E : ℂ) := by
+    rw [eval_add, eval_mul, eval_C, eval_X, eval_C, ← Complex.ofReal_mul, ← Complex.ofReal_add, mul_div_cancel₀ _ hr,
+      sub_add_cancel]
+  have h3 : ((hermite n).map (Int.castRingHom ℂ)).eval (((E - a) / √g : ℝ) : ℂ) =
+      ((aeval ((E - a) / √g) (hermite n) : ℝ) : ℂ) := by
+    rw [eval_map, ← algebraMap_int_eq, ← aeval_def]
+    exact aeval_algebraMap_apply ℂ ((E - a) / √g) (hermite n)
+  rw [eval_comp, h2, eval_mul, eval_pow, eval_C, h3] at h1
+  rw [mass_iff_charpoly, h1, mul_eq_zero, or_iff_right (pow_ne_zero n (Complex.ofReal_ne_zero.2 hr)),
+    Complex.ofReal_eq_zero]
+
+/-- in a state with a definite mass of the simplest such ball the last direction has an even share -/
+private theorem last_share {y : ℝ} {x : ℕ → ℝ} {n : ℕ} (row : ∀ k < n, √(k + 1) * x (k + 1) = y * x k - √k * x (k - 1))
+    (last : y * x n = √n * x (n - 1)) : ∑ k ∈ Finset.range (n + 1), x k ^ 2 = (n + 1) * x n ^ 2 := by
+  have part : ∀ k ≤ n, ∑ j ∈ Finset.range k, x j ^ 2 = k * (x (k - 1) ^ 2 + x k ^ 2) - y * √k * x (k - 1) * x k := by
+    intro k hk
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have h1 : √((k : ℝ) + 1) ^ 2 = k + 1 := Real.sq_sqrt (by positivity)
+      have h2 : √(k : ℝ) ^ 2 = k := Real.sq_sqrt (by positivity)
+      rw [Finset.sum_range_succ, ih (by omega), Nat.add_sub_cancel]
+      push_cast
+      linear_combination -(√((k : ℝ) + 1) * x (k + 1) - √k * x (k - 1)) * row k (by omega) + x (k + 1) ^ 2 * h1 -
+        x (k - 1) ^ 2 * h2
+  have h2 : √(n : ℝ) ^ 2 = n := Real.sq_sqrt (by positivity)
+  rw [Finset.sum_range_succ, part n le_rfl]
+  linear_combination -(√(n : ℝ) * x (n - 1)) * last - x (n - 1) ^ 2 * h2
+
+/-- **A ball can grow by the same rule at every tick and without a favourite among its states with a definite mass: for
+example the ball in which every new direction has the value `a` and is tied only to the one before, where the square of
+the tie between the `k`-th direction and the next one is `g * k`.** The directions are numbered from zero in the
+formula, so that `k + 1` stands there instead of `k`. The reason is that after `n` ticks the last direction has the
+share `1 / n` in every state with a definite mass. By `no_favourite_leaves_one_function` every other ball without a
+favourite with the same `a` and `g` has the same masses. -/
+theorem square_root_ties_have_no_favourite (a : ℝ) {g : ℝ} (hg : 0 < g) :
+    HasNoFavourite a g (chainTable (fun _ => a) fun k => ((√(g * (k + 1)) : ℝ) : ℂ)) where
+  mirror n := chain_table_real _ _ n
+  keeps n i j := by simp [chainTable, threeLines]
+  own n := by simp [chainTable, threeLines]
+  even n E v hv one := by
+    rcases n with _ | n
+    · simp at one
+    have hr : √g ≠ 0 := (Real.sqrt_pos.2 hg).ne'
+    have entry : ∀ i : Fin (n + 1), chainTable (fun _ => a) (fun k => ((√(g * (k + 1)) : ℝ) : ℂ)) (n + 1 + 1)
+        i.castSucc (Fin.last (n + 1)) = if i = Fin.last n then ((√(g * (n + 1)) : ℝ) : ℂ) else 0 := fun i => by
+      have hi := i.isLt
+      simp only [chainTable, threeLines, of_apply, Fin.val_castSucc, Fin.val_last, Fin.ext_iff]
+      by_cases h1 : (i : ℕ) = n
+      · rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_left h1, h1]
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right h1]
+    obtain ⟨w, hw⟩ : ∃ w : ℕ → ℂ, ∀ i : Fin (n + 1), v i = w i :=
+      ⟨fun k => if h : k < n + 1 then v ⟨k, h⟩ else 0, fun i => by beta_reduce; rw [dite_eq_left i.isLt]⟩
+    obtain rfl : v = fun i : Fin (n + 1) => w i := funext hw
+    have ties : ∀ k : ℕ, √(g * ((k : ℝ) + 1)) = √g * √((k : ℝ) + 1) := fun k => Real.sqrt_mul hg.le _
+    have rows : ∀ k ≤ n, (if k < n then √((k : ℝ) + 1) • w (k + 1) else 0) =
+        ((E - a) / √g) • w k - √(k : ℝ) • w (k - 1) := fun k hk => by
+      have h1 := congrFun hv ⟨k, by omega⟩
+      rw [chain_row] at h1
+      simp only [Pi.smul_apply, smul_eq_mul, Complex.conj_ofReal] at h1
+      have h2 : (if 1 ≤ k then ((√(g * (((k - 1 : ℕ) : ℝ) + 1)) : ℝ) : ℂ) * w (k - 1) else 0) =
+          (√g : ℂ) * ((√(k : ℝ) : ℂ) * w (k - 1)) := by
+        rcases k with _ | k
+        · simp
+        · rw [ite_eq_left (by omega), Nat.add_sub_cancel, ties]
+          push_cast
+          ring
+      have h3 : (if k + 1 < n + 1 then ((√(g * ((k : ℝ) + 1)) : ℝ) : ℂ) * w (k + 1) else 0) =
+          (√g : ℂ) * (if k < n then (√((k : ℝ) + 1) : ℂ) * w (k + 1) else 0) := by
+        by_cases h : k < n
+        · rw [ite_eq_left (by omega), ite_eq_left h, ties]
+          push_cast
+          ring
+        · rw [ite_eq_right (by omega), ite_eq_right h, mul_zero]
+      have h4 : (√g : ℂ) * (((E - a) / √g : ℝ) : ℂ) = E - a := by
+        rw [← Complex.ofReal_mul, mul_div_cancel₀ _ hr, Complex.ofReal_sub]
+      rw [h2, h3] at h1
+      simp only [Complex.real_smul]
+      refine mul_left_cancel₀ (Complex.ofReal_ne_zero.2 hr) ?_
+      linear_combination h1 - w k * h4
+    have share : ((n : ℝ) + 1) * ‖w n‖ ^ 2 = 1 := by
+      have parts : ∀ f : ℂ →ₗ[ℝ] ℝ, ∑ k ∈ Finset.range (n + 1), f (w k) ^ 2 = (n + 1) * f (w n) ^ 2 := fun f => by
+        have h1 : ∀ k ≤ n, (if k < n then √((k : ℝ) + 1) * f (w (k + 1)) else 0) =
+            (E - a) / √g * f (w k) - √(k : ℝ) * f (w (k - 1)) := fun k hk => by
+          have h2 := congrArg f (rows k hk)
+          rw [map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h2
+          rw [← h2]
+          split_ifs
+          · rw [map_smul, smul_eq_mul]
+          · rw [map_zero]
+        refine last_share (y := (E - a) / √g) (x := fun k => f (w k)) (fun k hk => ?_) ?_
+        · rw [← h1 k hk.le, ite_eq_left hk]
+        · have h2 := h1 n le_rfl
+          rw [ite_eq_right (lt_irrefl n)] at h2
+          linarith
+      have split : ∀ z : ℂ, ‖z‖ ^ 2 = Complex.reLm z ^ 2 + Complex.imLm z ^ 2 := fun z => by
+        rw [Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.reLm_coe, Complex.imLm_coe]
+        ring
+      refine Eq.trans ?_ one
+      rw [Fin.sum_univ_eq_sum_range (fun k => ‖w k‖ ^ 2) (n + 1), Finset.sum_congr rfl fun k _ => split (w k),
+        Finset.sum_add_distrib, parts, parts, split]
+      ring
+    have total : ∑ i : Fin (n + 1), starRingEnd ℂ (w i) * chainTable (fun _ => a)
+        (fun k => ((√(g * (k + 1)) : ℝ) : ℂ)) (n + 1 + 1) i.castSucc (Fin.last (n + 1)) =
+          starRingEnd ℂ (w n) * ((√(g * (n + 1)) : ℝ) : ℂ) := by
+      rw [Finset.sum_congr rfl fun i _ => by rw [entry i, mul_ite, mul_zero],
+        Finset.sum_ite_eq' Finset.univ (Fin.last n)]
+      simp
+    rw [total, norm_mul, mul_pow, RCLike.norm_conj, Complex.norm_real, Real.norm_eq_abs, sq_abs,
+      Real.sq_sqrt (by positivity)]
+    linear_combination g * share
+
+/-- the bend of one of Hermite's polynomials -/
+private theorem hermite_bend (n : ℕ) :
+    derivative (derivative (hermite n)) = X * derivative (hermite n) - C (n : ℤ) * hermite n := by
+  have h := congrArg derivative (hermite_succ n)
+  rw [hermite_slope, derivative_sub, derivative_mul, derivative_X, one_mul, C_add, C_1] at h
+  linear_combination h
+
+/-- the zeros of one of Hermite's polynomials are at rest like equal charges -/
+private theorem zeros_at_rest {n : ℕ} {z : Fin n → ℝ} (diff : Function.Injective z)
+    (zero : ∀ j, aeval (z j) (hermite n) = 0) (j : Fin n) :
+    z j = ∑ k ∈ Finset.univ.erase j, 2 / (z j - z k) := by
+  have root : ∀ k, ((hermite n).map (Int.castRingHom ℝ)).IsRoot (z k) := fun k => by
+    rw [IsRoot, eval_map, ← algebraMap_int_eq, ← aeval_def, zero k]
+  have product : (hermite n).map (Int.castRingHom ℝ) =
+      (X - C (z j)) * ∏ k ∈ Finset.univ.erase j, (X - C (z k)) := by
+    rw [Finset.mul_prod_erase _ (fun k => X - C (z k)) (Finset.mem_univ j)]
+    refine eq_of_monic_of_dvd_of_natDegree_le (monic_prod_of_monic _ _ fun k _ => monic_X_sub_C _)
+      ((hermite_monic n).map _) (Fintype.prod_dvd_of_coprime (pairwise_coprime_X_sub_C diff) fun k =>
+        dvd_iff_isRoot.2 (root k)) ?_
+    rw [(hermite_monic n).natDegree_map, natDegree_hermite, natDegree_prod_of_monic _ _ fun k _ => monic_X_sub_C _]
+    simp
+  have apart : ∀ k ∈ Finset.univ.erase j, z j ≠ z k := fun k hk h => Finset.ne_of_mem_erase hk (diff h.symm)
+  have slope := slope_of_product (Finset.univ.erase j) z apart
+  have full : ∏ k ∈ Finset.univ.erase j, (z j - z k) ≠ 0 :=
+    Finset.prod_ne_zero_iff.2 fun k hk => sub_ne_zero.2 (apart k hk)
+  have value : (∏ k ∈ Finset.univ.erase j, (X - C (z k))).eval (z j) = ∏ k ∈ Finset.univ.erase j, (z j - z k) := by
+    rw [eval_prod]
+    simp only [eval_sub, eval_X, eval_C]
+  have bend := congrArg (fun p : ℤ[X] => (p.map (Int.castRingHom ℝ)).eval (z j)) (hermite_bend n)
+  simp only [Polynomial.map_sub, Polynomial.map_mul, map_X, ← derivative_map] at bend
+  rw [product] at bend
+  generalize ∏ k ∈ Finset.univ.erase j, (X - C (z k)) = Q at bend slope value
+  simp only [derivative_mul, derivative_add, derivative_sub, derivative_X, derivative_C, eval_add, eval_sub, eval_mul,
+    eval_X, eval_C, sub_self, zero_mul, mul_zero, sub_zero, one_mul, add_zero, slope, value] at bend
+  have sum : ∑ k ∈ Finset.univ.erase j, 2 / (z j - z k) = 2 * ∑ k ∈ Finset.univ.erase j, (z j - z k)⁻¹ := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => div_eq_mul_inv _ _
+  rw [sum]
+  refine mul_left_cancel₀ full ?_
+  linear_combination -bend
+
+/-- **If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states
+with a definite mass, its masses are all different and sit like equal charges at rest: at each of them the pull towards
+the middle and the pushes of all the others cancel.** `m` lists the masses in order of size. The mass `m j` is pulled
+towards the middle `a` with the strength `(m j - a) / g`, and every other mass `m k` pushes it away with the strength
+`2 / (m j - m k)`. So the push gets weaker in proportion to the distance, as between long charged wires. That the zeros
+of Hermite's polynomials sit like this has long been known (V. Gorin and V. Kleptsyn, arXiv 2009.02006v3, page 13,
+equation (2.11), who trace it back to T. Stieltjes). -/
+theorem masses_rest_like_equal_charges {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ}
+    (h : HasNoFavourite a g T) (n : ℕ) : ∃ m : Fin n → ℝ, StrictMono m ∧
+      (∀ E, IsMassOf (T n) E ↔ ∃ j, E = m j) ∧
+        ∀ j, (m j - a) / g = ∑ k ∈ Finset.univ.erase j, 2 / (m j - m k) := by
+  have hr : 0 < √g := Real.sqrt_pos.2 hg
+  obtain ⟨m, up, all⟩ := linked_ticks_give_different_masses (a := fun _ => a)
+    (b := fun k => ((√(g * (k + 1)) : ℝ) : ℂ)) (n := n) fun k _ =>
+      Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 (by positivity)).ne'
+  have same : ∀ E, IsMassOf (T n) E ↔ ∃ j, E = m j := fun E =>
+    (no_favourite_leaves_one_function hg h n E).trans
+      ((no_favourite_leaves_one_function hg (square_root_ties_have_no_favourite a hg) n E).symm.trans (all E))
+  refine ⟨m, up, same, fun j => ?_⟩
+  have rest := zeros_at_rest (n := n) (z := fun j => (m j - a) / √g)
+    (fun i k hik => up.injective (by linarith [(div_left_inj' hr.ne').1 hik]))
+    (fun j => (no_favourite_leaves_one_function hg h n (m j)).1 ((same _).2 ⟨j, rfl⟩)) j
+  have h1 : ∀ k, 2 / ((m j - a) / √g - (m k - a) / √g) = √g * (2 / (m j - m k)) := fun k => by
+    rw [← sub_div, sub_sub_sub_cancel_right, div_div_eq_mul_div, mul_comm, mul_div_assoc]
+  simp only [h1] at rest
+  rw [← Finset.mul_sum, div_eq_iff hr.ne'] at rest
+  rw [div_eq_iff hg.ne', rest]
+  linear_combination (∑ k ∈ Finset.univ.erase j, 2 / (m j - m k)) * Real.mul_self_sqrt hg.le
+
+/-- the gap above a mass is less than three times as large as every distance to a mass below it -/
+private theorem next_gap {n : ℕ} {m : Fin n → ℝ} {a g : ℝ} (hg : 0 < g)
+    (rest : ∀ j, (m j - a) / g = ∑ k ∈ Finset.univ.erase j, 2 / (m j - m k)) (diff : Function.Injective m)
+    {i j k : Fin n} (hij : m i < m j) (hjk : m j < m k) (next : ∀ l, m j < m l → m k ≤ m l) :
+    m k - m j < 3 * (m j - m i) := by
+  have jk : j ≠ k := fun h => hjk.ne (congrArg m h)
+  have split1 : ∑ l ∈ Finset.univ.erase k, 2 / (m k - m l) =
+      2 / (m k - m j) + ∑ l ∈ (Finset.univ.erase k).erase j, 2 / (m k - m l) :=
+    (Finset.add_sum_erase _ (fun l => 2 / (m k - m l)) (Finset.mem_erase.2 ⟨jk, Finset.mem_univ _⟩)).symm
+  have split2 : ∑ l ∈ Finset.univ.erase j, 2 / (m j - m l) =
+      2 / (m j - m k) + ∑ l ∈ (Finset.univ.erase k).erase j, 2 / (m j - m l) := by
+    rw [Finset.erase_right_comm]
+    exact (Finset.add_sum_erase _ (fun l => 2 / (m j - m l)) (Finset.mem_erase.2 ⟨jk.symm, Finset.mem_univ _⟩)).symm
+  have positive : ∀ l ∈ (Finset.univ.erase k).erase j, 0 ≤ 2 / (m j - m l) - 2 / (m k - m l) := fun l hl => by
+    have lj : m l ≠ m j := diff.ne (Finset.ne_of_mem_erase hl)
+    have lk : m l ≠ m k := diff.ne (Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hl))
+    rcases lj.lt_or_gt with below | above
+    · exact sub_nonneg.2 (div_le_div_of_nonneg_left two_pos.le (sub_pos.2 below) (by linarith))
+    · have h1 : m k < m l := (next l above).lt_of_ne lk.symm
+      have h2 := div_le_div_of_nonneg_left (two_pos (α := ℝ)).le (sub_pos.2 h1)
+        (show m l - m k ≤ m l - m j by linarith)
+      rw [← neg_sub (m l) (m j), ← neg_sub (m l) (m k), div_neg, div_neg]
+      linarith
+  have single := Finset.single_le_sum positive (Finset.mem_erase.2 ⟨fun h => hij.ne (congrArg m h),
+    Finset.mem_erase.2 ⟨fun h => (hij.trans hjk).ne (congrArg m h), Finset.mem_univ i⟩⟩)
+  rw [Finset.sum_sub_distrib] at single
+  have h1 : 0 < (m k - a) / g - (m j - a) / g := by
+    rw [← sub_div]
+    exact div_pos (by linarith) hg
+  rw [rest k, rest j, split1, split2, ← neg_sub (m k) (m j), div_neg] at h1
+  have p : 0 < m j - m i := sub_pos.2 hij
+  have d : 0 < m k - m j := sub_pos.2 hjk
+  have q : 0 < m k - m i := by linarith
+  by_contra! far
+  have h2 : 4 / (m k - m j) ≤ 2 / (m j - m i) - 2 / (m k - m i) := by
+    rw [div_sub_div _ _ p.ne' q.ne', div_le_div_iff₀ d (mul_pos p q)]
+    nlinarith [mul_pos p d, mul_pos p p]
+  have h3 : 4 / (m k - m j) = 2 / (m k - m j) + 2 / (m k - m j) := by ring
+  linarith
+
+/-- above two masses of small size there is no big gap -/
+private theorem no_big_gap_above {n : ℕ} {m : Fin n → ℝ} {a g A : ℝ} (hg : 0 < g)
+    (rest : ∀ j, (m j - a) / g = ∑ k ∈ Finset.univ.erase j, 2 / (m j - m k)) (diff : Function.Injective m)
+    {i j k : Fin n} (two : i ≠ j) (hi : |m i| ≤ A) (hj : |m j| ≤ A) (hk : 7 * A ≤ m k) :
+    ∃ l, A < |m l| ∧ |m l| < m k := by
+  by_contra! none
+  have hi := abs_le.1 hi
+  have hj := abs_le.1 hj
+  have pos : 0 < A := by
+    by_contra! h
+    exact two (diff (by linarith))
+  obtain ⟨p, hp, top⟩ := Finset.exists_max_image (Finset.univ.filter fun l => m l ≤ A) m
+    ⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ i, hi.2⟩⟩
+  obtain ⟨q, hq, low⟩ := Finset.exists_min_image (Finset.univ.filter fun l => A < m l) m
+    ⟨k, Finset.mem_filter.2 ⟨Finset.mem_univ k, by linarith⟩⟩
+  have hp := (Finset.mem_filter.1 hp).2
+  have hq := (Finset.mem_filter.1 hq).2
+  have far : m k ≤ m q := by
+    have h := none q (hq.trans_le (le_abs_self _))
+    rwa [abs_of_pos (pos.trans hq)] at h
+  obtain ⟨r, hr, small⟩ : ∃ r, m r < m p ∧ -A ≤ m r := by
+    have h1 := top i (Finset.mem_filter.2 ⟨Finset.mem_univ i, hi.2⟩)
+    have h2 := top j (Finset.mem_filter.2 ⟨Finset.mem_univ j, hj.2⟩)
+    rcases (diff.ne two).lt_or_gt with h | h
+    · exact ⟨i, h.trans_le h2, hi.1⟩
+    · exact ⟨j, h.trans_le h1, hj.1⟩
+  have gap := next_gap hg rest diff hr (hp.trans_lt hq) fun l hl => low l (Finset.mem_filter.2 ⟨Finset.mem_univ l, by
+    by_contra! h
+    exact hl.not_ge (top l (Finset.mem_filter.2 ⟨Finset.mem_univ l, h⟩))⟩)
+  linarith
+
+/-- **If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states
+with a definite mass, its masses have no big gap: if two of them have a size of at most `A` and a third one has a size
+of at least `7 * A`, another one has a size in between.** In this picture masses can be negative, and only their size
+could be measured. The tau is about 17 times as heavy as the muon, the top quark about 270 times as heavy as the charm
+quark and the bottom quark about 50 times as heavy as the strange quark. So none of these three groups fits into such a
+list without further particles in between, and none have been seen. This holds for every `a`, for every `g` above zero
+and for every number of ticks. The strength has to be the same at every tick: if it may change, big gaps are possible
+(not formalised). -/
+theorem no_favourite_leaves_no_big_gap {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ}
+    (h : HasNoFavourite a g T) {n : ℕ} {E₁ E₂ E₃ A : ℝ} (h₁ : IsMassOf (T n) E₁) (h₂ : IsMassOf (T n) E₂)
+    (h₃ : IsMassOf (T n) E₃) (two : E₁ ≠ E₂) (small₁ : |E₁| ≤ A) (small₂ : |E₂| ≤ A) (large : 7 * A ≤ |E₃|) :
+    ∃ E, IsMassOf (T n) E ∧ A < |E| ∧ |E| < |E₃| := by
+  obtain ⟨m, up, all, rest⟩ := masses_rest_like_equal_charges hg h n
+  obtain ⟨i, rfl⟩ := (all E₁).1 h₁
+  obtain ⟨j, rfl⟩ := (all E₂).1 h₂
+  obtain ⟨k, rfl⟩ := (all E₃).1 h₃
+  have ij : i ≠ j := fun e => two (congrArg m e)
+  rcases abs_cases (m k) with ⟨size, _⟩ | ⟨size, _⟩
+  · rw [size] at large ⊢
+    obtain ⟨l, hl⟩ := no_big_gap_above hg rest up.injective ij small₁ small₂ large
+    exact ⟨m l, (all _).2 ⟨l, rfl⟩, hl⟩
+  · rw [size] at large ⊢
+    obtain ⟨l, hl⟩ := no_big_gap_above (m := fun l => -m l) (a := -a) hg (fun l => by
+      have h2 := congrArg Neg.neg (rest l)
+      rw [← Finset.sum_neg_distrib, ← neg_div] at h2
+      rw [show -m l - -a = -(m l - a) by ring, h2]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [show -m l - -m k = -(m l - m k) by ring, div_neg]) (neg_injective.comp up.injective) ij
+      (by rwa [abs_neg]) (by rwa [abs_neg]) large
+    exact ⟨m l, (all _).2 ⟨l, rfl⟩, by rwa [abs_neg] at hl⟩
+
+end GrowingPolynomial
 
 end SMAnchor

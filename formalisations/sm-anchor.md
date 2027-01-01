@@ -2474,6 +2474,44 @@ The module proves:
   `e_i` in order of size. Let `d_0, d_1, …` be real numbers with `|d_0| ≥ |d_1| ≥ …`, and let `lo ≥ 0`. Then the table
   with the entries `d_i d_j c_{i−j}` for `i, j = 0, …, n − 1` (`SMAnchor.fadingRule`) has a full list of eigenvectors at
   right angles to each other whose eigenvalues `m_0 ≥ … ≥ m_{n−1}` satisfy `lo · d_j² ≤ m_j ≤ hi · d_j²`.
+- **A polynomial that builds itself** (`SMAnchor.masses_are_zeros_of_a_growing_polynomial`,
+  `SMAnchor.linked_ticks_give_different_masses`, `SMAnchor.every_tick_moves_every_mass`,
+  `SMAnchor.a_mass_stays_within_the_next_tie`, `SMAnchor.a_special_first_tick_leaves_a_steady_mass`,
+  `SMAnchor.any_different_masses_from_linked_ticks`, `SMAnchor.famous_polynomials_build_themselves`,
+  `SMAnchor.simplest_ties_know_the_primes`): let `a_k` be real and `b_k` complex numbers for `k = 0, 1, …`. Let `J_n` be
+  the Hermitian table with `n` rows that has `a_0, …, a_{n−1}` on its diagonal, `b_k` in row `k` and column `k + 1`, and
+  zeros further away from the diagonal (`SMAnchor.chainTable`). Let `P_0 = 1`, `P_1 = x − a_0` and
+  `P_{n+2} = (x − a_{n+1}) P_{n+1} − |b_n|² P_n` (`SMAnchor.growingPolynomial`). Then a real number is an eigenvalue of
+  `J_n` exactly if it is a zero of `P_n`. If `b_k ≠ 0` for all `k`, then `J_n` has `n` different eigenvalues, and those
+  of `J_n` and `J_{n+1}` alternate strictly. For every eigenvalue `E` of `J_{n+1}` and every `m ≥ 0` the table
+  `J_{n+1+m}` has an eigenvalue at most `|b_n|` away from `E`. If all `b_k = 1`, `a_0 = A` with `|A| > 1` and all other
+  `a_k = 0`, then `J_n` has for every `n ≥ 1` an eigenvalue at most `|A|^(−n)` away from `A + 1/A`. For every list of
+  `n` different real numbers there are `a_k` and `b_k ≠ 0` for which it is the list of the eigenvalues of `J_n`. If all
+  `a_k` and all `|b_k|²` are whole numbers, `P_n` has whole coefficients, the degree `n` and the first coefficient 1.
+  For `a_k = 0` and `|b_k|² = 1` it is Chebyshev's polynomial `S_n`, and for `a_k = 0` and `|b_k|² = k + 1` it is
+  Hermite's polynomial `He_n`. Let now `a_k = 2` and `b_k = −1` for all `k`, and `n ≥ 1`. Then the product of the
+  eigenvalues of `J_n` is `n + 1`. For `1 ≤ k ≤ n` the eigenvalue `2 − 2 cos(kπ/(n + 1))` of `J_n` is also one of some
+  `J_l` with `l < n` exactly if `k` and `n + 1` have a common divisor larger than 1. And `n + 1` is a prime number
+  exactly if `J_n` has no eigenvalue in common with any `J_l` with `l < n`.
+- **Primes in the simplest growing ball** (`SMAnchor.each_tick_splits_a_prime`,
+  `SMAnchor.primes_per_tick_leave_no_big_gap`): let again `a_k = 2` and `b_k = −1` for all `k`, and let `n ≥ 0`. Take
+  the product of the eigenvalues `2 − 2 cos(kπ/(n + 1))` of `J_n` over those `k` with `1 ≤ k ≤ n` that have no common
+  divisor with `n + 1` except 1. It is the prime number `p` if `n + 1` is a power `p^j` with `j ≥ 1`, and 1 otherwise.
+  For each of these `k` the number `2 − 2 cos(kπ/(n + 1))` is an eigenvalue of `J_l` exactly if `n + 1` divides `l + 1`.
+  And let `p` and `q` be prime numbers, `0 ≤ c ≤ 1`, and let `k ≥ 0` be a whole number with `2^k/(q − c) < 1/(p − c)`.
+  Then at least `k` different numbers `1/(r − c)` with a prime number `r` lie strictly between `1/(q − c)` and
+  `1/(p − c)`.
+- **A ball without a favourite** (`SMAnchor.no_favourite_leaves_one_function`,
+  `SMAnchor.square_root_ties_have_no_favourite`, `SMAnchor.masses_rest_like_equal_charges`,
+  `SMAnchor.no_favourite_leaves_no_big_gap`): let `a` be a real number and `g > 0`. For every `n ≥ 0` let `T_n` be a
+  Hermitian table with `n` rows. Let `T_n` be what is left of `T_{n+1}` without its last row and column, and let the
+  last number on the diagonal of `T_{n+1}` be `a`. Let `c_n` be the last column of `T_{n+1}` without its last entry, and
+  let `|⟨v, c_n⟩|² = g` for every eigenvector `v` of `T_n` with the length 1 (`SMAnchor.HasNoFavourite`). Then a real
+  number `E` is an eigenvalue of `T_n` exactly if `(E − a)/√g` is a zero of Hermite's polynomial `He_n`. The tables
+  `J_n` with `a_k = a` and `b_k = √(g (k + 1))` are an example. `T_n` has `n` different eigenvalues `m_1 < … < m_n`, and
+  for each of them `(m_j − a)/g` is the sum of `2/(m_j − m_k)` over all `k ≠ j`. If two different eigenvalues have a
+  size of at most `A` and a third one, `E`, has a size of at least `7 A`, there is an eigenvalue whose size lies
+  strictly between `A` and the size of `E`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4801,6 +4839,47 @@ an arithmetic home and show where that home stops.
   formalised), and this does not fit the muon and the electron. If such ties also follow a repeating pattern, other
   ratios are possible (by hand, not formalised), but then they have been put in again. Rules whose ties change from step
   to step in another way are not covered. The mathematics is known.
+- **If the ball of all states gains one direction after the other, and every new one is tied only to the one before, its
+  masses are exactly the zeros of a polynomial that builds itself, each time from the last two.**
+  (`SMAnchor.masses_are_zeros_of_a_growing_polynomial`, `SMAnchor.linked_ticks_give_different_masses`,
+  `SMAnchor.every_tick_moves_every_mass`, `SMAnchor.a_mass_stays_within_the_next_tie`,
+  `SMAnchor.a_special_first_tick_leaves_a_steady_mass`, `SMAnchor.any_different_masses_from_linked_ticks`,
+  `SMAnchor.famous_polynomials_build_themselves`, `SMAnchor.simplest_ties_know_the_primes`) This joins two pictures:
+  masses as the zeros of a function, and a ball that grows by one direction at every step. That the ball grows is a
+  picture and not known physics, and "tied only to the one before" is a choice. The function can be as plain as one
+  likes: a rule made of whole numbers gives a polynomial with whole numbers. But the rule has to be put in, and every
+  list of different masses comes from some rule. So neither the ball nor this way of building chooses the masses. If no
+  tie is zero, every step moves every mass. Yet a mass can nearly stand still. In the example of the statement a special
+  first step leaves a mass that is, after `n` steps, at most `|A|^(−n)` away from where it ends up, with a number `A` of
+  size above 1. So after many steps nobody could see it move. In the simplest case, with the value 2 at every step and
+  the tie −1, the product of all masses after `n` steps is `n + 1`, and `n + 1` is a prime number exactly if all these
+  masses are there for the first time. This says something about whole numbers and nothing about particles. All of this
+  is textbook mathematics, and no mass is explained.
+- **In the simplest growing ball every step splits a prime number, or the number 1, into masses. But primes lie too
+  close together for the particles that we know.** (`SMAnchor.each_tick_splits_a_prime`,
+  `SMAnchor.primes_per_tick_leave_no_big_gap`) The first sentence is about the ball in which every new direction has the
+  value 2 and the tie −1 to the one before: the masses that are there for the first time multiply to a prime number or
+  to 1. The second one is about another way to tie masses to primes. If every prime had its particle, and the mass of
+  the particle were how often, on average per step, the prime divides the number of the step, at least seven further
+  particles would lie between the electron and the muon and at least four between the muon and the tau. No such
+  particles have been seen. If one may choose a prime for every known particle and leave out all others, any masses can
+  be matched as closely as one likes (not formalised), and then nothing is explained. That masses have to do with primes
+  at all is a question that was tried here, not known physics. The facts about whole numbers are textbook mathematics.
+- **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
+  one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
+  into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
+  `SMAnchor.square_root_ties_have_no_favourite`, `SMAnchor.masses_rest_like_equal_charges`,
+  `SMAnchor.no_favourite_leaves_no_big_gap`) "Without a favourite" means that every new direction is tied equally
+  strongly to all states with a definite mass that are already there. "The same rule" means that this strength and the
+  value of the new direction are the same at every step. Both are choices, and that the ball grows is a picture and not
+  known physics. Each step then multiplies the polynomial of the masses by the variable and subtracts its slope. The
+  masses sit like equal charges that push each other away and are pulled towards the middle, and so they are spread
+  evenly. Up, charm and top, or down, strange and bottom, do not fit without a further particle either, because the top
+  quark is about 270 times as heavy as the charm quark and the bottom quark about 50 times as heavy as the strange
+  quark. By a program (for up to 1,000 steps and for the limit of very many, not formalised) electron, muon and tau
+  would need at least eleven further particles in between. If the strength may change from step to step, large gaps are
+  possible, but then they have been put in by hand. The polynomials and the charges are textbook knowledge, and no mass
+  is explained.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4898,7 +4977,12 @@ is a choice. The list is not complete, and a rule may belong to none of them.
   (`SMAnchor.endless_ties_can_give_any_giants`), but then they have been put in by hand. A rule that gets weaker by the
   same factor at every step gives an endless ladder (`SMAnchor.fading_rule_gives_a_ladder`), which does not fit either.
   With ties that fade slowly the largest masses can stay apart by themselves, but for the ties `1/k^a` with `0 < a < 1`
-  their ratios do not fit electron, muon and tau (by a program, not formalised).
+  their ratios do not fit electron, muon and tau (by a program, not formalised). If every new direction is tied only to
+  the one before, but each time in another way, every list of different masses is possible
+  (`SMAnchor.any_different_masses_from_linked_ticks`): the growth alone chooses nothing. If each new direction is tied
+  equally strongly to all states with a definite mass, and this strength and the value of the new direction are the same
+  at every step, one list is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not
+  fit into it without a further particle between the muon and the tau (`SMAnchor.no_favourite_leaves_no_big_gap`).
 
 The four entries from *standing still* to *powers of one or two basic numbers* are about the change of the numbers with
 the energy. They hold to first order in the Standard Model and above the masses of all particles, and the last three of
@@ -5295,6 +5379,25 @@ question is another one. There are rules that give them, and all of these were f
   Ostrowski's. F. Merlevède, J. Najim and P. Tian, *Unbounded largest eigenvalue of large sample covariance matrices:
   asymptotics, fluctuations and applications*, arXiv 1802.01874v2 (2021), Theorem 2.3, for ties that fade too slowly for
   a finite sum. For the special steps S. Fisk and for equal ties H. Fritzsch, Z. Xing and D. Zhang, both as named above.
+- A polynomial that builds itself: V. Totik, *Orthogonal polynomials*, arXiv math/0512424v1 (2005), pages 79 and 80 for
+  the rule that makes each polynomial from the last two and for the zeros that alternate, and pages 85 and 86 for the
+  tables, for their eigenvalues as the zeros, and for the fact that every bounded self-adjoint operator with a cyclic
+  vector has such a table in a suitable basis. S. Longhi, *Invisible surface defects in a tight-binding lattice*, arXiv
+  1406.6380v1 (2014), section 2.1, for the state that an unusual atom at the end of a row holds: with the numbers of the
+  statement here its energy is `A + 1/A`. The statements about Chebyshev's and Hermite's polynomials, about the product
+  of the masses and about prime numbers are simple textbook facts; no source was looked up for them.
+- Primes in the simplest growing ball: D. Spector, *Duality, partial supersymmetry, and arithmetic number theory*, arXiv
+  hep-th/9710002v2 (1997), section 2, for another toy world with primes, in which every whole number is a state and its
+  prime factors are the particles in it. Nothing here builds on it. The product over the fractions in lowest terms and
+  the prime between a number and its double (Bertrand's postulate) are textbook facts; no source was looked up for them.
+- A ball without a favourite: V. Gorin and V. Kleptsyn, *Universal objects of the infinite beta random matrix theory*,
+  arXiv 2009.02006v3 (2021), page 13, equation (2.11), for the balance at the zeros of Hermite's polynomials, which they
+  trace back to T. Stieltjes. W. Van Assche, *Orthogonal and multiple orthogonal polynomials, random matrices, and
+  Painlevé equations*, arXiv 1904.07518v2 (2020), page 13, for Hermite's polynomials as the average over tables whose
+  entries are independent and have the same spread around zero. V. Gorin and A. W. Marcus, *Crystallization of random
+  matrix orbits*, arXiv 1706.07393v2 (2018), Theorem 1.1, for a relative of the step: if the directions of a table are
+  turned by chance, taking some of them away acts on the average polynomial like taking slopes. No source was found for
+  the statement about a ball without a favourite itself. It is a short calculation.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -6372,6 +6475,26 @@ No paper here uses these results; they are formalised for their own sake.
   same amount. In the ladder the equal factors on average are a remark about `d_j = q^j` with `0 < q < 1` and `lo > 0`:
   then `m_j/q^(2j)` stays between `lo` and `hi`. That a mass outside the band would belong to a particle, and that the
   whole band is like one particle that can move, is a reading.
+- **A polynomial that builds itself.** The polynomials are written with the squares of the sizes of the ties, because
+  only these matter for the masses. In `SMAnchor.a_special_first_tick_leaves_a_steady_mass` the number of steps is
+  written as `n + 1`, and so is the number of directions of today in `SMAnchor.a_mass_stays_within_the_next_tie`. That a
+  mass "can nearly stand still" is one example with a number `A` put in by hand. Nothing is said about how long a mass
+  of another rule takes to settle down. The rule for given masses in `SMAnchor.any_different_masses_from_linked_ticks`
+  belongs to one number of steps: the masses after fewer or more steps are then others. The product of the masses is
+  taken over the explicit list `2 − 2 cos(kπ/(n + 1))`. Chebyshev's and Hermite's polynomials are those of Mathlib
+  (`Polynomial.Chebyshev.S`, `Polynomial.hermite`).
+- **Primes in the simplest growing ball.** The product runs over the explicit list `2 − 2 cos(kπ/(n + 1))`. That the
+  numbers `k` without a common divisor give exactly the masses that are there for the first time is part of
+  `SMAnchor.simplest_ties_know_the_primes`. In `SMAnchor.primes_per_tick_leave_no_big_gap` the mass of the particle with
+  the prime `r` is written as `1/(r − c)` from the start. With `c = 0` every prime counts once per step. With `c = 1` it
+  counts as often as it divides, which is `1/r + 1/r² + … = 1/(r − 1)` on average. The measured masses do not occur in
+  the statement: the muon is about 206.8 times as heavy as the electron, which is more than `2^7`, and the tau about
+  16.8 times as heavy as the muon, which is more than `2^4`. The true number of primes in between is much larger.
+- **A ball without a favourite.** The demand on the ties is written for every vector of length 1 that the table turns
+  into a multiple of itself. So it also covers mixtures of states with the same mass, and for `g > 0` it excludes equal
+  masses by itself, because some mixture of two of them would have no tie. Masses may be negative here, and the last
+  statement is about their sizes. The measured masses do not occur in the statements. Everything is proved for an `a`
+  and a `g` that are the same at every step.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7564,6 +7687,38 @@ No paper here uses these results; they are formalised for their own sake.
   table `T_n` plus an average of the own values, or that of the state `(d_j v_j)` in the table `T_n`. The ratio 1.72 for
   ties `1/k^a` comes from tables with 400 and 1600 rows for ten values of `a` and for the limit `a → 0`, where the ratio
   is largest.
+- **A polynomial that builds itself.** The determinant of `x − J_n` is expanded along the last row, where only two
+  entries are not zero. This gives the rule for `P_n`. A vector `v` with `J_n v = E v` is fixed by its first entry,
+  because every row gives the next entry from the two before. So there are no two independent vectors for the same `E`,
+  and all `n` eigenvalues are different. If `P_n` and `P_{n+1}` had a common zero, all earlier polynomials would be zero
+  there too, but `P_0 = 1`. Together with the counting of directions in `SMAnchor.new_masses_sit_between_the_old` this
+  gives the strict alternation. An eigenvector of `J_{n+1}`, continued by zeros, fails to be one of the larger table at
+  one place only, by at most `|b_n|` times its length. For the special first step the same is done with the vector
+  `1, A^(−1), A^(−2), …`, which fails only at its last place. For a list of different numbers `m_j`, take the table with
+  these numbers on its diagonal and the vectors with the entries `m_j^k` for `k = 0, 1, …`. The first `n` of them are
+  independent (Vandermonde's determinant), and the table turns each into the next. Made perpendicular one after the
+  other (Gram–Schmidt), they give a basis in which the table ties only neighbours, and no tie is zero. In the simplest
+  case two masses are equal exactly if `k/(n + 1) = j/(l + 1)`, because the cosine takes no value twice on half a turn.
+  The product of the masses is the value of the polynomial at zero, up to the sign, and the rule for the polynomials
+  gives `n + 1` for it.
+- **Primes in the simplest growing ball.** Let `N = n + 1`. The fractions `k/N` with `1 ≤ k < N` are sorted by their
+  lowest denominators. These are the divisors of `N` above 1, and the fractions with a given lowest denominator `d` are
+  the same for every `N` that `d` divides. So the product `N` of all masses becomes a product over the divisors of `N`.
+  The rule "`p` for a power of the prime `p`, and 1 otherwise" has the same property
+  (`ArithmeticFunction.vonMangoldt_sum` in Mathlib, for the logarithms). So the two agree, one number after the other. A
+  mass with the lowest denominator `N` is one of `J_l` exactly if `N` divides `l + 1`, because the cosine takes no value
+  twice on half a turn. For the gaps, Bertrand's postulate (`Nat.exists_prime_lt_and_le_two_mul`) is used `k` times,
+  each time for the prime found before.
+- **A ball without a favourite.** In a basis of eigenvectors of `T_n` the table `x − T_{n+1}` has entries only on its
+  diagonal and in its last row and column. If `x` is no eigenvalue of `T_n`, its determinant is
+  `P_n(x) (x − a − Σ_j g/(x − m_j))`, and here `P_n(x) Σ_j 1/(x − m_j)` is the slope of `P_n`. Two polynomials that
+  agree at all but finitely many places are equal. So each step turns `P_n` into `(x − a) P_n − g P_n'`, and for `a = 0`
+  and `g = 1` this is the step by which Mathlib defines Hermite's polynomials. For the example one needs that the last
+  direction has the share `1/n` in every eigenvector of `J_n` with the length 1. Every row of `J_n v = E v` gives one
+  entry from the two before, and with this the sums of the first squares can be written down in closed form. For the
+  balance, `He_n'' − x He_n' + n He_n = 0` is read at a zero: there the bend divided by the slope is the zero itself,
+  and it is also twice the sum of the inverse distances to the other zeros. Subtracting the balances of two neighbours
+  bounds the gap above a mass by three times the distance to any mass below it. This gives the last statement.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

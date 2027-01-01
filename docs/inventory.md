@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3565 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3579 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2277 |
+| `lib/core` | 323 | 2291 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2594,6 +2594,20 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.endless_ties_can_give_any_giants`: If the ties never fade but repeat after some number of ticks, one and the same rule can let several masses run away in any ratios, and all others are zero ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.masses_follow_the_own_values`: If every tick brings a value of its own, and all ties follow one and the same rule with a finite sum and with a band between `lo` and `hi`, the masses follow the own values: in order of size, number `j` lies between the own value with the number `j` plus `lo` and the same value plus `hi` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.fading_rule_gives_a_ladder`: If a rule with a finite sum of ties and with only masses between `lo ≥ 0` and `hi` is multiplied by a factor whose size never grows from tick to tick, the masses follow the factor: in order of size, number `j` lies between `lo` and `hi` times the square of the factor at tick `j` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.masses_are_zeros_of_a_growing_polynomial`: If a ball gains one direction per tick and every new direction is tied only to the one before, its masses after `n` ticks are exactly the zeros of a polynomial that builds itself: each tick makes the next one from the last two ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.linked_ticks_give_different_masses`: If a ball gains one direction per tick, every new direction is tied only to the one before, and no tie is zero, there are `n` different masses after `n` ticks ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.every_tick_moves_every_mass`: If a ball gains one direction per tick, every new direction is tied only to the one before, and no tie is zero, no mass is still there at the next tick: the old and the new masses alternate ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.a_mass_stays_within_the_next_tie`: If a ball gains one direction per tick and every new direction is tied only to the one before, then for every mass of today there is at every later tick a mass that differs from it by at most the size of the next tie ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.a_special_first_tick_leaves_a_steady_mass`: A mass can nearly stand still while the ball grows: if every new direction is tied only to the one before, by 1, and all directions have the value 0 except the first one, with a value `A` of size above 1, then after `n` ticks there is a mass at most `1 / |A| ^ n` away from `A + 1 / A` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.any_different_masses_from_linked_ticks`: Every finite list of different numbers is the list of masses of a ball that gains one direction per tick, with every new direction tied only to the one before and no tie zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.famous_polynomials_build_themselves`: If the own values and the squares of the ties are whole numbers, the polynomial that builds itself after `n` ticks has whole coefficients and starts with `x ^ n`. With the own values 0 and the ties 1 it is a polynomial of Chebyshev, and with the own values 0 and the squares 1, 2, 3, … of the ties one of Hermite ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.simplest_ties_know_the_primes`: If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the product of all masses after `n` ticks is `n + 1`, and `n + 1` is a prime number exactly if none of these masses has been there at an earlier tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.each_tick_splits_a_prime`: If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses that are there for the first time after `n` ticks multiply to the prime `p` if `n + 1` is a power of `p`, and to 1 otherwise. From then on they are there again at every `(n + 1)`-th tick and at no other ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.primes_per_tick_leave_no_big_gap`: If every prime had its particle, and the mass of the particle were how often, on average per tick, the prime divides the number of the tick, at least `k` further particles would lie between any two whose masses differ by more than a factor of `2 ^ k` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_favourite_leaves_one_function`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses after `n` ticks are exactly the numbers `a + √g * z`, where `z` runs through the zeros of the `n`-th polynomial of Hermite. So only the middle `a` and the unit `√g` are left to choose ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.square_root_ties_have_no_favourite`: A ball can grow by the same rule at every tick and without a favourite among its states with a definite mass: for example the ball in which every new direction has the value `a` and is tied only to the one before, where the square of the tie between the `k`-th direction and the next one is `g * k` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.masses_rest_like_equal_charges`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses are all different and sit like equal charges at rest: at each of them the pull towards the middle and the pushes of all the others cancel ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_favourite_leaves_no_big_gap`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses have no big gap: if two of them have a size of at most `A` and a third one has a size of at least `7 * A`, another one has a size in between ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

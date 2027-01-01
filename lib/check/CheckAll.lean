@@ -4105,6 +4105,20 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.endless_ties_can_give_any_giants
 #print axioms SMAnchor.masses_follow_the_own_values
 #print axioms SMAnchor.fading_rule_gives_a_ladder
+#print axioms SMAnchor.masses_are_zeros_of_a_growing_polynomial
+#print axioms SMAnchor.linked_ticks_give_different_masses
+#print axioms SMAnchor.every_tick_moves_every_mass
+#print axioms SMAnchor.a_mass_stays_within_the_next_tie
+#print axioms SMAnchor.a_special_first_tick_leaves_a_steady_mass
+#print axioms SMAnchor.any_different_masses_from_linked_ticks
+#print axioms SMAnchor.famous_polynomials_build_themselves
+#print axioms SMAnchor.simplest_ties_know_the_primes
+#print axioms SMAnchor.each_tick_splits_a_prime
+#print axioms SMAnchor.primes_per_tick_leave_no_big_gap
+#print axioms SMAnchor.no_favourite_leaves_one_function
+#print axioms SMAnchor.square_root_ties_have_no_favourite
+#print axioms SMAnchor.masses_rest_like_equal_charges
+#print axioms SMAnchor.no_favourite_leaves_no_big_gap
 
 /-! ### What `cglDensity` uses
 
