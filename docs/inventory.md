@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3545 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3550 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2257 |
+| `lib/core` | 323 | 2262 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2574,6 +2574,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.zeros_cost_energy`: Zeros cost energy: along a great circle on which it is not zero everywhere, a wave given by a polynomial whose terms all have the degree `l` is zero at no more than `l` pairs of opposite points ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.energy_counts_the_zero_planes`: On balls with more and more directions the energy of certain waves comes to count their zero planes: for each `l` there is, in every number of directions from two on, a wave without sources that is zero exactly on `l` different planes through the centre, and its energy, divided by that of the wave for `l = 1`, tends to `l` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.ball_volume_vanishes_at_negative_even`: The usual formula for the volume of the unit ball makes sense for every complex number of directions, and it is zero exactly at `-2`, `-4`, `-6` and so on ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.antimatter_differs_needs_three_directions`: If two heights on one ball tell matter from antimatter, each of them has at least two special directions, and both together have at least three ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_directions_tell_antimatter_apart`: With two special directions each, and three together, two heights can tell matter from antimatter: on the infinite ball there are two such heights, and no map that keeps lengths and turns `i` into `-i` leaves both of them unchanged ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.both_heights_kept_iff_like_antimatter`: For two Hermitian tables of the same size there is a map that keeps lengths, turns `i` into `-i` and leaves the heights of both tables unchanged, exactly if one change of the basis turns both tables into their complex conjugates ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.new_masses_sit_between_the_old`: If a ball with finitely many directions gains one more and the expected mass of every old state stays as it was, the new masses sit in the gaps between the old ones, with one more at each end ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.zeros_move_to_the_equator`: On the surface of the unit ball with `n ≥ 2` directions there is a wave with two zero lines that is zero exactly at the distance `1 / √n` from the equator ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

@@ -2405,6 +2405,27 @@ The module proves:
   tends to `l` for `n → ∞`. The function `v(s) = π^(s/2) / Γ(s/2 + 1)` (`SMAnchor.ballVolume`) has a derivative at every
   complex `s`, is the volume of the unit ball of `ℝⁿ` for each whole number `n ≥ 0`, and is zero exactly at
   `s = −2, −4, −6, …`.
+- **How many special directions two heights on one ball need if they tell matter from antimatter**
+  (`SMAnchor.antimatter_differs_needs_three_directions`, `SMAnchor.three_directions_tell_antimatter_apart`,
+  `SMAnchor.both_heights_kept_iff_like_antimatter`): let `E` be a complex Hilbert space, and for `i = 1, 2` let `D_i` be
+  a dense subspace and `M_i : D_i → E` linear with `⟨M_i x, y⟩ = ⟨x, M_i y⟩` on `D_i`. Let `m_i(x)` be the real part of
+  `⟨x, M_i x⟩`, and let `W_i` be a subspace of finite dimension such that `m_i` treats all directions outside `W_i`
+  alike (`SMAnchor.AlikeOutside`). Let `C` be a map of `E` onto itself that keeps lengths and has `C(x + y) = C x + C y`
+  and `C(a x) = ā C x` for all complex `a`. It keeps the height of `M_i` if it maps `D_i` into `D_i` and if
+  `m_i(C x) = m_i(x)` for all `x ∈ D_i` (`SMAnchor.KeepsHeight`). If there is no such `C` that has `C(C x) = x` for all
+  `x` and keeps both heights, then `dim W₁ ≥ 2`, `dim W₂ ≥ 2` and `dim (W₁ + W₂) ≥ 3`. On `ℓ²` there are self-adjoint
+  `M₁` and `M₂` and subspaces `W₁` and `W₂` as above with `dim W₁ = dim W₂ = 2` and `dim (W₁ + W₂) = 3`, with the
+  definite values `0, 1, 4` of `M₁` and `0, 3, 4` of `M₂`, such that no `C` at all keeps both heights. For two Hermitian
+  tables `A` and `B` with `n` rows and columns let `M₁ = A` and `M₂ = B` on `ℂⁿ` (`SMAnchor.tableHeight`). Then there is
+  a `C` that keeps both heights if and only if there is a unitary table `U` with `Ā = U A U*` and `B̄ = U B U*`, where
+  `Ā` and `B̄` are the complex conjugates (`SMAnchor.SameUpToBasis`).
+- **A ball that gains directions** (`SMAnchor.new_masses_sit_between_the_old`, `SMAnchor.zeros_move_to_the_equator`):
+  let `E` be a complex vector space with an inner product and with dimension `n + m`, and let `W` be a subspace of
+  dimension `n`. Let `T` on `E` and `S` on `W` be symmetric operators with `Re ⟨x, T x⟩ = Re ⟨x, S x⟩` for all `x ∈ W`.
+  Let `λ₁ ≥ … ≥ λ_{n+m}` be the eigenvalues of `T` and `μ₁ ≥ … ≥ μ_n` those of `S`, each as often as its multiplicity
+  says. Then `λ_{k+m} ≤ μ_k ≤ λ_k` for `k = 1, …, n`. For every `n ≥ 1` there is a homogeneous polynomial `P` of degree
+  two in `x₁, …, x_n` with `Σ ∂_i² P = 0` such that a point of `ℝⁿ` with length one is a zero of `P` if and only if
+  `|x₁| = 1/√n`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4663,6 +4684,28 @@ an arithmetic home and show where that home stops.
   zeros of the volume are in these ratios. Further up there are whole numbers near any ratios, so a match there would
   explain nothing. At −2, −4, −6 and so on Riemann's zeta function has the zeros that are called trivial (textbook). Its
   other zeros are not zeros of the volume.
+- **If the two heights of the quarks tell matter from antimatter, each of them has at least two special directions, and
+  both together have at least three, however many directions the ball has; with so many it is possible.**
+  (`SMAnchor.antimatter_differs_needs_three_directions`, `SMAnchor.three_directions_tell_antimatter_apart`,
+  `SMAnchor.both_heights_kept_iff_like_antimatter`) The quarks have two heights on one ball: the expected square of the
+  mass for the up, the charm and the top quark, and the same for the down, the strange and the bottom quark. Experiments
+  with mesons show that matter and antimatter behave slightly differently, and the masses and the mixing of the quarks
+  can account for this. So the simplest choices are not possible for these two heights. One special direction for one of
+  the kinds is not enough, however many the other has, and two special directions that both kinds share are not enough
+  either. This is the argument of M. Kobayashi and T. Maskawa (1973) that two families are not enough, with special
+  directions in the place of families, and three families are just enough for it. It is possible with so many, but not
+  certain: if all entries of both tables are real, the two heights treat matter and antimatter alike. That the special
+  directions should be as few as possible is a choice, and the difference between matter and antimatter is put in as a
+  fact. Nothing here says how heavy a quark is.
+- **If a ball with finitely many directions gains one more and the expected mass of every old state stays as it was, the
+  new masses sit in the gaps between the old ones, with one more at each end.**
+  (`SMAnchor.new_masses_sit_between_the_old`, `SMAnchor.zeros_move_to_the_equator`) So if a ball builds itself step by
+  step and each step leaves the expected masses of the old states as they were, the old masses limit where the new ones
+  can lie, but they do not say which masses these are. That depends on how each new direction is tied to the old ones.
+  The zeros of one simple wave on the surface move to the equator at the same time: with `n ≥ 2` directions they are at
+  the distance `1/√n`. Other waves are zero far away from the equator as well, such as the product of two coordinates.
+  As a picture one can add one direction in each Planck time. Then there would be about `8 · 10⁶⁰` of them today, and
+  the distance would be about `3.5 · 10⁻³¹` of the radius. Nothing says that nature does this.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -5278,6 +5321,17 @@ itself. What is proved is relative, as listed.
   pattern with one heavy quark of each kind, which goes back to H. Harari, H. Haut and J. Weyers (1978). The masses at
   the energy of the top quark are those of Xing, Zhang and Zhou, named above. The rest is textbook. No source is known
   here for the count of special directions in this form, but it is a short argument.
+- Two heights on one ball, and a ball that gains directions: the theorem of Kobayashi and Maskawa as named above. G. C.
+  Branco, R. González Felipe and F. R. Joaquim, *Leptonic CP violation*, arXiv 1111.5332v2 (2012), section II C with
+  eqs. (2.19) to (2.21), for the exchange of matter and antimatter: it may be combined with any change of the basis of
+  the families, because the forces do not tell these apart (written there for the leptons). F. del Aguila, J. A.
+  Aguilar-Saavedra and G. C. Branco, *CP violation from new quarks in the chiral limit*, arXiv hep-ph/9703410v3 (1999),
+  introduction: with three families matter and antimatter can differ even if the up and the down quark have no mass, but
+  not if two quarks of the same charge have the same mass. S. Fisk, *A very short proof of Cauchy's interlace theorem
+  for eigenvalues of Hermitian matrices*, arXiv math/0502408v1 (2005). For the numbers in the picture with one direction
+  in each Planck time: Particle Data Group 2026, *Astrophysical constants and parameters* (age of the universe
+  `13.797 · 10⁹` years). No source is known here for the count of special directions in this form, but it is a short
+  argument.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -6030,6 +6084,17 @@ No paper here uses these results; they are formalised for their own sake.
   directions, and the wave for a given `l` is one example: other waves with the same energy can be zero on fewer or on
   curved surfaces. What holds for all of them is `SMAnchor.zeros_cost_energy`. `SMAnchor.ballVolume` is the usual
   formula; that no other way to continue the volume is as natural is not claimed.
+- **Two heights on one ball, and a ball that gains directions.** That the two kinds of quarks have their heights on one
+  and the same ball, that these are the expected values of the tables `A A*` and `B B*`, where `A` and `B` tie the
+  quarks to the Higgs field, and that the exchange of matter and antimatter acts on this ball as a map that turns `i`
+  into `−i`, is physics and not formalised. Special directions are counted over the complex numbers. `W₁` and `W₂` may
+  be larger than needed, so the theorem is about the fewest special directions. On a ball that has only the three
+  directions of the families, a height has two special directions if the three quarks of its kind have three different
+  masses, and fewer if two of the masses are equal. There the statement is known (see the sources). The first theorem
+  needs only that no exchange with `C(C x) = x` keeps both heights, and the example excludes all exchanges. In
+  `SMAnchor.new_masses_sit_between_the_old` the expected values are those of symmetric operators on spaces of finite
+  dimension. That a ball has more directions later than it had before is not a statement about time or about the
+  universe.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7176,6 +7241,21 @@ No paper here uses these results; they are formalised for their own sake.
   angle, so it has at most `l` zeros. The example is the real part of `(x₀ + i x₁)^l`, which is `r^l cos(l φ)` and so is
   zero on `l` lines through the centre of the plane. The function `1/Γ` has a derivative everywhere and is zero exactly
   at `0, −1, −2, …` (Mathlib).
+- **Two heights on one ball, and a ball that gains directions.** For every list of states at right angles to each other
+  there is an exchange that leaves all of them in place: one continues the list to a full one and replaces all
+  coordinates by their complex conjugates. If the table of a height in a list that spans its special directions has real
+  entries, this exchange keeps the height, because outside the special directions the height depends on the length only.
+  Now take a list of states with definite values of the second height. Each of them may still be multiplied by a number
+  of size one. If the first height has only one special direction, these factors make all its parts along the list real.
+  If both heights together have only two special directions, the table of the first height has one entry beside the
+  diagonal and its complex conjugate, and one factor makes it real. In the example the first height has the states `e₀`
+  and `e₁` with the values `1` and `4`, and the second is `|⟨f, x⟩|² + |⟨g, x⟩|²` with `f = (1, 1, 1)` and
+  `g = (1, i, −1−i)`. An exchange that keeps the first height multiplies `e₀` and `e₁` by numbers of size one. If it
+  kept the second height too, the product `⟨e₀, M₂ e₁⟩ ⟨e₁, M₂² e₀⟩` would be real, but it is `7 + i`. For the ball that
+  gains directions take the new states with the values `λ₁, …, λ_{k+m}` and the old ones with the values `μ_k, …, μ_n`.
+  They span `k + m` and `n − k + 1` directions, together one more than the ball has, so some state belongs to both. Its
+  expected value is at least `λ_{k+m}` and at most `μ_k`. The other inequality is proved in the same way. The wave is
+  `n x₁² − (x₁² + … + x_n²)`.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

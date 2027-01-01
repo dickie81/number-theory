@@ -4085,6 +4085,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.zeros_cost_energy
 #print axioms SMAnchor.energy_counts_the_zero_planes
 #print axioms SMAnchor.ball_volume_vanishes_at_negative_even
+#print axioms SMAnchor.antimatter_differs_needs_three_directions
+#print axioms SMAnchor.three_directions_tell_antimatter_apart
+#print axioms SMAnchor.both_heights_kept_iff_like_antimatter
+#print axioms SMAnchor.new_masses_sit_between_the_old
+#print axioms SMAnchor.zeros_move_to_the_equator
 
 /-! ### What `cglDensity` uses
 

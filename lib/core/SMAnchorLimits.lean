@@ -11,8 +11,8 @@ Kolmogorov, Rice and Chaitin; here it is written out for data with errors. The s
 question: which kinds of rule cannot fix the masses and mixings? The third part asks which numbers made of the masses
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
-world with roughly our numbers they fix no ratio of two masses. Two more parts collect small facts about masses as the
-zeros of a function; the second one is about the unit ball with infinitely many directions.
+world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
+zeros of a function and about the unit ball of all states.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -140,6 +140,16 @@ Results that the head of `SMAnchor` does not list:
   `1, 2, 3, …`: with more and more directions this is how the energies of the waves on its surface come to rise, a wave
   with many zeros along a great circle needs a high energy, and the volume of the ball, as a function of the number of
   directions, is zero at `-2, -4, -6, …`.
+* **How simple the two heights of the quarks can be** (`antimatter_differs_needs_three_directions`,
+  `three_directions_tell_antimatter_apart`, `both_heights_kept_iff_like_antimatter`): the quarks have two heights on one
+  ball, the expected squares of the masses of the two kinds. If no exchange of matter and antimatter leaves both heights
+  unchanged, each of them has at least two special directions, and both together have at least three, however many
+  directions the ball has. With so many it is possible. This is the argument of Kobayashi and Maskawa that two families
+  are not enough, with special directions in the place of families.
+* **A ball that gains a direction** (`new_masses_sit_between_the_old`, `zeros_move_to_the_equator`): if a ball with
+  finitely many directions gains one more and the expected mass of every old state stays as it was, the new masses sit
+  in the gaps between the old ones, with one more at each end. The zeros of a simple wave on the surface move to the
+  equator when the ball gets more directions.
 -/
 import SMAnchor
 
@@ -15050,5 +15060,1042 @@ theorem ball_volume_vanishes_at_negative_even :
       exact ⟨k, by rw [hk]; ring⟩
 
 end InfiniteBall
+
+/-! ### Two heights on one ball: how simple can they be if matter and antimatter differ?
+
+The quarks have two heights on one and the same ball. One is the expected square of the mass for the up, the charm and
+the top quark, the other is the same for the down, the strange and the bottom quark. It is one ball, because the weak
+force ties every state of the first kind to a state of the second. How simple can these two heights be? Experiments with
+mesons that contain a strange or a bottom quark show that matter and antimatter behave slightly differently, and the
+masses and the mixing of the quarks can account for this (Particle Data Group, review 12 of 2026). For that the two
+heights have to tell matter from antimatter.
+
+Antimatter has the complex conjugate tables. So an exchange of matter and antimatter is a map of the ball onto itself
+that keeps lengths and turns the number `i` into `-i`. Any such map will do, because the forces treat all families alike
+(G. C. Branco, R. González Felipe and F. R. Joaquim, arXiv 1111.5332, section II C). If one of them leaves both heights
+unchanged (`KeepsHeight`), the two heights treat matter and antimatter alike. For finitely many directions this is the
+condition on tables that is used in `matter_is_like_antimatter_iff` (`both_heights_kept_iff_like_antimatter`).
+
+If no such map leaves both heights unchanged, each of them has at least two special directions, and both together have
+at least three (`antimatter_differs_needs_three_directions`). How many directions the ball has does not matter. With so
+many special directions it is possible, but not certain: there are two such heights that no exchange leaves unchanged
+(`three_directions_tell_antimatter_apart`), and there are others that are kept by the plain complex conjugation, because
+all entries of their tables are real. M. Kobayashi and T. Maskawa found in 1973 that two families are not enough for a
+difference between matter and antimatter in the mixing of the quarks. This is their argument with special directions in
+the place of families. It is also known that with three families the up and the down quark could be without mass and a
+difference would still be possible, and that it is lost if two quarks of the same charge have the same mass (F. del
+Aguila, J. A. Aguilar-Saavedra and G. C. Branco, arXiv hep-ph/9703410, introduction). Nothing here says how heavy a
+quark is or why there are three families.
+
+How the proofs go. For every list of states at right angles to each other there is an exchange that leaves all of them
+in place (`exchange_exists`): one continues the list to a full one and replaces all coordinates by their complex
+conjugates. If the table of a height in a list that spans its special directions has real entries, this exchange leaves
+the height unchanged (`exchange_of_real_table`). Now take a list of states with definite masses for the second height.
+Each of them may still be multiplied by a number of size one. If the first height has only one special direction, these
+factors make all its parts along the list real. If both heights together have only two special directions, the table of
+the first height has one entry beside the diagonal and its complex conjugate, and one factor makes it real. In the
+example every exchange that leaves the first height unchanged multiplies each of its two special states by a number of
+size one. There is a product of two entries, made with the operator of the second height, that does not feel these
+factors. So it would have to be real, and it is not.
+-/
+
+section TwoHeights
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- The map `C` leaves the height of `M` unchanged: it changes no expected mass. `C` is a map of the whole space onto
+itself that keeps lengths and turns the number `i` into `-i`, so that `C (i x) = -i C x`. Such a map exchanges matter
+and antimatter. -/
+def KeepsHeight (C : E ≃ₗᵢ⋆[ℂ] E) (M : E →ₗ.[ℂ] E) : Prop :=
+  ∀ x : M.domain, ∃ stays : C x ∈ M.domain, expectedMass M ⟨C x, stays⟩ = expectedMass M x
+
+/-- such a map exchanges the two places of an inner product -/
+private theorem turned_inner (C : E ≃ₗᵢ⋆[ℂ] E) (x y : E) : ⟪C x, C y⟫_ℂ = ⟪y, x⟫_ℂ := by
+  have re : ∀ u v : E, (⟪C u, C v⟫_ℂ).re = (⟪u, v⟫_ℂ).re := by
+    intro u v
+    have h1 := norm_add_sq (𝕜 := ℂ) (C u) (C v)
+    have h2 := norm_add_sq (𝕜 := ℂ) u v
+    rw [← map_add, C.norm_map, C.norm_map, C.norm_map, h2] at h1
+    simpa using h1.symm
+  refine Complex.ext (by rw [re, ← inner_conj_symm, Complex.conj_re]) ?_
+  have h := re (Complex.I • x) y
+  rw [map_smulₛₗ, inner_smul_left, inner_smul_left] at h
+  have e : (⟪y, x⟫_ℂ).im = -(⟪x, y⟫_ℂ).im := by rw [← inner_conj_symm, Complex.conj_im]
+  rw [e]
+  simp at h
+  linarith
+
+/-- for every list of states at right angles to each other there is such a map that leaves them in place; used twice it
+changes nothing -/
+private theorem exchange_exists [CompleteSpace E] {ι : Type*} {e : ι → E} (he : Orthonormal ℂ e) :
+    ∃ C : E ≃ₗᵢ⋆[ℂ] E, (∀ x, C (C x) = x) ∧ ∀ i, C (e i) = e i := by
+  classical
+  obtain ⟨w, b, inside, hb⟩ := he.toSubtypeRange.exists_hilbertBasis_extension
+  refine ⟨(b.repr.trans (starₗᵢ ℂ)).trans b.repr.symm, fun x => ?_, fun i => ?_⟩
+  · simp
+  · have hi : e i ∈ w := inside ⟨i, rfl⟩
+    have h : b ⟨e i, hi⟩ = e i := by rw [hb]
+    have s : star (lp.single 2 (⟨e i, hi⟩ : w) (1 : ℂ) : lp (fun _ : w => ℂ) 2) = lp.single 2 ⟨e i, hi⟩ 1 := by
+      ext j
+      rw [lp.star_apply]
+      rcases eq_or_ne j ⟨e i, hi⟩ with rfl | c
+      · simp
+      · simp [c]
+    change b.repr.symm (star (b.repr (e i))) = e i
+    rw [← h, b.repr_self, s, b.repr_symm_single]
+
+/-- the same with one more vector of any length at right angles to the list -/
+private theorem exchange_exists_more [CompleteSpace E] {k : ℕ} {e : Fin k → E} (he : Orthonormal ℂ e) {p : E}
+    (right : ∀ i, ⟪e i, p⟫_ℂ = 0) :
+    ∃ C : E ≃ₗᵢ⋆[ℂ] E, (∀ x, C (C x) = x) ∧ (∀ i, C (e i) = e i) ∧ C p = p := by
+  rcases eq_or_ne p 0 with rfl | h0
+  · obtain ⟨C, twice, keeps⟩ := exchange_exists he
+    exact ⟨C, twice, keeps, map_zero C⟩
+  · have n0 : (‖p‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 h0)
+    have more : Orthonormal ℂ fun o : Option (Fin k) => o.elim ((‖p‖ : ℂ)⁻¹ • p) e := by
+      refine ⟨fun o => ?_, fun o o' differ => ?_⟩
+      · cases o with
+        | none => simp [norm_smul, norm_ne_zero_iff.2 h0]
+        | some i => exact he.1 i
+      · cases o with
+        | none =>
+          cases o' with
+          | none => exact absurd rfl differ
+          | some j =>
+            change ⟪(‖p‖ : ℂ)⁻¹ • p, e j⟫_ℂ = 0
+            rw [inner_smul_left, ← inner_conj_symm, right j, map_zero, mul_zero]
+        | some i =>
+          cases o' with
+          | none =>
+            change ⟪e i, (‖p‖ : ℂ)⁻¹ • p⟫_ℂ = 0
+            rw [inner_smul_right, right i, mul_zero]
+          | some j => exact he.2 fun c => differ (congrArg some c)
+    obtain ⟨C, twice, keeps⟩ := exchange_exists more
+    refine ⟨C, twice, fun i => keeps (some i), ?_⟩
+    have h : C ((‖p‖ : ℂ)⁻¹ • p) = (‖p‖ : ℂ)⁻¹ • p := keeps none
+    rw [map_smulₛₗ, map_inv₀, Complex.conj_ofReal] at h
+    exact smul_right_injective E (inv_ne_zero n0) h
+
+/-- every number can be made real by a factor of size one -/
+private theorem turned_real (z : ℂ) : ∃ u : ℂ, ‖u‖ = 1 ∧ (u * z).im = 0 := by
+  rcases eq_or_ne z 0 with rfl | h
+  · exact ⟨1, norm_one, by simp⟩
+  · refine ⟨(starRingEnd ℂ) z / ‖z‖, ?_, ?_⟩
+    · rw [norm_div, RCLike.norm_conj, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.2 h)]
+    · rw [div_mul_eq_mul_div, mul_comm, Complex.mul_conj, ← Complex.ofReal_div, Complex.ofReal_im]
+
+/-- more special directions do no harm -/
+private theorem alike_more {W S : Submodule ℂ E} (le : W ≤ S) {M : E →ₗ.[ℂ] E} (alike : AlikeOutside W M) :
+    AlikeOutside S M := fun U fixed x => alike U (fun w hw => fixed w (le hw)) x
+
+section special_states
+
+variable {W : Submodule ℂ E} [FiniteDimensional ℂ W] {M : E →ₗ.[ℂ] E}
+
+/-- if the mass is defined for a state, it is defined for its part along the special directions -/
+private theorem part_stays (alike : AlikeOutside W M) (x : M.domain) : W.starProjection (x : E) ∈ M.domain := by
+  have h := M.domain.add_mem (mirror_stays alike x) x.2
+  rw [Submodule.reflection_apply, sub_add_cancel, two_smul, ← two_smul ℂ] at h
+  exact (M.domain.smul_mem_iff two_ne_zero).1 h
+
+/-- the mass is defined for all states along the special directions -/
+private theorem special_defined (dense : Dense (M.domain : Set E)) (alike : AlikeOutside W M) : W ≤ M.domain := by
+  intro w hw
+  have : FiniteDimensional ℂ (W ⊓ M.domain : Submodule ℂ E) :=
+    Submodule.finiteDimensional_of_le inf_le_left
+  set T := W ⊓ M.domain with hT
+  have rest : w - T.starProjection w = 0 := by
+    refine dense.eq_zero_of_inner_right ℂ fun x hx => ?_
+    have inW : w - T.starProjection w ∈ W := W.sub_mem hw (T.starProjection_apply_mem w).1
+    have a : ⟪W.starProjection x, w - T.starProjection w⟫_ℂ = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (K := T)
+        ⟨W.starProjection_apply_mem x, part_stays alike ⟨x, hx⟩⟩ (T.sub_starProjection_mem_orthogonal w)
+    have b : ⟪x - W.starProjection x, w - T.starProjection w⟫_ℂ = 0 :=
+      Submodule.inner_left_of_mem_orthogonal inW (W.sub_starProjection_mem_orthogonal x)
+    rw [← sub_add_cancel x (W.starProjection x), inner_add_left, a, b, add_zero]
+  rw [sub_eq_zero.1 rest]
+  exact (T.starProjection_apply_mem w).2
+
+/-- the operator of the mass does not lead out of the special directions -/
+private theorem special_kept (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) (w : M.domain) (hw : (w : E) ∈ W) : M w ∈ W := by
+  have g := mirror_then_mass dense real alike w
+  have same : (⟨W.reflection w, mirror_stays alike w⟩ : M.domain) = w :=
+    Subtype.ext (W.reflection_mem_subspace_eq_self hw)
+  rw [same] at g
+  exact (Submodule.reflection_eq_self_iff _).1 g.symm
+
+/-- the expected masses of a part along the special directions and of a part at right angles to them add up -/
+private theorem parts_add (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) (w z : M.domain) (hw : (w : E) ∈ W) (hz : (z : E) ∈ Wᗮ) :
+    expectedMass M (w + z) = expectedMass M w + expectedMass M z := by
+  have h := expectedMass_mix real w z 1 1
+  have cross : ⟪(z : E), M w⟫_ℂ = 0 :=
+    Submodule.inner_left_of_mem_orthogonal (special_kept dense real alike w hw) hz
+  simpa [cross] using h
+
+omit [FiniteDimensional ℂ W] in
+/-- at right angles to the special directions the expected mass depends on the length only -/
+private theorem outside_same (alike : AlikeOutside W M) (z : M.domain) (hz : (z : E) ∈ Wᗮ)
+    {v : E} (hv : v ∈ Wᗮ) (long : ‖v‖ = ‖(z : E)‖) :
+    ∃ stays : v ∈ M.domain, expectedMass M ⟨v, stays⟩ = expectedMass M z := by
+  obtain ⟨a, unit, level⟩ := turned_real ⟪(z : E), v⟫_ℂ
+  have a0 : a ≠ 0 := norm_ne_zero_iff.1 (by rw [unit]; exact one_ne_zero)
+  set u : E := a • v with hu
+  have hu' : u ∈ Wᗮ := Wᗮ.smul_mem a hv
+  have long' : ‖u‖ = ‖(z : E)‖ := by rw [hu, norm_smul, unit, one_mul, long]
+  have sym : ⟪(z : E), u⟫_ℂ = ⟪u, (z : E)⟫_ℂ := by
+    rw [← inner_conj_symm u, eq_comm, Complex.conj_eq_iff_im, hu, inner_smul_right]
+    exact level
+  have fixed : ∀ w ∈ W, (ℂ ∙ ((z : E) - u))ᗮ.reflection w = w := by
+    intro w hw
+    refine Submodule.reflection_mem_subspace_eq_self (Submodule.mem_orthogonal_singleton_iff_inner_right.2 ?_)
+    exact Submodule.inner_left_of_mem_orthogonal hw (Wᗮ.sub_mem hz hu')
+  have moved : (ℂ ∙ ((z : E) - u))ᗮ.reflection (z : E) = u := by
+    have plus : (ℂ ∙ ((z : E) - u))ᗮ.reflection ((z : E) + u) = z + u := by
+      refine Submodule.reflection_mem_subspace_eq_self (Submodule.mem_orthogonal_singleton_iff_inner_right.2 ?_)
+      rw [inner_sub_left, inner_add_right, inner_add_right, inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K,
+        long', sym]
+      ring
+    have minus : (ℂ ∙ ((z : E) - u))ᗮ.reflection ((z : E) - u) = -(z - u) :=
+      Submodule.reflection_orthogonalComplement_singleton_eq_neg _
+    have two : (2 : ℂ) • (z : E) = (z + u) + (z - u) := by rw [two_smul]; abel
+    have h := congrArg (ℂ ∙ ((z : E) - u))ᗮ.reflection two
+    rw [map_smul, map_add, plus, minus] at h
+    have e : (z : E) + u + -(z - u) = (2 : ℂ) • u := by rw [two_smul]; abel
+    rw [e] at h
+    exact smul_right_injective E (two_ne_zero : (2 : ℂ) ≠ 0) h
+  obtain ⟨stays, same⟩ := alike _ fixed z
+  have hv' : v = a⁻¹ • u := by rw [hu, smul_smul, inv_mul_cancel₀ a0, one_smul]
+  have inside : u ∈ M.domain := by rw [← moved]; exact stays
+  have back : v ∈ M.domain := by rw [hv']; exact M.domain.smul_mem _ inside
+  refine ⟨back, ?_⟩
+  rw [← same]
+  have e1 : (⟨(ℂ ∙ ((z : E) - u))ᗮ.reflection (z : E), stays⟩ : M.domain) = a • ⟨v, back⟩ :=
+    Subtype.ext (show (ℂ ∙ ((z : E) - u))ᗮ.reflection (z : E) = a • v from moved)
+  rw [e1]
+  simp only [expectedMass, M.map_smul, Submodule.coe_smul, inner_smul_left, inner_smul_right]
+  rw [← mul_assoc, Complex.mul_conj', unit]
+  simp
+
+/-- an exchange that leaves in place a list that spans the special directions leaves the height unchanged if the table
+of the height in this list has real entries -/
+private theorem exchange_of_real_table (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) {k : ℕ} {e : Fin k → E} (spans : Submodule.span ℂ (Set.range e) = W)
+    (table : ∀ i j, ∀ h : e j ∈ M.domain, (⟪e i, M ⟨e j, h⟩⟫_ℂ).im = 0)
+    {C : E ≃ₗᵢ⋆[ℂ] E} (keeps : ∀ i, C (e i) = e i) : KeepsHeight C M := by
+  have le := special_defined dense alike
+  have mem : ∀ i, e i ∈ W := fun i => by rw [← spans]; exact Submodule.subset_span ⟨i, rfl⟩
+  have stay : ∀ w ∈ W, C w ∈ W := by
+    intro w hw
+    rw [← spans] at hw ⊢
+    induction hw using Submodule.span_induction with
+    | mem x hx => obtain ⟨i, rfl⟩ := hx; rw [keeps]; exact Submodule.subset_span ⟨i, rfl⟩
+    | zero => rw [map_zero]; exact Submodule.zero_mem _
+    | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
+    | smul c x _ hx => rw [map_smulₛₗ]; exact Submodule.smul_mem _ _ hx
+  have none : ∀ v ∈ W, (∀ i, ⟪e i, v⟫_ℂ = 0) → v = 0 := by
+    intro v hv h
+    have : v ∈ Wᗮ := by
+      rw [Submodule.mem_orthogonal, ← spans]
+      intro u hu
+      induction hu using Submodule.span_induction with
+      | mem x hx => obtain ⟨i, rfl⟩ := hx; exact h i
+      | zero => exact inner_zero_left _
+      | add x y _ _ hx hy => rw [inner_add_left, hx, hy, add_zero]
+      | smul c x _ hx => rw [inner_smul_left, hx, mul_zero]
+    exact inner_self_eq_zero.1 (Submodule.inner_right_of_mem_orthogonal hv this)
+  have outside : ∀ z ∈ Wᗮ, C z ∈ Wᗮ := by
+    intro z hz
+    rw [Submodule.mem_orthogonal, ← spans]
+    intro u hu
+    induction hu using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨i, rfl⟩ := hx
+      rw [← keeps i, turned_inner]
+      exact Submodule.inner_left_of_mem_orthogonal (mem i) hz
+    | zero => exact inner_zero_left _
+    | add x y _ _ hx hy => rw [inner_add_left, hx, hy, add_zero]
+    | smul c x _ hx => rw [inner_smul_left, hx, mul_zero]
+  have swaps : ∀ w ∈ Submodule.span ℂ (Set.range e), ∀ h : w ∈ M.domain, ∀ h' : C w ∈ M.domain,
+      M ⟨C w, h'⟩ = C (M ⟨w, h⟩) := by
+    intro w hw
+    induction hw using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨i, rfl⟩ := hx
+      intro h h'
+      have e1 : (⟨C (e i), h'⟩ : M.domain) = ⟨e i, h⟩ := Subtype.ext (keeps i)
+      rw [e1]
+      have inW := special_kept dense real alike ⟨e i, h⟩ (mem i)
+      refine (sub_eq_zero.1 (none _ (W.sub_mem (stay _ inW) inW) fun j => ?_)).symm
+      have a : ⟪e j, C (M ⟨e i, h⟩)⟫_ℂ = ⟪e j, M ⟨e i, h⟩⟫_ℂ := by
+        conv_lhs => rw [← keeps j, turned_inner, ← inner_conj_symm]
+        exact Complex.conj_eq_iff_im.2 (table j i h)
+      rw [inner_sub_right, a, sub_self]
+    | zero =>
+      intro h h'
+      have e1 : (⟨C 0, h'⟩ : M.domain) = 0 := Subtype.ext (map_zero C)
+      have e2 : (⟨0, h⟩ : M.domain) = 0 := rfl
+      rw [e1, e2, M.map_zero, map_zero]
+    | add x y hx' hy' hx hy =>
+      intro h h'
+      have dx : x ∈ M.domain := le (spans ▸ hx')
+      have dy : y ∈ M.domain := le (spans ▸ hy')
+      have cx : C x ∈ M.domain := le (stay x (spans ▸ hx'))
+      have cy : C y ∈ M.domain := le (stay y (spans ▸ hy'))
+      have e1 : (⟨C (x + y), h'⟩ : M.domain) = ⟨C x, cx⟩ + ⟨C y, cy⟩ := Subtype.ext (map_add C x y)
+      have e2 : (⟨x + y, h⟩ : M.domain) = ⟨x, dx⟩ + ⟨y, dy⟩ := rfl
+      rw [e1, e2, M.map_add, M.map_add, hx dx cx, hy dy cy, map_add]
+    | smul c x hx' hx =>
+      intro h h'
+      have dx : x ∈ M.domain := le (spans ▸ hx')
+      have cx : C x ∈ M.domain := le (stay x (spans ▸ hx'))
+      have e1 : (⟨C (c • x), h'⟩ : M.domain) = (starRingEnd ℂ c) • ⟨C x, cx⟩ := Subtype.ext (map_smulₛₗ C c x)
+      have e2 : (⟨c • x, h⟩ : M.domain) = c • ⟨x, dx⟩ := rfl
+      rw [e1, e2, M.map_smul, M.map_smul, hx dx cx, map_smulₛₗ]
+  intro x
+  set w : M.domain := ⟨W.starProjection (x : E), part_stays alike x⟩ with hw
+  set z : M.domain := x - w with hz
+  have inW : (w : E) ∈ W := W.starProjection_apply_mem _
+  have outW : (z : E) ∈ Wᗮ := W.sub_starProjection_mem_orthogonal _
+  have sum : x = w + z := by rw [hz]; abel
+  have cw : C w ∈ M.domain := le (stay _ inW)
+  obtain ⟨cz, ez⟩ := outside_same alike z outW (outside _ outW) (C.norm_map z)
+  have total : C x = C w + C z := by rw [← map_add, ← Submodule.coe_add, ← sum]
+  have stays : C x ∈ M.domain := by rw [total]; exact M.domain.add_mem cw cz
+  refine ⟨stays, ?_⟩
+  have e1 : (⟨C x, stays⟩ : M.domain) = ⟨C w, cw⟩ + ⟨C z, cz⟩ := Subtype.ext total
+  have ew : expectedMass M ⟨C w, cw⟩ = expectedMass M w := by
+    have := swaps w (spans ▸ inW) w.2 cw
+    unfold expectedMass
+    rw [this, turned_inner, ← inner_conj_symm, Complex.conj_re]
+  rw [e1, parts_add dense real alike _ _ (stay _ inW) (outside _ outW), ew, ez,
+    ← parts_add dense real alike w z inW outW, ← sum]
+
+end special_states
+
+/-- the entries on the diagonal are real -/
+private theorem diagonal_real {M : E →ₗ.[ℂ] E} (real : M.IsFormalAdjoint M) (x : M.domain) :
+    (⟪(x : E), M x⟫_ℂ).im = 0 := by
+  have h := real x x
+  rw [← inner_conj_symm] at h
+  exact Complex.conj_eq_iff_im.1 h
+
+/-- along the special directions there is a full list of states with definite masses, and each of them may be multiplied
+by a number of size one -/
+private theorem definite_list {W : Submodule ℂ E} [FiniteDimensional ℂ W] {M : E →ₗ.[ℂ] E}
+    (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M) (alike : AlikeOutside W M) {k : ℕ}
+    (hk : Module.finrank ℂ W = k) :
+    ∃ e : Fin k → E, ∀ u : Fin k → ℂ, (∀ i, ‖u i‖ = 1) → Orthonormal ℂ (fun i => u i • e i) ∧
+      Submodule.span ℂ (Set.range fun i => u i • e i) = W ∧
+      ∀ i j, ∀ h : u j • e j ∈ M.domain, (⟪u i • e i, M ⟨u j • e j, h⟩⟫_ℂ).im = 0 := by
+  have le := special_defined dense alike
+  let T : W →ₗ[ℂ] W := LinearMap.codRestrict W (M.toFun ∘ₗ Submodule.inclusion le) fun w =>
+    special_kept dense real alike ⟨w, le w.2⟩ w.2
+  have sym : T.IsSymmetric := fun v w => real ⟨v, le v.2⟩ ⟨w, le w.2⟩
+  let b := sym.eigenvectorBasis hk
+  have hb : Orthonormal ℂ fun i => (b i : E) := b.orthonormal.comp_linearIsometry W.subtypeₗᵢ
+  have sp : Submodule.span ℂ (Set.range fun i => (b i : E)) = W := by
+    have : Set.range (fun i => (b i : E)) = W.subtype '' Set.range b := by rw [← Set.range_comp]; rfl
+    rw [this, ← Submodule.map_span, ← b.coe_toBasis, b.toBasis.span_eq, Submodule.map_subtype_top]
+  refine ⟨fun i => (b i : E), fun u unit => ?_⟩
+  have hf : Orthonormal ℂ fun i => u i • (b i : E) := by
+    refine ⟨fun i => by rw [norm_smul, unit, hb.1, one_mul], fun i j h => ?_⟩
+    change ⟪u i • (b i : E), u j • (b j : E)⟫_ℂ = 0
+    rw [inner_smul_left, inner_smul_right, hb.2 h, mul_zero, mul_zero]
+  refine ⟨hf, le_antisymm ?_ ?_, fun i j h => ?_⟩
+  · rw [Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    exact W.smul_mem _ (b i).2
+  · conv_lhs => rw [← sp]
+    rw [Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    have u0 : u i ≠ 0 := norm_ne_zero_iff.1 (by rw [unit]; exact one_ne_zero)
+    exact (Submodule.smul_mem_iff _ u0).1 (Submodule.subset_span ⟨i, rfl⟩)
+  · have d : M ⟨(b j : E), le (b j).2⟩ = (sym.eigenvalues hk j : ℂ) • (b j : E) :=
+      congrArg Subtype.val (sym.apply_eigenvectorBasis hk j)
+    have s : (⟨u j • (b j : E), h⟩ : M.domain) = u j • ⟨(b j : E), le (b j).2⟩ := rfl
+    rw [s, M.map_smul, d, smul_comm, inner_smul_right]
+    rcases eq_or_ne i j with rfl | c
+    · rw [inner_self_eq_norm_sq_to_K, hf.1]
+      simp
+    · have z : ⟪u i • (b i : E), u j • (b j : E)⟫_ℂ = 0 := hf.2 c
+      rw [z, mul_zero, Complex.zero_im]
+
+section two_heights
+
+variable [CompleteSpace E] {W₁ W₂ : Submodule ℂ E} [FiniteDimensional ℂ W₁] [FiniteDimensional ℂ W₂]
+  {M₁ M₂ : E →ₗ.[ℂ] E}
+
+/-- if the first of two heights has at most one special direction, an exchange leaves both unchanged -/
+private theorem exchange_if_one (dense₁ : Dense (M₁.domain : Set E)) (real₁ : M₁.IsFormalAdjoint M₁)
+    (alike₁ : AlikeOutside W₁ M₁) (dense₂ : Dense (M₂.domain : Set E)) (real₂ : M₂.IsFormalAdjoint M₂)
+    (alike₂ : AlikeOutside W₂ M₂) (one : Module.finrank ℂ W₁ ≤ 1) :
+    ∃ C : E ≃ₗᵢ⋆[ℂ] E, (∀ x, C (C x) = x) ∧ KeepsHeight C M₁ ∧ KeepsHeight C M₂ := by
+  obtain ⟨a, ha⟩ : ∃ a : E, Submodule.span ℂ {a} = W₁ := by
+    obtain ⟨v, hv⟩ := finrank_le_one_iff.1 one
+    refine ⟨v, le_antisymm ((Submodule.span_singleton_le_iff_mem _ _).2 v.2) fun w hw => ?_⟩
+    obtain ⟨c, hc⟩ := hv ⟨w, hw⟩
+    exact Submodule.mem_span_singleton.2 ⟨c, congrArg Subtype.val hc⟩
+  obtain ⟨e, list⟩ := definite_list dense₂ real₂ alike₂ rfl
+  choose u unit level using fun i => turned_real ⟪a, e i⟫_ℂ
+  obtain ⟨hf, spans, table⟩ := list u unit
+  set f := fun i => u i • e i with hf'
+  have coeff : ∀ i, (starRingEnd ℂ) ⟪f i, a⟫_ℂ = ⟪f i, a⟫_ℂ := by
+    intro i
+    have h : ⟪a, f i⟫_ℂ = u i * ⟪a, e i⟫_ℂ := inner_smul_right _ _ _
+    have l := level i
+    rw [← h] at l
+    rw [← inner_conj_symm (f i) a, Complex.conj_conj, eq_comm]
+    exact Complex.conj_eq_iff_im.2 l
+  set p := a - ∑ i, ⟪f i, a⟫_ℂ • f i with hp
+  have right : ∀ i, ⟪f i, p⟫_ℂ = 0 := by
+    intro i
+    rw [hp, inner_sub_right, hf.inner_right_fintype, sub_self]
+  obtain ⟨C, twice, keeps, kp⟩ := exchange_exists_more hf right
+  have ka : C a = a := by
+    have sum : a = p + ∑ i, ⟪f i, a⟫_ℂ • f i := by rw [hp, sub_add_cancel]
+    conv_lhs => rw [sum]
+    rw [map_add, kp, map_sum]
+    conv_rhs => rw [sum]
+    refine congrArg (p + ·) (Finset.sum_congr rfl fun i _ => ?_)
+    rw [map_smulₛₗ, keeps, coeff]
+  refine ⟨C, twice, ?_, exchange_of_real_table dense₂ real₂ alike₂ spans table keeps⟩
+  refine exchange_of_real_table dense₁ real₁ alike₁ (k := 1) (e := fun _ => a) ?_ (fun _ _ h => ?_) fun _ => ka
+  · rw [Set.range_const, ha]
+  · exact diagonal_real real₁ ⟨a, h⟩
+
+/-- if two heights have at most two special directions together, an exchange leaves both unchanged -/
+private theorem exchange_if_two {S : Submodule ℂ E} [FiniteDimensional ℂ S]
+    (dense₁ : Dense (M₁.domain : Set E)) (real₁ : M₁.IsFormalAdjoint M₁)
+    (alike₁ : AlikeOutside S M₁) (dense₂ : Dense (M₂.domain : Set E)) (real₂ : M₂.IsFormalAdjoint M₂)
+    (alike₂ : AlikeOutside S M₂) (two : Module.finrank ℂ S ≤ 2) :
+    ∃ C : E ≃ₗᵢ⋆[ℂ] E, (∀ x, C (C x) = x) ∧ KeepsHeight C M₁ ∧ KeepsHeight C M₂ := by
+  rcases Nat.lt_or_ge (Module.finrank ℂ S) 2 with h | h
+  · exact exchange_if_one dense₁ real₁ alike₁ dense₂ real₂ alike₂ (by omega)
+  obtain ⟨e, list⟩ := definite_list dense₂ real₂ alike₂ (le_antisymm two h)
+  have le := special_defined dense₁ alike₁
+  have mem : ∀ i, e i ∈ M₁.domain := by
+    intro i
+    obtain ⟨-, spans, -⟩ := list (fun _ => 1) fun _ => norm_one
+    exact le (spans ▸ Submodule.subset_span ⟨i, one_smul _ _⟩)
+  obtain ⟨u, unit, level⟩ := turned_real ⟪e 0, M₁ ⟨e 1, mem 1⟩⟫_ℂ
+  obtain ⟨hf, spans, table⟩ := list ![1, u] (Fin.forall_fin_two.2 ⟨norm_one, unit⟩)
+  obtain ⟨C, twice, keeps⟩ := exchange_exists hf
+  refine ⟨C, twice, exchange_of_real_table dense₁ real₁ alike₁ spans ?_ keeps,
+    exchange_of_real_table dense₂ real₂ alike₂ spans table keeps⟩
+  have one : ∀ h : u • e 1 ∈ M₁.domain, (⟪e 0, M₁ ⟨u • e 1, h⟩⟫_ℂ).im = 0 := by
+    intro h
+    have s : (⟨u • e 1, h⟩ : M₁.domain) = u • ⟨e 1, mem 1⟩ := rfl
+    rw [s, M₁.map_smul, inner_smul_right]
+    exact level
+  refine Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨fun h => diagonal_real real₁ ⟨_, h⟩, fun h => ?_⟩,
+    Fin.forall_fin_two.2 ⟨fun h => ?_, fun h => diagonal_real real₁ ⟨_, h⟩⟩⟩
+  · have s : (![1, u] : Fin 2 → ℂ) 0 • e 0 = e 0 := one_smul _ _
+    rw [s]
+    exact one h
+  · have h' : u • e 1 ∈ M₁.domain := M₁.domain.smul_mem _ (mem 1)
+    have sym := real₁ ⟨u • e 1, h'⟩ ⟨e 0, mem 0⟩
+    have g := one h'
+    rw [← inner_conj_symm, sym, Complex.conj_im, neg_eq_zero] at g
+    have s : (⟨(![1, u] : Fin 2 → ℂ) 0 • e 0, h⟩ : M₁.domain) = ⟨e 0, mem 0⟩ := Subtype.ext (one_smul _ _)
+    rw [s]
+    exact g
+
+/-- **If two heights on one ball tell matter from antimatter, each of them has at least two special directions, and both
+together have at least three.** To tell matter from antimatter means here that no map that keeps lengths and turns `i`
+into `-i` leaves both heights unchanged. It is enough to know this for the maps that change nothing when used twice. The
+ball may have any number of directions, also infinitely many. `W₁` and `W₂` are the spaces of the special directions of
+the two heights, and `W₁ ⊔ W₂` is the space that they span together. For the quarks the two heights are the expected
+squares of the masses of the two kinds. This is the argument of M. Kobayashi and T. Maskawa (1973) that two families are
+not enough, with special directions in the place of families. It does not say how heavy anything is. -/
+theorem antimatter_differs_needs_three_directions (dense₁ : Dense (M₁.domain : Set E))
+    (real₁ : M₁.IsFormalAdjoint M₁) (alike₁ : AlikeOutside W₁ M₁) (dense₂ : Dense (M₂.domain : Set E))
+    (real₂ : M₂.IsFormalAdjoint M₂) (alike₂ : AlikeOutside W₂ M₂)
+    (none : ¬ ∃ C : E ≃ₗᵢ⋆[ℂ] E, (∀ x, C (C x) = x) ∧ KeepsHeight C M₁ ∧ KeepsHeight C M₂) :
+    2 ≤ Module.finrank ℂ W₁ ∧ 2 ≤ Module.finrank ℂ W₂ ∧ 3 ≤ Module.finrank ℂ (W₁ ⊔ W₂ : Submodule ℂ E) := by
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra h
+    exact none (exchange_if_one dense₁ real₁ alike₁ dense₂ real₂ alike₂ (by omega))
+  · by_contra h
+    obtain ⟨C, twice, c2, c1⟩ := exchange_if_one dense₂ real₂ alike₂ dense₁ real₁ alike₁ (by omega)
+    exact none ⟨C, twice, c1, c2⟩
+  · by_contra h
+    exact none (exchange_if_two dense₁ real₁ (alike_more le_sup_left alike₁) dense₂ real₂
+      (alike_more le_sup_right alike₂) (by omega))
+
+end two_heights
+
+/-- for a height that is defined everywhere, an exchange that leaves it unchanged can be used before or after the
+operator of the mass -/
+private theorem exchange_commutes {M : E →ₗ.[ℂ] E} (real : M.IsFormalAdjoint M) (all : ∀ v, v ∈ M.domain)
+    {C : E ≃ₗᵢ⋆[ℂ] E} (mirror : KeepsHeight C M) (x : E) : M ⟨C x, all _⟩ = C (M ⟨x, all x⟩) := by
+  have mixed : ∀ y z : M.domain, (⟪(z : E), M y⟫_ℂ).re =
+      (expectedMass M (y + z) - expectedMass M y - expectedMass M z) / 2 := by
+    intro y z
+    have h := expectedMass_mix real y z 1 1
+    simp only [Complex.ofReal_one, one_smul] at h
+    rw [h]
+    ring
+  have same : ∀ z : E, (⟪C z, M ⟨C x, all _⟩⟫_ℂ).re = (⟪z, M ⟨x, all x⟩⟫_ℂ).re := by
+    intro z
+    obtain ⟨_, e1⟩ := mirror ⟨x, all x⟩
+    obtain ⟨_, e2⟩ := mirror ⟨z, all z⟩
+    obtain ⟨h3, e3⟩ := mirror (⟨x, all x⟩ + ⟨z, all z⟩)
+    have split : (⟨C ((⟨x, all x⟩ + ⟨z, all z⟩ : M.domain) : E), h3⟩ : M.domain) = ⟨C x, all _⟩ + ⟨C z, all _⟩ :=
+      Subtype.ext (map_add C x z)
+    have a := mixed ⟨C x, all _⟩ ⟨C z, all _⟩
+    rw [← split, e3, e1, e2, ← mixed] at a
+    exact a
+  have level : ∀ v : E, (⟪v, M ⟨C x, all _⟩ - C (M ⟨x, all x⟩)⟫_ℂ).re = 0 := by
+    intro v
+    have h := same (C.symm v)
+    rw [C.apply_symm_apply] at h
+    have e : (⟪v, C (M ⟨x, all x⟩)⟫_ℂ).re = (⟪C.symm v, M ⟨x, all x⟩⟫_ℂ).re := by
+      conv_lhs => rw [← C.apply_symm_apply v, turned_inner, ← inner_conj_symm, Complex.conj_re]
+    rw [inner_sub_right, Complex.sub_re, e, h, sub_self]
+  have h := level (M ⟨C x, all _⟩ - C (M ⟨x, all x⟩))
+  rw [inner_self_eq_norm_sq_to_K] at h
+  have h' : ‖M ⟨C x, all _⟩ - C (M ⟨x, all x⟩)‖ ^ 2 = 0 := by exact_mod_cast h
+  exact sub_eq_zero.1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h'))
+
+/-- the height with the special directions `p` and `q`; if these are at right angles, they have the masses `‖p‖ ^ 2` and
+`‖q‖ ^ 2` -/
+private noncomputable def twoHeavy (p q : InfiniteSpace) : InfiniteSpace →ₗ.[ℂ] InfiniteSpace :=
+  ((innerSL ℂ p).smulRight p + (innerSL ℂ q).smulRight q : InfiniteSpace →L[ℂ] InfiniteSpace).toLinearMap.toPMap ⊤
+
+/-- what its operator does -/
+private theorem twoHeavy_apply (p q : InfiniteSpace) (x : (twoHeavy p q).domain) :
+    twoHeavy p q x = ⟪p, (x : InfiniteSpace)⟫_ℂ • p + ⟪q, (x : InfiniteSpace)⟫_ℂ • q := rfl
+
+/-- it is defined everywhere -/
+private theorem twoHeavy_all (p q v : InfiniteSpace) : v ∈ (twoHeavy p q).domain := Submodule.mem_top
+
+/-- its expected values are real -/
+private theorem twoHeavy_real (p q : InfiniteSpace) : (twoHeavy p q).IsFormalAdjoint (twoHeavy p q) := by
+  intro x y
+  rw [twoHeavy_apply, twoHeavy_apply, inner_add_left, inner_add_right, inner_smul_left, inner_smul_left,
+    inner_smul_right, inner_smul_right, inner_conj_symm, inner_conj_symm]
+  ring
+
+/-- it is self-adjoint -/
+private theorem twoHeavy_selfAdjoint (p q : InfiniteSpace) : IsSelfAdjoint (twoHeavy p q) := by
+  rw [LinearPMap.isSelfAdjoint_def, twoHeavy,
+    ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense _ dense_univ]
+  refine congrArg (fun A : InfiniteSpace →L[ℂ] InfiniteSpace => A.toLinearMap.toPMap ⊤) ?_
+  refine ((ContinuousLinearMap.eq_adjoint_iff _ _).2 fun x y => ?_).symm
+  exact twoHeavy_real p q ⟨x, Submodule.mem_top⟩ ⟨y, Submodule.mem_top⟩
+
+/-- its expected mass -/
+private theorem twoHeavy_value (p q : InfiniteSpace) (x : (twoHeavy p q).domain) :
+    expectedMass (twoHeavy p q) x = ‖⟪p, (x : InfiniteSpace)⟫_ℂ‖ ^ 2 + ‖⟪q, (x : InfiniteSpace)⟫_ℂ‖ ^ 2 := by
+  have one : ∀ r : InfiniteSpace, (⟪(x : InfiniteSpace), ⟪r, (x : InfiniteSpace)⟫_ℂ • r⟫_ℂ).re =
+      ‖⟪r, (x : InfiniteSpace)⟫_ℂ‖ ^ 2 := by
+    intro r
+    rw [inner_smul_right, ← inner_conj_symm (x : InfiniteSpace) r, Complex.mul_conj, Complex.normSq_eq_norm_sq,
+      Complex.ofReal_re]
+  rw [expectedMass, twoHeavy_apply, inner_add_right, Complex.add_re, one, one]
+
+/-- it treats all other directions alike -/
+private theorem twoHeavy_alike (p q : InfiniteSpace) :
+    AlikeOutside (Submodule.span ℂ (Set.range ![p, q])) (twoHeavy p q) := by
+  intro U fixed x
+  have e : ∀ i, ⟪(![p, q] : Fin 2 → InfiniteSpace) i, U (x : InfiniteSpace)⟫_ℂ =
+      ⟪![p, q] i, (x : InfiniteSpace)⟫_ℂ := by
+    intro i
+    conv_lhs => rw [← fixed _ (Submodule.subset_span ⟨i, rfl⟩), U.inner_map_map]
+  have e0 : ⟪p, U (x : InfiniteSpace)⟫_ℂ = ⟪p, (x : InfiniteSpace)⟫_ℂ := e 0
+  have e1 : ⟪q, U (x : InfiniteSpace)⟫_ℂ = ⟪q, (x : InfiniteSpace)⟫_ℂ := e 1
+  refine ⟨twoHeavy_all p q _, ?_⟩
+  rw [twoHeavy_value, twoHeavy_value, e0, e1]
+
+/-- its definite masses -/
+private theorem twoHeavy_masses {p q r : InfiniteSpace} (p0 : p ≠ 0) (q0 : q ≠ 0) (r0 : r ≠ 0)
+    (pq : ⟪p, q⟫_ℂ = 0) (pr : ⟪p, r⟫_ℂ = 0) (qr : ⟪q, r⟫_ℂ = 0) :
+    restingMasses (twoHeavy p q) = {0, ‖p‖ ^ 2, ‖q‖ ^ 2} := by
+  have dense : Dense ((twoHeavy p q).domain : Set InfiniteSpace) := dense_univ
+  have qp : ⟪q, p⟫_ℂ = 0 := by rw [← inner_conj_symm, pq, map_zero]
+  ext m
+  rw [mem_restingMasses dense (twoHeavy_real p q)]
+  constructor
+  · rintro ⟨x, h0, h⟩
+    rw [twoHeavy_apply] at h
+    have hp := congrArg (fun v => ⟪p, v⟫_ℂ) h
+    have hq := congrArg (fun v => ⟪q, v⟫_ℂ) h
+    simp only [inner_add_right, inner_smul_right, pq, qp, mul_zero, add_zero, zero_add,
+      inner_self_eq_norm_sq_to_K] at hp hq
+    by_cases a : ⟪p, (x : InfiniteSpace)⟫_ℂ = 0
+    · by_cases b : ⟪q, (x : InfiniteSpace)⟫_ℂ = 0
+      · rw [a, b, zero_smul, zero_smul, add_zero, eq_comm, smul_eq_zero] at h
+        exact Or.inl (Complex.ofReal_eq_zero.1 (h.resolve_right h0))
+      · rw [mul_comm] at hq
+        refine Or.inr (Or.inr (Complex.ofReal_injective ?_))
+        rw [Complex.ofReal_pow]
+        exact (mul_right_cancel₀ b hq).symm
+    · rw [mul_comm] at hp
+      refine Or.inr (Or.inl (Complex.ofReal_injective ?_))
+      rw [Complex.ofReal_pow]
+      exact (mul_right_cancel₀ a hp).symm
+  · rintro (rfl | rfl | rfl)
+    · exact ⟨⟨r, twoHeavy_all p q r⟩, r0, by rw [twoHeavy_apply, pr, qr]; simp⟩
+    · refine ⟨⟨p, twoHeavy_all p q p⟩, p0, ?_⟩
+      rw [twoHeavy_apply, qp, inner_self_eq_norm_sq_to_K]
+      simp
+    · refine ⟨⟨q, twoHeavy_all p q q⟩, q0, ?_⟩
+      rw [twoHeavy_apply, pq, inner_self_eq_norm_sq_to_K]
+      simp
+
+/-- the direction with the number `k` -/
+private noncomputable def axis (k : ℕ) : InfiniteSpace := lp.single 2 k 1
+
+/-- it reads off the number at place `k` -/
+private theorem axis_inner (k : ℕ) (y : InfiniteSpace) : ⟪axis k, y⟫_ℂ = y k := by
+  rw [axis, lp.inner_single_left]
+  simp
+
+/-- its entries -/
+private theorem axis_apply (k j : ℕ) : axis k j = if j = k then 1 else 0 := by
+  rcases eq_or_ne j k with rfl | h
+  · simp [axis]
+  · simp [axis, h]
+
+/-- **With two special directions each, and three together, two heights can tell matter from antimatter: on the infinite
+ball there are two such heights, and no map that keeps lengths and turns `i` into `-i` leaves both of them unchanged.**
+Not every pair of such heights does this: if all entries of both tables are real, the plain complex conjugation leaves
+both unchanged. The first height has the definite values `0`, `1` and `4`, the second `0`, `3` and `4`, and all states
+at right angles to the special directions have the value zero. So the lightest quark of each kind could be without mass.
+For three families this is known (F. del Aguila, J. A. Aguilar-Saavedra and G. C. Branco, arXiv hep-ph/9703410,
+introduction). In nature all quarks have a mass. -/
+theorem three_directions_tell_antimatter_apart :
+    ∃ (W₁ W₂ : Submodule ℂ InfiniteSpace) (M₁ M₂ : InfiniteSpace →ₗ.[ℂ] InfiniteSpace),
+      (Module.finrank ℂ W₁ = 2 ∧ Module.finrank ℂ W₂ = 2 ∧
+        Module.finrank ℂ (W₁ ⊔ W₂ : Submodule ℂ InfiniteSpace) = 3) ∧
+      (IsSelfAdjoint M₁ ∧ AlikeOutside W₁ M₁ ∧ restingMasses M₁ = {0, 1, 4}) ∧
+      (IsSelfAdjoint M₂ ∧ AlikeOutside W₂ M₂ ∧ restingMasses M₂ = {0, 3, 4}) ∧
+      ¬ ∃ C : InfiniteSpace ≃ₗᵢ⋆[ℂ] InfiniteSpace, KeepsHeight C M₁ ∧ KeepsHeight C M₂ := by
+  set f : InfiniteSpace := axis 0 + axis 1 + axis 2 with hf
+  set g : InfiniteSpace := axis 0 + Complex.I • axis 1 + (-(1 + Complex.I)) • axis 2 with hg
+  have inf : ∀ y : InfiniteSpace, ⟪f, y⟫_ℂ = y 0 + y 1 + y 2 := by
+    intro y
+    rw [hf, inner_add_left, inner_add_left, axis_inner, axis_inner, axis_inner]
+  have ing : ∀ y : InfiniteSpace, ⟪g, y⟫_ℂ = y 0 - Complex.I * y 1 + (Complex.I - 1) * y 2 := by
+    intro y
+    rw [hg, inner_add_left, inner_add_left, inner_smul_left, inner_smul_left, axis_inner, axis_inner, axis_inner]
+    simp only [map_neg, map_add, map_one, Complex.conj_I]
+    ring
+  have atf : ∀ j, f j = axis 0 j + axis 1 j + axis 2 j := fun j => rfl
+  have atg : ∀ j, g j = axis 0 j + Complex.I * axis 1 j + (-(1 + Complex.I)) * axis 2 j := fun j => rfl
+  have ii := Complex.I_mul_I
+  have ff : ⟪f, f⟫_ℂ = 3 := by rw [inf, atf, atf, atf]; simp [axis_apply]; norm_num
+  have fg : ⟪f, g⟫_ℂ = 0 := by rw [inf, atg, atg, atg]; simp [axis_apply]
+  have gf : ⟪g, f⟫_ℂ = 0 := by rw [← inner_conj_symm, fg, map_zero]
+  have gg : ⟪g, g⟫_ℂ = 4 := by rw [ing, atg, atg, atg]; simp [axis_apply]; linear_combination (-1 : ℂ) * ii
+  have ax : ∀ k, axis k ≠ 0 := fun k h => by
+    have e := axis_apply k k
+    rw [h] at e
+    simp at e
+  have f0 : f ≠ 0 := fun h => by
+    rw [h, inner_zero_left] at ff
+    norm_num at ff
+  have g0 : g ≠ 0 := fun h => by
+    rw [h, inner_zero_left] at gg
+    norm_num at gg
+  have size : ∀ (v : InfiniteSpace) (c : ℝ), ⟪v, v⟫_ℂ = c → ‖v‖ ^ 2 = c := by
+    intro v c h
+    refine Complex.ofReal_injective ?_
+    rw [Complex.ofReal_pow, ← h]
+    exact (inner_self_eq_norm_sq_to_K v).symm
+  set q : InfiniteSpace := (2 : ℂ) • axis 1 with hq
+  have inq : ∀ y : InfiniteSpace, ⟪q, y⟫_ℂ = 2 * y 1 := by
+    intro y
+    rw [hq, inner_smul_left, axis_inner, map_ofNat]
+  have atq : ∀ j, q j = 2 * axis 1 j := fun j => rfl
+  have masses₁ : restingMasses (twoHeavy (axis 0) q) = {0, 1, 4} := by
+    have h := twoHeavy_masses (ax 0) (smul_ne_zero two_ne_zero (ax 1) : q ≠ 0) (ax 3)
+      (by rw [axis_inner, atq, axis_apply]; simp) (by rw [axis_inner, axis_apply]; simp)
+      (by rw [inq, axis_apply]; simp)
+    rw [h, size (axis 0) 1 (by rw [axis_inner, axis_apply]; simp),
+      size q 4 (by rw [inq, atq, axis_apply]; norm_num)]
+  have masses₂ : restingMasses (twoHeavy f g) = {0, 3, 4} := by
+    have h := twoHeavy_masses f0 g0 (ax 3) fg (by rw [inf]; simp [axis_apply]) (by rw [ing]; simp [axis_apply])
+    rw [h, size f 3 (by rw [ff]; norm_num), size g 4 (by rw [gg]; norm_num)]
+  have none : ¬ ∃ C : InfiniteSpace ≃ₗᵢ⋆[ℂ] InfiniteSpace,
+      KeepsHeight C (twoHeavy (axis 0) q) ∧ KeepsHeight C (twoHeavy f g) := by
+    rintro ⟨C, c1, c2⟩
+    clear_value f g q
+    have k1 : ∀ x, (C x) 0 • axis 0 + (2 * (C x) 1) • q = C (x 0 • axis 0 + (2 * x 1) • q) := by
+      intro x
+      have h := exchange_commutes (twoHeavy_real _ _) (twoHeavy_all _ _) c1 x
+      rw [twoHeavy_apply, twoHeavy_apply] at h
+      simpa only [axis_inner, inq] using h
+    have k2 : ∀ x, ⟪f, C x⟫_ℂ • f + ⟪g, C x⟫_ℂ • g = C (⟪f, x⟫_ℂ • f + ⟪g, x⟫_ℂ • g) := by
+      intro x
+      have h := exchange_commutes (twoHeavy_real _ _) (twoHeavy_all _ _) c2 x
+      rwa [twoHeavy_apply, twoHeavy_apply] at h
+    obtain ⟨a, ha⟩ : ∃ a : ℂ, C (axis 0) = a • axis 0 := by
+      have h := k1 (axis 0)
+      have e : (axis 0) 0 • axis 0 + (2 * (axis 0) 1) • q = axis 0 := by simp [axis_apply]
+      rw [e] at h
+      have h1 := congrArg (fun v : InfiniteSpace => v 1) h
+      change (C (axis 0)) 0 * axis 0 1 + 2 * (C (axis 0)) 1 * q 1 = (C (axis 0)) 1 at h1
+      rw [atq] at h1
+      have z : (C (axis 0)) 1 = 0 := by
+        simp only [axis_apply] at h1
+        norm_num at h1
+        linear_combination (1 / 3 : ℂ) * h1
+      refine ⟨(C (axis 0)) 0, ?_⟩
+      rw [z, mul_zero, zero_smul, add_zero] at h
+      exact h.symm
+    obtain ⟨b, hb⟩ : ∃ b : ℂ, C (axis 1) = b • axis 1 := by
+      have h := k1 (axis 1)
+      have e : (axis 1) 0 • axis 0 + (2 * (axis 1) 1) • q = (4 : ℂ) • axis 1 := by
+        rw [hq, smul_smul]
+        simp [axis_apply]
+        norm_num
+      rw [e, map_smulₛₗ, map_ofNat] at h
+      have h1 := congrArg (fun v : InfiniteSpace => v 0) h
+      change (C (axis 1)) 0 * axis 0 0 + 2 * (C (axis 1)) 1 * q 0 = 4 * (C (axis 1)) 0 at h1
+      rw [atq] at h1
+      have z : (C (axis 1)) 0 = 0 := by
+        simp only [axis_apply] at h1
+        norm_num at h1
+        linear_combination (-1 / 3 : ℂ) * h1
+      refine ⟨(C (axis 1)) 1, ?_⟩
+      rw [z, zero_smul, zero_add, hq, smul_smul] at h
+      refine smul_right_injective InfiniteSpace (by norm_num : (4 : ℂ) ≠ 0) ?_
+      change (4 : ℂ) • C (axis 1) = (4 : ℂ) • _
+      rw [← h, smul_smul]
+      congr 1
+      ring
+    have move : ∀ (c : ℂ) (x : InfiniteSpace), ⟪f, c • x⟫_ℂ • f + ⟪g, c • x⟫_ℂ • g =
+        c • (⟪f, x⟫_ℂ • f + ⟪g, x⟫_ℂ • g) := by
+      intro c x
+      rw [inner_smul_right, inner_smul_right, smul_add, smul_smul, smul_smul]
+    have n0 : ⟪f, axis 0⟫_ℂ • f + ⟪g, axis 0⟫_ℂ • g = f + g := by
+      rw [inf, ing]
+      simp [axis_apply]
+    have n1 : ⟪f, axis 1⟫_ℂ • f + ⟪g, axis 1⟫_ℂ • g = f + (-Complex.I) • g := by
+      rw [inf, ing]
+      simp [axis_apply]
+    have n2 : ⟪f, f + g⟫_ℂ • f + ⟪g, f + g⟫_ℂ • g = (3 : ℂ) • f + (4 : ℂ) • g := by
+      rw [inner_add_right, inner_add_right, ff, fg, gf, gg, add_zero, zero_add]
+    have m1 : C (f + (-Complex.I) • g) = b • (f + (-Complex.I) • g) := by
+      rw [← n1, ← k2, hb, move]
+    have m0 : C (f + g) = a • (f + g) := by
+      rw [← n0, ← k2, ha, move]
+    have m2 : C ((3 : ℂ) • f + (4 : ℂ) • g) = a • ((3 : ℂ) • f + (4 : ℂ) • g) := by
+      rw [← n2, ← k2, m0, move]
+    have u0 := turned_inner C (axis 0) (axis 0)
+    have u1 := turned_inner C (axis 1) (axis 1)
+    have h1 := turned_inner C (axis 0) (f + (-Complex.I) • g)
+    have h2 := turned_inner C (axis 1) ((3 : ℂ) • f + (4 : ℂ) • g)
+    rw [ha, inner_smul_left, inner_smul_right, axis_inner, axis_apply] at u0
+    rw [hb, inner_smul_left, inner_smul_right, axis_inner, axis_apply] at u1
+    rw [ha, m1, inner_smul_left, inner_smul_right, axis_inner, ← inner_conj_symm, axis_inner] at h1
+    rw [hb, m2, inner_smul_left, inner_smul_right, axis_inner, ← inner_conj_symm, axis_inner] at h2
+    have v1 : (f + (-Complex.I) • g : InfiniteSpace) 0 = 1 - Complex.I := by
+      change f 0 + -Complex.I * g 0 = _
+      rw [atf, atg]
+      simp [axis_apply]
+      ring
+    have v2 : ((3 : ℂ) • f + (4 : ℂ) • g : InfiniteSpace) 1 = 3 + 4 * Complex.I := by
+      change 3 * f 1 + 4 * g 1 = _
+      rw [atf, atg]
+      simp [axis_apply]
+    rw [v1] at h1
+    rw [v2] at h2
+    simp only [map_sub, map_add, map_mul, map_one, map_ofNat, Complex.conj_I, ite_true, mul_one] at h1 h2 u0 u1
+    have bad : (2 : ℂ) * Complex.I = 0 := by
+      linear_combination ((starRingEnd ℂ) b * (a * (3 + 4 * Complex.I))) * h1 + (1 + Complex.I) * h2 -
+        (1 - Complex.I) * (3 + 4 * Complex.I) * u0 -
+        (1 - Complex.I) * (3 + 4 * Complex.I) * ((starRingEnd ℂ) a * a) * u1
+    exact (mul_ne_zero two_ne_zero Complex.I_ne_zero) bad
+  have fin₁ : FiniteDimensional ℂ (Submodule.span ℂ (Set.range ![axis 0, q])) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
+  have fin₂ : FiniteDimensional ℂ (Submodule.span ℂ (Set.range ![f, g])) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
+  have fin₃ : FiniteDimensional ℂ (Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2])) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
+  obtain ⟨l1, l2, l3⟩ := antimatter_differs_needs_three_directions dense_univ (twoHeavy_real _ _)
+    (twoHeavy_alike (axis 0) q) dense_univ (twoHeavy_real _ _) (twoHeavy_alike f g)
+    fun ⟨C, _, c1, c2⟩ => none ⟨C, c1, c2⟩
+  have s1 : Module.finrank ℂ (Submodule.span ℂ (Set.range ![axis 0, q])) ≤ 2 := by
+    simpa [Set.finrank] using finrank_range_le_card (R := ℂ) ![axis 0, q]
+  have s2 : Module.finrank ℂ (Submodule.span ℂ (Set.range ![f, g])) ≤ 2 := by
+    simpa [Set.finrank] using finrank_range_le_card (R := ℂ) ![f, g]
+  have s3 : Module.finrank ℂ (Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2])) ≤ 3 := by
+    simpa [Set.finrank] using finrank_range_le_card (R := ℂ) ![axis 0, axis 1, axis 2]
+  have inside : Submodule.span ℂ (Set.range ![axis 0, q]) ⊔ Submodule.span ℂ (Set.range ![f, g]) ≤
+      Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2]) := by
+    have i0 : axis 0 ∈ Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2]) := Submodule.subset_span ⟨0, rfl⟩
+    have i1 : axis 1 ∈ Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2]) := Submodule.subset_span ⟨1, rfl⟩
+    have i2 : axis 2 ∈ Submodule.span ℂ (Set.range ![axis 0, axis 1, axis 2]) := Submodule.subset_span ⟨2, rfl⟩
+    refine sup_le (Submodule.span_le.2 ?_) (Submodule.span_le.2 ?_)
+    · rintro _ ⟨i, rfl⟩
+      fin_cases i
+      · exact i0
+      · exact Submodule.smul_mem _ _ i1
+    · rintro _ ⟨i, rfl⟩
+      fin_cases i
+      · exact Submodule.add_mem _ (Submodule.add_mem _ i0 i1) i2
+      · exact Submodule.add_mem _ (Submodule.add_mem _ i0 (Submodule.smul_mem _ _ i1)) (Submodule.smul_mem _ _ i2)
+  exact ⟨_, _, _, _, ⟨le_antisymm s1 l1, le_antisymm s2 l2, le_antisymm ((Submodule.finrank_mono inside).trans s3) l3⟩,
+    ⟨twoHeavy_selfAdjoint _ _, twoHeavy_alike _ _, masses₁⟩,
+    ⟨twoHeavy_selfAdjoint _ _, twoHeavy_alike _ _, masses₂⟩, none⟩
+
+/-- The height that belongs to a table `A`, on the ball with as many directions as the table has rows: the expected
+value of `A`. -/
+noncomputable def tableHeight {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
+    EuclideanSpace ℂ (Fin n) →ₗ.[ℂ] EuclideanSpace ℂ (Fin n) := (Matrix.toEuclideanLin A).toPMap ⊤
+
+/-- what its operator does -/
+private theorem tableHeight_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (x : (tableHeight A).domain) :
+    tableHeight A x = WithLp.toLp 2 (A.mulVec (WithLp.ofLp (x : EuclideanSpace ℂ (Fin n)))) := rfl
+
+/-- its expected values are real if the table is equal to its conjugate transpose -/
+private theorem tableHeight_real {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) :
+    (tableHeight A).IsFormalAdjoint (tableHeight A) := by
+  intro x y
+  exact (Matrix.isSymmetric_toEuclideanLin_iff.2 hA) x y
+
+/-- the map that replaces all coordinates by their complex conjugates -/
+private theorem coordinate_exchange (n : ℕ) : ∃ K : EuclideanSpace ℂ (Fin n) ≃ₗᵢ⋆[ℂ] EuclideanSpace ℂ (Fin n),
+    ∀ x, K x = WithLp.toLp 2 (star (WithLp.ofLp x)) := by
+  obtain ⟨K, -, keeps⟩ := exchange_exists (EuclideanSpace.basisFun (Fin n) ℂ).orthonormal
+  refine ⟨K, fun x => ?_⟩
+  ext i
+  have read : ∀ y : EuclideanSpace ℂ (Fin n), ⟪EuclideanSpace.basisFun (Fin n) ℂ i, y⟫_ℂ = y i := by
+    intro y
+    rw [EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_left, map_one, one_mul]
+  rw [← read (K x), ← keeps i, turned_inner, ← inner_conj_symm, read]
+  rfl
+
+/-- complex conjugates before and after a table -/
+private theorem conj_table {n : ℕ} (X : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) :
+    star (X.mulVec (star v)) = (X.map (starRingEnd ℂ)).mulVec v := by
+  ext i
+  simp [Matrix.mulVec, dotProduct]
+
+/-- **For two Hermitian tables of the same size there is a map that keeps lengths, turns `i` into `-i` and leaves the
+heights of both tables unchanged, exactly if one change of the basis turns both tables into their complex conjugates.**
+Antimatter has the complex conjugate tables. So what is said here about heights on a ball and what
+`matter_is_like_antimatter_iff` and `alike_iff_mixing_can_be_made_real` say about tables of squared masses is about the
+same thing. -/
+theorem both_heights_kept_iff_like_antimatter {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian)
+    (hB : B.IsHermitian) :
+    (∃ C : EuclideanSpace ℂ (Fin n) ≃ₗᵢ⋆[ℂ] EuclideanSpace ℂ (Fin n),
+      KeepsHeight C (tableHeight A) ∧ KeepsHeight C (tableHeight B)) ↔
+      SameUpToBasis A B (A.map (starRingEnd ℂ)) (B.map (starRingEnd ℂ)) := by
+  obtain ⟨K, hK⟩ := coordinate_exchange n
+  constructor
+  · rintro ⟨C, hCA, hCB⟩
+    let L : EuclideanSpace ℂ (Fin n) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin n) := C.trans K
+    let b := EuclideanSpace.basisFun (Fin n) ℂ
+    set U := L.toMatrix b.toBasis b.toBasis with hU
+    have unitary : U ∈ Matrix.unitaryGroup (Fin n) ℂ := L.toMatrix_mem_unitaryGroup b b
+    have same : Matrix.toEuclideanLin U = L.toLinearEquiv.toLinearMap := by
+      rw [hU, Matrix.toEuclideanLin_eq_toLin_orthonormal]
+      exact Matrix.toLin_toMatrix b.toBasis b.toBasis L.toLinearEquiv.toLinearMap
+    have act : ∀ x, L x = WithLp.toLp 2 (U.mulVec (WithLp.ofLp x)) := fun x => (LinearMap.congr_fun same x).symm
+    have turn : ∀ {X : Matrix (Fin n) (Fin n) ℂ}, X.IsHermitian → KeepsHeight C (tableHeight X) →
+        X.map (starRingEnd ℂ) = U * X * U.conjTranspose := by
+      intro X hX hC
+      have h1 : X.map (starRingEnd ℂ) * U = U * X := by
+        refine Matrix.ext_of_mulVec_single fun j => ?_
+        rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+        set x : EuclideanSpace ℂ (Fin n) := WithLp.toLp 2 (Pi.single j 1) with hx
+        have h := congrArg K (exchange_commutes (tableHeight_real hX) (fun _ => Submodule.mem_top) hC x)
+        have back : C x = K (L x) := by
+          change C x = K (K (C x))
+          rw [hK, hK, star_star]
+        have right : K (C (tableHeight X ⟨x, Submodule.mem_top⟩)) =
+            WithLp.toLp 2 (U.mulVec (X.mulVec (Pi.single j 1))) := act _
+        rw [right, tableHeight_apply, hK] at h
+        have h' := congrArg WithLp.ofLp h
+        change star (X.mulVec (WithLp.ofLp (C x))) = U.mulVec (X.mulVec (Pi.single j 1)) at h'
+        rw [back, hK, act] at h'
+        rw [← h', ← conj_table]
+      rw [← h1, Matrix.mul_assoc, ← Matrix.star_eq_conjTranspose, Matrix.mem_unitaryGroup_iff.1 unitary, Matrix.mul_one]
+    exact ⟨U, unitary, turn hA hCA, turn hB hCB⟩
+  · rintro ⟨U, hU, eA, eB⟩
+    have hu : Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) U ∈
+        unitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) := Unitary.map_mem _ hU
+    let L := Unitary.linearIsometryEquiv ⟨_, hu⟩
+    have act : ∀ x, L x = WithLp.toLp 2 (U.mulVec (WithLp.ofLp x)) := fun x => rfl
+    have turn : ∀ {X : Matrix (Fin n) (Fin n) ℂ}, X.map (starRingEnd ℂ) = U * X * U.conjTranspose →
+        KeepsHeight (L.trans K) (tableHeight X) := by
+      intro X eX x
+      refine ⟨Submodule.mem_top, ?_⟩
+      have h1 : X.map (starRingEnd ℂ) * U = U * X := by
+        rw [eX, Matrix.mul_assoc, ← Matrix.star_eq_conjTranspose, Matrix.mem_unitaryGroup_iff'.1 hU, Matrix.mul_one]
+      have swap : tableHeight X ⟨(L.trans K) x, Submodule.mem_top⟩ = (L.trans K) (tableHeight X x) := by
+        change WithLp.toLp 2 (X.mulVec (WithLp.ofLp (K (L x)))) = K (L (tableHeight X x))
+        rw [hK, hK, act, act, tableHeight_apply]
+        refine congrArg (WithLp.toLp 2) ?_
+        change X.mulVec (star (U.mulVec _)) = star (U.mulVec (X.mulVec _))
+        rw [Matrix.mulVec_mulVec, ← h1, ← Matrix.mulVec_mulVec, ← conj_table, star_star]
+      unfold expectedMass
+      rw [swap]
+      change (⟪(L.trans K) (x : EuclideanSpace ℂ (Fin n)), (L.trans K) (tableHeight X x)⟫_ℂ).re = _
+      rw [turned_inner, ← inner_conj_symm, Complex.conj_re]
+    exact ⟨L.trans K, turn eA, turn eB⟩
+
+end TwoHeights
+
+/-! ### A ball that gains directions
+
+What happens to the masses and to the zeros of waves if the ball itself grows? Some things can be said without a rule
+for how it grows. In this section every ball has finitely many directions.
+
+If the expected mass of every old state stays as it was, the new masses are not free. Sort the masses from the heaviest
+to the lightest, and count each as often as there are independent states with it. If one direction is added, the new
+masses sit in the gaps between the old ones, with one more at each end (`new_masses_sit_between_the_old`). This is A.-L.
+Cauchy's theorem on tables with a border (S. Fisk, *A very short proof of Cauchy's interlace theorem for eigenvalues of
+Hermitian matrices*, arXiv math/0502408). It does not say which masses these are. That depends on how the new direction
+is tied to the old ones.
+
+On the surface of a ball with `n ≥ 2` directions there is a wave with two zero lines that is zero exactly at the
+distance `1 / √n` from the equator (`zeros_move_to_the_equator`). So when directions are added, its zeros move to the
+equator. Not all waves do this: the product of two coordinates is zero on circles through the poles on every ball.
+Nothing here says that anything in nature gains directions.
+
+How the first proof goes. Take the heaviest of the new states with definite masses, as many as reach down to the new
+mass in question, and the old states with definite masses from the old mass in question on. Together they span more
+directions than the ball has, so there is a state that belongs to both. Its expected mass is at least the one mass and
+at most the other.
+-/
+
+section GrowingBall
+
+open scoped InnerProductSpace
+
+/-- the expected mass, written with a full list of states that have definite masses -/
+private theorem height_in_list {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {N : ℕ}
+    (b : OrthonormalBasis (Fin N) ℂ F) {T : F →ₗ[ℂ] F} (hT : T.IsSymmetric) {m : Fin N → ℝ}
+    (hb : ∀ j, T (b j) = (m j : ℂ) • b j) (x : F) : (⟪x, T x⟫_ℂ).re = ∑ j, m j * ‖⟪b j, x⟫_ℂ‖ ^ 2 := by
+  rw [← b.sum_inner_mul_inner x (T x), Complex.re_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have h1 : ⟪b j, T x⟫_ℂ = m j * ⟪b j, x⟫_ℂ := by rw [← hT (b j) x, hb, inner_smul_left, Complex.conj_ofReal]
+  have h2 : ⟪x, b j⟫_ℂ * ⟪b j, T x⟫_ℂ = ((m j * ‖⟪b j, x⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
+    rw [h1, ← inner_conj_symm x (b j)]
+    push_cast
+    rw [← Complex.conj_mul']
+    ring
+  rw [h2, Complex.ofReal_re]
+
+/-- a part of such a list spans a space with as many directions as it has states, and nothing in this space has a part
+along the other states -/
+private theorem part_of_list {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {N : ℕ}
+    (b : OrthonormalBasis (Fin N) ℂ F) (s : Finset (Fin N)) :
+    ∃ U : Submodule ℂ F, Module.finrank ℂ U = s.card ∧ ∀ x ∈ U, ∀ j ∉ s, ⟪b j, x⟫_ℂ = 0 := by
+  refine ⟨Submodule.span ℂ (Set.range (b ∘ (Subtype.val : s → Fin N))), ?_, fun x hx j hj => ?_⟩
+  · rw [finrank_span_eq_card (b.orthonormal.linearIndependent.comp (Subtype.val : s → Fin N) Subtype.val_injective),
+      Fintype.card_coe]
+  · induction hx using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨k, rfl⟩ := hy
+      exact b.orthonormal.2 fun h => hj (h ▸ k.2)
+    | zero => exact inner_zero_right _
+    | add y z _ _ hy hz => rw [inner_add_right, hy, hz, add_zero]
+    | smul c y _ hy => rw [inner_smul_right, hy, mul_zero]
+
+/-- two parts of a space that together have more directions than the space have a state in common -/
+private theorem two_parts_meet {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    {U V : Submodule ℂ F} (h : Module.finrank ℂ F < Module.finrank ℂ U + Module.finrank ℂ V) :
+    ∃ x ∈ U, x ∈ V ∧ 0 < ‖x‖ ^ 2 := by
+  by_contra! none
+  refine absurd (Submodule.finrank_add_finrank_le_of_disjoint (Submodule.disjoint_def.2 fun x hU hV => ?_)) h.not_ge
+  by_contra hx
+  exact absurd (none x hU hV) (not_le.2 (pow_pos (norm_pos_iff.2 hx) 2))
+
+/-- bounds for the expected mass in the space that a part of the list spans -/
+private theorem height_between {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {N : ℕ}
+    (b : OrthonormalBasis (Fin N) ℂ F) {T : F →ₗ[ℂ] F} (hT : T.IsSymmetric) {m : Fin N → ℝ}
+    (hb : ∀ j, T (b j) = (m j : ℂ) • b j) {s : Finset (Fin N)} {x : F} (out : ∀ j ∉ s, ⟪b j, x⟫_ℂ = 0) (r : ℝ) :
+    ((∀ j ∈ s, r ≤ m j) → r * ‖x‖ ^ 2 ≤ (⟪x, T x⟫_ℂ).re) ∧
+      ((∀ j ∈ s, m j ≤ r) → (⟪x, T x⟫_ℂ).re ≤ r * ‖x‖ ^ 2) := by
+  have zero : ∀ j ∉ s, ‖⟪b j, x⟫_ℂ‖ ^ 2 = 0 := fun j hj => by rw [out j hj, norm_zero, zero_pow two_ne_zero]
+  rw [height_in_list b hT hb, ← b.sum_sq_norm_inner_right x, Finset.mul_sum]
+  constructor <;> intro h <;> refine Finset.sum_le_sum fun j _ => ?_ <;> by_cases hj : j ∈ s
+  · exact mul_le_mul_of_nonneg_right (h j hj) (sq_nonneg _)
+  · rw [zero j hj, mul_zero, mul_zero]
+  · exact mul_le_mul_of_nonneg_right (h j hj) (sq_nonneg _)
+  · rw [zero j hj, mul_zero, mul_zero]
+
+/-- **If a ball with finitely many directions gains one more and the expected mass of every old state stays as it was,
+the new masses sit in the gaps between the old ones, with one more at each end.** The masses are sorted from the
+heaviest to the lightest, and each is counted as often as there are independent states with it. A new mass can also be
+equal to an old one. What is proved is more general: `W` is the old part with `n` directions, and `m` directions are
+added. Then the old mass with the number `k` is at most as large as the new one with the number `k`, and at least as
+large as the new one with the number `k + m`. For `m = 1` this is the first sentence. The masses are those of a
+symmetric operator, as quantum theory uses them. Which masses these are is not said here. A.-L. Cauchy proved this (S.
+Fisk, arXiv math/0502408). -/
+theorem new_masses_sit_between_the_old {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E] {W : Submodule ℂ E} {n m : ℕ} (hE : Module.finrank ℂ E = n + m)
+    (hW : Module.finrank ℂ W = n) {T : E →ₗ[ℂ] E} (hT : T.IsSymmetric) {S : W →ₗ[ℂ] W} (hS : S.IsSymmetric)
+    (old : ∀ x : W, (⟪(x : E), T x⟫_ℂ).re = (⟪x, S x⟫_ℂ).re) (k : Fin n) :
+    hT.eigenvalues hE (k.addNat m) ≤ hS.eigenvalues hW k ∧
+      hS.eigenvalues hW k ≤ hT.eigenvalues hE (k.castAdd m) := by
+  have hb := hT.apply_eigenvectorBasis hE
+  have hc := hS.apply_eigenvectorBasis hW
+  have hk := k.isLt
+  constructor
+  · obtain ⟨U, dU, oU⟩ := part_of_list (hT.eigenvectorBasis hE) (Finset.Iic (k.addNat m))
+    obtain ⟨V, dV, oV⟩ := part_of_list (hS.eigenvectorBasis hW) (Finset.Ici k)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V.map W.subtype) (by
+      rw [Submodule.finrank_map_subtype_eq, dU, dV, hE, Fin.card_Iic, Fin.card_Ici, Fin.val_addNat]
+      omega)
+    obtain ⟨y, yV, rfl⟩ := Submodule.mem_map.1 xV
+    have h1 := (height_between _ hT hb (oU _ xU) _).1 fun j hj => hT.eigenvalues_antitone hE (Finset.mem_Iic.1 hj)
+    have h2 := (height_between _ hS hc (oV _ yV) _).2 fun j hj => hS.eigenvalues_antitone hW (Finset.mem_Ici.1 hj)
+    rw [← old y] at h2
+    exact le_of_mul_le_mul_right (h1.trans h2) pos
+  · obtain ⟨U, dU, oU⟩ := part_of_list (hT.eigenvectorBasis hE) (Finset.Ici (k.castAdd m))
+    obtain ⟨V, dV, oV⟩ := part_of_list (hS.eigenvectorBasis hW) (Finset.Iic k)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V.map W.subtype) (by
+      rw [Submodule.finrank_map_subtype_eq, dU, dV, hE, Fin.card_Iic, Fin.card_Ici, Fin.val_castAdd]
+      omega)
+    obtain ⟨y, yV, rfl⟩ := Submodule.mem_map.1 xV
+    have h1 := (height_between _ hT hb (oU _ xU) _).2 fun j hj => hT.eigenvalues_antitone hE (Finset.mem_Ici.1 hj)
+    have h2 := (height_between _ hS hc (oV _ yV) _).1 fun j hj => hS.eigenvalues_antitone hW (Finset.mem_Iic.1 hj)
+    rw [← old y] at h2
+    exact le_of_mul_le_mul_right (h2.trans h1) pos
+
+open MvPolynomial in
+/-- **On the surface of the unit ball with `n ≥ 2` directions there is a wave with two zero lines that is zero exactly
+at the distance `1 / √n` from the equator.** So when the ball gets more directions, these zeros move to the equator. The
+wave is `n x₀ ^ 2 - (x₀ ^ 2 + … )` with the squares of all `n` coordinates in the brackets, and the distance from the
+equator is the size of `x₀`. For `n = 2` the surface is a circle, and each of the two lines cuts it in two points. For
+`n = 1` the formula gives zero everywhere, so there is no real wave. The statement still holds, because the surface is
+then only the two points at the distance `1`. Other waves with the same energy can be zero far away from the equator. -/
+theorem zeros_move_to_the_equator (n : ℕ) [NeZero n] : ∃ P : MvPolynomial (Fin n) ℂ, P.IsHomogeneous 2 ∧
+    ∑ i, pderiv i (pderiv i P) = 0 ∧
+      ∀ x : Fin n → ℝ, ∑ i, x i ^ 2 = 1 → (eval (fun i => (x i : ℂ)) P = 0 ↔ |x 0| = 1 / √n) := by
+  have pos : (0 : ℝ) < n := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne n))
+  refine ⟨C (n : ℂ) * X 0 ^ 2 - ∑ i, X i ^ 2, ?_, ?_, fun x hx => ?_⟩
+  · refine IsHomogeneous.sub ?_ (IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2)
+    simpa using (isHomogeneous_C (Fin n) (n : ℂ)).mul (isHomogeneous_X_pow (R := ℂ) (0 : Fin n) 2)
+  · have twice : ∀ i j : Fin n,
+        pderiv i (pderiv i (X j ^ 2 : MvPolynomial (Fin n) ℂ)) = if i = j then C 2 else 0 := by
+      intro i j
+      rcases eq_or_ne i j with rfl | h
+      · rw [pow_two, pderiv_mul, pderiv_X_self, one_mul, mul_one, map_add, pderiv_X_self, ite_eq_left rfl,
+          one_add_one_eq_two]
+        exact (map_ofNat C 2).symm
+      · rw [pow_two, pderiv_mul, pderiv_X_of_ne h.symm, ite_eq_right h, zero_mul, mul_zero, add_zero, map_zero]
+    simp only [map_sub, map_sum, pderiv_C_mul, twice, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ,
+      ite_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, mul_ite, mul_zero, Finset.sum_ite_eq']
+    rw [← C_mul, nsmul_eq_mul, ← map_natCast C, ← C_mul, sub_self]
+  · have value : eval (fun i => (x i : ℂ)) (C (n : ℂ) * X 0 ^ 2 - ∑ i, X i ^ 2) = ((n * x 0 ^ 2 - 1 : ℝ) : ℂ) := by
+      rw [← hx]
+      simp
+    have height : |x 0| = 1 / √n ↔ n * x 0 ^ 2 = 1 := by
+      rw [← sq_eq_sq₀ (abs_nonneg (x 0)) (by positivity), sq_abs, div_pow, Real.sq_sqrt pos.le, one_pow,
+        eq_div_iff pos.ne', mul_comm]
+    rw [value, Complex.ofReal_eq_zero, sub_eq_zero, height]
+
+end GrowingBall
 
 end SMAnchor
