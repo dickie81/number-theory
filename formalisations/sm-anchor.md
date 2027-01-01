@@ -2353,6 +2353,23 @@ The module proves:
   interval, then `m ≥ 2`, and `m ≥ 3` if `19/6 · g₁² ≠ 7 · g₂²` at one point. Let `y₀, y₁, y₂` be positive with
   `y_i′ = (3/2 y_i² + c) y_i` on an interval, for any function `c`, and all different at one point. If a product
   `y₀^(p₀) y₁^(p₁) y₂^(p₂)` with `p₀ + p₁ + p₂ = 0` is constant there, then `p₀ = p₁ = p₂ = 0`.
+- **In a world with roughly our numbers every mass ratio drifts** (`SMAnchor.every_mass_ratio_is_changing`,
+  `SMAnchor.no_rule_sets_a_mass_ratio`, `SMAnchor.no_rule_sets_a_mass`, `SMAnchor.ratio_rests_only_at_equal_paces`,
+  `SMAnchor.small_additions_leave_ratios_moving`): let the law of change, the numbers `u`, `d`, `V` of a point
+  `x = (A, B, y, g, λ)` and the words "right at every energy" be as in the item before. Twelve numbers of a point are
+  `u₀, u₁, u₂`, `d₀, d₁, d₂`, `y₀, y₁, y₂`, `g₁/√2`, `√((g₁² + 3/5 · g₀²)/2)` and `√(2λ)` (`SMAnchor.twelveMasses`). Let
+  certain ranges be given for a point (`SMAnchor.RoughlyOurs`): `u₀ < 1/50000`, `1/400 < u₁ < 1/250`,
+  `37/40 < u₂ < 19/20`, `d₁ < 1/2000`, `d₂ < 1/50`, `1/40 < |V₂₁| < 1/20`, `|V₂₀| < 1/80`, `|V₁₂| < 1/20`,
+  `0 < y₀ < y₁ < y₂ < 1/50`, `1/5 < g₀² < 9/40`, `2/5 < g₁² < 11/25`, `0 < g₁`, `13/10 < g₂² < 7/5` and
+  `6/25 < λ < 13/50`. Let a curve obey the law on an interval, let numbers `u(t)`, `d(t)`, `V(t)` belong to its point at
+  every `t`, and let its point at `t₀` lie in these ranges. Then each of the twelve numbers, and each quotient of two of
+  them, has at `t₀` a derivative that is not zero. Let a rule `P` be right at every energy on an open set `W`, whatever
+  it says about `u`, `d`, `V` and `x`. If one of the twelve numbers, or the quotient of two of them, has one and the
+  same value `K` at all points of `W` at which `P` is true, then `P` is false at every point of `W` in these ranges. Let
+  positive numbers `y_i` obey `y_i′ = f(y_i) · y_i` at one point, with the same function `f` for all `i`. Then the
+  quotient `y_i/y_k` has the derivative zero there exactly if `f(y_i) = f(y_k)`. Let positive numbers `m_i` obey
+  `m_i′ = (p_i + r_i) · m_i` at one point. If `|r_i − r_k| < |p_i − p_k|`, the quotient `m_i/m_k` has a derivative there
+  that is not zero.
 - **Five small facts about masses as the zeros of a function** (`SMAnchor.loop_tones_are_whole_numbers`,
   `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.electron_muon_tau_are_no_flat_tones`, `SMAnchor.swaps_allow_two_signs`,
   `SMAnchor.koide_is_about_zeros`): for a real number `k`, `exp(i k (x + 2π)) = exp(i k x)` holds for all real `x` if
@@ -4500,12 +4517,13 @@ an arithmetic home and show where that home stops.
   In particular several products cannot keep their values together either, if all of them are about masses and strengths
   or all of them about the sizes of the mixing. Within the limits named here a rule that gives the ratio of two quark
   masses must therefore name an energy, or be about particles at rest, each at its own energy, or tie the mixing of the
-  quarks to masses or strengths. Whether a rule of the last kind can do it is not known here; a single product cannot
-  (`SMAnchor.no_product_is_right_at_every_energy`). For the ratio of two strengths, or of two of the masses of the
-  electron, the muon and the tau, not even such a rule can do it, because these ratios change with the energy in every
-  single world of this kind (see the item on single worlds below). The change can be very small: the ratio of the masses
-  of the muon and the electron stays the same to within one part in a million from the energy that belongs to the mass
-  of the top quark up to the Planck energy (with a program, not formalised). So a rule can be nearly right at every
+  quarks to masses or strengths. In a world with roughly our numbers a rule of the last kind cannot do it either, as an
+  item below shows (`SMAnchor.no_rule_sets_a_mass_ratio`). For other worlds this is not known here; a single product
+  cannot (`SMAnchor.no_product_is_right_at_every_energy`). For the ratio of two strengths, or of two of the masses of
+  the electron, the muon and the tau, not even such a rule can do it, because these ratios change with the energy in
+  every single world of this kind (see the item on single worlds below). The change can be very small: the ratio of the
+  masses of the muon and the electron stays the same to within one part in a million from the energy that belongs to the
+  mass of the top quark up to the Planck energy (with a program, not formalised). So a rule can be nearly right at every
   energy.
 - **To first order in the Standard Model, whoever writes masses and strengths as fixed powers of basic numbers at every
   energy needs at least as many basic numbers as there are masses and strengths to write, in worlds like ours in which
@@ -4534,6 +4552,39 @@ an arithmetic home and show where that home stops.
   strong force. They met two obstacles, as Kubo tells (1999): one cannot assume that all strengths behave alike at high
   energies, and the masses of the quarks are too far apart. In the end they did it for the top quark and the Higgs field
   only, and by power series instead of single powers.
+- **To first order in the Standard Model no rule that is right at every energy sets the ratio of two masses to one value
+  in a world with roughly our numbers, whatever the rule names, if the neutrinos have no mass or are their own
+  antiparticles and if their masses are left aside.** (`SMAnchor.no_rule_sets_a_mass_ratio`,
+  `SMAnchor.no_rule_sets_a_mass`, `SMAnchor.every_mass_ratio_is_changing`) Twelve elementary particles are known that
+  have a mass and are not neutrinos: six quarks, the electron, the muon, the tau, the W, the Z and the Higgs particle.
+  "Roughly our numbers" means that the numbers of the world lie in certain ranges around the measured ones at the energy
+  that belongs to the mass of the top quark. In such a world no two of the twelve masses change at the same pace at that
+  energy, so each ratio of two of them drifts there. That masses drift is known physics. What follows for rules is this.
+  A rule that is right at every energy and holds in this world holds along its whole history. So it cannot set such a
+  ratio to one value, and this is so for rules that tie the mixing of the quarks to masses or strengths as well. Nor can
+  it set one of these masses to one value if the mass is measured by the size of the Higgs field in the vacuum, about
+  174 GeV. Three things are left. A rule may tie the ratios to each other or to other numbers, as the rules about the
+  five steady numbers of the items above do. A rule may be nearly right at every energy, because some ratios drift very
+  little. From the energy that belongs to the mass of the top quark up to the Planck energy the ratio of the masses of
+  the muon and the electron changes by about one part in ten million, that of the strange and the down quark by about
+  0.02 per cent, but that of the top and the bottom quark by about 24 per cent (with a program, not formalised). And a
+  rule may name an energy, or be about particles at rest, each at its own energy, like Koide's relation. So whoever
+  wants to say exactly how many times heavier the muon is than the electron must say at which energy, or speak of
+  particles at rest.
+- **If nature tells some particles apart only by their masses, the ratio of two of these masses rests at an energy
+  exactly if the law gives both masses the same pace there.** (`SMAnchor.ratio_rests_only_at_equal_paces`) This is not
+  tied to first order, and there may be unknown particles, as long as these treat the particles in question alike. In
+  the Standard Model with neutrinos without mass the electron, the muon and the tau are of this kind to every order
+  (textbook, not formalised). To first order the heavier one has the higher pace, so their mass ratios never rest. Where
+  light and the strong force act alone, far below the mass of the W particle, the pace does not depend on the mass, and
+  the mass ratios of particles with the same charges rest (textbook, not formalised).
+- **If something is added to the law, such as higher orders or the effect of unknown particles, the ratio of two masses
+  still moves as long as the additions to the two paces differ by less than the two paces do.**
+  (`SMAnchor.small_additions_leave_ratios_moving`) So the statements about first order do not hang on first order alone.
+  In our world second order changes the paces of the twelve masses at the energy that belongs to the mass of the top
+  quark, but it is small enough for every two of them, and the order of the paces stays the same (with a program, not
+  formalised). For the electron and the muon the two paces differ very little. Unknown particles that treat these two
+  differently might therefore stop their ratio, even if their effect is small.
 - **If the electron and the muon were two tones of one wave on a flat closed space, then at least fifteen further tones
   of this wave would lie between the muon and the tau.** (`SMAnchor.electron_muon_tau_are_no_flat_tones`,
   `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.loop_tones_are_whole_numbers`) In physics the mass of a particle is a
@@ -5154,6 +5205,12 @@ itself. What is proved is relative, as listed.
   *Applications of the reduction of couplings*, arXiv hep-ph/9903482v1 (1999), pp. 2 and 3: the attempt of 1984, its two
   obstacles, and the restriction to the top quark and the Higgs field. No source is known here for the statements that a
   rule of this kind fixes no product, or that masses and strengths need as many basic numbers as there are of them.
+- Drifting mass ratios: Z. Xing, H. Zhang and S. Zhou, *Impacts of the Higgs mass on vacuum stability, running fermion
+  masses and two-body Higgs decays*, arXiv 1112.3112v2 (2012), tables I and II, for the masses at the energy that
+  belongs to the mass of the top quark. D. Buttazzo and others, *Investigating the near-criticality of the Higgs boson*,
+  arXiv 1307.3536v4 (2014), eqs. (55) and (57) to (60), for the top quark, the strengths and the Higgs field's own
+  number, which is twice theirs here. That masses change with the energy, and at different paces, is textbook. No source
+  is known here for the statements about rules.
 - Masses as the zeros of a function: X. He, *Prescription of finite Dirichlet eigenvalues and area on surface with
   boundary*, arXiv 2308.04190v3 (2024), introduction, for the theorem of Y. Colin de Verdière: on every closed smooth
   manifold of dimension three or more any finite list `0 = a₁ < a₂ ≤ … ≤ a_N` is the beginning of the list of
@@ -5881,6 +5938,16 @@ No paper here uses these results; they are formalised for their own sake.
   the three strengths alone, and for the three masses alone with a common part that may be any function; that these are
   parts of the law of first order is printed and can be read off from `SMAnchor.AllNumbersRun`. A product in which
   powers of strengths and powers of mass ratios stand together is not treated there.
+- **Drifting mass ratios.** The ranges are asked of the numbers of the world at one energy. That our world lies in them
+  at the energy that belongs to the mass of the top quark is read off from printed tables and not formalised. They are
+  wide for the light particles, and only a few per cent wide for the top quark, the strengths and the Higgs field's own
+  number, because with wider ranges for these the paces of the Higgs particle and of the bottom quark could no longer be
+  told apart. Other pairs have paces that are much closer together, but their order does not depend so strongly on these
+  ranges. The masses of the W, the Z and the Higgs particle are put in by their formulas of lowest order. The masses are
+  numbers that go with an energy and not the masses of particles at rest. The statement is about that one energy and not
+  about all energies: a ratio of two particles of different kinds can stand still for a moment at another energy; for
+  the electron and the Z particle this happens near `10⁹` GeV (with a program, not formalised). The numbers `V` of the
+  curve need not depend on the energy without jumps.
 - **Masses as the zeros of a function.** That the mass of a particle is a zero of a function, that the tones of a hidden
   space look like masses from outside, and that the tones of a flat closed space are the lengths of the vectors of a
   shifted grid is textbook and not formalised. In the theorems `Λ` is any additive subgroup of any real space with an
@@ -6999,6 +7066,17 @@ No paper here uses these results; they are formalised for their own sake.
   numbers as in the rule, so the rule fixes a product. In one single world `Σ s_i b_i g_i²` is the rate of
   `Σ s_i log g_i`, and the rate of `Σ s_i (b_i g_i²)^n` is `2n Σ s_i (b_i g_i²)^(n+1)`. So three sums of powers vanish,
   and three different numbers that are not zero allow this only for `s = 0`.
+- **Drifting mass ratios.** The numbers of a world at one energy determine its history near this energy, because the
+  right-hand side of the law is made of sums and products. So near `t₀` the given curve is the one in which the turnings
+  `U, U′, R, R′` and the masses move as in the items before, and since the tables determine the masses, `u` and `d` are
+  those masses. Hence each of the twelve numbers `m_i` has `m_i′ = p_i m_i`, where its pace `p_i` is a sum of products
+  of the numbers of the world, or a quotient of two such sums for the Z and the Higgs particle. Then
+  `(m_i/m_k)′ = (p_i − p_k) · m_i/m_k`. In the given ranges the paces have one order: Higgs, bottom, up, charm, strange,
+  down, top, W, Z, zero, electron, muon, tau. For neighbours of one kind the order comes from the term `3/2 · m²` and
+  from the mixing: for example the up quark has a lower pace than the charm quark because `u₀²` is smaller than `u₁²` by
+  more than `|V₁₂|² d₂²`, and the strange quark has a lower one than the down quark because `|V₂₁|` is larger than
+  `|V₂₀|`. For the rule: through the world runs a history that stays in `W` for a while. The rule is true along it, so
+  the quotient would have the value `K` all along and its derivative would be zero.
 - **Masses as the zeros of a function.** The wave comes back to its value exactly if `exp(2πi k) = 1`. In the flat space
   take `k_n = v + n (w − v)`. Then `|k_n|² = |v|² + 2 n ⟨v, w − v⟩ + n² |w − v|²` is larger for `n = 1` than for
   `n = 0`, so it rises with every further step, and `|k_n|` is at most `|v| + n (|v| + |w|)`. For `n = 2, …, 16` this

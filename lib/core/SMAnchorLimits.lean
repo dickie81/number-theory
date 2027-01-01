@@ -10,8 +10,9 @@ numbers with their errors are a test which says of every result whether it fits.
 Kolmogorov, Rice and Chaitin; here it is written out for data with errors. The second part of the module asks a narrower
 question: which kinds of rule cannot fix the masses and mixings? The third part asks which numbers made of the masses
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
-between them, also together with the strengths of the forces, can stay right there, and what such rules can fix.
-One more part collects five small facts about masses as the zeros of a function.
+between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
+world with roughly our numbers they fix no ratio of two masses. One more part collects five small facts about masses as
+the zeros of a function.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -106,6 +107,15 @@ Results that the head of `SMAnchor` does not list:
   the sizes of the mixing. All this is again to first order in the Standard Model and under the same demands on the
   world and on the neutrinos. One single world is enough in two cases: along its history no product of powers of the
   three strengths keeps its value, and none of the mass ratios of the electron, the muon and the tau.
+* **In a world with roughly our numbers every mass ratio drifts** (`every_mass_ratio_is_changing`,
+  `no_rule_sets_a_mass_ratio`, `no_rule_sets_a_mass`, `ratio_rests_only_at_equal_paces`,
+  `small_additions_leave_ratios_moving`): to first order in the Standard Model, and if the neutrinos have no mass or are
+  their own antiparticles, no two of the masses of the six quarks, the electron, the muon, the tau, the W, the Z and the
+  Higgs particle change at the same pace in a world whose numbers lie in certain ranges around ours. So no rule that is
+  right at every energy and holds in such a world sets one of these masses, or the ratio of two of them, to one value,
+  whatever the rule names. It may still tie the ratios to each other. If nature tells some particles apart only by their
+  masses, the ratio of two of these rests exactly where both change at the same pace. Additions to the law leave a ratio
+  moving as long as they are small enough.
 * **Electrons and neutrinos** (`lepton_gaps_keep_their_ratio`, `lepton_gap_ratio_is_steady`,
   `lepton_mass_numbers_follow_one_ratio`, `koide_number_grows`, `neutrino_table_only_stretches`,
   `massless_neutrino_stays_massless`, `weighted_neutrino_table_only_scales`, `supersymmetric_neutrinos_keep_ratios`): if
@@ -11643,30 +11653,30 @@ theorem worlds_like_ours_have_masses {x : AllNumbers} (ours : LikeOurs x) :
     simp only [Matrix.mul_assoc]
   rw [h3, mul_diagonal, diagonal_mul, norm_mul, norm_mul, hψ, Pi.star_apply, norm_star, hφ, one_mul, mul_one]
 
+/-- A world whose quarks have different masses, written with the turnings that bring its tables into diagonal form. -/
+private theorem lift_of_masses {x : AllNumbers} {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
+    (masses : HasMasses x u d V) :
+    ∃ s : Lift, s.Turns ∧ s.2 = (![u, d, x.2.1, x.2.2.1], x.2.2.2) ∧ s.mixing = V ∧ s.world = x := by
+  obtain ⟨-, -, U, U', R, R', h1, h2, h3, h4, rfl, h5, h6⟩ := masses
+  refine ⟨(![fun i j => U i j, fun i j => U' i j, fun i j => R i j, fun i j => R' i j], ![u, d, x.2.1, x.2.2.1],
+    x.2.2.2), fun n => ?_, rfl, rfl, Prod.ext (Prod.ext h5.symm h6.symm) rfl⟩
+  fin_cases n
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact h4
+
 /-- A world like ours, written with the turnings that bring its tables into diagonal form. -/
 private theorem lift_of_world {x : AllNumbers} (ours : LikeOurs x) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ}
     (masses : HasMasses x u d V) : ∃ s : Lift, s.Turns ∧ (∀ W : Set AllNumbers, x ∈ W → s.Regular W) ∧
       s.2 = (![u, d, x.2.1, x.2.2.1], x.2.2.2) ∧ s.mixing = V ∧ s.world = x := by
-  obtain ⟨up, down, U, U', R, R', h1, h2, h3, h4, rfl, h5, h6⟩ := masses
-  have odd := (ours.odd h1 h2 h3 h4 h5 h6).2.2
-  obtain ⟨s, hs⟩ : ∃ s : Lift, s = (![fun i j => U i j, fun i j => U' i j, fun i j => R i j, fun i j => R' i j],
-    ![u, d, x.2.1, x.2.2.1], x.2.2.2) := ⟨_, rfl⟩
-  have turns : s.Turns := fun n => by
-    rw [hs]
-    fin_cases n
-    · exact h1
-    · exact h2
-    · exact h3
-    · exact h4
-  have world : s.world = x := by
-    rw [hs]
-    exact Prod.ext (Prod.ext h5.symm h6.symm) rfl
-  have mix : s.mixing = Uᴴ * U' := by rw [hs]; rfl
-  refine ⟨s, turns, fun W hx => ?_, by rw [hs], mix, world⟩
-  have e := entries_nonzero (mixing_unitary turns).1 (by rw [mix]; exact odd)
-  refine ⟨by rw [world]; exact hx, ?_, ?_, e, by rw [mix]; exact odd, ?_, ?_⟩ <;> rw [hs]
-  · exact up
-  · exact down
+  obtain ⟨s, turns, e, mix, world⟩ := lift_of_masses masses
+  have odd := (ours.odd (u := s.2.1 0) (d := s.2.1 1) (turns 0) (turns 1) (turns 2) (turns 3) (by rw [← world]; rfl)
+    (by rw [← world]; rfl)).2.2
+  refine ⟨s, turns, fun W hx => ⟨by rw [world]; exact hx, ?_, ?_, entries_nonzero (mixing_unitary turns).1 odd, odd,
+    ?_, ?_⟩, e, mix, world⟩ <;> rw [e]
+  · exact masses.up
+  · exact masses.down
   · exact ours.leptons
   · exact ours.forces
 
@@ -12052,9 +12062,10 @@ masses are different (`lepton_ratios_keep_no_product`). So the three strengths o
 two strengths, or of two of these three masses.
 
 Three things are not covered. Rules that tie the mixing of the quarks to masses or strengths may fix a product, as far
-as this section knows. Rules for one energy are not touched; the old idea that all masses are roughly powers of one
-small number is meant for one energy. And only powers are treated: with other functions one basic number is always
-enough in one world, the energy itself.
+as this section knows. The next section shows that in a world with roughly our numbers they do not fix the ratio of two
+masses. Rules for one energy are not touched; the old idea that all masses are roughly powers of one small number is
+meant for one energy. And only powers are treated: with other functions one basic number is always enough in one world,
+the energy itself.
 
 The proof looks at all worlds that obey the rule. Each of them has a history that stays among them, and if the rule does
 not name the mixing, the mixing can be turned a little. So what vanishes in all these worlds has a rate that vanishes as
@@ -13468,5 +13479,561 @@ theorem lepton_ratios_keep_no_product {y : ℝ → Fin 3 → ℝ} {c : ℝ → �
   exact (pow_left_inj₀ (h t₀ ht₀ i).1.le (h t₀ ht₀ k).1.le two_ne_zero).1 hik
 
 end WhatRulesFix
+
+/-! ### In a world with roughly our numbers every mass ratio drifts
+
+The section before leaves a gap. A rule that ties the mixing of the quarks to masses or strengths might still set the
+ratio of two masses. For a world with roughly our numbers this gap is closed here by a simple observation. A rule that
+is right at every energy and holds in a world holds along the whole history of this world. If it sets the ratio of two
+masses to one value, the ratio stands still along that history. So one only has to ask whether the ratio moves.
+
+It does. Twelve elementary particles are known that have a mass and are not neutrinos: six quarks, the electron, the
+muon, the tau, the W, the Z and the Higgs particle. Here their masses are numbers that go with an energy, of about the
+mass of the top quark or above (`twelveMasses`). In a world whose numbers lie in the ranges of `RoughlyOurs` no two of
+the twelve change at the same pace and none stands still, to first order in the Standard Model (`paces_differ`). So at
+that energy each of these masses and each ratio of two of them is changing (`every_mass_ratio_is_changing`), and no rule
+that is right at every energy and holds in such a world sets one of them to one value, whatever the rule names
+(`no_rule_sets_a_mass_ratio`, `no_rule_sets_a_mass`).
+
+This leaves room for three things. Some ratios change very little: that of the muon and the electron by about one part
+in ten million up to the energy at which gravity becomes strong (by a program, not formalised). So a rule can be nearly
+right at every energy. A rule may also tie the ratios to each other or to other numbers. And a rule for one energy is
+not touched, nor one for particles at rest, each at its own energy.
+
+That masses drift is textbook. For particles with the same charges it is the Higgs field that makes the ratio drift. It
+acts on heavy particles more strongly than on light ones, and through the mixing a quark also feels the heavy quarks of
+the other kind. For the strange and the down quark this second effect decides. If nature tells some particles apart only
+by their masses, as it does with the electron, the muon and the tau if the neutrinos have no mass, the ratio of two of
+these masses rests exactly where the law gives both the same pace, to whatever order one calculates
+(`ratio_rests_only_at_equal_paces`). And what is added to the law of first order does not stop a ratio as long as the
+additions to the two paces differ by less than the two paces do (`small_additions_leave_ratios_moving`). Second order
+passes this test for all twelve masses of our world (by a program, not formalised).
+
+The proof follows one history. Its numbers at one energy determine it near this energy (`same_history`). So it is the
+history in which masses and turnings move (`lifted_history`), and there each mass changes at its own pace
+(`sizes_move`). The ranges put the twelve paces in one order.
+-/
+
+section DriftingRatios
+
+open Matrix Filter Topology
+
+/-- Twelve masses of a world, divided by about 174 GeV. The first row holds the masses of the three up-type quarks, the
+second those of the three down-type quarks, the third those of the electron, the muon and the tau, and the last those of
+the W, the Z and the Higgs particle. Here `u` and `d` are the masses of the quarks, and `y` holds the other masses, the
+strengths and the Higgs field's own number, as in `AllNumbers`. The 174 GeV are the size of the Higgs field in the
+vacuum. That the last three masses depend in this way on the strengths and on the Higgs field's own number is textbook,
+to lowest order. All twelve go with an energy. The mass of a particle at rest is another number. -/
+noncomputable def twelveMasses (u d : Fin 3 → ℝ) (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) (i : Fin 4 × Fin 3) : ℝ :=
+  ![u, d, y.1, ![y.2.1 1 / √2, √((y.2.1 1 ^ 2 + 3 / 5 * y.2.1 0 ^ 2) / 2), √(2 * y.2.2)]] i.1 i.2
+
+/-- Ranges for the numbers of a world, with the masses divided by about 174 GeV. Our world lies in them at an energy of
+about the mass of the top quark (not formalised). The measured values are in Xing, Zhang and Zhou (2012), tables I and
+II, for the masses, in Buttazzo and others (2013), eqs. (55) and (57) to (60), for the top quark, the strengths and the
+Higgs field's own number, which is twice theirs, and in the Review of Particle Physics for the mixing. -/
+structure RoughlyOurs (x : AllNumbers) (u d : Fin 3 → ℝ) (V : Matrix (Fin 3) (Fin 3) ℂ) : Prop where
+  up : u 0 < 1 / 50000
+  charm : 1 / 400 < u 1 ∧ u 1 < 1 / 250
+  top : 37 / 40 < u 2 ∧ u 2 < 19 / 20
+  strange : d 1 < 1 / 2000
+  bottom : d 2 < 1 / 50
+  topStrange : 1 / 40 < ‖V 2 1‖ ∧ ‖V 2 1‖ < 1 / 20
+  topDown : ‖V 2 0‖ < 1 / 80
+  charmBottom : ‖V 1 2‖ < 1 / 20
+  leptons : 0 < x.2.1 0 ∧ x.2.1 0 < x.2.1 1 ∧ x.2.1 1 < x.2.1 2 ∧ x.2.1 2 < 1 / 50
+  hypercharge : 1 / 5 < x.2.2.1 0 ^ 2 ∧ x.2.2.1 0 ^ 2 < 9 / 40
+  weak : 2 / 5 < x.2.2.1 1 ^ 2 ∧ x.2.2.1 1 ^ 2 < 11 / 25
+  weakPositive : 0 < x.2.2.1 1
+  strong : 13 / 10 < x.2.2.1 2 ^ 2 ∧ x.2.2.1 2 ^ 2 < 7 / 5
+  higgs : 6 / 25 < x.2.2.2 ∧ x.2.2.2 < 13 / 50
+
+/-- The paces of the twelve masses. The pace is the change of the logarithm. Here `w` holds the squares of the sizes of
+the mixing, `g` the strengths, `h` the Higgs field's own number, `H` its change, and `T` the sum of the squares of all
+masses of matter. For `none`, which stands for the number 1, the pace is zero. -/
+private noncomputable def massPace (u d : Fin 3 → ℝ) (w : Fin 3 → Fin 3 → ℝ) (y g : Fin 3 → ℝ) (h T H : ℝ) :
+    Option (Fin 4 × Fin 3) → ℝ := fun i => i.elim 0 fun i =>
+  ![fun n => 3 / 2 * (u n ^ 2 - ∑ l, w n l * d l ^ 2) + (T - (17 / 20 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)),
+    fun n => 3 / 2 * (d n ^ 2 - ∑ k, w k n * u k ^ 2) + (T - (1 / 4 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)),
+    fun n => 3 / 2 * y n ^ 2 + (T - 9 / 4 * g 0 ^ 2 - 9 / 4 * g 1 ^ 2),
+    ![-19 / 6 * g 1 ^ 2, (-19 / 6 * g 1 ^ 4 + 123 / 50 * g 0 ^ 4) / (g 1 ^ 2 + 3 / 5 * g 0 ^ 2), H / (2 * h)]] i.1 i.2
+
+/-- the place of each of the twelve masses if they are put in the order of their paces; the pace zero has place 9 -/
+private def paceRank : Option (Fin 4 × Fin 3) → Fin 13 := fun i => i.elim 9 fun i =>
+  ![![2, 3, 6], ![5, 4, 1], ![10, 11, 12], ![7, 8, 0]] i.1 i.2
+
+/-- if thirteen numbers increase in this order, no two of them are equal -/
+private theorem thirteen_differ {f : Option (Fin 4 × Fin 3) → ℝ} (h1 : f (some (3, 2)) < f (some (1, 2)))
+    (h2 : f (some (1, 2)) < f (some (0, 0))) (h3 : f (some (0, 0)) < f (some (0, 1)))
+    (h4 : f (some (0, 1)) < f (some (1, 1))) (h5 : f (some (1, 1)) < f (some (1, 0)))
+    (h6 : f (some (1, 0)) < f (some (0, 2))) (h7 : f (some (0, 2)) < f (some (3, 0)))
+    (h8 : f (some (3, 0)) < f (some (3, 1))) (h9 : f (some (3, 1)) < f none) (h10 : f none < f (some (2, 0)))
+    (h11 : f (some (2, 0)) < f (some (2, 1))) (h12 : f (some (2, 1)) < f (some (2, 2))) : Function.Injective f := by
+  have order : StrictMono (![f (some (3, 2)), f (some (1, 2)), f (some (0, 0)), f (some (0, 1)), f (some (1, 1)),
+      f (some (1, 0)), f (some (0, 2)), f (some (3, 0)), f (some (3, 1)), f none, f (some (2, 0)), f (some (2, 1)),
+      f (some (2, 2))] : Fin 13 → ℝ) := by
+    simp only [strictMono_vecCons, Matrix.cons_val_zero]
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, Subsingleton.strictMono (α := Fin 1) _⟩
+  have rank : Function.Injective paceRank := by decide
+  convert order.injective.comp rank using 1
+  funext z
+  rcases z with _ | ⟨n, i⟩
+  · rfl
+  · fin_cases n <;> fin_cases i <;> rfl
+
+/-- the mass of the Higgs particle changes at a lower pace than that of the bottom quark -/
+private theorem higgs_below_bottom {h G₀ G₁ G₂ S T F U : ℝ} (higgs : 6 / 25 < h ∧ h < 13 / 50)
+    (g0 : 1 / 5 < G₀ ∧ G₀ < 9 / 40)
+    (g1 : 2 / 5 < G₁ ∧ G₁ < 11 / 25) (g2 : 13 / 10 < G₂ ∧ G₂ < 7 / 5) (hU : (37 / 40) ^ 2 < U) (hS : S < U + 1 / 50000)
+    (hT : T < 3 * U + 1 / 400) (hF : 3 * U ^ 2 ≤ F) :
+    12 * h ^ 2 - (9 / 5 * G₀ + 9 * G₁) * h + 27 / 100 * G₀ ^ 2 + 9 / 10 * G₀ * G₁ + 9 / 4 * G₁ ^ 2 + 4 * T * h -
+      4 * F < (T - 3 / 2 * S - (1 / 4 * G₀ + 9 / 4 * G₁ + 8 * G₂)) * (2 * h) := by
+  obtain ⟨⟨h1, h2⟩, ⟨a1, a2⟩, ⟨b1, b2⟩, c1, c2⟩ := And.intro higgs (And.intro g0 (And.intro g1 g2))
+  have h0 : 0 < h := by linarith
+  have e1 : h * h ≤ 13 / 50 * (13 / 50) := mul_le_mul h2.le h2.le h0.le (by norm_num)
+  have e2 : 1 / 5 * (6 / 25) ≤ G₀ * h := mul_le_mul a1.le h1.le (by norm_num) (by linarith)
+  have e3 : 2 / 5 * (6 / 25) ≤ G₁ * h := mul_le_mul b1.le h1.le (by norm_num) (by linarith)
+  have e4 : G₀ * G₀ ≤ 9 / 40 * (9 / 40) := mul_le_mul a2.le a2.le (by linarith) (by norm_num)
+  have e5 : G₀ * G₁ ≤ 9 / 40 * (11 / 25) := mul_le_mul a2.le b2.le (by linarith) (by norm_num)
+  have e6 : G₁ * G₁ ≤ 11 / 25 * (11 / 25) := mul_le_mul b2.le b2.le (by linarith) (by norm_num)
+  have e7 : T * h ≤ (3 * U + 1 / 400) * (13 / 50) :=
+    (mul_le_mul_of_nonneg_right hT.le h0.le).trans (mul_le_mul_of_nonneg_left h2.le (by nlinarith))
+  have e8 : S * h ≤ (U + 1 / 50000) * (13 / 50) :=
+    (mul_le_mul_of_nonneg_right hS.le h0.le).trans (mul_le_mul_of_nonneg_left h2.le (by nlinarith))
+  have e9 : G₂ * h ≤ 7 / 5 * (13 / 50) := mul_le_mul c2.le h2.le h0.le (by norm_num)
+  have e10 : (37 / 40) ^ 2 * U ≤ U * U := mul_le_mul_of_nonneg_right hU.le (by nlinarith)
+  linarith
+
+/-- the pace of the mass of the Z particle lies between that of the W particle and zero -/
+private theorem z_between {a b : ℝ} (ha : 2 / 5 < a) (hb : 0 < b) (hb' : b < 9 / 40) :
+    -19 / 6 * a < (-19 / 6 * a ^ 2 + 123 / 50 * b ^ 2) / (a + 3 / 5 * b) ∧
+      (-19 / 6 * a ^ 2 + 123 / 50 * b ^ 2) / (a + 3 / 5 * b) < 0 := by
+  have h1 : 0 < a + 3 / 5 * b := by linarith
+  have h2 : 0 < a * b := mul_pos (by linarith) hb
+  have h3 : b * b < 2 / 5 * (2 / 5) := mul_lt_mul'' (by linarith) (by linarith) hb.le hb.le
+  have h4 : 2 / 5 * (2 / 5) < a * a := mul_lt_mul'' ha ha (by norm_num) (by norm_num)
+  have h5 : 0 < b * b := mul_pos hb hb
+  exact ⟨(lt_div_iff₀ h1).2 (by linarith), div_neg_of_neg_of_pos (by linarith) h1⟩
+
+/-- In a world with roughly our numbers no two of the twelve masses change at the same pace, and none stands still. -/
+private theorem paces_differ {u d : Fin 3 → ℝ} {w : Fin 3 → Fin 3 → ℝ} {y g : Fin 3 → ℝ} {h T H : ℝ}
+    (pos : ∀ i j, 0 ≤ w i j) (row : ∀ i, ∑ j, w i j = 1) (hu : Rising u) (hd : Rising d)
+    (up : u 0 < 1 / 50000) (charm : 1 / 400 < u 1 ∧ u 1 < 1 / 250) (top : 37 / 40 < u 2 ∧ u 2 < 19 / 20)
+    (strange : d 1 < 1 / 2000) (bottom : d 2 < 1 / 50) (w21 : 1 / 1600 < w 2 1 ∧ w 2 1 < 1 / 400)
+    (w20 : w 2 0 < 1 / 6400) (w12 : w 1 2 < 1 / 400) (electron : 0 < y 0) (muon : y 0 < y 1)
+    (tau : y 1 < y 2 ∧ y 2 < 1 / 50) (g0 : 1 / 5 < g 0 ^ 2 ∧ g 0 ^ 2 < 9 / 40)
+    (g1 : 2 / 5 < g 1 ^ 2 ∧ g 1 ^ 2 < 11 / 25) (g2 : 13 / 10 < g 2 ^ 2 ∧ g 2 ^ 2 < 7 / 5)
+    (higgs : 6 / 25 < h ∧ h < 13 / 50) (hT : T = 3 * ∑ i, u i ^ 2 + 3 * ∑ i, d i ^ 2 + ∑ i, y i ^ 2)
+    (hH : H = 12 * h ^ 2 - (9 / 5 * g 0 ^ 2 + 9 * g 1 ^ 2) * h + 27 / 100 * g 0 ^ 4 + 9 / 10 * g 0 ^ 2 * g 1 ^ 2 +
+      9 / 4 * g 1 ^ 4 + 4 * T * h - 4 * (3 * ∑ i, u i ^ 4 + 3 * ∑ i, d i ^ 4 + ∑ i, y i ^ 4)) :
+    Function.Injective (massPace u d w y g h T H) := by
+  obtain ⟨u0, u1, u2⟩ := hu
+  obtain ⟨d0, d1, d2⟩ := hd
+  have square : ∀ {a b : ℝ}, 0 ≤ a → a < b → a ^ 2 < b ^ 2 := fun ha hab => pow_lt_pow_left₀ hab ha two_ne_zero
+  have a0 : 0 < u 0 ^ 2 ∧ u 0 ^ 2 < (1 / 50000) ^ 2 := ⟨pow_pos u0 2, square u0.le up⟩
+  have a1 : (1 / 400) ^ 2 < u 1 ^ 2 ∧ u 1 ^ 2 < (1 / 250) ^ 2 :=
+    ⟨square (by norm_num) charm.1, square (u0.trans u1).le charm.2⟩
+  have a2 : (37 / 40) ^ 2 < u 2 ^ 2 ∧ u 2 ^ 2 < (19 / 20) ^ 2 :=
+    ⟨square (by norm_num) top.1, square ((u0.trans u1).trans u2).le top.2⟩
+  have b0 : 0 < d 0 ^ 2 ∧ d 0 ^ 2 < (1 / 2000) ^ 2 := ⟨pow_pos d0 2, square d0.le (d1.trans strange)⟩
+  have b1 : 0 < d 1 ^ 2 ∧ d 1 ^ 2 < (1 / 2000) ^ 2 :=
+    ⟨pow_pos (d0.trans d1) 2, square (d0.trans d1).le strange⟩
+  have b2 : 0 < d 2 ^ 2 ∧ d 2 ^ 2 < (1 / 50) ^ 2 :=
+    ⟨pow_pos ((d0.trans d1).trans d2) 2, square ((d0.trans d1).trans d2).le bottom⟩
+  have c0 : 0 < y 0 ^ 2 := pow_pos electron 2
+  have c1 : y 0 ^ 2 < y 1 ^ 2 := square electron.le muon
+  have c2 : y 1 ^ 2 < y 2 ^ 2 ∧ y 2 ^ 2 < (1 / 50) ^ 2 :=
+    ⟨square (electron.trans muon).le tau.1, square ((electron.trans muon).trans tau.1).le tau.2⟩
+  have small : ∀ i j, w i j ≤ 1 := fun i j => by
+    rw [← row i]
+    exact Finset.single_le_sum (f := fun j => w i j) (fun l _ => pos i l) (Finset.mem_univ j)
+  have pu : ∀ i j, 0 ≤ w i j * u i ^ 2 ∧ w i j * u i ^ 2 ≤ u i ^ 2 := fun i j =>
+    ⟨mul_nonneg (pos i j) (sq_nonneg _), mul_le_of_le_one_left (sq_nonneg _) (small i j)⟩
+  have pd : ∀ i j, 0 ≤ w i j * d j ^ 2 ∧ w i j * d j ^ 2 ≤ d j ^ 2 := fun i j =>
+    ⟨mul_nonneg (pos i j) (sq_nonneg _), mul_le_of_le_one_left (sq_nonneg _) (small i j)⟩
+  have e1 : w 1 2 * d 2 ^ 2 ≤ 1 / 400 * (1 / 50) ^ 2 := mul_le_mul w12.le b2.2.le b2.1.le (by norm_num)
+  have e2 : 1 / 1600 * (37 / 40) ^ 2 ≤ w 2 1 * u 2 ^ 2 := mul_le_mul w21.1.le a2.1.le (by norm_num) (pos 2 1)
+  have e3 : w 2 1 * u 2 ^ 2 ≤ 1 / 400 * (19 / 20) ^ 2 := mul_le_mul w21.2.le a2.2.le (sq_nonneg _) (by norm_num)
+  have e4 : w 2 0 * u 2 ^ 2 ≤ 1 / 6400 * (19 / 20) ^ 2 := mul_le_mul w20.le a2.2.le (sq_nonneg _) (by norm_num)
+  have e5 : (1 - 1 / 400 - 1 / 6400) * (37 / 40) ^ 2 ≤ w 2 2 * u 2 ^ 2 := by
+    have h2 := row 2
+    rw [Fin.sum_univ_three] at h2
+    exact mul_le_mul (by linarith) a2.1.le (by norm_num) (pos 2 2)
+  rw [Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three] at hT hH
+  norm_num at a0 a1 a2 b0 b1 b2 c2 e1 e2 e3 e4 e5
+  obtain ⟨⟨a01, a02⟩, ⟨a11, a12⟩, ⟨a21, a22⟩⟩ := And.intro a0 (And.intro a1 a2)
+  obtain ⟨⟨b01, b02⟩, ⟨b11, b12⟩, ⟨b21, b22⟩⟩ := And.intro b0 (And.intro b1 b2)
+  obtain ⟨⟨c21, c22⟩, ⟨g01, g02⟩, ⟨g11, g12⟩, ⟨g21, g22⟩⟩ := And.intro c2 (And.intro g0 (And.intro g1 g2))
+  have up_pace : ∀ n, massPace u d w y g h T H (some (0, n)) = 3 / 2 * (u n ^ 2 - (w n 0 * d 0 ^ 2 + w n 1 * d 1 ^ 2 +
+      w n 2 * d 2 ^ 2)) + (T - (17 / 20 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)) := fun n => by
+    rw [← Fin.sum_univ_three fun l => w n l * d l ^ 2]
+    rfl
+  have down_pace : ∀ n, massPace u d w y g h T H (some (1, n)) = 3 / 2 * (d n ^ 2 - (w 0 n * u 0 ^ 2 +
+      w 1 n * u 1 ^ 2 + w 2 n * u 2 ^ 2)) + (T - (1 / 4 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)) := fun n => by
+    rw [← Fin.sum_univ_three fun k => w k n * u k ^ 2]
+    rfl
+  have lepton_pace : ∀ n, massPace u d w y g h T H (some (2, n)) = 3 / 2 * y n ^ 2 + (T - 9 / 4 * g 0 ^ 2 -
+      9 / 4 * g 1 ^ 2) := fun _ => rfl
+  have w_pace : massPace u d w y g h T H (some (3, 0)) = -19 / 6 * g 1 ^ 2 := rfl
+  have z_pace : massPace u d w y g h T H (some (3, 1)) =
+      (-19 / 6 * g 1 ^ 4 + 123 / 50 * g 0 ^ 4) / (g 1 ^ 2 + 3 / 5 * g 0 ^ 2) := rfl
+  have higgs_pace : massPace u d w y g h T H (some (3, 2)) = H / (2 * h) := rfl
+  have none_pace : massPace u d w y g h T H none = 0 := rfl
+  have g04 : g 0 ^ 4 = (g 0 ^ 2) ^ 2 := by ring
+  have g14 : g 1 ^ 4 = (g 1 ^ 2) ^ 2 := by ring
+  have bottom_pace : massPace u d w y g h T H (some (1, 2)) ≥ T - 3 / 2 * (u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2) -
+      (1 / 4 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2) := by
+    rw [down_pace]
+    linarith [(pu 0 2).2, (pu 1 2).2, (pu 2 2).2]
+  refine thirteen_differ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · refine lt_of_lt_of_le ?_ bottom_pace
+    rw [higgs_pace, div_lt_iff₀ (by linarith [higgs.1]), hH, g04, g14]
+    refine higgs_below_bottom (U := u 2 ^ 2) higgs g0 g1 g2 (by norm_num; exact a21) (by linarith) (by linarith) ?_
+    have f : ∀ r : ℝ, 0 ≤ r ^ 4 := fun r => by positivity
+    have e : u 2 ^ 4 = (u 2 ^ 2) ^ 2 := by ring
+    linarith [f (u 0), f (u 1), f (d 0), f (d 1), f (d 2), f (y 0), f (y 1), f (y 2)]
+  · rw [down_pace, up_pace]
+    linarith [(pu 0 2).1, (pu 1 2).1, (pd 0 0).2, (pd 0 1).2, (pd 0 2).2]
+  · rw [up_pace, up_pace]
+    linarith [(pd 0 0).1, (pd 0 1).1, (pd 0 2).1, (pd 1 0).2, (pd 1 1).2]
+  · rw [up_pace, down_pace]
+    linarith [(pd 1 0).1, (pd 1 1).1, (pd 1 2).1, (pu 0 1).2, (pu 1 1).2]
+  · rw [down_pace, down_pace]
+    linarith [(pu 0 1).1, (pu 1 1).1, (pu 0 0).2, (pu 1 0).2]
+  · rw [down_pace, up_pace]
+    linarith [(pu 0 0).1, (pu 1 0).1, (pu 2 0).1, (pd 2 0).2, (pd 2 1).2, (pd 2 2).2]
+  · rw [up_pace, w_pace]
+    linarith [(pd 2 0).1, (pd 2 1).1, (pd 2 2).1]
+  · rw [w_pace, z_pace, g04, g14]
+    exact (z_between g11 (by linarith) g02).1
+  · rw [z_pace, none_pace, g04, g14]
+    exact (z_between g11 (by linarith) g02).2
+  · rw [none_pace, lepton_pace]
+    linarith
+  · rw [lepton_pace, lepton_pace]
+    linarith
+  · rw [lepton_pace, lepton_pace]
+    linarith
+
+/-- a history that obeys the law has the change that the law gives -/
+private theorem change_of_runs {b : Fin 3 → ℝ} {x : ℝ → AllNumbers} {t : ℝ} (h : AllNumbersRun b x t) :
+    HasDerivAt x (allChange b (x t)) t := by
+  have h1 : HasDerivAt (fun u => (x u).1.1) (allChange b (x t)).1.1 t :=
+    hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => by
+      refine (h.quarks i j).1.congr_deriv ?_
+      rw [← table_drifts]
+      simp only [allChange, pushApart_eval, firstGrows_eval, secondGrows_eval]
+      change _ = ((3 / 2 : ℝ) • ((of (x t).1.1 * (of (x t).1.1)ᴴ - of (x t).1.2 * (of (x t).1.2)ᴴ) * of (x t).1.1) +
+        (_ : ℝ) • of (x t).1.1 + (_ : ℝ) • (0 : Matrix (Fin 3) (Fin 3) ℂ)) i j
+      rw [smul_zero, add_zero]
+      rfl
+  have h2 : HasDerivAt (fun u => (x u).1.2) (allChange b (x t)).1.2 t :=
+    hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => by
+      refine (h.quarks i j).2.congr_deriv ?_
+      rw [← table_drifts]
+      simp only [allChange, pushApart_eval, firstGrows_eval, secondGrows_eval]
+      change _ = ((3 / 2 : ℝ) • ((of (x t).1.2 * (of (x t).1.2)ᴴ - of (x t).1.1 * (of (x t).1.1)ᴴ) * of (x t).1.2) +
+        (_ : ℝ) • (0 : Matrix (Fin 3) (Fin 3) ℂ) + (_ : ℝ) • of (x t).1.2) i j
+      rw [smul_zero, add_zero]
+      rfl
+  have h3 : HasDerivAt (fun u => (x u).2.1) (allChange b (x t)).2.1 t := hasDerivAt_pi.2 fun i => by
+    refine (h.leptons i).congr_deriv ?_
+    change _ = (3 / 2 : ℝ) * (x t).2.1 i ^ 3 + _ * (x t).2.1 i
+    ring
+  have h4 : HasDerivAt (fun u => (x u).2.2.1) (allChange b (x t)).2.2.1 t := hasDerivAt_pi.2 h.strengths
+  exact (h1.prodMk h2).prodMk (h3.prodMk (h4.prodMk h.higgs))
+
+/-- Two histories that agree at one energy agree near it: the numbers of a world at one energy determine its history. -/
+private theorem same_history {b : Fin 3 → ℝ} {x y : ℝ → AllNumbers} {t₀ : ℝ} (hx : ∀ᶠ t in 𝓝 t₀, AllNumbersRun b x t)
+    (hy : ∀ᶠ t in 𝓝 t₀, AllNumbersRun b y t) (h : x t₀ = y t₀) : x =ᶠ[𝓝 t₀] y := by
+  obtain ⟨K, S, hS, lip⟩ := ((allChange_analytic b).contDiff.contDiffAt (x := x t₀)).exists_lipschitzOnWith
+  have inside : ∀ z : ℝ → AllNumbers, (∀ᶠ t in 𝓝 t₀, AllNumbersRun b z t) → x t₀ = z t₀ →
+      ∀ᶠ t in 𝓝 t₀, HasDerivAt z (allChange b (z t)) t ∧ z t ∈ S := fun z hz e => by
+    filter_upwards [hz, (change_of_runs hz.self_of_nhds).continuousAt.eventually_mem (by rwa [← e])] with t h1 h2
+    exact ⟨change_of_runs h1, h2⟩
+  exact ODE_solution_unique_of_eventually (v := fun _ => allChange b) (s := fun _ => S)
+    (Eventually.of_forall fun _ => lip) (inside x hx rfl) (inside y hy h) h
+
+/-- masses that are different stay so for a while -/
+private theorem stays_rising {s : ℝ → Lift} {t₀ : ℝ} (cont : ContinuousAt s t₀) (n : Fin 4)
+    (h : Rising ((s t₀).2.1 n)) : ∀ᶠ t in 𝓝 t₀, Rising ((s t).2.1 n) :=
+  (ContinuousAt.comp (g := fun s : Lift => s.2.1 n) (by fun_prop) cont).eventually_mem (rising_open.mem_nhds h)
+
+/-- Near each energy a history can be written with turnings that follow it. -/
+private theorem lifted_history {x : ℝ → AllNumbers} {u d : ℝ → Fin 3 → ℝ} {V : ℝ → Matrix (Fin 3) (Fin 3) ℂ} {t₀ : ℝ}
+    (h : ∀ᶠ t in 𝓝 t₀, AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t)) :
+    ∃ s : ℝ → Lift, HasDerivAt s (s t₀).change t₀ ∧ (s t₀).Turns ∧
+      (s t₀).2 = (![u t₀, d t₀, (x t₀).2.1, (x t₀).2.2.1], (x t₀).2.2.2) ∧ (s t₀).mixing = V t₀ ∧
+      ∀ᶠ t in 𝓝 t₀, u t = (s t).2.1 0 ∧ d t = (s t).2.1 1 ∧ (x t).2 = (s t).world.2 := by
+  have now := h.self_of_nhds
+  obtain ⟨s₀, turns, e, mix, world⟩ := lift_of_masses now.2
+  have up : Rising (s₀.2.1 0) := by rw [e]; exact now.2.up
+  have down : Rising (s₀.2.1 1) := by rw [e]; exact now.2.down
+  obtain ⟨r, r0, ε, hε, hr⟩ := lift_history up down turns
+  -- the same history, with `t₀` as its start
+  obtain ⟨s, hs⟩ : ∃ s : ℝ → Lift, s = fun t => r (t - t₀) := ⟨_, rfl⟩
+  have s0 : s t₀ = s₀ := by
+    rw [hs]
+    change r (t₀ - t₀) = s₀
+    rw [sub_self, r0]
+  have near : ∀ᶠ t in 𝓝 t₀, HasDerivAt s (s t).change t ∧ (s t).Turns := by
+    filter_upwards [Ioo_mem_nhds (by linarith : t₀ - ε < t₀) (by linarith : t₀ < t₀ + ε)] with t ht
+    have h1 := hr (t - t₀) ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    rw [hs]
+    exact ⟨h1.1.comp_sub_const t t₀, h1.2⟩
+  have cont : ContinuousAt s t₀ := near.self_of_nhds.1.continuousAt
+  have ru := stays_rising cont 0 (by rw [s0]; exact up)
+  have rd := stays_rising cont 1 (by rw [s0]; exact down)
+  have same : x =ᶠ[𝓝 t₀] fun t => (s t).world := same_history (h.mono fun _ h1 => h1.1) (by
+    filter_upwards [near, ru, rd] with t h1 h2 h3
+    exact lift_runs h1.1 h1.2 h2 h3) (by rw [s0, world])
+  refine ⟨s, near.self_of_nhds.1, by rw [s0]; exact turns, by rw [s0, e], by rw [s0, mix], ?_⟩
+  filter_upwards [h, near, ru, rd, same] with t h1 h2 h3 h4 h5
+  obtain ⟨ru', rd', T, T', S, S', hT, hT', hS, hS', -, h₁, h₂⟩ := h1.2
+  rw [h5] at h₁ h₂
+  exact ⟨(masses_unique h3 ru' (h2.2 0) hT (h2.2 2) hS h₁).1.symm,
+    (masses_unique h4 rd' (h2.2 1) hT' (h2.2 3) hS' h₂).1.symm, by rw [h5]⟩
+
+/-- a root changes at half the pace of the number below it -/
+private theorem root_moves {F : ℝ → ℝ} {F' t : ℝ} (h : HasDerivAt F F' t) (pos : 0 < F t) :
+    HasDerivAt (fun x => √(F x)) (F' / (2 * F t) * √(F t)) t := by
+  refine (h.sqrt pos.ne').congr_deriv ?_
+  have h1 := Real.sqrt_pos.2 pos
+  have h2 := Real.sq_sqrt pos.le
+  rw [div_mul_eq_mul_div, div_eq_div_iff (by positivity) (by positivity)]
+  linear_combination (-2 * F') * h2
+
+/-- the ratio of two numbers changes at the difference of their paces -/
+private theorem ratio_moves {f g : ℝ → ℝ} {p q t : ℝ} (hf : HasDerivAt f (p * f t) t) (hg : HasDerivAt g (q * g t) t)
+    (h0 : g t ≠ 0) : HasDerivAt (fun x => f x / g x) ((p - q) * (f t / g t)) t :=
+  (hf.fun_div hg h0).congr_deriv (by field_simp)
+
+/-- the twelve masses, and for `none` the number 1 -/
+private noncomputable def Lift.sizes (s : Lift) (i : Option (Fin 4 × Fin 3)) : ℝ :=
+  i.elim 1 (twelveMasses (s.2.1 0) (s.2.1 1) s.world.2)
+
+/-- their paces -/
+private noncomputable def Lift.pace (s : Lift) : Option (Fin 4 × Fin 3) → ℝ :=
+  massPace (s.2.1 0) (s.2.1 1) (fun i j => ‖s.mixing i j‖ ^ 2) (s.2.1 2) (s.2.1 3) s.2.2 s.total s.higgsMove
+
+/-- along a history each of the twelve masses changes at its pace -/
+private theorem sizes_move {s : ℝ → Lift} {t : ℝ} (h : HasDerivAt s (s t).change t) (weak : (s t).2.1 3 1 ≠ 0)
+    (higgs : 0 < (s t).2.2) (i : Option (Fin 4 × Fin 3)) :
+    HasDerivAt (fun x => (s x).sizes i) ((s t).pace i * (s t).sizes i) t := by
+  rcases i with _ | ⟨n, i⟩
+  · exact (hasDerivAt_const t (1 : ℝ)).congr_deriv (zero_mul _).symm
+  have g0 := number_moves h 3 0
+  have g1 := number_moves h 3 1
+  fin_cases n
+  · refine (number_moves h 0 i).congr_deriv ?_
+    change massMove ((s t).2.1 0) (s t).seenByUp (s t).upCommon i = _
+    rw [massMove, (seen_diagonal (s t) i).1]
+    rfl
+  · refine (number_moves h 1 i).congr_deriv ?_
+    change massMove ((s t).2.1 1) (s t).seenByDown (s t).downCommon i = _
+    rw [massMove, (seen_diagonal (s t) i).2]
+    rfl
+  · exact number_moves h 2 i
+  · fin_cases i
+    · refine (g1.div_const √2).congr_deriv ?_
+      change -19 / 6 * (s t).2.1 3 1 ^ 3 / √2 = -19 / 6 * (s t).2.1 3 1 ^ 2 * ((s t).2.1 3 1 / √2)
+      ring
+    · have h1 : 0 < ((s t).2.1 3 1 ^ 2 + 3 / 5 * (s t).2.1 3 0 ^ 2) / 2 := by positivity
+      refine (root_moves (F := fun x => ((s x).2.1 3 1 ^ 2 + 3 / 5 * (s x).2.1 3 0 ^ 2) / 2)
+        (((g1.fun_pow 2).add ((g0.fun_pow 2).const_mul (3 / 5))).div_const 2) h1).congr_deriv ?_
+      refine congrArg₂ _ ?_ rfl
+      change _ = (-19 / 6 * (s t).2.1 3 1 ^ 4 + 123 / 50 * (s t).2.1 3 0 ^ 4) / ((s t).2.1 3 1 ^ 2 +
+        3 / 5 * (s t).2.1 3 0 ^ 2)
+      rw [mul_div_cancel₀ _ (two_ne_zero' ℝ)]
+      refine congrArg₂ _ ?_ rfl
+      change ((2 : ℕ) * (s t).2.1 3 1 ^ (2 - 1) * (-19 / 6 * (s t).2.1 3 1 ^ 3) + 3 / 5 * ((2 : ℕ) *
+        (s t).2.1 3 0 ^ (2 - 1) * (41 / 10 * (s t).2.1 3 0 ^ 3))) / 2 = _
+      norm_num
+      ring
+    · refine (root_moves (F := fun x => 2 * (s x).2.2) ((higgs_moves h).const_mul 2)
+        (mul_pos two_pos higgs)).congr_deriv ?_
+      refine congrArg₂ _ ?_ rfl
+      change 2 * (s t).higgsMove / (2 * (2 * (s t).2.2)) = (s t).higgsMove / (2 * (s t).2.2)
+      rw [mul_div_mul_left _ _ two_ne_zero]
+
+/-- the same for a world that is written with turnings -/
+private theorem lifted_paces_differ {s : Lift} (turns : s.Turns) (up : Rising (s.2.1 0)) (down : Rising (s.2.1 1))
+    (ours : RoughlyOurs s.world (s.2.1 0) (s.2.1 1) s.mixing) : Function.Injective s.pace := by
+  have square : ∀ {a b : ℝ}, 0 ≤ a → a < b → a ^ 2 < b ^ 2 := fun ha hab => pow_lt_pow_left₀ hab ha two_ne_zero
+  have w21 := ours.topStrange
+  have e1 := square (by norm_num) w21.1
+  have e2 := square (norm_nonneg _) w21.2
+  have e3 := square (norm_nonneg _) ours.topDown
+  have e4 := square (norm_nonneg _) ours.charmBottom
+  norm_num at e1 e2 e3 e4
+  refine paces_differ (fun _ _ => sq_nonneg _) (fun i => ?_) up down ours.up ours.charm ours.top ours.strange
+    ours.bottom ⟨e1, e2⟩ e3 e4 ours.leptons.1 ours.leptons.2.1 ours.leptons.2.2 ours.hypercharge ours.weak ours.strong
+    ours.higgs rfl rfl
+  have h1 := congrFun (congrFun (mixing_unitary turns).1 i) i
+  rw [mul_apply, one_apply_eq] at h1
+  have h2 : ∀ z : ℂ, z * star z = ((‖z‖ ^ 2 : ℝ) : ℂ) := fun z => by
+    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  simp only [conjTranspose_apply, h2] at h1
+  exact_mod_cast h1
+
+/-- none of the masses is zero -/
+private theorem sizes_positive {s : Lift} (up : Rising (s.2.1 0)) (down : Rising (s.2.1 1))
+    (ours : RoughlyOurs s.world (s.2.1 0) (s.2.1 1) s.mixing) (i : Option (Fin 4 × Fin 3)) : 0 < s.sizes i := by
+  have weak : 0 < s.2.1 3 1 := ours.weakPositive
+  have higgs : 0 < s.2.2 := lt_trans (by norm_num) ours.higgs.1
+  obtain ⟨y0, y1, y2, -⟩ := ours.leptons
+  rcases i with _ | ⟨n, i⟩
+  · exact one_pos
+  fin_cases n
+  · exact up.pos i
+  · exact down.pos i
+  · exact Rising.pos ⟨y0, y1, y2⟩ i
+  · fin_cases i
+    · exact div_pos weak (Real.sqrt_pos.2 two_pos)
+    · exact Real.sqrt_pos.2 (by positivity)
+    · exact Real.sqrt_pos.2 (by positivity)
+
+/-- the ratio of any two of the thirteen numbers is changing -/
+private theorem size_ratios_move {x : ℝ → AllNumbers} {u d : ℝ → Fin 3 → ℝ} {V : ℝ → Matrix (Fin 3) (Fin 3) ℂ} {t₀ : ℝ}
+    (h : ∀ᶠ t in 𝓝 t₀, AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t))
+    (ours : RoughlyOurs (x t₀) (u t₀) (d t₀) (V t₀)) {i k : Option (Fin 4 × Fin 3)} (other : i ≠ k) :
+    ∃ r ≠ 0, HasDerivAt (fun t => i.elim 1 (twelveMasses (u t) (d t) (x t).2) /
+      k.elim 1 (twelveMasses (u t) (d t) (x t).2)) r t₀ := by
+  have now := h.self_of_nhds.2
+  obtain ⟨s, hs, turns, e, mix, near⟩ := lifted_history h
+  have up : Rising ((s t₀).2.1 0) := by rw [e]; exact now.up
+  have down : Rising ((s t₀).2.1 1) := by rw [e]; exact now.down
+  have ours' : RoughlyOurs (s t₀).world ((s t₀).2.1 0) ((s t₀).2.1 1) (s t₀).mixing := by
+    obtain ⟨e1, e2, e3⟩ := near.self_of_nhds
+    rw [← e1, ← e2, mix]
+    exact ⟨ours.up, ours.charm, ours.top, ours.strange, ours.bottom, ours.topStrange, ours.topDown, ours.charmBottom,
+      by rw [← e3]; exact ours.leptons, by rw [← e3]; exact ours.hypercharge, by rw [← e3]; exact ours.weak,
+      by rw [← e3]; exact ours.weakPositive, by rw [← e3]; exact ours.strong, by rw [← e3]; exact ours.higgs⟩
+  have pos := sizes_positive up down ours'
+  have move := sizes_move hs (ne_of_gt ours'.weakPositive) (lt_trans (by norm_num) ours'.higgs.1)
+  refine ⟨_, mul_ne_zero (sub_ne_zero.2 ((lifted_paces_differ turns up down ours').ne other))
+    (div_pos (pos i) (pos k)).ne', (ratio_moves (move i) (move k) (pos k).ne').congr_of_eventuallyEq ?_⟩
+  filter_upwards [near] with t ht
+  rw [ht.1, ht.2.1, ht.2.2]
+  rfl
+
+/-- **In a world with roughly our numbers the masses of the quarks, the electron, the muon, the tau, the W, the Z and
+the Higgs particle, and the ratios of any two of these masses, are changing with the energy, to first order in the
+Standard Model and at the energy at which the world has these numbers, if the neutrinos have no mass or are their own
+antiparticles.** These are the masses of `twelveMasses`. One single world is enough: `x` is its history, and at `t₀` its
+numbers lie in the ranges of `RoughlyOurs`. The number `r` is the rate. It may be small. For the ratio of the muon and
+the electron it is very small. -/
+theorem every_mass_ratio_is_changing {x : ℝ → AllNumbers} {u d : ℝ → Fin 3 → ℝ} {V : ℝ → Matrix (Fin 3) (Fin 3) ℂ}
+    {t₁ t₂ : ℝ} (h : ∀ t ∈ Set.Ioo t₁ t₂, AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t))
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂) (ours : RoughlyOurs (x t₀) (u t₀) (d t₀) (V t₀)) :
+    (∀ i, ∃ r ≠ 0, HasDerivAt (fun t => twelveMasses (u t) (d t) (x t).2 i) r t₀) ∧
+      ∀ i k, i ≠ k → ∃ r ≠ 0, HasDerivAt (fun t => twelveMasses (u t) (d t) (x t).2 i /
+        twelveMasses (u t) (d t) (x t).2 k) r t₀ := by
+  have near := Filter.mem_of_superset (Ioo_mem_nhds ht₀.1 ht₀.2) h
+  refine ⟨fun i => ?_, fun i k hik => size_ratios_move near ours ((Option.some_injective _).ne hik)⟩
+  obtain ⟨r, hr, h1⟩ := size_ratios_move near ours (Option.some_ne_none i)
+  exact ⟨r, hr, by simpa only [Option.elim, div_one] using h1⟩
+
+/-- through each world in an open set whose quarks have different masses there is a history that stays in the set for a
+while -/
+private theorem history_with_masses {W : Set AllNumbers} (hW : IsOpen W) {x : AllNumbers} (hx : x ∈ W) {u d : Fin 3 → ℝ}
+    {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V) :
+    ∃ s : ℝ → Lift, ((s 0).world = x ∧ (s 0).2.1 0 = u ∧ (s 0).2.1 1 = d ∧ (s 0).mixing = V) ∧
+      ∀ᶠ t in 𝓝 0, (s t).world ∈ W ∧ AllNumbersRun ![41 / 10, -19 / 6, -7] (fun t => (s t).world) t ∧
+        HasMasses (s t).world ((s t).2.1 0) ((s t).2.1 1) (s t).mixing := by
+  obtain ⟨s₀, turns, e, mix, world⟩ := lift_of_masses masses
+  have up : s₀.2.1 0 = u := by rw [e]; rfl
+  have down : s₀.2.1 1 = d := by rw [e]; rfl
+  obtain ⟨s, s0, ε, hε, hs⟩ := lift_history (by rw [up]; exact masses.up) (by rw [down]; exact masses.down) turns
+  have cont : ContinuousAt s 0 := (hs 0 ⟨by linarith, hε⟩).1.continuousAt
+  refine ⟨s, by rw [s0]; exact ⟨world, up, down, mix⟩, ?_⟩
+  filter_upwards [Ioo_mem_nhds (by linarith : -ε < 0) hε, stays_rising cont 0 (by rw [s0, up]; exact masses.up),
+    stays_rising cont 1 (by rw [s0, down]; exact masses.down),
+    (ContinuousAt.comp world_continuous.continuousAt cont).eventually_mem
+      (hW.mem_nhds (by rw [Function.comp_apply, s0, world]; exact hx))] with t h1 h2 h3 h4
+  have turns := (hs t h1).2
+  exact ⟨h4, lift_runs (hs t h1).1 turns h2 h3,
+    ⟨h2, h3, _, _, _, _, turns 0, turns 1, turns 2, turns 3, rfl, rfl, rfl⟩⟩
+
+/-- a rule that is right at every energy and holds in such a world does not set the ratio of two of the thirteen numbers
+-/
+private theorem no_rule_sets_a_size {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    {i k : Option (Fin 4 × Fin 3)} (other : i ≠ k) {K : ℝ}
+    (sets : ∀ y ∈ W, ∀ u d V, HasMasses y u d V → P u d V y →
+      i.elim 1 (twelveMasses u d y.2) / k.elim 1 (twelveMasses u d y.2) = K)
+    {x : AllNumbers} (hx : x ∈ W) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V)
+    (ours : RoughlyOurs x u d V) : ¬ P u d V x := fun rule => by
+  obtain ⟨s, ⟨e1, e2, e3, e4⟩, good⟩ := history_with_masses hW hx masses
+  obtain ⟨t₁, t₂, h0, sub⟩ := mem_nhds_iff_exists_Ioo_subset.1 good
+  have rules := right (fun t => (s t).world) (fun t => (s t).2.1 0) (fun t => (s t).2.1 1) (fun t => (s t).mixing)
+    t₁ t₂ (fun t ht => sub ht) 0 h0 (by rw [e1, e2, e3, e4]; exact rule)
+  obtain ⟨r, hr, move⟩ := size_ratios_move (x := fun t => (s t).world) (u := fun t => (s t).2.1 0)
+    (d := fun t => (s t).2.1 1) (V := fun t => (s t).mixing) (good.mono fun _ h1 => h1.2)
+    (by rw [e1, e2, e3, e4]; exact ours) other
+  refine hr (move.unique ((hasDerivAt_const 0 K).congr_of_eventuallyEq ?_))
+  filter_upwards [Ioo_mem_nhds h0.1 h0.2] with t ht
+  exact sets _ (sub ht).1 _ _ _ (sub ht).2.2 (rules t ht)
+
+/-- **No rule that is right at every energy and holds in a world with roughly our numbers sets the ratio of two masses
+to one value, whatever the rule names, to first order in the Standard Model, if the neutrinos have no mass or are their
+own antiparticles and if their masses are left aside.** Meant are the masses of `twelveMasses`, those of the quarks, the
+electron, the muon, the tau, the W, the Z and the Higgs particle. The rule `P` may say anything about masses, mixings,
+strengths and the Higgs field's own number. It is right at every energy for the worlds in the open set `W`
+(`StaysRight`), and the ratio has the same value `K` in all worlds of `W` that obey it. Then no world of `W` in the
+ranges of `RoughlyOurs` obeys it. A rule may still tie the ratios to each other or to other numbers. Not meant are rules
+that name an energy, and rules for particles at rest, each at its own energy. -/
+theorem no_rule_sets_a_mass_ratio {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    {i k : Fin 4 × Fin 3} (other : i ≠ k) {K : ℝ}
+    (sets : ∀ y ∈ W, ∀ u d V, HasMasses y u d V → P u d V y → twelveMasses u d y.2 i / twelveMasses u d y.2 k = K)
+    {x : AllNumbers} (hx : x ∈ W) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V)
+    (ours : RoughlyOurs x u d V) : ¬ P u d V x :=
+  no_rule_sets_a_size hW right ((Option.some_injective _).ne other) sets hx masses ours
+
+/-- **No rule that is right at every energy and holds in a world with roughly our numbers sets the mass of a quark, the
+electron, the muon, the tau, the W, the Z or the Higgs particle to one value, if the mass is measured by the size of the
+Higgs field in the vacuum, whatever the rule names, to first order in the Standard Model and if the neutrinos have no
+mass or are their own antiparticles.** This size is about 174 GeV. The words have the same meaning as in
+`no_rule_sets_a_mass_ratio`. -/
+theorem no_rule_sets_a_mass {W : Set AllNumbers} (hW : IsOpen W)
+    {P : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℂ → AllNumbers → Prop} (right : StaysRight W P)
+    {i : Fin 4 × Fin 3} {K : ℝ}
+    (sets : ∀ y ∈ W, ∀ u d V, HasMasses y u d V → P u d V y → twelveMasses u d y.2 i = K)
+    {x : AllNumbers} (hx : x ∈ W) {u d : Fin 3 → ℝ} {V : Matrix (Fin 3) (Fin 3) ℂ} (masses : HasMasses x u d V)
+    (ours : RoughlyOurs x u d V) : ¬ P u d V x :=
+  no_rule_sets_a_size hW right (Option.some_ne_none i) (fun y hy u d V h1 h2 => by
+    simpa only [Option.elim, div_one] using sets y hy u d V h1 h2) hx masses ours
+
+/-- **If nature tells some particles apart only by their masses, the ratio of two of these masses rests at an energy
+exactly if the law gives both masses the same pace there.** The pace is the change of the logarithm. At the energy `t₀`
+it is a function `f` of the mass, the same one for all these particles. The function may depend on everything else: on
+the energy, on the strengths, and on other particles, also unknown ones, if they treat these particles alike. In the
+Standard Model with neutrinos without mass the electron, the muon and the tau have such a law to every order (textbook,
+not formalised). To first order `f` is three halves of the square of the mass plus a part that all three share, so
+different masses have different paces. Under light and the strong force alone the pace does not depend on the mass
+(textbook, not formalised), and the ratios of particles with the same charges rest. -/
+theorem ratio_rests_only_at_equal_paces {ι : Type*} {y : ℝ → ι → ℝ} {f : ℝ → ℝ} {t₀ : ℝ} (positive : ∀ i, 0 < y t₀ i)
+    (law : ∀ i, HasDerivAt (fun t => y t i) (f (y t₀ i) * y t₀ i) t₀) (i k : ι) :
+    HasDerivAt (fun t => y t i / y t k) 0 t₀ ↔ f (y t₀ i) = f (y t₀ k) := by
+  have move := ratio_moves (law i) (law k) (positive k).ne'
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · exact sub_eq_zero.1 ((mul_eq_zero.1 (move.unique h)).resolve_right (div_pos (positive i) (positive k)).ne')
+  · rwa [h, sub_self, zero_mul] at move
+
+/-- **If something is added to the law, such as higher orders or the effect of unknown particles, the ratio of two
+masses still moves as long as the additions to the two paces differ by less than the two paces do.** At the energy `t₀`
+the mass `i` has the pace `p i` by the law, and `r i` is added to it. The additions may be different for each particle.
+For second order in our world they are small enough for every two of the twelve masses of `twelveMasses` (by a program,
+not formalised). The paces of the electron and the muon differ very little. So unknown particles that treat these two
+differently might stop their ratio, even if their effect is small. -/
+theorem small_additions_leave_ratios_moving {ι : Type*} {m : ℝ → ι → ℝ} {p r : ι → ℝ} {t₀ : ℝ}
+    (positive : ∀ i, 0 < m t₀ i) (law : ∀ i, HasDerivAt (fun t => m t i) ((p i + r i) * m t₀ i) t₀) {i k : ι}
+    (small : |r i - r k| < |p i - p k|) : ∃ q ≠ 0, HasDerivAt (fun t => m t i / m t k) q t₀ := by
+  refine ⟨_, mul_ne_zero (fun h => small.ne ?_) (div_pos (positive i) (positive k)).ne',
+    ratio_moves (law i) (law k) (positive k).ne'⟩
+  rw [← abs_neg (p i - p k)]
+  exact congrArg abs (by linear_combination h)
+
+end DriftingRatios
 
 end SMAnchor

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3532 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3537 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2244 |
+| `lib/core` | 323 | 2249 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2561,6 +2561,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.strengths_keep_no_product`: To first order in the Standard Model no product of powers of the strengths of the three forces keeps its value along the history of any single world in which the weak and the strong force do not change in step, unless all its exponents are zero ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.strengths_need_basic_numbers`: To first order in the Standard Model the strengths of the three forces of one single world are never fixed powers of one basic number at all energies, and not of two either if the weak and the strong force do not change in step ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lepton_ratios_keep_no_product`: To first order in the Standard Model no product of powers of the mass ratios of the electron, the muon and the tau keeps its value along the history of any single world in which these three masses are different, if the neutrinos have no mass or are their own antiparticles, unless all its exponents are zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.every_mass_ratio_is_changing`: In a world with roughly our numbers the masses of the quarks, the electron, the muon, the tau, the W, the Z and the Higgs particle, and the ratios of any two of these masses, are changing with the energy, to first order in the Standard Model and at the energy at which the world has these numbers, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_rule_sets_a_mass_ratio`: No rule that is right at every energy and holds in a world with roughly our numbers sets the ratio of two masses to one value, whatever the rule names, to first order in the Standard Model, if the neutrinos have no mass or are their own antiparticles and if their masses are left aside ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_rule_sets_a_mass`: No rule that is right at every energy and holds in a world with roughly our numbers sets the mass of a quark, the electron, the muon, the tau, the W, the Z or the Higgs particle to one value, if the mass is measured by the size of the Higgs field in the vacuum, whatever the rule names, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.ratio_rests_only_at_equal_paces`: If nature tells some particles apart only by their masses, the ratio of two of these masses rests at an energy exactly if the law gives both masses the same pace there ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.small_additions_leave_ratios_moving`: If something is added to the law, such as higher orders or the effect of unknown particles, the ratio of two masses still moves as long as the additions to the two paces differ by less than the two paces do ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
