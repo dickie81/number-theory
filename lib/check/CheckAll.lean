@@ -4127,6 +4127,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.new_clocks_start_when_no_hand_is_up
 #print axioms SMAnchor.masses_of_all_primes_return_together
 #print axioms SMAnchor.alignment_rates_are_not_our_masses
+#print axioms SMAnchor.all_clocks_are_up_once_a_full_round
+#print axioms SMAnchor.costs_of_all_clocks_at_the_top
+#print axioms SMAnchor.shuffles_are_clocks
+#print axioms SMAnchor.whole_steps_are_not_our_masses
+#print axioms SMAnchor.full_rounds_and_shuffle_counts_fail
+#print axioms SMAnchor.counts_for_the_muon_start_at_82
 #print axioms SMAnchor.no_favourite_leaves_one_function
 #print axioms SMAnchor.square_root_ties_have_no_favourite
 #print axioms SMAnchor.masses_rest_like_equal_charges

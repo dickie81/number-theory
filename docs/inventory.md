@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3602 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3608 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2314 |
+| `lib/core` | 323 | 2320 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2611,6 +2611,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.new_clocks_start_when_no_hand_is_up`: A number from 2 on is prime exactly if at this tick no clock of a smaller prime has its hand at the top. And one tick after the hands of all clocks up to `N` have been at the top together, the number of the tick is a multiple only of primes larger than `N` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.masses_of_all_primes_return_together`: If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses that belong to the primes up to `N` are all there together after `l` ticks exactly if `l + 1` is a multiple of the product of these primes ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.alignment_rates_are_not_our_masses`: If every particle had a prime, and its mass were how often, or how seldom, the clock of this prime is aligned with the clocks of all smaller primes, no two particles would have the ratio of the masses of muon and electron ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.all_clocks_are_up_once_a_full_round`: If every whole number `d` from 1 to `n` is a clock whose hand goes round once in `d` ticks, and all hands start at the top, all these hands are at the top at the tick `t` exactly if `t` is a multiple of the least common multiple of 1, 2, …, `n` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.costs_of_all_clocks_at_the_top`: If every whole number `d` from 1 on is a clock whose hand goes round once in `d` ticks, and all hands start at the top, the costs `log d` of all clocks that are at the top at the tick `n`, for `n` at least 1, add up to half of the number of these clocks times `log n` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.shuffles_are_clocks`: Every shuffle of finitely many things is a product of swaps of two things, and doing it `k` times puts everything back exactly if the length of each of its cycles divides `k` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.whole_steps_are_not_our_masses`: If all numbers of a rule are whole and positive, and each of them divides all later ones, no two of them have a ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and electron lies ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.full_rounds_and_shuffle_counts_fail`: No two of the numbers of ticks between two alignments of all clocks 1, 2, …, `n`, and no two of the numbers of all shuffles of `n` things, have a ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and electron lies ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.counts_for_the_muon_start_at_82`: If the masses of electron and muon are whole numbers of one unit, and their ratio lies between 206.76826 and 206.76830 as measured, the number of the electron is at least 82; the numbers 82 and 16,955 have a ratio in this range ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.no_favourite_leaves_one_function`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses after `n` ticks are exactly the numbers `a + √g * z`, where `z` runs through the zeros of the `n`-th polynomial of Hermite. So only the middle `a` and the unit `√g` are left to choose ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.square_root_ties_have_no_favourite`: A ball can grow by the same rule at every tick and without a favourite among its states with a definite mass: for example the ball in which every new direction has the value `a` and is tied only to the one before, where the square of the tie between the `k`-th direction and the next one is `g * k` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.masses_rest_like_equal_charges`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses are all different and sit like equal charges at rest: at each of them the pull towards the middle and the pushes of all the others cancel ([note](../formalisations/sm-anchor.md))

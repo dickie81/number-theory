@@ -207,6 +207,16 @@ Results that the head of `SMAnchor` does not list:
   loops that start together are never back at the start together. And if every power of a prime is a clock as well, the
   logarithm of the number of a tick is the sum of `log p` over all clocks `p`, `p²`, `p³`, … that are at the top at this
   tick.
+* **A clock for every whole number, and shuffles** (`all_clocks_are_up_once_a_full_round`,
+  `costs_of_all_clocks_at_the_top`, `shuffles_are_clocks`, `whole_steps_are_not_our_masses`,
+  `full_rounds_and_shuffle_counts_fail`, `counts_for_the_muon_start_at_82`): if every whole number `d` from 1 on is a
+  clock whose hand goes round once in `d` ticks, the costs `log d` of the clocks that are at the top at the tick `n`,
+  for `n` at least 1, add up to half of the number of these clocks times `log n`. A shuffle of finitely many things is
+  built from swaps, each of its cycles is a clock, and the shuffle is back at the start exactly when all of them are at
+  the top. Whole numbers of which each divides all later ones, such as the ticks between two alignments of all clocks up
+  to `n` or the number of all shuffles of `n` things, never have the ratio of the masses of muon and electron. And if
+  these two masses are whole numbers of one unit in any other way, with a ratio between 206.76826 and 206.76830 as
+  measured, the number of the electron is at least 82.
 * **How high the powers have to be** (`tenth_powers_leave_a_mass_open`, `twelfth_powers_can_fix_three_masses`,
   `seventh_powers_leave_a_mass_open`, `eighth_powers_can_fix_three_masses`, `fourteenth_powers_leave_the_mixing_open`,
   `sixteenth_powers_can_fix_masses_and_mixing`): suppose that an energy depends on nothing but the tables of the quarks,
@@ -19186,6 +19196,162 @@ theorem alignment_rates_are_not_our_masses (M N : ℕ) :
   · have : (primorial N : ℝ) ≤ primorial M := by exact_mod_cast Nat.le_of_dvd (primorial_pos M) (step h)
     have : (primorial N : ℝ) / primorial M ≤ 1 := (div_le_one (pos M)).2 this
     linarith
+
+/-! ### A clock for every whole number, and shuffles
+
+The clocks above can be read more widely in two ways.
+
+In the first, every whole number `d` from 1 on is a clock whose hand goes round once in `d` ticks, and again all hands
+start at the top. The clock of `d` is at the top at the tick `n` exactly if `d` divides `n`. All clocks from 1 to `n`
+are at the top together once in as many ticks as the least common multiple of 1, 2, …, `n` says
+(`all_clocks_are_up_once_a_full_round`). Take `log d` as the cost of the clock of `d`; in the papers named above this is
+the cost of a matrix of rank `d` over the distance 1. Then, at every tick `n` from 1 on, the costs of all clocks that
+are at the top add up to half of the number of these clocks times `log n` (`costs_of_all_clocks_at_the_top`). So the sum
+of the costs over the aligned clocks is the number of the aligned clocks times half the cost of the tick. This is school
+arithmetic. It holds at every tick from 1 on, so by itself it singles out no tick and no mass.
+
+In the second, a clock is a cycle of a shuffle. A shuffle of finitely many things is a product of swaps of two things.
+It splits into cycles, and a cycle of `c` things is back at its start every `c` steps. So a shuffle that is done again
+and again is back at the start exactly at the steps at which all its cycles are, and these are the multiples of the
+least common multiple of their lengths (`shuffles_are_clocks`). Textbook.
+
+As rules for masses both readings fail wherever they give whole numbers of which each divides all later ones. Then of
+any two of them the larger is a whole multiple of the smaller, and the mass of the muon is not a whole multiple of that
+of the electron (`whole_steps_are_not_our_masses`). This is so for the number of ticks between two alignments of all
+clocks up to `n` and for the number of all shuffles of `n` things (`full_rounds_and_shuffle_counts_fail`). Other counts
+are whole numbers too, and then their ratios are fractions. The ratio of muon and electron is known precisely enough to
+give a floor for such numbers, though a low one: if both masses are whole numbers of one unit, with a ratio in the
+measured range, the number of the electron is at least 82 (`counts_for_the_muon_start_at_82`). Products of such counts
+with costs were tried by programs, all 3,801 rules of one fixed language among them, and none gives the ratios of
+electron, muon and tau within three times their errors (not formalised; the numbers are in the note). That does not rule
+out every rule of this kind. Nothing here says that particles are clocks or shuffles.
+
+How the proofs go. The numbers that divide `n` come in pairs `d` and `n / d`, and `log d + log (n / d) = log n`. Adding
+this up over all of them counts each one twice. A shuffle is back at the start after `k` steps exactly if its order
+divides `k`, and its order is the least common multiple of the lengths of its cycles. No whole number lies between 206.7
+and 206.8. For the last statement each of the 81 denominators is tried.
+-/
+
+/-- **If every whole number `d` from 1 to `n` is a clock whose hand goes round once in `d` ticks, and all hands start at
+the top, all these hands are at the top at the tick `t` exactly if `t` is a multiple of the least common multiple of 1,
+2, …, `n`.** The hand of the clock of `d` is at the top at the tick `t` if `d` divides `t`. For `n` = 2, 3, 4, 5, 6 and
+7 the least common multiple is 2, 6, 12, 60, 60 and 420. Textbook. -/
+theorem all_clocks_are_up_once_a_full_round (n t : ℕ) :
+    (∀ d ∈ Finset.Icc 1 n, d ∣ t) ↔ (Finset.Icc 1 n).lcm id ∣ t := by
+  simp [Finset.lcm_dvd_iff]
+
+/-- **If every whole number `d` from 1 on is a clock whose hand goes round once in `d` ticks, and all hands start at the
+top, the costs `log d` of all clocks that are at the top at the tick `n`, for `n` at least 1, add up to half of the
+number of these clocks times `log n`.** The clock of `d` is at the top at the tick `n` exactly if `d` divides `n`. These
+clocks come in pairs `d` and `n / d`, and the costs of a pair add up to `log n`. At the tick 12, for example, the clocks
+of 1, 2, 3, 4, 6 and 12 are at the top, and their costs add up to `3 log 12`. That `log d` is the cost of the clock of
+`d` is a reading chosen here; in the papers named above it is the cost of a matrix of rank `d` over the distance 1. The
+equation holds at every tick, so by itself it singles out no tick and no mass. The sums themselves form a list of
+numbers like any other. For the ticks from 2 to 100 a program finds that this list spans only a factor of 40, while the
+masses of electron and tau differ by a factor of 3,477 (not formalised). -/
+theorem costs_of_all_clocks_at_the_top {n : ℕ} (hn : n ≠ 0) :
+    ∑ d ∈ Finset.Icc 1 n with d ∣ n, Real.log d =
+      (Finset.card {d ∈ Finset.Icc 1 n | d ∣ n} : ℝ) * Real.log n / 2 := by
+  have npos : 0 < n := Nat.pos_of_ne_zero hn
+  have set : (Finset.Icc 1 n).filter (· ∣ n) = n.divisors := by
+    ext d
+    simp only [Finset.mem_filter, Finset.mem_Icc, Nat.mem_divisors]
+    constructor
+    · rintro ⟨-, h⟩
+      exact ⟨h, hn⟩
+    · rintro ⟨h, -⟩
+      exact ⟨⟨Nat.pos_of_dvd_of_pos h npos, Nat.le_of_dvd npos h⟩, h⟩
+  rw [set]
+  have h1 : ∑ d ∈ n.divisors, Real.log ((n / d : ℕ) : ℝ) = ∑ d ∈ n.divisors, Real.log (d : ℝ) :=
+    Nat.sum_div_divisors n fun d => Real.log (d : ℝ)
+  have h2 : ∑ d ∈ n.divisors, (Real.log (d : ℝ) + Real.log ((n / d : ℕ) : ℝ)) =
+      ∑ _d ∈ n.divisors, Real.log (n : ℝ) := by
+    refine Finset.sum_congr rfl fun d hd => ?_
+    have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+    have dpos : 0 < d := Nat.pos_of_dvd_of_pos hdn npos
+    have d0 : (d : ℝ) ≠ 0 := by exact_mod_cast dpos.ne'
+    have q0 : ((n / d : ℕ) : ℝ) ≠ 0 := by
+      exact_mod_cast (Nat.div_pos (Nat.le_of_dvd npos hdn) dpos).ne'
+    rw [← Real.log_mul d0 q0, ← Nat.cast_mul, Nat.mul_div_cancel' hdn]
+  rw [Finset.sum_add_distrib, h1, Finset.sum_const, nsmul_eq_mul] at h2
+  linarith
+
+/-- **Every shuffle of finitely many things is a product of swaps of two things, and doing it `k` times puts everything
+back exactly if the length of each of its cycles divides `k`.** So each cycle is a clock, and the shuffle is back at the
+start exactly when all its clocks are at the top. These are the multiples of the least common multiple of the lengths of
+its cycles. Things that stay in place are not listed among the cycles. Textbook; both halves are in Mathlib. -/
+theorem shuffles_are_clocks {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) :
+    (∃ l : List (Equiv.Perm α), l.prod = σ ∧ ∀ g ∈ l, g.IsSwap) ∧
+      ∀ k : ℕ, σ ^ k = 1 ↔ ∀ c ∈ σ.cycleType, c ∣ k := by
+  refine ⟨?_, fun k => ?_⟩
+  · obtain ⟨l, hl⟩ := (Equiv.Perm.truncSwapFactors σ).out
+    exact ⟨l, hl⟩
+  · rw [← orderOf_dvd_iff_pow_eq_one, ← Equiv.Perm.lcm_cycleType, Multiset.lcm_dvd]
+
+/-- **If all numbers of a rule are whole and positive, and each of them divides all later ones, no two of them have a
+ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and electron lies.** Of any two such
+numbers the larger is a whole multiple of the smaller. The measured ratio is 206.768. It makes no difference whether the
+numbers are read as masses or as the inverse of masses, because the statement holds for the two numbers in either order.
+-/
+theorem whole_steps_are_not_our_masses {f : ℕ → ℕ} (pos : ∀ n, 0 < f n) (step : ∀ m n, m ≤ n → f m ∣ f n)
+    (M N : ℕ) : ¬ ((206.7 : ℝ) < (f N : ℝ) / f M ∧ (f N : ℝ) / f M < 206.8) := by
+  rintro ⟨a, b⟩
+  have posR : ∀ K : ℕ, (0 : ℝ) < f K := fun K => by exact_mod_cast pos K
+  rcases le_total M N with h | h
+  · obtain ⟨c, hc⟩ := step M N h
+    have e : (f N : ℝ) / f M = c := by
+      rw [hc]
+      push_cast
+      field_simp [(posR M).ne']
+    rw [e] at a b
+    have a' : 206 < c := by
+      have : (206 : ℝ) < c := by linarith
+      exact_mod_cast this
+    have b' : c < 207 := by
+      have : (c : ℝ) < 207 := by linarith
+      exact_mod_cast this
+    omega
+  · have : (f N : ℝ) ≤ f M := by exact_mod_cast Nat.le_of_dvd (pos M) (step N M h)
+    have : (f N : ℝ) / f M ≤ 1 := (div_le_one (posR M)).2 this
+    linarith
+
+/-- **No two of the numbers of ticks between two alignments of all clocks 1, 2, …, `n`, and no two of the numbers of all
+shuffles of `n` things, have a ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and
+electron lies.** The first number is the least common multiple of 1, 2, …, `n`, the second is `n!`. In both lists each
+number divides all later ones (`whole_steps_are_not_our_masses`). -/
+theorem full_rounds_and_shuffle_counts_fail (M N : ℕ) :
+    ¬ ((206.7 : ℝ) < (((Finset.Icc 1 N).lcm id : ℕ) : ℝ) / ((Finset.Icc 1 M).lcm id : ℕ) ∧
+        (((Finset.Icc 1 N).lcm id : ℕ) : ℝ) / ((Finset.Icc 1 M).lcm id : ℕ) < 206.8) ∧
+      ¬ ((206.7 : ℝ) < (N.factorial : ℝ) / M.factorial ∧ (N.factorial : ℝ) / M.factorial < 206.8) := by
+  constructor
+  · refine whole_steps_are_not_our_masses (f := fun n => (Finset.Icc 1 n).lcm id) (fun n => ?_) (fun m n h => ?_) M N
+    · refine Nat.pos_of_ne_zero fun h0 => ?_
+      rw [Finset.lcm_eq_zero_iff] at h0
+      simp at h0
+    · exact Finset.lcm_mono (Finset.Icc_subset_Icc_right h)
+  · exact whole_steps_are_not_our_masses (f := Nat.factorial) Nat.factorial_pos
+      (fun m n h => Nat.factorial_dvd_factorial h) M N
+
+/-- **If the masses of electron and muon are whole numbers of one unit, and their ratio lies between 206.76826 and
+206.76830 as measured, the number of the electron is at least 82; the numbers 82 and 16,955 have a ratio in this
+range.** Any rule that counts things gives whole numbers. The measured ratio is 206.7682827 with an error of about
+0.000005, so the range leaves more than three errors on each side. No fraction with a denominator from 1 to 81 lies in
+this range. The ratio of 16,955 and 82 is about two errors away from the measured value. The number 82 means nothing
+beyond that: it is the smallest number for this range, and a sharper measurement inside this range cannot lower it. -/
+theorem counts_for_the_muon_start_at_82 :
+    (∀ a b : ℕ, 0 < b → b ≤ 81 → ¬ ((206.76826 : ℝ) < (a : ℝ) / b ∧ (a : ℝ) / b < 206.76830)) ∧
+      ((206.76826 : ℝ) < (16955 : ℝ) / 82 ∧ (16955 : ℝ) / 82 < 206.76830) := by
+  refine ⟨fun a b hb hb81 ⟨h1, h2⟩ => ?_, by norm_num⟩
+  have bpos : (0 : ℝ) < b := by exact_mod_cast hb
+  rw [lt_div_iff₀ bpos] at h1
+  rw [div_lt_iff₀ bpos] at h2
+  have h1' : 20676826 * b < 100000 * a := by
+    have : (20676826 * b : ℝ) < 100000 * a := by linarith
+    exact_mod_cast this
+  have h2' : 100000 * a < 20676830 * b := by
+    have : (100000 * a : ℝ) < 20676830 * b := by linarith
+    exact_mod_cast this
+  interval_cases b <;> omega
 
 /-! ### A ball without a favourite
 

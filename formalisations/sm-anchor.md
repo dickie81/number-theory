@@ -2519,6 +2519,16 @@ The module proves:
   and `k log p = l log q` for natural numbers `k` and `l`, both are zero, and `exp(Σ_{p ≤ N} log p) = N#`, where the sum
   runs over prime numbers. And for every natural number `n ≥ 1`,
   `log n = Σ_{p ≤ n} log p · #{k : 1 ≤ k ≤ n, p^k divides n}`, where the sum runs over prime numbers.
+- **A clock for every whole number, and shuffles** (`SMAnchor.all_clocks_are_up_once_a_full_round`,
+  `SMAnchor.costs_of_all_clocks_at_the_top`, `SMAnchor.shuffles_are_clocks`, `SMAnchor.whole_steps_are_not_our_masses`,
+  `SMAnchor.full_rounds_and_shuffle_counts_fail`, `SMAnchor.counts_for_the_muon_start_at_82`): let `n` and `t` be
+  natural numbers. Every `d` with `1 ≤ d ≤ n` divides `t` exactly if the least common multiple of `1, …, n` divides `t`.
+  For `n ≥ 1`, `Σ_{d | n} log d = (number of divisors of n) · (log n)/2`. Every permutation `σ` of a finite set is a
+  product of transpositions, and for every natural number `k`, `σ^k = 1` exactly if the length of every cycle of `σ`
+  divides `k`. Let `f` map the natural numbers to the positive natural numbers so that `f(m)` divides `f(n)` whenever
+  `m ≤ n`. Then there are no natural numbers `M` and `N` for which `f(N)/f(M)` lies between 206.7 and 206.8. This holds
+  in particular for `f(n) = lcm(1, …, n)` and for `f(n) = n!`. And there are no natural numbers `a` and `b` with
+  `1 ≤ b ≤ 81` for which `a/b` lies between 206.76826 and 206.76830, while `16955/82` does lie between them.
 - **A ball without a favourite** (`SMAnchor.no_favourite_leaves_one_function`,
   `SMAnchor.square_root_ties_have_no_favourite`, `SMAnchor.masses_rest_like_equal_charges`,
   `SMAnchor.no_favourite_leaves_no_big_gap`): let `a` be a real number and `g > 0`. For every `n ≥ 0` let `T_n` be a
@@ -4981,6 +4991,68 @@ an arithmetic home and show where that home stops.
   these costs for all prime numbers up to `p`, times how often or how seldom the clock of `p` is aligned with all
   smaller ones. The best of the four gives the ratios 188 and 18.8 in place of 206.8 and 16.8, and 23 of 100 pairs of
   random ratios are matched at least as well by one of the four (by a program, not formalised).
+- **If every whole number `d` from 1 on is a clock whose hand goes round once in `d` steps, and all hands start at the
+  top, the costs `log d` of all clocks that are at the top at the step `n`, for `n` at least 1, add up to half of the
+  number of these clocks times `log n`. This holds at every step from 1 on, so by itself it singles out no step and no
+  mass.** (`SMAnchor.all_clocks_are_up_once_a_full_round`, `SMAnchor.costs_of_all_clocks_at_the_top`,
+  `SMAnchor.shuffles_are_clocks`, `SMAnchor.whole_steps_are_not_our_masses`,
+  `SMAnchor.full_rounds_and_shuffle_counts_fail`, `SMAnchor.counts_for_the_muon_start_at_82`) The clocks that are at the
+  top at the step `n` are those of the numbers that divide `n`. They come in pairs `d` and `n/d`, and the costs of a
+  pair add up to `log n`. The sums themselves form a list of numbers like any other; for the steps from 2 to 100 it is
+  one of the rules tried by program below, and it spans only a factor of 40, while the masses of electron and tau differ
+  by a factor of 3,477 (not formalised). That `log d` is the cost of the clock of `d` is a reading chosen here; in the
+  papers on the tensor curve it is the cost of a matrix of rank `d` over the distance 1. All clocks from 1 to `n` are at
+  the top together once in as many steps as the least common multiple of 1, …, `n` says. A second reading takes
+  shuffles. A shuffle of finitely many things is a product of swaps of two things, each of its cycles is a clock, and a
+  shuffle that is done again and again is back at the start exactly at the steps at which all these clocks are at the
+  top. As rules for masses both readings fail wherever they give whole numbers of which each divides all later ones: of
+  any two such numbers the larger is a whole multiple of the smaller, and the mass of the muon is not a whole multiple
+  of that of the electron. This is so for the number of steps between two alignments of all clocks from 1 to `n` and for
+  the number of all shuffles of `n` things. Other counts are whole numbers too, and then their ratios are fractions. The
+  measured ratio of muon and electron is 206.7682827 with an error of about 0.000005, and all that is used is that it
+  lies between 206.76826 and 206.76830. No fraction with a denominator below 82 lies there. So if both masses are whole
+  numbers of one unit, the number of the electron is at least 82, and 82 with 16,955 gives a ratio in this range, about
+  two errors away from the measured value. The number 82 means nothing beyond that: it is the smallest number for this
+  range. Products of such counts with costs were tried by programs (not formalised). Every rule gives a list of numbers
+  and has no adjustable number, and the test asks whether three numbers of the list have the ratios of electron, muon
+  and tau, 206.768 and 16.818, with the numbers read as masses or as their inverses. The masses are those at rest, and
+  they were known beforehand, so a match would not have been a forecast. First 212 rules chosen by hand were tried:
+  shuffles, a clock for every whole number, finer kinds of alignment and of cost, and clocks that change places. None
+  gives both ratios within three times their errors, and for about 35 of 100 pairs of random ratios between 2 and 1,000
+  some rule of the 212 stands out at least as much as the one that stands out most for the measured pair. The rule that
+  stands out most counts the shuffles of `n` things that take longest to come back to the start. For 22, 24 and 25
+  things these numbers stand as 1 : 207 : 3,450, so the ratios are 207 and 16.67. Then all 3,801 different rules of one
+  fixed language were tried. Its building blocks are, for the clocks of the prime numbers up to 281, the prime number
+  `p`, its place in the list of prime numbers, the product of all prime numbers up to `p`, the product of these numbers
+  each lowered by 1, `log p`, and the sum of `log q` over all prime numbers `q` up to `p`; and for a clock for every
+  whole number `n` from 2 to 100 the number `n`, the least common multiple of 1, …, `n`, `n!`, the number of divisors of
+  `n`, the longest time after which a shuffle of `n` things comes back, the number of shuffles that take this long, the
+  number of shuffles made of swaps that do not touch each other, and the logarithms of four of these. A rule is a
+  product or quotient of at most three blocks of one kind of clock, or the running sum of such a rule, or the running
+  product of one with at most two blocks. That masses have to do with clocks or shuffles at all is a question that was
+  tried here, not known physics. Which building blocks and which shapes go into the language was chosen for this test,
+  and that choice is part of the test. Of the 3,801 lists, 2,324 are wide enough to hold the three masses at all. None
+  gives both ratios within three times their errors. For random ratios one would expect 0.00007 such hits in the whole
+  list, and 0.0003 in all rules named here together, so a hit would have meant something. And no rule comes closer than
+  chance lets expect. For a third to a half of all pairs of random ratios (34 to 36 of 100 in four sets of 5,000 pairs,
+  55 of 100 in the fifth) some rule of the list stands out at least as much as the one that stands out most for the
+  measured pair. Counted in errors, the closest rule is 135 errors off where 3 are allowed, and for 11 of 100 pairs of
+  random ratios some rule is at least as close. The nearest list with at most 60 numbers is the number of clocks so far,
+  times `log p`, times the sum of `log q` over all prime numbers `q` up to `p`. For the prime numbers 5, 59 and 229 it
+  gives 206.87 and 16.81. Both are 0.05 % off, which for the first is about 20,000 times the error of the measured
+  ratio, and for 9 of 100 pairs of random ratios some list of at most this length is at least as near. Two programs
+  written independently give the same 3,801 lists and the same scores. About 150 further rules were tried: 38 from five
+  variations, 10 of them added after a look at the results (the design allowed five such rules; ten were added, five by
+  each of two separate programs, and all ten are counted), and a family of 118, the number of shuffles of `n` things
+  that come back for the first time after `k` steps, for every `k` from 2 to 60, alone and times `log n`. None of them
+  is within three times the errors either. For 18 of 100 pairs of random ratios some rule of the family stands out at
+  least as much as its best, and for 7 of 100 some rule of the 38 does, whose best was added after a look. The best rule
+  of both is the same one, the number of shuffles of `n` things that first come back after 12 steps, times `log n`; it
+  gives 206.4 and 16.98 for 15, 17 and 18 things. It was found after a look, and it fits none of the nine other masses.
+  Taken one by one, 27 of the 118 rules fit the measured pair better than they fit 19 of 20 pairs of random ratios, and
+  3 of 100 pairs of random ratios get as many such rules. This count was not fixed as a test beforehand, and it is one
+  of about ten figures that were looked at. All this shows that these rules fail. It does not show that no rule of this
+  kind can work.
 - **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
   one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
   into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
@@ -6740,6 +6812,13 @@ No paper here uses these results; they are formalised for their own sake.
   prime numbers, and it covers both directions, often or seldom. In the statement on loops only the lap times count, not
   the space in which the loops lie. In the statement on the cost of a step the clocks are the powers `p^k` with
   `1 ≤ k ≤ n` of the prime numbers `p ≤ n`. No other power of a prime number divides `n`.
+- **A clock for every whole number, and shuffles.** The clocks at the top at the step `n` are written as the numbers `d`
+  from 1 to `n` that divide `n`. The step 0, at which every clock is at the top, is left out. The least common multiple
+  of `1, …, n` is `(Finset.Icc 1 n).lcm id` in Mathlib, and for `n = 0` it is 1. A shuffle is a permutation of a finite
+  type. Its cycles of length 1 are not in Mathlib's list of cycle lengths, and a permutation that moves nothing is the
+  empty product of swaps. The statement on whole steps is about every function with the two properties and about both
+  orders of the two numbers. The statement on fractions uses the range from 206.76826 to 206.76830 and nothing else
+  about the measurement, and the number of the muon may be any whole number.
 - **A ball without a favourite.** The demand on the ties is written for every vector of length 1 that the table turns
   into a multiple of itself. So it also covers mixtures of states with the same mass, and for `g > 0` it excludes equal
   masses by itself, because some mixture of two of them would have no tie. Masses may be negative here, and the last
@@ -8011,6 +8090,13 @@ No paper here uses these results; they are formalised for their own sake.
   at most 1. No whole number lies between 206.7 and 206.8. If `k log p = l log q`, then `p^k = q^l`, and for `k > 0` the
   prime number `p` would divide `q`. The number of `k ≥ 1` for which `p^k` divides `n` is the exponent of `p` in `n`,
   and `log n` is the sum of these exponents times `log p`.
+- **A clock for every whole number, and shuffles.** The map `d ↦ n/d` permutes the divisors of `n`, so
+  `Σ log d = Σ log (n/d)`, and `log d + log (n/d) = log n`. Adding the two sums gives the number of divisors times
+  `log n`. A permutation satisfies `σ^k = 1` exactly if its order divides `k`, and its order is the least common
+  multiple of the lengths of its cycles. Both facts are in Mathlib, and so is the product of swaps. If `f(M)` divides
+  `f(N)`, the ratio is a whole number, and no whole number lies between 206.7 and 206.8. If `f(N)` divides `f(M)`, the
+  ratio is at most 1. For the fractions both bounds are multiplied by `100000 b`. For each `b` from 1 to 81 no multiple
+  of 100000 lies strictly between `20676826 b` and `20676830 b`.
 - **A ball without a favourite.** In a basis of eigenvectors of `T_n` the table `x − T_{n+1}` has entries only on its
   diagonal and in its last row and column. If `x` is no eigenvalue of `T_n`, its determinant is
   `P_n(x) (x − a − Σ_j g/(x − m_j))`, and here `P_n(x) Σ_j 1/(x − m_j)` is the slope of `P_n`. Two polynomials that
