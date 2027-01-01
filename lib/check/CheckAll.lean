@@ -4095,6 +4095,8 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.the_law_names_no_energy
 #print axioms SMAnchor.lepton_ratio_is_nearly_steady
 #print axioms SMAnchor.quark_ratio_is_nearly_steady
+#print axioms SMAnchor.two_partners_leave_two_windows
+#print axioms SMAnchor.three_masses_leave_no_gap
 
 /-! ### What `cglDensity` uses
 

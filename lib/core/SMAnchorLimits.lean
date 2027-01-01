@@ -12,7 +12,8 @@ question: which kinds of rule cannot fix the masses and mixings? The third part 
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
 world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
-zeros of a function and about the unit ball of all states. The last part says what the law of change leaves open.
+zeros of a function and about the unit ball of all states. Another part says what the law of change leaves open, and the
+last one what a missing neutrino mass means for a rare decay of nuclei.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -155,6 +156,11 @@ Results that the head of `SMAnchor` does not list:
   of masses, mixings and strengths is possible, and it fixes the numbers at the others, but the law does not say which
   energy a rule should name. The ratio of two masses hardly changes if both are light and, for quarks, if both mix in
   nearly the same way with the heavy quarks of the other kind.
+* **One neutrino without a mass and a rare decay of nuclei** (`two_partners_leave_two_windows`,
+  `three_masses_leave_no_gap`): if the three neutrinos get their masses from the Higgs field and two heavy partners with
+  masses of their own, one of them has no mass. With the measured gaps and mixings the number that sets how often a
+  nucleus decays twice without sending out neutrinos then lies in one of two windows. With three masses the gap between
+  the windows is gone.
 -/
 import SMAnchor
 
@@ -16302,5 +16308,334 @@ theorem quark_ratio_is_nearly_steady {x : ℝ → AllNumbers} {u d : ℝ → Fin
   · exact div_pos (Rising.pos (h t (sub ht)).2.down i) (Rising.pos (h t (sub ht)).2.down k)
 
 end WhatTheLawLeavesOpen
+
+/-! ### One neutrino without a mass and a rare decay of nuclei
+
+In the smallest matter that has a few plain features of our world there are three neutrinos and two partners of theirs,
+and one of the neutrinos gets no mass from the Higgs field (`one_neutrino_has_no_mass` in `SMAnchorMatter`). This
+section asks what that means for an experiment.
+
+If neutrinos are their own antiparticles, two neutrons in a nucleus can turn into two protons and two electrons while no
+neutrino comes out. Nobody has seen this decay so far. How often it happens depends on the nucleus and on one number,
+which physicists call the effective mass of the electron's neutrino: the size of the sum of the three masses, each
+multiplied by the square of its entry in the first row of the mixing of the neutrinos.
+
+Two gaps between squares of the masses are measured, but not which neutrino is the lightest. If one of them has no mass,
+it is the first or the third, and the gaps then give the two other masses. What stays unknown is one angle. So the
+effective mass lies in one of two windows, and nowhere else (`two_partners_leave_two_windows`). The measured numbers go
+in as coarse ranges. They contain the ranges of three standard deviations of four analyses of the data. Without the
+missing mass there is no gap between the windows (`three_masses_leave_no_gap`).
+
+Put in from outside: the two partners are heavy, and they have masses of their own. Otherwise the neutrinos are not
+their own antiparticles, and the decay does not happen at all. Nothing else makes the nucleus decay in this way. All of
+this is known for models with two partners.
+
+How the proofs go. The table of the three light neutrinos is a product through two partners, so its determinant is zero,
+and so is the product of the three masses. What is left of the effective mass is a sum of two complex numbers with known
+sizes, and the size of such a sum lies between the difference and the sum of the two sizes. For the second result the
+sizes of the three terms fit together as sides of triangles, and the angles can be chosen.
+-/
+
+section MissingNeutrinoMass
+
+open Matrix
+
+/-- two complex numbers of the sizes `p` and `q` can have a sum of the size `r` exactly if `r` lies between the
+difference and the sum of the two -/
+private theorem two_terms_reach {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    (∃ u v : ℂ, ‖u‖ = 1 ∧ ‖v‖ = 1 ∧ ‖(p : ℂ) * u + q * v‖ = r) ↔ |p - q| ≤ r ∧ r ≤ p + q := by
+  constructor
+  · rintro ⟨u, v, hu, hv, rfl⟩
+    have h1 : ‖(p : ℂ) * u‖ = p := by rw [norm_mul, hu, mul_one, Complex.norm_real, Real.norm_of_nonneg hp]
+    have h2 : ‖(q : ℂ) * v‖ = q := by rw [norm_mul, hv, mul_one, Complex.norm_real, Real.norm_of_nonneg hq]
+    refine ⟨?_, (norm_add_le _ _).trans (by rw [h1, h2])⟩
+    have h3 := abs_norm_sub_norm_le ((p : ℂ) * u) (-((q : ℂ) * v))
+    rwa [norm_neg, sub_neg_eq_add, h1, h2] at h3
+  · rintro ⟨h1, h2⟩
+    have hf : Continuous fun θ : ℝ => ‖(p : ℂ) * 1 + q * Complex.exp (θ * Complex.I)‖ := by fun_prop
+    have f0 : ‖(p : ℂ) * 1 + q * Complex.exp ((0 : ℝ) * Complex.I)‖ = p + q := by
+      rw [Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one, mul_one, ← Complex.ofReal_add, Complex.norm_real,
+        Real.norm_of_nonneg (add_nonneg hp hq)]
+    have f1 : ‖(p : ℂ) * 1 + q * Complex.exp ((Real.pi : ℝ) * Complex.I)‖ = |p - q| := by
+      rw [Complex.exp_pi_mul_I, mul_one, mul_neg_one, ← sub_eq_add_neg, ← Complex.ofReal_sub, Complex.norm_real,
+        Real.norm_eq_abs]
+    obtain ⟨θ, -, h⟩ := intermediate_value_Icc' Real.pi_pos.le hf.continuousOn
+      ⟨by simpa only [f1] using h1, by simpa only [f0] using h2⟩
+    exact ⟨1, Complex.exp (θ * Complex.I), norm_one, Complex.norm_exp_ofReal_mul_I θ, h⟩
+
+/-- the first entry of the table of the light neutrinos, written with the masses and the mixing -/
+private theorem table_entry {U : Matrix (Fin 3) (Fin 3) ℂ} {m : Fin 3 → ℝ} :
+    (U * diagonal (fun i => (m i : ℂ)) * Uᵀ) 0 0 = m 0 * U 0 0 ^ 2 + m 1 * U 0 1 ^ 2 + m 2 * U 0 2 ^ 2 := by
+  rw [mul_apply]
+  simp only [mul_diagonal, transpose_apply, Fin.sum_univ_three]
+  ring
+
+/-- the size of one term -/
+private theorem term_norm {m : ℝ} (hm : 0 ≤ m) (z : ℂ) : ‖(m : ℂ) * z ^ 2‖ = m * ‖z‖ ^ 2 := by
+  rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg hm]
+
+/-- a table that goes through two partners has the determinant zero, so one of the three masses is zero -/
+private theorem one_mass_is_zero {M : Matrix (Fin 3) (Fin 2) ℂ} {S : Matrix (Fin 2) (Fin 2) ℂ}
+    {U : Matrix (Fin 3) (Fin 3) ℂ} {m : Fin 3 → ℝ} (hU : U * Uᴴ = 1)
+    (table : M * S * Mᵀ = U * diagonal (fun i => (m i : ℂ)) * Uᵀ) : ∃ i, m i = 0 := by
+  have hd : (M * S * Mᵀ).det = 0 := by
+    by_contra h
+    have h1 := rank_of_isUnit _ ((isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h))
+    have h2 := (rank_mul_le_left (M * S) Mᵀ).trans ((rank_mul_le_left M S).trans M.rank_le_width)
+    rw [h1, Fintype.card_fin] at h2
+    omega
+  rw [table, det_mul, det_mul, det_transpose, det_diagonal] at hd
+  have hu : U.det ≠ 0 := fun h => by
+    have h1 := congrArg det hU
+    rw [det_mul, h, zero_mul, det_one] at h1
+    exact zero_ne_one h1
+  have h3 : ∏ i, (m i : ℂ) = 0 := by
+    rcases mul_eq_zero.1 hd with h | h
+    · exact (mul_eq_zero.1 h).resolve_left hu
+    · exact absurd h hu
+  obtain ⟨i, -, hi⟩ := Finset.prod_eq_zero_iff.1 h3
+  exact ⟨i, Complex.ofReal_eq_zero.1 hi⟩
+
+/-- bounds for a number from bounds for its square -/
+private theorem between_squares {a b m : ℝ} (hm : 0 ≤ m) (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ^ 2 ≤ m ^ 2)
+    (h2 : m ^ 2 ≤ b ^ 2) : a ≤ m ∧ m ≤ b :=
+  ⟨(pow_le_pow_iff_left₀ ha hm two_ne_zero).1 h1, (pow_le_pow_iff_left₀ hm hb two_ne_zero).1 h2⟩
+
+/-- the size of a sum of two terms lies between the difference and the sum of their sizes -/
+private theorem two_terms_between {y z : ℂ} {a b : ℝ} (hy : ‖y‖ = a) (hz : ‖z‖ = b) :
+    a - b ≤ ‖y + z‖ ∧ ‖y + z‖ ≤ a + b := by
+  have h := norm_sub_le (y + z) z
+  rw [add_sub_cancel_right, hy, hz] at h
+  have h' := norm_add_le y z
+  rw [hy, hz] at h'
+  exact ⟨by linarith, h'⟩
+
+/-- the numbers of the first window -/
+private theorem first_window {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (n1 : 68 ≤ a ^ 2) (n2 : a ^ 2 ≤ 82)
+    (f1 : 2300 ≤ b ^ 2) (f2 : b ^ 2 ≤ 2620) (s1 : 0.25 ≤ x) (s2 : x ≤ 0.35) (t1 : 0.019 ≤ y) (t2 : y ≤ 0.025) :
+    0.7 ≤ a * x - b * y ∧ a * x + b * y ≤ 4.5 ∧ 56 ≤ a + b ∧ a + b ≤ 61 := by
+  obtain ⟨a1, a2⟩ := between_squares (a := 8.2) (b := 9.06) ha (by norm_num) (by norm_num)
+    (le_trans (by norm_num) n1) (le_trans n2 (by norm_num))
+  obtain ⟨b1, b2⟩ := between_squares (a := 47.9) (b := 51.2) hb (by norm_num) (by norm_num)
+    (le_trans (by norm_num) f1) (le_trans f2 (by norm_num))
+  have c1 := mul_le_mul a1 s1 (by norm_num) ha
+  have c2 := mul_le_mul a2 s2 (le_trans (by norm_num) s1) (by norm_num)
+  have c3 := mul_le_mul b2 t2 (le_trans (by norm_num) t1) (by norm_num)
+  norm_num at c1 c2 c3
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num <;> linarith
+
+/-- the numbers of the second window -/
+private theorem second_window {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (n1 : 68 ≤ b ^ 2 - a ^ 2)
+    (n2 : b ^ 2 - a ^ 2 ≤ 82) (f1 : 2300 ≤ a ^ 2) (f2 : a ^ 2 ≤ 2620)
+    (s1 : 0.25 ≤ x) (s2 : x ≤ 0.35) (t1 : 0.019 ≤ y) (t2 : y ≤ 0.025) :
+    12 ≤ a * (1 - x - y) - b * x ∧ a * (1 - x - y) + b * x ≤ 51 ∧ 96 ≤ a + b ∧ a + b ≤ 104 := by
+  obtain ⟨a1, a2⟩ := between_squares (a := 47.9) (b := 51.2) ha (by norm_num) (by norm_num)
+    (le_trans (by norm_num) f1) (le_trans f2 (by norm_num))
+  obtain ⟨b1, b2⟩ := between_squares (a := 48.6) (b := 52) hb (by norm_num) (by norm_num)
+    (le_trans (by norm_num) (show 2368 ≤ b ^ 2 by linarith)) (le_trans (show b ^ 2 ≤ 2702 by linarith) (by norm_num))
+  have b3 : b ≤ a + 1 := (pow_le_pow_iff_left₀ hb (by linarith) two_ne_zero).1 (by nlinarith)
+  have x0 : 0 ≤ x := le_trans (by norm_num) s1
+  have c1 : b * x ≤ (a + 1) * x := mul_le_mul_of_nonneg_right b3 x0
+  have c2 : 47.9 * 0.275 ≤ a * (1 - 2 * x - y) := mul_le_mul a1 (by norm_num; linarith) (by norm_num) ha
+  have c3 : a * (1 - y) ≤ 51.2 * 0.981 := mul_le_mul a2 (by norm_num; linarith) (by linarith) (by norm_num)
+  norm_num at c2 c3
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · nlinarith
+  · nlinarith
+  · linarith
+  · linarith
+
+/-- **If the table of the three light neutrinos goes through two partners only, then with the measured gaps and mixings,
+put in as coarse ranges, one of two cases holds. Either the first neutrino has no mass, the effective mass in the double
+decay of nuclei without neutrinos lies between 0.7 and 4.5 thousandths of an electronvolt, and the three masses add up
+to between 56 and 61. Or the third one has no mass, and these numbers lie between 12 and 51 and between 96 and 104.**
+All masses are here in thousandths of an electronvolt. In the table `M * S * Mᵀ` of the light neutrinos `M` stands for
+their couplings with the Higgs field and `S` for minus the inverse of the partners' own masses. That the table has this
+form is textbook, up to corrections that are tiny if the partners are heavy. `U` is the mixing of the neutrinos, and the
+masses `m` are not negative. The effective mass is the size of the first entry of the table. `near` and `far` are the
+two measured gaps between squares of masses, `second` and `third` are two measured entries of the first row of the
+mixing. So a decay with an effective mass clearly between 4.5 and 12, or above 51, would show that the neutrinos do not
+get their masses in this way, if nothing else causes the decay. In print with the best measured values, which give the
+windows from 1.5 to 3.7 and from 18 to 48 (Z.-z. Xing and Z.-h. Zhao, 2020). -/
+theorem two_partners_leave_two_windows {M : Matrix (Fin 3) (Fin 2) ℂ} {S : Matrix (Fin 2) (Fin 2) ℂ}
+    {U : Matrix (Fin 3) (Fin 3) ℂ} {m : Fin 3 → ℝ} (hU : U * Uᴴ = 1) (hm : ∀ i, 0 ≤ m i)
+    (table : M * S * Mᵀ = U * diagonal (fun i => (m i : ℂ)) * Uᵀ)
+    (near : 68 ≤ m 1 ^ 2 - m 0 ^ 2 ∧ m 1 ^ 2 - m 0 ^ 2 ≤ 82)
+    (far : 2300 ≤ |m 2 ^ 2 - m 0 ^ 2| ∧ |m 2 ^ 2 - m 0 ^ 2| ≤ 2620)
+    (second : 0.25 ≤ ‖U 0 1‖ ^ 2 ∧ ‖U 0 1‖ ^ 2 ≤ 0.35) (third : 0.019 ≤ ‖U 0 2‖ ^ 2 ∧ ‖U 0 2‖ ^ 2 ≤ 0.025) :
+    (m 0 = 0 ∧ (0.7 ≤ ‖(M * S * Mᵀ) 0 0‖ ∧ ‖(M * S * Mᵀ) 0 0‖ ≤ 4.5) ∧
+      56 ≤ m 0 + m 1 + m 2 ∧ m 0 + m 1 + m 2 ≤ 61) ∨
+    (m 2 = 0 ∧ (12 ≤ ‖(M * S * Mᵀ) 0 0‖ ∧ ‖(M * S * Mᵀ) 0 0‖ ≤ 51) ∧
+      96 ≤ m 0 + m 1 + m 2 ∧ m 0 + m 1 + m 2 ≤ 104) := by
+  obtain ⟨i, hi⟩ := one_mass_is_zero hU table
+  rw [table, table_entry]
+  have row : ‖U 0 0‖ ^ 2 = 1 - ‖U 0 1‖ ^ 2 - ‖U 0 2‖ ^ 2 := by
+    have h := congrFun (congrFun hU 0) 0
+    simp only [mul_apply, conjTranspose_apply, Fin.sum_univ_three, one_apply_eq, Complex.star_def,
+      Complex.mul_conj'] at h
+    have h' : ‖U 0 0‖ ^ 2 + ‖U 0 1‖ ^ 2 + ‖U 0 2‖ ^ 2 = 1 := by exact_mod_cast h
+    linarith
+  have cases : m 0 = 0 ∨ m 2 = 0 := by
+    fin_cases i
+    · exact Or.inl hi
+    · have hi' : m 1 = 0 := hi
+      rw [hi', zero_pow two_ne_zero] at near
+      linarith [near.1, sq_nonneg (m 0)]
+    · exact Or.inr hi
+  rcases cases with h | h
+  · left
+    rw [h, zero_pow two_ne_zero, sub_zero] at near
+    rw [h, zero_pow two_ne_zero, sub_zero, abs_of_nonneg (sq_nonneg _)] at far
+    obtain ⟨w1, w2, w3, w4⟩ := first_window (hm 1) (hm 2) near.1 near.2 far.1 far.2 second.1 second.2 third.1 third.2
+    obtain ⟨k1, k2⟩ := two_terms_between (term_norm (hm 1) (U 0 1)) (term_norm (hm 2) (U 0 2))
+    rw [h, Complex.ofReal_zero, zero_mul, zero_add, zero_add]
+    exact ⟨rfl, ⟨w1.trans k1, k2.trans w2⟩, w3, w4⟩
+  · right
+    rw [h, zero_pow two_ne_zero, zero_sub, abs_neg, abs_of_nonneg (sq_nonneg _)] at far
+    obtain ⟨w1, w2, w3, w4⟩ := second_window (hm 0) (hm 1) near.1 near.2 far.1 far.2 second.1 second.2 third.1 third.2
+    obtain ⟨k1, k2⟩ := two_terms_between (term_norm (hm 0) (U 0 0)) (term_norm (hm 1) (U 0 1))
+    rw [row] at k1 k2
+    rw [h, Complex.ofReal_zero, zero_mul, add_zero, add_zero]
+    exact ⟨rfl, ⟨w1.trans k1, k2.trans w2⟩, w3, w4⟩
+
+/-- a complex number of size one is the square of another one -/
+private theorem unit_root {z : ℂ} (hz : ‖z‖ = 1) : ∃ w : ℂ, ‖w‖ = 1 ∧ w ^ 2 = z := by
+  obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq z two_pos
+  refine ⟨w, ?_, hw⟩
+  have h := congrArg norm hw
+  rw [norm_pow, hz] at h
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg w) two_ne_zero).1 h
+
+/-- three complex numbers of given sizes can have a sum of the size `r` if the sizes and `r` are the sides of two
+triangles that share the side `t` -/
+private theorem three_terms_reach {p q s t r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s) (ht : |q - s| ≤ t ∧ t ≤ q + s)
+    (hr : |p - t| ≤ r ∧ r ≤ p + t) :
+    ∃ a b c : ℂ, (‖a‖ = 1 ∧ ‖b‖ = 1 ∧ ‖c‖ = 1) ∧ ‖(p : ℂ) * a + q * b + s * c‖ = r := by
+  obtain ⟨b, c, hb, hc, h1⟩ := (two_terms_reach hq hs).2 ht
+  have t0 : 0 ≤ t := (abs_nonneg _).trans ht.1
+  obtain ⟨a, v, ha, hv, h2⟩ := (two_terms_reach hp t0).2 hr
+  obtain ⟨w, hw, h3⟩ : ∃ w : ℂ, ‖w‖ = 1 ∧ ((q : ℂ) * b + s * c) * w = t := by
+    rcases eq_or_ne ((q : ℂ) * b + s * c) 0 with h | h
+    · rw [h, norm_zero] at h1
+      exact ⟨1, norm_one, by rw [h, zero_mul, ← h1, Complex.ofReal_zero]⟩
+    · refine ⟨t / ((q : ℂ) * b + s * c), ?_, mul_div_cancel₀ _ h⟩
+      rw [norm_div, h1, Complex.norm_real, Real.norm_of_nonneg t0, div_self]
+      exact fun h' => h (norm_eq_zero.1 (h1.trans h'))
+  refine ⟨a, b * (w * v), c * (w * v), ⟨ha, by rw [norm_mul, norm_mul, hb, hw, hv]; norm_num,
+    by rw [norm_mul, norm_mul, hc, hw, hv]; norm_num⟩, ?_⟩
+  rw [← h2, ← h3]
+  congr 1
+  ring
+
+/-- a unitary matrix whose first row has given sizes and any phases -/
+private theorem row_exists {c s c' s' : ℝ} (h : c ^ 2 + s ^ 2 = 1) (h' : c' ^ 2 + s' ^ 2 = 1) {d : Fin 3 → ℂ}
+    (hd : ∀ i, ‖d i‖ = 1) : ∃ U : Matrix (Fin 3) (Fin 3) ℂ, U * Uᴴ = 1 ∧
+      U 0 0 = (c * c' : ℝ) * d 0 ∧ U 0 1 = (s * c' : ℝ) * d 1 ∧ U 0 2 = (s' : ℝ) * d 2 := by
+  let O : Matrix (Fin 3) (Fin 3) ℝ := !![c * c', s * c', s'; -s, c, 0; -(c * s'), -(s * s'), c']
+  have hO : O * Oᵀ = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [O, mul_apply, Fin.sum_univ_three]
+    · linear_combination c' ^ 2 * h + h'
+    · ring
+    · linear_combination -(c' * s') * h
+    · ring
+    · linear_combination h
+    · ring
+    · linear_combination -(c' * s') * h
+    · ring
+    · linear_combination s' ^ 2 * h + h'
+  have hO' : O.map Complex.ofReal * (O.map Complex.ofReal)ᴴ = 1 := by
+    have h1 : (O.map Complex.ofReal)ᴴ = Oᵀ.map Complex.ofReal := by
+      ext i j
+      simp [conjTranspose_apply]
+    rw [h1]
+    have h2 := congrArg (fun A : Matrix (Fin 3) (Fin 3) ℝ => A.map (Complex.ofRealHom : ℝ →+* ℂ)) hO
+    simp only [Matrix.map_mul] at h2
+    exact h2.trans (Matrix.map_one _ (map_zero _) (map_one _))
+  have hD : diagonal d * (diagonal d)ᴴ = 1 := by
+    rw [diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1
+    funext i
+    rw [Pi.star_apply, Complex.star_def, Complex.mul_conj', hd i]
+    norm_num
+  refine ⟨O.map Complex.ofReal * diagonal d, ?_, ?_, ?_, ?_⟩
+  · rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal d), hD, Matrix.one_mul, hO']
+  · simp [O, mul_diagonal]
+  · simp [O, mul_diagonal]
+  · simp [O, mul_diagonal]
+
+/-- for three masses that are not zero and a mixing with measured sizes the effective mass can have the value `r` -/
+private theorem value_reached {m : Fin 3 → ℝ} (hm : ∀ i, 0 < m i) {r t : ℝ}
+    (ht : |m 1 * 0.2934 - m 2 * 0.022| ≤ t ∧ t ≤ m 1 * 0.2934 + m 2 * 0.022)
+    (hr : |m 0 * 0.6846 - t| ≤ r ∧ r ≤ m 0 * 0.6846 + t) :
+    ∃ U : Matrix (Fin 3) (Fin 3) ℂ, U * Uᴴ = 1 ∧ ‖U 0 1‖ ^ 2 = 0.2934 ∧ ‖U 0 2‖ ^ 2 = 0.022 ∧
+      ‖(U * diagonal (fun i => (m i : ℂ)) * Uᵀ) 0 0‖ = r := by
+  have k : ∀ i, 0 ≤ m i := fun i => (hm i).le
+  obtain ⟨a, b, c, ⟨ha, hb, hc⟩, h⟩ := three_terms_reach (mul_nonneg (k 0) (by norm_num))
+    (mul_nonneg (k 1) (by norm_num)) (mul_nonneg (k 2) (by norm_num)) ht hr
+  obtain ⟨a', ha', ha2⟩ := unit_root ha
+  obtain ⟨b', hb', hb2⟩ := unit_root hb
+  obtain ⟨c', hc', hc2⟩ := unit_root hc
+  have q1 : √0.7 ^ 2 = (0.7 : ℝ) := Real.sq_sqrt (by norm_num)
+  have q2 : √0.3 ^ 2 = (0.3 : ℝ) := Real.sq_sqrt (by norm_num)
+  have q3 : √0.978 ^ 2 = (0.978 : ℝ) := Real.sq_sqrt (by norm_num)
+  have q4 : √0.022 ^ 2 = (0.022 : ℝ) := Real.sq_sqrt (by norm_num)
+  obtain ⟨U, hU, u0, u1, u2⟩ := row_exists (c := √0.7) (s := √0.3) (c' := √0.978) (s' := √0.022) (d := ![a', b', c'])
+    (by rw [q1, q2]; norm_num) (by rw [q3, q4]; norm_num) (fun i => by fin_cases i; exacts [ha', hb', hc'])
+  have v1 : ‖U 0 1‖ ^ 2 = 0.2934 := by
+    rw [u1, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs, mul_pow, q2, q3]
+    simp [hb']
+    norm_num
+  have v2 : ‖U 0 2‖ ^ 2 = 0.022 := by
+    rw [u2, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs, q4]
+    simp [hc']
+  refine ⟨U, hU, v1, v2, ?_⟩
+  rw [table_entry, u0, u1, u2, ← h]
+  congr 1
+  have r1 : ((√0.7 * √0.978 : ℝ) : ℂ) ^ 2 = ((0.6846 : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_pow, mul_pow, q1, q3]
+    norm_num
+  have r2 : ((√0.3 * √0.978 : ℝ) : ℂ) ^ 2 = ((0.2934 : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_pow, mul_pow, q2, q3]
+    norm_num
+  have r3 : ((√0.022 : ℝ) : ℂ) ^ 2 = ((0.022 : ℝ) : ℂ) := by rw [← Complex.ofReal_pow, q4]
+  rw [mul_pow, mul_pow, mul_pow, r1, r2, r3, Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_mul, ← ha2, ← hb2,
+    ← hc2]
+  simp only [cons_val_zero, cons_val_one, cons_val_two, tail_cons, head_cons]
+  ring
+
+/-- **If none of the three neutrinos is without a mass, then every effective mass from 0 to 19 thousandths of an
+electronvolt is possible in the double decay of nuclei without neutrinos, with the same coarse ranges for the measured
+gaps and mixings.** So the gap between 4.5 and 12 in `two_partners_leave_two_windows` comes from the missing mass and
+not from the measured numbers alone. Two lists of masses are enough for the proof: 5, 10 and 50 for values up to 6.8,
+and 17.75, 19.75 and 53 for the others. The rest is done by the phases of the mixing, which are not measured. All masses
+are in thousandths of an electronvolt. Textbook. -/
+theorem three_masses_leave_no_gap {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 19) :
+    ∃ (U : Matrix (Fin 3) (Fin 3) ℂ) (m : Fin 3 → ℝ), (U * Uᴴ = 1 ∧ ∀ i, 0 < m i) ∧
+      (68 ≤ m 1 ^ 2 - m 0 ^ 2 ∧ m 1 ^ 2 - m 0 ^ 2 ≤ 82) ∧
+      (2300 ≤ |m 2 ^ 2 - m 0 ^ 2| ∧ |m 2 ^ 2 - m 0 ^ 2| ≤ 2620) ∧
+      (0.25 ≤ ‖U 0 1‖ ^ 2 ∧ ‖U 0 1‖ ^ 2 ≤ 0.35) ∧ (0.019 ≤ ‖U 0 2‖ ^ 2 ∧ ‖U 0 2‖ ^ 2 ≤ 0.025) ∧
+      ‖(U * diagonal (fun i => (m i : ℂ)) * Uᵀ) 0 0‖ = r := by
+  rcases le_total r 6.8 with h | h
+  · have hm : ∀ i, 0 < (![5, 10, 50] : Fin 3 → ℝ) i := fun i => by fin_cases i <;> norm_num
+    obtain ⟨U, hU, u1, u2, hr⟩ := value_reached (r := r) (t := 3.423) hm
+      (by simp only [cons_val_one, cons_val_two, cons_val_zero, tail_cons, head_cons]; norm_num [abs_le])
+      (by simp only [cons_val_zero]; norm_num; constructor <;> linarith)
+    refine ⟨U, _, ⟨hU, hm⟩, ?_, ?_, ?_, ?_, hr⟩
+    · simp only [cons_val_one, cons_val_zero]; norm_num
+    · simp only [cons_val_two, cons_val_zero, tail_cons, head_cons]; norm_num [abs_le, le_abs]
+    · rw [u1]; norm_num
+    · rw [u2]; norm_num
+  · have hm : ∀ i, 0 < (![17.75, 19.75, 53] : Fin 3 → ℝ) i := fun i => by fin_cases i <;> norm_num
+    obtain ⟨U, hU, u1, u2, hr⟩ := value_reached (r := r) (t := 6.96065) hm
+      (by simp only [cons_val_one, cons_val_two, cons_val_zero, tail_cons, head_cons]; norm_num [abs_le])
+      (by simp only [cons_val_zero]; norm_num [abs_le]; constructor <;> linarith)
+    refine ⟨U, _, ⟨hU, hm⟩, ?_, ?_, ?_, ?_, hr⟩
+    · simp only [cons_val_one, cons_val_zero]; norm_num
+    · simp only [cons_val_two, cons_val_zero, tail_cons, head_cons]; norm_num [abs_le, le_abs]
+    · rw [u1]; norm_num
+    · rw [u2]; norm_num
+
+end MissingNeutrinoMass
 
 end SMAnchor

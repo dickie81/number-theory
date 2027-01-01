@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3555 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3557 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2267 |
+| `lib/core` | 323 | 2269 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2584,6 +2584,8 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.the_law_names_no_energy`: The law of change singles out no energy: if the numbers of a world change by the law, they still do so after all of them are moved to other energies, each one higher by the same factor, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lepton_ratio_is_nearly_steady`: If two of the electron, the muon and the tau are light, the ratio of their masses hardly changes with the energy, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.quark_ratio_is_nearly_steady`: If two quarks of the same charge are light, and if the heavy quarks of the other charge mix with both by nearly the same amount or hardly at all, the ratio of their masses hardly changes with the energy, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_partners_leave_two_windows`: If the table of the three light neutrinos goes through two partners only, then with the measured gaps and mixings, put in as coarse ranges, one of two cases holds. Either the first neutrino has no mass, the effective mass in the double decay of nuclei without neutrinos lies between 0.7 and 4.5 thousandths of an electronvolt, and the three masses add up to between 56 and 61. Or the third one has no mass, and these numbers lie between 12 and 51 and between 96 and 104 ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.three_masses_leave_no_gap`: If none of the three neutrinos is without a mass, then every effective mass from 0 to 19 thousandths of an electronvolt is possible in the double decay of nuclei without neutrinos, with the same coarse ranges for the measured gaps and mixings ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

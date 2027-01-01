@@ -2440,6 +2440,13 @@ The module proves:
   `|u_i² − u_k² − Σ_j (|V_ij|² − |V_kj|²) d_j²| ≤ C` on an open interval that contains `a` and `c`, then
   `u_i(c)/u_k(c) = e^r · u_i(a)/u_k(a)` with `|r| ≤ (3/2) C |c − a|`, and the same holds with the two kinds of quarks
   exchanged.
+- **One neutrino without a mass and a rare decay of nuclei** (`SMAnchor.two_partners_leave_two_windows`,
+  `SMAnchor.three_masses_leave_no_gap`): let `M` be a complex table with three rows and two columns, `S` a complex table
+  with two rows and two columns, `U` a unitary matrix with three rows and `m₁, m₂, m₃ ≥ 0`, with
+  `M S Mᵀ = U diag(m₁, m₂, m₃) Uᵀ`. Let `68 ≤ m₂² − m₁² ≤ 82`, `2300 ≤ |m₃² − m₁²| ≤ 2620`, `0.25 ≤ |U₁₂|² ≤ 0.35` and
+  `0.019 ≤ |U₁₃|² ≤ 0.025`. Then either `m₁ = 0`, `0.7 ≤ |(M S Mᵀ)₁₁| ≤ 4.5` and `56 ≤ m₁ + m₂ + m₃ ≤ 61`, or `m₃ = 0`,
+  `12 ≤ |(M S Mᵀ)₁₁| ≤ 51` and `96 ≤ m₁ + m₂ + m₃ ≤ 104`. For every `0 ≤ r ≤ 19` there are a unitary `U` and masses
+  `m₁, m₂, m₃ > 0` within the same ranges with `|(U diag(m₁, m₂, m₃) Uᵀ)₁₁| = r`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4126,6 +4133,25 @@ an arithmetic home and show where that home stops.
   matter does not help to fix the number of families. The demand that gives three is about the mixing of the quarks.
   That matter won over antimatter after the Big Bang would not do in its place, because with two heavy partners of the
   neutrinos this can happen with a single family as well (by hand, not formalised). So this is no anchor either.
+- **If the three neutrinos get their masses from the Higgs field and two heavy partners, as in the smallest matter named
+  above, and if they are their own antiparticles, then a decay of nuclei happens that nobody has seen yet, and the
+  number that sets how often lies in one of two windows.** (`SMAnchor.two_partners_leave_two_windows`,
+  `SMAnchor.three_masses_leave_no_gap`) In this decay two neutrons turn into two protons and two electrons, and no
+  neutrino comes out. How often it happens depends on the nucleus and on what is called the effective mass of the
+  electron's neutrino. With the best measured values this mass lies between about `1.5` and `3.7` thousandths of an
+  electronvolt if the first neutrino has no mass, and between about `18` and `48` if the third one has none (Xing and
+  Zhao 2020). The proof puts in wider ranges and finds `0.7` to `4.5` and `12` to `51`. If all three have a mass, every
+  value from `0` to `19` is possible. So it is the missing mass that leaves a gap. The strictest limit so far lies
+  between `28` and `122`, depending on the calculation for the nucleus. So nothing contradicts the windows now. A
+  planned detector with a tonne of germanium aims at `9` to `21`. That reaches into the upper window or covers it, but
+  not the lower one. A decay with an effective mass clearly between `4.5` and `12`, or above `51`, would contradict this
+  way of getting masses, if nothing else causes the decay. A measured rate gives the effective mass only up to a factor
+  of about two to three, because the calculations for the nucleus differ that much. A value inside a window would fit,
+  but it would not confirm anything, because three neutrinos with masses can give it too. If the partners have no masses
+  of their own, the neutrinos are not their own antiparticles, and the decay does not happen. All of this is known for
+  models with two partners, and the number two is put in because two gaps are measured. So this is one more statement of
+  the rule "as few matter fields as possible" that can fail. It is no anchor: nothing has been tested yet, and apart
+  from the one mass that is zero, the masses come from the measured gaps and not from the rule.
 - **Take stacks of branes with strings between them as the only matter, any number of lights, and any number of Higgs
   fields that all end on one and the same stack. Ask for a few plain facts about our world and count everything: matter
   fields, force carriers and Higgs components. As long as a matter field counts no more than a force carrier, the
@@ -4870,7 +4896,11 @@ There are also two places that these results do not reach, or only in part:
   the two paces by amounts that differ by less than the two paces do (`SMAnchor.small_additions_leave_ratios_moving`).
 - *The neutrinos.* Their masses have not been measured one by one. If they are their own antiparticles, more of their
   numbers stay the same at every energy (`SMAnchor.neutrino_table_only_stretches`), and if one of them has no mass at
-  one energy, one has none at any other (`SMAnchor.massless_neutrino_stays_massless`).
+  one energy, one has none at any other (`SMAnchor.massless_neutrino_stays_massless`). If they get their masses from the
+  Higgs field and two heavy partners that have masses of their own, as in the smallest matter named above, they are
+  their own antiparticles, and one of them has no mass. With the measured gaps and mixings the effective mass in a rare
+  decay of nuclei then lies in one of two windows (`SMAnchor.two_partners_leave_two_windows`). Experiments can refute
+  this.
 
 Where the results named in the last two lists are about the change with the energy, they too hold to first order only,
 above the masses of all particles, and, except for those on small additions and on the neutrinos themselves, if the
@@ -5184,6 +5214,12 @@ question is another one. There are rules that give them, and all of these were f
   masses*, arXiv hep-ph/0503065 (2005), abstract (at least three right-handed neutrinos, and the limit for the lightest
   neutrino); L. Boyle, K. Finn and N. Turok, *CPT-symmetric universe*, arXiv 1803.08928 (2018), abstract (one stable
   right-handed neutrino as the dark matter, and a lightest neutrino without a mass).
+- A rare decay of nuclei with two partners: Z.-z. Xing and Z.-h. Zhao, *The minimal seesaw and leptogenesis models*,
+  arXiv 2008.12090 (2020), eqs. (2.9) to (2.12) for the two windows and section 7.1 for heavy partners; M. C.
+  Gonzalez-Garcia and M. Yokoyama, *Neutrino masses, mixing, and oscillations*, in the Review of Particle Physics
+  (2026), table 14.7 for the measured ranges and section 14.9.2 for the rate and the limits; KamLAND-Zen Collaboration,
+  Phys. Rev. Lett. 135 (2025), 262501, arXiv 2406.11438, abstract (`28` to `122`); LEGEND Collaboration, arXiv
+  2107.11462 (2021), abstract (`9` to `21`).
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -6241,6 +6277,14 @@ No paper here uses these results; they are formalised for their own sake.
   said. The conditions on the way from `a` to `c` in the two results on ratios are about the history itself, and that
   our world meets them with the bounds named in the text comes from a program. That the map lists the kinds of rule that
   people have tried is a judgement and not a theorem.
+- **One neutrino without a mass and a rare decay of nuclei.** With the table `R` of the partners' own masses the table
+  of the light neutrinos is `−M R⁻¹ Mᵀ`, up to corrections that are tiny if the partners are heavy (textbook). The
+  theorem needs only that the table goes through two partners, so `S` is any table. The zero is exact for this table.
+  Finer quantum corrections can give the neutrino a tiny mass, which makes no difference to the windows. That the rate
+  of the decay goes with the square of the effective mass, and that partners much heavier than about a tenth of a GeV
+  hardly add to it, is textbook physics too. The masses are in thousandths of an electronvolt, and their numbers
+  `1, 2, 3` are the usual ones, with the second heavier than the first. The ranges that are put in contain those of
+  three standard deviations in the four analyses that the Review of Particle Physics lists.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7408,6 +7452,12 @@ No paper here uses these results; they are formalised for their own sake.
   the third result. In the ratio of two masses the terms with the strengths and the sum over all masses drop out. What
   is left of the change of its logarithm is `(3/2)(m_i² − m_k²)` for two of the electron, the muon and the tau, and for
   quarks the expression whose size `C` bounds. The mean value theorem does the rest.
+- **One neutrino without a mass and a rare decay of nuclei.** A product of tables that goes through two partners has a
+  rank of two at most. So its determinant is zero, and since that of `U` is not, one of the masses is zero. It is not
+  the second one, because its square is larger than that of the first. In `(U D Uᵀ)₁₁ = Σ_k m_k U₁ₖ²` two terms are
+  left, with the sizes `m_k |U₁ₖ|²`, and the rest is bounds for square roots. For the second result, two complex numbers
+  of the sizes `p` and `q` can have a sum of the size `t` exactly if `|p − q| ≤ t ≤ p + q`, by the intermediate value
+  theorem. Used twice, this gives the three phases, and a unitary matrix with the wanted first row is written down.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.
