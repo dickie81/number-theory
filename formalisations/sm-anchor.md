@@ -2245,6 +2245,36 @@ The module proves:
   there are `κ_i > 0` with `K_ij(t₁) = κ_i κ_j K_ij(t₀)` for all `i, j`, and `det K(t₁) = 0` exactly if `det K(t₀) = 0`.
   If `s = −r`, there is an `η > 0` such that `m_i m_j K_ij` at `t₁` is `η` times its value at `t₀` for all `i, j`. If
   `r = 3` and `s = 1`, the same holds for `|K_ij|³ / (m_i m_j)`.
+- **Which equations between the quarks' masses and mixings, and between the masses of the electron, the muon and the
+  tau, can be right at every energy** (`SMAnchor.standard_model_allows_at_most_two_equations`,
+  `SMAnchor.two_equations_are_possible`, `SMAnchor.equations_follow_two_ratios`,
+  `SMAnchor.other_theories_allow_no_equation`, `SMAnchor.lepton_masses_allow_at_most_one_equation`,
+  `SMAnchor.one_lepton_equation_is_possible`, `SMAnchor.lepton_equations_follow_one_ratio`): let `W` be an open set of
+  pairs `(A, B)` of complex `3 × 3` tables and `F` a function on it with values in `ℝ^m`. Call `F = 0` a system of `m`
+  equations (`SMAnchor.QuarkEquations`) if `F` is twice continuously differentiable on `W`, if its derivative at every
+  zero in `W` is onto `ℝ^m`, and if with `(A, B)` also `(U A V, U B V′)` is a zero, for unitary `U, V, V′`, as long as
+  it lies in `W`. Let `E` be a set of real numbers and let `g(t)` be the strengths of the three forces at `t`. The
+  system is right at every energy of `E` for a law of change (`SMAnchor.RightAtEveryEnergy`) if the following holds for
+  every interval `a < t < b` inside of `E`, for all curves `A(t), B(t)` in `W` and for every function `e(t) ≥ 0`, the
+  contribution of the leptons: if the curves obey the law on the interval with the strengths `g(t)` and the contribution
+  `e(t)`, and if `F = 0` at one `t₀` in it, then `F = 0` at all `t` in it. From here on let `E` be open and `g`
+  continuously differentiable on it, and call a pair `(A, B)` ordinary if `det A`, `det B` and `det (P Q − Q P)` are
+  different from zero. First take the law of the Standard Model (`SMAnchor.StandardModelRuns`), and let `g₀²` have two
+  different values on `E`. If a system is right at every energy of `E` and has an ordinary zero, then `m ≤ 2`. For every
+  ordinary pair there is a system with `m = 2` that has a zero there and is right at every energy of every `E`, for all
+  positive strengths. If a system is right at every energy of `E`, if `(A, B)` is ordinary on a continuously
+  differentiable path in `W` on which the two functions `tr (C Cᴴ)^k / (tr C Cᴴ)^k` with `C = Aᴴ B` and `k = 2, 3` are
+  constant, and if `F = 0` at one point of the path, then `F = 0` on the whole path. Now take the law with two Higgs
+  fields (`SMAnchor.TwoHiggsRuns`), and let `17/20 g₀² + 9/4 g₁² + 8 g₂²` have two different values on `E`, or the law
+  with supersymmetry (`SMAnchor.SupersymmetryRuns`), and let `13/15 g₀² + 3 g₁² + 16/3 g₂²` have two different values on
+  `E`. Then a system with `m ≥ 1` that is right at every energy of `E` has no ordinary zero. Last, let `W` be an open
+  set of lists `x` of `N` real numbers, let `r ≠ 0`, and let `F` be a twice continuously differentiable function on `W`
+  with values in `ℝ^m`, whose derivative at every zero in `W` is onto `ℝ^m`. For all curves in `W` that obey
+  `x_i′ = (r x_i² + a) x_i` on an interval, with any function `a(t)`, let `F = 0` hold on the whole interval if it holds
+  at one of its points (`SMAnchor.LeptonEquations`). If such an `F` has a zero with two different positive entries, then
+  `m + 2 ≤ N`. Now let `N = 3`. For every list with positive entries and `x₁ ≠ x₂` there is such an `F` with `m = 1`
+  that is zero there. And if on a continuously differentiable path of such lists in `W` the number
+  `(1/x₀² − 1/x₁²) / (1/x₁² − 1/x₂²)` is constant and `F = 0` at one point, then `F = 0` on the whole path.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4218,10 +4248,10 @@ an arithmetic home and show where that home stops.
   speaks only about such numbers fixes at most two combinations of the ten numbers of the quarks, and no single mass or
   mixing angle. A number that is defined for a part of the worlds only can, beside the two ratios, choose between
   separate regions of worlds, for example by the sign of the difference between matter and antimatter. Not covered are
-  numbers that also contain the strengths of the forces; one of them is in print (Juárez W. et al. 2017). Nor are
-  relations that stay true although no number in them is steady, such as a massless quark. With four families there
-  would be more such numbers (`SMAnchor.four_families_allow_more`). That there are three families is put in here and is
-  not explained.
+  numbers that also contain the strengths of the forces; one of them is in print (Juárez W. et al. 2017). For equations
+  that stay right although no number in them is steady, such as a massless quark, see the item after the next. With four
+  families there would be more such numbers (`SMAnchor.four_families_allow_more`). That there are three families is put
+  in here and is not explained.
 - **With two Higgs fields, one for each kind of quark, or with supersymmetry, a smooth number that is made of the masses
   and mixings of three families of quarks alone and holds at every energy above the masses of all particles, to first
   order and whatever the strengths of the forces are, says nothing about these masses and mixings, except in which of
@@ -4229,9 +4259,34 @@ an arithmetic home and show where that home stops.
   that of all worlds in which the difference between matter and antimatter has one of its two signs. So in these
   theories no ratio of masses, no mixing angle and no combination of them that changes smoothly from world to world can
   be a number that holds at every energy. Harrison, Krishnan and Scott wrote in 2010 that they had not succeeded in
-  finding such numbers there. Not covered are numbers that also contain the strengths of the forces, and relations that
-  stay true although no number in them is steady, such as a massless quark. Nor are theories in which both Higgs fields
-  act on the same kind of quark; there other equations hold.
+  finding such numbers there. Not covered are numbers that also contain the strengths of the forces. For equations that
+  stay right although no number in them is steady, such as a massless quark, see the next item. Nor are theories in
+  which both Higgs fields act on the same kind of quark; there other equations hold.
+- **In the Standard Model at most two independent smooth equations between the masses and mixings of three families of
+  quarks alone stay right when the energy changes. Two are possible, and every such equation is about the two ratios
+  named above. With two Higgs fields, one for each kind of quark, or with supersymmetry there are no independent smooth
+  equations of this kind. All this holds to first order, above the masses of all particles, for worlds without a
+  massless quark and with a difference between matter and antimatter.**
+  (`SMAnchor.standard_model_allows_at_most_two_equations`, `SMAnchor.two_equations_are_possible`,
+  `SMAnchor.equations_follow_two_ratios`, `SMAnchor.other_theories_allow_no_equation`) An equation can stay right
+  although no number in it stays the same: a massless quark stays massless, and a world whose mixing does not tell
+  matter from antimatter keeps that (textbook, not formalised). These two are the exceptions, and our world is neither.
+  "Independent" means that small changes of the tables can change the numbers in the equations in every direction. So an
+  equation that only says in which of several separate regions the world lies, for example which sign the difference
+  between matter and antimatter has, is not meant. "Stays right" means here that every world that obeys the equation at
+  one energy obeys it at all energies of the range, with the strengths that the forces have at each energy and whatever
+  the electrons and neutrinos contribute. For the one history of our own world this would be no demand: there the ten
+  numbers of the quarks run along a curve, and a curve in ten dimensions always obeys nine equations. "About the two
+  ratios" means: if a world obeys such an equation, every change that keeps the two ratios leaves the equation right, as
+  long as it leads only through worlds of this kind for which the equation is written down. So in the Standard Model a
+  rule for the quarks that is right at every energy and speaks about their masses and mixings alone leaves at least
+  eight independent combinations of their ten numbers open. At most it says which values the two ratios have, and in
+  which of several separate regions the world lies. Not excluded are a rule that names an energy, for example one about
+  the masses of the particles at rest, an equation that also contains the strengths of the forces, and an equation that
+  ties the quarks to other particles, for example to the masses of the electron, the muon and the tau. For equations
+  with the strengths this way of arguing excludes nothing: between `n` numbers that change with the energy, up to
+  `n − 1` independent relations can hold at every energy (Heinemeyer, Mondragón, Tracas and Zoupanos 2019, section 2.1).
+  That there are three families is put in here.
 - **If the neutrinos have no mass or are their own antiparticles, one combination of the masses of the electron, the
   muon and the tau alone is the same at every energy in the range of the equations, to first order in the Standard Model
   and with supersymmetry, and every other smooth number made of these three masses alone that is so whatever the
@@ -4245,6 +4300,19 @@ an arithmetic home and show where that home stops.
   it is off by about 0.19 % in the whole range up to the Planck energy (found by a program, not formalised; close to the
   0.2 % that Xing and Zhang printed in 2006 for an energy just below this range). The relation is meant for the
   particles at rest, each at its own energy. There it fits, and this is not touched.
+- **If the neutrinos have no mass or are their own antiparticles, at most one independent smooth equation between the
+  masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard
+  Model and with supersymmetry. One is possible. If all three masses are positive and those of the muon and the tau
+  differ, as in nature, every such equation is about the one combination of the item above.**
+  (`SMAnchor.lepton_masses_allow_at_most_one_equation`, `SMAnchor.one_lepton_equation_is_possible`,
+  `SMAnchor.lepton_equations_follow_one_ratio`) The range of energies is that of the item above. Here too the demand is
+  made for all masses that obey the equation, not only for the measured ones. For "at most one" two of the three masses
+  have to be different and not zero. Without the condition in the last statement there are other equations of this kind:
+  an electron without mass stays without mass. So a rule for these three masses alone that is right at every energy
+  leaves at least two independent combinations of them open. Koide's relation is none of these equations, because his
+  number grows with the energy. It is meant for the particles at rest, each at its own energy, and this is not touched.
+  Not covered are equations that also contain the masses of the quarks or of the neutrinos, or the strengths of the
+  forces.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4807,6 +4875,11 @@ itself. What is proved is relative, as listed.
   (7)–(10): ratios of its entries with supersymmetry. Z.-z. Xing and H. Zhang, *On the Koide-like relations for the
   running masses of charged leptons, neutrinos and quarks*, arXiv hep-ph/0602134v1 (2006), abstract and pp. 1–4: Koide's
   relation at rest and at the mass of the Z particle.
+- Equations that stay right: S. Heinemeyer, M. Mondragón, N. D. Tracas and G. Zoupanos, *Reduction of couplings and its
+  application in particle physics*, arXiv 1904.00410v1 (2019), section 2.1: relations between numbers that change with
+  the energy can hold at every energy, up to `n − 1` independent ones between `n` numbers. In the prologue R. Stora
+  writes that it is natural to look for such relations, and that W. Zimmermann began a systematic search in the early
+  eighties. The equations of first order are those of the two items above.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5474,6 +5547,21 @@ No paper here uses these results; they are formalised for their own sake.
   of the Standard Model or of supersymmetry; with two Higgs fields without supersymmetry it holds in this form only if
   the further term contains one of the two fields alone. That one of the neutrinos has no mass exactly if the
   determinant of their table is zero is textbook.
+- **Equations that stay right.** The equations of first order are those of the two items before. A system of equations
+  is here a list of functions of the two tables that have to be zero. That turnings of the tables do not matter says
+  that it is about masses and mixings. That the first derivative is onto at the zeros says that the equations are
+  independent. So one equation that stands for several, such as a sum of squares that has to be zero, is not covered in
+  this form. In this count a massless quark is two equations, because the determinant of its table is a complex number.
+  `SMAnchor.RightAtEveryEnergy` is a demand on all histories of the tables in `W`, for every function `e(t)` that is not
+  negative and for which the tables obey the law at every `t`, while the strengths of the forces are one given list of
+  functions. That `e(t)` has an equation of its own in nature is not used. That the sums of squares named in the
+  theorems have two different values is so in nature, because the strengths change with the energy (textbook, not
+  formalised). That a massless quark stays massless, and that a world whose mixing does not tell matter from antimatter
+  keeps that, is textbook and not formalised. `SMAnchor.equations_follow_two_ratios` and
+  `SMAnchor.lepton_equations_follow_one_ratio` speak of paths. For two worlds with the same ratios that no such path
+  joins it is not claimed that an equation holds in both or in none. `SMAnchor.two_equations_are_possible` and
+  `SMAnchor.one_lepton_equation_is_possible` give equations for each world by itself, and do not say which values the
+  ratios should have.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6466,10 +6554,13 @@ No paper here uses these results; they are formalised for their own sake.
   the same for `B`. If the three derivatives are zero, the sizes of the two remaining changes, one of them times `s′`
   and the other times `s`, add up to zero. As `s` and `s′` have the same sign, both changes are zero, and then `Q P` is
   self-adjoint. In the equations of the Standard Model the parts `3/2 (P − Q)` cancel in the change of `C = Aᴴ B`, so
-  `C′ = (a + b) C`. For the statement about all steady numbers look at the moves `A′ = X A, B′ = −Xᴴ B`, which leave `C`
-  as it is. A steady number does not notice the common factors of `A` and of `B`, since the strengths are arbitrary, nor
-  the move along `P − Q`. A number that does not notice two moves near a world does not notice their bracket either;
-  here the second derivatives are used. In this way the moves along `1, P, Q, P Q, Q P Q, P Q P Q` and `Q P Q P Q`
+  `C′ = (a + b) C`. For the statement about all steady numbers ask that such a number has the value that it has in a
+  given world. Where its derivative is not zero, this is an equation that stays right when the energy changes. So what
+  such an equation does not notice, a steady number does not notice either. Look at the moves `A′ = X A, B′ = −Xᴴ B`,
+  which leave `C` as it is. The equation does not notice the common factors of `A` and of `B`, since the strengths are
+  arbitrary, nor the move along `P − Q`. If it does not notice two moves, it does not notice their bracket either; for
+  this the second derivatives are used, and that a function which is zero wherever independent equations hold has a
+  derivative there that is made of theirs. In this way the moves along `1, P, Q, P Q, Q P Q, P Q P Q` and `Q P Q P Q`
   follow, and those along all skew-adjoint `X` are turnings of the left-handed pairs. In the basis of the three values
   of the product these moves give every `X`, if the determinant of `P Q − Q P` is not zero. This determinant is made of
   the entries of the two tables by sums and products, and it is not zero at one world with small whole numbers. So
@@ -6483,17 +6574,38 @@ No paper here uses these results; they are formalised for their own sake.
   diagonal table with the entries `1, 2, 3, 4`, and the two determinants are `(96 − 75 y²)²` and `(19200 − 16575 y²)²`
   with `y = sin t`.
 - **Two Higgs fields, supersymmetry, electrons and neutrinos.** In both theories the equations read
-  `A′ = c (3 P + Q) A + a A` and `B′ = c (P + 3 Q) B + b B`. As the strengths are arbitrary, a steady number does not
-  notice the common factors of `A` and of `B`, nor the move along `(3 P + Q, P + 3 Q)`. The brackets of these three
-  moves give further ones, and ten short moves are left. At the world with `A = diag (1, 1 + i, 2)` and a table `B` with
-  the entries `0`, `1` and `i` they fill every direction together with the turnings. This is a statement about the
-  determinant of a table of 18 times 18 whole numbers, whose inverse modulo 5 is written down. A determinant of this
-  kind is an analytic function of the world. So it is not zero at worlds as close as one likes to every other world;
-  there the derivative of a steady number is zero in every direction, and by continuity it is zero everywhere. For the
-  electron, the muon and the tau `(1/m_i²)′ = −2 r − 2 a / m_i²`, so the difference of two such numbers obeys an
-  equation that contains `a` alone. The derivative of Koide's number is a positive factor times the sum over the pairs
-  of `x y (x − y)² (x + y) (x² + y²)`, where `x` and `y` are the square roots of two masses. The equation for the
-  neutrinos is solved by `κ_i = exp ∫ (s m_i² + c/2) dt`.
+  `A′ = c (3 P + Q) A + a A` and `B′ = c (P + 3 Q) B + b B`. In a world without a massless quark and with a difference
+  between matter and antimatter no equation stays right, as the next item says. A steady number whose derivative is not
+  zero there would give one, so its derivative is zero in every direction. The three determinants that describe such
+  worlds are analytic functions of the tables, and they are not zero at one world whose entries are `0`, `1`, `2`, `i`
+  and `1 + i`. So such worlds lie as close as one likes to every other world, and by continuity the derivative is zero
+  everywhere. For the electron, the muon and the tau `(1/m_i²)′ = −2 r − 2 a / m_i²`, so the difference of two such
+  numbers obeys an equation that contains `a` alone. The derivative of Koide's number is a positive factor times the sum
+  over the pairs of `x y (x − y)² (x + y) (x² + y²)`, where `x` and `y` are the square roots of two masses. The equation
+  for the neutrinos is solved by `κ_i = exp ∫ (s m_i² + c/2) dt`.
+- **Equations that stay right.** Histories with given tables at a given energy exist for a short while, because the
+  right-hand sides of the equations have continuous derivatives. So if a system is right at every energy, the derivative
+  of `F` along the law is zero at every zero, for the strengths at every energy and for every contribution of the
+  leptons. Since the strengths change with the energy and the contribution of the leptons is free, the system does not
+  notice the common factor of `A` alone nor that of `B` alone. Write `(X, Y)` for the move `A′ = X A, B′ = Y B`. With
+  two Higgs fields or with supersymmetry the move `(3 P + Q, P + 3 Q)` is left. Its brackets with the two factors give
+  `(3 P, P)` and `(Q, 3 Q)`, and repeated brackets of these two give moves with one letter `Q` and up to five letters
+  `P`. Turn the tables so that `P` is diagonal. Then the six moves with one `Q`, taken with suitable weights, add up to
+  `(0, (3 + E_k) Q E_k)` apart from turnings, where `E_k` keeps the `k`-th family alone: one column of `Q` is left. The
+  bracket of two such moves is `6 |Q_kl|²` times `(0, E_l − E_k)`, apart from a turning. If the determinant of
+  `P Q − Q P` is not zero, no `Q_kl` with `k ≠ l` is zero. So all moves `(0, D)` with a real diagonal `D` follow, among
+  them `(0, P)`, and with exchanged names `(Q, 0)`. Then `(P, 0)` and `(0, Q)` follow, and from `(P − Q, Q − P)` all
+  moves `(X, −Xᴴ)` as in the Standard Model. Their brackets with `(P, 0)` give every change of `A` alone, and with
+  exchanged names every change of `B` alone. So the derivative of `F` is zero, although it has to be onto `ℝ^m`: this
+  leaves `m = 0`. In the Standard Model every change of the two tables is made of a move `(X, −Xᴴ)`, of turnings and of
+  a change of the three values of `C`. A common factor of the three values is not noticed, so `m ≤ 2`. That the two
+  ratios have the values of a given world is such a system with `m = 2`, because the three values of `C` are different
+  and not zero. For the statement about paths: at a zero of `F` a change along which the two ratios rest is not noticed
+  by `F` either. Near a zero such a change alters `F` at most by a fixed multiple of `|F|` times the size of the change,
+  because every world close to a zero has a zero of `F` at a distance of at most a fixed multiple of `|F|`. By
+  Grönwall's inequality `F` stays zero along the path. For the electron, the muon and the tau the number `a` is
+  arbitrary, so `F` does not notice the move along `x` nor that along the list of the `x_i³`. These are two different
+  directions, so `m + 2 ≤ N`.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

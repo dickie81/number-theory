@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3502 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3509 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2214 |
+| `lib/core` | 323 | 2221 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2531,6 +2531,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.koide_number_grows`: If the neutrinos have no mass or are their own antiparticles, Koide's number of the electron, the muon and the tau grows with the energy, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lepton_mass_numbers_follow_one_ratio`: If the neutrinos have no mass or are their own antiparticles, every smooth number that is made of the masses of the electron, the muon and the tau alone and is the same at every energy, to first order in the Standard Model and with supersymmetry and whatever the strengths of the forces are, follows one single ratio ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lepton_gap_ratio_is_steady`: If the neutrinos have no mass or are their own antiparticles, the ratio of the two differences between neighbours of the three numbers `1 / m²` of the electron, the muon and the tau is the same at every energy, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.other_theories_allow_no_equation`: With two Higgs fields, one for each kind of quark, or with supersymmetry, there are no independent smooth equations between the masses and mixings of three families of quarks alone that stay right when the energy changes, to first order, in a world without a massless quark and with a difference between matter and antimatter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.standard_model_allows_at_most_two_equations`: In the Standard Model at most two independent smooth equations between the masses and mixings of three families of quarks alone stay right when the energy changes, to first order, in a world without a massless quark and with a difference between matter and antimatter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_equations_are_possible`: In the Standard Model two independent smooth equations between the quarks' masses and mixings alone stay right when the energy changes, to first order, and such a pair holds in every world of three families without a massless quark and with a difference between matter and antimatter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.equations_follow_two_ratios`: In the Standard Model all independent smooth equations between the masses and mixings of three families of quarks alone that stay right when the energy changes, to first order, follow two ratios, in worlds without a massless quark and with a difference between matter and antimatter ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_masses_allow_at_most_one_equation`: If the neutrinos have no mass or are their own antiparticles, at most one independent smooth equation between the masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with supersymmetry, as long as two of the masses are different and not zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_lepton_equation_is_possible`: If the neutrinos have no mass or are their own antiparticles, one smooth equation between the masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with supersymmetry, and such an equation holds for all positive masses of which the second and the third differ ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_equations_follow_one_ratio`: If the neutrinos have no mass or are their own antiparticles, every independent smooth equation between the masses of the electron, the muon and the tau alone that stays right when the energy changes, to first order in the Standard Model and with supersymmetry, follows one single ratio, as long as the masses are positive and the second and the third differ ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

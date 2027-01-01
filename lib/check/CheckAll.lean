@@ -4042,6 +4042,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.massless_neutrino_stays_massless
 #print axioms SMAnchor.weighted_neutrino_table_only_scales
 #print axioms SMAnchor.supersymmetric_neutrinos_keep_ratios
+#print axioms SMAnchor.standard_model_allows_at_most_two_equations
+#print axioms SMAnchor.two_equations_are_possible
+#print axioms SMAnchor.equations_follow_two_ratios
+#print axioms SMAnchor.other_theories_allow_no_equation
+#print axioms SMAnchor.lepton_masses_allow_at_most_one_equation
+#print axioms SMAnchor.one_lepton_equation_is_possible
+#print axioms SMAnchor.lepton_equations_follow_one_ratio
 
 /-! ### What `cglDensity` uses
 
