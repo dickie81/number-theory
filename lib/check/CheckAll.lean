@@ -4049,6 +4049,13 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.lepton_masses_allow_at_most_one_equation
 #print axioms SMAnchor.one_lepton_equation_is_possible
 #print axioms SMAnchor.lepton_equations_follow_one_ratio
+#print axioms SMAnchor.five_numbers_are_steady
+#print axioms SMAnchor.rules_without_one_group_are_few
+#print axioms SMAnchor.separate_rules_are_at_most_five
+#print axioms SMAnchor.as_many_rules_are_possible
+#print axioms SMAnchor.rules_without_one_group_follow_five_numbers
+#print axioms SMAnchor.rules_for_every_list_of_particles
+#print axioms SMAnchor.a_sixth_number_names_all_groups
 
 /-! ### What `cglDensity` uses
 

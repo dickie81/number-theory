@@ -2275,6 +2275,42 @@ The module proves:
   `m + 2 ≤ N`. Now let `N = 3`. For every list with positive entries and `x₁ ≠ x₂` there is such an `F` with `m = 1`
   that is zero there. And if on a continuously differentiable path of such lists in `W` the number
   `(1/x₀² − 1/x₁²) / (1/x₁² − 1/x₂²)` is constant and `F = 0` at one point, then `F = 0` on the whole path.
+- **Which equations that tie the quarks, the electron and its relatives, and the strengths of the forces together can be
+  right at every energy** (`SMAnchor.five_numbers_are_steady`, `SMAnchor.rules_without_one_group_are_few`,
+  `SMAnchor.separate_rules_are_at_most_five`, `SMAnchor.as_many_rules_are_possible`,
+  `SMAnchor.rules_without_one_group_follow_five_numbers`, `SMAnchor.rules_for_every_list_of_particles`,
+  `SMAnchor.a_sixth_number_names_all_groups`): let `M` be the real vector space of all `x = (A, B, y, g, λ)` with two
+  complex `3 × 3` tables `A, B`, with `y, g` in `ℝ³` and `λ` in `ℝ` (`SMAnchor.AllNumbers`), and let `b` be in `ℝ³`.
+  With `P = A Aᴴ`, `Q = B Bᴴ` and `T = 3 tr P + 3 tr Q + Σ y_i²` the law of change is
+  `A′ = (3/2 (P − Q) + T − 17/20 g₀² − 9/4 g₁² − 8 g₂²) A`, `B′ = (3/2 (Q − P) + T − 1/4 g₀² − 9/4 g₁² − 8 g₂²) B`,
+  `y_i′ = (3/2 y_i² + T − 9/4 g₀² − 9/4 g₁²) y_i`, `g_i′ = b_i g_i³` and
+  `λ′ = 12 λ² − (9/5 g₀² + 9 g₁²) λ + 27/100 g₀⁴ + 9/10 g₀² g₁² + 9/4 g₁⁴ + 4 T λ − 4 (3 tr P² + 3 tr Q² + Σ y_i⁴)`
+  (`SMAnchor.AllNumbersRun`). Let `W` be an open set in `M` and `F` a twice continuously differentiable function on it
+  with values in `ℝ^m`. Call `F = 0` a system of `m` equations (`SMAnchor.WorldEquations`) if the derivative of `F` at
+  every zero in `W` is onto `ℝ^m`, and if with `(A, B, y, g, λ)` also `(U A V, U B V′, y, g, λ)` is a zero, for unitary
+  `U, V, V′`, as long as it lies in `W`. The system is right at every energy for `b` (`SMAnchor.AlwaysRight`) if for
+  every interval and every curve in `W` that obeys the law on it, `F = 0` at one point of the interval gives `F = 0` on
+  the whole interval. The system leaves out `(A, B)`, or `y`, or `g`, if of two points of `W` that differ in this part
+  alone both are zeros of `F` or neither is (`SMAnchor.LeavesOutQuarks`, `SMAnchor.LeavesOutLeptons`,
+  `SMAnchor.LeavesOutStrengths`). Call a point like ours (`SMAnchor.LikeOurs`) if `det A`, `det B` and `det (P Q − Q P)`
+  are different from zero, all `y_i` are positive, `y₁ ≠ y₂`, and all `g_i` are positive. Take the five functions
+  `tr (C Cᴴ)^k / (tr C Cᴴ)^k` with `C = Aᴴ B` and `k = 2, 3`, `(1/y₀² − 1/y₁²) / (1/y₁² − 1/y₂²)`, `b₀/g₁² − b₁/g₀²` and
+  `b₀/g₂² − b₂/g₀²` (`SMAnchor.fiveNumbers`). They are constant along every curve of points like ours that obeys the law
+  on an interval. From here on let `b₀ ≠ 0`. If a system is right at every energy and has a zero like ours, then `m ≤ 3`
+  if it leaves out `(A, B)`, `m ≤ 3` if it leaves out `g`, and `m ≤ 4` if it leaves out `y`. If each of the `m`
+  components of `F` is by itself a system with one equation that is right at every energy and leaves out `(A, B)`, or
+  `g`, or `y`, and if at a common zero like ours the derivative of `F` is onto `ℝ^m`, then `m ≤ 5`. On the set of all
+  points like ours there are, for every point in it, systems of these kinds with `m = 3`, `m = 3` and `m = 4` and
+  components of this kind with `m = 5` that are zero there, and the one that leaves out `g` is right at every energy for
+  every `b`. If a system is right at every energy and leaves out one of the three parts, if the points of a continuously
+  differentiable path in `W` are like ours and the five functions are constant on it, and if `F = 0` at one point of the
+  path, then `F = 0` on the whole path. If a system is right at every energy for all `b` in a set that contains for each
+  `i` two lists which differ in `b_i` alone, then `m ≤ 3` if it has a zero like ours, and the same holds for paths on
+  which the first three functions are constant, also without the condition `b₀ ≠ 0`. Last, let `b₀` and `b₂` both be
+  different from zero and take the function `log |det C| + 3 log |1/y₀² − 1/y₁²| − 51/(5 b₀) log g₀ + 48/b₂ log g₂`
+  (`SMAnchor.sixthNumber`) on the set of all points like ours with `y₀ ≠ y₁`. For every point of this set, that the
+  function has the value of this point is a system with `m = 1` that is right at every energy and leaves out none of the
+  three parts, and the set contains a point with the same five values and another value of this function.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4281,12 +4317,10 @@ an arithmetic home and show where that home stops.
   long as it leads only through worlds of this kind for which the equation is written down. So in the Standard Model a
   rule for the quarks that is right at every energy and speaks about their masses and mixings alone leaves at least
   eight independent combinations of their ten numbers open. At most it says which values the two ratios have, and in
-  which of several separate regions the world lies. Not excluded are a rule that names an energy, for example one about
-  the masses of the particles at rest, an equation that also contains the strengths of the forces, and an equation that
-  ties the quarks to other particles, for example to the masses of the electron, the muon and the tau. For equations
-  with the strengths this way of arguing excludes nothing: between `n` numbers that change with the energy, up to
-  `n − 1` independent relations can hold at every energy (Heinemeyer, Mondragón, Tracas and Zoupanos 2019, section 2.1).
-  That there are three families is put in here.
+  which of several separate regions the world lies. Not excluded is a rule that names an energy, for example one about
+  the masses of the particles at rest. Equations that also contain the strengths of the forces, or that tie the quarks
+  to the electron, the muon and the tau, come below (`SMAnchor.rules_without_one_group_are_few`). That there are three
+  families is put in here.
 - **If the neutrinos have no mass or are their own antiparticles, one combination of the masses of the electron, the
   muon and the tau alone is the same at every energy in the range of the equations, to first order in the Standard Model
   and with supersymmetry, and every other smooth number made of these three masses alone that is so whatever the
@@ -4311,8 +4345,60 @@ an arithmetic home and show where that home stops.
   an electron without mass stays without mass. So a rule for these three masses alone that is right at every energy
   leaves at least two independent combinations of them open. Koide's relation is none of these equations, because his
   number grows with the energy. It is meant for the particles at rest, each at its own energy, and this is not touched.
-  Not covered are equations that also contain the masses of the quarks or of the neutrinos, or the strengths of the
-  forces.
+  Equations that also contain the masses of the quarks or the strengths of the forces come in the next item. Not covered
+  are equations that contain the masses of the neutrinos.
+- **If independent smooth equations between the masses and mixings of the quarks, the masses of the electron, the muon
+  and the tau, the strengths of the forces and the Higgs field's own number leave out one of the first three of these
+  groups and stay right at every energy, then they are about five numbers only, in worlds like ours, to first order in
+  the Standard Model and as long as the neutrinos have no mass or are their own antiparticles.**
+  (`SMAnchor.rules_without_one_group_follow_five_numbers`, `SMAnchor.five_numbers_are_steady`,
+  `SMAnchor.rules_without_one_group_are_few`, `SMAnchor.separate_rules_are_at_most_five`,
+  `SMAnchor.as_many_rules_are_possible`) The five are the two ratios of the quarks, the one combination of the electron,
+  the muon and the tau of the items above, and two numbers made of the strengths; the last two are in print since 2010
+  (Harrison, Krishnan and Scott). The equations are between seventeen numbers that change with the energy: ten for the
+  masses and mixings of the quarks, three for the masses of the electron, the muon and the tau, the strengths of the
+  three forces, and the Higgs field's own number, which says how strongly the field acts on itself. No equation names
+  the masses of the neutrinos. Masses stand for pure numbers, the couplings of the particles to the Higgs field. "Like
+  ours" means that no quark is massless, that the mixing of the quarks tells matter from antimatter, that the electron,
+  the muon and the tau have positive masses, those of the muon and the tau different ones, and that the three strengths
+  are positive. "Independent", "stay right" and "about" mean the same as in the items above, and every energy is every
+  energy above the masses of all particles. At most three independent equations of this kind leave out the quarks, at
+  most three the strengths, and at most four the electron, the muon and the tau. If each equation leaves out at least
+  one of the three groups, not necessarily the same one, and is right at every energy by itself, at most five are
+  independent. As many are possible in each case. They say that some of the five numbers, or all of them, have certain
+  values, and nothing here says which values. So at most such a rule says which values the five numbers have, and in
+  which of several separate regions the world lies. The Higgs field's own number is not among the five. And a rule that
+  is right at every energy and fixes more than these five numbers has to name all three groups, either in one equation
+  or in several equations that are right at every energy only together. In the second case each of them may leave out a
+  group, and nothing here bounds their number: up to sixteen such equations describe the one history of a world, for
+  example with every other number as a function of the first strength (by hand, not formalised).
+- **If independent smooth equations between the seventeen numbers of the item before are to stay right at every energy
+  whatever further particles feel nothing but the forces, at most three are possible in a world like ours, and they are
+  about the first three of the five numbers only, to first order and as long as the neutrinos have no mass or are their
+  own antiparticles.** (`SMAnchor.rules_for_every_list_of_particles`) Further particles of this kind change, to first
+  order, nothing but the three numbers that say how the strengths change (textbook, not formalised). So a rule that
+  fixes more, or that names a strength, can be right at every energy only for some lists of particles, and it has to fit
+  all particles that there are, also any that nobody has seen yet.
+- **A rule that names all three groups at once can be right at every energy, to first order in the Standard Model, and
+  one is given here: in worlds like ours in which the electron and the muon have different masses, one product of masses
+  and strengths stays the same.** (`SMAnchor.a_sixth_number_names_all_groups`) Multiply the masses of the six quarks
+  with the third power of the difference of `1/m²` between the electron and the muon, with the power `−102/41` of the
+  strength that belongs to the hypercharge and with the power `−48/7` of the strong one. The product is the same at
+  every energy, if the neutrinos have no mass or are their own antiparticles. It does not follow the five numbers, and
+  none of the three groups can be left out of it. Harrison, Krishnan and Scott printed a product of this kind in 2010,
+  for neutrinos that get their masses in the same way as the quarks. Here nothing says which value it should have, and
+  it is not the only one: a variant of their eq. (18) with the determinant of `P Q − Q P` and the masses of all three
+  stays the same as well (by hand and with a program, not formalised). If everything may be named, this way of arguing
+  excludes nothing: near a given world up to sixteen independent equations between the seventeen numbers are possible
+  (in general Heinemeyer, Mondragón, Tracas and Zoupanos 2019, section 2.1; not formalised), and the one history of our
+  own world obeys as many. An extreme case is the demand that all couplings keep fixed ratios to a single one. Then the
+  mass ratios and the mixing of the quarks would stand still, and this is excluded as long as the quarks mix
+  (`SMAnchor.steady_ratios_forbid_mixing`). Without mixing and with further particles Atance, Cortés and Irastorza
+  (1997) found that only the top quark can then have a mass, if the masses are to lie far apart as in nature. Not
+  covered in this item and the two before it are the masses of the neutrinos, rules that name an energy, such as those
+  between the masses of particles at rest or between masses in GeV, and the angle that says whether the strong force
+  tells matter from antimatter. To first order this angle does not change, so a rule about it alone is right at every
+  energy as well (textbook, not formalised).
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4843,7 +4929,11 @@ itself. What is proved is relative, as listed.
   *Hilbert's Tenth Problem in Coq*, arXiv 2003.04604 (2020), abstract, for equations in whole numbers. The bbchallenge
   Collaboration, *Determination of the fifth Busy Beaver value*, arXiv 2509.12337 (2025), section 1.2, for the machine
   with six states ("Antihydra"). The measured numbers: Particle Data Group 2026, tables of the quarks, the leptons and
-  the physical constants, and review *CKM quark-mixing matrix*, eq. (12.26).
+  the physical constants, and review *CKM quark-mixing matrix*, eq. (12.26). A number that no program can work out also
+  occurs in a world with simple laws: for six equal masses that move under Newton's gravity and start at random, with
+  normally distributed positions and velocities, the probability that the motion goes on until time one is a halting
+  probability of Chaitin's kind (OpenAI, *Universal computation and algorithmic randomness in Newtonian gravity*,
+  preprint of 29 December 2026, github.com/openai/math, Theorem 1.1 and Corollary 1.2; not used here).
 - Which kinds of rule cannot fix the masses and mixings: R. Alonso, M. B. Gavela, L. Merlo and S. Rigolin, *On the
   scalar potential of minimal flavour violation*, arXiv 1103.2915v3 (2011), eqs. (50) and (53) for the energy of three
   families with at most fourth powers, and p. 19: at its minimum "only vanishing or undetermined mixing angles are
@@ -4880,6 +4970,16 @@ itself. What is proved is relative, as listed.
   the energy can hold at every energy, up to `n − 1` independent ones between `n` numbers. In the prologue R. Stora
   writes that it is natural to look for such relations, and that W. Zimmermann began a systematic search in the early
   eighties. The equations of first order are those of the two items above.
+- Equations that tie the groups together: the equations of first order are printed by Luo and Xiao, eqs. (3)–(5) for the
+  masses and eq. (9) for the Higgs field's own number, and by Harrison, Krishnan and Scott, eq. (15) for the strengths.
+  There eqs. (19) and (20) are two constants made of the strengths alone, and eq. (16) is a product of masses of quarks
+  and leptons and powers of two strengths, for neutrinos that get their masses in the same way as the quarks. In
+  `SMAnchor.fiveNumbers` the two constants are multiplied by a factor, and the first strength is normalised so that its
+  square is `5/3` times theirs. Heinemeyer, Mondragón, Tracas and Zoupanos as in the item before. M. Atance, J. L.
+  Cortés and I. G. Irastorza, *An extension of the standard model with a single coupling parameter*, arXiv
+  hep-ph/9702204v1 (1997), eqs. (10)–(12) and the sentence after them: if to first order all couplings keep fixed ratios
+  to a single one, "the only solution which is compatible with the hierarchy of masses in the standard model corresponds
+  to take all the Yukawa couplings except y_t equal to zero".
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5562,6 +5662,22 @@ No paper here uses these results; they are formalised for their own sake.
   joins it is not claimed that an equation holds in both or in none. `SMAnchor.two_equations_are_possible` and
   `SMAnchor.one_lepton_equation_is_possible` give equations for each world by itself, and do not say which values the
   ratios should have.
+- **Equations that tie the groups together.** Here the strengths have their own equation, while in the item before they
+  are a given list of functions. In the law itself `y`, `g` and `λ` may be any real numbers; that masses and strengths
+  are positive belongs to `SMAnchor.LikeOurs`. The numbers `b` are any three real numbers with `b₀ ≠ 0`. That they are
+  `41/10`, `−19/6` and `−7` in the Standard Model, and that further particles which feel nothing but the forces change
+  only them, is textbook and not formalised. `SMAnchor.LeavesOutQuarks` and the two definitions like it ask whether a
+  world obeys the equations, not which value `F` has, and only for pairs of worlds that lie both in `W`. In
+  `SMAnchor.separate_rules_are_at_most_five` every single equation has to be right at every energy by itself. A system
+  that is so only as a whole, and that names all three groups only as a whole, is not covered.
+  `SMAnchor.rules_without_one_group_follow_five_numbers` and `SMAnchor.rules_for_every_list_of_particles` speak of
+  paths, as in the item before. That the equations of a system that leaves out a group do not depend on those of the
+  five numbers that belong to this group is clear from the definition and not stated.
+  `SMAnchor.as_many_rules_are_possible` and `SMAnchor.a_sixth_number_names_all_groups` give equations for each world by
+  itself. Every mass is here a coupling to the Higgs field. Masses in GeV contain in addition the size of this field in
+  empty space, which changes with the energy too, and equations with it name an energy. The masses of the neutrinos do
+  not occur, and neither does the angle that says whether the strong force tells matter from antimatter. That this angle
+  does not change to first order is textbook.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6606,6 +6722,30 @@ No paper here uses these results; they are formalised for their own sake.
   Grönwall's inequality `F` stays zero along the path. For the electron, the muon and the tau the number `a` is
   arbitrary, so `F` does not notice the move along `x` nor that along the list of the `x_i³`. These are two different
   directions, so `m + 2 ≤ N`.
+- **Equations that tie the groups together.** As in the item before, the derivative of `F` along the law is zero at
+  every zero, and with two changes `F` does not notice their bracket. Let `v` be a change of the group that is left out.
+  Then `F` notices neither `v` nor the law `X`, so it notices none of the derivatives of `X` in the direction `v`. The
+  law is a polynomial, so `F` does not notice the change `X(x + v)` either, which the law gives for another choice of
+  this group. All these changes are compared with each other. If `y` is left out, `Σ y_i²` and `Σ y_i⁴` can be chosen
+  independently. This shows that `F` does not notice a change of `λ` alone, nor the common growth of `A` and `B`. The
+  bracket of this growth with the rest of the law separates the parts of first and third power in `A` and `B`. So `F`
+  notices neither the move along `P − Q` nor the growth of `A` alone taken together with the change of the strengths by
+  their law. Their brackets give all moves `(X, −Xᴴ)` as in the item before, among them `(1, −1)`. So `F` does not
+  notice the growth of `A` alone either, and with it not the change of the strengths by their law. Of the tables only
+  the two ratios are left and of the strengths only two numbers, so `m ≤ 4`. If `g` is left out, the parts of the law
+  with `g₀²`, `g₁²`, `g₂²` and with the fourth powers show that `F` does not notice `λ`, nor the growth of `A` alone, of
+  `B` alone and of `y` alone, and the brackets with the last one separate the change of the `y_i` by their cubes. Two
+  ratios and one combination of the `y_i` are left, so `m ≤ 3`. If `(A, B)` is left out, `F` does not notice any change
+  of the tables, and with `tr P` and `tr P²` chosen freely it does not notice `λ` nor the growth of `y`. Again the cubes
+  separate, and then `F` does not notice the change of the strengths by their law either. One combination of the `y_i`
+  and two numbers made of the strengths are left, so `m ≤ 3`. If the equations are right for two lists that differ in
+  `b_i` alone, `F` does not notice a change of `g_i` alone. With this for all three strengths the case without `g`
+  applies. In all cases a change along which the five functions rest is not noticed, and this gives `m ≤ 5` for single
+  equations and, with the argument for paths of the item before, the statement about paths. For the sixth function,
+  `log |det C|` changes by `6 T − 33/10 g₀² − 27/2 g₁² − 48 g₂²`, the logarithm of `|1/y₀² − 1/y₁²|` by
+  `−2 (T − 9/4 g₀² − 9/4 g₁²)` and that of `g_i` by `b_i g_i²`. To see that it does not follow the five, double the
+  table of the up-type quarks: the five functions stay as they are, and the sixth grows by `3 log 2`. Doubling all
+  `y_i`, or `g₀` alone, changes it as well.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

@@ -10,7 +10,7 @@ numbers with their errors are a test which says of every result whether it fits.
 Kolmogorov, Rice and Chaitin; here it is written out for data with errors. The second part of the module asks a narrower
 question: which kinds of rule cannot fix the masses and mixings? The third part asks which numbers made of the masses
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
-between them can stay right there.
+between them, also together with the strengths of the forces, can stay right there.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -76,6 +76,18 @@ Results that the head of `SMAnchor` does not list:
   and with a difference between matter and antimatter. Between the masses of the electron, the muon and the tau alone
   there is at most one independent equation, and one is possible, if the neutrinos have no mass or are their own
   antiparticles. For masses such as ours it is about one ratio.
+* **Equations that tie the groups together** (`five_numbers_are_steady`, `rules_without_one_group_are_few`,
+  `separate_rules_are_at_most_five`, `as_many_rules_are_possible`, `rules_without_one_group_follow_five_numbers`,
+  `rules_for_every_list_of_particles`, `a_sixth_number_names_all_groups`): an equation may also name the quarks, the
+  electron with the muon and the tau, the strengths of the forces and the Higgs field's own number together. In the
+  Standard Model, to first order and in worlds like ours, smooth equations between these numbers that leave out one of
+  the first three groups and are right at every energy as soon as they are right at one are about five numbers: the two
+  ratios of the quarks, one ratio of the electron, the muon and the tau, and two numbers made of the strengths. At most
+  three independent ones leave out the quarks, three the strengths, and four the electron, the muon and the tau, and at
+  most five are possible if each leaves out at least one of these groups, not necessarily the same one, and is right at
+  every energy by itself. If the equations are to be right whatever further particles feel nothing but the forces, three
+  of the five numbers are left, and no strength is in them. An equation that names all three groups at once can be right
+  at every energy too, and one is given. All this holds if the neutrinos have no mass or are their own antiparticles.
 * **Electrons and neutrinos** (`lepton_gaps_keep_their_ratio`, `lepton_gap_ratio_is_steady`,
   `lepton_mass_numbers_follow_one_ratio`, `koide_number_grows`, `neutrino_table_only_stretches`,
   `massless_neutrino_stays_massless`, `weighted_neutrino_table_only_scales`, `supersymmetric_neutrinos_keep_ratios`): if
@@ -2172,6 +2184,21 @@ theorem one_loop_rests_only_when_empty {N : ℕ} {r : ℝ} (hr : 0 < r) {h : Fin
   simp only [hT0, hF, mul_zero, add_zero, Matrix.zero_mul, trace_zero, Complex.zero_re, Finset.sum_const_zero] at h3
   exact pow_eq_zero_iff two_ne_zero |>.1 ((mul_eq_zero.1 h3).resolve_left hw)
 
+/-- in the Standard Model the product table grows as a whole -/
+private theorem product_runs {N : ℕ} {r a b t : ℝ} {A B : ℝ → Matrix (Fin N) (Fin N) ℂ}
+    (h : RunsAt r (-r) r (-r) a b A B t)
+    (i j : Fin N) :
+    HasDerivAt (fun u => ((A u)ᴴ * B u) i j) (((a + b : ℝ) : ℂ) * ((A t)ᴴ * B t) i j) t := by
+  refine (entries_mul (entries_adjoint fun i j => (h i j).1) (fun i j => (h i j).2) i j).congr_deriv ?_
+  have e : energyDrift r (-r) a (A t) (B t) + energyDrift r (-r) b (B t) (A t) =
+      ((a + b : ℝ) : ℂ) • (1 : Matrix (Fin N) (Fin N) ℂ) := by
+    rw [energyDrift, energyDrift]
+    push_cast
+    rw [add_smul, neg_smul, neg_smul]
+    abel
+  rw [conjTranspose_mul, drift_adjoint, Matrix.mul_assoc, ← Matrix.mul_add, ← Matrix.add_mul, e, Matrix.smul_mul,
+    Matrix.one_mul, Matrix.mul_smul, Matrix.smul_apply, smul_eq_mul]
+
 /-- **In the Standard Model the product `Aᴴ * B` of the two tables of the quarks only gets a common positive factor when
 the energy changes, to first order.** Here `s = s' = -r`, and the numbers `a` and `b` may change with the energy in any
 continuous way. The equations have to hold at all energies between the two. -/
@@ -2187,16 +2214,7 @@ theorem product_table_only_scales {N : ℕ} {r t₀ t₁ : ℝ} (ht : t₀ ≤ t
     intervalIntegral.integral_hasDerivAt_right (hc.intervalIntegrable _ _) (hc.stronglyMeasurableAtFilter _ _)
       hc.continuousAt
   have hC : ∀ u ∈ Set.Icc t₀ t₁, ∀ i j, HasDerivAt (fun u => ((A u)ᴴ * B u) i j)
-      (((a u + b u : ℝ) : ℂ) * ((A u)ᴴ * B u) i j) u := fun u hu i j => by
-    refine (entries_mul (entries_adjoint fun i j => (h u hu i j).1) (fun i j => (h u hu i j).2) i j).congr_deriv ?_
-    have e : energyDrift r (-r) (a u) (A u) (B u) + energyDrift r (-r) (b u) (B u) (A u) =
-        ((a u + b u : ℝ) : ℂ) • (1 : Matrix (Fin N) (Fin N) ℂ) := by
-      rw [energyDrift, energyDrift]
-      push_cast
-      rw [add_smul, neg_smul, neg_smul]
-      abel
-    rw [conjTranspose_mul, drift_adjoint, Matrix.mul_assoc, ← Matrix.mul_add, ← Matrix.add_mul, e, Matrix.smul_mul,
-      Matrix.one_mul, Matrix.mul_smul, Matrix.smul_apply, smul_eq_mul]
+      (((a u + b u : ℝ) : ℂ) * ((A u)ᴴ * B u) i j) u := fun u hu i j => product_runs (h u hu) i j
   refine ⟨Real.exp (∫ x in t₀..t₁, H x), Real.exp_pos _, ?_⟩
   ext i j
   have hd : ∀ u ∈ Set.Icc t₀ t₁, HasDerivWithinAt
@@ -2583,44 +2601,85 @@ private theorem smooth_word {N : ℕ} (V : Word × Word) : ContDiff ℝ 1 (fun p
   (analytic_pair (analytic_mul (analytic_word V.1) analytic_tables.1)
     (analytic_mul (analytic_word V.2) analytic_tables.2)).contDiff
 
-private theorem word_bracket {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
-    (hF : QuarkEquations W F) {V V' : Word × Word} (hV : WordRests W F V) (hV' : WordRests W F V') :
-    WordRests W F (Word.bracket V V') := by
-  intro A B h h0
-  have one : ∀ V V' : Word × Word, HasDerivAt (fun t : ℝ => (fun p : QuarkTables N =>
-      tablePoint (V'.1.eval (of p.1 * (of p.1)ᴴ) (of p.2 * (of p.2)ᴴ) * of p.1)
-        (V'.2.eval (of p.1 * (of p.1)ᴴ) (of p.2 * (of p.2)ᴴ) * of p.2))
-      (tablePoint A B + t • tablePoint (V.1.eval (A * Aᴴ) (B * Bᴴ) * A) (V.2.eval (A * Aᴴ) (B * Bᴴ) * B)))
-      (tablePoint ((V'.1.change V.1 V.2).eval (A * Aᴴ) (B * Bᴴ) * A +
+/-- the difference of two worlds is taken table by table -/
+private theorem point_sub {N : ℕ} (A B A' B' : Matrix (Fin N) (Fin N) ℂ) :
+    tablePoint A B - tablePoint A' B' = tablePoint (A - A') (B - B') := rfl
+
+/-- the move with the words `V.1` and `V.2` at the tables `p` -/
+private def wordMove {N : ℕ} (V : Word × Word) (p : QuarkTables N) : QuarkTables N :=
+  tablePoint (V.1.eval (of p.1 * (of p.1)ᴴ) (of p.2 * (of p.2)ᴴ) * of p.1)
+    (V.2.eval (of p.1 * (of p.1)ᴴ) (of p.2 * (of p.2)ᴴ) * of p.2)
+
+private theorem wordMove_smooth {N : ℕ} (V : Word × Word) : ContDiff ℝ 1 (wordMove V : QuarkTables N → QuarkTables N) :=
+  smooth_word V
+
+/-- how a move with words changes along a straight line of worlds -/
+private theorem word_along {N : ℕ} (V : Word × Word) (p v : QuarkTables N) :
+    HasDerivAt (fun t : ℝ => wordMove V (p + t • v)) (fderiv ℝ (wordMove V) p v) 0 := by
+  have line : HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
+    simpa only [one_smul, id] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p
+  have h3 : HasFDerivAt (wordMove V) (fderiv ℝ (wordMove V) p) (p + (0 : ℝ) • v) := by
+    rw [zero_smul, add_zero]
+    exact ((wordMove_smooth V).differentiable (by norm_num) p).hasFDerivAt
+  exact h3.comp_hasDerivAt (0 : ℝ) line
+
+/-- the bracket of two moves with words is again one -/
+private theorem words_bracket {N : ℕ} (V V' : Word × Word) (p : QuarkTables N) :
+    fderiv ℝ (wordMove V') p (wordMove V p) - fderiv ℝ (wordMove V) p (wordMove V' p) =
+      wordMove (Word.bracket V V') p := by
+  obtain ⟨A, hA⟩ : ∃ A : Matrix (Fin N) (Fin N) ℂ, A = of p.1 := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B : Matrix (Fin N) (Fin N) ℂ, B = of p.2 := ⟨_, rfl⟩
+  have hp : p = tablePoint A B := by rw [hA, hB]; rfl
+  have one : ∀ V V' : Word × Word, fderiv ℝ (wordMove V') p (wordMove V p) =
+      tablePoint ((V'.1.change V.1 V.2).eval (A * Aᴴ) (B * Bᴴ) * A +
           V'.1.eval (A * Aᴴ) (B * Bᴴ) * (V.1.eval (A * Aᴴ) (B * Bᴴ) * A))
         ((V'.2.change V.1 V.2).eval (A * Aᴴ) (B * Bᴴ) * B +
-          V'.2.eval (A * Aᴴ) (B * Bᴴ) * (V.2.eval (A * Aᴴ) (B * Bᴴ) * B))) 0 := by
+          V'.2.eval (A * Aᴴ) (B * Bᴴ) * (V.2.eval (A * Aᴴ) (B * Bᴴ) * B)) := by
     intro V V'
     have hF := straight_line A (V.1.eval (A * Aᴴ) (B * Bᴴ) * A)
     have hG := straight_line B (V.2.eval (A * Aᴴ) (B * Bᴴ) * B)
     have e1 := entries_mul (word_moves V (by simp) (by simp) hF hG V'.1) hF
     have e2 := entries_mul (word_moves V (by simp) (by simp) hF hG V'.2) hG
     simp only [zero_smul, add_zero] at e1 e2
-    exact (hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => e1 i j).prodMk
+    have h1 := (hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => e1 i j).prodMk
       (hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => e2 i j)
-  have h3 := bracket_rests hF.worlds_open hF.smooth hF.independent (smooth_word V') (smooth_word V)
-    (fun p hp => hV' p.1 p.2 hp) (fun p hp => hV p.1 p.2 hp) h h0 (one V V') (one V' V)
-  refine Eq.trans (congrArg _ ?_) h3
-  have sub : ∀ A B A' B' : Matrix (Fin N) (Fin N) ℂ, tablePoint A B - tablePoint A' B' = tablePoint (A - A') (B - B') :=
-    fun _ _ _ _ => rfl
-  rw [sub]
+    have h2 := number_changes hF hG (f := wordMove V') ((wordMove_smooth V').differentiable (by norm_num) _)
+    rw [zero_smul, zero_smul, add_zero, add_zero] at h2
+    rw [hp]
+    exact h2.unique h1
+  rw [one, one, point_sub, wordMove, ← hA, ← hB]
   congr 1 <;>
   · simp only [Word.bracket, Word.eval, Int.cast_neg, Int.cast_one]
     noncomm_ring
 
-/-- a move may be changed by turnings and divided by a whole number -/
-private theorem word_simpler {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
-    (hF : QuarkEquations W F) {V U : Word × Word} (n : ℤ) (hn : n ≠ 0) (z k k' : Word) (hV : WordRests W F V)
+private theorem word_bracket {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
+    (hF : QuarkEquations W F) {V V' : Word × Word} (hV : WordRests W F V) (hV' : WordRests W F V') :
+    WordRests W F (Word.bracket V V') := by
+  intro A B h h0
+  have h3 := bracket_rests hF.worlds_open hF.smooth hF.independent (wordMove_smooth V') (wordMove_smooth V)
+    (fun p hp => hV' p.1 p.2 hp) (fun p hp => hV p.1 p.2 hp) h h0 (word_along V' _ _) (word_along V _ _)
+  rw [words_bracket] at h3
+  exact h3
+
+/-- moves with words that contain their brackets, and that may be changed by turnings and divided by whole numbers -/
+private structure ClosedMoves (N : ℕ) (R : Word × Word → Prop) : Prop where
+  bracket : ∀ {V V' : Word × Word}, R V → R V' → R (Word.bracket V V')
+  simpler : ∀ {V U : Word × Word} (n : ℤ), n ≠ 0 → ∀ z k k' : Word, R V →
+    (∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.1.eval P Q + (z.eval P Q - z.flip.eval P Q) +
+      P * (k.eval P Q - k.flip.eval P Q) = n • U.1.eval P Q) →
+    (∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.2.eval P Q + (z.eval P Q - z.flip.eval P Q) +
+      Q * (k'.eval P Q - k'.flip.eval P Q) = n • U.2.eval P Q) → R U
+
+/-- a linear map `L` that does not see turnings: a move that it does not see may be changed by turnings and divided by a
+whole number -/
+private theorem simpler_move {N : ℕ} {M : Type*} [AddCommGroup M] [Module ℝ M] {L : QuarkTables N →ₗ[ℝ] M}
+    {A B : Matrix (Fin N) (Fin N) ℂ} (turn : ∀ Z Z' Z'' : Matrix (Fin N) (Fin N) ℂ, Zᴴ = -Z → Z'ᴴ = -Z' → Z''ᴴ = -Z'' →
+      L (tablePoint (Z * A + A * Z') (Z * B + B * Z'')) = 0) {V U : Word × Word} {n : ℤ} (hn : n ≠ 0) (z k k' : Word)
+    (hV : L (wordMove V (tablePoint A B)) = 0)
     (h1 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.1.eval P Q + (z.eval P Q - z.flip.eval P Q) +
       P * (k.eval P Q - k.flip.eval P Q) = n • U.1.eval P Q)
     (h2 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.2.eval P Q + (z.eval P Q - z.flip.eval P Q) +
-      Q * (k'.eval P Q - k'.flip.eval P Q) = n • U.2.eval P Q) : WordRests W F U := by
-  intro A B h h0
+      Q * (k'.eval P Q - k'.flip.eval P Q) = n • U.2.eval P Q) : L (wordMove U (tablePoint A B)) = 0 := by
   have anti : ∀ w : Word, (w.eval (A * Aᴴ) (B * Bᴴ) - w.flip.eval (A * Aᴴ) (B * Bᴴ))ᴴ =
       -(w.eval (A * Aᴴ) (B * Bᴴ) - w.flip.eval (A * Aᴴ) (B * Bᴴ)) := fun w => by
     rw [← Word.eval_flip (self_adjoint_square A) (self_adjoint_square B), conjTranspose_sub,
@@ -2628,7 +2687,7 @@ private theorem word_simpler {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTab
   have pull : ∀ {C M : Matrix (Fin N) (Fin N) ℂ}, Mᴴ = -M → (Cᴴ * M * C)ᴴ = -(Cᴴ * M * C) := fun {C M} hM => by
     rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, hM, Matrix.neg_mul, Matrix.mul_neg,
       Matrix.mul_assoc]
-  have h3 := turning_rests hF h h0 (anti z) (pull (C := A) (anti k)) (pull (C := B) (anti k'))
+  have h3 := turn _ _ _ (anti z) (pull (C := A) (anti k)) (pull (C := B) (anti k'))
   have h4 : tablePoint (V.1.eval (A * Aᴴ) (B * Bᴴ) * A) (V.2.eval (A * Aᴴ) (B * Bᴴ) * B) +
       tablePoint ((z.eval (A * Aᴴ) (B * Bᴴ) - z.flip.eval (A * Aᴴ) (B * Bᴴ)) * A +
           A * (Aᴴ * (k.eval (A * Aᴴ) (B * Bᴴ) - k.flip.eval (A * Aᴴ) (B * Bᴴ)) * A))
@@ -2641,9 +2700,20 @@ private theorem word_simpler {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTab
       noncomm_ring
     · rw [Int.cast_smul_eq_zsmul, ← Matrix.smul_mul, ← h2]
       noncomm_ring
-  have h5 := congrArg (fderiv ℝ F (tablePoint A B)) h4
-  rw [map_add, map_smul, hV A B h h0, h3, add_zero] at h5
-  exact (smul_eq_zero.1 h5.symm).resolve_left (Int.cast_ne_zero.2 hn)
+  have h5 := congrArg L h4
+  rw [map_add, map_smul, h3, add_zero] at h5
+  have h6 : (n : ℝ) • L (wordMove U (tablePoint A B)) = 0 := h5.symm.trans hV
+  exact (smul_eq_zero.1 h6).resolve_left (Int.cast_ne_zero.2 hn)
+
+/-- a move may be changed by turnings and divided by a whole number -/
+private theorem word_simpler {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
+    (hF : QuarkEquations W F) {V U : Word × Word} (n : ℤ) (hn : n ≠ 0) (z k k' : Word) (hV : WordRests W F V)
+    (h1 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.1.eval P Q + (z.eval P Q - z.flip.eval P Q) +
+      P * (k.eval P Q - k.flip.eval P Q) = n • U.1.eval P Q)
+    (h2 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.2.eval P Q + (z.eval P Q - z.flip.eval P Q) +
+      Q * (k'.eval P Q - k'.flip.eval P Q) = n • U.2.eval P Q) : WordRests W F U := fun A B h h0 =>
+  simpler_move (L := (fderiv ℝ F (tablePoint A B)).toLinearMap)
+    (fun _ _ _ hZ hZ' hZ'' => turning_rests hF h h0 hZ hZ' hZ'') hn z k k' (hV A B h h0) h1 h2
 
 /-- a whole number times a product of letters, `true` for `p` and `false` for `q` -/
 private def term (n : ℤ) (l : List Bool) : Word := l.foldl (fun w b => .mul w (if b then .p else .q)) (.int n)
@@ -2657,33 +2727,39 @@ local macro "spell" : tactic => `(tactic| (
 /-- the move `A ↦ X A`, `B ↦ - Xᴴ B`, which leaves the product table `Aᴴ B` alone, for a word `X` -/
 private def Word.both (w : Word) : Word × Word := (w, .mul (.int (-1)) w.flip)
 
-/-- in the Standard Model: the words along which equations stay right -/
+/-- in the Standard Model: the two words from which the others come by brackets -/
 private theorem standard_words {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
     (hF : QuarkEquations W F) (h0 : WordRests W F (term 1 [], term 0 [])) (h1 : WordRests W F (term 0 [], term 1 []))
     (hS : WordRests W F (Word.both (.add (term 1 [true]) (term (-1) [false])))) :
-    WordRests W F (Word.both (term 1 [true])) ∧ WordRests W F (Word.both (term 1 [false])) ∧
-      WordRests W F (Word.both (term 1 [true, false])) ∧ WordRests W F (Word.both (term 1 [false, true, false])) ∧
-      WordRests W F (Word.both (term 1 [false, true, false, true, false])) ∧
-      WordRests W F (Word.both (term 1 [true, false, true, false])) := by
-  have hP : WordRests W F (Word.both (term 1 [true])) :=
-    word_simpler hF 2 (by norm_num) (.int 0) (.int 0) (.int 0) (word_bracket hF h0 hS)
-      (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  have hQ : WordRests W F (Word.both (term 1 [false])) :=
+    WordRests W F (Word.both (term 1 [true])) ∧ WordRests W F (Word.both (term 1 [false])) :=
+  ⟨word_simpler hF 2 (by norm_num) (.int 0) (.int 0) (.int 0) (word_bracket hF h0 hS)
+      (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell),
     word_simpler hF (-2) (by norm_num) (.int 0) (.int 0) (.int 0) (word_bracket hF h1 hS)
+      (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)⟩
+
+/-- moves with words that contain those of the two squares contain five more -/
+private theorem ClosedMoves.longer {N : ℕ} {R : Word × Word → Prop} (hR : ClosedMoves N R)
+    (hP : R (Word.both (term 1 [true]))) (hQ : R (Word.both (term 1 [false]))) :
+    R (Word.both (term 1 [true, false])) ∧ R (Word.both (term 1 [false, true, false])) ∧
+      R (Word.both (term 1 [false, true, false, true, false])) ∧
+      R (Word.both (term 1 [true, false, true, false])) ∧
+      R (Word.both (term 1 [true, false, true, false, true, false])) := by
+  have hPQ : R (Word.both (term 1 [true, false])) :=
+    hR.simpler (-4) (by norm_num) (term (-1) [true, false]) (.int 0) (.int 0) (hR.bracket hP hQ)
       (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  have hPQ : WordRests W F (Word.both (term 1 [true, false])) :=
-    word_simpler hF (-4) (by norm_num) (term (-1) [true, false]) (.int 0) (.int 0) (word_bracket hF hP hQ)
+  have hQPQ : R (Word.both (term 1 [false, true, false])) :=
+    hR.simpler (-2) (by norm_num) (.int 0) (.int 0) (.int 0) (hR.bracket hPQ hQ)
       (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  have hQPQ : WordRests W F (Word.both (term 1 [false, true, false])) :=
-    word_simpler hF (-2) (by norm_num) (.int 0) (.int 0) (.int 0) (word_bracket hF hPQ hQ)
+  have hL : R (Word.both (term 1 [false, true, false, true, false])) :=
+    hR.simpler (-2) (by norm_num) (.int 0) (.int 0) (.int 0) (hR.bracket hPQ hQPQ)
       (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  have hL : WordRests W F (Word.both (term 1 [false, true, false, true, false])) :=
-    word_simpler hF (-2) (by norm_num) (.int 0) (.int 0) (.int 0) (word_bracket hF hPQ hQPQ)
+  have hD : R (Word.both (term 1 [true, false, true, false])) :=
+    hR.simpler 4 (by norm_num) (term 1 [true, false, true, false]) (.int 0) (.int 0) (hR.bracket hQPQ hP)
       (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  have hD : WordRests W F (Word.both (term 1 [true, false, true, false])) :=
-    word_simpler hF 4 (by norm_num) (term 1 [true, false, true, false]) (.int 0) (.int 0) (word_bracket hF hQPQ hP)
+  have hT : R (Word.both (term 1 [true, false, true, false, true, false])) :=
+    hR.simpler 4 (by norm_num) (term 1 [true, false, true, false, true, false]) (.int 0) (.int 0) (hR.bracket hL hP)
       (fun P Q => by simp only [Word.both]; spell) (fun P Q => by simp only [Word.both]; spell)
-  exact ⟨hP, hQ, hPQ, hQPQ, hL, hD⟩
+  exact ⟨hPQ, hQPQ, hL, hD, hT⟩
 
 /-- the six moves with one letter `q` and a growing number of letters `p` -/
 private def steps : Fin 6 → Word × Word := ![
@@ -2736,10 +2812,10 @@ private theorem steps_rest {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTable
   fin_cases k
   exacts [s0, s1, s2, s3, s4, s5]
 
-/-- the moves `A ↦ X A`, `B ↦ - Xᴴ B` along which the equations stay right: they leave the product table `Aᴴ B` alone -/
-private def quietMoves {N m : ℕ} (F : QuarkTables N → Fin m → ℝ) (A B : Matrix (Fin N) (Fin N) ℂ) :
-    Submodule ℝ (Matrix (Fin N) (Fin N) ℂ) where
-  carrier := {X | fderiv ℝ F (tablePoint A B) (tablePoint (X * A) (-(Xᴴ * B))) = 0}
+/-- the moves `A ↦ X A`, `B ↦ - Xᴴ B` that the linear map `L` does not see: they leave the product table `Aᴴ B` alone -/
+private def movesUnseen {N : ℕ} {M : Type*} [AddCommGroup M] [Module ℝ M] (L : QuarkTables N →ₗ[ℝ] M)
+    (A B : Matrix (Fin N) (Fin N) ℂ) : Submodule ℝ (Matrix (Fin N) (Fin N) ℂ) where
+  carrier := {X | L (tablePoint (X * A) (-(Xᴴ * B))) = 0}
   add_mem' := by
     intro X Y hX hY
     rw [Set.mem_ofPred_eq] at *
@@ -2753,25 +2829,27 @@ private def quietMoves {N m : ℕ} (F : QuarkTables N → Fin m → ℝ) (A B : 
     rw [Matrix.smul_mul, conjTranspose_smul, star_trivial, Matrix.smul_mul, ← smul_neg, point_smul, map_smul, hX,
       smul_zero]
 
-private theorem point_sub {N : ℕ} (A B A' B' : Matrix (Fin N) (Fin N) ℂ) :
-    tablePoint A B - tablePoint A' B' = tablePoint (A - A') (B - B') := rfl
-
-private theorem turning_quiet {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
-    (hF : QuarkEquations W F) {A B : Matrix (Fin N) (Fin N) ℂ} (h : tablePoint A B ∈ W) (h0 : F (tablePoint A B) = 0)
-    {Z : Matrix (Fin N) (Fin N) ℂ} (hZ : Zᴴ = -Z) : Z ∈ quietMoves F A B := by
-  have h1 := turning_rests hF h h0 hZ (Z' := 0) (Z'' := 0) (by simp) (by simp)
+private theorem turning_unseen {N : ℕ} {M : Type*} [AddCommGroup M] [Module ℝ M] {L : QuarkTables N →ₗ[ℝ] M}
+    {A B : Matrix (Fin N) (Fin N) ℂ} (turn : ∀ Z Z' Z'' : Matrix (Fin N) (Fin N) ℂ, Zᴴ = -Z → Z'ᴴ = -Z' → Z''ᴴ = -Z'' →
+      L (tablePoint (Z * A + A * Z') (Z * B + B * Z'')) = 0) {Z : Matrix (Fin N) (Fin N) ℂ} (hZ : Zᴴ = -Z) :
+    Z ∈ movesUnseen L A B := by
+  have h1 := turn Z 0 0 hZ (by simp) (by simp)
   rw [Matrix.mul_zero, Matrix.mul_zero, add_zero, add_zero] at h1
-  change fderiv ℝ F (tablePoint A B) _ = 0
+  change L _ = 0
   rw [hZ, Matrix.neg_mul, neg_neg]
   exact h1
 
-private theorem word_quiet {N m : ℕ} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ} {w : Word}
-    (hw : WordRests W F w.both) {A B X : Matrix (Fin N) (Fin N) ℂ} (h : tablePoint A B ∈ W)
-    (h0 : F (tablePoint A B) = 0) (hX : X = w.eval (A * Aᴴ) (B * Bᴴ)) : X ∈ quietMoves F A B := by
-  have h1 := hw A B h h0
-  change fderiv ℝ F (tablePoint A B) _ = 0
+private theorem word_unseen {N : ℕ} {M : Type*} [AddCommGroup M] [Module ℝ M] {L : QuarkTables N →ₗ[ℝ] M}
+    {A B X : Matrix (Fin N) (Fin N) ℂ} {w : Word} (hw : L (wordMove w.both (tablePoint A B)) = 0)
+    (hX : X = w.eval (A * Aᴴ) (B * Bᴴ)) : X ∈ movesUnseen L A B := by
+  change L _ = 0
   rw [hX, Word.eval_flip (self_adjoint_square A) (self_adjoint_square B)]
-  simpa only [Word.both, Word.eval, Int.cast_neg, Int.cast_one, Matrix.neg_mul, Matrix.one_mul] using h1
+  have e : wordMove w.both (tablePoint A B) =
+      tablePoint (w.eval (A * Aᴴ) (B * Bᴴ) * A) (-(w.flip.eval (A * Aᴴ) (B * Bᴴ) * B)) := by
+    change tablePoint (w.eval (A * Aᴴ) (B * Bᴴ) * A) ((Word.mul (.int (-1)) w.flip).eval (A * Aᴴ) (B * Bᴴ) * B) = _
+    simp only [Word.eval, Int.cast_neg, Int.cast_one, Matrix.neg_mul, Matrix.one_mul]
+  rw [← e]
+  exact hw
 
 private theorem hermitian_ext {X Y : Matrix (Fin 3) (Fin 3) ℂ} (hX : Xᴴ = X) (hY : Yᴴ = Y) (h0 : X 0 0 = Y 0 0)
     (h1 : X 1 1 = Y 1 1) (h2 : X 2 2 = Y 2 2) (h3 : X 0 1 = Y 0 1) (h4 : X 0 2 = Y 0 2)
@@ -3022,30 +3100,24 @@ private theorem product_frame {A B V : Matrix (Fin 3) (Fin 3) ℂ} {k : Fin 3 �
   rw [← hG]
   exact ⟨dG, hP, hQ, values_differ hSJ, hk, hSJ⟩
 
-/-- three families: where matter and antimatter differ, every change that leaves the product table alone is quiet -/
-private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3 → Fin m → ℝ} (hF : QuarkEquations W F)
-    (r0 : WordRests W F (term 1 [], term 0 [])) (r1 : WordRests W F (term 0 [], term 1 []))
-    (rS : WordRests W F (Word.both (.add (term 1 [true]) (term (-1) [false])))) {A B : Matrix (Fin 3) (Fin 3) ℂ}
-    (h : tablePoint A B ∈ W) (h0 : F (tablePoint A B) = 0) (dA : A.det ≠ 0) (dB : B.det ≠ 0)
-    (hJ : (A * Aᴴ * (B * Bᴴ) - B * Bᴴ * (A * Aᴴ)).det ≠ 0) (X : Matrix (Fin 3) (Fin 3) ℂ) : X ∈ quietMoves F A B := by
-  obtain ⟨sP, sQ, sPQ, sQPQ, sL, sD⟩ := standard_words hF r0 r1 rS
-  have q1 : (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ quietMoves F A B := by
-    have h1 := r0 A B h h0
-    have h2 := r1 A B h h0
-    have e : tablePoint (1 * A) (-((1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * B)) =
-        tablePoint ((term 1 []).eval (A * Aᴴ) (B * Bᴴ) * A) ((term 0 []).eval (A * Aᴴ) (B * Bᴴ) * B) -
-          tablePoint ((term 0 []).eval (A * Aᴴ) (B * Bᴴ) * A) ((term 1 []).eval (A * Aᴴ) (B * Bᴴ) * B) := by
-      refine Eq.trans ?_ (point_sub _ _ _ _).symm
-      simp only [term, Word.eval, List.foldl, Int.cast_one, Int.cast_zero, Matrix.zero_mul, sub_zero, zero_sub,
-        conjTranspose_one]
-    change fderiv ℝ F (tablePoint A B) _ = 0
-    rw [e, map_sub, h1, h2, sub_zero]
-  have q2 : B * Bᴴ ∈ quietMoves F A B := word_quiet sQ h h0 (by spell)
-  have q3 : A * Aᴴ * (B * Bᴴ) ∈ quietMoves F A B := word_quiet sPQ h h0 (by spell)
-  have q4 : B * Bᴴ * (A * Aᴴ * (B * Bᴴ)) ∈ quietMoves F A B := word_quiet sQPQ h h0 (by spell)
-  have q5 : B * Bᴴ * (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ))) ∈ quietMoves F A B := word_quiet sL h h0 (by spell)
-  have q6 : A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ)) ∈ quietMoves F A B := word_quiet sD h h0 (by spell)
-  have q7 : A * Aᴴ ∈ quietMoves F A B := word_quiet sP h h0 (by spell)
+/-- three families, in a world without a massless quark and with a difference between matter and antimatter: a linear
+map that does not see turnings, nor seven moves with words, sees no change that leaves the product table alone -/
+private theorem all_unseen {M : Type*} [AddCommGroup M] [Module ℝ M] {L : QuarkTables 3 →ₗ[ℝ] M}
+    {A B : Matrix (Fin 3) (Fin 3) ℂ} (turn : ∀ Z Z' Z'' : Matrix (Fin 3) (Fin 3) ℂ, Zᴴ = -Z → Z'ᴴ = -Z' → Z''ᴴ = -Z'' →
+      L (tablePoint (Z * A + A * Z') (Z * B + B * Z'')) = 0) {R : Word × Word → Prop} (hR : ClosedMoves 3 R)
+    (unseen : ∀ V, R V → L (wordMove V (tablePoint A B)) = 0) (hP : R (Word.both (term 1 [true])))
+    (hQ : R (Word.both (term 1 [false]))) (dA : A.det ≠ 0) (dB : B.det ≠ 0)
+    (hJ : (A * Aᴴ * (B * Bᴴ) - B * Bᴴ * (A * Aᴴ)).det ≠ 0) (X : Matrix (Fin 3) (Fin 3) ℂ) : X ∈ movesUnseen L A B := by
+  obtain ⟨sPQ, sQPQ, sL, sD, sT⟩ := hR.longer hP hQ
+  have q2 : B * Bᴴ ∈ movesUnseen L A B := word_unseen (unseen _ hQ) (by spell)
+  have q3 : A * Aᴴ * (B * Bᴴ) ∈ movesUnseen L A B := word_unseen (unseen _ sPQ) (by spell)
+  have q4 : B * Bᴴ * (A * Aᴴ * (B * Bᴴ)) ∈ movesUnseen L A B := word_unseen (unseen _ sQPQ) (by spell)
+  have q5 : B * Bᴴ * (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ))) ∈ movesUnseen L A B :=
+    word_unseen (unseen _ sL) (by spell)
+  have q6 : A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ)) ∈ movesUnseen L A B := word_unseen (unseen _ sD) (by spell)
+  have q7 : A * Aᴴ ∈ movesUnseen L A B := word_unseen (unseen _ hP) (by spell)
+  have q8 : A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ))) ∈ movesUnseen L A B :=
+    word_unseen (unseen _ sT) (by spell)
   have hK : (Aᴴ * (B * Bᴴ) * A).IsHermitian := by
     rw [IsHermitian, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, self_adjoint_square]
     simp only [Matrix.mul_assoc]
@@ -3075,7 +3147,7 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
   have move' : ∀ Y D : Matrix (Fin 3) (Fin 3) ℂ, Y * G = G * D → Gᴴ * Y * G = Gᴴ * G * D := fun Y D h => by
     rw [Matrix.mul_assoc, h, ← Matrix.mul_assoc]
   -- the four kinds of quiet moves
-  obtain ⟨Y₁, hY₁, e₁⟩ : ∃ Y ∈ quietMoves F A B, Gᴴ * Y * G = diagonal (fun i => (e i : ℂ)) := by
+  obtain ⟨Y₁, hY₁, e₁⟩ : ∃ Y ∈ movesUnseen L A B, Gᴴ * Y * G = diagonal (fun i => (e i : ℂ)) := by
     obtain ⟨p, q, r, hw⟩ := through_three (w := fun i => e i / k i) inj
     refine ⟨p • (B * Bᴴ * (A * Aᴴ * (B * Bᴴ))) + q • (B * Bᴴ * (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ)))) +
       r • (B * Bᴴ),
@@ -3090,19 +3162,22 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
     rw [h1, diagonal_powers]
     simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one]
     rw [move _ _ _ hT, move _ _ _ hTT, hQ]
-  obtain ⟨Y₂, hY₂, e₂⟩ : ∃ Y ∈ quietMoves F A B, Gᴴ * Y * G = Gᴴ * G * diagonal (fun i => (d i : ℂ)) := by
-    obtain ⟨p, q, r, hw⟩ := through_three (w := d) inj
-    refine ⟨p • (A * Aᴴ * (B * Bᴴ)) + q • (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ))) +
-      r • (1 : Matrix (Fin 3) (Fin 3) ℂ),
-      Submodule.add_mem _ (Submodule.add_mem _ (Submodule.smul_mem _ _ q3)
-        (Submodule.smul_mem _ _ q6)) (Submodule.smul_mem _ _ q1), ?_⟩
-    have h1 : diagonal (fun i => (d i : ℂ)) = diagonal (fun i => ((p * k i + q * k i ^ 2 + r : ℝ) : ℂ)) := by
+  obtain ⟨Y₂, hY₂, e₂⟩ : ∃ Y ∈ movesUnseen L A B, Gᴴ * Y * G = Gᴴ * G * diagonal (fun i => (d i : ℂ)) := by
+    obtain ⟨p, q, r, hw⟩ := through_three (w := fun i => d i / k i) inj
+    refine ⟨p • (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ))) +
+      q • (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ) * (A * Aᴴ * (B * Bᴴ)))) + r • (A * Aᴴ * (B * Bᴴ)),
+      Submodule.add_mem _ (Submodule.add_mem _ (Submodule.smul_mem _ _ q6)
+        (Submodule.smul_mem _ _ q8)) (Submodule.smul_mem _ _ q3), ?_⟩
+    have h1 : diagonal (fun i => (d i : ℂ)) = diagonal (fun i => (k i : ℂ)) *
+        diagonal (fun i => ((p * k i + q * k i ^ 2 + r : ℝ) : ℂ)) := by
+      rw [diagonal_mul_diagonal]
       congr 1
       funext i
-      rw [hw i]
+      rw [hw i, ← Complex.ofReal_mul, mul_div_cancel₀ _ (hk i)]
     rw [h1, diagonal_powers]
     simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one]
-    rw [move' _ _ hT, move' _ _ hTT]
+    rw [move _ _ _ hT, move _ _ _ hTT, move' _ _ hT]
+    simp only [Matrix.mul_assoc]
   have uA : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A (isUnit_iff_ne_zero.2 dA)
   have uB : B⁻¹ * B = 1 := Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.2 dB)
   have uB' : B * B⁻¹ = 1 := Matrix.mul_nonsing_inv B (isUnit_iff_ne_zero.2 dB)
@@ -3111,7 +3186,7 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
     congr 1
     funext i
     simp
-  obtain ⟨Y₃, hY₃, e₃⟩ : ∃ Y ∈ quietMoves F A B, Gᴴ * Y * G = Gᴴ * G * diagonal (fun i => (c i : ℂ) * Complex.I) := by
+  obtain ⟨Y₃, hY₃, e₃⟩ : ∃ Y ∈ movesUnseen L A B, Gᴴ * Y * G = Gᴴ * G * diagonal (fun i => (c i : ℂ) * Complex.I) := by
     obtain ⟨Z, hZ⟩ : ∃ Z, Z = V * diagonal (fun i => (c i : ℂ) * Complex.I) * Vᴴ := ⟨_, rfl⟩
     have hZ' : Zᴴ = -Z := by
       rw [hZ, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, hI, Matrix.neg_mul, Matrix.mul_neg,
@@ -3135,7 +3210,7 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
       funext i
       ring
     refine ⟨Y, ?_, move' _ _ e⟩
-    have h1 := turning_rests hF h h0 (Z := 0) (Z' := Z) (Z'' := -(B⁻¹ * Yᴴ * B)) (by simp) hZ' (by
+    have h1 := turn 0 Z (-(B⁻¹ * Yᴴ * B)) (by simp) hZ' (by
       have h2 : B⁻¹ * Yᴴ * B = B⁻¹ * (Yᴴ * (B * Bᴴ)) * (B⁻¹)ᴴ := by
         have h3 : Bᴴ * (B⁻¹)ᴴ = 1 := by rw [← conjTranspose_mul, uB, conjTranspose_one]
         calc B⁻¹ * Yᴴ * B = B⁻¹ * Yᴴ * B * (Bᴴ * (B⁻¹)ᴴ) := by rw [h3, Matrix.mul_one]
@@ -3143,7 +3218,7 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
       rw [neg_neg, conjTranspose_neg, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
       rw [h2, eq_neg_of_add_eq_zero_right hsum, Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc B⁻¹,
         ← Matrix.mul_assoc B⁻¹, uB, Matrix.one_mul, Matrix.mul_assoc])
-    change fderiv ℝ F (tablePoint A B) _ = 0
+    change L _ = 0
     have h4 : Y * A = 0 * A + A * Z := by
       rw [hY, Matrix.mul_assoc _ A⁻¹, uA, Matrix.mul_one, Matrix.zero_mul, zero_add]
     have h5 : -(Yᴴ * B) = 0 * B + B * -(B⁻¹ * Yᴴ * B) := by
@@ -3168,8 +3243,20 @@ private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3
       Matrix.mul_assoc Gᴴ Yᴴ]
   have hZ : (X - Y)ᴴ = -(X - Y) := by
     rw [conjTranspose_sub, neg_sub, sub_eq_sub_iff_add_eq_add, add_comm, hXY, add_comm]
-  have h6 := Submodule.add_mem _ (turning_quiet hF h h0 hZ) hY
+  have h6 := Submodule.add_mem _ (turning_unseen turn hZ) hY
   rwa [sub_add_cancel] at h6
+
+/-- three families: where matter and antimatter differ, every change that leaves the product table alone is quiet -/
+private theorem all_quiet {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3 → Fin m → ℝ} (hF : QuarkEquations W F)
+    (r0 : WordRests W F (term 1 [], term 0 [])) (r1 : WordRests W F (term 0 [], term 1 []))
+    (rS : WordRests W F (Word.both (.add (term 1 [true]) (term (-1) [false])))) {A B : Matrix (Fin 3) (Fin 3) ℂ}
+    (h : tablePoint A B ∈ W) (h0 : F (tablePoint A B) = 0) (dA : A.det ≠ 0) (dB : B.det ≠ 0)
+    (hJ : (A * Aᴴ * (B * Bᴴ) - B * Bᴴ * (A * Aᴴ)).det ≠ 0) (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    fderiv ℝ F (tablePoint A B) (tablePoint (X * A) (-(Xᴴ * B))) = 0 := by
+  obtain ⟨sP, sQ⟩ := standard_words hF r0 r1 rS
+  exact all_unseen (L := (fderiv ℝ F (tablePoint A B)).toLinearMap)
+    (fun _ _ _ hZ hZ' hZ'' => turning_rests hF h h0 hZ hZ' hZ'') (R := WordRests W F)
+    ⟨word_bracket hF, word_simpler hF⟩ (fun V hV => hV A B h h0) sP sQ dA dB hJ X
 
 /-- one moment of a law: the equations stay right along the change that it gives -/
 private theorem law_rests {N m : ℕ} {R : EnergyLaw N} {W : Set (QuarkTables N)} {F : QuarkTables N → Fin m → ℝ}
@@ -6031,9 +6118,8 @@ The demand is made for every world that obeys the equations. For the one history
 there the ten numbers of the quarks run along a curve, and a curve in ten dimensions obeys nine equations, whatever it
 looks like. As before, everything is to first order and for energies above the masses of all particles.
 
-Equations that also contain the strengths of the forces are not covered, and there this kind of argument excludes
-nothing: as many independent ones are possible as there are numbers beside one, as Heinemeyer, Mondragón, Tracas and
-Zoupanos recall (2019, section 2.1; not formalised).
+Equations that also name the strengths of the forces, or that tie the quarks to the electron and its relatives, come in
+the next part.
 -/
 
 section EquationsAtEveryEnergy
@@ -6365,8 +6451,8 @@ that the first one is not equally strong at all energies of the range. Two equat
 (`two_equations_are_possible`), and every such equation is one about two ratios (`equations_follow_two_ratios`). So a
 rule that is right at every energy and speaks only about the masses and mixings of the quarks leaves at least eight
 independent combinations of their ten numbers open. Not covered are equations that name an energy, such as those between
-the masses of particles at rest, equations that also contain the strengths of the forces, and equations that tie the
-quarks to other particles, for example to the masses of the electron, the muon and the tau. -/
+the masses of particles at rest. For equations that also name the strengths of the forces or the masses of the electron,
+the muon and the tau see `rules_without_one_group_are_few`. -/
 theorem standard_model_allows_at_most_two_equations {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3 → Fin m → ℝ}
     (hF : QuarkEquations W F) {E : Set ℝ} (hE : IsOpen E) {g : ℝ → Fin 3 → ℝ} (hg : ContDiffOn ℝ 1 g E)
     (hR : RightAtEveryEnergy StandardModelRuns E g W F) (run : ∃ t ∈ E, ∃ t' ∈ E, g t 0 ^ 2 ≠ g t' 0 ^ 2)
@@ -6749,27 +6835,27 @@ private theorem right_along_path {E : Type*} [NormedAddCommGroup E] [NormedSpace
   have all := IsClopen.eq_univ ⟨isClosed_eq cont continuous_const, isOpen⟩ ⟨0, h0⟩
   exact (Set.ext_iff.1 all t).2 trivial
 
-/-- three families in the Standard Model: a change along which the two ratios rest does not disturb any equation that is
-right at every energy, in a world without a massless quark and with a difference between matter and antimatter -/
-private theorem ratios_rest {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3 → Fin m → ℝ} (hF : QuarkEquations W F)
-    {E : Set ℝ} (hE : IsOpen E) {g : ℝ → Fin 3 → ℝ} (hg : ContDiffOn ℝ 1 g E)
-    (hR : RightAtEveryEnergy StandardModelRuns E g W F) (run : ∃ t ∈ E, ∃ t' ∈ E, g t 0 ^ 2 ≠ g t' 0 ^ 2)
-    {x : QuarkTables 3} (hx : x ∈ ordinaryWorlds W) (h0 : F x = 0) {v : QuarkTables 3}
-    (hv : fderiv ℝ (twoRatios x) x v = 0) : fderiv ℝ F x v = 0 := by
-  obtain ⟨hW, dA, dB, dJ⟩ := hx
-  have hx' : x ∈ ordinaryWorlds Set.univ := ⟨trivial, dA, dB, dJ⟩
-  obtain ⟨qF, tF, gF⟩ := standard_quiet hF hE hg hR run (A := of x.1) (B := of x.2) hW h0 dA dB dJ
+/-- three families, in a world without a massless quark and with a difference between matter and antimatter: a linear
+map on the tables that sees neither the moves that leave the product table alone, nor turnings of the right-handed
+quarks, nor a growth of the down-type table, does not see any change along which the two ratios rest -/
+private theorem ratios_fix {m : ℕ} {x : QuarkTables 3} (hx : x ∈ ordinaryWorlds Set.univ)
+    {T : QuarkTables 3 →L[ℝ] Fin m → ℝ}
+    (q : ∀ X : Matrix (Fin 3) (Fin 3) ℂ, T (tablePoint (X * of x.1) (-(Xᴴ * of x.2))) = 0)
+    (turn : ∀ Z' Z'' : Matrix (Fin 3) (Fin 3) ℂ, Z'ᴴ = -Z' → Z''ᴴ = -Z'' →
+      T (tablePoint (of x.1 * Z') (of x.2 * Z'')) = 0) (grow : T (tablePoint 0 (of x.2)) = 0) {v : QuarkTables 3}
+    (hv : fderiv ℝ (twoRatios x) x v = 0) : T v = 0 := by
+  obtain ⟨-, dA, dB, dJ⟩ := id hx
   obtain ⟨qG, tG, gG⟩ := standard_quiet (two_ratios x).1 isOpen_univ (g := fun t _ => Real.exp t)
     (contDiff_pi.2 fun _ => Real.contDiff_exp).contDiffOn
     ((two_ratios x).2 _ _ fun t _ _ => Real.exp_pos t)
     ⟨0, trivial, 1, trivial, fun h => by
       have h1 := Real.exp_injective ((pow_left_inj₀ (Real.exp_pos 0).le (Real.exp_pos 1).le two_ne_zero).1 h)
-      exact zero_ne_one h1⟩ (A := of x.1) (B := of x.2) hx' (funext fun _ => sub_self _) dA dB dJ
+      exact zero_ne_one h1⟩ (A := of x.1) (B := of x.2) hx (funext fun _ => sub_self _) dA dB dJ
   obtain ⟨D, s, hs, hDs, split⟩ := values_left dA dB dJ
   obtain ⟨L, hL⟩ : ∃ L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ), ∀ d, L d = fderiv ℝ (twoRatios x) x (D d) :=
     ⟨(fderiv ℝ (twoRatios x) x).toLinearMap ∘ₗ D, fun _ => rfl⟩
   have onto : LinearMap.range L = ⊤ := LinearMap.range_eq_top.2 fun y => by
-    obtain ⟨u, hu⟩ := (two_ratios x).1.independent x hx' (funext fun _ => sub_self _) y
+    obtain ⟨u, hu⟩ := (two_ratios x).1.independent x hx (funext fun _ => sub_self _) y
     obtain ⟨d, hd⟩ := split u
     exact ⟨d, by rw [hL, ← hu]; exact (hd _ qG tG).symm⟩
   have h1 := L.finrank_range_add_finrank_ker
@@ -6780,9 +6866,30 @@ private theorem ratios_rest {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables
   obtain ⟨c, hc⟩ := exists_smul_eq_of_finrank_eq_one (show Module.finrank ℝ (LinearMap.ker L) = 1 by omega)
     (x := ⟨s, hs'⟩) (fun h3 => hs (congrFun (congrArg Subtype.val h3) 0)) ⟨d, hd'⟩
   have hc' : c • s = d := congrArg Subtype.val hc
-  refine (hd _ qF tF).trans ?_
+  refine (hd T q turn).trans ?_
   rw [← hc', map_smul, map_smul, hDs]
-  exact (congrArg (c • ·) gF).trans (smul_zero c)
+  exact (congrArg (c • ·) grow).trans (smul_zero c)
+
+/-- three families in the Standard Model: a change along which the two ratios rest does not disturb any equation that is
+right at every energy, in a world without a massless quark and with a difference between matter and antimatter -/
+private theorem ratios_rest {m : ℕ} {W : Set (QuarkTables 3)} {F : QuarkTables 3 → Fin m → ℝ} (hF : QuarkEquations W F)
+    {E : Set ℝ} (hE : IsOpen E) {g : ℝ → Fin 3 → ℝ} (hg : ContDiffOn ℝ 1 g E)
+    (hR : RightAtEveryEnergy StandardModelRuns E g W F) (run : ∃ t ∈ E, ∃ t' ∈ E, g t 0 ^ 2 ≠ g t' 0 ^ 2)
+    {x : QuarkTables 3} (hx : x ∈ ordinaryWorlds W) (h0 : F x = 0) {v : QuarkTables 3}
+    (hv : fderiv ℝ (twoRatios x) x v = 0) : fderiv ℝ F x v = 0 := by
+  obtain ⟨hW, dA, dB, dJ⟩ := hx
+  obtain ⟨q, turn, grow⟩ := standard_quiet hF hE hg hR run (A := of x.1) (B := of x.2) hW h0 dA dB dJ
+  exact ratios_fix ⟨trivial, dA, dB, dJ⟩ q turn grow hv
+
+/-- the changes of the two ratios do not depend on the world they are compared with -/
+private theorem ratios_slope_same (x₀ x : QuarkTables 3) : fderiv ℝ (twoRatios x₀) = fderiv ℝ (twoRatios x) := by
+  have e : twoRatios x₀ = fun y => twoRatios x y + twoRatios x₀ x := by
+    funext y n
+    simp only [twoRatios, Pi.add_apply]
+    ring
+  rw [e]
+  funext y
+  exact fderiv_add_const _
 
 /-- **In the Standard Model all independent smooth equations between the masses and mixings of three families of quarks
 alone that stay right when the energy changes, to first order, follow two ratios, in worlds without a massless quark and
@@ -6803,22 +6910,13 @@ theorem equations_follow_two_ratios {m : ℕ} {W : Set (QuarkTables 3)} {F : Qua
     (h0 : F (tablePoint (A 0) (B 0)) = 0) (t : ℝ) : F (tablePoint (A t) (B t)) = 0 := by
   have sub : ordinaryWorlds W ⊆ W := fun x hx => hx.1
   have sub' : ordinaryWorlds W ⊆ ordinaryWorlds Set.univ := fun x hx => ⟨trivial, hx.2⟩
-  have same : ∀ x₀ x : QuarkTables 3, fderiv ℝ (twoRatios x₀) = fderiv ℝ (twoRatios x) := by
-    intro x₀ x
-    have e : twoRatios x₀ = fun y => twoRatios x y + twoRatios x₀ x := by
-      funext y n
-      simp only [twoRatios, Pi.add_apply]
-      ring
-    rw [e]
-    funext y
-    exact fderiv_add_const _
   refine right_along_path (G := twoRatios (tablePoint (A 0) (B 0))) (ordinaryWorlds_open hF.worlds_open)
     (hF.smooth.mono sub) ((two_ratios _).1.smooth.mono sub') (fun x hx => hF.independent x hx.1)
     (fun x hx => ?_) (fun x hx hx0 v hv => ?_) smooth (fun t => ⟨h t, dA t, dB t, dJ t⟩) (fun t => funext fun n => ?_)
     h0 t
-  · rw [same _ x]
+  · rw [ratios_slope_same _ x]
     exact (two_ratios x).1.independent x (sub' hx) (funext fun _ => sub_self _)
-  · rw [same _ x] at hv
+  · rw [ratios_slope_same _ x] at hv
     exact ratios_rest hF hE hg hR run hx hx0 hv
   · fin_cases n
     · exact congrArg (· - _) (h2 t)
@@ -6838,36 +6936,41 @@ structure LeptonEquations {N m : ℕ} (r : ℝ) (W : Set (Fin N → ℝ)) (F : (
     (∀ t ∈ Set.Ioo t₁ t₂, x t ∈ W ∧ ∀ i, HasDerivAt (fun u => x u i) ((r * x t i ^ 2 + a t) * x t i) t) →
       ∀ t₀ ∈ Set.Ioo t₁ t₂, F (x t₀) = 0 → ∀ t ∈ Set.Ioo t₁ t₂, F (x t) = 0
 
+/-- equations that are right along every history of a law stay right at each moment along the change that it gives -/
+private theorem right_at_once {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {m : ℕ}
+    {F : E → Fin m → ℝ} {W : Set E} (hW : IsOpen W) {X : E → E} (sX : ContDiff ℝ 1 X)
+    (right : ∀ (x : ℝ → E) (t₁ t₂ : ℝ), (∀ t ∈ Set.Ioo t₁ t₂, x t ∈ W ∧ HasDerivAt x (X (x t)) t) →
+      ∀ t₀ ∈ Set.Ioo t₁ t₂, F (x t₀) = 0 → ∀ t ∈ Set.Ioo t₁ t₂, F (x t) = 0)
+    {x : E} (hx : x ∈ W) (h0 : F x = 0) (hd : DifferentiableAt ℝ F x) : fderiv ℝ F x (X x) = 0 := by
+  obtain ⟨y, hy0, ε, hε, hy⟩ :=
+    (sX.contDiffAt (x := x)).exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ 0
+  have mem : (0 : ℝ) ∈ Set.Ioo (0 - ε) (0 + ε) := ⟨by linarith, by linarith⟩
+  have near : ∀ᶠ t in 𝓝 (0 : ℝ), y t ∈ W :=
+    (hy 0 mem).continuousAt.eventually_mem (hW.mem_nhds (by rw [hy0]; exact hx))
+  obtain ⟨δ, hδ, near'⟩ := Metric.eventually_nhds_iff.1 near
+  have small : ∀ t ∈ Set.Ioo (-min ε δ) (min ε δ), t ∈ Set.Ioo (0 - ε) (0 + ε) ∧ y t ∈ W := fun t ht =>
+    ⟨⟨by linarith [ht.1, min_le_left ε δ], by linarith [ht.2, min_le_left ε δ]⟩, near' (by
+      rw [Real.dist_eq, abs_lt]
+      exact ⟨by linarith [ht.1, min_le_right ε δ], by linarith [ht.2, min_le_right ε δ]⟩)⟩
+  have mem' : (0 : ℝ) ∈ Set.Ioo (-min ε δ) (min ε δ) :=
+    ⟨neg_lt_zero.2 (lt_min hε hδ), lt_min hε hδ⟩
+  have zero := right y _ _ (fun t ht => ⟨(small t ht).2, hy t (small t ht).1⟩) 0 mem' (by rw [hy0]; exact h0)
+  have h1 : HasDerivAt (fun u => F (y u)) 0 0 :=
+    (hasDerivAt_const (0 : ℝ) (0 : Fin m → ℝ)).congr_of_eventuallyEq (by
+      filter_upwards [Ioo_mem_nhds mem'.1 mem'.2] with u hu using zero u hu)
+  have h2 := HasFDerivAt.comp_hasDerivAt (0 : ℝ) (by rw [hy0]; exact hd.hasFDerivAt) (hy 0 mem)
+  rw [hy0] at h2
+  exact h2.unique h1
+
 /-- the two changes of the masses along which the equations stay right -/
 private theorem lepton_moves {N m : ℕ} {r : ℝ} (hr : r ≠ 0) {W : Set (Fin N → ℝ)} {F : (Fin N → ℝ) → Fin m → ℝ}
     (hF : LeptonEquations r W F) {x : Fin N → ℝ} (hx : x ∈ W) (h0 : F x = 0) :
     fderiv ℝ F x x = 0 ∧ fderiv ℝ F x (fun i => x i ^ 3) = 0 := by
-  have hd : HasFDerivAt F (fderiv ℝ F x) x :=
-    ((hF.smooth.contDiffAt (hF.worlds_open.mem_nhds hx)).differentiableAt (by norm_num)).hasFDerivAt
-  -- along the two moves the equations stay right
-  have move : ∀ a : ℝ, fderiv ℝ F x (fun i => (r * x i ^ 2 + a) * x i) = 0 := by
-    intro a
-    have hf : ContDiffAt ℝ 1 (fun y : Fin N → ℝ => fun i => (r * y i ^ 2 + a) * y i) x := by fun_prop
-    obtain ⟨y, hy0, ε, hε, hy⟩ := hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ 0
-    have mem : (0 : ℝ) ∈ Set.Ioo (0 - ε) (0 + ε) := ⟨by linarith, by linarith⟩
-    have near : ∀ᶠ t in 𝓝 (0 : ℝ), y t ∈ W :=
-      (hy 0 mem).continuousAt.eventually_mem (hF.worlds_open.mem_nhds (by rw [hy0]; exact hx))
-    obtain ⟨δ, hδ, near'⟩ := Metric.eventually_nhds_iff.1 near
-    have small : ∀ t ∈ Set.Ioo (-min ε δ) (min ε δ), t ∈ Set.Ioo (0 - ε) (0 + ε) ∧ y t ∈ W := fun t ht =>
-      ⟨⟨by linarith [ht.1, min_le_left ε δ], by linarith [ht.2, min_le_left ε δ]⟩, near' (by
-        rw [Real.dist_eq, abs_lt]
-        exact ⟨by linarith [ht.1, min_le_right ε δ], by linarith [ht.2, min_le_right ε δ]⟩)⟩
-    have mem' : (0 : ℝ) ∈ Set.Ioo (-min ε δ) (min ε δ) :=
-      ⟨neg_lt_zero.2 (lt_min hε hδ), lt_min hε hδ⟩
-    have zero := hF.right y (fun _ => a) _ _
-      (fun t ht => ⟨(small t ht).2, hasDerivAt_pi.1 (hy t (small t ht).1)⟩) 0 mem'
-      (by rw [hy0]; exact h0)
-    have h1 : HasDerivAt (fun u => F (y u)) 0 0 :=
-      (hasDerivAt_const (0 : ℝ) (0 : Fin m → ℝ)).congr_of_eventuallyEq (by
-        filter_upwards [Ioo_mem_nhds mem'.1 mem'.2] with u hu using zero u hu)
-    have h2 := HasFDerivAt.comp_hasDerivAt (0 : ℝ) (by rw [hy0]; exact hd) (hy 0 mem)
-    rw [hy0] at h2
-    exact h2.unique h1
+  -- along every move of this kind the equations stay right
+  have move : ∀ a : ℝ, fderiv ℝ F x (fun i => (r * x i ^ 2 + a) * x i) = 0 := fun a =>
+    right_at_once hF.worlds_open (X := fun y i => (r * y i ^ 2 + a) * y i) (by fun_prop)
+      (fun x t₁ t₂ h => hF.right x (fun _ => a) t₁ t₂ fun t ht => ⟨(h t ht).1, hasDerivAt_pi.1 (h t ht).2⟩) hx h0
+      ((hF.smooth.contDiffAt (hF.worlds_open.mem_nhds hx)).differentiableAt (by norm_num))
   have scale : fderiv ℝ F x x = 0 := by
     have h1 := congrArg₂ (· - ·) (move 1) (move 0)
     simp only [← map_sub, sub_self] at h1
@@ -6988,15 +7091,10 @@ private theorem gapRatio_onto (x₀ : Fin 3 → ℝ) {y : Fin 3 → ℝ} (hy : y
   rw [div_eq_iff (pow_ne_zero 2 g)]
   field_simp
 
-/-- **If the neutrinos have no mass or are their own antiparticles, one smooth equation between the masses of the
-electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with
-supersymmetry, and such an equation holds for all positive masses of which the second and the third differ.** The
-equation belongs to the masses: it says that the ratio of `lepton_gap_ratio_is_steady` has the value that it has for
-them. Nothing here says which value this ratio should have. -/
-theorem one_lepton_equation_is_possible (r : ℝ) {x₀ : Fin 3 → ℝ} (pos : ∀ i, 0 < x₀ i) (dif : x₀ 1 ≠ x₀ 2) :
-    ∃ (W : Set (Fin 3 → ℝ)) (F : (Fin 3 → ℝ) → Fin 1 → ℝ), LeptonEquations r W F ∧ x₀ ∈ W ∧ F x₀ = 0 := by
-  refine ⟨gapWorlds, gapRatio x₀, ⟨(gapRatio_smooth x₀).1, (gapRatio_smooth x₀).2, fun y hy _ => gapRatio_onto x₀ hy,
-    fun x a t₁ t₂ hist t₀ ht₀ h0 t ht => funext fun n => ?_⟩, ⟨pos, dif⟩, funext fun _ => sub_self _⟩
+/-- that the ratio of the two gaps has the value of a given world is an equation that is right at every energy -/
+private theorem gap_equation (r : ℝ) (x₀ : Fin 3 → ℝ) : LeptonEquations r gapWorlds (gapRatio x₀) := by
+  refine ⟨(gapRatio_smooth x₀).1, (gapRatio_smooth x₀).2, fun y hy _ => gapRatio_onto x₀ hy,
+    fun x a t₁ t₂ hist t₀ ht₀ h0 t ht => funext fun n => ?_⟩
   have h1 := congrFun h0 n
   have h2 := same_on_stretch (f := fun u => gapRatio x₀ (x u) n) (fun u hu => ?_) ht ht₀
   · exact h2.trans h1
@@ -7010,6 +7108,43 @@ theorem one_lepton_equation_is_possible (r : ℝ) {x₀ : Fin 3 → ℝ} (pos : 
     rw [div_eq_zero_iff]
     left
     ring
+
+/-- **If the neutrinos have no mass or are their own antiparticles, one smooth equation between the masses of the
+electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with
+supersymmetry, and such an equation holds for all positive masses of which the second and the third differ.** The
+equation belongs to the masses: it says that the ratio of `lepton_gap_ratio_is_steady` has the value that it has for
+them. Nothing here says which value this ratio should have. -/
+theorem one_lepton_equation_is_possible (r : ℝ) {x₀ : Fin 3 → ℝ} (pos : ∀ i, 0 < x₀ i) (dif : x₀ 1 ≠ x₀ 2) :
+    ∃ (W : Set (Fin 3 → ℝ)) (F : (Fin 3 → ℝ) → Fin 1 → ℝ), LeptonEquations r W F ∧ x₀ ∈ W ∧ F x₀ = 0 :=
+  ⟨gapWorlds, gapRatio x₀, gap_equation r x₀, ⟨pos, dif⟩, funext fun _ => sub_self _⟩
+
+/-- where the ratio of the two gaps rests, the change of the masses is made of a common growth and of the cubes -/
+private theorem gapRatio_rest (x₀ : Fin 3 → ℝ) {y v : Fin 3 → ℝ} (hy : y ∈ gapWorlds)
+    (hv : fderiv ℝ (gapRatio x₀) y v = 0) :
+    ∃ α β : ℝ, v = α • (fun i => y i ^ 3) + β • y := by
+  have g := gap_not_zero hy
+  rw [gapRatio_slope _ hy] at hv
+  have h1 := (div_eq_zero_iff.1 (congrFun hv 0)).resolve_right (pow_ne_zero 2 g)
+  obtain ⟨β, hβ⟩ : ∃ β, -2 * v 1 / y 1 ^ 3 - -2 * v 2 / y 2 ^ 3 = β * (1 / y 1 ^ 2 - 1 / y 2 ^ 2) :=
+    ⟨_, (div_mul_cancel₀ _ g).symm⟩
+  obtain ⟨α, hα⟩ : ∃ α, -2 * v 2 / y 2 ^ 3 = α + β * (1 / y 2 ^ 2) := ⟨_, (sub_add_cancel _ _).symm⟩
+  have all : ∀ i, -2 * v i / y i ^ 3 = α + β * (1 / y i ^ 2) := by
+    have a1 : -2 * v 1 / y 1 ^ 3 = α + β * (1 / y 1 ^ 2) := by linear_combination hβ + hα
+    have a0 : -2 * v 0 / y 0 ^ 3 = α + β * (1 / y 0 ^ 2) := by
+      refine mul_right_cancel₀ g ?_
+      linear_combination h1 + (1 / y 0 ^ 2 - 1 / y 1 ^ 2) * hβ + (1 / y 1 ^ 2 - 1 / y 2 ^ 2) * a1
+    intro i
+    fin_cases i
+    · exact a0
+    · exact a1
+    · exact hα
+  refine ⟨-α / 2, -β / 2, ?_⟩
+  funext i
+  have h3 := all i
+  have p := (hy.1 i).ne'
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  field_simp at h3
+  linear_combination -h3 / 2
 
 /-- **If the neutrinos have no mass or are their own antiparticles, every independent smooth equation between the masses
 of the electron, the muon and the tau alone that stays right when the energy changes, to first order in the Standard
@@ -7027,31 +7162,2040 @@ theorem lepton_equations_follow_one_ratio {m : ℕ} {r : ℝ} (hr : r ≠ 0) {W 
     (fun y hy => hF.independent y hy.1) (fun y hy => gapRatio_onto _ hy.2) (fun y hy hy0 v hv => ?_) smooth
     (fun t => ⟨h t, pos t, dif t⟩) (fun t => funext fun _ => congrArg (· - _) (same t)) h0 t
   obtain ⟨scale, cube⟩ := lepton_moves hr hF hy.1 hy0
-  have g := gap_not_zero hy.2
-  rw [gapRatio_slope _ hy.2] at hv
-  have h1 := (div_eq_zero_iff.1 (congrFun hv 0)).resolve_right (pow_ne_zero 2 g)
-  obtain ⟨β, hβ⟩ : ∃ β, -2 * v 1 / y 1 ^ 3 - -2 * v 2 / y 2 ^ 3 = β * (1 / y 1 ^ 2 - 1 / y 2 ^ 2) :=
-    ⟨_, (div_mul_cancel₀ _ g).symm⟩
-  obtain ⟨α, hα⟩ : ∃ α, -2 * v 2 / y 2 ^ 3 = α + β * (1 / y 2 ^ 2) := ⟨_, (sub_add_cancel _ _).symm⟩
-  have all : ∀ i, -2 * v i / y i ^ 3 = α + β * (1 / y i ^ 2) := by
-    have a1 : -2 * v 1 / y 1 ^ 3 = α + β * (1 / y 1 ^ 2) := by linear_combination hβ + hα
-    have a0 : -2 * v 0 / y 0 ^ 3 = α + β * (1 / y 0 ^ 2) := by
-      refine mul_right_cancel₀ g ?_
-      linear_combination h1 + (1 / y 0 ^ 2 - 1 / y 1 ^ 2) * hβ + (1 / y 1 ^ 2 - 1 / y 2 ^ 2) * a1
-    intro i
-    fin_cases i
-    · exact a0
-    · exact a1
-    · exact hα
-  have e : v = (-α / 2) • (fun i => y i ^ 3) + (-β / 2) • y := by
-    funext i
-    have h3 := all i
-    have p := (hy.2.1 i).ne'
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    field_simp at h3
-    linear_combination -h3 / 2
+  obtain ⟨α, β, e⟩ := gapRatio_rest _ hy.2 hv
   rw [e, map_add, map_smul, map_smul, cube, scale, smul_zero, smul_zero, add_zero]
 
 end EquationsAtEveryEnergy
+
+/-! ### Equations that tie the groups together
+
+So far an equation named the quarks alone, or the electron and its two relatives alone. What changes if it may name all
+pure numbers of the Standard Model that change with the energy? There are seventeen: ten for the masses and mixings of
+the quarks, three for the masses of the electron, the muon and the tau, three for the strengths of the forces, and the
+Higgs field's own number, which says how strongly the field acts on itself. Masses stand here for pure numbers, the
+couplings of the particles to the Higgs field. The masses of the neutrinos are left out. If the neutrinos have no mass
+or are their own antiparticles, they do not matter, to first order, for the change of the other numbers. Left out as
+well is the angle that says whether the strong force tells matter from antimatter, because to first order it does not
+change (textbook, not formalised).
+
+The answer depends on three groups of numbers: those of the quarks, those of the electron and its relatives, and the
+strengths of the forces. Equations that leave out one whole group can speak about five numbers only, which stay the same
+at every energy. Equations that name all three groups are not excluded, and one is given below. If everything may be
+named, this kind of argument excludes nothing: near a given world up to sixteen independent equations are possible
+between the seventeen numbers, one fewer than there are numbers, as Heinemeyer, Mondragón, Tracas and Zoupanos recall in
+general (2019, section 2.1; not formalised).
+
+The step behind this is short. Equations that leave out a group do not notice a change of its numbers, but the law of
+change contains these numbers. So the equations stay right along the change that the law gives for every other world
+that differs in this group only (`law_elsewhere`). The differences between these changes, and their brackets, are so
+many that only the five numbers are left.
+
+As before, everything is to first order and for energies above the masses of all particles. Further particles that feel
+nothing but the forces change only the three numbers `b`, which say how the strengths change.
+-/
+
+section EquationsBetweenAllNumbers
+
+open Matrix Filter Topology
+
+/-- works out both parts of a move in words -/
+local macro "spell" : tactic => `(tactic| (
+  simp only [term, Word.bracket, Word.change, Word.flip, Word.eval, List.foldl, ite_true, Int.cast_ofNat,
+    Int.cast_neg, Int.cast_one, Int.cast_zero, Bool.false_eq_true, ite_false]
+  noncomm_ring))
+
+/-- the derivatives of a field of changes in one fixed direction -/
+private noncomputable def alongIt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (X : E → E) (v : E) : ℕ → E → E
+  | 0 => X
+  | k + 1 => fun x => fderiv ℝ (alongIt X v k) x v
+
+/-- If the equations `F = 0` do not care about a change `v` and stay right along a law `X`, then they also stay right
+along the change that the law gives for the world moved by `v`. -/
+private theorem law_elsewhere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {m : ℕ}
+    {F : E → Fin m → ℝ} {W : Set E} (hW : IsOpen W) (hF : ContDiffOn ℝ 2 F W)
+    (onto : ∀ x ∈ W, F x = 0 → Function.Surjective (fderiv ℝ F x)) {X : E → E} (aX : AnalyticOnNhd ℝ X Set.univ)
+    (hX : ∀ x ∈ W, F x = 0 → fderiv ℝ F x (X x) = 0) {v : E} (hv : ∀ x ∈ W, F x = 0 → fderiv ℝ F x v = 0) {x : E}
+    (hx : x ∈ W) (h0 : F x = 0) : fderiv ℝ F x (X (x + v)) = 0 := by
+  have sm : ∀ k, AnalyticOnNhd ℝ (alongIt X v k) Set.univ := by
+    intro k
+    induction k with
+    | zero => exact aX
+    | succ k ih => exact fun y _ => ((ContinuousLinearMap.apply ℝ E v).analyticAt _).comp (ih.fderiv y trivial)
+  have line : ∀ (y : E) (u : ℝ), HasDerivAt (fun u : ℝ => y + u • v) v u := fun y u => by
+    simpa only [one_smul, id] using ((hasDerivAt_id u).smul_const v).const_add y
+  have along : ∀ k (y : E) (u : ℝ), HasDerivAt (fun u : ℝ => alongIt X v k (y + u • v))
+      (alongIt X v (k + 1) (y + u • v)) u := fun k y u =>
+    HasFDerivAt.comp_hasDerivAt u ((sm k _ trivial).differentiableAt.hasFDerivAt) (line y u)
+  have rests : ∀ k, ∀ y ∈ W, F y = 0 → fderiv ℝ F y (alongIt X v k y) = 0 := by
+    intro k
+    induction k with
+    | zero => exact hX
+    | succ k ih =>
+      intro y hy hy0
+      have h1 := along k y 0
+      rw [zero_smul, add_zero] at h1
+      have h2 := bracket_rests hW hF onto (X := alongIt X v k) (Y := fun _ => v) (sm k).contDiff contDiff_const ih hv
+        hy hy0 h1 (hasDerivAt_const (0 : ℝ) v)
+      rwa [sub_zero] at h2
+  have der : ∀ k, iteratedDeriv k (fun u : ℝ => fderiv ℝ F x (X (x + u • v))) =
+      fun u => fderiv ℝ F x (alongIt X v k (x + u • v)) := by
+    intro k
+    induction k with
+    | zero => exact iteratedDeriv_zero
+    | succ k ih =>
+      rw [iteratedDeriv_succ, ih]
+      funext u
+      exact ((fderiv ℝ F x).hasFDerivAt.comp_hasDerivAt u (along k x u)).deriv
+  have an : AnalyticOnNhd ℝ (fun u : ℝ => fderiv ℝ F x (X (x + u • v))) Set.univ := fun u _ =>
+    ((fderiv ℝ F x).analyticAt _).comp ((aX _ trivial).comp (by fun_prop))
+  have top : analyticOrderAt (fun u : ℝ => fderiv ℝ F x (X (x + u • v))) 0 = ⊤ := by
+    refine ENat.eq_top_iff_forall_ge.2 fun n => ?_
+    refine (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero (an 0 trivial)).2 fun k _ => ?_
+    rw [der k]
+    simp only [zero_smul, add_zero]
+    exact rests k x hx h0
+  have h1 := an.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ trivial
+    (analyticOrderAt_eq_top.1 top) (Set.mem_univ (1 : ℝ))
+  simpa only [one_smul, Pi.zero_def] using h1
+
+/-- Some of the numbers of a world are the two tables `x.1`, the others are `x.2`. If equations stay right along a move
+with words and along a law whose coefficients are made of the other numbers, then they stay right along the brackets. -/
+private theorem bystander_bracket {N m : ℕ} {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {W : Set (QuarkTables N × Y)} {F : QuarkTables N × Y → Fin m → ℝ} (hW : IsOpen W) (hF : ContDiffOn ℝ 2 F W)
+    (onto : ∀ x ∈ W, F x = 0 → Function.Surjective (fderiv ℝ F x)) {V V₁ V₂ : Word × Word} (k : ℝ) {c : Y → ℝ}
+    {G : Y → Y} (sc : ContDiff ℝ 1 c) (sG : ContDiff ℝ 1 G)
+    (h1 : ∀ x ∈ W, F x = 0 → fderiv ℝ F x (wordMove V x.1, 0) = 0)
+    (h2 : ∀ x ∈ W, F x = 0 → fderiv ℝ F x (k • wordMove V₁ x.1 + c x.2 • wordMove V₂ x.1, G x.2) = 0) :
+    ∀ x ∈ W, F x = 0 → fderiv ℝ F x
+      (k • wordMove (Word.bracket V V₁) x.1 + c x.2 • wordMove (Word.bracket V V₂) x.1, 0) = 0 := by
+  intro x hx h0
+  have along := fun (U : Word × Word) (v : QuarkTables N) => word_along U x.1 v
+  have s1 : ContDiff ℝ 1 fun x : QuarkTables N × Y => (wordMove V x.1, (0 : Y)) :=
+    ((wordMove_smooth V).comp contDiff_fst).prodMk contDiff_const
+  have a1 : ContDiff ℝ 1 fun x : QuarkTables N × Y => k • wordMove V₁ x.1 :=
+    ((wordMove_smooth V₁).comp contDiff_fst).const_smul k
+  have a2 : ContDiff ℝ 1 fun x : QuarkTables N × Y => c x.2 • wordMove V₂ x.1 :=
+    (sc.comp contDiff_snd).smul ((wordMove_smooth V₂).comp contDiff_fst)
+  have s2 : ContDiff ℝ 1 fun x : QuarkTables N × Y => (k • wordMove V₁ x.1 + c x.2 • wordMove V₂ x.1, G x.2) :=
+    (a1.add a2).prodMk (sG.comp contDiff_snd)
+  have d1 : HasDerivAt (fun t : ℝ => (fun x : QuarkTables N × Y =>
+      (k • wordMove V₁ x.1 + c x.2 • wordMove V₂ x.1, G x.2)) (x + t • (wordMove V x.1, (0 : Y))))
+      (k • fderiv ℝ (wordMove V₁) x.1 (wordMove V x.1) + c x.2 • fderiv ℝ (wordMove V₂) x.1 (wordMove V x.1), 0) 0 := by
+    have h3 := (((along V₁ (wordMove V x.1)).const_smul k).add ((along V₂ (wordMove V x.1)).const_smul (c x.2))).prodMk
+      (hasDerivAt_const (0 : ℝ) (G x.2))
+    refine h3.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_zero, add_zero]
+    rfl
+  have d2 : HasDerivAt (fun t : ℝ => (fun x : QuarkTables N × Y => (wordMove V x.1, (0 : Y)))
+      (x + t • (k • wordMove V₁ x.1 + c x.2 • wordMove V₂ x.1, G x.2)))
+      (k • fderiv ℝ (wordMove V) x.1 (wordMove V₁ x.1) + c x.2 • fderiv ℝ (wordMove V) x.1 (wordMove V₂ x.1), 0) 0 := by
+    have h3 := (along V (k • wordMove V₁ x.1 + c x.2 • wordMove V₂ x.1)).prodMk (hasDerivAt_const (0 : ℝ) (0 : Y))
+    rw [map_add, map_smul, map_smul] at h3
+    exact h3
+  have h3 := bracket_rests hW hF onto s2 s1 h2 h1 hx h0 d1 d2
+  refine Eq.trans (congrArg _ ?_) h3
+  rw [Prod.mk_sub_mk, sub_zero, ← words_bracket, ← words_bracket]
+  congr 1
+  rw [smul_sub, smul_sub]
+  abel
+
+/-- The pure numbers of the Standard Model with three families that change with the energy: `x.1` are the two tables of
+the quarks, `x.2.1` the masses of the electron, the muon and the tau, `x.2.2.1` the strengths of the three forces, the
+first one normalised as in `StandardModelRuns`, and `x.2.2.2` is the Higgs field's own number, which says how strongly
+the field acts on itself. A mass stands here for the coupling of the particle to the Higgs field, which is a pure
+number. Multiplied by about 174 GeV it gives the mass. Left out are the masses of the neutrinos, and the angle that says
+whether the strong force tells matter from antimatter. To first order this angle does not change (textbook, not
+formalised). -/
+abbrev AllNumbers : Type := QuarkTables 3 × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ
+
+/-- The sum of the squares of the masses of all quarks and of the electron, the muon and the tau. Every quark counts
+three times, once for each colour. -/
+def massSum (x : AllNumbers) : ℝ :=
+  3 * (of x.1.1 * (of x.1.1)ᴴ).trace.re + 3 * (of x.1.2 * (of x.1.2)ᴴ).trace.re + ∑ i, x.2.1 i ^ 2
+
+/-- The sum of the fourth powers of the masses of all quarks and of the electron, the muon and the tau. Every quark
+counts three times, once for each colour. -/
+def massFourthSum (x : AllNumbers) : ℝ :=
+  3 * (of x.1.1 * (of x.1.1)ᴴ * (of x.1.1 * (of x.1.1)ᴴ)).trace.re +
+    3 * (of x.1.2 * (of x.1.2)ᴴ * (of x.1.2 * (of x.1.2)ᴴ)).trace.re + ∑ i, x.2.1 i ^ 4
+
+/-- At `t` the numbers of the world change with the energy by the equations of first order of the Standard Model, for
+neutrinos that have no mass or are their own antiparticles. The number `t` stands for the energy: it is its logarithm,
+divided by `16 π²`. The three numbers `b` say how the strengths of the forces change. In the Standard Model they are
+`41 / 10`, `-19 / 6` and `-7`. Further particles that feel nothing but the forces change only these three numbers. The
+coefficients are those of Luo and Xiao (2002), eqs. (3) to (9), and for the strengths those of Harrison, Krishnan and
+Scott (2010), eq. (15), where the first strength is normalised differently. -/
+structure AllNumbersRun (b : Fin 3 → ℝ) (x : ℝ → AllNumbers) (t : ℝ) : Prop where
+  quarks : StandardModelRuns (x t).2.2.1 (∑ i, (x t).2.1 i ^ 2) (fun u => of (x u).1.1) (fun u => of (x u).1.2) t
+  leptons : ∀ i, HasDerivAt (fun u => (x u).2.1 i) ((3 / 2 * (x t).2.1 i ^ 2 +
+    (massSum (x t) - 9 / 4 * (x t).2.2.1 0 ^ 2 - 9 / 4 * (x t).2.2.1 1 ^ 2)) * (x t).2.1 i) t
+  strengths : ∀ i, HasDerivAt (fun u => (x u).2.2.1 i) (b i * (x t).2.2.1 i ^ 3) t
+  higgs : HasDerivAt (fun u => (x u).2.2.2) (12 * (x t).2.2.2 ^ 2 -
+    (9 / 5 * (x t).2.2.1 0 ^ 2 + 9 * (x t).2.2.1 1 ^ 2) * (x t).2.2.2 + 27 / 100 * (x t).2.2.1 0 ^ 4 +
+    9 / 10 * (x t).2.2.1 0 ^ 2 * (x t).2.2.1 1 ^ 2 + 9 / 4 * (x t).2.2.1 1 ^ 4 + 4 * massSum (x t) * (x t).2.2.2 -
+    4 * massFourthSum (x t)) t
+
+/-- the change of the Higgs field's own number -/
+private noncomputable def higgsChange (x : AllNumbers) : ℝ :=
+  12 * x.2.2.2 ^ 2 - (9 / 5 * x.2.2.1 0 ^ 2 + 9 * x.2.2.1 1 ^ 2) * x.2.2.2 + 27 / 100 * x.2.2.1 0 ^ 4 +
+    9 / 10 * x.2.2.1 0 ^ 2 * x.2.2.1 1 ^ 2 + 9 / 4 * x.2.2.1 1 ^ 4 + 4 * massSum x * x.2.2.2 - 4 * massFourthSum x
+
+/-- the move in which the square of each table pushes its own table up and the other one down -/
+private def pushApart : Word × Word := Word.both (.add (term 1 [true]) (term (-1) [false]))
+
+/-- the change that the law gives for each world -/
+private noncomputable def allChange (b : Fin 3 → ℝ) (x : AllNumbers) : AllNumbers :=
+  ((3 / 2 : ℝ) • wordMove pushApart x.1 +
+      (massSum x - (17 / 20 * x.2.2.1 0 ^ 2 + 9 / 4 * x.2.2.1 1 ^ 2 + 8 * x.2.2.1 2 ^ 2)) •
+        wordMove (term 1 [], term 0 []) x.1 +
+      (massSum x - (1 / 4 * x.2.2.1 0 ^ 2 + 9 / 4 * x.2.2.1 1 ^ 2 + 8 * x.2.2.1 2 ^ 2)) •
+        wordMove (term 0 [], term 1 []) x.1,
+    (3 / 2 : ℝ) • (fun i => x.2.1 i ^ 3) + (massSum x - 9 / 4 * x.2.2.1 0 ^ 2 - 9 / 4 * x.2.2.1 1 ^ 2) • x.2.1,
+    (fun i => b i * x.2.2.1 i ^ 3), higgsChange x)
+
+private theorem pushApart_eval {N : ℕ} (p : QuarkTables N) : wordMove pushApart p =
+    tablePoint ((of p.1 * (of p.1)ᴴ - of p.2 * (of p.2)ᴴ) * of p.1)
+      ((of p.2 * (of p.2)ᴴ - of p.1 * (of p.1)ᴴ) * of p.2) := by
+  have e1 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, pushApart.1.eval P Q = P - Q := fun P Q => by
+    simp only [pushApart, Word.both]
+    spell
+  have e2 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, pushApart.2.eval P Q = Q - P := fun P Q => by
+    simp only [pushApart, Word.both]
+    spell
+  rw [wordMove, e1, e2]
+
+private theorem firstGrows_eval {N : ℕ} (p : QuarkTables N) : wordMove (term 1 [], term 0 []) p = tablePoint
+    (of p.1) 0 := by
+  rw [wordMove]
+  simp only [term, Word.eval, List.foldl, Int.cast_one, Int.cast_zero, Matrix.one_mul, Matrix.zero_mul]
+
+private theorem secondGrows_eval {N : ℕ} (p : QuarkTables N) : wordMove (term 0 [], term 1 []) p = tablePoint 0
+    (of p.2) := by
+  rw [wordMove]
+  simp only [term, Word.eval, List.foldl, Int.cast_one, Int.cast_zero, Matrix.one_mul, Matrix.zero_mul]
+
+/-- how a table changes by the law -/
+private theorem table_drifts {N : ℕ} (a : ℝ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+    (3 / 2 : ℝ) • ((A * Aᴴ - B * Bᴴ) * A) + a • A = energyDrift (3 / 2) (-(3 / 2)) a A B * A := by
+  rw [energyDrift, Matrix.add_mul, Matrix.add_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul,
+    Matrix.sub_mul, Complex.ofReal_neg, neg_smul, Complex.coe_smul, Complex.coe_smul, Complex.coe_smul, smul_sub]
+  abel
+
+/-- a part of a history that is read off by a continuous linear map -/
+private theorem part_changes
+    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (l : E →L[ℝ] E') {x : ℝ → E} {x' : E} {t : ℝ} (h : HasDerivAt x x' t) : HasDerivAt (fun u => l (x u)) (l x') t :=
+  l.hasFDerivAt.comp_hasDerivAt t h
+
+/-- a history with the change that the law gives obeys the law -/
+private theorem runs_of_change {b : Fin 3 → ℝ} {x : ℝ → AllNumbers} {t : ℝ} (h : HasDerivAt x (allChange b (x t)) t) :
+    AllNumbersRun b x t := by
+  have h1 : HasDerivAt (fun u => (x u).1) (allChange b (x t)).1 t := part_changes (ContinuousLinearMap.fst ℝ _ _) h
+  have h2 : HasDerivAt (fun u => (x u).2) (allChange b (x t)).2 t := part_changes (ContinuousLinearMap.snd ℝ _ _) h
+  have h3 : HasDerivAt (fun u => (x u).2.1) (allChange b (x t)).2.1 t :=
+    part_changes (ContinuousLinearMap.fst ℝ _ _) h2
+  have h4 : HasDerivAt (fun u => (x u).2.2) (allChange b (x t)).2.2 t :=
+    part_changes (ContinuousLinearMap.snd ℝ _ _) h2
+  have h5 : HasDerivAt (fun u => (x u).2.2.1) (allChange b (x t)).2.2.1 t :=
+    part_changes (ContinuousLinearMap.fst ℝ _ _) h4
+  have h6 : HasDerivAt (fun u => (x u).2.2.2) (allChange b (x t)).2.2.2 t :=
+    part_changes (ContinuousLinearMap.snd ℝ _ _) h4
+  have h7 : HasDerivAt (fun u => (x u).1.1) (allChange b (x t)).1.1 t :=
+    part_changes (ContinuousLinearMap.fst ℝ _ _) h1
+  have h8 : HasDerivAt (fun u => (x u).1.2) (allChange b (x t)).1.2 t :=
+    part_changes (ContinuousLinearMap.snd ℝ _ _) h1
+  refine ⟨fun i j => ⟨?_, ?_⟩, fun i => ?_, fun i => hasDerivAt_pi.1 h5 i, h6⟩
+  · refine (hasDerivAt_pi.1 (hasDerivAt_pi.1 h7 i) j).congr_deriv ?_
+    rw [← table_drifts]
+    simp only [allChange, pushApart_eval, firstGrows_eval, secondGrows_eval]
+    change ((3 / 2 : ℝ) • ((of (x t).1.1 * (of (x t).1.1)ᴴ - of (x t).1.2 * (of (x t).1.2)ᴴ) * of (x t).1.1) +
+      (_ : ℝ) • of (x t).1.1 + (_ : ℝ) • (0 : Matrix (Fin 3) (Fin 3) ℂ)) i j = _
+    rw [smul_zero, add_zero]
+    rfl
+  · refine (hasDerivAt_pi.1 (hasDerivAt_pi.1 h8 i) j).congr_deriv ?_
+    rw [← table_drifts]
+    simp only [allChange, pushApart_eval, firstGrows_eval, secondGrows_eval]
+    change ((3 / 2 : ℝ) • ((of (x t).1.2 * (of (x t).1.2)ᴴ - of (x t).1.1 * (of (x t).1.1)ᴴ) * of (x t).1.2) +
+      (_ : ℝ) • (0 : Matrix (Fin 3) (Fin 3) ℂ) + (_ : ℝ) • of (x t).1.2) i j = _
+    rw [smul_zero, add_zero]
+    rfl
+  · refine (hasDerivAt_pi.1 h3 i).congr_deriv ?_
+    change (3 / 2 : ℝ) * (x t).2.1 i ^ 3 + _ * (x t).2.1 i = _
+    ring
+
+private theorem analytic_trace {N : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : E → Matrix (Fin N) (Fin N) ℂ} (hF : ∀ i j, AnalyticOnNhd ℝ (fun p => F p i j) Set.univ) :
+    AnalyticOnNhd ℝ (fun p => (F p).trace.re) Set.univ := fun p _ =>
+  (Complex.reCLM.analyticAt _).comp (Finset.analyticAt_fun_sum _ fun i _ => hF i i p trivial)
+
+/-- the change that the law gives is analytic in the numbers of the world -/
+private theorem allChange_analytic (b : Fin 3 → ℝ) : AnalyticOnNhd ℝ (allChange b) Set.univ := by
+  intro x _
+  have t : AnalyticAt ℝ (fun x : AllNumbers => x.1) x := analyticAt_fst
+  have y : ∀ i, AnalyticAt ℝ (fun x : AllNumbers => x.2.1 i) x := fun i =>
+    (((ContinuousLinearMap.proj i : (Fin 3 → ℝ) →L[ℝ] ℝ).comp (ContinuousLinearMap.fst ℝ _ _)).comp
+      (ContinuousLinearMap.snd ℝ _ _)).analyticAt x
+  have g : ∀ i, AnalyticAt ℝ (fun x : AllNumbers => x.2.2.1 i) x := fun i =>
+    (((ContinuousLinearMap.proj i : (Fin 3 → ℝ) →L[ℝ] ℝ).comp (ContinuousLinearMap.fst ℝ _ _)).comp
+      ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))).analyticAt x
+  have h : AnalyticAt ℝ (fun x : AllNumbers => x.2.2.2) x :=
+    (((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)).comp
+      (ContinuousLinearMap.snd ℝ _ _)).analyticAt x
+  have P := analytic_mul (analytic_tables (N := 3)).1 (analytic_adjoint analytic_tables.1)
+  have Q := analytic_mul (analytic_tables (N := 3)).2 (analytic_adjoint analytic_tables.2)
+  have tP : AnalyticAt ℝ (fun x : AllNumbers => (of x.1.1 * (of x.1.1)ᴴ).trace.re) x :=
+    (analytic_trace P x.1 trivial).comp t
+  have tQ : AnalyticAt ℝ (fun x : AllNumbers => (of x.1.2 * (of x.1.2)ᴴ).trace.re) x :=
+    (analytic_trace Q x.1 trivial).comp t
+  have tPP : AnalyticAt ℝ (fun x : AllNumbers => (of x.1.1 * (of x.1.1)ᴴ * (of x.1.1 * (of x.1.1)ᴴ)).trace.re) x :=
+    (analytic_trace (analytic_mul P P) x.1 trivial).comp t
+  have tQQ : AnalyticAt ℝ (fun x : AllNumbers => (of x.1.2 * (of x.1.2)ᴴ * (of x.1.2 * (of x.1.2)ᴴ)).trace.re) x :=
+    (analytic_trace (analytic_mul Q Q) x.1 trivial).comp t
+  have g0 := g 0
+  have g1 := g 1
+  have g2 := g 2
+  have w : ∀ V : Word × Word, AnalyticAt ℝ (fun x : AllNumbers => wordMove V x.1) x := fun V =>
+    (analytic_pair (analytic_mul (analytic_word V.1) analytic_tables.1)
+      (analytic_mul (analytic_word V.2) analytic_tables.2) x.1 trivial).comp t
+  have mS : AnalyticAt ℝ massSum x :=
+    ((analyticAt_const.mul tP).add (analyticAt_const.mul tQ)).add
+      (Finset.analyticAt_fun_sum _ fun i _ => (y i).pow 2)
+  have mF : AnalyticAt ℝ massFourthSum x :=
+    ((analyticAt_const.mul tPP).add (analyticAt_const.mul tQQ)).add
+      (Finset.analyticAt_fun_sum _ fun i _ => (y i).pow 4)
+  have a1 : AnalyticAt ℝ (fun x : AllNumbers =>
+      massSum x - (17 / 20 * x.2.2.1 0 ^ 2 + 9 / 4 * x.2.2.1 1 ^ 2 + 8 * x.2.2.1 2 ^ 2)) x := by fun_prop
+  have a2 : AnalyticAt ℝ (fun x : AllNumbers =>
+      massSum x - (1 / 4 * x.2.2.1 0 ^ 2 + 9 / 4 * x.2.2.1 1 ^ 2 + 8 * x.2.2.1 2 ^ 2)) x := by fun_prop
+  have a3 : AnalyticAt ℝ (fun x : AllNumbers => massSum x - 9 / 4 * x.2.2.1 0 ^ 2 - 9 / 4 * x.2.2.1 1 ^ 2) x := by
+    fun_prop
+  have a4 : AnalyticAt ℝ higgsChange x := by
+    unfold higgsChange
+    fun_prop
+  have p1 : AnalyticAt ℝ (fun x : AllNumbers => (3 / 2 : ℝ) • (fun i => x.2.1 i ^ 3) +
+      (massSum x - 9 / 4 * x.2.2.1 0 ^ 2 - 9 / 4 * x.2.2.1 1 ^ 2) • x.2.1) x :=
+    AnalyticAt.pi fun i => (analyticAt_const.mul ((y i).pow 3)).add (a3.mul (y i))
+  have p2 : AnalyticAt ℝ (fun x : AllNumbers => fun i => b i * x.2.2.1 i ^ 3) x :=
+    AnalyticAt.pi fun i => analyticAt_const.mul ((g i).pow 3)
+  have p0 : AnalyticAt ℝ (fun x : AllNumbers => (3 / 2 : ℝ) • wordMove pushApart x.1) x :=
+    (analyticAt_const (v := (3 / 2 : ℝ))).smul (w pushApart)
+  exact ((p0.add (a1.smul (w _))).add (a2.smul (w _))).prod (p1.prod (p2.prod a4))
+
+/-- a direction along which equations stay right exactly is quiet -/
+private theorem free_direction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m : ℕ} {F : E → Fin m → ℝ}
+    {W : Set E}
+    (hW : IsOpen W) {x v : E} (hx : x ∈ W) (hd : DifferentiableAt ℝ F x)
+    (free : ∀ t : ℝ, x + t • v ∈ W → F (x + t • v) = 0) : fderiv ℝ F x v = 0 := by
+  have line : HasDerivAt (fun t : ℝ => x + t • v) v 0 := by
+    simpa only [one_smul, id] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+  have h1 : HasFDerivAt F (fderiv ℝ F x) (x + (0 : ℝ) • v) := by
+    rw [zero_smul, add_zero]
+    exact hd.hasFDerivAt
+  have h2 : HasDerivAt (fun t : ℝ => F (x + t • v)) 0 0 := by
+    refine (hasDerivAt_const (0 : ℝ) (0 : Fin m → ℝ)).congr_of_eventuallyEq ?_
+    filter_upwards [line.continuousAt.eventually_mem (hW.mem_nhds (by rwa [zero_smul, add_zero]))] with t ht
+    exact free t ht
+  exact (h1.comp_hasDerivAt (0 : ℝ) line).unique h2
+
+/-- `F = 0` stands for `m` equations between the numbers of a world, on the open set `W` of worlds. `F` has there
+continuous second derivatives. The equations are independent: at a world that obeys them, small changes of its numbers
+can change the `m` numbers `F` in every direction. And a turning of the left-handed pairs and of the right-handed quarks
+of both kinds does not matter: a world that obeys the equations still does after the turning, if it still lies in `W`.
+So all that the equations see of the quarks is their masses and mixings. -/
+structure WorldEquations {m : ℕ} (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) : Prop where
+  worlds_open : IsOpen W
+  smooth : ContDiffOn ℝ 2 F W
+  independent : ∀ x ∈ W, F x = 0 → Function.Surjective (fderiv ℝ F x)
+  turned : ∀ (A B U V V' : Matrix (Fin 3) (Fin 3) ℂ) (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ), U * Uᴴ = 1 → V * Vᴴ = 1 →
+    V' * V'ᴴ = 1 → (tablePoint A B, y) ∈ W → (tablePoint (U * A * V) (U * B * V'), y) ∈ W → F (tablePoint A B, y) = 0 →
+      F (tablePoint (U * A * V) (U * B * V'), y) = 0
+
+/-- The equations `F = 0` are right at every energy as soon as they are right at one. Between `t₁` and `t₂` the numbers
+of a world change with the energy by the law `AllNumbersRun b`, and the world stays in `W`. If it obeys the equations at
+one of these energies, it obeys them at all of them. The demand is made for every such history, so for every world that
+obeys the equations and not only for ours. -/
+def AlwaysRight {m : ℕ} (b : Fin 3 → ℝ) (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) : Prop :=
+  ∀ (x : ℝ → AllNumbers) (t₁ t₂ : ℝ), (∀ t ∈ Set.Ioo t₁ t₂, x t ∈ W ∧ AllNumbersRun b x t) →
+    ∀ t₀ ∈ Set.Ioo t₁ t₂, F (x t₀) = 0 → ∀ t ∈ Set.Ioo t₁ t₂, F (x t) = 0
+
+section quiet
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ}
+
+private theorem WorldEquations.differentiableAt (hF : WorldEquations W F) {x : AllNumbers} (hx : x ∈ W) :
+    DifferentiableAt ℝ F x :=
+  ((hF.smooth x hx).contDiffAt (hF.worlds_open.mem_nhds hx)).differentiableAt (by norm_num)
+
+private theorem WorldEquations.restrict (hF : WorldEquations W F) {W₁ : Set AllNumbers} (h1 : W₁ ⊆ W) (h2 : IsOpen W₁) :
+    WorldEquations W₁ F :=
+  ⟨h2, hF.smooth.mono h1, fun x hx => hF.independent x (h1 hx), fun A B U V V' y hU hV hV' h h' =>
+    hF.turned A B U V V' y hU hV hV' (h1 h) (h1 h')⟩
+
+/-- equations that are right at every energy do not change along the change that the law gives -/
+private theorem law_quiet (hF : WorldEquations W F) {b : Fin 3 → ℝ} (hR : AlwaysRight b W F) :
+    ∀ x ∈ W, F x = 0 → fderiv ℝ F x (allChange b x) = 0 := fun _ hx h0 =>
+  right_at_once hF.worlds_open (allChange_analytic b).contDiff (fun x t₁ t₂ h => hR x t₁ t₂ fun t ht =>
+    ⟨(h t ht).1, runs_of_change (h t ht).2⟩) hx h0 (hF.differentiableAt hx)
+
+/-- turnings of the quarks' tables are quiet -/
+private theorem turning_quiet_all (hF : WorldEquations W F) {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0)
+    {Z Z' Z'' : Matrix (Fin 3) (Fin 3) ℂ} (hZ : Zᴴ = -Z) (hZ' : Z'ᴴ = -Z') (hZ'' : Z''ᴴ = -Z'') :
+    fderiv ℝ F x (tablePoint (Z * of x.1.1 + of x.1.1 * Z') (Z * of x.1.2 + of x.1.2 * Z''), 0) = 0 := by
+  obtain ⟨U, U0, hU, dU⟩ := turning_path hZ
+  obtain ⟨V, V0, hV, dV⟩ := turning_path hZ'
+  obtain ⟨V', V0', hV', dV'⟩ := turning_path hZ''
+  have cst : ∀ (X : Matrix (Fin 3) (Fin 3) ℂ) (i j : Fin 3),
+      HasDerivAt (fun _ : ℝ => X i j) ((0 : Matrix (Fin 3) (Fin 3) ℂ) i j) 0 := fun X i j => hasDerivAt_const _ _
+  have dA := entries_mul (entries_mul dU (cst (of x.1.1))) dV
+  have dB := entries_mul (entries_mul dU (cst (of x.1.2))) dV'
+  have path := ((hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => dA i j).prodMk
+      (hasDerivAt_pi.2 fun i => hasDerivAt_pi.2 fun j => dB i j)).prodMk (hasDerivAt_const (0 : ℝ) x.2)
+  have hp : (tablePoint (U 0 * of x.1.1 * V 0) (U 0 * of x.1.2 * V' 0), x.2) = x := by
+    rw [U0, V0, V0', Matrix.one_mul, Matrix.one_mul, Matrix.mul_one, Matrix.mul_one]
+    rfl
+  have h1 : HasFDerivAt F (fderiv ℝ F x) (tablePoint (U 0 * of x.1.1 * V 0) (U 0 * of x.1.2 * V' 0), x.2) := by
+    rw [hp]
+    exact (hF.differentiableAt hx).hasFDerivAt
+  have h2 := h1.comp_hasDerivAt (0 : ℝ) path
+  have h3 : HasDerivAt (fun u => F (tablePoint (U u * of x.1.1 * V u) (U u * of x.1.2 * V' u), x.2)) 0 0 := by
+    refine (hasDerivAt_const (0 : ℝ) (0 : Fin m → ℝ)).congr_of_eventuallyEq ?_
+    have near : ∀ᶠ u in 𝓝 (0 : ℝ), (tablePoint (U u * of x.1.1 * V u) (U u * of x.1.2 * V' u), x.2) ∈ W :=
+      path.continuousAt.eventually_mem (hF.worlds_open.mem_nhds (by rw [← hp] at hx; exact hx))
+    filter_upwards [near] with u hu
+    exact hF.turned _ _ _ _ _ _ (hU u) (hV u) (hV' u) hx hu h0
+  have h4 := h2.unique h3
+  rw [U0, V0, V0'] at h4
+  simp only [Matrix.one_mul, Matrix.mul_one, Matrix.mul_zero, add_zero] at h4
+  exact h4
+
+end quiet
+
+section parts
+variable {M : Type*} [AddCommGroup M] [Module ℝ M] (L : AllNumbers →ₗ[ℝ] M)
+
+/-- a linear map on all numbers is the sum of its four parts -/
+private theorem four_parts (q : QuarkTables 3) (y g : Fin 3 → ℝ) (h : ℝ) :
+    L (q, y, g, h) = L (q, 0) + L (0, y, 0) + L (0, 0, g, 0) + h • L (0, 0, 0, 1) := by
+  rw [← map_smul, ← map_add, ← map_add, ← map_add]
+  congr 1
+  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+
+/-- what a linear map sees of the change that the law gives for a world -/
+private theorem law_in_parts (b : Fin 3 → ℝ) (q : QuarkTables 3) (y g : Fin 3 → ℝ) (h : ℝ) :
+    L (allChange b (q, y, g, h)) = (3 / 2 : ℝ) • L (wordMove pushApart q, 0) +
+      (massSum (q, y, g, h) - (17 / 20 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)) • L (tablePoint (of q.1) 0, 0) +
+      (massSum (q, y, g, h) - (1 / 4 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)) • L (tablePoint 0 (of q.2), 0) +
+      (3 / 2 : ℝ) • L (0, fun i => y i ^ 3, 0) +
+      (massSum (q, y, g, h) - 9 / 4 * g 0 ^ 2 - 9 / 4 * g 1 ^ 2) • L (0, y, 0) +
+      L (0, 0, fun i => b i * g i ^ 3, 0) + higgsChange (q, y, g, h) • L (0, 0, 0, 1) := by
+  rw [allChange, four_parts, firstGrows_eval, secondGrows_eval]
+  have e1 : ∀ (c d e : ℝ) (u v w : QuarkTables 3), L (c • u + d • v + e • w, 0) =
+      c • L (u, 0) + d • L (v, 0) + e • L (w, 0) := fun c d e u v w => by
+    rw [← map_smul, ← map_smul, ← map_smul, ← map_add, ← map_add]
+    congr 1
+    simp
+  have e2 : ∀ (c d : ℝ) (u v : Fin 3 → ℝ), L (0, c • u + d • v, 0) = c • L (0, u, 0) + d • L (0, v, 0) :=
+    fun c d u v => by
+      rw [← map_smul, ← map_smul, ← map_add]
+      congr 1
+      simp
+  rw [e1, e2]
+  simp only [← add_assoc]
+
+/-- the tables of the quarks are the sum of the up-type and of the down-type table -/
+private theorem two_tables (q : QuarkTables 3) : L (tablePoint (of q.1) 0, 0) + L (tablePoint 0 (of q.2), 0) = L
+    (q, 0) := by
+  rw [← map_add]
+  congr 1
+  refine Prod.ext (Prod.ext ?_ ?_) ?_
+  · exact add_zero _
+  · exact zero_add _
+  · exact add_zero _
+
+end parts
+
+private theorem massSum_changes (q : QuarkTables 3) (y g g' : Fin 3 → ℝ) (h : ℝ) :
+    massSum (q, y, g, h) = massSum (q, 0, g', h) + ∑ i, y i ^ 2 ∧
+      massFourthSum (q, y, g, h) = massFourthSum (q, 0, g', h) + ∑ i, y i ^ 4 := by
+  constructor
+  · simp [massSum]
+  · simp [massFourthSum]
+
+section quiet
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ}
+
+/-- the law at a world that differs from `x` only by a quiet change `v` -/
+private theorem law_quiet_elsewhere (hF : WorldEquations W F) {b : Fin 3 → ℝ} (hR : AlwaysRight b W F) {v : AllNumbers}
+    (hv : ∀ x ∈ W, F x = 0 → fderiv ℝ F x v = 0) {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) :
+    fderiv ℝ F x (allChange b (x + v)) = 0 :=
+  law_elsewhere hF.worlds_open hF.smooth hF.independent (allChange_analytic b) (law_quiet hF hR) hv hx h0
+
+/-- equations that leave out the electron and its relatives: the growth of both tables is quiet, and so is the Higgs
+field's own number -/
+private theorem quiet_without_leptons (hF : WorldEquations W F) {b : Fin 3 → ℝ} (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, v, 0) = 0) {x : AllNumbers} (hx : x ∈ W)
+    (h0 : F x = 0) : fderiv ℝ F x (0, 0, 0, 1) = 0 ∧ fderiv ℝ F x (x.1, 0) = 0 ∧
+      fderiv ℝ F x ((3 / 2 : ℝ) • wordMove pushApart x.1 +
+        (-(3 / 5) * x.2.2.1 0 ^ 2) • wordMove (term 1 [], term 0 []) x.1, 0, fun i => b i * x.2.2.1 i ^ 3, 0) = 0 := by
+  obtain ⟨q, y, g, h⟩ := x
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F (q, y, g, h)).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F (q, y, g, h) v = L v := fun v => by rw [hL]; rfl
+  have lep : ∀ v : Fin 3 → ℝ, L (0, v, 0) = 0 := fun v => by rw [← val]; exact free _ hx h0 v
+  have law : ∀ y' : Fin 3 → ℝ, L (allChange b (q, y', g, h)) = 0 := fun y' => by
+    have h1 := law_quiet_elsewhere hF hR (v := (0, y' - y, 0)) (fun x hx h0 => free x hx h0 _) hx h0
+    have e : ((q, y, g, h) : AllNumbers) + (0, y' - y, 0) = (q, y', g, h) := by
+      refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+    rwa [e, val] at h1
+  simp only [val]
+  have l0 := law 0
+  have l1 := law ![1, 0, 0]
+  have l2 := law ![2, 0, 0]
+  have s1 := massSum_changes q ![1, 0, 0] g g h
+  have s2 := massSum_changes q ![2, 0, 0] g g h
+  simp only [Fin.sum_univ_three, cons_val_zero, cons_val_one, cons_val_two, tail_cons, head_cons] at s1 s2
+  rw [law_in_parts, lep, lep] at l0 l1 l2
+  have t := two_tables L q
+  have w : L (0, 0, 0, 1) = 0 := by
+    have h2 : (48 : ℝ) • L (0, 0, 0, 1) = 0 := by
+      simp only [higgsChange, s1, s2] at l0 l1 l2
+      linear_combination (norm := module) (4 : ℝ) • l1 - l2 - (3 : ℝ) • l0
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  have u : L (q, 0) = 0 := by
+    rw [w] at l0 l1
+    rw [s1.1] at l1
+    rw [← t]
+    linear_combination (norm := module) l1 - l0
+  refine ⟨w, u, ?_⟩
+  rw [four_parts, lep, firstGrows_eval]
+  have e1 : ∀ (c d : ℝ) (u v : QuarkTables 3), L (c • u + d • v, 0) = c • L (u, 0) + d • L (v, 0) :=
+    fun c d u v => by
+      rw [← map_smul, ← map_smul, ← map_add]
+      congr 1
+      simp
+  rw [e1]
+  rw [w] at l0 ⊢
+  rw [← t] at u
+  linear_combination (norm := module) l0 -
+    (massSum (q, 0, g, h) - (1 / 4 * g 0 ^ 2 + 9 / 4 * g 1 ^ 2 + 8 * g 2 ^ 2)) • u
+
+end quiet
+
+section quiet
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ}
+
+/-- equations that leave out the strengths of the forces: the growth of each table and of the masses of the electron and
+its relatives is quiet, and so is the Higgs field's own number -/
+private theorem quiet_without_strengths (hF : WorldEquations W F) {b : Fin 3 → ℝ} (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, 0, v, 0) = 0) {x : AllNumbers} (hx : x ∈ W)
+    (h0 : F x = 0) : fderiv ℝ F x (0, 0, 0, 1) = 0 ∧ fderiv ℝ F x (tablePoint (of x.1.1) 0, 0) = 0 ∧
+      fderiv ℝ F x (tablePoint 0 (of x.1.2), 0) = 0 ∧ fderiv ℝ F x (0, x.2.1, 0) = 0 ∧
+      fderiv ℝ F x (wordMove pushApart x.1, fun i => x.2.1 i ^ 3, 0) = 0 := by
+  obtain ⟨q, y, g, h⟩ := x
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F (q, y, g, h)).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F (q, y, g, h) v = L v := fun v => by rw [hL]; rfl
+  have str : ∀ v : Fin 3 → ℝ, L (0, 0, v, 0) = 0 := fun v => by rw [← val]; exact free _ hx h0 v
+  have law : ∀ g' : Fin 3 → ℝ, L (allChange b (q, y, g', h)) = 0 := fun g' => by
+    have h1 := law_quiet_elsewhere hF hR (v := (0, 0, g' - g, 0)) (fun x hx h0 => free x hx h0 _) hx h0
+    have e : ((q, y, g, h) : AllNumbers) + (0, 0, g' - g, 0) = (q, y, g', h) := by
+      refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+    rwa [e, val] at h1
+  simp only [val]
+  have mS : ∀ g' : Fin 3 → ℝ, massSum (q, y, g', h) = massSum (q, y, 0, h) := fun _ => rfl
+  have mF : ∀ g' : Fin 3 → ℝ, massFourthSum (q, y, g', h) = massFourthSum (q, y, 0, h) := fun _ => rfl
+  have l0 := law 0
+  have l1 := law ![1, 0, 0]
+  have l2 := law ![2, 0, 0]
+  have l3 := law ![0, 1, 0]
+  have l4 := law ![0, 0, 1]
+  rw [law_in_parts, str] at l0 l1 l2 l3 l4
+  simp only [higgsChange, mS ![1, 0, 0], mF ![1, 0, 0], mS ![2, 0, 0], mF ![2, 0, 0], mS ![0, 1, 0], mF ![0, 1, 0],
+    mS ![0, 0, 1], mF ![0, 0, 1], cons_val_zero, cons_val_one, cons_val_two, tail_cons, head_cons, Pi.zero_apply]
+    at l0 l1 l2 l3 l4
+  -- the strong force alone
+  have u : L (tablePoint (of q.1) 0, 0) + L (tablePoint 0 (of q.2), 0) = 0 := by
+    have h2 : (8 : ℝ) • (L (tablePoint (of q.1) 0, 0) + L (tablePoint 0 (of q.2), 0)) = 0 := by
+      linear_combination (norm := module) l0 - l4
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  -- two strengths of the first force
+  have w : L (0, 0, 0, 1) = 0 := by
+    have h2 : (81 / 25 : ℝ) • L (0, 0, 0, 1) = 0 := by
+      linear_combination (norm := module) l2 - (4 : ℝ) • l1 + (3 : ℝ) • l0
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  have v : L (0, y, 0) = 0 := by
+    have h2 : (9 / 4 : ℝ) • L (0, y, 0) = 0 := by
+      rw [w] at l0 l3
+      linear_combination (norm := module) l0 - l3 - (9 / 4 : ℝ) • u
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  rw [w, v] at l0 l1
+  have a : L (tablePoint (of q.1) 0, 0) = 0 := by
+    have h2 : (3 / 5 : ℝ) • L (tablePoint (of q.1) 0, 0) = 0 := by
+      linear_combination (norm := module) l0 - l1 - (1 / 4 : ℝ) • u
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  rw [a, zero_add] at u
+  refine ⟨w, a, u, v, ?_⟩
+  have h2 : (3 / 2 : ℝ) • (L (wordMove pushApart q, 0) + L (0, fun i => y i ^ 3, 0)) = 0 := by
+    rw [a, u] at l0
+    linear_combination (norm := module) l0
+  have h3 := (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  rw [← map_add] at h3
+  refine Eq.trans (congrArg L ?_) h3
+  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+
+/-- equations that leave out the quarks: the growth of the masses of the electron and its relatives is quiet, and so is
+the Higgs field's own number -/
+private theorem quiet_without_quarks (hF : WorldEquations W F) {b : Fin 3 → ℝ} (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : QuarkTables 3, fderiv ℝ F x (v, 0) = 0) {x : AllNumbers} (hx : x ∈ W)
+    (h0 : F x = 0) : fderiv ℝ F x (0, 0, 0, 1) = 0 ∧ fderiv ℝ F x (0, x.2.1, 0) = 0 ∧
+      fderiv ℝ F x (0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, fun i => b i * x.2.2.1 i ^ 3, 0) = 0 := by
+  obtain ⟨q, y, g, h⟩ := x
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F (q, y, g, h)).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F (q, y, g, h) v = L v := fun v => by rw [hL]; rfl
+  have qua : ∀ v : QuarkTables 3, L (v, 0) = 0 := fun v => by rw [← val]; exact free _ hx h0 v
+  have law : ∀ q' : QuarkTables 3, L (allChange b (q', y, g, h)) = 0 := fun q' => by
+    have h1 := law_quiet_elsewhere hF hR (v := (q' - q, 0)) (fun x hx h0 => free x hx h0 _) hx h0
+    have e : ((q, y, g, h) : AllNumbers) + (q' - q, 0) = (q', y, g, h) := by
+      refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+    rwa [e, val] at h1
+  simp only [val]
+  -- `t` times the table that treats all families alike
+  have mS : ∀ t : ℝ, massSum (tablePoint ((t : ℂ) • 1) 0, y, g, h) = 9 * t ^ 2 + ∑ i, y i ^ 2 ∧
+      massFourthSum (tablePoint ((t : ℂ) • 1) 0, y, g, h) = 9 * t ^ 4 + ∑ i, y i ^ 4 := fun t => by
+    have e1 : ((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * ((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))ᴴ =
+        ((t ^ 2 : ℝ) : ℂ) • 1 := by
+      rw [conjTranspose_smul, conjTranspose_one, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul,
+        Complex.star_def, Complex.conj_ofReal]
+      push_cast
+      rw [pow_two]
+    have e2 : ∀ s : ℝ, ((s : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)).trace.re = 3 * s := fun s => by
+      rw [trace_smul, trace_one, Fintype.card_fin, smul_eq_mul, Complex.re_ofReal_mul]
+      norm_num
+      ring
+    have e3 : (((t ^ 2 : ℝ) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * (((t ^ 2 : ℝ) : ℂ) • 1) =
+        ((t ^ 4 : ℝ) : ℂ) • 1 := by
+      rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul]
+      push_cast
+      ring_nf
+    constructor
+    · change 3 * (((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * ((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))ᴴ).trace.re +
+        3 * ((0 : Matrix (Fin 3) (Fin 3) ℂ) * (0 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ).trace.re + ∑ i, y i ^ 2 = _
+      rw [e1, e2, Matrix.zero_mul, trace_zero, Complex.zero_re]
+      ring
+    · change 3 * (((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * ((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))ᴴ *
+        (((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * ((t : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))ᴴ)).trace.re +
+        3 * ((0 : Matrix (Fin 3) (Fin 3) ℂ) * (0 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ *
+          ((0 : Matrix (Fin 3) (Fin 3) ℂ) * (0 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ)).trace.re + ∑ i, y i ^ 4 = _
+      rw [e1, e3, e2, Matrix.zero_mul, Matrix.zero_mul, trace_zero, Complex.zero_re]
+      ring
+  have l0 := law (tablePoint (((0 : ℝ) : ℂ) • 1) 0)
+  have l1 := law (tablePoint (((1 : ℝ) : ℂ) • 1) 0)
+  have l2 := law (tablePoint (((2 : ℝ) : ℂ) • 1) 0)
+  rw [law_in_parts, qua, qua, qua] at l0 l1 l2
+  simp only [higgsChange, (mS 0).1, (mS 0).2, (mS 1).1, (mS 1).2, (mS 2).1, (mS 2).2] at l0 l1 l2
+  have w : L (0, 0, 0, 1) = 0 := by
+    have h2 : (432 : ℝ) • L (0, 0, 0, 1) = 0 := by
+      linear_combination (norm := module) (4 : ℝ) • l1 - l2 - (3 : ℝ) • l0
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  have v : L (0, y, 0) = 0 := by
+    have h2 : (9 : ℝ) • L (0, y, 0) = 0 := by
+      rw [w] at l0 l1
+      linear_combination (norm := module) l1 - l0
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  refine ⟨w, v, ?_⟩
+  rw [w, v] at l0
+  have h3 : (3 / 2 : ℝ) • L (0, fun i => y i ^ 3, 0) + L (0, 0, fun i => b i * g i ^ 3, 0) = 0 := by
+    linear_combination (norm := module) l0
+  rw [← map_smul, ← map_add] at h3
+  refine Eq.trans (congrArg L ?_) h3
+  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> simp
+
+end quiet
+
+section quiet
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ}
+
+private theorem AlwaysRight.restrict {b : Fin 3 → ℝ} (hR : AlwaysRight b W F) {W₁ : Set AllNumbers} (h1 : W₁ ⊆ W) :
+    AlwaysRight b W₁ F := fun x t₁ t₂ h => hR x t₁ t₂ fun t ht => ⟨h1 (h t ht).1, (h t ht).2⟩
+
+/-- the equations stay right along the move with the words `V.1` and `V.2` -/
+private def MoveQuiet (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) (V : Word × Word) : Prop :=
+  ∀ x ∈ W, F x = 0 → fderiv ℝ F x (wordMove V x.1, 0) = 0
+
+private theorem moves_closed (hF : WorldEquations W F) : ClosedMoves 3 (MoveQuiet W F) where
+  bracket := by
+    intro V V' hV hV' x hx h0
+    have h1 := bystander_bracket hF.worlds_open hF.smooth hF.independent (V := V) (V₁ := V') (V₂ := V') 1
+      (c := fun _ => 0) (G := fun _ => 0) contDiff_const contDiff_const hV (fun x hx h0 => by
+        rw [one_smul, zero_smul, add_zero]
+        exact hV' x hx h0) x hx h0
+    rwa [one_smul, zero_smul, add_zero] at h1
+  simpler := by
+    intro V U n hn z k k' hV h1 h2 x hx h0
+    exact simpler_move (L := (fderiv ℝ F x).toLinearMap ∘ₗ LinearMap.inl ℝ _ _) (A := of x.1.1) (B := of x.1.2)
+      (fun Z Z' Z'' hZ hZ' hZ'' => turning_quiet_all hF hx h0 hZ hZ' hZ'') hn z k k' (hV x hx h0) h1 h2
+
+/-- equal words give equal moves -/
+private theorem wordMove_eq {N : ℕ} {V U : Word × Word} (n : ℝ)
+    (h1 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.1.eval P Q = n • U.1.eval P Q)
+    (h2 : ∀ P Q : Matrix (Fin N) (Fin N) ℂ, V.2.eval P Q = n • U.2.eval P Q) (p : QuarkTables N) :
+    wordMove V p = n • wordMove U p := by
+  rw [wordMove, wordMove, ← point_smul, h1, h2, Matrix.smul_mul, Matrix.smul_mul]
+
+/-- the growth of both tables -/
+private def growBoth : Word × Word := (term 1 [], term 1 [])
+/-- the growth of the up-type table -/
+private def growFirst : Word × Word := (term 1 [], term 0 [])
+
+private theorem growBoth_eval {N : ℕ} (p : QuarkTables N) : wordMove growBoth p = p := by
+  rw [wordMove]
+  simp only [growBoth, term, Word.eval, List.foldl, Int.cast_one, Matrix.one_mul]
+  rfl
+
+private theorem bracket_growth {N : ℕ} (p : QuarkTables N) :
+    wordMove (Word.bracket growBoth pushApart) p = (2 : ℝ) • wordMove pushApart p ∧
+      wordMove (Word.bracket growBoth growFirst) p = 0 ∧
+      wordMove (Word.bracket pushApart growFirst) p = (-2 : ℝ) • wordMove (Word.both (term 1 [true])) p := by
+  refine ⟨wordMove_eq 2 (fun P Q => ?_) (fun P Q => ?_) p, ?_, wordMove_eq (-2) (fun P Q => ?_) (fun P Q => ?_) p⟩
+  · rw [two_smul]
+    simp only [growBoth, pushApart, Word.both]
+    spell
+  · rw [two_smul]
+    simp only [growBoth, pushApart, Word.both]
+    spell
+  · have e : wordMove (Word.bracket growBoth growFirst) p = (0 : ℝ) • wordMove growBoth p :=
+      wordMove_eq 0 (fun P Q => by
+        rw [zero_smul]
+        simp only [growBoth, growFirst]
+        spell) (fun P Q => by
+        rw [zero_smul]
+        simp only [growBoth, growFirst]
+        spell) p
+    rw [e, zero_smul]
+  · rw [neg_smul, two_smul]
+    simp only [growFirst, pushApart, Word.both]
+    spell
+  · rw [neg_smul, two_smul]
+    simp only [growFirst, pushApart, Word.both]
+    spell
+
+/-- if the two tables may push each other apart, and the up-type table may grow, then the equations see only the product
+table -/
+private theorem product_table_only (hF : WorldEquations W F) (hS : MoveQuiet W F pushApart)
+    (hP : MoveQuiet W F (Word.both (term 1 [true]))) {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0)
+    (dA : (of x.1.1).det ≠ 0) (dB : (of x.1.2).det ≠ 0) (dJ : (mixingTable (of x.1.1) (of x.1.2)).det ≠ 0)
+    (X : Matrix (Fin 3) (Fin 3) ℂ) : fderiv ℝ F x (tablePoint (X * of x.1.1) (-(Xᴴ * of x.1.2)), 0) = 0 := by
+  have hQ : MoveQuiet W F (Word.both (term 1 [false])) := by
+    intro x hx h0
+    have e : (wordMove (Word.both (term 1 [false])) x.1, (0 : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ)) =
+        (wordMove (Word.both (term 1 [true])) x.1, 0) - (wordMove pushApart x.1, 0) := by
+      rw [Prod.mk_sub_mk, sub_zero, pushApart_eval]
+      congr 1
+      rw [wordMove, wordMove, point_sub]
+      congr 1 <;>
+      · simp only [Word.both]
+        spell
+    rw [e, map_sub, hP x hx h0, hS x hx h0, sub_zero]
+  exact all_unseen (L := (fderiv ℝ F x).toLinearMap ∘ₗ LinearMap.inl ℝ _ _) (A := of x.1.1) (B := of x.1.2)
+    (fun Z Z' Z'' hZ hZ' hZ'' => turning_quiet_all hF hx h0 hZ hZ' hZ'') (moves_closed hF)
+    (fun V hV => hV x hx h0) hP hQ dA dB dJ X
+
+end quiet
+
+/-- three numbers of which two differ in size and are not zero: what has no volume together with them and their cubes is
+made of the two -/
+private theorem made_of_growth {y v : Fin 3 → ℝ} {i j : Fin 3} (hi : y i ≠ 0) (hj : y j ≠ 0) (hij : y i ^ 2 ≠ y j ^ 2)
+    (h : v 0 * (y 1 * y 2 ^ 3 - y 2 * y 1 ^ 3) + v 1 * (y 2 * y 0 ^ 3 - y 0 * y 2 ^ 3) +
+      v 2 * (y 0 * y 1 ^ 3 - y 1 * y 0 ^ 3) = 0) : ∃ α β : ℝ, v = α • (fun n => y n ^ 3) + β • y := by
+  have sub : y j ^ 2 - y i ^ 2 ≠ 0 := sub_ne_zero.2 hij.symm
+  have key : ∀ k, v k * (y i * y j * (y j ^ 2 - y i ^ 2)) =
+      (y i * v j - y j * v i) * y k ^ 3 + (v i * y j ^ 3 - v j * y i ^ 3) * y k := by
+    intro k
+    fin_cases i <;> fin_cases j <;> fin_cases k <;>
+      simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at * <;> first
+        | exact absurd rfl hij
+        | ring1
+        | linear_combination h
+        | linear_combination -h
+  refine ⟨(y i * v j - y j * v i) / (y i * y j * (y j ^ 2 - y i ^ 2)),
+    (v i * y j ^ 3 - v j * y i ^ 3) / (y i * y j * (y j ^ 2 - y i ^ 2)), funext fun k => ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [eq_div_of_mul_eq (mul_ne_zero (mul_ne_zero hi hj) sub) (key k)]
+  ring
+
+/-- what does not change relative to the strengths along their own law is made of that law -/
+private theorem made_of_law {u v : Fin 3 → ℝ} (h0 : u 0 ≠ 0) (h1 : u 0 * v 1 - u 1 * v 0 = 0)
+    (h2 : u 0 * v 2 - u 2 * v 0 = 0) :
+    v = (v 0 / u 0) • u := by
+  funext i
+  simp only [Pi.smul_apply, smul_eq_mul]
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> field_simp
+  · linear_combination h1
+  · linear_combination h2
+
+/-- a change of the tables alone, multiplied by a number -/
+private theorem tables_smul (c : ℝ) (u : QuarkTables 3) : ((c • u, 0) : AllNumbers) = c • ((u, 0) : AllNumbers) :=
+  Prod.ext rfl (smul_zero c).symm
+
+section rests
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ} {b : Fin 3 → ℝ} {x : AllNumbers}
+
+/-- equations that leave out the electron and its relatives: what they do not see -/
+private theorem rests_without_leptons (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, v, 0) = 0) (hx : x ∈ W) (h0 : F x = 0)
+    (ord : x.1 ∈ ordinaryWorlds Set.univ) (g0 : x.2.2.1 0 ≠ 0) {v : AllNumbers}
+    (hv : fderiv ℝ (twoRatios x.1) x.1 v.1 = 0) {c : ℝ} (hc : v.2.2.1 = c • fun i => b i * x.2.2.1 i ^ 3) :
+    fderiv ℝ F x v = 0 := by
+  have q0 := fun {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) => quiet_without_leptons hF hR free hx h0
+  -- the two tables may push each other apart
+  have hE : MoveQuiet W F growBoth := fun x hx h0 => by
+    rw [growBoth_eval]
+    exact (q0 hx h0).2.1
+  have sc : ContDiff ℝ 1 fun r : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ => -(3 / 5) * r.2.1 0 ^ 2 := by fun_prop
+  have sG : ContDiff ℝ 1 fun r : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
+      ((0, fun i => b i * r.2.1 i ^ 3, 0) : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) := by fun_prop
+  have hS : MoveQuiet W F pushApart := fun x hx h0 => by
+    have h1 := bystander_bracket hF.worlds_open hF.smooth hF.independent (V := growBoth) (V₁ := pushApart)
+      (V₂ := growFirst) (3 / 2) sc sG hE (fun x hx h0 => (q0 hx h0).2.2) x hx h0
+    rw [(bracket_growth x.1).1, (bracket_growth x.1).2.1, smul_zero, add_zero, smul_smul] at h1
+    rw [tables_smul, map_smul] at h1
+    exact (smul_eq_zero.1 h1).resolve_left (by norm_num)
+  have rest : ∀ x ∈ W, F x = 0 → fderiv ℝ F x ((0 : ℝ) • wordMove growFirst x.1 +
+      (-(3 / 5) * x.2.2.1 0 ^ 2) • wordMove growFirst x.1, 0, fun i => b i * x.2.2.1 i ^ 3, 0) = 0 := by
+    intro x hx h0
+    have h1 := (q0 hx h0).2.2
+    have e : (((0 : ℝ) • wordMove growFirst x.1 + (-(3 / 5) * x.2.2.1 0 ^ 2) • wordMove growFirst x.1,
+        0, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) = ((3 / 2 : ℝ) • wordMove pushApart x.1 +
+        (-(3 / 5) * x.2.2.1 0 ^ 2) • wordMove (term 1 [], term 0 []) x.1, 0, fun i => b i * x.2.2.1 i ^ 3, 0) -
+          (3 / 2 : ℝ) • (wordMove pushApart x.1, 0) := by
+      refine Prod.ext ?_ (by simp)
+      rw [Prod.fst_sub, Prod.smul_fst, zero_smul, zero_add, add_sub_cancel_left]
+      rfl
+    rw [e, map_sub, map_smul, h1, hS x hx h0, smul_zero, sub_zero]
+  -- where the first strength is not zero
+  have hO : IsOpen {x : AllNumbers | x.2.2.1 0 ≠ 0} := isOpen_ne_fun (by fun_prop) continuous_const
+  have hF' := hF.restrict (W₁ := W ∩ {x | x.2.2.1 0 ≠ 0}) Set.inter_subset_left (hF.worlds_open.inter hO)
+  have hP : MoveQuiet (W ∩ {x | x.2.2.1 0 ≠ 0}) F (Word.both (term 1 [true])) := fun x hx h0 => by
+    have h1 := bystander_bracket hF.worlds_open hF.smooth hF.independent (V := pushApart) (V₁ := growFirst)
+      (V₂ := growFirst) 0 sc sG hS rest x hx.1 h0
+    rw [(bracket_growth x.1).2.2, zero_smul, zero_add, smul_smul] at h1
+    rw [tables_smul, map_smul] at h1
+    refine (smul_eq_zero.1 h1).resolve_left ?_
+    have h2 : x.2.2.1 0 ^ 2 ≠ 0 := pow_ne_zero 2 hx.2
+    intro h3
+    exact h2 (by linear_combination h3 * (5 / 6))
+  have X := product_table_only hF' (fun x hx h0 => hS x hx.1 h0) hP (x := x) ⟨hx, g0⟩ h0 ord.2.1 ord.2.2.1 ord.2.2.2
+  obtain ⟨w, E, -⟩ := q0 hx h0
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F x).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F x v = L v := fun v => by rw [hL]; rfl
+  have t := two_tables L x.1
+  have a1 : L (tablePoint (of x.1.1) 0, 0) - L (tablePoint 0 (of x.1.2), 0) = 0 := by
+    have h1 := X 1
+    rw [Matrix.one_mul, conjTranspose_one, Matrix.one_mul, val] at h1
+    rw [← h1, ← map_sub, Prod.mk_sub_mk, point_sub, sub_zero, zero_sub, sub_zero]
+  rw [← val (x.1, 0), E] at t
+  have a2 : L (tablePoint 0 (of x.1.2), 0) = 0 := by
+    have h2 : (2 : ℝ) • L (tablePoint 0 (of x.1.2), 0) = 0 := by linear_combination (norm := module) t - a1
+    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  have a3 : L (tablePoint (of x.1.1) 0, 0) = 0 := by rw [a2, sub_zero] at a1; exact a1
+  have hT : fderiv ℝ F x (v.1, 0) = 0 := by
+    refine ratios_fix ord (T := (fderiv ℝ F x).comp (ContinuousLinearMap.inl ℝ _ _)) X (fun Z' Z'' hZ' hZ'' => ?_)
+      ((val _).trans a2) hv
+    have h1 := turning_quiet_all hF hx h0 (Z := 0) (by simp) hZ' hZ''
+    rwa [Matrix.zero_mul, Matrix.zero_mul, zero_add, zero_add] at h1
+  have a4 : L (0, 0, fun i => b i * x.2.2.1 i ^ 3, 0) = 0 := by
+    have h1 := rest x hx h0
+    rw [zero_smul, zero_add, val, four_parts, growFirst, firstGrows_eval] at h1
+    rw [tables_smul, map_smul, a3, smul_zero, zero_add, zero_smul, add_zero, ← val (0, 0, 0)] at h1
+    have h2 : fderiv ℝ F x ((0, 0, 0) : AllNumbers) = 0 := map_zero _
+    rwa [h2, zero_add] at h1
+  obtain ⟨vq, vy, vg, vh⟩ := v
+  rw [val, four_parts, ← val (vq, 0), hT, ← val (0, vy, 0), free x hx h0, ← val (0, 0, 0, 1), w, smul_zero, add_zero,
+    add_zero, zero_add]
+  have hc' : vg = c • fun i => b i * x.2.2.1 i ^ 3 := hc
+  have e : ((0, 0, c • fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) =
+      c • ((0, 0, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) := by simp
+  rw [hc', e, map_smul, a4, smul_zero]
+
+end rests
+
+section rests
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ} {b : Fin 3 → ℝ} {x : AllNumbers}
+
+/-- equations that leave out the strengths of the forces: what they do not see -/
+private theorem rests_without_strengths (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, 0, v, 0) = 0) (hx : x ∈ W) (h0 : F x = 0)
+    (ord : x.1 ∈ ordinaryWorlds Set.univ) {v : AllNumbers}
+    (hv : fderiv ℝ (twoRatios x.1) x.1 v.1 = 0) {α β : ℝ} (hl : v.2.1 = α • (fun n => x.2.1 n ^ 3) + β • x.2.1) :
+    fderiv ℝ F x v = 0 := by
+  have q0 := fun {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) => quiet_without_strengths hF hR free hx h0
+  have hE : MoveQuiet W F growBoth := fun x hx h0 => by
+    have h1 := two_tables (fderiv ℝ F x).toLinearMap x.1
+    rw [growBoth_eval]
+    refine h1.symm.trans ?_
+    exact (congrArg₂ (· + ·) (q0 hx h0).2.1 (q0 hx h0).2.2.1).trans (add_zero 0)
+  have hA : MoveQuiet W F growFirst := fun x hx h0 => by
+    rw [growFirst, firstGrows_eval]
+    exact (q0 hx h0).2.1
+  have sG : ContDiff ℝ 1 fun r : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
+      ((fun i => r.1 i ^ 3, 0) : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) := by fun_prop
+  have hS : MoveQuiet W F pushApart := fun x hx h0 => by
+    have h1 := bystander_bracket hF.worlds_open hF.smooth hF.independent (V := growBoth) (V₁ := pushApart)
+      (V₂ := pushApart) 1 (c := fun _ => 0) contDiff_const sG hE (fun x hx h0 => by
+        rw [one_smul, zero_smul, add_zero]
+        exact (q0 hx h0).2.2.2.2) x hx h0
+    rw [(bracket_growth x.1).1, one_smul, zero_smul, add_zero, tables_smul, map_smul] at h1
+    exact (smul_eq_zero.1 h1).resolve_left (by norm_num)
+  have hP : MoveQuiet W F (Word.both (term 1 [true])) := fun x hx h0 => by
+    have h1 := (moves_closed hF).bracket hS hA x hx h0
+    rw [(bracket_growth x.1).2.2, tables_smul, map_smul] at h1
+    exact (smul_eq_zero.1 h1).resolve_left (by norm_num)
+  have X := product_table_only hF hS hP hx h0 ord.2.1 ord.2.2.1 ord.2.2.2
+  obtain ⟨w, -, a2, a3, a4⟩ := q0 hx h0
+  have hT : fderiv ℝ F x (v.1, 0) = 0 := by
+    refine ratios_fix ord (T := (fderiv ℝ F x).comp (ContinuousLinearMap.inl ℝ _ _)) X (fun Z' Z'' hZ' hZ'' => ?_)
+      a2 hv
+    have h1 := turning_quiet_all hF hx h0 (Z := 0) (by simp) hZ' hZ''
+    rwa [Matrix.zero_mul, Matrix.zero_mul, zero_add, zero_add] at h1
+  have a5 : fderiv ℝ F x (0, fun i => x.2.1 i ^ 3, 0) = 0 := by
+    have e : ((0, fun i => x.2.1 i ^ 3, 0) : AllNumbers) =
+        (wordMove pushApart x.1, fun i => x.2.1 i ^ 3, 0) - (wordMove pushApart x.1, 0) := by
+      refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp
+    rw [e, map_sub, a4, hS x hx h0, sub_zero]
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F x).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F x v = L v := fun v => by rw [hL]; rfl
+  obtain ⟨vq, vy, vg, vh⟩ := v
+  have hl' : vy = α • (fun n => x.2.1 n ^ 3) + β • x.2.1 := hl
+  have e : ((0, α • (fun n => x.2.1 n ^ 3) + β • x.2.1, 0) : AllNumbers) =
+      α • ((0, fun n => x.2.1 n ^ 3, 0) : AllNumbers) + β • ((0, x.2.1, 0) : AllNumbers) := by simp
+  rw [val, four_parts, ← val (vq, 0), hT, ← val (0, 0, vg, 0), free x hx h0, ← val (0, 0, 0, 1), w, smul_zero,
+    add_zero, add_zero, zero_add, hl', e, map_add, map_smul, map_smul, ← val, ← val, a5, a3, smul_zero, smul_zero,
+    add_zero]
+
+/-- equations that leave out the quarks: what they do not see -/
+private theorem rests_without_quarks (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (free : ∀ x ∈ W, F x = 0 → ∀ v : QuarkTables 3, fderiv ℝ F x (v, 0) = 0) (hx : x ∈ W) (h0 : F x = 0)
+    {v : AllNumbers} {α β : ℝ} (hl : v.2.1 = α • (fun n => x.2.1 n ^ 3) + β • x.2.1) {c : ℝ}
+    (hc : v.2.2.1 = c • fun i => b i * x.2.2.1 i ^ 3) : fderiv ℝ F x v = 0 := by
+  have q0 := fun {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) => quiet_without_quarks hF hR free hx h0
+  obtain ⟨w, a3, a4⟩ := q0 hx h0
+  have s1 : ContDiff ℝ 1 fun x : AllNumbers => ((0, x.2.1, 0) : AllNumbers) := by fun_prop
+  have s2 : ContDiff ℝ 1 fun x : AllNumbers =>
+      ((0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) := by fun_prop
+  have a5 : fderiv ℝ F x (0, fun i => x.2.1 i ^ 3, 0) = 0 := by
+    have d1 : HasDerivAt (fun t : ℝ => (fun x : AllNumbers =>
+        ((0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers))
+          (x + t • ((0, x.2.1, 0) : AllNumbers))) (0, (9 / 2 : ℝ) • fun i => x.2.1 i ^ 3, 0) 0 := by
+      have h1 : HasDerivAt (fun t : ℝ => (3 / 2 : ℝ) • fun i => (x.2.1 i + t * x.2.1 i) ^ 3)
+          ((9 / 2 : ℝ) • fun i => x.2.1 i ^ 3) 0 := hasDerivAt_pi.2 fun i => by
+        have h2 := ((((hasDerivAt_id (0 : ℝ)).mul_const (x.2.1 i)).const_add (x.2.1 i)).fun_pow 3).const_mul
+          (3 / 2 : ℝ)
+        refine h2.congr_deriv ?_
+        simp only [id, zero_mul, add_zero, one_mul, Pi.smul_apply, smul_eq_mul]
+        push_cast
+        ring
+      have h2 := (hasDerivAt_const (0 : ℝ) (0 : QuarkTables 3)).prodMk (h1.prodMk
+        (hasDerivAt_const (0 : ℝ) ((fun i => b i * x.2.2.1 i ^ 3, 0) : (Fin 3 → ℝ) × ℝ)))
+      refine h2.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
+      refine Prod.ext rfl (Prod.ext rfl (Prod.ext ?_ rfl))
+      funext i
+      simp
+    have d2 : HasDerivAt (fun t : ℝ => (fun x : AllNumbers => ((0, x.2.1, 0) : AllNumbers))
+        (x + t • ((0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers)))
+          (0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, 0) 0 := by
+      have h1 : HasDerivAt (fun t : ℝ => x.2.1 + t • ((3 / 2 : ℝ) • fun i => x.2.1 i ^ 3))
+          ((3 / 2 : ℝ) • fun i => x.2.1 i ^ 3) 0 := by
+        simpa only [one_smul, id] using
+          ((hasDerivAt_id (0 : ℝ)).smul_const ((3 / 2 : ℝ) • fun i => x.2.1 i ^ 3)).const_add x.2.1
+      exact (hasDerivAt_const (0 : ℝ) (0 : QuarkTables 3)).prodMk (h1.prodMk
+        (hasDerivAt_const (0 : ℝ) (0 : (Fin 3 → ℝ) × ℝ)))
+    have h1 := bracket_rests hF.worlds_open hF.smooth hF.independent s2 s1 (fun x hx h0 => (q0 hx h0).2.2)
+      (fun x hx h0 => (q0 hx h0).2.1) hx h0 d1 d2
+    have e : ((0, (9 / 2 : ℝ) • fun i => x.2.1 i ^ 3, 0) : AllNumbers) - (0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, 0) =
+        (3 : ℝ) • ((0, fun i => x.2.1 i ^ 3, 0) : AllNumbers) := by
+      refine Prod.ext (by simp) (Prod.ext ?_ (by simp))
+      funext i
+      simp only [Prod.snd_sub, Prod.fst_sub, Prod.smul_snd, Prod.smul_fst, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [e, map_smul] at h1
+    exact (smul_eq_zero.1 h1).resolve_left (by norm_num)
+  have a6 : fderiv ℝ F x (0, 0, fun i => b i * x.2.2.1 i ^ 3, 0) = 0 := by
+    have e : ((0, 0, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) =
+        (0, (3 / 2 : ℝ) • fun i => x.2.1 i ^ 3, fun i => b i * x.2.2.1 i ^ 3, 0) -
+          (3 / 2 : ℝ) • ((0, fun i => x.2.1 i ^ 3, 0) : AllNumbers) := by simp
+    rw [e, map_sub, map_smul, a4, a5, smul_zero, sub_zero]
+  obtain ⟨L, hL⟩ : ∃ L : AllNumbers →ₗ[ℝ] (Fin m → ℝ), L = (fderiv ℝ F x).toLinearMap := ⟨_, rfl⟩
+  have val : ∀ v, fderiv ℝ F x v = L v := fun v => by rw [hL]; rfl
+  obtain ⟨vq, vy, vg, vh⟩ := v
+  have hl' : vy = α • (fun n => x.2.1 n ^ 3) + β • x.2.1 := hl
+  have hc' : vg = c • fun i => b i * x.2.2.1 i ^ 3 := hc
+  have e1 : ((0, α • (fun n => x.2.1 n ^ 3) + β • x.2.1, 0) : AllNumbers) =
+      α • ((0, fun n => x.2.1 n ^ 3, 0) : AllNumbers) + β • ((0, x.2.1, 0) : AllNumbers) := by simp
+  have e2 : ((0, 0, c • fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) =
+      c • ((0, 0, fun i => b i * x.2.2.1 i ^ 3, 0) : AllNumbers) := by simp
+  rw [val, four_parts, ← val (vq, 0), free x hx h0, ← val (0, 0, 0, 1), w, smul_zero, add_zero, zero_add, hl', hc', e1,
+    e2, map_add, map_smul, map_smul, map_smul, ← val, ← val, ← val, a5, a3, a6, smul_zero, smul_zero, smul_zero,
+    add_zero, add_zero]
+
+/-- equations that are right at every energy for lists of particles that differ in the force `i` alone do not see the
+strength of this force, where it is not zero -/
+private theorem strength_unseen (hF : WorldEquations W F) {b' : Fin 3 → ℝ} (hR : AlwaysRight b W F)
+    (hR' : AlwaysRight b' W F)
+    {i : Fin 3} (other : ∀ j, j ≠ i → b j = b' j) (differ : b i ≠ b' i) (hx : x ∈ W) (h0 : F x = 0)
+    (gi : x.2.2.1 i ≠ 0) (c : ℝ) : fderiv ℝ F x (0, 0, Pi.single i c, 0) = 0 := by
+  have h1 := law_quiet hF hR x hx h0
+  have h2 := law_quiet hF hR' x hx h0
+  have e : allChange b x - allChange b' x =
+      ((b i - b' i) * x.2.2.1 i ^ 3) • ((0, 0, Pi.single i 1, 0) : AllNumbers) := by
+    refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+    · simp [allChange]
+    · simp [allChange]
+    · funext j
+      rcases eq_or_ne j i with rfl | h
+      · simp [allChange, sub_mul]
+      · simp [allChange, other j h, h]
+    · simp [allChange]
+  have h3 : fderiv ℝ F x (allChange b x - allChange b' x) = 0 := by rw [map_sub, h1, h2, sub_zero]
+  rw [e, map_smul] at h3
+  have h4 := (smul_eq_zero.1 h3).resolve_left (mul_ne_zero (sub_ne_zero.2 differ) (pow_ne_zero 3 gi))
+  have e2 : ((0, 0, Pi.single i c, 0) : AllNumbers) = c • ((0, 0, Pi.single i 1, 0) : AllNumbers) := by
+    refine Prod.ext (by simp) (Prod.ext (by simp) (Prod.ext ?_ (by simp)))
+    funext j
+    rcases eq_or_ne j i with rfl | h
+    · simp
+    · simp [h]
+  rw [e2, map_smul, h4, smul_zero]
+
+end rests
+
+/-- independent equations whose changes follow the numbers `K` are at most as many as these numbers -/
+private theorem as_many_as {E H : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup H] [Module ℝ H] [Module.Finite ℝ H]
+    {m : ℕ} {L : E →ₗ[ℝ] (Fin m → ℝ)} (onto : Function.Surjective L) (K : E →ₗ[ℝ] H)
+    (keep : ∀ v, K v = 0 → L v = 0) : m ≤ Module.finrank ℝ H := by
+  choose v hv using fun i : Fin m => onto (Pi.single i 1)
+  have h1 : LinearIndependent ℝ fun i => K (v i) := by
+    refine Fintype.linearIndependent_iff.2 fun c hc i => ?_
+    have h2 := keep (∑ i, c i • v i) (by simpa only [map_sum, map_smul] using hc)
+    simp only [map_sum, map_smul, hv] at h2
+    simpa [Finset.sum_apply, Pi.single_apply] using congrFun h2 i
+  simpa using h1.fintype_card_le_finrank
+
+/-- the strengths relative to a given change `u` of them -/
+private theorem strengths_relative (u : Fin 3 → ℝ) : ∃ K : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ), ∀ v, K v = 0 →
+    u 0 * v 1 - u 1 * v 0 = 0 ∧ u 0 * v 2 - u 2 * v 0 = 0 :=
+  ⟨{ toFun := fun v => ![u 0 * v 1 - u 1 * v 0, u 0 * v 2 - u 2 * v 0]
+     map_add' := fun v w => by
+       funext i
+       fin_cases i <;> simp <;> ring
+     map_smul' := fun c v => by
+       funext i
+       fin_cases i <;> simp <;> ring }, fun _ h => ⟨congrFun h 0, congrFun h 1⟩⟩
+
+/-- the volume of a change of three numbers together with the numbers and their cubes -/
+private theorem growth_volume (y : Fin 3 → ℝ) : ∃ K : (Fin 3 → ℝ) →ₗ[ℝ] ℝ, ∀ v, K v =
+    v 0 * (y 1 * y 2 ^ 3 - y 2 * y 1 ^ 3) + v 1 * (y 2 * y 0 ^ 3 - y 0 * y 2 ^ 3) +
+      v 2 * (y 0 * y 1 ^ 3 - y 1 * y 0 ^ 3) :=
+  ⟨{ toFun := fun v => v 0 * (y 1 * y 2 ^ 3 - y 2 * y 1 ^ 3) + v 1 * (y 2 * y 0 ^ 3 - y 0 * y 2 ^ 3) +
+       v 2 * (y 0 * y 1 ^ 3 - y 1 * y 0 ^ 3)
+     map_add' := fun v w => by
+       simp only [Pi.add_apply]
+       ring
+     map_smul' := fun c v => by
+       simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+       ring }, fun _ => rfl⟩
+
+section bounds
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ} {b : Fin 3 → ℝ} {x : AllNumbers}
+
+private theorem free_leptons (hF : WorldEquations W F)
+    (out : ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.2 = y.2.2 → F x = 0 → F y = 0) :
+    ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, v, 0) = 0 := fun x hx h0 v =>
+  free_direction hF.worlds_open hx (hF.differentiableAt hx) fun t ht => out x hx _ ht (by simp) (by simp) h0
+
+private theorem free_strengths (hF : WorldEquations W F)
+    (out : ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.1 = y.2.1 → x.2.2.2 = y.2.2.2 → F x = 0 → F y = 0) :
+    ∀ x ∈ W, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, 0, v, 0) = 0 := fun x hx h0 v =>
+  free_direction hF.worlds_open hx (hF.differentiableAt hx) fun t ht =>
+    out x hx _ ht (by simp) (by simp) (by simp) h0
+
+private theorem free_quarks (hF : WorldEquations W F) (out : ∀ x ∈ W, ∀ y ∈ W, x.2 = y.2 → F x = 0 → F y = 0) :
+    ∀ x ∈ W, F x = 0 → ∀ v : QuarkTables 3, fderiv ℝ F x (v, 0) = 0 := fun x hx h0 v =>
+  free_direction hF.worlds_open hx (hF.differentiableAt hx) fun t ht => out x hx _ ht (by simp) h0
+
+private theorem rules_without_leptons (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (out : ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.2 = y.2.2 → F x = 0 → F y = 0) (hx : x ∈ W) (h0 : F x = 0)
+    (dA : (of x.1.1).det ≠ 0) (dB : (of x.1.2).det ≠ 0) (dJ : (mixingTable (of x.1.1) (of x.1.2)).det ≠ 0)
+    (b0 : b 0 ≠ 0) (g0 : x.2.2.1 0 ≠ 0) : m ≤ 4 := by
+  obtain ⟨K, hK⟩ := strengths_relative fun i => b i * x.2.2.1 i ^ 3
+  have h1 := as_many_as (L := (fderiv ℝ F x).toLinearMap) (hF.independent x hx h0)
+    (((fderiv ℝ (twoRatios x.1) x.1).toLinearMap ∘ₗ LinearMap.fst ℝ _ _).prod
+      (K ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)) fun v hv => by
+    have h2 := congrArg Prod.fst hv
+    have h3 := hK v.2.2.1 (congrArg Prod.snd hv)
+    exact rests_without_leptons hF hR (free_leptons hF out) hx h0 ⟨trivial, dA, dB, dJ⟩ g0 h2
+      (made_of_law (mul_ne_zero b0 (pow_ne_zero 3 g0)) h3.1 h3.2)
+  simpa using h1
+
+private theorem rules_without_strengths (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (out : ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.1 = y.2.1 → x.2.2.2 = y.2.2.2 → F x = 0 → F y = 0) (hx : x ∈ W)
+    (h0 : F x = 0) (dA : (of x.1.1).det ≠ 0) (dB : (of x.1.2).det ≠ 0)
+    (dJ : (mixingTable (of x.1.1) (of x.1.2)).det ≠ 0) {i j : Fin 3} (hi : x.2.1 i ≠ 0) (hj : x.2.1 j ≠ 0)
+    (hij : x.2.1 i ^ 2 ≠ x.2.1 j ^ 2) : m ≤ 3 := by
+  obtain ⟨K, hK⟩ := growth_volume x.2.1
+  have h1 := as_many_as (L := (fderiv ℝ F x).toLinearMap) (hF.independent x hx h0)
+    (((fderiv ℝ (twoRatios x.1) x.1).toLinearMap ∘ₗ LinearMap.fst ℝ _ _).prod
+      (K ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)) fun v hv => by
+    have h2 := congrArg Prod.fst hv
+    obtain ⟨α, β, h3⟩ := made_of_growth hi hj hij ((hK v.2.1).symm.trans (congrArg Prod.snd hv))
+    exact rests_without_strengths hF hR (free_strengths hF out) hx h0 ⟨trivial, dA, dB, dJ⟩ h2 h3
+  simpa using h1
+
+private theorem rules_without_quarks (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (out : ∀ x ∈ W, ∀ y ∈ W, x.2 = y.2 → F x = 0 → F y = 0) (hx : x ∈ W) (h0 : F x = 0) {i j : Fin 3}
+    (hi : x.2.1 i ≠ 0) (hj : x.2.1 j ≠ 0) (hij : x.2.1 i ^ 2 ≠ x.2.1 j ^ 2) (b0 : b 0 ≠ 0) (g0 : x.2.2.1 0 ≠ 0) :
+    m ≤ 3 := by
+  obtain ⟨K, hK⟩ := growth_volume x.2.1
+  obtain ⟨K', hK'⟩ := strengths_relative fun i => b i * x.2.2.1 i ^ 3
+  have h1 := as_many_as (L := (fderiv ℝ F x).toLinearMap) (hF.independent x hx h0)
+    ((K ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _).prod
+      (K' ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)) fun v hv => by
+    obtain ⟨α, β, h2⟩ := made_of_growth hi hj hij ((hK v.2.1).symm.trans (congrArg Prod.fst hv))
+    have h3 := hK' v.2.2.1 (congrArg Prod.snd hv)
+    exact rests_without_quarks hF hR (free_quarks hF out) hx h0 h2
+      (made_of_law (mul_ne_zero b0 (pow_ne_zero 3 g0)) h3.1 h3.2)
+  simpa using h1
+
+/-- equations that are right for many lists of particles do not see the strengths -/
+private theorem strengths_unseen (hF : WorldEquations W F) {C : Set (Fin 3 → ℝ)} (hR : ∀ b ∈ C, AlwaysRight b W F)
+    (many : ∀ i, ∃ b ∈ C, ∃ b' ∈ C, b i ≠ b' i ∧ ∀ j, j ≠ i → b j = b' j) :
+    ∀ x ∈ W ∩ {x : AllNumbers | ∀ i, x.2.2.1 i ≠ 0}, F x = 0 → ∀ v : Fin 3 → ℝ, fderiv ℝ F x (0, 0, v, 0) = 0 := by
+  intro x hx h0 v
+  have e : ((0, 0, v, 0) : AllNumbers) = (0, 0, Pi.single 0 (v 0), 0) + (0, 0, Pi.single 1 (v 1), 0) +
+      (0, 0, Pi.single 2 (v 2), 0) := by
+    refine Prod.ext (by simp) (Prod.ext (by simp) (Prod.ext ?_ (by simp)))
+    funext j
+    fin_cases j <;> simp
+  have one : ∀ i, fderiv ℝ F x (0, 0, Pi.single i (v i), 0) = 0 := fun i => by
+    obtain ⟨b, hb, b', hb', ne, other⟩ := many i
+    exact strength_unseen hF (hR b hb) (hR b' hb') other ne hx.1 h0 (hx.2 i) _
+  rw [e, map_add, map_add, one, one, one, add_zero, add_zero]
+
+private theorem strengths_open : IsOpen {x : AllNumbers | ∀ i, x.2.2.1 i ≠ 0} := by
+  simp only [Set.ofPred_forall]
+  exact isOpen_iInter_of_finite fun i => isOpen_ne_fun (by fun_prop) continuous_const
+
+private theorem rules_for_unknown_particles (hF : WorldEquations W F) {C : Set (Fin 3 → ℝ)}
+    (hR : ∀ b ∈ C, AlwaysRight b W F) (many : ∀ i, ∃ b ∈ C, ∃ b' ∈ C, b i ≠ b' i ∧ ∀ j, j ≠ i → b j = b' j)
+    (hx : x ∈ W) (h0 : F x = 0) (dA : (of x.1.1).det ≠ 0) (dB : (of x.1.2).det ≠ 0)
+    (dJ : (mixingTable (of x.1.1) (of x.1.2)).det ≠ 0) {i j : Fin 3} (hi : x.2.1 i ≠ 0) (hj : x.2.1 j ≠ 0)
+    (hij : x.2.1 i ^ 2 ≠ x.2.1 j ^ 2) (g0 : ∀ i, x.2.2.1 i ≠ 0) : m ≤ 3 := by
+  obtain ⟨b, hb, -⟩ := many 0
+  have hF' := hF.restrict (W₁ := W ∩ {x | ∀ i, x.2.2.1 i ≠ 0}) Set.inter_subset_left
+    (hF.worlds_open.inter strengths_open)
+  obtain ⟨K, hK⟩ := growth_volume x.2.1
+  have h1 := as_many_as (L := (fderiv ℝ F x).toLinearMap) (hF.independent x hx h0)
+    (((fderiv ℝ (twoRatios x.1) x.1).toLinearMap ∘ₗ LinearMap.fst ℝ _ _).prod
+      (K ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)) fun v hv => by
+    have h2 := congrArg Prod.fst hv
+    obtain ⟨α, β, h3⟩ := made_of_growth hi hj hij ((hK v.2.1).symm.trans (congrArg Prod.snd hv))
+    exact rests_without_strengths hF' ((hR b hb).restrict Set.inter_subset_left) (strengths_unseen hF hR many)
+      ⟨hx, g0⟩ h0 ⟨trivial, dA, dB, dJ⟩ h2 h3
+  simpa using h1
+
+end bounds
+
+/-- the strengths are positive -/
+private def positiveStrengths : Set (Fin 3 → ℝ) := {g | ∀ i, 0 < g i}
+
+/-- two numbers made of the three strengths, minus their values for the strengths `g₀` -/
+private noncomputable def strengthGaps (b g₀ g : Fin 3 → ℝ) (n : Fin 2) : ℝ :=
+  b 0 / g n.succ ^ 2 - b n.succ / g 0 ^ 2 - (b 0 / g₀ n.succ ^ 2 - b n.succ / g₀ 0 ^ 2)
+
+private theorem strengthGaps_smooth (b g₀ : Fin 3 → ℝ) : IsOpen positiveStrengths ∧
+    ContDiffOn ℝ 2 (strengthGaps b g₀) positiveStrengths := by
+  constructor
+  · simp only [positiveStrengths, Set.ofPred_forall]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
+  · intro g hg
+    have n0 : g 0 ^ 2 ≠ 0 := pow_ne_zero 2 (hg 0).ne'
+    refine (contDiffAt_pi.2 fun n => ?_).contDiffWithinAt
+    have n1 : g n.succ ^ 2 ≠ 0 := pow_ne_zero 2 (hg n.succ).ne'
+    unfold strengthGaps
+    fun_prop (disch := assumption)
+
+/-- how the two numbers change along a path of strengths -/
+private theorem strengthGaps_change (b g₀ : Fin 3 → ℝ) {g : ℝ → Fin 3 → ℝ} {v : Fin 3 → ℝ} {t : ℝ}
+    (hg : ∀ i, HasDerivAt (fun u => g u i) (v i) t) (pos : g t ∈ positiveStrengths) (n : Fin 2) :
+    HasDerivAt (fun u => strengthGaps b g₀ (g u) n)
+      (-2 * b 0 * v n.succ / g t n.succ ^ 3 + 2 * b n.succ * v 0 / g t 0 ^ 3) t := by
+  have d : ∀ (c : ℝ) (i : Fin 3), HasDerivAt (fun u => c / g u i ^ 2) (-2 * c * v i / g t i ^ 3) t := fun c i => by
+    have p := (pos i).ne'
+    refine ((hasDerivAt_const t c).fun_div ((hg i).fun_pow 2) (pow_ne_zero 2 p)).congr_deriv ?_
+    field_simp
+    ring
+  refine (((d (b 0) n.succ).fun_sub (d (b n.succ) 0)).sub_const _).congr_deriv ?_
+  ring
+
+private theorem strengthGaps_slope (b g₀ : Fin 3 → ℝ) {g : Fin 3 → ℝ} (hg : g ∈ positiveStrengths) (v : Fin 3 → ℝ) :
+    fderiv ℝ (strengthGaps b g₀) g v = fun n => -2 * b 0 * v n.succ / g n.succ ^ 3 + 2 * b n.succ * v 0 / g 0 ^ 3 := by
+  have line : ∀ i, HasDerivAt (fun u : ℝ => (g + u • v) i) (v i) 0 := fun i => by
+    simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (v i)).const_add (g i)
+  have e : g + (0 : ℝ) • v = g := by rw [zero_smul, add_zero]
+  have h1 : HasFDerivAt (strengthGaps b g₀) (fderiv ℝ (strengthGaps b g₀) g) (g + (0 : ℝ) • v) := by
+    rw [e]
+    exact (((strengthGaps_smooth b g₀).2.contDiffAt ((strengthGaps_smooth b g₀).1.mem_nhds hg)).differentiableAt
+      (by norm_num)).hasFDerivAt
+  refine (HasFDerivAt.comp_hasDerivAt (0 : ℝ) h1 (hasDerivAt_pi.2 line)).unique (hasDerivAt_pi.2 fun n => ?_)
+  have h2 := strengthGaps_change b g₀ line (by rw [e]; exact hg) n
+  rwa [e] at h2
+
+private theorem strengthGaps_onto {b : Fin 3 → ℝ} (b0 : b 0 ≠ 0) (g₀ : Fin 3 → ℝ) {g : Fin 3 → ℝ}
+    (hg : g ∈ positiveStrengths) : Function.Surjective (fderiv ℝ (strengthGaps b g₀) g) := fun z => by
+  refine ⟨Fin.cons 0 fun n => -(z n * g n.succ ^ 3 / (2 * b 0)), ?_⟩
+  rw [strengthGaps_slope b g₀ hg]
+  funext n
+  have p := (hg n.succ).ne'
+  simp only [Fin.cons_succ, Fin.cons_zero, mul_zero, zero_div, add_zero]
+  field_simp
+
+/-- where the two numbers rest, the strengths change as by their own law -/
+private theorem strengthGaps_rest {b : Fin 3 → ℝ} (b0 : b 0 ≠ 0) (g₀ : Fin 3 → ℝ) {g v : Fin 3 → ℝ}
+    (hg : g ∈ positiveStrengths) (hv : fderiv ℝ (strengthGaps b g₀) g v = 0) :
+    v = (v 0 / (b 0 * g 0 ^ 3)) • fun i => b i * g i ^ 3 := by
+  rw [strengthGaps_slope b g₀ hg] at hv
+  have p0 := (hg 0).ne'
+  have key : ∀ n : Fin 2, b 0 * g 0 ^ 3 * v n.succ - b n.succ * g n.succ ^ 3 * v 0 = 0 := fun n => by
+    have h1 := congrFun hv n
+    have p := (hg n.succ).ne'
+    simp only [Pi.zero_apply] at h1
+    field_simp at h1
+    linear_combination -h1 / 2
+  exact made_of_law (u := fun i => b i * g i ^ 3) (mul_ne_zero b0 (pow_ne_zero 3 p0)) (key 0) (key 1)
+
+/-- along the law of the strengths both numbers rest -/
+private theorem strengthGaps_same (b g₀ : Fin 3 → ℝ) {g : ℝ → Fin 3 → ℝ} {t₁ t₂ : ℝ}
+    (h : ∀ t ∈ Set.Ioo t₁ t₂, g t ∈ positiveStrengths ∧ ∀ i, HasDerivAt (fun u => g u i) (b i * g t i ^ 3) t) {t t' : ℝ}
+    (ht : t ∈ Set.Ioo t₁ t₂) (ht' : t' ∈ Set.Ioo t₁ t₂) : strengthGaps b g₀ (g t) = strengthGaps b g₀ (g t') := by
+  funext n
+  refine same_on_stretch (f := fun u => strengthGaps b g₀ (g u) n) (fun u hu => ?_) ht ht'
+  refine (strengthGaps_change b g₀ (h u hu).2 (h u hu).1 n).congr_deriv ?_
+  have p0 := ((h u hu).1 0).ne'
+  have p := ((h u hu).1 n.succ).ne'
+  field_simp
+  ring
+
+/-- the values of independent equations between two separate parts of the numbers, side by side -/
+private theorem side_by_side {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂]
+    [NormedSpace ℝ E₂] {k₁ k₂ : ℕ} {G₁ : E₁ → Fin k₁ → ℝ} {G₂ : E₂ → Fin k₂ → ℝ} {O₁ : Set E₁} {O₂ : Set E₂}
+    (h₁ : IsOpen O₁) (h₂ : IsOpen O₂) (s₁ : ContDiffOn ℝ 2 G₁ O₁) (s₂ : ContDiffOn ℝ 2 G₂ O₂)
+    (onto₁ : ∀ x ∈ O₁, Function.Surjective (fderiv ℝ G₁ x)) (onto₂ : ∀ x ∈ O₂, Function.Surjective (fderiv ℝ G₂ x)) :
+    ContDiffOn ℝ 2 (fun x : E₁ × E₂ => Fin.append (G₁ x.1) (G₂ x.2)) (O₁ ×ˢ O₂) ∧ ∀ x ∈ O₁ ×ˢ O₂,
+      Function.Surjective (fderiv ℝ (fun x : E₁ × E₂ => Fin.append (G₁ x.1) (G₂ x.2)) x) ∧
+        ∀ v, fderiv ℝ (fun x : E₁ × E₂ => Fin.append (G₁ x.1) (G₂ x.2)) x v = 0 →
+          fderiv ℝ G₁ x.1 v.1 = 0 ∧ fderiv ℝ G₂ x.2 v.2 = 0 := by
+  have t₁ : ContDiffOn ℝ 2 (fun x : E₁ × E₂ => G₁ x.1) (O₁ ×ˢ O₂) := s₁.comp contDiffOn_fst fun x hx => hx.1
+  have t₂ : ContDiffOn ℝ 2 (fun x : E₁ × E₂ => G₂ x.2) (O₁ ×ˢ O₂) := s₂.comp contDiffOn_snd fun x hx => hx.2
+  have smooth : ContDiffOn ℝ 2 (fun x : E₁ × E₂ => Fin.append (G₁ x.1) (G₂ x.2)) (O₁ ×ˢ O₂) := by
+    refine contDiffOn_pi.2 fun n => ?_
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) n
+    · simpa only [Fin.append_left] using contDiffOn_pi.1 t₁ i
+    · simpa only [Fin.append_right] using contDiffOn_pi.1 t₂ i
+  refine ⟨smooth, fun x hx => ?_⟩
+  have d₁ : HasFDerivAt (fun x : E₁ × E₂ => G₁ x.1) ((fderiv ℝ G₁ x.1).comp (ContinuousLinearMap.fst ℝ _ _)) x :=
+    (((s₁.contDiffAt (h₁.mem_nhds hx.1)).differentiableAt (by norm_num)).hasFDerivAt).comp x hasFDerivAt_fst
+  have d₂ : HasFDerivAt (fun x : E₁ × E₂ => G₂ x.2) ((fderiv ℝ G₂ x.2).comp (ContinuousLinearMap.snd ℝ _ _)) x :=
+    (((s₂.contDiffAt (h₂.mem_nhds hx.2)).differentiableAt (by norm_num)).hasFDerivAt).comp x hasFDerivAt_snd
+  have d := ((smooth.contDiffAt ((h₁.prod h₂).mem_nhds hx)).differentiableAt (by norm_num)).hasFDerivAt
+  have val : ∀ v, fderiv ℝ (fun x : E₁ × E₂ => Fin.append (G₁ x.1) (G₂ x.2)) x v =
+      Fin.append (fderiv ℝ G₁ x.1 v.1) (fderiv ℝ G₂ x.2 v.2) := by
+    intro v
+    funext n
+    have e := hasFDerivAt_pi'.1 d
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) n
+    · have h3 := e (Fin.castAdd k₂ i)
+      simp only [Fin.append_left] at h3
+      rw [Fin.append_left]
+      exact congrArg (· v) (h3.unique (hasFDerivAt_pi'.1 d₁ i))
+    · have h3 := e (Fin.natAdd k₁ i)
+      simp only [Fin.append_right] at h3
+      rw [Fin.append_right]
+      exact congrArg (· v) (h3.unique (hasFDerivAt_pi'.1 d₂ i))
+  constructor
+  · intro z
+    obtain ⟨v₁, hv₁⟩ := onto₁ _ hx.1 fun i => z (Fin.castAdd k₂ i)
+    obtain ⟨v₂, hv₂⟩ := onto₂ _ hx.2 fun i => z (Fin.natAdd k₁ i)
+    refine ⟨(v₁, v₂), ?_⟩
+    rw [val, hv₁, hv₂]
+    funext n
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) n
+    · rw [Fin.append_left]
+    · rw [Fin.append_right]
+  · intro v hv
+    rw [val] at hv
+    constructor
+    · funext i
+      have h3 := congrFun hv (Fin.castAdd k₂ i)
+      rwa [Fin.append_left] at h3
+    · funext i
+      have h3 := congrFun hv (Fin.natAdd k₁ i)
+      rwa [Fin.append_right] at h3
+
+/-- A world like ours: no quark is massless, the mixing of the quarks tells matter from antimatter, the electron, the
+muon and the tau have positive masses, those of the muon and the tau differ, and the strengths of the three forces are
+positive. The demand on the mixing also says that no two quarks of one kind have the same mass. -/
+structure LikeOurs (x : AllNumbers) : Prop where
+  up : (of x.1.1).det ≠ 0
+  down : (of x.1.2).det ≠ 0
+  mixing : (mixingTable (of x.1.1) (of x.1.2)).det ≠ 0
+  leptons : ∀ i, 0 < x.2.1 i
+  different : x.2.1 1 ≠ x.2.1 2
+  forces : ∀ i, 0 < x.2.2.1 i
+
+/-- Five numbers of a world. The first two are the ratios of the quarks of `product_ratios_are_steady`. The third is the
+ratio of the electron, the muon and the tau of `lepton_gap_ratio_is_steady`. The last two are made of the strengths of
+the three forces and of the numbers `b` that say how these change. None of the five changes with the energy
+(`five_numbers_are_steady`). The first two and the last two are in print since 2010, up to factors (Harrison, Krishnan
+and Scott; the last two are in their eqs. (19) and (20)). -/
+noncomputable def fiveNumbers (b : Fin 3 → ℝ) (x : AllNumbers) : Fin 5 → ℝ :=
+  ![powerRatio 2 ((of x.1.1)ᴴ * of x.1.2), powerRatio 3 ((of x.1.1)ᴴ * of x.1.2),
+    (1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2) / (1 / x.2.1 1 ^ 2 - 1 / x.2.1 2 ^ 2),
+    b 0 / x.2.2.1 1 ^ 2 - b 1 / x.2.2.1 0 ^ 2, b 0 / x.2.2.1 2 ^ 2 - b 2 / x.2.2.1 0 ^ 2]
+
+/-- The equations `F = 0` leave out the quarks: whether a world of `W` obeys them does not depend on the two tables of
+the quarks. -/
+def LeavesOutQuarks {m : ℕ} (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) : Prop :=
+  ∀ x ∈ W, ∀ y ∈ W, x.2 = y.2 → F x = 0 → F y = 0
+
+/-- The equations `F = 0` leave out the electron, the muon and the tau: whether a world of `W` obeys them does not
+depend on the masses of these three. -/
+def LeavesOutLeptons {m : ℕ} (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) : Prop :=
+  ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.2 = y.2.2 → F x = 0 → F y = 0
+
+/-- The equations `F = 0` leave out the strengths of the forces: whether a world of `W` obeys them does not depend on
+the three strengths. -/
+def LeavesOutStrengths {m : ℕ} (W : Set AllNumbers) (F : AllNumbers → Fin m → ℝ) : Prop :=
+  ∀ x ∈ W, ∀ y ∈ W, x.1 = y.1 → x.2.1 = y.2.1 → x.2.2.2 = y.2.2.2 → F x = 0 → F y = 0
+
+/-- where the ratio of the two gaps has the value of a given world once, it has it at every energy -/
+private theorem gapRatio_same (x₀ : Fin 3 → ℝ) {x : ℝ → Fin 3 → ℝ} {a : ℝ → ℝ} {t₁ t₂ : ℝ}
+    (h : ∀ t ∈ Set.Ioo t₁ t₂, x t ∈ gapWorlds ∧ ∀ i, HasDerivAt (fun u => x u i) ((3 / 2 * x t i ^ 2 + a t) * x t i) t)
+    {t₀ t : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂) (ht : t ∈ Set.Ioo t₁ t₂) : gapRatio x₀ (x t) = gapRatio x₀ (x t₀) := by
+  have h1 := (gap_equation (3 / 2) (x t₀)).right x a t₁ t₂ h t₀ ht₀ (funext fun _ => sub_self _) t ht
+  funext n
+  have h2 := congrFun h1 n
+  simp only [gapRatio, Pi.zero_apply] at h2 ⊢
+  linear_combination h2
+
+/-- two worlds whose two ratios agree -/
+private theorem ratios_agree (x₀ : QuarkTables 3) {x y : QuarkTables 3} (h : twoRatios x y = 0) :
+    twoRatios x₀ y = twoRatios x₀ x := by
+  funext n
+  have h1 := congrFun h n
+  simp only [twoRatios, Pi.zero_apply] at h1 ⊢
+  linear_combination h1
+
+/-- a part `p` of the numbers of a world, and independent numbers `G` made of it that are the same at every energy -/
+private structure KnownPart {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ} (b : Fin 3 → ℝ)
+    (p : AllNumbers →L[ℝ] E) (O : Set E) (G : E → Fin k → ℝ) : Prop where
+  domain_open : IsOpen O
+  smooth : ContDiffOn ℝ 2 G O
+  onto : ∀ y ∈ O, Function.Surjective (fderiv ℝ G y)
+  every : Function.Surjective p
+  ours : ∀ x, LikeOurs x → p x ∈ O
+  turned : ∀ (A B U V V' : Matrix (Fin 3) (Fin 3) ℂ) (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ), U * Uᴴ = 1 → V * Vᴴ = 1 →
+    V' * V'ᴴ = 1 → LikeOurs (tablePoint A B, y) → LikeOurs (tablePoint (U * A * V) (U * B * V'), y) →
+      G (p (tablePoint (U * A * V) (U * B * V'), y)) = G (p (tablePoint A B, y))
+  steady : ∀ (x : ℝ → AllNumbers) (t₁ t₂ : ℝ), (∀ t ∈ Set.Ioo t₁ t₂, LikeOurs (x t) ∧ AllNumbersRun b x t) →
+    ∀ t₀ ∈ Set.Ioo t₁ t₂, ∀ t ∈ Set.Ioo t₁ t₂, G (p (x t)) = G (p (x t₀))
+
+/-- the tables of the quarks, the masses of the electron and its relatives, and the strengths, as parts of a world -/
+private noncomputable def quarkPart : AllNumbers →L[ℝ] QuarkTables 3 := ContinuousLinearMap.fst ℝ _ _
+private noncomputable def leptonPart : AllNumbers →L[ℝ] (Fin 3 → ℝ) :=
+  (ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)
+private noncomputable def strengthPart : AllNumbers →L[ℝ] (Fin 3 → ℝ) :=
+  (ContinuousLinearMap.fst ℝ _ _).comp ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
+
+private theorem quarks_known (b : Fin 3 → ℝ) (x₀ : QuarkTables 3) :
+    KnownPart b quarkPart (ordinaryWorlds Set.univ) (twoRatios x₀) where
+  domain_open := ordinaryWorlds_open isOpen_univ
+  smooth := (two_ratios x₀).1.smooth
+  onto x hx := by
+    rw [ratios_slope_same x₀ x]
+    exact (two_ratios x).1.independent x hx (funext fun _ => sub_self _)
+  every q := ⟨(q, 0), rfl⟩
+  ours _ h := ⟨trivial, h.up, h.down, h.mixing⟩
+  turned A B U V V' y hU hV hV' h h' := ratios_agree x₀ ((two_ratios (tablePoint A B)).1.turned A B U V V' hU hV hV'
+    ⟨trivial, h.up, h.down, h.mixing⟩ ⟨trivial, h'.up, h'.down, h'.mixing⟩ (funext fun _ => sub_self _))
+  steady x t₁ t₂ h t₀ ht₀ t ht := ratios_agree x₀ ((two_ratios (x t₀).1).2 (Set.Ioo t₁ t₂) (fun t => (x t).2.2.1)
+    (fun t ht => (h t ht).1.forces) (fun t => of (x t).1.1) (fun t => of (x t).1.2) (fun t => ∑ i, (x t).2.1 i ^ 2)
+    t₁ t₂ subset_rfl (fun t ht => ⟨Finset.sum_nonneg fun i _ => sq_nonneg _,
+      ⟨trivial, (h t ht).1.up, (h t ht).1.down, (h t ht).1.mixing⟩, (h t ht).2.quarks⟩) t₀ ht₀
+        (funext fun _ => sub_self _) t ht)
+
+private theorem leptons_known (b : Fin 3 → ℝ) (y₀ : Fin 3 → ℝ) : KnownPart b leptonPart gapWorlds (gapRatio y₀) where
+  domain_open := (gapRatio_smooth y₀).1
+  smooth := (gapRatio_smooth y₀).2
+  onto _ hx := gapRatio_onto y₀ hx
+  every y := ⟨(0, y, 0), rfl⟩
+  ours _ h := ⟨h.leptons, h.different⟩
+  turned _ _ _ _ _ _ _ _ _ _ _ := rfl
+  steady x _ _ h _ ht₀ _ ht := gapRatio_same y₀ (x := fun t => (x t).2.1)
+    (a := fun t => massSum (x t) - 9 / 4 * (x t).2.2.1 0 ^ 2 - 9 / 4 * (x t).2.2.1 1 ^ 2)
+    (fun t ht => ⟨⟨(h t ht).1.leptons, (h t ht).1.different⟩, (h t ht).2.leptons⟩) ht₀ ht
+
+private theorem strengths_known {b : Fin 3 → ℝ} (b0 : b 0 ≠ 0) (g₀ : Fin 3 → ℝ) :
+    KnownPart b strengthPart positiveStrengths (strengthGaps b g₀) where
+  domain_open := (strengthGaps_smooth b g₀).1
+  smooth := (strengthGaps_smooth b g₀).2
+  onto _ hx := strengthGaps_onto b0 g₀ hx
+  every g := ⟨(0, 0, g, 0), rfl⟩
+  ours _ h := h.forces
+  turned _ _ _ _ _ _ _ _ _ _ _ := rfl
+  steady x _ _ h _ ht₀ _ ht := strengthGaps_same b g₀ (g := fun t => (x t).2.2.1)
+    (fun t ht => ⟨(h t ht).1.forces, (h t ht).2.strengths⟩) ht ht₀
+
+private theorem likeOurs_open : IsOpen {x : AllNumbers | LikeOurs x} := by
+  have e : {x : AllNumbers | LikeOurs x} = quarkPart ⁻¹' ordinaryWorlds Set.univ ∩
+      (leptonPart ⁻¹' gapWorlds ∩ strengthPart ⁻¹' positiveStrengths) := by
+    ext x
+    exact ⟨fun h => ⟨⟨trivial, h.up, h.down, h.mixing⟩, ⟨h.leptons, h.different⟩, h.forces⟩,
+      fun h => ⟨h.1.2.1, h.1.2.2.1, h.1.2.2.2, h.2.1.1, h.2.1.2, h.2.2⟩⟩
+  rw [e]
+  exact ((ordinaryWorlds_open isOpen_univ).preimage quarkPart.continuous).inter
+    (((gapRatio_smooth 0).1.preimage leptonPart.continuous).inter
+      ((strengthGaps_smooth 0 0).1.preimage strengthPart.continuous))
+
+section known
+variable {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+  {p₁ : AllNumbers →L[ℝ] E₁} {p₂ : AllNumbers →L[ℝ] E₂} {k₁ k₂ : ℕ} {G₁ : E₁ → Fin k₁ → ℝ} {G₂ : E₂ → Fin k₂ → ℝ}
+  {O₁ : Set E₁} {O₂ : Set E₂} {b : Fin 3 → ℝ}
+
+/-- two known parts, taken together -/
+private theorem KnownPart.both (h₁ : KnownPart b p₁ O₁ G₁) (h₂ : KnownPart b p₂ O₂ G₂)
+    (every : Function.Surjective (p₁.prod p₂)) :
+    KnownPart b (p₁.prod p₂) (O₁ ×ˢ O₂) (fun y => Fin.append (G₁ y.1) (G₂ y.2)) where
+  domain_open := h₁.domain_open.prod h₂.domain_open
+  smooth := (side_by_side h₁.domain_open h₂.domain_open h₁.smooth h₂.smooth h₁.onto h₂.onto).1
+  onto y hy := ((side_by_side h₁.domain_open h₂.domain_open h₁.smooth h₂.smooth h₁.onto h₂.onto).2 y hy).1
+  every := every
+  ours x hx := ⟨h₁.ours x hx, h₂.ours x hx⟩
+  turned A B U V V' y hU hV hV' h h' :=
+    congrArg₂ Fin.append (h₁.turned A B U V V' y hU hV hV' h h') (h₂.turned A B U V V' y hU hV hV' h h')
+  steady x t₁ t₂ h t₀ ht₀ t ht := congrArg₂ Fin.append (h₁.steady x t₁ t₂ h t₀ ht₀ t ht)
+    (h₂.steady x t₁ t₂ h t₀ ht₀ t ht)
+
+/-- where the numbers of two known parts rest, those of each part do -/
+private theorem KnownPart.rest (h₁ : KnownPart b p₁ O₁ G₁) (h₂ : KnownPart b p₂ O₂ G₂) {y v : E₁ × E₂}
+    (hy : y ∈ O₁ ×ˢ O₂)
+    (hv : fderiv ℝ (fun y : E₁ × E₂ => Fin.append (G₁ y.1) (G₂ y.2)) y v = 0) :
+    fderiv ℝ G₁ y.1 v.1 = 0 ∧ fderiv ℝ G₂ y.2 v.2 = 0 :=
+  ((side_by_side h₁.domain_open h₂.domain_open h₁.smooth h₂.smooth h₁.onto h₂.onto).2 y hy).2 v hv
+
+/-- a single one of the numbers -/
+private theorem KnownPart.single (h : KnownPart b p₁ O₁ G₁) (i : Fin k₁) :
+    KnownPart b p₁ O₁ (fun y (_ : Fin 1) => G₁ y i) where
+  domain_open := h.domain_open
+  smooth := contDiffOn_pi.2 fun _ => contDiffOn_pi.1 h.smooth i
+  onto y hy z := by
+    obtain ⟨v, hv⟩ := h.onto y hy (Pi.single i (z 0))
+    refine ⟨v, funext fun n => ?_⟩
+    have d := ((h.smooth.contDiffAt (h.domain_open.mem_nhds hy)).differentiableAt (by norm_num)).hasFDerivAt
+    have h1 : HasFDerivAt (fun y (_ : Fin 1) => G₁ y i)
+        (ContinuousLinearMap.pi fun _ : Fin 1 => (ContinuousLinearMap.proj i).comp (fderiv ℝ G₁ y)) y :=
+      hasFDerivAt_pi.2 fun _ => hasFDerivAt_pi'.1 d i
+    rw [h1.fderiv, Subsingleton.elim n 0]
+    change fderiv ℝ G₁ y v i = z 0
+    rw [hv, Pi.single_eq_same]
+  every := h.every
+  ours := h.ours
+  turned A B U V V' y hU hV hV' h1 h2 := funext fun _ => congrFun (h.turned A B U V V' y hU hV hV' h1 h2) i
+  steady x t₁ t₂ h1 t₀ ht₀ t ht := funext fun _ => congrFun (h.steady x t₁ t₂ h1 t₀ ht₀ t ht) i
+
+/-- the slopes of the numbers of a known part -/
+private theorem KnownPart.slope (h : KnownPart b p₁ O₁ G₁) {x : AllNumbers} (ours : LikeOurs x) (v : AllNumbers) :
+    fderiv ℝ (fun x => G₁ (p₁ x)) x v = fderiv ℝ G₁ (p₁ x) (p₁ v) := by
+  have d := (((h.smooth.contDiffAt (h.domain_open.mem_nhds (h.ours x ours))).differentiableAt
+    (by norm_num)).hasFDerivAt).comp x p₁.hasFDerivAt
+  exact congrArg (· v) d.fderiv
+
+/-- small changes of a world can change the numbers of a known part in every direction -/
+private theorem KnownPart.independent (h : KnownPart b p₁ O₁ G₁) {x : AllNumbers} (ours : LikeOurs x) :
+    Function.Surjective (fderiv ℝ (fun x => G₁ (p₁ x)) x) := fun z => by
+  obtain ⟨w, hw⟩ := h.onto _ (h.ours x ours) z
+  obtain ⟨v, rfl⟩ := h.every w
+  exact ⟨v, (h.slope ours v).trans hw⟩
+
+/-- that the numbers of a known part are zero are independent equations that are right at every energy -/
+private theorem KnownPart.equations (h : KnownPart b p₁ O₁ G₁) : WorldEquations {x | LikeOurs x} (fun x => G₁ (p₁ x)) ∧
+    AlwaysRight b {x | LikeOurs x} (fun x => G₁ (p₁ x)) :=
+  ⟨⟨likeOurs_open, h.smooth.comp p₁.contDiff.contDiffOn h.ours, fun _ hx _ => h.independent hx,
+    fun A B U V V' y hU hV hV' h1 h2 h0 => (h.turned A B U V V' y hU hV hV' h1 h2).trans h0⟩,
+    fun x t₁ t₂ h1 t₀ ht₀ h0 t ht => (h.steady x t₁ t₂ h1 t₀ ht₀ t ht).trans h0⟩
+
+/-- equations that see only changes of a known part follow its numbers along every path of worlds like ours -/
+private theorem KnownPart.follow (h : KnownPart b p₁ O₁ G₁) {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ}
+    (hF : WorldEquations W F)
+    (keep : ∀ x ∈ W, LikeOurs x → F x = 0 → ∀ v, fderiv ℝ G₁ (p₁ x) (p₁ v) = 0 → fderiv ℝ F x v = 0)
+    {x : ℝ → AllNumbers} (smooth : ContDiff ℝ 1 x) (hW : ∀ t, x t ∈ W) (ours : ∀ t, LikeOurs (x t))
+    (same : ∀ t, G₁ (p₁ (x t)) = G₁ (p₁ (x 0))) (h0 : F (x 0) = 0) (t : ℝ) : F (x t) = 0 :=
+  right_along_path (O := W ∩ {x | LikeOurs x}) (G := fun x => G₁ (p₁ x)) (hF.worlds_open.inter likeOurs_open)
+    (hF.smooth.mono Set.inter_subset_left) (h.equations.1.smooth.mono Set.inter_subset_right)
+    (fun y hy => hF.independent y hy.1) (fun _ hy => h.independent hy.2)
+    (fun y hy hy0 v hv => keep y hy.1 hy.2 hy0 v ((h.slope hy.2 v).symm.trans hv)) smooth (fun t => ⟨hW t, ours t⟩)
+    same h0 t
+
+end known
+
+section results
+variable {m : ℕ} {W : Set AllNumbers} {F : AllNumbers → Fin m → ℝ} {b : Fin 3 → ℝ}
+
+private theorem LikeOurs.squares_differ {x : AllNumbers} (h : LikeOurs x) : x.2.1 1 ^ 2 ≠ x.2.1 2 ^ 2 := fun e =>
+  h.different ((pow_left_inj₀ (h.leptons 1).le (h.leptons 2).le two_ne_zero).1 e)
+
+/-- **To first order in the Standard Model at most three independent smooth equations between the pure numbers that
+change with the energy can hold in a world like ours and stay right at every energy if they leave out the quarks, at
+most three if they leave out the strengths of the forces, and at most four if they leave out the electron, the muon and
+the tau, as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses.** The
+numbers are those of `AllNumbers`. Equations leave out a group of numbers if it does not matter for them, taken
+together, which values these numbers have. They stay right if they are right at every energy as soon as they are right
+at one, as `AlwaysRight` says, above the masses of all particles and so above about the mass of the top quark. For a
+world like ours see `LikeOurs`. As many equations are possible (`as_many_rules_are_possible`), and all of them are about
+five numbers (`rules_without_one_group_follow_five_numbers`). The three numbers `b` say how the strengths change, and
+all that is asked of them is that the first is not zero. So the same holds if there are further particles that feel
+nothing but the forces. Not covered are equations that name all three groups, in one equation
+(`a_sixth_number_names_all_groups` gives one) or taken together, equations that name an energy, such as those between
+the masses of particles at rest, and equations that name the masses of the neutrinos. -/
+theorem rules_without_one_group_are_few (b0 : b 0 ≠ 0) (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) (ours : LikeOurs x) :
+    (LeavesOutQuarks W F → m ≤ 3) ∧ (LeavesOutStrengths W F → m ≤ 3) ∧ (LeavesOutLeptons W F → m ≤ 4) :=
+  ⟨fun out => rules_without_quarks hF hR out hx h0 (ours.leptons 1).ne' (ours.leptons 2).ne' ours.squares_differ b0
+      (ours.forces 0).ne',
+    fun out => rules_without_strengths hF hR out hx h0 ours.up ours.down ours.mixing (ours.leptons 1).ne'
+      (ours.leptons 2).ne' ours.squares_differ,
+    fun out => rules_without_leptons hF hR out hx h0 ours.up ours.down ours.mixing b0 (ours.forces 0).ne'⟩
+
+/-- equations that leave out one of the three groups do not see a change along which the two ratios rest, the masses of
+the electron and its relatives change by their cubes and a common growth, and the strengths by their own law -/
+private theorem rests_without_one_group (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (out : LeavesOutQuarks W F ∨ LeavesOutStrengths W F ∨ LeavesOutLeptons W F) {x : AllNumbers} (hx : x ∈ W)
+    (h0 : F x = 0) (ours : LikeOurs x) {v : AllNumbers} (hv : fderiv ℝ (twoRatios x.1) x.1 v.1 = 0) {α β c : ℝ}
+    (hl : v.2.1 = α • (fun n => x.2.1 n ^ 3) + β • x.2.1) (hc : v.2.2.1 = c • fun i => b i * x.2.2.1 i ^ 3) :
+    fderiv ℝ F x v = 0 := by
+  have ord : x.1 ∈ ordinaryWorlds Set.univ := ⟨trivial, ours.up, ours.down, ours.mixing⟩
+  rcases out with out | out | out
+  · exact rests_without_quarks hF hR (free_quarks hF out) hx h0 hl hc
+  · exact rests_without_strengths hF hR (free_strengths hF out) hx h0 ord hv hl
+  · exact rests_without_leptons hF hR (free_leptons hF out) hx h0 ord (ours.forces 0).ne' hv hc
+
+/-- **To first order in the Standard Model at most five independent smooth equations between the pure numbers that
+change with the energy can hold together in a world like ours if each of them leaves out the quarks, or the strengths of
+the forces, or the electron, the muon and the tau, and if each of them stays right by itself at every energy, as long as
+the neutrinos have no mass or are their own antiparticles and no equation names their masses.** So different equations
+may leave out different groups. Five are possible (`as_many_rules_are_possible`), and each single one follows the five
+numbers of `rules_without_one_group_follow_five_numbers`. Not covered are equations that are right at every energy only
+together, and there more are possible: up to sixteen, each without a group, describe the one history of a world (by
+hand, not formalised). -/
+theorem separate_rules_are_at_most_five (b0 : b 0 ≠ 0)
+    (each : ∀ i, WorldEquations W (fun x (_ : Fin 1) => F x i) ∧ AlwaysRight b W (fun x (_ : Fin 1) => F x i) ∧
+      (LeavesOutQuarks W (fun x (_ : Fin 1) => F x i) ∨ LeavesOutStrengths W (fun x (_ : Fin 1) => F x i) ∨
+        LeavesOutLeptons W (fun x (_ : Fin 1) => F x i)))
+    {x : AllNumbers} (hx : x ∈ W) (h0 : F x = 0) (ours : LikeOurs x)
+    (independent : Function.Surjective (fderiv ℝ F x)) : m ≤ 5 := by
+  obtain ⟨K, hK⟩ := growth_volume x.2.1
+  obtain ⟨K', hK'⟩ := strengths_relative fun i => b i * x.2.2.1 i ^ 3
+  have d : DifferentiableAt ℝ F x :=
+    differentiableAt_pi.2 fun i => differentiableAt_pi.1 ((each i).1.differentiableAt hx) 0
+  have h1 := as_many_as (L := (fderiv ℝ F x).toLinearMap) independent
+    ((((fderiv ℝ (twoRatios x.1) x.1).toLinearMap ∘ₗ LinearMap.fst ℝ _ _).prod
+      (K ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)).prod
+        (K' ∘ₗ LinearMap.fst ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _ ∘ₗ LinearMap.snd ℝ _ _)) fun v hv => by
+    have e := congrArg Prod.fst hv
+    have e₃ := hK' v.2.2.1 (congrArg Prod.snd hv)
+    obtain ⟨α, β, hl⟩ := made_of_growth (ours.leptons 1).ne' (ours.leptons 2).ne' ours.squares_differ
+      ((hK v.2.1).symm.trans (congrArg Prod.snd e))
+    funext i
+    obtain ⟨hF, hR, out⟩ := each i
+    have h2 := rests_without_one_group hF hR out hx (funext fun _ => congrFun h0 i) ours (congrArg Prod.fst e) hl
+      (made_of_law (mul_ne_zero b0 (pow_ne_zero 3 (ours.forces 0).ne')) e₃.1 e₃.2)
+    have h3 := (hasFDerivAt_pi'.1 d.hasFDerivAt i).unique
+      (hasFDerivAt_pi'.1 (hF.differentiableAt hx).hasFDerivAt (0 : Fin 1))
+    exact (congrArg (· v) h3).trans (congrFun h2 0)
+  simpa using h1
+
+/-- **If the neutrinos have no mass or are their own antiparticles, five numbers of every world like ours are the same
+at every energy, to first order in the Standard Model: two ratios of the quarks, one ratio of the electron, the muon and
+the tau, and two numbers made of the strengths of the three forces.** They are those of `fiveNumbers`. The world changes
+with the energy between `t₁` and `t₂` and stays one like ours. Energies are here those above the masses of all
+particles. That these numbers stay the same is known or an easy check. The results below say that nothing else is left
+for equations that leave out one of the three groups. -/
+theorem five_numbers_are_steady (b : Fin 3 → ℝ) {x : ℝ → AllNumbers} {t₁ t₂ : ℝ}
+    (h : ∀ t ∈ Set.Ioo t₁ t₂, LikeOurs (x t) ∧ AllNumbersRun b x t) {t₀ t : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂)
+    (ht : t ∈ Set.Ioo t₁ t₂) : fiveNumbers b (x t) = fiveNumbers b (x t₀) := by
+  have q := (quarks_known b (x t₀).1).steady x t₁ t₂ h t₀ ht₀ t ht
+  have l := (leptons_known b (x t₀).2.1).steady x t₁ t₂ h t₀ ht₀ t ht
+  have g := strengthGaps_same b (x t₀).2.2.1 (g := fun t => (x t).2.2.1)
+    (fun t ht => ⟨(h t ht).1.forces, (h t ht).2.strengths⟩) ht ht₀
+  funext n
+  fin_cases n
+  · exact sub_left_injective (congrFun q 0)
+  · exact sub_left_injective (congrFun q 1)
+  · exact sub_left_injective (congrFun l 0)
+  · exact sub_left_injective (congrFun g 0)
+  · exact sub_left_injective (congrFun g 1)
+
+/-- nothing beside nothing is nothing -/
+private theorem append_zeros {k₁ k₂ : ℕ} {f : Fin k₁ → ℝ} {g : Fin k₂ → ℝ} (hf : f = 0) (hg : g = 0) :
+    Fin.append f g = 0 := by
+  rw [hf, hg]
+  funext n
+  refine Fin.addCases (fun i => ?_) (fun i => ?_) n
+  · rw [Fin.append_left]
+    rfl
+  · rw [Fin.append_right]
+    rfl
+
+/-- the five numbers, minus their values in the world `x₀` -/
+private noncomputable def fiveGaps (b : Fin 3 → ℝ) (x₀ x : AllNumbers) : Fin (2 + 1 + 2) → ℝ :=
+  Fin.append (Fin.append (twoRatios x₀.1 x.1) (gapRatio x₀.2.1 x.2.1)) (strengthGaps b x₀.2.2.1 x.2.2.1)
+
+/-- the quarks' tables, the masses of the electron and its relatives, and the strengths -/
+private theorem five_known (b0 : b 0 ≠ 0) (x₀ : AllNumbers) :
+    KnownPart b ((quarkPart.prod leptonPart).prod strengthPart)
+      ((ordinaryWorlds Set.univ ×ˢ gapWorlds) ×ˢ positiveStrengths)
+      (fun y => Fin.append (Fin.append (twoRatios x₀.1 y.1.1) (gapRatio x₀.2.1 y.1.2))
+        (strengthGaps b x₀.2.2.1 y.2)) :=
+  ((quarks_known b x₀.1).both (leptons_known b x₀.2.1) fun v => ⟨(v.1, v.2, 0), rfl⟩).both
+    (strengths_known b0 x₀.2.2.1) fun v => ⟨(v.1.1, v.1.2, v.2, 0), rfl⟩
+
+/-- each of the five numbers names one group only -/
+private theorem each_names_one_group (x₀ : AllNumbers) (W : Set AllNumbers) (i : Fin (2 + 1 + 2)) :
+    LeavesOutQuarks W (fun x (_ : Fin 1) => fiveGaps b x₀ x i) ∨
+      LeavesOutStrengths W (fun x (_ : Fin 1) => fiveGaps b x₀ x i) ∨
+      LeavesOutLeptons W (fun x (_ : Fin 1) => fiveGaps b x₀ x i) := by
+  unfold fiveGaps
+  refine Fin.addCases (fun i => ?_) (fun i => ?_) i
+  · refine Fin.addCases (fun i => ?_) (fun i => ?_) i
+    · refine Or.inr (Or.inr fun x _ y _ e _ h0 => ?_)
+      simp only [Fin.append_left] at h0 ⊢
+      rw [← e]
+      exact h0
+    · refine Or.inl fun x _ y _ e h0 => ?_
+      simp only [Fin.append_left, Fin.append_right] at h0 ⊢
+      rw [← e]
+      exact h0
+  · refine Or.inl fun x _ y _ e h0 => ?_
+    simp only [Fin.append_right] at h0 ⊢
+    rw [← e]
+    exact h0
+
+/-- **To first order in the Standard Model there are, for every given world like ours, three independent smooth
+equations that leave out the quarks, three that leave out the strengths of the forces, four that leave out the electron,
+the muon and the tau, and five of which each leaves out one of these groups, that hold in this world and stay right at
+every energy, if the neutrinos have no mass or are their own antiparticles.** They belong to the world: they say that
+some of the numbers of `fiveNumbers`, or all of them, have the values that they have in the world `x₀`. Nothing here
+says which values these numbers should have. The three equations that leave out the strengths stay right for every list
+`b`, so whatever further particles feel nothing but the forces. With `rules_without_one_group_are_few` and
+`separate_rules_are_at_most_five` this makes three, three, four and five the largest numbers. -/
+theorem as_many_rules_are_possible (b0 : b 0 ≠ 0) (x₀ : AllNumbers) :
+    (∃ F : AllNumbers → Fin 3 → ℝ, WorldEquations {x | LikeOurs x} F ∧ AlwaysRight b {x | LikeOurs x} F ∧
+      LeavesOutQuarks {x | LikeOurs x} F ∧ F x₀ = 0) ∧
+    (∃ F : AllNumbers → Fin 3 → ℝ, WorldEquations {x | LikeOurs x} F ∧ (∀ b', AlwaysRight b' {x | LikeOurs x} F) ∧
+      LeavesOutStrengths {x | LikeOurs x} F ∧ F x₀ = 0) ∧
+    (∃ F : AllNumbers → Fin 4 → ℝ, WorldEquations {x | LikeOurs x} F ∧ AlwaysRight b {x | LikeOurs x} F ∧
+      LeavesOutLeptons {x | LikeOurs x} F ∧ F x₀ = 0) ∧
+    ∃ F : AllNumbers → Fin 5 → ℝ, (∀ x, LikeOurs x → Function.Surjective (fderiv ℝ F x)) ∧ F x₀ = 0 ∧
+      ∀ i, WorldEquations {x | LikeOurs x} (fun x (_ : Fin 1) => F x i) ∧
+        AlwaysRight b {x | LikeOurs x} (fun x (_ : Fin 1) => F x i) ∧
+        (LeavesOutQuarks {x | LikeOurs x} (fun x (_ : Fin 1) => F x i) ∨
+          LeavesOutStrengths {x | LikeOurs x} (fun x (_ : Fin 1) => F x i) ∨
+          LeavesOutLeptons {x | LikeOurs x} (fun x (_ : Fin 1) => F x i)) := by
+  have z₁ : twoRatios x₀.1 x₀.1 = 0 := funext fun _ => sub_self _
+  have z₂ : gapRatio x₀.2.1 x₀.2.1 = 0 := funext fun _ => sub_self _
+  have z₃ : strengthGaps b x₀.2.2.1 x₀.2.2.1 = 0 := funext fun _ => sub_self _
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h := (leptons_known b x₀.2.1).both (strengths_known b0 x₀.2.2.1) fun v => ⟨(0, v.1, v.2, 0), rfl⟩
+    refine ⟨fun x => Fin.append (gapRatio x₀.2.1 x.2.1) (strengthGaps b x₀.2.2.1 x.2.2.1), h.equations.1,
+      h.equations.2, fun x _ y _ e h0 => ?_, append_zeros z₂ z₃⟩
+    beta_reduce
+    rw [← e]
+    exact h0
+  · have h := fun b' => (quarks_known b' x₀.1).both (leptons_known b' x₀.2.1) fun v => ⟨(v.1, v.2, 0), rfl⟩
+    refine ⟨fun x => Fin.append (twoRatios x₀.1 x.1) (gapRatio x₀.2.1 x.2.1), (h b).equations.1,
+      fun b' => (h b').equations.2, fun x _ y _ e₁ e₂ _ h0 => ?_, append_zeros z₁ z₂⟩
+    beta_reduce
+    rw [← e₁, ← e₂]
+    exact h0
+  · have h := (quarks_known b x₀.1).both (strengths_known b0 x₀.2.2.1) fun v => ⟨(v.1, 0, v.2, 0), rfl⟩
+    refine ⟨fun x => Fin.append (twoRatios x₀.1 x.1) (strengthGaps b x₀.2.2.1 x.2.2.1), h.equations.1,
+      h.equations.2, fun x _ y _ e₁ e₂ h0 => ?_, append_zeros z₁ z₃⟩
+    beta_reduce
+    rw [← e₁, ← e₂]
+    exact h0
+  · have h := five_known b0 x₀
+    exact ⟨fiveGaps b x₀, fun x hx => h.independent hx, append_zeros (append_zeros z₁ z₂) z₃, fun i =>
+      ⟨(h.single i).equations.1, (h.single i).equations.2, each_names_one_group x₀ _ i⟩⟩
+
+/-- where the five numbers agree, so do the known numbers of the parts -/
+private theorem same_parts {x y : AllNumbers} (h : ∀ n < 3, fiveNumbers b x n = fiveNumbers b y n) :
+    twoRatios y.1 x.1 = twoRatios y.1 y.1 ∧ gapRatio y.2.1 x.2.1 = gapRatio y.2.1 y.2.1 := by
+  constructor
+  · funext n
+    fin_cases n
+    · exact congrArg (· - _) (h 0 (by decide))
+    · exact congrArg (· - _) (h 1 (by decide))
+  · funext _
+    exact congrArg (· - _) (h 2 (by decide))
+
+private theorem same_strengths {x y : AllNumbers} (h : fiveNumbers b x = fiveNumbers b y) :
+    strengthGaps b y.2.2.1 x.2.2.1 = strengthGaps b y.2.2.1 y.2.2.1 := by
+  funext n
+  fin_cases n
+  · exact congrArg (· - _) (congrFun h 3)
+  · exact congrArg (· - _) (congrFun h 4)
+
+/-- **If independent smooth equations between the pure numbers of the Standard Model that change with the energy leave
+out the quarks, or the strengths of the forces, or the electron, the muon and the tau, and stay right at every energy,
+then they follow five numbers in worlds like ours, to first order and as long as the neutrinos have no mass or are their
+own antiparticles and no equation names their masses.** The five are those of `fiveNumbers`: the two ratios of the
+quarks, the ratio of the electron, the muon and the tau, and two numbers made of the strengths. That equations follow
+them means: if one world obeys the equations, so does every other world that can be reached from there on a path in `W`
+through worlds like ours on which the five numbers keep their values. So equations of this kind can speak about these
+five numbers only, and, if the worlds on which they are written down fall into separate regions, about the region in
+which the world lies. The Higgs field's own number is not among the five. -/
+theorem rules_without_one_group_follow_five_numbers (b0 : b 0 ≠ 0) (hF : WorldEquations W F) (hR : AlwaysRight b W F)
+    (out : LeavesOutQuarks W F ∨ LeavesOutStrengths W F ∨ LeavesOutLeptons W F) {x : ℝ → AllNumbers}
+    (smooth : ContDiff ℝ 1 x) (h : ∀ t, x t ∈ W) (ours : ∀ t, LikeOurs (x t))
+    (same : ∀ t, fiveNumbers b (x t) = fiveNumbers b (x 0)) (h0 : F (x 0) = 0) (t : ℝ) : F (x t) = 0 := by
+  have k := five_known b0 (x 0)
+  refine k.follow hF (fun y hy oy hy0 v hv => ?_) smooth h ours (fun t => ?_) h0 t
+  · obtain ⟨e₁, e₃⟩ := (((quarks_known b (x 0).1).both (leptons_known b (x 0).2.1) fun v => ⟨(v.1, v.2, 0), rfl⟩).rest
+      (strengths_known b0 (x 0).2.2.1)) (k.ours y oy) hv
+    obtain ⟨e₁, e₂⟩ := (quarks_known b (x 0).1).rest (leptons_known b (x 0).2.1) (k.ours y oy).1 e₁
+    obtain ⟨α, β, hl⟩ := gapRatio_rest _ ⟨oy.leptons, oy.different⟩ e₂
+    exact rests_without_one_group hF hR out hy hy0 oy ((congrArg (· v.1) (congrFun (ratios_slope_same y.1 (x 0).1)
+      y.1)).trans e₁) hl (strengthGaps_rest b0 _ oy.forces e₃)
+  · have s := same_parts fun n _ => congrFun (same t) n
+    exact congrArg₂ Fin.append (congrArg₂ Fin.append s.1 s.2) (same_strengths (same t))
+
+/-- **At most three independent smooth equations between the pure numbers of the Standard Model that change with the
+energy can hold in a world like ours and stay right at every energy whatever further particles feel nothing but the
+forces, and they follow three numbers, to first order and as long as the neutrinos have no mass or are their own
+antiparticles and no equation names their masses.** The equations may name all numbers of `AllNumbers`. The three
+numbers are the first three of `fiveNumbers`, the two ratios of the quarks and the ratio of the electron, the muon and
+the tau, and none of them contains a strength. That equations follow them means the same as in
+`rules_without_one_group_follow_five_numbers`. Further particles of this kind change only the three numbers `b` that say
+how the strengths change. It is enough that the equations stay right for some lists `b`, two for each force that differ
+in this force alone, for example with the particles of the Standard Model and with these and one further particle that
+feels this force and nothing else. Three equations are possible (`as_many_rules_are_possible`). -/
+theorem rules_for_every_list_of_particles (hF : WorldEquations W F) {C : Set (Fin 3 → ℝ)}
+    (hR : ∀ b ∈ C, AlwaysRight b W F) (many : ∀ i, ∃ b ∈ C, ∃ b' ∈ C, b i ≠ b' i ∧ ∀ j, j ≠ i → b j = b' j) :
+    (∀ x ∈ W, F x = 0 → LikeOurs x → m ≤ 3) ∧
+      ∀ x : ℝ → AllNumbers, ContDiff ℝ 1 x → (∀ t, x t ∈ W) → (∀ t, LikeOurs (x t)) →
+        (∀ t, ∀ n < 3, fiveNumbers 0 (x t) n = fiveNumbers 0 (x 0) n) → F (x 0) = 0 → ∀ t, F (x t) = 0 := by
+  refine ⟨fun x hx h0 ours => rules_for_unknown_particles hF hR many hx h0 ours.up ours.down ours.mixing
+    (ours.leptons 1).ne' (ours.leptons 2).ne' ours.squares_differ fun i => (ours.forces i).ne',
+    fun x smooth h ours same h0 => ?_⟩
+  obtain ⟨b, hb, -⟩ := many 0
+  have hF' := hF.restrict (W₁ := W ∩ {x | ∀ i, x.2.2.1 i ≠ 0}) Set.inter_subset_left
+    (hF.worlds_open.inter strengths_open)
+  have k := (quarks_known b (x 0).1).both (leptons_known b (x 0).2.1) fun v => ⟨(v.1, v.2, 0), rfl⟩
+  refine k.follow hF (fun y hy oy hy0 v hv => ?_) smooth h ours (fun t => ?_) h0
+  · obtain ⟨e₁, e₂⟩ := (quarks_known b (x 0).1).rest (leptons_known b (x 0).2.1) (k.ours y oy) hv
+    obtain ⟨α, β, hl⟩ := gapRatio_rest _ ⟨oy.leptons, oy.different⟩ e₂
+    exact rests_without_strengths hF' ((hR b hb).restrict Set.inter_subset_left) (strengths_unseen hF hR many)
+      ⟨hy, fun i => (oy.forces i).ne'⟩ hy0 ⟨trivial, oy.up, oy.down, oy.mixing⟩
+      ((congrArg (· v.1) (congrFun (ratios_slope_same y.1 (x 0).1) y.1)).trans e₁) hl
+  · have s := same_parts (same t)
+    exact congrArg₂ Fin.append s.1 s.2
+
+end results
+
+/-- A number that names all three groups. It is the logarithm of a product of four factors: the product of the six
+masses of the quarks, the third power of the gap `|1 / m₀² - 1 / m₁²|` between the masses of the electron and the muon,
+a power of the first strength and one of the third. In the Standard Model the exponents of the two strengths are
+`-102 / 41` and `-48 / 7`. Harrison, Krishnan and Scott gave a number of this kind in 2010, for neutrinos that get their
+masses in the same way as the quarks (eq. (16)). -/
+noncomputable def sixthNumber (b : Fin 3 → ℝ) (x : AllNumbers) : ℝ :=
+  Real.log ‖((of x.1.1)ᴴ * of x.1.2).det‖ + 3 * Real.log |1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2| -
+    51 / (5 * b 0) * Real.log (x.2.2.1 0) + 48 / b 2 * Real.log (x.2.2.1 2)
+
+/-- the determinant of a table of three rows that grows as a whole -/
+private theorem det_grows {C : ℝ → Matrix (Fin 3) (Fin 3) ℂ} {c : ℂ} {t : ℝ}
+    (h : ∀ i j, HasDerivAt (fun u => C u i j) (c * C t i j) t) :
+    HasDerivAt (fun u => (C u).det) (3 * c * (C t).det) t := by
+  simp only [det_fin_three]
+  refine ((((((((h 0 0).fun_mul (h 1 1)).fun_mul (h 2 2)).fun_sub (((h 0 0).fun_mul (h 1 2)).fun_mul (h 2 1))).fun_sub
+    (((h 0 1).fun_mul (h 1 0)).fun_mul (h 2 2))).fun_add (((h 0 1).fun_mul (h 1 2)).fun_mul (h 2 0))).fun_add
+      (((h 0 2).fun_mul (h 1 0)).fun_mul (h 2 1))).fun_sub (((h 0 2).fun_mul (h 1 1)).fun_mul (h 2 0))).congr_deriv ?_
+  ring
+
+/-- the logarithm of the size of a complex number that grows by a real rate -/
+private theorem log_size_grows {z : ℝ → ℂ} {c t : ℝ} (h : HasDerivAt z (c * z t) t) (h0 : z t ≠ 0) :
+    HasDerivAt (fun u => Real.log ‖z u‖) c t := by
+  have e : (fun u => Real.log ‖z u‖) = fun u => Real.log ((z u).re ^ 2 + (z u).im ^ 2) / 2 := by
+    funext u
+    have h1 : (z u).re ^ 2 + (z u).im ^ 2 = ‖z u‖ ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+      ring
+    rw [h1, Real.log_pow]
+    push_cast
+    ring
+  have d1 : HasDerivAt (fun u => (z u).re) (c * (z t).re) t :=
+    (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t h).congr_deriv (by simp)
+  have d2 : HasDerivAt (fun u => (z u).im) (c * (z t).im) t :=
+    (Complex.imCLM.hasFDerivAt.comp_hasDerivAt t h).congr_deriv (by simp)
+  have n0 : (z t).re ^ 2 + (z t).im ^ 2 ≠ 0 := by
+    have h1 : (z t).re ^ 2 + (z t).im ^ 2 = ‖z t‖ ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+      ring
+    rw [h1]
+    exact pow_ne_zero 2 (norm_ne_zero_iff.2 h0)
+  rw [e]
+  refine (((d1.fun_pow 2).fun_add (d2.fun_pow 2)).log n0 |>.div_const 2).congr_deriv ?_
+  field_simp
+  ring
+
+/-- the sixth number is the same at every energy -/
+private theorem sixthNumber_rests {b : Fin 3 → ℝ} (b0 : b 0 ≠ 0) (b2 : b 2 ≠ 0) {x : ℝ → AllNumbers} {t : ℝ}
+    (h : AllNumbersRun b x t) (ours : LikeOurs (x t)) (differ : (x t).2.1 0 ≠ (x t).2.1 1) :
+    HasDerivAt (fun u => sixthNumber b (x u)) 0 t := by
+  obtain ⟨T, hT⟩ : ∃ T, T = massSum (x t) := ⟨_, rfl⟩
+  have d1 : HasDerivAt (fun u => Real.log ‖((of (x u).1.1)ᴴ * of (x u).1.2).det‖)
+      (6 * T - 33 / 10 * (x t).2.2.1 0 ^ 2 - 27 / 2 * (x t).2.2.1 1 ^ 2 - 48 * (x t).2.2.1 2 ^ 2) t := by
+    refine log_size_grows ?_ (by
+      rw [det_mul, det_conjTranspose]
+      exact mul_ne_zero (star_ne_zero.2 ours.up) ours.down)
+    refine (det_grows (product_runs h.quarks)).congr_deriv ?_
+    rw [hT, massSum]
+    push_cast
+    ring
+  have d2 : HasDerivAt (fun u => Real.log |1 / (x u).2.1 0 ^ 2 - 1 / (x u).2.1 1 ^ 2|)
+      (-2 * (T - 9 / 4 * (x t).2.2.1 0 ^ 2 - 9 / 4 * (x t).2.2.1 1 ^ 2)) t := by
+    simp only [Real.log_abs]
+    have p : ∀ i, (x t).2.1 i ≠ 0 := fun i => (ours.leptons i).ne'
+    have g : 1 / (x t).2.1 0 ^ 2 - 1 / (x t).2.1 1 ^ 2 ≠ 0 := fun h0 => by
+      rw [one_div, one_div] at h0
+      exact differ ((pow_left_inj₀ (ours.leptons 0).le (ours.leptons 1).le two_ne_zero).1
+        (inv_injective (sub_eq_zero.1 h0)))
+    obtain ⟨a, ha⟩ : ∃ a, a = T - 9 / 4 * (x t).2.2.1 0 ^ 2 - 9 / 4 * (x t).2.2.1 1 ^ 2 := ⟨_, rfl⟩
+    have l : ∀ i, HasDerivAt (fun u => 1 / (x u).2.1 i ^ 2) (-3 - 2 * a * (1 / (x t).2.1 i ^ 2)) t := fun i => by
+      refine ((hasDerivAt_const t (1 : ℝ)).fun_div ((h.leptons i).fun_pow 2) (pow_ne_zero 2 (p i))).congr_deriv ?_
+      rw [← hT, ← ha]
+      have := p i
+      field_simp
+      ring
+    rw [← ha]
+    refine (((l 0).fun_sub (l 1)).log g).congr_deriv ?_
+    rw [div_eq_iff g]
+    ring
+  have d3 : ∀ i, HasDerivAt (fun u => Real.log ((x u).2.2.1 i)) (b i * (x t).2.2.1 i ^ 2) t := fun i => by
+    have p := (ours.forces i).ne'
+    refine ((h.strengths i).log p).congr_deriv ?_
+    field_simp
+  refine (((d1.fun_add (d2.const_mul 3)).fun_sub ((d3 0).const_mul (51 / (5 * b 0)))).fun_add
+    ((d3 2).const_mul (48 / b 2))).congr_deriv ?_
+  field_simp
+  ring
+
+/-- the size of the determinant of a unitary table is one -/
+private theorem unitary_size {N : ℕ} {V : Matrix (Fin N) (Fin N) ℂ} (hV : V * Vᴴ = 1) : ‖V.det‖ = 1 := by
+  have h1 := congrArg (‖·.det‖) hV
+  simp only [det_mul, det_conjTranspose, norm_mul, norm_star, det_one, norm_one] at h1
+  nlinarith [norm_nonneg V.det]
+
+/-- a product table that is multiplied by a real number keeps its ratios -/
+private theorem ratio_scaled {N : ℕ} (m : ℕ) {c : ℝ} (hc : c ≠ 0) (C : Matrix (Fin N) (Fin N) ℂ) :
+    powerRatio m ((c : ℂ) • C) = powerRatio m C := by
+  have e : ((c : ℂ) • C) * ((c : ℂ) • C)ᴴ = (c ^ 2 : ℝ) • (C * Cᴴ) := by
+    rw [conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+      ← Complex.ofReal_mul, ← pow_two, Complex.coe_smul]
+  rw [powerRatio, powerRatio, e, smul_pow, trace_smul, trace_smul, Complex.smul_re, Complex.smul_re, smul_eq_mul,
+    smul_eq_mul, mul_pow, mul_div_mul_left _ _ (pow_ne_zero m (pow_ne_zero 2 hc))]
+
+private theorem sixthNumber_smooth (b : Fin 3 → ℝ) {x : AllNumbers} (ours : LikeOurs x) (differ : x.2.1 0 ≠ x.2.1 1) :
+    ContDiffAt ℝ 2 (sixthNumber b) x := by
+  have sC := smooth_mul (smooth_adjoint fun i j => (smooth_tables (N := 3) i j).1) fun i j => (smooth_tables i j).2
+  have sD := smooth_det sC
+  have n0 : ((of x.1.1)ᴴ * of x.1.2).det ≠ 0 := by
+    rw [det_mul, det_conjTranspose]
+    exact mul_ne_zero (star_ne_zero.2 ours.up) ours.down
+  have s1 : ContDiffAt ℝ 2 (fun x : AllNumbers => Real.log ‖((of x.1.1)ᴴ * of x.1.2).det‖) x := by
+    have e : (fun x : AllNumbers => Real.log ‖((of x.1.1)ᴴ * of x.1.2).det‖) =
+        fun x => Real.log (Complex.normSq ((of x.1.1)ᴴ * of x.1.2).det) / 2 := by
+      funext x
+      rw [Complex.normSq_eq_norm_sq, Real.log_pow]
+      push_cast
+      ring
+    rw [e]
+    exact ((sD.comp contDiff_fst).contDiffAt.log (Complex.normSq_eq_zero.not.2 n0)).div_const 2
+  have p0 : x.2.1 0 ^ 2 ≠ 0 := pow_ne_zero 2 (ours.leptons 0).ne'
+  have p1 : x.2.1 1 ^ 2 ≠ 0 := pow_ne_zero 2 (ours.leptons 1).ne'
+  have g : 1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2 ≠ 0 := fun h0 => by
+    rw [one_div, one_div] at h0
+    exact differ ((pow_left_inj₀ (ours.leptons 0).le (ours.leptons 1).le two_ne_zero).1
+      (inv_injective (sub_eq_zero.1 h0)))
+  have g0 := (ours.forces 0).ne'
+  have g2 := (ours.forces 2).ne'
+  have s2 : ContDiffAt ℝ 2 (fun x : AllNumbers => Real.log |1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2|) x := by
+    simp only [Real.log_abs]
+    fun_prop (disch := assumption)
+  have s3 : ContDiffAt ℝ 2 (fun x : AllNumbers => Real.log (x.2.2.1 0)) x := by fun_prop (disch := assumption)
+  have s4 : ContDiffAt ℝ 2 (fun x : AllNumbers => Real.log (x.2.2.1 2)) x := by fun_prop (disch := assumption)
+  exact ((s1.add (contDiffAt_const.mul s2)).sub (contDiffAt_const.mul s3)).add (contDiffAt_const.mul s4)
+
+/-- a world like ours in which all up-type masses are twice as large is still like ours -/
+private theorem LikeOurs.up_doubled {A B : Matrix (Fin 3) (Fin 3) ℂ} {y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ}
+    (h : LikeOurs (tablePoint A B, y)) : LikeOurs (tablePoint (((2 : ℝ) : ℂ) • A) B, y) := by
+  have two : ((2 : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 two_ne_zero
+  have e : mixingTable (((2 : ℝ) : ℂ) • A) B = (((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ)) • mixingTable A B := by
+    rw [mixingTable, mixingTable, conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, Matrix.smul_mul,
+      Matrix.mul_smul, smul_smul, Matrix.smul_mul, Matrix.mul_smul, smul_sub]
+  refine ⟨?_, h.down, ?_, h.leptons, h.different, h.forces⟩
+  · change (((2 : ℝ) : ℂ) • A).det ≠ 0
+    rw [det_smul]
+    exact mul_ne_zero (pow_ne_zero _ two) h.up
+  · change (mixingTable (((2 : ℝ) : ℂ) • A) B).det ≠ 0
+    rw [e, det_smul]
+    exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero two two)) h.mixing
+
+/-- twice as large up-type masses raise the sixth number -/
+private theorem sixth_quarks_doubled (b : Fin 3 → ℝ) {A B : Matrix (Fin 3) (Fin 3) ℂ}
+    (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ)
+    (dA : A.det ≠ 0) (dB : B.det ≠ 0) : sixthNumber b (tablePoint (((2 : ℝ) : ℂ) • A) B, y) =
+      sixthNumber b (tablePoint A B, y) + 3 * Real.log 2 := by
+  have n0 : ‖(Aᴴ * B).det‖ ≠ 0 := by
+    rw [det_mul, det_conjTranspose]
+    exact norm_ne_zero_iff.2 (mul_ne_zero (star_ne_zero.2 dA) dB)
+  have e : Real.log ‖((((2 : ℝ) : ℂ) • A)ᴴ * B).det‖ = Real.log ‖(Aᴴ * B).det‖ + 3 * Real.log 2 := by
+    rw [conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, Matrix.smul_mul, det_smul, norm_mul, norm_pow,
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos two_pos, Fintype.card_fin,
+      Real.log_mul (pow_ne_zero 3 two_ne_zero) n0, Real.log_pow]
+    push_cast
+    ring
+  change Real.log ‖((((2 : ℝ) : ℂ) • A)ᴴ * B).det‖ + _ - _ + _ = Real.log ‖(Aᴴ * B).det‖ + _ - _ + _ + _
+  rw [e]
+  ring
+
+/-- twice as large masses of the electron and its relatives lower the sixth number -/
+private theorem sixth_leptons_doubled (b : Fin 3 → ℝ) {x : AllNumbers} (ours : LikeOurs x)
+    (differ : x.2.1 0 ≠ x.2.1 1) :
+    sixthNumber b (x.1, (2 : ℝ) • x.2.1, x.2.2) = sixthNumber b x - 6 * Real.log 2 := by
+  have g : 1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2 ≠ 0 := fun h0 => by
+    rw [one_div, one_div] at h0
+    exact differ ((pow_left_inj₀ (ours.leptons 0).le (ours.leptons 1).le two_ne_zero).1
+      (inv_injective (sub_eq_zero.1 h0)))
+  have e : 1 / (2 * x.2.1 0) ^ 2 - 1 / (2 * x.2.1 1) ^ 2 = (2 ^ 2)⁻¹ * (1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2) := by
+    have p0 := (ours.leptons 0).ne'
+    have p1 := (ours.leptons 1).ne'
+    field_simp
+  simp only [sixthNumber, Pi.smul_apply, smul_eq_mul, Real.log_abs]
+  rw [e, Real.log_mul (by norm_num) g, Real.log_inv, Real.log_pow]
+  push_cast
+  ring
+
+/-- twice as much strength of the first force changes the sixth number -/
+private theorem sixth_strength_doubled (b : Fin 3 → ℝ) {x : AllNumbers} (ours : LikeOurs x) :
+    sixthNumber b (x.1, x.2.1, ![2 * x.2.2.1 0, x.2.2.1 1, x.2.2.1 2], x.2.2.2) =
+      sixthNumber b x - 51 / (5 * b 0) * Real.log 2 := by
+  simp only [sixthNumber, cons_val_zero, cons_val_two, tail_cons, head_cons]
+  rw [Real.log_mul two_ne_zero (ours.forces 0).ne']
+  ring
+
+/-- **To first order in the Standard Model there is a smooth equation that names the quarks, the electron and the muon,
+and the strengths of two forces at once, stays right at every energy and does not follow the five numbers of
+`fiveNumbers`, in worlds like ours in which the electron and the muon have different masses, if the neutrinos have no
+mass or are their own antiparticles.** It says that the number of `sixthNumber` has the value that it has in the world
+`x₀`, which is any such world. None of the three groups can be left out of it, and there are worlds with the same five
+numbers and different values of the sixth. So a rule that names all three groups at once can be right at every energy.
+Nothing here says which value the number should have, and nothing says that it is the only further one. -/
+theorem a_sixth_number_names_all_groups {b : Fin 3 → ℝ} (b0 : b 0 ≠ 0) (b2 : b 2 ≠ 0) {x₀ : AllNumbers}
+    (ours : LikeOurs x₀) (differ : x₀.2.1 0 ≠ x₀.2.1 1) {W : Set AllNumbers} {F : AllNumbers → Fin 1 → ℝ}
+    (hW : W = {x | LikeOurs x ∧ x.2.1 0 ≠ x.2.1 1}) (hF : F = fun x _ => sixthNumber b x - sixthNumber b x₀) :
+    (WorldEquations W F ∧ AlwaysRight b W F ∧ x₀ ∈ W ∧ F x₀ = 0) ∧
+      (¬ LeavesOutQuarks W F ∧ ¬ LeavesOutStrengths W F ∧ ¬ LeavesOutLeptons W F) ∧
+        ∃ x ∈ W, fiveNumbers b x = fiveNumbers b x₀ ∧ sixthNumber b x ≠ sixthNumber b x₀ := by
+  subst hW hF
+  have l2 := Real.log_pos one_lt_two
+  have opn : IsOpen {x : AllNumbers | LikeOurs x ∧ x.2.1 0 ≠ x.2.1 1} :=
+    likeOurs_open.inter (isOpen_ne_fun (by fun_prop) (by fun_prop))
+  have self : sixthNumber b x₀ - sixthNumber b x₀ = 0 := sub_self _
+  -- the three changed worlds
+  have q : LikeOurs (tablePoint (((2 : ℝ) : ℂ) • of x₀.1.1) (of x₀.1.2), x₀.2) :=
+    LikeOurs.up_doubled (A := of x₀.1.1) (B := of x₀.1.2) ours
+  have q' : sixthNumber b (tablePoint (((2 : ℝ) : ℂ) • of x₀.1.1) (of x₀.1.2), x₀.2) =
+      sixthNumber b x₀ + 3 * Real.log 2 := sixth_quarks_doubled b x₀.2 ours.up ours.down
+  refine ⟨⟨⟨opn, fun x hx => (contDiffAt_pi.2 fun _ =>
+    (sixthNumber_smooth b hx.1 hx.2).sub contDiffAt_const).contDiffWithinAt, fun x hx _ z => ?_, ?_⟩, ?_,
+    ⟨ours, differ⟩, funext fun _ => self⟩, ⟨fun out => ?_, fun out => ?_, fun out => ?_⟩, ?_⟩
+  · -- the first strength alone changes the number
+    have p := (hx.1.forces 0).ne'
+    obtain ⟨D, hD⟩ : ∃ D, D = fderiv ℝ (fun x (_ : Fin 1) => sixthNumber b x - sixthNumber b x₀) x := ⟨_, rfl⟩
+    have line : HasDerivAt (fun t : ℝ => x + t • ((0, 0, Pi.single 0 1, 0) : AllNumbers)) (0, 0, Pi.single 0 1, 0) 0 :=
+      by
+      simpa only [one_smul, id] using
+        ((hasDerivAt_id (0 : ℝ)).smul_const ((0, 0, Pi.single 0 1, 0) : AllNumbers)).const_add x
+    have h1 : HasFDerivAt (fun x (_ : Fin 1) => sixthNumber b x - sixthNumber b x₀) D
+        (x + (0 : ℝ) • ((0, 0, Pi.single 0 1, 0) : AllNumbers)) := by
+      rw [zero_smul, add_zero, hD]
+      exact ((contDiffAt_pi.2 fun _ => (sixthNumber_smooth b hx.1 hx.2).sub contDiffAt_const).differentiableAt
+        (by norm_num)).hasFDerivAt
+    have h2 : D (0, 0, Pi.single 0 1, 0) = fun _ => -(51 / (5 * b 0) * (1 / x.2.2.1 0)) := by
+      refine (h1.comp_hasDerivAt (0 : ℝ) line).unique (hasDerivAt_pi.2 fun _ => ?_)
+      have h3 : HasDerivAt (fun t : ℝ => x.2.2.1 0 + t) 1 0 := (hasDerivAt_id (0 : ℝ)).const_add _
+      have h4 := (h3.log (by rw [add_zero]; exact p)).const_mul (51 / (5 * b 0))
+      rw [add_zero] at h4
+      have h5 := ((h4.const_sub (Real.log ‖((of x.1.1)ᴴ * of x.1.2).det‖ +
+        3 * Real.log |1 / x.2.1 0 ^ 2 - 1 / x.2.1 1 ^ 2|)).add_const (48 / b 2 * Real.log (x.2.2.1 2))).sub_const
+          (sixthNumber b x₀)
+      refine h5.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
+      simp [sixthNumber]
+    have c : -(51 / (5 * b 0) * (1 / x.2.2.1 0)) ≠ 0 :=
+      neg_ne_zero.2 (mul_ne_zero (div_ne_zero (by norm_num) (mul_ne_zero (by norm_num) b0)) (one_div_ne_zero p))
+    refine ⟨(z 0 / -(51 / (5 * b 0) * (1 / x.2.2.1 0))) • (0, 0, Pi.single 0 1, 0), ?_⟩
+    rw [← hD, map_smul, h2]
+    funext i
+    rw [Subsingleton.elim i 0, Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ c]
+  · intro A B U V V' y hU hV hV' _ _ h0
+    have e : ‖((U * A * V)ᴴ * (U * B * V')).det‖ = ‖(Aᴴ * B).det‖ := by
+      simp only [det_mul, det_conjTranspose, norm_mul, norm_star, unitary_size hU, unitary_size hV, unitary_size hV',
+        one_mul, mul_one]
+    refine Eq.trans ?_ h0
+    funext _
+    change Real.log ‖((U * A * V)ᴴ * (U * B * V')).det‖ + _ - _ + _ - _ = Real.log ‖(Aᴴ * B).det‖ + _ - _ + _ - _
+    rw [e]
+  · intro x t₁ t₂ h t₀ ht₀ h0 t ht
+    funext i
+    have h1 := congrFun h0 i
+    refine Eq.trans ?_ h1
+    exact congrArg (· - sixthNumber b x₀) (same_on_stretch (f := fun u => sixthNumber b (x u))
+      (fun u hu => sixthNumber_rests b0 b2 (h u hu).2 (h u hu).1.1 (h u hu).1.2) ht ht₀)
+  · have h1 := congrFun (out x₀ ⟨ours, differ⟩ _ ⟨q, differ⟩ rfl (funext fun _ => self)) 0
+    simp only [q', Pi.zero_apply] at h1
+    linarith
+  · have h1 := congrFun (out x₀ ⟨ours, differ⟩ (x₀.1, x₀.2.1, ![2 * x₀.2.2.1 0, x₀.2.2.1 1, x₀.2.2.1 2], x₀.2.2.2)
+      ⟨⟨ours.up, ours.down, ours.mixing, ours.leptons, ours.different, fun i => by
+        fin_cases i
+        · exact mul_pos two_pos (ours.forces 0)
+        · exact ours.forces 1
+        · exact ours.forces 2⟩, differ⟩ rfl rfl rfl (funext fun _ => self)) 0
+    simp only [sixth_strength_doubled b ours, Pi.zero_apply] at h1
+    have c : 51 / (5 * b 0) * Real.log 2 ≠ 0 :=
+      mul_ne_zero (div_ne_zero (by norm_num) (mul_ne_zero (by norm_num) b0)) l2.ne'
+    exact c (by linarith)
+  · have h1 := congrFun (out x₀ ⟨ours, differ⟩ (x₀.1, (2 : ℝ) • x₀.2.1, x₀.2.2)
+      ⟨⟨ours.up, ours.down, ours.mixing, fun i => mul_pos two_pos (ours.leptons i),
+        fun h => ours.different (mul_left_cancel₀ two_ne_zero h), ours.forces⟩,
+        fun h => differ (mul_left_cancel₀ two_ne_zero h)⟩ rfl rfl (funext fun _ => self)) 0
+    simp only [sixth_leptons_doubled b ours differ, Pi.zero_apply] at h1
+    linarith
+  · refine ⟨_, ⟨q, differ⟩, ?_, fun h => ?_⟩
+    · have r : ∀ m, powerRatio m ((((2 : ℝ) : ℂ) • of x₀.1.1)ᴴ * of x₀.1.2) =
+          powerRatio m ((of x₀.1.1)ᴴ * of x₀.1.2) := fun m => by
+        rw [conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, Matrix.smul_mul, ratio_scaled m two_ne_zero]
+      change ![powerRatio 2 ((((2 : ℝ) : ℂ) • of x₀.1.1)ᴴ * of x₀.1.2),
+        powerRatio 3 ((((2 : ℝ) : ℂ) • of x₀.1.1)ᴴ * of x₀.1.2), _, _, _] = _
+      rw [r, r]
+      rfl
+    · rw [q'] at h
+      linarith
+
+end EquationsBetweenAllNumbers
 
 end SMAnchor

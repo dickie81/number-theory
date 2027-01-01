@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3509 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3516 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2221 |
+| `lib/core` | 323 | 2228 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2538,6 +2538,13 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.lepton_masses_allow_at_most_one_equation`: If the neutrinos have no mass or are their own antiparticles, at most one independent smooth equation between the masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with supersymmetry, as long as two of the masses are different and not zero ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_lepton_equation_is_possible`: If the neutrinos have no mass or are their own antiparticles, one smooth equation between the masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard Model and with supersymmetry, and such an equation holds for all positive masses of which the second and the third differ ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lepton_equations_follow_one_ratio`: If the neutrinos have no mass or are their own antiparticles, every independent smooth equation between the masses of the electron, the muon and the tau alone that stays right when the energy changes, to first order in the Standard Model and with supersymmetry, follows one single ratio, as long as the masses are positive and the second and the third differ ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rules_without_one_group_are_few`: To first order in the Standard Model at most three independent smooth equations between the pure numbers that change with the energy can hold in a world like ours and stay right at every energy if they leave out the quarks, at most three if they leave out the strengths of the forces, and at most four if they leave out the electron, the muon and the tau, as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.separate_rules_are_at_most_five`: To first order in the Standard Model at most five independent smooth equations between the pure numbers that change with the energy can hold together in a world like ours if each of them leaves out the quarks, or the strengths of the forces, or the electron, the muon and the tau, and if each of them stays right by itself at every energy, as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.five_numbers_are_steady`: If the neutrinos have no mass or are their own antiparticles, five numbers of every world like ours are the same at every energy, to first order in the Standard Model: two ratios of the quarks, one ratio of the electron, the muon and the tau, and two numbers made of the strengths of the three forces ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.as_many_rules_are_possible`: To first order in the Standard Model there are, for every given world like ours, three independent smooth equations that leave out the quarks, three that leave out the strengths of the forces, four that leave out the electron, the muon and the tau, and five of which each leaves out one of these groups, that hold in this world and stay right at every energy, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rules_without_one_group_follow_five_numbers`: If independent smooth equations between the pure numbers of the Standard Model that change with the energy leave out the quarks, or the strengths of the forces, or the electron, the muon and the tau, and stay right at every energy, then they follow five numbers in worlds like ours, to first order and as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.rules_for_every_list_of_particles`: At most three independent smooth equations between the pure numbers of the Standard Model that change with the energy can hold in a world like ours and stay right at every energy whatever further particles feel nothing but the forces, and they follow three numbers, to first order and as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.a_sixth_number_names_all_groups`: To first order in the Standard Model there is a smooth equation that names the quarks, the electron and the muon, and the strengths of two forces at once, stays right at every energy and does not follow the five numbers of `fiveNumbers`, in worlds like ours in which the electron and the muon have different masses, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
