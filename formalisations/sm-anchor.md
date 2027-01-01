@@ -2164,6 +2164,36 @@ The module proves:
   has a text of at most `c` more letters that means for `read` what `t` means for `read'`. For this `read` some number
   `c` is such that every `d` is the result of a text with at most `c` letters more than `d` has binary digits. For every
   `e` the test "`d` and `w` differ by at most `e`" meets the demands, and every `d` fits at most `2e + 1` numbers `w`.
+- **Which kinds of rule cannot fix the masses and mixings** (`SMAnchor.counts_miss_the_masses`,
+  `SMAnchor.counts_that_fix_a_mass_jump`, `SMAnchor.endless_counts_fix_without_jump`,
+  `SMAnchor.leftover_symmetry_misses_masses`, `SMAnchor.quarks_leave_one_phase`,
+  `SMAnchor.energy_treats_families_alike`, `SMAnchor.lowest_point_rests`, `SMAnchor.fourth_powers_no_mixing`,
+  `SMAnchor.energy_blind_to_mixing`, `SMAnchor.fourth_powers_two_masses`, `SMAnchor.fourth_powers_leave_three_open`,
+  `SMAnchor.determinants_let_any_masses_rest`, `SMAnchor.few_masses_from_low_powers`,
+  `SMAnchor.any_masses_from_some_energy`): let `W` be the set of all lists of three positive strengths and four complex
+  `N × N` tables. A map from `W` to a discrete space that is continuous on `W` is constant. Let finitely many maps from
+  a space to a discrete space be given, and let a further map `μ` take the value `μ(x)` wherever these maps take the
+  values that they have at `x`. If `μ` takes other values as near to `x` as one likes, one of the maps is not continuous
+  at `x`. Only one real number has the whole parts `⌊k x⌋`, `k = 0, 1, 2, …`, and if `x` is irrational each of them is
+  continuous there. Let `D_a` be the diagonal matrix of different positive numbers `a`. For unitary `U, V` one has
+  `U D_a = D_a V` exactly if `U D_b = D_b V`, for all such `a` and `b`. If `K` is unitary and has a row without zeros,
+  unitary `U, V, W` satisfy `U D_a = D_a V` and `U K D_b = K D_b W` exactly if `U = V = W` is a multiple of the unit
+  matrix. For `N × N` tables `A, B` with `P = A Aᴴ` and `Q = B Bᴴ` let
+  `E = c₀ tr P + c₁ tr Q + d₀ (tr P)² + d₁ (tr Q)² + d′ tr P tr Q + e₀ tr P² + e₁ tr Q² + e₂ tr P Q` with real numbers
+  `c, d, d′, e`, and for `N = 3` let `E′ = E + 2 Re(f det A) + 2 Re(g det B)` with complex numbers `f, g`. For `N = 3`
+  and unitary `U, V, W` the tables `U A V, U B W` have the same `E` as `A, B`, and the same `E′` if `U, V, W` have
+  determinant one. Say that `E` rests at `A, B` if its derivative is zero there in every direction. At a local minimum
+  `E` rests, and so does `E′`. Where `E′` rests, `P Q = Q P` if `e₂ ≠ 0`; if `e₂ = 0`, `E′` is the same for `U A, B` as
+  for `A, B`, for unitary `U` with determinant one. Where `E` rests, `P` and `Q` have at most two different non-zero
+  eigenvalues each, if `e₀, e₁ ≠ 0` and either `e₂ = 0` or `e₂² ≠ 4 e₀ e₁`. If `E` rests at two diagonal tables with
+  entries `m_l, n_l ≥ 0`, and three of the `m_l` are different and not zero, then for every `ε > 0` other entries, each
+  of them less than `ε` away, have the same `E`, and not all `m_l` are the old ones. For any three different positive
+  numbers `a_l` and any three different positive numbers `b_l` there are numbers `c, d, d′, e, f, g` with `e₂ ≠ 0` for
+  which `E′` rests at the diagonal tables with the entries `a_l` and `b_l`. Let `F` be a function of `k` real numbers,
+  and let `F(Σ m_i², Σ m_i⁴, …, Σ m_i^{2k})` have the derivative zero in every direction of the `m_i`. If `F` has there
+  a derivative, and it is not zero, fewer than `k` different non-zero numbers occur among the `m_i²`. For real
+  `x₁, x₂, x₃` and `m₁, m₂, m₃` the sum of `(Σ m_i^{2k} − Σ x_i^{2k})²` over `k = 1, 2, 3` is zero exactly if the `m_i²`
+  are the `x_i²` in some order.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4087,6 +4117,29 @@ an arithmetic home and show where that home stops.
   open: two worlds that both obey them show it. That is `SMAnchor.group_leaves_open` for the forces with their families
   and one Higgs field, which fix neither the number of families nor the strengths nor the masses. Nothing here says that
   a short rule exists, or that none does.
+- **A count that is defined for all strengths and masses and does not jump cannot fix a mass.**
+  (`SMAnchor.counts_miss_the_masses`) The rules of this note for the forces and the matter count something: anomalies,
+  the order of the lock, strings that close up. Such a count depends on the group and on the kinds of matter, and it can
+  still fix them. If they are given, and the count is defined for all strengths and masses and does not jump under small
+  changes of them, it is the same for all of them, so a rule made of such counts allows all masses or none. If finitely
+  many whole numbers are to fix a mass, one of them has to jump right at our world
+  (`SMAnchor.counts_that_fix_a_mass_jump`), and our world would lie on an edge. One edge near our world is known: the
+  measured Higgs mass lies roughly where the self-coupling of the Higgs field at very high energies is as small as a
+  long-lived vacuum allows (Buttazzo et al. 2013, abstract). Nothing here says that an edge fixes a mass.
+- **Two more kinds of rule do not give the quarks' masses together with their mixing.** The symmetry that the masses
+  leave is the same for all masses that are different and not zero (`SMAnchor.leftover_symmetry_misses_masses`,
+  `SMAnchor.quarks_leave_one_phase`). And if the tables of the quarks' masses sit where an energy rests that has at most
+  fourth powers and treats the three families alike, the quarks do not mix, or the energy does not notice the mixing
+  (`SMAnchor.fourth_powers_no_mixing`, `SMAnchor.energy_blind_to_mixing`). In nature they mix. Masses alone are another
+  matter: with the determinants such an energy can rest at any three different masses of each kind, if its ten free
+  numbers are chosen for them (`SMAnchor.determinants_let_any_masses_rest`). For the lowest places the statement about
+  the mixing is in print (Alonso et al. 2011, p. 19). It is about the quarks. For electrons and neutrinos it holds as
+  well if the neutrinos get their masses in the same way as the quarks, since then only the names of the tables change;
+  if the neutrinos are their own antiparticles, large mixing can come out (Alonso et al. 2013, abstract). The choice of
+  these kinds of rule is ours. Not excluded are, among others, equations between the masses, energies with higher powers
+  or with more fields, rules that treat the families differently, and rules about how the numbers change with the
+  energy. An energy with twelfth powers can be lowest at any three masses, but then they are put in by hand
+  (`SMAnchor.any_masses_from_some_energy`).
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -4608,6 +4661,14 @@ itself. What is proved is relative, as listed.
   Collaboration, *Determination of the fifth Busy Beaver value*, arXiv 2509.12337 (2025), section 1.2, for the machine
   with six states ("Antihydra"). The measured numbers: Particle Data Group 2026, tables of the quarks, the leptons and
   the physical constants, and review *CKM quark-mixing matrix*, eq. (12.26).
+- Which kinds of rule cannot fix the masses and mixings: R. Alonso, M. B. Gavela, L. Merlo and S. Rigolin, *On the
+  scalar potential of minimal flavour violation*, arXiv 1103.2915v3 (2011), eqs. (50) and (53) for the energy of three
+  families with at most fourth powers, and p. 19: at its minimum "only vanishing or undetermined mixing angles are
+  allowed". They let the energy change the phases of the tables, so the determinants are among their terms. R. Alonso,
+  M. B. Gavela, G. Isidori and L. Maiani, *Neutrino mixing and masses from a minimum principle*, arXiv 1306.5927 (2013),
+  abstract: with right-handed neutrinos that are their own antiparticles one mixing angle comes out close to maximal and
+  a second one potentially large. D. Buttazzo et al., *Investigating the near-criticality of the Higgs boson*, arXiv
+  1307.3536 (2013), abstract.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5242,6 +5303,13 @@ No paper here uses these results; they are formalised for their own sake.
   such as Lean gives such a function, if what it accepts is true, is not formalised, nor is any value of the bound. That
   equations in whole numbers can serve as the language, if the result of an equation is the value of its first unknown
   in the first solution that a fixed search finds, is not formalised either.
+- **Kinds of rule for the masses.** As in `SMAnchor.group_leaves_open`, a world is a list of three positive strengths
+  and four tables. Textbook and not formalised: that unitary tables make every table of masses diagonal, with the masses
+  as its entries; that quarks with different masses do not mix, apart from a renaming of the families, exactly if `A Aᴴ`
+  and `B Bᴴ` commute; and that for three families the terms of `SMAnchor.familyEnergy` and `SMAnchor.familyEnergyDet`
+  are all the terms with at most fourth powers. `SMAnchor.fourth_powers_leave_three_open` speaks of diagonal tables
+  only. `SMAnchor.determinants_let_any_masses_rest` says that the energy rests there, not that it is lowest there. That
+  for some masses it is also lowest there was found by a program.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6218,6 +6286,18 @@ No paper here uses these results; they are formalised for their own sake.
   shortest language a text of `k` ones, a zero and `u` means what the program number `k` gives for the text `u`, so a
   text of another language gets longer by `k + 1` letters, where `k` is the number of the program that reads this
   language.
+- **Kinds of rule for the masses.** The worlds form a convex set, so it is connected, and a continuous map from it to a
+  discrete space is constant. Finitely many counts that do not jump at `x` are all constant near `x`, and then so is the
+  mass that they fix. From `U D_a = D_a V` it follows that `U` commutes with `D_a²`, so `U` is diagonal, and `V = U`.
+  Along a line of tables the energy is a polynomial of degree four in the step. Its linear part is the real part of the
+  trace of the direction times a matrix, which has to vanish where the energy rests. Multiplied by `A` this matrix is a
+  self-adjoint one plus `e₂ P Q` plus a multiple of the unit matrix. The trace of `P Q − Q P` is zero, so the multiple
+  is real, and `P` and `Q` commute. On an eigenvector of `P` with the eigenvalue `x ≠ 0` the table `Q` is a number `y`,
+  and `x` and `y` solve two linear equations, or `y` is zero and `x` solves one. Of three families two have `y = 0` or
+  two have `y ≠ 0`, and between these two mass can be moved at no cost in energy. With the determinants the condition
+  for three different squares of the masses says that a polynomial of degree two takes three given values at them, and
+  there is one. With sums of even powers, the derivative in the direction of one mass `m` is `m` times a polynomial in
+  `m²` with fewer than `k` zeros. Three sums of powers fix the polynomial whose zeros are the three squares.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

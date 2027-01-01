@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3467 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3481 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2179 |
+| `lib/core` | 323 | 2193 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2496,6 +2496,20 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.search_has_no_deadline`: If every result fits only finitely many of the data, no computable recipe tells for all data and all lengths how long a search for a rule has to go on ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_language_is_shortest`: There is a language in which every text of another language gets longer by at most a fixed number of letters ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.measured_values_meet_demands`: Measured whole numbers with a fixed error meet the demands made here on the data ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.counts_miss_the_masses`: A whole-number count that is defined for all strengths and masses and does not jump under small changes is the same for all of them ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.counts_that_fix_a_mass_jump`: If finitely many whole numbers fix a mass, one of them jumps right there ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.endless_counts_fix_without_jump`: Endlessly many whole numbers can fix a number without jumping there ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.leftover_symmetry_misses_masses`: The symmetry that different non-zero masses leave does not depend on the masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.quarks_leave_one_phase`: Quarks with different non-zero masses leave one common phase as their symmetry, whatever the masses and the mixing are, if one row of the mixing table has no zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fourth_powers_two_masses`: An energy with at most fourth powers that treats all families alike rests, without the determinants and apart from special values of its numbers, only at tables with at most two different non-zero masses of each kind ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lowest_point_rests`: Where an energy of this module with at most fourth powers is lowest, even if only compared with nearby tables, it rests ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fourth_powers_no_mixing`: Where an energy with at most fourth powers that treats the three families alike rests, the quarks do not mix, if the energy notices the mixing at all ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.energy_blind_to_mixing`: An energy with at most fourth powers that treats the three families alike does not depend on the mixing if its number `e 2` is zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fourth_powers_leave_three_open`: An energy with at most fourth powers that treats all families alike and has no determinants never fixes three different non-zero masses of one kind ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.few_masses_from_low_powers`: An energy of one table that is built from the first `k` sums of even powers of the masses, and that changes to first order with these sums, rests only where there are fewer than `k` different non-zero masses ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.energy_treats_families_alike`: The energies of this module with at most fourth powers stay the same when the three families are mixed ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.any_masses_from_some_energy`: For any three masses there is an energy that treats the families alike and is lowest at these masses and nowhere else; the masses are then put in by hand ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.determinants_let_any_masses_rest`: An energy with at most fourth powers and the determinants that treats the three families alike can rest at any three different non-zero masses of each kind, without mixing, if its numbers are chosen for these masses ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

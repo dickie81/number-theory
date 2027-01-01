@@ -4007,6 +4007,20 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.search_has_no_deadline
 #print axioms SMAnchor.one_language_is_shortest
 #print axioms SMAnchor.measured_values_meet_demands
+#print axioms SMAnchor.counts_miss_the_masses
+#print axioms SMAnchor.counts_that_fix_a_mass_jump
+#print axioms SMAnchor.endless_counts_fix_without_jump
+#print axioms SMAnchor.leftover_symmetry_misses_masses
+#print axioms SMAnchor.quarks_leave_one_phase
+#print axioms SMAnchor.fourth_powers_two_masses
+#print axioms SMAnchor.lowest_point_rests
+#print axioms SMAnchor.fourth_powers_no_mixing
+#print axioms SMAnchor.energy_blind_to_mixing
+#print axioms SMAnchor.fourth_powers_leave_three_open
+#print axioms SMAnchor.few_masses_from_low_powers
+#print axioms SMAnchor.energy_treats_families_alike
+#print axioms SMAnchor.any_masses_from_some_energy
+#print axioms SMAnchor.determinants_let_any_masses_rest
 
 /-! ### What `cglDensity` uses
 
