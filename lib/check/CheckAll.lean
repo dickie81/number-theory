@@ -4097,6 +4097,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.quark_ratio_is_nearly_steady
 #print axioms SMAnchor.two_partners_leave_two_windows
 #print axioms SMAnchor.three_masses_leave_no_gap
+#print axioms SMAnchor.same_rule_gives_a_band
+#print axioms SMAnchor.separate_masses_need_special_ticks
+#print axioms SMAnchor.special_ticks_can_give_any_masses
+#print axioms SMAnchor.equal_links_end_as_squares
+#print axioms SMAnchor.equal_ties_leave_one_giant
+#print axioms SMAnchor.endless_ties_can_give_any_giants
+#print axioms SMAnchor.masses_follow_the_own_values
+#print axioms SMAnchor.fading_rule_gives_a_ladder
 
 /-! ### What `cglDensity` uses
 

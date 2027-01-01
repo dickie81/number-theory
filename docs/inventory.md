@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3557 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3565 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2269 |
+| `lib/core` | 323 | 2277 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2586,6 +2586,14 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.quark_ratio_is_nearly_steady`: If two quarks of the same charge are light, and if the heavy quarks of the other charge mix with both by nearly the same amount or hardly at all, the ratio of their masses hardly changes with the energy, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.two_partners_leave_two_windows`: If the table of the three light neutrinos goes through two partners only, then with the measured gaps and mixings, put in as coarse ranges, one of two cases holds. Either the first neutrino has no mass, the effective mass in the double decay of nuclei without neutrinos lies between 0.7 and 4.5 thousandths of an electronvolt, and the three masses add up to between 56 and 61. Or the third one has no mass, and these numbers lie between 12 and 51 and between 96 and 104 ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.three_masses_leave_no_gap`: If none of the three neutrinos is without a mass, then every effective mass from 0 to 19 thousandths of an electronvolt is possible in the double decay of nuclei without neutrinos, with the same coarse ranges for the measured gaps and mixings ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.same_rule_gives_a_band`: If every tick adds one direction by one and the same rule, and the ties to earlier ticks fade so fast that their sizes have a finite sum, the masses run together into one unbroken band ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.separate_masses_need_special_ticks`: If one and the same rule, with ties whose sizes have a finite sum, holds between all ticks except for `k` special ones, at most `k` masses lie above the band of this rule and at most `k` below it ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.special_ticks_can_give_any_masses`: With `k` special ticks, and one and the same rule between all others, any `k` masses are possible ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.equal_links_end_as_squares`: If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses after `n` ticks are `2 - 2 cos (k π / (n + 1))` with `k = 1, …, n`, and the lowest ones end up in the ratios 1 : 4 : 9 and so on ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.equal_ties_leave_one_giant`: If every direction has the value `a` and is tied to every other one by the same number `b`, then after `n ≥ 2` ticks there are only the masses `a - b` and `a - b + n b` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.endless_ties_can_give_any_giants`: If the ties never fade but repeat after some number of ticks, one and the same rule can let several masses run away in any ratios, and all others are zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.masses_follow_the_own_values`: If every tick brings a value of its own, and all ties follow one and the same rule with a finite sum and with a band between `lo` and `hi`, the masses follow the own values: in order of size, number `j` lies between the own value with the number `j` plus `lo` and the same value plus `hi` ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fading_rule_gives_a_ladder`: If a rule with a finite sum of ties and with only masses between `lo ≥ 0` and `hi` is multiplied by a factor whose size never grows from tick to tick, the masses follow the factor: in order of size, number `j` lies between `lo` and `hi` times the square of the factor at tick `j` ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

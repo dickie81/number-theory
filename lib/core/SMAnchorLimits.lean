@@ -12,8 +12,9 @@ question: which kinds of rule cannot fix the masses and mixings? The third part 
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
 world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
-zeros of a function and about the unit ball of all states. Another part says what the law of change leaves open, and the
-last one what a missing neutrino mass means for a rare decay of nuclei.
+zeros of a function and about the unit ball of all states. Two parts say what the law of change leaves open and what a
+missing neutrino mass means for a rare decay of nuclei. The last one is about a ball that gains its directions by one
+and the same rule at every tick.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -161,6 +162,15 @@ Results that the head of `SMAnchor` does not list:
   masses of their own, one of them has no mass. With the measured gaps and mixings the number that sets how often a
   nucleus decays twice without sending out neutrinos then lies in one of two windows. With three masses the gap between
   the windows is gone.
+* **One and the same rule at every tick** (`same_rule_gives_a_band`, `separate_masses_need_special_ticks`,
+  `special_ticks_can_give_any_masses`, `equal_links_end_as_squares`, `equal_ties_leave_one_giant`,
+  `endless_ties_can_give_any_giants`, `masses_follow_the_own_values`, `fading_rule_gives_a_ladder`): if a ball gains one
+  direction per tick, always by one and the same rule, and the sizes of all ties have a finite sum, its masses fill one
+  unbroken band. With `k` special ticks at most `k` masses lie above this band and at most `k` below it, and these can
+  have any values. If all directions are tied equally, one mass runs away and all others are equal. If the ties never
+  fade but repeat, several masses can run away, in any ratios. If every tick brings a value of its own, the masses
+  follow these values, up to the stretch of the band. If a rule without negative masses is multiplied by a factor whose
+  size never grows from tick to tick, the masses follow the square of this factor.
 -/
 import SMAnchor
 
@@ -16637,5 +16647,1113 @@ theorem three_masses_leave_no_gap {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 19) :
     · rw [u2]; norm_num
 
 end MissingNeutrinoMass
+
+/-! ### One and the same rule at every tick
+
+Suppose that the ball of all states gains one direction per tick, and that the expected mass of every old state stays as
+it was. Which masses come out then depends on how the new directions are tied to the old ones. This section looks at the
+plainest idea: it happens by one and the same rule at every tick. The masses are again the values at which the slope is
+zero (`slope_vanishes_exactly_at_definite_mass`). For a ball with `n` directions they are the definite values of a table
+with `n` rows and columns.
+
+"The same rule" means here that the entry that ties two ticks depends only on how many ticks lie between them. This
+reading is a choice. What comes out depends on how the ties fade with this number.
+
+* If the sizes of all ties have a finite sum, all masses lie in one unbroken band and fill it more and more densely
+(`same_rule_gives_a_band`). So in the long run no mass stands apart. The simplest case is a string with beads
+(`equal_links_end_as_squares`). * If the ties never fade, masses can run away from all others. If all ties are equal, it
+is one (`equal_ties_leave_one_giant`). If the ties repeat, it can be several, in any ratios
+(`endless_ties_can_give_any_giants`). * If the ties fade, but too slowly for a finite sum, the largest masses can stay
+apart too. This case is not treated here. Something about it is in print (F. Merlevède, J. Najim and P. Tian, arXiv
+1802.01874, Theorem 2.3).
+
+Three changes of a rule with a finite sum are looked at as well. If `k` ticks are special, at most `k` masses lie above
+the band and at most `k` below it (`separate_masses_need_special_ticks`), and every list of `k` masses is possible
+(`special_ticks_can_give_any_masses`). If every tick brings a value of its own, the masses follow these values, up to
+the stretch of the band (`masses_follow_the_own_values`). If a rule without negative masses is multiplied by a factor
+that changes from tick to tick, but never grows in size, the masses follow the square of this factor
+(`fading_rule_gives_a_ladder`).
+
+So special ticks, ties that never fade and own values can give any masses, but then these masses have been put in by
+hand. Rules whose ties change from tick to tick in another way are not covered. Nothing here says that anything in
+nature gains directions. All of this is known mathematics, and sources are named at the single results.
+
+How the proofs go. In the first case the expected mass of every state is an average of values of one continuous curve:
+the mass that the rule gives to a wave through endlessly many ticks (`waveMass`). So no mass lies outside the stretch
+that this curve covers. A wave through the `n` ticks goes nearly into a multiple of itself, because something is missing
+only near the two ends. So there is a mass near every value of the curve. If the ties repeat, a wave that fits the
+repetition goes into a multiple of itself that grows with `n`, up to a bounded rest. The results on special ticks, on
+own values and on the factor come from counting directions, as in the section on a ball that gains directions: two sets
+of states that together span more directions than there are have a state in common, and its expected mass is bounded
+from both sides.
+-/
+
+section SameRuleAtEveryTick
+
+open scoped InnerProductSpace
+open Matrix Filter Topology
+
+variable {c : ℤ → ℂ} {r n : ℕ}
+
+/-- the table of a ball that gains one direction per tick by one and the same rule: the entry between the ticks `i` and
+`j` depends only on `i - j` -/
+def sameRule (c : ℤ → ℂ) (n : ℕ) : Matrix (Fin n) (Fin n) ℂ := .of fun i j => c ((i : ℤ) - j)
+
+/-- the sum in `waveMass` with the ties of the last `r` ticks only -/
+private noncomputable def partWave (c : ℤ → ℂ) (r : ℕ) (s : ℝ) : ℝ :=
+  (∑ k ∈ Finset.Icc (-(r : ℤ)) r, c k * Complex.exp (k * s * Complex.I)).re
+
+/-- the mass that the rule `c` gives to a wave through endlessly many ticks; `s` is the angle by which the wave turns
+from one tick to the next -/
+noncomputable def waveMass (c : ℤ → ℂ) (s : ℝ) : ℝ := (∑' k : ℤ, c k * Complex.exp (k * s * Complex.I)).re
+
+/-- `E` is a definite mass of the table `A`: a state that is not zero goes into `E` times itself -/
+def IsMassOf {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (E : ℝ) : Prop := ∃ v : Fin n → ℂ, v ≠ 0 ∧ A *ᵥ v = (E : ℂ) • v
+
+/-- if the rule is its own mirror image, this sum is a real number -/
+private theorem wave_real (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (s : ℝ) :
+    ((partWave c r s : ℝ) : ℂ) = ∑ k ∈ Finset.Icc (-(r : ℤ)) r, c k * Complex.exp (k * s * Complex.I) := by
+  refine Complex.conj_eq_iff_re.1 ?_
+  rw [map_sum]
+  refine Finset.sum_nbij' (fun k => -k) (fun k => -k) ?_ ?_ (fun k _ => neg_neg k) (fun k _ => neg_neg k) ?_
+  · intro k hk
+    rw [Finset.mem_Icc] at hk ⊢
+    omega
+  · intro k hk
+    rw [Finset.mem_Icc] at hk ⊢
+    omega
+  · intro k _
+    rw [map_mul, ← real, ← Complex.exp_conj, map_mul, map_mul, Complex.conj_I, Complex.conj_ofReal, map_intCast]
+    push_cast
+    congr 2
+    ring
+
+/-- the steps of a turn that is cut into `N` equal parts add up to zero -/
+private theorem turn_sum {N : ℕ} {d : ℤ} (hd : |d| < N) :
+    ∑ m ∈ Finset.range N, Complex.exp (d * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) =
+      if d = 0 then (N : ℂ) else 0 := by
+  have hN : (N : ℂ) ≠ 0 := by
+    have : (0 : ℤ) < N := lt_of_le_of_lt (abs_nonneg d) hd
+    exact_mod_cast this.ne'
+  split_ifs with h
+  · simp [h]
+  · have h1 : ∀ m ∈ Finset.range N, Complex.exp (d * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) =
+        Complex.exp (2 * Real.pi * Complex.I * (d / N)) ^ m := fun m _ => by
+      rw [← Complex.exp_nat_mul]
+      congr 1
+      push_cast
+      ring
+    have h2 : Complex.exp (2 * Real.pi * Complex.I * (d / N)) ^ N = 1 := by
+      rw [← Complex.exp_nat_mul, show (N : ℂ) * (2 * Real.pi * Complex.I * (d / N)) = d * (2 * Real.pi * Complex.I) by
+        field_simp]
+      exact Complex.exp_int_mul_two_pi_mul_I d
+    have h3 : Complex.exp (2 * Real.pi * Complex.I * (d / N)) ≠ 1 := fun h4 => by
+      obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.1 h4
+      have h5 : (d : ℂ) / N = k := mul_left_cancel₀ Complex.two_pi_I_ne_zero (hk.trans (mul_comm _ _))
+      have h6 : d = k * N := by exact_mod_cast (div_eq_iff hN).1 h5
+      have h7 : k ≠ 0 := fun h8 => h (by rw [h6, h8, zero_mul])
+      have h9 : (N : ℤ) ≤ |d| := by
+        rw [h6, abs_mul, Nat.abs_cast]
+        exact le_mul_of_one_le_left (Int.natCast_nonneg N) (Int.one_le_abs h7)
+      omega
+    rw [Finset.sum_congr rfl h1, geom_sum_eq h3, h2, sub_self, zero_div]
+
+/-- an entry of the table as a sum over waves -/
+private theorem entry_by_waves (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (reach : ∀ k : ℤ, (r : ℤ) < |k| → c k = 0)
+    {N : ℕ} (hN : n + r ≤ N) (i j : Fin n) :
+    ∑ m ∈ Finset.range N, (partWave c r (2 * Real.pi * m / N) : ℂ) *
+      Complex.exp ((((j : ℤ) - i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) = N * c ((i : ℤ) - j) := by
+  have hi := i.isLt
+  have hj := j.isLt
+  have h1 : ∀ k ∈ Finset.Icc (-(r : ℤ)) r, ∑ m ∈ Finset.range N,
+      c k * Complex.exp (k * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) *
+        Complex.exp ((((j : ℤ) - i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) =
+      if k = (i : ℤ) - j then c k * N else 0 := fun k hk => by
+    rw [Finset.mem_Icc] at hk
+    have h2 : ∀ m ∈ Finset.range N, c k * Complex.exp (k * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) *
+        Complex.exp ((((j : ℤ) - i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) =
+        c k * Complex.exp (((k + (j - i) : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) := fun m _ => by
+      rw [mul_assoc, ← Complex.exp_add]
+      congr 2
+      push_cast
+      ring
+    rw [Finset.sum_congr rfl h2, ← Finset.mul_sum, turn_sum (by rw [abs_lt]; omega), mul_ite, mul_zero]
+    exact ite_congr (propext ⟨fun h => by omega, fun h => by omega⟩) (fun _ => rfl) fun _ => rfl
+  simp_rw [wave_real real, Finset.sum_mul]
+  rw [Finset.sum_comm, Finset.sum_congr rfl h1, Finset.sum_ite_eq']
+  split_ifs with h
+  · exact mul_comm _ _
+  · rw [Finset.mem_Icc, not_and_or] at h
+    rw [reach _ (by rw [lt_abs]; omega), mul_zero]
+
+/-- the expected mass of a state as a sum over waves -/
+private theorem height_by_waves (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (reach : ∀ k : ℤ, (r : ℤ) < |k| → c k = 0)
+    {N : ℕ} (hN : n + r ≤ N) (v : Fin n → ℂ) :
+    ∑ m ∈ Finset.range N, (partWave c r (2 * Real.pi * m / N) : ℂ) *
+      ((‖∑ j : Fin n, v j * Complex.exp (((j : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I)‖ ^ 2 : ℝ) : ℂ) =
+        N * (star v ⬝ᵥ sameRule c n *ᵥ v) := by
+  have h1 : ∀ m ∈ Finset.range N, (partWave c r (2 * Real.pi * m / N) : ℂ) *
+      ((‖∑ j : Fin n, v j * Complex.exp (((j : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I)‖ ^ 2 : ℝ) : ℂ) =
+      ∑ i : Fin n, ∑ j : Fin n, star (v i) * v j * ((partWave c r (2 * Real.pi * m / N) : ℂ) *
+        Complex.exp ((((j : ℤ) - i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I)) := fun m _ => by
+    rw [Complex.ofReal_pow, ← Complex.conj_mul', map_sum, Finset.sum_mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have h2 : Complex.exp ((((j : ℤ) - i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) =
+        starRingEnd ℂ (Complex.exp (((i : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I)) *
+          Complex.exp (((j : ℤ) : ℂ) * ((2 * Real.pi * m / N : ℝ) : ℂ) * Complex.I) := by
+      rw [← Complex.exp_conj, ← Complex.exp_add, map_mul, map_mul, Complex.conj_I, Complex.conj_ofReal, map_intCast,
+        Int.cast_sub]
+      congr 1
+      ring
+    rw [h2, map_mul, Complex.star_def]
+    ring
+  rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+  simp only [dotProduct, mulVec, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← Finset.mul_sum, entry_by_waves real reach hN i j, sameRule, of_apply, Pi.star_apply]
+  ring
+
+/-- the expected mass of any state is an average of values on waves -/
+private theorem height_is_average (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (reach : ∀ k : ℤ, (r : ℤ) < |k| → c k = 0)
+    (v : Fin n → ℂ) : ∃ (N : ℕ) (w s : ℕ → ℝ), (∀ m, 0 ≤ w m) ∧ ∑ m ∈ Finset.range N, w m = ∑ i, ‖v i‖ ^ 2 ∧
+      ∑ m ∈ Finset.range N, w m * partWave c r (s m) = (star v ⬝ᵥ sameRule c n *ᵥ v).re := by
+  have hN : ((n + r + 1 : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (Nat.succ_ne_zero (n + r))
+  refine ⟨n + r + 1, fun m => ‖∑ j : Fin n, v j * Complex.exp (((j : ℤ) : ℂ) *
+    ((2 * Real.pi * m / (n + r + 1 : ℕ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 / (n + r + 1 : ℕ),
+    fun m => 2 * Real.pi * m / (n + r + 1 : ℕ), fun m => by positivity, ?_, ?_⟩
+  · have h1 := height_by_waves (c := fun k => if k = 0 then 1 else 0) (r := 0) (n := n) (N := n + r + 1)
+      (fun k => by simp) (fun k hk => by simp at hk ⊢; exact hk) (by omega) v
+    have h2 : ∀ s, partWave (fun k => if k = 0 then 1 else 0) 0 s = 1 := fun s => by simp [partWave]
+    have h3 : sameRule (fun k => if k = 0 then 1 else 0) n = 1 := by
+      ext i j
+      simp [sameRule, one_apply, sub_eq_zero, Fin.ext_iff]
+    simp only [h2, h3, one_mulVec, Complex.ofReal_one, one_mul] at h1
+    rw [← Finset.sum_div, div_eq_iff hN]
+    apply Complex.ofReal_injective
+    rw [Complex.ofReal_sum, h1, Complex.ofReal_mul, Complex.ofReal_sum, mul_comm, Complex.ofReal_natCast]
+    congr 1
+    simp [dotProduct, Complex.conj_mul']
+  · have h1 := height_by_waves real reach (N := n + r + 1) (by omega) v
+    have h2 := congrArg Complex.re h1
+    rw [Complex.re_sum] at h2
+    have h3 : ((n + r + 1 : ℕ) * (star v ⬝ᵥ sameRule c n *ᵥ v)).re =
+        (n + r + 1 : ℕ) * (star v ⬝ᵥ sameRule c n *ᵥ v).re := by
+      rw [← Complex.ofReal_natCast, Complex.re_ofReal_mul]
+    rw [h3] at h2
+    refine mul_left_cancel₀ hN (Eq.trans ?_ h2)
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [← Complex.ofReal_mul, Complex.ofReal_re, ← mul_assoc, mul_div_cancel₀ _ hN, mul_comm]
+
+/-- bounds for the values on waves bound the expected mass of every state, for ties that reach back `r` ticks -/
+private theorem height_in_part_band (real : ∀ k, c (-k) = starRingEnd ℂ (c k))
+    (reach : ∀ k : ℤ, (r : ℤ) < |k| → c k = 0)
+    (v : Fin n → ℂ) (q : ℝ) :
+    ((∀ s, partWave c r s ≤ q) → (star v ⬝ᵥ sameRule c n *ᵥ v).re ≤ q * ∑ i, ‖v i‖ ^ 2) ∧
+      ((∀ s, q ≤ partWave c r s) → q * ∑ i, ‖v i‖ ^ 2 ≤ (star v ⬝ᵥ sameRule c n *ᵥ v).re) := by
+  obtain ⟨N, w, s, w0, w1, w2⟩ := height_is_average real reach v
+  rw [← w1, ← w2, Finset.mul_sum]
+  refine ⟨fun h => Finset.sum_le_sum fun m _ => ?_, fun h => Finset.sum_le_sum fun m _ => ?_⟩
+  · rw [mul_comm q]
+    exact mul_le_mul_of_nonneg_left (h _) (w0 m)
+  · rw [mul_comm q]
+    exact mul_le_mul_of_nonneg_left (h _) (w0 m)
+
+/-- a wave does not change the size of a tie -/
+private theorem wave_size (c : ℤ → ℂ) (k : ℤ) (s : ℝ) : ‖c k * Complex.exp (k * s * Complex.I)‖ = ‖c k‖ := by
+  rw [norm_mul, show (k : ℂ) * s * Complex.I = ((k * s : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    Complex.norm_exp_ofReal_mul_I, mul_one]
+
+/-- the sum in `waveMass` has a value if the sizes of the ties have a finite sum -/
+private theorem wave_sum (fade : Summable fun k => ‖c k‖) (s : ℝ) :
+    Summable fun k : ℤ => c k * Complex.exp (k * s * Complex.I) :=
+  Summable.of_norm (by simpa only [wave_size] using fade)
+
+/-- this value is a real number -/
+private theorem full_wave_real (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (s : ℝ) :
+    ((waveMass c s : ℝ) : ℂ) = ∑' k : ℤ, c k * Complex.exp (k * s * Complex.I) := by
+  refine Complex.conj_eq_iff_re.1 ?_
+  rw [Complex.conj_tsum, ← (Equiv.neg ℤ).tsum_eq]
+  refine tsum_congr fun k => ?_
+  rw [Equiv.neg_apply, map_mul, real, Complex.conj_conj, ← Complex.exp_conj, map_mul, map_mul, Complex.conj_I,
+    Complex.conj_ofReal, map_intCast]
+  push_cast
+  congr 2
+  ring
+
+/-- it changes continuously with the wave -/
+private theorem full_wave_continuous (fade : Summable fun k => ‖c k‖) : Continuous (waveMass c) :=
+  Complex.continuous_re.comp (continuous_tsum (fun k => by fun_prop) fade fun k s => (wave_size c k s).le)
+
+/-- after a full turn per tick it is the same again -/
+private theorem full_wave_periodic : Function.Periodic (waveMass c) (2 * Real.pi) := fun s => by
+  unfold waveMass
+  congr 1
+  refine tsum_congr fun k => ?_
+  rw [show (k : ℂ) * ((s + 2 * Real.pi : ℝ) : ℂ) * Complex.I = k * s * Complex.I + k * (2 * Real.pi * Complex.I) by
+    push_cast; ring, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+/-- the ties outside a finite list have a finite sum too -/
+private theorem rest_sum (fade : Summable fun k => ‖c k‖) (F : Finset ℤ) (s : ℝ) :
+    Summable fun k : {k : ℤ // k ∉ F} => ‖c k * Complex.exp (((k : ℤ) : ℂ) * s * Complex.I)‖ := by
+  simp only [wave_size]
+  exact fade.subtype _
+
+/-- what is left of the sizes of the ties outside a finite list -/
+private theorem rest_eq (fade : Summable fun k => ‖c k‖) (F : Finset ℤ) :
+    ∑' k : {k : ℤ // k ∉ F}, ‖c k‖ = ∑' k, ‖c k‖ - ∑ k ∈ F, ‖c k‖ :=
+  eq_sub_of_add_eq' (fade.sum_add_tsum_subtype_compl F)
+
+/-- leaving out the far ties changes the value on a wave by at most their sizes -/
+private theorem part_close (fade : Summable fun k => ‖c k‖) (r : ℕ) (s : ℝ) :
+    |partWave c r s - waveMass c s| ≤ ∑' k, ‖c k‖ - ∑ k ∈ Finset.Icc (-(r : ℤ)) r, ‖c k‖ := by
+  rw [partWave, waveMass, ← (wave_sum fade s).sum_add_tsum_subtype_compl (Finset.Icc (-(r : ℤ)) r), ← Complex.sub_re,
+    sub_add_cancel_left, ← rest_eq fade]
+  refine (Complex.abs_re_le_norm _).trans ?_
+  rw [norm_neg]
+  exact (norm_tsum_le_tsum_norm (rest_sum fade _ s)).trans_eq (tsum_congr fun k => wave_size c k s)
+
+/-- the far ties are as small as one likes -/
+private theorem rest_small (fade : Summable fun k => ‖c k‖) {d : ℝ} (hd : 0 < d) (n : ℕ) :
+    ∃ r : ℕ, n ≤ r ∧ ∑' k, ‖c k‖ - ∑ k ∈ Finset.Icc (-(r : ℤ)) r, ‖c k‖ ≤ d := by
+  obtain ⟨F, hF⟩ := Filter.eventually_atTop.1 ((tendsto_tsum_compl_atTop_zero fun k : ℤ => ‖c k‖).eventually
+    (gt_mem_nhds hd))
+  refine ⟨max n (F.sup Int.natAbs), le_max_left _ _, ?_⟩
+  rw [← rest_eq fade]
+  refine (hF _ fun k hk => ?_).le
+  have h1 := Finset.le_sup (f := Int.natAbs) hk
+  have h2 := le_max_right n (F.sup Int.natAbs)
+  rw [Finset.mem_Icc]
+  omega
+
+/-- bounds for the values on waves bound the expected mass of every state -/
+private theorem height_in_band (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    (v : Fin n → ℂ) (q : ℝ) :
+    ((∀ s, waveMass c s ≤ q) → (star v ⬝ᵥ sameRule c n *ᵥ v).re ≤ q * ∑ i, ‖v i‖ ^ 2) ∧
+      ((∀ s, q ≤ waveMass c s) → q * ∑ i, ‖v i‖ ^ 2 ≤ (star v ⬝ᵥ sameRule c n *ᵥ v).re) := by
+  have S0 : 0 ≤ ∑ i, ‖v i‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have cut : ∀ r : ℕ, n ≤ r → ∀ q : ℝ,
+      ((∀ s, partWave c r s ≤ q) → (star v ⬝ᵥ sameRule c n *ᵥ v).re ≤ q * ∑ i, ‖v i‖ ^ 2) ∧
+        ((∀ s, q ≤ partWave c r s) → q * ∑ i, ‖v i‖ ^ 2 ≤ (star v ⬝ᵥ sameRule c n *ᵥ v).re) := fun r hr q => by
+    have h1 : sameRule (fun k => if |k| ≤ (r : ℤ) then c k else 0) n = sameRule c n := by
+      ext i j
+      have := i.isLt
+      have := j.isLt
+      rw [sameRule, sameRule, of_apply, of_apply, ite_eq_left (by rw [abs_le]; omega)]
+    have h2 : ∀ s, partWave (fun k => if |k| ≤ (r : ℤ) then c k else 0) r s = partWave c r s := fun s => by
+      unfold partWave
+      congr 1
+      exact Finset.sum_congr rfl fun k hk => by
+        beta_reduce
+        rw [ite_eq_left (abs_le.2 (Finset.mem_Icc.1 hk))]
+    have h3 := height_in_part_band (c := fun k => if |k| ≤ (r : ℤ) then c k else 0) (r := r)
+      (fun k => by rw [abs_neg, apply_ite (starRingEnd ℂ), real, map_zero]) (fun k hk => ite_eq_right (not_le.2 hk)) v q
+    simpa only [h1, h2] using h3
+  constructor <;> intro h <;> refine le_of_forall_pos_le_add fun e he => ?_ <;>
+    obtain ⟨r, hr, small⟩ := rest_small fade (div_pos he (add_pos_of_nonneg_of_pos S0 one_pos)) n
+  · have h1 := (cut r hr (q + e / (∑ i, ‖v i‖ ^ 2 + 1))).1 fun s => by
+      linarith [h s, (abs_le.1 ((part_close fade r s).trans small)).2]
+    have h2 : e / (∑ i, ‖v i‖ ^ 2 + 1) * ∑ i, ‖v i‖ ^ 2 ≤ e := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
+      nlinarith
+    linarith [add_mul q (e / (∑ i, ‖v i‖ ^ 2 + 1)) (∑ i, ‖v i‖ ^ 2)]
+  · have h1 := (cut r hr (q - e / (∑ i, ‖v i‖ ^ 2 + 1))).2 fun s => by
+      linarith [h s, (abs_le.1 ((part_close fade r s).trans small)).1]
+    have h2 : e / (∑ i, ‖v i‖ ^ 2 + 1) * ∑ i, ‖v i‖ ^ 2 ≤ e := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
+      nlinarith
+    linarith [sub_mul q (e / (∑ i, ‖v i‖ ^ 2 + 1)) (∑ i, ‖v i‖ ^ 2)]
+
+/-- every definite mass is the value on some wave -/
+private theorem mass_is_wave_value (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    {E : ℝ} (h : IsMassOf (sameRule c n) E) : ∃ s, waveMass c s = E := by
+  obtain ⟨v, v0, hv⟩ := h
+  have pos : 0 < ∑ i, ‖v i‖ ^ 2 := by
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 v0
+    exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i, Finset.mem_univ i, pow_pos (norm_pos_iff.2 hi) 2⟩
+  have mass : (star v ⬝ᵥ sameRule c n *ᵥ v).re = E * ∑ i, ‖v i‖ ^ 2 := by
+    rw [hv, dotProduct_smul, smul_eq_mul, Complex.re_ofReal_mul]
+    congr 1
+    simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.re_sum]
+    exact Finset.sum_congr rfl fun i _ => by norm_cast
+  have comp := full_wave_periodic.compact_of_continuous Real.two_pi_pos.ne' (full_wave_continuous fade)
+  obtain ⟨_, ⟨s1, rfl⟩, high⟩ := comp.exists_isGreatest (Set.range_nonempty _)
+  obtain ⟨_, ⟨s0, rfl⟩, low⟩ := comp.exists_isLeast (Set.range_nonempty _)
+  have h1 := (height_in_band real fade v (waveMass c s1)).1 fun s => high ⟨s, rfl⟩
+  have h2 := (height_in_band real fade v (waveMass c s0)).2 fun s => low ⟨s, rfl⟩
+  rw [mass] at h1 h2
+  exact mem_range_of_exists_le_of_exists_ge (full_wave_continuous fade) ⟨s0, le_of_mul_le_mul_right h2 pos⟩
+    ⟨s1, le_of_mul_le_mul_right h1 pos⟩
+
+/-- if a table turns a state nearly into a multiple of itself, there is a definite mass near this multiple -/
+private theorem near_mass {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) {v : Fin n → ℂ} (pos : 0 < ∑ i, ‖v i‖ ^ 2)
+    {f e : ℝ} (he : 0 ≤ e) (close : ∑ i, ‖(A *ᵥ v) i - f * v i‖ ^ 2 ≤ e ^ 2 * ∑ i, ‖v i‖ ^ 2) :
+    ∃ E, IsMassOf A E ∧ |E - f| ≤ e := by
+  by_contra! far
+  have out : ∀ j, e < |hA.eigenvalues j - f| := fun j => far _ ⟨_, fun h => (hA.eigenvectorBasis.orthonormal.ne_zero j)
+    (WithLp.ofLp_injective _ h), by simpa using hA.mulVec_eigenvectorBasis j⟩
+  have sym := Matrix.isSymmetric_toEuclideanLin_iff.2 hA
+  have own : ∀ j, Matrix.toEuclideanLin A (hA.eigenvectorBasis j) =
+      ((hA.eigenvalues j : ℝ) : ℂ) • hA.eigenvectorBasis j := fun j => by
+    ext i
+    simpa [Matrix.toLpLin_apply] using congrFun (hA.mulVec_eigenvectorBasis j) i
+  have part : ∀ j, ⟪hA.eigenvectorBasis j, WithLp.toLp 2 (A *ᵥ v - (f : ℂ) • v)⟫_ℂ =
+      ((hA.eigenvalues j - f : ℝ) : ℂ) * ⟪hA.eigenvectorBasis j, WithLp.toLp 2 v⟫_ℂ := fun j => by
+    have h1 : WithLp.toLp 2 (A *ᵥ v - (f : ℂ) • v) =
+        Matrix.toEuclideanLin A (WithLp.toLp 2 v) - (f : ℂ) • WithLp.toLp 2 v := by
+      ext i
+      simp [Matrix.toLpLin_apply]
+    rw [h1, inner_sub_right, inner_smul_right, ← sym, own, inner_smul_left, Complex.conj_ofReal]
+    push_cast
+    ring
+  have whole := hA.eigenvectorBasis.sum_sq_norm_inner_right (WithLp.toLp 2 (A *ᵥ v - (f : ℂ) • v))
+  have size := hA.eigenvectorBasis.sum_sq_norm_inner_right (WithLp.toLp 2 v)
+  rw [EuclideanSpace.norm_sq_eq] at whole size
+  simp only [part, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, Pi.sub_apply, Pi.smul_apply,
+    smul_eq_mul] at whole size
+  rw [← size] at pos close
+  rw [← whole, Finset.mul_sum] at close
+  have some : ∃ j ∈ Finset.univ, 0 < ‖⟪hA.eigenvectorBasis j, WithLp.toLp 2 v⟫_ℂ‖ ^ 2 := by
+    by_contra! none
+    exact absurd (Finset.sum_nonpos none) (not_le.2 pos)
+  obtain ⟨j, hj, wj⟩ := some
+  have sq : ∀ j, e ^ 2 < |hA.eigenvalues j - f| ^ 2 := fun j => pow_lt_pow_left₀ (out j) he two_ne_zero
+  exact absurd close (not_le.2 (Finset.sum_lt_sum (fun k _ => mul_le_mul_of_nonneg_right (sq k).le (sq_nonneg _))
+    ⟨j, hj, mul_lt_mul_of_pos_right (sq j) wj⟩))
+
+/-- a wave goes nearly into a multiple of itself: what is missing are the ties that reach beyond the two ends -/
+private theorem wave_nearly_kept (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    (s : ℝ) (i : Fin n) :
+    ‖(sameRule c n *ᵥ fun j => Complex.exp (-(((j : ℤ) : ℂ) * s * Complex.I))) i -
+      (waveMass c s : ℂ) * Complex.exp (-(((i : ℤ) : ℂ) * s * Complex.I))‖ ≤
+        ∑' k, ‖c k‖ - ∑ k ∈ Finset.Ioc ((i : ℤ) - n) i, ‖c k‖ := by
+  have hi := i.isLt
+  have left : (sameRule c n *ᵥ fun j => Complex.exp (-(((j : ℤ) : ℂ) * s * Complex.I))) i =
+      (∑ k ∈ Finset.Ioc ((i : ℤ) - n) i, c k * Complex.exp (k * s * Complex.I)) *
+        Complex.exp (-(((i : ℤ) : ℂ) * s * Complex.I)) := by
+    rw [Finset.sum_mul, mulVec, dotProduct]
+    refine Finset.sum_bij (fun j _ => (i : ℤ) - j) (fun j _ => ?_) (fun j _ k _ h => ?_) (fun k hk => ?_)
+      fun j _ => ?_
+    · have := j.isLt
+      rw [Finset.mem_Ioc]
+      omega
+    · exact Fin.ext (by omega)
+    · rw [Finset.mem_Ioc] at hk
+      exact ⟨⟨((i : ℤ) - k).toNat, by omega⟩, Finset.mem_univ _, by simp only; omega⟩
+    · rw [sameRule, of_apply, mul_assoc (c _), ← Complex.exp_add]
+      congr 2
+      push_cast
+      ring
+  rw [left, full_wave_real real, ← (wave_sum fade s).sum_add_tsum_subtype_compl (Finset.Ioc ((i : ℤ) - n) i), ← sub_mul,
+    norm_mul, show -(((i : ℤ) : ℂ) * s * Complex.I) = ((-((i : ℤ) * s) : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    Complex.norm_exp_ofReal_mul_I, mul_one, sub_add_cancel_left, norm_neg, ← rest_eq fade]
+  exact (norm_tsum_le_tsum_norm (rest_sum fade _ s)).trans_eq (tsum_congr fun k => wave_size c k s)
+
+/-- at most `2 r` ticks lie near the two ends -/
+private theorem few_at_the_ends (n r : ℕ) :
+    (Finset.univ.filter fun i : Fin n => (i : ℕ) < r ∨ n ≤ (i : ℕ) + r).card ≤ 2 * r := by
+  refine (Finset.card_le_card_of_injOn (fun i : Fin n => if (i : ℕ) < r then (i : ℕ) else (i : ℕ) + 2 * r - n)
+    (t := Finset.range (2 * r)) (fun i hi => ?_) fun i hi j hj h => ?_).trans_eq (Finset.card_range _)
+  · have h1 := (Finset.mem_filter.1 hi).2
+    have h2 := i.isLt
+    simp only [Finset.coe_range, Set.mem_Iio]
+    split_ifs <;> omega
+  · have h1 := (Finset.mem_filter.1 hi).2
+    have h2 := (Finset.mem_filter.1 hj).2
+    have h3 := i.isLt
+    have h4 := j.isLt
+    simp only at h
+    refine Fin.ext ?_
+    split_ifs at h <;> omega
+
+/-- the table is its own mirror image if the rule is -/
+private theorem same_rule_table_real (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) : (sameRule c n).IsHermitian := by
+  ext i j
+  rw [conjTranspose_apply, sameRule, of_apply, of_apply, Complex.star_def, ← real, neg_sub]
+
+/-- there is a definite mass near every value on a wave, with a bound for the distance -/
+private theorem mass_near_wave_value (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    (hn : 0 < n) (r : ℕ) {d : ℝ} (small : ∑' k, ‖c k‖ - ∑ k ∈ Finset.Icc (-(r : ℤ)) r, ‖c k‖ ≤ d) (s : ℝ) :
+    ∃ E, IsMassOf (sameRule c n) E ∧ |E - waveMass c s| ≤ √(d ^ 2 + (∑' k, ‖c k‖) ^ 2 * (2 * r / n)) := by
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have size : ∑ i : Fin n, ‖Complex.exp (-(((i : ℤ) : ℂ) * s * Complex.I))‖ ^ 2 = n := by
+    rw [Finset.sum_congr rfl fun i _ => by
+      rw [show -(((i : ℤ) : ℂ) * s * Complex.I) = ((-((i : ℤ) * s) : ℝ) : ℂ) * Complex.I by push_cast; ring,
+        Complex.norm_exp_ofReal_mul_I, one_pow], Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      mul_one]
+  have left : ∀ F : Finset ℤ, 0 ≤ ∑' k, ‖c k‖ - ∑ k ∈ F, ‖c k‖ := fun F => by
+    rw [← rest_eq fade]
+    exact tsum_nonneg fun _ => norm_nonneg _
+  refine near_mass (same_rule_table_real real) (v := fun j : Fin n => Complex.exp (-(((j : ℤ) : ℂ) * s * Complex.I)))
+    (by rw [size]; exact_mod_cast hn) (Real.sqrt_nonneg _) ?_
+  rw [size, Real.sq_sqrt (by positivity), add_mul, mul_assoc, div_mul_cancel₀ _ hn']
+  calc ∑ i : Fin n, ‖(sameRule c n *ᵥ fun j => Complex.exp (-(((j : ℤ) : ℂ) * s * Complex.I))) i -
+        (waveMass c s : ℂ) * Complex.exp (-(((i : ℤ) : ℂ) * s * Complex.I))‖ ^ 2
+      ≤ ∑ i : Fin n, (d ^ 2 + if (i : ℕ) < r ∨ n ≤ (i : ℕ) + r then (∑' k, ‖c k‖) ^ 2 else 0) := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        have h1 := wave_nearly_kept real fade s i
+        split_ifs with h
+        · refine (pow_le_pow_left₀ (norm_nonneg _) (h1.trans (sub_le_self _ (Finset.sum_nonneg fun _ _ =>
+            norm_nonneg _))) 2).trans (le_add_of_nonneg_left (sq_nonneg d))
+        · rw [add_zero]
+          refine pow_le_pow_left₀ (norm_nonneg _) (h1.trans (le_trans (sub_le_sub_left
+            (Finset.sum_le_sum_of_subset_of_nonneg (fun k hk => ?_) fun _ _ _ => norm_nonneg _) _) small)) 2
+          rw [Finset.mem_Icc] at hk
+          rw [Finset.mem_Ioc]
+          omega
+    _ = d ^ 2 * n + (Finset.univ.filter fun i : Fin n => (i : ℕ) < r ∨ n ≤ (i : ℕ) + r).card * (∑' k, ‖c k‖) ^ 2 := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Finset.sum_ite,
+          Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul, nsmul_eq_mul, mul_comm (d ^ 2)]
+    _ ≤ _ := by
+        rw [mul_comm (((Finset.univ.filter _).card : ℕ) : ℝ)]
+        exact add_le_add_right (mul_le_mul_of_nonneg_left (by exact_mod_cast few_at_the_ends n r) (sq_nonneg _)) _
+
+/-- **If every tick adds one direction by one and the same rule, and the ties to earlier ticks fade so fast that their
+sizes have a finite sum, the masses run together into one unbroken band.** The entry between two ticks is `c k`, where
+`k` says how many ticks the one lies after the other, and the entry the other way round is its mirror image. The band is
+the stretch from `lo` to `hi` that the values of `waveMass` cover. It is the same for every number of ticks, and all
+masses lie in it. For every distance `e` there is a number of ticks from which on every point of the band has a mass at
+most `e` away. If each direction is tied only to those of the last `r` ticks, this distance is after `n` ticks at most
+`√(2 r / n)` times the sum of the sizes of all `c k`. So in the long run no mass stands apart. If no direction is tied
+to another one, the band is a single point. This is close to a theorem of G. Szegő (R. M. Gray, *Toeplitz and Circulant
+Matrices: A review*, Lemma 4.1 and section 4.4). -/
+theorem same_rule_gives_a_band (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖) :
+    ∃ lo hi : ℝ, Set.range (waveMass c) = Set.Icc lo hi ∧
+      (∀ (n : ℕ) (E : ℝ), IsMassOf (sameRule c n) E → E ∈ Set.Icc lo hi) ∧
+      (∀ e > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc lo hi, ∃ E, IsMassOf (sameRule c n) E ∧ |E - x| ≤ e) ∧
+      ∀ r : ℕ, (∀ k : ℤ, (r : ℤ) < |k| → c k = 0) → ∀ n > 0, ∀ x ∈ Set.Icc lo hi,
+        ∃ E, IsMassOf (sameRule c n) E ∧ |E - x| ≤ (∑' k, ‖c k‖) * √(2 * r / n) := by
+  have K0 : 0 ≤ ∑' k, ‖c k‖ := tsum_nonneg fun _ => norm_nonneg _
+  have whole := eq_Icc_of_connected_compact (isConnected_range (full_wave_continuous fade))
+    (full_wave_periodic.compact_of_continuous Real.two_pi_pos.ne' (full_wave_continuous fade))
+  refine ⟨_, _, whole, fun n E h => whole ▸ mass_is_wave_value real fade h, fun e he => ?_, fun r reach n hn x hx => ?_⟩
+  · obtain ⟨r, _, small⟩ := rest_small fade (half_pos he) 0
+    obtain ⟨N, hN⟩ := exists_nat_gt ((∑' k, ‖c k‖) ^ 2 * (2 * r) / (e / 2) ^ 2)
+    refine ⟨N + 1, fun n hn x hx => ?_⟩
+    obtain ⟨s, rfl⟩ : x ∈ Set.range (waveMass c) := whole.symm.subset hx
+    have n0 : 0 < n := by omega
+    have n1 : (0 : ℝ) < n := by exact_mod_cast n0
+    have n2 : (N : ℝ) ≤ n := by exact_mod_cast (by omega : N ≤ n)
+    obtain ⟨E, hE, near⟩ := mass_near_wave_value real fade n0 r small s
+    refine ⟨E, hE, near.trans (Real.sqrt_le_iff.2 ⟨he.le, ?_⟩)⟩
+    have h1 : (∑' k, ‖c k‖) ^ 2 * (2 * r / n) ≤ (e / 2) ^ 2 := by
+      rw [← mul_div_assoc, div_le_iff₀ n1]
+      have h2 := (div_lt_iff₀ (pow_pos (half_pos he) 2)).1 (hN.trans_le n2)
+      linarith
+    nlinarith [sq_nonneg e]
+  · obtain ⟨s, rfl⟩ : x ∈ Set.range (waveMass c) := whole.symm.subset hx
+    have none : ∑' k, ‖c k‖ - ∑ k ∈ Finset.Icc (-(r : ℤ)) r, ‖c k‖ ≤ 0 := by
+      rw [tsum_eq_sum (s := Finset.Icc (-(r : ℤ)) r) fun k hk => ?_, sub_self]
+      rw [Finset.mem_Icc, not_and_or] at hk
+      rw [reach k (by rw [lt_abs]; omega), norm_zero]
+    obtain ⟨E, hE, near⟩ := mass_near_wave_value real fade hn r none s
+    rw [zero_pow two_ne_zero, zero_add, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq K0] at near
+    exact ⟨E, hE, near⟩
+
+/-- **If one and the same rule, with ties whose sizes have a finite sum, holds between all ticks except for `k` special
+ones, at most `k` masses lie above the band of this rule and at most `k` below it.** The special ticks are those in `S`.
+They can lie anywhere, and their directions can have any masses of their own and any ties. `lo` and `hi` are bounds for
+the values of `waveMass`, and each mass counts as often as there are independent states with it. So in this setting a
+mass outside the band is a trace of ticks at which something else happened. The proof is that of A.-L. Cauchy's theorem
+(S. Fisk, arXiv math/0502408). A chain of equal atoms with a different one at its end is a known example with one
+special tick: it has a mass outside the band only if the last atom differs by more than the strength of a tie (S. Longhi
+and G. Della Valle, arXiv 1306.0658, section 2). -/
+theorem separate_masses_need_special_ticks (real : ∀ k, c (-k) = starRingEnd ℂ (c k))
+    (fade : Summable fun k => ‖c k‖) {S : Finset (Fin n)} {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian)
+    (others : ∀ i ∉ S, ∀ j ∉ S, A i j = c ((i : ℤ) - j)) {lo hi : ℝ} (band : ∀ s, waveMass c s ∈ Set.Icc lo hi) :
+    (Finset.univ.filter fun i => hi < hA.eigenvalues i).card ≤ S.card ∧
+      (Finset.univ.filter fun i => hA.eigenvalues i < lo).card ≤ S.card := by
+  have sym := Matrix.isSymmetric_toEuclideanLin_iff.2 hA
+  have own : ∀ j, Matrix.toEuclideanLin A (hA.eigenvectorBasis j) =
+      ((hA.eigenvalues j : ℝ) : ℂ) • hA.eigenvectorBasis j := fun j => by
+    ext i
+    simpa [Matrix.toLpLin_apply] using congrFun (hA.mulVec_eigenvectorBasis j) i
+  obtain ⟨V, dV, oV⟩ := part_of_list (EuclideanSpace.basisFun (Fin n) ℂ) Sᶜ
+  have all : Sᶜ.card + S.card = n := by rw [Finset.card_compl_add_card, Fintype.card_fin]
+  have same : ∀ x ∈ V, (⟪x, Matrix.toEuclideanLin A x⟫_ℂ).re = (star x.ofLp ⬝ᵥ sameRule c n *ᵥ x.ofLp).re := by
+    intro x hx
+    have zero : ∀ i ∈ S, x.ofLp i = 0 := fun i hi => by
+      have h1 := oV x hx i (by simpa using hi)
+      rwa [EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_left, map_one, one_mul] at h1
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
+    congr 1
+    simp only [Matrix.toLpLin_apply, dotProduct, mulVec, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    by_cases hi : i ∈ S
+    · simp [zero i hi]
+    · by_cases hj : j ∈ S
+      · simp [zero j hj]
+      · rw [others i hi j hj, sameRule, of_apply]
+  have norm : ∀ x : EuclideanSpace ℂ (Fin n), ∑ i, ‖x.ofLp i‖ ^ 2 = ‖x‖ ^ 2 := fun x =>
+    (EuclideanSpace.norm_sq_eq x).symm
+  have dim : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = n := finrank_euclideanSpace_fin
+  constructor <;> by_contra! many
+  · obtain ⟨U, dU, oU⟩ := part_of_list hA.eigenvectorBasis (Finset.univ.filter fun i => hi < hA.eigenvalues i)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by rw [dim, dU, dV]; omega)
+    obtain ⟨j, hj, low⟩ := Finset.exists_min_image (Finset.univ.filter fun i => hi < hA.eigenvalues i) hA.eigenvalues
+      (Finset.card_pos.1 (by omega))
+    have h1 := (height_between hA.eigenvectorBasis sym own (oU x xU) (hA.eigenvalues j)).1 low
+    have h2 := (height_in_band real fade x.ofLp hi).1 fun s => (band s).2
+    rw [same x xV] at h1
+    rw [norm] at h2
+    exact absurd (le_of_mul_le_mul_right (h1.trans h2) pos) (not_le.2 (Finset.mem_filter.1 hj).2)
+  · obtain ⟨U, dU, oU⟩ := part_of_list hA.eigenvectorBasis (Finset.univ.filter fun i => hA.eigenvalues i < lo)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by rw [dim, dU, dV]; omega)
+    obtain ⟨j, hj, high⟩ := Finset.exists_max_image (Finset.univ.filter fun i => hA.eigenvalues i < lo) hA.eigenvalues
+      (Finset.card_pos.1 (by omega))
+    have h1 := (height_between hA.eigenvectorBasis sym own (oU x xU) (hA.eigenvalues j)).2 high
+    have h2 := (height_in_band real fade x.ofLp lo).2 fun s => (band s).1
+    rw [same x xV] at h1
+    rw [norm] at h2
+    exact absurd (le_of_mul_le_mul_right (h2.trans h1) pos) (not_le.2 (Finset.mem_filter.1 hj).2)
+
+/-- **With `k` special ticks, and one and the same rule between all others, any `k` masses are possible.** For every
+rule, every set `S` of special ticks and every list `m` there is a table that follows the rule between the other ticks
+and has the mass `m i` for every `i` in `S`. In the proof the special directions simply have these masses and are not
+tied to anything. So the masses have been put in by hand. -/
+theorem special_ticks_can_give_any_masses (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (S : Finset (Fin n))
+    (m : Fin n → ℝ) : ∃ A : Matrix (Fin n) (Fin n) ℂ, A.IsHermitian ∧
+      (∀ i ∉ S, ∀ j ∉ S, A i j = c ((i : ℤ) - j)) ∧ ∀ i ∈ S, IsMassOf A (m i) := by
+  refine ⟨.of fun i j => if i ∉ S ∧ j ∉ S then c ((i : ℤ) - j) else if i = j then ((m i : ℝ) : ℂ) else 0, ?_,
+    fun i hi j hj => ?_, fun i hi => ?_⟩
+  · ext i j
+    rw [conjTranspose_apply, of_apply, of_apply]
+    by_cases h : i ∉ S ∧ j ∉ S
+    · rw [ite_eq_left h, ite_eq_left h.symm, Complex.star_def, ← real, neg_sub]
+    · rw [ite_eq_right h, ite_eq_right fun h' => h h'.symm]
+      by_cases e : i = j
+      · subst e
+        simp
+      · rw [ite_eq_right e, ite_eq_right (Ne.symm e), star_zero]
+  · rw [of_apply, ite_eq_left ⟨hi, hj⟩]
+  · refine ⟨Pi.single i 1, by simp, ?_⟩
+    ext l
+    rw [mulVec_single_one, col_apply, of_apply, ite_eq_right fun h => h.2 hi, Pi.smul_apply, smul_eq_mul,
+      Pi.single_apply]
+    by_cases e : l = i
+    · subst e
+      simp
+    · simp [e]
+
+/-- the simplest rule with a tie: every direction has the value 2 and is tied to the one before by `-1` and to no other
+-/
+def equalLinks : ℤ → ℂ := fun k => if k = 0 then 2 else if k = 1 ∨ k = -1 then -1 else 0
+
+/-- a sum in which only one place counts -/
+private theorem pick (w : ℤ → ℂ) {a : ℤ} (ha : ¬ (0 ≤ a ∧ a < n) → w a = 0) :
+    ∑ j : Fin n, (if (j : ℤ) = a then w j else 0) = w a := by
+  by_cases h : 0 ≤ a ∧ a < n
+  · rw [Finset.sum_eq_single (⟨a.toNat, by omega⟩ : Fin n) (fun j _ hj => ite_eq_right fun e => hj (Fin.ext (by
+      simp only; omega))) fun e => absurd (Finset.mem_univ _) e]
+    have e : (((⟨a.toNat, by omega⟩ : Fin n) : ℕ) : ℤ) = a := by simp only; omega
+    rw [ite_eq_left e, e]
+  · rw [ha h]
+    exact Finset.sum_eq_zero fun j _ => ite_eq_right fun e => h (by have := j.isLt; omega)
+
+/-- a wave that is zero one tick before the first one and one tick after the last one is kept by this rule -/
+private theorem string_wave {x : ℝ} (hx : Real.sin ((n + 1) * x) = 0) :
+    (sameRule equalLinks n *ᵥ fun j : Fin n => ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ)) =
+      ((2 - 2 * Real.cos x : ℝ) : ℂ) • fun j : Fin n => ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ) := by
+  ext i
+  have hi := i.isLt
+  have h1 : ∀ j : Fin n, sameRule equalLinks n i j * ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ) =
+      2 * (if (j : ℤ) = i then ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ) else 0) -
+        (if (j : ℤ) = i - 1 then ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ) else 0) -
+          (if (j : ℤ) = i + 1 then ((Real.sin (((j : ℤ) + 1 : ℝ) * x) : ℝ) : ℂ) else 0) := fun j => by
+    rw [sameRule, of_apply, equalLinks]
+    rcases lt_trichotomy (j : ℤ) i with h | h | h
+    · by_cases h2 : (j : ℤ) = i - 1
+      · rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left h2,
+          ite_eq_right (by omega)]
+        ring
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right h2,
+          ite_eq_right (by omega)]
+        ring
+    · rw [ite_eq_left (by omega), ite_eq_left h, ite_eq_right (by omega), ite_eq_right (by omega)]
+      ring
+    · by_cases h2 : (j : ℤ) = i + 1
+      · rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+          ite_eq_left h2]
+        ring
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+          ite_eq_right h2]
+        ring
+  have p0 := pick (n := n) (fun j => ((Real.sin ((j + 1 : ℝ) * x) : ℝ) : ℂ)) (a := (i : ℤ)) fun h =>
+    absurd ⟨by omega, by omega⟩ h
+  have p1 := pick (n := n) (fun j => ((Real.sin ((j + 1 : ℝ) * x) : ℝ) : ℂ)) (a := (i : ℤ) - 1) fun h => by
+    have : (i : ℤ) = 0 := by omega
+    simp [this]
+  have p2 := pick (n := n) (fun j => ((Real.sin ((j + 1 : ℝ) * x) : ℝ) : ℂ)) (a := (i : ℤ) + 1) fun h => by
+    have h3 : (i : ℤ) + 1 = n := by omega
+    have h4 : (((i : ℤ) + 1 : ℤ) : ℝ) = n := by rw [h3]; norm_cast
+    simp only [h4, hx, Complex.ofReal_zero]
+  rw [mulVec, dotProduct, Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_sub_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, p0, p1, p2, Pi.smul_apply, smul_eq_mul]
+  have h5 : Real.sin ((((i : ℤ) - 1 : ℤ) + 1 : ℝ) * x) = Real.sin (((i : ℤ) + 1 : ℝ) * x - x) := by
+    congr 1; push_cast; ring
+  have h6 : Real.sin ((((i : ℤ) + 1 : ℤ) + 1 : ℝ) * x) = Real.sin (((i : ℤ) + 1 : ℝ) * x + x) := by
+    congr 1; push_cast; ring
+  rw [h5, h6, Real.sin_sub, Real.sin_add]
+  push_cast
+  ring
+
+/-- **If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses
+after `n` ticks are `2 - 2 cos (k π / (n + 1))` with `k = 1, …, n`, and the lowest ones end up in the ratios 1 : 4 : 9
+and so on.** The state with the number `k` is a standing wave over all ticks: in the row `j = 0, 1, …` it has the value
+`sin ((j + 1) k π / (n + 1))`. Between its two ends the wave has `k - 1` zeros, evenly spaced over the whole history. If
+such a value stands for the square of a mass, the lowest masses end up as 1 : 2 : 3 and so on, like the tones of a
+string. This is the string with beads, and the formula is textbook knowledge (A. Eremenko, *String with beads*, 2024,
+eqs. (4) and (5)). -/
+theorem equal_links_end_as_squares :
+    (∀ n k : ℕ, (sameRule equalLinks n *ᵥ fun j : Fin n =>
+        ((Real.sin (((j : ℤ) + 1 : ℝ) * (k * Real.pi / (n + 1))) : ℝ) : ℂ)) =
+      ((2 - 2 * Real.cos (k * Real.pi / (n + 1)) : ℝ) : ℂ) • fun j : Fin n =>
+        ((Real.sin (((j : ℤ) + 1 : ℝ) * (k * Real.pi / (n + 1))) : ℝ) : ℂ)) ∧
+    (∀ (n : ℕ) (E : ℝ), IsMassOf (sameRule equalLinks n) E ↔
+      ∃ k ∈ Finset.Icc 1 n, E = 2 - 2 * Real.cos (k * Real.pi / (n + 1))) ∧
+    ∀ k : ℕ, Tendsto (fun n : ℕ => (2 - 2 * Real.cos (k * Real.pi / (n + 1))) /
+      (2 - 2 * Real.cos (Real.pi / (n + 1)))) atTop (𝓝 ((k : ℝ) ^ 2)) := by
+  have kept : ∀ n k : ℕ, (sameRule equalLinks n *ᵥ fun j : Fin n =>
+        ((Real.sin (((j : ℤ) + 1 : ℝ) * (k * Real.pi / (n + 1))) : ℝ) : ℂ)) =
+      ((2 - 2 * Real.cos (k * Real.pi / (n + 1)) : ℝ) : ℂ) • fun j : Fin n =>
+        ((Real.sin (((j : ℤ) + 1 : ℝ) * (k * Real.pi / (n + 1))) : ℝ) : ℂ) := fun n k =>
+    string_wave (by rw [mul_div_cancel₀ _ (by positivity : (n : ℝ) + 1 ≠ 0)]; exact Real.sin_nat_mul_pi k)
+  refine ⟨kept, fun n E => ?_, fun k => ?_⟩
+  · have n1 : (0 : ℝ) < n + 1 := by positivity
+    have angle : ∀ k ∈ Finset.Icc 1 n, 0 < k * Real.pi / (n + 1) ∧ k * Real.pi / (n + 1) < Real.pi := fun k hk => by
+      obtain ⟨k1, k2⟩ := Finset.mem_Icc.1 hk
+      have k3 : (0 : ℝ) < k := by exact_mod_cast k1
+      have k4 : (k : ℝ) < n + 1 := by exact_mod_cast Nat.lt_succ_of_le k2
+      exact ⟨by positivity, by rw [div_lt_iff₀ n1, mul_comm]; exact mul_lt_mul_of_pos_left k4 Real.pi_pos⟩
+    have wave : ∀ k ∈ Finset.Icc 1 n,
+        IsMassOf (sameRule equalLinks n) (2 - 2 * Real.cos (k * Real.pi / (n + 1))) := fun k hk => by
+      refine ⟨_, fun h => ?_, kept n k⟩
+      have h1 := congrFun h ⟨0, by have := Finset.mem_Icc.1 hk; omega⟩
+      have h2 := Real.sin_pos_of_pos_of_lt_pi (angle k hk).1 (angle k hk).2
+      simp only [Nat.cast_zero, Int.cast_zero, zero_add, one_mul, Pi.zero_apply, Complex.ofReal_eq_zero] at h1
+      exact h2.ne' h1
+    refine ⟨fun h => ?_, fun ⟨k, hk, e⟩ => e ▸ wave k hk⟩
+    by_contra! other
+    obtain ⟨v, v0, hv⟩ := h
+    have small : ∀ i : Fin n, (i : ℕ) + 1 ∈ Finset.Icc 1 n := fun i => Finset.mem_Icc.2 ⟨by omega, i.isLt⟩
+    choose u u0 hu using fun i : Fin n => wave _ (small i)
+    have inj : Function.Injective fun o : Option (Fin n) => o.elim (E : ℂ) fun i =>
+        ((2 - 2 * Real.cos (((i : ℕ) + 1 : ℕ) * Real.pi / (n + 1)) : ℝ) : ℂ) := by
+      rintro (_ | i) (_ | l) h
+      · rfl
+      · exact absurd (Complex.ofReal_injective h) (other _ (small l))
+      · exact absurd (Complex.ofReal_injective h).symm (other _ (small i))
+      · have h1 := Complex.ofReal_injective h
+        have h2 := Real.injOn_cos ⟨(angle _ (small i)).1.le, (angle _ (small i)).2.le⟩
+          ⟨(angle _ (small l)).1.le, (angle _ (small l)).2.le⟩ (by linarith)
+        have h3 := mul_right_cancel₀ Real.pi_ne_zero ((div_left_inj' n1.ne').1 h2)
+        have h4 : (i : ℕ) + 1 = l + 1 := by exact_mod_cast h3
+        exact congrArg some (Fin.ext (Nat.succ_injective h4))
+    have ind := Module.End.eigenvectors_linearIndependent' (Matrix.toLin' (sameRule equalLinks n)) _ inj
+      (fun o => o.elim v u) fun o => by
+        rcases o with _ | i
+        · exact Module.End.hasEigenvector_iff.2 ⟨Module.End.mem_eigenspace_iff.2 hv, v0⟩
+        · exact Module.End.hasEigenvector_iff.2 ⟨Module.End.mem_eigenspace_iff.2 (hu i), u0 i⟩
+    have count := ind.fintype_card_le_finrank
+    rw [Fintype.card_option, Fintype.card_fin, Module.finrank_fin_fun] at count
+    omega
+  · have double : ∀ t : ℝ, 2 - 2 * Real.cos (2 * t) = 4 * Real.sin t ^ 2 := fun t => by
+      rw [Real.cos_two_mul, Real.cos_sq']
+      ring
+    have step : ∀ n : ℕ, (2 - 2 * Real.cos (k * Real.pi / (n + 1))) / (2 - 2 * Real.cos (Real.pi / (n + 1))) =
+        ((Polynomial.Chebyshev.U ℝ ((k : ℤ) - 1)).eval (Real.cos (Real.pi / 2 * (1 / ((n : ℝ) + 1))))) ^ 2 := by
+      intro n
+      have n1 : (0 : ℝ) < n + 1 := by positivity
+      have t0 : 0 < Real.pi / 2 * (1 / ((n : ℝ) + 1)) := by positivity
+      have t1 : Real.pi / 2 * (1 / ((n : ℝ) + 1)) < Real.pi := by
+        have h1 : 1 / ((n : ℝ) + 1) ≤ 1 := (div_le_one n1).2 (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
+        nlinarith [Real.pi_pos]
+      have h2 := Real.sin_pos_of_pos_of_lt_pi t0 t1
+      have h3 := Polynomial.Chebyshev.U_real_cos (Real.pi / 2 * (1 / ((n : ℝ) + 1))) ((k : ℤ) - 1)
+      have h4 : (((k : ℤ) - 1 : ℤ) : ℝ) + 1 = k := by push_cast; ring
+      rw [h4] at h3
+      rw [show k * Real.pi / ((n : ℝ) + 1) = 2 * (k * (Real.pi / 2 * (1 / ((n : ℝ) + 1)))) by ring,
+        show Real.pi / ((n : ℝ) + 1) = 2 * (Real.pi / 2 * (1 / ((n : ℝ) + 1))) by ring, double, double, ← h3,
+        div_eq_iff (mul_ne_zero four_ne_zero (pow_ne_zero 2 h2.ne'))]
+      ring
+    have t : Tendsto (fun n : ℕ => Real.pi / 2 * (1 / ((n : ℝ) + 1))) atTop (𝓝 (Real.pi / 2 * 0)) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat.const_mul _
+    have c1 : Continuous fun y : ℝ => ((Polynomial.Chebyshev.U ℝ ((k : ℤ) - 1)).eval (Real.cos y)) ^ 2 := by fun_prop
+    have lim := (c1.tendsto (Real.pi / 2 * 0)).comp t
+    rw [mul_zero, Real.cos_zero, Polynomial.Chebyshev.U_eval_one] at lim
+    rw [show ((k : ℝ)) ^ 2 = ((((k : ℤ) - 1 : ℤ) : ℝ) + 1) ^ 2 by push_cast; ring]
+    exact lim.congr fun n => (step n).symm
+
+/-- **If every direction has the value `a` and is tied to every other one by the same number `b`, then after `n ≥ 2`
+ticks there are only the masses `a - b` and `a - b + n b`.** If `b` is not zero, the first one belongs exactly to the
+states whose entries add up to zero. That leaves a single state for the other one. So one mass runs away with every
+tick, and all others stay equal. These ties do not fade, so `same_rule_gives_a_band` does not apply. For `a = b` this
+pattern has long been used for quarks: one of each kind is heavy, and the others have no mass (H. Fritzsch, Z. Xing and
+D. Zhang, arXiv 1705.01391, introduction). -/
+theorem equal_ties_leave_one_giant (a b : ℝ) {n : ℕ} (hn : 2 ≤ n) :
+    (∀ E : ℝ, IsMassOf (sameRule (fun k => if k = 0 then (a : ℂ) else b) n) E ↔ E = a - b ∨ E = a - b + n * b) ∧
+      (b ≠ 0 → ∀ v : Fin n → ℂ, sameRule (fun k => if k = 0 then (a : ℂ) else b) n *ᵥ v = ((a - b : ℝ) : ℂ) • v ↔
+        ∑ i, v i = 0) := by
+  have act : ∀ (v : Fin n → ℂ) (i : Fin n), (sameRule (fun k => if k = 0 then (a : ℂ) else b) n *ᵥ v) i =
+      ((a - b : ℝ) : ℂ) * v i + b * ∑ j, v j := fun v i => by
+    have h1 : ∀ j, sameRule (fun k => if k = 0 then (a : ℂ) else b) n i j * v j =
+        (if j = i then ((a - b : ℝ) : ℂ) * v i else 0) + b * v j := fun j => by
+      rw [sameRule, of_apply]
+      by_cases h : j = i
+      · subst h
+        rw [ite_eq_left (sub_self _), ite_eq_left rfl]
+        push_cast
+        ring
+      · rw [ite_eq_right fun e => h (Fin.ext (by omega)), ite_eq_right h, zero_add]
+    rw [mulVec, dotProduct, Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_add_distrib, Finset.sum_ite_eq',
+      ite_eq_left (Finset.mem_univ i), ← Finset.mul_sum]
+  refine ⟨fun E => ⟨fun ⟨v, v0, hv⟩ => ?_, ?_⟩, fun hb v => ⟨fun h => ?_, fun S => ?_⟩⟩
+  · by_cases S : ∑ j, v j = 0
+    · obtain ⟨i, hi⟩ := Function.ne_iff.1 v0
+      have h1 := congrFun hv i
+      rw [act, S, mul_zero, add_zero, Pi.smul_apply, smul_eq_mul] at h1
+      exact .inl (Complex.ofReal_injective (mul_right_cancel₀ hi h1)).symm
+    · have h1 := congrArg (fun w : Fin n → ℂ => ∑ i, w i) hv
+      simp only [act, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
+      refine .inr (Complex.ofReal_injective (mul_right_cancel₀ S (h1.symm.trans ?_)))
+      push_cast
+      ring
+  · rintro (rfl | rfl)
+    · refine ⟨Pi.single ⟨0, by omega⟩ 1 - Pi.single ⟨1, by omega⟩ 1, fun h => ?_, ?_⟩
+      · have h1 := congrFun h ⟨0, by omega⟩
+        simp at h1
+      · ext i
+        rw [act]
+        simp [Finset.sum_sub_distrib]
+    · refine ⟨fun _ => 1, fun h => one_ne_zero (congrFun h ⟨0, by omega⟩), ?_⟩
+      ext i
+      rw [act, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Pi.smul_apply, smul_eq_mul]
+      push_cast
+      ring
+  · have h1 := congrFun h ⟨0, by omega⟩
+    rw [act, Pi.smul_apply, smul_eq_mul, add_eq_left] at h1
+    exact (mul_eq_zero.1 h1).resolve_left (by exact_mod_cast hb)
+  · ext i
+    rw [act, S, mul_zero, add_zero, Pi.smul_apply, smul_eq_mul]
+
+/-- **If the ties never fade but repeat after some number of ticks, one and the same rule can let several masses run
+away in any ratios, and all others are zero.** For every list `m` of `p` real numbers there is such a rule `c`, which
+repeats after `p` ticks, and a number `K`. After `n` ticks there is for each `l` a mass that differs from `n` times
+`m l` by at most `K`, and every mass that is not zero is of this kind. So in the long run the large masses have the
+ratios of the numbers in the list. But these numbers have been put into the ties. A list with a single number is the
+case of equal ties with `a = b`. -/
+theorem endless_ties_can_give_any_giants {p : ℕ} (m : Fin p → ℝ) :
+    ∃ c : ℤ → ℂ, (∀ k, c (-k) = starRingEnd ℂ (c k)) ∧ (∀ k, c (k + p) = c k) ∧
+      ∃ K : ℝ, ∀ n > 0, (∀ l, ∃ E, IsMassOf (sameRule c n) E ∧ |E - n * m l| ≤ K) ∧
+        ∀ E, IsMassOf (sameRule c n) E → E = 0 ∨ ∃ l, |E - n * m l| ≤ K := by
+  rcases Nat.eq_zero_or_pos p with rfl | hp
+  · refine ⟨fun _ => 0, fun _ => (map_zero _).symm, fun _ => rfl, 0, fun n _ => ⟨fun l => l.elim0, ?_⟩⟩
+    rintro E ⟨v, v0, hv⟩
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 v0
+    have h1 := congrFun hv i
+    rw [show sameRule (fun _ => 0) n = 0 from rfl, zero_mulVec, Pi.zero_apply, Pi.smul_apply, smul_eq_mul] at h1
+    exact .inl (by exact_mod_cast (mul_eq_zero.1 h1.symm).resolve_right hi)
+  have p0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
+  set w : ℤ → ℂ := fun k => Complex.exp ((2 * Real.pi * k / p : ℝ) * Complex.I) with hw
+  have size : ∀ a, ‖w a‖ = 1 := fun a => Complex.norm_exp_ofReal_mul_I _
+  have add : ∀ a b, w (a + b) = w a * w b := fun a b => by
+    simp only [hw]
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  have neg : ∀ a, w (-a) = starRingEnd ℂ (w a) := fun a => by
+    simp only [hw]
+    rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    congr 1
+    push_cast
+    ring
+  have pow : ∀ (j : ℕ) (d : ℤ), w (j * d) = w d ^ j := fun j d => by
+    simp only [hw]
+    rw [← Complex.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  have full : ∀ d, w d ^ p = 1 := fun d => by
+    simp only [hw]
+    rw [← Complex.exp_nat_mul, show (p : ℂ) * (((2 * Real.pi * d / p : ℝ) : ℂ) * Complex.I) =
+      d * (2 * Real.pi * Complex.I) by
+        push_cast
+        field_simp]
+    exact Complex.exp_int_mul_two_pi_mul_I d
+  have rest : ∀ (n : ℕ) (d : ℤ), w d ≠ 1 → ‖∑ j ∈ Finset.range n, w d ^ j‖ ≤ p := fun n d hd => by
+    have h1 : ∑ j ∈ Finset.range n, w d ^ j = ∑ j ∈ Finset.range (n % p), w d ^ j := by
+      rw [geom_sum_eq hd, geom_sum_eq hd, pow_eq_pow_mod n (full d)]
+    rw [h1]
+    refine (norm_sum_le _ _).trans ?_
+    simp only [norm_pow, size, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    exact_mod_cast (Nat.mod_lt n hp).le
+  have apart : ∀ l l' : Fin p, l' ≠ l → w ((l : ℤ) - l') ≠ 1 := fun l l' h h1 => by
+    obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.1 h1
+    have h2 : (((l : ℤ) - l' : ℤ) : ℂ) / p = k := mul_left_cancel₀ Complex.two_pi_I_ne_zero (by
+      rw [← mul_comm (k : ℂ), ← hk]
+      push_cast
+      ring)
+    have h3 : (l : ℤ) - l' = k * p := by exact_mod_cast (div_eq_iff p0).1 h2
+    have h4 : k ≠ 0 := fun h5 => h (Fin.ext (by rw [h5, zero_mul] at h3; omega))
+    have h6 : (p : ℤ) ≤ |(l : ℤ) - l'| := by
+      rw [h3, abs_mul, Nat.abs_cast]
+      exact le_mul_of_one_le_left (Int.natCast_nonneg p) (Int.one_le_abs h4)
+    have h7 := l.isLt
+    have h8 := l'.isLt
+    rcases abs_cases ((l : ℤ) - l') with h9 | h9 <;> omega
+  set c : ℤ → ℂ := fun k => ∑ l : Fin p, (m l : ℂ) * w (k * l) with hc
+  have real : ∀ k, c (-k) = starRingEnd ℂ (c k) := fun k => by
+    simp only [hc, map_sum, map_mul, Complex.conj_ofReal, ← neg, neg_mul]
+  have turn : ∀ (n : ℕ) (l l' : Fin p), l' ≠ l → ‖∑ j : Fin n, w ((j : ℤ) * ((l : ℤ) - l'))‖ ≤ p := fun n l l' h => by
+    simp only [pow]
+    rw [Fin.sum_univ_eq_sum_range fun j => w ((l : ℤ) - l') ^ j]
+    exact rest n _ (apart l l' h)
+  have stay : ∀ (n : ℕ) (l : Fin p), ∑ j : Fin n, w ((j : ℤ) * ((l : ℤ) - l)) = n := fun n l => by
+    simp [hw]
+  have split : ∀ (n : ℕ) (v : Fin n → ℂ) (i : Fin n), (sameRule c n *ᵥ v) i =
+      ∑ l : Fin p, (m l : ℂ) * w (i * l) * ∑ j : Fin n, w (-((j : ℤ) * l)) * v j := fun n v i => by
+    have h1 : ∀ j : Fin n, sameRule c n i j * v j =
+        ∑ l : Fin p, (m l : ℂ) * w (i * l) * (w (-((j : ℤ) * l)) * v j) := fun j => by
+      rw [sameRule, of_apply]
+      simp only [hc]
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [show ((i : ℤ) - j) * (l : ℤ) = i * l + -(j * l) by ring, add]
+      ring
+    change ∑ j, sameRule c n i j * v j = _
+    rw [Finset.sum_congr rfl fun j _ => h1 j, Finset.sum_comm]
+    exact Finset.sum_congr rfl fun l _ => (Finset.mul_sum _ _ _).symm
+  refine ⟨c, real, fun k => ?_, ∑ l, |m l| * p, fun n hn => ⟨fun l => ?_, ?_⟩⟩
+  · simp only [hc]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [add_mul, add, pow, full, mul_one]
+  · have near : ∀ i : Fin n, ‖(sameRule c n *ᵥ fun j : Fin n => w ((j : ℤ) * l)) i -
+        ((n * m l : ℝ) : ℂ) * w ((i : ℤ) * l)‖ ≤ ∑ l, |m l| * p := fun i => by
+      have h1 : ∀ l' : Fin p, ∑ j : Fin n, w (-((j : ℤ) * l')) * w ((j : ℤ) * l) =
+          ∑ j : Fin n, w ((j : ℤ) * ((l : ℤ) - l')) := fun l' => Finset.sum_congr rfl fun j _ => by
+        rw [← add]
+        congr 1
+        ring
+      have h2 : (m l : ℂ) * w (i * l) * n = ((n * m l : ℝ) : ℂ) * w ((i : ℤ) * l) := by
+        push_cast
+        ring
+      rw [split, ← Finset.add_sum_erase _ _ (Finset.mem_univ l), h1, stay, h2, add_sub_cancel_left]
+      refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l' hl' => ?_).trans
+        (Finset.sum_le_univ_sum_of_nonneg fun l' => by positivity))
+      rw [h1, norm_mul, norm_mul, size, mul_one, Complex.norm_real, Real.norm_eq_abs]
+      exact mul_le_mul_of_nonneg_left (turn n l l' (Finset.ne_of_mem_erase hl')) (abs_nonneg _)
+    have len : ∑ i : Fin n, ‖w ((i : ℤ) * l)‖ ^ 2 = n := by
+      simp only [size, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    refine near_mass (same_rule_table_real real) (v := fun j : Fin n => w ((j : ℤ) * l)) ?_
+      (Finset.sum_nonneg fun l' _ => by positivity) ?_
+    · rw [len]
+      exact_mod_cast hn
+    · refine (Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (near i) 2).trans ?_
+      rw [len, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
+  · rintro E ⟨v, v0, hv⟩
+    have : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
+    set u : Fin p → ℂ := fun l => ∑ j : Fin n, w (-((j : ℤ) * l)) * v j with hu
+    obtain ⟨l, hl⟩ := Finite.exists_max fun l => ‖u l‖
+    by_cases u0 : u l = 0
+    · obtain ⟨i, hi⟩ := Function.ne_iff.1 v0
+      have h1 := congrFun hv i
+      rw [split, Finset.sum_eq_zero fun l' _ => ?_, Pi.smul_apply, smul_eq_mul] at h1
+      · exact .inl (by exact_mod_cast (mul_eq_zero.1 h1.symm).resolve_right hi)
+      · have h2 : ‖u l'‖ ≤ 0 := (hl l').trans_eq (by rw [u0, norm_zero])
+        rw [show ∑ j : Fin n, w (-((j : ℤ) * l')) * v j = 0 from norm_le_zero_iff.1 h2, mul_zero]
+    · refine .inr ⟨l, ?_⟩
+      have h1 : (E : ℂ) * u l = ∑ l' : Fin p, (m l' : ℂ) * u l' * ∑ i : Fin n, w ((i : ℤ) * ((l' : ℤ) - l)) := by
+        have h2 : (E : ℂ) * u l = ∑ i : Fin n, w (-((i : ℤ) * l)) * (sameRule c n *ᵥ v) i := by
+          rw [hv]
+          simp only [hu, Finset.mul_sum, Pi.smul_apply, smul_eq_mul]
+          exact Finset.sum_congr rfl fun i _ => by ring
+        have h3 : ∀ i : Fin n, w (-((i : ℤ) * l)) * (sameRule c n *ᵥ v) i =
+            ∑ l' : Fin p, (m l' : ℂ) * u l' * w ((i : ℤ) * ((l' : ℤ) - l)) := fun i => by
+          rw [split, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun l' _ => ?_
+          rw [show (i : ℤ) * ((l' : ℤ) - l) = -(i * l) + i * l' by ring, add]
+          change _ * (_ * _ * u l') = _
+          ring
+        rw [h2, Finset.sum_congr rfl fun i _ => h3 i, Finset.sum_comm]
+        exact Finset.sum_congr rfl fun l' _ => (Finset.mul_sum _ _ _).symm
+      have h3 : ((E - n * m l : ℝ) : ℂ) * u l =
+          ∑ l' ∈ Finset.univ.erase l, (m l' : ℂ) * u l' * ∑ i : Fin n, w ((i : ℤ) * ((l' : ℤ) - l)) := by
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ l), stay] at h1
+        push_cast
+        linear_combination h1
+      have h4 : |E - n * m l| * ‖u l‖ ≤ (∑ l, |m l| * p) * ‖u l‖ := by
+        rw [← Real.norm_eq_abs, ← Complex.norm_real, ← norm_mul, h3, Finset.sum_mul]
+        refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l' hl' => ?_).trans
+          (Finset.sum_le_univ_sum_of_nonneg fun l' => by positivity))
+        rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_right_comm]
+        exact mul_le_mul (mul_le_mul_of_nonneg_left (turn n l' l (Finset.ne_of_mem_erase hl').symm) (abs_nonneg _))
+          (hl l') (norm_nonneg _) (by positivity)
+      exact le_of_mul_le_mul_right h4 (norm_pos_iff.2 u0)
+
+/-- **If every tick brings a value of its own, and all ties follow one and the same rule with a finite sum and with a
+band between `lo` and `hi`, the masses follow the own values: in order of size, number `j` lies between the own value
+with the number `j` plus `lo` and the same value plus `hi`.** The own value of the tick `i` is `e i`, and `o` lists the
+ticks in the order of these values, from the smallest to the largest. The list `b` contains a full set of states at
+right angles to each other that have definite masses, and `m` are these masses. If the own values lie further apart than
+`hi - lo`, all masses are separate, but then they have been put in, up to the stretch of the band. If the own values
+repeat after some ticks, there is a group of masses for each of them, and the groups are separate if these values lie
+further apart than `hi - lo`. If the own values rise by the same step at every tick, the masses form a ladder with equal
+steps on average. This is an inequality of H. Weyl (S. Mandal and R. Mehatari, arXiv 2212.07319, Theorem 2.3). -/
+theorem masses_follow_the_own_values (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    {lo hi : ℝ} (band : ∀ s, waveMass c s ∈ Set.Icc lo hi) (e : Fin n → ℝ) {o : Equiv.Perm (Fin n)}
+    (order : Monotone fun j => e (o j)) :
+    ∃ (b : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n))) (m : Fin n → ℝ),
+      (∀ j, Matrix.toEuclideanLin (sameRule c n + Matrix.diagonal fun i => (e i : ℂ)) (b j) = (m j : ℂ) • b j) ∧
+        Monotone m ∧ ∀ j, e (o j) + lo ≤ m j ∧ m j ≤ e (o j) + hi := by
+  have dim : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = n := finrank_euclideanSpace_fin
+  have hT : (Matrix.toEuclideanLin (sameRule c n + Matrix.diagonal fun i => (e i : ℂ))).IsSymmetric :=
+    Matrix.isSymmetric_toEuclideanLin_iff.2 ((same_rule_table_real real).add (by
+      rw [Matrix.IsHermitian, diagonal_conjTranspose]
+      congr 1
+      ext i
+      exact Complex.conj_ofReal (e i)))
+  set b := (hT.eigenvectorBasis finrank_euclideanSpace_fin).reindex Fin.revPerm with hb
+  set m : Fin n → ℝ := fun j => hT.eigenvalues finrank_euclideanSpace_fin (Fin.rev j) with hm
+  have own : ∀ j, Matrix.toEuclideanLin (sameRule c n + Matrix.diagonal fun i => (e i : ℂ)) (b j) =
+      (m j : ℂ) • b j := fun j => by
+    rw [hb, OrthonormalBasis.reindex_apply]
+    exact hT.apply_eigenvectorBasis finrank_euclideanSpace_fin (Fin.rev j)
+  have sorted : Monotone m := fun i j h => hT.eigenvalues_antitone finrank_euclideanSpace_fin (Fin.rev_le_rev.2 h)
+  refine ⟨b, m, own, sorted, fun j => ?_⟩
+  have hj := j.isLt
+  have size : ∀ x : EuclideanSpace ℂ (Fin n), ∑ i, ‖x.ofLp (o i)‖ ^ 2 = ‖x‖ ^ 2 := fun x => by
+    rw [EuclideanSpace.norm_sq_eq]
+    exact Equiv.sum_comp o fun i => ‖x.ofLp i‖ ^ 2
+  have form : ∀ x : EuclideanSpace ℂ (Fin n),
+      (⟪x, Matrix.toEuclideanLin (sameRule c n + Matrix.diagonal fun i => (e i : ℂ)) x⟫_ℂ).re =
+        (star x.ofLp ⬝ᵥ sameRule c n *ᵥ x.ofLp).re + ∑ i, e (o i) * ‖x.ofLp (o i)‖ ^ 2 := fun x => by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm, Matrix.toLpLin_apply, add_mulVec,
+      dotProduct_add, Complex.add_re, Equiv.sum_comp o fun i => e i * ‖x.ofLp i‖ ^ 2]
+    congr 1
+    simp only [dotProduct, mulVec_diagonal, Complex.re_sum, Pi.star_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [mul_left_comm, Complex.star_def, Complex.conj_mul', Complex.re_ofReal_mul]
+    norm_cast
+  have part : ∀ F : Finset (Fin n), ∃ V : Submodule ℂ (EuclideanSpace ℂ (Fin n)), Module.finrank ℂ V = F.card ∧
+      ∀ x ∈ V, ∀ i ∉ F, x.ofLp (o i) = 0 := fun F => by
+    obtain ⟨V, dV, oV⟩ := part_of_list ((EuclideanSpace.basisFun (Fin n) ℂ).reindex o.symm) F
+    refine ⟨V, dV, fun x hx i hi => ?_⟩
+    have h1 := oV x hx i hi
+    rwa [OrthonormalBasis.reindex_apply, Equiv.symm_symm, EuclideanSpace.basisFun_apply,
+      EuclideanSpace.inner_single_left, map_one, one_mul] at h1
+  constructor
+  · obtain ⟨U, dU, oU⟩ := part_of_list b (Finset.Iic j)
+    obtain ⟨V, dV, oV⟩ := part (Finset.Ici j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by
+      rw [dim, dU, dV, Fin.card_Iic, Fin.card_Ici]
+      omega)
+    have h1 := (height_between _ hT own (oU x xU) (m j)).2 fun i hi => sorted (Finset.mem_Iic.1 hi)
+    have h2 := (height_in_band real fade x.ofLp lo).2 fun s => (band s).1
+    have h3 : e (o j) * ‖x‖ ^ 2 ≤ ∑ i, e (o i) * ‖x.ofLp (o i)‖ ^ 2 := by
+      rw [← size, Finset.mul_sum]
+      refine Finset.sum_le_sum fun i _ => ?_
+      by_cases hi : i ∈ Finset.Ici j
+      · exact mul_le_mul_of_nonneg_right (order (Finset.mem_Ici.1 hi)) (sq_nonneg _)
+      · rw [oV x xV i hi, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+    rw [form] at h1
+    rw [← EuclideanSpace.norm_sq_eq] at h2
+    exact le_of_mul_le_mul_right (by linarith [add_mul (e (o j)) lo (‖x‖ ^ 2)]) pos
+  · obtain ⟨U, dU, oU⟩ := part_of_list b (Finset.Ici j)
+    obtain ⟨V, dV, oV⟩ := part (Finset.Iic j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by
+      rw [dim, dU, dV, Fin.card_Iic, Fin.card_Ici]
+      omega)
+    have h1 := (height_between _ hT own (oU x xU) (m j)).1 fun i hi => sorted (Finset.mem_Ici.1 hi)
+    have h2 := (height_in_band real fade x.ofLp hi).1 fun s => (band s).2
+    have h3 : ∑ i, e (o i) * ‖x.ofLp (o i)‖ ^ 2 ≤ e (o j) * ‖x‖ ^ 2 := by
+      rw [← size, Finset.mul_sum]
+      refine Finset.sum_le_sum fun i _ => ?_
+      by_cases hi : i ∈ Finset.Iic j
+      · exact mul_le_mul_of_nonneg_right (order (Finset.mem_Iic.1 hi)) (sq_nonneg _)
+      · rw [oV x xV i hi, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+    rw [form] at h1
+    rw [← EuclideanSpace.norm_sq_eq] at h2
+    exact le_of_mul_le_mul_right (by linarith [add_mul (e (o j)) hi (‖x‖ ^ 2)]) pos
+
+/-- the same rule up to a factor: the entry between the ticks `i` and `j` is multiplied with the factors `d i` and `d j`
+of the two ticks -/
+def fadingRule (c : ℤ → ℂ) (d : ℕ → ℝ) (n : ℕ) : Matrix (Fin n) (Fin n) ℂ := .of fun i j => d i * d j * c ((i : ℤ) - j)
+
+/-- **If a rule with a finite sum of ties and with only masses between `lo ≥ 0` and `hi` is multiplied by a factor whose
+size never grows from tick to tick, the masses follow the factor: in order of size, number `j` lies between `lo` and
+`hi` times the square of the factor at tick `j`.** The list `b` contains a full set of states at right angles to each
+other that have definite masses, and `m` are these masses, from the heaviest to the lightest. If the factor becomes
+smaller by the same ratio `q` at every tick and `lo` is not zero, this is a ladder with one rung per tick: the rungs go
+down by `q²` on average, and every further tick adds a lower one. A. M. Ostrowski proved a more general statement (S.
+Mandal and R. Mehatari, arXiv 2212.07319, Theorem 2.5). -/
+theorem fading_rule_gives_a_ladder (real : ∀ k, c (-k) = starRingEnd ℂ (c k)) (fade : Summable fun k => ‖c k‖)
+    {lo hi : ℝ} (band : ∀ s, waveMass c s ∈ Set.Icc lo hi) (lo0 : 0 ≤ lo) {d : ℕ → ℝ}
+    (down : Antitone fun k => |d k|) (n : ℕ) :
+    ∃ (b : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n))) (m : Fin n → ℝ),
+      (∀ j, Matrix.toEuclideanLin (fadingRule c d n) (b j) = (m j : ℂ) • b j) ∧ Antitone m ∧
+        ∀ j : Fin n, lo * d j ^ 2 ≤ m j ∧ m j ≤ hi * d j ^ 2 := by
+  have hi0 : 0 ≤ hi := lo0.trans ((band 0).1.trans (band 0).2)
+  have dim : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = n := finrank_euclideanSpace_fin
+  have hT : (Matrix.toEuclideanLin (fadingRule c d n)).IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.2 (by
+    ext i j
+    rw [conjTranspose_apply, fadingRule, of_apply, of_apply, star_mul', star_mul', Complex.star_def,
+      Complex.conj_ofReal, Complex.conj_ofReal, ← real, neg_sub, mul_comm (d j : ℂ)])
+  have own := hT.apply_eigenvectorBasis finrank_euclideanSpace_fin
+  refine ⟨hT.eigenvectorBasis finrank_euclideanSpace_fin, hT.eigenvalues finrank_euclideanSpace_fin, own,
+    hT.eigenvalues_antitone finrank_euclideanSpace_fin, fun j => ?_⟩
+  have hj := j.isLt
+  have form : ∀ x : EuclideanSpace ℂ (Fin n), ⟪x, Matrix.toEuclideanLin (fadingRule c d n) x⟫_ℂ =
+      star (fun i : Fin n => (d i : ℂ) * x.ofLp i) ⬝ᵥ sameRule c n *ᵥ fun i => (d i : ℂ) * x.ofLp i := fun x => by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
+    simp only [Matrix.toLpLin_apply, dotProduct, mulVec, Finset.mul_sum, of_apply, sameRule, fadingRule, Pi.star_apply,
+      star_mul', Complex.star_def, Complex.conj_ofReal]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
+  have size : ∀ x : EuclideanSpace ℂ (Fin n), ∑ i : Fin n, ‖(d i : ℂ) * x.ofLp i‖ ^ 2 =
+      ∑ i : Fin n, d i ^ 2 * ‖x.ofLp i‖ ^ 2 := fun x => Finset.sum_congr rfl fun i _ => by
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs]
+  have out : ∀ (V : Submodule ℂ (EuclideanSpace ℂ (Fin n))) (F : Finset (Fin n)),
+      (∀ x ∈ V, ∀ i ∉ F, ⟪EuclideanSpace.basisFun (Fin n) ℂ i, x⟫_ℂ = 0) → ∀ x ∈ V, ∀ i ∉ F, x.ofLp i = 0 :=
+    fun V F h x hx i hi => by
+      have h1 := h x hx i hi
+      rwa [EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_left, map_one, one_mul] at h1
+  constructor
+  · obtain ⟨U, dU, oU⟩ := part_of_list (hT.eigenvectorBasis finrank_euclideanSpace_fin) (Finset.Ici j)
+    obtain ⟨V, dV, oV⟩ := part_of_list (EuclideanSpace.basisFun (Fin n) ℂ) (Finset.Iic j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by
+      rw [dim, dU, dV, Fin.card_Iic, Fin.card_Ici]
+      omega)
+    have h1 := (height_between _ hT own (oU x xU) _).2 fun i hi =>
+      hT.eigenvalues_antitone finrank_euclideanSpace_fin (Finset.mem_Ici.1 hi)
+    have h2 := (height_in_band real fade (fun i : Fin n => (d i : ℂ) * x.ofLp i) lo).2 fun s => (band s).1
+    rw [← form, size] at h2
+    refine le_of_mul_le_mul_right (le_trans ?_ (h2.trans h1)) pos
+    rw [EuclideanSpace.norm_sq_eq, mul_assoc, Finset.mul_sum _ _ (d j ^ 2)]
+    refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) lo0
+    by_cases hi : i ∈ Finset.Iic j
+    · exact mul_le_mul_of_nonneg_right (sq_le_sq.2 (down (Fin.le_def.1 (Finset.mem_Iic.1 hi)))) (sq_nonneg _)
+    · rw [out V _ oV x xV i hi, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+  · obtain ⟨U, dU, oU⟩ := part_of_list (hT.eigenvectorBasis finrank_euclideanSpace_fin) (Finset.Iic j)
+    obtain ⟨V, dV, oV⟩ := part_of_list (EuclideanSpace.basisFun (Fin n) ℂ) (Finset.Ici j)
+    obtain ⟨x, xU, xV, pos⟩ := two_parts_meet (U := U) (V := V) (by
+      rw [dim, dU, dV, Fin.card_Iic, Fin.card_Ici]
+      omega)
+    have h1 := (height_between _ hT own (oU x xU) _).1 fun i hi =>
+      hT.eigenvalues_antitone finrank_euclideanSpace_fin (Finset.mem_Iic.1 hi)
+    have h2 := (height_in_band real fade (fun i : Fin n => (d i : ℂ) * x.ofLp i) hi).1 fun s => (band s).2
+    rw [← form, size] at h2
+    refine le_of_mul_le_mul_right ((h1.trans h2).trans ?_) pos
+    rw [EuclideanSpace.norm_sq_eq, mul_assoc, Finset.mul_sum _ _ (d j ^ 2)]
+    refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) hi0
+    by_cases hi : i ∈ Finset.Ici j
+    · exact mul_le_mul_of_nonneg_right (sq_le_sq.2 (down (Fin.le_def.1 (Finset.mem_Ici.1 hi)))) (sq_nonneg _)
+    · rw [out V _ oV x xV i hi, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+
+end SameRuleAtEveryTick
 
 end SMAnchor

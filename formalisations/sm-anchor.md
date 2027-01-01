@@ -2447,6 +2447,33 @@ The module proves:
   `0.019 ≤ |U₁₃|² ≤ 0.025`. Then either `m₁ = 0`, `0.7 ≤ |(M S Mᵀ)₁₁| ≤ 4.5` and `56 ≤ m₁ + m₂ + m₃ ≤ 61`, or `m₃ = 0`,
   `12 ≤ |(M S Mᵀ)₁₁| ≤ 51` and `96 ≤ m₁ + m₂ + m₃ ≤ 104`. For every `0 ≤ r ≤ 19` there are a unitary `U` and masses
   `m₁, m₂, m₃ > 0` within the same ranges with `|(U diag(m₁, m₂, m₃) Uᵀ)₁₁| = r`.
+- **One and the same rule at every tick** (`SMAnchor.same_rule_gives_a_band`,
+  `SMAnchor.separate_masses_need_special_ticks`, `SMAnchor.special_ticks_can_give_any_masses`,
+  `SMAnchor.equal_links_end_as_squares`, `SMAnchor.equal_ties_leave_one_giant`,
+  `SMAnchor.endless_ties_can_give_any_giants`, `SMAnchor.masses_follow_the_own_values`,
+  `SMAnchor.fading_rule_gives_a_ladder`): let `c_k` be a complex number for every whole `k`, with `c_{−k}` the complex
+  conjugate of `c_k`. Let `T_n` be the table with `n` rows and columns and the entries `c_{i−j}` (`SMAnchor.sameRule`).
+  Except where something else is said, let `Σ |c_k| < ∞`, and let `f(s) = Σ c_k e^{iks}` for real `s`
+  (`SMAnchor.waveMass`). Then there are `lo` and `hi` such that the values of `f` are exactly the numbers from `lo` to
+  `hi`, and all eigenvalues of all `T_n` lie between `lo` and `hi`. For every `e > 0` there is an `N` such that for all
+  `n ≥ N` every number between `lo` and `hi` has an eigenvalue of `T_n` at most `e` away. If `c_k = 0` for `|k| > r`,
+  this holds for every `n ≥ 1` with `e = √(2r/n) Σ |c_k|`. Let `A` be a Hermitian table with `n` rows and `S` a set of
+  `k` of its rows, with `A_ij = c_{i−j}` for all `i` and `j` outside `S`, and let `lo ≤ f(s) ≤ hi` for all `s`. Then `A`
+  has at most `k` eigenvalues above `hi` and at most `k` below `lo`, each counted as often as its multiplicity says. For
+  every `S` and all real `m_i` there is such an `A` that has the eigenvalue `m_i` for every `i` in `S`. If `c_0 = 2`,
+  `c_1 = c_{−1} = −1` and all other `c_k` are zero, the eigenvalues of `T_n` are the numbers `2 − 2 cos(kπ/(n + 1))`
+  with `k = 1, …, n`, with the eigenvectors `v_j = sin(j k π/(n + 1))` for `j = 1, …, n`. For every whole `k ≥ 0` the
+  quotient of `2 − 2 cos(kπ/(n + 1))` and `2 − 2 cos(π/(n + 1))` tends to `k²` for `n → ∞`. Without a finite sum: if all
+  entries of a table with `n ≥ 2` rows are the real number `b`, except for the real number `a` on the diagonal, its
+  eigenvalues are `a − b` and `a − b + n b`, and for `b ≠ 0` the eigenvectors for `a − b` are those with `Σ v_j = 0`.
+  For all real `m_1, …, m_p` there are `c_k` with `c_{k+p} = c_k` and a number `K` such that for every `n ≥ 1` and every
+  `l` there is an eigenvalue of `T_n` that differs from `n m_l` by at most `K`, and every eigenvalue of `T_n` other than
+  0 differs from one of the `n m_l` by at most `K`. Again with a finite sum and with `lo ≤ f(s) ≤ hi` for all `s`: for
+  all real `e_1, …, e_n` the table `T_n + diag(e_1, …, e_n)` has a full list of eigenvectors at right angles to each
+  other whose eigenvalues `m_1 ≤ … ≤ m_n` satisfy `e_(j) + lo ≤ m_j ≤ e_(j) + hi`, where `e_(j)` is number `j` of the
+  `e_i` in order of size. Let `d_0, d_1, …` be real numbers with `|d_0| ≥ |d_1| ≥ …`, and let `lo ≥ 0`. Then the table
+  with the entries `d_i d_j c_{i−j}` for `i, j = 0, …, n − 1` (`SMAnchor.fadingRule`) has a full list of eigenvectors at
+  right angles to each other whose eigenvalues `m_0 ≥ … ≥ m_{n−1}` satisfy `lo · d_j² ≤ m_j ≤ hi · d_j²`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4746,6 +4773,34 @@ an arithmetic home and show where that home stops.
   the distance `1/√n`. Other waves are zero far away from the equator as well, such as the product of two coordinates.
   As a picture one can add one direction in each Planck time. Then there would be about `8 · 10⁶⁰` of them today, and
   the distance would be about `3.5 · 10⁻³¹` of the radius. Nothing says that nature does this.
+- **If the ball of all states gains one direction after the other, always by one and the same rule and with ties that
+  fade fast enough, its masses run together into one unbroken band, and in the long run no mass stands apart.**
+  (`SMAnchor.same_rule_gives_a_band`, `SMAnchor.separate_masses_need_special_ticks`,
+  `SMAnchor.special_ticks_can_give_any_masses`, `SMAnchor.equal_links_end_as_squares`,
+  `SMAnchor.equal_ties_leave_one_giant`, `SMAnchor.endless_ties_can_give_any_giants`,
+  `SMAnchor.masses_follow_the_own_values`, `SMAnchor.fading_rule_gives_a_ladder`) That the ball gains directions is a
+  picture and not known physics. "The same rule" means here that the tie between two directions depends only on how many
+  steps lie between them, which is a choice. "Fast enough" means that the sizes of all ties have a finite sum. Suppose
+  that only neighbouring steps are tied and that there has been one step in every Planck time since the Big Bang, about
+  `8 · 10⁶⁰`. Then the gaps between neighbouring masses are smaller than `10⁻³⁰` of the width of the band (by hand, not
+  formalised). A row of equal atoms behaves in this way: an electron in it can have every energy in a band. So the band
+  is more like one particle with a range of energies than like several particles. If every step adds a direction with
+  the value 2 that is tied only to the one before, by −1, the state with the number `k` is a standing wave over all
+  steps with `k − 1` evenly spaced zeros between its ends, and the lowest values end up in the ratios `1 : 4 : 9`, as
+  for a string. Masses can stand apart if something else is assumed. With `k` special steps, for example the first ones,
+  at most `k` masses lie above the band and at most `k` below it, and these can have any values. If every step brings a
+  value of its own, the masses follow these values, up to the width of the band. If the ties never fade but repeat,
+  several masses can run away in any ratios, and if all ties are equal, it is one. In these cases the separate masses
+  have been put in, so nothing is explained. If all masses of a rule lie above a positive number and the rule gets
+  weaker by the same factor at every step, the masses form a ladder that goes down by equal factors on average and gets
+  one more rung at every step. But from the tau to the muon it is a factor of about 17 and from the muon to the electron
+  one of about 207, and no charged particle lighter than the electron is known. If the ties fade, but too slowly for a
+  finite sum, the largest masses can stay apart by themselves. For ties `1/k^a` between steps at the distance `k`, with
+  `0 < a < 1`, they grow without end and settle into fixed ratios that depend only on `a` (Merlevède, Najim and Tian,
+  Theorem 2.3; not formalised). The second one is then at most about 1.72 times as large as the third (by a program, not
+  formalised), and this does not fit the muon and the electron. If such ties also follow a repeating pattern, other
+  ratios are possible (by hand, not formalised), but then they have been put in again. Rules whose ties change from step
+  to step in another way are not covered. The mathematics is known.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4835,6 +4890,15 @@ is a choice. The list is not complete, and a rule may belong to none of them.
   function cannot be as simple as one likes: if the difference between matter and antimatter comes from the masses and
   the mixing of the quarks, each of the two kinds of quarks has at least two special directions, and both together have
   at least three (`SMAnchor.antimatter_differs_needs_three_directions`).
+- *One and the same rule at every step of a growing ball.* If this ball gains one direction after the other, always by
+  the same rule and with ties that fade fast enough, its masses run together into one unbroken band
+  (`SMAnchor.same_rule_gives_a_band`). Separate masses are possible with special steps
+  (`SMAnchor.separate_masses_need_special_ticks`, `SMAnchor.special_ticks_can_give_any_masses`), with a value of its own
+  for every step (`SMAnchor.masses_follow_the_own_values`) or with ties that never fade
+  (`SMAnchor.endless_ties_can_give_any_giants`), but then they have been put in by hand. A rule that gets weaker by the
+  same factor at every step gives an endless ladder (`SMAnchor.fading_rule_gives_a_ladder`), which does not fit either.
+  With ties that fade slowly the largest masses can stay apart by themselves, but for the ties `1/k^a` with `0 < a < 1`
+  their ratios do not fit electron, muon and tau (by a program, not formalised).
 
 The four entries from *standing still* to *powers of one or two basic numbers* are about the change of the numbers with
 the energy. They hold to first order in the Standard Model and above the masses of all particles, and the last three of
@@ -5220,6 +5284,17 @@ question is another one. There are rules that give them, and all of these were f
   (2026), table 14.7 for the measured ranges and section 14.9.2 for the rate and the limits; KamLAND-Zen Collaboration,
   Phys. Rev. Lett. 135 (2025), 262501, arXiv 2406.11438, abstract (`28` to `122`); LEGEND Collaboration, arXiv
   2107.11462 (2021), abstract (`9` to `21`).
+- One and the same rule at every tick: R. M. Gray, *Toeplitz and Circulant Matrices: A review* (Stanford University),
+  section 1.1 for the theorem of G. Szegő on the distribution of the masses in the band, Lemma 4.1 for its bounds and
+  Corollary 4.2 for its ends. A. Bourget, A. Alvarez Loya and T. McMillen, *Spectral asymptotics for Kac-Murdock-Szegő
+  matrices*, arXiv 1610.00084v1 (2016), section 2.4: a change of fixed rank does not alter this distribution in the
+  limit. A. Eremenko, *String with beads* (2024), eqs. (4) and (5), for the simplest rule. S. Longhi and G. Della Valle,
+  *Tamm-Hubbard surface states in the continuum*, arXiv 1306.0658v1 (2013), section 2, for the band of a row of equal
+  atoms and for the single state outside it if the last atom is special enough. S. Mandal and R. Mehatari, *Spectral
+  properties of C-graphs*, arXiv 2212.07319v3 (2025), Theorem 2.3 for H. Weyl's inequality and Theorem 2.5 for A. M.
+  Ostrowski's. F. Merlevède, J. Najim and P. Tian, *Unbounded largest eigenvalue of large sample covariance matrices:
+  asymptotics, fluctuations and applications*, arXiv 1802.01874v2 (2021), Theorem 2.3, for ties that fade too slowly for
+  a finite sum. For the special steps S. Fisk and for equal ties H. Fritzsch, Z. Xing and D. Zhang, both as named above.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -6285,6 +6360,18 @@ No paper here uses these results; they are formalised for their own sake.
   hardly add to it, is textbook physics too. The masses are in thousandths of an electronvolt, and their numbers
   `1, 2, 3` are the usual ones, with the second heavier than the first. The ranges that are put in contain those of
   three standard deviations in the four analyses that the Review of Particle Physics lists.
+- **One and the same rule at every tick.** Time does not occur in the statements: a tick is the number of a row. A mass
+  is a number `E` with `A v = E v` for some `v ≠ 0` (`SMAnchor.IsMassOf`). That for the ball of all states these are the
+  heights at which the slope is zero is `SMAnchor.slope_vanishes_exactly_at_definite_mass`. That the old part of the
+  table stays as it was when a tick is added can be seen from the entries and is not a hypothesis. In
+  `SMAnchor.special_ticks_can_give_any_masses` the special directions are tied to nothing. In
+  `SMAnchor.endless_ties_can_give_any_giants` nothing is said about multiplicities; for equal numbers in the list it may
+  be the same mass. In `SMAnchor.masses_follow_the_own_values` the order of the own values is given by a list `o` of the
+  ticks. That a value may stand for the square of a mass is a remark, and so are the age of the universe in Planck times
+  and the bound for the gaps. For this bound one takes `c_0 = 0`, because another `c_0` only shifts all masses by the
+  same amount. In the ladder the equal factors on average are a remark about `d_j = q^j` with `0 < q < 1` and `lo > 0`:
+  then `m_j/q^(2j)` stays between `lo` and `hi`. That a mass outside the band would belong to a particle, and that the
+  whole band is like one particle that can move, is a reading.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7458,6 +7545,25 @@ No paper here uses these results; they are formalised for their own sake.
   left, with the sizes `m_k |U₁ₖ|²`, and the rest is bounds for square roots. For the second result, two complex numbers
   of the sizes `p` and `q` can have a sum of the size `t` exactly if `|p − q| ≤ t ≤ p + q`, by the intermediate value
   theorem. Used twice, this gives the three phases, and a unitary matrix with the wanted first row is written down.
+- **One and the same rule at every tick.** Let first `c_k = 0` for `|k| > r`, and let `N > n + r`. With the `N`-th roots
+  of one one finds `v* T_n v = Σ_m w_m f(2πm/N)` with `w_m = |Σ_j v_j e^(2πijm/N)|²/N`, because the powers of such a
+  root add up to zero over a full turn. These weights add up to the square of the length of `v`. So the expected mass is
+  an average of values of `f`. For ties that fade without an end one lets `r` grow. So all eigenvalues lie between the
+  bounds of `f`, and the values of `f` form one closed stretch, because `f` is continuous and periodic. For the wave
+  `v_j = e^(−ijs)` the difference between `T_n v` and `f(s) v` is at each place at most as large as the ties that reach
+  beyond the two ends. Written with a full list of eigenvectors, this gives an eigenvalue near `f(s)`. Special ticks:
+  the states that are zero at all ticks in `S` span `n − k` directions, and for them `A` has the same expected masses as
+  `T_n`. If more than `k` eigenvalues were above `hi`, one of these states would also be a sum of eigenvectors for them,
+  and its expected mass would be above `hi` and not above it. For the beads one uses
+  `sin((j + 1)x) + sin((j − 1)x) = 2 cos x · sin(jx)`, and a table with `n` rows has no more than `n` different
+  eigenvalues. The quotient is the square of `sin(ky)/sin y`, a polynomial in `cos y` that has the value `k` at `y = 0`.
+  Ties that never fade: `c_k = Σ_l m_l e^(2πikl/p)`. The wave `e^(2πijl/p)` goes into `n m_l` times itself, up to a rest
+  in which every other wave gives at most `p |m_l'|`, because its turns add up to zero over `p` ticks. In the other
+  direction one writes `T_n v = E v` with the `p` sums `Σ_j v_j e^(−2πijl/p)` and looks at the largest of them. For own
+  values and for the ladder one counts directions as for the special ticks: the expected mass of `v` is that in the
+  table `T_n` plus an average of the own values, or that of the state `(d_j v_j)` in the table `T_n`. The ratio 1.72 for
+  ties `1/k^a` comes from tables with 400 and 1600 rows for ten values of `a` and for the limit `a → 0`, where the ratio
+  is largest.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.
