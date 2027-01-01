@@ -12,7 +12,7 @@ question: which kinds of rule cannot fix the masses and mixings? The third part 
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
 world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
-zeros of a function and about the unit ball of all states.
+zeros of a function and about the unit ball of all states. The last part says what the law of change leaves open.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -150,6 +150,11 @@ Results that the head of `SMAnchor` does not list:
   finitely many directions gains one more and the expected mass of every old state stays as it was, the new masses sit
   in the gaps between the old ones, with one more at each end. The zeros of a simple wave on the surface move to the
   equator when the ball gets more directions.
+* **What the law of change leaves open** (`any_values_at_one_energy`, `one_energy_fixes_the_others`,
+  `the_law_names_no_energy`, `lepton_ratio_is_nearly_steady`, `quark_ratio_is_nearly_steady`): at one energy every list
+  of masses, mixings and strengths is possible, and it fixes the numbers at the others, but the law does not say which
+  energy a rule should name. The ratio of two masses hardly changes if both are light and, for quarks, if both mix in
+  nearly the same way with the heavy quarks of the other kind.
 -/
 import SMAnchor
 
@@ -16097,5 +16102,205 @@ theorem zeros_move_to_the_equator (n : ℕ) [NeZero n] : ∃ P : MvPolynomial (F
     rw [value, Complex.ofReal_eq_zero, sub_eq_zero, height]
 
 end GrowingBall
+
+/-! ### What the law of change leaves open
+
+Several results above rule out a kind of rule for the masses because it cannot stay right while the numbers of the world
+change with the energy. This section shows the other side: what the law of this change does not rule out. All of it is
+to first order in the Standard Model, above the masses of all particles, and for neutrinos that have no mass or are
+their own antiparticles (`AllNumbersRun`).
+
+A rule can name one energy. There the law allows every list of masses, mixings and strengths
+(`any_values_at_one_energy`), and these numbers fix those at the other energies (`one_energy_fixes_the_others`). So the
+law can neither support nor exclude such a rule. But it does not say which energy is meant, because it has the same form
+at all of them (`the_law_names_no_energy`). The rule has to take this energy from somewhere else.
+
+A rule can also be nearly right at every energy. The ratio of two masses hardly changes if both are light
+(`lepton_ratio_is_nearly_steady`). For two quarks of the same charge it is also necessary that the heavy quarks of the
+other charge mix with both by nearly the same amount, or hardly at all (`quark_ratio_is_nearly_steady`). With the
+numbers of our world, and from the mass of the top quark up to the Planck energy, these two results allow a change of at
+most 1.4 parts in ten million for the electron and the muon, 4.3 parts in a million for the up and the charm quark, and
+0.06 % for the down and the strange quark. The changes themselves are about 1.3 parts in ten million, 1.5 parts in a
+million and 0.02 % (numbers put in by a program, not formalised).
+
+How the proofs go. Equations of this kind have a solution through every starting point, and only one; that is textbook.
+The energy does not appear in them. In the ratio of two masses everything that both share drops out. What is left of its
+pace is the difference of the squares of the two masses and, for quarks, the difference of their mixings with the quarks
+of the other charge, weighted with the squares of the masses of these quarks. The logarithm of the ratio changes at most
+by the largest size of this pace times the length of the way.
+-/
+
+section WhatTheLawLeavesOpen
+
+open Matrix Filter Topology
+
+/-- **At any one energy the law of change allows every list of numbers, to first order in the Standard Model and if the
+neutrinos have no mass or are their own antiparticles: any three different masses for each kind of quark, any mixing,
+any masses of the electron, the muon and the tau, any strengths, and any value of the Higgs field's own number.** For
+each such list there is a world that has these numbers at the energy `t₀`, and near this energy its numbers change by
+the law. So the law by itself can neither support nor exclude a rule for one energy. How far this history goes on is not
+said here, because a number may grow beyond all limits at some energy. The numbers `b` say how the strengths change
+(`AllNumbersRun`). Textbook. -/
+theorem any_values_at_one_energy (b : Fin 3 → ℝ) {u d : Fin 3 → ℝ} (hu : 0 < u 0 ∧ u 0 < u 1 ∧ u 1 < u 2)
+    (hd : 0 < d 0 ∧ d 0 < d 1 ∧ d 1 < d 2) {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1)
+    (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) (t₀ : ℝ) :
+    ∃ x : ℝ → AllNumbers, (HasMasses (x t₀) u d V ∧ (x t₀).2 = y) ∧ ∀ᶠ t in 𝓝 t₀, AllNumbersRun b x t := by
+  obtain ⟨x₀, e⟩ : ∃ x₀ : AllNumbers, x₀ = (tablePoint (diagonalMasses u) (V * diagonalMasses d), y) := ⟨_, rfl⟩
+  obtain ⟨x, h0, ε, hε, hx⟩ :=
+    ((allChange_analytic b).contDiff.contDiffAt
+      (x := x₀)).exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ t₀
+  refine ⟨x, ?_, ?_⟩
+  · rw [h0, e]
+    refine ⟨⟨hu, hd, 1, V, 1, 1, ?_, hV, ?_, ?_, ?_, ?_, ?_⟩, rfl⟩
+    · rw [conjTranspose_one, one_mul]
+    · rw [conjTranspose_one, one_mul]
+    · rw [conjTranspose_one, one_mul]
+    · rw [conjTranspose_one, one_mul]
+    · rw [conjTranspose_one, one_mul, mul_one]
+      rfl
+    · rw [conjTranspose_one, mul_one]
+      rfl
+  · filter_upwards [Ioo_mem_nhds (by linarith : t₀ - ε < t₀) (by linarith : t₀ < t₀ + ε)] with t ht
+    exact runs_of_change (hx t ht)
+
+/-- **The numbers of a world at one energy fix them at all energies that its history reaches, to first order in the
+Standard Model and if the neutrinos have no mass or are their own antiparticles.** Two histories between `t₁` and `t₂`
+that agree at one energy agree at all of them. So whoever knows all the numbers at one energy knows them at the others
+too. Textbook. -/
+theorem one_energy_fixes_the_others {b : Fin 3 → ℝ} {x y : ℝ → AllNumbers} {t₁ t₂ : ℝ}
+    (hx : ∀ t ∈ Set.Ioo t₁ t₂, AllNumbersRun b x t) (hy : ∀ t ∈ Set.Ioo t₁ t₂, AllNumbersRun b y t)
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Ioo t₁ t₂) (h : x t₀ = y t₀) : ∀ t ∈ Set.Ioo t₁ t₂, x t = y t := by
+  have near : ∀ t ∈ Set.Ioo t₁ t₂, Set.Ioo t₁ t₂ ∈ 𝓝 t := fun t ht => Ioo_mem_nhds ht.1 ht.2
+  obtain ⟨S, hS⟩ : ∃ S : Set ℝ, S = {t | t ∈ Set.Ioo t₁ t₂ ∧ x t = y t} := ⟨_, rfl⟩
+  have opened : IsOpen S := isOpen_iff_mem_nhds.2 fun t ht => by
+    rw [hS] at ht ⊢
+    filter_upwards [near t ht.1, same_history (Filter.mem_of_superset (near t ht.1) hx)
+      (Filter.mem_of_superset (near t ht.1) hy) ht.2] with s h1 h2
+    exact ⟨h1, h2⟩
+  have closed : closure S ∩ Set.Ioo t₁ t₂ ⊆ S := fun t ht => by
+    rw [hS]
+    refine ⟨ht.2, by_contra fun ne => ?_⟩
+    have h1 := (change_of_runs (hx t ht.2)).continuousAt.prodMk (change_of_runs (hy t ht.2)).continuousAt
+    have h2 := h1.eventually_mem (isClosed_diagonal.isOpen_compl.mem_nhds ne)
+    obtain ⟨s, h3, h4⟩ := mem_closure_iff_nhds.1 ht.1 _ h2
+    rw [hS] at h4
+    exact h3 h4.2
+  intro t ht
+  have h3 := isPreconnected_Ioo.subset_of_closure_inter_subset opened ⟨t₀, ht₀, by rw [hS]; exact ⟨ht₀, h⟩⟩ closed ht
+  rw [hS] at h3
+  exact h3.2
+
+/-- **The law of change singles out no energy: if the numbers of a world change by the law, they still do so after all
+of them are moved to other energies, each one higher by the same factor, to first order in the Standard Model and if the
+neutrinos have no mass or are their own antiparticles.** On the scale of `t`, which is a logarithm, this is a shift by
+`c`. So a rule for one named energy has to take this energy from somewhere else. The numbers of the world can give one,
+for example the energy at which two of the strengths are equal, and so can something that is not in these equations,
+such as gravity. Textbook. -/
+theorem the_law_names_no_energy {b : Fin 3 → ℝ} {x : ℝ → AllNumbers} {t c : ℝ} :
+    AllNumbersRun b (fun s => x (s + c)) t ↔ AllNumbersRun b x (t + c) := by
+  refine ⟨fun h => runs_of_change ?_, fun h => runs_of_change ((change_of_runs h).comp_add_const t c)⟩
+  have h1 := change_of_runs h
+  have h2 : HasDerivAt (fun s => x (s + c)) (allChange b (x (t + c))) (t + c + -c) := by rwa [add_neg_cancel_right]
+  have h3 := h2.comp_add_const (t + c) (-c)
+  simpa only [neg_add_cancel_right] using h3
+
+/-- a positive number whose pace stays between `-C` and `C` changes only by a factor that is close to one -/
+private theorem factor_near_one {F l : ℝ → ℝ} {C a c : ℝ} (move : ∀ t ∈ Set.uIcc a c, HasDerivAt F (l t * F t) t)
+    (pos : ∀ t ∈ Set.uIcc a c, 0 < F t) (slow : ∀ t ∈ Set.uIcc a c, |l t| ≤ C) :
+    ∃ r : ℝ, |r| ≤ C * |c - a| ∧ F c = Real.exp r * F a := by
+  refine ⟨Real.log (F c) - Real.log (F a), ?_, ?_⟩
+  · have h1 := (convex_uIcc a c).norm_image_sub_le_of_norm_hasDerivWithin_le (f := fun t => Real.log (F t)) (f' := l)
+      (fun t ht => (((move t ht).log (pos t ht).ne').congr_deriv
+        (mul_div_cancel_right₀ _ (pos t ht).ne')).hasDerivWithinAt) (fun t ht => slow t ht) Set.left_mem_uIcc
+      Set.right_mem_uIcc
+    exact h1
+  · rw [Real.exp_sub, Real.exp_log (pos c Set.right_mem_uIcc), Real.exp_log (pos a Set.left_mem_uIcc),
+      div_mul_cancel₀ _ (pos a Set.left_mem_uIcc).ne']
+
+/-- **If two of the electron, the muon and the tau are light, the ratio of their masses hardly changes with the energy,
+to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles.** On the way from
+`a` to `c` on the scale of `t` it gets the factor `exp r`, and `|r|` is at most `3 / 2 * M ^ 2` times the length of the
+way. Here `M` is at least as large as the two masses on the whole way, and the masses are divided by about 174 GeV. For
+the electron and the muon this allows a change of at most 1.4 parts in ten million from the mass of the top quark up to
+the Planck energy (numbers put in by a program, not formalised). So a rule that sets this ratio to one value can be
+nearly right at every energy, although none is exactly right at every energy in a world with roughly our numbers
+(`no_rule_sets_a_mass_ratio`). -/
+theorem lepton_ratio_is_nearly_steady {b : Fin 3 → ℝ} {x : ℝ → AllNumbers} {a c : ℝ}
+    (h : ∀ t ∈ Set.uIcc a c, AllNumbersRun b x t) {i k : Fin 3} {M : ℝ}
+    (light : ∀ t ∈ Set.uIcc a c, (0 < (x t).2.1 i ∧ (x t).2.1 i ≤ M) ∧ 0 < (x t).2.1 k ∧ (x t).2.1 k ≤ M) :
+    ∃ r : ℝ, |r| ≤ 3 / 2 * M ^ 2 * |c - a| ∧
+      (x c).2.1 i / (x c).2.1 k = Real.exp r * ((x a).2.1 i / (x a).2.1 k) := by
+  refine factor_near_one (F := fun t => (x t).2.1 i / (x t).2.1 k)
+    (l := fun t => 3 / 2 * ((x t).2.1 i ^ 2 - (x t).2.1 k ^ 2))
+    (fun t ht => (ratio_moves ((h t ht).leptons i) ((h t ht).leptons k) (light t ht).2.1.ne').congr_deriv ?_)
+    (fun t ht => div_pos (light t ht).1.1 (light t ht).2.1) fun t ht => ?_
+  · ring
+  · obtain ⟨⟨h1, h2⟩, h3, h4⟩ := light t ht
+    have e1 := pow_le_pow_left₀ h1.le h2 2
+    have e2 := pow_le_pow_left₀ h3.le h4 2
+    have e3 := sq_nonneg ((x t).2.1 i)
+    have e4 := sq_nonneg ((x t).2.1 k)
+    rw [abs_le]
+    constructor <;> nlinarith
+
+/-- the pace of the ratio of the masses of two quarks of one kind: what both share drops out -/
+private theorem quark_ratios_move {x : ℝ → AllNumbers} {u d : ℝ → Fin 3 → ℝ} {V : ℝ → Matrix (Fin 3) (Fin 3) ℂ} {t : ℝ}
+    (h : ∀ᶠ t in 𝓝 t, AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t)) (i k : Fin 3) :
+    HasDerivAt (fun t => u t i / u t k) (3 / 2 * (u t i ^ 2 - u t k ^ 2 -
+        ∑ j, (‖V t i j‖ ^ 2 - ‖V t k j‖ ^ 2) * d t j ^ 2) * (u t i / u t k)) t ∧
+      HasDerivAt (fun t => d t i / d t k) (3 / 2 * (d t i ^ 2 - d t k ^ 2 -
+        ∑ j, (‖V t j i‖ ^ 2 - ‖V t j k‖ ^ 2) * u t j ^ 2) * (d t i / d t k)) t := by
+  obtain ⟨s, h1, turns, e, mix, same⟩ := lifted_history h
+  have now := same.self_of_nhds
+  have split : ∀ p q m : Fin 3 → ℝ, ∑ j, (p j - q j) * m j = ∑ j, p j * m j - ∑ j, q j * m j := fun p q m => by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun j _ => sub_mul _ _ _
+  have up : ∀ j, HasDerivAt (fun t => u t j) ((3 / 2 * (u t j ^ 2 - ∑ n, ‖V t j n‖ ^ 2 * d t n ^ 2) +
+      (s t).upCommon) * u t j) t := fun j => by
+    refine ((number_moves h1 0 j).congr_of_eventuallyEq (same.mono fun z hz => by rw [hz.1])).congr_deriv ?_
+    change massMove ((s t).2.1 0) (s t).seenByUp (s t).upCommon j = _
+    rw [massMove, (seen_diagonal (s t) j).1, mix, ← now.1, ← now.2.1]
+  have down : ∀ j, HasDerivAt (fun t => d t j) ((3 / 2 * (d t j ^ 2 - ∑ n, ‖V t n j‖ ^ 2 * u t n ^ 2) +
+      (s t).downCommon) * d t j) t := fun j => by
+    refine ((number_moves h1 1 j).congr_of_eventuallyEq (same.mono fun z hz => by rw [hz.2.1])).congr_deriv ?_
+    change massMove ((s t).2.1 1) (s t).seenByDown (s t).downCommon j = _
+    rw [massMove, (seen_diagonal (s t) j).2, mix, ← now.1, ← now.2.1]
+  refine ⟨(ratio_moves (up i) (up k) (Rising.pos h.self_of_nhds.2.up k).ne').congr_deriv ?_,
+    (ratio_moves (down i) (down k) (Rising.pos h.self_of_nhds.2.down k).ne').congr_deriv ?_⟩
+  · rw [split (fun j => ‖V t i j‖ ^ 2) (fun j => ‖V t k j‖ ^ 2) fun j => d t j ^ 2]
+    ring
+  · rw [split (fun j => ‖V t j i‖ ^ 2) (fun j => ‖V t j k‖ ^ 2) fun j => u t j ^ 2]
+    ring
+
+/-- **If two quarks of the same charge are light, and if the heavy quarks of the other charge mix with both by nearly
+the same amount or hardly at all, the ratio of their masses hardly changes with the energy, to first order in the
+Standard Model and if the neutrinos have no mass or are their own antiparticles.** The first half is about two up-type
+quarks, the second about two down-type quarks. Let `C` bound the difference of the squares of the two masses, minus the
+squares of the masses of the other kind, each multiplied by the difference of its two mixings. Then the ratio gets a
+factor `exp r` on the way from `a` to `c`, and `|r|` is at most `3 / 2 * C` times the length of the way. For the down
+and the strange quark this allows a change of at most 0.06 % from the mass of the top quark up to the Planck energy, and
+for the up and the charm quark of 4.3 parts in a million (numbers put in by a program, not formalised). For the bottom
+and the top quark it says little. -/
+theorem quark_ratio_is_nearly_steady {x : ℝ → AllNumbers} {u d : ℝ → Fin 3 → ℝ} {V : ℝ → Matrix (Fin 3) (Fin 3) ℂ}
+    {t₁ t₂ : ℝ}
+    (h : ∀ t ∈ Set.Ioo t₁ t₂, AllNumbersRun ![41 / 10, -19 / 6, -7] x t ∧ HasMasses (x t) (u t) (d t) (V t))
+    {a c : ℝ} (ha : a ∈ Set.Ioo t₁ t₂) (hc : c ∈ Set.Ioo t₁ t₂) (i k : Fin 3) (C : ℝ) :
+    ((∀ t ∈ Set.Ioo t₁ t₂, |u t i ^ 2 - u t k ^ 2 - ∑ j, (‖V t i j‖ ^ 2 - ‖V t k j‖ ^ 2) * d t j ^ 2| ≤ C) →
+      ∃ r : ℝ, |r| ≤ 3 / 2 * C * |c - a| ∧ u c i / u c k = Real.exp r * (u a i / u a k)) ∧
+    ((∀ t ∈ Set.Ioo t₁ t₂, |d t i ^ 2 - d t k ^ 2 - ∑ j, (‖V t j i‖ ^ 2 - ‖V t j k‖ ^ 2) * u t j ^ 2| ≤ C) →
+      ∃ r : ℝ, |r| ≤ 3 / 2 * C * |c - a| ∧ d c i / d c k = Real.exp r * (d a i / d a k)) := by
+  have sub : Set.uIcc a c ⊆ Set.Ioo t₁ t₂ := Set.ordConnected_Ioo.uIcc_subset ha hc
+  have near := fun t (ht : t ∈ Set.uIcc a c) =>
+    quark_ratios_move (Filter.mem_of_superset (Ioo_mem_nhds (sub ht).1 (sub ht).2) h) i k
+  have size : ∀ {y : ℝ}, |y| ≤ C → |3 / 2 * y| ≤ 3 / 2 * C := fun hy => by
+    rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+    exact mul_le_mul_of_nonneg_left hy (by norm_num)
+  refine ⟨fun close => factor_near_one (F := fun t => u t i / u t k) (fun t ht => (near t ht).1) (fun t ht => ?_)
+    fun t ht => size (close t (sub ht)), fun close => factor_near_one (F := fun t => d t i / d t k)
+    (fun t ht => (near t ht).2) (fun t ht => ?_) fun t ht => size (close t (sub ht))⟩
+  · exact div_pos (Rising.pos (h t (sub ht)).2.up i) (Rising.pos (h t (sub ht)).2.up k)
+  · exact div_pos (Rising.pos (h t (sub ht)).2.down i) (Rising.pos (h t (sub ht)).2.down k)
+
+end WhatTheLawLeavesOpen
 
 end SMAnchor

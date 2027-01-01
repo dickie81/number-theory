@@ -45,7 +45,8 @@ not more:
   (`SMAnchor.families_are_the_threefold_charge`), but eight can carry any number
   (`SMAnchor.any_number_of_families_on_eight_pieces`).
 - *Masses and strengths.* None comes out. The group leaves them all open, and the number of families as well
-  (`SMAnchor.group_leaves_open`).
+  (`SMAnchor.group_leaves_open`). Which kinds of rule for the masses are ruled out, and which are not, is listed in
+  [a map](#a-map-of-the-rules-that-could-set-the-masses).
 - *Nature.* The theorems are about numbers, matrices and lists. Nothing here shows that branes, mirrors or hidden
   directions exist, and no experiment has decided which of the four groups below is the one in nature.
 
@@ -2426,6 +2427,19 @@ The module proves:
   says. Then `λ_{k+m} ≤ μ_k ≤ λ_k` for `k = 1, …, n`. For every `n ≥ 1` there is a homogeneous polynomial `P` of degree
   two in `x₁, …, x_n` with `Σ ∂_i² P = 0` such that a point of `ℝⁿ` with length one is a zero of `P` if and only if
   `|x₁| = 1/√n`.
+- **What the law of change leaves open** (`SMAnchor.any_values_at_one_energy`, `SMAnchor.one_energy_fixes_the_others`,
+  `SMAnchor.the_law_names_no_energy`, `SMAnchor.lepton_ratio_is_nearly_steady`,
+  `SMAnchor.quark_ratio_is_nearly_steady`): let the numbers of a world change with `t = ln(energy)/(16π²)` by the
+  equations of first order (`SMAnchor.AllNumbersRun`, for any `b` in the first four results). For all `0 < u₁ < u₂ < u₃`
+  and `0 < d₁ < d₂ < d₃`, every unitary `V`, all real masses of the electron, the muon and the tau, all real strengths,
+  every real value of the Higgs field's own number and every `t₀` there is a solution near `t₀` that has these numbers
+  at `t₀`. Two solutions on an open interval that agree at one point agree on the whole interval. The curve
+  `s ↦ x(s + c)` obeys the equations at `t` if and only if `x` obeys them at `t + c`. Let `m_i` and `m_k` be two of the
+  masses of the electron, the muon and the tau with `0 < m_i, m_k ≤ M` between `a` and `c`. Then
+  `m_i(c)/m_k(c) = e^r · m_i(a)/m_k(a)` with `|r| ≤ (3/2) M² |c − a|`. If
+  `|u_i² − u_k² − Σ_j (|V_ij|² − |V_kj|²) d_j²| ≤ C` on an open interval that contains `a` and `c`, then
+  `u_i(c)/u_k(c) = e^r · u_i(a)/u_k(a)` with `|r| ≤ (3/2) C |c − a|`, and the same holds with the two kinds of quarks
+  exchanged.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4752,6 +4766,123 @@ The statement that *no natural* arithmetic condition singles out the Standard Mo
 mathematical statement until "natural" is fixed: any finite structure is singled out by an arithmetic description of
 itself. What is proved is relative, as listed.
 
+## A map of the rules that could set the masses
+
+No result in this note gives a mass. But several of them say something about *rules* for the masses, and this section
+puts these side by side. A rule is meant here in a wide sense: anything that says which masses the quarks, the electron,
+the muon and the tau have, or how these masses are tied to each other or to other numbers. That there is no rule at all
+cannot be proved, because a text that writes the numbers down is a rule as well (`SMAnchor.every_data_has_a_rule`). And
+every method of proof that never errs has a length beyond which it cannot show that no rule of this length fits
+(`SMAnchor.no_rule_cannot_be_proved`). What can be done is to rule out single kinds of rule. Which kinds are listed here
+is a choice. The list is not complete, and a rule may belong to none of them.
+
+**Ruled out**, each under the conditions that the named results state:
+
+- *Counting.* A whole-number count that is defined for all strengths and masses and does not jump is the same for all of
+  them (`SMAnchor.counts_miss_the_masses`).
+- *Symmetry.* The symmetry that is left over by different masses, none of them zero, does not depend on the masses
+  (`SMAnchor.leftover_symmetry_misses_masses`, `SMAnchor.quarks_leave_one_phase`).
+- *The lowest point of a simple energy.* Take an energy with at most fourth powers that treats the three families alike.
+  Where it rests, the quarks do not mix, if it notices the mixing at all (`SMAnchor.fourth_powers_no_mixing`). If it has
+  no determinants, it does not fix three different masses of one kind either
+  (`SMAnchor.fourth_powers_leave_three_open`).
+- *Standing still.* The strengths, the masses and the Higgs field's own number all stand still at the same energy only
+  if all of them are zero (`SMAnchor.one_loop_rests_only_when_empty`). And as long as the quarks mix, the ratios of
+  their masses and the numbers of their mixing cannot all stay the same when the energy changes
+  (`SMAnchor.steady_ratios_forbid_mixing`).
+- *One value at every energy.* No rule that is right at every energy and holds in a world with roughly our numbers sets
+  the ratio of two masses to one value, and none sets a mass to one value if the mass is measured by the size of the
+  Higgs field in the vacuum (`SMAnchor.no_rule_sets_a_mass_ratio`, `SMAnchor.no_rule_sets_a_mass`). The masses of the
+  neutrinos are left aside, and rules for particles at rest are not meant.
+- *Only multiplying.* The rule that a product of powers of masses, sizes of mixings and strengths has a certain value is
+  not right at every energy in worlds like ours (`SMAnchor.no_product_is_right_at_every_energy`). Several such rules are
+  not right together either, if none of them names the mixing or if all of them name nothing else
+  (`SMAnchor.no_products_hold_together`).
+- *Powers of one or two basic numbers.* If the three strengths are fixed powers of basic numbers at every energy, there
+  are at least three basic numbers (`SMAnchor.strengths_need_basic_numbers`). With masses on the list as well there are
+  at least as many basic numbers as there are masses and strengths on it (`SMAnchor.every_number_needs_a_basic_one`).
+- *Tones of a flat space.* If the electron and the muon were two tones of one wave on a flat closed space, at least
+  fifteen further tones of this wave would lie between the muon and the tau
+  (`SMAnchor.electron_muon_tau_are_no_flat_tones`). No such particles have been seen.
+- *The ball of all states by itself.* Every list of masses fits on it
+  (`SMAnchor.every_list_of_masses_fits_on_one_ball`). So the masses come from the function on the ball. And this
+  function cannot be as simple as one likes: if the difference between matter and antimatter comes from the masses and
+  the mixing of the quarks, each of the two kinds of quarks has at least two special directions, and both together have
+  at least three (`SMAnchor.antimatter_differs_needs_three_directions`).
+
+The four entries from *standing still* to *powers of one or two basic numbers* are about the change of the numbers with
+the energy. They hold to first order in the Standard Model and above the masses of all particles, and the last three of
+them if the neutrinos have no mass or are their own antiparticles.
+
+**Not ruled out:**
+
+- *A rule for one named energy.* At one energy every list of masses, mixings and strengths is possible
+  (`SMAnchor.any_values_at_one_energy`), and these fix the numbers at the other energies that the world reaches
+  (`SMAnchor.one_energy_fixes_the_others`). The law of change does not say which energy the rule should name
+  (`SMAnchor.the_law_names_no_energy`). So the rule has to take it from somewhere else, for example from the numbers of
+  the world, as the energy at which two strengths are equal, or from gravity.
+- *A rule that is only nearly right.* The ratio of two light masses hardly changes, for quarks under a further condition
+  (`SMAnchor.lepton_ratio_is_nearly_steady`, `SMAnchor.quark_ratio_is_nearly_steady`). A well-known candidate says that
+  the mixing between the up and the strange quark has about the size of the square root of the ratio of the masses of
+  the down and the strange quark (Gatto, Sartori and Tonin 1968). Both sides change by less than 0.02 % from the mass of
+  the top quark up to the Planck energy (by a program, not formalised). It ties known numbers to each other and does not
+  say how large they are. Not every ratio is that steady: those of strange to bottom and of charm to top change by more
+  than a tenth on the same way (by the same program).
+- *A rule for rough sizes.* At one energy the ratios of the masses and the sizes of the mixings are roughly powers of
+  one number, about 0.22 (Feruglio 2015, section 2; the idea goes back to Froggatt and Nielsen). The factors in front
+  are left open, so this orders the numbers but does not fix them.
+- *A rule for particles at rest*, each at its own energy. Koide's formula for the electron, the muon and the tau is one
+  (`SMAnchor.koide_is_about_zeros`).
+- *An equation that is right at every energy and leaves out the quarks, or the strengths, or the electron, the muon and
+  the tau.* At most five independent ones fit together if each of them stays right by itself
+  (`SMAnchor.separate_rules_are_at_most_five`), and they all follow five numbers that are the same at every energy
+  (`SMAnchor.five_numbers_are_steady`, `SMAnchor.rules_without_one_group_follow_five_numbers`). So all that such an
+  equation can do by itself is to say something about these five.
+- *A rule that ties all three groups of numbers together*: the quarks, the electron and its relatives, and the
+  strengths. There is an equation of this kind that is right at every energy
+  (`SMAnchor.a_sixth_number_names_all_groups`). Nothing says which value its number should have. Several equations that
+  leave out different groups and are right at every energy only together are not ruled out either.
+- *A rule with a count that jumps, or with endlessly many counts* (`SMAnchor.counts_that_fix_a_mass_jump`,
+  `SMAnchor.endless_counts_fix_without_jump`).
+- *A richer energy, or one that does not treat the families alike.* For any three masses there is an energy that treats
+  the families alike and is lowest at these masses (`SMAnchor.any_masses_from_some_energy`). But then the masses have
+  been put into it by hand. With at most fourth powers and the determinants an energy can also rest at any three
+  different masses of each kind, none of them zero, if its numbers are chosen for these masses, but then without mixing
+  (`SMAnchor.determinants_let_any_masses_rest`).
+- *The shape of a hidden space.* The result on tones is about one wave on a flat space. On curved spaces of three or
+  more dimensions every finite list of masses can be the beginning of the list of tones (Colin de Verdière, as named in
+  the sources). Or each particle has its own place in the hidden space, and its mass measures how much its wave overlaps
+  with others (Arkani-Hamed and Schmaltz 1999). Large differences between masses then come easily. But in both cases the
+  shape or the places have to be chosen.
+- *A pull in the law itself.* The law can draw worlds with different numbers at high energies towards each other, so
+  that a number at low energies hardly depends on where it started (Schrempp and Wimmer 1996). That not everything
+  stands still does not exclude this, because it is enough if one ratio settles. The pull is strong for heavy particles
+  only. With the known particles alone it would give the Higgs particle about 156 GeV, for the mass of the top quark as
+  it was measured in 1996. The measured value is 125 GeV.
+- *Chance.* The masses may be one draw among many possible worlds, perhaps among those in which atoms and stars can
+  form. Then there are likely sizes, but nothing stands behind the single values. The measured ones look like numbers
+  that are drawn evenly on a logarithmic scale (Donoghue, Dutta and Ross 2006). None of the results here speaks for this
+  or against it.
+
+There are also two places that these results do not reach, or only in part:
+
+- *Further particles and higher orders.* They change the law. The ratio of two masses still moves as long as they change
+  the two paces by amounts that differ by less than the two paces do (`SMAnchor.small_additions_leave_ratios_moving`).
+- *The neutrinos.* Their masses have not been measured one by one. If they are their own antiparticles, more of their
+  numbers stay the same at every energy (`SMAnchor.neutrino_table_only_stretches`), and if one of them has no mass at
+  one energy, one has none at any other (`SMAnchor.massless_neutrino_stays_massless`).
+
+Where the results named in the last two lists are about the change with the energy, they too hold to first order only,
+above the masses of all particles, and, except for those on small additions and on the neutrinos themselves, if the
+neutrinos have no mass or are their own antiparticles.
+
+Read the other way round: suppose that a rule gives one fixed number for how many times heavier one of these particles
+is than another, the neutrinos aside. Then it is meant for one energy or for particles at rest, or it is only nearly
+right, or the law of change is not the one that is used here. A rule that is exactly right at every energy can only tie
+such a ratio to other numbers that change as well. Nothing of this is an anchor, and that a kind of rule is not ruled
+out does not mean that there is such a rule in nature. For the group of the forces and for the kinds of matter the
+question is another one. There are rules that give them, and all of these were found with the answer in view.
+
 ## Source
 
 - The global form `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and the groups allowed by the particles' charges: J. Hucks,
@@ -5332,6 +5463,16 @@ itself. What is proved is relative, as listed.
   in each Planck time: Particle Data Group 2026, *Astrophysical constants and parameters* (age of the universe
   `13.797 · 10⁹` years). No source is known here for the count of special directions in this form, but it is a short
   argument.
+- What the law of change leaves open: that such equations have exactly one solution through every starting point is
+  textbook. F. Feruglio, *Pieces of the flavour puzzle*, as named above, eq. (48) and the remark on it in the section on
+  textures, for the relation between the mixing and the masses of the down and the strange quark, and section 2 for the
+  powers of 0.22. N. Arkani-Hamed and M. Schmaltz, *Hierarchies without symmetries from extra dimensions*, arXiv
+  hep-ph/9903417 (1999), abstract. B. Schrempp and M. Wimmer, *Top quark and Higgs boson masses: interplay between
+  infrared and ultraviolet physics*, arXiv hep-ph/9606386 (1996), abstract, for the pull of the law and the 156 GeV. J.
+  F. Donoghue, K. Dutta and A. Ross, *Quark and lepton masses and mixing in the landscape*, Phys. Rev. D 73 (2006),
+  113002, arXiv hep-ph/0511219, abstract. It goes back to R. Gatto, G. Sartori and M. Tonin (1968) and has there a
+  second part, made of the masses of the up and the charm quark. The bounds and the changes in numbers are from a
+  program that uses the measured values named above for the ratios that drift.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -6095,6 +6236,11 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.new_masses_sit_between_the_old` the expected values are those of symmetric operators on spaces of finite
   dimension. That a ball has more directions later than it had before is not a statement about time or about the
   universe.
+- **What the law of change leaves open.** A mass stands for the coupling of a particle to the Higgs field. In
+  `SMAnchor.any_values_at_one_energy` the history is only said to exist near the energy `t₀`; how far it goes on is not
+  said. The conditions on the way from `a` to `c` in the two results on ratios are about the history itself, and that
+  our world meets them with the bounds named in the text comes from a program. That the map lists the kinds of rule that
+  people have tried is a judgement and not a theorem.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7256,6 +7402,12 @@ No paper here uses these results; they are formalised for their own sake.
   They span `k + m` and `n − k + 1` directions, together one more than the ball has, so some state belongs to both. Its
   expected value is at least `λ_{k+m}` and at most `μ_k`. The other inequality is proved in the same way. The wave is
   `n x₁² − (x₁² + … + x_n²)`.
+- **What the law of change leaves open.** The change of the numbers is a polynomial in these numbers. So there is one
+  solution through every starting point, and two solutions that agree at one point agree near it. The points at which
+  they agree form a set that is open and closed in the interval. The equations do not contain the energy, which gives
+  the third result. In the ratio of two masses the terms with the strengths and the sum over all masses drop out. What
+  is left of the change of its logarithm is `(3/2)(m_i² − m_k²)` for two of the electron, the muon and the tau, and for
+  quarks the expression whose size `C` bounds. The mean value theorem does the rest.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

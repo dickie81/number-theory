@@ -4090,6 +4090,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.both_heights_kept_iff_like_antimatter
 #print axioms SMAnchor.new_masses_sit_between_the_old
 #print axioms SMAnchor.zeros_move_to_the_equator
+#print axioms SMAnchor.any_values_at_one_energy
+#print axioms SMAnchor.one_energy_fixes_the_others
+#print axioms SMAnchor.the_law_names_no_energy
+#print axioms SMAnchor.lepton_ratio_is_nearly_steady
+#print axioms SMAnchor.quark_ratio_is_nearly_steady
 
 /-! ### What `cglDensity` uses
 

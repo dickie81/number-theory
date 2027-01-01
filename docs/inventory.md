@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3550 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3555 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2262 |
+| `lib/core` | 323 | 2267 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2579,6 +2579,11 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.both_heights_kept_iff_like_antimatter`: For two Hermitian tables of the same size there is a map that keeps lengths, turns `i` into `-i` and leaves the heights of both tables unchanged, exactly if one change of the basis turns both tables into their complex conjugates ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.new_masses_sit_between_the_old`: If a ball with finitely many directions gains one more and the expected mass of every old state stays as it was, the new masses sit in the gaps between the old ones, with one more at each end ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.zeros_move_to_the_equator`: On the surface of the unit ball with `n ≥ 2` directions there is a wave with two zero lines that is zero exactly at the distance `1 / √n` from the equator ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.any_values_at_one_energy`: At any one energy the law of change allows every list of numbers, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles: any three different masses for each kind of quark, any mixing, any masses of the electron, the muon and the tau, any strengths, and any value of the Higgs field's own number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_energy_fixes_the_others`: The numbers of a world at one energy fix them at all energies that its history reaches, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.the_law_names_no_energy`: The law of change singles out no energy: if the numbers of a world change by the law, they still do so after all of them are moved to other energies, each one higher by the same factor, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_ratio_is_nearly_steady`: If two of the electron, the muon and the tau are light, the ratio of their masses hardly changes with the energy, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.quark_ratio_is_nearly_steady`: If two quarks of the same charge are light, and if the heavy quarks of the other charge mix with both by nearly the same amount or hardly at all, the ratio of their masses hardly changes with the energy, to first order in the Standard Model and if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
