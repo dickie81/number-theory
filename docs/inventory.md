@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3516 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3525 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2228 |
+| `lib/core` | 323 | 2237 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2545,6 +2545,15 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.rules_without_one_group_follow_five_numbers`: If independent smooth equations between the pure numbers of the Standard Model that change with the energy leave out the quarks, or the strengths of the forces, or the electron, the muon and the tau, and stay right at every energy, then they follow five numbers in worlds like ours, to first order and as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.rules_for_every_list_of_particles`: At most three independent smooth equations between the pure numbers of the Standard Model that change with the energy can hold in a world like ours and stay right at every energy whatever further particles feel nothing but the forces, and they follow three numbers, to first order and as long as the neutrinos have no mass or are their own antiparticles and no equation names their masses ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.a_sixth_number_names_all_groups`: To first order in the Standard Model there is a smooth equation that names the quarks, the electron and the muon, and the strengths of two forces at once, stays right at every energy and does not follow the five numbers of `fiveNumbers`, in worlds like ours in which the electron and the muon have different masses, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.worlds_like_ours_have_masses`: Every world like ours has exactly one list of masses for its six quarks and exactly one list of sizes for the nine entries of their mixing ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_product_is_right_at_every_energy`: Rules that only multiply are never right at every energy, to first order in the Standard Model and in worlds like ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not change in step, if the neutrinos have no mass or are their own antiparticles: a product of powers of masses, sizes of mixings and strengths that has a fixed value at every energy as soon as it has it at one has no exponent other than zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.no_product_keeps_its_value`: To first order in the Standard Model no product of powers of masses, sizes of mixings and strengths keeps its value in all worlds close to a world like ours when the energy changes, if the neutrinos have no mass or are their own antiparticles, unless all its exponents are zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.two_products_can_be_right`: To first order in the Standard Model two of the electron, the muon and the tau that are equally heavy at one energy are so at every energy, and the strength of the weak force stays `√(42 / 19)` times that of the strong one if it is so at one energy, if the neutrinos have no mass or are their own antiparticles ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.loop_tones_are_whole_numbers`: The tones of a closed loop are exactly the whole numbers: the wave `exp(i k x)` fits on a loop of length `2 π` if and only if `k` is a whole number ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.flat_tones_come_in_steps`: The tones of one wave on a flat closed space never lie far apart: if there are two different ones, there is an endless list of them that rises, starts with these two and has as its member number `n` one that is at most `n` times the sum of the two above the first ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.electron_muon_tau_are_no_flat_tones`: If the electron and the muon were two tones of one wave on a flat closed space, then at least fifteen further tones of this wave would lie between the muon and the tau ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.swaps_allow_two_signs`: If every rearrangement of `n` things that are alike multiplies by a number, and one after the other by the product, then there are two ways only: no rearrangement changes anything, or each swap of two things gives a minus sign ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.koide_is_about_zeros`: For three numbers with the sum 6, Koide's relation says exactly that they are the zeros of a polynomial `x³ - 6 x² + 6 x - c` ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

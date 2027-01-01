@@ -2311,6 +2311,35 @@ The module proves:
   (`SMAnchor.sixthNumber`) on the set of all points like ours with `y₀ ≠ y₁`. For every point of this set, that the
   function has the value of this point is a system with `m = 1` that is right at every energy and leaves out none of the
   three parts, and the set contains a point with the same five values and another value of this function.
+- **Which products of powers of masses, mixings and strengths can be right at every energy**
+  (`SMAnchor.no_product_is_right_at_every_energy`, `SMAnchor.no_product_keeps_its_value`,
+  `SMAnchor.two_products_can_be_right`, `SMAnchor.worlds_like_ours_have_masses`): let `M` and the law of change be as in
+  the item before, with `b = (41/10, −19/6, −7)`. Numbers `0 < u₀ < u₁ < u₂` and `0 < d₀ < d₁ < d₂` and a table `V`
+  belong to the point `x = (A, B, y, g, λ)` (`SMAnchor.HasMasses`) if there are unitary tables `U, U′, R, R′` with
+  `A = U diag(u) Rᴴ`, `B = U′ diag(d) R′ᴴ` and `V = Uᴴ U′`. To every point like ours such numbers belong, and `u`, `d`
+  and all `|V_ij|` are determined by the point. For a list of twenty-two real exponents (`SMAnchor.PowerRule`) take the
+  product of the powers of `u_i`, `d_i`, `|V_ij|`, `y_i`, `g_i` and `|λ|` with these exponents
+  (`SMAnchor.PowerRule.product`). Let `W` be an open set in `M` and `K` a real number. The rule that the product is `K`
+  is right at every energy on `W` (`SMAnchor.PowerRule.RightAtEveryEnergy`) if for every interval and every curve in `W`
+  that obeys the law on it and whose points have such numbers the following holds: if the product is `K` at one point of
+  the interval, it is `K` on the whole interval. If the rule is right at every energy on `W`, and if there is a point
+  like ours in `W` with `y₀ ≠ y₁`, `y₀ ≠ y₂` and `19/6 · g₁² ≠ 7 · g₂²` at which the product is `K`, then all twenty-two
+  exponents are zero. If the rule is right at every energy on `W` for every `K`, one point of this kind in `W` is
+  enough, whatever the product is there. On the set of all points with positive `y_i` the rule `y_i / y_k = 1` is right
+  at every energy, for all `i` and `k`, and on the set of all points with positive `g_i` the rule `g₁ / g₂ = √(42/19)`
+  is.
+- **Five small facts about masses as the zeros of a function** (`SMAnchor.loop_tones_are_whole_numbers`,
+  `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.electron_muon_tau_are_no_flat_tones`, `SMAnchor.swaps_allow_two_signs`,
+  `SMAnchor.koide_is_about_zeros`): for a real number `k`, `exp(i k (x + 2π)) = exp(i k x)` holds for all real `x` if
+  and only if `k` is a whole number. Let `E` be a real vector space with an inner product, `Λ` an additive subgroup of
+  `E`, `a ∈ E`, `M ∈ ℝ` and `m(k) = √(M² + |k|²)` (`SMAnchor.toneMass`), and call `k ∈ E` allowed if `k − a ∈ Λ`. If `v`
+  and `w` are allowed and `m(v) < m(w)`, then there are allowed `k₀ = v`, `k₁ = w`, `k₂`, … with
+  `m(k₀) < m(k₁) < m(k₂) < …` and `m(k_n) ≤ m(v) + n (m(v) + m(w))` for all `n`. If in addition `m(v) ≤ 0.511` and
+  `105.6 ≤ m(w) ≤ 105.66`, then at least fifteen numbers `m(k)` with allowed `k` lie strictly between `m(w)` and `1776`.
+  Every homomorphism from the group of permutations of `n` things into the non-zero complex numbers is either constant,
+  with the value 1, or the sign of the permutation. For real `r₀, r₁, r₂` with the sum 6,
+  `(r₀² + r₁² + r₂²) / (r₀ + r₁ + r₂)² = 2/3` holds if and only if
+  `(x − r₀)(x − r₁)(x − r₂) = x³ − 6 x² + 6 x − r₀ r₁ r₂` for all real `x`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4380,25 +4409,81 @@ an arithmetic home and show where that home stops.
   fixes more, or that names a strength, can be right at every energy only for some lists of particles, and it has to fit
   all particles that there are, also any that nobody has seen yet.
 - **A rule that names all three groups at once can be right at every energy, to first order in the Standard Model, and
-  one is given here: in worlds like ours in which the electron and the muon have different masses, one product of masses
-  and strengths stays the same.** (`SMAnchor.a_sixth_number_names_all_groups`) Multiply the masses of the six quarks
-  with the third power of the difference of `1/m²` between the electron and the muon, with the power `−102/41` of the
-  strength that belongs to the hypercharge and with the power `−48/7` of the strong one. The product is the same at
-  every energy, if the neutrinos have no mass or are their own antiparticles. It does not follow the five numbers, and
-  none of the three groups can be left out of it. Harrison, Krishnan and Scott printed a product of this kind in 2010,
-  for neutrinos that get their masses in the same way as the quarks. Here nothing says which value it should have, and
-  it is not the only one: a variant of their eq. (18) with the determinant of `P Q − Q P` and the masses of all three
-  stays the same as well (by hand and with a program, not formalised). If everything may be named, this way of arguing
-  excludes nothing: near a given world up to sixteen independent equations between the seventeen numbers are possible
-  (in general Heinemeyer, Mondragón, Tracas and Zoupanos 2019, section 2.1; not formalised), and the one history of our
-  own world obeys as many. An extreme case is the demand that all couplings keep fixed ratios to a single one. Then the
-  mass ratios and the mixing of the quarks would stand still, and this is excluded as long as the quarks mix
+  one is given here: in worlds like ours in which the electron and the muon have different masses, the product of the
+  quarks' masses, a power of a difference between the electron and the muon and powers of two strengths stays the
+  same.** (`SMAnchor.a_sixth_number_names_all_groups`) Multiply the masses of the six quarks with the third power of the
+  difference of `1/m²` between the electron and the muon, with the power `−102/41` of the strength that belongs to the
+  hypercharge and with the power `−48/7` of the strong one. The product is the same at every energy, if the neutrinos
+  have no mass or are their own antiparticles. It does not follow the five numbers, and none of the three groups can be
+  left out of it. Harrison, Krishnan and Scott printed a product of this kind in 2010, for neutrinos that get their
+  masses in the same way as the quarks. Here nothing says which value it should have, and it is not the only one: a
+  variant of their eq. (18) with the determinant of `P Q − Q P` and the masses of all three stays the same as well (by
+  hand and with a program, not formalised). If everything may be named, this way of arguing excludes nothing: near a
+  given world up to sixteen independent equations between the seventeen numbers are possible (in general Heinemeyer,
+  Mondragón, Tracas and Zoupanos 2019, section 2.1; not formalised), and the one history of our own world obeys as many.
+  An extreme case is the demand that all couplings keep fixed ratios to a single one. Then the mass ratios and the
+  mixing of the quarks would stand still, and this is excluded as long as the quarks mix
   (`SMAnchor.steady_ratios_forbid_mixing`). Without mixing and with further particles Atance, Cortés and Irastorza
   (1997) found that only the top quark can then have a mass, if the masses are to lie far apart as in nature. Not
   covered in this item and the two before it are the masses of the neutrinos, rules that name an energy, such as those
   between the masses of particles at rest or between masses in GeV, and the angle that says whether the strong force
   tells matter from antimatter. To first order this angle does not change, so a rule about it alone is right at every
   energy as well (textbook, not formalised).
+- **Rules that only multiply are never right at every energy, to first order in the Standard Model and in worlds like
+  ours in which the electron, the muon and the tau have three different masses and the weak and the strong force do not
+  change in step, if the neutrinos have no mass or are their own antiparticles: a product of powers of masses, sizes of
+  mixings and strengths that has a fixed value at every energy as soon as it has it at one has no exponent other than
+  zero.** (`SMAnchor.no_product_is_right_at_every_energy`, `SMAnchor.no_product_keeps_its_value`,
+  `SMAnchor.worlds_like_ours_have_masses`) The factors may be powers of the masses of the six quarks, of the sizes of
+  the nine entries of their mixing, of the masses of the electron, the muon and the tau, of the three strengths and of
+  the Higgs field's own number. All these numbers belong to the world: every world like ours has one list of masses and
+  one of sizes of mixings. "Like ours", "every energy" and the masses mean the same as in the items above. Without the
+  two demands on the three masses and on the two forces there are exceptions (next item). "Right" means right for all
+  worlds near ours that obey the rule at one energy. So a number that stays the same in all these worlds is never a
+  product of powers of these factors alone, and the six numbers of the items above do contain sums or differences. A
+  product that happens to keep its value in one single world is not excluded. A rule such as "the bottom quark is as
+  heavy as the tau" is not right at every energy, so it has to say at which energy it holds. Rules of this kind for one
+  energy are not touched. The statement is about one product at a time. Several products that keep their values only
+  together are not covered. Nor is a product that also contains the number that says how strongly the mixing of the
+  quarks tells matter from antimatter; a program found none of that kind either (not formalised). And nearly right is
+  another matter: in our world the top quark, the bottom quark, the tau and the strengths of the forces cause nearly all
+  of the change, and many products hardly notice it. Between the energy that belongs to the mass of the top quark and
+  the Planck energy the ratio of the masses of the down and the strange quark changes by about `0.02 %`, and so does the
+  entry `V_us` of the mixing (with a program, not formalised). That the small entries `V_ub`, `V_cb`, `V_td` and `V_ts`
+  change by nearly the same factor is in print since 1992 (Barger, Berger and Ohmann). Grossman, Ismail, Ruderman and
+  Tsai (2022) looked for products of entries of the mixing that are nearly one at some energy. They found nineteen and
+  left open whether these mean something or are accidents.
+- **Two kinds of product can be right at every energy, to first order in the Standard Model and if the neutrinos have no
+  mass or are their own antiparticles: two of the electron, the muon and the tau that are equally heavy at one energy
+  are so at every energy, and the strength of the weak force stays `√(42/19)` times that of the strong one if it is so
+  at one energy.** (`SMAnchor.two_products_can_be_right`) These are the two exceptions to the item before. Neither rule
+  holds in our world: the three masses are far apart, and the weak force is the weaker one of the two at all energies
+  that have been reached. To first order neither can begin to hold at a higher energy, because then it would hold at the
+  energies already reached as well.
+- **If the electron and the muon were two tones of one wave on a flat closed space, then at least fifteen further tones
+  of this wave would lie between the muon and the tau.** (`SMAnchor.electron_muon_tau_are_no_flat_tones`,
+  `SMAnchor.flat_tones_come_in_steps`, `SMAnchor.loop_tones_are_whole_numbers`) In physics the mass of a particle is a
+  zero of a function, the one whose zeros are the masses at which the equation for its waves has a solution. So one can
+  ask for the simplest function that has its zeros at the measured masses. The first candidates are the tones of a
+  closed space in hidden directions: a wave that runs round there looks from outside like a particle with a mass. On a
+  loop the tones are exactly the whole numbers, so without a twist and without a mass of its own the masses would rise
+  in equal steps. More directions do not help as long as the space is flat, also if the wave gets a twist on its way
+  round or has a mass of its own. No particles of this kind have been seen between the muon and the tau. On curved
+  spaces it is different: every closed space with three or more directions can be bent so that its tones, after the tone
+  zero that every closed space has, begin with any given finite rising list (Y. Colin de Verdière, as quoted by He 2024;
+  not formalised). So any three masses are possible there, and a rule would have to say first how the space is bent.
+- **If every rearrangement of things that are alike multiplies by a number, and one after the other by the product, then
+  there are two ways only: no rearrangement changes anything, or each swap of two things gives a minus sign.**
+  (`SMAnchor.swaps_allow_two_signs`) This is textbook. In nature light and the other carriers of forces follow the first
+  way, and electrons, neutrinos and quarks the second. The statement is about plain numbers. If a rearrangement may act
+  by a table, or if it matters how the things pass each other, there are more ways. It gives no masses, and it does not
+  say which particles there are.
+- **For three numbers with the sum 6, Koide's relation says exactly that they are the zeros of a polynomial
+  `x³ − 6 x² + 6 x − c`.** (`SMAnchor.koide_is_about_zeros`) The three numbers are the roots of the masses of the
+  electron, the muon and the tau, scaled so that their sum is 6. That the second coefficient is 6 as well is all that
+  the relation says. For the measured masses it comes out as `6.00004` with an error of about `0.00009`, and `c` as
+  about `0.4457` (with a program, not formalised). The number `c` is left open, so the relation ties the three masses
+  together but does not fix them, and nothing here says why it should hold.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4980,6 +5065,19 @@ itself. What is proved is relative, as listed.
   hep-ph/9702204v1 (1997), eqs. (10)–(12) and the sentence after them: if to first order all couplings keep fixed ratios
   to a single one, "the only solution which is compatible with the hierarchy of masses in the standard model corresponds
   to take all the Yukawa couplings except y_t equal to zero".
+- Rules that only multiply: V. Barger, M. S. Berger and P. Ohmann, *Universal evolution of CKM matrix elements*, arXiv
+  hep-ph/9210260v2 (1992), abstract: to leading order `V_ub`, `V_cb`, `V_td` and `V_ts` and the number that tells matter
+  from antimatter scale in the same way, and the other entries do not change. P. Kielanowski, S. R. Juárez W. and J. G.
+  Mora H., *Theorems on the renormalization group evolution of quark Yukawa couplings and CKM matrix*, arXiv
+  hep-ph/0002062v2 (2000), abstract: for the observed order of the masses the mixing depends on the energy through one
+  function only, and the ratios of the down-type masses through the same one. Y. Grossman, A. Ismail, J. T. Ruderman and
+  T.-H. Tsai, *CKM substructure from the weak to the Planck scale*, arXiv 2201.10561v1 (2022), abstract: products of
+  entries of the mixing with whole-number exponents that are nearly one at some energy. No source is known here for the
+  statement that no product of powers is right at every energy.
+- Masses as the zeros of a function: X. He, *Prescription of finite Dirichlet eigenvalues and area on surface with
+  boundary*, arXiv 2308.04190v3 (2024), introduction, for the theorem of Y. Colin de Verdière: on every closed smooth
+  manifold of dimension three or more any finite list `0 = a₁ < a₂ ≤ … ≤ a_N` is the beginning of the list of
+  eigenvalues for some metric. Koide's relation as in Xing and Zhang, named above. The rest is textbook.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5678,6 +5776,26 @@ No paper here uses these results; they are formalised for their own sake.
   empty space, which changes with the energy too, and equations with it name an energy. The masses of the neutrinos do
   not occur, and neither does the angle that says whether the strong force tells matter from antimatter. That this angle
   does not change to first order is textbook.
+- **Rules that only multiply.** The exponents are any real numbers, and the powers are Mathlib's real powers. For the
+  Higgs field's own number the absolute value is taken, because it may be negative. It may also be zero: then its power
+  is zero if the exponent is not zero, and one if it is. That a rule is right at every energy is asked of all worlds in
+  an open set `W` that obey it at one energy. This set may be as small as one likes, but one world alone is not enough:
+  a product that happens to keep its value along the history of one single world is not excluded. On the stretch of a
+  history that is looked at, the quarks of each kind have positive masses that are all different. By
+  `SMAnchor.worlds_like_ours_have_masses` this is no further demand on worlds like ours, and since masses and sizes of
+  mixings are unique, it does not matter which unitary tables are taken. The sizes are those of the nine entries of the
+  mixing, not the mixing angles. The tangents of the angles `θ₁₂` and `θ₂₃` are quotients of two entries, so they are
+  covered. Products that contain other functions of the angles, such as the cosine of `θ₁₃`, are in general not covered.
+  The masses are couplings to the Higgs field. A mass in GeV contains as a further factor the size of this field in
+  empty space, which changes with the energy too. This factor is not among those allowed here; it drops out of a product
+  in which the exponents of all masses add up to zero. `SMAnchor.two_products_can_be_right` also covers histories of
+  worlds that are not like ours.
+- **Masses as the zeros of a function.** That the mass of a particle is a zero of a function, that the tones of a hidden
+  space look like masses from outside, and that the tones of a flat closed space are the lengths of the vectors of a
+  shifted grid is textbook and not formalised. In the theorems `Λ` is any additive subgroup of any real space with an
+  inner product, so it need not be a grid. Only the tones of one wave are compared, with one shift `a` and one mass `M`
+  of its own. The masses of the three particles enter as bounds in MeV. In `SMAnchor.koide_is_about_zeros` the three
+  numbers may be any real ones, also negative.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6746,6 +6864,32 @@ No paper here uses these results; they are formalised for their own sake.
   `−2 (T − 9/4 g₀² − 9/4 g₁²)` and that of `g_i` by `b_i g_i²`. To see that it does not follow the five, double the
   table of the up-type quarks: the five functions stay as they are, and the sixth grows by `3 log 2`. Doubling all
   `y_i`, or `g₀` alone, changes it as well.
+- **Rules that only multiply.** That every point like ours has masses and a mixing is the singular value decomposition,
+  taken here from the theorem that every Hermitian table is diagonal after a unitary turning. The formula of C. Jarlskog
+  `det (P Q − Q P) = 2i · ∏ (u_i² − u_k²) · ∏ (d_i² − d_k²) · Im (V₀₀ V₁₁ V₀₁* V₁₀*)`, with the pairs 01, 12, 20 in both
+  products, shows that the masses of each kind are different and that no entry of `V` is zero. Instead of the point one
+  then follows the longer list of `U, U′, R, R′, u, d, y, g, λ`. With `H = V diag(d²) Vᴴ` its law is
+  `u_i′ = (3/2 (u_i² − H_ii) + …) u_i` and `U′ = U X` with `X_ik = 3/2 · (u_i² + u_k²)/(u_i² − u_k²) · H_ik` for `i ≠ k`
+  and zeros on the diagonal, and in the same way for the other kind, where the dots stand for the part that is common to
+  all masses of a kind. It has a solution for every start (Picard and Lindelöf), the tables stay unitary, and the
+  solution gives a curve in `M` that obeys the law of change. So the rate at which the logarithm of the product changes
+  is known, and it is zero at every point of `W` near by that obeys the rule. First `y` is changed along the rule. The
+  rate of `λ` contains the fourth powers of the `y_i`, and nothing else can balance the largest of them, so `λ` has the
+  exponent zero. Where `λ` itself is zero, a product with another exponent would be zero, and the rule would keep `λ` at
+  zero, but the change of `λ` there depends on `y`. Next one mass is changed at a time. The fractions
+  `(u_i² + u_k²)/(u_i² − u_k²)` have their poles at different places, so their coefficients vanish, and the same is done
+  with the squares of `y` and of `g`. This leaves only zeros for the exponents of `u`, `d`, `y` and `g`, as long as the
+  `y_i` are different and `19/6 · g₁² ≠ 7 · g₂²`. With exponents `w_ij` of the `|V_ij|` alone, the rate is zero for all
+  masses only if `w_ij/|V_ij|² − w_kj/|V_kj|²` is the same for all columns `j`. This holds all along the history. Its
+  change gives `w_ij/|V_ij|⁴ + w_kj/|V_kj|⁴ = 0` for every two rows `i ≠ k`, and with three rows all `w_ij` are zero.
+  For the two exceptions: `y_i²/y_k² − 1` changes at the rate `3 y_i²` times itself, and `42/g₁² − 19/g₂²` does not
+  change.
+- **Masses as the zeros of a function.** The wave comes back to its value exactly if `exp(2πi k) = 1`. In the flat space
+  take `k_n = v + n (w − v)`. Then `|k_n|² = |v|² + 2 n ⟨v, w − v⟩ + n² |w − v|²` is larger for `n = 1` than for
+  `n = 0`, so it rises with every further step, and `|k_n|` is at most `|v| + n (|v| + |w|)`. For `n = 2, …, 16` this
+  stays below `0.511 + 16 · 106.171 = 1699.247`. All swaps of two things are conjugate, so a homomorphism into a
+  commutative group has one value on all of them, and the square of this value is 1. And for three numbers with the sum
+  6, `r₀² + r₁² + r₂² = 36 − 2 (r₀ r₁ + r₀ r₂ + r₁ r₂)`.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

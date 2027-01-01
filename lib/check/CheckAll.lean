@@ -4056,6 +4056,15 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.rules_without_one_group_follow_five_numbers
 #print axioms SMAnchor.rules_for_every_list_of_particles
 #print axioms SMAnchor.a_sixth_number_names_all_groups
+#print axioms SMAnchor.no_product_is_right_at_every_energy
+#print axioms SMAnchor.no_product_keeps_its_value
+#print axioms SMAnchor.two_products_can_be_right
+#print axioms SMAnchor.worlds_like_ours_have_masses
+#print axioms SMAnchor.loop_tones_are_whole_numbers
+#print axioms SMAnchor.flat_tones_come_in_steps
+#print axioms SMAnchor.electron_muon_tau_are_no_flat_tones
+#print axioms SMAnchor.swaps_allow_two_signs
+#print axioms SMAnchor.koide_is_about_zeros
 
 /-! ### What `cglDensity` uses
 
