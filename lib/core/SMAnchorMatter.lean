@@ -5,7 +5,8 @@ Plain statement. This is the second part of the module `SMAnchor`, whose head li
 are strings between stacks of branes. A few plain demands are put on it, such as that light acts on all matter, or that
 one Higgs field gives matter its masses, and the question is which sets of stacks meet them with the fewest matter
 fields. The demands are taken from our world and were chosen knowing the answer, and no reason is known why nature
-should take as few fields as possible.
+should take as few fields as possible. The last part leaves the branes aside and asks in how many dimensions the charges
+of quarks and leptons can cancel.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -15,6 +16,17 @@ Results that the head of `SMAnchor` does not list:
   a matter field counts no more than a force carrier. With the facts of the section before, which were chosen knowing
   the answer, the smallest world is the Standard Model with three families, one Higgs field and one light, or its mirror
   image. So these two numbers need not be put in. With the weights of a hot gas the least size is `106.75`.
+* **In how many dimensions the charges of quarks and leptons cancel** (`from_six_dimensions_only_mirror_matter`,
+  `dimensions_where_charges_cancel`, `families_fit_only_four_dimensions`, `hypercharge_alone_wants_four_dimensions`,
+  `sizes_of_charge_in_many_dimensions`): in a world with an even number of dimensions let there be any numbers of
+  left-handed and right-handed copies of the five kinds of particles of one family, with the charges of our world. If no
+  further fields help, the charges cancel in four dimensions exactly if the number of left-handed copies minus the
+  number of right-handed ones is the same for all five kinds, which means whole families or their mirror images, and
+  from six dimensions on only if all matter that feels one of the forces is its own mirror image. In two dimensions
+  there are other mixtures, but no whole families. So of all even numbers only four has room for whole families. That
+  our world has four dimensions was known beforehand, and the charges are put in. Besides, for one force of the kind of
+  hypercharge together with gravity, charged matter in `4 k` dimensions that is not its own mirror image needs charges
+  of at least `k + 2` different sizes.
 -/
 import SMAnchor
 
@@ -5760,5 +5772,504 @@ theorem hot_universe_count_iff {L h : ℕ} {m : ι → ι → ℤ} {n : ι → �
   exact h1
 
 end SmallestWorld
+
+/-! ### In how many dimensions the charges of quarks and leptons cancel
+
+Left-handed and right-handed quarks and leptons do not feel the forces in the same way. Quantum theory allows this only
+if the charges of all particles cancel in a certain sum (in textbooks: if there is no gauge anomaly). Which sum has to
+vanish depends on the number of dimensions of space-time. This section asks for which numbers of dimensions the charges
+of quarks and leptons cancel.
+
+The setting is this. Space-time has `2 * m` dimensions, and one of them is time. With an odd number of dimensions there
+is no difference between left-handed and right-handed matter, and the question does not come up. All matter has spin
+1/2. The forces are the three of our world. The matter consists of the five kinds of particles of one family: the pairs
+of quarks, two kinds of antiquarks, the pairs of leptons and the positrons, all written as left-handed particles. Of
+each kind there may be any number of left-handed and any number of right-handed copies, and `n k` is the first number
+minus the second. A neutrino without any charge may be added and changes nothing. In each mix of the three forces every
+particle has a charge. The sum over all particles of the power `m + 1` of this charge has to vanish in every mix, where
+right-handed copies count with a minus sign (`ChargesCancel`). That this is the condition is textbook knowledge and not
+formalised here. One more thing is assumed: no further fields help to cancel. Such fields are known (M. B. Green and J.
+H. Schwarz), and with their help the literature also has quarks and leptons in six, eight and ten dimensions.
+
+From six dimensions on the charges cancel only if all matter that feels one of the forces is its own mirror image,
+whatever the hypercharges are (`from_six_dimensions_only_mirror_matter`). The reason is simple. In six or more
+dimensions the sum has room for two carriers of the strong force together with two carriers of the weak force. Only the
+pairs of quarks feel both forces, so nothing can cancel their share. In four dimensions the sum has room for three
+carriers only. With the charges of our world it vanishes there exactly if the number of left-handed copies minus the
+number of right-handed copies is the same for all five kinds, which means whole families, their mirror images, and
+matter that is its own mirror image (see also `sm_complete_families`). In two dimensions other mixtures are possible,
+but no whole families (`dimensions_where_charges_cancel`). So whole families, whichever handedness each of their five
+kinds has, fit in no even number of dimensions other than four, and in four only if all five kinds have the same
+handedness (`families_fit_only_four_dimensions`).
+
+The starting point was a remark of W. Yin of December 2026. The hypercharges of one family cancel in four dimensions
+only, if all its particles have the same handedness (`hypercharge_alone_wants_four_dimensions`). That the charges of
+quarks and leptons do not cancel in six dimensions without further fields was known before (B. A. Dobrescu and E.
+Poppitz, arXiv hep-ph/0102010).
+
+For a single force such as hypercharge together with gravity there is a general count. In `4 * k` dimensions charged
+matter that is not its own mirror image needs charges of at least `k + 2` different sizes. For any `k + 2` sizes that
+are whole numbers there is exactly one mixture that cancels, up to multiples (`sizes_of_charge_in_many_dimensions`). In
+four dimensions three sizes are enough. One family has five, which are 1, 2, 3, 4 and 6 if they are measured in sixths.
+
+None of this explains why our world has four dimensions. That was known beforehand, and the forces and the charges are
+put in. If there are hidden dimensions, the results are about matter that lives in all of them.
+
+How the proofs go. For six and more dimensions take a mix without hypercharge. If `m + 1` is even, three such mixes
+leave the number of pairs of quarks times `2 * 2 ^ (m + 1) - 8`. If it is odd, two mixes leave this number times
+`4 * 2 ^ (m + 1) - 5 - 3 ^ (m + 1)`. These factors are zero for two and for three carriers of forces, and they are not
+zero from four carriers on. The rest follows by comparing the coefficients of powers of one variable. The count of the
+sizes uses Vandermonde's determinant.
+-/
+
+section HowManyDimensions
+
+open Polynomial
+
+/-- The sum over the particles of one family of the `r`-th power of the charge that each of them has in a mix of the
+three forces, where the kind `k` counts `n k` times. A mix is given by three numbers `t i` for the strong force, one for
+each colour, by a number `s` for the weak force and by a number `y` for hypercharge. In `ChargesCancel` the three
+numbers `t i` have the sum zero. The five kinds are, in this order, the pair of quarks (three colours, with `s` or
+`-s`), two kinds of antiquarks (three colours each), the pair of leptons, and the positron. The kind `k` has the
+hypercharge `Y k`. -/
+def mixedPowers (r : ℕ) (Y : Fin 5 → ℝ) (n : Fin 5 → ℤ) (t : Fin 3 → ℝ) (s y : ℝ) : ℝ :=
+  n 0 * ∑ i, ((t i + s + Y 0 * y) ^ r + (t i - s + Y 0 * y) ^ r) + n 1 * ∑ i, (-t i + Y 1 * y) ^ r +
+    n 2 * ∑ i, (-t i + Y 2 * y) ^ r + n 3 * ((s + Y 3 * y) ^ r + (-s + Y 3 * y) ^ r) + n 4 * (Y 4 * y) ^ r
+
+/-- In a world with `2 * m` dimensions the charges under the three forces cancel: in every mix of the forces the sum
+over all particles of the power `m + 1` of their charge is zero. Here `n k` is the number of left-handed copies of the
+kind `k` minus the number of its right-handed copies. In textbooks this says that there is no gauge anomaly. They also
+say why it is enough to look at mixes of this form. -/
+def ChargesCancel (m : ℕ) (Y : Fin 5 → ℝ) (n : Fin 5 → ℤ) : Prop :=
+  ∀ (t : Fin 3 → ℝ) (s y : ℝ), ∑ i, t i = 0 → mixedPowers (m + 1) Y n t s y = 0
+
+/-- The hypercharges of the five kinds of particles of one family, in sixths and all written as left-handed particles:
+the pair of quarks, the antiquark of the up type, the antiquark of the down type, the pair of leptons, and the positron
+-/
+def familyHypercharges : Fin 5 → ℝ := ![1, -4, 2, -3, 6]
+
+/-- From four factors on a power of three is more than four times the same power of two -/
+private theorem three_beats_two {r : ℕ} (hr : 4 ≤ r) : (2 : ℝ) ^ (r + 2) < 3 ^ r := by
+  induction r, hr using Nat.le_induction with
+  | base => norm_num
+  | succ k _ ih =>
+    have h2 : (0 : ℝ) < 2 ^ (k + 2) := by positivity
+    calc (2 : ℝ) ^ (k + 1 + 2) = 2 * 2 ^ (k + 2) := by ring
+      _ < 3 * 3 ^ k := by linarith
+      _ = 3 ^ (k + 1) := by ring
+
+/-- From four factors on a power of two is at least sixteen -/
+private theorem eight_below {r : ℕ} (hr : 4 ≤ r) : (16 : ℝ) ≤ 2 ^ r := by
+  calc (16 : ℝ) = 2 ^ 4 := by norm_num
+    _ ≤ 2 ^ r := pow_le_pow_right₀ (by norm_num) hr
+
+/-- From six dimensions on there are as many right-handed as left-handed pairs of quarks, whatever the hypercharges are,
+because no other kind feels both the strong and the weak force. Then the two kinds of antiquarks make up for each other.
+-/
+private theorem no_quark_pair {m : ℕ} (hm : 3 ≤ m) {Y : Fin 5 → ℝ} {n : Fin 5 → ℤ} (h : ChargesCancel m Y n) :
+    n 0 = 0 ∧ n 1 + n 2 = 0 := by
+  have hr : 4 ≤ m + 1 := by omega
+  have h2 := eight_below hr
+  have h3 := three_beats_two hr
+  have p2 : (2 : ℝ) ^ (m + 1 + 2) = 4 * 2 ^ (m + 1) := by ring
+  have z : (0 : ℝ) ^ (m + 1) = 0 := zero_pow (by omega)
+  rcases Nat.even_or_odd (m + 1) with e | o
+  · have a := h ![1, -1, 0] 1 0 (by simp [Fin.sum_univ_three])
+    have b := h ![1, -1, 0] 0 0 (by simp [Fin.sum_univ_three])
+    have c := h ![0, 0, 0] 1 0 (by simp [Fin.sum_univ_three])
+    simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
+      add_zero, zero_add, sub_zero, zero_sub, neg_zero, one_pow, z, e.neg_one_pow, sub_self, neg_add_cancel,
+      (by norm_num : (1 : ℝ) + 1 = 2), (by norm_num : (-1 : ℝ) - 1 = -2), e.neg_pow] at a b c
+    have q : (n 0 : ℝ) * (2 * 2 ^ (m + 1) - 8) = 0 := by linear_combination a - b - c
+    have q0 : (n 0 : ℝ) = 0 := (mul_eq_zero.1 q).resolve_right (by linarith)
+    have q1 : (n 1 : ℝ) + n 2 = 0 := by rw [q0] at b; linarith
+    exact ⟨by exact_mod_cast q0, by exact_mod_cast q1⟩
+  · have a := h ![1, 1, -2] 1 0 (by simp [Fin.sum_univ_three]; norm_num)
+    have b := h ![1, 1, -2] 0 0 (by simp [Fin.sum_univ_three]; norm_num)
+    simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
+      add_zero, sub_zero, neg_zero, neg_neg, one_pow, z, o.neg_one_pow, sub_self, (by norm_num : (1 : ℝ) + 1 = 2),
+      (by norm_num : (-2 : ℝ) + 1 = -1), (by norm_num : (-2 : ℝ) - 1 = -3), o.neg_pow] at a b
+    have q : (n 0 : ℝ) * (4 * 2 ^ (m + 1) - 5 - 3 ^ (m + 1)) = 0 := by linear_combination a - b
+    have q0 : (n 0 : ℝ) = 0 := (mul_eq_zero.1 q).resolve_right (by rw [← p2]; linarith)
+    have q1 : ((n 1 : ℝ) + n 2) * (2 ^ (m + 1) - 2) = 0 := by rw [q0] at b; linear_combination b
+    have q2 : (n 1 : ℝ) + n 2 = 0 := (mul_eq_zero.1 q1).resolve_right (by linarith)
+    exact ⟨by exact_mod_cast q0, by exact_mod_cast q2⟩
+
+/-- The coefficients of a power of a linear polynomial -/
+private theorem coeff_shifted (a c : ℝ) (r k : ℕ) :
+    ((C c * X + C a) ^ r : ℝ[X]).coeff k = c ^ k * a ^ (r - k) * (r.choose k : ℝ) := by
+  have h : (C c * X + C a) ^ r = ((X + C a) ^ r : ℝ[X]).comp (C c * X) := by simp
+  rw [h, comp_C_mul_X_coeff, coeff_X_add_C_pow]
+  ring
+
+/-- A polynomial that is zero at every real number has no coefficient other than zero -/
+private theorem no_coefficient {p : ℝ[X]} (h : ∀ x : ℝ, p.eval x = 0) (k : ℕ) : p.coeff k = 0 := by
+  have : p = 0 := Polynomial.funext fun x => by rw [h x, eval_zero]
+  rw [this, coeff_zero]
+
+/-- **From six dimensions on the charges of quarks and leptons cancel, if no further fields help, only if all matter
+that feels one of the forces is its own mirror image, whatever the hypercharges are.** Space-time has `2 * m`
+dimensions. The matter consists of the five kinds of particles of one family, with any hypercharges `Y` and with any
+numbers of left-handed and right-handed copies. The charges cancel exactly under the following conditions. There are as
+many right-handed as left-handed pairs of quarks. The same holds for each of the two kinds of antiquarks, or both kinds
+have the same hypercharge and what one of them has too many, the other has too few. The same holds for the pairs of
+leptons, or they have no hypercharge and the number of dimensions is a multiple of four. The same holds for the
+positrons, or they have no charge at all. The exceptions fit the first sentence. Two kinds of antiquarks with the same
+hypercharge feel the forces in the same way, so one can be the mirror image of the other. In a multiple of four
+dimensions the antiparticles of left-handed pairs of leptons without hypercharge are right-handed pairs with the same
+charges, so such pairs are their own mirror image. Positrons without charge feel none of the forces. The first condition
+is the important one: only the pairs of quarks feel both the strong and the weak force, so nothing else can cancel their
+share. For six dimensions it was known before that the charges of quarks and leptons do not cancel without further
+fields (B. A. Dobrescu and E. Poppitz, arXiv hep-ph/0102010). -/
+theorem from_six_dimensions_only_mirror_matter {m : ℕ} (hm : 3 ≤ m) (Y : Fin 5 → ℝ) (n : Fin 5 → ℤ) :
+    ChargesCancel m Y n ↔
+      n 0 = 0 ∧ n 1 + n 2 = 0 ∧ (n 1 = 0 ∨ Y 1 = Y 2) ∧ (n 3 = 0 ∨ (Y 3 = 0 ∧ Even m)) ∧ (n 4 = 0 ∨ Y 4 = 0) := by
+  constructor
+  swap
+  · rintro ⟨q0, q1, t1, t3, t4⟩ t s y -
+    have r1 : (n 2 : ℝ) = -n 1 := by
+      have : (n 1 : ℝ) + n 2 = 0 := by exact_mod_cast q1
+      linarith
+    have d1 : (n 1 : ℝ) * ∑ i, (-t i + Y 1 * y) ^ (m + 1) + n 2 * ∑ i, (-t i + Y 2 * y) ^ (m + 1) = 0 := by
+      rcases t1 with a | a
+      · rw [r1, a]
+        simp
+      · rw [r1, a]
+        ring
+    have d3 : (n 3 : ℝ) * ((s + Y 3 * y) ^ (m + 1) + (-s + Y 3 * y) ^ (m + 1)) = 0 := by
+      rcases t3 with a | ⟨a, e⟩
+      · rw [a, Int.cast_zero, zero_mul]
+      · rw [a, zero_mul, add_zero, add_zero, e.add_one.neg_pow, add_neg_cancel, mul_zero]
+    have d4 : (n 4 : ℝ) * (Y 4 * y) ^ (m + 1) = 0 := by
+      rcases t4 with a | a
+      · rw [a, Int.cast_zero, zero_mul]
+      · rw [a, zero_mul, zero_pow (by omega), mul_zero]
+    rw [mixedPowers, q0, Int.cast_zero, zero_mul, zero_add, d1, d3, d4, add_zero, add_zero]
+  intro h
+  obtain ⟨q0, q1⟩ := no_quark_pair hm h
+  have r0 : (n 0 : ℝ) = 0 := by exact_mod_cast q0
+  have r1 : (n 2 : ℝ) = -n 1 := by
+    have : (n 1 : ℝ) + n 2 = 0 := by exact_mod_cast q1
+    linarith
+  have c2 : ((m + 1).choose 2 : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'
+  have c3 : ((m + 1).choose 3 : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'
+  have k0 : ∀ x : ℝ, (C x : ℝ[X]).coeff 2 = 0 := fun x => by rw [coeff_C, ite_eq_right (by norm_num)]
+  have k1 : ∀ x : ℝ, (C x : ℝ[X]).coeff 3 = 0 := fun x => by rw [coeff_C, ite_eq_right (by norm_num)]
+  have e2 : (n 1 : ℝ) * (Y 1 ^ (m + 1 - 2) - Y 2 ^ (m + 1 - 2)) = 0 := by
+    have v := no_coefficient (p := C (n 1 : ℝ) * ((C (-1) * X + C (Y 1)) ^ (m + 1) + (C 1 * X + C (Y 1)) ^ (m + 1) +
+      C (Y 1 ^ (m + 1))) - C (n 1 : ℝ) * ((C (-1) * X + C (Y 2)) ^ (m + 1) + (C 1 * X + C (Y 2)) ^ (m + 1) +
+      C (Y 2 ^ (m + 1))) + C (n 3 * (Y 3 ^ (m + 1) + Y 3 ^ (m + 1)) + n 4 * Y 4 ^ (m + 1))) (fun x => by
+        have w := h ![x, -x, 0] 0 1 (by simp [Fin.sum_univ_three])
+        simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, r0, r1,
+          mul_one, neg_zero, zero_add, neg_neg, zero_mul] at w
+        simp only [eval_add, eval_sub, eval_mul, eval_C, eval_pow, eval_X]
+        linear_combination w) 2
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_shifted, k0] at v
+    refine (mul_eq_zero.1 (?_ : (n 1 : ℝ) * (Y 1 ^ (m + 1 - 2) - Y 2 ^ (m + 1 - 2)) * ((m + 1).choose 2 : ℝ) = 0)
+      ).resolve_right c2
+    linear_combination v / 2
+  have e3 : (n 1 : ℝ) * (Y 1 ^ (m + 1 - 3) - Y 2 ^ (m + 1 - 3)) = 0 := by
+    have v := no_coefficient (p := C (n 1 : ℝ) * ((C (-1) * X + C (Y 1)) ^ (m + 1) + (C (-1) * X + C (Y 1)) ^ (m + 1) +
+      (C 2 * X + C (Y 1)) ^ (m + 1)) - C (n 1 : ℝ) * ((C (-1) * X + C (Y 2)) ^ (m + 1) +
+      (C (-1) * X + C (Y 2)) ^ (m + 1) + (C 2 * X + C (Y 2)) ^ (m + 1)) +
+      C (n 3 * (Y 3 ^ (m + 1) + Y 3 ^ (m + 1)) + n 4 * Y 4 ^ (m + 1))) (fun x => by
+        have w := h ![x, x, -(2 * x)] 0 1 (by simp [Fin.sum_univ_three]; ring)
+        simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, r0, r1,
+          mul_one, neg_zero, zero_add, neg_neg, zero_mul] at w
+        simp only [eval_add, eval_sub, eval_mul, eval_C, eval_pow, eval_X]
+        linear_combination w) 3
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_shifted, k1] at v
+    refine (mul_eq_zero.1 (?_ : (n 1 : ℝ) * (Y 1 ^ (m + 1 - 3) - Y 2 ^ (m + 1 - 3)) * ((m + 1).choose 3 : ℝ) = 0)
+      ).resolve_right c3
+    linear_combination v / 6
+  have e4 : (n 3 : ℝ) * Y 3 ^ (m + 1 - 2) = 0 := by
+    have v := no_coefficient (p := C (n 3 : ℝ) * ((C 1 * X + C (Y 3)) ^ (m + 1) + (C (-1) * X + C (Y 3)) ^ (m + 1)) +
+      C (3 * n 1 * (Y 1 ^ (m + 1) - Y 2 ^ (m + 1)) + n 4 * Y 4 ^ (m + 1))) (fun x => by
+        have w := h ![0, 0, 0] x 1 (by simp [Fin.sum_univ_three])
+        simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, r0, r1,
+          mul_one, neg_zero, zero_add, zero_mul] at w
+        simp only [eval_add, eval_mul, eval_C, eval_pow, eval_X]
+        linear_combination w) 2
+    simp only [coeff_add, coeff_C_mul, coeff_shifted, k0] at v
+    refine (mul_eq_zero.1 (?_ : (n 3 : ℝ) * Y 3 ^ (m + 1 - 2) * ((m + 1).choose 2 : ℝ) = 0)).resolve_right c2
+    linear_combination v / 2
+  have t1 : n 1 = 0 ∨ Y 1 = Y 2 := by
+    by_cases z : n 1 = 0
+    · exact Or.inl z
+    have z' : (n 1 : ℝ) ≠ 0 := by exact_mod_cast z
+    have a := sub_eq_zero.1 ((mul_eq_zero.1 e2).resolve_left z')
+    have b := sub_eq_zero.1 ((mul_eq_zero.1 e3).resolve_left z')
+    rcases Nat.even_or_odd (m + 1 - 2) with e | o
+    · have o : Odd (m + 1 - 3) := by
+        rcases e with ⟨j, hj⟩
+        exact ⟨j - 1, by omega⟩
+      exact Or.inr (o.strictMono_pow.injective b)
+    · exact Or.inr (o.strictMono_pow.injective a)
+  have t3 : n 3 = 0 ∨ Y 3 = 0 := by
+    rcases mul_eq_zero.1 e4 with a | a
+    · exact Or.inl (by exact_mod_cast a)
+    · exact Or.inr (pow_eq_zero_iff (by omega) |>.1 a)
+  have t5 : n 3 = 0 ∨ (Y 3 = 0 ∧ Even m) := by
+    rcases t3 with a | a
+    · exact Or.inl a
+    rcases Nat.even_or_odd m with e | o
+    · exact Or.inr ⟨a, e⟩
+    have w := h ![0, 0, 0] 1 0 (by simp [Fin.sum_univ_three])
+    simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, r0,
+      mul_zero, neg_zero, add_zero, zero_mul, zero_add, one_pow, o.add_one.neg_one_pow,
+      zero_pow (Nat.succ_ne_zero m)] at w
+    have z : (n 3 : ℝ) = 0 := by linarith
+    exact Or.inl (by exact_mod_cast z)
+  refine ⟨q0, q1, t1, t5, ?_⟩
+  have w := h ![0, 0, 0] 0 1 (by simp [Fin.sum_univ_three])
+  have d1 : (n 1 : ℝ) * (Y 1 ^ (m + 1) - Y 2 ^ (m + 1)) = 0 := by
+    rcases t1 with a | a
+    · rw [a, Int.cast_zero, zero_mul]
+    · rw [a, sub_self, mul_zero]
+  have d3 : (n 3 : ℝ) * Y 3 ^ (m + 1) = 0 := by
+    rcases t3 with a | a
+    · rw [a, Int.cast_zero, zero_mul]
+    · rw [a, zero_pow (by omega), mul_zero]
+  simp only [mixedPowers, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, r0, r1,
+    mul_one, neg_zero, zero_add, zero_mul] at w
+  have d4 : (n 4 : ℝ) * Y 4 ^ (m + 1) = 0 := by linear_combination w - 3 * d1 - 2 * d3
+  rcases mul_eq_zero.1 d4 with a | a
+  · exact Or.inl (by exact_mod_cast a)
+  · exact Or.inr (pow_eq_zero_iff (by omega) |>.1 a)
+
+/-- **In which even numbers of dimensions the charges of quarks and leptons cancel if no further fields help, and for
+which numbers of copies.** The five kinds have the charges of our world, and `n k` is the number of left-handed copies
+of the kind `k` minus the number of its right-handed copies. In four dimensions the charges cancel exactly if the five
+numbers are equal, that is for whole families or for mirror images of whole families. In six or more dimensions they
+cancel only if all five numbers are zero. In two dimensions there are three conditions, which the mixture
+`1, -1, -1, -3, 3` of W. Yin (arXiv 2612.39697) meets, for example. -/
+theorem dimensions_where_charges_cancel {m : ℕ} (hm : 1 ≤ m) (n : Fin 5 → ℤ) :
+    ChargesCancel m familyHypercharges n ↔
+      (m = 1 ∧ 2 * n 0 + n 1 + n 2 = 0 ∧ 3 * n 0 + n 3 = 0 ∧
+          n 0 + 8 * n 1 + 2 * n 2 + 3 * n 3 + 6 * n 4 = 0) ∨
+        (m = 2 ∧ ∀ k, n k = n 0) ∨ (3 ≤ m ∧ n = 0) := by
+  constructor
+  · intro h
+    rcases (by omega : m = 1 ∨ m = 2 ∨ 3 ≤ m) with rfl | rfl | h3
+    · have a := h ![1, -1, 0] 0 0 (by simp [Fin.sum_univ_three])
+      have b := h ![0, 0, 0] 1 0 (by simp [Fin.sum_univ_three])
+      have c := h ![0, 0, 0] 0 1 (by simp [Fin.sum_univ_three])
+      simp only [mixedPowers, familyHypercharges, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val] at a b c
+      norm_num at a b c
+      refine Or.inl ⟨rfl, ?_, ?_, ?_⟩
+      · have : (2 * n 0 + n 1 + n 2 : ℝ) = 0 := by linear_combination a / 2
+        exact_mod_cast this
+      · have : (3 * n 0 + n 3 : ℝ) = 0 := by linear_combination b / 2
+        exact_mod_cast this
+      · have : (n 0 + 8 * n 1 + 2 * n 2 + 3 * n 3 + 6 * n 4 : ℝ) = 0 := by linear_combination c / 6
+        exact_mod_cast this
+    · have a := h ![1, 1, -2] 0 0 (by simp [Fin.sum_univ_three]; norm_num)
+      have b := h ![1, -1, 0] 0 1 (by simp [Fin.sum_univ_three])
+      have c := h ![0, 0, 0] 1 1 (by simp [Fin.sum_univ_three])
+      have d := h ![0, 0, 0] 0 1 (by simp [Fin.sum_univ_three])
+      simp only [mixedPowers, familyHypercharges, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val] at a b c d
+      norm_num at a b c d
+      have e1 : (n 1 : ℝ) = n 0 := by linarith
+      have e2 : (n 2 : ℝ) = n 0 := by linarith
+      have e3 : (n 3 : ℝ) = n 0 := by linarith
+      have e4 : (n 4 : ℝ) = n 0 := by linarith
+      refine Or.inr (Or.inl ⟨rfl, fun k => ?_⟩)
+      fin_cases k
+      · rfl
+      · exact_mod_cast e1
+      · exact_mod_cast e2
+      · exact_mod_cast e3
+      · exact_mod_cast e4
+    · obtain ⟨a, b, c, d, e⟩ := (from_six_dimensions_only_mirror_matter h3 _ n).1 h
+      have c := c.resolve_right (by norm_num [familyHypercharges])
+      have d := d.resolve_right fun z => by norm_num [familyHypercharges] at z
+      have e := e.resolve_right (by norm_num [familyHypercharges])
+      refine Or.inr (Or.inr ⟨h3, funext fun k => ?_⟩)
+      fin_cases k
+      · exact a
+      · exact c
+      · change n 2 = 0
+        omega
+      · exact d
+      · exact e
+  · rintro (⟨rfl, a, b, c⟩ | ⟨rfl, a⟩ | ⟨h3, rfl⟩) t s y ht
+    · have a : (2 * n 0 + n 1 + n 2 : ℝ) = 0 := by exact_mod_cast a
+      have b : (3 * n 0 + n 3 : ℝ) = 0 := by exact_mod_cast b
+      have c : (n 0 + 8 * n 1 + 2 * n 2 + 3 * n 3 + 6 * n 4 : ℝ) = 0 := by exact_mod_cast c
+      rw [Fin.sum_univ_three] at ht
+      simp only [mixedPowers, familyHypercharges, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val]
+      linear_combination (t 0 ^ 2 + t 1 ^ 2 + t 2 ^ 2) * a + 2 * s ^ 2 * b + 6 * y ^ 2 * c +
+        y * (4 * n 0 + 8 * n 1 - 4 * n 2) * ht
+    · simp only [mixedPowers, familyHypercharges, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val, a 1, a 2, a 3, a 4]
+      rw [Fin.sum_univ_three] at ht
+      linear_combination (n 0 : ℝ) * (6 * s ^ 2 - 54 * y ^ 2) * ht
+    · simp [mixedPowers]
+
+/-- **If no further fields help, the charges of whole families of quarks and leptons cancel in no even number of
+dimensions other than four, whichever handedness each of the five kinds has, and in four dimensions exactly if all five
+kinds have the same handedness.** There are equally many copies of all five kinds, and at least one. All copies of one
+kind have the same handedness, which is left if `n k` is positive. In four dimensions the charges cancel exactly if all
+five kinds have the same handedness, with antiquarks and positrons counted in place of quarks and electrons. That means
+families of our world or their mirror images. In two, six, ten and so on dimensions an antiparticle has the same
+handedness as its particle. So there one may also think of the numbers `1, -1, -1, 1, -1`, and this case is covered as
+well. In four dimensions gravity adds the condition that the charges themselves have the sum zero in every mix of the
+forces, and this holds as well. This does not explain why our world has four dimensions. That was known beforehand, and
+the forces and the charges are put in. -/
+theorem families_fit_only_four_dimensions {m : ℕ} (hm : 1 ≤ m) {n : Fin 5 → ℤ} (h0 : n 0 ≠ 0)
+    (h : ∀ k, |n k| = |n 0|) :
+    (ChargesCancel m familyHypercharges n ↔ m = 2 ∧ ∀ k, n k = n 0) ∧
+      ((∀ k, n k = n 0) → ∀ (t : Fin 3 → ℝ) (s y : ℝ), ∑ i, t i = 0 →
+        mixedPowers 1 familyHypercharges n t s y = 0) := by
+  constructor
+  · rw [dimensions_where_charges_cancel hm]
+    constructor
+    · rintro (⟨-, -, a, -⟩ | a | ⟨-, a⟩)
+      · have e := h 3
+        rw [show n 3 = 3 * -n 0 by linarith, abs_mul, abs_neg, show |(3 : ℤ)| = 3 from rfl] at e
+        exact absurd (abs_eq_zero.1 (by linarith : |n 0| = 0)) h0
+      · exact a
+      · exact absurd (congrFun a 0) h0
+    · exact fun a => Or.inr (Or.inl a)
+  · intro e t s y ht
+    rw [Fin.sum_univ_three] at ht
+    simp only [mixedPowers, familyHypercharges, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val, pow_one, e 1, e 2, e 3, e 4]
+    ring
+
+/-- From four factors on the positron outweighs all other particles of one family -/
+private theorem six_beats_the_rest {r : ℕ} (hr : 4 ≤ r) :
+    (6 + 3 * 4 ^ r + 3 * 2 ^ r + 2 * 3 ^ r : ℤ) < 6 ^ r := by
+  induction r, hr using Nat.le_induction with
+  | base => norm_num
+  | succ k _ ih =>
+    have h2 : (0 : ℤ) < 2 ^ k := by positivity
+    have h3 : (0 : ℤ) < 3 ^ k := by positivity
+    have h4 : (0 : ℤ) < 4 ^ k := by positivity
+    rw [pow_succ, pow_succ, pow_succ, pow_succ]
+    linarith
+
+/-- **With hypercharge alone one family of quarks and leptons cancels in four dimensions only, if all its particles have
+the same handedness and no further fields help.** In sixths the hypercharges are `1` for six particles, `-4` and `2` for
+three each, `-3` for two and `6` for one, all written as left-handed particles. In `2 * m` dimensions their powers
+`m + 1` must have the sum zero. This was found by W. Yin (arXiv 2612.39697, December 2026). One family also does not
+cancel in six or more dimensions if each of the five kinds may be left-handed or right-handed as one likes, because the
+positron alone outweighs all other particles. -/
+theorem hypercharge_alone_wants_four_dimensions {m : ℕ} (hm : 1 ≤ m) :
+    (6 + 3 * (-4) ^ (m + 1) + 3 * 2 ^ (m + 1) + 2 * (-3) ^ (m + 1) + 6 ^ (m + 1) = (0 : ℤ) ↔ m = 2) ∧
+      (3 ≤ m → ∀ e : Fin 5 → ℤ, (∀ k, |e k| = 1) →
+        6 * e 0 + 3 * e 1 * (-4) ^ (m + 1) + 3 * e 2 * 2 ^ (m + 1) + 2 * e 3 * (-3) ^ (m + 1) +
+          e 4 * 6 ^ (m + 1) ≠ 0) := by
+  have second : 3 ≤ m → ∀ e : Fin 5 → ℤ, (∀ k, |e k| = 1) →
+      6 * e 0 + 3 * e 1 * (-4) ^ (m + 1) + 3 * e 2 * 2 ^ (m + 1) + 2 * e 3 * (-3) ^ (m + 1) +
+        e 4 * 6 ^ (m + 1) ≠ 0 := by
+    intro h3 e he h
+    have big := six_beats_the_rest (r := m + 1) (by omega)
+    have b0 : |6 * e 0| = 6 := by rw [abs_mul, he]; norm_num
+    have b1 : |3 * e 1 * (-4) ^ (m + 1)| = 3 * 4 ^ (m + 1) := by rw [abs_mul, abs_mul, he, abs_pow]; norm_num
+    have b2 : |3 * e 2 * 2 ^ (m + 1)| = 3 * 2 ^ (m + 1) := by rw [abs_mul, abs_mul, he, abs_pow]; norm_num
+    have b3 : |2 * e 3 * (-3) ^ (m + 1)| = 2 * 3 ^ (m + 1) := by rw [abs_mul, abs_mul, he, abs_pow]; norm_num
+    have b4 : |e 4 * 6 ^ (m + 1)| = 6 ^ (m + 1) := by rw [abs_mul, he, abs_pow]; norm_num
+    have c : e 4 * 6 ^ (m + 1) = -(6 * e 0 + 3 * e 1 * (-4) ^ (m + 1) + 3 * e 2 * 2 ^ (m + 1) +
+      2 * e 3 * (-3) ^ (m + 1)) := by linarith
+    have d : (6 : ℤ) ^ (m + 1) ≤ 6 + 3 * 4 ^ (m + 1) + 3 * 2 ^ (m + 1) + 2 * 3 ^ (m + 1) := by
+      have t1 := abs_add_le (6 * e 0 + 3 * e 1 * (-4) ^ (m + 1) + 3 * e 2 * 2 ^ (m + 1)) (2 * e 3 * (-3) ^ (m + 1))
+      have t2 := abs_add_le (6 * e 0 + 3 * e 1 * (-4) ^ (m + 1)) (3 * e 2 * 2 ^ (m + 1))
+      have t3 := abs_add_le (6 * e 0) (3 * e 1 * (-4) ^ (m + 1))
+      rw [c, abs_neg] at b4
+      linarith
+    linarith
+  refine ⟨⟨fun h => ?_, by rintro rfl; norm_num⟩, second⟩
+  rcases (by omega : m = 1 ∨ m = 2 ∨ 3 ≤ m) with rfl | rfl | h3
+  · norm_num at h
+  · rfl
+  · exact absurd (by simpa using h) (second h3 (fun _ => 1) (by simp))
+
+/-- **The more dimensions there are, the more different sizes of charge are needed: for one force of the kind of
+hypercharge and gravity in `4 * k` dimensions at least `k + 2`, unless the charged matter is its own mirror image or
+further fields help.** Let the sizes `a i` of the charges be positive and different, and let `c i` be the number of
+left-handed particles with the charge `a i` minus the number of those with the charge `-a i`. A right-handed particle
+counts as a left-handed one with the opposite charge. In `4 * k` dimensions the sums of the first, third and all further
+odd powers of the charges up to the power `2 * k + 1` have to be zero, which is textbook knowledge and not formalised.
+With `k + 1` sizes all numbers `c i` are then zero. For any `k + 2` sizes that are whole numbers there is a mixture that
+cancels. It contains every size, and all such mixtures are in the same proportion. In four dimensions, for example, five
+particles of charge `1`, four of charge `-2` and one of charge `3` cancel. -/
+theorem sizes_of_charge_in_many_dimensions (k : ℕ) :
+    (∀ a : Fin (k + 1) → ℝ, (∀ i, 0 < a i) → Function.Injective a → ∀ c : Fin (k + 1) → ℝ,
+        (∀ j ≤ k, ∑ i, c i * a i ^ (2 * j + 1) = 0) → c = 0) ∧
+      ∀ a : Fin (k + 2) → ℕ, (∀ i, 0 < a i) → Function.Injective a →
+        ∃ c : Fin (k + 2) → ℤ, (∀ i, c i ≠ 0) ∧ (∀ j ≤ k, ∑ i, c i * (a i : ℤ) ^ (2 * j + 1) = 0) ∧
+          ∀ d : Fin (k + 2) → ℤ, (∀ j ≤ k, ∑ i, d i * (a i : ℤ) ^ (2 * j + 1) = 0) → c 0 • d = d 0 • c := by
+  have first : ∀ a : Fin (k + 1) → ℝ, (∀ i, 0 < a i) → Function.Injective a → ∀ c : Fin (k + 1) → ℝ,
+      (∀ j ≤ k, ∑ i, c i * a i ^ (2 * j + 1) = 0) → c = 0 := by
+    intro a pos inj c h
+    have v := Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero (f := fun i => a i ^ 2) (v := fun i => c i * a i)
+      (fun i j hij => inj ((pow_left_inj₀ (pos i).le (pos j).le two_ne_zero).1 hij)) (fun j => by
+        rw [← h j (by omega)]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        ring)
+    funext i
+    exact (mul_eq_zero.1 (congrFun v i)).resolve_right (pos i).ne'
+  refine ⟨first, fun a pos inj => ?_⟩
+  -- dropping one size leaves `k + 1`
+  have drop : ∀ c : Fin (k + 2) → ℝ, (∀ j ≤ k, ∑ i, c i * (a i : ℝ) ^ (2 * j + 1) = 0) → ∀ l, c l = 0 → c = 0 := by
+    intro c h l hl
+    have v := first (fun i => a (l.succAbove i)) (fun i => by exact_mod_cast pos _)
+      (fun i j hij => l.succAbove_right_injective (inj (Nat.cast_injective (R := ℝ) hij))) (fun i => c (l.succAbove i))
+      (fun j hj => by
+        have := h j hj
+        rw [Fin.sum_univ_succAbove _ l, hl, zero_mul, zero_add] at this
+        exact this)
+    funext i
+    rcases Fin.eq_self_or_eq_succAbove l i with rfl | ⟨j, rfl⟩
+    · exact hl
+    · exact congrFun v j
+  -- a mixture exists: there are more sizes than conditions
+  obtain ⟨v, hv, v0⟩ : ∃ v : Fin (k + 2) → ℚ, (∀ j ≤ k, ∑ i, v i * (a i : ℚ) ^ (2 * j + 1) = 0) ∧ v ≠ 0 := by
+    have big : LinearMap.ker (Matrix.mulVecLin (Matrix.of fun (j : Fin (k + 1)) (i : Fin (k + 2)) =>
+        (a i : ℚ) ^ (2 * (j : ℕ) + 1))) ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt (by simp)
+    obtain ⟨v, hv, v0⟩ := (Submodule.ne_bot_iff _).1 big
+    refine ⟨v, fun j hj => ?_, v0⟩
+    have := congrFun (LinearMap.mem_ker.1 hv) ⟨j, by omega⟩
+    simp only [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply] at this
+    rw [← this]
+    exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  -- and one with whole numbers
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ) v
+  choose c hc using hb
+  have b0 : ((b : ℤ) : ℚ) ≠ 0 := by exact_mod_cast nonZeroDivisors.ne_zero b.2
+  have hc' : ∀ i, (c i : ℚ) = (b : ℤ) * v i := by
+    intro i
+    have := hc i
+    simpa [Algebra.smul_def] using this
+  have sol : ∀ j ≤ k, ∑ i, c i * (a i : ℤ) ^ (2 * j + 1) = 0 := by
+    intro j hj
+    have : ∑ i, (c i : ℚ) * (a i : ℚ) ^ (2 * j + 1) = 0 := by
+      simp only [hc', mul_assoc, ← Finset.mul_sum, hv j hj, mul_zero]
+    exact_mod_cast this
+  have real : ∀ d : Fin (k + 2) → ℤ, (∀ j ≤ k, ∑ i, d i * (a i : ℤ) ^ (2 * j + 1) = 0) →
+      ∀ j ≤ k, ∑ i, (d i : ℝ) * (a i : ℝ) ^ (2 * j + 1) = 0 := fun d hd j hj => by exact_mod_cast hd j hj
+  refine ⟨c, fun l hl => v0 (funext fun i => ?_), sol, fun d hd => ?_⟩
+  · have := congrFun (drop (fun i => (c i : ℝ)) (real c sol) l (by simp [hl])) i
+    have z : c i = 0 := by simpa using this
+    have := hc' i
+    rw [z, Int.cast_zero] at this
+    exact (mul_eq_zero.1 this.symm).resolve_left b0
+  · have := drop (fun i => (c 0 : ℝ) * d i - d 0 * c i) (fun j hj => by
+      have e1 := real c sol j hj
+      have e2 := real d hd j hj
+      simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum, e1, e2, mul_zero, sub_zero]) 0 (by ring)
+    funext i
+    have e := congrFun this i
+    simp only [Pi.zero_apply] at e
+    have : (c 0 * d i : ℤ) = d 0 * c i := by
+      have : (c 0 : ℝ) * d i = d 0 * c i := by linarith
+      exact_mod_cast this
+    simpa using this
+
+end HowManyDimensions
 
 end SMAnchor

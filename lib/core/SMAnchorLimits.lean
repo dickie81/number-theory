@@ -161,6 +161,9 @@ Results that the head of `SMAnchor` does not list:
   of masses, mixings and strengths is possible, and it fixes the numbers at the others, but the law does not say which
   energy a rule should name. The ratio of two masses hardly changes if both are light and, for quarks, if both mix in
   nearly the same way with the heavy quarks of the other kind.
+* **Whether zooming brings the same numbers back** (`numbers_never_come_back`): if all numbers of a world are the same
+  at two different energies and change by the law of first order in between, all of them are zero. So to this order the
+  Standard Model does not look the same again after zooming in by any factor.
 * **One neutrino without a mass and a rare decay of nuclei** (`two_partners_leave_two_windows`,
   `three_masses_leave_no_gap`): if the three neutrinos get their masses from the Higgs field and two heavy partners with
   masses of their own, one of them has no mass. With the measured gaps and mixings the number that sets how often a
@@ -193,6 +196,17 @@ Results that the head of `SMAnchor` does not list:
   tau are not among them without further particles in between. There are no big gaps either if every prime has its
   particle and the mass is how often, on average per tick, the prime divides the number of the tick
   (`primes_per_tick_leave_no_big_gap`).
+* **Primes as clocks** (`clocks_agree_only_at_the_top`, `loops_of_primes_and_their_clocks`,
+  `cost_of_a_tick_counts_clocks_at_the_top`, `new_clocks_start_when_no_hand_is_up`,
+  `masses_of_all_primes_return_together`, `alignment_rates_are_not_our_masses`): if every prime `p` is a clock whose
+  hand goes round once in `p` ticks, the hands of all clocks up to `p`, for `p` at least 3, point in the same direction
+  only once in `2 · 3 · 5 · … · p` ticks. In the simplest ball above these are, up to a shift by one, the ticks at which
+  the masses of all these primes are there together. If the mass of a particle were how often or how seldom this
+  happens, of any two masses the larger would be a whole multiple of the smaller, and that of the muon is not a whole
+  multiple of that of the electron. If every prime `p` is a closed loop instead and one lap takes `log p`, two different
+  loops that start together are never back at the start together. And if every power of a prime is a clock as well, the
+  logarithm of the number of a tick is the sum of `log p` over all clocks `p`, `p²`, `p³`, … that are at the top at this
+  tick.
 * **How high the powers have to be** (`tenth_powers_leave_a_mass_open`, `twelfth_powers_can_fix_three_masses`,
   `seventh_powers_leave_a_mass_open`, `eighth_powers_can_fix_three_masses`, `fourteenth_powers_leave_the_mixing_open`,
   `sixteenth_powers_can_fix_masses_and_mixing`): suppose that an energy depends on nothing but the tables of the quarks,
@@ -16360,6 +16374,145 @@ theorem quark_ratio_is_nearly_steady {x : ℝ → AllNumbers} {u d : ℝ → Fin
 
 end WhatTheLawLeavesOpen
 
+/-! ### Whether zooming brings the same numbers back
+
+Higher energies mean smaller distances. So going to higher energies is like zooming in. The numbers of the world change
+on the way, and one can ask whether they come back to the same values after zooming in by a certain factor. Then they
+would run around a closed loop, and the world would look the same again and again. Such things exist. Three particles
+with a suitable force between each two of them can have a sequence of bound states that repeats itself when one zooms by
+a fixed factor (E. Braaten and H.-W. Hammer, arXiv cond-mat/0410417).
+
+The question came up with the closed loops for the prime numbers in the section on primes as clocks below. For a space
+with such loops E. Leichtnam suggested that its flow is a change of scale of the kind that physicists use when they go
+to other energies (arXiv math/0603576, abstract and p. 2). For the numbers of the Standard Model the answer to the
+question is no, to first order, above the masses of all particles, and for neutrinos that have no mass or are their own
+antiparticles (`AllNumbersRun`). They all come back to the same values only if all of them are zero
+(`numbers_never_come_back`). That they stand still only if all of them are zero was shown above
+(`one_loop_rests_only_when_empty`). For theories in four dimensions whose forces are weak, loops of this kind were ruled
+out in general in 2012 (M. A. Luty, J. Polchinski and R. Rattazzi, arXiv 1204.5221, in perturbation theory, not
+formalised).
+
+How the proof goes. The strength of each force only grows or only falls, so it comes back only if the force is absent.
+Without forces the sum `S` of the squares of all masses never falls: its change is at least `2 S ^ 2`. So it comes back
+only if all masses are zero. Then the change of the Higgs field's own number `h` is `12 h ^ 2`, and the same argument
+works once more.
+-/
+
+section NoLoopInTheZoom
+
+open Matrix Filter Topology
+
+/-- What never falls and comes back to its old value has stood still in between. So a number `k` that is zero wherever
+the change of `f` is zero is zero all the way. -/
+private theorem back_means_still {f f' k : ℝ → ℝ} {a c : ℝ} (ac : a < c) (h : ∀ t ∈ Set.Icc a c, HasDerivAt f (f' t) t)
+    (up : ∀ t ∈ Set.Icc a c, 0 ≤ f' t) (e : f a = f c) (hk : ContinuousOn k (Set.Icc a c))
+    (h0 : ∀ t ∈ Set.Icc a c, f' t = 0 → k t = 0) : ∀ t ∈ Set.Icc a c, k t = 0 := by
+  have mono : MonotoneOn f (Set.Icc a c) := by
+    refine monotoneOn_of_deriv_nonneg (convex_Icc a c) (fun s hs => (h s hs).continuousAt.continuousWithinAt)
+      (fun s hs => (h s (interior_subset hs)).differentiableAt.differentiableWithinAt) fun s hs => ?_
+    rw [(h s (interior_subset hs)).deriv]
+    exact up s (interior_subset hs)
+  have const : ∀ s ∈ Set.Icc a c, f s = f a := fun s hs =>
+    le_antisymm ((mono hs ⟨ac.le, le_rfl⟩ hs.2).trans e.ge) (mono ⟨le_rfl, ac.le⟩ hs hs.1)
+  have inner : Set.EqOn k (fun _ => 0) (Set.Ioo a c) := fun t ht => by
+    have near : f =ᶠ[𝓝 t] fun _ => f a := by
+      filter_upwards [Icc_mem_nhds ht.1 ht.2] with s hs using const s hs
+    exact h0 t (Set.Ioo_subset_Icc_self ht)
+      ((h t (Set.Ioo_subset_Icc_self ht)).unique ((hasDerivAt_const t (f a)).congr_of_eventuallyEq near))
+  exact inner.of_subset_closure hk continuousOn_const Set.Ioo_subset_Icc_self (closure_Ioo ac.ne).ge
+
+/-- Without forces the sum of the squares of all masses never falls -/
+private theorem masses_grow_without_forces {b : Fin 3 → ℝ} {x : ℝ → AllNumbers} {t : ℝ} (h : AllNumbersRun b x t)
+    (g0 : (x t).2.2.1 = 0) : ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun u => massSum (x u)) (d + 2 * massSum (x t) ^ 2) t := by
+  have hq := h.quarks
+  have hl := h.leptons
+  rw [StandardModelRuns] at hq
+  obtain ⟨A, hA⟩ : ∃ A, A = of (x t).1.1 := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = of (x t).1.2 := ⟨_, rfl⟩
+  have sa := self_adjoint_square A
+  have sb := self_adjoint_square B
+  have hP := square_trace_runs (t := t) (F := fun u => of (x u).1.1)
+    (M := energyDrift (3 / 2) (-(3 / 2)) (massSum (x t)) A B)
+    (by simp [energyDrift, conjTranspose_add, conjTranspose_smul, sa, sb]) fun i j => by
+      refine ((hq i j).1).congr_deriv ?_
+      simp [massSum, g0, hA, hB]
+  have hQ := square_trace_runs (t := t) (F := fun u => of (x u).1.2)
+    (M := energyDrift (3 / 2) (-(3 / 2)) (massSum (x t)) B A)
+    (by simp [energyDrift, conjTranspose_add, conjTranspose_smul, sa, sb]) fun i j => by
+      refine ((hq i j).2).congr_deriv ?_
+      simp [massSum, g0, hA, hB]
+  have hY : HasDerivAt (fun u => ∑ i, (x u).2.1 i ^ 2)
+      (∑ i, 2 * (x t).2.1 i * ((3 / 2 * (x t).2.1 i ^ 2 + massSum (x t)) * (x t).2.1 i)) t := by
+    refine HasDerivAt.fun_sum fun i _ => ?_
+    have e := (hl i).fun_pow 2
+    refine e.congr_deriv ?_
+    simp [g0]
+  have all := ((hP.const_mul 3).add (hQ.const_mul 3)).add hY
+  have up : 0 ≤ 9 * ((A * Aᴴ - B * Bᴴ) * (A * Aᴴ - B * Bᴴ)ᴴ).trace.re + 3 * ∑ i, (x t).2.1 i ^ 4 :=
+    add_nonneg (mul_nonneg (by norm_num) (square_weight_nonneg _))
+      (mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ => by positivity))
+  refine ⟨_, up, (show HasDerivAt (fun u => massSum (x u)) _ t from all).congr_deriv ?_⟩
+  have hS : massSum (x t) = 3 * (A * Aᴴ).trace.re + 3 * (B * Bᴴ).trace.re + ∑ i, (x t).2.1 i ^ 2 := by
+    rw [hA, hB, massSum]
+  have hy : ∑ i, 2 * (x t).2.1 i * ((3 / 2 * (x t).2.1 i ^ 2 + massSum (x t)) * (x t).2.1 i) =
+      3 * ∑ i, (x t).2.1 i ^ 4 + 2 * massSum (x t) * ∑ i, (x t).2.1 i ^ 2 := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [hy, ← hA, ← hB, conjTranspose_sub, sa, sb]
+  simp only [energyDrift, Matrix.add_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.sub_mul, Matrix.mul_sub, trace_add,
+    trace_sub, trace_smul, smul_eq_mul, Complex.add_re, Complex.sub_re, Complex.re_ofReal_mul]
+  rw [trace_mul_comm (B * Bᴴ) (A * Aᴴ)]
+  linear_combination -(2 * massSum (x t)) * hS
+
+/-- **To first order in the Standard Model, if the neutrinos have no mass or are their own antiparticles, the numbers of
+a world never all come back to the same values at another energy, unless all of them are zero.** The numbers are the
+strengths of the three forces, the masses of quarks and charged leptons, the mixing of the quarks and the Higgs field's
+own number. Let them change by the law at all energies from `t₁` to `t₂`. If the strength of one of the three forces has
+the same size at both ends, it is zero all the way. If this is so for all three forces, and if the sum of the squares of
+all masses and the Higgs field's own number are also the same at both ends, then all numbers are zero all the way: there
+are no forces, no masses and no mixing. These sizes do not change if the three families are turned into each other. So
+the numbers do not come back up to such a turn either. The numbers `b` say how the strengths change. They may have any
+values other than zero, and in the Standard Model they are `41 / 10`, `-19 / 6` and `-7`. -/
+theorem numbers_never_come_back {b : Fin 3 → ℝ} (hb : ∀ i, b i ≠ 0) {x : ℝ → AllNumbers} {t₁ t₂ : ℝ} (h12 : t₁ < t₂)
+    (h : ∀ t ∈ Set.Icc t₁ t₂, AllNumbersRun b x t) :
+    (∀ i, (x t₁).2.2.1 i ^ 2 = (x t₂).2.2.1 i ^ 2 → ∀ t ∈ Set.Icc t₁ t₂, (x t).2.2.1 i = 0) ∧
+      ((∀ i, (x t₁).2.2.1 i ^ 2 = (x t₂).2.2.1 i ^ 2) → massSum (x t₁) = massSum (x t₂) →
+        (x t₁).2.2.2 = (x t₂).2.2.2 → ∀ t ∈ Set.Icc t₁ t₂, x t = 0) := by
+  have forces : ∀ i, (x t₁).2.2.1 i ^ 2 = (x t₂).2.2.1 i ^ 2 → ∀ t ∈ Set.Icc t₁ t₂, (x t).2.2.1 i = 0 := fun i e => by
+    refine back_means_still (f := fun t => b i * (x t).2.2.1 i ^ 2) (f' := fun t => 2 * b i ^ 2 * (x t).2.2.1 i ^ 4) h12
+      (fun t ht => ?_) (fun t _ => by positivity) (by simp only [e])
+      (fun t ht => ((h t ht).strengths i).continuousAt.continuousWithinAt) fun t _ h0 => ?_
+    · exact ((((h t ht).strengths i).fun_pow 2).const_mul (b i)).congr_deriv (by push_cast; ring)
+    · exact eq_zero_of_pow_eq_zero (n := 4)
+        ((mul_eq_zero.1 h0).resolve_left (mul_ne_zero two_ne_zero (pow_ne_zero 2 (hb i))))
+  refine ⟨forces, fun hg hm hh => ?_⟩
+  have g0 : ∀ t ∈ Set.Icc t₁ t₂, (x t).2.2.1 = 0 := fun t ht => funext fun i => forces i (hg i) t ht
+  choose! d d0 hd using fun t (ht : t ∈ Set.Icc t₁ t₂) => masses_grow_without_forces (h t ht) (g0 t ht)
+  have S0 := back_means_still (k := fun t => massSum (x t)) h12 hd
+    (fun t ht => add_nonneg (d0 t ht) (by positivity)) hm (fun t ht => (hd t ht).continuousAt.continuousWithinAt)
+    fun t ht e => eq_zero_of_pow_eq_zero (n := 2) (by nlinarith [d0 t ht, sq_nonneg (massSum (x t))])
+  have parts : ∀ t ∈ Set.Icc t₁ t₂, (x t).1.1 = 0 ∧ (x t).1.2 = 0 ∧ (x t).2.1 = 0 := fun t ht => by
+    have e := S0 t ht
+    have a := square_weight_nonneg (of (x t).1.1)
+    have c := square_weight_nonneg (of (x t).1.2)
+    have y : 0 ≤ ∑ i, (x t).2.1 i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    simp only [massSum] at e
+    have y0 : ∑ i, (x t).2.1 i ^ 2 = 0 := by linarith
+    exact ⟨zero_of_trace (G := of (x t).1.1) (by linarith), zero_of_trace (G := of (x t).1.2) (by linarith),
+      funext fun i => eq_zero_of_pow_eq_zero (n := 2)
+        ((Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg _).1 y0 i (Finset.mem_univ i))⟩
+  have l0 := back_means_still (f := fun t => (x t).2.2.2) (f' := fun t => 12 * (x t).2.2.2 ^ 2)
+    (k := fun t => (x t).2.2.2) h12 (fun t ht => (h t ht).higgs.congr_deriv (by
+      obtain ⟨p1, p2, p3⟩ := parts t ht
+      simp [g0 t ht, S0 t ht, massFourthSum, p1, p2, p3]))
+    (fun t _ => by positivity) hh (fun t ht => (h t ht).higgs.continuousAt.continuousWithinAt)
+    fun t _ e => eq_zero_of_pow_eq_zero (n := 2) (by linarith)
+  intro t ht
+  obtain ⟨p1, p2, p3⟩ := parts t ht
+  exact Prod.ext (Prod.ext p1 p2) (Prod.ext p3 (Prod.ext (g0 t ht) (l0 t ht)))
+
+end NoLoopInTheZoom
+
 /-! ### One neutrino without a mass and a rare decay of nuclei
 
 In the smallest matter that has a few plain features of our world there are three neutrinos and two partners of theirs,
@@ -18802,6 +18955,237 @@ theorem primes_per_tick_leave_no_big_gap {p q : ℕ} (hp : p.Prime) (hq : q.Prim
       one_div_lt_one_div_of_lt (pos hp) (by linarith)⟩
   refine le_trans ?_ (Set.encard_le_encard sub)
   rw [Set.encard_coe_eq_coe_finsetCard, Finset.card_image_of_injective s inj, h2]
+
+/-! ### Primes as clocks
+
+Take every prime `p` as a clock whose hand goes round once in `p` ticks, and let all hands start at the top. How often
+is the clock of a prime `p` from 3 on aligned with the clocks of all smaller primes? Once in as many ticks as the
+product `2 · 3 · 5 · … · p` says, and then all these hands are at the top (`clocks_agree_only_at_the_top`). A new prime
+is the opposite case: at its tick none of the older hands is at the top (`new_clocks_start_when_no_hand_is_up`). In the
+simplest growing ball the ticks of alignment are, up to a shift by one, those at which the masses of all primes up to
+`p` are there together (`masses_of_all_primes_return_together`).
+
+There is a second picture of this kind. C. Deninger proposed a space with a flow in which every prime `p` is a closed
+loop, and in a series of papers of December 2026 on such a space (OpenAI, *The arithmetic tensor curve*) one lap takes
+the time `log p`. Two different loops that start together are never back at the start together, because no power of one
+prime is a power of another. But the times for one lap of each loop up to `N`, added up, are the logarithm of the
+product above, which is the number of ticks after which the clocks are aligned for the first time
+(`loops_of_primes_and_their_clocks`). Nothing from these papers is used here.
+
+In these papers a matrix of rank `n` whose two indices are at the distance 1 has the cost `log n`. The cost of the tick
+`n` in this sense splits over the clocks. If every power of a prime is a clock as well, `log n` is the sum over the
+primes `p` of `log p` times the number of the clocks `p`, `p²`, `p³`, … whose hand is at the top at the tick `n`
+(`cost_of_a_tick_counts_clocks_at_the_top`). This is the fact that a whole number is a product of primes in only one
+way.
+
+As a rule for masses the alignment of the clocks fails. The list of these numbers has big gaps, unlike the list in
+`primes_per_tick_leave_no_big_gap`. But of any two of them the larger is a whole multiple of the smaller, and the mass
+of the muon is not a whole multiple of that of the electron (`alignment_rates_are_not_our_masses`). Products of a cost
+with how often or how seldom the clocks are aligned do not give the masses either (by a program, not formalised; the
+numbers are in the note). All of this is elementary. It says something about whole numbers, and nothing here says that
+particles are primes.
+
+How the proofs go. If the hands of 2 and 3 agree at the time `t`, then `t / 2 - t / 3 = t / 6` is a whole number, and so
+`t` is one. If the hand of `p` agrees with that of 2 as well, `p` divides `2 t`, and so it divides `t`. A number that is
+a multiple of each of these primes is a multiple of their product.
+-/
+
+/-- A number is a multiple of every prime up to `N` exactly if it is a multiple of their product -/
+private theorem clocks_at_the_top (N n : ℕ) : (∀ p, p.Prime → p ≤ N → p ∣ n) ↔ primorial N ∣ n := by
+  constructor
+  · intro h
+    refine Finset.prod_primes_dvd n (fun p hp => ?_) (fun p hp => ?_)
+    · exact (Finset.mem_filter.1 hp).2.prime
+    · have := Finset.mem_filter.1 hp
+      exact h p this.2 (by simpa [Nat.lt_succ_iff] using this.1)
+  · intro h p pp hp
+    refine dvd_trans (Finset.dvd_prod_of_mem (fun p => p) ?_) h
+    simp [pp, hp]
+
+/-- **If every prime `p` is a clock whose hand goes round once in `p` ticks, and all hands start at the top, the hands
+of all clocks up to `N`, for `N` at least 3, point in the same direction exactly at the multiples of the product of
+these primes.** Then all of them are at the top. The time `t` may be any real number, so this also holds for hands that
+glide from tick to tick. For the primes up to 3, 5, 7 and 11 the product is 6, 30, 210 and 2310. These products are
+called primorials. -/
+theorem clocks_agree_only_at_the_top {N : ℕ} (hN : 3 ≤ N) (t : ℝ) :
+    (∀ p q : ℕ, p.Prime → q.Prime → p ≤ N → q ≤ N → Int.fract (t / p) = Int.fract (t / q)) ↔
+      ∃ k : ℤ, t = k * (primorial N : ℝ) := by
+  constructor
+  · intro h
+    obtain ⟨z, hz⟩ := Int.fract_eq_fract.1 (h 2 3 Nat.prime_two Nat.prime_three (by omega) hN)
+    have ht : t = ((6 * z : ℤ) : ℝ) := by
+      push_cast at hz ⊢
+      linarith
+    have hd : primorial N ∣ (6 * z).natAbs := by
+      refine (clocks_at_the_top N _).1 fun p pp hp => ?_
+      obtain ⟨w, hw⟩ := Int.fract_eq_fract.1 (h 2 p Nat.prime_two pp (by omega) hp)
+      have p0 : (p : ℝ) ≠ 0 := by exact_mod_cast pp.ne_zero
+      have e : (p : ℤ) * (6 * z) - 2 * (6 * z) = 2 * p * w := by
+        have : (p : ℝ) * t - 2 * t = 2 * p * w := by
+          rw [← hw]
+          push_cast
+          field_simp
+        rw [ht] at this
+        exact_mod_cast this
+      have d2 : (p : ℤ) ∣ 2 * (6 * z) := ⟨6 * z - 2 * w, by linarith⟩
+      have d3 : p ∣ 2 * (6 * z).natAbs := by
+        have := Int.natAbs_dvd_natAbs.2 d2
+        simpa [Int.natAbs_mul] using this
+      rcases pp.dvd_mul.1 d3 with a | a
+      · obtain rfl : p = 2 := (Nat.prime_dvd_prime_iff_eq pp Nat.prime_two).1 a
+        exact Int.natCast_dvd.1 ⟨3 * z, by push_cast; ring⟩
+      · exact a
+    obtain ⟨c, hc⟩ := Int.natCast_dvd.2 hd
+    refine ⟨c, ?_⟩
+    rw [ht, hc]
+    push_cast
+    ring
+  · rintro ⟨k, rfl⟩ p q pp pq hp hq
+    have key : ∀ r : ℕ, r.Prime → r ≤ N → Int.fract ((k : ℝ) * (primorial N : ℝ) / r) = 0 := by
+      intro r pr hr
+      obtain ⟨c, hc⟩ := (clocks_at_the_top N (primorial N)).2 dvd_rfl r pr hr
+      have r0 : (r : ℝ) ≠ 0 := by exact_mod_cast pr.ne_zero
+      have : (k : ℝ) * (primorial N : ℝ) / r = ((k * c : ℤ) : ℝ) := by
+        rw [hc]
+        push_cast
+        field_simp
+      rw [this, Int.fract_intCast]
+    rw [key p pp hp, key q pq hq]
+
+/-- **If every prime `p` is a closed loop and one lap takes the time `log p`, two different loops that start together
+are never back at the start together. And the times for one lap of each loop up to `N`, added up, are the logarithm of
+the product of these primes.** In the first part one loop makes `k` laps and the other one `l` laps in the same time,
+and then both numbers are zero. The reason is that no power of a prime is a power of another prime, apart from the power
+0. For `N` at least 3 the product in the second part is the number of ticks after which the clocks of these primes are
+aligned for the first time (`clocks_agree_only_at_the_top`). Textbook. -/
+theorem loops_of_primes_and_their_clocks :
+    (∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ k l : ℕ, k * Real.log p = l * Real.log q → k = 0 ∧ l = 0) ∧
+      ∀ N : ℕ, Real.exp (∑ p ∈ Finset.range (N + 1) with p.Prime, Real.log p) = primorial N := by
+  refine ⟨fun p q hp hq hpq k l e => ?_, fun N => ?_⟩
+  · have e1 : p ^ k = q ^ l := by
+      have e2 := congrArg Real.exp e
+      rw [← Real.log_pow, ← Real.log_pow, Real.exp_log (by have := hp.pos; positivity),
+        Real.exp_log (by have := hq.pos; positivity)] at e2
+      exact_mod_cast e2
+    have k0 : k = 0 := by
+      by_contra k0
+      exact hpq ((Nat.prime_dvd_prime_iff_eq hp hq).1 (hp.dvd_of_dvd_pow (e1 ▸ dvd_pow_self p k0)))
+    have l0 : l = 0 := by
+      by_contra l0
+      rw [k0, pow_zero] at e1
+      exact hq.one_lt.ne' (Nat.dvd_one.1 (e1 ▸ dvd_pow_self q l0))
+    exact ⟨k0, l0⟩
+  · rw [Real.exp_sum, primorial, Nat.cast_prod]
+    exact Finset.prod_congr rfl fun p hp => Real.exp_log (by exact_mod_cast (Finset.mem_filter.1 hp).2.pos)
+
+/-- **If every power `p ^ k` of a prime is a clock whose hand goes round once in `p ^ k` ticks, and all hands start at
+the top, the logarithm of the number `n` of a tick is the sum over all primes `p` of `log p` times the number of the
+clocks `p`, `p²`, `p³`, … whose hand is at the top at the tick `n`, for every `n` from 1 on.** The hand of the clock
+`p ^ k` is at the top at the tick `n` if `p ^ k` divides `n`. Only primes up to `n` and powers up to the `n`-th can do
+that, so the sum and the count stop there. At the tick 12, for example, the clocks 2, 4 and 3 are at the top, and
+`log 2 + log 2 + log 3 = log 12`. In the series of papers *The arithmetic tensor curve* (OpenAI, December 2026) a matrix
+of rank `n` whose two indices are at the distance 1 has the cost `log n`. So the cost of a tick is the cost `log p` of
+each prime times the number of its clocks that are at the top. This is the fact that a whole number is a product of
+primes in only one way. Textbook. -/
+theorem cost_of_a_tick_counts_clocks_at_the_top {n : ℕ} (hn : n ≠ 0) :
+    Real.log n = ∑ p ∈ Finset.range (n + 1) with p.Prime,
+      Real.log p * (Finset.card {k ∈ Finset.Icc 1 n | p ^ k ∣ n} : ℝ) := by
+  have key : ∀ p : ℕ, p.Prime → Finset.card {k ∈ Finset.Icc 1 n | p ^ k ∣ n} = n.factorization p := by
+    intro p hp
+    have h1 : ({k ∈ Finset.Icc 1 n | p ^ k ∣ n} : Finset ℕ) = Finset.Icc 1 (n.factorization p) := by
+      ext k
+      simp only [Finset.mem_filter, Finset.mem_Icc]
+      rw [hp.pow_dvd_iff_le_factorization hn]
+      have := Nat.factorization_lt p hn
+      omega
+    rw [h1, Nat.card_Icc]
+    omega
+  have hsub : n.factorization.support ⊆ {p ∈ Finset.range (n + 1) | p.Prime} := by
+    intro p hp
+    rw [Nat.support_factorization] at hp
+    have hle := Nat.le_of_mem_primeFactors hp
+    exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega), Nat.prime_of_mem_primeFactors hp⟩
+  rw [Real.log_nat_eq_sum_factorization, Finsupp.sum, Finset.sum_subset hsub]
+  · refine Finset.sum_congr rfl fun p hp => ?_
+    rw [key p (Finset.mem_filter.1 hp).2]
+    ring
+  · intro p _ hp
+    rw [Finsupp.notMem_support_iff] at hp
+    rw [hp]
+    simp
+
+/-- **A number from 2 on is prime exactly if at this tick no clock of a smaller prime has its hand at the top. And one
+tick after the hands of all clocks up to `N` have been at the top together, the number of the tick is a multiple only of
+primes larger than `N`.** The clock of `p` has its hand at the top at the tick `n` if `p` divides `n`. The second part
+is the step in Euclid's proof that there are infinitely many primes. For example, 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 =
+59 · 509. -/
+theorem new_clocks_start_when_no_hand_is_up {n : ℕ} (hn : 2 ≤ n) :
+    (n.Prime ↔ ∀ p, p.Prime → p < n → ¬ p ∣ n) ∧
+      ∀ N, primorial N ∣ n → ∀ q, q.Prime → q ∣ n + 1 → N < q := by
+  refine ⟨⟨fun h p pp hp d => hp.ne ((Nat.prime_dvd_prime_iff_eq pp h).1 d), fun h => ?_⟩, fun N h q hq d => ?_⟩
+  · have m := Nat.minFac_prime (show n ≠ 1 by omega)
+    rcases (Nat.minFac_le (show 0 < n by omega)).lt_or_eq with a | a
+    · exact absurd (Nat.minFac_dvd n) (h _ m a)
+    · exact a ▸ m
+  · by_contra! c
+    have a := (clocks_at_the_top N n).2 h q hq c
+    exact hq.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right a).1 d))
+
+/-- **If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the masses
+that belong to the primes up to `N` are all there together after `l` ticks exactly if `l + 1` is a multiple of the
+product of these primes.** The masses that belong to the prime `p` are `2 - 2 cos (k π / p)` with `k = 1, …, p - 1`.
+They are there for the first time after `p - 1` ticks, and their product is `p` (`each_tick_splits_a_prime`). This says
+something about whole numbers and nothing about particles. -/
+theorem masses_of_all_primes_return_together (N l : ℕ) :
+    (∀ p : ℕ, p.Prime → p ≤ N → ∀ k ∈ Finset.Icc 1 (p - 1),
+      IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / p))) ↔ primorial N ∣ l + 1 := by
+  rw [← clocks_at_the_top N (l + 1)]
+  have one : ∀ p : ℕ, p.Prime → ∀ k ∈ Finset.Icc 1 (p - 1),
+      (IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / p)) ↔ p ∣ l + 1) := by
+    intro p pp k hk
+    have e : p - 1 + 1 = p := Nat.sub_add_cancel pp.one_le
+    have r : ((p - 1 : ℕ) : ℝ) + 1 = p := by exact_mod_cast e
+    obtain ⟨k1, k2⟩ := Finset.mem_Icc.1 hk
+    have c : Nat.Coprime k (p - 1 + 1) := by
+      rw [e]
+      exact (Nat.coprime_of_lt_prime (by omega) (by omega) pp).symm
+    have := (each_tick_splits_a_prime (p - 1)).2 k hk c l
+    rwa [r, e] at this
+  constructor
+  · intro h p pp hp
+    have m : 1 ∈ Finset.Icc 1 (p - 1) := Finset.mem_Icc.2 ⟨le_rfl, by have := pp.two_le; omega⟩
+    exact (one p pp 1 m).1 (h p pp hp 1 m)
+  · intro h p pp hp k hk
+    exact (one p pp k hk).2 (h p pp hp)
+
+/-- **If every particle had a prime, and its mass were how often, or how seldom, the clock of this prime is aligned with
+the clocks of all smaller primes, no two particles would have the ratio of the masses of muon and electron.** The clock
+of `p` is aligned with them once in `2 · 3 · 5 · … · p` ticks. So two such masses differ by a whole factor. For the
+primes 5 and 11, for example, it is 7 · 11 = 77. The measured ratio of muon and electron is 206.768. All that is used is
+that it lies between 206.7 and 206.8. -/
+theorem alignment_rates_are_not_our_masses (M N : ℕ) :
+    ¬ ((206.7 : ℝ) < (primorial N : ℝ) / primorial M ∧ (primorial N : ℝ) / primorial M < 206.8) := by
+  rintro ⟨a, b⟩
+  have pos : ∀ K : ℕ, (0 : ℝ) < primorial K := fun K => by exact_mod_cast primorial_pos K
+  have step : ∀ {K L : ℕ}, K ≤ L → primorial K ∣ primorial L := fun {K L} h =>
+    (clocks_at_the_top K _).1 fun p pp hp => (clocks_at_the_top L _).2 dvd_rfl p pp (hp.trans h)
+  rcases le_total M N with h | h
+  · obtain ⟨c, hc⟩ := step h
+    have e : (primorial N : ℝ) / primorial M = c := by
+      rw [hc]
+      push_cast
+      field_simp [(pos M).ne']
+    rw [e] at a b
+    have a' : 206 < c := by
+      have : (206 : ℝ) < c := by linarith
+      exact_mod_cast this
+    have b' : c < 207 := by
+      have : (c : ℝ) < 207 := by linarith
+      exact_mod_cast this
+    omega
+  · have : (primorial N : ℝ) ≤ primorial M := by exact_mod_cast Nat.le_of_dvd (primorial_pos M) (step h)
+    have : (primorial N : ℝ) / primorial M ≤ 1 := (div_le_one (pos M)).2 this
+    linarith
 
 /-! ### A ball without a favourite
 

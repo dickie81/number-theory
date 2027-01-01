@@ -2440,6 +2440,12 @@ The module proves:
   `|u_i² − u_k² − Σ_j (|V_ij|² − |V_kj|²) d_j²| ≤ C` on an open interval that contains `a` and `c`, then
   `u_i(c)/u_k(c) = e^r · u_i(a)/u_k(a)` with `|r| ≤ (3/2) C |c − a|`, and the same holds with the two kinds of quarks
   exchanged.
+- **Whether zooming brings the same numbers back** (`SMAnchor.numbers_never_come_back`): let `b₁, b₂, b₃` be real
+  numbers other than zero, let `t₁ < t₂`, and let the numbers of a world obey the equations of first order
+  (`SMAnchor.AllNumbersRun`) for all `t` with `t₁ ≤ t ≤ t₂`. If `g_i(t₁)² = g_i(t₂)²` for one of the strengths, then
+  `g_i(t) = 0` for all these `t`. Suppose that this holds for all three strengths, that the sum
+  `S = 3 tr(AA*) + 3 tr(BB*) + Σ y_i²` of the squares of all masses has the same value at `t₁` and `t₂`, and that the
+  Higgs field's own number has as well. Then all numbers are zero for all these `t`.
 - **One neutrino without a mass and a rare decay of nuclei** (`SMAnchor.two_partners_leave_two_windows`,
   `SMAnchor.three_masses_leave_no_gap`): let `M` be a complex table with three rows and two columns, `S` a complex table
   with two rows and two columns, `U` a unitary matrix with three rows and `m₁, m₂, m₃ ≥ 0`, with
@@ -2501,6 +2507,18 @@ The module proves:
   And let `p` and `q` be prime numbers, `0 ≤ c ≤ 1`, and let `k ≥ 0` be a whole number with `2^k/(q − c) < 1/(p − c)`.
   Then at least `k` different numbers `1/(r − c)` with a prime number `r` lie strictly between `1/(q − c)` and
   `1/(p − c)`.
+- **Primes as clocks** (`SMAnchor.clocks_agree_only_at_the_top`, `SMAnchor.loops_of_primes_and_their_clocks`,
+  `SMAnchor.cost_of_a_tick_counts_clocks_at_the_top`, `SMAnchor.new_clocks_start_when_no_hand_is_up`,
+  `SMAnchor.masses_of_all_primes_return_together`, `SMAnchor.alignment_rates_are_not_our_masses`): write `N#` for the
+  product of all prime numbers up to `N`. Let `N ≥ 3` and let `t` be a real number. The fractional parts of `t/p` for
+  the prime numbers `p ≤ N` are all equal exactly if `t` is a whole multiple of `N#`. A whole number `n ≥ 2` is prime
+  exactly if no smaller prime number divides it, and if `N#` divides `n`, every prime number that divides `n + 1` is
+  larger than `N`. Let again `a_k = 2` and `b_k = −1` for all `k`, and let `l ≥ 0`. All numbers `2 − 2 cos(kπ/p)` with a
+  prime number `p ≤ N` and `1 ≤ k ≤ p − 1` are eigenvalues of `J_l` exactly if `N#` divides `l + 1`. And there are no
+  natural numbers `M` and `N` for which `N#/M#` lies between 206.7 and 206.8. If `p` and `q` are different prime numbers
+  and `k log p = l log q` for natural numbers `k` and `l`, both are zero, and `exp(Σ_{p ≤ N} log p) = N#`, where the sum
+  runs over prime numbers. And for every natural number `n ≥ 1`,
+  `log n = Σ_{p ≤ n} log p · #{k : 1 ≤ k ≤ n, p^k divides n}`, where the sum runs over prime numbers.
 - **A ball without a favourite** (`SMAnchor.no_favourite_leaves_one_function`,
   `SMAnchor.square_root_ties_have_no_favourite`, `SMAnchor.masses_rest_like_equal_charges`,
   `SMAnchor.no_favourite_leaves_no_big_gap`): let `a` be a real number and `g > 0`. For every `n ≥ 0` let `T_n` be a
@@ -2550,6 +2568,24 @@ The module proves:
   have whole numbers `c₁, c₂, c₃` as their values at `A = U D_m Rᴴ`, then `c₁ ≥ 829`, `c₂ ≥ 686,000` and
   `c₃ ≥ 568,000,000`. For `n` different real numbers `x_i` and every `ε > 0` there is a polynomial of degree `n` with
   whole numbers as coefficients that has `n` different real zeros `y_i` with `|y_i − x_i| < ε`.
+- **In how many dimensions the charges of quarks and leptons cancel**
+  (`SMAnchor.from_six_dimensions_only_mirror_matter`, `SMAnchor.dimensions_where_charges_cancel`,
+  `SMAnchor.families_fit_only_four_dimensions`, `SMAnchor.hypercharge_alone_wants_four_dimensions`,
+  `SMAnchor.sizes_of_charge_in_many_dimensions`): for a natural number `r`, real numbers `Y₀, …, Y₄`, whole numbers
+  `n₀, …, n₄` and real numbers `t₁, t₂, t₃, s, y` let `S_r = n₀ Q + n₁ U + n₂ D + n₃ L + n₄ E`, where
+  `Q = Σᵢ ((tᵢ + s + Y₀y)^r + (tᵢ − s + Y₀y)^r)`, `U = Σᵢ (−tᵢ + Y₁y)^r`, `D = Σᵢ (−tᵢ + Y₂y)^r`,
+  `L = (s + Y₃y)^r + (−s + Y₃y)^r` and `E = (Y₄y)^r`. Say that the charges cancel for `m` if `S_{m+1} = 0` for all
+  `s, y` and all `t` with `t₁ + t₂ + t₃ = 0`. For `m ≥ 3` they cancel exactly if `n₀ = 0`, `n₁ + n₂ = 0`, one of
+  `n₁ = 0` and `Y₁ = Y₂` holds, `n₃ = 0` or `Y₃ = 0` with `m` even, and one of `n₄ = 0` and `Y₄ = 0` holds. Now let
+  `Y = (1, −4, 2, −3, 6)` and `m ≥ 1`. Then the charges cancel exactly in these three cases. First, `m = 1`,
+  `2n₀ + n₁ + n₂ = 0`, `3n₀ + n₃ = 0` and `n₀ + 8n₁ + 2n₂ + 3n₃ + 6n₄ = 0`. Second, `m = 2` and all `n_k` are equal.
+  Third, `m ≥ 3` and all `n_k` are zero. So if all `|n_k|` are equal and not zero, they cancel exactly if `m = 2` and
+  all `n_k` are equal, and then `S₁ = 0` as well. For `m ≥ 1` the number
+  `6 + 3(−4)^(m+1) + 3·2^(m+1) + 2(−3)^(m+1) + 6^(m+1)` is zero exactly for `m = 2`. For `m ≥ 3` it is also not zero if
+  each of its five terms is given any sign. Let `a₀, …, a_k` be different positive real numbers. If `Σ cᵢ aᵢ^(2j+1) = 0`
+  for all `j ≤ k`, all `cᵢ` are zero. For `k + 2` different positive whole numbers `aᵢ` there are whole numbers `cᵢ`,
+  none of them zero, with `Σ cᵢ aᵢ^(2j+1) = 0` for all `j ≤ k`, and every list `d` of whole numbers with the same
+  property satisfies `c₀ d = d₀ c`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4758,6 +4794,18 @@ an arithmetic home and show where that home stops.
   rule may name an energy, or be about particles at rest, each at its own energy, like Koide's relation. So whoever
   wants to say exactly how many times heavier the muon is than the electron must say at which energy, or speak of
   particles at rest.
+- **To first order in the Standard Model, above the masses of all particles, the numbers of a world never all come back
+  to the same values when one goes to higher energies, unless all of them are zero. This holds if the neutrinos have no
+  mass or are their own antiparticles.** (`SMAnchor.numbers_never_come_back`) The numbers are the strengths of the three
+  forces, the masses of quarks and charged leptons, the mixing of the quarks and the Higgs field's own number. Going to
+  higher energies is like zooming in. One could think of a world that looks the same again after zooming in by a certain
+  factor, and then again and again. Its numbers would run around a closed loop. Systems of this kind exist, for example
+  three particles with a suitable force between each two of them, whose bound states repeat when one zooms by a fixed
+  factor. The Standard Model is not like this. The strength of each force only grows or only falls, and without forces
+  the sum of the squares of all masses only grows. The question came up with a space in number theory on which every
+  prime number is a closed loop of a flow. It has been suggested that this flow is a change of scale of the kind that
+  physicists use when they go to other energies. The result says nothing about that space. It is about all numbers
+  together and about the strength of each force alone. That a single mass never comes back is not shown.
 - **If nature tells some particles apart only by their masses, the ratio of two of these masses rests at an energy
   exactly if the law gives both masses the same pace there.** (`SMAnchor.ratio_rests_only_at_equal_paces`) This is not
   tied to first order, and there may be unknown particles, as long as these treat the particles in question alike. In
@@ -4904,6 +4952,35 @@ an arithmetic home and show where that home stops.
   If one may choose a prime for every known particle and leave out all others, any masses can be matched as closely as
   one likes (not formalised), and then nothing is explained. That masses have to do with primes at all is a question
   that was tried here, not known physics. The facts about whole numbers are textbook mathematics.
+- **If every prime number `p` is a clock whose hand goes round once in `p` steps, and all hands start at the top, then
+  for every prime number `p` from 3 on the clocks of all prime numbers up to `p` are aligned only once in `2·3·5·…·p`
+  steps. If the mass of a particle were how often or how seldom this happens, of any two masses the larger would be a
+  whole multiple of the smaller, and the mass of the muon is not a whole multiple of that of the electron.**
+  (`SMAnchor.clocks_agree_only_at_the_top`, `SMAnchor.loops_of_primes_and_their_clocks`,
+  `SMAnchor.cost_of_a_tick_counts_clocks_at_the_top`, `SMAnchor.new_clocks_start_when_no_hand_is_up`,
+  `SMAnchor.masses_of_all_primes_return_together`, `SMAnchor.alignment_rates_are_not_our_masses`) Aligned means that all
+  hands point in the same direction, and then all of them are at the top. A new prime number is the opposite case: at
+  its step none of the older hands is at the top. In the simplest growing ball the steps of alignment are, up to a shift
+  by one, those at which the masses of all these prime numbers are there together. As a list of masses, these numbers
+  have big gaps, as the real masses have. But the muon has 206.768 times the mass of the electron. The nearest three
+  clocks for electron, muon and tau are those of 11, 17 and 19. They give the ratios 221 and 19 in place of 206.8 and
+  16.8 (by a program, not formalised). About one in six pairs of random ratios between 2 and 1,000 is matched at least
+  as well, so this is not a sign of anything. All of this is elementary. That masses have to do with prime numbers at
+  all is a question that was tried here, not known physics. With one step per Planck time one can also read the number
+  of alignments per second as a mass, because energy is Planck's constant times frequency. The Higgs particle then lies
+  within 0.3 % of the value for the clock of 47. That is more than three times the error of its measured mass, so it is
+  a miss by the test that was fixed beforehand. This near miss had been seen before the test was fixed, twelve particles
+  and two versions of the rule were tried, and one in 25 lists of twelve random masses has a case that is at least as
+  near. So this is not a sign of anything either. Electron, muon and tau are off by 28 to 62 % (by a program, not
+  formalised). There is a second picture, in which every prime number is a closed loop of a flow and one lap takes
+  `log p`. Two such loops that start together are never back at the start together. If every power of a prime number is
+  a clock as well, the logarithm of the number of a step is the sum over all prime numbers `p` of `log p` times the
+  number of the clocks `p`, `p²`, `p³`, … that are at the top at this step. In the papers on these loops `log n` is the
+  cost of a matrix of rank `n` over the distance 1, so in this sense the cost of a step is cost times alignments, added
+  up over the prime numbers. As rules for masses four products of this kind were tried: the cost `log p`, or the sum of
+  these costs for all prime numbers up to `p`, times how often or how seldom the clock of `p` is aligned with all
+  smaller ones. The best of the four gives the ratios 188 and 18.8 in place of 206.8 and 16.8, and 23 of 100 pairs of
+  random ratios are matched at least as well by one of the four (by a program, not formalised).
 - **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
   one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
   into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
@@ -4962,6 +5039,30 @@ an arithmetic home and show where that home stops.
   to 38. None of them has zeros whose two ratios agree with those of electron, muon and tau within two standard errors.
   The same holds for the squares of the masses with a first and a last coefficient up to 5. By chance one would expect a
   hit in about one of ten such double searches. So this excludes these polynomials, but it says little about others.
+- **If no further fields help, the charges of whole families of quarks and leptons cancel in four dimensions and in no
+  other even number of dimensions.** (`SMAnchor.from_six_dimensions_only_mirror_matter`,
+  `SMAnchor.dimensions_where_charges_cancel`, `SMAnchor.families_fit_only_four_dimensions`,
+  `SMAnchor.hypercharge_alone_wants_four_dimensions`, `SMAnchor.sizes_of_charge_in_many_dimensions`) Left-handed and
+  right-handed matter feel the forces differently, and quantum theory allows this only if the charges cancel in a
+  certain sum (no gauge anomaly). Which sum this is depends on the number of dimensions of space-time. From six
+  dimensions on, the charges cancel only if all matter that feels one of the forces is its own mirror image, whatever
+  the hypercharges are. The reason is that the sum then has room for two carriers of the strong force together with two
+  of the weak force, and only the pairs of quarks feel both forces. With the charges of our world they cancel in four
+  dimensions exactly if the number of left-handed copies minus the number of right-handed copies is the same for all
+  five kinds, as was known. That means whole families or their mirror images, and besides them any matter that is its
+  own mirror image. In two dimensions other mixtures are possible, but no whole families. In the first sentence, whole
+  families means equally many copies of all five kinds, where each kind may be left-handed or right-handed. In four
+  dimensions their charges cancel only if all five kinds have the same handedness, with antiquarks and positrons counted
+  in place of quarks and electrons, as in our world or its mirror image. In every other even number of dimensions they
+  cancel for no choice of handedness. The conditions are these. Space-time has one direction of time and an even number
+  of dimensions, because with an odd number there is no difference between left-handed and right-handed. All matter has
+  spin 1/2 and feels the three forces of our world. No further fields help to cancel. With such fields the literature
+  also has quarks and leptons in six and more dimensions. If there are hidden dimensions, the statement is about matter
+  that lives in all of them. This does not explain why our world has four dimensions. That was known beforehand, and the
+  forces and the charges are put in. For one force of the kind of hypercharge, where the charge of a particle is one
+  number, together with gravity there is a general count: in `4k` dimensions charged matter that is not its own mirror
+  image needs charges of at least `k + 2` different sizes. The remark that the hypercharges of one family cancel in four
+  dimensions only, if all particles have the same handedness, is due to W. Yin.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -5031,7 +5132,8 @@ is a choice. The list is not complete, and a rule may belong to none of them.
   does not fix the mixing of a world in which matter and antimatter differ, if it also treats these two alike
   (`SMAnchor.fourteenth_powers_leave_the_mixing_open`).
 - *Standing still.* The strengths, the masses and the Higgs field's own number all stand still at the same energy only
-  if all of them are zero (`SMAnchor.one_loop_rests_only_when_empty`). And as long as the quarks mix, the ratios of
+  if all of them are zero (`SMAnchor.one_loop_rests_only_when_empty`), and they do not all come back to the same
+  values at another energy either (`SMAnchor.numbers_never_come_back`). And as long as the quarks mix, the ratios of
   their masses and the numbers of their mixing cannot all stay the same when the energy changes
   (`SMAnchor.steady_ratios_forbid_mixing`).
 - *One value at every energy.* No rule that is right at every energy and holds in a world with roughly our numbers sets
@@ -5513,6 +5615,18 @@ question is another one. There are rules that give them, and all of these were f
   of `10 m² − 136 m m₀ + m₀²`. This gives the ratio `1847.6` (I. T. Durham, *Sir Arthur Eddington and the foundations of
   modern physics*, arXiv quant-ph/0603146, p. 214), and the measured ratio is `1836.15`. Two searches found no earlier
   work that asks for polynomials with whole numbers that have the masses of electron, muon and tau as zeros.
+- In how many dimensions the charges of quarks and leptons cancel: W. Yin, *Why 4D? Anomaly cancellation and grand
+  unification*, arXiv:2612.39697, shows that the hypercharges of one family cancel in four dimensions only, if all
+  particles have the same handedness and no further fields help. The paper also gives the mixture `1, −1, −1, −3, 3` in
+  two dimensions, and then asks which larger symmetries single out four dimensions even with further fields. That the
+  charges of quarks and leptons do not cancel in six dimensions without further fields is stated in B. A. Dobrescu, E.
+  Poppitz, *Number of fermion generations derived from anomaly cancellation*, arXiv:hep-ph/0102010, p. 3. They name the
+  share of two carriers of the strong and two of the weak force among those that need such fields. Six, eight and ten
+  dimensions are treated in N. Borghini, Y. Gouverneur, M. H. G. Tytgat, *Anomalies and fermion content of grand unified
+  theories in extra dimensions*, arXiv:hep-ph/0108094, where further fields are allowed. For four dimensions J. Lee, F.
+  Takahashi, Y.-D. Tsai, arXiv:2603.12320, compare the conditions for one force with an old problem about equal sums of
+  powers. Four searches found no earlier text that lists the solutions for every even number of dimensions or counts the
+  sizes of charge that `4k` dimensions need.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -5802,6 +5916,15 @@ question is another one. There are rules that give them, and all of these were f
   113002, arXiv hep-ph/0511219, abstract. It goes back to R. Gatto, G. Sartori and M. Tonin (1968) and has there a
   second part, made of the masses of the up and the charm quark. The bounds and the changes in numbers are from a
   program that uses the measured values named above for the ratios that drift.
+- Whether zooming brings the same numbers back, and the loops in *Primes as clocks*: E. Braaten and H.-W. Hammer,
+  *Universality in few-body systems with large scattering length*, arXiv:cond-mat/0410417, abstract, for bound states of
+  three particles that repeat after a change of scale. M. A. Luty, J. Polchinski and R. Rattazzi, *The a-theorem and the
+  asymptotics of 4D quantum field theory*, arXiv:1204.5221, abstract, for the general statement in four dimensions. E.
+  Leichtnam, *Scaling group flow and Lefschetz trace formula for laminated spaces with p-adic transversal*,
+  arXiv:math/0603576, abstract and p. 2, for C. Deninger's idea of a space with a flow whose closed loops belong to the
+  prime numbers, and for the suggestion that this flow is a renormalisation group flow in the sense of K. Wilson.
+  OpenAI, *The arithmetic tensor curve. A guide to Papers I–XXIX*, 30 December 2026, p. 1, where the loop of the prime
+  number `p` has the length `log p`. None of these texts is used in the proofs.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -6570,6 +6693,11 @@ No paper here uses these results; they are formalised for their own sake.
   said. The conditions on the way from `a` to `c` in the two results on ratios are about the history itself, and that
   our world meets them with the bounds named in the text comes from a program. That the map lists the kinds of rule that
   people have tried is a judgement and not a theorem.
+- **Whether zooming brings the same numbers back.** The number `t` is a logarithm of the energy, so zooming in by a
+  fixed factor is a step of fixed length in `t`. A mass stands for the coupling of a particle to the Higgs field. The
+  Lean statement compares the squares of the strengths, one sum over all masses and the Higgs field's own number. So it
+  also covers a world that comes back only up to a turn of the three families or up to the sign of a strength. What
+  happens at higher order, or at energies where these equations do not hold, is not said.
 - **One neutrino without a mass and a rare decay of nuclei.** With the table `R` of the partners' own masses the table
   of the light neutrinos is `−M R⁻¹ Mᵀ`, up to corrections that are tiny if the partners are heavy (textbook). The
   theorem needs only that the table goes through two partners, so `S` is any table. The zero is exact for this table.
@@ -6605,6 +6733,13 @@ No paper here uses these results; they are formalised for their own sake.
   counts as often as it divides, which is `1/r + 1/r² + … = 1/(r − 1)` on average. The measured masses do not occur in
   the statement: the muon is about 206.8 times as heavy as the electron, which is more than `2^7`, and the tau about
   16.8 times as heavy as the muon, which is more than `2^4`. The true number of primes in between is much larger.
+- **Primes as clocks.** The direction of the hand of `p` at the time `t` is the fractional part of `t/p`. The time is a
+  real number, so the hands may jump or glide. The product of all prime numbers up to `N` is `primorial N` in Mathlib.
+  In the statement on the ball the number that counts after `l` steps is `l + 1`, as in
+  `SMAnchor.each_tick_splits_a_prime`. The last statement is about all natural numbers `M` and `N`. That includes the
+  prime numbers, and it covers both directions, often or seldom. In the statement on loops only the lap times count, not
+  the space in which the loops lie. In the statement on the cost of a step the clocks are the powers `p^k` with
+  `1 ≤ k ≤ n` of the prime numbers `p ≤ n`. No other power of a prime number divides `n`.
 - **A ball without a favourite.** The demand on the ties is written for every vector of length 1 that the table turns
   into a multiple of itself. So it also covers mixtures of states with the same mass, and for `g > 0` it excludes equal
   masses by itself, because some mixture of two of them would have no tie. Masses may be negative here, and the last
@@ -6636,6 +6771,20 @@ No paper here uses these results; they are formalised for their own sake.
   about how many digits the fractions themselves need. How many digits are known of the measured ratios is not part of
   the Lean statements. They are about 38 digits if only 0 and 1 are used, and the three numbers of the energy need at
   least 60. The search for polynomials that fit is not formalised.
+- **In how many dimensions the charges of quarks and leptons cancel.** The Lean statements are about sums of powers.
+  That these sums decide whether left-handed and right-handed matter can feel the forces differently in `2m` dimensions
+  is textbook knowledge and not formalised. The same is true for the step from all fields of the three forces to the
+  mixes `t, s, y`, which are the diagonal ones. A right-handed copy counts with a minus sign. The five kinds are written
+  with antiquarks and positrons in place of quarks and electrons. In `4k` dimensions the antiparticle of a left-handed
+  particle is right-handed, so a family of our world has the numbers `1, 1, 1, 1, 1`. In 2, 6, 10 and so on dimensions
+  both have the same handedness, and there one may also think of `1, −1, −1, 1, −1`. The statement on whole families
+  covers every choice of these signs. For the sizes of charge a right-handed particle is written as a left-handed one
+  with the opposite charge, which is possible in `4k` dimensions. Gravity enters only in two places: in four dimensions
+  through the sum `S₁`, and in the count of the sizes through the lower odd powers. In two dimensions gravity would also
+  ask for as many left-handed as right-handed particles, and particles without any charge can take care of that.
+  Conditions of the kind of Witten's, which do not show in such sums, are left out. In four dimensions whole families
+  meet Witten's condition, because each family has four pairs of particles that feel the weak force. From six dimensions
+  on such conditions could only add further demands.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7803,6 +7952,11 @@ No paper here uses these results; they are formalised for their own sake.
   the third result. In the ratio of two masses the terms with the strengths and the sum over all masses drop out. What
   is left of the change of its logarithm is `(3/2)(m_i² − m_k²)` for two of the electron, the muon and the tau, and for
   quarks the expression whose size `C` bounds. The mean value theorem does the rest.
+- **Whether zooming brings the same numbers back.** A function that never falls and has the same value at both ends is
+  constant in between, so its change is zero. For `b_i g_i²` the change is `2 b_i² g_i⁴`. Where all strengths are zero,
+  the change of `S` is `9 |AA* − BB*|² + 3 Σ y_i⁴ + 2 S²`, where `|M|²` is the sum of the squares of the sizes of the
+  entries of `M`. So `S = 0`, and all masses are zero. Then the change of the Higgs field's own number `h` is `12 h²`,
+  and `h = 0`.
 - **One neutrino without a mass and a rare decay of nuclei.** A product of tables that goes through two partners has a
   rank of two at most. So its determinant is zero, and since that of `U` is not, one of the masses is zero. It is not
   the second one, because its square is larger than that of the first. In `(U D Uᵀ)₁₁ = Σ_k m_k U₁ₖ²` two terms are
@@ -7850,6 +8004,13 @@ No paper here uses these results; they are formalised for their own sake.
   mass with the lowest denominator `N` is one of `J_l` exactly if `N` divides `l + 1`, because the cosine takes no value
   twice on half a turn. For the gaps, Bertrand's postulate (`Nat.exists_prime_lt_and_le_two_mul`) is used `k` times,
   each time for the prime found before.
+- **Primes as clocks.** If the hands of 2 and 3 agree, `t/2 − t/3 = t/6` is a whole number, and so `t` is one. If the
+  hand of `p` agrees with that of 2 as well, `(p − 2) t` is a multiple of `2p`. So `p` divides `2t`, and therefore `t`.
+  A number that each of these prime numbers divides is a multiple of their product. For the ball, a mass of `p` is there
+  after `l` steps exactly if `p` divides `l + 1`. For `M ≤ N` the number `M#` divides `N#`, and for `M > N` the ratio is
+  at most 1. No whole number lies between 206.7 and 206.8. If `k log p = l log q`, then `p^k = q^l`, and for `k > 0` the
+  prime number `p` would divide `q`. The number of `k ≥ 1` for which `p^k` divides `n` is the exponent of `p` in `n`,
+  and `log n` is the sum of these exponents times `log p`.
 - **A ball without a favourite.** In a basis of eigenvectors of `T_n` the table `x − T_{n+1}` has entries only on its
   diagonal and in its last row and column. If `x` is no eigenvalue of `T_n`, its determinant is
   `P_n(x) (x − a − Σ_j g/(x − m_j))`, and here `P_n(x) Σ_j 1/(x − m_j)` is the slope of `P_n`. Two polynomials that
@@ -7893,6 +8054,17 @@ No paper here uses these results; they are formalised for their own sake.
   number. For every `t` the values `p_N(t)/N` approach `q(t)`. Choose `δ > 0` smaller than `ε` and than half of each gap
   between two of the `x_i`. Then `q` has different signs at `x_i − δ` and `x_i + δ`. For large `N` the same is true for
   `p_N`, and so `p_N` has a zero in between.
+- **In how many dimensions the charges of quarks and leptons cancel.** Let `r = m + 1 ≥ 4` and take `y = 0`. If `r` is
+  even, `S_r(1, −1, 0; 1) − S_r(1, −1, 0; 0) − S_r(0, 0, 0; 1) = n₀ (2·2^r − 8)`. If `r` is odd,
+  `S_r(1, 1, −2; 1) − S_r(1, 1, −2; 0) = n₀ (4·2^r − 5 − 3^r)`. Both factors are not zero for `r ≥ 4`, so `n₀ = 0`, and
+  then `S_r(t; 0)` gives `n₁ + n₂ = 0`. Now let `y = 1`. The coefficient of `x²` in `S_r(x, −x, 0; 0)` and that of `x³`
+  in `S_r(x, x, −2x; 0)` show that `n₁ (Y₁^(r−2) − Y₂^(r−2)) = 0` and `n₁ (Y₁^(r−3) − Y₂^(r−3)) = 0`. One of the two
+  exponents is odd, so `n₁ = 0` or `Y₁ = Y₂`. The coefficient of `x²` in `S_r(0, 0, 0; x)` gives `n₃ Y₃^(r−2) = 0`. If
+  `r` is even, the coefficient of `x^r` gives `2 n₃ = 0` as well, so `Y₃ = 0` helps only for odd `r`, that is for even
+  `m`. And `S_r(0, 0, 0; 0)` gives the last condition. For `m = 1` and `m = 2` three and four mixes give all equations.
+  For hypercharge alone one has `6^r > 6 + 3·4^r + 3·2^r + 2·3^r` for `r ≥ 4`. For the sizes of charge the numbers
+  `cᵢ aᵢ` solve equations with the powers of `aᵢ²`, and Vandermonde's determinant is not zero. With one more size there
+  are more unknown numbers than equations, and the fractions are multiplied by a common denominator.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

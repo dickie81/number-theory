@@ -3694,6 +3694,11 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.least_numbers_of_a_world
 #print axioms SMAnchor.smallest_world_iff
 #print axioms SMAnchor.hot_universe_count_iff
+#print axioms SMAnchor.from_six_dimensions_only_mirror_matter
+#print axioms SMAnchor.dimensions_where_charges_cancel
+#print axioms SMAnchor.families_fit_only_four_dimensions
+#print axioms SMAnchor.hypercharge_alone_wants_four_dimensions
+#print axioms SMAnchor.sizes_of_charge_in_many_dimensions
 #print axioms SMAnchor.smallest_light_iff
 #print axioms SMAnchor.each_field_has_its_multiple
 #print axioms SMAnchor.lock_of_the_smallest_light
@@ -4095,6 +4100,7 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.the_law_names_no_energy
 #print axioms SMAnchor.lepton_ratio_is_nearly_steady
 #print axioms SMAnchor.quark_ratio_is_nearly_steady
+#print axioms SMAnchor.numbers_never_come_back
 #print axioms SMAnchor.two_partners_leave_two_windows
 #print axioms SMAnchor.three_masses_leave_no_gap
 #print axioms SMAnchor.same_rule_gives_a_band
@@ -4115,6 +4121,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.simplest_ties_know_the_primes
 #print axioms SMAnchor.each_tick_splits_a_prime
 #print axioms SMAnchor.primes_per_tick_leave_no_big_gap
+#print axioms SMAnchor.clocks_agree_only_at_the_top
+#print axioms SMAnchor.loops_of_primes_and_their_clocks
+#print axioms SMAnchor.cost_of_a_tick_counts_clocks_at_the_top
+#print axioms SMAnchor.new_clocks_start_when_no_hand_is_up
+#print axioms SMAnchor.masses_of_all_primes_return_together
+#print axioms SMAnchor.alignment_rates_are_not_our_masses
 #print axioms SMAnchor.no_favourite_leaves_one_function
 #print axioms SMAnchor.square_root_ties_have_no_favourite
 #print axioms SMAnchor.masses_rest_like_equal_charges
