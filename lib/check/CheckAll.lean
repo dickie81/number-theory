@@ -4032,6 +4032,16 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.product_ratios_are_steady
 #print axioms SMAnchor.mixing_ratio_is_steady
 #print axioms SMAnchor.four_families_allow_more
+#print axioms SMAnchor.other_theories_leave_nothing_steady
+#print axioms SMAnchor.steady_numbers_are_made_of_two_ratios
+#print axioms SMAnchor.lepton_gaps_keep_their_ratio
+#print axioms SMAnchor.lepton_gap_ratio_is_steady
+#print axioms SMAnchor.lepton_mass_numbers_follow_one_ratio
+#print axioms SMAnchor.koide_number_grows
+#print axioms SMAnchor.neutrino_table_only_stretches
+#print axioms SMAnchor.massless_neutrino_stays_massless
+#print axioms SMAnchor.weighted_neutrino_table_only_scales
+#print axioms SMAnchor.supersymmetric_neutrinos_keep_ratios
 
 /-! ### What `cglDensity` uses
 

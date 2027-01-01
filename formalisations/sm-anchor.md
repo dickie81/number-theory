@@ -2198,32 +2198,53 @@ The module proves:
   (`SMAnchor.three_numbers_cannot_all_rest`, `SMAnchor.steady_ratios_forbid_mixing`, `SMAnchor.rest_needs_equal_gaps`,
   `SMAnchor.equal_gaps_can_rest`, `SMAnchor.one_loop_rests_only_when_empty`, `SMAnchor.product_table_only_scales`,
   `SMAnchor.product_keeps_its_ratios`, `SMAnchor.product_ratios_are_steady`,
-  `SMAnchor.steady_numbers_follow_two_ratios`, `SMAnchor.mixing_ratio_is_steady`, `SMAnchor.four_families_allow_more`):
-  for complex `N × N` tables `A(t), B(t)` let `P = A Aᴴ` and `Q = B Bᴴ`, and let `A′ = (r P + s Q + a) A` and
-  `B′ = (r′ Q + s′ P + b) B` at `t`, with real numbers `r, s, r′, s′, a, b`. Let `s s′ > 0`. If `tr P² / (tr P)²`,
-  `tr Q² / (tr Q)²` and `tr P Q / (tr P · tr Q)` have the derivative zero at `t`, then `P Q = Q P` at `t`. The same
-  follows if for every `u` near `t` there are a unitary `U` and real `x, y ≠ 0` with `P(u) = x U P(t) Uᴴ` and
-  `Q(u) = y U Q(t) Uᴴ`. Now let `r = r′ = −s = −s′`. If `r ≠ 0` and the three derivatives are zero, there are numbers
-  `x, y` such that the eigenvalues `p, q` of `P, Q` on a common eigenvector satisfy `p − q = x` if `p ≠ 0`, and
-  `q − p = y` if `q ≠ 0`. If real numbers satisfy `m_i² − n_i² = x` for all `i`, there are curves `A, B` through the
-  diagonal tables with the entries `m_i` and `n_i` at `t = 0` that satisfy the two equations there, and for every `u`
-  the squares `P(u), Q(u)` are `P(0), Q(0)` up to one common unitary turning and one factor each. Let three forces
-  `g_i`, four tables `F_i` and a self-coupling `λ` be such that all right-hand sides of their equations of first order
-  vanish (`SMAnchor.OneLoopAtRest`). If `r > 0`, and the coefficients of `g_i³` and of `λ²` are not zero, all `g_i`, all
-  `F_i` and `λ` are zero. Let the two equations with `r = r′ = −s = −s′` hold on an interval, with continuous
-  `a(t), b(t)`. Then for `t₀ ≤ t₁` in it there is an `f > 0` with `A(t₁)ᴴ B(t₁) = f A(t₀)ᴴ B(t₀)`, and there is an
-  `f > 0` such that `P Q` at `t₁` and `f P Q` at `t₀` have the same characteristic polynomial. Call a real function `f`
-  on an open set `W` of pairs `(A, B)` steady (`SMAnchor.SteadyNumber`) if it is twice continuously differentiable on
-  `W`, if `f(U A V, U B V′) = f(A, B)` for unitary `U, V, V′`, and if its derivative along the equations of first order
-  of the Standard Model is zero at every point of `W`, for all positive strengths of the three forces and every
-  contribution of the leptons that is not negative. For all `N` and `m` the function `tr (C Cᴴ)^m / (tr C Cᴴ)^m` with
-  `C = Aᴴ B` is steady where `C ≠ 0`. Let `N = 3`, let `f` be steady on `W`, and let `det A`, `det B` and
-  `det (P Q − Q P)` be different from zero on a differentiable path in `W`. If the two functions with `m = 2` and
-  `m = 3` are constant on the path, `f` is constant on it. For all `N` the function
-  `|det M₂|² / (|det M₁|² (tr P Q)^{2N})` with `M₁ = P Q − Q P` and `M₂ = (P Q)² − (Q P)²` is steady where `det M₁`,
-  `det M₂` and `tr P Q` are not zero. For `N = 4` there are a set `W`, a function `f` that is steady on it, and a
-  differentiable path in `W` on which `det A`, `det B` and `det (P Q − Q P)` are different from zero, `Aᴴ B` is constant
-  and `f` is not.
+  `SMAnchor.steady_numbers_follow_two_ratios`, `SMAnchor.steady_numbers_are_made_of_two_ratios`,
+  `SMAnchor.mixing_ratio_is_steady`, `SMAnchor.four_families_allow_more`): for complex `N × N` tables `A(t), B(t)` let
+  `P = A Aᴴ` and `Q = B Bᴴ`, and let `A′ = (r P + s Q + a) A` and `B′ = (r′ Q + s′ P + b) B` at `t`, with real numbers
+  `r, s, r′, s′, a, b`. Let `s s′ > 0`. If `tr P² / (tr P)²`, `tr Q² / (tr Q)²` and `tr P Q / (tr P · tr Q)` have the
+  derivative zero at `t`, then `P Q = Q P` at `t`. The same follows if for every `u` near `t` there are a unitary `U`
+  and real `x, y ≠ 0` with `P(u) = x U P(t) Uᴴ` and `Q(u) = y U Q(t) Uᴴ`. Now let `r = r′ = −s = −s′`. If `r ≠ 0` and
+  the three derivatives are zero, there are numbers `x, y` such that the eigenvalues `p, q` of `P, Q` on a common
+  eigenvector satisfy `p − q = x` if `p ≠ 0`, and `q − p = y` if `q ≠ 0`. If real numbers satisfy `m_i² − n_i² = x` for
+  all `i`, there are curves `A, B` through the diagonal tables with the entries `m_i` and `n_i` at `t = 0` that satisfy
+  the two equations there, and for every `u` the squares `P(u), Q(u)` are `P(0), Q(0)` up to one common unitary turning
+  and one factor each. Let three forces `g_i`, four tables `F_i` and a self-coupling `λ` be such that all right-hand
+  sides of their equations of first order vanish (`SMAnchor.OneLoopAtRest`). If `r > 0`, and the coefficients of `g_i³`
+  and of `λ²` are not zero, all `g_i`, all `F_i` and `λ` are zero. Let the two equations with `r = r′ = −s = −s′` hold
+  on an interval, with continuous `a(t), b(t)`. Then for `t₀ ≤ t₁` in it there is an `f > 0` with
+  `A(t₁)ᴴ B(t₁) = f A(t₀)ᴴ B(t₀)`, and there is an `f > 0` such that `P Q` at `t₁` and `f P Q` at `t₀` have the same
+  characteristic polynomial. Call a real function `f` on an open set `W` of pairs `(A, B)` steady for a law of change
+  (`SMAnchor.SteadyNumber`) if it is twice continuously differentiable on `W`, if `f(U A V, U B V′) = f(A, B)` for
+  unitary `U, V, V′`, and if its derivative along the equations of this law is zero at every point of `W`, for all
+  positive strengths of the three forces and every contribution of the leptons that is not negative. In the rest of this
+  item the law is that of first order of the Standard Model (`SMAnchor.StandardModelRuns`). For all `N` and `m` the
+  function `tr (C Cᴴ)^m / (tr C Cᴴ)^m` with `C = Aᴴ B` is steady where `C ≠ 0`. Let `N = 3`, let `f` be steady on `W`,
+  and let `det A` and `det B` be different from zero on a differentiable path in `W`. If the two functions with `m = 2`
+  and `m = 3` are constant on the path, `f` is constant on it. If `W` contains all pairs with `det A ≠ 0` and
+  `det B ≠ 0`, then `f` has the same value at any two such pairs at which these two functions agree. For all `N` the
+  function `|det M₂|² / (|det M₁|² (tr P Q)^{2N})` with `M₁ = P Q − Q P` and `M₂ = (P Q)² − (Q P)²` is steady where
+  `det M₁`, `det M₂` and `tr P Q` are not zero. For `N = 4` there are a set `W`, a function `f` that is steady on it,
+  and a differentiable path in `W` on which `det A`, `det B` and `det (P Q − Q P)` are different from zero, `Aᴴ B` is
+  constant and `f` is not.
+- **Which numbers can be the same at every energy with two Higgs fields, with supersymmetry, and for electrons and
+  neutrinos** (`SMAnchor.other_theories_leave_nothing_steady`, `SMAnchor.lepton_gaps_keep_their_ratio`,
+  `SMAnchor.lepton_gap_ratio_is_steady`, `SMAnchor.lepton_mass_numbers_follow_one_ratio`, `SMAnchor.koide_number_grows`,
+  `SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
+  `SMAnchor.weighted_neutrino_table_only_scales`, `SMAnchor.supersymmetric_neutrinos_keep_ratios`): let `N = 3`, and let
+  `f` be steady on a connected `W` for the law of first order with two Higgs fields (`SMAnchor.TwoHiggsRuns`,
+  `r = r′ = 3/2` and `s = s′ = 1/2`) or with supersymmetry (`SMAnchor.SupersymmetryRuns`, `r = r′ = 3` and
+  `s = s′ = 1`). Then `f` is constant on `W`. Now let `m_i(t)` satisfy `m_i′ = (r m_i² + a) m_i` for all `t` in an
+  interval from `t₀` to `t₁`, with a continuous `a(t)`, and let all `m_i(t₀)` be positive. Then there is an `η > 0` with
+  `1/m_i(t₁)² − 1/m_j(t₁)² = η (1/m_i(t₀)² − 1/m_j(t₀)²)` for all `i, j`. Call a real function `f` on an open set of
+  triples steady (`SMAnchor.SteadyMassNumber`) if it is differentiable there and its derivative along the triple
+  `(r m_i² + a) m_i` is zero for every real `a`. The function `q = (1/m₀² − 1/m₁²) / (1/m₁² − 1/m₂²)` is steady where
+  all `m_i` are positive and `m₁ ≠ m₂`. Let `r ≠ 0`, and let `f` be steady. On every differentiable path of triples in
+  its set with positive entries that are not all equal, on which `1/m₀² − 1/m₁²` and `1/m₁² − 1/m₂²` keep their ratio,
+  `f` is constant. If `r > 0` and the three masses are not all equal, `(m₀ + m₁ + m₂) / (√m₀ + √m₁ + √m₂)²` is strictly
+  increasing between `t₀` and `t₁`. Let in addition `K_ij′ = (s (m_i² + m_j²) + c) K_ij` with a continuous `c(t)`. Then
+  there are `κ_i > 0` with `K_ij(t₁) = κ_i κ_j K_ij(t₀)` for all `i, j`, and `det K(t₁) = 0` exactly if `det K(t₀) = 0`.
+  If `s = −r`, there is an `η > 0` such that `m_i m_j K_ij` at `t₁` is `η` times its value at `t₀` for all `i, j`. If
+  `r = 3` and `s = 1`, the same holds for `|K_ij|³ / (m_i m_j)`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4185,19 +4206,55 @@ an arithmetic home and show where that home stops.
   quarks, since then only the names of the tables change.
 - **In the Standard Model, to first order, two ratios made of the quarks' masses and mixings hold at every energy above
   the masses of all particles, and with three families every other smooth number made of them that does so whatever the
-  strengths of the forces are follows these two, as long as no quark is massless and matter and antimatter differ.**
-  (`SMAnchor.product_keeps_its_ratios`, `SMAnchor.steady_numbers_follow_two_ratios`) Multiply the table of the up-type
-  quarks by the table of the down-type quarks. The product has three values, as if it were a third table of masses, and
-  their two ratios do not change with the energy. This is in print since 2010. There the two constants made of them
-  "appear to be the only exact RG invariants that can be constructed from the quark Yukawa coupling matrices alone";
-  here it is proved that there are no others, in this sense: a smooth number that is made of the quarks' masses and
-  mixings alone, and that is the same at every energy whatever the strengths of the forces are, does not change as long
-  as the two ratios do not. So a rule that speaks only about such numbers fixes at most two combinations of the ten
-  numbers of the quarks, and no single mass or mixing angle. Beside them it can only choose between separate regions of
-  worlds, for example by the sign of the difference between matter and antimatter. Not covered are numbers that also
-  contain the strengths of the forces; one of them is in print (Juárez W. et al. 2017). Nor are relations that stay true
-  although no number in them is steady, such as a massless quark. With four families there would be more such numbers
-  (`SMAnchor.four_families_allow_more`). That there are three families is put in here and is not explained.
+  strengths of the forces are follows these two, as long as no quark is massless.**
+  (`SMAnchor.product_keeps_its_ratios`, `SMAnchor.steady_numbers_follow_two_ratios`,
+  `SMAnchor.steady_numbers_are_made_of_two_ratios`) Multiply the table of the up-type quarks by the table of the
+  down-type quarks. The product has three values, as if it were a third table of masses, and their two ratios do not
+  change with the energy. This is in print since 2010. There the two constants made of them "appear to be the only exact
+  RG invariants that can be constructed from the quark Yukawa coupling matrices alone"; here it is proved that there are
+  no others, in this sense: a smooth number that is made of the quarks' masses and mixings alone, and that is the same
+  at every energy whatever the strengths of the forces are, does not change as long as the two ratios do not. If it is
+  defined for all masses and mixings without a massless quark, it can be calculated from the two ratios. So a rule that
+  speaks only about such numbers fixes at most two combinations of the ten numbers of the quarks, and no single mass or
+  mixing angle. A number that is defined for a part of the worlds only can, beside the two ratios, choose between
+  separate regions of worlds, for example by the sign of the difference between matter and antimatter. Not covered are
+  numbers that also contain the strengths of the forces; one of them is in print (Juárez W. et al. 2017). Nor are
+  relations that stay true although no number in them is steady, such as a massless quark. With four families there
+  would be more such numbers (`SMAnchor.four_families_allow_more`). That there are three families is put in here and is
+  not explained.
+- **With two Higgs fields, one for each kind of quark, or with supersymmetry, a smooth number that is made of the masses
+  and mixings of three families of quarks alone and holds at every energy above the masses of all particles, to first
+  order and whatever the strengths of the forces are, says nothing about these masses and mixings, except in which of
+  several separate regions they lie.** (`SMAnchor.other_theories_leave_nothing_steady`) Such a region is, for example,
+  that of all worlds in which the difference between matter and antimatter has one of its two signs. So in these
+  theories no ratio of masses, no mixing angle and no combination of them that changes smoothly from world to world can
+  be a number that holds at every energy. Harrison, Krishnan and Scott wrote in 2010 that they had not succeeded in
+  finding such numbers there. Not covered are numbers that also contain the strengths of the forces, and relations that
+  stay true although no number in them is steady, such as a massless quark. Nor are theories in which both Higgs fields
+  act on the same kind of quark; there other equations hold.
+- **If the neutrinos have no mass or are their own antiparticles, one combination of the masses of the electron, the
+  muon and the tau alone is the same at every energy in the range of the equations, to first order in the Standard Model
+  and with supersymmetry, and every other smooth number made of these three masses alone that is so whatever the
+  strengths of the forces are follows it.** (`SMAnchor.lepton_gap_ratio_is_steady`,
+  `SMAnchor.lepton_mass_numbers_follow_one_ratio`, `SMAnchor.koide_number_grows`) It is the ratio of the two differences
+  between neighbours of the three numbers `1/m²`. The range is above the masses of the particles of the theory, in the
+  Standard Model above about the mass of the top quark, and below the masses of possible heavy partners of the
+  neutrinos. There the combination is about 44,700, and with the masses of the particles at rest it is about 42,900
+  (found by a program, not formalised). Koide's relation says that `(m₀ + m₁ + m₂) / (√m₀ + √m₁ + √m₂)²` is `2/3`. This
+  number grows with the energy, so the relation can be exact at one energy at most in this range. In the Standard Model
+  it is off by about 0.19 % in the whole range up to the Planck energy (found by a program, not formalised; close to the
+  0.2 % that Xing and Zhang printed in 2006 for an energy just below this range). The relation is meant for the
+  particles at rest, each at its own energy. There it fits, and this is not touched.
+- **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
+  ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
+  without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
+  `SMAnchor.weighted_neutrino_table_only_scales`, `SMAnchor.supersymmetric_neutrinos_keep_ratios`) The table is written
+  in the frame in which the table of the electron, the muon and the tau is diagonal. In the Standard Model all ratios of
+  its entries are the same at every energy, if each entry is first multiplied by the masses of its two charged
+  particles. By counting (not formalised), nine combinations of the twelve numbers of electrons and neutrinos are the
+  same at every energy: five ratios of sizes, three phases, and the combination of the three charged masses. Constants
+  made of this table are in print since 2002 (Chang and Kuo). So a rule without an energy has more room here than among
+  the quarks. This does not say that there is one.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -4739,6 +4796,17 @@ itself. What is proved is relative, as listed.
   *Quark masses and mixings in minimally parameterized UV completions of the Standard Model*, arXiv 2003.08401v1 (2020),
   section 5.2.2: the places where the mixing alone stands still for three families, each factor of the equations being
   zero by itself, are the six permutations.
+- Two Higgs fields, supersymmetry, electrons and neutrinos: for `SMAnchor.TwoHiggsRuns` the paper of Das and Parida just
+  named, and for `SMAnchor.SupersymmetryRuns` S. P. Martin, *A supersymmetry primer*, arXiv hep-ph/9709356v7 (2016),
+  eqs. (6.5.22)–(6.5.24). S. Antusch, J. Kersten, M. Lindner and M. Ratz, *Running neutrino masses, mixings and CP
+  phases: analytical results and phenomenological consequences*, arXiv hep-ph/0305273v2 (2003), eqs. (3)–(5), for the
+  equation of the table of the neutrinos; that of the electron, the muon and the tau is eq. (5) of Luo and Xiao and,
+  with supersymmetry, eq. (6.5.24) of Martin. S. Chang and T. K. Kuo, *Renormalization invariants of the neutrino mass
+  matrix*, arXiv hep-ph/0205147v1 (2002), eq. (16) and section 4: three complex constants made of this table. N. Haba
+  and R. Takahashi, *Renormalization group invariants in neutrino sector*, arXiv 1306.1375v3 (2013), eqs. (3) and
+  (7)–(10): ratios of its entries with supersymmetry. Z.-z. Xing and H. Zhang, *On the Koide-like relations for the
+  running masses of charged leptons, neutrinos and quarks*, arXiv hep-ph/0602134v1 (2006), abstract and pp. 1–4: Koide's
+  relation at rest and at the mass of the Z particle.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5388,11 +5456,24 @@ No paper here uses these results; they are formalised for their own sake.
   antimatter differ in the quarks' mixing, and that then no two quarks of one kind have the same mass; and that for
   three values the numbers `SMAnchor.powerRatio` with `m = 2` and `m = 3` fix their ratios. A steady number has to be
   steady for all positive strengths of the three forces and for every contribution of the leptons that is not negative,
-  not only for the measured ones. `SMAnchor.steady_numbers_follow_two_ratios` speaks of paths. That two worlds with the
-  same two ratios and the same sign of the difference between matter and antimatter can always be joined by such a path
-  is not claimed. `SMAnchor.equal_gaps_can_rest` is a statement about one energy. All tables on the path in
-  `SMAnchor.four_families_allow_more` are real, so matter and antimatter do not differ there; the demand on the
-  determinant is met all the same.
+  not only for the measured ones. `SMAnchor.steady_numbers_follow_two_ratios` speaks of paths, and
+  `SMAnchor.steady_numbers_are_made_of_two_ratios` of numbers that are defined for all worlds without a massless quark.
+  For a number that is defined for a part of these worlds only, it is not claimed that two worlds with the same two
+  ratios have the same value if no such path joins them. `SMAnchor.equal_gaps_can_rest` is a statement about one energy.
+  All tables on the path in `SMAnchor.four_families_allow_more` are real, so matter and antimatter do not differ there,
+  although the determinant of `P Q − Q P` is not zero.
+- **Two Higgs fields, supersymmetry, electrons and neutrinos.** The equations of first order are again taken from the
+  literature and are not derived here. With two Higgs fields each table counts the masses in units of the strength of
+  its own Higgs field, and the field that gives the down-type quarks their masses also gives them to the electron, the
+  muon and the tau. `SMAnchor.other_theories_leave_nothing_steady` asks for a connected set of worlds; if the set falls
+  into several pieces, it can be used for each of them. The equations for electrons and neutrinos are written in the
+  frame in which the table of the electron, the muon and the tau is diagonal; this frame does not change with the
+  energy. The effect of the tiny masses of the neutrinos on all other equations is left out, as in the literature. If
+  the neutrinos get their masses in the same way as the quarks, the equation for the electron, the muon and the tau has
+  one more term, which is far too small to be noticed (by hand, not formalised). The equation for the neutrinos is that
+  of the Standard Model or of supersymmetry; with two Higgs fields without supersymmetry it holds in this form only if
+  the further term contains one of the two fields alone. That one of the neutrinos has no mass exactly if the
+  determinant of their table is zero is textbook.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6390,11 +6471,29 @@ No paper here uses these results; they are formalised for their own sake.
   the move along `P − Q`. A number that does not notice two moves near a world does not notice their bracket either;
   here the second derivatives are used. In this way the moves along `1, P, Q, P Q, Q P Q, P Q P Q` and `Q P Q P Q`
   follow, and those along all skew-adjoint `X` are turnings of the left-handed pairs. In the basis of the three values
-  of the product these moves give every `X`, if the determinant of `P Q − Q P` is not zero. If the two ratios stay the
-  same on a path, `C` changes only by turnings and by a factor, and a steady number notices neither. For any number of
-  families `M₁` and `M₂` obey equations `M′ = Y M + M Y + c M` with the same `Y` and real `c`, so that their
-  determinants change by factors. The path for four families is written down: `C` is the diagonal table with the entries
-  `1, 2, 3, 4`, and the two determinants are `(96 − 75 y²)²` and `(19200 − 16575 y²)²` with `y = sin t`.
+  of the product these moves give every `X`, if the determinant of `P Q − Q P` is not zero. This determinant is made of
+  the entries of the two tables by sums and products, and it is not zero at one world with small whole numbers. So
+  worlds at which it is not zero lie as close as one likes to every world, and a steady number notices none of these
+  moves anywhere. If the two ratios stay the same on a path, `C` changes only by turnings and by a factor, and a steady
+  number notices neither. If two or all three of the values of `C Cᴴ` are equal, they stay equal on such a path, and a
+  quadratic equation for `C Cᴴ` gives the same. Two worlds without a massless quark need no path between them: moves of
+  this kind and turnings lead from `(A, B)` to `(1, Aᴴ B)`, and two products with the same two ratios differ by two
+  turnings and a factor. For any number of families `M₁` and `M₂` obey equations `M′ = Y M + M Y + c M` with the same
+  `Y` and real `c`, so that their determinants change by factors. The path for four families is written down: `C` is the
+  diagonal table with the entries `1, 2, 3, 4`, and the two determinants are `(96 − 75 y²)²` and `(19200 − 16575 y²)²`
+  with `y = sin t`.
+- **Two Higgs fields, supersymmetry, electrons and neutrinos.** In both theories the equations read
+  `A′ = c (3 P + Q) A + a A` and `B′ = c (P + 3 Q) B + b B`. As the strengths are arbitrary, a steady number does not
+  notice the common factors of `A` and of `B`, nor the move along `(3 P + Q, P + 3 Q)`. The brackets of these three
+  moves give further ones, and ten short moves are left. At the world with `A = diag (1, 1 + i, 2)` and a table `B` with
+  the entries `0`, `1` and `i` they fill every direction together with the turnings. This is a statement about the
+  determinant of a table of 18 times 18 whole numbers, whose inverse modulo 5 is written down. A determinant of this
+  kind is an analytic function of the world. So it is not zero at worlds as close as one likes to every other world;
+  there the derivative of a steady number is zero in every direction, and by continuity it is zero everywhere. For the
+  electron, the muon and the tau `(1/m_i²)′ = −2 r − 2 a / m_i²`, so the difference of two such numbers obeys an
+  equation that contains `a` alone. The derivative of Koide's number is a positive factor times the sum over the pairs
+  of `x y (x − y)² (x + y) (x² + y²)`, where `x` and `y` are the square roots of two masses. The equation for the
+  neutrinos is solved by `κ_i = exp ∫ (s m_i² + c/2) dt`.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.

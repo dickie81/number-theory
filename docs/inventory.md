@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3492 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3502 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2204 |
+| `lib/core` | 323 | 2214 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2517,10 +2517,20 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.one_loop_rests_only_when_empty`: In the equations of first order of the Standard Model the strengths of the forces, the tables of masses and the self-coupling of the Higgs field all stand still at the same energy only if all of them are zero ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.product_table_only_scales`: In the Standard Model the product `Aᴴ * B` of the two tables of the quarks only gets a common positive factor when the energy changes, to first order ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.product_keeps_its_ratios`: In the Standard Model the values of the product of the squares of the quarks' two tables keep their ratios when the energy changes, to first order ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.steady_numbers_follow_two_ratios`: With three families every smooth number that is made of the quarks' masses and mixings alone and is the same at every energy above the masses of all particles, to first order in the Standard Model and whatever the strengths of the forces are, follows two ratios, as long as no quark is massless and matter and antimatter differ ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.product_ratios_are_steady`: The ratios of the values of the product of the quarks' two tables are the same at every energy, to first order in the Standard Model and for any number of families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.mixing_ratio_is_steady`: A comparison of two determinants made of the quarks' two tables is the same at every energy, to first order in the Standard Model and for any number of families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.four_families_allow_more`: With four families there would be more numbers that are the same at every energy, to first order in the Standard Model: one of them changes along a path of worlds on which the product of the quarks' two tables stays the same ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.other_theories_leave_nothing_steady`: With two Higgs fields, one for each kind of quark, or with supersymmetry, a smooth number that is made of the masses and mixings of three families of quarks alone and is the same at every energy above the masses of all particles, to first order and whatever the strengths of the forces are, has one single value on every connected piece of the worlds on which it is defined ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.steady_numbers_follow_two_ratios`: With three families every smooth number that is made of the quarks' masses and mixings alone and is the same at every energy above the masses of all particles, to first order in the Standard Model and whatever the strengths of the forces are, follows two ratios, as long as no quark is massless ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.steady_numbers_are_made_of_two_ratios`: With three families a smooth number that is defined for all masses and mixings without a massless quark, is made of them alone and is the same at every energy above the masses of all particles, to first order in the Standard Model and whatever the strengths of the forces are, can be calculated from two ratios ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_gaps_keep_their_ratio`: If the neutrinos have no mass or are their own antiparticles, the differences between the numbers `1 / m²` of the electron, the muon and the tau all change by the same positive factor when the energy changes, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.neutrino_table_only_stretches`: If the neutrinos are their own antiparticles, a change of the energy multiplies the rows and the columns of their table only by positive factors, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.massless_neutrino_stays_massless`: If the neutrinos are their own antiparticles and one of them has no mass at one energy, one of them has no mass at any other energy, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.weighted_neutrino_table_only_scales`: If the neutrinos are their own antiparticles, the numbers `m i * m j * K i j` all get the same positive factor when the energy changes, to first order in the Standard Model ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.supersymmetric_neutrinos_keep_ratios`: If the neutrinos are their own antiparticles, the numbers `|K i j|³ / (m i * m j)` all get the same positive factor when the energy changes, to first order with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.koide_number_grows`: If the neutrinos have no mass or are their own antiparticles, Koide's number of the electron, the muon and the tau grows with the energy, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_mass_numbers_follow_one_ratio`: If the neutrinos have no mass or are their own antiparticles, every smooth number that is made of the masses of the electron, the muon and the tau alone and is the same at every energy, to first order in the Standard Model and with supersymmetry and whatever the strengths of the forces are, follows one single ratio ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_gap_ratio_is_steady`: If the neutrinos have no mass or are their own antiparticles, the ratio of the two differences between neighbours of the three numbers `1 / m²` of the electron, the muon and the tau is the same at every energy, to first order in the Standard Model and with supersymmetry ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 
