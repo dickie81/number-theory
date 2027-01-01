@@ -4021,6 +4021,17 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.energy_treats_families_alike
 #print axioms SMAnchor.any_masses_from_some_energy
 #print axioms SMAnchor.determinants_let_any_masses_rest
+#print axioms SMAnchor.three_numbers_cannot_all_rest
+#print axioms SMAnchor.steady_ratios_forbid_mixing
+#print axioms SMAnchor.rest_needs_equal_gaps
+#print axioms SMAnchor.equal_gaps_can_rest
+#print axioms SMAnchor.one_loop_rests_only_when_empty
+#print axioms SMAnchor.product_table_only_scales
+#print axioms SMAnchor.product_keeps_its_ratios
+#print axioms SMAnchor.steady_numbers_follow_two_ratios
+#print axioms SMAnchor.product_ratios_are_steady
+#print axioms SMAnchor.mixing_ratio_is_steady
+#print axioms SMAnchor.four_families_allow_more
 
 /-! ### What `cglDensity` uses
 

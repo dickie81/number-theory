@@ -2194,6 +2194,36 @@ The module proves:
   a derivative, and it is not zero, fewer than `k` different non-zero numbers occur among the `m_i²`. For real
   `x₁, x₂, x₃` and `m₁, m₂, m₃` the sum of `(Σ m_i^{2k} − Σ x_i^{2k})²` over `k = 1, 2, 3` is zero exactly if the `m_i²`
   are the `x_i²` in some order.
+- **Which numbers made of the quarks' masses and mixings can be the same at every energy**
+  (`SMAnchor.three_numbers_cannot_all_rest`, `SMAnchor.steady_ratios_forbid_mixing`, `SMAnchor.rest_needs_equal_gaps`,
+  `SMAnchor.equal_gaps_can_rest`, `SMAnchor.one_loop_rests_only_when_empty`, `SMAnchor.product_table_only_scales`,
+  `SMAnchor.product_keeps_its_ratios`, `SMAnchor.product_ratios_are_steady`,
+  `SMAnchor.steady_numbers_follow_two_ratios`, `SMAnchor.mixing_ratio_is_steady`, `SMAnchor.four_families_allow_more`):
+  for complex `N × N` tables `A(t), B(t)` let `P = A Aᴴ` and `Q = B Bᴴ`, and let `A′ = (r P + s Q + a) A` and
+  `B′ = (r′ Q + s′ P + b) B` at `t`, with real numbers `r, s, r′, s′, a, b`. Let `s s′ > 0`. If `tr P² / (tr P)²`,
+  `tr Q² / (tr Q)²` and `tr P Q / (tr P · tr Q)` have the derivative zero at `t`, then `P Q = Q P` at `t`. The same
+  follows if for every `u` near `t` there are a unitary `U` and real `x, y ≠ 0` with `P(u) = x U P(t) Uᴴ` and
+  `Q(u) = y U Q(t) Uᴴ`. Now let `r = r′ = −s = −s′`. If `r ≠ 0` and the three derivatives are zero, there are numbers
+  `x, y` such that the eigenvalues `p, q` of `P, Q` on a common eigenvector satisfy `p − q = x` if `p ≠ 0`, and
+  `q − p = y` if `q ≠ 0`. If real numbers satisfy `m_i² − n_i² = x` for all `i`, there are curves `A, B` through the
+  diagonal tables with the entries `m_i` and `n_i` at `t = 0` that satisfy the two equations there, and for every `u`
+  the squares `P(u), Q(u)` are `P(0), Q(0)` up to one common unitary turning and one factor each. Let three forces
+  `g_i`, four tables `F_i` and a self-coupling `λ` be such that all right-hand sides of their equations of first order
+  vanish (`SMAnchor.OneLoopAtRest`). If `r > 0`, and the coefficients of `g_i³` and of `λ²` are not zero, all `g_i`, all
+  `F_i` and `λ` are zero. Let the two equations with `r = r′ = −s = −s′` hold on an interval, with continuous
+  `a(t), b(t)`. Then for `t₀ ≤ t₁` in it there is an `f > 0` with `A(t₁)ᴴ B(t₁) = f A(t₀)ᴴ B(t₀)`, and there is an
+  `f > 0` such that `P Q` at `t₁` and `f P Q` at `t₀` have the same characteristic polynomial. Call a real function `f`
+  on an open set `W` of pairs `(A, B)` steady (`SMAnchor.SteadyNumber`) if it is twice continuously differentiable on
+  `W`, if `f(U A V, U B V′) = f(A, B)` for unitary `U, V, V′`, and if its derivative along the equations of first order
+  of the Standard Model is zero at every point of `W`, for all positive strengths of the three forces and every
+  contribution of the leptons that is not negative. For all `N` and `m` the function `tr (C Cᴴ)^m / (tr C Cᴴ)^m` with
+  `C = Aᴴ B` is steady where `C ≠ 0`. Let `N = 3`, let `f` be steady on `W`, and let `det A`, `det B` and
+  `det (P Q − Q P)` be different from zero on a differentiable path in `W`. If the two functions with `m = 2` and
+  `m = 3` are constant on the path, `f` is constant on it. For all `N` the function
+  `|det M₂|² / (|det M₁|² (tr P Q)^{2N})` with `M₁ = P Q − Q P` and `M₂ = (P Q)² − (Q P)²` is steady where `det M₁`,
+  `det M₂` and `tr P Q` are not zero. For `N = 4` there are a set `W`, a function `f` that is steady on it, and a
+  differentiable path in `W` on which `det A`, `det B` and `det (P Q − Q P)` are different from zero, `Aᴴ B` is constant
+  and `f` is not.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4140,6 +4170,34 @@ an arithmetic home and show where that home stops.
   or with more fields, rules that treat the families differently, and rules about how the numbers change with the
   energy. An energy with twelfth powers can be lowest at any three masses, but then they are put in by hand
   (`SMAnchor.any_masses_from_some_energy`).
+- **As long as the quarks mix, their mass ratios and their mixing cannot all be numbers that hold at every energy above
+  the masses of all particles.** (`SMAnchor.three_numbers_cannot_all_rest`, `SMAnchor.steady_ratios_forbid_mixing`)
+  Measured masses and mixings change with the energy of the measurement. To first order, three certain numbers made of
+  them can all stand still at such an energy only if the quarks do not mix. This holds in the Standard Model, with one
+  Higgs field for each kind of quark and with supersymmetry. In nature the quarks mix. So a rule that gives all ratios
+  of masses within each kind and the whole mixing has to say for which energy it holds, for example for each particle at
+  rest, or for the energy at which two of the forces are equally strong. Below about the mass of the top quark other
+  equations hold, and there these ratios and the mixing hardly change (textbook, not formalised). The statement is about
+  these numbers together and not about each alone. Some of them change very little: in the Standard Model, to first
+  order, the ratio of the masses of the down and the strange quark changes by about 0.02 % between 162.5 GeV and
+  1.22·10¹⁹ GeV, and the ratio of the masses of the strange and the bottom quark by about 14 % (found by a program, not
+  formalised). For electrons and neutrinos the same holds if the neutrinos get their masses in the same way as the
+  quarks, since then only the names of the tables change.
+- **In the Standard Model, to first order, two ratios made of the quarks' masses and mixings hold at every energy above
+  the masses of all particles, and with three families every other smooth number made of them that does so whatever the
+  strengths of the forces are follows these two, as long as no quark is massless and matter and antimatter differ.**
+  (`SMAnchor.product_keeps_its_ratios`, `SMAnchor.steady_numbers_follow_two_ratios`) Multiply the table of the up-type
+  quarks by the table of the down-type quarks. The product has three values, as if it were a third table of masses, and
+  their two ratios do not change with the energy. This is in print since 2010. There the two constants made of them
+  "appear to be the only exact RG invariants that can be constructed from the quark Yukawa coupling matrices alone";
+  here it is proved that there are no others, in this sense: a smooth number that is made of the quarks' masses and
+  mixings alone, and that is the same at every energy whatever the strengths of the forces are, does not change as long
+  as the two ratios do not. So a rule that speaks only about such numbers fixes at most two combinations of the ten
+  numbers of the quarks, and no single mass or mixing angle. Beside them it can only choose between separate regions of
+  worlds, for example by the sign of the difference between matter and antimatter. Not covered are numbers that also
+  contain the strengths of the forces; one of them is in print (Juárez W. et al. 2017). Nor are relations that stay true
+  although no number in them is steady, such as a massless quark. With four families there would be more such numbers
+  (`SMAnchor.four_families_allow_more`). That there are three families is put in here and is not explained.
 - **Whether the lock is physical is a question for experiment.** The known particles allow all four groups
   `(U(1) × SU(2) × SU(3))/Γ`, `Γ ⊆ Z₆`, and local measurements on them cannot tell these apart (Gomes 2026). Magnetic
   monopoles can: in the notation of Alonso, Dimakou, Ha and Khoze (2025, §6.2), the monopole of smallest magnetic
@@ -4669,6 +4727,18 @@ itself. What is proved is relative, as listed.
   abstract: with right-handed neutrinos that are their own antiparticles one mixing angle comes out close to maximal and
   a second one potentially large. D. Buttazzo et al., *Investigating the near-criticality of the Higgs boson*, arXiv
   1307.3536 (2013), abstract.
+- Which numbers can be the same at every energy: P. F. Harrison, R. Krishnan and W. G. Scott, *Exact one-loop evolution
+  invariants in the Standard Model*, arXiv 1007.3810v1 (2010), eqs. (3)–(8) for the equations of first order, eqs. (13)
+  and (14) for the two constants, the text after them for the quotation, and p. 9 for the ratios of the eigenvalues. M.
+  Luo and Y. Xiao, *Two-loop renormalization group equations in the Standard Model*, arXiv hep-ph/0207271 (2002), eqs.
+  (3)–(9), for the numbers in `SMAnchor.StandardModelRuns`. C. R. Das and M. K. Parida, *New formulas and predictions
+  for running fermion masses at higher scales in SM, 2HDM, and MSSM*, arXiv hep-ph/0010004v2 (2000), eqs. (2.2)–(2.12),
+  for the signs with one Higgs field, with two and with supersymmetry. S. R. Juárez W., P. Kielanowski, G. Mora and A.
+  Bohm, *Renormalization group: new relations between the parameters of the Standard Model*, arXiv 1703.01523v2 (2017),
+  abstract: a constant built from the product of the quarks' masses and the strengths of two forces. R. Alkofer et al.,
+  *Quark masses and mixings in minimally parameterized UV completions of the Standard Model*, arXiv 2003.08401v1 (2020),
+  section 5.2.2: the places where the mixing alone stands still for three families, each factor of the equations being
+  zero by itself, are the six permutations.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5310,6 +5380,19 @@ No paper here uses these results; they are formalised for their own sake.
   are all the terms with at most fourth powers. `SMAnchor.fourth_powers_leave_three_open` speaks of diagonal tables
   only. `SMAnchor.determinants_let_any_masses_rest` says that the energy rests there, not that it is lowest there. That
   for some masses it is also lowest there was found by a program.
+- **Numbers that hold at every energy.** The equations of first order (one loop) are taken from the literature and are
+  not derived here; `t` is the logarithm of the energy divided by `16 π²`. They hold where all particles of the theory
+  take part, so "every energy" means every energy above the masses of all particles, in the Standard Model above about
+  the mass of the top quark. Textbook and not formalised: that `P Q = Q P` means that the quarks do not mix, apart from
+  a renaming of the families; that for three families `det (P Q − Q P)` is different from zero exactly if matter and
+  antimatter differ in the quarks' mixing, and that then no two quarks of one kind have the same mass; and that for
+  three values the numbers `SMAnchor.powerRatio` with `m = 2` and `m = 3` fix their ratios. A steady number has to be
+  steady for all positive strengths of the three forces and for every contribution of the leptons that is not negative,
+  not only for the measured ones. `SMAnchor.steady_numbers_follow_two_ratios` speaks of paths. That two worlds with the
+  same two ratios and the same sign of the difference between matter and antimatter can always be joined by such a path
+  is not claimed. `SMAnchor.equal_gaps_can_rest` is a statement about one energy. All tables on the path in
+  `SMAnchor.four_families_allow_more` are real, so matter and antimatter do not differ there; the demand on the
+  determinant is met all the same.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -6298,6 +6381,20 @@ No paper here uses these results; they are formalised for their own sake.
   for three different squares of the masses says that a polynomial of degree two takes three given values at them, and
   there is one. With sums of even powers, the derivative in the direction of one mass `m` is `m` times a polynomial in
   `m²` with fewer than `k` zeros. Three sums of powers fix the polynomial whose zeros are the three squares.
+- **Numbers that hold at every energy.** From the change of `A` a part can be taken off that is one common factor, and
+  the same for `B`. If the three derivatives are zero, the sizes of the two remaining changes, one of them times `s′`
+  and the other times `s`, add up to zero. As `s` and `s′` have the same sign, both changes are zero, and then `Q P` is
+  self-adjoint. In the equations of the Standard Model the parts `3/2 (P − Q)` cancel in the change of `C = Aᴴ B`, so
+  `C′ = (a + b) C`. For the statement about all steady numbers look at the moves `A′ = X A, B′ = −Xᴴ B`, which leave `C`
+  as it is. A steady number does not notice the common factors of `A` and of `B`, since the strengths are arbitrary, nor
+  the move along `P − Q`. A number that does not notice two moves near a world does not notice their bracket either;
+  here the second derivatives are used. In this way the moves along `1, P, Q, P Q, Q P Q, P Q P Q` and `Q P Q P Q`
+  follow, and those along all skew-adjoint `X` are turnings of the left-handed pairs. In the basis of the three values
+  of the product these moves give every `X`, if the determinant of `P Q − Q P` is not zero. If the two ratios stay the
+  same on a path, `C` changes only by turnings and by a factor, and a steady number notices neither. For any number of
+  families `M₁` and `M₂` obey equations `M′ = Y M + M Y + c M` with the same `Y` and real `c`, so that their
+  determinants change by factors. The path for four families is written down: `C` is the diagonal table with the entries
+  `1, 2, 3, 4`, and the two determinants are `(96 − 75 y²)²` and `(19200 − 16575 y²)²` with `y = sin t`.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.
