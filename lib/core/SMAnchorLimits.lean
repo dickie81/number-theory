@@ -11,8 +11,8 @@ Kolmogorov, Rice and Chaitin; here it is written out for data with errors. The s
 question: which kinds of rule cannot fix the masses and mixings? The third part asks which numbers made of the masses
 and mixings of the quarks, and of the electrons and neutrinos, can be the same at every high energy, and which equations
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
-world with roughly our numbers they fix no ratio of two masses. One more part collects five small facts about masses as
-the zeros of a function.
+world with roughly our numbers they fix no ratio of two masses. Two more parts collect small facts about masses as the
+zeros of a function; the second one is about the unit ball with infinitely many directions.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -131,6 +131,15 @@ Results that the head of `SMAnchor` does not list:
   the electron and the muon among them at least fifteen more would lie between the muon and the tau. If rearranging
   things that are alike multiplies by a number, each swap gives plus one or each swap gives minus one. Koide's relation
   says that the roots of three masses, scaled to the sum 6, are the zeros of a polynomial `x³ - 6 x² + 6 x - c`.
+* **The infinite unit ball** (`slope_vanishes_exactly_at_definite_mass`, `every_list_of_masses_fits_on_one_ball`,
+  `different_masses_need_special_directions`, `special_directions_suffice`, `energy_of_a_wave`, `zeros_cost_energy`,
+  `energy_counts_the_zero_planes`, `ball_volume_vanishes_at_negative_even`): in quantum theory every state is a point on
+  the surface of a ball, and the masses are the heights at which the slope of the expected mass is zero. One and the
+  same infinite ball carries every list of masses. If the expected mass treats all directions alike except `k` special
+  ones, there are at most `k + 1` different masses, and so many are possible. What the ball brings with it counts
+  `1, 2, 3, …`: with more and more directions this is how the energies of the waves on its surface come to rise, a wave
+  with many zeros along a great circle needs a high energy, and the volume of the ball, as a function of the number of
+  directions, is zero at `-2, -4, -6, …`.
 -/
 import SMAnchor
 
@@ -14035,5 +14044,1011 @@ theorem small_additions_leave_ratios_moving {ι : Type*} {m : ℝ → ι → ℝ
   exact congrArg abs (by linear_combination h)
 
 end DriftingRatios
+
+/-! ### The infinite unit ball: heights, slopes and special directions
+
+The idea that masses are the zeros of a function has a place in ordinary quantum theory, on a ball with infinitely many
+directions. The ball is not a place in space. Each possible state of the world is a point on its surface. For each state
+there is the mass that one expects to find, the average over many measurements (`expectedMass`). This is a height above
+the surface. Where its slope is zero in every direction, the state has one definite mass, and the height is this mass
+(`slope_vanishes_exactly_at_definite_mass`). So the masses are the heights at the zeros of the slope. This is textbook,
+and it holds for every quantity that can be measured. A particle that decays has no state with exactly one mass. So for
+the muon, the tau, the W, the Z, the Higgs particle and the top quark it holds only nearly.
+
+The ball does not say which masses there are, because one and the same ball carries every list of masses
+(`every_list_of_masses_fits_on_one_ball`). What says it is the height, and this has to be put in. One can ask how simple
+it can be. If it treats all directions alike, there is one mass only. Each further mass needs a further special
+direction (`different_masses_need_special_directions`), and so many are enough (`special_directions_suffice`). With one
+special direction one state can be heavy, and all states at right angles to it have no mass. All this is about the
+expected values of an operator, as quantum theory uses them, and not about every function on the ball. That is roughly
+the pattern of the quarks: of each kind one is much heavier than the two others. The pattern does not say how heavy
+these are.
+
+Two functions come with a ball itself. One is the energy of the waves on its surface (`energy_of_a_wave`). On balls with
+more and more directions the energies come to be as `1 : 2 : 3 : …`. Zeros cost energy: a wave with the number `l` in
+this list is zero at no more than `l` pairs of opposite points of a great circle, unless it is zero all along it
+(`zeros_cost_energy`). And for each `l` there is a wave that is zero on exactly `l` planes through the centre
+(`energy_counts_the_zero_planes`); others with the same energy can be zero elsewhere. The second function is the volume
+as a function of the number of directions. It is zero at `-2, -4, -6, …` (`ball_volume_vanishes_at_negative_even`). The
+masses of the electron, the muon and the tau are as `1 : 207 : 3477`. Neither the first three energies nor the first
+three zeros are in these ratios. Further up there are whole numbers near any ratios, so a match there would explain
+nothing.
+
+How the proofs go. Along a great circle the height is a sum of squares and products of a sine and a cosine, and its
+slope at the start can be read off (`slope_along`). For the special directions one turns the ball by mirrors: a mirror
+that leaves the special directions in place changes no expected mass, so it commutes with the operator of the mass
+(`alike_commutes`), and a state with a definite mass falls into two parts with this mass, one along the special
+directions and one at right angles to them (`split_definite`). Outside the special directions every state has a definite
+mass (`outside_definite`), and it is the same for all of them.
+-/
+
+section InfiniteBall
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- The mass that one expects to find in the state `x`, the average over many measurements. `M` is the operator of the
+mass. It need not be defined for every state; `M.domain` holds the states for which it is. The state is a vector of
+length one. The number is the inner product of `x` and `M x`, which is real for a symmetric `M`, and only such operators
+are used below. -/
+noncomputable def expectedMass (M : E →ₗ.[ℂ] E) (x : M.domain) : ℝ := (⟪(x : E), M x⟫_ℂ).re
+
+/-- The slope of the expected mass is zero at the state `x` in every direction. A direction is given by a state `y` at
+right angles to `x` for which the mass is defined, and the way leads along the great circle from `x` to `y`. At right
+angles is meant as for real directions, so `y` may also be `x` times the number `i`. -/
+def SlopeVanishes (M : E →ₗ.[ℂ] E) (x : M.domain) : Prop :=
+  ∀ y : M.domain, ‖(y : E)‖ = 1 → (⟪(x : E), (y : E)⟫_ℂ).re = 0 →
+    HasDerivAt (fun t : ℝ => expectedMass M ((Real.cos t : ℂ) • x + (Real.sin t : ℂ) • y)) 0 0
+
+/-- the expected mass of a mixture of two states -/
+private theorem expectedMass_mix {M : E →ₗ.[ℂ] E} (real : M.IsFormalAdjoint M) (x y : M.domain)
+    (c s : ℝ) : expectedMass M ((c : ℂ) • x + (s : ℂ) • y) =
+      c ^ 2 * expectedMass M x + 2 * c * s * (⟪(y : E), M x⟫_ℂ).re + s ^ 2 * expectedMass M y := by
+  have h : (⟪(x : E), M y⟫_ℂ).re = (⟪(y : E), M x⟫_ℂ).re := by
+    rw [← real x y, ← inner_conj_symm, Complex.conj_re]
+  simp only [expectedMass, M.map_add, M.map_smul, Submodule.coe_add, Submodule.coe_smul, inner_add_left,
+    inner_add_right, inner_smul_left, inner_smul_right, Complex.conj_ofReal, Complex.add_re,
+    Complex.re_ofReal_mul, h]
+  ring
+
+/-- the slope at the start of the great circle from `x` to `y` -/
+private theorem slope_along {M : E →ₗ.[ℂ] E} (real : M.IsFormalAdjoint M) (x y : M.domain) :
+    HasDerivAt (fun t : ℝ => expectedMass M ((Real.cos t : ℂ) • x + (Real.sin t : ℂ) • y))
+      (2 * (⟪(y : E), M x⟫_ℂ).re) 0 := by
+  simp only [expectedMass_mix real]
+  have c := Real.hasDerivAt_cos 0
+  have s := Real.hasDerivAt_sin 0
+  have h := (((c.pow 2).mul_const (expectedMass M x)).add
+    (((c.const_mul 2).mul s).mul_const (⟪(y : E), M x⟫_ℂ).re)).add
+    ((s.pow 2).mul_const (expectedMass M y))
+  refine h.congr_deriv ?_
+  simp
+
+/-- **On the ball of all states the slope of the expected mass is zero in every direction exactly at the states that
+have one definite mass, and the expected mass there is this mass.** A state has the definite mass `m` if `M x = m x`.
+The space `E` of states may have any number of directions, also infinitely many. `M` only has to be symmetric and to be
+defined for states as near as one likes to any given one. Textbook, and true for every quantity that can be measured; A.
+Ashtekar and T. A. Schilling (1997) write it in this form. For a particle that decays it holds only nearly, because such
+a particle has no state with exactly one mass. -/
+theorem slope_vanishes_exactly_at_definite_mass {M : E →ₗ.[ℂ] E} (dense : Dense (M.domain : Set E))
+    (real : M.IsFormalAdjoint M) (x : M.domain) (unit : ‖(x : E)‖ = 1) :
+    SlopeVanishes M x ↔ M x = (expectedMass M x : ℂ) • (x : E) := by
+  constructor
+  · intro flat
+    have key : ∀ z : M.domain, (⟪(z : E), M x - (expectedMass M x : ℂ) • (x : E)⟫_ℂ).re = 0 := by
+      intro z
+      set a : ℝ := (⟪(x : E), (z : E)⟫_ℂ).re with ha
+      have hz : (⟪(z : E), (x : E)⟫_ℂ).re = a := by rw [ha, ← inner_conj_symm, Complex.conj_re]
+      set w : M.domain := z - (a : ℂ) • x with hw
+      have side : (⟪(x : E), (w : E)⟫_ℂ).re = 0 := by
+        simp [hw, unit, ← ha]
+      have level : (⟪(w : E), M x⟫_ℂ).re = 0 := by
+        rcases eq_or_ne (w : E) 0 with h0 | h0
+        · simp [h0]
+        · have n0 : ‖(w : E)‖ ≠ 0 := norm_ne_zero_iff.2 h0
+          have f := flat (((‖(w : E)‖⁻¹ : ℝ) : ℂ) • w) (by simp [norm_smul, n0]) (by simp [side])
+          have g := (slope_along real x (((‖(w : E)‖⁻¹ : ℝ) : ℂ) • w)).unique f
+          simpa [inner_smul_left, n0] using g
+      have e : (⟪(w : E), M x⟫_ℂ).re = (⟪(z : E), M x⟫_ℂ).re - a * expectedMass M x := by
+        simp [hw, expectedMass]
+      simp only [inner_sub_right, inner_smul_right, Complex.sub_re, Complex.re_ofReal_mul, hz]
+      linarith [e, level]
+    have zero : M x - (expectedMass M x : ℂ) • (x : E) = 0 := by
+      refine dense.eq_zero_of_inner_right ℂ fun v hv => ?_
+      refine Complex.ext (key ⟨v, hv⟩) ?_
+      have h := key (Complex.I • ⟨v, hv⟩)
+      rwa [Submodule.coe_smul, inner_smul_left, Complex.conj_I, neg_mul, Complex.neg_re, Complex.I_mul_re,
+        neg_neg] at h
+    exact sub_eq_zero.1 zero
+  · intro h y _ side
+    refine (slope_along real x y).congr_deriv ?_
+    rw [h, inner_smul_right, Complex.re_ofReal_mul, ← inner_conj_symm, Complex.conj_re, side]
+    simp
+
+/-- The heights at which the slope is zero: the expected masses of all states of length one at which the slope is zero
+in every direction. By the result before these are the definite masses. -/
+def restingMasses (M : E →ₗ.[ℂ] E) : Set ℝ :=
+  {m | ∃ x : M.domain, ‖(x : E)‖ = 1 ∧ SlopeVanishes M x ∧ expectedMass M x = m}
+
+/-- a state with a definite mass has this expected mass -/
+private theorem expectedMass_of_definite {M : E →ₗ.[ℂ] E} {x : M.domain} {m : ℝ} (unit : ‖(x : E)‖ = 1)
+    (h : M x = (m : ℂ) • (x : E)) : expectedMass M x = m := by
+  simp [expectedMass, h, unit]
+
+/-- the heights at which the slope is zero are the definite masses -/
+private theorem mem_restingMasses {M : E →ₗ.[ℂ] E} (dense : Dense (M.domain : Set E))
+    (real : M.IsFormalAdjoint M) (m : ℝ) :
+    m ∈ restingMasses M ↔ ∃ x : M.domain, (x : E) ≠ 0 ∧ M x = (m : ℂ) • (x : E) := by
+  constructor
+  · rintro ⟨x, unit, flat, rfl⟩
+    refine ⟨x, fun h => by simp [h] at unit, ?_⟩
+    exact (slope_vanishes_exactly_at_definite_mass dense real x unit).1 flat
+  · rintro ⟨x, h0, h⟩
+    have n0 : ‖(x : E)‖ ≠ 0 := norm_ne_zero_iff.2 h0
+    set y : M.domain := ((‖(x : E)‖⁻¹ : ℝ) : ℂ) • x with hy
+    have unit : ‖(y : E)‖ = 1 := by simp [hy, norm_smul, n0]
+    have definite : M y = (m : ℂ) • (y : E) := by
+      rw [hy, M.map_smul, h, Submodule.coe_smul, smul_comm]
+    have e := expectedMass_of_definite unit definite
+    exact ⟨y, unit, (slope_vanishes_exactly_at_definite_mass dense real y unit).2 (by rw [e, definite]), e⟩
+
+/-- The space with one direction, counted with complex numbers, for each of the whole numbers `0, 1, 2, …`. Its points
+are the lists of complex numbers whose squares have a finite sum. The points of length one are the surface of the
+infinite unit ball. -/
+abbrev InfiniteSpace : Type := lp (fun _ : ℕ => ℂ) 2
+
+/-- the operator that multiplies the number at place `k` by `m k` -/
+private noncomputable def listedMasses (m : ℕ → ℝ) : InfiniteSpace →ₗ.[ℂ] InfiniteSpace where
+  domain :=
+    { carrier := {x | Memℓp (fun k => (m k : ℂ) * x k) 2}
+      add_mem' := fun {x y} hx hy => by
+        have h := hx.add hy
+        simpa [Set.mem_ofPred_eq, mul_add, Pi.add_def] using h
+      zero_mem' := by
+        have h : Memℓp (0 : ℕ → ℂ) 2 := zero_memℓp
+        simpa [Set.mem_ofPred_eq, Pi.zero_def] using h
+      smul_mem' := fun c x hx => by
+        have h := Memℓp.const_smul hx c
+        simpa [Set.mem_ofPred_eq, Pi.smul_def, mul_left_comm] using h }
+  toFun :=
+    { toFun := fun x => ⟨fun k => (m k : ℂ) * (x : InfiniteSpace) k, x.2⟩
+      map_add' := fun x y => by
+        ext k
+        exact mul_add _ _ _
+      map_smul' := fun c x => by
+        ext k
+        simp [mul_left_comm] }
+
+/-- what it does at one place -/
+private theorem listedMasses_apply (m : ℕ → ℝ) (x : (listedMasses m).domain) (k : ℕ) :
+    (listedMasses m x) k = (m k : ℂ) * (x : InfiniteSpace) k := rfl
+
+/-- it is defined for lists with one number that is not zero -/
+private theorem single_mem (m : ℕ → ℝ) (k : ℕ) (a : ℂ) :
+    lp.single 2 k a ∈ (listedMasses m).domain := by
+  have h : Memℓp (fun j => (m j : ℂ) * (lp.single 2 k a : InfiniteSpace) j) 2 := by
+    have e : (fun j => (m j : ℂ) * (lp.single 2 k a : InfiniteSpace) j) =
+        (lp.single 2 k ((m k : ℂ) * a) : InfiniteSpace) := by
+      ext j
+      rcases eq_or_ne j k with rfl | h
+      · simp
+      · simp [h]
+    rw [e]
+    exact lp.memℓp _
+  exact h
+
+/-- it is defined near every state -/
+private theorem listedMasses_dense (m : ℕ → ℝ) :
+    Dense ((listedMasses m).domain : Set InfiniteSpace) := by
+  intro x
+  refine mem_closure_of_tendsto (lp.hasSum_single ENNReal.ofNat_ne_top x) (Filter.Eventually.of_forall fun s => ?_)
+  exact Submodule.sum_mem _ fun k _ => single_mem m k (x k)
+
+/-- its expected values are real -/
+private theorem listedMasses_real (m : ℕ → ℝ) : (listedMasses m).IsFormalAdjoint (listedMasses m) := by
+  intro x y
+  rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+  refine tsum_congr fun k => ?_
+  rw [listedMasses_apply, listedMasses_apply]
+  simp only [RCLike.inner_apply, map_mul, Complex.conj_ofReal]
+  ring
+
+/-- it is self-adjoint -/
+private theorem listedMasses_selfAdjoint (m : ℕ → ℝ) : IsSelfAdjoint (listedMasses m) := by
+  have dense := listedMasses_dense m
+  refine LinearPMap.isSelfAdjoint_def.2 (LinearPMap.eq_of_le_of_domain_eq
+    ((listedMasses_real m).le_adjoint dense) (le_antisymm ?_ ?_)).symm
+  · exact ((listedMasses_real m).le_adjoint dense).1
+  · intro y hy
+    have h := LinearPMap.adjoint_isFormalAdjoint dense ⟨y, hy⟩
+    have e : (fun k => (m k : ℂ) * y k) = ((listedMasses m).adjoint ⟨y, hy⟩ : InfiniteSpace) := by
+      ext k
+      have hk := h ⟨lp.single 2 k 1, single_mem m k 1⟩
+      rw [lp.inner_single_right] at hk
+      have hk' : (listedMasses m) ⟨lp.single 2 k 1, single_mem m k 1⟩ = lp.single 2 k (m k : ℂ) := by
+        ext j
+        rw [listedMasses_apply]
+        rcases eq_or_ne j k with rfl | h
+        · simp
+        · simp [h]
+      rw [hk', lp.inner_single_right] at hk
+      have := congrArg (starRingEnd ℂ) hk
+      simpa [mul_comm] using this.symm
+    have mem : Memℓp (fun k => (m k : ℂ) * y k) 2 := by
+      rw [e]
+      exact lp.memℓp _
+    exact mem
+
+/-- its definite masses are the numbers `m k` -/
+private theorem listedMasses_masses (m : ℕ → ℝ) : restingMasses (listedMasses m) = Set.range m := by
+  ext a
+  rw [mem_restingMasses (listedMasses_dense m) (listedMasses_real m)]
+  constructor
+  · rintro ⟨x, h0, h⟩
+    obtain ⟨k, hk⟩ : ∃ k, (x : InfiniteSpace) k ≠ 0 := by
+      by_contra! none
+      exact h0 (lp.ext (funext none))
+    have e : (m k : ℂ) * (x : InfiniteSpace) k = (a : ℂ) * (x : InfiniteSpace) k :=
+      congrArg (fun z : InfiniteSpace => z k) h
+    exact ⟨k, Complex.ofReal_injective (mul_right_cancel₀ hk e)⟩
+  · rintro ⟨k, rfl⟩
+    refine ⟨⟨lp.single 2 k 1, single_mem m k 1⟩, ?_, ?_⟩
+    · intro h
+      have := congrArg (fun z : InfiniteSpace => z k) h
+      simp at this
+    · ext j
+      change (m j : ℂ) * (lp.single 2 k 1 : InfiniteSpace) j = (m k : ℂ) * (lp.single 2 k 1 : InfiniteSpace) j
+      rcases eq_or_ne j k with rfl | h
+      · rfl
+      · simp [h]
+
+/-- **Every list of masses, finite or endless, fits on one and the same infinite ball: for each list of real numbers
+there is an operator for which the slope of the expected value is zero exactly at these heights.** So the ball does not
+say which masses there are. The operator says it, and it has to be put in. It is self-adjoint, as quantum theory asks of
+every quantity that can be measured. Textbook. -/
+theorem every_list_of_masses_fits_on_one_ball {S : Set ℝ} (list : S.Countable) (some : S.Nonempty) :
+    ∃ M : InfiniteSpace →ₗ.[ℂ] InfiniteSpace, IsSelfAdjoint M ∧ restingMasses M = S := by
+  obtain ⟨m, rfl⟩ := list.exists_eq_range some
+  exact ⟨listedMasses m, listedMasses_selfAdjoint m, listedMasses_masses m⟩
+
+/-- The expected mass treats all directions alike except those in `W`: if the ball is turned so that every state in `W`
+stays where it is, no expected mass changes. The directions in `W` are the special ones. Turning stands for every map of
+the whole space onto itself that keeps lengths and respects complex numbers, so mirrors are included. -/
+def AlikeOutside (W : Submodule ℂ E) (M : E →ₗ.[ℂ] E) : Prop :=
+  ∀ U : E ≃ₗᵢ[ℂ] E, (∀ w ∈ W, U w = w) → ∀ x : M.domain, ∃ stays : U x ∈ M.domain,
+    expectedMass M ⟨U x, stays⟩ = expectedMass M x
+
+/-- such a turn can be made before or after the operator of the mass -/
+private theorem alike_commutes {W : Submodule ℂ E} {M : E →ₗ.[ℂ] E} (dense : Dense (M.domain : Set E))
+    (real : M.IsFormalAdjoint M) (alike : AlikeOutside W M) (U : E ≃ₗᵢ[ℂ] E) (fixed : ∀ w ∈ W, U w = w)
+    (x : M.domain) (stays : U x ∈ M.domain) : M ⟨U x, stays⟩ = U (M x) := by
+  have back : ∀ y : M.domain, U.symm y ∈ M.domain := fun y =>
+    (alike U.symm (fun w hw => by rw [LinearIsometryEquiv.symm_apply_eq, fixed w hw]) y).1
+  have mixed : ∀ y z : M.domain, (⟪(z : E), M y⟫_ℂ).re =
+      (expectedMass M (y + z) - expectedMass M y - expectedMass M z) / 2 := by
+    intro y z
+    have h := expectedMass_mix real y z 1 1
+    simp only [Complex.ofReal_one, one_smul] at h
+    rw [h]
+    ring
+  have same : ∀ y z : M.domain, ∀ hy : U y ∈ M.domain, ∀ hz : U z ∈ M.domain,
+      (⟪U z, M ⟨U y, hy⟩⟫_ℂ).re = (⟪(z : E), M y⟫_ℂ).re := by
+    intro y z hy hz
+    obtain ⟨h1, e1⟩ := alike U fixed y
+    obtain ⟨h2, e2⟩ := alike U fixed z
+    obtain ⟨h3, e3⟩ := alike U fixed (y + z)
+    have split : (⟨U (y + z : M.domain), h3⟩ : M.domain) = ⟨U y, hy⟩ + ⟨U z, hz⟩ := by
+      ext
+      simp
+    have a := mixed ⟨U y, hy⟩ ⟨U z, hz⟩
+    rw [← split, e3, e1, e2, ← mixed] at a
+    exact a
+  have level : ∀ v ∈ (M.domain : Set E), (⟪v, M ⟨U x, stays⟩ - U (M x)⟫_ℂ).re = 0 := by
+    intro v hv
+    have h := same x ⟨U.symm v, back ⟨v, hv⟩⟩ stays (by simpa using hv)
+    have e : ⟪v, U (M x)⟫_ℂ = ⟪U.symm v, M x⟫_ℂ := by
+      rw [← U.inner_map_map (U.symm v) (M x), U.apply_symm_apply]
+    simp only [LinearIsometryEquiv.apply_symm_apply] at h
+    rw [inner_sub_right, Complex.sub_re, e, h, sub_self]
+  refine sub_eq_zero.1 (dense.eq_zero_of_inner_right ℂ fun v hv => Complex.ext (level v hv) ?_)
+  have h := level (Complex.I • v) (M.domain.smul_mem _ hv)
+  rwa [inner_smul_left, Complex.conj_I, neg_mul, Complex.neg_re, Complex.I_mul_re, neg_neg] at h
+
+/-- states with different definite masses are at right angles -/
+private theorem masses_apart {M : E →ₗ.[ℂ] E} (real : M.IsFormalAdjoint M) {x y : M.domain} {m k : ℝ}
+    (hx : M x = (m : ℂ) • (x : E)) (hy : M y = (k : ℂ) • (y : E)) (h : m ≠ k) : ⟪(x : E), (y : E)⟫_ℂ = 0 := by
+  have e := real x y
+  rw [hx, hy, inner_smul_left, inner_smul_right, Complex.conj_ofReal] at e
+  have e' : ((m : ℂ) - k) * ⟪(x : E), (y : E)⟫_ℂ = 0 := by linear_combination e
+  exact (mul_eq_zero.1 e').resolve_left (sub_ne_zero.2 fun c => h (Complex.ofReal_injective c))
+
+section special
+
+variable {W : Submodule ℂ E} [FiniteDimensional ℂ W] {M : E →ₗ.[ℂ] E}
+
+/-- the mirror that leaves the special directions in place keeps the mass defined -/
+private theorem mirror_stays (alike : AlikeOutside W M) (x : M.domain) : W.reflection x ∈ M.domain :=
+  (alike W.reflection (fun _ hw => W.reflection_mem_subspace_eq_self hw) x).1
+
+/-- this mirror can be used before or after the operator of the mass -/
+private theorem mirror_then_mass (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) (x : M.domain) :
+    M ⟨W.reflection x, mirror_stays alike x⟩ = W.reflection (M x) :=
+  alike_commutes dense real alike W.reflection (fun _ hw => W.reflection_mem_subspace_eq_self hw) x _
+
+/-- at right angles to the special directions every state has a definite value -/
+private theorem outside_definite (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) (x : M.domain) (outside : (x : E) ∈ Wᗮ) : ∃ c : ℂ, M x = c • (x : E) := by
+  have hx : (x : E) ∈ W ⊔ ℂ ∙ (x : E) := Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
+  have fixed : ∀ w ∈ W, (W ⊔ ℂ ∙ (x : E)).reflection w = w := fun w hw =>
+    Submodule.reflection_mem_subspace_eq_self (Submodule.mem_sup_left hw)
+  have hU : (W ⊔ ℂ ∙ (x : E)).reflection (x : E) = x := Submodule.reflection_mem_subspace_eq_self hx
+  have stays : (W ⊔ ℂ ∙ (x : E)).reflection (x : E) ∈ M.domain := by rw [hU]; exact x.2
+  have h := alike_commutes dense real alike _ fixed x stays
+  have same : (⟨(W ⊔ ℂ ∙ (x : E)).reflection (x : E), stays⟩ : M.domain) = x := Subtype.ext hU
+  rw [same] at h
+  have inside : M x ∈ W ⊔ ℂ ∙ (x : E) := (Submodule.reflection_eq_self_iff _).1 h.symm
+  have g := mirror_then_mass dense real alike x
+  have neg : (⟨W.reflection x, mirror_stays alike x⟩ : M.domain) = -x :=
+    Subtype.ext (show W.reflection (x : E) = -(x : E) from
+      Submodule.reflection_mem_subspace_orthogonalComplement_eq_neg outside)
+  rw [neg, M.map_neg] at g
+  have across : M x ∈ Wᗮ := by
+    have h2 := g.symm
+    rw [Submodule.reflection_apply, sub_eq_neg_self, two_smul, ← two_smul ℂ] at h2
+    have zero := (smul_eq_zero.1 h2).resolve_left two_ne_zero
+    have := W.sub_starProjection_mem_orthogonal (M x)
+    rwa [zero, sub_zero] at this
+  obtain ⟨w, hw, v, hv, sum⟩ := Submodule.mem_sup.1 inside
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hv
+  have hw' : w ∈ Wᗮ := by
+    have : w = M x - c • (x : E) := by rw [← sum]; abel
+    rw [this]
+    exact Wᗮ.sub_mem across (Wᗮ.smul_mem c outside)
+  have : w = 0 := by
+    have := Submodule.inner_right_of_mem_orthogonal hw hw'
+    exact inner_self_eq_zero.1 this
+  exact ⟨c, by rw [← sum, this, zero_add]⟩
+
+/-- a state with a definite mass falls into a part along the special directions and a part at right angles to them, both
+with this mass -/
+private theorem split_definite (dense : Dense (M.domain : Set E)) (real : M.IsFormalAdjoint M)
+    (alike : AlikeOutside W M) (x : M.domain) {m : ℝ} (hx : M x = (m : ℂ) • (x : E)) :
+    ∃ w z : M.domain, (w : E) ∈ W ∧ (z : E) ∈ Wᗮ ∧ (x : E) = w + z ∧
+      M w = (m : ℂ) • (w : E) ∧ M z = (m : ℂ) • (z : E) := by
+  have g := mirror_then_mass dense real alike x
+  rw [hx, map_smul] at g
+  set r : M.domain := ⟨W.reflection x, mirror_stays alike x⟩ with hr
+  have er : (r : E) = W.starProjection x + W.starProjection x - x := by
+    rw [hr, ← two_smul ℕ]
+    exact W.reflection_apply x
+  have ew : ((2⁻¹ : ℂ) • (x + r) : M.domain) = W.starProjection (x : E) := by
+    rw [Submodule.coe_smul, Submodule.coe_add, er, add_sub_cancel, ← two_smul ℂ, smul_smul,
+      inv_mul_cancel₀ two_ne_zero, one_smul]
+  have ez : ((2⁻¹ : ℂ) • (x - r) : M.domain) = (x : E) - W.starProjection (x : E) := by
+    have h : (x : E) - r = (2 : ℂ) • ((x : E) - W.starProjection (x : E)) := by
+      rw [er, two_smul]
+      abel
+    rw [Submodule.coe_smul, Submodule.coe_sub, h, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+  refine ⟨(2⁻¹ : ℂ) • (x + r), (2⁻¹ : ℂ) • (x - r), ?_, ?_, ?_, ?_, ?_⟩
+  · rw [ew]
+    exact Submodule.starProjection_apply_mem _ _
+  · rw [ez]
+    exact Submodule.sub_starProjection_mem_orthogonal _
+  · rw [ew, ez, add_sub_cancel]
+  · rw [M.map_smul, M.map_add, hx, g, Submodule.coe_smul, Submodule.coe_add, ← smul_add, smul_comm]
+  · rw [M.map_smul, M.map_sub, hx, g, Submodule.coe_smul, Submodule.coe_sub, ← smul_sub, smul_comm]
+
+/-- **If the expected mass treats all directions of the ball alike except `k` special ones, there are at most `k + 1`
+different masses.** `W` is the space that the special directions span, and `k` is their number, counted with complex
+numbers. Without a special direction there is one mass only. So each further mass needs a further special direction. The
+next result shows that so many are enough. This is about the expected values of an operator and not about every function
+on the ball. -/
+theorem different_masses_need_special_directions (dense : Dense (M.domain : Set E))
+    (real : M.IsFormalAdjoint M) (alike : AlikeOutside W M) :
+    (restingMasses M).encard ≤ Module.finrank ℂ W + 1 := by
+  set A : Set ℝ := {m | ∃ w : M.domain, (w : E) ∈ W ∧ (w : E) ≠ 0 ∧ M w = (m : ℂ) • (w : E)} with hA
+  set B : Set ℝ := {m | ∃ z : M.domain, (z : E) ∈ Wᗮ ∧ (z : E) ≠ 0 ∧ M z = (m : ℂ) • (z : E)} with hB
+  have cover : restingMasses M ⊆ A ∪ B := by
+    intro m hm
+    obtain ⟨x, h0, hx⟩ := (mem_restingMasses dense real m).1 hm
+    obtain ⟨w, z, hw, hz, sum, ew, ez⟩ := split_definite dense real alike x hx
+    rcases eq_or_ne (w : E) 0 with h | h
+    · exact Or.inr ⟨z, hz, fun c => h0 (by rw [sum, h, c, add_zero]), ez⟩
+    · exact Or.inl ⟨w, hw, h, ew⟩
+  have one : B.encard ≤ 1 := by
+    refine Set.encard_le_one_iff.2 ?_
+    rintro m k ⟨y, hy, y0, ey⟩ ⟨z, hz, z0, ez⟩
+    by_contra differ
+    have perp := masses_apart real ey ez differ
+    obtain ⟨c, hc⟩ := outside_definite dense real alike (y + z) (Wᗮ.add_mem hy hz)
+    rw [M.map_add, ey, ez, Submodule.coe_add] at hc
+    have h1 := congrArg (fun v => ⟪(y : E), v⟫_ℂ) hc
+    have h2 := congrArg (fun v => ⟪(z : E), v⟫_ℂ) hc
+    have perp' : ⟪(z : E), (y : E)⟫_ℂ = 0 := by rw [← inner_conj_symm, perp, map_zero]
+    simp only [inner_add_right, inner_smul_right, perp, perp', mul_zero, add_zero, zero_add] at h1 h2
+    have a := mul_right_cancel₀ (inner_self_ne_zero.2 y0) h1
+    have b := mul_right_cancel₀ (inner_self_ne_zero.2 z0) h2
+    exact differ (Complex.ofReal_injective (a.trans b.symm))
+  have few : A.encard ≤ Module.finrank ℂ W := by
+    choose f inside nonzero definite using fun m : A => m.2
+    have free : LinearIndependent ℂ fun m : A => (⟨(f m : E), inside m⟩ : W) :=
+      linearIndependent_of_ne_zero_of_inner_eq_zero (fun m h => nonzero m (congrArg Subtype.val h))
+        fun m k h => masses_apart real (definite m) (definite k) fun c => h (Subtype.ext c)
+    have : Finite A := free.finite
+    have := Fintype.ofFinite A
+    rw [Set.encard, ENat.card_eq_coe_fintype_card]
+    exact_mod_cast free.fintype_card_le_finrank
+  calc (restingMasses M).encard ≤ (A ∪ B).encard := Set.encard_le_encard cover
+    _ ≤ A.encard + B.encard := Set.encard_union_le _ _
+    _ ≤ Module.finrank ℂ W + 1 := add_le_add few one
+
+end special
+
+/-- the list that begins with the numbers `m` and then always has the number `b` -/
+private noncomputable def shortList {k : ℕ} (m : Fin k → ℝ) (b : ℝ) (j : ℕ) : ℝ :=
+  if h : j < k then m ⟨j, h⟩ else b
+
+/-- the numbers in this list -/
+private theorem shortList_range {k : ℕ} (m : Fin k → ℝ) (b : ℝ) :
+    Set.range (shortList m b) = insert b (Set.range m) := by
+  ext a
+  constructor
+  · rintro ⟨j, rfl⟩
+    by_cases h : j < k
+    · exact Or.inr ⟨⟨j, h⟩, by simp [shortList, h]⟩
+    · exact Or.inl (by simp [shortList, h])
+  · rintro (rfl | ⟨i, rfl⟩)
+    · exact ⟨k, by simp [shortList]⟩
+    · exact ⟨i, by simp [shortList]⟩
+
+/-- its operator is `b` times the state and a correction at the first places -/
+private theorem shortList_apply {k : ℕ} (m : Fin k → ℝ) (b : ℝ) (y : InfiniteSpace) :
+    (fun j => (shortList m b j : ℂ) * y j) =
+      ((b : ℂ) • y + ∑ i : Fin k, lp.single 2 (i : ℕ) (((m i : ℂ) - b) * y i) : InfiniteSpace) := by
+  ext j
+  have e : ((b : ℂ) • y + ∑ i : Fin k, lp.single 2 (i : ℕ) (((m i : ℂ) - b) * y i) : InfiniteSpace) j =
+      (b : ℂ) * y j + ∑ i : Fin k, (lp.single 2 (i : ℕ) (((m i : ℂ) - b) * y i) : InfiniteSpace) j := by
+    rw [lp.coeFn_add, lp.coeFn_sum, Pi.add_apply, Finset.sum_apply]
+    rfl
+  rw [e]
+  by_cases h : j < k
+  · rw [Finset.sum_eq_single (⟨j, h⟩ : Fin k)]
+    · simp only [shortList, h, dite_true, lp.single_apply_self]
+      ring
+    · intro i _ hi
+      exact lp.single_apply_ne _ _ _ fun c => hi (Fin.ext c.symm)
+    · intro c
+      exact absurd (Finset.mem_univ _) c
+  · rw [Finset.sum_eq_zero, add_zero]
+    · simp [shortList, h]
+    · intro i _
+      exact lp.single_apply_ne _ _ _ fun c => h (c ▸ i.2)
+
+/-- **`k` special directions are enough for any `k` masses and one more, which belongs to all other directions.** For
+`k = 1` and `b = 0` one state is heavy, and all states at right angles to it have no mass. H. Harari, H. Haut and J.
+Weyers took this as the starting point for the quarks in 1978 (as quoted by Fritzsch, Xing and Zhang 2017), because of
+each kind one quark is much heavier than the two others. How heavy these are it does not say. -/
+theorem special_directions_suffice {k : ℕ} (m : Fin k → ℝ) (b : ℝ) :
+    ∃ (W : Submodule ℂ InfiniteSpace) (M : InfiniteSpace →ₗ.[ℂ] InfiniteSpace),
+      Module.finrank ℂ W = k ∧ IsSelfAdjoint M ∧ AlikeOutside W M ∧
+        restingMasses M = insert b (Set.range m) := by
+  set e : Fin k → InfiniteSpace := fun i => lp.single 2 (i : ℕ) 1 with he
+  have free : LinearIndependent ℂ e := by
+    refine linearIndependent_of_ne_zero_of_inner_eq_zero (fun i h => ?_) fun i j h => ?_
+    · have := congrArg (fun z : InfiniteSpace => z i) h
+      simp [he] at this
+    · change ⟪(lp.single 2 (i : ℕ) 1 : InfiniteSpace), lp.single 2 (j : ℕ) 1⟫_ℂ = 0
+      rw [lp.inner_single_left, lp.single_apply_ne _ _ _ fun c => h (Fin.ext c), inner_zero_right]
+  refine ⟨Submodule.span ℂ (Set.range e), listedMasses (shortList m b), ?_, listedMasses_selfAdjoint _,
+    ?_, by rw [listedMasses_masses, shortList_range]⟩
+  · rw [finrank_span_eq_card free, Fintype.card_fin]
+  · intro U fixed x
+    have all : ∀ y : InfiniteSpace, y ∈ (listedMasses (shortList m b)).domain := by
+      intro y
+      have h : Memℓp (fun j => (shortList m b j : ℂ) * y j) 2 := by
+        rw [shortList_apply]
+        exact lp.memℓp _
+      exact h
+    have value : ∀ y : (listedMasses (shortList m b)).domain, expectedMass (listedMasses (shortList m b)) y =
+        b * ‖(y : InfiniteSpace)‖ ^ 2 + ∑ i : Fin k, (m i - b) * ‖(y : InfiniteSpace) i‖ ^ 2 := by
+      intro y
+      have h : listedMasses (shortList m b) y = (b : ℂ) • (y : InfiniteSpace) +
+          ∑ i : Fin k, lp.single 2 (i : ℕ) (((m i : ℂ) - b) * (y : InfiniteSpace) i) :=
+        lp.ext (shortList_apply m b y)
+      rw [expectedMass, h, inner_add_right, inner_smul_right, inner_self_eq_norm_sq_to_K, inner_sum,
+        Complex.add_re, Complex.re_sum]
+      refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun i _ => ?_)
+      · rw [Complex.re_ofReal_mul]
+        norm_cast
+      · rw [lp.inner_single_right, RCLike.inner_apply, mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+        norm_cast
+    have place : ∀ i : Fin k, U (x : InfiniteSpace) i = (x : InfiniteSpace) i := by
+      intro i
+      have read : ∀ y : InfiniteSpace, ⟪e i, y⟫_ℂ = y i := by
+        intro y
+        rw [he, lp.inner_single_left]
+        simp
+      rw [← read, ← read, ← fixed (e i) (Submodule.subset_span ⟨i, rfl⟩), U.inner_map_map,
+        fixed (e i) (Submodule.subset_span ⟨i, rfl⟩)]
+    refine ⟨all _, ?_⟩
+    rw [value, value]
+    simp only [U.norm_map, place]
+
+open MvPolynomial in
+/-- How fast a function on the space changes if the space turns in the plane of the directions `i` and `j`. The function
+is a polynomial. -/
+noncomputable def swirl {n : ℕ} (i j : Fin n) (P : MvPolynomial (Fin n) ℂ) : MvPolynomial (Fin n) ℂ :=
+  X i * pderiv j P - X j * pderiv i P
+
+open MvPolynomial in
+/-- The energy of a wave on the surface of the ball: one turns in the plane of two directions, takes the change of the
+change, adds this up over all pairs of directions, and multiplies by minus one half. On the surface this is minus the
+Laplace operator (textbook, not formalised). The wave has a definite energy if all this only multiplies it by a number.
+-/
+noncomputable def surfaceEnergy {n : ℕ} (P : MvPolynomial (Fin n) ℂ) : MvPolynomial (Fin n) ℂ :=
+  -C (1 / 2) * ∑ i, ∑ j, swirl i j (swirl i j P)
+
+open MvPolynomial in
+/-- the order of two derivatives does not matter -/
+private theorem slopes_swap {n : ℕ} (i j : Fin n) (P : MvPolynomial (Fin n) ℂ) :
+    pderiv j (pderiv i P) = pderiv i (pderiv j P) := by
+  have h : ⁅pderiv (R := ℂ) j, pderiv (R := ℂ) i⁆ P = 0 :=
+    derivation_eq_zero_of_forall_mem_vars fun k _ => by
+      rw [Derivation.commutator_apply, pderiv_X, pderiv_X, Pi.single_apply, Pi.single_apply]
+      split_ifs <;> simp
+  rwa [Derivation.commutator_apply, sub_eq_zero] at h
+
+open MvPolynomial in
+/-- the change of the change, written out -/
+private theorem swirl_twice {n : ℕ} (i j : Fin n) (P : MvPolynomial (Fin n) ℂ) :
+    swirl i j (swirl i j P) = X i ^ 2 * pderiv j (pderiv j P) + X j ^ 2 * pderiv i (pderiv i P)
+      - X i * pderiv i P - X j * pderiv j P - 2 * (X j * (X i * pderiv i (pderiv j P)))
+      + if i = j then 2 * (X i * pderiv i P) else 0 := by
+  simp only [swirl, map_sub, Derivation.leibniz, smul_eq_mul, pderiv_X, slopes_swap i j P]
+  rcases eq_or_ne i j with rfl | h
+  · simp
+    ring
+  · simp [h, h.symm]
+    ring
+
+open MvPolynomial in
+/-- **A wave on the surface of the ball with `n` directions has the energy `l (l + n - 2)` if it is given by a
+polynomial without sources whose terms all have the degree `l`.** Without sources means that its second derivatives in
+the `n` directions add up to zero. Textbook. -/
+theorem energy_of_a_wave {n l : ℕ} {P : MvPolynomial (Fin n) ℂ} (degree : P.IsHomogeneous l)
+    (round : ∑ i, pderiv i (pderiv i P) = 0) :
+    surfaceEnergy P = C ((l : ℂ) * (l + n - 2)) * P := by
+  have e1 : ∑ i, X i * pderiv i P = (l : MvPolynomial (Fin n) ℂ) * P := by
+    rw [degree.sum_X_mul_pderiv, nsmul_eq_mul]
+  have e2 : ∑ i, ∑ j, X j * (X i * pderiv i (pderiv j P)) =
+      ((l : MvPolynomial (Fin n) ℂ) * (l - 1)) * P := by
+    rw [Finset.sum_comm]
+    have h : ∀ j, ∑ i, X j * (X i * pderiv i (pderiv j P)) =
+        ((l - 1 : ℕ) : MvPolynomial (Fin n) ℂ) * (X j * pderiv j P) := by
+      intro j
+      rw [← Finset.mul_sum, degree.pderiv.sum_X_mul_pderiv, nsmul_eq_mul]
+      ring
+    simp only [h]
+    rw [← Finset.mul_sum, e1]
+    rcases l with _ | l
+    · simp
+    · push_cast
+      ring
+  have e3 : ∑ i : Fin n, ∑ j : Fin n, X i ^ 2 * pderiv j (pderiv j P) = 0 := by
+    simp only [← Finset.mul_sum, round, mul_zero, Finset.sum_const_zero]
+  have e4 : ∑ i : Fin n, ∑ j : Fin n, X j ^ 2 * pderiv i (pderiv i P) = 0 := by
+    rw [Finset.sum_comm]
+    exact e3
+  have e5 : ∑ i : Fin n, ∑ _j : Fin n, X i * pderiv i P = (n * l : MvPolynomial (Fin n) ℂ) * P := by
+    rw [Finset.sum_comm]
+    simp only [e1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    ring
+  have e6 : ∑ _i : Fin n, ∑ j : Fin n, X j * pderiv j P = (n * l : MvPolynomial (Fin n) ℂ) * P := by
+    simp only [e1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    ring
+  have e7 : ∑ i : Fin n, ∑ j : Fin n, (if i = j then 2 * (X i * pderiv i P) else 0) =
+      2 * ((l : MvPolynomial (Fin n) ℂ) * P) := by
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, ← Finset.mul_sum, e1]
+  have total : ∑ i, ∑ j, swirl i j (swirl i j P) =
+      -(2 * ((l : MvPolynomial (Fin n) ℂ) * (l + n - 2))) * P := by
+    have e8 : ∑ i, ∑ j, 2 * (X j * (X i * pderiv i (pderiv j P))) =
+        2 * (((l : MvPolynomial (Fin n) ℂ) * (l - 1)) * P) := by
+      rw [← e2]
+      simp only [Finset.mul_sum]
+    simp only [swirl_twice, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    rw [e3, e4, e5, e6, e7, e8]
+    ring
+  have half : (C (1 / 2) : MvPolynomial (Fin n) ℂ) * 2 = 1 := by
+    have two : (2 : MvPolynomial (Fin n) ℂ) = C 2 := (map_ofNat C 2).symm
+    rw [two, ← C_mul]
+    norm_num
+  have cast : (C ((l : ℂ) * (l + n - 2)) : MvPolynomial (Fin n) ℂ) = l * (l + n - 2) := by
+    simp only [C_mul, C_sub, C_add, map_natCast, map_ofNat]
+  rw [surfaceEnergy, total, cast]
+  linear_combination ((l : MvPolynomial (Fin n) ℂ) * (l + n - 2)) * P * half
+
+/-- at a point `c` times as far from the centre the wave is `c ^ l` times as high -/
+private theorem wave_scales {n l : ℕ} {P : MvPolynomial (Fin n) ℂ} (degree : P.IsHomogeneous l) (c : ℂ)
+    (z : Fin n → ℂ) : MvPolynomial.eval (fun i => c * z i) P = c ^ l * MvPolynomial.eval z P := by
+  rw [MvPolynomial.eval_eq, MvPolynomial.eval_eq, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  have h : ∑ i ∈ d.support, d i = l := by
+    simpa [Finsupp.weight_apply, Finsupp.sum] using degree (MvPolynomial.mem_support_iff.1 hd)
+  simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, h]
+  ring
+
+/-- along a straight line the wave is a polynomial of degree at most `l` -/
+private theorem wave_on_line {n l : ℕ} {P : MvPolynomial (Fin n) ℂ} (degree : P.IsHomogeneous l) (a b : Fin n → ℂ) :
+    ∃ Q : Polynomial ℂ, Q.natDegree ≤ l ∧ ∀ x : ℂ, Q.eval x = MvPolynomial.eval (fun i => a i + x * b i) P := by
+  refine ⟨MvPolynomial.aeval (fun i => Polynomial.C (a i) + Polynomial.X * Polynomial.C (b i)) P, ?_, fun x => ?_⟩
+  · have h := MvPolynomial.aeval_natDegree_le P degree.totalDegree_le
+      (fun i => Polynomial.C (a i) + Polynomial.X * Polynomial.C (b i)) (n := 1) fun i => by
+        compute_degree
+    simpa using h
+  · rw [← Polynomial.coe_evalRingHom, MvPolynomial.aeval_def, MvPolynomial.hom_eval₂]
+    have e : (Polynomial.evalRingHom x).comp (algebraMap ℂ (Polynomial ℂ)) = RingHom.id ℂ := by
+      ext c
+      simp
+    rw [e, MvPolynomial.eval₂_id]
+    refine congrArg (fun z => MvPolynomial.eval z P) (funext fun i => ?_)
+    rw [Polynomial.coe_evalRingHom, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X,
+      Polynomial.eval_C]
+
+/-- **Zeros cost energy: along a great circle on which it is not zero everywhere, a wave given by a polynomial whose
+terms all have the degree `l` is zero at no more than `l` pairs of opposite points.** The great circle runs through `u`
+and `v`, and for `0 ≤ t < π` each pair of opposite points is met once. So a wave with one definite energy and with `l`
+such pairs on one great circle has at least the energy `l (l + n - 2)`. Textbook. -/
+theorem zeros_cost_energy {n l : ℕ} {P : MvPolynomial (Fin n) ℂ} (degree : P.IsHomogeneous l) (u v : Fin n → ℝ)
+    (somewhere : ∃ t : ℝ, MvPolynomial.eval (fun i => ((Real.cos t * u i + Real.sin t * v i : ℝ) : ℂ)) P ≠ 0) :
+    {t : ℝ | t ∈ Set.Ico 0 Real.pi ∧
+      MvPolynomial.eval (fun i => ((Real.cos t * u i + Real.sin t * v i : ℝ) : ℂ)) P = 0}.encard ≤ l := by
+  obtain ⟨t₀, h0⟩ := somewhere
+  set b : Fin n → ℂ := fun i => ((Real.cos t₀ * u i + Real.sin t₀ * v i : ℝ) : ℂ) with hb
+  set a : Fin n → ℂ := fun i => ((-Real.sin t₀ * u i + Real.cos t₀ * v i : ℝ) : ℂ) with ha
+  have turned : ∀ t : ℝ, (fun i => ((Real.cos t * u i + Real.sin t * v i : ℝ) : ℂ)) =
+      fun i => ((Real.cos (t - t₀) : ℝ) : ℂ) * b i + ((Real.sin (t - t₀) : ℝ) : ℂ) * a i := by
+    intro t
+    ext i
+    have e1 : Real.cos t = Real.cos (t - t₀) * Real.cos t₀ - Real.sin (t - t₀) * Real.sin t₀ := by
+      rw [← Real.cos_add, sub_add_cancel]
+    have e2 : Real.sin t = Real.sin (t - t₀) * Real.cos t₀ + Real.cos (t - t₀) * Real.sin t₀ := by
+      rw [← Real.sin_add, sub_add_cancel]
+    simp only [hb, ha]
+    rw [e1, e2]
+    push_cast
+    ring
+  obtain ⟨Q, small, value⟩ := wave_on_line degree a b
+  obtain ⟨R, _, value'⟩ := wave_on_line degree b a
+  have nonzero : Q ≠ 0 := by
+    rintro rfl
+    have R0 : R ≠ 0 := by
+      rintro rfl
+      have h := value' 0
+      simp only [Polynomial.eval_zero, zero_mul, add_zero] at h
+      exact h0 h.symm
+    refine R0 (Polynomial.eq_zero_of_infinite_isRoot R (Set.infinite_of_injective_forall_mem
+      (f := fun k : ℕ => ((k : ℂ) + 1)⁻¹) ?_ ?_))
+    · intro j k h
+      have := inv_injective h
+      simpa using this
+    · intro k
+      have k0 : (k : ℂ) + 1 ≠ 0 := Nat.cast_add_one_ne_zero k
+      change R.eval _ = 0
+      rw [value']
+      have h := value ((k : ℂ) + 1)
+      rw [Polynomial.eval_zero] at h
+      have e : (fun i => b i + ((k : ℂ) + 1)⁻¹ * a i) = fun i => ((k : ℂ) + 1)⁻¹ * (a i + ((k : ℂ) + 1) * b i) := by
+        ext i
+        field_simp
+        ring
+      rw [e, wave_scales degree, ← h, mul_zero]
+  set Z := {t : ℝ | t ∈ Set.Ico 0 Real.pi ∧
+      MvPolynomial.eval (fun i => ((Real.cos t * u i + Real.sin t * v i : ℝ) : ℂ)) P = 0} with hZ
+  have away : ∀ t ∈ Z, Real.sin (t - t₀) ≠ 0 := by
+    intro t ht c
+    have h := ht.2
+    rw [turned t, c] at h
+    simp only [Complex.ofReal_zero, zero_mul, add_zero] at h
+    rw [wave_scales degree] at h
+    have d : Real.cos (t - t₀) ≠ 0 := by
+      intro d
+      have := Real.sin_sq_add_cos_sq (t - t₀)
+      rw [c, d] at this
+      norm_num at this
+    exact (mul_ne_zero (pow_ne_zero _ (Complex.ofReal_ne_zero.2 d)) h0) h
+  have root : Set.MapsTo (fun t : ℝ => ((Real.cos (t - t₀) / Real.sin (t - t₀) : ℝ) : ℂ)) Z
+      (Q.roots.toFinset : Set ℂ) := by
+    intro t ht
+    have s0 := Complex.ofReal_ne_zero.2 (away t ht)
+    rw [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots nonzero, Polynomial.IsRoot, value]
+    have h := ht.2
+    rw [turned t] at h
+    have e : (fun i => ((Real.cos (t - t₀) : ℝ) : ℂ) * b i + ((Real.sin (t - t₀) : ℝ) : ℂ) * a i) = fun i =>
+        ((Real.sin (t - t₀) : ℝ) : ℂ) * (a i + ((Real.cos (t - t₀) / Real.sin (t - t₀) : ℝ) : ℂ) * b i) := by
+      ext i
+      rw [Complex.ofReal_div]
+      field_simp
+      ring
+    rw [e, wave_scales degree] at h
+    exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ s0)
+  have apart : Set.InjOn (fun t : ℝ => ((Real.cos (t - t₀) / Real.sin (t - t₀) : ℝ) : ℂ)) Z := by
+    intro t ht s hs h
+    have h1 : Real.cos (t - t₀) / Real.sin (t - t₀) = Real.cos (s - t₀) / Real.sin (s - t₀) :=
+      Complex.ofReal_injective h
+    rw [div_eq_div_iff (away t ht) (away s hs)] at h1
+    have h2 : Real.sin (s - t) = 0 := by
+      have e : s - t = (s - t₀) - (t - t₀) := by ring
+      rw [e, Real.sin_sub]
+      linarith
+    obtain ⟨m, hm⟩ := Real.sin_eq_zero_iff.1 h2
+    have b1 : (m : ℝ) * Real.pi < 1 * Real.pi := by linarith [hs.1.2, ht.1.1]
+    have b2 : (-1 : ℝ) * Real.pi < m * Real.pi := by linarith [ht.1.2, hs.1.1]
+    have c1 : (m : ℝ) < 1 := lt_of_mul_lt_mul_right b1 Real.pi_pos.le
+    have c2 : (-1 : ℝ) < m := lt_of_mul_lt_mul_right b2 Real.pi_pos.le
+    have m0 : m = 0 := by
+      have d1 : m < 1 := by exact_mod_cast c1
+      have d2 : -1 < m := by exact_mod_cast c2
+      omega
+    rw [m0, Int.cast_zero, zero_mul] at hm
+    linarith
+  calc Z.encard ≤ (Q.roots.toFinset : Set ℂ).encard := Set.encard_le_encard_of_injOn root apart
+    _ = Q.roots.toFinset.card := Set.encard_coe_eq_coe_finsetCard _
+    _ ≤ l := by exact_mod_cast (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' Q).trans small)
+
+open MvPolynomial in
+/-- the powers of `a₀ x₀ + a₁ x₁ + …` have no sources if the squares of the numbers `a` add up to zero -/
+private theorem plane_wave {n : ℕ} {a : Fin n → ℂ} (level : ∑ i, a i ^ 2 = 0) (l : ℕ) :
+    ((∑ i, C (a i) * X i : MvPolynomial (Fin n) ℂ) ^ l).IsHomogeneous l ∧
+      ∑ i, pderiv i (pderiv i ((∑ i, C (a i) * X i : MvPolynomial (Fin n) ℂ) ^ l)) = 0 := by
+  set q : MvPolynomial (Fin n) ℂ := ∑ i, C (a i) * X i with hq
+  have slope : ∀ i, pderiv i q = C (a i) := by
+    intro i
+    rw [hq, map_sum, Finset.sum_eq_single i]
+    · simp
+    · intro j _ h
+      simp [pderiv_X, h]
+    · intro h
+      exact absurd (Finset.mem_univ i) h
+  constructor
+  · have h : q.IsHomogeneous 1 := IsHomogeneous.sum _ _ _ fun i _ => by
+      simpa using (isHomogeneous_C (Fin n) (a i)).mul (isHomogeneous_X ℂ i)
+    simpa using h.pow l
+  · have twice : ∀ i, pderiv i (pderiv i (q ^ l)) =
+        C (a i ^ 2) * ((l : MvPolynomial (Fin n) ℂ) * ((l - 1 : ℕ) : MvPolynomial (Fin n) ℂ) * q ^ (l - 1 - 1)) := by
+      intro i
+      simp only [pderiv_pow, slope, Derivation.leibniz, pderiv_C, Derivation.map_natCast, smul_eq_mul, C_pow]
+      ring
+    simp only [twice]
+    rw [← Finset.sum_mul, ← map_sum, level, C_0, zero_mul]
+
+/-- the angle at which the zero plane with the number `k` lies -/
+private noncomputable def zeroAngle (l k : ℕ) : ℝ := (2 * k + 1) * Real.pi / (2 * l)
+
+/-- the real part of `z ^ l` is zero exactly on `l` lines -/
+private theorem wave_zero_iff {l : ℕ} (pos : 0 < l) (z : ℂ) :
+    (z ^ l).re = 0 ↔ ∃ k : Fin l, z.im * Real.cos (zeroAngle l k) - z.re * Real.sin (zeroAngle l k) = 0 := by
+  have hl : (l : ℝ) ≠ 0 := Nat.cast_ne_zero.2 pos.ne'
+  have polar : (z ^ l).re = ‖z‖ ^ l * Real.cos (l * z.arg) := by
+    conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I z]
+    rw [mul_pow, ← Complex.exp_nat_mul, ← mul_assoc, ← Complex.ofReal_natCast, ← Complex.ofReal_mul,
+      ← Complex.ofReal_pow, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
+  have across : ∀ φ : ℝ, z.im * Real.cos φ - z.re * Real.sin φ = ‖z‖ * Real.sin (z.arg - φ) := by
+    intro φ
+    rw [Real.sin_sub, mul_sub, ← mul_assoc, ← mul_assoc, Complex.norm_mul_sin_arg, Complex.norm_mul_cos_arg]
+  rcases eq_or_ne z 0 with rfl | h0
+  · simp only [ne_eq, pos.ne', not_false_eq_true, zero_pow, Complex.zero_re, Complex.zero_im, zero_mul, sub_self,
+      true_iff]
+    exact ⟨⟨0, pos⟩, trivial⟩
+  have n0 : ‖z‖ ≠ 0 := norm_ne_zero_iff.2 h0
+  simp only [polar, across, mul_eq_zero, pow_eq_zero_iff pos.ne', n0, false_or]
+  rw [Real.cos_eq_zero_iff]
+  constructor
+  · rintro ⟨m, hm⟩
+    have nonneg := Int.emod_nonneg m (Int.natCast_ne_zero.2 pos.ne')
+    have small := Int.emod_lt_of_pos m (Int.natCast_pos.2 pos)
+    have whole := Int.emod_add_mul_ediv m l
+    refine ⟨⟨(m % l).toNat, by omega⟩, Real.sin_eq_zero_iff.2 ⟨m / l, ?_⟩⟩
+    have e : (((m % l).toNat : ℕ) : ℝ) = m - l * ((m / l : ℤ) : ℝ) := by
+      have h1 : (((m % l).toNat : ℕ) : ℤ) = m - l * (m / l) := by
+        rw [Int.toNat_of_nonneg nonneg]
+        linarith
+      exact_mod_cast congrArg (Int.cast : ℤ → ℝ) h1
+    have arg : z.arg = (2 * m + 1) * Real.pi / (2 * l) := by
+      field_simp
+      linear_combination 2 * hm
+    rw [arg]
+    simp only [zeroAngle, e]
+    field_simp
+    ring
+  · rintro ⟨k, hk⟩
+    obtain ⟨m, hm⟩ := Real.sin_eq_zero_iff.1 hk
+    refine ⟨k + l * m, ?_⟩
+    have arg : z.arg = m * Real.pi + zeroAngle l k := by linarith
+    rw [arg, zeroAngle]
+    push_cast
+    field_simp
+    ring
+
+/-- these lines are different -/
+private theorem zeroAngle_injective {l : ℕ} (pos : 0 < l) (j k : Fin l)
+    (h : Real.sin (zeroAngle l j - zeroAngle l k) = 0) : j = k := by
+  have hl : (0 : ℝ) < l := Nat.cast_pos.2 pos
+  have e : zeroAngle l j - zeroAngle l k = ((j : ℝ) - k) / l * Real.pi := by
+    rw [zeroAngle, zeroAngle]
+    field_simp
+    ring
+  obtain ⟨m, hm⟩ := Real.sin_eq_zero_iff.1 h
+  rw [e] at hm
+  have h1 : (m : ℝ) * l = (j : ℝ) - k := by
+    have := mul_right_cancel₀ Real.pi_ne_zero hm
+    rw [this]
+    field_simp
+  have h2 : m * (l : ℤ) = (j : ℤ) - k := by exact_mod_cast h1
+  have hj := j.2
+  have hk := k.2
+  have m0 : m = 0 := by
+    by_contra c
+    rcases lt_or_gt_of_ne c with c | c
+    · nlinarith
+    · nlinarith
+  rw [m0, zero_mul] at h2
+  exact Fin.ext (by omega)
+
+/-- the list `1, c, 0, 0, …` -/
+private noncomputable def pairOf (n : ℕ) (c : ℂ) (i : Fin (n + 2)) : ℂ := if i = 0 then 1 else if i = 1 then c else 0
+
+/-- a sum over this list has two terms -/
+private theorem pairOf_sum {n : ℕ} (c : ℂ) (f : Fin (n + 2) → ℂ → ℂ) (h : ∀ i, f i 0 = 0) :
+    ∑ i, f i (pairOf n c i) = f 0 1 + f 1 c := by
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Finset.sum_eq_zero]
+  · simp [pairOf]
+  · intro i _
+    have h0 : i.succ.succ ≠ 0 := Fin.succ_ne_zero _
+    have h1 : i.succ.succ ≠ 1 := fun c => Fin.succ_ne_zero i (Fin.succ_injective _ c)
+    simp [pairOf, h0, h1, h]
+
+/-- the condition for a point to lie on the zero plane with the number `k` -/
+private noncomputable def zeroPlane (n l : ℕ) (k : Fin l) : (Fin (n + 2) → ℝ) →ₗ[ℝ] ℝ :=
+  Real.cos (zeroAngle l k) • LinearMap.proj 1 - Real.sin (zeroAngle l k) • LinearMap.proj 0
+
+/-- this condition, written out -/
+private theorem zeroPlane_apply {n l : ℕ} (k : Fin l) (x : Fin (n + 2) → ℝ) :
+    zeroPlane n l k x = x 1 * Real.cos (zeroAngle l k) - x 0 * Real.sin (zeroAngle l k) := by
+  simp [zeroPlane, mul_comm]
+
+/-- the point at the angle `φ` in the plane of the first two directions -/
+private noncomputable def atAngle (n : ℕ) (φ : ℝ) (i : Fin (n + 2)) : ℝ :=
+  if i = 0 then Real.cos φ else if i = 1 then Real.sin φ else 0
+
+/-- the condition at this point -/
+private theorem zeroPlane_atAngle {n l : ℕ} (k : Fin l) (φ : ℝ) :
+    zeroPlane n l k (atAngle n φ) = Real.sin (φ - zeroAngle l k) := by
+  rw [zeroPlane_apply, Real.sin_sub]
+  simp [atAngle]
+
+open MvPolynomial in
+/-- **On balls with more and more directions the energy of certain waves comes to count their zero planes: for each `l`
+there is, in every number of directions from two on, a wave without sources that is zero exactly on `l` different planes
+through the centre, and its energy, divided by that of the wave for `l = 1`, tends to `l`.** A plane is here a space
+with one direction fewer than the whole. The ball has `n + 2` directions, and the wave is the real part of
+`(x₀ + i x₁) ^ l`. That all energies of waves on the surface come to be as `1 : 2 : 3 : …` is known (A. Takatsu 2021,
+not formalised). -/
+theorem energy_counts_the_zero_planes {l : ℕ} (pos : 0 < l) :
+    (∀ n : ℕ, ∃ P : MvPolynomial (Fin (n + 2)) ℂ, P.IsHomogeneous l ∧ ∑ i, pderiv i (pderiv i P) = 0 ∧
+      surfaceEnergy P = C ((l : ℂ) * (l + n)) * P ∧
+      ∃ plane : Fin l → Submodule ℝ (Fin (n + 2) → ℝ), Function.Injective plane ∧
+        (∀ k, Module.finrank ℝ (plane k) = n + 1) ∧
+        ∀ x : Fin (n + 2) → ℝ, eval (fun i => (x i : ℂ)) P = 0 ↔ ∃ k, x ∈ plane k) ∧
+      Filter.Tendsto (fun n : ℕ => ((l : ℝ) * (l + n)) / (1 * (1 + n))) Filter.atTop (nhds (l : ℝ)) := by
+  refine ⟨fun n => ?_, ?_⟩
+  · have level : ∀ c : ℂ, c ^ 2 = -1 → ∑ i, pairOf n c i ^ 2 = 0 := by
+      intro c hc
+      rw [pairOf_sum c (fun _ a => a ^ 2) fun _ => by simp, hc]
+      norm_num
+    obtain ⟨d1, r1⟩ := plane_wave (level Complex.I Complex.I_sq) l
+    obtain ⟨d2, r2⟩ := plane_wave (level (-Complex.I) (by rw [neg_sq, Complex.I_sq])) l
+    set q1 : MvPolynomial (Fin (n + 2)) ℂ := ∑ i, C (pairOf n Complex.I i) * X i with h1
+    set q2 : MvPolynomial (Fin (n + 2)) ℂ := ∑ i, C (pairOf n (-Complex.I) i) * X i with h2
+    have degree : (C (1 / 2) * (q1 ^ l + q2 ^ l)).IsHomogeneous l := by
+      simpa using (isHomogeneous_C (Fin (n + 2)) (1 / 2 : ℂ)).mul (d1.add d2)
+    have round : ∑ i, pderiv i (pderiv i (C (1 / 2) * (q1 ^ l + q2 ^ l))) = 0 := by
+      simp only [pderiv_C_mul, map_add, Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [r1, r2, add_zero, mul_zero]
+    refine ⟨C (1 / 2) * (q1 ^ l + q2 ^ l), degree, round, ?_, fun k => LinearMap.ker (zeroPlane n l k), ?_, ?_, ?_⟩
+    · rw [energy_of_a_wave degree round]
+      congr 2
+      push_cast
+      ring
+    · intro j k h
+      refine zeroAngle_injective pos j k ?_
+      have mem : atAngle n (zeroAngle l j) ∈ LinearMap.ker (zeroPlane n l j) := by
+        rw [LinearMap.mem_ker, zeroPlane_atAngle, sub_self, Real.sin_zero]
+      have same : LinearMap.ker (zeroPlane n l j) = LinearMap.ker (zeroPlane n l k) := h
+      rwa [same, LinearMap.mem_ker, zeroPlane_atAngle] at mem
+    · intro k
+      have some : zeroPlane n l k (atAngle n (zeroAngle l k + Real.pi / 2)) = 1 := by
+        rw [zeroPlane_atAngle, add_sub_cancel_left, Real.sin_pi_div_two]
+      have onto : Function.Surjective (zeroPlane n l k) := LinearMap.surjective fun h => by
+        rw [h] at some
+        simp at some
+      have count := LinearMap.finrank_range_add_finrank_ker (zeroPlane n l k)
+      rw [LinearMap.range_eq_top.2 onto, finrank_top, Module.finrank_self, Module.finrank_fin_fun] at count
+      change Module.finrank ℝ (LinearMap.ker (zeroPlane n l k)) = n + 1
+      omega
+    · intro x
+      set z : ℂ := ⟨x 0, x 1⟩ with hz
+      have v1 : eval (fun i => (x i : ℂ)) q1 = z := by
+        rw [h1, map_sum]
+        simp only [map_mul, eval_C, eval_X]
+        rw [pairOf_sum Complex.I (fun i a => a * x i) fun _ => by simp]
+        apply Complex.ext <;> simp [hz]
+      have v2 : eval (fun i => (x i : ℂ)) q2 = (starRingEnd ℂ) z := by
+        rw [h2, map_sum]
+        simp only [map_mul, eval_C, eval_X]
+        rw [pairOf_sum (-Complex.I) (fun i a => a * x i) fun _ => by simp]
+        apply Complex.ext <;> simp [hz]
+      have value : eval (fun i => (x i : ℂ)) (C (1 / 2) * (q1 ^ l + q2 ^ l)) = ((z ^ l).re : ℂ) := by
+        rw [map_mul, map_add, map_pow, map_pow, eval_C, v1, v2, ← map_pow, Complex.add_conj]
+        push_cast
+        ring
+      rw [value, Complex.ofReal_eq_zero, wave_zero_iff pos]
+      simp only [LinearMap.mem_ker, zeroPlane_apply, hz]
+  · have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul ((l : ℝ) * (l - 1))
+    have g := h.const_add (l : ℝ)
+    rw [mul_zero, add_zero] at g
+    refine g.congr fun n => ?_
+    have : (n : ℝ) + 1 ≠ 0 := by positivity
+    have : 1 + (n : ℝ) ≠ 0 := by positivity
+    field_simp
+    ring
+
+/-- The usual formula for the volume of the unit ball with `s` directions, `π ^ (s / 2) / Γ(s / 2 + 1)`, for every
+complex number `s`. -/
+noncomputable def ballVolume (s : ℂ) : ℂ := (Real.pi : ℂ) ^ (s / 2) * (Complex.Gamma (s / 2 + 1))⁻¹
+
+open MeasureTheory in
+/-- **The usual formula for the volume of the unit ball makes sense for every complex number of directions, and it is
+zero exactly at `-2`, `-4`, `-6` and so on.** It has a derivative everywhere, and for each whole number `n` of
+directions it gives the volume of the unit ball. At the same negative numbers Riemann's zeta function has the zeros that
+are called trivial (textbook). Textbook. -/
+theorem ball_volume_vanishes_at_negative_even :
+    Differentiable ℂ ballVolume ∧
+      (∀ n : ℕ, ballVolume n = ((volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal : ℂ)) ∧
+      ∀ s : ℂ, ballVolume s = 0 ↔ ∃ k : ℕ, s = -2 * (k + 1) := by
+  refine ⟨?_, fun n => ?_, fun s => ?_⟩
+  · have g : Differentiable ℂ fun s : ℂ => (Complex.Gamma (s / 2 + 1))⁻¹ :=
+      Complex.differentiable_one_div_Gamma.comp (by fun_prop)
+    refine Differentiable.mul ?_ g
+    intro s
+    exact (differentiableAt_id.div_const 2).const_cpow (Or.inl (by exact_mod_cast Real.pi_ne_zero))
+  · rcases Nat.eq_zero_or_pos n with rfl | pos
+    · rw [volume_euclideanSpace_eq_dirac, Measure.dirac_apply_of_mem (Metric.mem_ball_self one_pos)]
+      simp [ballVolume]
+    · have : Nonempty (Fin n) := ⟨⟨0, pos⟩⟩
+      have size : (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal =
+          Real.pi ^ ((n : ℝ) / 2) * (Real.Gamma ((n : ℝ) / 2 + 1))⁻¹ := by
+        have h : √Real.pi ^ n = Real.pi ^ ((n : ℝ) / 2) := by
+          rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
+          congr 1
+          ring
+        rw [EuclideanSpace.volume_ball, Fintype.card_fin, ENNReal.ofReal_one, one_pow, one_mul,
+          ENNReal.toReal_ofReal (by positivity), h, div_eq_mul_inv]
+      rw [size, ballVolume, Complex.ofReal_mul, Complex.ofReal_cpow Real.pi_pos.le, Complex.ofReal_inv,
+        ← Complex.Gamma_ofReal]
+      push_cast
+      rfl
+  · have p : (Real.pi : ℂ) ^ (s / 2) ≠ 0 := by
+      rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast Real.pi_ne_zero)]
+      exact Complex.exp_ne_zero _
+    rw [ballVolume, mul_eq_zero, or_iff_right p, inv_eq_zero, Complex.Gamma_eq_zero_iff]
+    constructor
+    · rintro ⟨k, hk⟩
+      exact ⟨k, by linear_combination 2 * hk⟩
+    · rintro ⟨k, hk⟩
+      exact ⟨k, by rw [hk]; ring⟩
+
+end InfiniteBall
 
 end SMAnchor

@@ -4077,6 +4077,14 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.no_rule_sets_a_mass
 #print axioms SMAnchor.ratio_rests_only_at_equal_paces
 #print axioms SMAnchor.small_additions_leave_ratios_moving
+#print axioms SMAnchor.slope_vanishes_exactly_at_definite_mass
+#print axioms SMAnchor.every_list_of_masses_fits_on_one_ball
+#print axioms SMAnchor.different_masses_need_special_directions
+#print axioms SMAnchor.special_directions_suffice
+#print axioms SMAnchor.energy_of_a_wave
+#print axioms SMAnchor.zeros_cost_energy
+#print axioms SMAnchor.energy_counts_the_zero_planes
+#print axioms SMAnchor.ball_volume_vanishes_at_negative_even
 
 /-! ### What `cglDensity` uses
 

@@ -2382,6 +2382,29 @@ The module proves:
   with the value 1, or the sign of the permutation. For real `r₀, r₁, r₂` with the sum 6,
   `(r₀² + r₁² + r₂²) / (r₀ + r₁ + r₂)² = 2/3` holds if and only if
   `(x − r₀)(x − r₁)(x − r₂) = x³ − 6 x² + 6 x − r₀ r₁ r₂` for all real `x`.
+- **The unit ball of all states, special directions, and the waves and the volume of a ball**
+  (`SMAnchor.slope_vanishes_exactly_at_definite_mass`, `SMAnchor.every_list_of_masses_fits_on_one_ball`,
+  `SMAnchor.different_masses_need_special_directions`, `SMAnchor.special_directions_suffice`,
+  `SMAnchor.energy_of_a_wave`, `SMAnchor.zeros_cost_energy`, `SMAnchor.energy_counts_the_zero_planes`,
+  `SMAnchor.ball_volume_vanishes_at_negative_even`): let `E` be a complex vector space with an inner product, `D` a
+  dense subspace and `M : D → E` linear with `⟨M x, y⟩ = ⟨x, M y⟩` on `D`. For `x ∈ D` let `m(x)` be the real part of
+  `⟨x, M x⟩` (`SMAnchor.expectedMass`). Let `x ∈ D` have length one. Say that the slope vanishes at `x` if for every
+  `y ∈ D` of length one with `Re ⟨x, y⟩ = 0` the function `t ↦ m(cos t · x + sin t · y)` has the derivative zero at
+  `t = 0` (`SMAnchor.SlopeVanishes`). This is so if and only if `M x = m(x) · x`. Let `S(M)` be the set of the numbers
+  `m(x)` at all such `x` (`SMAnchor.restingMasses`). For every countable set `S` of real numbers that is not empty there
+  is a self-adjoint `M` on `ℓ²` (`SMAnchor.InfiniteSpace`) with `S(M) = S`. Let `W` be a subspace of `E` with finite
+  dimension `k`, and suppose that every unitary map of `E` onto itself that leaves all points of `W` in place maps `D`
+  into `D` and does not change `m` (`SMAnchor.AlikeOutside`). Then `S(M)` has at most `k + 1` elements. For all real
+  `m₁, …, m_k` and `b` there are a subspace `W` of `ℓ²` with dimension `k` and a self-adjoint `M` with this property and
+  with `S(M) = {b, m₁, …, m_k}`. Let `P` be a polynomial with complex coefficients in `x₁, …, x_n`, homogeneous of
+  degree `l`, with `Σ ∂_i² P = 0`. Then `−½ Σ_{i,j} (x_i ∂_j − x_j ∂_i)² P = l (l + n − 2) P` (`SMAnchor.surfaceEnergy`,
+  `SMAnchor.swirl`). If `P` is only homogeneous of degree `l`, and if for some `u, v ∈ ℝⁿ` it is not zero at all points
+  `cos t · u + sin t · v`, then it is zero at these points for at most `l` numbers `t` with `0 ≤ t < π`. For each
+  `l ≥ 1` and each `n ≥ 2` there is a `P` as in the first sentence that is zero at a point of `ℝⁿ` exactly if the point
+  lies in one of `l` different subspaces of dimension `n − 1`, and for fixed `l` the quotient `l (l + n − 2) / (n − 1)`
+  tends to `l` for `n → ∞`. The function `v(s) = π^(s/2) / Γ(s/2 + 1)` (`SMAnchor.ballVolume`) has a derivative at every
+  complex `s`, is the volume of the unit ball of `ℝⁿ` for each whole number `n ≥ 0`, and is zero exactly at
+  `s = −2, −4, −6, …`.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4609,6 +4632,37 @@ an arithmetic home and show where that home stops.
   the relation says. For the measured masses it comes out as `6.00004` with an error of about `0.00009`, and `c` as
   about `0.4457` (with a program, not formalised). The number `c` is left open, so the relation ties the three masses
   together but does not fix them, and nothing here says why it should hold.
+- **In quantum theory the masses are the heights at which a function on the unit ball of all states has the slope zero,
+  but one and the same infinite ball carries every list of masses.**
+  (`SMAnchor.slope_vanishes_exactly_at_definite_mass`, `SMAnchor.every_list_of_masses_fits_on_one_ball`) Each possible
+  state of the world is a point on the surface of a ball with infinitely many directions. This ball is not a place in
+  space. The height over a point is the mass that one expects to find there, the average over many measurements. Its
+  slope is zero in every direction exactly where the state has one definite mass, and the height there is this mass.
+  This is textbook and holds for every quantity that can be measured. For a particle that decays, such as the muon, the
+  tau or the top quark, it holds only nearly. So the idea that the masses are the zeros of a function has a place in
+  ordinary quantum theory. But the ball is the same in every world. Which masses there are is said by the height, and
+  that has to be put in.
+- **If the expected mass treats all directions of the ball alike except `k` special ones, there are at most `k + 1`
+  different masses, and so many are possible.** (`SMAnchor.different_masses_need_special_directions`,
+  `SMAnchor.special_directions_suffice`) So the simplest height gives one mass, and each further mass needs a further
+  special direction: three different masses, such as those of the electron, the muon and the tau, need at least two.
+  With one special direction one state can be heavy, and all states at right angles to it have no mass. That is roughly
+  what nature shows: at the energy that belongs to the mass of the top quark this quark is about 270 times as heavy as
+  the charm quark, the bottom quark about 50 times as heavy as the strange quark, and the tau about 17 times as heavy as
+  the muon. H. Harari, H. Haut and J. Weyers started from this pattern in 1978. It does not say how heavy the light ones
+  are. All this is about the expected values of an operator, as quantum theory uses them, and not about every function
+  on the ball.
+- **What a ball brings with it counts 1, 2, 3 and so on: with more and more directions the energies of the waves on its
+  surface come to be as the whole numbers, a wave with many zeros along a great circle needs a high energy, and the
+  volume of the ball, as a function of the number of directions, is zero at −2, −4, −6 and so on.**
+  (`SMAnchor.energy_of_a_wave`, `SMAnchor.zeros_cost_energy`, `SMAnchor.energy_counts_the_zero_planes`,
+  `SMAnchor.ball_volume_vanishes_at_negative_even`) With three directions the energies are as 1 : 3 : 6. A wave with the
+  number `l` in the list of energies is zero at no more than `l` pairs of opposite points of a great circle, unless it
+  is zero all along it. For each `l` there is one that is zero on exactly `l` flat cuts through the centre. The masses
+  of the electron, the muon and the tau are as 1 : 207 : 3477. Neither the first three energies nor the first three
+  zeros of the volume are in these ratios. Further up there are whole numbers near any ratios, so a match there would
+  explain nothing. At −2, −4, −6 and so on Riemann's zeta function has the zeros that are called trivial (textbook). Its
+  other zeros are not zeros of the volume.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -5215,6 +5269,15 @@ itself. What is proved is relative, as listed.
   boundary*, arXiv 2308.04190v3 (2024), introduction, for the theorem of Y. Colin de Verdière: on every closed smooth
   manifold of dimension three or more any finite list `0 = a₁ < a₂ ≤ … ≤ a_N` is the beginning of the list of
   eigenvalues for some metric. Koide's relation as in Xing and Zhang, named above. The rest is textbook.
+- The infinite unit ball: A. Ashtekar and T. A. Schilling, *Geometrical formulation of quantum mechanics*, arXiv
+  gr-qc/9706069v1 (1997), Definition II.3 and the passage before it: the states with a definite value are the critical
+  points of the expected value as a function on the space of states, and the values there are the definite ones. A.
+  Takatsu, *Spectral convergence of high-dimensional spheres to Gaussian spaces*, arXiv 2106.09452v2 (2021), Theorem 1.1
+  and eq. (2.3), for the energies of the waves on a sphere with more and more directions. H. Fritzsch, Z. Xing and D.
+  Zhang, *The breaking of flavor democracy in the quark sector*, arXiv 1705.01391v2 (2017), introduction, for the
+  pattern with one heavy quark of each kind, which goes back to H. Harari, H. Haut and J. Weyers (1978). The masses at
+  the energy of the top quark are those of Xing, Zhang and Zhou, named above. The rest is textbook. No source is known
+  here for the count of special directions in this form, but it is a short argument.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -5954,6 +6017,19 @@ No paper here uses these results; they are formalised for their own sake.
   inner product, so it need not be a grid. Only the tones of one wave are compared, with one shift `a` and one mass `M`
   of its own. The masses of the three particles enter as bounds in MeV. In `SMAnchor.koide_is_about_zeros` the three
   numbers may be any real ones, also negative.
+- **The infinite unit ball.** In the theorems `M` is any symmetric operator with a dense domain; that the masses of
+  particles are the definite values of such an operator is quantum theory and not formalised. States are vectors of
+  length one, and two of them that differ by a complex factor are not identified. Quarks are never seen alone. For them
+  the picture is meant with the three quarks of one kind as directions and with the table of their squared masses as the
+  operator. The slope is taken along great circles on which `M` is defined. The special directions are counted over the
+  complex numbers. The numbers in `SMAnchor.restingMasses` are only the definite values; an operator can have a
+  continuous range of values beside them, of which the theorems say nothing. In `SMAnchor.energy_of_a_wave` the wave is
+  a polynomial on the whole space and not its restriction to the surface. That `SMAnchor.surfaceEnergy` is minus the
+  Laplace operator of the surface there, and that every wave on the surface is a sum of such waves, is textbook and not
+  formalised. The limit in `SMAnchor.energy_counts_the_zero_planes` is one of numbers for balls with finitely many
+  directions, and the wave for a given `l` is one example: other waves with the same energy can be zero on fewer or on
+  curved surfaces. What holds for all of them is `SMAnchor.zeros_cost_energy`. `SMAnchor.ballVolume` is the usual
+  formula; that no other way to continue the volume is as natural is not claimed.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7083,6 +7159,23 @@ No paper here uses these results; they are formalised for their own sake.
   stays below `0.511 + 16 · 106.171 = 1699.247`. All swaps of two things are conjugate, so a homomorphism into a
   commutative group has one value on all of them, and the square of this value is 1. And for three numbers with the sum
   6, `r₀² + r₁² + r₂² = 36 − 2 (r₀ r₁ + r₀ r₂ + r₁ r₂)`.
+- **The infinite unit ball.** Along the great circle `cos t · x + sin t · y` the expected mass is
+  `cos² t · m(x) + 2 cos t sin t · Re ⟨y, M x⟩ + sin² t · m(y)`, so its slope at `t = 0` is `2 Re ⟨y, M x⟩`. If this is
+  zero for all `y` at right angles to `x`, then `M x − m(x) x` is at right angles to a dense set and hence zero. For a
+  given list the operator multiplies the number at place `k` by the mass at place `k`, on all lists for which the result
+  has a finite sum of squares; that it is its own adjoint is checked place by place. For the special directions let `R`
+  be the mirror that leaves `W` in place and changes the sign of everything at right angles to it. It changes no
+  expected mass, so it commutes with `M`. Hence a state `x` with `M x = m x` falls into `w = (x + R x)/2` in `W` and
+  `z = (x − R x)/2` at right angles to `W`, both with the mass `m`. States with different masses are at right angles, so
+  in `W` there are at most `k` masses. Let now `z` be at right angles to `W`. The mirror that leaves `W` and `z` in
+  place puts `M z` into the space of both, and `R` puts it at right angles to `W`, so `M z` is a multiple of `z`. If two
+  such states had different masses, their sum would not go into a multiple of itself. So outside `W` there is one mass
+  only. For the waves one writes out the square of `x_i ∂_j − x_j ∂_i`, adds up, and uses Euler's rule
+  `Σ x_i ∂_i P = l P` twice. On a great circle one measures the angle from a point at which the wave is not zero; up to
+  a factor that is not zero at the zeros, the wave is then a polynomial of degree at most `l` in the cotangent of this
+  angle, so it has at most `l` zeros. The example is the real part of `(x₀ + i x₁)^l`, which is `r^l cos(l φ)` and so is
+  zero on `l` lines through the centre of the plane. The function `1/Γ` has a derivative everywhere and is zero exactly
+  at `0, −1, −2, …` (Mathlib).
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.
