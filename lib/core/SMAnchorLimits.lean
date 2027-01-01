@@ -18739,9 +18739,10 @@ than a factor of `2 ^ k`.** For `c = 0` every prime counts once per tick. A prim
 so the mass would be `1 / r`. For `c = 1` it counts as often as it divides, for example three times in 8 = 2 · 2 · 2. On
 average that is `1 / r + 1 / r ^ 2 + … = 1 / (r - 1)` per tick. The muon is about 207 times as heavy as the electron,
 and the tau is about 17 times as heavy as the muon. That is more than `2 ^ 7` and `2 ^ 4`, so there would be at least
-seven and four further particles between them. No such particles have been seen. The reason is that there is always a
-prime between a number and its double (Bertrand's postulate). If one may pick a prime for every known particle and leave
-out all others, any masses can be matched as closely as one likes, which explains nothing (not formalised). -/
+seven and four further particles between them. Fewer are known there: the up, the down and the strange quark in the
+first gap and the charm quark in the second. The reason is that there is always a prime between a number and its double
+(Bertrand's postulate). If one may pick a prime for every known particle and leave out all others, any masses can be
+matched as closely as one likes, which explains nothing (not formalised). -/
 theorem primes_per_tick_leave_no_big_gap {p q : ℕ} (hp : p.Prime) (hq : q.Prime) {c : ℝ} (hc : c ∈ Set.Icc 0 1)
     (k : ℕ) (far : 2 ^ k * (1 / (q - c)) < 1 / (p - c)) :
     (k : ℕ∞) ≤ {m : ℝ | (∃ r : ℕ, r.Prime ∧ m = 1 / (r - c)) ∧ 1 / (q - c) < m ∧ m < 1 / (p - c)}.encard := by
@@ -19219,9 +19220,8 @@ with a definite mass, its masses have no big gap: if two of them have a size of 
 of at least `7 * A`, another one has a size in between.** In this picture masses can be negative, and only their size
 could be measured. The tau is about 17 times as heavy as the muon, the top quark about 270 times as heavy as the charm
 quark and the bottom quark about 50 times as heavy as the strange quark. So none of these three groups fits into such a
-list without further particles in between, and none have been seen. This holds for every `a`, for every `g` above zero
-and for every number of ticks. The strength has to be the same at every tick: if it may change, big gaps are possible
-(not formalised). -/
+list without further masses in between. This holds for every `a`, for every `g` above zero and for every number of
+ticks. The strength has to be the same at every tick: if it may change, big gaps are possible (not formalised). -/
 theorem no_favourite_leaves_no_big_gap {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℂ}
     (h : HasNoFavourite a g T) {n : ℕ} {E₁ E₂ E₃ A : ℝ} (h₁ : IsMassOf (T n) E₁) (h₂ : IsMassOf (T n) E₂)
     (h₃ : IsMassOf (T n) E₃) (two : E₁ ≠ E₂) (small₁ : |E₁| ≤ A) (small₂ : |E₂| ≤ A) (large : 7 * A ≤ |E₃|) :

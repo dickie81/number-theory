@@ -4861,10 +4861,11 @@ an arithmetic home and show where that home stops.
   value 2 and the tie −1 to the one before: the masses that are there for the first time multiply to a prime number or
   to 1. The second one is about another way to tie masses to primes. If every prime had its particle, and the mass of
   the particle were how often, on average per step, the prime divides the number of the step, at least seven further
-  particles would lie between the electron and the muon and at least four between the muon and the tau. No such
-  particles have been seen. If one may choose a prime for every known particle and leave out all others, any masses can
-  be matched as closely as one likes (not formalised), and then nothing is explained. That masses have to do with primes
-  at all is a question that was tried here, not known physics. The facts about whole numbers are textbook mathematics.
+  particles would lie between the electron and the muon and at least four between the muon and the tau. Fewer are known
+  there: the up, the down and the strange quark in the first gap and the charm quark in the second. If one may choose a
+  prime for every known particle and leave out all others, any masses can be matched as closely as one likes (not
+  formalised), and then nothing is explained. That masses have to do with primes at all is a question that was tried
+  here, not known physics. The facts about whole numbers are textbook mathematics.
 - **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
   one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
   into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
