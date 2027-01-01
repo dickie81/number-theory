@@ -13,10 +13,11 @@ and mixings of the quarks, and of the electrons and neutrinos, can be the same a
 between them, also together with the strengths of the forces, can stay right there, and what such rules can fix. In a
 world with roughly our numbers they fix no ratio of two masses. Further parts collect small facts about masses as the
 zeros of a function and about the unit ball of all states. Two parts say what the law of change leaves open and what a
-missing neutrino mass means for a rare decay of nuclei. The last two are about a ball that gains one direction after the
+missing neutrino mass means for a rare decay of nuclei. Two more are about a ball that gains one direction after the
 other: by one and the same rule at every tick, or with every new direction tied only to the one before, when the masses
 are the zeros of a polynomial that builds itself. That part also looks at the primes among these masses and at a ball
-that has no favourite among its states.
+that has no favourite among its states. The last part asks how high the powers of an energy have to be if it is to be
+lowest at given masses and mixings.
 
 Results that the head of `SMAnchor` does not list:
 
@@ -191,6 +192,17 @@ Results that the head of `SMAnchor` does not list:
   tau are not among them without further particles in between. There are no big gaps either if every prime has its
   particle and the mass is how often, on average per tick, the prime divides the number of the tick
   (`primes_per_tick_leave_no_big_gap`).
+* **How high the powers have to be** (`tenth_powers_leave_a_mass_open`, `twelfth_powers_can_fix_three_masses`,
+  `seventh_powers_leave_a_mass_open`, `eighth_powers_can_fix_three_masses`, `fourteenth_powers_leave_the_mixing_open`,
+  `sixteenth_powers_can_fix_masses_and_mixing`): suppose that an energy depends on nothing but the tables of the quarks,
+  is a polynomial in their entries and treats the three families alike. For one kind of quark alone and without the
+  determinant it never fixes three different masses that are not zero with at most tenth powers, and with twelfth powers
+  it can be built for any three. With the determinant these numbers are seven and eight. If such an energy of both
+  tables treats matter and antimatter alike as well, it never fixes the mixing with at most fourteenth powers where
+  matter and antimatter differ. With sixteenth powers it can be built for any three different masses of each kind, none
+  of them zero, and for any sizes of the mixing. So below these heights no such energy holds these numbers, and from
+  there on there is one for any numbers, with the numbers put into it by hand. Whether an energy whose own numbers are
+  simple could hold the numbers of our world is not answered here.
 -/
 import SMAnchor
 
@@ -18739,10 +18751,10 @@ than a factor of `2 ^ k`.** For `c = 0` every prime counts once per tick. A prim
 so the mass would be `1 / r`. For `c = 1` it counts as often as it divides, for example three times in 8 = 2 · 2 · 2. On
 average that is `1 / r + 1 / r ^ 2 + … = 1 / (r - 1)` per tick. The muon is about 207 times as heavy as the electron,
 and the tau is about 17 times as heavy as the muon. That is more than `2 ^ 7` and `2 ^ 4`, so there would be at least
-seven and four further particles between them. Fewer are known there: the up, the down and the strange quark in the
-first gap and the charm quark in the second. The reason is that there is always a prime between a number and its double
-(Bertrand's postulate). If one may pick a prime for every known particle and leave out all others, any masses can be
-matched as closely as one likes, which explains nothing (not formalised). -/
+seven and four further particles between them. Fewer elementary particles are known there: the up, the down and the
+strange quark in the first gap and the charm quark in the second. The reason is that there is always a prime between a
+number and its double (Bertrand's postulate). If one may pick a prime for every known particle and leave out all others,
+any masses can be matched as closely as one likes, which explains nothing (not formalised). -/
 theorem primes_per_tick_leave_no_big_gap {p q : ℕ} (hp : p.Prime) (hq : q.Prime) {c : ℝ} (hc : c ∈ Set.Icc 0 1)
     (k : ℕ) (far : 2 ^ k * (1 / (q - c)) < 1 / (p - c)) :
     (k : ℕ∞) ≤ {m : ℝ | (∃ r : ℕ, r.Prime ∧ m = 1 / (r - c)) ∧ 1 / (q - c) < m ∧ m < 1 / (p - c)}.encard := by
@@ -19246,5 +19258,1238 @@ theorem no_favourite_leaves_no_big_gap {a g : ℝ} (hg : 0 < g) {T : ∀ n : ℕ
     exact ⟨m l, (all _).2 ⟨l, rfl⟩, by rwa [abs_neg] at hl⟩
 
 end GrowingPolynomial
+
+/-! ### How high the powers of an energy have to be
+
+Could the masses and the mixing of the quarks be the place where some energy is lowest? An earlier section of this
+module looked at energies with at most fourth powers. Where such an energy rests, the quarks do not mix
+(`fourth_powers_no_mixing`), and without determinants it does not fix three different masses of one kind
+(`fourth_powers_leave_three_open`). On the other hand, for any three masses there is some energy that is lowest at them
+(`any_masses_from_some_energy`). This section says where it turns.
+
+An energy means here a function of the two tables `A` and `B` from which the masses and the mixing of the six quarks
+come, and of nothing else. It treats the three families alike: it stays the same if the three left-handed pairs of
+quarks, the three right-handed quarks of the first kind and those of the second kind are turned into each other, each of
+the three groups on its own, by unitary tables with determinant one. And it is a polynomial: each of its terms is a
+number times a product of entries of the tables or their complex conjugates, and the number of these factors is meant by
+the powers of the term. Then the energy is made of fifteen numbers (`familyNumbers`): ten traces, one more trace that
+changes its sign if matter and antimatter are exchanged, and the real and imaginary parts of the two determinants. That
+these fifteen are enough is textbook knowledge (for the traces see E. E. Jenkins and A. V. Manohar, arXiv 0907.4763,
+pages 13 and 14). It is not proved here, and the statements below speak of polynomials in these numbers.
+
+For one kind of quark alone, and without the determinant, such an energy never fixes three different masses that are not
+zero with at most tenth powers (`tenth_powers_leave_a_mass_open`), and with twelfth powers it can be built for any three
+(`twelfth_powers_can_fix_three_masses`). If it may also notice the determinant, it turns between the seventh and the
+eighth powers (`seventh_powers_leave_a_mass_open`, `eighth_powers_can_fix_three_masses`). For both kinds together, if
+matter and antimatter are treated alike but differ in the world in question, the mixing is never fixed with at most
+fourteenth powers (`fourteenth_powers_leave_the_mixing_open`). With sixteenth powers the energy can be built for any
+three different masses of each kind, none of them zero, and for any sizes of the mixing
+(`sixteenth_powers_can_fix_masses_and_mixing`).
+
+That an energy does not fix the masses or the mixing means: as near as one likes there are other ones whose energy is
+not higher. So up to these heights no such energy fixes these numbers, and from twelve, eight and sixteen powers on
+there is one for any numbers. The ones that are built here have the numbers put into them by hand. Whether an energy
+with simple numbers of its own could fix the numbers of our world is not answered here. Nothing here says that the
+masses in nature come from such an energy. Energies with further fields, with logarithms or with endlessly many powers
+are not covered.
+
+How the proofs go. One of the numbers has so many powers itself that it occurs in the energy only to the first power.
+For tenth powers this is the trace of `(A * Aᴴ) ^ 3`, because its square has twelve, and for fourteenth powers the trace
+of `(A * Aᴴ) ^ 2 * (B * Bᴴ) ^ 2`, because its square has sixteen. The masses or the mixing are moved so that only this
+number changes. Then the energy runs along a straight line, and a straight line has no lowest point in its middle. Three
+different masses can be moved in every such way, because the sums of their second, fourth and sixth powers can be
+changed independently. The sizes of the mixing are moved with the help of a triangle: the products of the entries of two
+rows of the mixing table close to one, and where matter and antimatter differ, this triangle is not flat and can be bent
+a little in every direction. In the other direction, the sum of the squares of some of the numbers, each minus its
+wanted value, is an energy that is never below zero and zero only if all of them have these values.
+-/
+
+section HowHighThePowers
+
+open Matrix
+open scoped Topology
+
+/-- along a line on which only such numbers change that any two of them, or one of them twice, have more than `n` powers
+together, a polynomial with at most `n` powers is straight -/
+private theorem straight_along {σ : Type*} [Fintype σ] {w : σ → ℕ} {f : MvPolynomial σ ℝ} {n : ℕ}
+    (low : f.weightedTotalDegree w ≤ n) {D : σ → ℝ} (high : ∀ i j, D i ≠ 0 → D j ≠ 0 → n < w i + w j) (x : σ → ℝ) :
+    ∃ a b : ℝ, ∀ s : ℝ, MvPolynomial.eval (x + s • D) f = a + b * s := by
+  classical
+  have one : ∀ m ∈ f.support, ∃ a b : ℝ, ∀ s : ℝ, ∏ i, (x i + s * D i) ^ m i = a + b * s := by
+    intro m hm
+    have h1 : ∑ i, m i * w i ≤ n := by
+      have h2 := (MvPolynomial.le_weightedTotalDegree w hm).trans low
+      rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ fun i => zero_smul ℕ (w i)] at h2
+      exact h2
+    by_cases h3 : ∃ k, D k ≠ 0 ∧ m k ≠ 0
+    · obtain ⟨k, h4, h5⟩ := h3
+      have h6 : m k = 1 := by
+        by_contra h7
+        have h8 := high k k h4 h4
+        have h9 := Finset.single_le_sum (f := fun i => m i * w i) (fun i _ => Nat.zero_le _) (Finset.mem_univ k)
+        have h10 : 2 * w k ≤ m k * w k := Nat.mul_le_mul_right _ (by omega)
+        have h11 := h10.trans (h9.trans h1)
+        omega
+      have h7 : ∀ i, i ≠ k → ∀ s : ℝ, (x i + s * D i) ^ m i = x i ^ m i := by
+        intro i hik s
+        by_cases h8 : D i = 0
+        · rw [h8, mul_zero, add_zero]
+        · have h9 : m i = 0 := by
+            by_contra h10
+            have h11 := high i k h8 h4
+            have h12 := Finset.add_le_sum (f := fun i => m i * w i) (fun i _ => Nat.zero_le _) (Finset.mem_univ i)
+              (Finset.mem_univ k) hik
+            have h13 : 1 * w i ≤ m i * w i := Nat.mul_le_mul_right _ (by omega)
+            simp only [h6] at h12
+            omega
+          rw [h9, pow_zero, pow_zero]
+      refine ⟨x k * ∏ i ∈ Finset.univ.erase k, x i ^ m i, D k * ∏ i ∈ Finset.univ.erase k, x i ^ m i, fun s => ?_⟩
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ k), h6, pow_one,
+        Finset.prod_congr rfl fun i hi => h7 i (Finset.ne_of_mem_erase hi) s]
+      ring
+    · refine ⟨∏ i, x i ^ m i, 0, fun s => ?_⟩
+      rw [zero_mul, add_zero]
+      refine Finset.prod_congr rfl fun i _ => ?_
+      by_cases h8 : D i = 0
+      · rw [h8, mul_zero, add_zero]
+      · rw [by_contra fun h9 => h3 ⟨i, h8, h9⟩, pow_zero, pow_zero]
+  choose! a b h using one
+  refine ⟨∑ m ∈ f.support, f.coeff m * a m, ∑ m ∈ f.support, f.coeff m * b m, fun s => ?_⟩
+  rw [MvPolynomial.eval_eq', Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun m hm => ?_
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [h m hm s]
+  ring
+
+/-- as near to zero as one likes there is a step of the sign that one wants -/
+private theorem small_step {p : ℝ → Prop} (h : ∀ᶠ s in 𝓝 (0 : ℝ), p s) (b : ℝ) : ∃ s, s ≠ 0 ∧ p s ∧ b * s ≤ 0 := by
+  obtain ⟨δ, δ0, hδ⟩ := Metric.eventually_nhds_iff.1 h
+  rcases le_total 0 b with hb | hb
+  · refine ⟨-(δ / 2), by linarith [half_pos δ0] |> ne_of_lt, hδ ?_, by nlinarith⟩
+    rw [dist_zero_right, norm_neg, Real.norm_eq_abs, abs_of_pos (half_pos δ0)]
+    exact half_lt_self δ0
+  · refine ⟨δ / 2, (half_pos δ0).ne', hδ ?_, by nlinarith⟩
+    rw [dist_zero_right, Real.norm_eq_abs, abs_of_pos (half_pos δ0)]
+    exact half_lt_self δ0
+
+/-- a sum of squares of numbers, each minus a constant, has at most twice as many powers as these numbers -/
+private theorem powers_of_squares {σ : Type*} [Fintype σ] (K : Finset σ) (c : σ → ℝ) {w : σ → ℕ} {n : ℕ}
+    (h : ∀ k ∈ K, 2 * w k ≤ n) :
+    (∑ k ∈ K, (MvPolynomial.X k - MvPolynomial.C (c k)) ^ 2 : MvPolynomial σ ℝ).weightedTotalDegree w ≤ n := by
+  classical
+  refine Finset.sup_le fun m hm => ?_
+  obtain ⟨k, hk, h1⟩ := Finset.mem_biUnion.1 (MvPolynomial.support_sum hm)
+  have h2 : (MvPolynomial.X k - MvPolynomial.C (c k) : MvPolynomial σ ℝ) ^ 2 =
+      MvPolynomial.monomial (Finsupp.single k 2) 1 + MvPolynomial.monomial (Finsupp.single k 1) (-2 * c k) +
+        MvPolynomial.monomial 0 (c k ^ 2) := by
+    rw [← MvPolynomial.X_pow_eq_monomial, ← MvPolynomial.C_mul_X_eq_monomial, ← MvPolynomial.C_apply, map_mul, map_pow,
+      map_neg, map_ofNat]
+    ring
+  rw [h2] at h1
+  have h3 := h k hk
+  rcases Finset.mem_union.1 (MvPolynomial.support_add h1) with h4 | h4
+  · rcases Finset.mem_union.1 (MvPolynomial.support_add h4) with h5 | h5
+    · rw [Finset.mem_singleton.1 (MvPolynomial.support_monomial_subset h5), Finsupp.weight_single, smul_eq_mul]
+      exact h3
+    · rw [Finset.mem_singleton.1 (MvPolynomial.support_monomial_subset h5), Finsupp.weight_single, smul_eq_mul]
+      omega
+  · rw [Finset.mem_singleton.1 (MvPolynomial.support_monomial_subset h4), map_zero]
+    exact Nat.zero_le n
+
+/-- the value of such a sum of squares -/
+private theorem value_of_squares {σ : Type*} (K : Finset σ) (c y : σ → ℝ) :
+    MvPolynomial.eval y (∑ k ∈ K, (MvPolynomial.X k - MvPolynomial.C (c k)) ^ 2) = ∑ k ∈ K, (y k - c k) ^ 2 := by
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun k _ => by
+    rw [map_pow, map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C]
+
+/-- a sum of squares is never below zero, and it is zero only if each of them is -/
+private theorem squares_vanish {σ : Type*} (K : Finset σ) (c y : σ → ℝ) :
+    0 ≤ ∑ k ∈ K, (y k - c k) ^ 2 ∧ (∑ k ∈ K, (y k - c k) ^ 2 = 0 ↔ ∀ k ∈ K, y k = c k) := by
+  refine ⟨Finset.sum_nonneg fun k _ => sq_nonneg _, ?_⟩
+  rw [Finset.sum_eq_zero_iff_of_nonneg fun k _ => sq_nonneg _]
+  exact forall₂_congr fun k _ => by rw [sq_eq_zero_iff, sub_eq_zero]
+
+/-- three different numbers can be moved so that the sums of their first three powers change along any straight line -/
+private theorem sums_move_freely {x : Fin 3 → ℝ} (diff : Function.Injective x) {N : Set (Fin 3 → ℝ)} (hN : N ∈ 𝓝 x)
+    (D : Fin 3 → ℝ) :
+    ∀ᶠ s in 𝓝 (0 : ℝ), ∃ y ∈ N, ∀ k : Fin 3, ∑ i, y i ^ (k.1 + 1) = ∑ i, x i ^ (k.1 + 1) + s * D k := by
+  obtain ⟨T, hT⟩ : ∃ T : (Fin 3 → ℝ) → Fin 3 → ℝ, ∀ y k, T y k = ∑ i, y i ^ (k.1 + 1) := ⟨_, fun _ _ => rfl⟩
+  have h1 : ContDiff ℝ 1 T := by
+    rw [contDiff_pi]
+    intro k
+    simp only [hT]
+    fun_prop
+  have h2 : HasStrictFDerivAt T (fderiv ℝ T x) x := h1.contDiffAt.hasStrictFDerivAt one_ne_zero
+  have h3 : ∀ v k, fderiv ℝ T x v k = (k.1 + 1) * ∑ i, v i * x i ^ k.1 := by
+    intro v k
+    have h4 : HasDerivAt (fun t : ℝ => x + t • v) v 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+    have h5 := (show HasFDerivAt T (fderiv ℝ T x) (x + (0 : ℝ) • v) by
+      rw [zero_smul, add_zero]; exact h2.hasFDerivAt).comp_hasDerivAt 0 h4
+    have h6 : HasDerivAt (fun t : ℝ => T (x + t • v) k) (fderiv ℝ T x v k) 0 := (hasDerivAt_pi.1 h5) k
+    have h7 : HasDerivAt (fun t : ℝ => T (x + t • v) k) ((k.1 + 1) * ∑ i, v i * x i ^ k.1) 0 := by
+      simp only [hT, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      have h8 : ∀ i, HasDerivAt (fun t : ℝ => (x i + t * v i) ^ (k.1 + 1)) ((k.1 + 1) * (v i * x i ^ k.1)) 0 := by
+        intro i
+        have h9 := (((hasDerivAt_id' (0 : ℝ)).mul_const (v i)).const_add (x i)).fun_pow (k.1 + 1)
+        refine h9.congr_deriv ?_
+        rw [zero_mul, add_zero, one_mul, Nat.add_sub_cancel]
+        push_cast
+        ring
+      rw [Finset.mul_sum]
+      exact HasDerivAt.fun_sum fun i _ => h8 i
+    exact h6.unique h7
+  have h4 : (fderiv ℝ T x).range = ⊤ := by
+    have h5 : Function.Injective (fderiv ℝ T x).toLinearMap := by
+      rw [injective_iff_map_eq_zero]
+      intro v hv
+      refine eq_zero_of_forall_pow_sum_mul_pow_eq_zero diff fun k => ?_
+      have h6 : fderiv ℝ T x v k = 0 := congrFun hv k
+      rw [h3] at h6
+      exact (mul_eq_zero.1 h6).resolve_left (by positivity)
+    exact LinearMap.range_eq_top.2 (LinearMap.injective_iff_surjective.1 h5)
+  have h5 : T '' N ∈ 𝓝 (T x) := by
+    rw [← h2.map_nhds_eq_of_surj h4]
+    exact Filter.image_mem_map hN
+  have h6 : ContinuousAt (fun s : ℝ => T x + s • D) 0 := by fun_prop
+  have h7 : ∀ᶠ s in 𝓝 (0 : ℝ), T x + s • D ∈ T '' N := h6.eventually_mem (by simpa using h5)
+  filter_upwards [h7] with s hs
+  obtain ⟨y, hy, h8⟩ := hs
+  refine ⟨y, hy, fun k => ?_⟩
+  rw [← hT, h8, Pi.add_apply, hT, Pi.smul_apply, smul_eq_mul]
+
+/-- three masses in rising order are positive, and their squares are different -/
+private theorem rising_masses {v : Fin 3 → ℝ} (h : 0 < v 0 ∧ v 0 < v 1 ∧ v 1 < v 2) :
+    (∀ i, 0 < v i) ∧ StrictMono v ∧ Function.Injective fun i => v i ^ 2 := by
+  obtain ⟨h0, h1, h2⟩ := h
+  have pos : ∀ i, 0 < v i := fun i => by
+    fin_cases i
+    · exact h0
+    · exact h0.trans h1
+    · exact (h0.trans h1).trans h2
+  have mono : StrictMono v := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> first | exact absurd hij (by decide) | exact h1 | exact h2 | exact h1.trans h2
+  exact ⟨pos, mono, fun i j hij => mono.injective ((sq_eq_sq₀ (pos i).le (pos j).le).1 hij)⟩
+
+/-- three different masses can be moved so that the sums of their second, fourth and sixth powers change along any
+straight line -/
+private theorem masses_move_straight {m : Fin 3 → ℝ} (h : 0 < m 0 ∧ m 0 < m 1 ∧ m 1 < m 2) {ε : ℝ} (hε : 0 < ε)
+    (D : Fin 3 → ℝ) : ∀ᶠ s in 𝓝 (0 : ℝ), ∃ m' : Fin 3 → ℝ, (0 < m' 0 ∧ m' 0 < m' 1 ∧ m' 1 < m' 2) ∧
+      (∀ i, |m' i - m i| < ε) ∧ ∀ k : Fin 3, ∑ i, (m' i ^ 2) ^ (k.1 + 1) = ∑ i, (m i ^ 2) ^ (k.1 + 1) + s * D k := by
+  obtain ⟨pos, -, inj⟩ := rising_masses h
+  have root : ∀ i, √(m i ^ 2) = m i := fun i => Real.sqrt_sq (pos i).le
+  have c : ∀ i : Fin 3, Continuous fun y : Fin 3 → ℝ => √(y i) := fun i => by fun_prop
+  have hN : ∀ᶠ y in 𝓝 fun i => m i ^ 2, (0 < √(y 0) ∧ √(y 0) < √(y 1) ∧ √(y 1) < √(y 2)) ∧
+      ∀ i, |√(y i) - m i| < ε := by
+    refine (((c 0).continuousAt.eventually (lt_mem_nhds ?_)).and
+      (((c 0).continuousAt.eventually_lt (c 1).continuousAt ?_).and
+        ((c 1).continuousAt.eventually_lt (c 2).continuousAt ?_))).and
+      (Filter.eventually_all.2 fun i => ((c i).sub continuous_const).abs.continuousAt.eventually (gt_mem_nhds ?_))
+    · change 0 < √(m 0 ^ 2)
+      rw [root]
+      exact h.1
+    · rw [root, root]; exact h.2.1
+    · rw [root, root]; exact h.2.2
+    · change |√(m i ^ 2) - m i| < ε
+      rw [root, sub_self, abs_zero]
+      exact hε
+  filter_upwards [sums_move_freely inj hN D] with s hs
+  obtain ⟨y, ⟨h1, h2⟩, h3⟩ := hs
+  refine ⟨fun i => √(y i), h1, h2, fun k => ?_⟩
+  have pos' : ∀ i, 0 ≤ y i := fun i => (Real.sqrt_pos.1 ((rising_masses (v := fun i => √(y i)) h1).1 i)).le
+  simp only [Real.sq_sqrt (pos' _)]
+  exact h3 k
+
+/-- a complex number times its conjugate is the square of its size -/
+private theorem size_sq (z : ℂ) : z * star z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+  rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+
+/-- a power of a table that is diagonal up to a unitary table -/
+private theorem power_turned {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (x : Fin 3 → ℝ) (n : ℕ) :
+    (U * diagonalMasses x * Uᴴ) ^ n = U * diagonalMasses (fun i => x i ^ n) * Uᴴ := by
+  have h1 : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  induction n with
+  | zero =>
+    rw [pow_zero, show diagonalMasses (fun i => x i ^ 0) = 1 by simp [diagonalMasses], Matrix.mul_one, hU]
+  | succ n ih =>
+    have h2 : diagonalMasses (fun i => x i ^ n) * diagonalMasses x = diagonalMasses fun i => x i ^ (n + 1) := by
+      rw [diagonalMasses, diagonalMasses, diagonal_mul_diagonal, diagonalMasses]
+      exact congrArg diagonal (funext fun i => by push_cast; ring)
+    rw [pow_succ, ih]
+    calc U * diagonalMasses (fun i => x i ^ n) * Uᴴ * (U * diagonalMasses x * Uᴴ)
+        = U * (diagonalMasses (fun i => x i ^ n) * (Uᴴ * U) * diagonalMasses x) * Uᴴ := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [h1, Matrix.mul_one, h2]
+
+/-- a table times its adjoint is diagonal up to a unitary table, with squares on the diagonal -/
+private theorem square_decomposed (A : Matrix (Fin 3) (Fin 3) ℂ) : ∃ (U : Matrix (Fin 3) (Fin 3) ℂ) (u : Fin 3 → ℝ),
+    U * Uᴴ = 1 ∧ A * Aᴴ = U * diagonalMasses (fun i => u i ^ 2) * Uᴴ := by
+  obtain ⟨W, l, hW, e, -⟩ := exists_unitary_diagonal (isHermitian_mul_conjTranspose_self A)
+  have W2 : Wᴴ * W = 1 := mul_eq_one_comm.1 hW
+  have pos : ∀ i, 0 ≤ l i := by
+    have h1 : (Wᴴ * A) * (Wᴴ * A)ᴴ = diagonal fun i => (l i : ℂ) := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose]
+      calc Wᴴ * A * (Aᴴ * W) = Wᴴ * (A * Aᴴ) * W := by simp only [Matrix.mul_assoc]
+        _ = (Wᴴ * W) * diagonal (fun i => (l i : ℂ)) * (Wᴴ * W) := by
+          rw [e]
+          simp only [Matrix.mul_assoc]
+        _ = _ := by rw [W2, Matrix.one_mul, Matrix.mul_one]
+    intro i
+    have h2 := congrArg Complex.re (congrFun (congrFun h1 i) i)
+    rw [mul_apply, diagonal_apply_eq, Complex.ofReal_re, Complex.re_sum] at h2
+    rw [← h2]
+    refine Finset.sum_nonneg fun j _ => ?_
+    rw [conjTranspose_apply, size_sq, Complex.ofReal_re]
+    positivity
+  refine ⟨W, fun i => √(l i), hW, e.trans ?_⟩
+  rw [diagonalMasses]
+  refine congrArg (fun D => W * D * Wᴴ) (congrArg diagonal (funext fun i => ?_))
+  rw [Real.sq_sqrt (pos i)]
+
+/-- the traces of the powers of `A * Aᴴ`, if `A` is made of masses and two unitary tables -/
+private theorem trace_of_power {U R : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (hR : R * Rᴴ = 1) (m : Fin 3 → ℝ)
+    (n : ℕ) : ((U * diagonalMasses m * Rᴴ * (U * diagonalMasses m * Rᴴ)ᴴ) ^ n).trace.re = ∑ i, (m i ^ 2) ^ n := by
+  rw [table_square hR, power_turned hU, trace_of_square hU]
+
+/-- two lists of three numbers in rising order are equal if they contain the same numbers -/
+private theorem sorted_list_fixes {a b : Fin 3 → ℝ} (ha : Monotone a) (hb : Monotone b)
+    (h : Finset.univ.val.map a = Finset.univ.val.map b) : a = b := by
+  have key : ∀ {a b : Fin 3 → ℝ}, Monotone a → Monotone b → Finset.univ.val.map a = Finset.univ.val.map b →
+      a 0 ≤ b 0 ∧ b 2 ≤ a 2 := by
+    intro a b ha hb h
+    have h1 : b 0 ∈ Finset.univ.val.map a := h ▸ Multiset.mem_map_of_mem b (Finset.mem_univ_val (0 : Fin 3))
+    have h2 : b 2 ∈ Finset.univ.val.map a := h ▸ Multiset.mem_map_of_mem b (Finset.mem_univ_val (2 : Fin 3))
+    obtain ⟨i, -, hi⟩ := Multiset.mem_map.1 h1
+    obtain ⟨j, -, hj⟩ := Multiset.mem_map.1 h2
+    exact ⟨hi ▸ ha (Fin.zero_le i), hj ▸ ha (Fin.le_last j)⟩
+  obtain ⟨h1, h2⟩ := key ha hb h
+  obtain ⟨h3, h4⟩ := key hb ha h.symm
+  have h5 := congrArg Multiset.sum h
+  change ∑ i, a i = ∑ i, b i at h5
+  rw [Fin.sum_univ_three, Fin.sum_univ_three] at h5
+  have e0 := le_antisymm h1 h3
+  have e2 := le_antisymm h4 h2
+  ext i
+  fin_cases i
+  · exact e0
+  · change a 1 = b 1
+    linarith
+  · exact e2
+
+/-- the first three traces fix the masses of a table -/
+private theorem table_from_traces {A : Matrix (Fin 3) (Fin 3) ℂ} {m : Fin 3 → ℝ} (pos : ∀ i, 0 < m i)
+    (mono : Monotone m) (h : ∀ n ∈ Finset.Icc 1 3, ((A * Aᴴ) ^ n).trace.re = ∑ i, (m i ^ 2) ^ n) :
+    ∃ U R : Matrix (Fin 3) (Fin 3) ℂ, U * Uᴴ = 1 ∧ R * Rᴴ = 1 ∧ A = U * diagonalMasses m * Rᴴ := by
+  have lists : ∀ x : Fin 3 → ℝ, (∀ n ∈ Finset.Icc 1 3, ((A * Aᴴ) ^ n).trace.re = ∑ i, x i ^ n) →
+      Finset.univ.val.map x = Finset.univ.val.map fun i => m i ^ 2 := by
+    intro x hx
+    have h1 : ∀ n ∈ Finset.Icc 1 3, ∑ i, x i ^ n = ∑ i, (m i ^ 2) ^ n := fun n hn => (hx n hn).symm.trans (h n hn)
+    exact same_cubic (by simpa only [pow_one] using h1 1 (by decide)) (h1 2 (by decide)) (h1 3 (by decide))
+  have hA : A.det ≠ 0 := by
+    obtain ⟨W, u, hW, e⟩ := square_decomposed A
+    have h1 := congrArg Multiset.prod (lists (fun i => u i ^ 2) fun n _ => by
+      rw [e, power_turned hW, trace_of_square hW])
+    change ∏ i, u i ^ 2 = ∏ i, m i ^ 2 at h1
+    intro h0
+    have h2 := congrArg det e
+    rw [det_mul, h0, zero_mul, det_mul, det_mul, mul_right_comm, ← det_mul, hW, det_one, one_mul, diagonalMasses,
+      det_diagonal, ← Complex.ofReal_prod, h1] at h2
+    have h3 : 0 < ∏ i, m i ^ 2 := Finset.prod_pos fun i _ => pow_pos (pos i) 2
+    exact h3.ne (Complex.ofReal_eq_zero.1 h2.symm).symm
+  obtain ⟨U, R, u, hU, hR, pu, mu, e⟩ := masses_exist hA
+  refine ⟨U, R, hU, hR, ?_⟩
+  have h1 := lists (fun i => u i ^ 2) fun n _ => by rw [e, trace_of_power hU hR]
+  have sq : ∀ {v : Fin 3 → ℝ}, (∀ i, 0 < v i) → Monotone v → Monotone fun i => v i ^ 2 := fun hv hv' i j hij =>
+    pow_le_pow_left₀ (hv i).le (hv' hij) 2
+  have h2 := sorted_list_fixes (sq pu mu) (sq pos mono) h1
+  have h3 : u = m := funext fun i => (sq_eq_sq₀ (pu i).le (pos i).le).1 (congrFun h2 i)
+  rw [e, h3]
+
+/-- The traces of the first three powers of `A * Aᴴ` for a table `A` of masses. They are made of second, fourth and
+sixth powers of the entries of `A`. Every polynomial energy of this table alone that treats the three families alike and
+does not notice a common phase is made of these three numbers. That is textbook knowledge and not proved here. -/
+noncomputable def powerTraces (A : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=
+  ![(A * Aᴴ).trace.re, ((A * Aᴴ) ^ 2).trace.re, ((A * Aᴴ) ^ 3).trace.re]
+
+/-- the `powerTraces` of a table that is made of masses and two unitary tables -/
+private theorem traces_of_masses {U R : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (hR : R * Rᴴ = 1) (m : Fin 3 → ℝ) :
+    powerTraces (U * diagonalMasses m * Rᴴ) = fun k => ∑ i, (m i ^ 2) ^ (k.1 + 1) := by
+  have h1 := trace_of_power hU hR m 1
+  rw [pow_one] at h1
+  ext k
+  fin_cases k
+  · exact h1
+  · exact trace_of_power hU hR m 2
+  · exact trace_of_power hU hR m 3
+
+/-- **With at most tenth powers an energy of one kind of quark alone never fixes three different masses that are not
+zero, if it treats the three families alike and does not notice a common phase.** Let the three masses `m` of the table
+be different and not zero, here in rising order. Let the energy be a polynomial `f` in the `powerTraces` of the table,
+and let no term of it have more than ten factors from the table. Then, as near as one likes, there are three other
+masses whose energy is not higher. So the given masses are not the only lowest place, not even among their neighbours.
+The third trace has six powers, so it occurs in `f` only to the first power. If only this trace changes, the energy runs
+along a straight line, and a straight line has no lowest point in its middle. With eleven powers it is the same, because
+without the determinant only even numbers of powers occur. -/
+theorem tenth_powers_leave_a_mass_open {f : MvPolynomial (Fin 3) ℝ} (low : f.weightedTotalDegree ![2, 4, 6] ≤ 10)
+    {U R : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (hR : R * Rᴴ = 1) {m : Fin 3 → ℝ}
+    (h : 0 < m 0 ∧ m 0 < m 1 ∧ m 1 < m 2) {ε : ℝ} (hε : 0 < ε) :
+    ∃ m' : Fin 3 → ℝ, (0 < m' 0 ∧ m' 0 < m' 1 ∧ m' 1 < m' 2) ∧ m' ≠ m ∧ (∀ i, |m' i - m i| < ε) ∧
+      MvPolynomial.eval (powerTraces (U * diagonalMasses m' * Rᴴ)) f ≤
+        MvPolynomial.eval (powerTraces (U * diagonalMasses m * Rᴴ)) f := by
+  have only : ∀ i : Fin 3, (Pi.single 2 1 : Fin 3 → ℝ) i ≠ 0 → i = 2 := fun i h4 => by
+    by_contra h5
+    exact h4 (Pi.single_eq_of_ne (M := fun _ : Fin 3 => ℝ) h5 1)
+  obtain ⟨a, b, hab⟩ := straight_along low (D := Pi.single 2 1) (fun i j hi hj => by
+    rw [only i hi, only j hj]
+    decide) (powerTraces (U * diagonalMasses m * Rᴴ))
+  obtain ⟨s, s0, ⟨m', h1, h2, h3⟩, h4⟩ := small_step (masses_move_straight h hε (Pi.single 2 1)) b
+  have h5 : powerTraces (U * diagonalMasses m' * Rᴴ) =
+      powerTraces (U * diagonalMasses m * Rᴴ) + s • Pi.single 2 1 := by
+    rw [traces_of_masses hU hR, traces_of_masses hU hR]
+    exact funext h3
+  refine ⟨m', h1, fun h6 => ?_, h2, ?_⟩
+  · have h7 := h3 2
+    rw [h6, Pi.single_eq_same, mul_one] at h7
+    exact s0 (left_eq_add.1 h7)
+  · have h8 := hab 0
+    rw [zero_smul, add_zero, mul_zero, add_zero] at h8
+    rw [h5, hab, h8]
+    linarith
+
+/-- **With twelfth powers an energy of one kind of quark alone that treats the three families alike and does not notice
+a common phase can be built for any three masses that are not zero.** It is the sum of the squares of the three
+`powerTraces`, each minus the value that it has at the wanted masses. It is never below zero, and it is zero exactly if
+the table has these masses, which means that it is made of them and of two unitary tables. But the three masses have
+been put into this energy by hand. -/
+theorem twelfth_powers_can_fix_three_masses {m : Fin 3 → ℝ} (pos : ∀ i, 0 < m i) (mono : Monotone m) :
+    ∃ f : MvPolynomial (Fin 3) ℝ, f.weightedTotalDegree ![2, 4, 6] ≤ 12 ∧ ∀ A : Matrix (Fin 3) (Fin 3) ℂ,
+      0 ≤ MvPolynomial.eval (powerTraces A) f ∧ (MvPolynomial.eval (powerTraces A) f = 0 ↔
+        ∃ U R : Matrix (Fin 3) (Fin 3) ℂ, U * Uᴴ = 1 ∧ R * Rᴴ = 1 ∧ A = U * diagonalMasses m * Rᴴ) := by
+  refine ⟨∑ k ∈ Finset.univ, (MvPolynomial.X k - MvPolynomial.C (∑ i, (m i ^ 2) ^ (k.1 + 1))) ^ 2,
+    powers_of_squares _ _ (by decide), fun A => ?_⟩
+  rw [value_of_squares Finset.univ (fun k : Fin 3 => ∑ i, (m i ^ 2) ^ (k.1 + 1))]
+  obtain ⟨h1, h2⟩ := squares_vanish Finset.univ (fun k : Fin 3 => ∑ i, (m i ^ 2) ^ (k.1 + 1)) (powerTraces A)
+  refine ⟨h1, h2.trans ⟨fun h3 => ?_, ?_⟩⟩
+  · refine table_from_traces pos mono fun n hn => ?_
+    fin_cases hn
+    · have h4 := h3 0 (Finset.mem_univ _)
+      rw [pow_one]
+      exact h4
+    · exact h3 1 (Finset.mem_univ _)
+    · exact h3 2 (Finset.mem_univ _)
+  · rintro ⟨U, R, hU, hR, rfl⟩ k -
+    rw [traces_of_masses hU hR]
+
+/-- The `powerTraces` of a table `A` and the real and the imaginary part of its determinant, which are made of third
+powers. Every polynomial energy of this table alone that treats the three families alike is made of these five numbers.
+That is textbook knowledge and not proved here. -/
+noncomputable def oneKindNumbers (A : Matrix (Fin 3) (Fin 3) ℂ) : Fin 5 → ℝ :=
+  ![(A * Aᴴ).trace.re, ((A * Aᴴ) ^ 2).trace.re, ((A * Aᴴ) ^ 3).trace.re, A.det.re, A.det.im]
+
+/-- the product of three numbers from the sums of their first three powers -/
+private theorem product_from_sums (x : Fin 3 → ℝ) :
+    6 * (x 0 * x 1 * x 2) = (∑ i, x i) ^ 3 - 3 * (∑ i, x i) * ∑ i, x i ^ 2 + 2 * ∑ i, x i ^ 3 := by
+  simp only [Fin.sum_univ_three]
+  ring
+
+/-- the determinant of a table that is made of masses and two unitary tables -/
+private theorem determinant_of_masses (U R : Matrix (Fin 3) (Fin 3) ℂ) (m : Fin 3 → ℝ) :
+    (U * diagonalMasses m * Rᴴ).det = U.det * ((m 0 * m 1 * m 2 : ℝ) : ℂ) * star R.det := by
+  rw [det_mul, det_mul, det_conjTranspose, diagonalMasses, det_diagonal, Fin.prod_univ_three]
+  push_cast
+  rfl
+
+/-- **With at most seventh powers an energy of one kind of quark alone that treats the three families alike never fixes
+three different masses that are not zero, even if it notices the determinant of their table.** The energy is now a
+polynomial `f` in the five `oneKindNumbers`, and no term of it has more than seven factors from the table. Again there
+are, as near as one likes, three other masses whose energy is not higher. The second trace has four powers and the third
+one six, so in each term of `f` at most one of the two occurs, and only to the first power. The masses are moved so that
+the first trace and their product stay the same, and with the product the determinant. Then the third trace changes in
+step with the second one, and the energy runs along a straight line. -/
+theorem seventh_powers_leave_a_mass_open {f : MvPolynomial (Fin 5) ℝ}
+    (low : f.weightedTotalDegree ![2, 4, 6, 3, 3] ≤ 7) {U R : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1)
+    (hR : R * Rᴴ = 1) {m : Fin 3 → ℝ} (h : 0 < m 0 ∧ m 0 < m 1 ∧ m 1 < m 2) {ε : ℝ} (hε : 0 < ε) :
+    ∃ m' : Fin 3 → ℝ, (0 < m' 0 ∧ m' 0 < m' 1 ∧ m' 1 < m' 2) ∧ m' ≠ m ∧ (∀ i, |m' i - m i| < ε) ∧
+      MvPolynomial.eval (oneKindNumbers (U * diagonalMasses m' * Rᴴ)) f ≤
+        MvPolynomial.eval (oneKindNumbers (U * diagonalMasses m * Rᴴ)) f := by
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, t = 3 / 2 * ∑ i, m i ^ 2 := ⟨_, rfl⟩
+  obtain ⟨a, b, hab⟩ := straight_along low (D := ![0, 1, t, 0, 0]) (fun i j hi hj => by
+    fin_cases i <;> fin_cases j <;> first | exact absurd rfl hi | exact absurd rfl hj | decide)
+    (oneKindNumbers (U * diagonalMasses m * Rᴴ))
+  obtain ⟨s, s0, ⟨m', h1, h2, h3⟩, h4⟩ := small_step (masses_move_straight h hε ![0, 1, t]) b
+  have e0 := h3 0
+  have e1 := h3 1
+  have e2 := h3 2
+  simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, zero_add, pow_one, cons_val_zero, cons_val_one,
+    cons_val, mul_zero, add_zero, mul_one, Nat.reduceAdd] at e0 e1 e2
+  have product : m' 0 * m' 1 * m' 2 = m 0 * m 1 * m 2 := by
+    have p1 := (rising_masses h1).1
+    have p2 := (rising_masses h).1
+    have h5 := product_from_sums fun i => m' i ^ 2
+    have h6 := product_from_sums fun i => m i ^ 2
+    rw [e0, e1, e2, ht] at h5
+    refine (sq_eq_sq₀ (mul_pos (mul_pos (p1 0) (p1 1)) (p1 2)).le (mul_pos (mul_pos (p2 0) (p2 1)) (p2 2)).le).1 ?_
+    linear_combination (h5 - h6) / 6
+  have h5 : oneKindNumbers (U * diagonalMasses m' * Rᴴ) =
+      oneKindNumbers (U * diagonalMasses m * Rᴴ) + s • ![0, 1, t, 0, 0] := by
+    have h6 := traces_of_masses hU hR m'
+    have h7 := traces_of_masses hU hR m
+    have h8 : (U * diagonalMasses m' * Rᴴ).det = (U * diagonalMasses m * Rᴴ).det := by
+      rw [determinant_of_masses, determinant_of_masses, product]
+    have h9 : ∀ k : Fin 3, powerTraces (U * diagonalMasses m' * Rᴴ) k =
+        powerTraces (U * diagonalMasses m * Rᴴ) k + s * ![0, 1, t] k := fun k => by rw [h6, h7]; exact h3 k
+    ext k
+    rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    fin_cases k
+    · exact h9 0
+    · exact h9 1
+    · exact h9 2
+    · change (U * diagonalMasses m' * Rᴴ).det.re = (U * diagonalMasses m * Rᴴ).det.re + s * 0
+      rw [h8, mul_zero, add_zero]
+    · change (U * diagonalMasses m' * Rᴴ).det.im = (U * diagonalMasses m * Rᴴ).det.im + s * 0
+      rw [h8, mul_zero, add_zero]
+  refine ⟨m', h1, fun h6 => ?_, h2, ?_⟩
+  · rw [h6] at e1
+    exact s0 (left_eq_add.1 e1)
+  · have h8 := hab 0
+    rw [zero_smul, add_zero, mul_zero, add_zero] at h8
+    rw [h5, hab, h8]
+    linarith
+
+/-- **With eighth powers an energy of one kind of quark alone that treats the three families alike can be built for any
+three masses that are not zero, if it notices the determinant of their table.** It is the sum of the squares of the
+first two traces and of the two parts of the determinant, each minus its wanted value. It is never below zero, and it is
+zero exactly if the table has these masses and its determinant is their product. Again the masses have been put in by
+hand. -/
+theorem eighth_powers_can_fix_three_masses {m : Fin 3 → ℝ} (pos : ∀ i, 0 < m i) (mono : Monotone m) :
+    ∃ f : MvPolynomial (Fin 5) ℝ, f.weightedTotalDegree ![2, 4, 6, 3, 3] ≤ 8 ∧ ∀ A : Matrix (Fin 3) (Fin 3) ℂ,
+      0 ≤ MvPolynomial.eval (oneKindNumbers A) f ∧ (MvPolynomial.eval (oneKindNumbers A) f = 0 ↔
+        A.det = ((m 0 * m 1 * m 2 : ℝ) : ℂ) ∧
+          ∃ U R : Matrix (Fin 3) (Fin 3) ℂ, U * Uᴴ = 1 ∧ R * Rᴴ = 1 ∧ A = U * diagonalMasses m * Rᴴ) := by
+  obtain ⟨c, hc⟩ : ∃ c : Fin 5 → ℝ, c = ![∑ i, m i ^ 2, ∑ i, (m i ^ 2) ^ 2, 0, m 0 * m 1 * m 2, 0] := ⟨_, rfl⟩
+  refine ⟨∑ k ∈ {0, 1, 3, 4}, (MvPolynomial.X k - MvPolynomial.C (c k)) ^ 2, powers_of_squares _ _ (by decide),
+    fun A => ?_⟩
+  rw [value_of_squares]
+  obtain ⟨h1, h2⟩ := squares_vanish {0, 1, 3, 4} c (oneKindNumbers A)
+  refine ⟨h1, h2.trans ?_⟩
+  have h3 : (∀ k ∈ ({0, 1, 3, 4} : Finset (Fin 5)), oneKindNumbers A k = c k) ↔
+      (A * Aᴴ).trace.re = ∑ i, m i ^ 2 ∧ ((A * Aᴴ) ^ 2).trace.re = ∑ i, (m i ^ 2) ^ 2 ∧
+        A.det.re = m 0 * m 1 * m 2 ∧ A.det.im = 0 := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq, hc, oneKindNumbers]
+    rfl
+  rw [h3]
+  constructor
+  · rintro ⟨t1, t2, d1, d2⟩
+    have d3 : A.det = ((m 0 * m 1 * m 2 : ℝ) : ℂ) := Complex.ext (by rw [d1, Complex.ofReal_re]) (by
+      rw [d2, Complex.ofReal_im])
+    refine ⟨d3, table_from_traces pos mono ?_⟩
+    obtain ⟨W, u, hW, e⟩ := square_decomposed A
+    have t3 : ∀ n : ℕ, ((A * Aᴴ) ^ n).trace.re = ∑ i, (u i ^ 2) ^ n := fun n => by
+      rw [e, power_turned hW, trace_of_square hW]
+    have p1 : u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 = m 0 ^ 2 * m 1 ^ 2 * m 2 ^ 2 := by
+      have h4 := congrArg det e
+      have h5 : W.det * star W.det = 1 := by
+        have h6 := congrArg det hW
+        rwa [det_mul, det_conjTranspose, det_one] at h6
+      rw [det_mul, det_conjTranspose, d3, determinant_of_masses,
+        show star ((m 0 * m 1 * m 2 : ℝ) : ℂ) = ((m 0 * m 1 * m 2 : ℝ) : ℂ) from Complex.conj_ofReal _] at h4
+      have h6 : ((u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 : ℝ) : ℂ) = ((m 0 * m 1 * m 2 * (m 0 * m 1 * m 2) : ℝ) : ℂ) := by
+        rw [Complex.ofReal_mul (m 0 * m 1 * m 2), h4]
+        linear_combination -((u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 : ℝ) : ℂ) * h5
+      rw [Complex.ofReal_injective h6]
+      ring
+    have h6 := product_from_sums fun i => u i ^ 2
+    have h7 := product_from_sums fun i => m i ^ 2
+    have s1 := t3 1
+    have s2 := t3 2
+    simp only [pow_one] at s1
+    rw [t1] at s1
+    rw [t2] at s2
+    rw [← s1, ← s2, p1] at h6
+    intro n hn
+    fin_cases hn
+    · simpa only [pow_one] using t1
+    · exact t2
+    · refine (t3 3).trans ?_
+      linarith
+  · rintro ⟨d3, U, R, hU, hR, e⟩
+    have h4 := trace_of_power hU hR m
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · simpa only [pow_one, ← e] using h4 1
+    · rw [e]
+      exact h4 2
+    · rw [d3, Complex.ofReal_re]
+    · rw [d3, Complex.ofReal_im]
+
+/-- The fifteen numbers of which every polynomial energy of the two tables `A` and `B` of the quarks is made, if it
+treats the three families alike: ten traces of products of `A * Aᴴ` and `B * Bᴴ`, the real and the imaginary part of
+each determinant, and last the imaginary part of one more trace, which changes its sign if matter and antimatter are
+exchanged. That these fifteen are enough is textbook knowledge and not proved here. -/
+noncomputable def familyNumbers (A B : Matrix (Fin 3) (Fin 3) ℂ) : Fin 15 → ℝ :=
+  ![(A * Aᴴ).trace.re, ((A * Aᴴ) ^ 2).trace.re, ((A * Aᴴ) ^ 3).trace.re,
+    (B * Bᴴ).trace.re, ((B * Bᴴ) ^ 2).trace.re, ((B * Bᴴ) ^ 3).trace.re,
+    (A * Aᴴ * (B * Bᴴ)).trace.re, ((A * Aᴴ) ^ 2 * (B * Bᴴ)).trace.re, (A * Aᴴ * (B * Bᴴ) ^ 2).trace.re,
+    ((A * Aᴴ) ^ 2 * (B * Bᴴ) ^ 2).trace.re, A.det.re, A.det.im, B.det.re, B.det.im,
+    ((A * Aᴴ) ^ 2 * (B * Bᴴ) ^ 2 * (A * Aᴴ) * (B * Bᴴ)).trace.im]
+
+/-- How many entries of the tables are multiplied in each of the fifteen `familyNumbers`. -/
+def familyPowers : Fin 15 → ℕ := ![2, 4, 6, 2, 4, 6, 4, 6, 6, 8, 3, 3, 3, 3, 12]
+
+/-- the signs that the `familyNumbers` get if matter and antimatter are exchanged -/
+private def mirrorSign (i : Fin 15) : ℝ := if i ∈ ({11, 13, 14} : Finset (Fin 15)) then -1 else 1
+
+/-- what the exchange of matter and antimatter does to the `familyNumbers` -/
+private theorem numbers_of_mirror (A B : Matrix (Fin 3) (Fin 3) ℂ) :
+    familyNumbers (A.map star) (B.map star) = fun i => mirrorSign i * familyNumbers A B i := by
+  have h1 : ∀ M : Matrix (Fin 3) (Fin 3) ℂ, M.map star * (M.map star)ᴴ = (starRingEnd ℂ).mapMatrix (M * Mᴴ) := by
+    intro M
+    rw [map_mul]
+    rfl
+  have h2 : ∀ M : Matrix (Fin 3) (Fin 3) ℂ, ((starRingEnd ℂ).mapMatrix M).trace = star M.trace := by
+    intro M
+    rw [trace, trace, star_sum]
+    rfl
+  have h3 : ∀ M : Matrix (Fin 3) (Fin 3) ℂ, (M.map star).det = star M.det := fun M =>
+    ((starRingEnd ℂ).map_det M).symm
+  have re : ∀ z : ℂ, (star z).re = z.re := fun z => Complex.conj_re z
+  have im : ∀ z : ℂ, (star z).im = -z.im := fun z => Complex.conj_im z
+  ext i
+  rw [mirrorSign]
+  simp only [familyNumbers, h1, h3, ← map_mul, ← map_pow, h2, re, im]
+  fin_cases i <;> simp
+
+/-- with at most fourteen powers the last of the `familyNumbers` drops out of the mean of the energies of a world and
+its mirror image -/
+private theorem odd_number_drops_out {f : MvPolynomial (Fin 15) ℝ} (low : f.weightedTotalDegree familyPowers ≤ 14)
+    {x y : Fin 15 → ℝ} (same : ∀ i, i ≠ 14 → x i = y i) :
+    MvPolynomial.eval x f + MvPolynomial.eval (fun i => mirrorSign i * x i) f =
+      MvPolynomial.eval y f + MvPolynomial.eval (fun i => mirrorSign i * y i) f := by
+  simp only [MvPolynomial.eval_eq', ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun m hm => ?_
+  simp only [mul_pow, Finset.prod_mul_distrib]
+  rcases Nat.eq_zero_or_pos (m 14) with h1 | h1
+  · have h2 : ∏ i, x i ^ m i = ∏ i, y i ^ m i := by
+      refine Finset.prod_congr rfl fun i _ => ?_
+      rcases eq_or_ne i 14 with h3 | h3
+      · rw [h3, h1, pow_zero, pow_zero]
+      · rw [same i h3]
+    rw [h2]
+  · have h2 := (MvPolynomial.le_weightedTotalDegree familyPowers hm).trans low
+    rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ fun i => zero_smul ℕ (familyPowers i)] at h2
+    have h3 := (Finset.sum_le_sum_of_subset (f := fun i => m i • familyPowers i)
+      (Finset.subset_univ ({11, 13, 14} : Finset (Fin 15)))).trans h2
+    rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton] at h3
+    change m 11 * 3 + (m 13 * 3 + m 14 * 12) ≤ 14 at h3
+    have h4 : ∏ i, mirrorSign i ^ m i = -1 := by
+      rw [← Finset.prod_subset (Finset.subset_univ ({11, 13, 14} : Finset (Fin 15))) fun i _ h5 => by
+        rw [mirrorSign, ite_eq_right h5, one_pow], Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+        Finset.prod_singleton, show m 11 = 0 by omega, show m 13 = 0 by omega, show m 14 = 1 by omega, pow_zero,
+        pow_zero, pow_one, one_mul, one_mul, mirrorSign, ite_eq_left (by decide)]
+    rw [h4]
+    ring
+
+/-- two perpendicular rows of length one and a phase make a unitary table -/
+private theorem rows_make_a_turning {r s : Fin 3 → ℂ} {e : ℂ} (h1 : ∑ b, r b * star (r b) = 1)
+    (h2 : ∑ b, s b * star (s b) = 1) (h3 : ∑ b, r b * star (s b) = 0) (he : e * star e = 1) :
+    of ![r, s, ![e * star (r 1 * s 2 - r 2 * s 1), e * star (r 2 * s 0 - r 0 * s 2),
+        e * star (r 0 * s 1 - r 1 * s 0)]] *
+      (of ![r, s, ![e * star (r 1 * s 2 - r 2 * s 1), e * star (r 2 * s 0 - r 0 * s 2),
+        e * star (r 0 * s 1 - r 1 * s 0)]])ᴴ = 1 ∧
+    (of ![r, s, ![e * star (r 1 * s 2 - r 2 * s 1), e * star (r 2 * s 0 - r 0 * s 2),
+      e * star (r 0 * s 1 - r 1 * s 0)]]).det = e := by
+  have h4 : ∑ b, s b * star (r b) = 0 := by
+    have h5 := congrArg star h3
+    rw [star_sum, star_zero] at h5
+    rw [← h5]
+    exact Finset.sum_congr rfl fun b _ => by rw [star_mul', star_star, mul_comm]
+  rw [Fin.sum_univ_three] at h1 h2 h3 h4
+  have h6 : (r 1 * s 2 - r 2 * s 1) * star (r 1 * s 2 - r 2 * s 1) +
+      (r 2 * s 0 - r 0 * s 2) * star (r 2 * s 0 - r 0 * s 2) +
+      (r 0 * s 1 - r 1 * s 0) * star (r 0 * s 1 - r 1 * s 0) = 1 := by
+    simp only [star_sub, star_mul']
+    linear_combination (s 0 * star (s 0) + s 1 * star (s 1) + s 2 * star (s 2)) * h1 + h2 -
+      (s 0 * star (r 0) + s 1 * star (r 1) + s 2 * star (r 2)) * h3
+  constructor
+  · ext i j
+    rw [mul_apply, Fin.sum_univ_three]
+    fin_cases i <;> fin_cases j <;>
+      simp only [conjTranspose_apply, of_apply, cons_val_zero, cons_val_one, cons_val, star_mul', star_star,
+        Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, one_apply, Fin.isValue, ite_true, Fin.reduceEq,
+        ite_false, zero_ne_one, one_ne_zero]
+    · exact h1
+    · exact h3
+    · ring
+    · exact h4
+    · exact h2
+    · ring
+    · simp only [star_sub, star_mul']; ring
+    · simp only [star_sub, star_mul']; ring
+    · linear_combination h6 * (e * star e) + he
+  · rw [det_fin_three]
+    simp only [of_apply, cons_val_zero, cons_val_one, cons_val]
+    linear_combination e * h6
+
+/-- the last row of a unitary table is fixed by the other two and the determinant -/
+private theorem last_row {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1) :
+    V 2 0 = V.det * star (V 0 1 * V 1 2 - V 0 2 * V 1 1) ∧ V 2 1 = V.det * star (V 0 2 * V 1 0 - V 0 0 * V 1 2) ∧
+      V 2 2 = V.det * star (V 0 0 * V 1 1 - V 0 1 * V 1 0) := by
+  have h1 : V.det * star V.det = 1 := by
+    have h2 := congrArg det hV
+    rwa [det_mul, det_conjTranspose, det_one] at h2
+  have h2 : V.adjugate = V.det • Vᴴ := by
+    have h3 : Vᴴ * V = 1 := mul_eq_one_comm.1 hV
+    calc V.adjugate = Vᴴ * V * V.adjugate := by rw [h3, Matrix.one_mul]
+      _ = _ := by rw [Matrix.mul_assoc, mul_adjugate, Matrix.mul_smul, Matrix.mul_one]
+  have h3 : ∀ b, V.det * star (V.adjugate b 2) = V 2 b := fun b => by
+    rw [h2, Matrix.smul_apply, conjTranspose_apply, smul_eq_mul, star_mul', star_star, ← mul_assoc, h1, one_mul]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← h3, adjugate_fin_three]
+    simp only [of_apply, cons_val_zero, cons_val, cons_val']
+  · rw [← h3, adjugate_fin_three]
+    simp only [of_apply, cons_val_zero, cons_val_one, cons_val, cons_val']
+    congr 2
+    ring
+  · rw [← h3, adjugate_fin_three]
+    simp only [of_apply, cons_val_zero, cons_val_one, cons_val, cons_val']
+
+/-- where matter and antimatter differ, the squares of the sizes of the mixing can be moved along every straight line on
+which the sums of the rows and of the columns stay the same -/
+private theorem mixing_moves_straight {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1) (odd : oddMixing V ≠ 0)
+    {D : Fin 3 → Fin 3 → ℝ} (rows : ∀ a, ∑ b, D a b = 0) (cols : ∀ b, ∑ a, D a b = 0) :
+    ∃ T : ℝ → Matrix (Fin 3) (Fin 3) ℂ, ContinuousAt T 0 ∧ T 0 = V ∧
+      ∀ᶠ s in 𝓝 (0 : ℝ), T s * (T s)ᴴ = 1 ∧ (T s).det = V.det ∧
+        ∀ a b, ‖T s a b‖ ^ 2 = ‖V a b‖ ^ 2 + s * D a b := by
+  obtain ⟨sumr, sumc⟩ := sizes_add_up hV
+  have nz := entries_nonzero hV odd
+  have size : ∀ u : ℂ, ‖u‖ ^ 2 = u.re ^ 2 + u.im ^ 2 := fun u => by
+    rw [Complex.sq_norm, Complex.normSq_apply, sq, sq]
+  have phase : V.det * star V.det = 1 := by
+    have h2 := congrArg det hV
+    rwa [det_mul, det_conjTranspose, det_one] at h2
+  obtain ⟨p, hp⟩ : ∃ p : Fin 3 → ℝ, ∀ b, p b = ‖V 0 b‖ ^ 2 := ⟨_, fun _ => rfl⟩
+  obtain ⟨q, hq⟩ : ∃ q : Fin 3 → ℝ, ∀ b, q b = ‖V 1 b‖ ^ 2 := ⟨_, fun _ => rfl⟩
+  have p0 : ∀ b, 0 < p b := fun b => by rw [hp]; exact pow_pos (norm_pos_iff.2 (nz 0 b)) 2
+  have q0 : ∀ b, 0 < q b := fun b => by rw [hq]; exact pow_pos (norm_pos_iff.2 (nz 1 b)) 2
+  obtain ⟨z, hz⟩ : ∃ z : Fin 3 → ℂ, ∀ b, z b = V 0 b * star (V 1 b) := ⟨_, fun _ => rfl⟩
+  have z2 : ∀ b, ‖z b‖ ^ 2 = p b * q b := fun b => by rw [hz, norm_mul, norm_star, mul_pow, hp, hq]
+  have closed : z 0 + z 1 + z 2 = 0 := by
+    have h6 := congrFun (congrFun hV 0) 1
+    rw [mul_apply, one_apply_ne (by decide), Fin.sum_univ_three] at h6
+    simpa only [hz, conjTranspose_apply] using h6
+  have z0 : z 0 ≠ 0 := by rw [hz]; exact mul_ne_zero (nz 0 0) (star_ne_zero.2 (nz 1 0))
+  obtain ⟨w, hw⟩ : ∃ w : ℂ, w = z 1 / z 0 := ⟨_, rfl⟩
+  have wz : z 1 = z 0 * w := by rw [hw, mul_div_cancel₀ _ z0]
+  have wz2 : z 2 = -(z 0 * (1 + w)) := by linear_combination closed - wz
+  have wi : w.im ≠ 0 := by
+    intro h0
+    refine odd ?_
+    have h1 : V 0 0 * V 1 1 * star (V 0 1) * star (V 1 0) = ((‖z 0‖ ^ 2 : ℝ) : ℂ) * star w := by
+      have h2 : z 0 * star (z 1) = ((‖z 0‖ ^ 2 : ℝ) : ℂ) * star w := by
+        rw [wz, star_mul', ← mul_assoc, size_sq]
+      rw [← h2, hz, hz, star_mul', star_star]
+      ring
+    rw [oddMixing, h1, Complex.im_ofReal_mul, Complex.star_def, Complex.conj_im, h0, neg_zero, mul_zero]
+  have n0 : 0 < p 0 * q 0 := mul_pos (p0 0) (q0 0)
+  have n1 : p 1 * q 1 = p 0 * q 0 * (w.re ^ 2 + w.im ^ 2) := by rw [← z2, wz, norm_mul, mul_pow, z2, size]
+  have n2 : p 2 * q 2 = p 0 * q 0 * ((1 + w.re) ^ 2 + w.im ^ 2) := by
+    rw [← z2, wz2, norm_neg, norm_mul, mul_pow, z2, size, Complex.add_re, Complex.add_im, Complex.one_re,
+      Complex.one_im, zero_add]
+  obtain ⟨P, hP⟩ : ∃ P : Fin 3 → ℝ → ℝ, ∀ b s, P b s = p b + s * D 0 b := ⟨_, fun _ _ => rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q : Fin 3 → ℝ → ℝ, ∀ b s, Q b s = q b + s * D 1 b := ⟨_, fun _ _ => rfl⟩
+  have P0 : ∀ b, P b 0 = p b := fun b => by rw [hP, zero_mul, add_zero]
+  have Q0 : ∀ b, Q b 0 = q b := fun b => by rw [hQ, zero_mul, add_zero]
+  have cP : ∀ b, Continuous (P b) := fun b => by
+    rw [show P b = fun s => p b + s * D 0 b from funext (hP b)]
+    fun_prop
+  have cQ : ∀ b, Continuous (Q b) := fun b => by
+    rw [show Q b = fun s => q b + s * D 1 b from funext (hQ b)]
+    fun_prop
+  obtain ⟨X, hX⟩ : ∃ X : ℝ → ℝ, ∀ s, X s = (P 2 s * Q 2 s - P 1 s * Q 1 s - P 0 s * Q 0 s) / (2 * (P 0 s * Q 0 s)) :=
+    ⟨_, fun _ => rfl⟩
+  have X0 : X 0 = w.re := by
+    rw [hX, P0, P0, P0, Q0, Q0, Q0, n1, n2, div_eq_iff (by positivity)]
+    ring
+  have cX : ContinuousAt X 0 := by
+    rw [show X = fun s => (P 2 s * Q 2 s - P 1 s * Q 1 s - P 0 s * Q 0 s) / (2 * (P 0 s * Q 0 s)) from funext hX]
+    refine ContinuousAt.div (by fun_prop) (by fun_prop) ?_
+    rw [P0, Q0]
+    positivity
+  obtain ⟨L, hL⟩ : ∃ L : ℝ → ℝ, ∀ s, L s = P 1 s * Q 1 s / (P 0 s * Q 0 s) - X s ^ 2 := ⟨_, fun _ => rfl⟩
+  have L0 : L 0 = w.im ^ 2 := by
+    rw [hL, X0, P0, P0, Q0, Q0, n1, mul_div_cancel_left₀ _ n0.ne']
+    ring
+  have cL : ContinuousAt L 0 := by
+    rw [show L = fun s => P 1 s * Q 1 s / (P 0 s * Q 0 s) - X s ^ 2 from funext hL]
+    refine ContinuousAt.sub (ContinuousAt.div (by fun_prop) (by fun_prop) ?_) (cX.pow 2)
+    rw [P0, Q0]
+    exact n0.ne'
+  obtain ⟨G, hG⟩ : ∃ G : ℝ → ℂ, ∀ s, G s = (X s : ℂ) + ((w.im / |w.im| * √(L s) : ℝ) : ℂ) * Complex.I :=
+    ⟨_, fun _ => rfl⟩
+  have G0 : G 0 = w := by
+    rw [hG, X0, L0, Real.sqrt_sq_eq_abs, div_mul_cancel₀ _ (abs_ne_zero.2 wi), Complex.re_add_im]
+  have cG : ContinuousAt G 0 := by
+    rw [show G = fun s => (X s : ℂ) + ((w.im / |w.im| * √(L s) : ℝ) : ℂ) * Complex.I from funext hG]
+    fun_prop
+  obtain ⟨r, hr⟩ : ∃ r : ℝ → Fin 3 → ℂ, ∀ s b, r s b = V 0 b * (√(P b s / p b) : ℂ) := ⟨_, fun _ _ => rfl⟩
+  have r0 : ∀ b, r 0 b = V 0 b := fun b => by
+    rw [hr, P0, div_self (p0 b).ne', Real.sqrt_one, Complex.ofReal_one, mul_one]
+  have cr : ∀ b, ContinuousAt (fun s => r s b) 0 := fun b => by
+    simp only [hr]
+    fun_prop
+  obtain ⟨Z, hZ⟩ : ∃ Z : ℝ → ℂ, ∀ s, Z s = z 0 * (√(P 0 s * Q 0 s / (p 0 * q 0)) : ℂ) := ⟨_, fun _ => rfl⟩
+  have Z0 : Z 0 = z 0 := by rw [hZ, P0, Q0, div_self n0.ne', Real.sqrt_one, Complex.ofReal_one, mul_one]
+  have cZ : ContinuousAt Z 0 := by
+    rw [show Z = fun s => z 0 * (√(P 0 s * Q 0 s / (p 0 * q 0)) : ℂ) from funext hZ]
+    fun_prop
+  obtain ⟨t, ht⟩ : ∃ t : ℝ → Fin 3 → ℂ, ∀ s, t s =
+      ![star (Z s / r s 0), star (Z s * G s / r s 1), star (-(Z s * (1 + G s)) / r s 2)] := ⟨_, fun _ => rfl⟩
+  have t0 : ∀ b, t 0 b = V 1 b := by
+    have h1 : ∀ b, star (z b / V 0 b) = V 1 b := fun b => by
+      rw [hz, mul_div_cancel_left₀ _ (nz 0 b), star_star]
+    intro b
+    rw [ht, Z0, G0, ← wz, ← wz2, r0, r0, r0]
+    fin_cases b <;> exact h1 _
+  have ct : ∀ b, ContinuousAt (fun s => t s b) 0 := by
+    have h1 : ∀ b, r 0 b ≠ 0 := fun b => by rw [r0]; exact nz 0 b
+    intro b
+    simp only [ht]
+    fin_cases b
+    · exact (cZ.div (cr 0) (h1 0)).star
+    · exact ((cZ.mul cG).div (cr 1) (h1 1)).star
+    · exact ((cZ.mul (continuousAt_const.add cG)).neg.div (cr 2) (h1 2)).star
+  refine ⟨fun s => of ![r s, t s, ![V.det * star (r s 1 * t s 2 - r s 2 * t s 1),
+    V.det * star (r s 2 * t s 0 - r s 0 * t s 2), V.det * star (r s 0 * t s 1 - r s 1 * t s 0)]], ?_, ?_, ?_⟩
+  · refine continuousAt_pi.2 fun i => continuousAt_pi.2 fun j => ?_
+    have h1 : ∀ b c, ContinuousAt (fun s => V.det * star (r s b * t s c - r s c * t s b)) 0 := fun b c =>
+      continuousAt_const.mul (((cr b).mul (ct c)).sub ((cr c).mul (ct b))).star
+    fin_cases i
+    · exact cr j
+    · exact ct j
+    · fin_cases j
+      · exact h1 1 2
+      · exact h1 2 0
+      · exact h1 0 1
+  · obtain ⟨e0, e1, e2⟩ := last_row hV
+    ext i j
+    fin_cases i
+    · exact r0 j
+    · exact t0 j
+    · fin_cases j
+      · change V.det * star (r 0 1 * t 0 2 - r 0 2 * t 0 1) = V 2 0
+        rw [r0, r0, t0, t0, e0]
+      · change V.det * star (r 0 2 * t 0 0 - r 0 0 * t 0 2) = V 2 1
+        rw [r0, r0, t0, t0, e1]
+      · change V.det * star (r 0 0 * t 0 1 - r 0 1 * t 0 0) = V 2 2
+        rw [r0, r0, t0, t0, e2]
+  · have ev : ∀ᶠ s in 𝓝 (0 : ℝ), (∀ b, 0 < P b s ∧ 0 < Q b s) ∧ 0 < L s := by
+      refine (Filter.eventually_all.2 fun b => ?_).and (cL.eventually (lt_mem_nhds (by rw [L0]; positivity)))
+      exact ((cP b).continuousAt.eventually (lt_mem_nhds (by rw [P0]; exact p0 b))).and
+        ((cQ b).continuousAt.eventually (lt_mem_nhds (by rw [Q0]; exact q0 b)))
+    filter_upwards [ev] with s hs
+    obtain ⟨pos, Lpos⟩ := hs
+    have P1 := fun b => (pos b).1
+    have Q1 := fun b => (pos b).2
+    have N0 : 0 < P 0 s * Q 0 s := mul_pos (P1 0) (Q1 0)
+    have r2 : ∀ b, ‖r s b‖ ^ 2 = P b s := fun b => by
+      rw [hr, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, ← hp,
+        Real.sq_sqrt (div_nonneg (P1 b).le (p0 b).le), mul_div_cancel₀ _ (p0 b).ne']
+    have rn : ∀ b, r s b ≠ 0 := fun b h0 => by
+      have h1 := r2 b
+      rw [h0, norm_zero, zero_pow two_ne_zero] at h1
+      exact (P1 b).ne h1
+    have Zs : ‖Z s‖ ^ 2 = P 0 s * Q 0 s := by
+      rw [hZ, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, z2,
+        Real.sq_sqrt (div_nonneg N0.le n0.le), mul_div_cancel₀ _ n0.ne']
+    have Gre : (G s).re = X s := by simp [hG]
+    have Gim : (G s).im ^ 2 = L s := by
+      have h1 : (G s).im = w.im / |w.im| * √(L s) := by simp [hG]
+      rw [h1, mul_pow, Real.sq_sqrt Lpos.le, div_pow, sq_abs, div_self (pow_ne_zero 2 wi), one_mul]
+    have Gs : ‖G s‖ ^ 2 = P 1 s * Q 1 s / (P 0 s * Q 0 s) := by
+      rw [size, Gre, Gim, hL]
+      ring
+    have Gs' : ‖1 + G s‖ ^ 2 = P 2 s * Q 2 s / (P 0 s * Q 0 s) := by
+      have h1 : 2 * X s = (P 2 s * Q 2 s - P 1 s * Q 1 s - P 0 s * Q 0 s) / (P 0 s * Q 0 s) := by
+        rw [hX]
+        field_simp
+      rw [size, Complex.add_re, Complex.add_im, Complex.one_re, Complex.one_im, zero_add, Gre, Gim, hL]
+      have h2 : (1 + X s) ^ 2 + (P 1 s * Q 1 s / (P 0 s * Q 0 s) - X s ^ 2) =
+          1 + 2 * X s + P 1 s * Q 1 s / (P 0 s * Q 0 s) := by ring
+      rw [h2, h1, eq_div_iff N0.ne', add_mul, add_mul, div_mul_cancel₀ _ N0.ne', div_mul_cancel₀ _ N0.ne']
+      ring
+    have t2 : ∀ b, ‖t s b‖ ^ 2 = Q b s := by
+      intro b
+      rw [ht]
+      have h1 : ∀ (b : Fin 3) (y : ℂ), ‖y‖ ^ 2 = P b s * Q b s → ‖star (y / r s b)‖ ^ 2 = Q b s := fun b y hy => by
+        rw [norm_star, norm_div, div_pow, hy, r2, mul_div_cancel_left₀ _ (P1 b).ne']
+      fin_cases b
+      · exact h1 0 _ Zs
+      · exact h1 1 _ (by rw [norm_mul, mul_pow, Zs, Gs, mul_div_cancel₀ _ N0.ne'])
+      · exact h1 2 _ (by rw [norm_neg, norm_mul, mul_pow, Zs, Gs', mul_div_cancel₀ _ N0.ne'])
+    have sP : ∑ b, P b s = 1 := by
+      simp only [hP, hp, Finset.sum_add_distrib, ← Finset.mul_sum, rows, mul_zero, add_zero, sumr]
+    have sQ : ∑ b, Q b s = 1 := by
+      simp only [hQ, hq, Finset.sum_add_distrib, ← Finset.mul_sum, rows, mul_zero, add_zero, sumr]
+    have orth : ∑ b, r s b * star (t s b) = 0 := by
+      have h1 : ∀ (b : Fin 3) (y : ℂ), r s b * star (star (y / r s b)) = y := fun b y => by
+        rw [star_star, mul_div_cancel₀ _ (rn b)]
+      rw [ht, Fin.sum_univ_three]
+      change r s 0 * star (star (Z s / r s 0)) + r s 1 * star (star (Z s * G s / r s 1)) +
+        r s 2 * star (star (-(Z s * (1 + G s)) / r s 2)) = 0
+      rw [h1, h1, h1]
+      ring
+    obtain ⟨turn, det⟩ := rows_make_a_turning (r := r s) (s := t s) (e := V.det)
+      (by simp only [size_sq, r2, ← Complex.ofReal_sum, sP, Complex.ofReal_one])
+      (by simp only [size_sq, t2, ← Complex.ofReal_sum, sQ, Complex.ofReal_one]) orth phase
+    refine ⟨turn, det, fun a b => ?_⟩
+    have first : ∀ b, ‖r s b‖ ^ 2 = ‖V 0 b‖ ^ 2 + s * D 0 b := fun b => by rw [r2, hP, hp]
+    have second : ∀ b, ‖t s b‖ ^ 2 = ‖V 1 b‖ ^ 2 + s * D 1 b := fun b => by rw [t2, hQ, hq]
+    fin_cases a
+    · exact first b
+    · exact second b
+    · have h1 := (sizes_add_up turn).2 b
+      have h2 := sumc b
+      have h3 := cols b
+      rw [Fin.sum_univ_three] at h1 h2 h3
+      have h4 := first b
+      have h5 := second b
+      change ‖r s b‖ ^ 2 + ‖t s b‖ ^ 2 + _ = 1 at h1
+      refine eq_sub_of_add_eq' h1 |>.trans ?_
+      rw [h4, h5]
+      change _ = ‖V 2 b‖ ^ 2 + s * D 2 b
+      linear_combination -h2 - s * h3
+
+/-- the traces of products of the two squared tables from the numbers on their diagonals and the sizes of the mixing -/
+private theorem mixed_trace {U T : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (hT : T * Tᴴ = 1) (x y : Fin 3 → ℝ)
+    (i j : ℕ) : ((U * diagonalMasses x * Uᴴ) ^ i * (U * T * diagonalMasses y * (U * T)ᴴ) ^ j).trace.re =
+      ∑ a, ∑ b, x a ^ i * y b ^ j * ‖T a b‖ ^ 2 := by
+  have h1 : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  have h2 : U * T * (U * T)ᴴ = 1 := by
+    rw [conjTranspose_mul]
+    calc U * T * (Tᴴ * Uᴴ) = U * (T * Tᴴ) * Uᴴ := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hT, Matrix.mul_one, hU]
+  have h3 : (U * diagonalMasses (fun a => x a ^ i) * Uᴴ *
+      (U * T * diagonalMasses (fun b => y b ^ j) * (Tᴴ * Uᴴ))).trace =
+      (diagonalMasses (fun a => x a ^ i) * (T * diagonalMasses (fun b => y b ^ j) * Tᴴ)).trace := by
+    calc _ = (U * (diagonalMasses (fun a => x a ^ i) * (Uᴴ * U) * (T * diagonalMasses (fun b => y b ^ j) * Tᴴ) *
+          Uᴴ)).trace := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [h1, Matrix.mul_one, trace_mul_comm, Matrix.mul_assoc, h1, Matrix.mul_one]
+  rw [power_turned hU, power_turned h2, conjTranspose_mul, h3, trace, Complex.re_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [diag_apply, diagonalMasses, diagonal_mul, mul_apply, Finset.mul_sum, Complex.re_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [diagonalMasses, mul_diagonal, conjTranspose_apply]
+  have h4 : ((x a ^ i : ℝ) : ℂ) * (T a b * ((y b ^ j : ℝ) : ℂ) * star (T a b)) =
+      ((x a ^ i * y b ^ j * ‖T a b‖ ^ 2 : ℝ) : ℂ) := by
+    push_cast
+    have h5 := size_sq (T a b)
+    push_cast at h5
+    linear_combination (x a : ℂ) ^ i * (y b : ℂ) ^ j * h5
+  rw [h4, Complex.ofReal_re]
+
+/-- **With at most fourteenth powers an energy of the two tables of the quarks that treats the three families alike, and
+matter and antimatter alike, never fixes the mixing of a world in which matter and antimatter differ.** The energy is a
+polynomial `f` in the `familyNumbers`, and no term of it has more than fourteen factors from the tables. It treats
+matter and antimatter alike if it stays the same when all entries of both tables are replaced by their complex
+conjugates. Matter and antimatter differ in a world if the determinant of its `mixingTable` is not zero. Then, as near
+as one likes, there is another world with the same masses and another mixing whose energy is not higher: only the table
+`B` is multiplied by a unitary table `W`, and the `familyNumbers` are not the same as before. So the given mixing is not
+the only lowest place, not even among its neighbours. The tenth of the numbers has eight powers, so it occurs in `f`
+only to the first power, and the mixing can be moved so that only this number and the last one change. The last one has
+twelve powers. It changes its sign if matter and antimatter are exchanged, so with at most fourteen powers it cannot
+matter for such an energy. Fifteen powers occur only together with a determinant, and they are left open here. -/
+theorem fourteenth_powers_leave_the_mixing_open {f : MvPolynomial (Fin 15) ℝ}
+    (low : f.weightedTotalDegree familyPowers ≤ 14) (alike : ∀ A B : Matrix (Fin 3) (Fin 3) ℂ,
+      MvPolynomial.eval (familyNumbers (A.map star) (B.map star)) f = MvPolynomial.eval (familyNumbers A B) f)
+    {A B : Matrix (Fin 3) (Fin 3) ℂ} (odd : (mixingTable A B).det ≠ 0) {ε : ℝ} (hε : 0 < ε) :
+    ∃ W : Matrix (Fin 3) (Fin 3) ℂ, W * Wᴴ = 1 ∧ (∀ i j, ‖(W * B) i j - B i j‖ < ε) ∧
+      familyNumbers A (W * B) ≠ familyNumbers A B ∧
+      MvPolynomial.eval (familyNumbers A (W * B)) f ≤ MvPolynomial.eval (familyNumbers A B) f := by
+  obtain ⟨U, u, hU, hP⟩ := square_decomposed A
+  obtain ⟨U', d, hU', hQ⟩ := square_decomposed B
+  have a1 : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  have a2 : U'ᴴ * U' = 1 := mul_eq_one_comm.1 hU'
+  obtain ⟨V, hV⟩ : ∃ V, V = Uᴴ * U' := ⟨_, rfl⟩
+  have hV1 : V * Vᴴ = 1 := by
+    rw [hV, conjTranspose_mul, conjTranspose_conjTranspose]
+    calc Uᴴ * U' * (U'ᴴ * U) = Uᴴ * (U' * U'ᴴ) * U := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hU', Matrix.mul_one, a1]
+  have UV : U * V = U' := by rw [hV, ← Matrix.mul_assoc, hU, Matrix.one_mul]
+  -- Jarlskog
+  have h1 := mixing_determinant (R := 1) (R' := 1) u d hU hU' (by simp) (by simp)
+  have h2 : mixingTable (U * diagonalMasses u * (1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ)
+      (U' * diagonalMasses d * (1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ) = mixingTable A B := by
+    rw [mixingTable, mixingTable, table_square (by simp), table_square (by simp), ← hP, ← hQ]
+  rw [h2, ← hV] at h1
+  rw [h1, mul_ne_zero_iff, Complex.ofReal_ne_zero, mul_ne_zero_iff, mul_ne_zero_iff, mul_ne_zero_iff] at odd
+  obtain ⟨⟨⟨⟨-, hx⟩, hy⟩, hJ⟩, -⟩ := odd
+  obtain ⟨v, hv⟩ : ∃ v : Fin 3 → ℝ, v = ![u 1 ^ 2 - u 2 ^ 2, u 2 ^ 2 - u 0 ^ 2, u 0 ^ 2 - u 1 ^ 2] := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w : Fin 3 → ℝ, w = ![d 1 ^ 2 - d 2 ^ 2, d 2 ^ 2 - d 0 ^ 2, d 0 ^ 2 - d 1 ^ 2] := ⟨_, rfl⟩
+  have v0 : ∑ a, v a = 0 := by rw [hv, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+  have w0 : ∑ b, w b = 0 := by rw [hw, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+  have v1 : ∑ a, u a ^ 2 * v a = 0 := by
+    rw [hv, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+  have w1 : ∑ b, d b ^ 2 * w b = 0 := by
+    rw [hw, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+  have v2 : ∑ a, (u a ^ 2) ^ 2 * v a ≠ 0 := by
+    have h3 : ∑ a, (u a ^ 2) ^ 2 * v a = -((u 0 ^ 2 - u 1 ^ 2) * (u 1 ^ 2 - u 2 ^ 2) * (u 2 ^ 2 - u 0 ^ 2)) := by
+      rw [hv, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+    rw [h3]
+    exact neg_ne_zero.2 hx
+  have w2 : ∑ b, (d b ^ 2) ^ 2 * w b ≠ 0 := by
+    have h3 : ∑ b, (d b ^ 2) ^ 2 * w b = -((d 0 ^ 2 - d 1 ^ 2) * (d 1 ^ 2 - d 2 ^ 2) * (d 2 ^ 2 - d 0 ^ 2)) := by
+      rw [hw, Fin.sum_univ_three]; simp only [cons_val_zero, cons_val_one, cons_val]; ring
+    rw [h3]
+    exact neg_ne_zero.2 hy
+  obtain ⟨T, cT, T0, hT⟩ := mixing_moves_straight hV1 hJ (D := fun a b => v a * w b)
+    (fun a => by rw [← Finset.mul_sum, w0, mul_zero]) (fun b => by rw [← Finset.sum_mul, v0, zero_mul])
+  obtain ⟨W, hW⟩ : ∃ W : ℝ → Matrix (Fin 3) (Fin 3) ℂ, ∀ s, W s = U * T s * U'ᴴ := ⟨_, fun _ => rfl⟩
+  have W0 : W 0 = 1 := by rw [hW, T0, UV, hU']
+  have near : ∀ᶠ s in 𝓝 (0 : ℝ), ∀ i j, ‖(W s * B) i j - B i j‖ < ε := by
+    have c1 : ContinuousAt (fun s => W s * B) 0 := by
+      simp only [hW]
+      have c0 : Continuous fun M : Matrix (Fin 3) (Fin 3) ℂ => U * M * U'ᴴ * B :=
+        ((continuous_const.matrix_mul continuous_id).matrix_mul continuous_const).matrix_mul continuous_const
+      exact c0.continuousAt.comp cT
+    refine Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => ?_
+    have c2 : ContinuousAt (fun s => ‖(W s * B) i j - B i j‖) 0 :=
+      (((continuousAt_pi.1 (continuousAt_pi.1 c1 i)) j).sub continuousAt_const).norm
+    refine c2.eventually (gt_mem_nhds ?_)
+    simpa only [W0, Matrix.one_mul, sub_self, norm_zero] using hε
+  have line : ∀ᶠ s in 𝓝 (0 : ℝ), W s * (W s)ᴴ = 1 ∧ ∀ k, k ≠ 14 → familyNumbers A (W s * B) k =
+      (familyNumbers A B +
+        s • (Pi.single 9 ((∑ a, (u a ^ 2) ^ 2 * v a) * ∑ b, (d b ^ 2) ^ 2 * w b) : Fin 15 → ℝ)) k := by
+    filter_upwards [hT] with s hs
+    obtain ⟨t1, t2, t3⟩ := hs
+    have b1 : W s * (W s)ᴴ = 1 := by
+      rw [hW, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+      calc U * T s * U'ᴴ * (U' * ((T s)ᴴ * Uᴴ)) = U * (T s * (U'ᴴ * U') * (T s)ᴴ) * Uᴴ := by
+            simp only [Matrix.mul_assoc]
+        _ = 1 := by rw [a2, Matrix.mul_one, t1, Matrix.mul_one, hU]
+    have b2 : (W s).det = 1 := by
+      rw [hW, det_mul, det_mul, t2, ← det_mul, UV, ← det_mul, hU', det_one]
+    have b3 : W s * B * (W s * B)ᴴ = U * T s * diagonalMasses (fun i => d i ^ 2) * (U * T s)ᴴ := by
+      rw [conjTranspose_mul, hW]
+      calc U * T s * U'ᴴ * B * (Bᴴ * (U * T s * U'ᴴ)ᴴ) = U * T s * U'ᴴ * (B * Bᴴ) * (U * T s * U'ᴴ)ᴴ := by
+            simp only [Matrix.mul_assoc]
+        _ = U * T s * (U'ᴴ * U') * diagonalMasses (fun i => d i ^ 2) * (U'ᴴ * U') * (U * T s)ᴴ := by
+            rw [hQ, conjTranspose_mul, conjTranspose_conjTranspose]
+            simp only [Matrix.mul_assoc]
+        _ = _ := by rw [a2, Matrix.mul_one, Matrix.mul_one]
+    have b4 : B * Bᴴ = U * V * diagonalMasses (fun i => d i ^ 2) * (U * V)ᴴ := by rw [UV, hQ]
+    have b5 : ∀ i j : ℕ, ((A * Aᴴ) ^ i * (W s * B * (W s * B)ᴴ) ^ j).trace.re =
+        ((A * Aᴴ) ^ i * (B * Bᴴ) ^ j).trace.re + s * ((∑ a, (u a ^ 2) ^ i * v a) * ∑ b, (d b ^ 2) ^ j * w b) := by
+      intro i j
+      rw [b3, b4, hP, mixed_trace hU t1, mixed_trace hU hV1, Finset.sum_mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      rw [t3]
+      ring
+    have b6 : (W s * B).det = B.det := by rw [det_mul, b2, one_mul]
+    have c01 := b5 0 1
+    have c02 := b5 0 2
+    have c03 := b5 0 3
+    have c11 := b5 1 1
+    have c21 := b5 2 1
+    have c12 := b5 1 2
+    have c22 := b5 2 2
+    simp only [pow_zero, pow_one, one_mul, v0, v1, w1, zero_mul, mul_zero, add_zero] at c01 c02 c03 c11 c21 c12
+    refine ⟨b1, fun k hk => ?_⟩
+    rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    fin_cases k
+    · simp [familyNumbers]
+    · simp [familyNumbers]
+    · simp [familyNumbers]
+    · simpa [familyNumbers] using c01
+    · simpa [familyNumbers] using c02
+    · simpa [familyNumbers] using c03
+    · simpa [familyNumbers] using c11
+    · simpa [familyNumbers] using c21
+    · simpa [familyNumbers] using c12
+    · simpa [familyNumbers] using c22
+    · simp [familyNumbers]
+    · simp [familyNumbers]
+    · simp [familyNumbers, b6]
+    · simp [familyNumbers, b6]
+    · exact absurd rfl hk
+  obtain ⟨κ, hκ⟩ : ∃ κ, κ = (∑ a, (u a ^ 2) ^ 2 * v a) * ∑ b, (d b ^ 2) ^ 2 * w b := ⟨_, rfl⟩
+  have κ0 : κ ≠ 0 := by rw [hκ]; exact mul_ne_zero v2 w2
+  rw [← hκ] at line
+  have only : ∀ i : Fin 15, (Pi.single 9 κ : Fin 15 → ℝ) i ≠ 0 → i = 9 := fun i h4 => by
+    by_contra h5
+    exact h4 (Pi.single_eq_of_ne (M := fun _ : Fin 15 => ℝ) h5 κ)
+  have high : ∀ i j : Fin 15, (Pi.single 9 κ : Fin 15 → ℝ) i ≠ 0 → (Pi.single 9 κ : Fin 15 → ℝ) j ≠ 0 →
+      14 < familyPowers i + familyPowers j := fun i j hi hj => by
+    rw [only i hi, only j hj]
+    decide
+  obtain ⟨a, b, hab⟩ := straight_along low high (familyNumbers A B)
+  obtain ⟨a', b', hab'⟩ := straight_along low high fun i => mirrorSign i * familyNumbers A B i
+  -- the energy is the mean of its values at a world and at its mirror image
+  have mean : ∀ C : Matrix (Fin 3) (Fin 3) ℂ, MvPolynomial.eval (familyNumbers A C) f +
+      MvPolynomial.eval (fun i => mirrorSign i * familyNumbers A C i) f =
+        2 * MvPolynomial.eval (familyNumbers A C) f := fun C => by
+    rw [← numbers_of_mirror, alike, two_mul]
+  have shift : ∀ s : ℝ, (fun i => mirrorSign i * (familyNumbers A B + s • (Pi.single 9 κ : Fin 15 → ℝ)) i) =
+      (fun i => mirrorSign i * familyNumbers A B i) + s • Pi.single 9 κ := fun s => funext fun i => by
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add]
+    rcases eq_or_ne i 9 with h3 | h3
+    · rw [h3, show mirrorSign 9 = 1 from ite_eq_right (by decide), one_mul, one_mul]
+    · rw [Pi.single_eq_of_ne (M := fun _ : Fin 15 => ℝ) h3 κ, mul_zero, mul_zero]
+  obtain ⟨s, s0, ⟨h3, h4, h5⟩, h6⟩ := small_step (near.and line) (b + b')
+  refine ⟨W s, h4, h3, fun h7 => ?_, ?_⟩
+  · have h8 := (h5 9 (by decide)).symm.trans (congrFun h7 9)
+    rw [Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, add_eq_left] at h8
+    exact (mul_ne_zero s0 κ0) h8
+  · have h8 := odd_number_drops_out low h5
+    rw [mean, shift, hab, hab'] at h8
+    have h9 := mean B
+    have h10 := hab 0
+    have h11 := hab' 0
+    rw [zero_smul, add_zero, mul_zero, add_zero] at h10 h11
+    rw [h11] at h9
+    nth_rewrite 1 [h10] at h9
+    linarith
+
+/-- two mixings have the same sizes if four of their traces are the same -/
+private theorem sizes_from_traces {x y : Fin 3 → ℝ} (hx : Function.Injective x) (hy : Function.Injective y)
+    {V V' : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1) (hV' : V' * V'ᴴ = 1)
+    (h : ∀ i ∈ Finset.Icc 1 2, ∀ j ∈ Finset.Icc 1 2, ∑ a, ∑ b, x a ^ i * y b ^ j * ‖V' a b‖ ^ 2 =
+      ∑ a, ∑ b, x a ^ i * y b ^ j * ‖V a b‖ ^ 2) (a b : Fin 3) : ‖V' a b‖ = ‖V a b‖ := by
+  obtain ⟨r, c⟩ := sizes_add_up hV
+  obtain ⟨r', c'⟩ := sizes_add_up hV'
+  obtain ⟨D, hD⟩ : ∃ D : Fin 3 → Fin 3 → ℝ, ∀ a b, D a b = ‖V' a b‖ ^ 2 - ‖V a b‖ ^ 2 := ⟨_, fun _ _ => rfl⟩
+  have rows : ∀ a, ∑ b, D a b = 0 := fun a => by simp only [hD, Finset.sum_sub_distrib, r, r', sub_self]
+  have cols : ∀ b, ∑ a, D a b = 0 := fun b => by simp only [hD, Finset.sum_sub_distrib, c, c', sub_self]
+  have all : ∀ i j : Fin 3, ∑ b, (∑ a, D a b * x a ^ i.1) * y b ^ j.1 = 0 := by
+    intro i j
+    have h1 : ∑ b, (∑ a, D a b * x a ^ i.1) * y b ^ j.1 = ∑ a, ∑ b, x a ^ i.1 * y b ^ j.1 * D a b := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun a _ => by ring
+    rw [h1]
+    rcases Nat.eq_zero_or_pos i.1 with h2 | h2
+    · rw [h2, Finset.sum_comm]
+      refine Finset.sum_eq_zero fun b _ => ?_
+      simp only [pow_zero, one_mul]
+      rw [← Finset.mul_sum, cols, mul_zero]
+    rcases Nat.eq_zero_or_pos j.1 with h3 | h3
+    · rw [h3]
+      refine Finset.sum_eq_zero fun a _ => ?_
+      simp only [pow_zero, mul_one]
+      rw [← Finset.mul_sum, rows, mul_zero]
+    · have h4 := h i.1 (Finset.mem_Icc.2 ⟨h2, by omega⟩) j.1 (Finset.mem_Icc.2 ⟨h3, by omega⟩)
+      simp only [hD, mul_sub, Finset.sum_sub_distrib]
+      exact sub_eq_zero.2 h4
+  have h1 : ∀ i : Fin 3, ∀ b, ∑ a, D a b * x a ^ i.1 = 0 := fun i =>
+    congrFun (eq_zero_of_forall_pow_sum_mul_pow_eq_zero hy fun j => all i j)
+  have h2 : ∀ b, ∀ a, D a b = 0 := fun b =>
+    congrFun (eq_zero_of_forall_pow_sum_mul_pow_eq_zero (v := fun a => D a b) hx fun i => h1 i b)
+  have h3 := h2 b a
+  rw [hD, sub_eq_zero] at h3
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h3
+
+/-- the traces of two tables that are made of masses and unitary tables -/
+private theorem numbers_of_masses {U U' R R' : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (hU' : U' * U'ᴴ = 1)
+    (hR : R * Rᴴ = 1) (hR' : R' * R'ᴴ = 1) (u d : Fin 3 → ℝ) (i j : ℕ) :
+    ((U * diagonalMasses u * Rᴴ * (U * diagonalMasses u * Rᴴ)ᴴ) ^ i *
+      (U' * diagonalMasses d * R'ᴴ * (U' * diagonalMasses d * R'ᴴ)ᴴ) ^ j).trace.re =
+      ∑ a, ∑ b, (u a ^ 2) ^ i * (d b ^ 2) ^ j * ‖(Uᴴ * U') a b‖ ^ 2 := by
+  have h1 : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  have h2 : Uᴴ * U' * (Uᴴ * U')ᴴ = 1 := by
+    rw [conjTranspose_mul, conjTranspose_conjTranspose]
+    calc Uᴴ * U' * (U'ᴴ * U) = Uᴴ * (U' * U'ᴴ) * U := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hU', Matrix.mul_one, h1]
+  have h3 : U * (Uᴴ * U') = U' := by rw [← Matrix.mul_assoc, hU, Matrix.one_mul]
+  have h4 := mixed_trace hU h2 (fun a => u a ^ 2) (fun b => d b ^ 2) i j
+  rwa [h3, ← table_square hR, ← table_square hR'] at h4
+
+/-- **With sixteenth powers an energy of the two tables of the quarks that treats the three families alike, and matter
+and antimatter alike, can be built for any three different masses of each kind, none of them zero, and for any sizes of
+the mixing.** It is the sum of the squares of the ten traces, each minus the value that it has in the wanted world. It
+is never below zero, and it is zero exactly in the worlds with these masses (`HasMasses`) in which the entries of the
+mixing have these sizes. A world and its mirror image, with matter and antimatter exchanged, have the same energy. So
+there is such an energy for the numbers of our world, but also one for any others, and the energies that are built here
+have these numbers put into them by hand. -/
+theorem sixteenth_powers_can_fix_masses_and_mixing {u d : Fin 3 → ℝ} (up : 0 < u 0 ∧ u 0 < u 1 ∧ u 1 < u 2)
+    (down : 0 < d 0 ∧ d 0 < d 1 ∧ d 1 < d 2) {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1) :
+    ∃ f : MvPolynomial (Fin 15) ℝ, f.weightedTotalDegree familyPowers ≤ 16 ∧ (∀ A B : Matrix (Fin 3) (Fin 3) ℂ,
+      MvPolynomial.eval (familyNumbers (A.map star) (B.map star)) f = MvPolynomial.eval (familyNumbers A B) f) ∧
+      ∀ x : AllNumbers, 0 ≤ MvPolynomial.eval (familyNumbers (of x.1.1) (of x.1.2)) f ∧
+      (MvPolynomial.eval (familyNumbers (of x.1.1) (of x.1.2)) f = 0 ↔
+        ∃ V' : Matrix (Fin 3) (Fin 3) ℂ, HasMasses x u d V' ∧ ∀ a b, ‖V' a b‖ = ‖V a b‖) := by
+  obtain ⟨pu, mu, iu⟩ := rising_masses up
+  obtain ⟨pd, md, id⟩ := rising_masses down
+  obtain ⟨S, hS⟩ : ∃ S : Matrix (Fin 3) (Fin 3) ℂ → ℕ → ℕ → ℝ, ∀ V i j,
+      S V i j = ∑ a, ∑ b, (u a ^ 2) ^ i * (d b ^ 2) ^ j * ‖V a b‖ ^ 2 := ⟨_, fun _ _ _ => rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c : Fin 15 → ℝ, c = ![S V 1 0, S V 2 0, S V 3 0, S V 0 1, S V 0 2, S V 0 3, S V 1 1, S V 2 1,
+      S V 1 2, S V 2 2, 0, 0, 0, 0, 0] := ⟨_, rfl⟩
+  refine ⟨∑ k ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, (MvPolynomial.X k - MvPolynomial.C (c k)) ^ 2,
+    powers_of_squares _ _ (by decide), fun A B => ?_, fun x => ?_⟩
+  · rw [value_of_squares, value_of_squares, numbers_of_mirror]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have h1 : mirrorSign k = 1 := ite_eq_right (by revert k; decide)
+    simp only [h1, one_mul]
+  obtain ⟨A, hA⟩ : ∃ A : Matrix (Fin 3) (Fin 3) ℂ, A = of x.1.1 := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B : Matrix (Fin 3) (Fin 3) ℂ, B = of x.1.2 := ⟨_, rfl⟩
+  rw [← hA, ← hB, value_of_squares]
+  obtain ⟨h1, h2⟩ := squares_vanish {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} c (familyNumbers A B)
+  refine ⟨h1, h2.trans ?_⟩
+  have h3 : (∀ k ∈ ({0, 1, 2, 3, 4, 5, 6, 7, 8, 9} : Finset (Fin 15)), familyNumbers A B k = c k) ↔
+      ∀ p ∈ ({(1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (1, 2), (2, 2)} : Finset (ℕ × ℕ)),
+        ((A * Aᴴ) ^ p.1 * (B * Bᴴ) ^ p.2).trace.re = S V p.1 p.2 := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq, hc, familyNumbers, pow_zero,
+      pow_one, Matrix.mul_one, Matrix.one_mul]
+    rfl
+  rw [h3]
+  have rows : ∀ {V : Matrix (Fin 3) (Fin 3) ℂ}, V * Vᴴ = 1 → ∀ n, S V n 0 = ∑ a, (u a ^ 2) ^ n := by
+    intro V hV n
+    rw [hS]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    simp only [pow_zero, mul_one]
+    rw [← Finset.mul_sum, (sizes_add_up hV).1, mul_one]
+  have cols : ∀ {V : Matrix (Fin 3) (Fin 3) ℂ}, V * Vᴴ = 1 → ∀ n, S V 0 n = ∑ b, (d b ^ 2) ^ n := by
+    intro V hV n
+    rw [hS, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    simp only [pow_zero, one_mul]
+    rw [← Finset.mul_sum, (sizes_add_up hV).2, mul_one]
+  constructor
+  · intro h
+    have hA' : ∀ n ∈ Finset.Icc 1 3, ((A * Aᴴ) ^ n).trace.re = ∑ i, (u i ^ 2) ^ n := by
+      intro n hn
+      rw [← rows hV]
+      have h4 : (n, 0) ∈ ({(1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (1, 2), (2, 2)} :
+          Finset (ℕ × ℕ)) := by
+        fin_cases hn <;> decide
+      simpa only [pow_zero, Matrix.mul_one] using h _ h4
+    have hB' : ∀ n ∈ Finset.Icc 1 3, ((B * Bᴴ) ^ n).trace.re = ∑ i, (d i ^ 2) ^ n := by
+      intro n hn
+      rw [← cols hV]
+      have h4 : (0, n) ∈ ({(1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (1, 2), (2, 2)} :
+          Finset (ℕ × ℕ)) := by
+        fin_cases hn <;> decide
+      simpa only [pow_zero, Matrix.one_mul] using h _ h4
+    obtain ⟨U, R, hU, hR, eA⟩ := table_from_traces pu mu.monotone hA'
+    obtain ⟨U', R', hU', hR', eB⟩ := table_from_traces pd md.monotone hB'
+    have hV' : Uᴴ * U' * (Uᴴ * U')ᴴ = 1 := by
+      rw [conjTranspose_mul, conjTranspose_conjTranspose]
+      calc Uᴴ * U' * (U'ᴴ * U) = Uᴴ * (U' * U'ᴴ) * U := by simp only [Matrix.mul_assoc]
+        _ = 1 := by rw [hU', Matrix.mul_one, mul_eq_one_comm.1 hU]
+    refine ⟨Uᴴ * U', ⟨up, down, U, U', R, R', hU, hU', hR, hR', rfl, hA ▸ eA, hB ▸ eB⟩,
+      sizes_from_traces iu id hV hV' fun i hi j hj => ?_⟩
+    have h4 : (i, j) ∈ ({(1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (1, 2), (2, 2)} :
+        Finset (ℕ × ℕ)) := by
+      fin_cases hi <;> fin_cases hj <;> decide
+    have h5 := h _ h4
+    rw [eA, eB, numbers_of_masses hU hU' hR hR', hS] at h5
+    exact h5
+  · rintro ⟨V', ⟨-, -, U, U', R, R', hU, hU', hR, hR', rfl, eA, eB⟩, same⟩ p -
+    rw [hA, hB, eA, eB, numbers_of_masses hU hU' hR hR', hS]
+    simp only [same]
+
+end HowHighThePowers
 
 end SMAnchor

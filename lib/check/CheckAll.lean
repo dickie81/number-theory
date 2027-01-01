@@ -4119,6 +4119,12 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.square_root_ties_have_no_favourite
 #print axioms SMAnchor.masses_rest_like_equal_charges
 #print axioms SMAnchor.no_favourite_leaves_no_big_gap
+#print axioms SMAnchor.tenth_powers_leave_a_mass_open
+#print axioms SMAnchor.twelfth_powers_can_fix_three_masses
+#print axioms SMAnchor.seventh_powers_leave_a_mass_open
+#print axioms SMAnchor.eighth_powers_can_fix_three_masses
+#print axioms SMAnchor.fourteenth_powers_leave_the_mixing_open
+#print axioms SMAnchor.sixteenth_powers_can_fix_masses_and_mixing
 
 /-! ### What `cglDensity` uses
 

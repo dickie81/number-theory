@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3579 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3585 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2291 |
+| `lib/core` | 323 | 2297 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -2608,6 +2608,12 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.square_root_ties_have_no_favourite`: A ball can grow by the same rule at every tick and without a favourite among its states with a definite mass: for example the ball in which every new direction has the value `a` and is tied only to the one before, where the square of the tie between the `k`-th direction and the next one is `g * k` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.masses_rest_like_equal_charges`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses are all different and sit like equal charges at rest: at each of them the pull towards the middle and the pushes of all the others cancel ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.no_favourite_leaves_no_big_gap`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses have no big gap: if two of them have a size of at most `A` and a third one has a size of at least `7 * A`, another one has a size in between ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.tenth_powers_leave_a_mass_open`: With at most tenth powers an energy of one kind of quark alone never fixes three different masses that are not zero, if it treats the three families alike and does not notice a common phase ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.twelfth_powers_can_fix_three_masses`: With twelfth powers an energy of one kind of quark alone that treats the three families alike and does not notice a common phase can be built for any three masses that are not zero ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.seventh_powers_leave_a_mass_open`: With at most seventh powers an energy of one kind of quark alone that treats the three families alike never fixes three different masses that are not zero, even if it notices the determinant of their table ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.eighth_powers_can_fix_three_masses`: With eighth powers an energy of one kind of quark alone that treats the three families alike can be built for any three masses that are not zero, if it notices the determinant of their table ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.fourteenth_powers_leave_the_mixing_open`: With at most fourteenth powers an energy of the two tables of the quarks that treats the three families alike, and matter and antimatter alike, never fixes the mixing of a world in which matter and antimatter differ ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`: With sixteenth powers an energy of the two tables of the quarks that treats the three families alike, and matter and antimatter alike, can be built for any three different masses of each kind, none of them zero, and for any sizes of the mixing ([note](../formalisations/sm-anchor.md))
 
 #### `SMAnchorMatter`: The Standard Model's gauge group: the smallest matter on stacks of branes
 

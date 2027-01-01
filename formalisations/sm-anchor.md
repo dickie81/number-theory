@@ -2512,6 +2512,30 @@ The module proves:
   for each of them `(m_j − a)/g` is the sum of `2/(m_j − m_k)` over all `k ≠ j`. If two different eigenvalues have a
   size of at most `A` and a third one, `E`, has a size of at least `7 A`, there is an eigenvalue whose size lies
   strictly between `A` and the size of `E`.
+- **How high the powers of an energy have to be** (`SMAnchor.tenth_powers_leave_a_mass_open`,
+  `SMAnchor.twelfth_powers_can_fix_three_masses`, `SMAnchor.seventh_powers_leave_a_mass_open`,
+  `SMAnchor.eighth_powers_can_fix_three_masses`, `SMAnchor.fourteenth_powers_leave_the_mixing_open`,
+  `SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`): let `A` and `B` be complex `3 × 3` tables, `P = A Aᴴ` and
+  `Q = B Bᴴ`. Take the ten numbers `tr P, tr P², tr P³, tr Q, tr Q², tr Q³, tr PQ, tr P²Q, tr PQ², tr P²Q²`, the real
+  and the imaginary part of `det A` and of `det B`, and the imaginary part of `tr P²Q²PQ` (`SMAnchor.familyNumbers`).
+  Count them with the weights 2, 4, 6, 2, 4, 6, 4, 6, 6, 8, four times 3, and 12 (`SMAnchor.familyPowers`): so many
+  entries of the tables are multiplied in them. Let `f` be a real polynomial in these fifteen numbers whose value does
+  not change if all entries of `A` and `B` are replaced by their complex conjugates. If no term of `f` has a weight
+  above 14 and the determinant of `PQ − QP` is not zero, then for every `ε > 0` there is a unitary `W` such that every
+  entry of `W B − B` has a size below `ε`, the fifteen numbers of `A, W B` are not all those of `A, B`, and the value of
+  `f` at `A, W B` is at most the one at `A, B`. Let `u` and `d` be three different positive numbers each, in rising
+  order, and let `V` be unitary. Then there is such an `f` without a term of a weight above 16 that is never negative,
+  and it is zero at `A, B` exactly if `A = U D_u Rᴴ` and `B = U′ D_d R′ᴴ` with unitary `U, R, U′, R′`, where `D_u` and
+  `D_d` are the diagonal tables of `u` and `d` and the entries of `Uᴴ U′` have the same sizes as those of `V`. For the
+  first three numbers alone, which belong to `A`: let `g` be a real polynomial in them without a term of a weight above
+  10, let `m` be three different positive numbers in rising order, and let `U` and `R` be unitary. Then for every
+  `ε > 0` there are three different positive numbers `m′` in rising order, not all equal to those of `m` and each less
+  than `ε` away from its partner, such that the value of `g` at `U D_{m′} Rᴴ` is at most the one at `U D_m Rᴴ`. For
+  every list `m` of three positive numbers in rising order, in which neighbours may be equal, there is a `g` without a
+  term of a weight above 12 that is never negative and is zero exactly at the tables `U D_m Rᴴ` with unitary `U` and
+  `R`. If `g` may also contain the two parts of `det A`, the first of these two statements holds with 7 instead of 10.
+  The second holds with 8 instead of 12, where the zeros of `g` are those tables `U D_m Rᴴ` whose determinant is the
+  product of the three numbers.
 
 The theorems hold with no hypothesis beyond those stated, and depend on `propext`, `Classical.choice` and `Quot.sound`
 only (`lib/check/CheckAll.lean`).
@@ -4861,11 +4885,11 @@ an arithmetic home and show where that home stops.
   value 2 and the tie −1 to the one before: the masses that are there for the first time multiply to a prime number or
   to 1. The second one is about another way to tie masses to primes. If every prime had its particle, and the mass of
   the particle were how often, on average per step, the prime divides the number of the step, at least seven further
-  particles would lie between the electron and the muon and at least four between the muon and the tau. Fewer are known
-  there: the up, the down and the strange quark in the first gap and the charm quark in the second. If one may choose a
-  prime for every known particle and leave out all others, any masses can be matched as closely as one likes (not
-  formalised), and then nothing is explained. That masses have to do with primes at all is a question that was tried
-  here, not known physics. The facts about whole numbers are textbook mathematics.
+  particles would lie between the electron and the muon and at least four between the muon and the tau. Fewer elementary
+  particles are known there: the up, the down and the strange quark in the first gap and the charm quark in the second.
+  If one may choose a prime for every known particle and leave out all others, any masses can be matched as closely as
+  one likes (not formalised), and then nothing is explained. That masses have to do with primes at all is a question
+  that was tried here, not known physics. The facts about whole numbers are textbook mathematics.
 - **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
   one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
   into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
@@ -4881,6 +4905,28 @@ an arithmetic home and show where that home stops.
   would need at least eleven further particles in between. If the strength may change from step to step, large gaps are
   possible, but then they have been put in by hand. The polynomials and the charges are textbook knowledge, and no mass
   is explained.
+- **Suppose that an energy depends on the two tables of the quarks alone and treats the three families alike, and matter
+  and antimatter alike. With at most fourteenth powers it never fixes the mixing of a world in which matter and
+  antimatter differ. With sixteenth powers it can be built for any three different masses of each kind, none of them
+  zero, and for any sizes of the mixing.** (`SMAnchor.tenth_powers_leave_a_mass_open`,
+  `SMAnchor.twelfth_powers_can_fix_three_masses`, `SMAnchor.seventh_powers_leave_a_mass_open`,
+  `SMAnchor.eighth_powers_can_fix_three_masses`, `SMAnchor.fourteenth_powers_leave_the_mixing_open`,
+  `SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`) An energy means here a polynomial in the entries of the tables
+  that could be lowest at the tables of our world, and not the energy of a measurement. That it does not fix the mixing
+  means: as near as one likes there is another mixing, with the same masses, whose energy is not higher. For one kind of
+  quark alone it turns earlier. Three different masses that are not zero are never fixed with at most tenth powers, and
+  any three can be fixed with twelfth powers. If the energy notices the determinant of the table, these numbers are
+  seven and eight. The reason is simple. A number that occurs only to the first power moves the energy along a straight
+  line, and a straight line has no lowest point in its middle. Only from a certain height on can the square of this
+  number occur. So up to these heights no such energy fixes all the numbers of the quarks, and from twelve, eight and
+  sixteen powers on there is one for any numbers. The ones that are built here have the numbers put into them by hand.
+  An energy whose own numbers are simple and that still gave the numbers of our world would be another matter, and
+  nothing here rules it out. So this does not say that no energy sets the masses. It says that such an energy needs high
+  powers if it is to fix all of these numbers, and that the question is then where its own numbers come from. In a
+  theory that is meant to hold up to very high energies only powers up to four are usual, and small additions with
+  higher powers of the two tables do not help: a quark without a mass stays without one (Fong and Nardi 2013, who cite
+  an earlier proof). With further fields beside the two tables the count is another one: the same authors report such an
+  energy with realistic masses and mixing of the quarks. No mass is explained here.
 - **In the Standard Model or with supersymmetry, if the neutrinos are their own antiparticles, zeros, phases and many
   ratios in their table are the same at every energy in this range, to first order, and a neutrino without mass stays
   without mass.** (`SMAnchor.neutrino_table_only_stretches`, `SMAnchor.massless_neutrino_stays_massless`,
@@ -4946,7 +4992,9 @@ is a choice. The list is not complete, and a rule may belong to none of them.
 - *The lowest point of a simple energy.* Take an energy with at most fourth powers that treats the three families alike.
   Where it rests, the quarks do not mix, if it notices the mixing at all (`SMAnchor.fourth_powers_no_mixing`). If it has
   no determinants, it does not fix three different masses of one kind either
-  (`SMAnchor.fourth_powers_leave_three_open`).
+  (`SMAnchor.fourth_powers_leave_three_open`). With more powers, up to fourteen, an energy of the two tables alone still
+  does not fix the mixing of a world in which matter and antimatter differ, if it also treats these two alike
+  (`SMAnchor.fourteenth_powers_leave_the_mixing_open`).
 - *Standing still.* The strengths, the masses and the Higgs field's own number all stand still at the same energy only
   if all of them are zero (`SMAnchor.one_loop_rests_only_when_empty`). And as long as the quarks mix, the ratios of
   their masses and the numbers of their mixing cannot all stay the same when the energy changes
@@ -5020,10 +5068,14 @@ them if the neutrinos have no mass or are their own antiparticles.
 - *A rule with a count that jumps, or with endlessly many counts* (`SMAnchor.counts_that_fix_a_mass_jump`,
   `SMAnchor.endless_counts_fix_without_jump`).
 - *A richer energy, or one that does not treat the families alike.* For any three masses there is an energy that treats
-  the families alike and is lowest at these masses (`SMAnchor.any_masses_from_some_energy`). But then the masses have
-  been put into it by hand. With at most fourth powers and the determinants an energy can also rest at any three
-  different masses of each kind, none of them zero, if its numbers are chosen for these masses, but then without mixing
-  (`SMAnchor.determinants_let_any_masses_rest`).
+  the families alike and is lowest at these masses (`SMAnchor.any_masses_from_some_energy`). With sixteenth powers there
+  is one for any three different masses of each kind, none of them zero, and any sizes of the mixing
+  (`SMAnchor.sixteenth_powers_can_fix_masses_and_mixing`). But the masses have been put into the energies that are built
+  there by hand. Whether an energy whose own numbers are simple could be lowest at the masses of our world is open. So
+  the question is where the numbers in the energy come from. With at most fourth powers and the determinants an energy
+  can also rest at any three different masses of each kind, none of them zero, if its numbers are chosen for these
+  masses, but then without mixing (`SMAnchor.determinants_let_any_masses_rest`). Further fields beside the tables change
+  the count of the powers.
 - *The shape of a hidden space.* The result on tones is about one wave on a flat space. On curved spaces of three or
   more dimensions every finite list of masses can be the beginning of the list of tones (Colin de Verdière, as named in
   the sources). Or each particle has its own place in the hidden space, and its mass measures how much its wave overlaps
@@ -5399,6 +5451,17 @@ question is another one. There are rules that give them, and all of these were f
   matrix orbits*, arXiv 1706.07393v2 (2018), Theorem 1.1, for a relative of the step: if the directions of a table are
   turned by chance, taking some of them away acts on the average polynomial like taking slopes. No source was found for
   the statement about a ball without a favourite itself. It is a short calculation.
+- How high the powers of an energy have to be: E. E. Jenkins and A. V. Manohar, *Algebraic structure of lepton and quark
+  flavor invariants and CP violation*, arXiv 0907.4763 (2009), pages 13 and 14, equations (76) to (82), for the list of
+  the ten traces and of the one that changes its sign if matter and antimatter are exchanged, and for the fact that all
+  other traces are polynomials in them. C. S. Fong and E. Nardi, *Quark masses, mixings, and CP violation from
+  spontaneous breaking of flavor SU(3)³*, arXiv 1307.4412v2 (2013), pages 1 and 2, for what an energy with at most
+  fourth powers does with the two tables alone, for the fact that small additions with higher powers of these tables do
+  not give a mass to a quark that has none there (they cite an earlier proof), and for further fields that change this.
+  That only the determinants have to be added if the energy may notice a common phase of a table is a textbook fact
+  about invariants; no source was looked up for it. Two searches found no source for the turning points themselves, from
+  ten to twelve, from seven to eight and from fourteen to sixteen. They follow from the list of the traces by a short
+  calculation.
 - The count of particle states in the hot early universe: K. A. Olive and J. A. Peacock, *Big-Bang Cosmology*, in the
   Review of Particle Physics (2026), p. 12, whose table gives `427` for four times this count above the mass of the top
   quark.
@@ -6496,6 +6559,21 @@ No paper here uses these results; they are formalised for their own sake.
   masses by itself, because some mixture of two of them would have no tie. Masses may be negative here, and the last
   statement is about their sizes. The measured masses do not occur in the statements. Everything is proved for an `a`
   and a `g` that are the same at every step.
+- **How high the powers of an energy have to be.** The Lean statements are about polynomials in the fifteen numbers.
+  That every polynomial in the entries of the two tables and their complex conjugates is one of these, if it treats the
+  three families alike, is not formalised. The families are treated alike if nothing changes when the three left-handed
+  pairs of quarks, the three right-handed quarks of the first kind or those of the second kind are turned into each
+  other by a unitary table with determinant one. If a common phase does not matter either, the determinants do not
+  occur. "Powers" means the number of entries of the tables that are multiplied in a term. That matter and antimatter
+  are treated alike is the demand that `f` has the same value at the complex conjugate tables. An energy that tells them
+  apart can contain the fifteenth number, which has twelve powers, and is not covered. Nor is an energy with exactly
+  fifteen powers. It would need a determinant, because without one only even numbers of powers occur. That matter and
+  antimatter differ is the demand that the determinant of `PQ − QP` is not zero. Then the three masses of each kind are
+  different, and one of them may be zero. In a world in which they do not differ, for example without any mixing, fewer
+  powers may be enough for both kinds of quark together. Nothing is said about this. Whether the energy of the neighbour
+  is lower or the same is left open. In the statement with sixteenth powers the sizes of the entries of the mixing are
+  fixed. A world and its mirror image, with matter and antimatter exchanged, have the same energy. Energies with
+  logarithms, with roots, with endlessly many powers or with further fields are not covered.
 - **The partner of a group.** `SMAnchor.lock_own_partner_iff` compares groups of whole-number lists, not the compact
   groups themselves. That a compact group has a dual group, that an isomorphism between the two gives a match of the
   charges that takes roots to coroots, and that charges and roots determine the group is textbook and not formalised.
@@ -7720,6 +7798,27 @@ No paper here uses these results; they are formalised for their own sake.
   balance, `He_n'' − x He_n' + n He_n = 0` is read at a zero: there the bend divided by the slope is the zero itself,
   and it is also twice the sum of the inverse distances to the other zeros. Subtracting the balances of two neighbours
   bounds the gap above a mass by three times the distance to any mass below it. This gives the last statement.
+- **How high the powers of an energy have to be.** Suppose that only some of the numbers change along a line, and that
+  any two of these, or one of them twice, have more weight together than the energy allows. Then each term of the energy
+  contains at most one of them, and only to the first power, so the energy is straight along the line. With at most
+  tenth powers this is so for `tr P³` alone, because `6 + 6 > 10`. With the determinant and at most seventh powers it is
+  so for `tr P²` and `tr P³` together, because `4 + 4 > 7`. If `tr P` stays the same and `tr P³` changes `3/2 · tr P`
+  times as much as `tr P²`, the product of the three squares stays the same as well. Three different numbers can be
+  moved in such a way, because the derivatives of the sums of their first three powers are independent (Vandermonde's
+  determinant), and so the sums take all values nearby. For the mixing let `x` and `y` be the squares of the masses. The
+  squares of the sizes of the mixing are changed by `s v_a w_b` with `v = (x₁ − x₂, x₂ − x₀, x₀ − x₁)` and `w` made in
+  the same way from `y`. Then `tr PQ`, `tr P²Q` and `tr PQ²` stay the same, and only `tr P²Q²` changes. Such a mixing
+  exists for small `s`. The products of the entries of two rows form a triangle that closes. Where matter and antimatter
+  differ it is not flat, so there is a triangle for all lengths of the sides nearby. The third row is fixed by the first
+  two and by the determinant. The weight `8 + 8` is more than 14, so the energy is straight along this line, up to the
+  terms with the fifteenth number. Its weight is 12. For an energy that treats matter and antimatter alike one takes the
+  mean of its values at a world and at its mirror image. In this mean a term survives only if it contains an even number
+  of those factors that change their sign, and with the fifteenth number two of them have at least the weight `12 + 3`.
+  So these terms drop out. In the other direction the energy is the sum of the squares of some of the numbers, each
+  minus its wanted value. The first three traces fix the squares of the masses, because these are the zeros of a
+  polynomial of degree three. The first two traces and the determinant fix them as well. And the four mixed traces
+  together with the sums of the rows and columns fix the squares of the sizes of the mixing, again by Vandermonde's
+  determinant.
 - **The D3 count.** Multiplying by `8K` turns `n_{D3} = m` into `8Km + 180 = 96K + 5K²`, so `K ∣ 180`, and the 180
   cases are checked by `omega`. For `N` families at fixed `K`, `n_{D3} ≥ 0` bounds `N`, and the cases are checked. Of
   the six values of `K` that allow `N = 3`, five allow a second `N` as well.
