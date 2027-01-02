@@ -386,17 +386,18 @@ The module proves:
   hypercharges. With a part of the lock this fails: with the part of order three two families can have all `|6Y| ≤ 3`,
   and with the part of order two three families can have all `|6Y| ≤ 2`, both without a gauge-invariant mass term.
 - **The smallest matter in antisymmetric powers, and the fewest force carriers** (`SMAnchor.wedge_anomaly`,
-  `SMAnchor.wedge_anomaly_compl`, `SMAnchor.wedge_gravity`, `SMAnchor.wedgeAnomaly_sum_cubes`,
-  `SMAnchor.antisymmetric_matter`, `SMAnchor.antisymmetric_matter_attained`, `SMAnchor.fewest_carriers`,
-  `SMAnchor.wedge_content`): for `n ≥ 3` and `h₁ + … + hₙ = 0` the sum of `(∑_{i ∈ S} hᵢ)³` over the sets `S` of `k`
-  indices is `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)` times `∑ hᵢ³` (a binomial with a negative lower entry is
-  `0`), and it changes sign under `k ↦ n − k`, as its coefficient does (`SMAnchor.wedge_coefficient_compl`); this is the
-  cubic anomaly of `Λᵏ ℂⁿ`. For `SU(n)` with any `n`, take `c_k` left-handed multiplets in `Λᵏ ℂⁿ`, `1 ≤ k ≤ n − 1`,
-  with vanishing cubic anomaly and with `c_k ≠ c_{n−k}` for some `k`. Then there are at least fifteen Weyl fermions, and
-  exactly fifteen only for `n = 5` with one `Λ²` and one `Λ⁴`, or one `Λ¹` and one `Λ³`
-  (`SMAnchor.antisymmetric_matter`). With `ℂ⁵ = ℂ³ ⊕ ℂ²` and `6Y = diag(−2, −2, −2, 3, 3)` the first has exactly the
-  weights of one Standard Model family (`SMAnchor.wedge_content`). For `p + q = 5` the dimension `p² + q² − 1` of
-  `S(U(p) × U(q))` is least, `12`, exactly for `{p, q} = {2, 3}` (`SMAnchor.fewest_carriers`).
+  `SMAnchor.wedge_anomaly_succ`, `SMAnchor.wedge_anomaly_compl`, `SMAnchor.wedge_gravity`,
+  `SMAnchor.wedgeAnomaly_sum_cubes`, `SMAnchor.antisymmetric_matter`, `SMAnchor.antisymmetric_matter_attained`,
+  `SMAnchor.fewest_carriers`, `SMAnchor.wedge_content`): for `n ≥ 3` and `h₁ + … + hₙ = 0` the sum of `(∑_{i ∈ S} hᵢ)³`
+  over the sets `S` of `k` indices is `C(n−1, k−1) − 3 C(n−2, k−2) + 2 C(n−3, k−3)` times `∑ hᵢ³` (a binomial with a
+  negative lower entry is `0`; for `k ≥ 1` the factor is also `2 C(n−3, k−1) − C(n−2, k−1)`), and it changes sign under
+  `k ↦ n − k`, as its coefficient does (`SMAnchor.wedge_coefficient_compl`); this is the cubic anomaly of `Λᵏ ℂⁿ`. For
+  `SU(n)` with any `n`, take `c_k` left-handed multiplets in `Λᵏ ℂⁿ`, `1 ≤ k ≤ n − 1`, with vanishing cubic anomaly and
+  with `c_k ≠ c_{n−k}` for some `k`. Then there are at least fifteen Weyl fermions, and exactly fifteen only for `n = 5`
+  with one `Λ²` and one `Λ⁴`, or one `Λ¹` and one `Λ³` (`SMAnchor.antisymmetric_matter`). With `ℂ⁵ = ℂ³ ⊕ ℂ²` and
+  `6Y = diag(−2, −2, −2, 3, 3)` the first has exactly the weights of one Standard Model family
+  (`SMAnchor.wedge_content`). For `p + q = 5` the dimension `p² + q² − 1` of `S(U(p) × U(q))` is least, `12`, exactly
+  for `{p, q} = {2, 3}` (`SMAnchor.fewest_carriers`).
 - **Fifteen states from fractions** (`SMAnchor.fraction_packets`, `SMAnchor.fifteen_le_fraction_packets`,
   `SMAnchor.fraction_packets_attained`, `SMAnchor.fraction_packets_bound_needed`, `SMAnchor.cutCharges_two_blocks`): for
   coprime `0 < p ≤ q` let the integer `m(p, q)` be the number of left-handed minus right-handed packets of `q` states
@@ -2531,32 +2532,40 @@ The module proves:
   `1 ≤ b ≤ 81` for which `a/b` lies between 206.76826 and 206.76830, while `16955/82` does lie between them.
 - **The saving at whole ticks, and the cost of a wire** (`SMAnchor.raw_saving_of_a_tick`,
   `SMAnchor.rescaled_saving_of_a_tick`, `SMAnchor.raw_saving_at_a_full_alignment`,
-  `SMAnchor.raw_saving_is_the_log_of_a_whole_number`, `SMAnchor.one_distance_needs_a_huge_rank`): let `Λ` be von
-  Mangoldt's function, `Λ(d) = log p` if `d = p^j` with `p` prime and `j ≥ 1`, and `Λ(d) = 0` otherwise. For every
-  natural number `n ≥ 1`, `log n ≤ Σ_{m | n} m · Λ(n/m) ≤ (n/2) · log n` and `Σ_{d | n} Λ(d)/√d ≤ (log n)/√2`. If `n` is
-  squarefree, `Σ_{m | n} m · Λ(n/m) = n · Σ_{p | n, p prime} (log p)/p`. For every natural number `n` there is a natural
-  number `K ≥ 1` with `Σ_{m | n} m · Λ(n/m) = log K`. And for natural numbers `r₁ ≥ 2` and `r₂` with
-  `log r₂ / log r₁ > 206.7`, `r₂ > 2^206`.
+  `SMAnchor.raw_saving_is_the_log_of_a_whole_number`, `SMAnchor.one_distance_needs_a_huge_rank`,
+  `SMAnchor.saving_factor_of_a_stretch`, `SMAnchor.free_whole_numbers_fit_any_ratios`,
+  `SMAnchor.lepton_masses_need_a_lopsided_table`): let `Λ` be von Mangoldt's function, `Λ(d) = log p` if `d = p^j` with
+  `p` prime and `j ≥ 1`, and `Λ(d) = 0` otherwise. For every natural number `n ≥ 1`,
+  `log n ≤ Σ_{m | n} m · Λ(n/m) ≤ (n/2) · log n` and `Σ_{d | n} Λ(d)/√d ≤ (log n)/√2`. If `n` is squarefree,
+  `Σ_{m | n} m · Λ(n/m) = n · Σ_{p | n, p prime} (log p)/p`. For every natural number `n` there is a natural number
+  `K ≥ 1` with `Σ_{m | n} m · Λ(n/m) = log K`. And for natural numbers `r₁ ≥ 2` and `r₂` with `log r₂ / log r₁ > 206.7`,
+  `r₂ > 2^206`. For real `m > 0` and `δ`, `∫_{log m}^{log m + δ} e^x dx = m (e^δ − 1)`. And for all real `ρ₁, ρ₂, ε > 0`
+  there are natural numbers `d₁, d₂, d₃ ≥ 1` and `r₁, r₂, r₃ ≥ 2` with `|d₂ log r₂ / (d₁ log r₁) − ρ₁| < ε` and
+  `|d₃ log r₃ / (d₂ log r₂) − ρ₂| < ε`. Let `A` be a real symmetric 3 × 3 matrix and `λ₁`, `λ₂`, `λ₃` its eigenvalues in
+  some order, with `λ₁ > 0`. If `λ₂ ≥ 206.7 λ₁` and `λ₃ ≥ 16.8 λ₂`, or `λ₂ ≥ 16.8 λ₁` and `λ₃ ≥ 206.7 λ₂`, then
+  `58339 · det A ≤ (tr A)³`, and in the second case `717778 · det A ≤ (tr A)³`.
 - **Which numbers can trade places** (`SMAnchor.savings_pin_every_tick`,
   `SMAnchor.divisibility_shuffle_fixes_small_numbers`, `SMAnchor.divisibility_shuffle_keeps_primes`,
   `SMAnchor.divisibility_shuffle_moves_only_with_a_prime`, `SMAnchor.divisibility_shuffle_takes_multiples_along`,
   `SMAnchor.two_large_primes_can_trade_places`, `SMAnchor.divisibility_shuffle_fixes_smooth_numbers`,
   `SMAnchor.divisibility_shuffle_fixes_powers_of_two`, `SMAnchor.doubling_keeps_the_number_of_ones`,
   `SMAnchor.equally_long_ticks_are_not_aligned`, `SMAnchor.exchange_moves_two_digits`,
-  `SMAnchor.no_digit_exchange_keeps_alignments`): let `N` be a natural number and `f` a map of the natural numbers with
-  `1 ≤ f(n) ≤ N` for `1 ≤ n ≤ N`. Suppose that for all `m`, `n`, `p`, `j` with `m ≥ 1`, `n ≤ N`, `p` prime, `j ≥ 1` and
-  `n = m · p^j` there are a prime `q` and an `i ≥ 1` with `f(n) = f(m) · q^i` and `f(m) · log q = m · log p`. Then
-  `f(n) = n` for `1 ≤ n ≤ N`. Suppose instead that `a | b` exactly if `f(a) | f(b)`, for all `a` and `b` from 1 to `N`.
-  Then `f(a) = a` if `a ≥ 1` and `a² ≤ N`. For a prime `p ≤ N`, `f(p)` is prime and `⌊N/f(p)⌋ = ⌊N/p⌋`. If `1 ≤ n ≤ N`
-  and `f(p) = p` for all primes `p | n`, then `f(n) = n`; this is so in particular if all prime factors `p` of `n` have
-  `p² ≤ N`, and for `n = 2^k ≤ N` if `N ≥ 4`. And `f(m · p) = m · f(p)` for a prime `p` with `p² > N`, `m ≥ 1` and
-  `m · p ≤ N`. For primes `p ≠ q` with `p² > N`, `q² > N` and `⌊N/p⌋ = ⌊N/q⌋` there is such an `f` with `f(p) = q`,
-  `f(q) = p` and `f(n) = n` for every `n` that neither `p` nor `q` divides. For binary digits: the sum of the binary
-  digits of `2m` is that of `m`. If `m | n`, `n ≠ 0`, and `m` and `n` have equally many binary digits, then `m = n`. Let
-  `exchangeDigits i j n` be `n` if the binary digits of `n` at the places `i` and `j` agree, and `n XOR (2^i XOR 2^j)`
-  otherwise. Then its digit at the place `k` is the digit of `n` at the place to which the transposition of `i` and `j`
-  sends `k`. And for `i < j`: `2^i | 3 · 2^i`, `3 · 2^i < 2^(j+1)`, and neither of `exchangeDigits i j (2^i)` and
-  `exchangeDigits i j (3 · 2^i)` divides the other.
+  `SMAnchor.no_digit_exchange_keeps_alignments`, `SMAnchor.savings_need_the_earlier_tick`): let `N` be a natural number
+  and `f` a map of the natural numbers with `1 ≤ f(n) ≤ N` for `1 ≤ n ≤ N`. Suppose that for all `m`, `n`, `p`, `j` with
+  `m ≥ 1`, `n ≤ N`, `p` prime, `j ≥ 1` and `n = m · p^j` there are a prime `q` and an `i ≥ 1` with `f(n) = f(m) · q^i`
+  and `f(m) · log q = m · log p`. Then `f(n) = n` for `1 ≤ n ≤ N`. If `f(m) = f(n) · q^i` with
+  `f(n) · log q = m · log p` is allowed as well, this fails: for `N = 4` the map with `f(1) = 1`, `f(2) = 4`,
+  `f(3) = 3`, `f(4) = 2` satisfies the condition. Suppose instead that `a | b` exactly if `f(a) | f(b)`, for all `a` and
+  `b` from 1 to `N`. Then `f(a) = a` if `a ≥ 1` and `a² ≤ N`. For a prime `p ≤ N`, `f(p)` is prime and
+  `⌊N/f(p)⌋ = ⌊N/p⌋`. If `1 ≤ n ≤ N` and `f(p) = p` for all primes `p | n`, then `f(n) = n`; this is so in particular if
+  all prime factors `p` of `n` have `p² ≤ N`, and for `n = 2^k ≤ N` if `N ≥ 4`. And `f(m · p) = m · f(p)` for a prime
+  `p` with `p² > N`, `m ≥ 1` and `m · p ≤ N`. For primes `p ≠ q` with `p² > N`, `q² > N` and `⌊N/p⌋ = ⌊N/q⌋` there is
+  such an `f` with `f(p) = q`, `f(q) = p` and `f(n) = n` for every `n` that neither `p` nor `q` divides. For binary
+  digits: the sum of the binary digits of `2m` is that of `m`. If `m | n`, `n ≠ 0`, and `m` and `n` have equally many
+  binary digits, then `m = n`. Let `exchangeDigits i j n` be `n` if the binary digits of `n` at the places `i` and `j`
+  agree, and `n XOR (2^i XOR 2^j)` otherwise. Then its digit at the place `k` is the digit of `n` at the place to which
+  the transposition of `i` and `j` sends `k`. And for `i < j`: `2^i | 3 · 2^i`, `3 · 2^i < 2^(j+1)`, and neither of
+  `exchangeDigits i j (2^i)` and `exchangeDigits i j (3 · 2^i)` divides the other.
 - **Whole-number masses, and families that trade places** (`SMAnchor.whole_number_leptons_need_285101`,
   `SMAnchor.swappable_copies_have_two_values`, `SMAnchor.swappable_families_have_two_masses`,
   `SMAnchor.one_swap_keeps_the_difference`, `SMAnchor.one_swap_allows_any_three_values`): if `a`, `b`, `c` are natural
@@ -2570,7 +2579,8 @@ The module proves:
   `M (e_a − e_b) = (M(a, a) − M(a, b)) (e_a − e_b)`. And for all real `x`, `y`, `z` there is a real symmetric 3 × 3
   matrix `S` that the transposition of the second and the third index leaves unchanged and that has `(1, 0, 0)`,
   `(0, 1, 1)`, `(0, 1, −1)` as characteristic vectors with the values `x`, `y`, `z`; the same three vectors are
-  characteristic vectors of `Sᵀ S` with the values `x²`, `y²`, `z²`.
+  characteristic vectors of `Sᵀ S` with the values `x²`, `y²`, `z²`; every `c` with `S v = c v` for some `v ≠ 0` is `x`,
+  `y` or `z`, and every `c` with `Sᵀ S v = c v` for some `v ≠ 0` is `x²`, `y²` or `z²`.
 - **A ball without a favourite** (`SMAnchor.no_favourite_leaves_one_function`,
   `SMAnchor.square_root_ties_have_no_favourite`, `SMAnchor.masses_rest_like_equal_charges`,
   `SMAnchor.no_favourite_leaves_no_big_gap`): let `a` be a real number and `g > 0`. For every `n ≥ 0` let `T_n` be a
@@ -4917,8 +4927,8 @@ an arithmetic home and show where that home stops.
   are. All this is about the expected values of an operator, as quantum theory uses them, and not about every function
   on the ball.
 - **What a ball brings with it counts 1, 2, 3 and so on: with more and more directions the energies of the waves on its
-  surface come to be as the whole numbers, a wave with many zeros along a great circle needs a high energy, and the
-  volume of the ball, as a function of the number of directions, is zero at −2, −4, −6 and so on.**
+  surface come to be as the whole numbers, a wave with many isolated zeros along a great circle needs a high energy, and
+  the volume of the ball, as a function of the number of directions, is zero at −2, −4, −6 and so on.**
   (`SMAnchor.energy_of_a_wave`, `SMAnchor.zeros_cost_energy`, `SMAnchor.energy_counts_the_zero_planes`,
   `SMAnchor.ball_volume_vanishes_at_negative_even`) With three directions the energies are as 1 : 3 : 6. A wave with the
   number `l` in the list of energies is zero at no more than `l` pairs of opposite points of a great circle, unless it
@@ -5101,64 +5111,67 @@ an arithmetic home and show where that home stops.
   distance, with whole numbers `r₁` at least 2 and `r₂`, and the second is more than 206.7 times the first, as for muon
   and electron, then `r₂` is larger than `2^206`.** (`SMAnchor.raw_saving_of_a_tick`,
   `SMAnchor.rescaled_saving_of_a_tick`, `SMAnchor.raw_saving_at_a_full_alignment`,
-  `SMAnchor.raw_saving_is_the_log_of_a_whole_number`, `SMAnchor.one_distance_needs_a_huge_rank`) A tick is what the two
-  items above call a step. The rule comes from the papers on the tensor curve, as read in the first of them (not
-  formalised, proofs not checked here). The paper puts conditions on stretches of time. Each condition has an order, a
-  number that says how much it counts, and one lap of the prime number `p` takes the time `log p`, as above. By the
-  paper's lower bound for the local saving, a condition of order `a` on a stretch shorter than one lap and a condition
-  of order `b` on the same stretch moved on by `j` laps of `p` save at least `a · b · log p` times a factor, the
-  integral of `e^x` over the earlier stretch, so this factor grows like `e^x` with the time `x` of that stretch. A
-  further factor, for labels, is left out here. After the paper rescales its functions the factor from the integral is
-  gone, and a pair `j` laps apart has the weight `log p / √(p^j)`. The papers say nothing about masses. Three things are
-  readings chosen here. A condition of order 1 sits at every whole tick `n`, which lies at the time `log n`. Its stretch
-  is equally short at every tick, so that the integral at the tick `m` is `m` times one fixed small number, which is
-  dropped; this is where the factor `m` comes from, and stretches whose length changes from tick to tick would give
-  another factor. And the bound is taken as the saving itself. Two ticks are then a whole number of laps of `p` apart
-  exactly if their quotient is a power of `p`. Such a pair of ticks is called aligned (two ticks, not the hands of
-  clocks as in the items above), and it saves `m · log p`, where `m` is the earlier tick. A prime number `n` saves
-  exactly `log n`, and `n = 2` reaches the upper bound. In the rescaled units the tick `n` saves `log p / √(p^j)` with
-  the earlier tick `n / p^j`, for every power `p^j` of a prime number that divides `n`. This is the rule above with a
-  condition of order `1/√t` at the tick `t` in place of order 1 (by hand), so what a pair saves no longer grows with the
-  earlier tick and depends only on the quotient of the two ticks. All savings of the tick `n` together are then at most
-  `log n / √2`. At a tick that is a product of different prime numbers, where the clocks of all of them are at the top
-  together, the saving is the tick times the sum of `log p / p` over these prime numbers. Every saving of a tick is the
-  logarithm of a whole number; at the tick 12 it is `6 log 2 + 3 log 2 + 4 log 3 = log 41472`. As rules for masses these
-  savings were tried by programs (not formalised), in the same way as the rules above: a rule is a list of numbers
-  without an adjustable number, and the test asks for three numbers of the list with the ratios of electron, muon and
-  tau, masses at rest, known beforehand. First came the rules of one fixed language. Its building blocks are, for the
-  ticks from 2 to 100, the tick, its square root, its logarithm, its saving with all earlier ticks, the same in rescaled
-  units, and the running totals of the costs `log p` and of the rescaled weights of all powers of prime numbers up to
-  the tick; for the 76 powers of prime numbers up to 281 in their order, the power, its place in the list, its square
-  root, its logarithm, the logarithm of its prime number and the same two running totals; and for the 60 prime numbers
-  up to 281, the prime number, its place, its square root, its logarithm, the product of all prime numbers up to it, the
-  sum of `log q / q` over them, the rescaled weight of all its laps together and the running total of the rescaled
-  weights. Rules are built as above, and there are 2,895 different ones. None gives both ratios within three times their
-  errors, where 0.00009 such hits would be expected for random ratios between 2 and 1,000 and 0.00002 for ratios within
-  about 10 % of the measured ones. For 69 to 81 of 100 pairs of random ratios between 2 and 1,000, in four sets of
-  random pairs fixed beforehand, some rule stands out at least as much as the one that stands out most for the measured
-  pair. For random ratios within about 10 % of the measured ones this is so for 73 to 92 of 100 pairs, depending on the
-  set of random pairs, in eight sets that were added after the run. These shares could not have shown a find: they
-  cannot fall below about 22 and 15 of 100, because for that many random pairs some rule already stands out as much as a
-  rule can at all. A find would have shown as a fit within the errors, or as a rule much closer, counted in errors, than
-  random ratios allow. Counted in errors, the closest rule is 849 errors off where 3 are allowed, and for 69 of 100
-  pairs of random ratios between 2 and 1,000 some rule is at least as close. Of the 2,895 lists, 1,093 span the factor
-  3,477 between the masses of electron and tau, so that only these could hold the three masses at all. The rule of this
-  language that had been named beforehand, the saving at the ticks `2 · 3 · 5 · … · p`, where the clocks of all prime
-  numbers up to `p` are at the top, gives at best the ratios 188 and 18.6, for the prime numbers up to 7, 13 and 17.
-  Then 50 lists were tried in which a whole set of conditions saves with itself, and what it saves is read as a mass:
-  conditions at all divisors of `N`; at the powers of one prime number; at all ticks up to `N`, counted along the loop
-  of one prime number; one tick with all later ticks up to 100 or up to 1,000; conditions whose order is the number of
-  divisors of the tick, which is the number of clocks at the top if every whole number has a clock; conditions only at
-  powers of prime numbers, only at ticks without a repeated prime factor, or only at the ticks 1, 2, 6, 30, …; and one
-  condition on a whole stretch of time. Each was taken raw and rescaled. Which sets and ranges were taken, and that what
-  a set saves with itself is read as a mass, was chosen here, as were the building blocks of the language above. None
-  gives both ratios within three times their errors. Only 19 of the 50 lists could have done so at all: 27 are too
-  narrow, at the length they were given, to hold the three masses, and 4 are whole numbers times one logarithm that stay
-  below the 285,101 of `SMAnchor.whole_number_leptons_need_285101`, which was noticed only after the run. For random
-  ratios between 2 and 1,000 about 0.001 hits would be expected in the 50 lists, and 0.0002 for ratios within about 10 %
-  of the measured ones. The closest list is 142 errors off, and some list is at least as close for 35 to 36 of 100 pairs
-  of random ratios between 2 and 1,000 and for 22 of 100 pairs within about 10 % of the measured ones. The two figures
-  for ratios within about 10 % were added after the run, and the 10 % were chosen then. One further rule names its three
+  `SMAnchor.raw_saving_is_the_log_of_a_whole_number`, `SMAnchor.one_distance_needs_a_huge_rank`,
+  `SMAnchor.saving_factor_of_a_stretch`, `SMAnchor.free_whole_numbers_fit_any_ratios`,
+  `SMAnchor.lepton_masses_need_a_lopsided_table`) A tick is what the two items above call a step. The rule comes from
+  the papers on the tensor curve, as read in the first of them (not formalised, proofs not checked here). The paper puts
+  conditions on stretches of time. Each condition has an order, a number that says how much it counts, and one lap of
+  the prime number `p` takes the time `log p`, as above. By the paper's lower bound for the local saving, a condition of
+  order `a` on a stretch shorter than one lap and a condition of order `b` on the same stretch moved on by `j` laps of
+  `p` save at least `a · b · log p` times a factor, the integral of `e^x` over the earlier stretch, so this factor grows
+  like `e^x` with the time `x` of that stretch. A further factor, for labels, is left out here. After the paper rescales
+  its functions the factor from the integral is gone, and a pair `j` laps apart has the weight `log p / √(p^j)`. The
+  papers say nothing about masses. Three things are readings chosen here. A condition of order 1 sits at every whole
+  tick `n`, which lies at the time `log n`. Its stretch is equally short at every tick, so that the integral at the tick
+  `m` is `m` times one fixed small number, which is dropped: over a stretch of the length `δ` that starts at the time
+  `log m` the integral is `m · (e^δ − 1)` (`SMAnchor.saving_factor_of_a_stretch`). This is where the factor `m` comes
+  from, and stretches whose length changes from tick to tick can give another factor. And the bound is taken as the
+  saving itself. Two ticks are then a whole number of laps of `p` apart exactly if their quotient is a power of `p`.
+  Such a pair of ticks is called aligned (two ticks, not the hands of clocks as in the items above), and it saves
+  `m · log p`, where `m` is the earlier tick. A prime number `n` saves exactly `log n`, and `n = 2` reaches the upper
+  bound. In the rescaled units the tick `n` saves `log p / √(p^j)` with the earlier tick `n / p^j`, for every power
+  `p^j` of a prime number that divides `n`. This is the rule above with a condition of order `1/√t` at the tick `t` in
+  place of order 1 (by hand), so what a pair saves no longer grows with the earlier tick and depends only on the
+  quotient of the two ticks. All savings of the tick `n` together are then at most `log n / √2`. At a tick that is a
+  product of different prime numbers, where the clocks of all of them are at the top together, the saving is the tick
+  times the sum of `log p / p` over these prime numbers. Every saving of a tick is the logarithm of a whole number; at
+  the tick 12 it is `6 log 2 + 3 log 2 + 4 log 3 = log 41472`. As rules for masses these savings were tried by programs
+  (not formalised), in the same way as the rules above: a rule is a list of numbers without an adjustable number, and
+  the test asks for three numbers of the list with the ratios of electron, muon and tau, masses at rest, known
+  beforehand. First came the rules of one fixed language. Its building blocks are, for the ticks from 2 to 100, the
+  tick, its square root, its logarithm, its saving with all earlier ticks, the same in rescaled units, and the running
+  totals of the costs `log p` and of the rescaled weights of all powers of prime numbers up to the tick; for the 76
+  powers of prime numbers up to 281 in their order, the power, its place in the list, its square root, its logarithm,
+  the logarithm of its prime number and the same two running totals; and for the 60 prime numbers up to 281, the prime
+  number, its place, its square root, its logarithm, the product of all prime numbers up to it, the sum of `log q / q`
+  over them, the rescaled weight of all its laps together and the running total of the rescaled weights. Rules are built
+  as above, and there are 2,895 different ones. None gives both ratios within three times their errors, where 0.00009
+  such hits would be expected for random ratios between 2 and 1,000 and 0.00002 for ratios within about 10 % of the
+  measured ones. For 69 to 81 of 100 pairs of random ratios between 2 and 1,000, in four sets of random pairs fixed
+  beforehand, some rule stands out at least as much as the one that stands out most for the measured pair. For random
+  ratios within about 10 % of the measured ones this is so for 73 to 92 of 100 pairs, depending on the set of random
+  pairs, in eight sets that were added after the run. These shares could not have shown a find: they cannot fall below
+  about 22 and 15 of 100, because for that many random pairs some rule already stands out as much as a rule can at all.
+  A find would have shown as a fit within the errors, or as a rule much closer, counted in errors, than random ratios
+  allow. Counted in errors, the closest rule is 849 errors off where 3 are allowed, and for 69 of 100 pairs of random
+  ratios between 2 and 1,000 some rule is at least as close. Of the 2,895 lists, 1,093 span the factor 3,477 between the
+  masses of electron and tau, so that only these could hold the three masses at all. The rule of this language that had
+  been named beforehand, the saving at the ticks `2 · 3 · 5 · … · p`, where the clocks of all prime numbers up to `p`
+  are at the top, gives at best the ratios 188 and 18.6, for the prime numbers up to 7, 13 and 17. Then 50 lists were
+  tried in which a whole set of conditions saves with itself, and what it saves is read as a mass: conditions at all
+  divisors of `N`; at the powers of one prime number; at all ticks up to `N`, counted along the loop of one prime
+  number; one tick with all later ticks up to 100 or up to 1,000; conditions whose order is the number of divisors of
+  the tick, which is the number of clocks at the top if every whole number has a clock; conditions only at powers of
+  prime numbers, only at ticks without a repeated prime factor, or only at the ticks 1, 2, 6, 30, …; and one condition
+  on a whole stretch of time. Each was taken raw and rescaled. Which sets and ranges were taken, and that what a set
+  saves with itself is read as a mass, was chosen here, as were the building blocks of the language above. None gives
+  both ratios within three times their errors. Only 19 of the 50 lists could have done so at all: 27 are too narrow, at
+  the length they were given, to hold the three masses, and 4 are whole numbers times one logarithm that stay below the
+  285,101 of `SMAnchor.whole_number_leptons_need_285101`, which was noticed only after the run. For random ratios
+  between 2 and 1,000 about 0.001 hits would be expected in the 50 lists, and 0.0002 for ratios within about 10 % of the
+  measured ones. The closest list is 142 errors off, and some list is at least as close for 35 to 36 of 100 pairs of
+  random ratios between 2 and 1,000 and for 22 of 100 pairs within about 10 % of the measured ones. The two figures for
+  ratios within about 10 % were added after the run, and the 10 % were chosen then. One further rule names its three
   numbers by itself, with nothing to pick from a list: take the clocks of three different prime numbers, write down the
   table of what each pair of them saves, and take as the masses its three characteristic values, the three numbers by
   which the table multiplies those lists of three numbers that it only lengthens or shortens. The entry for two clocks
@@ -5168,34 +5181,38 @@ an arithmetic home and show where that home stops.
   the three values stand as 1 : 1.23 : 5.36, where electron, muon and tau stand as 1 : 207 : 3,477. Seven variants
   (rescaled savings, only pairs along the three clocks, ticks up to 60,000) and the same eight tables for the 119 other
   triples of clocks among the first ten prime numbers, over one full round of the three clocks and over whole rounds up
-  to about 60,000 ticks, stay small as well: in all 960 tables the largest value is at most 36 times the smallest. For
-  the tables over long stretches with all aligned pairs it could have been seen before the run that none would come
-  near; this was worked out only after it. The clock of `x` is at the top at one tick in `x`, so a small clock is at the
-  top often and a large one seldom. The later tick of an aligned pair has every clock at the top that the earlier one
-  has. Over a long stretch, and with all aligned pairs counted, each entry of the table is therefore close to one and
-  the same number times how often its two clocks are at the top together, which is once in `x` ticks for the clock `x`
-  with itself and once in `x · y` ticks for two different clocks `x` and `y`, plus, for two different clocks, an added
-  part that is less than half of this, and 44 to 48 per cent of it for the clocks 2, 3 and 5 with the raw saving (by
-  hand). A table of this kind has a value much smaller than its largest one only if one clock is seldom at the top, that
-  is, only if one clock is large. By hand, in the limit of long stretches with all pairs, the largest value is at most
-  1.45 times the largest clock times the smallest value, so there three clocks below 2,300 cannot give the factor 3,477
-  of the masses. For the other tables there is no such argument; among the triples 2, 3 and `c`, with `c` a prime
-  number, a program finds the factor first reached at `c` = 2,333 (not formalised). With larger clocks the ratios can be
-  had by picking the clocks, which tells nothing: in the limit of long stretches, with the raw saving and all pairs, 16
-  triples with the smallest clock below 3,000 give both ratios within three times their errors, and about 18 would be
-  expected by chance. Which three clocks, what a pair of clocks saves, the length of the stretch and the form of the
-  table were chosen here. The second statement is about the cost of a wire, which in the same papers is `d · log r` for
-  `r` values carried over the distance `d`. With one distance for all particles the muon needs an `r` with at least 63
-  digits. With one `r` for all particles and whole distances the number of the electron is at least 82, as shown above.
-  With both numbers whole and free for each particle every pair of ratios can be fitted as closely as wanted (by hand:
-  with `r = 2` for every particle the costs are whole multiples of `log 2`), so the question is how small the numbers
-  can be. A program finds `1 · log 18`, `94 · log 577` and `1389 · log 1388`, with the ratios 206.76827 and 16.8167, and
-  no fit with all six numbers below 1,389. Of 2,000 pairs of random ratios within 1 % of the measured ones, half need
-  numbers up to 1,696 or more, and about 19 of 100 get by with numbers as small as the measured pair. So these numbers
-  are what chance gives. Each of these searches was repeated by a second program written independently, with the same
-  results. All this shows that these rules fail, apart from the two with freely chosen whole numbers, the cost of a wire
-  and the table of three picked clocks, whose fits are what chance gives. It does not show that no rule of this kind can
-  work.
+  to about 60,000 ticks, stay small as well: in all 960 tables the largest value is at most 36 times the smallest. A
+  test on trace and determinant rules these tables out too: if the three characteristic values of a real symmetric table
+  are positive and stand to each other as the masses of electron, muon and tau, or as one over these masses, the cube of
+  the trace is at least 58,339 times the determinant (`SMAnchor.lepton_masses_need_a_lopsided_table`). Three equal
+  values give 27, and in all 960 tables the values are positive and the cube of the trace is less than 379 times the
+  determinant (by program, not formalised). For the tables over many ticks with all aligned pairs it could have been
+  seen before the run that none would come near; this was worked out only after it. The clock of `x` is at the top at
+  one tick in `x`, so a small clock is at the top often and a large one seldom. The later tick of an aligned pair has
+  every clock at the top that the earlier one has. Over many ticks, and with all aligned pairs counted, each entry of
+  the table is therefore close to one and the same number times how often its two clocks are at the top together, which
+  is once in `x` ticks for the clock `x` with itself and once in `x · y` ticks for two different clocks `x` and `y`,
+  plus, for two different clocks, an added part that is less than half of this, and 44 to 48 per cent of it for the
+  clocks 2, 3 and 5 with the raw saving (by hand). A table of this kind has a value much smaller than its largest one
+  only if one clock is seldom at the top, that is, only if one clock is large. By hand, in the limit of many ticks with
+  all pairs, the largest value is at most 1.45 times the largest clock times the smallest value, so there three clocks
+  below 2,300 cannot give the factor 3,477 of the masses. For the other tables there is no such argument; among the
+  triples 2, 3 and `c`, with `c` a prime number, a program finds the factor first reached at `c` = 2,333 (not
+  formalised). With larger clocks the ratios can be had by picking the clocks, which tells nothing: in the limit of many
+  ticks, with the raw saving and all pairs, 16 triples with the smallest clock below 3,000 give both ratios within three
+  times their errors, and about 18 would be expected by chance. Which three clocks, what a pair of clocks saves, the
+  number of ticks and the form of the table were chosen here. The second statement is about the cost of a wire, which in
+  the same papers is `d · log r` for `r` values carried over the distance `d`. With one distance for all particles the
+  muon needs an `r` with at least 63 digits. With one `r` for all particles and whole distances the number of the
+  electron is at least 82, as shown above. With both numbers whole and free for each particle every pair of positive
+  ratios can be fitted as closely as wanted (`SMAnchor.free_whole_numbers_fit_any_ratios`: with `r = 2` for every
+  particle the costs are whole multiples of `log 2`), so the question is how small the numbers can be. A program finds
+  `1 · log 18`, `94 · log 577` and `1389 · log 1388`, with the ratios 206.76827 and 16.8167, and no fit with all six
+  numbers below 1,389. Of 2,000 pairs of random ratios within 1 % of the measured ones, half need numbers up to 1,696 or
+  more, and about 19 of 100 get by with numbers as small as the measured pair. So these numbers are what chance gives.
+  Each of these searches was repeated by a second program written independently, with the same results. All this shows
+  that these rules fail, apart from the two with freely chosen whole numbers, the cost of a wire and the table of three
+  picked clocks, whose fits are what chance gives. It does not show that no rule of this kind can work.
 - **If the numbers 1 to `N` are relabelled so that each number divides exactly the numbers it divided before, only prime
   numbers above the square root of `N` with equally many multiples up to `N` can trade places, each taking its multiples
   along, and every other number stays where it is. If every aligned pair of ticks is also to keep what it saves, nothing
@@ -5205,67 +5222,68 @@ an arithmetic home and show where that home stops.
   `SMAnchor.two_large_primes_can_trade_places`, `SMAnchor.divisibility_shuffle_fixes_smooth_numbers`,
   `SMAnchor.divisibility_shuffle_fixes_powers_of_two`, `SMAnchor.doubling_keeps_the_number_of_ones`,
   `SMAnchor.equally_long_ticks_are_not_aligned`, `SMAnchor.exchange_moves_two_digits`,
-  `SMAnchor.no_digit_exchange_keeps_alignments`) Whole numbers that trade places can be read in several ways, and the
-  two readings here were chosen here. In the first, a relabelling `f` of the numbers 1 to `N` keeps divisibility: `a`
-  divides `b` exactly when `f(a)` divides `f(b)`. Then every number up to the square root of `N` stays in place; a prime
-  number goes to a prime number with equally many multiples up to `N`; a number moves only together with one of its
-  prime factors; and the multiples of a prime number `p` above the square root of `N` go along with it, `m · p` to
-  `m · f(p)`. A number up to `N` has at most one prime factor above the square root of `N`, so these statements together
-  say where every number goes once the images of these prime numbers are known. Two of them with equally many multiples
-  can trade places, and then only their multiples move. Up to 100 the prime numbers that can move are 17 and 19 (five
-  multiples each), 29 and 31 (three), 37, 41, 43 and 47 (two) and the ten prime numbers from 53 to 97 (one). Every
-  rearrangement inside these groups is such a relabelling, so that their number is the product of the factorials of the
-  sizes of the groups, 348,364,800 for `N = 100`. This is by hand from the statements above (swaps of two prime numbers
-  give every rearrangement inside a group, and two such relabellings done one after the other are one again) and by a
-  search over all relabellings for `N` up to 40 (not formalised). A power of two never moves if `N` is at least 4. The
-  relabellings here keep `a` divides `b` with `a` and `b` in this order. If only the set of aligned pairs is to be kept,
-  whichever of the two ticks is the earlier, more can move: among the numbers 1 to 4, the numbers 2 and 4 can then trade
-  places, and every aligned pair still saves what it saved (by program, not formalised); this is why the next statement
-  asks that the earlier tick goes to the earlier one. If a relabelling sends every aligned pair to an aligned pair, the
-  earlier tick to the earlier one, and the new pair saves the same `m · log p`, no tick moves; for this the relabelling
-  need not be one to one. For the rescaled saving `log p / √(p^j)` the same holds at least for `N` up to 1,000,000: a
-  program finds that different powers of prime numbers up to there have different weights, and then a similar argument
-  applies by hand: the saving names the quotient of the two ticks, so every tick `n` goes to `f(1) · n`, and `f(1)` is 1
-  because the image of `N` is at most `N` (not formalised). In the second reading the numbers are written in binary and
-  digits trade places. Doubling keeps the number of ones, so two ticks that are aligned along the clock of 2 have the
-  same digits in another order, once zeros are put in front. Two different ticks with equally many binary digits are
-  never aligned. Among the 2,877 aligned pairs with the later tick up to 1,000, all 994 pairs along the clock of 2 have
-  equally many ones, and of the 1,883 pairs along odd prime numbers 202 have, where chance gives 188 to 212, depending
-  on how it is counted. Further out the pairs along odd prime numbers have equally many ones more often than chance
-  gives, by 3 to 17 per cent up to 10,000 and by 3 to 10 per cent up to 1,000,000 (by program, not formalised; chance
-  was counted in three ways: the later tick of each pair is replaced by a random number of its length, or the earlier
-  tick is, or the numbers of ones of the earlier and the later ticks are paired at random). This is a weak pull and no
-  rule; it was not part of the tests, and no list of masses rests on it. And no exchange of two fixed binary digits in
-  every number keeps the alignments: the exchange of the places `i < j` sends the aligned ticks `2^i` and `3 · 2^i` to
-  two ticks neither of which divides the other. The exchange of the last two digits turns 1 and 3 into 2 and 3. As rules
-  for masses 30 lists were built on these readings and tried by programs (not formalised; the test is the one above).
-  Twelve lists run over `N`, up to 10,000 or 1,000. For the first reading, and for a neighbour of it in which two ticks
-  can trade places if the same prime clocks are at the top at both, they are the number of relabellings, its logarithm,
-  how many numbers can move, how many pairs can trade places, and what the numbers that can move save among themselves,
-  raw and rescaled. Eighteen lists come from the binary reading: what a tick saves with the earlier ticks that have as
-  many ones as it has (also along odd prime numbers only) and with those that have not, each raw and rescaled, and the
-  running totals of these six, for the ticks up to 1,000; the numbers of binary words of up to 40 digits with a given
-  number of ones, and the logarithms of the numbers of words of `2b` digits with `b` ones for `b` up to 2,000; and the
-  saving that is lost when the two lowest or the two highest digits are exchanged in all numbers of 2 to 12 binary
-  digits, raw and rescaled. None of the 30 lists gives both ratios within three times their errors. Fifteen of them
-  could not have done so, as their sizes alone show: of the twelve, six are too narrow, at the length they were given,
-  to hold the three masses or are whole numbers that stay below 285,101, and of the eighteen, nine are too narrow at the
-  length they were given. Four more of the eighteen have only eleven numbers each, no three of them anywhere near the
-  two ratios, so that five of the eighteen were really tested. Which lists could not fit was worked out only after the
-  run for the twelve. For the eighteen the nine narrow lists were marked before the masses were used; that four more are
-  too short was seen only in the run. For random ratios between 2 and 1,000 about 0.034 chance hits would be expected in
-  the twelve lists and 0.0007 in the eighteen; how both are counted was fixed before the runs. For ratios within about
-  10 % of the measured ones the figures are 0.0013 for the twelve (added after the run, with the 10 % chosen then) and
-  0.00003 for the eighteen (how it is counted was fixed beforehand). In the twelve lists most of these chance hits lie
-  in lists that could not fit. Counted in errors, the closest of the twelve lists is 41 errors off, but it is a list of
-  whole numbers whose largest number is 187,172, and three whole numbers up to there come no closer than about 3.3
-  errors, where 3 are allowed. Among the lists that could fit, the closest of the 50 lists above is 142 errors off, the
-  closest of the twelve 775 errors and the closest of the eighteen 752 errors. The three numbers of the last are 18,564,
-  3,838,380 and 64,512,240, with the ratios 206.765 and 16.807. The measured ratio 206.768 is known to two parts in a
-  hundred million, so this is far off, and for 36 to 39 of 100 pairs of random ratios near the measured ones one of the
-  eighteen lists is at least as close (near meaning each ratio within 2 %, within 10 % or within a factor 1.65, all
-  three fixed beforehand). Nothing here says that particles are numbers that trade places, and other readings of numbers
-  that trade places were not tried.
+  `SMAnchor.no_digit_exchange_keeps_alignments`, `SMAnchor.savings_need_the_earlier_tick`) Whole numbers that trade
+  places can be read in several ways, and the two readings here were chosen here. In the first, a relabelling `f` of the
+  numbers 1 to `N` keeps divisibility: `a` divides `b` exactly when `f(a)` divides `f(b)`. Then every number up to the
+  square root of `N` stays in place; a prime number goes to a prime number with equally many multiples up to `N`; a
+  number moves only together with one of its prime factors; and the multiples of a prime number `p` above the square
+  root of `N` go along with it, `m · p` to `m · f(p)`. A number up to `N` has at most one prime factor above the square
+  root of `N`, so these statements together say where every number goes once the images of these prime numbers are
+  known. Two of them with equally many multiples can trade places, and then only their multiples move. Up to 100 the
+  prime numbers that can move are 17 and 19 (five multiples each), 29 and 31 (three), 37, 41, 43 and 47 (two) and the
+  ten prime numbers from 53 to 97 (one). Every rearrangement inside these groups is such a relabelling, so that their
+  number is the product of the factorials of the sizes of the groups, 348,364,800 for `N = 100`. This is by hand from
+  the statements above (swaps of two prime numbers give every rearrangement inside a group, and two such relabellings
+  done one after the other are one again) and by a search over all relabellings for `N` up to 40 (not formalised). A
+  power of two never moves if `N` is at least 4. The relabellings here keep `a` divides `b` with `a` and `b` in this
+  order. If only the set of aligned pairs is to be kept, whichever of the two ticks is the earlier, more can move: among
+  the numbers 1 to 4, the numbers 2 and 4 can then trade places, and every aligned pair still saves what it saved
+  (`SMAnchor.savings_need_the_earlier_tick`); this is why the next statement asks that the earlier tick goes to the
+  earlier one. If a relabelling sends every aligned pair to an aligned pair, the earlier tick to the earlier one, and
+  the new pair saves the same `m · log p`, no tick moves; for this the relabelling need not be one to one. For the
+  rescaled saving `log p / √(p^j)` the same holds at least for `N` up to 1,000,000: a program finds that different
+  powers of prime numbers up to there have different weights, and then a similar argument applies by hand: the saving
+  names the quotient of the two ticks, so every tick `n` goes to `f(1) · n`, and `f(1)` is 1 because the image of `N` is
+  at most `N` (not formalised). In the second reading the numbers are written in binary and digits trade places.
+  Doubling keeps the number of ones, so two ticks that are aligned along the clock of 2 have the same digits in another
+  order, once zeros are put in front. Two different ticks with equally many binary digits are never aligned. Among the
+  2,877 aligned pairs with the later tick up to 1,000, all 994 pairs along the clock of 2 have equally many ones, and of
+  the 1,883 pairs along odd prime numbers 202 have, where chance gives 188 to 212, depending on how it is counted.
+  Further out the pairs along odd prime numbers have equally many ones more often than chance gives, by 3 to 17 per cent
+  up to 10,000 and by 3 to 10 per cent up to 1,000,000 (by program, not formalised; chance was counted in three ways:
+  the later tick of each pair is replaced by a random number of its length, or the earlier tick is, or the numbers of
+  ones of the earlier and the later ticks are paired at random). This is a weak pull and no rule; it was not part of the
+  tests, and no list of masses rests on it. And no exchange of two fixed binary digits in every number keeps the
+  alignments: the exchange of the places `i < j` sends the aligned ticks `2^i` and `3 · 2^i` to two ticks neither of
+  which divides the other. The exchange of the last two digits turns 1 and 3 into 2 and 3. As rules for masses 30 lists
+  were built on these readings and tried by programs (not formalised; the test is the one above). Twelve lists run over
+  `N`, up to 10,000 or 1,000. For the first reading, and for a neighbour of it in which two ticks can trade places if
+  the same prime clocks are at the top at both, they are the number of relabellings, its logarithm, how many numbers can
+  move, how many pairs can trade places, and what the numbers that can move save among themselves, raw and rescaled.
+  Eighteen lists come from the binary reading: what a tick saves with the earlier ticks that have as many ones as it has
+  (also along odd prime numbers only) and with those that have not, each raw and rescaled, and the running totals of
+  these six, for the ticks up to 1,000; the numbers of binary words of up to 40 digits with a given number of ones, and
+  the logarithms of the numbers of words of `2b` digits with `b` ones for `b` up to 2,000; and the saving that is lost
+  when the two lowest or the two highest digits are exchanged in all numbers of 2 to 12 binary digits, raw and rescaled.
+  None of the 30 lists gives both ratios within three times their errors. Fifteen of them could not have done so, as
+  their sizes alone show: of the twelve, six are too narrow, at the length they were given, to hold the three masses or
+  are whole numbers that stay below 285,101, and of the eighteen, nine are too narrow at the length they were given.
+  Four more of the eighteen have only eleven numbers each, no three of them anywhere near the two ratios, so that five
+  of the eighteen were really tested. Which lists could not fit was worked out only after the run for the twelve. For
+  the eighteen the nine narrow lists were marked before the masses were used; that four more are too short was seen only
+  in the run. For random ratios between 2 and 1,000 about 0.034 chance hits would be expected in the twelve lists and
+  0.0007 in the eighteen; how both are counted was fixed before the runs. For ratios within about 10 % of the measured
+  ones the figures are 0.0013 for the twelve (added after the run, with the 10 % chosen then) and 0.00003 for the
+  eighteen (how it is counted was fixed beforehand). In the twelve lists most of these chance hits lie in lists that
+  could not fit. Counted in errors, the closest of the twelve lists is 41 errors off, but it is a list of whole numbers
+  whose largest number is 187,172, and three whole numbers up to there come no closer than about 3.3 errors, where 3 are
+  allowed. Among the lists that could fit, the closest of the 50 lists above is 142 errors off, the closest of the
+  twelve 775 errors and the closest of the eighteen 752 errors. The three numbers of the last are 18,564, 3,838,380 and
+  64,512,240, with the ratios 206.765 and 16.807. The measured ratio 206.768 is known to two parts in a hundred million,
+  so this is far off, and for 36 to 39 of 100 pairs of random ratios near the measured ones one of the eighteen lists is
+  at least as close (near meaning each ratio within 2 %, within 10 % or within a factor 1.65, all three fixed
+  beforehand). Nothing here says that particles are numbers that trade places, and other readings of numbers that trade
+  places were not tried.
 - **If the masses of electron, muon and tau are whole numbers of one unit, or one unit divided by whole numbers, and
   their ratios lie in the measured ranges, the largest of the three numbers is at least 285,101. And if the table of
   masses of three families does not change under any shuffle of the families, two of the three masses are equal, while a
@@ -5292,9 +5310,11 @@ an arithmetic home and show where that home stops.
   electron. The smallest measured share of the electron in a neutrino, that in the third one, is 0.022 with an error of
   0.0007 (Particle Data Group 2026, table of leptons), about thirty errors away from zero. So in this plain form the
   swap does not hold in nature (a comparison made here, not formalised). That families trade places in place of numbers
-  is again a reading chosen here. A swap of muon and tau is an old idea in the physics of neutrinos, known there as
-  mu–tau symmetry (said from memory; no source was looked up here), and nothing in this half is claimed to be new or
-  found here.
+  is again a reading chosen here. A swap of muon and tau is an old idea in the physics of neutrinos, known there as the
+  mu–tau permutation symmetry. The review of Xing and Zhao (2016, eq. (1.1) and section 3.1) has the table of masses
+  with this symmetry, with four free numbers for three masses, and one of its three neutrinos is made of muon and tau in
+  equal parts and has no share of the electron; it says that the measured share of the electron requires going beyond
+  this symmetry (p. 23). Nothing in this half is claimed to be new or found here.
 - **If the ball grows by the same rule at every step and without a favourite among its states with a definite mass, only
   one list of masses is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not fit
   into it without a further particle between the muon and the tau.** (`SMAnchor.no_favourite_leaves_one_function`,
@@ -6264,11 +6284,12 @@ question is another one. There are rules that give them, and all of these were f
   it is used in the proofs here. Putting conditions at whole ticks, each on a stretch of the same short length of time,
   and taking the bound as the saving are readings chosen here. The ranges for the ratios of the masses of electron, muon
   and tau come from the masses of the Particle Data Group 2026, table of leptons, named above. The share of the electron
-  in the third neutrino, `sin² θ₁₃ = (2.17 ± 0.07) · 10⁻²`, is from the same table. No source was looked up for tables
-  of masses that do not change when families trade places (the swap of muon and tau is known in the physics of neutrinos
-  as mu–tau symmetry, which is said from memory), for relabellings of the numbers 1 to `N` that keep divisibility, for
-  the statements on binary digits, or for the smallest whole numbers with the measured ratios; none of these is claimed
-  to be new.
+  in the third neutrino, `sin² θ₁₃ = (2.17 ± 0.07) · 10⁻²`, is from the same table. The swap of muon and tau in the
+  physics of neutrinos is in Z.-z. Xing and Z.-h. Zhao, *A review of μ-τ flavor symmetry in neutrino physics*, Rep.
+  Prog. Phys. 79 (2016), 076201, arXiv 1512.04207, version 2: eq. (1.1), section 3.1 with eqs. (3.3) to (3.9), and p.
+  23. No source was looked up for tables of masses that no shuffle of the families changes, for relabellings of the
+  numbers 1 to `N` that keep divisibility, for the statements on binary digits, or for the smallest whole numbers with
+  the measured ratios; none of these is claimed to be new.
 - A home for the Higgs field: Y. Kawamura, *Triplet-doublet splitting, proton stability and extra dimension*, Prog.
   Theor. Phys. 105 (2001), 999, arXiv hep-ph/0012125, abstract (an `SU(5)` model on `S¹/(Z₂ × Z₂′)`, a hidden interval
   with a parity at each end); L. Hall, Y. Nomura and D. Smith, *Gauge-Higgs unification in higher dimensions*, arXiv
@@ -7098,22 +7119,31 @@ No paper here uses these results; they are formalised for their own sake.
   them, with saving 0. The statement that the saving is the logarithm of a whole number also covers `n = 0`, where the
   sum is empty and the whole number is 1. In the statement on one distance the distance itself does not appear, because
   it cancels in the ratio. No lower limit is asked of `r₂`: for `r₂ = 0` and `r₂ = 1` the ratio is 0, because Lean's
-  logarithm of 0 is 0 like that of 1, so the hypothesis on the ratio already rules them out.
+  logarithm of 0 is 0 like that of 1, so the hypothesis on the ratio already rules them out. In the statement on the
+  integral `δ` may be any real number, also zero or a negative one, and the integral is Lean's interval integral. The
+  statement on free whole numbers gives no bound for the numbers; in its proof `r` is 2 for all three particles. In the
+  statement on the table of three copies the characteristic values are Mathlib's `eigenvalues` of a real symmetric
+  matrix, and a permutation `σ` says in which order they are taken. Only the first of them is asked to be positive; that
+  the other two are positive and that the order is the rising one follows from the other hypotheses. The numbers 206.7
+  and 16.8 lie just below the measured ratios 206.77 and 16.82.
 - **Which numbers can trade places.** A relabelling is a function `f` on all natural numbers of which only the values at
   1 to `N` are used, and it has to send these numbers to numbers from 1 to `N`. That it is one to one and reaches every
   number is not assumed: for a relabelling that keeps divisibility it follows, and the statement on savings does not
   need it. Keeping divisibility means that `a` divides `b` exactly if `f(a)` divides `f(b)`, with `a` and `b` in this
-  order; the statements say nothing about relabellings that keep only the set of aligned pairs. The number of multiples
-  of `p` up to `N` is `N / p` in the division of natural numbers. Above the square root of `N` is written `N < p · p`,
-  and up to the square root `a · a ≤ N`. In the statement on savings a pair `m`, `n = m · p^j` is sent to `f(m)`,
-  `f(n) = f(m) · q^i` with a prime number `q` and `i ≥ 1`, and the saving that is compared is the raw one, `m · log p`.
-  The shuffle in which two prime numbers trade places is defined on all natural numbers and moves only multiples of the
-  two. Both prime numbers may also lie above `N`; then nothing from 1 to `N` moves. That the number of all shuffles that
-  keep divisibility is a product of factorials is not formalised. The number of ones is the sum of the list of binary
-  digits, and the number of binary digits is the length of this list, which is 0 for the number 0.
-  `exchangeDigits i j n` is defined with the exclusive or of natural numbers, for any two places, also for `i = j`,
-  where it changes nothing. The last statement gives, for every two places `i < j`, one aligned pair below `2^(j+1)`
-  that the exchange sends to a pair in which neither number divides the other; it does not say how many pairs break.
+  order; about relabellings that keep only the set of aligned pairs the statements say nothing apart from the
+  counterexample for the numbers 1 to 4. The number of multiples of `p` up to `N` is `N / p` in the division of natural
+  numbers. Above the square root of `N` is written `N < p · p`, and up to the square root `a · a ≤ N`. In the statement
+  on savings a pair `m`, `n = m · p^j` is sent to `f(m)`, `f(n) = f(m) · q^i` with a prime number `q` and `i ≥ 1`, and
+  the saving that is compared is the raw one, `m · log p`. The shuffle in which two prime numbers trade places is
+  defined on all natural numbers and moves only multiples of the two. Both prime numbers may also lie above `N`; then
+  nothing from 1 to `N` moves. That the number of all shuffles that keep divisibility is a product of factorials is not
+  formalised. The number of ones is the sum of the list of binary digits, and the number of binary digits is the length
+  of this list, which is 0 for the number 0. `exchangeDigits i j n` is defined with the exclusive or of natural numbers,
+  for any two places, also for `i = j`, where it changes nothing. The statement on exchanged digits gives, for every two
+  places `i < j`, one aligned pair below `2^(j+1)` that the exchange sends to a pair in which neither number divides the
+  other; it does not say how many pairs break. In the counterexample to the condition on the earlier tick the map is
+  given by its four values, and the new pair may be aligned in either order; what it saves is the earlier of the two new
+  ticks times the logarithm of its prime number.
 - **Whole-number masses, and families that trade places.** The ranges 206.76826 to 206.76830 and 16.8151 to 16.8203 are
   all that is used of the measurement. In the first half the three whole numbers are proportional to the masses of
   electron, muon and tau; in the second half the masses are proportional to one over the three numbers. The tables are
@@ -7127,9 +7157,9 @@ No paper here uses these results; they are formalised for their own sake.
   transposition of two different indices. The last statement is about real symmetric 3 × 3 tables, and the three values
   may be any real numbers, also equal or negative ones. The table of squared masses is there the transposed table times
   the table, which for a real table is the `Yᴴ Y` of `SMAnchor.swappable_families_have_two_masses`, and its
-  characteristic values are `x²`, `y²` and `z²`. The three vectors are independent, so that there are no further
-  characteristic values (by hand). That the masses are then the three numbers without their signs is the square root of
-  this and is not part of the statement.
+  characteristic values are `x²`, `y²` and `z²`. That neither table has a further characteristic value is part of the
+  statement. That the masses are then the three numbers without their signs is the square root of this and is not part
+  of the statement.
 - **A ball without a favourite.** The demand on the ties is written for every vector of length 1 that the table turns
   into a multiple of itself. So it also covers mixtures of states with the same mass, and for `g > 0` it excludes equal
   masses by itself, because some mixture of two of them would have no tie. Masses may be negative here, and the last
@@ -8414,7 +8444,13 @@ No paper here uses these results; they are formalised for their own sake.
   `1/√d ≤ 1/√2`. If `Λ(d)` is not zero, `d` is a power of a prime number, and if it divides a squarefree number it is
   that prime number itself; then `Λ(p) = log p` and `n/p` is exact. The whole number whose logarithm is the saving is
   the product, over the divisors `m` of `n` for which `n/m` is a power of a prime number, of the `m`-th power of that
-  prime number. For the last statement, `log r₁ ≥ log 2 > 0` gives `log r₂ > 206.7 · log 2 > log 2^206`.
+  prime number. For the statement on one distance, `log r₁ ≥ log 2 > 0` gives `log r₂ > 206.7 · log 2 > log 2^206`. The
+  integral of `e^x` from `a` to `b` is `e^b − e^a`, and `e^(log m) = m`. For the free whole numbers `r` is 2 three
+  times; take a whole distance `D` above `1/ε` and above `1/(ρ₁ ε)`, then `d₂ = ⌈ρ₁ D⌉` and `d₃ = ⌈ρ₂ d₂⌉`. The two
+  ratios are then at least the wanted ones and above them by less than `1/D` and `1/d₂`, and `d₂ ≥ ρ₁ D > 1/ε`. For the
+  table of three copies, trace and determinant are the sum and the product of the characteristic values, which is in
+  Mathlib, and for positive `s`, `t`, `u`, `v ≥ s u` and `w ≥ t v` one has `s t² u v w ≤ t² v² w ≤ w³ ≤ (u + v + w)³`;
+  `206.7 · 16.8²` is above 58,339 and `16.8 · 206.7²` above 717,778.
 - **Which numbers can trade places.** A relabelling that keeps divisibility is one to one, because two numbers with the
   same image divide each other, and a one-to-one map of the numbers 1 to `N` into themselves reaches each of them. So 1,
   the number that divides all others, goes to 1. The multiples of `a` up to `N` go to the multiples of `f(a)`, so `a`
@@ -8430,8 +8466,10 @@ No paper here uses these results; they are formalised for their own sake.
   `n ≥ 2` is `m · p` with such an `m`, where the image `m · p^i` is at most `N` only for `i = 1`. Doubling puts a zero
   at the units place of the list of binary digits. If `m` divides `n` and `m ≠ n`, then `n ≥ 2m`, which has at least one
   binary digit more than `m`. The digits of `exchangeDigits i j n` are computed with Lean's lemmas on the digits of an
-  exclusive or, and in the last statement the image of `2^i` is `2^j`, while the image of `3 · 2^i` is shown to have a
-  one at the place `j` and a one at a lower place (it is `2^j + 2^(i+1)` or `2^j + 2^i`).
+  exclusive or, and in the statement on exchanged digits the image of `2^i` is `2^j`, while the image of `3 · 2^i` is
+  shown to have a one at the place `j` and a one at a lower place (it is `2^j + 2^(i+1)` or `2^j + 2^i`). For the
+  counterexample the aligned pairs among the numbers 1 to 4 are gone through: 1, 2 and 1, 4 and 2, 4 for the prime
+  number 2, and 1, 3 for the prime number 3.
 - **Whole-number masses, and families that trade places.** The ranges are multiplied out to inequalities between whole
   numbers. In the first half the number of the electron is at least 82, since each smaller number is tried, and then the
   inequalities give at least 16,955 for the muon and 285,101 for the tau. In the second half each number below 1,463 for
@@ -8441,7 +8479,8 @@ No paper here uses these results; they are formalised for their own sake.
   characteristic vector whose sum is not zero, adding up the entries gives the value `d − b + k b`, where `k` is the
   number of copies. `Yᴴ Y` has the property if `Y` has it, by a change of the index of summation. For one swap the claim
   is checked entry by entry, and the table for three given values is written down; it is symmetric, so the table of
-  squared masses applies it twice.
+  squared masses applies it twice. Every vector is a combination of the three characteristic vectors, and if its value
+  were none of the three, all three coefficients would be zero.
 - **A ball without a favourite.** In a basis of eigenvectors of `T_n` the table `x − T_{n+1}` has entries only on its
   diagonal and in its last row and column. If `x` is no eigenvalue of `T_n`, its determinant is
   `P_n(x) (x − a − Σ_j g/(x − m_j))`, and here `P_n(x) Σ_j 1/(x − m_j)` is the slope of `P_n`. Two polynomials that

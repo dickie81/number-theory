@@ -144,8 +144,8 @@ Results that the head of `SMAnchor` does not list:
   same infinite ball carries every list of masses. If the expected mass treats all directions alike except `k` special
   ones, there are at most `k + 1` different masses, and so many are possible. What the ball brings with it counts
   `1, 2, 3, …`: with more and more directions this is how the energies of the waves on its surface come to rise, a wave
-  with many zeros along a great circle needs a high energy, and the volume of the ball, as a function of the number of
-  directions, is zero at `-2, -4, -6, …`.
+  with many isolated zeros along a great circle needs a high energy, and the volume of the ball, as a function of the
+  number of directions, is zero at `-2, -4, -6, …`.
 * **How simple the two heights of the quarks can be** (`antimatter_differs_needs_three_directions`,
   `three_directions_tell_antimatter_apart`, `both_heights_kept_iff_like_antimatter`): the quarks have two heights on one
   ball, the expected squares of the masses of the two kinds. If no exchange of matter and antimatter leaves both heights
@@ -218,26 +218,35 @@ Results that the head of `SMAnchor` does not list:
   these two masses are whole numbers of one unit in any other way, with a ratio between 206.76826 and 206.76830 as
   measured, the number of the electron is at least 82.
 * **The saving at whole ticks, and the cost of a wire** (`raw_saving_of_a_tick`, `rescaled_saving_of_a_tick`,
-  `raw_saving_at_a_full_alignment`, `raw_saving_is_the_log_of_a_whole_number`, `one_distance_needs_a_huge_rank`): by a
-  bound in a series of papers of December 2026 on the arithmetic tensor curve (OpenAI; read there, not formalised), two
+  `raw_saving_at_a_full_alignment`, `raw_saving_is_the_log_of_a_whole_number`, `one_distance_needs_a_huge_rank`,
+  `saving_factor_of_a_stretch`, `free_whole_numbers_fit_any_ratios`, `lepton_masses_need_a_lopsided_table`): by a bound
+  in a series of papers of December 2026 on the arithmetic tensor curve (OpenAI; read there, not formalised), two
   conditions that lie a whole number of laps of the prime number `p` apart save at least `log p`, weighted at the
   earlier one. Read at whole ticks, which is a reading chosen here, the tick `n`, for `n` at least 1, saves `m · log p`
-  with every earlier tick `m` for which `n / m` is a power of `p`; two such ticks are called aligned. All its savings
-  together lie between `log n` and `(n / 2) · log n`, in the papers' rescaled units they are at most `log n / √2`, at a
-  product of different prime numbers they are the tick times the sum of `log p / p` over these prime numbers, and they
-  are always the logarithm of a whole number. And if two masses are `log r₁` and `log r₂` times one distance, with whole
-  numbers `r₁` at least 2 and `r₂`, and the second is more than 206.7 times the first, then `r₂` is larger than `2^206`.
+  with every earlier tick `m` for which `n / m` is a power of `p`; two such ticks are called aligned. The factor `m` is
+  the integral of `e^x` over a stretch of time that starts at the time `log m`, up to a multiple that is the same for
+  all stretches of one length. All savings of the tick `n` together lie between `log n` and `(n / 2) · log n`, in the
+  papers' rescaled units they are at most `log n / √2`, at a product of different prime numbers they are the tick times
+  the sum of `log p / p` over these prime numbers, and they are always the logarithm of a whole number. And if two
+  masses are `log r₁` and `log r₂` times one distance, with whole numbers `r₁` at least 2 and `r₂`, and the second is
+  more than 206.7 times the first, then `r₂` is larger than `2^206`. If three masses are `d · log r` with whole numbers
+  `d` and `r` that are free for each particle, their two ratios come as close to any two positive numbers as wanted. And
+  if the three characteristic values of a real symmetric table of three copies are positive and stand to each other as
+  the masses of electron, muon and tau, or as one over these masses, the cube of the table's trace is at least 58,339
+  times its determinant.
 * **Which numbers can trade places** (`savings_pin_every_tick`, `divisibility_shuffle_fixes_small_numbers`,
   `divisibility_shuffle_keeps_primes`, `divisibility_shuffle_moves_only_with_a_prime`,
   `divisibility_shuffle_takes_multiples_along`, `two_large_primes_can_trade_places`,
   `divisibility_shuffle_fixes_smooth_numbers`, `divisibility_shuffle_fixes_powers_of_two`,
   `doubling_keeps_the_number_of_ones`, `equally_long_ticks_are_not_aligned`, `exchange_moves_two_digits`,
-  `no_digit_exchange_keeps_alignments`): a relabelling of the numbers 1 to `N` that keeps which number divides which
-  leaves every number up to the square root of `N` in place, sends prime numbers to prime numbers with equally many
-  multiples up to `N`, and moves a number only together with a prime factor above the square root of `N`, whose
-  multiples go along; two such prime numbers with equally many multiples can trade places. If every aligned pair of
-  ticks is also to keep what it saves, nothing moves. In binary, doubling keeps the number of ones, two different
-  numbers with equally many binary digits are never aligned, and no exchange of two binary digits keeps the alignments.
+  `no_digit_exchange_keeps_alignments`, `savings_need_the_earlier_tick`): a relabelling of the numbers 1 to `N` that
+  keeps which number divides which leaves every number up to the square root of `N` in place, sends prime numbers to
+  prime numbers with equally many multiples up to `N`, and moves a number only together with a prime factor above the
+  square root of `N`, whose multiples go along; two such prime numbers with equally many multiples can trade places. If
+  every aligned pair of ticks is to go to an aligned pair that saves as much, the earlier tick to the earlier one,
+  nothing moves; without the last condition the ticks 2 and 4 can trade places among the ticks 1 to 4. In binary,
+  doubling keeps the number of ones, two different numbers with equally many binary digits are never aligned, and no
+  exchange of two binary digits keeps the alignments.
 * **Whole-number masses, and families that trade places** (`whole_number_leptons_need_285101`,
   `swappable_copies_have_two_values`, `swappable_families_have_two_masses`, `one_swap_keeps_the_difference`,
   `one_swap_allows_any_three_values`): if the masses of electron, muon and tau are whole numbers of one unit, or one
@@ -19393,11 +19402,11 @@ Here the rule is put on whole ticks, each condition lies on a stretch of one and
 bound is taken as the saving; all three are readings chosen here. A condition sits at every whole tick, and the tick `n`
 lies at the time `log n`. Two ticks `m < n` are then a whole number of laps of `p` apart exactly if `n / m` is a power
 of `p`. Such a pair is called aligned, and it saves `m · log p`: with stretches of equal length the integral is the same
-multiple of the earlier tick `m` for every pair, and this common multiple is dropped; with lengths that change from tick
-to tick the factor would be another one. With all earlier ticks together the tick `n`, from 1 on, saves at least `log n`
-and at most `(n / 2) · log n` (`raw_saving_of_a_tick`), and in the rescaled units at most `log n / √2`
-(`rescaled_saving_of_a_tick`). At a tick that is a product of different prime numbers, where the clocks of all of them
-are at the top, the saving is the tick times the sum of `log p / p` over these prime numbers
+multiple of the earlier tick `m` for every pair (`saving_factor_of_a_stretch`), and this common multiple is dropped;
+with lengths that change from tick to tick the factor can be another one. With all earlier ticks together the tick `n`,
+from 1 on, saves at least `log n` and at most `(n / 2) · log n` (`raw_saving_of_a_tick`), and in the rescaled units at
+most `log n / √2` (`rescaled_saving_of_a_tick`). At a tick that is a product of different prime numbers, where the
+clocks of all of them are at the top, the saving is the tick times the sum of `log p / p` over these prime numbers
 (`raw_saving_at_a_full_alignment`). Every such saving is the logarithm of a whole number
 (`raw_saving_is_the_log_of_a_whole_number`).
 
@@ -19409,21 +19418,40 @@ one unit, and the number of the electron is at least 82, as shown above.
 As rules for masses these savings were tried by programs: 2,895 rules of one fixed language, of which 1,093 span the
 factor 3,477 between the masses of electron and tau, then 50 lists, and a table of what three clocks save with each
 other, in eight variants, for the clocks 2, 3 and 5 and for the 119 other triples among the first ten prime numbers.
-None of them gives the ratios of electron, muon and tau within three times their errors. In two further rules whole
-numbers can be chosen freely and without a bound; there a fit can be had, and it tells nothing. The cost of a wire with
-both numbers whole and free for each particle comes as close to any pair of ratios as wanted, since with `r = 2` for
-every particle the costs are whole multiples of `log 2`, and the numbers it needs for the measured ones, up to 1,389,
-are what random ratios within 1 % of them need as well. With the three clocks picked freely, the table fits, in the
-limit of long stretches with the raw saving and all aligned pairs, for 16 triples with the smallest clock below 3,000,
-where about 18 would be expected by chance (not formalised; the numbers are in the note). That does not rule out every
-rule of this kind. Nothing here says that particles are conditions, clocks or wires.
+None of them gives the ratios of electron, muon and tau within three times their errors. For the tables a test of sizes
+is enough: three positive characteristic values of a real symmetric table that stand to each other as the masses, or as
+one over the masses, need the cube of its trace to be at least 58,339 times its determinant
+(`lepton_masses_need_a_lopsided_table`), and in all 960 tables the values are positive and the cube of the trace is less
+than 379 times the determinant (by program, not formalised). In two further rules whole numbers can be chosen freely and
+without a bound; there a fit can be had, and it tells nothing. With both numbers of a wire whole and free for each
+particle, the ratios of the costs come as close to any two positive numbers as wanted
+(`free_whole_numbers_fit_any_ratios`), since with `r = 2` for every particle the costs are whole multiples of `log 2`.
+With both numbers free the measured ratios need numbers up to 1,389, and random ratios within 1 % of them need numbers
+about as large (by program, not formalised). With the three clocks picked freely, the table fits, in the limit of many
+ticks with the raw saving and all aligned pairs, for 16 triples with the smallest clock below 3,000, where about 18
+would be expected by chance (not formalised; the numbers are in the note). That does not rule out every rule of this
+kind. Nothing here says that particles are conditions, clocks or wires.
 
 How the proofs go. The costs `Λ d` over the numbers `d` that divide `n` add up to `log n`, which is in Mathlib. Each is
 multiplied by `n / d`, which is at least 1 and, where `Λ d` is not zero, at most `n / 2`. If `n` is a product of
 different prime numbers, the only powers of prime numbers that divide it are these prime numbers. A sum of whole
 multiples of logarithms of prime numbers is the logarithm of the product of the powers. And `log r₂ > 206.7 · log 2`
-gives `r₂ > 2^206`.
+gives `r₂ > 2^206`. The integral of `e^x` from `a` to `b` is `e^b - e^a`, and `e^(log m)` is `m`. For the free whole
+numbers `r` is 2 three times, the first distance `D` is large, the second is the first ratio times `D` and the third is
+the second ratio times the second distance, each rounded up. Trace and determinant of a symmetric table are the sum and
+the product of its characteristic values, and for positive numbers `u`, `s` and `t`, with `v ≥ s · u` and `w ≥ t · v`,
+the product `s · t² · u · v · w` is at most `w³`.
 -/
+
+/-- **The integral of `e^x` over a stretch of time of the length `δ` that starts at the time `log m`, for a positive
+number `m`, is `m · (e^δ - 1)`.** This is the factor in the bound for the local saving of the first paper on the tensor
+curve, as that bound is read in `raw_saving_of_a_tick`. If every condition lies on a stretch of one and the same short
+length `δ`, the factor is the same multiple `e^δ - 1` of the earlier tick `m` for every pair of ticks; the rule of
+`raw_saving_of_a_tick` drops this multiple. With lengths that change from tick to tick the factor can be another one. In
+the statement `δ` may be any real number. -/
+theorem saving_factor_of_a_stretch (m δ : ℝ) (hm : 0 < m) :
+    (∫ x in Real.log m..Real.log m + δ, Real.exp x) = m * (Real.exp δ - 1) := by
+  rw [integral_exp, Real.exp_add, Real.exp_log hm]; ring
 
 open ArithmeticFunction in
 /-- **If the tick `n`, for `n` at least 1, saves `m · log p` with every earlier tick `m` for which `n / m` is a power
@@ -19433,16 +19461,16 @@ paper's bound for the local saving, two conditions that lie a whole number of la
 times the integral of `e^x` over the stretch of time `x` on which the earlier one lies (read there, not formalised; for
 two conditions that count once each, and a factor for labels is left out). Three things are readings chosen here: a
 condition is put at every whole tick; each condition lies on a stretch of one and the same short length of time, so that
-the integral is the same multiple of the earlier tick for every pair, a multiple that is dropped (with lengths that
-change from tick to tick the factor would be another one); and the bound is taken as the saving. The tick `n` lies at
-the time `log n`, so `m` and `n` are a whole number of laps of `p` apart exactly if `n / m` is a power of `p`, and the
-factor at the earlier tick is `m`. In the statement the sum runs over the numbers `m` that divide `n`, and `Λ (n / m)`
-is `log p` if `n / m` is a power `p^j` of a prime number with `j ≥ 1`, and 0 otherwise. At the tick 12, for example, the
-earlier ticks 6, 3 and 4 count, and the saving is `6 log 2 + 3 log 2 + 4 log 3`. The lower bound `log n` is the plain
-cost of the tick, and it is reached at every prime number; the upper bound is reached at `n = 2`. For the ticks from 2
-to 100, the range used in the first search, a program finds that these savings span a factor of about 150, where the
-masses of electron and tau differ by a factor of 3,477; with the ticks up to 1,680 they span that factor too (not
-formalised). -/
+the integral is the same multiple of the earlier tick for every pair (`saving_factor_of_a_stretch`), a multiple that is
+dropped (with lengths that change from tick to tick the factor can be another one); and the bound is taken as the
+saving. The tick `n` lies at the time `log n`, so `m` and `n` are a whole number of laps of `p` apart exactly if `n / m`
+is a power of `p`, and the factor at the earlier tick is `m`. In the statement the sum runs over the numbers `m` that
+divide `n`, and `Λ (n / m)` is `log p` if `n / m` is a power `p^j` of a prime number with `j ≥ 1`, and 0 otherwise. At
+the tick 12, for example, the earlier ticks 6, 3 and 4 count, and the saving is `6 log 2 + 3 log 2 + 4 log 3`. The lower
+bound `log n` is the plain cost of the tick, and it is reached at every prime number; the upper bound is reached at
+`n = 2`. For the ticks from 2 to 100, the range used in the first search, a program finds that these savings span a
+factor of about 150, where the masses of electron and tau differ by a factor of 3,477; with the ticks up to 1,680 they
+span that factor too (not formalised). -/
 theorem raw_saving_of_a_tick {n : ℕ} (hn : n ≠ 0) :
     Real.log n ≤ ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) ∧
       ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) ≤ (n : ℝ) / 2 * Real.log n := by
@@ -19567,7 +19595,8 @@ whole distances the masses are whole numbers of one unit, and the number of the 
 (`counts_for_the_muon_start_at_82`). With both numbers free for each particle and whole, a program finds no fit within
 three times the errors with all six numbers below 1,389, and two fits that reach 1,389: `1 · log 18`, `94 · log 577` and
 `1389 · log 1388`, and the same with `1389 · log 1389` for the tau. Random ratios within 1 % of the measured ones need
-numbers about as large (not formalised). -/
+numbers about as large (not formalised). With numbers as large as it takes a fit can always be had
+(`free_whole_numbers_fit_any_ratios`). -/
 theorem one_distance_needs_a_huge_rank {r₁ r₂ : ℕ} (h1 : 2 ≤ r₁)
     (h : (206.7 : ℝ) < Real.log r₂ / Real.log r₁) : 2 ^ 206 < r₂ := by
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
@@ -19585,6 +19614,132 @@ theorem one_distance_needs_a_huge_rank {r₁ r₂ : ℕ} (h1 : 2 ≤ r₁)
     nlinarith
   have h4 : ((2 : ℝ) ^ 206) < r₂ := (Real.log_lt_log_iff (by positivity) hr2).mp h3
   exact_mod_cast h4
+
+/-- **For any two positive ratios and any tolerance above zero there are whole distances `d₁`, `d₂`, `d₃`, all positive,
+and whole numbers `r₁`, `r₂`, `r₃`, all at least 2, such that the cost `d₂ · log r₂` over the cost `d₁ · log r₁` is the
+first ratio and the cost `d₃ · log r₃` over the cost `d₂ · log r₂` is the second, each within the tolerance.** So if a
+mass is read as the cost `d · log r` of a wire, as in `one_distance_needs_a_huge_rank`, and both numbers are free for
+each particle, a fit with the measured ratios can always be had, and finding one tells nothing. The proof takes `r = 2`
+three times and uses only that fractions come as close as wanted to every number; how large the distances get depends on
+the tolerance and on the ratios, and the statement gives no bound for them. -/
+theorem free_whole_numbers_fit_any_ratios (ρ₁ ρ₂ ε : ℝ) (h₁ : 0 < ρ₁) (h₂ : 0 < ρ₂) (hε : 0 < ε) :
+    ∃ d₁ d₂ d₃ r₁ r₂ r₃ : ℕ, 0 < d₁ ∧ 0 < d₂ ∧ 0 < d₃ ∧ 2 ≤ r₁ ∧ 2 ≤ r₂ ∧ 2 ≤ r₃ ∧
+      |((d₂ : ℝ) * Real.log r₂) / ((d₁ : ℝ) * Real.log r₁) - ρ₁| < ε ∧
+      |((d₃ : ℝ) * Real.log r₃) / ((d₂ : ℝ) * Real.log r₂) - ρ₂| < ε := by
+  obtain ⟨D, hD⟩ := exists_nat_gt (max (1 / ε) (1 / (ρ₁ * ε)))
+  have hD1 : 1 / ε < (D : ℝ) := lt_of_le_of_lt (le_max_left _ _) hD
+  have hD2 : 1 / (ρ₁ * ε) < (D : ℝ) := lt_of_le_of_lt (le_max_right _ _) hD
+  have hDpos : (0 : ℝ) < D := lt_trans (by positivity) hD1
+  have hDnat : 0 < D := by exact_mod_cast hDpos
+  have hx : 0 < ρ₁ * D := by positivity
+  set d₂ := ⌈ρ₁ * (D : ℝ)⌉₊ with hd₂
+  have hd₂lo : ρ₁ * (D : ℝ) ≤ (d₂ : ℝ) := Nat.le_ceil _
+  have hd₂hi : (d₂ : ℝ) < ρ₁ * (D : ℝ) + 1 := Nat.ceil_lt_add_one hx.le
+  have hd₂pos : (0 : ℝ) < d₂ := lt_of_lt_of_le hx hd₂lo
+  have hd₂nat : 0 < d₂ := by exact_mod_cast hd₂pos
+  have hy : 0 < ρ₂ * (d₂ : ℝ) := by positivity
+  set d₃ := ⌈ρ₂ * (d₂ : ℝ)⌉₊ with hd₃
+  have hd₃lo : ρ₂ * (d₂ : ℝ) ≤ (d₃ : ℝ) := Nat.le_ceil _
+  have hd₃hi : (d₃ : ℝ) < ρ₂ * (d₂ : ℝ) + 1 := Nat.ceil_lt_add_one hy.le
+  have hd₃pos : (0 : ℝ) < d₃ := lt_of_lt_of_le hy hd₃lo
+  have hd₃nat : 0 < d₃ := by exact_mod_cast hd₃pos
+  have hlog : Real.log ((2 : ℕ) : ℝ) ≠ 0 := by
+    have : (0 : ℝ) < Real.log ((2 : ℕ) : ℝ) := by
+      rw [Nat.cast_ofNat]; exact Real.log_pos (by norm_num)
+    exact this.ne'
+  refine ⟨D, d₂, d₃, 2, 2, 2, hDnat, hd₂nat, hd₃nat, le_rfl, le_rfl, le_rfl, ?_, ?_⟩
+  · rw [mul_div_mul_right _ _ hlog, abs_lt]
+    constructor
+    · have : ρ₁ ≤ (d₂ : ℝ) / D := by rw [le_div_iff₀ hDpos]; exact hd₂lo
+      linarith
+    · have h1 : (d₂ : ℝ) / D < ρ₁ + 1 / D := by
+        rw [div_lt_iff₀ hDpos]
+        have : (ρ₁ + 1 / (D : ℝ)) * D = ρ₁ * D + 1 := by field_simp
+        linarith
+      have h2 : 1 / (D : ℝ) < ε := by
+        rw [div_lt_iff₀ hDpos]
+        have := (div_lt_iff₀ hε).1 hD1
+        linarith
+      linarith
+  · rw [mul_div_mul_right _ _ hlog, abs_lt]
+    constructor
+    · have : ρ₂ ≤ (d₃ : ℝ) / d₂ := by rw [le_div_iff₀ hd₂pos]; exact hd₃lo
+      linarith
+    · have h1 : (d₃ : ℝ) / d₂ < ρ₂ + 1 / d₂ := by
+        rw [div_lt_iff₀ hd₂pos]
+        have : (ρ₂ + 1 / (d₂ : ℝ)) * d₂ = ρ₂ * d₂ + 1 := by field_simp
+        linarith
+      have h2 : 1 / (d₂ : ℝ) < ε := by
+        rw [div_lt_iff₀ hd₂pos]
+        have h3 := (div_lt_iff₀ (by positivity : 0 < ρ₁ * ε)).1 hD2
+        nlinarith
+      linarith
+
+/-- Three positive numbers of which each is at least a given multiple of the one before: the cube of their sum against
+their product. -/
+private theorem lopsided_values {x y z r₁ r₂ : ℝ} (hx : 0 < x) (h₁ : 0 < r₁) (h₂ : 0 < r₂) (hy : r₁ * x ≤ y)
+    (hz : r₂ * y ≤ z) : r₁ * r₂ ^ 2 * (x * y * z) ≤ (x + y + z) ^ 3 := by
+  have hy0 : 0 < y := lt_of_lt_of_le (mul_pos h₁ hx) hy
+  have hz0 : 0 < z := lt_of_lt_of_le (mul_pos h₂ hy0) hz
+  have a1 : r₁ * r₂ ^ 2 * (x * y * z) ≤ r₂ ^ 2 * (y * y * z) := by
+    have h := mul_le_mul_of_nonneg_right hy (show (0 : ℝ) ≤ r₂ ^ 2 * (y * z) by positivity)
+    nlinarith
+  have a2 : r₂ ^ 2 * (y * y * z) ≤ z ^ 3 := by
+    have h : (r₂ * y) ^ 2 ≤ z ^ 2 := pow_le_pow_left₀ (by positivity) hz 2
+    nlinarith
+  have a3 : z ^ 3 ≤ (x + y + z) ^ 3 := pow_le_pow_left₀ hz0.le (by linarith) 3
+  linarith
+
+/-- **Let the three characteristic values of a real symmetric table of three copies be positive. If, from the smallest
+to the largest, the second is at least 206.7 times the first and the third at least 16.8 times the second, as for the
+masses of electron, muon and tau, then the cube of the table's trace is at least 58,339 times its determinant. If the
+second is at least 16.8 times the first and the third at least 206.7 times the second, as for one over these masses, the
+cube of the trace is at least 717,778 times the determinant.** The trace is the sum of the three entries on the
+diagonal. Trace and determinant are the sum and the product of the three characteristic values, each counted as often as
+it occurs; these are Mathlib's `eigenvalues` of the table, the permutation `σ` says in which order they are taken, and
+under the hypotheses this is the order from the smallest to the largest. So for a real symmetric table with three
+positive characteristic values, trace and determinant alone can show that the values do not stand to each other as the
+three masses, nor as one over them: they do not if the cube of the trace is less than 58,339 times the determinant.
+Three equal values give 27. In the tables of what three clocks save with each other that were tried, 960 in all, the
+three values are positive and the cube of the trace is less than 379 times the determinant (by program, not formalised),
+so none of them could give the masses. -/
+theorem lepton_masses_need_a_lopsided_table {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian)
+    (σ : Equiv.Perm (Fin 3)) (h0 : 0 < hA.eigenvalues (σ 0))
+    (h : (206.7 * hA.eigenvalues (σ 0) ≤ hA.eigenvalues (σ 1) ∧
+        16.8 * hA.eigenvalues (σ 1) ≤ hA.eigenvalues (σ 2)) ∨
+      (16.8 * hA.eigenvalues (σ 0) ≤ hA.eigenvalues (σ 1) ∧
+        206.7 * hA.eigenvalues (σ 1) ≤ hA.eigenvalues (σ 2))) :
+    58339 * A.det ≤ A.trace ^ 3 ∧
+      ((16.8 * hA.eigenvalues (σ 0) ≤ hA.eigenvalues (σ 1) ∧
+        206.7 * hA.eigenvalues (σ 1) ≤ hA.eigenvalues (σ 2)) → 717778 * A.det ≤ A.trace ^ 3) := by
+  have hdet : A.det = hA.eigenvalues (σ 0) * hA.eigenvalues (σ 1) * hA.eigenvalues (σ 2) := by
+    rw [hA.det_eq_prod_eigenvalues, ← Equiv.prod_comp σ, Fin.prod_univ_three]
+    simp
+  have htr : A.trace = hA.eigenvalues (σ 0) + hA.eigenvalues (σ 1) + hA.eigenvalues (σ 2) := by
+    rw [hA.trace_eq_sum_eigenvalues, ← Equiv.sum_comp σ, Fin.sum_univ_three]
+    simp
+  rw [hdet, htr]
+  have key : ∀ r₁ r₂ : ℝ, 0 < r₁ → 0 < r₂ → r₁ * hA.eigenvalues (σ 0) ≤ hA.eigenvalues (σ 1) →
+      r₂ * hA.eigenvalues (σ 1) ≤ hA.eigenvalues (σ 2) →
+      r₁ * r₂ ^ 2 * (hA.eigenvalues (σ 0) * hA.eigenvalues (σ 1) * hA.eigenvalues (σ 2)) ≤
+        (hA.eigenvalues (σ 0) + hA.eigenvalues (σ 1) + hA.eigenvalues (σ 2)) ^ 3 :=
+    fun r₁ r₂ h₁ h₂ hy hz => lopsided_values h0 h₁ h₂ hy hz
+  have hpos : 0 < hA.eigenvalues (σ 0) * hA.eigenvalues (σ 1) * hA.eigenvalues (σ 2) := by
+    rcases h with ⟨hy, hz⟩ | ⟨hy, hz⟩
+    · have hy0 : 0 < hA.eigenvalues (σ 1) := lt_of_lt_of_le (by positivity) hy
+      have hz0 : 0 < hA.eigenvalues (σ 2) := lt_of_lt_of_le (by positivity) hz
+      positivity
+    · have hy0 : 0 < hA.eigenvalues (σ 1) := lt_of_lt_of_le (by positivity) hy
+      have hz0 : 0 < hA.eigenvalues (σ 2) := lt_of_lt_of_le (by positivity) hz
+      positivity
+  refine ⟨?_, fun ⟨hy, hz⟩ => ?_⟩
+  · rcases h with ⟨hy, hz⟩ | ⟨hy, hz⟩
+    · have := key 206.7 16.8 (by norm_num) (by norm_num) hy hz
+      nlinarith
+    · have := key 16.8 206.7 (by norm_num) (by norm_num) hy hz
+      nlinarith
+  · have := key 16.8 206.7 (by norm_num) (by norm_num) hy hz
+    nlinarith
 
 /-! ### Which numbers can trade places
 
@@ -19604,7 +19759,8 @@ multiples trade places. Two of them really can (`two_large_primes_can_trade_plac
 numbers in four groups: 17 and 19; 29 and 31; 37, 41, 43 and 47; and the ten prime numbers from 53 to 97 (counted by
 hand from the statements above). If a relabelling sends every aligned pair of ticks to an aligned pair that saves the
 same, by the rule of `raw_saving_of_a_tick`, and the earlier tick of each pair to the earlier tick of the new pair,
-nothing moves at all (`savings_pin_every_tick`).
+nothing moves at all (`savings_pin_every_tick`). The condition on the earlier tick is needed: without it the ticks 2 and
+4 can trade places among the ticks 1 to 4 (`savings_need_the_earlier_tick`).
 
 In the second reading the numbers are written in binary, and binary digits trade places. Doubling a number keeps its
 number of ones (`doubling_keeps_the_number_of_ones`), so two ticks that are aligned along the clock of 2 have the same
@@ -19625,7 +19781,8 @@ other, and a one-to-one map of the numbers 1 to `N` into themselves reaches each
 how many multiples a number has up to `N`. A number `a` with `a · a ≤ N` is the only one with its number of multiples. A
 prime number is a number other than 1 that only 1 and itself divide. For a number that is not prime the proof goes
 through its divisors, which stay where they are by induction. For the binary digits Lean's own facts on the digits of an
-exclusive or and of a sum `2^i + x` are used.
+exclusive or and of a sum `2^i + x` are used. For the counterexample the four aligned pairs among the ticks 1 to 4 are
+gone through.
 -/
 
 /-- If `a` times the logarithm of a prime number `q` is `b` times the logarithm of a prime number `p`, with `b` at least
@@ -19651,7 +19808,7 @@ of `raw_saving_of_a_tick`. The relabelling `f` is any map of the numbers 1 to `N
 different ticks get different labels. So no two ticks can trade places if each aligned pair is to go to an aligned pair
 that saves the same, the earlier tick to the earlier one. Without the last condition this fails: among the numbers 1 to
 4 the ticks 2 and 4 can trade places, and every aligned pair still goes to an aligned pair that saves the same, with the
-pair 2, 4 turned round (by program, not formalised). -/
+pair 2, 4 turned round (`savings_need_the_earlier_tick`). -/
 theorem savings_pin_every_tick (N : ℕ) (f : ℕ → ℕ)
     (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
     (hpair : ∀ m n p j : ℕ, 1 ≤ m → n ≤ N → p.Prime → 1 ≤ j → n = m * p ^ j →
@@ -19689,6 +19846,51 @@ theorem savings_pin_every_tick (N : ℕ) (f : ℕ → ℕ)
         have h6 : n * 2 ≤ n * q := Nat.mul_le_mul_left n hp.two_le
         omega
       rw [hfn, hi1, pow_one, hm, mul_comm]
+
+/-- **Among the ticks 1 to 4, let the ticks 2 and 4 trade places: then every aligned pair of ticks still goes to an
+aligned pair that saves as much, but the earlier tick of a pair does not always stay the earlier one.** As in
+`savings_pin_every_tick`, two ticks `m < n` are aligned if `n = m · p^j` for a prime number `p` and a `j ≥ 1`, and such
+a pair saves `m · log p`: the earlier tick times the logarithm of the prime number. The pairs 1, 2 and 1, 4 trade
+places, and both save `log 2`; the pair 2, 4 goes to itself, turned round; the pair 1, 3 stays. So the condition of
+`savings_pin_every_tick` that the earlier tick goes to the earlier one cannot be left out. -/
+theorem savings_need_the_earlier_tick :
+    ∃ f : ℕ → ℕ, f 1 = 1 ∧ f 2 = 4 ∧ f 3 = 3 ∧ f 4 = 2 ∧
+      ∀ m n p j : ℕ, 1 ≤ m → n ≤ 4 → p.Prime → 1 ≤ j → n = m * p ^ j →
+        ∃ q i : ℕ, q.Prime ∧ 1 ≤ i ∧
+          ((f n = f m * q ^ i ∧ (f m : ℝ) * Real.log q = (m : ℝ) * Real.log p) ∨
+            (f m = f n * q ^ i ∧ (f n : ℝ) * Real.log q = (m : ℝ) * Real.log p)) := by
+  refine ⟨fun n => if n = 2 then 4 else if n = 4 then 2 else n, by simp, by simp, by simp, by simp, ?_⟩
+  intro m n p j hm hn hp hj h
+  subst h
+  have hp2 := hp.two_le
+  have hpj : p ^ j ≤ 4 := le_trans (Nat.le_mul_of_pos_left _ hm) hn
+  have hple : p ≤ 4 := le_trans (Nat.le_self_pow (by omega) p) hpj
+  have hj2 : j ≤ 2 := by
+    by_contra hc
+    have h8 : 2 ^ 3 ≤ p ^ j :=
+      le_trans (Nat.pow_le_pow_left hp2 3) (Nat.pow_le_pow_right (by omega) (by omega))
+    omega
+  have hm4 : m ≤ 4 := le_trans (Nat.le_mul_of_pos_right _ (Nat.pow_pos (by omega))) hn
+  interval_cases p
+  · interval_cases j
+    · interval_cases m
+      · exact ⟨2, 2, Nat.prime_two, by norm_num, Or.inl ⟨by norm_num, by norm_num⟩⟩
+      · exact ⟨2, 1, Nat.prime_two, le_rfl, Or.inr ⟨by norm_num, by norm_num⟩⟩
+      · omega
+      · omega
+    · interval_cases m
+      · exact ⟨2, 1, Nat.prime_two, le_rfl, Or.inl ⟨by norm_num, by norm_num⟩⟩
+      · omega
+      · omega
+      · omega
+  · interval_cases j
+    · interval_cases m
+      · exact ⟨3, 1, Nat.prime_three, le_rfl, Or.inl ⟨by norm_num, by norm_num⟩⟩
+      · omega
+      · omega
+      · omega
+    · omega
+  · exact absurd hp (by norm_num)
 
 /-- A shuffle of the numbers 1 to `N` that keeps divisibility sends different numbers to different numbers. -/
 private theorem shuffle_inj {N : ℕ} {f : ℕ → ℕ}
@@ -20209,7 +20411,8 @@ How the proofs go. For the whole numbers the two ranges are multiplied out, and 
 one. A table that no shuffle changes has one number `d` on its diagonal and one number `b` everywhere else. It
 multiplies a list with sum zero by `d - b`, and for any other characteristic vector adding up the entries gives the
 value `d - b` plus `b` times the number of copies. For one swap the claim is checked entry by entry, and for the squared
-masses the table is applied twice.
+masses the table is applied twice. Every list of three numbers is a sum of multiples of the three characteristic
+vectors, so there is no further characteristic value.
 -/
 
 /-- **If the masses of electron, muon and tau are whole numbers of one unit, or one unit divided by whole numbers, and
@@ -20408,13 +20611,62 @@ theorem one_swap_keeps_the_difference {ι K : Type*} [Fintype ι] [DecidableEq �
         rwa [Equiv.swap_apply_of_ne_of_ne hia hib, Equiv.swap_apply_right] at h
       simp [hia, hib, h1]
 
-/-- **Every three real numbers are the characteristic values of a symmetric table of three copies that does not change
-when the second and the third copy are swapped, and their squares are the characteristic values of the table of squared
-masses that this table gives.** The table has the first number for the first copy alone, the second for the sum of the
-other two copies and the third for their difference. The table of squared masses is the transposed table times the
-table, as in `swappable_families_have_two_masses`; for real numbers the conjugate transpose there is the transpose. So
-the three masses are the three numbers without their signs, and a swap of two of three families, unlike the free shuffle
-of all three, leaves all three masses free: it fixes no ratio of masses. -/
+/-- If a table of three copies has the vectors `(1, 0, 0)`, `(0, 1, 1)` and `(0, 1, -1)` as characteristic vectors, it
+has no characteristic values but the three that belong to them. -/
+private theorem values_on_three_vectors (A : Matrix (Fin 3) (Fin 3) ℝ) (a b d : ℝ)
+    (h1 : A.mulVec ![1, 0, 0] = a • ![1, 0, 0]) (h2 : A.mulVec ![0, 1, 1] = b • ![0, 1, 1])
+    (h3 : A.mulVec ![0, 1, -1] = d • ![0, 1, -1]) (c : ℝ) (v : Fin 3 → ℝ) (hv : v ≠ 0)
+    (h : A.mulVec v = c • v) : c = a ∨ c = b ∨ c = d := by
+  have hdec : v = v 0 • ![1, 0, 0] + ((v 1 + v 2) / 2) • ![0, 1, 1] + ((v 1 - v 2) / 2) • ![0, 1, -1] := by
+    funext i
+    fin_cases i <;> simp <;> ring
+  have hA : A.mulVec v = (v 0 * a) • ![1, 0, 0] + ((v 1 + v 2) / 2 * b) • ![0, 1, 1]
+      + ((v 1 - v 2) / 2 * d) • ![0, 1, -1] := by
+    conv_lhs => rw [hdec]
+    rw [Matrix.mulVec_add, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_smul, h1, h2, h3,
+      smul_smul, smul_smul, smul_smul]
+  rw [hA] at h
+  have e0 := congrFun h 0
+  have e1 := congrFun h 1
+  have e2 := congrFun h 2
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons, mul_one, mul_zero, add_zero, zero_add, mul_neg] at e0 e1 e2
+  by_contra hne
+  obtain ⟨ha, hbd⟩ := not_or.1 hne
+  obtain ⟨hb, hd⟩ := not_or.1 hbd
+  have v0 : v 0 = 0 := by
+    have hz : (a - c) * v 0 = 0 := by linear_combination e0
+    rcases mul_eq_zero.1 hz with h' | h'
+    · exact absurd (sub_eq_zero.1 h').symm ha
+    · exact h'
+  have hs : v 1 + v 2 = 0 := by
+    have hz : (b - c) * (v 1 + v 2) = 0 := by linear_combination e1 + e2
+    rcases mul_eq_zero.1 hz with h' | h'
+    · exact absurd (sub_eq_zero.1 h').symm hb
+    · exact h'
+  have hdf : v 1 - v 2 = 0 := by
+    have hz : (d - c) * (v 1 - v 2) = 0 := by linear_combination e1 - e2
+    rcases mul_eq_zero.1 hz with h' | h'
+    · exact absurd (sub_eq_zero.1 h').symm hd
+    · exact h'
+  apply hv
+  funext i
+  fin_cases i
+  · simpa using v0
+  · show v 1 = 0
+    linarith
+  · show v 2 = 0
+    linarith
+
+/-- **Every three real numbers are the characteristic values, and the only ones, of a symmetric table of three copies
+that does not change when the second and the third copy are swapped, and their squares are the characteristic values,
+and the only ones, of the table of squared masses that this table gives.** The table has the first number for the first
+copy alone, the second for the sum of the other two copies and the third for their difference. The table of squared
+masses is the transposed table times the table, as in `swappable_families_have_two_masses`; for real numbers the
+conjugate transpose there is the transpose. The last two parts of the statement say that a number which belongs to any
+characteristic vector at all is one of the three, or one of their squares. So the three masses are the three numbers
+without their signs, and a swap of two of three families, unlike the free shuffle of all three, leaves all three masses
+free: it fixes no ratio of masses. -/
 theorem one_swap_allows_any_three_values (x y z : ℝ) :
     ∃ M : Matrix (Fin 3) (Fin 3) ℝ,
       (∀ i j, M (Equiv.swap 1 2 i) (Equiv.swap 1 2 j) = M i j) ∧ M.transpose = M ∧
@@ -20422,7 +20674,10 @@ theorem one_swap_allows_any_three_values (x y z : ℝ) :
       M.mulVec ![0, 1, -1] = z • ![0, 1, -1] ∧
       (M.transpose * M).mulVec ![1, 0, 0] = x ^ 2 • ![1, 0, 0] ∧
       (M.transpose * M).mulVec ![0, 1, 1] = y ^ 2 • ![0, 1, 1] ∧
-      (M.transpose * M).mulVec ![0, 1, -1] = z ^ 2 • ![0, 1, -1] := by
+      (M.transpose * M).mulVec ![0, 1, -1] = z ^ 2 • ![0, 1, -1] ∧
+      (∀ (c : ℝ) (v : Fin 3 → ℝ), v ≠ 0 → M.mulVec v = c • v → c = x ∨ c = y ∨ c = z) ∧
+      (∀ (c : ℝ) (v : Fin 3 → ℝ), v ≠ 0 → (M.transpose * M).mulVec v = c • v →
+        c = x ^ 2 ∨ c = y ^ 2 ∨ c = z ^ 2) := by
   have twice : ∀ (M : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) (c : ℝ), M.transpose = M →
       M.mulVec v = c • v → (M.transpose * M).mulVec v = c ^ 2 • v := by
     intro M v c hT hv
@@ -20445,7 +20700,11 @@ theorem one_swap_allows_any_three_values (x y z : ℝ) :
     · funext i
       fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
   obtain ⟨M, hs, hT, h1, h2, h3⟩ := once
-  exact ⟨M, hs, hT, h1, h2, h3, twice M _ _ hT h1, twice M _ _ hT h2, twice M _ _ hT h3⟩
+  have k1 := twice M _ _ hT h1
+  have k2 := twice M _ _ hT h2
+  have k3 := twice M _ _ hT h3
+  exact ⟨M, hs, hT, h1, h2, h3, k1, k2, k3, values_on_three_vectors M x y z h1 h2 h3,
+    values_on_three_vectors _ _ _ _ k1 k2 k3⟩
 
 /-! ### A ball without a favourite
 

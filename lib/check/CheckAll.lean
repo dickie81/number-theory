@@ -4133,12 +4133,16 @@ test functions and the ground state (see docs/weil-positivity-l05.md). -/
 #print axioms SMAnchor.whole_steps_are_not_our_masses
 #print axioms SMAnchor.full_rounds_and_shuffle_counts_fail
 #print axioms SMAnchor.counts_for_the_muon_start_at_82
+#print axioms SMAnchor.saving_factor_of_a_stretch
 #print axioms SMAnchor.raw_saving_of_a_tick
 #print axioms SMAnchor.rescaled_saving_of_a_tick
 #print axioms SMAnchor.raw_saving_at_a_full_alignment
 #print axioms SMAnchor.raw_saving_is_the_log_of_a_whole_number
 #print axioms SMAnchor.one_distance_needs_a_huge_rank
+#print axioms SMAnchor.free_whole_numbers_fit_any_ratios
+#print axioms SMAnchor.lepton_masses_need_a_lopsided_table
 #print axioms SMAnchor.savings_pin_every_tick
+#print axioms SMAnchor.savings_need_the_earlier_tick
 #print axioms SMAnchor.divisibility_shuffle_fixes_small_numbers
 #print axioms SMAnchor.divisibility_shuffle_keeps_primes
 #print axioms SMAnchor.divisibility_shuffle_moves_only_with_a_prime

@@ -4,7 +4,7 @@ Written by `scripts/inventory.py` from the sources; do not edit it by hand. `pyt
 rewrites it, and CI checks that it is current (`--check`).
 
 `lib/check/CheckAll.lean`, `lib/check/CheckZeta23.lean`, `lib/check/CheckDH.lean`, `lib/check/Check.lean`
-and `lib/check/CheckLinnik.lean` print the axioms of 3630 theorems: the library's final results (those
+and `lib/check/CheckLinnik.lean` print the axioms of 3634 theorems: the library's final results (those
 of the zeta23 layer in `CheckZeta23`, which `CheckAll` cannot import, and those of `lib/dh` in `CheckDH`)
 and the papers' theorems, with the library's headline Linnik exponent (`Check` and `CheckLinnik`), of
 which there are 219, marked *paper*. The 14 marked *opt-in* rest on the Linnik paper's
@@ -14,7 +14,7 @@ note of `formalisations/` that names it, if one does.
 
 | Layer | Modules with results | Results |
 |---|---|---|
-| `lib/core` | 323 | 2342 |
+| `lib/core` | 323 | 2346 |
 | `lib/pnt` | 389 | 1175 |
 | `lib/dh` | 24 | 76 |
 | `lib/zeta23` | 10 | 37 |
@@ -1927,7 +1927,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.weyl_ge_fifteen`: Fifteen with a lock: one family ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_smallest_charges`: With the lock of six the observed charges are the smallest that balance, for any number of families ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.lock_part_smaller_charges`: Part of the lock is not enough ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.wedge_anomaly_succ`: The cubic anomaly of an antisymmetric power, in one formula
+- `SMAnchor.wedge_anomaly_succ`: The cubic anomaly of an antisymmetric power, in one formula ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_anomaly`: The cubic anomaly of antisymmetric powers ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_anomaly_compl`: The cubic anomaly changes sign from `Λ^k ℂⁿ` to `Λ^(n − k) ℂⁿ` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.wedge_coefficient_compl`: The coefficient changes sign under `k ↦ n − k` ([note](../formalisations/sm-anchor.md))
@@ -2617,12 +2617,16 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.whole_steps_are_not_our_masses`: If all numbers of a rule are whole and positive, and each of them divides all later ones, no two of them have a ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and electron lies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.full_rounds_and_shuffle_counts_fail`: No two of the numbers of ticks between two alignments of all clocks 1, 2, …, `n`, and no two of the numbers of all shuffles of `n` things, have a ratio between 206.7 and 206.8, which is where the ratio of the masses of muon and electron lies ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.counts_for_the_muon_start_at_82`: If the masses of electron and muon are whole numbers of one unit, and their ratio lies between 206.76826 and 206.76830 as measured, the number of the electron is at least 82; the numbers 82 and 16,955 have a ratio in this range ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.saving_factor_of_a_stretch`: The integral of `e^x` over a stretch of time of the length `δ` that starts at the time `log m`, for a positive number `m`, is `m · (e^δ - 1)` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.raw_saving_of_a_tick`: If the tick `n`, for `n` at least 1, saves `m · log p` with every earlier tick `m` for which `n / m` is a power `p^j` of a prime number `p` with `j ≥ 1`, and nothing with the other ticks, then all its savings together are at least `log n` and at most `(n / 2) · log n` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.rescaled_saving_of_a_tick`: In the rescaled units of the papers on the tensor curve, where the tick `n` saves `log p / √(p^j)` with the earlier tick `n / p^j` for every power `p^j` of a prime number `p`, with `j ≥ 1`, such that `p^j` divides `n`, all savings of the tick `n`, for `n` at least 1, together are at most `log n / √2` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.raw_saving_at_a_full_alignment`: If `n` is a product of different prime numbers, the tick `n` saves, by the rule of `raw_saving_of_a_tick`, `n` times the sum of `log p / p` over the prime numbers `p` that divide `n` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.raw_saving_is_the_log_of_a_whole_number`: By the rule of `raw_saving_of_a_tick`, all savings of a tick together are the logarithm of a whole number from 1 on ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_distance_needs_a_huge_rank`: If two masses are `log r₁` and `log r₂` times one and the same distance, with whole numbers `r₁` at least 2 and `r₂`, and the second mass is more than 206.7 times the first, as the muon's is of the electron's, then `r₂` is larger than `2^206`, a number with 63 digits ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.free_whole_numbers_fit_any_ratios`: For any two positive ratios and any tolerance above zero there are whole distances `d₁`, `d₂`, `d₃`, all positive, and whole numbers `r₁`, `r₂`, `r₃`, all at least 2, such that the cost `d₂ · log r₂` over the cost `d₁ · log r₁` is the first ratio and the cost `d₃ · log r₃` over the cost `d₂ · log r₂` is the second, each within the tolerance ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.lepton_masses_need_a_lopsided_table`: Let the three characteristic values of a real symmetric table of three copies be positive. If, from the smallest to the largest, the second is at least 206.7 times the first and the third at least 16.8 times the second, as for the masses of electron, muon and tau, then the cube of the table's trace is at least 58,339 times its determinant. If the second is at least 16.8 times the first and the third at least 206.7 times the second, as for one over these masses, the cube of the trace is at least 717,778 times the determinant ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.savings_pin_every_tick`: Call two ticks `m < n` aligned if `n = m · p^j` for a prime number `p` and a `j ≥ 1`, and let such a pair save `m · log p`. If a relabelling of the ticks 1 to `N` sends every aligned pair of ticks to an aligned pair, the earlier tick to the earlier one, and the new pair saves as much as the old one, then it moves no tick ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.savings_need_the_earlier_tick`: Among the ticks 1 to 4, let the ticks 2 and 4 trade places: then every aligned pair of ticks still goes to an aligned pair that saves as much, but the earlier tick of a pair does not always stay the earlier one ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.divisibility_shuffle_fixes_small_numbers`: A shuffle of the numbers 1 to `N` that keeps divisibility leaves every number `a` with `a · a ≤ N` in place ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.divisibility_shuffle_keeps_primes`: A shuffle of the numbers 1 to `N` that keeps divisibility sends every prime number to a prime number with equally many multiples up to `N` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.divisibility_shuffle_moves_only_with_a_prime`: A shuffle of the numbers 1 to `N` that keeps divisibility leaves a number in place if it leaves all its prime factors in place ([note](../formalisations/sm-anchor.md))
@@ -2638,7 +2642,7 @@ note of `formalisations/` that names it, if one does.
 - `SMAnchor.swappable_copies_have_two_values`: If a square table of numbers does not change when its rows and columns are shuffled in the same way, whatever the shuffle, all its characteristic values but one are equal: there are two numbers `x` and `y` such that the table multiplies every list of numbers with sum zero by `x`, and every characteristic value is `x` or `y` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.swappable_families_have_two_masses`: If the table of masses of some copies of a particle does not change when the copies are shuffled, the same shuffle on both sides and whatever the shuffle, the squares of the masses take at most two different values, and all but one of them are equal ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.one_swap_keeps_the_difference`: If a square table of numbers does not change when two of its copies are swapped, rows and columns together, the difference of these two copies is a characteristic vector of the table ([note](../formalisations/sm-anchor.md))
-- `SMAnchor.one_swap_allows_any_three_values`: Every three real numbers are the characteristic values of a symmetric table of three copies that does not change when the second and the third copy are swapped, and their squares are the characteristic values of the table of squared masses that this table gives ([note](../formalisations/sm-anchor.md))
+- `SMAnchor.one_swap_allows_any_three_values`: Every three real numbers are the characteristic values, and the only ones, of a symmetric table of three copies that does not change when the second and the third copy are swapped, and their squares are the characteristic values, and the only ones, of the table of squared masses that this table gives ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.no_favourite_leaves_one_function`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses after `n` ticks are exactly the numbers `a + √g * z`, where `z` runs through the zeros of the `n`-th polynomial of Hermite. So only the middle `a` and the unit `√g` are left to choose ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.square_root_ties_have_no_favourite`: A ball can grow by the same rule at every tick and without a favourite among its states with a definite mass: for example the ball in which every new direction has the value `a` and is tied only to the one before, where the square of the tie between the `k`-th direction and the next one is `g * k` ([note](../formalisations/sm-anchor.md))
 - `SMAnchor.masses_rest_like_equal_charges`: If a ball gains one direction per tick, by the same rule at every tick and without a favourite among its states with a definite mass, its masses are all different and sit like equal charges at rest: at each of them the pull towards the middle and the pushes of all the others cancel ([note](../formalisations/sm-anchor.md))
