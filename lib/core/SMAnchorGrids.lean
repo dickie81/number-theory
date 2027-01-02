@@ -46,12 +46,12 @@ Results that the head of `SMAnchor` does not list:
   up-type quark as heavy as the two others together, which is wrong in nature. On a torus every constant field that
   balances by itself and is not zero has a string that feels it more strongly in one plane than in the two others
   together. By a textbook formula it then does not stay as it is, unless a further background without steps helps. If
-  there is no mirror matter and one of the five labels does not feel the field, the number of families is a multiple of
-  four. A twist that swaps branes lifts these limits on the number of families. For every whole number `n ≥ 1` a further
-  background holds a field with `4n` families in place on a box, by the textbook formula for states without spin. For
-  odd `n` the box can be divided by two reflections with moves by half a side, which leaves `n` families, or `2n` with
-  one of them. So every number of families from one on can be held in place in this way. The demands were chosen with
-  the answer in view, and this is no anchor.
+  there is no mirror matter and one of the five labels does not feel a field that balances by itself, the number of
+  families is a multiple of four. A twist that swaps branes lifts these limits on the number of families. For every
+  whole number `n ≥ 1` a further background holds a field with `4n` families in place on a box, by the textbook formula
+  for states without spin. For odd `n` the box can be divided by two reflections with moves by half a side, which leaves
+  `n` families, or `2n` with one of them (textbook, not formalised). So every number of families from one on can be held
+  in place in this way. The demands were chosen with the answer in view, and this is no anchor.
 -/
 import SMAnchor
 import GramVolume
@@ -3728,9 +3728,9 @@ grid point nearer than the origin, is the shadow of the unit cube with `n` direc
 corner lies from the middle, the fewer forces are left there (`forces_left_at_corner`), and the farthest corners are the
 points of space farthest from the whole grid (`farthest_from_force_grid`).
 
-Colour the cube's corners like a chessboard, by whether the number of their ones is even or odd. The two colours are
-opposite halves, each of them balanced, exactly for an odd number of places from five on (`chessboard_balances_iff`),
-and for five places the even half is one Standard Model family with a right-handed neutrino
+Colour the cube's corners like a chessboard, by whether the number of their ones is even or odd. With two places or
+more, the two colours are opposite halves, each of them balanced, exactly for an odd number of places from five on
+(`chessboard_balances_iff`), and for five places the even half is one Standard Model family with a right-handed neutrino
 (`chessboard_corners_one_family`). Each part is known or elementary, and the parts were put together after the answer
 was known. One family comes out, not three, and no mass or strength. -/
 
@@ -17912,8 +17912,8 @@ then has a positive squared mass in its states without spin, except the strings 
 (`twisted_box_holds_families`). The quarks and leptons are states of the same strings with spin one half. For them the
 formula is another one, and they stay without mass (textbook, not formalised). A search by program among the fields
 without mirror matter that have at most eight families found such ones on a torus only with four and with eight families
-(not formalised). In all of those that it found one of the five labels does not feel the field, and without mirror
-matter the number of families is then a multiple of four (`multiple_of_four_families`).
+(not formalised). In all of those that it found one of the five labels does not feel the field. If such a field balances
+by itself and leaves no mirror matter, the number of families is a multiple of four (`multiple_of_four_families`).
 
 These limits on the number of families, at least three, an even number or a multiple of four, hold on a torus only if it
 has no twist that swaps branes. For odd `n` the fields of `twisted_box_holds_families` and their further background are

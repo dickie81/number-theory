@@ -207,11 +207,11 @@ singles the group out, and the facts that limit the answer.
   the full lock excludes the content with fourteen was observed by Froggatt, Smith and Nielsen. The minimality is still
   an input, and it gives one family, not three.
 * **The smallest charges** (`lock_smallest_charges`, `lock_part_smaller_charges`): with the lock of six the observed
-  values of `6Y` are the smallest for which the anomalies cancel, for any number of families whose charges may differ:
-  the largest is at least `6` in size, and when it is `6` every family has the observed ones. With only the part of
-  order two or three of the lock smaller charges balance. For three families this is in print, from a search by computer
-  (Bandyopadhyay, arXiv:2612.00218, Table SI). "Smallest" is a choice, the number of families stays free, and the
-  statement was written after the answer was known.
+  values of `6Y` are the smallest for which the anomalies cancel, for any number of families, without `ν^c` and with
+  charges that may differ between families: the largest is at least `6` in size, and when it is `6` every family has the
+  observed ones. With only the part of order two or three of the lock smaller charges balance. For three families this
+  is in print, from a search by computer (Bandyopadhyay, arXiv:2612.00218, Table SI). "Smallest" is a choice, the number
+  of families stays free, and the statement was written after the answer was known.
 * **The smallest matter in antisymmetric powers, and the fewest force carriers** (`wedge_anomaly`,
   `wedge_anomaly_compl`, `wedge_gravity`, `wedgeAnomaly_sum_cubes`, `antisymmetric_matter`,
   `antisymmetric_matter_attained`, `fewest_carriers`, `wedge_content`): along a traceless diagonal `h` the sum of the
@@ -223,13 +223,13 @@ singles the group out, and the facts that limit the answer.
   one family with no number theory at all. The rule was found after the answer was known, its second step looks at
   two-block groups only, and it says nothing about the number of families.
 * **Fifteen states from fractions** (`fraction_packets`, `fifteen_le_fraction_packets`, `fraction_packets_attained`,
-  `fraction_packets_bound_needed`, `cutCharges_two_blocks`): let a charge `p / q` in lowest terms come only in packets
-  of `q` states, let no charge exceed `1`, and let the charges and their cubes sum to zero. A content that is not
-  left-right symmetric then has at least fifteen states, and up to exchanging left and right exactly two contents have
-  fifteen: the hypercharges of one Standard Model family, and a second list with the charges `1, 1/2, 1/4, 3/4`. They
-  are the two ways to cut five into two blocks, `3 + 2` and `4 + 1`. The bound on the charges is an assumption: with
-  charges up to `3/2` eleven states are enough. The statement was found with the family in view, so it describes a
-  family and gives no reason for it.
+  `fraction_packets_bound_needed`, `cutCharges_two_blocks`): let every charge be a fraction `p / q` in lowest terms that
+  is not zero and at most `1` in size, let it come only in packets of `q` states, and let the charges and their cubes
+  sum to zero. A content that is not left-right symmetric then has at least fifteen states, and up to exchanging left
+  and right exactly two contents have fifteen: the hypercharges of one Standard Model family, and a second list with the
+  charges `1, 1/2, 1/4, 3/4`. They are the two ways to cut five into two blocks, `3 + 2` and `4 + 1`. The bound on the
+  charges is an assumption: with charges up to `3/2` eleven states are enough. The statement was found with the family
+  in view, so it describes a family and gives no reason for it.
 * **Fifteen states from pieces with a slope** (`smallest_pieces`, `low_pieces`, `pieces_charge`,
   `pieces_charge_balanced`, `upward_arrows_never_balance`): give every piece a rank `n` and a slope `d / n` between `0`
   and `1`, no two slopes alike, and let matter consist of arrows from piece to piece, charged by the difference of the
@@ -318,10 +318,10 @@ singles the group out, and the facts that limit the answer.
   between them comes in `N` alike copies. Going round the pieces leaves a symmetry whose trace is two minus `N²` times
   the sum of the squares of the numbers of arrows in one copy, up to a multiple of `N³`. So if the pieces close up, with
   at most one shear left over, `N` divides this sum, and for `N ≥ 3` pieces that stretch no direction do close up in
-  this sense. In the grid of their charges every piece counts at least `N`. An equation that breaks only by pinching,
-  never at infinity and with strength `N` or more at every break exists only for `N ≤ 5`, and with strengths that add up
-  to twelve only for `N ≤ 3`; three or more are then exactly three, on four breaks. Each of these numbers is reached.
-  The limit is known in other words (Hajouji and Oehlmann 2019).
+  this sense. In the grid of their charges every piece whose charge is not zero counts at least `N`, if an arrow runs at
+  all. An equation that breaks only by pinching, never at infinity and with strength `N` or more at every break exists
+  only for `N ≤ 5`, and with strengths that add up to twelve only for `N ≤ 3`; three or more are then exactly three, on
+  four breaks. Each of these numbers is reached. The limit of three is known in other words (Hajouji and Oehlmann 2019).
 * **A whole family on all the breaks of one equation** (`family_closes_in_any_order`, `family_fits_iff`): for the four
   pieces of a family without a right-handed neutrino the sum of the squares is nine, so only one, three or nine alike
   copies can close up, and a check of all orders leaves three. If these pieces are all the breaks of an equation, going
@@ -336,9 +336,9 @@ singles the group out, and the facts that limit the answer.
   add up to twelve times the number of full turns. This is known; here it is proved from tables of whole numbers alone.
   With it the limits above hold for all pieces that close up, whether or not they are the breaks of an equation. If
   their strengths add up to twelve, there is room for at most three alike copies of the up-type quarks, with the
-  conditions named above. If all matter between the pieces comes in `N` alike copies, `N` is at most five, and at most
-  three if the strengths add up to twelve. Each of these limits for `N` is reached; four copies need two full turns, and
-  five need five.
+  conditions named above. If there is matter between the pieces and all of it comes in `N` alike copies, `N` is at most
+  five, and at most three if the strengths add up to twelve. Each of these limits for `N` is reached; four copies need
+  two full turns, and five need five.
 * **Four pieces that close up exactly** (`four_pieces_all_joined`, `four_ranks_threefold`, `one_more_piece_closes`,
   `three_ranks_threefold`, `smallest_on_every_piece`, `other_ranks_on_every_piece`): if an arrow runs between two of the
   pieces, arrows run between any two. If besides the arrows balance in number, the rank is a multiple of three on
@@ -426,9 +426,9 @@ singles the group out, and the facts that limit the answer.
   three families this is a cubic, and two more numbers, made from the tables less their averages, are the coordinates of
   a point on a second curve that depends only on the first one. The second curve can be an elliptic curve. Antimatter
   has the same curves and the opposite point. The plane curve and the point together are the same thing as all masses
-  and the mixing, and matter is like antimatter in these exactly if the point is its own opposite. For one or two
-  families the plane curve alone would be enough, and for no other number. This is a translation. It says nothing about
-  which curve or which point nature has, and nothing about the number of families.
+  and the mixing, and matter is like antimatter in these exactly if the point is its own opposite. For up to two
+  families the plane curve alone would be enough, and for no more. This is a translation. It says nothing about which
+  curve or which point nature has, and nothing about the number of families.
 * **The masses that the four stacks allow** (`masses_on_four_stacks`, `neutrino_mass_on_four_stacks`,
   `higgs_fields_stay_apart`): a single Higgs field can give the electron its mass only as the complex conjugate of one
   that serves the up-type quarks, that is with all charges reversed, the down-type quarks need another one, and every
@@ -446,9 +446,9 @@ singles the group out, and the facts that limit the answer.
   empty** (`own_image_even`, `never_three_without_empty_pieces`, `two_families_without_empty_pieces`): images can remove
   such left-over particles. But let the strong force live on one stack of three branes and the weak force on one stack
   of two, let the stacks close up exactly with their images and balance, and let no piece be empty. If the weak stack is
-  its own image and no other one is, the number of families is even. If every stack has an image of its own and there
-  are no other coloured particles and no triplets of the weak force, it is not three. Two families and four can stand
-  alone, and with empty pieces three can as well (`mirrored_three_families_alone`).
+  its own image and no other one is, the number of families is even. If every stack has an image of its own, hypercharge
+  has no anomaly and there are no other coloured particles and no triplets of the weak force, it is not three. Two
+  families and four can stand alone, and with empty pieces three can as well (`mirrored_three_families_alone`).
 * **Masses for every known particle, and for every further one** (`equal_numbers_of_charge`,
   `families_leave_light_doublets`, `odd_families_leave_a_massless_quark`, `three_families_with_every_mass`,
   `two_families_with_every_mass`, `three_families_every_piece_filled`, `four_pieces_with_images`): further particles do
@@ -529,14 +529,14 @@ singles the group out, and the facts that limit the answer.
 * **One strong stack for each family** (`families_on_several_strong_stacks_iff`, `strong_stacks_limited_by_turns`,
   `strong_stacks_carry_families`, `three_strong_stacks_on_one_turn`, `four_families_with_leptons_as_a_fourth_colour`,
   `quark_masses_keep_the_strong_stack`): let all stacks on such a round trip have simple charges. Let there be any
-  number of strong stacks, each apart from its image and each with at least one family of quarks, and one single brane
-  on a place of its own that brings all leptons, so that hypercharge has no anomaly. Then all strong stacks have the
-  same charge, and either each carries exactly one family or each carries exactly two. If the trip makes one full turn,
-  there are one, two or three strong stacks with one family each. If it makes at most two, there can be any number of
-  families from one to eight, twelve or sixteen. If the leptons sit on a fourth brane of each strong stack instead, as a
-  fourth colour, four families fit on one full turn. A mass term that keeps the charges of all stacks joins only a quark
-  and an antiquark of the same strong stack. What merges the strong forces into one is not given. The demands are
-  choices, made with the answer in view, and the stacks are put in.
+  number of strong stacks, each apart from its image, whose place holds no other stack, and each with at least one
+  family of quarks, and one single brane on a place of its own that brings all leptons, so that hypercharge has no
+  anomaly. Then all strong stacks have the same charge, and either each carries exactly one family or each carries
+  exactly two. If the trip makes one full turn, there are one, two or three strong stacks with one family each. If it
+  makes at most two, there can be any number of families from one to eight, twelve or sixteen. If the leptons sit on a
+  fourth brane of each strong stack instead, as a fourth colour, four families fit on one full turn. A mass term that
+  keeps the charges of all stacks joins only a quark and an antiquark of the same strong stack. What merges the strong
+  forces into one is not given. The demands are choices, made with the answer in view, and the stacks are put in.
 * **All stacks at one point** (`families_at_one_point_with_mirror_iff`, `families_filling_a_point_with_mirror_iff`,
   `families_and_colours_filling_a_point_iff`, `point_fits_on_one_turn`, `strong_stacks_at_one_point`,
   `strong_stacks_filling_a_point_with_mirror`, `fourth_colour_filling_a_point_with_mirror`,
@@ -545,17 +545,19 @@ singles the group out, and the facts that limit the answer.
   `families_on_one_strong_stack_at_one_point_iff`): let all stacks have simple charges and lie at one point of a hidden
   space of a known kind, so that one trip round the places leaves a shear, and places and steps of the shear add up to
   twelve. If a mirror carries the places into each other, everything there fits on a round trip with one full turn. So
-  if every strong stack carries families and lies apart from its image, beside one weak stack that is its own image and
-  one single brane that brings all leptons, there are one, two or three strong stacks with one family each. Other places
-  may be empty. With a mirror and a stack on every place there are two or three, and three or four with the leptons as a
-  fourth colour and a single brane that is not its own image. The three colours are put in here. Without a mirror, but
-  with a stack on every place and at least two colours, three families come with three colours, two with three or four,
-  and eight with two. The number of colours is not put in. With the leptons as one more colour there are then eight
-  families. If a stack sits on every place and the strong stacks have to lie side by side as well, exactly three
-  families are left in each of these cases, except with the leptons as one more colour without a mirror, where nothing
-  is left. That demand was added after the lists were known. If neither a mirror nor a stack on every place is asked
-  for, four families fit. The stacks with the strings of one family are put in, and what merges the strong forces of the
-  families into one is not given. All this looks at the charges only.
+  if, beside one weak stack that is its own image and one single brane that brings all leptons, every strong stack
+  carries families and lies apart from its image, whose place holds no other stack, there are one, two or three strong
+  stacks with one family each. Other places may be empty. With a mirror and a stack on every place there are two or
+  three, and three or four with the leptons as a fourth colour and a single brane that is not its own image. The three
+  colours are put in here. Without a mirror, if all charges balance, a stack sits on every place and two single branes
+  bring one family of leptons for each family of quarks, with at least two colours, three families come with three
+  colours, two with three or four, and eight with two. The number of colours is not put in. If the leptons are one more
+  colour instead and hypercharge has no anomaly, there are then eight families. If a stack sits on every place and the
+  strong stacks have to lie side by side as well, exactly three families are left in each of these cases, except with
+  the leptons as one more colour without a mirror, where nothing is left. That demand was added after the lists were
+  known. If neither a mirror nor a stack on every place is asked for, four families fit. The stacks with the strings of
+  one family are put in, and what merges the strong forces of the families into one is not given. All this looks at the
+  charges only.
 * **Which stacks can stay together at one point** (`arrows_into_weak_stack_at_one_point`,
   `families_staying_together_at_one_point`, `families_staying_together_with_mirror_iff`,
   `families_filling_a_point_and_staying_together_iff`, `filled_without_mirror_staying_together_iff`,
@@ -577,9 +579,9 @@ singles the group out, and the facts that limit the answer.
   family has a strong stack of its own. Let these stacks bind into one, and let the branes of the leptons bind with the
   single brane. Then the charges add up, and three stacks with one strong force and as many families as before are left.
   Every set of three stacks that carries families, with a simple charge for the weak stack and with the strong stack
-  apart from its image, comes from strong stacks with simple charges in this way. If the stacks start at one point with
-  a mirror and can stay together there, one, two or three families are left, and exactly three if a stack sat on every
-  place. Nothing here says that the stacks do bind.
+  apart from its image, comes from strong stacks with simple charges in this way. If the stacks start at one point and
+  can stay together there, with a mirror that keeps the weak stack and no other place, one, two or three families are
+  left, and exactly three if a stack sat on every place. Nothing here says that the stacks do bind.
 * **The point with the fewest places** (`three_places_at_least`, `three_places_with_mirror`,
   `branes_on_three_places_iff`, `fewest_branes_with_lasting_matter_iff`, `three_families_on_three_places`,
   `three_places_alike`, `fewest_branes_without_mirror_iff`, `three_families_without_mirror`, `heaviest_mass_is_the_sum`,
@@ -605,13 +607,13 @@ singles the group out, and the facts that limit the answer.
   the stacks have an anomaly, light acts on some matter, and the forces `SU(n)` alone keep some matter massless. Then at
   least seven branes are needed, and with seven they are stacks of three, two, one and one. Of these sets, those with
   the fewest matter fields carry exactly one family of the Standard Model or its mirror image, with all hypercharges and
-  with the lock of six. The same comes out if the force carriers are counted in place of the branes. If light has to act
-  on all matter, only the matter fields need counting. At least fifteen are needed, and the sets with fifteen are
-  exactly those whose matter is one family or its mirror image, with its charges fixed by Fermat's last theorem for
-  cubes. All this was put together after the answer was known, and it has choices. If light has to act on some matter
-  only and the matter fields are counted first, a set with eight branes and fourteen fields is smaller. If light counts
-  among the forces that keep matter massless, three single branes are enough. Any number of families meets the demands,
-  and only the words "as few as possible" leave one.
+  with the lock of six. The same comes out if the force carriers, `n²` for a stack of `n` branes, are counted in place
+  of the branes. If light has to act on all matter, only the matter fields need counting. At least fifteen are needed,
+  and the sets with fifteen are exactly those whose matter is one family or its mirror image, with its charges fixed by
+  Fermat's last theorem for cubes. All this was put together after the answer was known, and it has choices. If light
+  has to act on some matter only and the matter fields are counted first, a set with eight branes and fourteen fields is
+  smaller. If light counts among the forces that keep matter massless, three single branes are enough. Any number of
+  families meets the demands, and only the words "as few as possible" leave one.
 * **The smallest closing sets with lasting matter and light** (`smallest_closing_set`, `both_doublet_numbers_close`,
   `smallest_closing_set_iff`, `strings_are_matter_fields`, `smallest_closing_set_with_light`,
   `families_with_light_close`, `smallest_closing_set_with_light_iff`,
@@ -635,7 +637,7 @@ singles the group out, and the facts that limit the answer.
   with all charges, and nothing else. The two branes of the weak force and the three of the strong one come out too. The
   three families are no surprise, because it is known since 1973 that mixing can tell matter from antimatter only from
   three families on (`matter_differs_iff`). But that leptons then come in as many whole families is no part of the
-  demands. For one, two or three families of quarks whole families are the smallest matter, and for no other number. If
+  demands. For one, two or three families of quarks whole families are the smallest matter, and for no larger number. If
   the Higgs field is to give a mass to at least two neutrinos as well, in the same way as to the other matter, by
   couplings that each join one string on its stack with one string off it, the smallest matter has two more strings,
   which feel none of the forces, and one neutrino gets no mass from these couplings. Models of that kind are in print
@@ -721,43 +723,44 @@ singles the group out, and the facts that limit the answer.
 * **Light beside a strong force** (`familyTrace_sub_inv`, `family_symmetric_iff`, `family_chirality`,
   `light_beside_iff`, `lightBeside_iff`, `lightBeside_five`, `light_is_unique`, `copies_equal`): for a matrix `g` of
   determinant one on an odd number `n` of directions, the trace of `g` on the even antisymmetric powers minus that of
-  `g⁻¹` is `det (1 − g)`, so `g` treats left and right alike exactly when it fixes a vector. A circle beside an `SU(p)`
-  on `p ≥ 2` of the directions therefore sees one family as equivalent to its dual exactly when it leaves one of the
-  other directions neutral, and a nontrivial circle of this kind exists exactly when at least two directions are left
-  over. Of `5 + 0`, `4 + 1` and `3 + 2` only the last has one beside its larger force, and it is the electric charge.
-  The identity is textbook; the selection was found after the answer was known, takes "there is light" as an input and
-  contains no number theory. With the Standard Model's hypercharges the five kinds of multiplets come in equal numbers,
-  and the anomalies leave that number free.
+  `g⁻¹` is `det (1 − g)`, so `g` treats left and right alike exactly when it fixes a vector. An `SU(p)` on `p ≥ 2` of
+  the directions and a circle in `SU(n)` that commutes with this `SU(p)` therefore together see one family as equivalent
+  to its dual exactly when the circle leaves one of the other directions neutral, and a nontrivial circle of this kind
+  exists exactly when at least two directions are left over. Of `5 + 0`, `4 + 1` and `3 + 2` only the last has one
+  beside its larger force, and it is the electric charge. The identity is textbook; the selection was found after the
+  answer was known, takes "there is light" as an input and contains no number theory. With the Standard Model's
+  hypercharges the colour, mixed and gravitational anomalies cancel exactly when the five kinds of multiplets come in
+  equal numbers, and these anomalies leave that number free.
 * **Light, heavy matter and one Higgs field** (`cubic_total`, `families_complete`, `netFamilies_pairs`,
   `mirrorPairs_iff`, `light_with_heavy_matter_iff`, `lightAlone_iff`, `three_plus_two_iff`, `two_colours_too`): let two
   forces, `SU(p)` and `SU(q)`, act on `p` and on `q` of five places or more, and let the matter be whole numbers of
-  kinds on the sets of places, with a net number of families, counted on five places, that is not zero. Light under
-  which everything coloured or charged can be heavy exists beside `p ≥ 3` colours exactly when the cubic anomaly cancels
-  and `p = 3`, and it is then the electric charge. If one Higgs field also has to leave only light beside the strong
-  force, `p = 3` and `q = 2` follow; at least three colours are then there from the start, because five places or more
-  are put in. The demands are taken from our world, and the number of families stays open. For pairs and single places,
-  with at least three colours put in, Gato-Rivera and Schellekens reach the same split from demands of this kind (arXiv
-  1401.1782).
+  kinds on the sets of places, with a net number of families, counted on five places, that is not zero. Light whose
+  charges add up to zero and are not all zero, and under which everything coloured or charged can be heavy, exists
+  beside `p ≥ 3` colours exactly when the cubic anomaly cancels and `p = 3`, and it is then the electric charge. If one
+  Higgs field also has to leave only light beside the strong force, `p = 3` and `q = 2` follow; at least three colours
+  are then there from the start, because five places or more are put in. The demands are taken from our world, and the
+  number of families stays open. For pairs and single places, with at least three colours put in, Gato-Rivera and
+  Schellekens reach the same split from demands of this kind (arXiv 1401.1782).
 * **Each kind of matter at most once** (`once_each_gives_three`, `once_each_eleven`): if every size of set is used at
   most once and the cubic anomaly cancels, five to ten places carry at most one net family, and on eleven places a net
   number above one is three, as in Georgi's model of 1979. The rule is a matter of taste, and "more than one family" is
   asked for.
 * **Two hidden directions** (`hidden_three_two_iff`, `hidden_directions_iff`, `hidden_two_unlike`): for five places in
   two blocks and families that are exactly alike, the anomaly conditions that Dobrescu and Poppitz and Borghini,
-  Gouverneur and Tytgat print for six dimensions can be met exactly for `3 + 2` and a multiple of three families. Six
-  families pass too, unlike families need neither the multiple of three nor the split, and nobody has seen hidden
-  directions.
+  Gouverneur and Tytgat print for six dimensions, not counting the two conditions with gravity, can be met exactly for
+  `3 + 2` and a multiple of three families. Six families pass too, unlike families need not come in threes (and do not
+  need the split, after Borghini, Gouverneur and Tytgat; not formalised), and nobody has seen hidden directions.
 * **Twisted colour** (`twisted_dim_dvd`, `twisted_copies_dvd`, `twisted_descent_iff`, `twisted_weights_fixed`): a
   division algebra of dimension `n²` acts only on spaces whose dimension is a multiple of `n²`. So if the colour group
   is written over a number field with the help of a division algebra of dimension nine, a quark field with components in
   that field comes in multiples of three copies. States without net colour, determinants and traces need one copy only:
   the multiple of three rests on a demand on the quark field, not on anything that can be measured.
 * **Whole-number light rays** (`no_chirality_over_two_fields`, `light_ray_of_odd_copies`, `one_copy_iff_light_ray`,
-  `light_cone_pair`): suppose that spacetime has a quadratic form with rational coefficients and that the matter fields
-  have components in a number field. Left and right can then differ only if the form and the charges need the same
-  imaginary quadratic field, and an odd number of left-handed copies needs a light ray through a point with rational
-  coordinates. As for twisted colour, this is a demand on the components of the fields, not on anything that can be
-  measured.
+  `light_cone_pair`): suppose that spacetime has a quadratic form with rational coefficients. If the matter fields have
+  rational components, left and right can differ only if the form and the charges need the same imaginary quadratic
+  field. If the fields have components in the quadratic field that the form needs, an odd number of left-handed copies
+  needs a light ray through a point with rational coordinates. As for twisted colour, this is a demand on the components
+  of the fields, not on anything that can be measured.
 * **Couplings that need five variables, and three** (`wedgePair_conj`, `wedgePair_decomposable`,
   `coupling_two_tens_five`, `coupling_two_tens_iff`, `coupling_three_vectors_three`, `coupling_three_vectors_iff`): a
   coupling of two antisymmetric tensors and a vector, linear in each, not zero, and unchanged by every matrix of
@@ -808,10 +811,10 @@ singles the group out, and the facts that limit the answer.
   is the shadow of the unit cube with `n` directions along the cube's long diagonal, and the cell's `2ⁿ − 2` corners are
   the shadows (`cornerShadow`) of the cube's corners without the two ends of that diagonal. The farther out a corner
   lies, the fewer forces are left there, and the farthest corners are the points of space farthest from the whole grid.
-  Coloured like a chessboard, the cube's corners fall into two opposite halves that are each balanced exactly for odd
-  `n ≥ 5`. For five places one half is a Standard Model family with a right-handed neutrino, and a farthest corner
-  leaves `S(U(2) × U(3))`. Each part is known or elementary, and the parts were put together after the answer was known.
-  One family comes out, not three, and no mass or strength.
+  Colour the cube's corners like a chessboard. For `n ≥ 2`, two things hold together exactly if `n` is odd and at least
+  five: the two colours are opposite halves, and each is balanced. For five places one half is a Standard Model family
+  with a right-handed neutrino, and a farthest corner leaves `S(U(2) × U(3))`. Each part is known or elementary, and the
+  parts were put together after the answer was known. One family comes out, not three, and no mass or strength.
 * **A home for the Higgs field** (`higgs_home`, `higgs_home_charges`, `higgs_home_unique`, `higgs_home_six`,
   `higgs_home_conditions`, `mirrors_keep_iff`, `mirrors_flip_iff`, `higgs_home_fields`, `higgs_hexagon`,
   `tilt_alone_keeps_directions`, `tilt_into_mirror`, `tilt_keeps_iff`, `tilt_keeps_charge`, `tilt_keeps_fields`,
@@ -12496,9 +12499,9 @@ number of full turns. The proof measures the shears in the grid of the charges. 
 as in `turns_need_pieces`. For `N ≥ 3` pieces that stretch no direction close up with at most one shear left over anyway
 (`alike_copies_close`). So on breaks whose strengths add up to twelve three or more alike copies of everything are
 exactly three. For the breaks of an equation the same limits follow from a theorem on polynomials
-(`alike_breaks_at_most_five`), and in other words they are known, see there. That pieces sit on breaks, that all copies
-are alike, that there are three or more of them and that the strengths add up to twelve are choices, made after the
-answer was known. -/
+(`alike_breaks_at_most_five`), and the limit of three is known in another form, see there. That pieces sit on breaks,
+that all copies are alike, that there are three or more of them and that the strengths add up to twelve are choices,
+made after the answer was known. -/
 theorem alike_copies_limit {ι : Type*} {p q : ι → ℤ} {N s : ℕ} {P Q : ℤ} {l : List ι}
     (h : ∀ j ∈ l, ∀ k ∈ l, (N : ℤ) ∣ p j * q k - q j * p k) (hne : ∃ j ∈ l, ∃ k ∈ l, p j * q k ≠ q j * p k)
     (hPQ : IsCoprime P Q) (hclose : planeShear s P Q * roundTrip p q l = 1) :
@@ -14521,8 +14524,9 @@ the number of pieces does not have to be put in. With light and a strong force t
 one definition (`StackRule`). It can be met with three families and with no other number (`stack_rule_iff`). It was put
 together with the answer known, and that pieces close up, go round only once and carry alike copies are choices. Nothing
 here is a reason why nature should make them. The rule also leaves particles over that should not be there. Images in a
-mirror can remove them, but not together with three families, if the pieces close up exactly, no piece is empty and no
-piece but perhaps the weak stack is its own image (`own_image_even`, `never_three_without_empty_pieces`). -/
+mirror can remove them, but not together with three families, if the strong and the weak force live on one stack each,
+the pieces close up exactly and balance, hypercharge has no anomaly, no piece is empty and no piece but perhaps the weak
+stack is its own image (`own_image_even`, `never_three_without_empty_pieces`). -/
 
 section BothSides
 
@@ -15005,8 +15009,8 @@ same equation, so a part of a curve that counts twice is counted twice. -/
 def massCurve {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (x y z : ℂ) : ℂ :=
   (z • (1 : Matrix (Fin n) (Fin n) ℂ) + x • A + y • B).det
 
-/-- The determinant of `A B - B A`. For three families this is C. Jarlskog's determinant. It changes its sign if matter
-is exchanged for antimatter (`antimatter_is_the_opposite_point`). -/
+/-- The determinant of `A B - B A`. For three families this is C. Jarlskog's determinant, and it changes its sign if
+matter is exchanged for antimatter (`antimatter_is_the_opposite_point`). -/
 def oddNumber {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : ℂ := (A * B - B * A).det
 
 /-- The number `tr (A²) tr (B²) / 2 - tr (A² B²)`. For three families it is the same for matter and antimatter
@@ -16234,10 +16238,10 @@ theorem trace_anomaly_weight (w : ℚ) :
   · rintro rfl n₀ nh n₁ n₀' h1 h2 h3
     linear_combination (8 / 15 : ℚ) * h1 - (2 / 15 : ℚ) * h2 + (3 / 5 : ℚ) * h3
 
-/-- **Colours and families from `nh = 4 n₁`.** Take the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)`, with `n * n + 3`
-vectors, and `N` copies of the family `Q, u^c, d^c, L, e^c, ν^c` with `n` colours, `4n + 4` Weyl fermions each. The
-condition `nh = 4 n₁` of `trace_anomaly_ray` holds exactly for `n = 1, N = 2` and for `n = 3, N = 3`. Without `ν^c`,
-`4n + 3` Weyl fermions per family, it holds exactly for `n = N = 4`. -/
+/-- **Colours and families from `nh = 4 n₁`.** Take the gauge algebra `su(2) ⊕ su(n) ⊕ u(1)`, with `n * n + 3` vectors,
+and `N` copies of the family `Q, u^c, d^c, L, e^c, ν^c` with `n ≥ 1` colours, `4n + 4` Weyl fermions each. The condition
+`nh = 4 n₁` of `trace_anomaly_ray` holds exactly for `n = 1, N = 2` and for `n = 3, N = 3`. Without `ν^c`, `4n + 3` Weyl
+fermions per family, it holds exactly for `n = N = 4`. -/
 theorem trace_anomaly_colours {n N : ℕ} (hn : 1 ≤ n) :
     (N * (4 * n + 4) = 4 * (n * n + 3) ↔ (n = 1 ∧ N = 2) ∨ (n = 3 ∧ N = 3)) ∧
       (N * (4 * n + 3) = 4 * (n * n + 3) ↔ n = 4 ∧ N = 4) := by
@@ -21328,10 +21332,10 @@ end MirrorImages
 /-! ### Families that stand alone, with images in a mirror
 
 Stacks without images bring further particles along with the families (`doublets_left_over`). Images in a mirror can
-remove them. But if pieces close up exactly with their images and no piece is empty, this does not happen for three
-families, as long as the strong and the weak force live on one stack each and no piece but perhaps the weak stack is its
-own image (`own_image_even`, `never_three_without_empty_pieces`). Two families and four can stand alone, and with empty
-pieces three can (`mirrored_three_families_alone`). -/
+remove them. But if pieces close up exactly with their images and balance, hypercharge has no anomaly and no piece is
+empty, this does not happen for three families, as long as the strong and the weak force live on one stack each and no
+piece but perhaps the weak stack is its own image (`own_image_even`, `never_three_without_empty_pieces`). Two families
+and four can stand alone, and with empty pieces three can (`mirrored_three_families_alone`). -/
 
 section StandAlone
 
@@ -21873,24 +21877,24 @@ private theorem never_three_of_five {ι : Type*} [DecidableEq ι] {S : Finset ι
   omega
 
 /-- **Let stacks of branes close up exactly with their images in a mirror and balance, each with an image of its own and
-none of them empty. If the strong force lives on one stack of three and the weak force on one stack of two, and there
-are no coloured particles beside the quarks and antiquarks of the families and no triplets of the weak force, then there
-are not three families.** The stack `a` has three branes, the stack `b` two, and every further stack may have any number
-but zero. The number `m i j` counts the arrows from `i` to `j`. The hypercharge of a brane is `Y`, in sixths, and the
-opposite for its image, and an arrow from `i` to `j` has the hypercharge `Y j - Y i`. The charges of all branes and
-images add up to four times the charge `(x, y)` of the mirror plane, and the hypercharge has no anomaly. The last four
-conditions are about the matter. There are no colour sextets and no triplets of the weak force. Every string between the
-strong stack and the weak one or its image has the hypercharge of a quark doublet. Every string between the strong stack
-and a further stack or its image is an antiquark and has the hypercharge of a down or an up antiquark. Strings from the
-strong stack to its own image that are not sextets have a colour as well. They can be down antiquarks, and no condition
-is put on them. All other matter is free too, for example more doublets of the weak force or fields without charge. The
-families are counted by their quark doublets, those that run from the strong stack to the weak one or its image less
-those that run the other way. If moreover the weak stack has no hypercharge and all further stacks have odd numbers of
-branes, as single branes do, the number of families is even. So with images, too, three families do not stand alone.
-Four can (`mirrored_two_and_four_families`). The proof compares odd and even numbers. The strengths of the stacks,
-without their images, add up to an even number (`strengths_count_turns`). But for three families it follows from the
-other conditions that only three stacks have a charge at all, the first two and one single brane, and that all three
-strengths are odd. -/
+none of them empty. If the strong force lives on one stack of three and the weak force on one stack of two, the
+hypercharge has no anomaly, and there are no coloured particles beside the quarks and antiquarks of the families and no
+triplets of the weak force, then there are not three families.** The stack `a` has three branes, the stack `b` two, and
+every further stack may have any number but zero. The number `m i j` counts the arrows from `i` to `j`. The hypercharge
+of a brane is `Y`, in sixths, and the opposite for its image, and an arrow from `i` to `j` has the hypercharge
+`Y j - Y i`. The charges of all branes and images add up to four times the charge `(x, y)` of the mirror plane, and the
+hypercharge has no anomaly. The last four conditions are about the matter. There are no colour sextets and no triplets
+of the weak force. Every string between the strong stack and the weak one or its image has the hypercharge of a quark
+doublet. Every string between the strong stack and a further stack or its image is an antiquark and has the hypercharge
+of a down or an up antiquark. Strings from the strong stack to its own image that are not sextets have a colour as well.
+They can be down antiquarks, and no condition is put on them. All other matter is free too, for example more doublets of
+the weak force or fields without charge. The families are counted by their quark doublets, those that run from the
+strong stack to the weak one or its image less those that run the other way. If moreover the weak stack has no
+hypercharge and all further stacks have odd numbers of branes, as single branes do, the number of families is even. So
+with images, too, three families do not stand alone. Four can (`mirrored_two_and_four_families`). The proof compares odd
+and even numbers. The strengths of the stacks, without their images, add up to an even number (`strengths_count_turns`).
+But for three families it follows from the other conditions that only three stacks have a charge at all, the first two
+and one single brane, and that all three strengths are odd. -/
 theorem never_three_without_empty_pieces {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Matrix (Fin 2) (Fin 2) ℤ}
     (hR : IsMirror R) {p q : ι → ℤ} {l : List ι} (hl : l.Nodup) (hall : ∀ i, i ∈ l) {a b : ι} (hab : a ≠ b)
     {n : ι → ℕ} (hn : n a = 3 ∧ n b = 2 ∧ ∀ i, 1 ≤ n i) {Y : ι ⊕ ι → ℤ} (hY : ∀ i, Y (.inr i) = -Y (.inl i))
@@ -22943,8 +22947,8 @@ families fit with no piece empty, beside many further particles that all have pa
 (`three_families_every_piece_filled`). But two families pass as well (`two_families_with_every_mass`).
 
 The last result is about the smallest set that closes up exactly by itself, four pieces, with its images added. If no
-arrows run between the strong stack and its image, which the quarks need for their masses, such a set carries three
-families, a multiple of six or none (`four_pieces_with_images`). -/
+arrows run between the strong stack and its image, which, without colour sextets, the quarks need for their masses, such
+a set carries three families, a multiple of six or none (`four_pieces_with_images`). -/
 
 section EveryMass
 
@@ -30423,14 +30427,14 @@ The smallest set of the last section with two full turns has three families, but
 simple charge. A charge is simple if its two numbers are coprime, and single branes at one point of a hidden space have
 such charges in known cases (C. P. Herzog and J. Walcher, arXiv hep-th/0306298, p. 35). So here all stacks get simple
 charges. A single strong stack without arrows to its own image then carries exactly one family
-(`simple_charges_odd_families`). So let there be any number of strong stacks, on different places, and one single brane
-that brings all leptons (`StrongStacksOnTrip`).
+(`simple_charges_odd_families`). So let there be any number of strong stacks and one single brane that brings all
+leptons, on different places and none on the place of the image of a strong stack (`StrongStacksOnTrip`).
 
-All of them then have the same charge, and either each carries exactly one family of quarks or each carries exactly two
-(`strong_stacks_carry_families`). On a trip with one full turn there is room for at most three strong stacks, with one
-family each (`strong_stacks_limited_by_turns`), and one, two and three occur (`three_strong_stacks_on_one_turn`). With
-at most two full turns every number of families from one to eight fits, and so do twelve and sixteen
-(`families_on_several_strong_stacks_iff`).
+All strong stacks then have the same charge, and either each carries exactly one family of quarks or each carries
+exactly two (`strong_stacks_carry_families`). On a trip with one full turn there is room for at most three strong
+stacks, with one family each (`strong_stacks_limited_by_turns`), and one, two and three occur
+(`three_strong_stacks_on_one_turn`). With at most two full turns every number of families from one to eight fits, and so
+do twelve and sixteen (`families_on_several_strong_stacks_iff`).
 
 The flaws that three families have in `one_turn_with_mirror_at_most_three` do not occur here. But every strong stack has
 a strong force of its own, and nothing here says what merges these forces into one. Theories with one strong force for
@@ -30915,12 +30919,13 @@ private theorem strong_traces {e f V : ℤ × ℤ} {ε K i j : ℤ} (hε : ε = 
       rw [trace_of_row, a1, a2, a3]
       linear_combination (i * j - (i + j) - (j - i)) * hε' - 2 * hij
 
-/-- **Let all stacks have simple charges, let the strong stacks lie apart from their images and carry families, and let
-one single brane on a place of its own bring all leptons, as in `StrongStacksOnTrip`. A round trip with one full turn
-then has room for at most three strong stacks, and each of them carries exactly one family. A trip with at most two full
-turns has room for at most eight strong stacks, and one with at most `t` full turns for at most `6 t - 2`.** So with one
-full turn there are at most three families, each with a strong force of its own. This depends on the single brane, which
-brings all leptons and has a place of its own: see `four_families_with_leptons_as_a_fourth_colour`.
+/-- **Let all stacks have simple charges, let the strong stacks carry families and lie apart from their images, whose
+places hold no other stack, and let one single brane on a place of its own bring all leptons, as in
+`StrongStacksOnTrip`. A round trip with one full turn then has room for at most three strong stacks, and each of them
+carries exactly one family. A trip with at most two full turns has room for at most eight strong stacks, and one with at
+most `t` full turns for at most `6 t - 2`.** So with one full turn there are at most three families, each with a strong
+force of its own. This depends on the single brane, which brings all leptons and has a place of its own: see
+`four_families_with_leptons_as_a_fourth_colour`.
 
 The reason in short: the mirror turns the charge of every strong stack round, and up to the sign there is only one
 simple charge that it turns round. So all strong stacks have the same charge. Pieces on the axis of the mirror can be
@@ -31249,20 +31254,23 @@ for no more. No surface occurs in Lean, and it is not shown that one belongs to 
 
 With a mirror, everything at such a point fits on a trip with one full turn (`point_fits_on_one_turn`). So the limit of
 the last section holds there, and no full turn is asked for: if every strong stack carries families and lies apart from
-its image, and one single brane brings all leptons, there are one, two or three strong stacks with one family each
-(`families_at_one_point_with_mirror_iff`). Places may stay empty. A single strong stack carries one family or three, and
-three only at the price that is known from `one_turn_with_mirror_at_most_three` (`one_strong_stack_at_one_point`).
+its image, whose place holds no other stack, and one single brane brings all leptons, there are one, two or three strong
+stacks with one family each (`families_at_one_point_with_mirror_iff`). Places may stay empty. A single strong stack
+carries one family or three, and three only at the price that is known from `one_turn_with_mirror_at_most_three`
+(`one_strong_stack_at_one_point`).
 
-If a stack sits on every place, no mirror is needed for such a limit. With three colours there are then two or three
-families. The number of colours is not put in here: with at least two colours, three families come with three colours,
-two with three or four, and eight with two (`families_and_colours_filling_a_point_iff`). With a mirror and a stack on
-every place there are two or three families (`families_filling_a_point_with_mirror_iff`). With neither a mirror nor a
-stack on every place four families fit (`four_families_at_one_point_without_mirror`).
+If a stack sits on every place, all charges balance and two single branes bring one family of leptons for each family of
+quarks, no mirror is needed for such a limit. With three colours there are then two or three families. The number of
+colours is not put in here: with at least two colours, three families come with three colours, two with three or four,
+and eight with two (`families_and_colours_filling_a_point_iff`). With a mirror and a stack on every place there are two
+or three families (`families_filling_a_point_with_mirror_iff`). With neither a mirror nor a stack on every place four
+families fit (`four_families_at_one_point_without_mirror`).
 
 The numbers also depend on where the leptons sit. If a stack sits on every place, the leptons are a fourth colour and
 the single brane is not its own image, three or four families fit with a mirror
-(`fourth_colour_filling_a_point_with_mirror`). Without a mirror, with the leptons as one more colour and with at least
-two colours, there are exactly eight (`further_colour_filling_a_point`, `eight_families_with_a_further_colour`).
+(`fourth_colour_filling_a_point_with_mirror`). Without a mirror, if a stack sits on every place, all charges balance and
+hypercharge has no anomaly, with the leptons as one more colour and with at least two colours, there are exactly eight
+(`further_colour_filling_a_point`, `eight_families_with_a_further_colour`).
 
 One more demand leaves no number but three in any of these cases with a stack on every place. It is that the strong
 stacks lie side by side, with no other stack between two of them (`SideBySide`). The eight families of the last case do
@@ -32320,10 +32328,10 @@ private theorem filled_positions {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {
 
 /-- **Let a mirror carry the places of one point into each other, and let every place hold a strong stack, the weak
 stack, which is its own image, a single brane that brings all leptons, so that hypercharge has no anomaly, or an image
-of one of these, all with simple charges. If every strong stack carries families and lies apart from its image, there
-are exactly two or three families, each with a strong stack of its own. If the strong stacks lie side by side, there are
-exactly three.** The stacks are those of `StrongStacks`, on the places of `FilledWithMirror`. How many places there are
-is not given. -/
+of one of these, all with simple charges. If every strong stack carries families and lies apart from its image, whose
+place holds no other stack, there are exactly two or three families, each with a strong stack of its own. If the strong
+stacks lie side by side, there are exactly three.** The stacks are those of `StrongStacks`, on the places of
+`FilledWithMirror`. How many places there are is not given. -/
 theorem strong_stacks_filling_a_point_with_mirror {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι}
     {s : Finset ι} {b c : ι} {l : List ι} {x y k : ℤ} (h : StrongStacks R p q s b c x y)
     (hl : FilledWithMirror R p q σ s b c l k) :
@@ -32393,11 +32401,11 @@ structure FourthColour {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : ι �
   apart : ∀ i ∈ s, (R 0 0 * p i + R 0 1 * q i) * q i - (R 1 0 * p i + R 1 1 * q i) * p i = 0
 
 /-- **If every strong stack has a fourth brane for the leptons, exactly three or four families fill a point with a
-mirror, with simple charges only, with every strong stack apart from its image and with a single brane that is not its
-own image. Each family has a strong stack of its own. If the strong stacks lie side by side, there are exactly three.**
-The stacks are those of `FourthColour`, on the places of `FilledWithMirror`, and at least one step is left, as at every
-point. So whether four families fit depends on the place of the leptons, unless the strong stacks have to lie side by
-side. -/
+mirror, with simple charges only, with every strong stack apart from its image, whose place holds no other stack, and
+with a single brane that is not its own image. Each family has a strong stack of its own. If the strong stacks lie side
+by side, there are exactly three.** The stacks are those of `FourthColour`, on the places of `FilledWithMirror`, and at
+least one step is left, as at every point. So whether four families fit depends on the place of the leptons, unless the
+strong stacks have to lie side by side. -/
 theorem fourth_colour_filling_a_point_with_mirror {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {p q : ι → ℤ} {σ : ι → ι}
     {s : Finset ι} {b c : ι} {l : List ι} {k : ℤ} (h : FourthColour R p q σ s b c)
     (hl : FilledWithMirror R p q σ s b c l k) (hk : 0 < k) :
@@ -32799,9 +32807,10 @@ structure StrongStacksAtPoint {ι : Type*} (R : Matrix (Fin 2) (Fin 2) ℤ) (p q
 
 /-- **Let a mirror carry the places of one point into each other, and let strong stacks, a weak stack that is its own
 image and a single brane lie on different places, with simple charges only. If every strong stack carries families and
-lies apart from its image, and the single brane brings all leptons, so that hypercharge has no anomaly, there are at
-most three strong stacks, with exactly one family each.** The stacks are those of `StrongStacksAtPoint`. Other places
-may be empty. One full turn is not asked for, because it follows (`point_fits_on_one_turn`).
+lies apart from its image, whose place holds no other stack, and the single brane brings all leptons, so that
+hypercharge has no anomaly, there are at most three strong stacks, with exactly one family each.** The stacks are those
+of `StrongStacksAtPoint`. Other places may be empty. One full turn is not asked for, because it follows
+(`point_fits_on_one_turn`).
 
 That there are no more than four can be counted. There are at most eleven places. Every strong stack needs two, for
 itself and for its image, the single brane needs two as well, and the weak stack one. Four strong stacks would fill
@@ -32938,10 +32947,10 @@ private theorem fourth_colour_of {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ} {
 
 /-- **Let a mirror carry the places of one point into each other, and let strong stacks, a weak stack that is its own
 image and a single brane lie on different places, with simple charges only. Let every strong stack carry families and
-lie apart from its image, and let the single brane bring all leptons, so that hypercharge has no anomaly. Then there can
-be one, two or three families in all, and no other number.** The stacks are those of `StrongStacksAtPoint`, and `N`
-counts the quark doublets on all strong stacks together. How many places and how many strong stacks there are is not
-given, and places may be empty. -/
+lie apart from its image, whose place holds no other stack, and let the single brane bring all leptons, so that
+hypercharge has no anomaly. Then there can be one, two or three families in all, and no other number.** The stacks are
+those of `StrongStacksAtPoint`, and `N` counts the quark doublets on all strong stacks together. How many places and how
+many strong stacks there are is not given, and places may be empty. -/
 theorem families_at_one_point_with_mirror_iff {N : ℕ} :
     (∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n)) (b c : Fin n)
       (l : List (Fin n)) (x y : ℤ) (k : ℕ), StrongStacksAtPoint R p q σ s b c l x y k ∧
@@ -32969,11 +32978,13 @@ theorem families_at_one_point_with_mirror_iff {N : ℕ} :
 
 /-- **Let a mirror carry the places of one point into each other, and let every place hold a strong stack, the weak
 stack, which is its own image, a single brane or an image of one of these, with simple charges only. Let every strong
-stack carry families and lie apart from its image, and let hypercharge have no anomaly. If the single brane brings all
-leptons, there can be two or three families, and no other number. If the leptons are a fourth colour and the single
-brane is not its own image, there can be three or four, and no other number. If the strong stacks have to lie side by
-side, there are exactly three families in both cases.** The stacks are those of `StrongStacks` and of `FourthColour`, on
-the places of `FilledWithMirror`. How many places and how many strong stacks there are is not given. -/
+stack carry families and lie apart from its image, whose place holds no other stack, and let hypercharge have no
+anomaly. If the single brane brings all leptons, there can be two or three families, and no other number. If the leptons
+are a fourth colour and the single brane is not its own image, there can be three or four, and no other number. If the
+strong stacks have to lie side by side, there are exactly three families in both cases.** The stacks are those of
+`StrongStacks` and of `FourthColour`, on the places of `FilledWithMirror`, and with the leptons as a fourth colour it is
+asked that at least one step is left, as at every point. How many places and how many strong stacks there are is not
+given. -/
 theorem families_filling_a_point_with_mirror_iff {N : ℕ} :
     ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n)) (b c : Fin n)
         (l : List (Fin n)) (x y k : ℤ), StrongStacks R p q s b c x y ∧ FilledWithMirror R p q σ s b c l k ∧
@@ -33919,12 +33930,12 @@ private theorem one_family_if_leptons_apart {ι : Type*} {R : Matrix (Fin 2) (Fi
   · rw [Finset.sum_singleton, hdx, hdy, hsum]
 
 /-- **Let a mirror carry the places of one point into each other and keep the weak stack and no other place. Let all
-charges be simple, let every strong stack carry families and lie apart from its image, let the stacks lie on different
-places, and let them be able to stay together. If the leptons are a fourth colour, there can be one, two or three
-families, and no other number. If a single brane brings all leptons, so that hypercharge has no anomaly, there can be
-one family, and no other number.** The stacks are those of `FourthColour` and of `StrongStacksAtPoint`. Places may be
-empty, and `K` counts the quark doublets on all strong stacks together. How many places and how many strong stacks there
-are is not given. -/
+charges be simple, let every strong stack carry families and lie apart from its image, whose place holds no other stack,
+let the stacks lie on different places, and let them be able to stay together. If the leptons are a fourth colour, there
+can be one, two or three families, and no other number. If a single brane brings all leptons, so that hypercharge has no
+anomaly, there can be one family, and no other number.** The stacks are those of `FourthColour` and of
+`StrongStacksAtPoint`. Places may be empty, and `K` counts the quark doublets on all strong stacks together. How many
+places and how many strong stacks there are is not given. -/
 theorem families_staying_together_with_mirror_iff {K : ℕ} :
     ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n))
         (b c : Fin n) (l : List (Fin n)) (k : ℕ), FourthColour R p q σ s b c ∧ PointWithMirror R p q σ b l k ∧
@@ -34018,12 +34029,12 @@ private theorem no_other_own_image {ι : Type*} {R : Matrix (Fin 2) (Fin 2) ℤ}
 
 /-- **Let a mirror carry the places of one point into each other, and let every place hold a strong stack, the weak
 stack, which is its own image, a single brane or an image of one of these. Let all charges be simple, let every strong
-stack carry families and lie apart from its image, and let the stacks be able to stay together. If the leptons are a
-fourth colour and the single brane is not its own image, there are exactly three families. If the single brane brings
-all leptons, so that hypercharge has no anomaly, there are no such stacks.** The stacks are those of `FourthColour` and
-of `StrongStacks`, on the places of `FilledWithMirror`, and at least one step is left, as at every point. So of the
-numbers in `families_filling_a_point_with_mirror_iff` only the three families with the leptons as a fourth colour are
-left. -/
+stack carry families and lie apart from its image, whose place holds no other stack, and let the stacks be able to stay
+together. If the leptons are a fourth colour and the single brane is not its own image, there are exactly three
+families. If the single brane brings all leptons, so that hypercharge has no anomaly, there are no such stacks.** The
+stacks are those of `FourthColour` and of `StrongStacks`, on the places of `FilledWithMirror`, and at least one step is
+left, as at every point. So of the numbers in `families_filling_a_point_with_mirror_iff` only the three families with
+the leptons as a fourth colour are left. -/
 theorem families_filling_a_point_and_staying_together_iff {K : ℕ} :
     ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n))
         (b c : Fin n) (l : List (Fin n)) (k : ℤ), FourthColour R p q σ s b c ∧ FilledWithMirror R p q σ s b c l k ∧
@@ -34391,8 +34402,9 @@ strong stacks together had before (`bound_stacks_carry_all_families`). The other
 families, with a simple charge for the weak stack and with the strong stack apart from its image. They always come from
 strong stacks with simple charges in this way (`three_stacks_are_bound_stacks`). So a strong stack with three times a
 simple charge can be read as three strong stacks with simple charges that have bound. If the stacks start at one point
-with a mirror, as in the last section, one, two or three families are left after they have bound, and exactly three if a
-stack sat on every place (`families_on_bound_stacks_iff`).
+with a mirror that keeps the weak stack and no other place, and can stay together there, as in the last section, one,
+two or three families are left after they have bound, and exactly three if a stack sat on every place
+(`families_on_bound_stacks_iff`).
 
 Both ends of this are known. The three stacks with three families are in print since 2006 (D. Berenstein and S.
 Pinansky, arXiv hep-th/0610104, p. 2). And M. Wijnholt binds three equal branes at one point to a single one with three
@@ -34547,11 +34559,11 @@ theorem three_stacks_are_bound_stacks {ι : Type*} {R : Matrix (Fin 2) (Fin 2) �
   · rw [Finset.card_map, Finset.card_univ, Fintype.card_fin, hgdef]
 
 /-- **Let stacks with simple charges and with the leptons as a fourth colour lie at one point with a mirror that keeps
-the weak stack and no other place, let every strong stack lie apart from its image, and let the stacks be able to stay
-together. If they bind to three stacks with one strong force, these carry one, two or three families, and no other
-number. If every place at the point held a stack or the image of one, they carry exactly three.** The stacks at the
-point are those of `families_staying_together_with_mirror_iff` and, with every place filled, of
-`families_filling_a_point_and_staying_together_iff`. The three stacks with three families are in print (D. Berenstein
+the weak stack and no other place, let every strong stack lie apart from its image, whose place holds no other stack,
+and let the stacks be able to stay together. If they bind to three stacks with one strong force, these carry one, two or
+three families, and no other number. If every place at the point held a stack or the image of one, they carry exactly
+three.** The stacks at the point are those of `families_staying_together_with_mirror_iff` and, with every place filled,
+of `families_filling_a_point_and_staying_together_iff`. The three stacks with three families are in print (D. Berenstein
 and S. Pinansky, arXiv hep-th/0610104, p. 2). -/
 theorem families_on_bound_stacks_iff {K : ℕ} :
     ((∃ (n : ℕ) (R : Matrix (Fin 2) (Fin 2) ℤ) (p q N : Fin n → ℤ) (σ : Fin n → Fin n) (s : Finset (Fin n))

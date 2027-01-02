@@ -54,10 +54,10 @@ seven they are stacks of three, two, one and one (`seven_branes_with_light`). If
 stacks of branes, a stack of three would fit the strong force and a stack of two the weak force, and hypercharge would
 be one mixture of the charges of all stacks. Nothing says that nature is like this. Of the sets with seven branes, those
 with the fewest matter fields carry exactly one family of the Standard Model or its mirror image, with all hypercharges
-(`one_family_is_the_smallest_iff`, `strings_of_families_with_light`). The same sets come first if the force carriers are
-counted in place of the branes (`one_family_has_the_fewest_carriers_iff`). And whatever is built from these strings and
-feels neither the strong nor the weak force has a whole multiple of the positron's charge
-(`families_with_light_are_locked`).
+(`one_family_is_the_smallest_iff`, `strings_of_families_with_light`). The same sets come first if the force carriers,
+`n²` for a stack of `n` branes, are counted in place of the branes (`one_family_has_the_fewest_carriers_iff`). And
+whatever is built from these strings and feels neither the strong nor the weak force has a whole multiple of the
+positron's charge (`families_with_light_are_locked`).
 
 The branes need not be counted if light has to act on all matter (`LightActsOnAll`), as hypercharge does in a family
 without a right-handed neutrino. Then at least fifteen matter fields are needed, and the sets with fifteen are exactly
@@ -3187,7 +3187,7 @@ matter from antimatter (arXiv hep-ph/0205075, p. 4). What comes out here besides
 leptons there are and which charges all fields have, and that the weak force has two branes and the strong one three.
 The demands do not say that leptons come in families, that there are as many families of leptons as of quarks, or which
 charges they have. For one, two or three families of quarks this is so in the smallest sets
-(`families_are_the_smallest_matter_iff`), and for no other number (`whole_families_are_the_smallest_iff`). From four
+(`families_are_the_smallest_matter_iff`), and for no larger number (`whole_families_are_the_smallest_iff`). From four
 families of quarks on, three doublets of leptons with their partners, nine matter fields, can make room for one doublet
 with the charges `-1` and `-2` and its two partners, four matter fields. With three families of quarks this would take
 away the last neutrino.

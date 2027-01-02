@@ -81,9 +81,9 @@ Results that the head of `SMAnchor` does not list:
   equations between the masses and mixings of three families of quarks alone are right at every energy as soon as they
   are right at one. Two are possible, and they speak about the two ratios only. With two Higgs fields, one for each kind
   of quark, or with supersymmetry there are no independent ones at all. This is so in worlds without a massless quark
-  and with a difference between matter and antimatter. Between the masses of the electron, the muon and the tau alone
-  there is at most one independent equation, and one is possible, if the neutrinos have no mass or are their own
-  antiparticles. For masses such as ours it is about one ratio.
+  and with a difference between matter and antimatter. If the neutrinos have no mass or are their own antiparticles,
+  there is at most one independent equation between the masses of the electron, the muon and the tau alone, as long as
+  two of these masses are different and not zero, and one is possible. For masses such as ours it is about one ratio.
 * **Equations that tie the groups together** (`five_numbers_are_steady`, `rules_without_one_group_are_few`,
   `separate_rules_are_at_most_five`, `as_many_rules_are_possible`, `rules_without_one_group_follow_five_numbers`,
   `rules_for_every_list_of_particles`, `a_sixth_number_names_all_groups`): an equation may also name the quarks, the
@@ -158,9 +158,11 @@ Results that the head of `SMAnchor` does not list:
   equator when the ball gets more directions.
 * **What the law of change leaves open** (`any_values_at_one_energy`, `one_energy_fixes_the_others`,
   `the_law_names_no_energy`, `lepton_ratio_is_nearly_steady`, `quark_ratio_is_nearly_steady`): at one energy every list
-  of masses, mixings and strengths is possible, and it fixes the numbers at the others, but the law does not say which
-  energy a rule should name. The ratio of two masses hardly changes if both are light and, for quarks, if both mix in
-  nearly the same way with the heavy quarks of the other kind.
+  of masses, mixings and strengths is possible in which the three quarks of each kind have different masses, none of
+  them zero, and all numbers of a world at one energy fix its numbers at the others that its history reaches, but the
+  law does not say which energy a rule should name. The ratio of two masses of one kind hardly changes if both are light
+  and, for quarks, if both mix in nearly the same way with the heavy quarks of the other kind. All this is to first
+  order in the Standard Model, for neutrinos that have no mass or are their own antiparticles.
 * **Whether zooming brings the same numbers back** (`numbers_never_come_back`): if all numbers of a world are the same
   at two different energies and change by the law of first order in between, all of them are zero. So to this order the
   Standard Model does not look the same again after zooming in by any factor.
@@ -173,11 +175,12 @@ Results that the head of `SMAnchor` does not list:
   `special_ticks_can_give_any_masses`, `equal_links_end_as_squares`, `equal_ties_leave_one_giant`,
   `endless_ties_can_give_any_giants`, `masses_follow_the_own_values`, `fading_rule_gives_a_ladder`): if a ball gains one
   direction per tick, always by one and the same rule, and the sizes of all ties have a finite sum, its masses fill one
-  unbroken band. With `k` special ticks at most `k` masses lie above this band and at most `k` below it, and these can
-  have any values. If all directions are tied equally, one mass runs away and all others are equal. If the ties never
-  fade but repeat, several masses can run away, in any ratios. If every tick brings a value of its own, the masses
-  follow these values, up to the stretch of the band. If a rule without negative masses is multiplied by a factor whose
-  size never grows from tick to tick, the masses follow the square of this factor.
+  unbroken band. With `k` special ticks at most `k` masses lie above this band and at most `k` below it, and any `k`
+  masses are possible. If all directions are tied equally, one mass runs away and all others are equal. If the ties
+  never fade but repeat, several masses can run away, in any ratios. If every tick brings a value of its own, the masses
+  follow these values, up to the stretch of the band. If a rule with a finite sum of ties and with masses above a
+  positive bound is multiplied by a factor whose size never grows from tick to tick, the new masses follow the square of
+  this factor.
 * **A polynomial that builds itself** (`masses_are_zeros_of_a_growing_polynomial`, `linked_ticks_give_different_masses`,
   `every_tick_moves_every_mass`, `a_mass_stays_within_the_next_tie`, `a_special_first_tick_leaves_a_steady_mass`,
   `any_different_masses_from_linked_ticks`, `famous_polynomials_build_themselves`, `simplest_ties_know_the_primes`): if
@@ -185,9 +188,9 @@ Results that the head of `SMAnchor` does not list:
   of a polynomial that each tick makes from the last two. If no tie is zero, all masses of a tick are different, and
   none of them is still there at the next tick. But at every later tick there is a mass at most the size of the next tie
   away, and a mass that comes from a special first tick can nearly stand still. Every list of different masses is
-  possible. If every new direction has the value 2 and the tie −1 to the one before, the product of all masses after `n`
-  ticks is `n + 1`, and `n + 1` is a prime number exactly if all these masses are there for the first time. In this ball
-  each tick also splits a prime, or the number 1, into its new masses (`each_tick_splits_a_prime`).
+  possible. If every new direction has the value 2 and the tie −1 to the one before, the product of all masses after
+  `n ≥ 1` ticks is `n + 1`, and `n + 1` is a prime number exactly if all these masses are there for the first time. In
+  this ball each tick also splits a prime, or the number 1, into its new masses (`each_tick_splits_a_prime`).
 * **A ball without a favourite** (`no_favourite_leaves_one_function`, `square_root_ties_have_no_favourite`,
   `masses_rest_like_equal_charges`, `no_favourite_leaves_no_big_gap`): suppose that every new direction is tied equally
   strongly to all states with a definite mass that are already there, and that this strength and the value of the new
@@ -225,9 +228,9 @@ Results that the head of `SMAnchor` does not list:
   earlier one. Read at whole ticks, which is a reading chosen here, the tick `n`, for `n` at least 1, saves `m · log p`
   with every earlier tick `m` for which `n / m` is a power of `p`; two such ticks are called aligned. The factor `m` is
   the integral of `e^x` over a stretch of time that starts at the time `log m`, up to a multiple that is the same for
-  all stretches of one length. All savings of the tick `n` together lie between `log n` and `(n / 2) · log n`, in the
-  papers' rescaled units they are at most `log n / √2`, at a product of different prime numbers they are the tick times
-  the sum of `log p / p` over these prime numbers, and they are always the logarithm of a whole number. And if two
+  all stretches of one length. All savings of the tick `n` together lie between `log n` and `(n / 2) · log n`, at a
+  product of different prime numbers they are the tick times the sum of `log p / p` over these prime numbers, and they
+  are always the logarithm of a whole number. In the papers' rescaled units they are at most `log n / √2`. And if two
   masses are `log r₁` and `log r₂` times one distance, with whole numbers `r₁` at least 2 and `r₂`, and the second is
   more than 206.7 times the first, then `r₂` is larger than `2^206`. If three masses are `d · log r` with whole numbers
   `d` and `r` that are free for each particle, their two ratios come as close to any two positive numbers as wanted. And
@@ -9402,7 +9405,7 @@ Three things are not covered. A product that happens to keep its value along the
 excluded: right at every energy means right for all worlds of an open set that obey the rule at one energy. A rule that
 is meant for one energy only, for example that the bottom quark and the tau are equally heavy at one very high energy,
 is not touched. And the number that says how strongly the mixing of the quarks tells matter from antimatter is not among
-the factors. Several products that keep their values only together are treated in the last section of this module. As
+the factors. Several products that keep their values only together are treated in the section on what a rule can fix. As
 before the neutrinos have no mass or are their own antiparticles, and their masses do not occur.
 
 The proof follows the history of a world with both tables in diagonal form. The turnings that bring them there, the
@@ -12184,10 +12187,12 @@ The section on rules that only multiply treats one product at a time. Here a rul
 a world: several products at once, sums and differences, or whatever else. Only one thing is asked of it: a world that
 obeys it at one energy obeys it at every energy (`StaysRight`). Does such a rule fix a product of powers of masses and
 strengths, so that the product has the same value in all worlds near ours that obey the rule? To first order in the
-Standard Model and in worlds like ours it does not, if the rule either does not name the mixing of the quarks or names
-nothing else (`steady_rules_fix_no_product`). So no rule of this kind says how many times heavier the muon is than the
-electron. Several products cannot keep their values together either, if all of them are about masses and strengths or
-all of them about the sizes of the mixing (`no_products_hold_together`).
+Standard Model, for neutrinos that have no mass or are their own antiparticles, and in worlds like ours in which the
+electron, the muon and the tau have three different masses and the weak and the strong force do not change in step, it
+does not, if the rule either does not name the mixing of the quarks or names nothing else
+(`steady_rules_fix_no_product`). So no rule of this kind says how many times heavier the muon is than the electron.
+Several products cannot keep their values together either, if all of them are about masses and strengths or all of them
+about the sizes of the mixing (`no_products_hold_together`).
 
 This answers a question about basic numbers. Could all masses and strengths be fixed powers of one number, or of a few,
 at every energy (`ArePowers`)? The basic numbers may change with the energy in any way, and only the exponents and the
@@ -16228,18 +16233,19 @@ change with the energy. This section shows the other side: what the law of this 
 to first order in the Standard Model, above the masses of all particles, and for neutrinos that have no mass or are
 their own antiparticles (`AllNumbersRun`).
 
-A rule can name one energy. There the law allows every list of masses, mixings and strengths
-(`any_values_at_one_energy`), and these numbers fix those at the other energies (`one_energy_fixes_the_others`). So the
-law can neither support nor exclude such a rule. But it does not say which energy is meant, because it has the same form
-at all of them (`the_law_names_no_energy`). The rule has to take this energy from somewhere else.
+A rule can name one energy. There the law allows every list of masses, mixings and strengths in which the three quarks
+of each kind have different masses, none of them zero (`any_values_at_one_energy`), and all numbers of a world at this
+energy fix its numbers at the other energies that its history reaches (`one_energy_fixes_the_others`). So the law can
+neither support nor exclude such a rule. But it does not say which energy is meant, because it has the same form at all
+of them (`the_law_names_no_energy`). The rule has to take this energy from somewhere else.
 
-A rule can also be nearly right at every energy. The ratio of two masses hardly changes if both are light
-(`lepton_ratio_is_nearly_steady`). For two quarks of the same charge it is also necessary that the heavy quarks of the
-other charge mix with both by nearly the same amount, or hardly at all (`quark_ratio_is_nearly_steady`). With the
-numbers of our world, and from the mass of the top quark up to the Planck energy, these two results allow a change of at
-most 1.4 parts in ten million for the electron and the muon, 4.3 parts in a million for the up and the charm quark, and
-0.06 % for the down and the strange quark. The changes themselves are about 1.3 parts in ten million, 1.5 parts in a
-million and 0.02 % (numbers put in by a program, not formalised).
+A rule can also be nearly right at every energy. The ratio of two of the masses of the electron, the muon and the tau
+hardly changes if both are light (`lepton_ratio_is_nearly_steady`). For two quarks of the same charge the statement also
+asks that the heavy quarks of the other charge mix with both by nearly the same amount, or hardly at all
+(`quark_ratio_is_nearly_steady`). With the numbers of our world, and from the mass of the top quark up to the Planck
+energy, these two results allow a change of at most 1.4 parts in ten million for the electron and the muon, 4.3 parts in
+a million for the up and the charm quark, and 0.06 % for the down and the strange quark. The changes themselves are
+about 1.3 parts in ten million, 1.5 parts in a million and 0.02 % (numbers put in by a program, not formalised).
 
 How the proofs go. Equations of this kind have a solution through every starting point, and only one; that is textbook.
 The energy does not appear in them. In the ratio of two masses everything that both share drops out. What is left of its
@@ -16253,12 +16259,12 @@ section WhatTheLawLeavesOpen
 open Matrix Filter Topology
 
 /-- **At any one energy the law of change allows every list of numbers, to first order in the Standard Model and if the
-neutrinos have no mass or are their own antiparticles: any three different masses for each kind of quark, any mixing,
-any masses of the electron, the muon and the tau, any strengths, and any value of the Higgs field's own number.** For
-each such list there is a world that has these numbers at the energy `t₀`, and near this energy its numbers change by
-the law. So the law by itself can neither support nor exclude a rule for one energy. How far this history goes on is not
-said here, because a number may grow beyond all limits at some energy. The numbers `b` say how the strengths change
-(`AllNumbersRun`). Textbook. -/
+neutrinos have no mass or are their own antiparticles: any three different masses for each kind of quark, none of them
+zero, any mixing, any masses of the electron, the muon and the tau, any strengths, and any value of the Higgs field's
+own number.** For each such list there is a world that has these numbers at the energy `t₀`, and near this energy its
+numbers change by the law. So the law by itself can neither support nor exclude a rule for one energy. How far this
+history goes on is not said here, because a number may grow beyond all limits at some energy. The numbers `b` say how
+the strengths change (`AllNumbersRun`). Textbook. -/
 theorem any_values_at_one_energy (b : Fin 3 → ℝ) {u d : Fin 3 → ℝ} (hu : 0 < u 0 ∧ u 0 < u 1 ∧ u 1 < u 2)
     (hd : 0 < d 0 ∧ d 0 < d 1 ∧ d 1 < d 2) {V : Matrix (Fin 3) (Fin 3) ℂ} (hV : V * Vᴴ = 1)
     (y : (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ) (t₀ : ℝ) :
@@ -16911,8 +16917,8 @@ apart too. This case is not treated here. Something about it is in print (F. Mer
 Three changes of a rule with a finite sum are looked at as well. If `k` ticks are special, at most `k` masses lie above
 the band and at most `k` below it (`separate_masses_need_special_ticks`), and every list of `k` masses is possible
 (`special_ticks_can_give_any_masses`). If every tick brings a value of its own, the masses follow these values, up to
-the stretch of the band (`masses_follow_the_own_values`). If a rule without negative masses is multiplied by a factor
-that changes from tick to tick, but never grows in size, the masses follow the square of this factor
+the stretch of the band (`masses_follow_the_own_values`). If a rule with masses above a positive bound is multiplied by
+a factor that changes from tick to tick, but never grows in size, the masses follow the square of this factor
 (`fading_rule_gives_a_ladder`).
 
 So special ticks, ties that never fade and own values can give any masses, but then these masses have been put in by
@@ -18754,12 +18760,12 @@ private theorem product_of_the_masses (n : ℕ) :
   exact mul_left_cancel₀ (pow_ne_zero n (by norm_num : (-1 : ℝ) ≠ 0)) h2
 
 /-- **If every tick adds a direction with the value 2 that is tied to the one before by −1 and to no other, the product
-of all masses after `n` ticks is `n + 1`, and `n + 1` is a prime number exactly if none of these masses has been there
-at an earlier tick.** The masses are `2 - 2 cos (k π / (n + 1))` with `k = 1, …, n` (`equal_links_end_as_squares`). So
-only the fraction `k / (n + 1)` counts, and the mass with the number `k` has been there before exactly if this fraction
-can be reduced. That is the second part of the statement, which speaks of numbers without a common divisor. After no
-tick at all there is no mass, so `n` has to be at least 1 here. This says something about whole numbers and nothing
-about particles. -/
+of all masses after `n ≥ 1` ticks is `n + 1`, and `n + 1` is a prime number exactly if none of these masses has been
+there at an earlier tick.** The masses are `2 - 2 cos (k π / (n + 1))` with `k = 1, …, n`
+(`equal_links_end_as_squares`). So only the fraction `k / (n + 1)` counts, and the mass with the number `k` has been
+there before exactly if this fraction can be reduced. That is the second part of the statement, which speaks of numbers
+without a common divisor. After no tick at all there is no mass, so `n` has to be at least 1 here. This says something
+about whole numbers and nothing about particles. -/
 theorem simplest_ties_know_the_primes {n : ℕ} (hn : 1 ≤ n) :
     ∏ k ∈ Finset.Icc 1 n, (2 - 2 * Real.cos (k * Real.pi / (n + 1))) = n + 1 ∧
     (∀ k ∈ Finset.Icc 1 n, (∃ l < n, IsMassOf (sameRule equalLinks l) (2 - 2 * Real.cos (k * Real.pi / (n + 1)))) ↔
@@ -19419,8 +19425,8 @@ As rules for masses these savings were tried by programs: 2,895 rules of one fix
 factor 3,477 between the masses of electron and tau, then 50 lists, and a table of what three clocks save with each
 other, in eight variants, for the clocks 2, 3 and 5 and for the 119 other triples among the first ten prime numbers.
 None of them gives the ratios of electron, muon and tau within three times their errors. For the tables a test of sizes
-is enough: three positive characteristic values of a real symmetric table that stand to each other as the masses, or as
-one over the masses, need the cube of its trace to be at least 58,339 times its determinant
+is enough: if the three characteristic values of a real symmetric table of three copies are positive and stand to each
+other as the masses, or as one over the masses, the cube of its trace is at least 58,339 times its determinant
 (`lepton_masses_need_a_lopsided_table`), and in all 960 tables the values are positive and the cube of the trace is less
 than 379 times the determinant (by program, not formalised). In two further rules whole numbers can be chosen freely and
 without a bound; there a fit can be had, and it tells nothing. With both numbers of a wire whole and free for each

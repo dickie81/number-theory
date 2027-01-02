@@ -902,8 +902,8 @@ The module proves:
 - **The smallest set that closes up exactly, with its images added** (`SMAnchor.four_pieces_with_images`): let four
   pieces close up exactly by themselves, take their images in any mirror, and let `a` and `b` be two of the four. If no
   arrows run between `a` and its image, the arrows from `a` to `b` and from `a` to the image of `b`, counted with their
-  signs, add up to a multiple of six. If `b` is its own image, the number of arrows from `a` to `b` is zero, three or
-  six, signs left aside.
+  signs, add up to a multiple of six. If moreover `b` is its own image, the number of arrows from `a` to `b` is zero,
+  three or six, signs left aside.
 - **Three stacks and one further place** (`SMAnchor.three_stacks_carry_families`,
   `SMAnchor.three_stacks_and_one_empty_place`, `SMAnchor.six_places_allow_one_and_two`,
   `SMAnchor.three_stacks_with_more_places`, `SMAnchor.hypercharge_alone_iff`): let `R` be a mirror, `a` a stack of three
@@ -1696,8 +1696,8 @@ The module proves:
   force carriers: the farther out, the fewer forces (`SMAnchor.forces_left_at_corner`). The corners that hold half of
   the places, rounded down or up, and their shifts by grid points are exactly the points of space farthest from the grid
   (`SMAnchor.farthest_from_force_grid`). Now colour the cube's corners like a chessboard, by whether the number of their
-  ones is even or odd. Opposite corners differ in colour and the even half is balanced, the cubes of its charges adding
-  up to zero along every whole-number direction with sum zero, exactly when `n` is odd and at least five
+  ones is even or odd. For `n ≥ 2`, opposite corners differ in colour and the even half is balanced, the cubes of its
+  charges adding up to zero along every whole-number direction with sum zero, exactly when `n` is odd and at least five
   (`SMAnchor.chessboard_balances_iff`); the even and the odd corners agree in every power below `n`
   (`SMAnchor.chessboard_sums_vanish`). For `n = 5`, with three places of colour and two weak ones, the even half is one
   Standard Model family with a right-handed neutrino, and the odd half its antiparticles. The farthest corners, with two
@@ -3091,16 +3091,16 @@ an arithmetic home and show where that home stops.
   the three come from the kinds of fields chosen, and nothing here bears on the split `3 + 2` or on the number of
   families.
 - **One grid holds the forces and one family, and that is not an anchor.** The block on the force grid can be read as
-  one rule: take the first number of places for which the chessboard works; matter is one colour of the corners, and the
-  forces are those left at a farthest corner. No measured number goes in, and out come `S(U(2) × U(3))`, with its lock
-  of six, and one family with a right-handed neutrino. But the rule was put together after the answer was known. It
-  makes two choices, the first number and the farthest corner. And it says in the language of shapes what the `SU(5)` of
-  Georgi and Glashow and the spinors of `SO(10)` have said since the 1970s; the table with one bit for each place is in
-  print as well (see Source). It is the yardstick of the item before in another form. It gives one family and not three,
-  and no mass and no force strength. If the whole of `SU(5)` acts as a force, there are twelve further force carriers,
-  and none has been seen. The number of places must be above three because the anomaly in four spacetime dimensions is a
-  sum of cubes; in `2m` dimensions the power is `m + 1` (textbook), and `SMAnchor.chessboard_sums_vanish` covers every
-  power below the number of places.
+  one rule: take the first number of places, from two on, for which the chessboard works; matter is one colour of the
+  corners, and the forces are those left at a farthest corner. No measured number goes in, and out come
+  `S(U(2) × U(3))`, with its lock of six, and one family with a right-handed neutrino. But the rule was put together
+  after the answer was known. It makes two choices, the first number and the farthest corner. And it says in the
+  language of shapes what the `SU(5)` of Georgi and Glashow and the spinors of `SO(10)` have said since the 1970s; the
+  table with one bit for each place is in print as well (see Source). It is the yardstick of the item before in another
+  form. It gives one family and not three, and no mass and no force strength. If the whole of `SU(5)` acts as a force,
+  there are twelve further force carriers, and none has been seen. The number of places must be above three because the
+  anomaly in four spacetime dimensions is a sum of cubes; in `2m` dimensions the power is `m + 1` (textbook), and
+  `SMAnchor.chessboard_sums_vanish` covers every power below the number of places.
 - **The Higgs field has a home one variable up, and the home is borrowed.** The five variables of these results hold
   the Standard Model's forces and one family of its matter, but not its Higgs field. Six variables and a hidden
   interval with a mirror at each end give the field a place among the components of the force field, with the right
@@ -4082,18 +4082,18 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.simple_charges_odd_families`). No mass and no strength of a force follows from any of this.
 - **Let a round trip with one full turn, which a mirror carries into itself, hold one weak stack that is its own image,
   one single brane that brings the leptons and any number of strong stacks, all with simple charges and on places of
-  their own. If every strong stack carries families and lies apart from its image, there are at most three strong
-  stacks, with exactly one family each.** The last item ruled out three families on one full turn, if the strong stack
-  lies apart from its image. One strong stack for each family is a way around this. Three families then fit on one full
-  turn and four do not. No strong stack lies on its opposite, no charge forbids a quark or an electron its mass from a
-  Higgs field, and no stack needs more than a simple charge (`SMAnchor.strong_stacks_limited_by_turns`,
-  `SMAnchor.three_strong_stacks_on_one_turn`). But there is a new price: such a theory has one strong force for each
-  family, and we know only one. Theories of this kind are in print. Agrawal and Howe (2018) give each family of quarks a
-  strong force of its own and add fields that merge the three, to explain why the strong force treats matter and
-  antimatter alike. Here nothing says what merges them. Three is not singled out either. One and two families fit as
-  well. With at most two full turns every number from one to eight fits, and so do twelve and sixteen
-  (`SMAnchor.families_on_several_strong_stacks_iff`). And if the leptons sit on a fourth brane of each strong stack
-  instead, as a fourth colour, four families fit on one full turn
+  their own that hold no image of a strong stack. If every strong stack carries families and lies apart from its image,
+  there are at most three strong stacks, with exactly one family each.** The last item ruled out three families on one
+  full turn, if the strong stack lies apart from its image. One strong stack for each family is a way around this. Three
+  families then fit on one full turn and four do not. No strong stack lies on its opposite, no charge forbids a quark or
+  an electron its mass from a Higgs field, and no stack needs more than a simple charge
+  (`SMAnchor.strong_stacks_limited_by_turns`, `SMAnchor.three_strong_stacks_on_one_turn`). But there is a new price:
+  such a theory has one strong force for each family, and we know only one. Theories of this kind are in print. Agrawal
+  and Howe (2018) give each family of quarks a strong force of its own and add fields that merge the three, to explain
+  why the strong force treats matter and antimatter alike. Here nothing says what merges them. Three is not singled out
+  either. One and two families fit as well. With at most two full turns every number from one to eight fits, and so do
+  twelve and sixteen (`SMAnchor.families_on_several_strong_stacks_iff`). And if the leptons sit on a fourth brane of
+  each strong stack instead, as a fourth colour, four families fit on one full turn
   (`SMAnchor.four_families_with_leptons_as_a_fourth_colour`). As long as the strong forces are not merged, the quarks of
   different strong stacks do not mix, because a mass term that keeps the charges of all stacks joins a quark and an
   antiquark of the same strong stack (`SMAnchor.quark_masses_keep_the_strong_stack`). For electrons and neutrinos these
@@ -4104,14 +4104,14 @@ an arithmetic home and show where that home stops.
 - **Let all stacks sit at one point of a hidden space of a known kind, with simple charges only: any number of strong
   stacks with three colours, each with whole families of quarks, one weak stack, and single branes that bring all
   leptons, two of them, or one if there is a mirror. Let all charges balance, and let a mirror, if there is one, keep
-  the weak stack and carry every strong stack to another place, with no strings between the two. As far as the charges
-  go, at most three families then fit with a mirror. If every place holds a stack, two or three fit, with or without a
-  mirror, and if the strong stacks also lie side by side, exactly three.** In the last item the one full turn was a
-  choice. Here it follows. The papers read for this describe points of a hidden space to which a small surface has
-  shrunk. Such a point has at most eleven places for stacks, and with a mirror everything on them also fits on a trip
-  with one full turn (`SMAnchor.point_fits_on_one_turn`). Most of the limit can then be counted. Every strong stack
-  needs two places, for itself and for its image, the single brane needs two as well and the weak stack one. So there
-  are at most four strong stacks, and four would need all eleven places, which does not work out
+  the weak stack and carry every strong stack to another place, which holds no other stack, with no strings between the
+  two. As far as the charges go, at most three families then fit with a mirror. If every place holds a stack, two or
+  three fit, with or without a mirror, and if the strong stacks also lie side by side, exactly three.** In the last item
+  the one full turn was a choice. Here it follows. The papers read for this describe points of a hidden space to which a
+  small surface has shrunk. Such a point has at most eleven places for stacks, and with a mirror everything on them also
+  fits on a trip with one full turn (`SMAnchor.point_fits_on_one_turn`). Most of the limit can then be counted. Every
+  strong stack needs two places, for itself and for its image, the single brane needs two as well and the weak stack
+  one. So there are at most four strong stacks, and four would need all eleven places, which does not work out
   (`SMAnchor.strong_stacks_at_one_point`). One, two and three families all occur if places may be empty. If every place
   holds a stack, no mirror is needed, and the number of colours can be left open as well. With at least two colours,
   three families then come with three colours, two with three or four, and eight with two
@@ -4160,15 +4160,15 @@ an arithmetic home and show where that home stops.
 - **Take three families with the leptons as a fourth colour, each with a strong stack of its own. If all strong stacks
   bind into one, and the branes of the leptons bind with the single brane, the charges add up, and three stacks with one
   strong force and three families are left. That they bind is assumed, not shown.** No family is lost, and none is won
-  (`SMAnchor.bound_stacks_carry_all_families`). So from stacks that fill one point with a mirror and can stay together,
-  as in the last item, exactly three families come with one strong force, and one, two or three if places may be empty
-  (`SMAnchor.families_on_bound_stacks_iff`). The three stacks that arise for three families are those of the minimal
-  quiver of Berenstein and Pinansky (2006). Their strong stack has three times a simple charge, which was a weak point
-  of that set. It can now be read as three strong stacks with simple charges that have bound, and every set of three
-  stacks of this kind can be read in this way (`SMAnchor.three_stacks_are_bound_stacks`). Binding equal branes to get
-  three families from one is known as well (Wijnholt 2009, pp. 22 to 24). There it takes a superpotential with terms of
-  order four and eight that are tuned for it. Three was known beforehand, and no mass and no strength of a force
-  follows.
+  (`SMAnchor.bound_stacks_carry_all_families`). So from stacks that can stay together and fill one point with a mirror
+  that keeps the weak stack and no other place, as in the last item, exactly three families come with one strong force,
+  and one, two or three if places may be empty (`SMAnchor.families_on_bound_stacks_iff`). The three stacks that arise
+  for three families are those of the minimal quiver of Berenstein and Pinansky (2006). Their strong stack has three
+  times a simple charge, which was a weak point of that set. It can now be read as three strong stacks with simple
+  charges that have bound, and every set of three stacks of this kind can be read in this way
+  (`SMAnchor.three_stacks_are_bound_stacks`). Binding equal branes to get three families from one is known as well
+  (Wijnholt 2009, pp. 22 to 24). There it takes a superpotential with terms of order four and eight that are tuned for
+  it. Three was known beforehand, and no mass and no strength of a force follows.
 - **The point with the fewest places gives three families, with a mirror and without, if as few branes lie there as
   possible and if some matter still has to stay massless. With a mirror the force is `SU(5)`. Without one, and if the
   places look alike, the forces are three copies of `SU(3)`. As they stand, neither set is our world.** No number of our
@@ -4288,7 +4288,7 @@ an arithmetic home and show where that home stops.
   (`SMAnchor.higgs_stack_has_two_branes`) and the strong force three comes out, and so do all charges. It is also no
   part of the demands that leptons come in families, or that there are as many of these as families of quarks. This is
   so in the smallest sets for one, two or three families of quarks (`SMAnchor.families_are_the_smallest_matter_iff`) and
-  for no other number (`SMAnchor.whole_families_are_the_smallest_iff`). From four on, one doublet with the charges `−1`
+  for no larger number (`SMAnchor.whole_families_are_the_smallest_iff`). From four on, one doublet with the charges `−1`
   and `−2` and its partners is less than three doublets of leptons with theirs and does the same for the anomaly. With
   three families of quarks this would leave no neutrino. So three is the largest number of families that are the
   smallest matter in this sense, and the smallest number for which mixing can tell matter from antimatter. That is no
@@ -4518,15 +4518,15 @@ an arithmetic home and show where that home stops.
   bit: it could draw together into ever smaller lumps (Taylor 1997, p. 7, there for one unit of charge on infinite
   branes). On a torus without a twist the demand leaves less. There a search by program among the fields without mirror
   matter that have at most eight families found such ones only with four and with eight families. In all of those that
-  it found one of the five labels does not feel the field at all, and without mirror matter the number of families on
-  the torus is then always a multiple of four (`SMAnchor.multiple_of_four_families`). For three families without mirror
-  matter it found only one field at all on such a torus, as far as energies tell fields apart, and some strings that
-  feel it in all six directions change it. On the shape of the torus that gives this field its least energy all of these
-  run between the five branes and feel none of our forces. If mirror matter is allowed, one field with five families can
-  stay as well. The textbook formulas, the number of families on the divided torus and what the program found are not
-  formalised. On one known curved space the program finds stable fields with the half share and without mirror matter,
-  but they leave sixteen families. That whole families are left at all has nothing to do with the hidden space: the
-  anomalies of our own forces ask for it (`SMAnchor.anomalies_leave_whole_families`).
+  it found one of the five labels does not feel the field at all. If such a field balances by itself and leaves no
+  mirror matter, the number of families on the torus is a multiple of four (`SMAnchor.multiple_of_four_families`). For
+  three families without mirror matter it found only one field at all on such a torus, as far as energies tell fields
+  apart, and some strings that feel it in all six directions change it. On the shape of the torus that gives this field
+  its least energy all of these run between the five branes and feel none of our forces. If mirror matter is allowed,
+  one field with five families can stay as well. The textbook formulas, the number of families on the divided torus and
+  what the program found are not formalised. On one known curved space the program finds stable fields with the half
+  share and without mirror matter, but they leave sixteen families. That whole families are left at all has nothing to
+  do with the hidden space: the anomalies of our own forces ask for it (`SMAnchor.anomalies_leave_whole_families`).
 - **Where the group of an orbifold point keeps a supersymmetry, three hidden directions allow at most three families,
   and the three is put in.** In some string models the forces live on branes that sit at the centre of `ℂ³` divided by a
   finite group, and matter is an arrow from one kind of brane to another. A kind is here an irreducible representation
@@ -4604,15 +4604,15 @@ an arithmetic home and show where that home stops.
   `SMAnchor.quarks_leave_one_phase`). And if the tables of the quarks' masses sit where an energy rests that has at most
   fourth powers and treats the three families alike, the quarks do not mix, or the energy does not notice the mixing
   (`SMAnchor.fourth_powers_no_mixing`, `SMAnchor.energy_blind_to_mixing`). In nature they mix. Masses alone are another
-  matter: with the determinants such an energy can rest at any three different masses of each kind, if its ten free
-  numbers are chosen for them (`SMAnchor.determinants_let_any_masses_rest`). For the lowest places the statement about
-  the mixing is in print (Alonso et al. 2011, p. 19). It is about the quarks. For electrons and neutrinos it holds as
-  well if the neutrinos get their masses in the same way as the quarks, since then only the names of the tables change;
-  if the neutrinos are their own antiparticles, large mixing can come out (Alonso et al. 2013, abstract). The choice of
-  these kinds of rule is ours. Not excluded are, among others, equations between the masses, energies with higher powers
-  or with more fields, rules that treat the families differently, and rules about how the numbers change with the
-  energy. An energy with twelfth powers can be lowest at any three masses, but then they are put in by hand
-  (`SMAnchor.any_masses_from_some_energy`).
+  matter: with the determinants such an energy can rest at any three different masses of each kind, none of them zero,
+  if its ten free numbers are chosen for them (`SMAnchor.determinants_let_any_masses_rest`). For the lowest places the
+  statement about the mixing is in print (Alonso et al. 2011, p. 19). It is about the quarks. For electrons and
+  neutrinos it holds as well if the neutrinos get their masses in the same way as the quarks, since then only the names
+  of the tables change; if the neutrinos are their own antiparticles, large mixing can come out (Alonso et al. 2013,
+  abstract). The choice of these kinds of rule is ours. Not excluded are, among others, equations between the masses,
+  energies with higher powers or with more fields, rules that treat the families differently, and rules about how the
+  numbers change with the energy. An energy with twelfth powers can be lowest at any three masses, but then they are put
+  in by hand (`SMAnchor.any_masses_from_some_energy`).
 - **As long as the quarks mix, their mass ratios and their mixing cannot all be numbers that hold at every energy above
   the masses of all particles.** (`SMAnchor.three_numbers_cannot_all_rest`, `SMAnchor.steady_ratios_forbid_mixing`)
   Measured masses and mixings change with the energy of the measurement. To first order, three certain numbers made of
@@ -4692,17 +4692,17 @@ an arithmetic home and show where that home stops.
   particles at rest, each at its own energy. There it fits, and this is not touched.
 - **If the neutrinos have no mass or are their own antiparticles, at most one independent smooth equation between the
   masses of the electron, the muon and the tau alone stays right when the energy changes, to first order in the Standard
-  Model and with supersymmetry. One is possible. If all three masses are positive and those of the muon and the tau
-  differ, as in nature, every such equation is about the one combination of the item above.**
-  (`SMAnchor.lepton_masses_allow_at_most_one_equation`, `SMAnchor.one_lepton_equation_is_possible`,
-  `SMAnchor.lepton_equations_follow_one_ratio`) The range of energies is that of the item above. Here too the demand is
-  made for all masses that obey the equation, not only for the measured ones. For "at most one" two of the three masses
-  have to be different and not zero. Without the condition in the last statement there are other equations of this kind:
-  an electron without mass stays without mass. So a rule for these three masses alone that is right at every energy
-  leaves at least two independent combinations of them open. Koide's relation is none of these equations, because his
-  number grows with the energy. It is meant for the particles at rest, each at its own energy, and this is not touched.
-  Equations that also contain the masses of the quarks or the strengths of the forces come in the next item. Not covered
-  are equations that contain the masses of the neutrinos.
+  Model and with supersymmetry, as long as two of the masses are different and not zero. One such equation is possible.
+  If all three masses are positive and those of the muon and the tau differ, as in nature, every such equation is about
+  the one combination of the item above.** (`SMAnchor.lepton_masses_allow_at_most_one_equation`,
+  `SMAnchor.one_lepton_equation_is_possible`, `SMAnchor.lepton_equations_follow_one_ratio`) The range of energies is
+  that of the item above. Here too the demand is made for all masses that obey the equation, not only for the measured
+  ones. For "at most one" two of the three masses have to be different and not zero. Without the condition in the last
+  statement there are other equations of this kind: an electron without mass stays without mass. So a rule for these
+  three masses alone that is right at every energy leaves at least two independent combinations of them open. Koide's
+  relation is none of these equations, because his number grows with the energy. It is meant for the particles at rest,
+  each at its own energy, and this is not touched. Equations that also contain the masses of the quarks or the strengths
+  of the forces come in the next item. Not covered are equations that contain the masses of the neutrinos.
 - **If independent smooth equations between the masses and mixings of the quarks, the masses of the electron, the muon
   and the tau, the strengths of the forces and the Higgs field's own number leave out one of the first three of these
   groups and stay right at every energy, then they are about five numbers only, in worlds like ours, to first order in
@@ -4974,19 +4974,20 @@ an arithmetic home and show where that home stops.
   the value 2 that is tied only to the one before, by −1, the state with the number `k` is a standing wave over all
   steps with `k − 1` evenly spaced zeros between its ends, and the lowest values end up in the ratios `1 : 4 : 9`, as
   for a string. Masses can stand apart if something else is assumed. With `k` special steps, for example the first ones,
-  at most `k` masses lie above the band and at most `k` below it, and these can have any values. If every step brings a
-  value of its own, the masses follow these values, up to the width of the band. If the ties never fade but repeat,
+  at most `k` masses lie above the band and at most `k` below it, and any `k` masses are possible. If every step brings
+  a value of its own, the masses follow these values, up to the width of the band. If the ties never fade but repeat,
   several masses can run away in any ratios, and if all ties are equal, it is one. In these cases the separate masses
-  have been put in, so nothing is explained. If all masses of a rule lie above a positive number and the rule gets
-  weaker by the same factor at every step, the masses form a ladder that goes down by equal factors on average and gets
-  one more rung at every step. But from the tau to the muon it is a factor of about 17 and from the muon to the electron
-  one of about 207, and no charged particle lighter than the electron is known. If the ties fade, but too slowly for a
-  finite sum, the largest masses can stay apart by themselves. For ties `1/k^a` between steps at the distance `k`, with
-  `0 < a < 1`, they grow without end and settle into fixed ratios that depend only on `a` (Merlevède, Najim and Tian,
-  Theorem 2.3; not formalised). The second one is then at most about 1.72 times as large as the third (by a program, not
-  formalised), and this does not fit the muon and the electron. If such ties also follow a repeating pattern, other
-  ratios are possible (by hand, not formalised), but then they have been put in again. Rules whose ties change from step
-  to step in another way are not covered. The mathematics is known.
+  have been put in, so nothing is explained. If the ties of a rule fade fast enough and all its masses lie above a
+  positive number, and the rule is then made weaker by the same factor at every step, the new masses form a ladder that
+  goes down by equal factors on average and gets one more rung at every step. But from the tau to the muon it is a
+  factor of about 17 and from the muon to the electron one of about 207, and no charged particle lighter than the
+  electron is known. If the ties fade, but too slowly for a finite sum, the largest masses can stay apart by themselves.
+  For ties `1/k^a` between steps at the distance `k`, with `0 < a < 1`, they grow without end and settle into fixed
+  ratios that depend only on `a` (Merlevède, Najim and Tian, Theorem 2.3; not formalised). The second one is then at
+  most about 1.72 times as large as the third (by a program, not formalised), and this does not fit the muon and the
+  electron. If such ties also follow a repeating pattern, other ratios are possible (by hand, not formalised), but then
+  they have been put in again. Rules whose ties change from step to step in another way are not covered. The mathematics
+  is known.
 - **If the ball of all states gains one direction after the other, and every new one is tied only to the one before, its
   masses are exactly the zeros of a polynomial that builds itself, each time from the last two.**
   (`SMAnchor.masses_are_zeros_of_a_growing_polynomial`, `SMAnchor.linked_ticks_give_different_masses`,
@@ -5000,9 +5001,9 @@ an arithmetic home and show where that home stops.
   tie is zero, every step moves every mass. Yet a mass can nearly stand still. In the example of the statement a special
   first step leaves a mass that is, after `n` steps, at most `|A|^(−n)` away from where it ends up, with a number `A` of
   size above 1. So after many steps nobody could see it move. In the simplest case, with the value 2 at every step and
-  the tie −1, the product of all masses after `n` steps is `n + 1`, and `n + 1` is a prime number exactly if all these
-  masses are there for the first time. This says something about whole numbers and nothing about particles. All of this
-  is textbook mathematics, and no mass is explained.
+  the tie −1, the product of all masses after `n ≥ 1` steps is `n + 1`, and `n + 1` is a prime number exactly if all
+  these masses are there for the first time. This says something about whole numbers and nothing about particles. All of
+  this is textbook mathematics, and no mass is explained.
 - **In the simplest growing ball every step splits a prime number, or the number 1, into masses. But primes lie too
   close together for the particles that we know.** (`SMAnchor.each_tick_splits_a_prime`,
   `SMAnchor.primes_per_tick_leave_no_big_gap`) The first sentence is about the ball in which every new direction has the
@@ -5494,11 +5495,12 @@ is a choice. The list is not complete, and a rule may belong to none of them.
   (`SMAnchor.same_rule_gives_a_band`). Separate masses are possible with special steps
   (`SMAnchor.separate_masses_need_special_ticks`, `SMAnchor.special_ticks_can_give_any_masses`), with a value of its own
   for every step (`SMAnchor.masses_follow_the_own_values`) or with ties that never fade
-  (`SMAnchor.endless_ties_can_give_any_giants`), but then they have been put in by hand. A rule that gets weaker by the
-  same factor at every step gives an endless ladder (`SMAnchor.fading_rule_gives_a_ladder`), which does not fit either.
-  With ties that fade slowly the largest masses can stay apart by themselves, but for the ties `1/k^a` with `0 < a < 1`
-  their ratios do not fit electron, muon and tau (by a program, not formalised). If every new direction is tied only to
-  the one before, but each time in another way, every list of different masses is possible
+  (`SMAnchor.endless_ties_can_give_any_giants`), but then they have been put in by hand. If the ties of a rule fade fast
+  enough and all its masses lie above a positive bound, and the rule is then made weaker by the same factor at every
+  step, the new masses form an endless ladder (`SMAnchor.fading_rule_gives_a_ladder`), which does not fit either. With
+  ties that fade slowly the largest masses can stay apart by themselves, but for the ties `1/k^a` with `0 < a < 1` their
+  ratios do not fit electron, muon and tau (by a program, not formalised). If every new direction is tied only to the
+  one before, but each time in another way, every list of different masses is possible
   (`SMAnchor.any_different_masses_from_linked_ticks`): the growth alone chooses nothing. If each new direction is tied
   equally strongly to all states with a definite mass, and this strength and the value of the new direction are the same
   at every step, one list is left for each number of steps, up to the unit and the middle. Electron, muon and tau do not
@@ -5529,20 +5531,21 @@ The four entries from *standing still* to *powers of one or two basic numbers* a
 the energy. They hold to first order in the Standard Model and above the masses of all particles, and the last three of
 them if the neutrinos have no mass or are their own antiparticles.
 
-**Not ruled out:**
+**Not ruled out.** Where an entry names results, these hold under the conditions that they state:
 
-- *A rule for one named energy.* At one energy every list of masses, mixings and strengths is possible
-  (`SMAnchor.any_values_at_one_energy`), and these fix the numbers at the other energies that the world reaches
+- *A rule for one named energy.* At one energy every list of masses, mixings and strengths is possible in which the
+  three quarks of each kind have different masses, none of them zero (`SMAnchor.any_values_at_one_energy`), and all
+  numbers of a world at one energy fix its numbers at the other energies that it reaches
   (`SMAnchor.one_energy_fixes_the_others`). The law of change does not say which energy the rule should name
   (`SMAnchor.the_law_names_no_energy`). So the rule has to take it from somewhere else, for example from the numbers of
   the world, as the energy at which two strengths are equal, or from gravity.
-- *A rule that is only nearly right.* The ratio of two light masses hardly changes, for quarks under a further condition
-  (`SMAnchor.lepton_ratio_is_nearly_steady`, `SMAnchor.quark_ratio_is_nearly_steady`). A well-known candidate says that
-  the mixing between the up and the strange quark has about the size of the square root of the ratio of the masses of
-  the down and the strange quark (Gatto, Sartori and Tonin 1968). Both sides change by less than 0.02 % from the mass of
-  the top quark up to the Planck energy (by a program, not formalised). It ties known numbers to each other and does not
-  say how large they are. Not every ratio is that steady: those of strange to bottom and of charm to top change by more
-  than a tenth on the same way (by the same program).
+- *A rule that is only nearly right.* The ratio of two light masses of one kind hardly changes, for quarks under a
+  further condition (`SMAnchor.lepton_ratio_is_nearly_steady`, `SMAnchor.quark_ratio_is_nearly_steady`). A well-known
+  candidate says that the mixing between the up and the strange quark has about the size of the square root of the ratio
+  of the masses of the down and the strange quark (Gatto, Sartori and Tonin 1968). Both sides change by less than 0.02 %
+  from the mass of the top quark up to the Planck energy (by a program, not formalised). It ties known numbers to each
+  other and does not say how large they are. Not every ratio is that steady: those of strange to bottom and of charm to
+  top change by more than a tenth on the same way (by the same program).
 - *A rule for rough sizes.* At one energy the ratios of the masses and the sizes of the mixings are roughly powers of
   one number, about 0.22 (Feruglio 2015, section 2; the idea goes back to Froggatt and Nielsen). The factors in front
   are left open, so this orders the numbers but does not fix them.
@@ -6619,8 +6622,9 @@ No paper here uses these results; they are formalised for their own sake.
   `SMAnchor.three_families_every_piece_filled` the pieces, their images, the arrows of the families and the pairs of
   opposite charge are formal. That every further particle then has a partner, and that the two can have a mass together,
   is said in words and was checked by computer. In `SMAnchor.four_pieces_with_images` it is a condition that no arrows
-  run between the strong stack and its image, and that the quarks need this is the argument of the theorem before. The
-  new heavy particle of the stacks with three empty pieces is not formalised.
+  run between the strong stack and its image, and that without colour sextets the quarks need this for their masses is
+  the argument of `SMAnchor.odd_families_leave_a_massless_quark`. The new heavy particle of the stacks with three empty
+  pieces is not formalised.
 - **Three stacks with their images.** `SMAnchor.ThreeStacks` is a list of equations between whole numbers. That the
   first two of its stacks give forces like the strong and the weak one, that an arrow is a particle with the hypercharge
   of its end less that of its start, and that a stack and its image together give one force is physics and not
@@ -7359,9 +7363,9 @@ No paper here uses these results; they are formalised for their own sake.
   numbers that is the same in either order, additive in the second list and unchanged by the three exchanges of
   coordinates; the statement gives its values on the four steps and does not say that these fix it on the grid, which is
   by hand. `SMAnchor.spacetime_ruler_gap_free` states that there are no gaps as: every list of four whole numbers is the
-  list of overlaps of some whole-number combination of the steps with the four steps. That this happens exactly when `5
-  + 6f` is `1` or `−1` follows from `SMAnchor.split_gap_free_five` and `SMAnchor.split_gap_free_iff`; that `5 + 6f` is
-  the determinant of the table of `SMAnchor.spacetime_ruler_mirrors` is by hand and not formalised.
+  list of overlaps of some whole-number combination of the steps with the four steps. That this happens exactly when
+  `5 + 6f` is `1` or `−1` follows from `SMAnchor.split_gap_free_five` and `SMAnchor.split_gap_free_iff`; that `5 + 6f`
+  is the determinant of the table of `SMAnchor.spacetime_ruler_mirrors` is by hand and not formalised.
   `SMAnchor.spacetime_frame` and `SMAnchor.spacetime_frame_ruler` give the frame and the ruler in it; that the grid is
   therefore the lattice `I₃,₁` is the reading of these two statements. `SMAnchor.spacetime_mirror` avoids division: it
   asks that for every whole-number list `x` there are four whole numbers `y` with `(v·v) y = (v·v) x − 2(x·v) v`, and it
@@ -8230,25 +8234,26 @@ No paper here uses these results; they are formalised for their own sake.
   right-hand sides of the equations have continuous derivatives. So if a system is right at every energy, the derivative
   of `F` along the law is zero at every zero, for the strengths at every energy and for every contribution of the
   leptons. Since the strengths change with the energy and the contribution of the leptons is free, the system does not
-  notice the common factor of `A` alone nor that of `B` alone. Write `(X, Y)` for the move `A′ = X A, B′ = Y B`. With
-  two Higgs fields or with supersymmetry the move `(3 P + Q, P + 3 Q)` is left. Its brackets with the two factors give
-  `(3 P, P)` and `(Q, 3 Q)`, and repeated brackets of these two give moves with one letter `Q` and up to five letters
-  `P`. Turn the tables so that `P` is diagonal. Then the six moves with one `Q`, taken with suitable weights, add up to
-  `(0, (3 + E_k) Q E_k)` apart from turnings, where `E_k` keeps the `k`-th family alone: one column of `Q` is left. The
-  bracket of two such moves is `6 |Q_kl|²` times `(0, E_l − E_k)`, apart from a turning. If the determinant of
-  `P Q − Q P` is not zero, no `Q_kl` with `k ≠ l` is zero. So all moves `(0, D)` with a real diagonal `D` follow, among
-  them `(0, P)`, and with exchanged names `(Q, 0)`. Then `(P, 0)` and `(0, Q)` follow, and from `(P − Q, Q − P)` all
-  moves `(X, −Xᴴ)` as in the Standard Model. Their brackets with `(P, 0)` give every change of `A` alone, and with
-  exchanged names every change of `B` alone. So the derivative of `F` is zero, although it has to be onto `ℝ^m`: this
-  leaves `m = 0`. In the Standard Model every change of the two tables is made of a move `(X, −Xᴴ)`, of turnings and of
-  a change of the three values of `C`. A common factor of the three values is not noticed, so `m ≤ 2`. That the two
-  ratios have the values of a given world is such a system with `m = 2`, because the three values of `C` are different
-  and not zero. For the statement about paths: at a zero of `F` a change along which the two ratios rest is not noticed
-  by `F` either. Near a zero such a change alters `F` at most by a fixed multiple of `|F|` times the size of the change,
-  because every world close to a zero has a zero of `F` at a distance of at most a fixed multiple of `|F|`. By
-  Grönwall's inequality `F` stays zero along the path. For the electron, the muon and the tau the number `a` is
-  arbitrary, so `F` does not notice the move along `x` nor that along the list of the `x_i³`. These are two different
-  directions, so `m + 2 ≤ N`.
+  notice the common factor of `A` alone nor that of `B` alone. Write `(X, Y)` for the move `A′ = X A, B′ = Y B`. Take a
+  zero without a massless quark at which the determinant of `P Q − Q P` is not zero. With two Higgs fields or with
+  supersymmetry the move `(3 P + Q, P + 3 Q)` is left. Its brackets with the two factors give `(3 P, P)` and `(Q, 3 Q)`,
+  and repeated brackets of these two give moves with one letter `Q` and up to five letters `P`. Turn the tables so that
+  `P` is diagonal. Then the six moves with one `Q`, taken with suitable weights, add up to `(0, (3 + E_k) Q E_k)` apart
+  from turnings, where `E_k` keeps the `k`-th family alone: one column of `Q` is left. The bracket of two such moves is
+  `6 |Q_kl|²` times `(0, E_l − E_k)`, apart from a turning. If the determinant of `P Q − Q P` is not zero, no `Q_kl`
+  with `k ≠ l` is zero. So all moves `(0, D)` with a real diagonal `D` follow, among them `(0, P)`, and with exchanged
+  names `(Q, 0)`. Then `(P, 0)` and `(0, Q)` follow, and from `(P − Q, Q − P)` all moves `(X, −Xᴴ)` as in the Standard
+  Model. Their brackets with `(P, 0)` give every change of `A` alone, and with exchanged names every change of `B`
+  alone. So the derivative of `F` is zero, although it has to be onto `ℝ^m`: this leaves `m = 0`. In the Standard Model
+  every change of the two tables is made of a move `(X, −Xᴴ)`, of turnings and of a change of the three values of `C`. A
+  common factor of the three values is not noticed, so `m ≤ 2`. That the two ratios have the values of a given world is
+  such a system with `m = 2`, because the three values of `C` are different and not zero. For the statement about paths:
+  at a zero of `F` a change along which the two ratios rest is not noticed by `F` either. Near a zero such a change
+  alters `F` at most by a fixed multiple of `|F|` times the size of the change, because every world close to a zero has
+  a zero of `F` at a distance of at most a fixed multiple of `|F|`. By Grönwall's inequality `F` stays zero along the
+  path. For the electron, the muon and the tau the number `a` is arbitrary, so `F` does not notice the move along `x`
+  nor that along the list of the `x_i³`. These are two different directions if two of the `x_i` are different and
+  positive, so then `m + 2 ≤ N`.
 - **Equations that tie the groups together.** As in the item before, the derivative of `F` along the law is zero at
   every zero, and with two changes `F` does not notice their bracket. Let `v` be a change of the group that is left out.
   Then `F` notices neither `v` nor the law `X`, so it notices none of the derivatives of `X` in the direction `v`. The
@@ -8740,33 +8745,35 @@ No paper here uses these results; they are formalised for their own sake.
 - **The fourth step.** The shadow is checked directly: the stated combination `p` of the three steps has the same
   overlaps with them as `w`, so `w − p` is at right angles to their span, and `‖w − p‖² = 2 − ⟨w, p⟩`. Base times height
   (`SMAnchor.hill_base_height`), with the square `6` of the cell of the three steps, gives the square of the cell. On
-  the hexagon `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` the two products in `2(1 − (a² + ab + b²)) = (1 + a)(1 + b)(1 − a − b)
-  + (1 − a)(1 − b)(1 + a + b)` are not negative, which gives `a² + ab + b² ≤ 1`, and equality makes both vanish, which
-  leaves the six corners. For the free region, one direction evaluates the squared length at the eight combinations `w ±
-  u₀`, `w ± u₁`, `w ± (u₀ + u₁)` and `w ± u₂`. For the other, the squared length of `k₁u₀ + k₂u₁ + k₃u₂ + k₄w` is `Q =
-  2k₁² − 2k₁k₂ + 2k₂² + 2k₃² + 2k₄² + 2k₄(ak₁ + bk₂ + ck₃)`. If `k₄ = 0`, `Q` is twice the whole number `k₁² − k₁k₂ +
-  k₂² + k₃²`, which is positive because four times it is `3k₁² + (2k₂ − k₁)² + 4k₃²`. If `k₄ = ±1`, `Q = 2 + 2(x² − xy +
-  y² + ax + by) + 2(z² + cz)` with `(x, y, z) = ±(k₁, k₂, k₃)`, and for whole numbers both brackets are not negative:
-  `z² ≥ |z|`, and the first bracket is split, by the signs of `x`, `y` and `x − y`, into two terms of the same kind and
-  a product that is not negative. If `|k₄| ≥ 2`, then `6Q = 3(2k₁ − k₂ + ak₄)² + (3k₂ + (a + 2b)k₄)² + 3(2k₃ + ck₄)² +
-  k₄²(12 − 4(a² + ab + b²) − 3c²) ≥ 4 · 5`. The statements in five coordinates are finite checks by the kernel, and for
-  the six copies the first and the last coordinate give `2k = 6m₁` and `3k = 6m₃`.
+  the hexagon `|a| ≤ 1`, `|b| ≤ 1`, `|a + b| ≤ 1` the two products in
+  `2(1 − (a² + ab + b²)) = (1 + a)(1 + b)(1 − a − b) + (1 − a)(1 − b)(1 + a + b)` are not negative, which gives
+  `a² + ab + b² ≤ 1`, and equality makes both vanish, which leaves the six corners. For the free region, one direction
+  evaluates the squared length at the eight combinations `w ± u₀`, `w ± u₁`, `w ± (u₀ + u₁)` and `w ± u₂`. For the
+  other, the squared length of `k₁u₀ + k₂u₁ + k₃u₂ + k₄w` is
+  `Q = 2k₁² − 2k₁k₂ + 2k₂² + 2k₃² + 2k₄² + 2k₄(ak₁ + bk₂ + ck₃)`. If `k₄ = 0`, `Q` is twice the whole number
+  `k₁² − k₁k₂ + k₂² + k₃²`, which is positive because four times it is `3k₁² + (2k₂ − k₁)² + 4k₃²`. If `k₄ = ±1`,
+  `Q = 2 + 2(x² − xy + y² + ax + by) + 2(z² + cz)` with `(x, y, z) = ±(k₁, k₂, k₃)`, and for whole numbers both brackets
+  are not negative: `z² ≥ |z|`, and the first bracket is split, by the signs of `x`, `y` and `x − y`, into two terms of
+  the same kind and a product that is not negative. If `|k₄| ≥ 2`, then
+  `6Q = 3(2k₁ − k₂ + ak₄)² + (3k₂ + (a + 2b)k₄)² + 3(2k₃ + ck₄)² + k₄²(12 − 4(a² + ab + b²) − 3c²) ≥ 4 · 5`. The
+  statements in five coordinates are finite checks by the kernel, and for the six copies the first and the last
+  coordinate give `2k = 6m₁` and `3k = 6m₃`.
 - **The grid of spacetime points.** The statements about fixed lists are finite checks by the kernel. For the forced
   table, the exchange of the first two coordinates takes the second step to the sum of the first two and fixes the third
   and the fourth; the exchange of the second and third takes the first step to that sum, fixes the third and takes the
   fourth to the sum of the second and the fourth; and the exchange of the last two takes the fourth step to the sum of
   the third and the fourth. Expanding the ruler on these sums gives seven equations for the seven overlaps. For the
-  gaps, the overlaps of a combination are four expressions `E₀, …, E₃` in its coefficients, and `(4 + 4f)E₀ + (3 + 2f)E₁
-  + E₂ + 2E₃ = (5 + 6f)m₀`; so the list `(0, 0, 0, 1)` needs `(5 + 6f)m₀ = 2`, which leaves `f = −1`, and for `f = −1`
-  the coefficients are written down. For the mirrors, if the mirror in `v` keeps the whole-number points and `u·v = 1`,
-  the image of `u` gives a whole number `k` with `(v·v)k = 2`, so `v·v` divides `2`; conversely the four mirrors are
-  written down. For a list at right angles to `(1, 1, 1, 3)`, `9x₃² = (x₀ + x₁ + x₂)²`, so nine times the value is
-  `6(x₀² + x₁² + x₂²) + (x₀ − x₁)² + (x₁ − x₂)² + (x₀ − x₂)²`, which is not negative; a value of at most `2` forces
-  every entry between `−1` and `1`, and the `81` lists that remain are checked by the kernel. For the lock of six, the
-  overlap of a combination with the corner is `−6` times the coefficient of the corner, and in the other direction the
-  coefficients are written down. For the balance, the sums of products at the four triples of places `(0, 1, 2)`, `(0,
-  0, 1)`, `(0, 1, 3)` and `(0, 0, 0)` give four linear equations that leave the multiples of the family, and for the
-  family all sixty-four sums vanish by a check by the kernel.
+  gaps, the overlaps of a combination are four expressions `E₀, …, E₃` in its coefficients, and
+  `(4 + 4f)E₀ + (3 + 2f)E₁ + E₂ + 2E₃ = (5 + 6f)m₀`; so the list `(0, 0, 0, 1)` needs `(5 + 6f)m₀ = 2`, which leaves
+  `f = −1`, and for `f = −1` the coefficients are written down. For the mirrors, if the mirror in `v` keeps the
+  whole-number points and `u·v = 1`, the image of `u` gives a whole number `k` with `(v·v)k = 2`, so `v·v` divides `2`;
+  conversely the four mirrors are written down. For a list at right angles to `(1, 1, 1, 3)`, `9x₃² = (x₀ + x₁ + x₂)²`,
+  so nine times the value is `6(x₀² + x₁² + x₂²) + (x₀ − x₁)² + (x₁ − x₂)² + (x₀ − x₂)²`, which is not negative; a value
+  of at most `2` forces every entry between `−1` and `1`, and the `81` lists that remain are checked by the kernel. For
+  the lock of six, the overlap of a combination with the corner is `−6` times the coefficient of the corner, and in the
+  other direction the coefficients are written down. For the balance, the sums of products at the four triples of places
+  `(0, 1, 2)`, `(0, 0, 1)`, `(0, 1, 3)` and `(0, 0, 0)` give four linear equations that leave the multiples of the
+  family, and for the family all sixty-four sums vanish by a check by the kernel.
 - **The splits into two blocks.** Write `D = m + n + fmn`, `C = ∑ cᵢ` and `C' = ∑ dⱼ`. If `D` is `1` or `−1`, put `S =
   D(nC − mC')` and `T = −D(C + (1 + mf)C')`. The list with entries `cᵢ + T − fS` in the first block and `dⱼ + T` in the
   second has a first block that adds up to `S` and lies in the grid, and its overlap with a list of the grid differs
