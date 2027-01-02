@@ -217,6 +217,34 @@ Results that the head of `SMAnchor` does not list:
   to `n` or the number of all shuffles of `n` things, never have the ratio of the masses of muon and electron. And if
   these two masses are whole numbers of one unit in any other way, with a ratio between 206.76826 and 206.76830 as
   measured, the number of the electron is at least 82.
+* **The saving at whole ticks, and the cost of a wire** (`raw_saving_of_a_tick`, `rescaled_saving_of_a_tick`,
+  `raw_saving_at_a_full_alignment`, `raw_saving_is_the_log_of_a_whole_number`, `one_distance_needs_a_huge_rank`): by a
+  bound in a series of papers of December 2026 on the arithmetic tensor curve (OpenAI; read there, not formalised), two
+  conditions that lie a whole number of laps of the prime number `p` apart save at least `log p`, weighted at the
+  earlier one. Read at whole ticks, which is a reading chosen here, the tick `n`, for `n` at least 1, saves `m · log p`
+  with every earlier tick `m` for which `n / m` is a power of `p`; two such ticks are called aligned. All its savings
+  together lie between `log n` and `(n / 2) · log n`, in the papers' rescaled units they are at most `log n / √2`, at a
+  product of different prime numbers they are the tick times the sum of `log p / p` over these prime numbers, and they
+  are always the logarithm of a whole number. And if two masses are `log r₁` and `log r₂` times one distance, with whole
+  numbers `r₁` at least 2 and `r₂`, and the second is more than 206.7 times the first, then `r₂` is larger than `2^206`.
+* **Which numbers can trade places** (`savings_pin_every_tick`, `divisibility_shuffle_fixes_small_numbers`,
+  `divisibility_shuffle_keeps_primes`, `divisibility_shuffle_moves_only_with_a_prime`,
+  `divisibility_shuffle_takes_multiples_along`, `two_large_primes_can_trade_places`,
+  `divisibility_shuffle_fixes_smooth_numbers`, `divisibility_shuffle_fixes_powers_of_two`,
+  `doubling_keeps_the_number_of_ones`, `equally_long_ticks_are_not_aligned`, `exchange_moves_two_digits`,
+  `no_digit_exchange_keeps_alignments`): a relabelling of the numbers 1 to `N` that keeps which number divides which
+  leaves every number up to the square root of `N` in place, sends prime numbers to prime numbers with equally many
+  multiples up to `N`, and moves a number only together with a prime factor above the square root of `N`, whose
+  multiples go along; two such prime numbers with equally many multiples can trade places. If every aligned pair of
+  ticks is also to keep what it saves, nothing moves. In binary, doubling keeps the number of ones, two different
+  numbers with equally many binary digits are never aligned, and no exchange of two binary digits keeps the alignments.
+* **Whole-number masses, and families that trade places** (`whole_number_leptons_need_285101`,
+  `swappable_copies_have_two_values`, `swappable_families_have_two_masses`, `one_swap_keeps_the_difference`,
+  `one_swap_allows_any_three_values`): if the masses of electron, muon and tau are whole numbers of one unit, or one
+  unit divided by whole numbers, with ratios in the measured ranges, the largest of the three numbers is at least
+  285,101. If a table of masses does not change under any shuffle of the copies of a particle, all masses but one are
+  equal. If it does not change under one swap of two copies, the difference of the two copies is a characteristic
+  vector, and every three numbers occur as characteristic values, their squares as the squared masses.
 * **How high the powers have to be** (`tenth_powers_leave_a_mass_open`, `twelfth_powers_can_fix_three_masses`,
   `seventh_powers_leave_a_mass_open`, `eighth_powers_can_fix_three_masses`, `fourteenth_powers_leave_the_mixing_open`,
   `sixteenth_powers_can_fix_masses_and_mixing`): suppose that an energy depends on nothing but the tables of the quarks,
@@ -19352,6 +19380,1072 @@ theorem counts_for_the_muon_start_at_82 :
     have : (100000 * a : ℝ) < 20676830 * b := by linarith
     exact_mod_cast this
   interval_cases b <;> omega
+
+/-! ### The saving at whole ticks, and the cost of a wire
+
+The papers on the tensor curve named above use the cost in a definite way. By a bound in the first paper, two conditions
+that lie a whole number of laps of the prime number `p` apart save at least `log p` times the integral of `e^x` over the
+stretch of time `x` on which the earlier one lies (for two conditions that count once each; a factor for labels is left
+out). After the paper rescales its functions the weight reads `log p / √(p^j)` for `j` laps. This is read in the first
+paper of the series and is not formalised; the papers say nothing about masses.
+
+Here the rule is put on whole ticks, each condition lies on a stretch of one and the same short length of time, and the
+bound is taken as the saving; all three are readings chosen here. A condition sits at every whole tick, and the tick `n`
+lies at the time `log n`. Two ticks `m < n` are then a whole number of laps of `p` apart exactly if `n / m` is a power
+of `p`. Such a pair is called aligned, and it saves `m · log p`: with stretches of equal length the integral is the same
+multiple of the earlier tick `m` for every pair, and this common multiple is dropped; with lengths that change from tick
+to tick the factor would be another one. With all earlier ticks together the tick `n`, from 1 on, saves at least `log n`
+and at most `(n / 2) · log n` (`raw_saving_of_a_tick`), and in the rescaled units at most `log n / √2`
+(`rescaled_saving_of_a_tick`). At a tick that is a product of different prime numbers, where the clocks of all of them
+are at the top, the saving is the tick times the sum of `log p / p` over these prime numbers
+(`raw_saving_at_a_full_alignment`). Every such saving is the logarithm of a whole number
+(`raw_saving_is_the_log_of_a_whole_number`).
+
+In the same papers a wire that carries `r` values over the distance `d` costs `d · log r`. If masses were such costs
+over one and the same distance, the ratio of muon and electron would need an `r` above `2^206` for the muon
+(`one_distance_needs_a_huge_rank`). With one `r` for all particles and whole distances the masses are whole numbers of
+one unit, and the number of the electron is at least 82, as shown above.
+
+As rules for masses these savings were tried by programs: 2,895 rules of one fixed language, of which 1,093 span the
+factor 3,477 between the masses of electron and tau, then 50 lists, and a table of what three clocks save with each
+other, in eight variants, for the clocks 2, 3 and 5 and for the 119 other triples among the first ten prime numbers.
+None of them gives the ratios of electron, muon and tau within three times their errors. In two further rules whole
+numbers can be chosen freely and without a bound; there a fit can be had, and it tells nothing. The cost of a wire with
+both numbers whole and free for each particle comes as close to any pair of ratios as wanted, since with `r = 2` for
+every particle the costs are whole multiples of `log 2`, and the numbers it needs for the measured ones, up to 1,389,
+are what random ratios within 1 % of them need as well. With the three clocks picked freely, the table fits, in the
+limit of long stretches with the raw saving and all aligned pairs, for 16 triples with the smallest clock below 3,000,
+where about 18 would be expected by chance (not formalised; the numbers are in the note). That does not rule out every
+rule of this kind. Nothing here says that particles are conditions, clocks or wires.
+
+How the proofs go. The costs `Λ d` over the numbers `d` that divide `n` add up to `log n`, which is in Mathlib. Each is
+multiplied by `n / d`, which is at least 1 and, where `Λ d` is not zero, at most `n / 2`. If `n` is a product of
+different prime numbers, the only powers of prime numbers that divide it are these prime numbers. A sum of whole
+multiples of logarithms of prime numbers is the logarithm of the product of the powers. And `log r₂ > 206.7 · log 2`
+gives `r₂ > 2^206`.
+-/
+
+open ArithmeticFunction in
+/-- **If the tick `n`, for `n` at least 1, saves `m · log p` with every earlier tick `m` for which `n / m` is a power
+`p^j` of a prime number `p` with `j ≥ 1`, and nothing with the other ticks, then all its savings together are at least
+`log n` and at most `(n / 2) · log n`.** The rule comes from the papers on the tensor curve named above: by the first
+paper's bound for the local saving, two conditions that lie a whole number of laps of `p` apart save at least `log p`
+times the integral of `e^x` over the stretch of time `x` on which the earlier one lies (read there, not formalised; for
+two conditions that count once each, and a factor for labels is left out). Three things are readings chosen here: a
+condition is put at every whole tick; each condition lies on a stretch of one and the same short length of time, so that
+the integral is the same multiple of the earlier tick for every pair, a multiple that is dropped (with lengths that
+change from tick to tick the factor would be another one); and the bound is taken as the saving. The tick `n` lies at
+the time `log n`, so `m` and `n` are a whole number of laps of `p` apart exactly if `n / m` is a power of `p`, and the
+factor at the earlier tick is `m`. In the statement the sum runs over the numbers `m` that divide `n`, and `Λ (n / m)`
+is `log p` if `n / m` is a power `p^j` of a prime number with `j ≥ 1`, and 0 otherwise. At the tick 12, for example, the
+earlier ticks 6, 3 and 4 count, and the saving is `6 log 2 + 3 log 2 + 4 log 3`. The lower bound `log n` is the plain
+cost of the tick, and it is reached at every prime number; the upper bound is reached at `n = 2`. For the ticks from 2
+to 100, the range used in the first search, a program finds that these savings span a factor of about 150, where the
+masses of electron and tau differ by a factor of 3,477; with the ticks up to 1,680 they span that factor too (not
+formalised). -/
+theorem raw_saving_of_a_tick {n : ℕ} (hn : n ≠ 0) :
+    Real.log n ≤ ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) ∧
+      ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) ≤ (n : ℝ) / 2 * Real.log n := by
+  have key : ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) = ∑ d ∈ n.divisors, ((n / d : ℕ) : ℝ) * Λ d := by
+    rw [← Nat.sum_div_divisors n (fun d => ((n / d : ℕ) : ℝ) * Λ d)]
+    refine Finset.sum_congr rfl fun m hm => ?_
+    rw [Nat.div_div_self (Nat.dvd_of_mem_divisors hm) hn]
+  rw [key, ← vonMangoldt_sum]
+  constructor
+  · refine Finset.sum_le_sum fun d hd => ?_
+    have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+    have h1 : (1 : ℝ) ≤ ((n / d : ℕ) : ℝ) := by
+      exact_mod_cast Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hdn)
+        (Nat.pos_of_dvd_of_pos hdn (Nat.pos_of_ne_zero hn))
+    nlinarith [vonMangoldt_nonneg (n := d)]
+  · rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun d hd => ?_
+    have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+    have hd0 : 0 < d := Nat.pos_of_dvd_of_pos hdn (Nat.pos_of_ne_zero hn)
+    rcases Nat.lt_or_ge d 2 with h | h
+    · have : d = 1 := by omega
+      subst this
+      simp
+    · have h2 : ((n / d : ℕ) : ℝ) ≤ (n : ℝ) / 2 := by
+        have : ((n / d : ℕ) : ℝ) ≤ (n : ℝ) / d := Nat.cast_div_le
+        have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast h
+        have : (n : ℝ) / d ≤ (n : ℝ) / 2 := by
+          apply div_le_div_of_nonneg_left (by positivity) (by norm_num) hd2
+        linarith
+      exact mul_le_mul_of_nonneg_right h2 vonMangoldt_nonneg
+
+open ArithmeticFunction in
+/-- **In the rescaled units of the papers on the tensor curve, where the tick `n` saves `log p / √(p^j)` with the
+earlier tick `n / p^j` for every power `p^j` of a prime number `p`, with `j ≥ 1`, such that `p^j` divides `n`, all
+savings of the tick `n`, for `n` at least 1, together are at most `log n / √2`.** In the statement the sum runs over the
+numbers `d` that divide `n`, and `Λ d` is `log p` if `d` is a power `p^j` of a prime number with `j ≥ 1`, and 0
+otherwise. The bound is reached at `n = 2`. For the ticks from 2 to 100 a program finds that these savings span a factor
+of less than 5 (not formalised). -/
+theorem rescaled_saving_of_a_tick {n : ℕ} (hn : n ≠ 0) :
+    ∑ d ∈ n.divisors, Λ d / Real.sqrt d ≤ Real.log n / Real.sqrt 2 := by
+  rw [← vonMangoldt_sum, Finset.sum_div]
+  refine Finset.sum_le_sum fun d hd => ?_
+  have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+  have hd0 : 0 < d := Nat.pos_of_dvd_of_pos hdn (Nat.pos_of_ne_zero hn)
+  rcases Nat.lt_or_ge d 2 with h | h
+  · have : d = 1 := by omega
+    subst this
+    simp
+  · have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast h
+    have hs : Real.sqrt 2 ≤ Real.sqrt d := Real.sqrt_le_sqrt hd2
+    exact div_le_div_of_nonneg_left vonMangoldt_nonneg (by positivity) hs
+
+open ArithmeticFunction in
+/-- **If `n` is a product of different prime numbers, the tick `n` saves, by the rule of `raw_saving_of_a_tick`, `n`
+times the sum of `log p / p` over the prime numbers `p` that divide `n`.** At such a tick the clocks of all these prime
+numbers are at the top together, and the earlier ticks that count are the ticks `n / p`. For the products
+`2 · 3 · 5 · … · p` of all prime numbers up to `p` a program finds that the three of these savings that come nearest to
+the masses, for the prime numbers up to 7, 13 and 17, have the ratios 188 and 18.6, where muon to electron is 207 and
+tau to muon 16.8, each about a tenth off (not formalised). -/
+theorem raw_saving_at_a_full_alignment {n : ℕ} (hn : Squarefree n) :
+    ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) = n * ∑ p ∈ n.primeFactors, Real.log p / p := by
+  have hn0 : n ≠ 0 := hn.ne_zero
+  have key : ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) = ∑ d ∈ n.divisors, ((n / d : ℕ) : ℝ) * Λ d := by
+    rw [← Nat.sum_div_divisors n (fun d => ((n / d : ℕ) : ℝ) * Λ d)]
+    refine Finset.sum_congr rfl fun m hm => ?_
+    rw [Nat.div_div_self (Nat.dvd_of_mem_divisors hm) hn0]
+  rw [key, Finset.mul_sum]
+  have hsub : n.primeFactors ⊆ n.divisors := fun p hp =>
+    Nat.mem_divisors.mpr ⟨Nat.dvd_of_mem_primeFactors hp, hn0⟩
+  rw [← Finset.sum_subset hsub]
+  · refine Finset.sum_congr rfl fun p hp => ?_
+    have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+    have hpn : p ∣ n := Nat.dvd_of_mem_primeFactors hp
+    rw [vonMangoldt_apply_prime hpp, Nat.cast_div hpn (by exact_mod_cast hpp.ne_zero)]
+    have : (p : ℝ) ≠ 0 := by exact_mod_cast hpp.ne_zero
+    field_simp
+  · intro d hd hdp
+    have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+    by_contra hne
+    have hL : Λ d ≠ 0 := fun h => hne (by rw [h, mul_zero])
+    rw [vonMangoldt_ne_zero_iff] at hL
+    obtain ⟨p, k, hp, hk, rfl⟩ := (isPrimePow_nat_iff _).mp hL
+    have hsq : Squarefree (p ^ k) := hn.squarefree_of_dvd hdn
+    have hk1 : k = 1 := by
+      rcases (Nat.squarefree_pow_iff hp.ne_one (Nat.pos_iff_ne_zero.mp hk)).mp hsq with ⟨_, h⟩
+      exact h
+    subst hk1
+    rw [pow_one] at hdp hdn
+    exact hdp (Nat.mem_primeFactors.mpr ⟨hp, hdn, hn0⟩)
+
+open ArithmeticFunction in
+/-- **By the rule of `raw_saving_of_a_tick`, all savings of a tick together are the logarithm of a whole number from 1
+on.** Each aligned pair saves a whole multiple of the logarithm of a prime number, and such a sum is the logarithm of a
+product of powers of prime numbers. At the tick 12 the saving is `6 log 2 + 3 log 2 + 4 log 3`, the logarithm of
+`2^9 · 3^4 = 41472`. So the saving of a tick is itself a cost of the kind `log r` with a whole number `r`, as in
+`one_distance_needs_a_huge_rank`. -/
+theorem raw_saving_is_the_log_of_a_whole_number (n : ℕ) :
+    ∃ N : ℕ, 0 < N ∧ ∑ m ∈ n.divisors, (m : ℝ) * Λ (n / m) = Real.log N := by
+  refine ⟨∏ m ∈ n.divisors, (if IsPrimePow (n / m) then (n / m).minFac else 1) ^ m, ?_, ?_⟩
+  · refine Finset.prod_pos fun m _ => pow_pos ?_ m
+    split_ifs with h
+    · exact Nat.minFac_pos _
+    · exact Nat.one_pos
+  · push_cast
+    rw [Real.log_prod]
+    · refine Finset.sum_congr rfl fun m _ => ?_
+      rw [Real.log_pow, vonMangoldt_apply]
+      split_ifs with h
+      · simp
+      · simp
+    · intro m _
+      refine pow_ne_zero m ?_
+      split_ifs with h
+      · exact_mod_cast (Nat.minFac_pos _).ne'
+      · exact one_ne_zero
+
+/-- **If two masses are `log r₁` and `log r₂` times one and the same distance, with whole numbers `r₁` at least 2 and
+`r₂`, and the second mass is more than 206.7 times the first, as the muon's is of the electron's, then `r₂` is larger
+than `2^206`, a number with 63 digits.** In the papers on the tensor curve a wire that carries `r` values over the
+distance `d` costs `d · log r`. That a mass is such a cost is a reading tried here. With one `r` for all particles and
+whole distances the masses are whole numbers of one unit, and the number of the electron is at least 82
+(`counts_for_the_muon_start_at_82`). With both numbers free for each particle and whole, a program finds no fit within
+three times the errors with all six numbers below 1,389, and two fits that reach 1,389: `1 · log 18`, `94 · log 577` and
+`1389 · log 1388`, and the same with `1389 · log 1389` for the tau. Random ratios within 1 % of the measured ones need
+numbers about as large (not formalised). -/
+theorem one_distance_needs_a_huge_rank {r₁ r₂ : ℕ} (h1 : 2 ≤ r₁)
+    (h : (206.7 : ℝ) < Real.log r₂ / Real.log r₁) : 2 ^ 206 < r₂ := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hr1 : Real.log 2 ≤ Real.log r₁ := Real.log_le_log (by norm_num) (by exact_mod_cast h1)
+  have hpos : 0 < Real.log r₁ := lt_of_lt_of_le hl2 hr1
+  have h2 : 206.7 * Real.log r₁ < Real.log r₂ := (lt_div_iff₀ hpos).mp h
+  have h3 : Real.log ((2 : ℝ) ^ 206) < Real.log r₂ := by
+    rw [Real.log_pow]
+    push_cast
+    nlinarith
+  have hr2 : (0 : ℝ) < r₂ := by
+    by_contra hc
+    have : (r₂ : ℝ) = 0 := le_antisymm (not_lt.mp hc) (Nat.cast_nonneg _)
+    rw [this, Real.log_zero] at h2
+    nlinarith
+  have h4 : ((2 : ℝ) ^ 206) < r₂ := (Real.log_lt_log_iff (by positivity) hr2).mp h3
+  exact_mod_cast h4
+
+/-! ### Which numbers can trade places
+
+Can whole numbers trade places without disturbing the clocks? Two readings of this question are worked out, and both are
+chosen here.
+
+In the first, the numbers 1 to `N` are relabelled so that `a` divides `b` exactly where it did before. Such a
+relabelling is called a shuffle that keeps divisibility. Very little can move. Every number up to the square root of `N`
+stays in place (`divisibility_shuffle_fixes_small_numbers`). A prime number goes to a prime number with equally many
+multiples up to `N` (`divisibility_shuffle_keeps_primes`). A number moves only together with one of its prime factors
+(`divisibility_shuffle_moves_only_with_a_prime`), and the multiples of a prime number above the square root of `N` go
+along with it (`divisibility_shuffle_takes_multiples_along`). A number without a prime factor above the square root of
+`N` never moves (`divisibility_shuffle_fixes_smooth_numbers`), for example a power of two if `N` is at least 4
+(`divisibility_shuffle_fixes_powers_of_two`). So a shuffle that keeps divisibility is known once its values at the prime
+numbers above the square root of `N` are known, and all it can do there is to let prime numbers with equally many
+multiples trade places. Two of them really can (`two_large_primes_can_trade_places`). Up to 100 these are 18 prime
+numbers in four groups: 17 and 19; 29 and 31; 37, 41, 43 and 47; and the ten prime numbers from 53 to 97 (counted by
+hand from the statements above). If a relabelling sends every aligned pair of ticks to an aligned pair that saves the
+same, by the rule of `raw_saving_of_a_tick`, and the earlier tick of each pair to the earlier tick of the new pair,
+nothing moves at all (`savings_pin_every_tick`).
+
+In the second reading the numbers are written in binary, and binary digits trade places. Doubling a number keeps its
+number of ones (`doubling_keeps_the_number_of_ones`), so two ticks that are aligned along the clock of 2 have the same
+digits in another order, if zeros may be put in front. Two different ticks with equally many binary digits are never
+aligned (`equally_long_ticks_are_not_aligned`). And exchanging two fixed binary digits in every number
+(`exchangeDigits`, `exchange_moves_two_digits`) never keeps the alignments: whichever two places are exchanged, there
+are two aligned ticks whose images are not aligned (`no_digit_exchange_keeps_alignments`).
+
+As rules for masses, 30 lists were tried by programs: 6 built on the first reading, 6 on a neighbour of it in which two
+ticks can trade places if the same prime clocks are at the top at both, and 18 on the second reading. Only 15 of the 30
+were wide enough and, where they are whole numbers, reached far enough to fit at all, and four of these have only eleven
+numbers each, no three of them near the two ratios. None of the 30 gives the ratios of electron, muon and tau within
+three times their errors (not formalised; the numbers are in the note). That does not rule out every rule of this kind.
+Nothing here says that particles are numbers that trade places.
+
+How the proofs go. A shuffle that keeps divisibility is one to one, because two numbers with the same image divide each
+other, and a one-to-one map of the numbers 1 to `N` into themselves reaches each of them. It sends 1 to 1, and it keeps
+how many multiples a number has up to `N`. A number `a` with `a · a ≤ N` is the only one with its number of multiples. A
+prime number is a number other than 1 that only 1 and itself divide. For a number that is not prime the proof goes
+through its divisors, which stay where they are by induction. For the binary digits Lean's own facts on the digits of an
+exclusive or and of a sum `2^i + x` are used.
+-/
+
+/-- If `a` times the logarithm of a prime number `q` is `b` times the logarithm of a prime number `p`, with `b` at least
+1, then `q = p` and `a = b`. So a saving `m · log p` names its prime number and its earlier tick. -/
+private theorem saving_names_prime_and_tick {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime) (hb : 1 ≤ b)
+    (h : (a : ℝ) * Real.log q = (b : ℝ) * Real.log p) : q = p ∧ a = b := by
+  have h1 : Real.log ((q : ℝ) ^ a) = Real.log ((p : ℝ) ^ b) := by
+    rw [Real.log_pow, Real.log_pow]; exact h
+  have hqpos : (0 : ℝ) < (q : ℝ) ^ a := pow_pos (by exact_mod_cast hq.pos) a
+  have hppos : (0 : ℝ) < (p : ℝ) ^ b := pow_pos (by exact_mod_cast hp.pos) b
+  have h2 : (q : ℝ) ^ a = (p : ℝ) ^ b :=
+    Real.log_injOn_pos (Set.mem_Ioi.2 hqpos) (Set.mem_Ioi.2 hppos) h1
+  have h3 : q ^ a = p ^ b := by exact_mod_cast h2
+  have hdvd : p ∣ q ^ a := by rw [h3]; exact dvd_pow_self p (by omega)
+  have hpq : p = q := (Nat.prime_dvd_prime_iff_eq hp hq).1 (hp.dvd_of_dvd_pow hdvd)
+  subst hpq
+  exact ⟨rfl, Nat.pow_right_injective hp.two_le h3⟩
+
+/-- **Call two ticks `m < n` aligned if `n = m · p^j` for a prime number `p` and a `j ≥ 1`, and let such a pair save
+`m · log p`. If a relabelling of the ticks 1 to `N` sends every aligned pair of ticks to an aligned pair, the earlier
+tick to the earlier one, and the new pair saves as much as the old one, then it moves no tick.** The saving is the one
+of `raw_saving_of_a_tick`. The relabelling `f` is any map of the numbers 1 to `N` into themselves; it is not asked that
+different ticks get different labels. So no two ticks can trade places if each aligned pair is to go to an aligned pair
+that saves the same, the earlier tick to the earlier one. Without the last condition this fails: among the numbers 1 to
+4 the ticks 2 and 4 can trade places, and every aligned pair still goes to an aligned pair that saves the same, with the
+pair 2, 4 turned round (by program, not formalised). -/
+theorem savings_pin_every_tick (N : ℕ) (f : ℕ → ℕ)
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hpair : ∀ m n p j : ℕ, 1 ≤ m → n ≤ N → p.Prime → 1 ≤ j → n = m * p ^ j →
+      ∃ q i : ℕ, q.Prime ∧ 1 ≤ i ∧ f n = f m * q ^ i ∧ (f m : ℝ) * Real.log q = (m : ℝ) * Real.log p)
+    (n : ℕ) (h1 : 1 ≤ n) (hN : n ≤ N) : f n = n := by
+  have early : ∀ m, 1 ≤ m → 2 * m ≤ N → f m = m := by
+    intro m hm h2m
+    obtain ⟨q, i, hq, -, -, hs⟩ := hpair m (m * 2 ^ 1) 2 1 hm (by omega) Nat.prime_two le_rfl rfl
+    exact (saving_names_prime_and_tick Nat.prime_two hq hm hs).2
+  by_cases hcase : 2 * n ≤ N
+  · exact early n h1 hcase
+  · rcases Nat.lt_or_ge n 2 with hlt | hge
+    · have := hmap n h1 hN
+      omega
+    · obtain ⟨p, hp, m, hm⟩ := Nat.exists_prime_and_dvd (show n ≠ 1 by omega)
+      have hmpos : 1 ≤ m := by
+        rcases Nat.eq_zero_or_pos m with h0 | h0
+        · subst h0; omega
+        · exact h0
+      have h2m : 2 * m ≤ N := by
+        have : 2 * m ≤ p * m := Nat.mul_le_mul_right m hp.two_le
+        omega
+      have hfm : f m = m := early m hmpos h2m
+      obtain ⟨q, i, hq, hi, hfn, hs⟩ := hpair m n p 1 hmpos hN hp le_rfl (by rw [pow_one, hm, mul_comm])
+      rw [hfm] at hfn hs
+      obtain ⟨hqp, -⟩ := saving_names_prime_and_tick hp hq hmpos hs
+      subst hqp
+      have hle : m * q ^ i ≤ N := hfn ▸ (hmap n h1 hN).2
+      have hi1 : i = 1 := by
+        by_contra hne
+        have hi2 : 2 ≤ i := by omega
+        have hpow : q ^ 2 ≤ q ^ i := Nat.pow_le_pow_right hp.pos hi2
+        have h4 : m * q ^ 2 ≤ m * q ^ i := Nat.mul_le_mul_left m hpow
+        have h5 : m * q ^ 2 = n * q := by rw [hm]; ring
+        have h6 : n * 2 ≤ n * q := Nat.mul_le_mul_left n hp.two_le
+        omega
+      rw [hfn, hi1, pow_one, hm, mul_comm]
+
+/-- A shuffle of the numbers 1 to `N` that keeps divisibility sends different numbers to different numbers. -/
+private theorem shuffle_inj {N : ℕ} {f : ℕ → ℕ}
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {a b : ℕ} (ha1 : 1 ≤ a) (haN : a ≤ N) (hb1 : 1 ≤ b) (hbN : b ≤ N) (h : f a = f b) : a = b :=
+  Nat.dvd_antisymm ((hdvd a b ha1 haN hb1 hbN).2 (by rw [h])) ((hdvd b a hb1 hbN ha1 haN).2 (by rw [h]))
+
+/-- A shuffle of the numbers 1 to `N` that keeps divisibility reaches every number from 1 to `N`. -/
+private theorem shuffle_surj {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {n : ℕ} (hn1 : 1 ≤ n) (hnN : n ≤ N) : ∃ m, 1 ≤ m ∧ m ≤ N ∧ f m = n := by
+  have hsub : (Finset.Icc 1 N).image f ⊆ Finset.Icc 1 N := by
+    intro x hx
+    obtain ⟨m, hm, rfl⟩ := Finset.mem_image.1 hx
+    have hm' := Finset.mem_Icc.1 hm
+    exact Finset.mem_Icc.2 (hmap m hm'.1 hm'.2)
+  have hcard : ((Finset.Icc 1 N).image f).card = (Finset.Icc 1 N).card := by
+    apply Finset.card_image_of_injOn
+    intro a ha b hb hab
+    have ha' := Finset.mem_Icc.1 (Finset.mem_coe.1 ha)
+    have hb' := Finset.mem_Icc.1 (Finset.mem_coe.1 hb)
+    exact shuffle_inj hdvd ha'.1 ha'.2 hb'.1 hb'.2 hab
+  have heq : (Finset.Icc 1 N).image f = Finset.Icc 1 N :=
+    Finset.eq_of_subset_of_card_le hsub (le_of_eq hcard.symm)
+  have hn : n ∈ (Finset.Icc 1 N).image f := by rw [heq]; exact Finset.mem_Icc.2 ⟨hn1, hnN⟩
+  obtain ⟨m, hm, rfl⟩ := Finset.mem_image.1 hn
+  have hm' := Finset.mem_Icc.1 hm
+  exact ⟨m, hm'.1, hm'.2, rfl⟩
+
+/-- A shuffle of the numbers 1 to `N` that keeps divisibility leaves the number 1 in place. -/
+private theorem shuffle_one {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    (hN : 1 ≤ N) : f 1 = 1 := by
+  obtain ⟨m, hm1, hmN, hm⟩ := shuffle_surj hmap hdvd le_rfl hN
+  have h : f 1 ∣ f m := (hdvd 1 m le_rfl hN hm1 hmN).1 (one_dvd m)
+  rw [hm] at h
+  exact Nat.dvd_one.1 h
+
+/-- A shuffle of the numbers 1 to `N` that keeps divisibility sends every number to a number with equally many multiples
+up to `N`. -/
+private theorem shuffle_keeps_multiples {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {a : ℕ} (ha1 : 1 ≤ a) (haN : a ≤ N) : N / f a = N / a := by
+  rw [← Nat.Ioc_filter_dvd_card_eq_div N (f a), ← Nat.Ioc_filter_dvd_card_eq_div N a]
+  symm
+  refine Finset.card_bij (fun b _ => f b) ?_ ?_ ?_
+  · intro b hb
+    obtain ⟨hb1, hb2⟩ := Finset.mem_filter.1 hb
+    obtain ⟨hb0, hbN⟩ := Finset.mem_Ioc.1 hb1
+    have h := hmap b hb0 hbN
+    exact Finset.mem_filter.2 ⟨Finset.mem_Ioc.2 ⟨h.1, h.2⟩, (hdvd a b ha1 haN hb0 hbN).1 hb2⟩
+  · intro b hb c hc hbc
+    obtain ⟨hb0, hbN⟩ := Finset.mem_Ioc.1 (Finset.mem_filter.1 hb).1
+    obtain ⟨hc0, hcN⟩ := Finset.mem_Ioc.1 (Finset.mem_filter.1 hc).1
+    exact shuffle_inj hdvd hb0 hbN hc0 hcN hbc
+  · intro c hc
+    obtain ⟨hc1, hc2⟩ := Finset.mem_filter.1 hc
+    obtain ⟨hc0, hcN⟩ := Finset.mem_Ioc.1 hc1
+    obtain ⟨m, hm1, hmN, rfl⟩ := shuffle_surj hmap hdvd hc0 hcN
+    exact ⟨m, Finset.mem_filter.2 ⟨Finset.mem_Ioc.2 ⟨hm1, hmN⟩, (hdvd a m ha1 haN hm1 hmN).2 hc2⟩, rfl⟩
+
+/-- A number `p` with `p · p ≤ N` is the only positive number with its number of multiples up to `N`. -/
+private theorem same_multiples_small {N p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hpp : p * p ≤ N)
+    (h : N / q = N / p) : q = p := by
+  have hk : p ≤ N / p := (Nat.le_div_iff_mul_le hp).2 hpp
+  have h1 : p * (N / p) ≤ N := Nat.mul_div_le N p
+  have h2 : N < p * (N / p + 1) := Nat.lt_mul_div_succ N hp
+  have h3 : q * (N / p) ≤ N := by rw [← h]; exact Nat.mul_div_le N q
+  have h4 : N < q * (N / p + 1) := by rw [← h]; exact Nat.lt_mul_div_succ N hq
+  generalize N / p = k at hk h1 h2 h3 h4
+  rcases Nat.lt_trichotomy q p with hlt | heq | hgt
+  · exfalso
+    have h5 : (q + 1) * (k + 1) ≤ p * (k + 1) := Nat.mul_le_mul_right _ hlt
+    nlinarith
+  · exact heq
+  · exfalso
+    have h5 : (p + 1) * k ≤ q * k := Nat.mul_le_mul_right _ hgt
+    nlinarith
+
+/-- **A shuffle of the numbers 1 to `N` that keeps divisibility leaves every number `a` with `a · a ≤ N` in place.** The
+shuffle `f` sends the numbers 1 to `N` to numbers 1 to `N`, and `a` divides `b` exactly when `f a` divides `f b`. It
+follows that `f` is one to one and reaches every number from 1 to `N`. This is the first of the two readings of numbers
+that trade places in this section, and it is a reading chosen here. Such a shuffle keeps how many multiples a number has
+up to `N`, and a number up to the square root of `N` is the only one with its number of multiples. -/
+theorem divisibility_shuffle_fixes_small_numbers {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {a : ℕ} (ha1 : 1 ≤ a) (haa : a * a ≤ N) : f a = a := by
+  have haN : a ≤ N := le_trans (Nat.le_mul_self a) haa
+  exact same_multiples_small ha1 (hmap a ha1 haN).1 haa (shuffle_keeps_multiples hmap hdvd ha1 haN)
+
+/-- **A shuffle of the numbers 1 to `N` that keeps divisibility sends every prime number to a prime number with equally
+many multiples up to `N`.** The number of multiples of `p` up to `N` is `N / p`, rounded down. A prime number is a
+number other than 1 that only 1 and itself divide, and the shuffle keeps that. -/
+theorem divisibility_shuffle_keeps_primes {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {p : ℕ} (hp : p.Prime) (hpN : p ≤ N) : (f p).Prime ∧ N / f p = N / p := by
+  have hN : 1 ≤ N := le_trans hp.pos hpN
+  have h1 := shuffle_one hmap hdvd hN
+  have hfp := hmap p hp.pos hpN
+  refine ⟨?_, shuffle_keeps_multiples hmap hdvd hp.pos hpN⟩
+  rw [Nat.prime_def]
+  refine ⟨?_, ?_⟩
+  · have hne : f p ≠ 1 := by
+      intro h
+      exact hp.ne_one (shuffle_inj hdvd hp.pos hpN le_rfl hN (h.trans h1.symm))
+    omega
+  · intro d hd
+    have hd1 : 1 ≤ d := Nat.pos_of_dvd_of_pos hd hfp.1
+    have hdN : d ≤ N := le_trans (Nat.le_of_dvd hfp.1 hd) hfp.2
+    obtain ⟨c, hc1, hcN, rfl⟩ := shuffle_surj hmap hdvd hd1 hdN
+    have hcp : c ∣ p := (hdvd c p hc1 hcN hp.pos hpN).2 hd
+    rcases (Nat.dvd_prime hp).1 hcp with rfl | rfl
+    · left; exact h1
+    · right; rfl
+
+/-- A divisor of `n` that is smaller than `n` is at most `n` divided by the smallest prime factor of `n`. -/
+private theorem proper_divisor_le {n d : ℕ} (hd : d ∣ n) (hlt : d < n) : d ≤ n / n.minFac := by
+  obtain ⟨c, rfl⟩ := hd
+  have hc2 : 2 ≤ c := by
+    by_contra hc
+    have hc' : c = 0 ∨ c = 1 := by omega
+    rcases hc' with rfl | rfl <;> simp at hlt
+  have hmin : (d * c).minFac ≤ c := Nat.minFac_le_of_dvd hc2 (dvd_mul_left c d)
+  have hpos : 0 < (d * c).minFac := Nat.minFac_pos _
+  calc d = d * c / c := (Nat.mul_div_cancel d (by omega)).symm
+    _ ≤ d * c / (d * c).minFac := Nat.div_le_div_left hmin hpos
+
+/-- **A shuffle of the numbers 1 to `N` that keeps divisibility leaves a number in place if it leaves all its prime
+factors in place.** So a number can only move together with one of its prime factors. -/
+theorem divisibility_shuffle_moves_only_with_a_prime {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b)) :
+    ∀ n, 1 ≤ n → n ≤ N → (∀ p, p.Prime → p ∣ n → f p = p) → f n = n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro hn1 hnN hprime
+    rcases Nat.lt_or_ge n 2 with hlt | hge
+    · have h1 : n = 1 := by omega
+      subst h1
+      exact shuffle_one hmap hdvd hnN
+    · by_cases hp : n.Prime
+      · exact hprime n hp dvd_rfl
+      · have hfn := hmap n hn1 hnN
+        have hdown : ∀ d, d ∣ n → d < n → d ∣ f n ∧ d < f n := by
+          intro d hd hdn
+          have hd1 : 1 ≤ d := Nat.pos_of_dvd_of_pos hd hn1
+          have hdN : d ≤ N := by omega
+          have hfd : f d = d := ih d hdn hd1 hdN fun p hp' hpd => hprime p hp' (dvd_trans hpd hd)
+          have hdiv : d ∣ f n := by
+            have h := (hdvd d n hd1 hdN hn1 hnN).1 hd
+            rwa [hfd] at h
+          refine ⟨hdiv, lt_of_le_of_ne (Nat.le_of_dvd hfn.1 hdiv) ?_⟩
+          intro heq
+          have h : d = n := shuffle_inj hdvd hd1 hdN hn1 hnN (hfd.trans heq)
+          omega
+        have hup : ∀ d, d ∣ f n → d < f n → d ∣ n ∧ d < n := by
+          intro d hd hdn
+          have hd1 : 1 ≤ d := Nat.pos_of_dvd_of_pos hd hfn.1
+          have hdN : d ≤ N := by omega
+          obtain ⟨c, hc1, hcN, hc⟩ := shuffle_surj hmap hdvd hd1 hdN
+          have hcn : c ∣ n := (hdvd c n hc1 hcN hn1 hnN).2 (by rw [hc]; exact hd)
+          have hne : c ≠ n := by
+            intro h
+            rw [h] at hc
+            omega
+          have hclt : c < n := lt_of_le_of_ne (Nat.le_of_dvd hn1 hcn) hne
+          have hfc : f c = c := ih c hclt hc1 hcN fun p hp' hpc => hprime p hp' (dvd_trans hpc hcn)
+          have hcd : c = d := hfc.symm.trans hc
+          rw [← hcd]
+          exact ⟨hcn, hclt⟩
+        have hp2 : 2 ≤ n.minFac := (Nat.minFac_prime (by omega)).two_le
+        have hplt : n.minFac < n := (Nat.not_prime_iff_minFac_lt hge).1 hp
+        obtain ⟨hpf, hpf'⟩ := hdown n.minFac (Nat.minFac_dvd n) hplt
+        have hfn1 : f n ≠ 1 := by omega
+        have hq2 : 2 ≤ (f n).minFac := (Nat.minFac_prime hfn1).two_le
+        have hqle : (f n).minFac ≤ n.minFac := Nat.minFac_le_of_dvd hp2 hpf
+        have hqlt : (f n).minFac < f n := by omega
+        obtain ⟨hqn, -⟩ := hup (f n).minFac (Nat.minFac_dvd (f n)) hqlt
+        have hple : n.minFac ≤ (f n).minFac := Nat.minFac_le_of_dvd hq2 hqn
+        have hpq : (f n).minFac = n.minFac := le_antisymm hqle hple
+        have h1 : n / n.minFac ∣ n := Nat.div_dvd_of_dvd (Nat.minFac_dvd n)
+        have h2 : n / n.minFac < n := Nat.div_lt_self hn1 (by omega)
+        obtain ⟨h3, h4⟩ := hdown _ h1 h2
+        have h5 : n / n.minFac ≤ f n / (f n).minFac := proper_divisor_le h3 h4
+        have h6 : f n / (f n).minFac ∣ f n := Nat.div_dvd_of_dvd (Nat.minFac_dvd (f n))
+        have h7 : f n / (f n).minFac < f n := Nat.div_lt_self hfn.1 (by omega)
+        obtain ⟨h8, h9⟩ := hup _ h6 h7
+        have h10 : f n / (f n).minFac ≤ n / n.minFac := proper_divisor_le h8 h9
+        have h11 : f n / (f n).minFac = n / n.minFac := le_antisymm h10 h5
+        calc f n = (f n).minFac * (f n / (f n).minFac) := (Nat.mul_div_cancel' (Nat.minFac_dvd (f n))).symm
+          _ = n.minFac * (n / n.minFac) := by rw [h11, hpq]
+          _ = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
+
+/-- **A shuffle of the numbers 1 to `N` that keeps divisibility takes the multiples of a prime number above the square
+root of `N` along with it: it sends `m · p` to `m` times the image of `p`.** Here `p · p > N`, so every multiple `m · p`
+up to `N` has `m` smaller than `p`. With `divisibility_shuffle_fixes_smooth_numbers` this settles every number up to
+`N`: a number without a prime factor above the square root of `N` stays, and any other number is `m · p` for exactly one
+such prime number `p`. So the shuffle is known once its values at the prime numbers above the square root of `N` are
+known. -/
+theorem divisibility_shuffle_takes_multiples_along {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {p m : ℕ} (hp : p.Prime) (hpp : N < p * p) (hm1 : 1 ≤ m) (hmp : m * p ≤ N) : f (m * p) = m * f p := by
+  have hpN : p ≤ N := le_trans (Nat.le_mul_of_pos_left p hm1) hmp
+  obtain ⟨hq, hk⟩ := divisibility_shuffle_keeps_primes hmap hdvd hp hpN
+  have hmltp : m < p := Nat.lt_of_mul_lt_mul_right (lt_of_le_of_lt hmp hpp)
+  have hmm : m * m ≤ N := le_trans (Nat.mul_le_mul_left m hmltp.le) hmp
+  have hmN : m ≤ N := le_trans (Nat.le_mul_self m) hmm
+  have hfm : f m = m := divisibility_shuffle_fixes_small_numbers hmap hdvd hm1 hmm
+  have hqq : N < f p * f p := by
+    by_contra hcon
+    have h := same_multiples_small hq.pos hp.pos (not_lt.1 hcon) hk.symm
+    rw [h] at hpp
+    exact hcon hpp
+  have hmq : m < f p := by
+    have h1 : m ≤ N / p := (Nat.le_div_iff_mul_le hp.pos).2 hmp
+    have h2 : N / f p < f p := (Nat.div_lt_iff_lt_mul hq.pos).2 hqq
+    omega
+  have hmqN : m * f p ≤ N := by
+    have h1 : m ≤ N / f p := by rw [hk]; exact (Nat.le_div_iff_mul_le hp.pos).2 hmp
+    exact (Nat.le_div_iff_mul_le hq.pos).1 h1
+  have hmq1 : 1 ≤ m * f p := Nat.mul_pos hm1 hq.pos
+  have hmp1 : 1 ≤ m * p := Nat.mul_pos hm1 hp.pos
+  obtain ⟨c, hc1, hcN, hc⟩ := shuffle_surj hmap hdvd hmq1 hmqN
+  have hmc : m ∣ c := (hdvd m c hm1 hmN hc1 hcN).2 (by rw [hfm, hc]; exact dvd_mul_right m (f p))
+  have hpc : p ∣ c := (hdvd p c hp.pos hpN hc1 hcN).2 (by rw [hc]; exact dvd_mul_left (f p) m)
+  have hcop : Nat.Coprime m p :=
+    ((Nat.Prime.coprime_iff_not_dvd hp).2 (Nat.not_dvd_of_pos_of_lt hm1 hmltp)).symm
+  have hmpc : m * p ∣ c := hcop.mul_dvd_of_dvd_of_dvd hmc hpc
+  have hx := hmap (m * p) hmp1 hmp
+  have hcm : c ∣ m * p := by
+    refine (hdvd c (m * p) hc1 hcN hmp1 hmp).2 ?_
+    rw [hc]
+    have h1 : m ∣ f (m * p) := by
+      have h := (hdvd m (m * p) hm1 hmN hmp1 hmp).1 (dvd_mul_right m p)
+      rwa [hfm] at h
+    have h2 : f p ∣ f (m * p) := (hdvd p (m * p) hp.pos hpN hmp1 hmp).1 (dvd_mul_left p m)
+    have hcop' : Nat.Coprime m (f p) :=
+      ((Nat.Prime.coprime_iff_not_dvd hq).2 (Nat.not_dvd_of_pos_of_lt hm1 hmq)).symm
+    exact hcop'.mul_dvd_of_dvd_of_dvd h1 h2
+  have hceq : c = m * p := Nat.dvd_antisymm hcm hmpc
+  rw [← hceq, hc]
+
+/-- The shuffle in which the prime numbers `p` and `q` trade places and take their multiples along: a multiple `m · p`
+of `p` goes to `m · q`, a multiple `m · q` of `q` that `p` does not divide goes to `m · p`, and every other number
+stays. So `m · p` and `m · q` change places if neither `p` nor `q` divides `m`. -/
+private def swapPrimes (p q n : ℕ) : ℕ := if p ∣ n then n / p * q else if q ∣ n then n / q * p else n
+
+/-- For two prime numbers `p` and `q` above the square root of `N` with equally many multiples up to `N`, every number
+from 1 to `N` is of one of three kinds: `m · p` with `m` below `p` and `q`, which `swapPrimes` sends to `m · q`; `m · q`
+with such an `m`, which it sends to `m · p`; or a number that neither `p` nor `q` divides, which stays. -/
+private theorem swap_form {N p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpp : N < p * p) (hqq : N < q * q) (hk : N / p = N / q) {n : ℕ} (hn1 : 1 ≤ n) (hnN : n ≤ N) :
+    (∃ m, n = m * p ∧ 1 ≤ m ∧ m < p ∧ m < q ∧ swapPrimes p q n = m * q ∧ m * q ≤ N) ∨
+    (∃ m, n = m * q ∧ 1 ≤ m ∧ m < p ∧ m < q ∧ swapPrimes p q n = m * p ∧ m * p ≤ N) ∨
+    (¬ p ∣ n ∧ ¬ q ∣ n ∧ swapPrimes p q n = n) := by
+  have hkp : N / p < p := (Nat.div_lt_iff_lt_mul hp.pos).2 hpp
+  have hkq : N / q < q := (Nat.div_lt_iff_lt_mul hq.pos).2 hqq
+  by_cases h1 : p ∣ n
+  · left
+    obtain ⟨m, rfl⟩ := h1
+    have hm1 : 1 ≤ m := by
+      rcases Nat.eq_zero_or_pos m with h | h
+      · subst h; simp at hn1
+      · exact h
+    have hmk : m ≤ N / p := (Nat.le_div_iff_mul_le hp.pos).2 (by rw [mul_comm]; exact hnN)
+    have hmk' : m ≤ N / q := by rw [← hk]; exact hmk
+    refine ⟨m, mul_comm p m, hm1, lt_of_le_of_lt hmk hkp, lt_of_le_of_lt hmk' hkq, ?_, ?_⟩
+    · unfold swapPrimes
+      rw [ite_eq_left (dvd_mul_right p m), Nat.mul_div_cancel_left m hp.pos]
+    · calc m * q ≤ N / q * q := Nat.mul_le_mul_right q hmk'
+        _ ≤ N := Nat.div_mul_le_self N q
+  · by_cases h2 : q ∣ n
+    · right; left
+      obtain ⟨m, rfl⟩ := h2
+      have hm1 : 1 ≤ m := by
+        rcases Nat.eq_zero_or_pos m with h | h
+        · subst h; simp at hn1
+        · exact h
+      have hmk : m ≤ N / q := (Nat.le_div_iff_mul_le hq.pos).2 (by rw [mul_comm]; exact hnN)
+      have hmk' : m ≤ N / p := by rw [hk]; exact hmk
+      refine ⟨m, mul_comm q m, hm1, lt_of_le_of_lt hmk' hkp, lt_of_le_of_lt hmk hkq, ?_, ?_⟩
+      · unfold swapPrimes
+        rw [ite_eq_right h1, ite_eq_left (dvd_mul_right q m), Nat.mul_div_cancel_left m hq.pos]
+      · calc m * p ≤ N / p * p := Nat.mul_le_mul_right p hmk'
+          _ ≤ N := Nat.div_mul_le_self N p
+    · right; right
+      exact ⟨h1, h2, by unfold swapPrimes; rw [ite_eq_right h1, ite_eq_right h2]⟩
+
+/-- A prime number `p` does not divide `m · q` if `q` is another prime number and `m` is at least 1 and below `p`. -/
+private theorem prime_not_dvd_small_mul {p q m : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hm1 : 1 ≤ m) (hmp : m < p) : ¬ p ∣ m * q := by
+  intro h
+  rcases (Nat.Prime.dvd_mul hp).1 h with h | h
+  · exact Nat.not_dvd_of_pos_of_lt hm1 hmp h
+  · exact hpq ((Nat.prime_dvd_prime_iff_eq hp hq).1 h)
+
+/-- **Two different prime numbers above the square root of `N` with equally many multiples up to `N` can trade places:
+there is a shuffle of the numbers 1 to `N` that keeps divisibility, sends `p` to `q` and `q` to `p`, and moves no number
+that is not a multiple of `p` or of `q`.** It sends `m · p` to `m · q` and back. Up to 100 the prime numbers that can
+move in this way are 17 and 19, with five multiples each; 29 and 31, with three; 37, 41, 43 and 47, with two; and the
+ten prime numbers from 53 to 97, with one. The prime numbers 11, 13 and 23 are alone with their numbers of multiples and
+stay in place, like every prime number up to 7 (`divisibility_shuffle_keeps_primes`,
+`divisibility_shuffle_fixes_small_numbers`). -/
+theorem two_large_primes_can_trade_places {N p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpp : N < p * p) (hqq : N < q * q) (hk : N / p = N / q) :
+    ∃ f : ℕ → ℕ, (∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N) ∧
+      (∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b)) ∧
+      f p = q ∧ f q = p ∧ ∀ n, ¬ p ∣ n → ¬ q ∣ n → f n = n := by
+  refine ⟨swapPrimes p q, ?_, ?_, ?_, ?_, ?_⟩
+  · intro n hn1 hnN
+    rcases swap_form hp hq hpp hqq hk hn1 hnN with
+      ⟨m, -, hm1, -, -, hs, hle⟩ | ⟨m, -, hm1, -, -, hs, hle⟩ | ⟨-, -, hs⟩
+    · rw [hs]; exact ⟨Nat.mul_pos hm1 hq.pos, hle⟩
+    · rw [hs]; exact ⟨Nat.mul_pos hm1 hp.pos, hle⟩
+    · rw [hs]; exact ⟨hn1, hnN⟩
+  · intro a b ha1 haN hb1 hbN
+    rcases swap_form hp hq hpp hqq hk ha1 haN with
+      ⟨m, rfl, hm1, hmp, hmq, hsa, -⟩ | ⟨m, rfl, hm1, hmp, hmq, hsa, -⟩ | ⟨hpa, hqa, hsa⟩ <;>
+    rcases swap_form hp hq hpp hqq hk hb1 hbN with
+      ⟨m', rfl, hm1', hmp', hmq', hsb, -⟩ | ⟨m', rfl, hm1', hmp', hmq', hsb, -⟩ | ⟨hpb, hqb, hsb⟩ <;>
+    rw [hsa, hsb]
+    · rw [Nat.mul_dvd_mul_iff_right hp.pos, Nat.mul_dvd_mul_iff_right hq.pos]
+    · exact ⟨fun h => absurd (dvd_trans (dvd_mul_left p m) h) (prime_not_dvd_small_mul hp hq hpq hm1' hmp'),
+        fun h => absurd (dvd_trans (dvd_mul_left q m) h) (prime_not_dvd_small_mul hq hp hpq.symm hm1' hmq')⟩
+    · exact ⟨fun h => absurd (dvd_trans (dvd_mul_left p m) h) hpb,
+        fun h => absurd (dvd_trans (dvd_mul_left q m) h) hqb⟩
+    · exact ⟨fun h => absurd (dvd_trans (dvd_mul_left q m) h) (prime_not_dvd_small_mul hq hp hpq.symm hm1' hmq'),
+        fun h => absurd (dvd_trans (dvd_mul_left p m) h) (prime_not_dvd_small_mul hp hq hpq hm1' hmp')⟩
+    · rw [Nat.mul_dvd_mul_iff_right hq.pos, Nat.mul_dvd_mul_iff_right hp.pos]
+    · exact ⟨fun h => absurd (dvd_trans (dvd_mul_left q m) h) hqb,
+        fun h => absurd (dvd_trans (dvd_mul_left p m) h) hpb⟩
+    · have cp : Nat.Coprime a p := ((Nat.Prime.coprime_iff_not_dvd hp).2 hpa).symm
+      have cq : Nat.Coprime a q := ((Nat.Prime.coprime_iff_not_dvd hq).2 hqa).symm
+      rw [cp.dvd_mul_right, cq.dvd_mul_right]
+    · have cp : Nat.Coprime a p := ((Nat.Prime.coprime_iff_not_dvd hp).2 hpa).symm
+      have cq : Nat.Coprime a q := ((Nat.Prime.coprime_iff_not_dvd hq).2 hqa).symm
+      rw [cp.dvd_mul_right, cq.dvd_mul_right]
+  · unfold swapPrimes
+    rw [ite_eq_left dvd_rfl, Nat.div_self hp.pos, one_mul]
+  · have hnd : ¬ p ∣ q := fun h => hpq ((Nat.prime_dvd_prime_iff_eq hp hq).1 h)
+    unfold swapPrimes
+    rw [ite_eq_right hnd, ite_eq_left dvd_rfl, Nat.div_self hq.pos, one_mul]
+  · intro n h1 h2
+    unfold swapPrimes
+    rw [ite_eq_right h1, ite_eq_right h2]
+
+/-- **A shuffle of the numbers 1 to `N` that keeps divisibility leaves in place every number all of whose prime factors
+`p` have `p · p ≤ N`.** So only a number with a prime factor above the square root of `N` can move. -/
+theorem divisibility_shuffle_fixes_smooth_numbers {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    {n : ℕ} (h1 : 1 ≤ n) (hN : n ≤ N) (hs : ∀ p, p.Prime → p ∣ n → p * p ≤ N) : f n = n :=
+  divisibility_shuffle_moves_only_with_a_prime hmap hdvd n h1 hN
+    fun p hp hpn => divisibility_shuffle_fixes_small_numbers hmap hdvd hp.one_le (hs p hp hpn)
+
+/-- **If `N` is at least 4, a shuffle of the numbers 1 to `N` that keeps divisibility leaves every power of two up to
+`N` in place.** An exchange of two binary digits moves a power of two, so for `N` at least 4 it does not keep
+divisibility. For every width this is shown directly in `no_digit_exchange_keeps_alignments`. -/
+theorem divisibility_shuffle_fixes_powers_of_two {N : ℕ} {f : ℕ → ℕ}
+    (hmap : ∀ n, 1 ≤ n → n ≤ N → 1 ≤ f n ∧ f n ≤ N)
+    (hdvd : ∀ a b, 1 ≤ a → a ≤ N → 1 ≤ b → b ≤ N → (a ∣ b ↔ f a ∣ f b))
+    (h4 : 4 ≤ N) {k : ℕ} (hk : 2 ^ k ≤ N) : f (2 ^ k) = 2 ^ k := by
+  refine divisibility_shuffle_fixes_smooth_numbers hmap hdvd Nat.one_le_two_pow hk fun p hp hpk => ?_
+  have h2 : p = 2 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).1 (hp.dvd_of_dvd_pow hpk)
+  subst h2
+  omega
+
+/-- **Doubling a whole number keeps the number of ones in its binary form.** So if two ticks are aligned along the clock
+of 2, the later one being the earlier one times a power of 2, the binary digits of one are those of the other in another
+order, once zeros are put in front of the shorter one. This is the second reading of numbers that trade places in this
+section: binary digits trade places. Among the 2,877 aligned pairs with the later tick up to 1,000, all 994 pairs along
+the clock of 2 have equally many ones, and of the 1,883 pairs along odd prime numbers 202 have, where chance gives 188
+to 212, depending on how it is counted; with later ticks up to 10,000 and up to 1,000,000 the count lies 3 to 17 and 3
+to 10 per cent above chance, again depending on how it is counted (by program, not formalised). -/
+theorem doubling_keeps_the_number_of_ones (m : ℕ) :
+    (Nat.digits 2 (2 * m)).sum = (Nat.digits 2 m).sum := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp
+  · rw [Nat.digits_def' (by norm_num) (by omega)]
+    simp
+
+/-- **If one whole number divides another, the other is not zero, and both have equally many binary digits, they are
+equal.** So two different ticks with equally many binary digits are never aligned: the later one would be at least twice
+the earlier one and so have more digits. If binary digits trade places inside a fixed number of digits, with a one in
+front before and after, no two ticks that are linked in this way are aligned. -/
+theorem equally_long_ticks_are_not_aligned {m n : ℕ} (hn : n ≠ 0)
+    (hlen : (Nat.digits 2 m).length = (Nat.digits 2 n).length) (hd : m ∣ n) : m = n := by
+  obtain ⟨k, rfl⟩ := hd
+  have hm : m ≠ 0 := fun h => hn (by simp [h])
+  have hk : k ≠ 0 := fun h => hn (by simp [h])
+  rw [Nat.length_digits 2 m (by norm_num) hm, Nat.length_digits 2 (m * k) (by norm_num) hn] at hlen
+  by_contra hne
+  have hk2 : 2 ≤ k := by
+    by_contra hlt
+    have hk1 : k = 1 := by omega
+    exact hne (by rw [hk1, mul_one])
+  have h1 : Nat.log 2 (m * 2) ≤ Nat.log 2 (m * k) := Nat.log_mono_right (Nat.mul_le_mul_left m hk2)
+  rw [Nat.log_mul_base (by norm_num) hm] at h1
+  omega
+
+/-- The whole number `n` with its binary digits at the places `i` and `j` exchanged. The place 0 holds the units. -/
+def exchangeDigits (i j n : ℕ) : ℕ := if n.testBit i = n.testBit j then n else n ^^^ (2 ^ i ^^^ 2 ^ j)
+
+/-- **Exchanging the binary digits at two places puts each of the two digits at the other place and leaves every other
+digit where it is.** In the statement the digit of `exchangeDigits i j n` at the place `k` is the digit of `n` at the
+place to which the swap of `i` and `j` sends `k`. -/
+theorem exchange_moves_two_digits (i j n k : ℕ) :
+    (exchangeDigits i j n).testBit k = n.testBit (Equiv.swap i j k) := by
+  unfold exchangeDigits
+  split_ifs with h
+  · by_cases hki : k = i
+    · rw [hki, Equiv.swap_apply_left]
+      exact h
+    · by_cases hkj : k = j
+      · rw [hkj, Equiv.swap_apply_right]
+        exact h.symm
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+  · have hij : i ≠ j := fun e => h (by rw [e])
+    have hji : j ≠ i := Ne.symm hij
+    rw [Nat.testBit_xor, Nat.testBit_xor, Nat.testBit_two_pow, Nat.testBit_two_pow]
+    by_cases hki : k = i
+    · rw [hki, Equiv.swap_apply_left]
+      generalize n.testBit i = a at h ⊢
+      generalize n.testBit j = b at h ⊢
+      cases a <;> cases b <;> simp_all
+    · by_cases hkj : k = j
+      · rw [hkj, Equiv.swap_apply_right]
+        generalize n.testBit i = a at h ⊢
+        generalize n.testBit j = b at h ⊢
+        cases a <;> cases b <;> simp_all
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+        simp [Ne.symm hki, Ne.symm hkj]
+
+/-- **No exchange of two binary digits keeps the alignments of ticks, where two ticks are aligned if the later one is
+the earlier one times a power of a prime number: the exchange of the digits at the places `i < j` sends the aligned
+ticks `2^i` and `3 · 2^i` to two ticks neither of which divides the other.** Both ticks lie below `2^(j + 1)`, so they
+are among the numbers of every width that has the place `j`. The exchange of the last two digits, for example, turns 1
+and 3 into 2 and 3. In general the images are `2^j` and `2^j + 2^(i + 1)`, or `2^j` and `2^j + 2^i` if `j = i + 1`. -/
+theorem no_digit_exchange_keeps_alignments {i j : ℕ} (hij : i < j) :
+    2 ^ i ∣ 3 * 2 ^ i ∧ 3 * 2 ^ i < 2 ^ (j + 1) ∧
+      ¬ exchangeDigits i j (2 ^ i) ∣ exchangeDigits i j (3 * 2 ^ i) ∧
+      ¬ exchangeDigits i j (3 * 2 ^ i) ∣ exchangeDigits i j (2 ^ i) := by
+  have hA : exchangeDigits i j (2 ^ i) = 2 ^ j := by
+    apply Nat.eq_of_testBit_eq
+    intro k
+    rw [exchange_moves_two_digits, Nat.testBit_two_pow, Nat.testBit_two_pow]
+    by_cases hkj : k = j
+    · rw [hkj, Equiv.swap_apply_right]
+      simp
+    · by_cases hki : k = i
+      · rw [hki, Equiv.swap_apply_left]
+        simp [hij.ne, hij.ne']
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
+        simp [Ne.symm hki, Ne.symm hkj]
+  have h3 : 3 * 2 ^ i = 2 ^ i + 2 ^ (i + 1) := by
+    rw [pow_succ]
+    ring
+  have hb0 : (3 * 2 ^ i).testBit i = true := by
+    rw [h3, Nat.testBit_two_pow_add_eq, Nat.testBit_two_pow]
+    simp
+  have hb1 : (3 * 2 ^ i).testBit (i + 1) = true := by
+    rw [h3, Nat.add_comm (2 ^ i) (2 ^ (i + 1)), Nat.testBit_two_pow_add_eq, Nat.testBit_two_pow]
+    simp
+  have hBj : (exchangeDigits i j (3 * 2 ^ i)).testBit j = true := by
+    rw [exchange_moves_two_digits, Equiv.swap_apply_right]
+    exact hb0
+  obtain ⟨c, hcj, hBc⟩ : ∃ c, c < j ∧ (exchangeDigits i j (3 * 2 ^ i)).testBit c = true := by
+    by_cases hj : j = i + 1
+    · refine ⟨i, hij, ?_⟩
+      rw [exchange_moves_two_digits, Equiv.swap_apply_left, hj]
+      exact hb1
+    · refine ⟨i + 1, by omega, ?_⟩
+      rw [exchange_moves_two_digits, Equiv.swap_apply_of_ne_of_ne (Nat.succ_ne_self i) (Ne.symm hj)]
+      exact hb1
+  refine ⟨dvd_mul_left _ _, ?_, ?_, ?_⟩
+  · have h1 : 2 ^ (i + 2) ≤ 2 ^ (j + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+    have h2 : 2 ^ (i + 2) = 4 * 2 ^ i := by ring
+    have h0 : 0 < 2 ^ i := by positivity
+    linarith
+  · rw [hA]
+    rintro ⟨t, ht⟩
+    rw [ht, Nat.testBit_two_pow_mul] at hBc
+    simp [Nat.not_le.mpr hcj] at hBc
+  · rw [hA]
+    intro h
+    obtain ⟨m, _, hm⟩ := (Nat.dvd_prime_pow Nat.prime_two).1 h
+    rw [hm, Nat.testBit_two_pow] at hBj hBc
+    have e1 : m = j := of_decide_eq_true hBj
+    have e2 : m = c := of_decide_eq_true hBc
+    omega
+
+/-! ### Whole-number masses, and families that trade places
+
+Two further limits belong to the searches described above.
+
+The first is about rules that count. If the masses of electron, muon and tau are whole numbers of one unit, the ratio of
+muon and electron alone asks for a number of at least 82 for the electron, as shown above. With the tau as well the
+largest of the three numbers is at least 285,101, which 82, 16,955 and 285,101 reach, and if the masses are one unit
+divided by whole numbers, the largest number is at least 302,502 (`whole_number_leptons_need_285101`). So a list of
+whole numbers of one unit in which no number reaches 285,101 cannot hold the three masses, whatever it counts.
+
+The second is about families that trade places instead of numbers. If the table of masses of some copies of a particle
+does not change under any shuffle of the copies, all masses but one are equal (`swappable_copies_have_two_values`,
+`swappable_families_have_two_masses`). If it does not change under one swap of two copies, the difference of the two
+copies is a characteristic vector (`one_swap_keeps_the_difference`), and nothing follows for the masses: every three
+numbers occur as characteristic values of such a table, and their squares as those of its table of squared masses
+(`one_swap_allows_any_three_values`). So neither the free shuffle of three families nor one swap of two of them gives
+the ratios of electron, muon and tau.
+
+How the proofs go. For the whole numbers the two ranges are multiplied out, and the smaller numbers are tried one by
+one. A table that no shuffle changes has one number `d` on its diagonal and one number `b` everywhere else. It
+multiplies a list with sum zero by `d - b`, and for any other characteristic vector adding up the entries gives the
+value `d - b` plus `b` times the number of copies. For one swap the claim is checked entry by entry, and for the squared
+masses the table is applied twice.
+-/
+
+/-- **If the masses of electron, muon and tau are whole numbers of one unit, or one unit divided by whole numbers, and
+their ratios lie in the measured ranges, 206.76826 to 206.76830 for muon to electron and 16.8151 to 16.8203 for tau to
+muon, the largest of the three whole numbers is at least 285,101.** In the first case 82, 16,955 and 285,101 reach it.
+In the second case the largest number, that of the electron, is at least 302,502, and 302,502, 1,463 and 87 reach that.
+The ranges contain the measured ratios with three times their errors. So a list of whole numbers of one unit in which no
+number reaches 285,101 cannot hold the three masses, whatever it counts. Of the 50 and the twelve lists tried by program
+for the two sections above, eight are of this kind, and six of them fail for this reason alone; the 2,895 rules of the
+fixed language were not sorted in this way (not formalised; the note has the numbers). -/
+theorem whole_number_leptons_need_285101 :
+    (∀ a b c : ℕ, 0 < a → 0 < b →
+        (206.76826 : ℝ) < (b : ℝ) / a → (b : ℝ) / a < 206.76830 →
+        (16.8151 : ℝ) < (c : ℝ) / b → (c : ℝ) / b < 16.8203 → 285101 ≤ c) ∧
+      (∀ e m t : ℕ, 0 < m → 0 < t →
+        (206.76826 : ℝ) < (e : ℝ) / m → (e : ℝ) / m < 206.76830 →
+        (16.8151 : ℝ) < (m : ℝ) / t → (m : ℝ) / t < 16.8203 → 302502 ≤ e) ∧
+      ((206.76826 : ℝ) < (16955 : ℝ) / 82 ∧ (16955 : ℝ) / 82 < 206.76830 ∧
+        (16.8151 : ℝ) < (285101 : ℝ) / 16955 ∧ (285101 : ℝ) / 16955 < 16.8203) ∧
+      ((206.76826 : ℝ) < (302502 : ℝ) / 1463 ∧ (302502 : ℝ) / 1463 < 206.76830 ∧
+        (16.8151 : ℝ) < (1463 : ℝ) / 87 ∧ (1463 : ℝ) / 87 < 16.8203) := by
+  refine ⟨?_, ?_, by norm_num, by norm_num⟩
+  · intro a b c ha hb h1 h2 h3 h4
+    have apos : (0 : ℝ) < a := by exact_mod_cast ha
+    have bpos : (0 : ℝ) < b := by exact_mod_cast hb
+    rw [lt_div_iff₀ apos] at h1
+    rw [div_lt_iff₀ apos] at h2
+    rw [lt_div_iff₀ bpos] at h3
+    have h1' : 20676826 * a < 100000 * b := by
+      have : (20676826 * a : ℝ) < 100000 * b := by linarith
+      exact_mod_cast this
+    have h2' : 100000 * b < 20676830 * a := by
+      have : (100000 * b : ℝ) < 20676830 * a := by linarith
+      exact_mod_cast this
+    have h3' : 168151 * b < 10000 * c := by
+      have : (168151 * b : ℝ) < 10000 * c := by linarith
+      exact_mod_cast this
+    have ha82 : 82 ≤ a := by
+      by_contra hcon
+      have ha81 : a ≤ 81 := by omega
+      interval_cases a <;> omega
+    omega
+  · intro e m t hm ht h1 h2 h3 h4
+    have mpos : (0 : ℝ) < m := by exact_mod_cast hm
+    have tpos : (0 : ℝ) < t := by exact_mod_cast ht
+    rw [lt_div_iff₀ mpos] at h1
+    rw [div_lt_iff₀ mpos] at h2
+    rw [lt_div_iff₀ tpos] at h3
+    rw [div_lt_iff₀ tpos] at h4
+    have h1' : 20676826 * m < 100000 * e := by
+      have : (20676826 * m : ℝ) < 100000 * e := by linarith
+      exact_mod_cast this
+    have h2' : 100000 * e < 20676830 * m := by
+      have : (100000 * e : ℝ) < 20676830 * m := by linarith
+      exact_mod_cast this
+    have h3' : 168151 * t < 10000 * m := by
+      have : (168151 * t : ℝ) < 10000 * m := by linarith
+      exact_mod_cast this
+    have h4' : 10000 * m < 168203 * t := by
+      have : (10000 * m : ℝ) < 168203 * t := by linarith
+      exact_mod_cast this
+    have key : ∀ k < 1463, ¬ ((20676826 * k) / 100000 + 1 ≤ (20676830 * k - 1) / 100000 ∧
+        (10000 * k) / 168203 + 1 ≤ (10000 * k - 1) / 168151) := by decide +kernel
+    by_contra hcon
+    have hm' : m < 1463 := by omega
+    have hd : 20676826 * m / 100000 + 1 ≤ e := Nat.div_lt_of_lt_mul h1'
+    have hf : e ≤ (20676830 * m - 1) / 100000 := (Nat.le_div_iff_mul_le (by norm_num)).2 (by omega)
+    have ht1 : 10000 * m / 168203 + 1 ≤ t := Nat.div_lt_of_lt_mul h4'
+    have ht2 : t ≤ (10000 * m - 1) / 168151 := (Nat.le_div_iff_mul_le (by norm_num)).2 (by omega)
+    exact key m hm' ⟨le_trans hd hf, le_trans ht1 ht2⟩
+
+/-- A table that no shuffle of the copies changes has one number on its diagonal and one number everywhere else. -/
+private theorem shuffled_table_has_two_entries {ι K : Type*} [DecidableEq ι] (M : ι → ι → K)
+    (hM : ∀ (σ : Equiv.Perm ι) (i j : ι), M (σ i) (σ j) = M i j) (i₀ : ι) (b : K)
+    (hb : ∀ j, j ≠ i₀ → M i₀ j = b) : ∀ i j, M i j = if i = j then M i₀ i₀ else b := by
+  intro i j
+  by_cases hij : i = j
+  · subst hij
+    rw [ite_eq_left rfl]
+    have h := hM (Equiv.swap i₀ i) i₀ i₀
+    rw [Equiv.swap_apply_left] at h
+    exact h
+  · rw [ite_eq_right hij]
+    -- a shuffle that sends `i₀` to `i` and some `j₀ ≠ i₀` to `j`
+    let τ : Equiv.Perm ι := Equiv.swap i₀ i
+    have hτj : τ.symm j ≠ i₀ := by
+      intro h
+      have : j = τ i₀ := by rw [← h, Equiv.apply_symm_apply]
+      rw [this] at hij
+      exact hij (Equiv.swap_apply_left i₀ i).symm
+    have h := hM τ i₀ (τ.symm j)
+    rw [Equiv.apply_symm_apply, show τ i₀ = i from Equiv.swap_apply_left i₀ i] at h
+    rw [h]
+    exact hb _ hτj
+
+/-- **If a square table of numbers does not change when its rows and columns are shuffled in the same way, whatever the
+shuffle, all its characteristic values but one are equal: there are two numbers `x` and `y` such that the table
+multiplies every list of numbers with sum zero by `x`, and every characteristic value is `x` or `y`.** Such a table has
+one number on its diagonal and one number everywhere else. The numbers may come from any field. A characteristic value
+of the table `M` is a number `μ` with `M v = μ v` for a list `v` that is not zero. -/
+theorem swappable_copies_have_two_values {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K] (M : Matrix ι ι K)
+    (hM : ∀ (σ : Equiv.Perm ι) (i j : ι), M (σ i) (σ j) = M i j) :
+    ∃ x y : K, (∀ v : ι → K, ∑ i, v i = 0 → M.mulVec v = x • v) ∧
+      ∀ (μ : K) (v : ι → K), v ≠ 0 → M.mulVec v = μ • v → μ = x ∨ μ = y := by
+  classical
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · refine ⟨0, 0, fun v _ => ?_, fun μ v hv _ => ?_⟩
+    · funext i
+      exact (hι.false i).elim
+    · exact (hv (funext fun i => (hι.false i).elim)).elim
+  obtain ⟨i₀⟩ := hι
+  obtain ⟨b, hb⟩ : ∃ b : K, ∀ j, j ≠ i₀ → M i₀ j = b := by
+    by_cases hex : ∃ j₀, j₀ ≠ i₀
+    · obtain ⟨j₀, hj₀⟩ := hex
+      refine ⟨M i₀ j₀, fun j hj => ?_⟩
+      have h := hM (Equiv.swap j₀ j) i₀ j₀
+      rw [Equiv.swap_apply_left, Equiv.swap_apply_of_ne_of_ne hj₀.symm hj.symm] at h
+      exact h
+    · exact ⟨0, fun j hj => (hex ⟨j, hj⟩).elim⟩
+  have hab := shuffled_table_has_two_entries (fun i j => M i j) hM i₀ b hb
+  set a := M i₀ i₀ with ha
+  have key : ∀ (v : ι → K) (i : ι), M.mulVec v i = (a - b) * v i + b * ∑ j, v j := by
+    intro v i
+    have h1 : ∀ j, M i j * v j = b * v j + if i = j then (a - b) * v j else 0 := by
+      intro j
+      rw [hab i j]
+      split_ifs <;> ring
+    simp only [Matrix.mulVec, dotProduct, h1, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq,
+      Finset.mem_univ, ite_true]
+    ring
+  refine ⟨a - b, a - b + (Fintype.card ι : K) * b, fun v hv => ?_, fun μ v hv hμ => ?_⟩
+  · funext i
+    rw [key v i, hv, mul_zero, add_zero, Pi.smul_apply, smul_eq_mul]
+  · have keyμ : ∀ i, μ * v i = (a - b) * v i + b * ∑ j, v j := by
+      intro i
+      have h := congrFun hμ i
+      rw [key v i, Pi.smul_apply, smul_eq_mul] at h
+      exact h.symm
+    by_cases hS : ∑ j, v j = 0
+    · left
+      obtain ⟨i, hi⟩ := Function.ne_iff.1 hv
+      have h := keyμ i
+      rw [hS, mul_zero, add_zero] at h
+      have h' : (μ - (a - b)) * v i = 0 := by linear_combination h
+      rcases mul_eq_zero.1 h' with h0 | h0
+      · exact sub_eq_zero.1 h0
+      · exact (hi h0).elim
+    · right
+      have hsum : μ * ∑ i, v i = (a - b) * ∑ i, v i + (Fintype.card ι : K) * (b * ∑ j, v j) := by
+        rw [Finset.mul_sum, Finset.sum_congr rfl fun i _ => keyμ i, Finset.sum_add_distrib, ← Finset.mul_sum,
+          Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      have h' : (μ - (a - b + (Fintype.card ι : K) * b)) * ∑ j, v j = 0 := by linear_combination hsum
+      rcases mul_eq_zero.1 h' with h0 | h0
+      · exact sub_eq_zero.1 h0
+      · exact (hS h0).elim
+
+/-- **If the table of masses of some copies of a particle does not change when the copies are shuffled, the same shuffle
+on both sides and whatever the shuffle, the squares of the masses take at most two different values, and all but one of
+them are equal.** The table `Y` has complex entries, and the squares of the masses are the characteristic values of its
+conjugate transpose times `Y`. For three families that trade places freely this gives two equal masses and a third, and
+electron, muon and tau have three different masses. -/
+theorem swappable_families_have_two_masses {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Matrix ι ι ℂ)
+    (hY : ∀ (σ : Equiv.Perm ι) (i j : ι), Y (σ i) (σ j) = Y i j) :
+    ∃ x y : ℂ, (∀ v : ι → ℂ, ∑ i, v i = 0 → (Y.conjTranspose * Y).mulVec v = x • v) ∧
+      ∀ (μ : ℂ) (v : ι → ℂ), v ≠ 0 → (Y.conjTranspose * Y).mulVec v = μ • v → μ = x ∨ μ = y := by
+  refine swappable_copies_have_two_values _ fun σ i j => ?_
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
+  rw [← Equiv.sum_comp σ]
+  simp only [hY]
+
+/-- **If a square table of numbers does not change when two of its copies are swapped, rows and columns together, the
+difference of these two copies is a characteristic vector of the table.** In the statement the list with 1 at the copy
+`a`, −1 at the copy `b` and 0 elsewhere is multiplied by the entry at `a`, `a` minus the entry at `a`, `b`. So one swap
+fixes one direction. It fixes no ratio of characteristic values (`one_swap_allows_any_three_values`). -/
+theorem one_swap_keeps_the_difference {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K] (M : Matrix ι ι K) {a b : ι}
+    (hab : a ≠ b) (hM : ∀ i j, M (Equiv.swap a b i) (Equiv.swap a b j) = M i j) :
+    M.mulVec (Pi.single a 1 - Pi.single b 1) = (M a a - M a b) • (Pi.single a 1 - Pi.single b 1) := by
+  funext i
+  have hmul : M.mulVec (Pi.single a 1 - Pi.single b 1) i = M i a - M i b := by
+    simp [Matrix.mulVec_sub]
+  rw [hmul]
+  by_cases hia : i = a
+  · subst hia
+    simp [hab]
+  · by_cases hib : i = b
+    · subst hib
+      have h1 : M i a = M a i := by
+        have h := hM a i
+        rwa [Equiv.swap_apply_left, Equiv.swap_apply_right] at h
+      have h2 : M i i = M a a := by
+        have h := hM a a
+        rwa [Equiv.swap_apply_left] at h
+      simp [hia, h1, h2]
+    · have h1 : M i a = M i b := by
+        have h := hM i b
+        rwa [Equiv.swap_apply_of_ne_of_ne hia hib, Equiv.swap_apply_right] at h
+      simp [hia, hib, h1]
+
+/-- **Every three real numbers are the characteristic values of a symmetric table of three copies that does not change
+when the second and the third copy are swapped, and their squares are the characteristic values of the table of squared
+masses that this table gives.** The table has the first number for the first copy alone, the second for the sum of the
+other two copies and the third for their difference. The table of squared masses is the transposed table times the
+table, as in `swappable_families_have_two_masses`; for real numbers the conjugate transpose there is the transpose. So
+the three masses are the three numbers without their signs, and a swap of two of three families, unlike the free shuffle
+of all three, leaves all three masses free: it fixes no ratio of masses. -/
+theorem one_swap_allows_any_three_values (x y z : ℝ) :
+    ∃ M : Matrix (Fin 3) (Fin 3) ℝ,
+      (∀ i j, M (Equiv.swap 1 2 i) (Equiv.swap 1 2 j) = M i j) ∧ M.transpose = M ∧
+      M.mulVec ![1, 0, 0] = x • ![1, 0, 0] ∧ M.mulVec ![0, 1, 1] = y • ![0, 1, 1] ∧
+      M.mulVec ![0, 1, -1] = z • ![0, 1, -1] ∧
+      (M.transpose * M).mulVec ![1, 0, 0] = x ^ 2 • ![1, 0, 0] ∧
+      (M.transpose * M).mulVec ![0, 1, 1] = y ^ 2 • ![0, 1, 1] ∧
+      (M.transpose * M).mulVec ![0, 1, -1] = z ^ 2 • ![0, 1, -1] := by
+  have twice : ∀ (M : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) (c : ℝ), M.transpose = M →
+      M.mulVec v = c • v → (M.transpose * M).mulVec v = c ^ 2 • v := by
+    intro M v c hT hv
+    calc (M.transpose * M).mulVec v = M.mulVec (M.mulVec v) := by rw [hT, Matrix.mulVec_mulVec]
+      _ = c • M.mulVec v := by rw [hv, Matrix.mulVec_smul, hv]
+      _ = c ^ 2 • v := by rw [hv, smul_smul, sq]
+  have once : ∃ M : Matrix (Fin 3) (Fin 3) ℝ,
+      (∀ i j, M (Equiv.swap 1 2 i) (Equiv.swap 1 2 j) = M i j) ∧ M.transpose = M ∧
+      M.mulVec ![1, 0, 0] = x • ![1, 0, 0] ∧ M.mulVec ![0, 1, 1] = y • ![0, 1, 1] ∧
+      M.mulVec ![0, 1, -1] = z • ![0, 1, -1] := by
+    refine ⟨!![x, 0, 0; 0, (y + z) / 2, (y - z) / 2; 0, (y - z) / 2, (y + z) / 2], ?_, ?_, ?_, ?_, ?_⟩
+    · intro i j
+      fin_cases i <;> fin_cases j <;> simp [Equiv.swap_apply_def]
+    · ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+    · funext i
+      fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    · funext i
+      fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
+    · funext i
+      fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
+  obtain ⟨M, hs, hT, h1, h2, h3⟩ := once
+  exact ⟨M, hs, hT, h1, h2, h3, twice M _ _ hT h1, twice M _ _ hT h2, twice M _ _ hT h3⟩
 
 /-! ### A ball without a favourite
 
