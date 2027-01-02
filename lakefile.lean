@@ -23,7 +23,7 @@ lean_lib Zeta23 where
   srcDir := "lib/vendor/zeta23"
   globs := #[.submodules `Zeta23]
 
-/-- lib/core: 625 modules. -/
+/-- lib/core: 629 modules. -/
 lean_lib Core where
   srcDir := "lib/core"
   globs := #[
@@ -145,6 +145,7 @@ lean_lib Core where
     .one `QuadSub, .one `RHJoinsBall, .one `RamanujanCongruences, .one `RamanujanFamilies,
     .one `RampLaplace, .one `RealCharHalfPlane, .one `RealDirichlet, .one `RelationFree,
     .one `RiemannKernel, .one `Roadmap, .one `RowSpace, .one `RowsLattice,
+    .one `SMAnchor, .one `SMAnchorGrids, .one `SMAnchorLimits, .one `SMAnchorMatter,
     .one `Saturation, .one `SelectionLemma, .one `ShellCount, .one `ShellSchur,
     .one `ShellSixthCore, .one `ShortPrimes, .one `ShortWeil, .one `ShortZeros,
     .one `SiegelFour, .one `SimpleCont, .one `SimpleCover, .one `SimpleStructure,
